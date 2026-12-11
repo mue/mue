@@ -5,6 +5,26 @@ import { randomColourStyleBuilder } from './randomColour';
 import videoCheck from './videoCheck';
 import { getAllBackgrounds, getAllBackgroundsWithMetadata } from 'utils/customBackgroundDB';
 
+// Background types that can be pinned for the whole local day. Colour and
+// random colour/gradient are intentionally excluded so they keep varying.
+const DAILY_PINNABLE_TYPES = new Set(['api', 'custom', 'photo_pack']);
+
+/**
+ * Returns a date's year-month-day in the user's LOCAL timezone as YYYY-MM-DD.
+ * Uses local date parts (not toISOString, which is UTC) so the pinned
+ * background rolls over at local midnight rather than UTC midnight.
+ */
+export function getLocalDateKey(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+const isDailyPinnable = (background) =>
+  Boolean(background) &&
+  (DAILY_PINNABLE_TYPES.has(background.type) || background.photoInfo?.offline === true);
+
 const parseJSON = (key, fallback = null) => {
   const item = localStorage.getItem(key);
   if (item === null || item === 'null') {
@@ -77,7 +97,7 @@ export async function getBackgroundData() {
     localStorage.getItem('offlineMode') === 'true' ||
     localStorage.getItem('showWelcome') === 'true';
 
-  // Handle favourited background
+  // Handle favourited background (favourite always wins over the daily pin)
   const fav = parseJSON('favourite');
   if (fav) {
     if (fav.type === 'random_colour' || fav.type === 'random_gradient') {
@@ -86,28 +106,66 @@ export async function getBackgroundData() {
     return { url: fav.url, photoInfo: { ...fav, url: fav.url } };
   }
 
+  // Handle daily-pinned background: same picture for the whole local day,
+  // across every tab/load, but only while the source type is unchanged.
+  const dailyEnabled = localStorage.getItem('backgroundDaily') === 'true';
+  const today = getLocalDateKey();
   const type = localStorage.getItem('backgroundType');
 
+  if (dailyEnabled) {
+    const pinnedDate = localStorage.getItem('backgroundDailyDate');
+    // A pin belongs to the source type it was created under. If the Source
+    // dropdown changed, ignore it so the new type picks a fresh image.
+    const pinnedType = localStorage.getItem('backgroundDailyType') ?? '';
+    const pinned = parseJSON('backgroundDailyImage');
+    if (pinnedDate === today && pinnedType === (type ?? '') && pinned && typeof pinned === 'object') {
+      return pinned;
+    }
+  }
+
+  let result;
   switch (type) {
     case 'api':
-      return getAPIBackground(isOffline);
+      result = await getAPIBackground(isOffline);
+      break;
 
     case 'colour':
-      return getColourBackground();
+      result = getColourBackground();
+      break;
 
     case 'random_colour':
     case 'random_gradient':
-      return randomColourStyleBuilder(type);
+      result = randomColourStyleBuilder(type);
+      break;
 
     case 'custom':
-      return await getCustomBackground(isOffline);
+      result = await getCustomBackground(isOffline);
+      break;
 
     case 'photo_pack':
-      return getPhotoPackBackground(isOffline);
+      result = getPhotoPackBackground(isOffline);
+      break;
 
     default:
-      return null;
+      result = null;
   }
+
+  // Persist the freshly selected image as today's pinned picture so later
+  // loads/tabs reuse it. Only image backgrounds are pinned.
+  if (dailyEnabled && isDailyPinnable(result)) {
+    try {
+      // Remember which source type created this pin so a type change can
+      // invalidate it (nullish types are normalised to an empty string).
+      localStorage.setItem('backgroundDailyType', type ?? '');
+      localStorage.setItem('backgroundDailyDate', today);
+      localStorage.setItem('backgroundDailyImage', JSON.stringify(result));
+    } catch (e) {
+      // Ignore quota errors: the pin simply won't persist for this load.
+      console.warn('Could not save daily background pin to localStorage:', e);
+    }
+  }
+
+  return result;
 }
 
 /**
