@@ -17,6 +17,7 @@ export function useBackgroundEvents(backgroundData, refreshBackground) {
         // picked and then re-pinned as today's picture.
         localStorage.removeItem('backgroundDailyDate');
         localStorage.removeItem('backgroundDailyImage');
+        localStorage.removeItem('backgroundDailyType');
         refreshBackground();
       } else if (event === 'backgroundwelcome') {
         // Welcome flow sets its own image; leave any daily pin untouched.

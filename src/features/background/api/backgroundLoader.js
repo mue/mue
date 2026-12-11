@@ -107,19 +107,21 @@ export async function getBackgroundData() {
   }
 
   // Handle daily-pinned background: same picture for the whole local day,
-  // across every tab/load, regardless of source type.
+  // across every tab/load, but only while the source type is unchanged.
   const dailyEnabled = localStorage.getItem('backgroundDaily') === 'true';
   const today = getLocalDateKey();
+  const type = localStorage.getItem('backgroundType');
 
   if (dailyEnabled) {
     const pinnedDate = localStorage.getItem('backgroundDailyDate');
+    // A pin belongs to the source type it was created under. If the Source
+    // dropdown changed, ignore it so the new type picks a fresh image.
+    const pinnedType = localStorage.getItem('backgroundDailyType') ?? '';
     const pinned = parseJSON('backgroundDailyImage');
-    if (pinnedDate === today && pinned && typeof pinned === 'object') {
+    if (pinnedDate === today && pinnedType === (type ?? '') && pinned && typeof pinned === 'object') {
       return pinned;
     }
   }
-
-  const type = localStorage.getItem('backgroundType');
 
   let result;
   switch (type) {
@@ -152,6 +154,9 @@ export async function getBackgroundData() {
   // loads/tabs reuse it. Only image backgrounds are pinned.
   if (dailyEnabled && isDailyPinnable(result)) {
     try {
+      // Remember which source type created this pin so a type change can
+      // invalidate it (nullish types are normalised to an empty string).
+      localStorage.setItem('backgroundDailyType', type ?? '');
       localStorage.setItem('backgroundDailyDate', today);
       localStorage.setItem('backgroundDailyImage', JSON.stringify(result));
     } catch (e) {
