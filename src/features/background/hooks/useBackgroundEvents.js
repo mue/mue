@@ -12,7 +12,14 @@ export function useBackgroundEvents(backgroundData, refreshBackground) {
         localStorage.setItem('welcomeImage', JSON.stringify(backgroundData));
       } else if (event === 'background') {
         handleVisibilityToggle();
-      } else if (['marketplacebackgrounduninstall', 'backgroundwelcome', 'backgroundrefresh'].includes(event)) {
+      } else if (event === 'backgroundrefresh' || event === 'marketplacebackgrounduninstall') {
+        // Explicit refresh/uninstall breaks the daily pin so a fresh image is
+        // picked and then re-pinned as today's picture.
+        localStorage.removeItem('backgroundDailyDate');
+        localStorage.removeItem('backgroundDailyImage');
+        refreshBackground();
+      } else if (event === 'backgroundwelcome') {
+        // Welcome flow sets its own image; leave any daily pin untouched.
         refreshBackground();
       } else if (event === 'backgroundeffect') {
         applyFilters();

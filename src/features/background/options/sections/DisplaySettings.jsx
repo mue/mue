@@ -29,6 +29,12 @@ const DisplaySettings = ({ usingImage }) => {
           element=".other"
           disabled={!usingImage}
         />
+        <Checkbox
+          name="backgroundDaily"
+          text={variables.getMessage('modals.main.settings.sections.background.same_picture_all_day')}
+          category="backgroundrefresh"
+          disabled={!usingImage}
+        />
       </Action>
     </Row>
   );
