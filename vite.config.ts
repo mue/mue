@@ -3,6 +3,8 @@ import react from '@vitejs/plugin-react';
 import fs from 'node:fs';
 import path from 'node:path';
 import { aliases } from './scripts/aliases';
+import { reactCompiler } from './scripts/reactCompiler';
+import tailwindcss from '@tailwindcss/vite';
 
 const outDir = path.resolve(import.meta.dirname, 'dist');
 
@@ -35,7 +37,7 @@ export default defineConfig(({ mode }) => {
     root: 'src/entrypoints/newtab',
     envDir: import.meta.dirname,
     define: { __APP_ENV__: JSON.stringify(env.APP_ENV) },
-    plugins: [react(), copyAssets()],
+    plugins: [react(), reactCompiler(), tailwindcss(), copyAssets()],
     server: { open: true, hmr: { protocol: 'ws', host: 'localhost' } },
     build: {
       outDir,

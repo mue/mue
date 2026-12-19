@@ -2,6 +2,8 @@ import { defineConfig } from 'wxt';
 import fs from 'node:fs';
 import path from 'node:path';
 import { aliases } from './scripts/aliases';
+import { reactCompiler } from './scripts/reactCompiler';
+import tailwindcss from '@tailwindcss/vite';
 
 const permissions: Record<string, string[]> = {
   chrome: ['search', 'bookmarks'],
@@ -58,4 +60,5 @@ export default defineConfig({
     },
   },
   alias: aliases,
+  vite: () => ({ plugins: [reactCompiler(), tailwindcss()] }),
 });

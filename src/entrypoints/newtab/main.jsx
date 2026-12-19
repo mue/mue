@@ -10,6 +10,7 @@ import { migrateAPIUsersToPhotoPacks } from 'utils/migrations';
 import { router } from '../../router';
 
 import 'scss/index.scss';
+import '@/styles/tailwind.css';
 import 'react-toastify/dist/ReactToastify.css';
 
 import { initTranslations, loadTranslationWithFallback } from 'lib/translations';
