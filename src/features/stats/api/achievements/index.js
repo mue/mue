@@ -41,7 +41,7 @@ async function loadAchievementTranslation(locale) {
 }
 
 async function getLocalisedAchievementData(id) {
-  let locale = variables.languagecode || localStorage.getItem('language') || 'en_GB';
+  const locale = variables.languagecode || localStorage.getItem('language') || 'en_GB';
 
   let translations = loadedAchievementTranslations[locale];
   if (!translations) {

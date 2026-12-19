@@ -36,20 +36,20 @@ export default defineConfig({
     artifactTemplate: '{{browser}}-{{packageVersion}}.zip',
   },
   hooks: {
-    // Keep Safari on a non-persistent background script, as the hand-written manifest had.
     'build:manifestGenerated': (wxt, manifest) => {
       if (wxt.config.browser === 'safari' && manifest.background) {
         manifest.background = { scripts: ['background.js'], persistent: false };
       }
     },
-    // The app references some assets by literal path (src/assets/...) and the
-    // manifest needs icons/ at the root, so ship them the way the old build did.
     'build:publicAssets': (_, assets) => {
       const add = (dir: string, dest: string) => {
         for (const file of fs.readdirSync(dir, { recursive: true }) as string[]) {
           const absoluteSrc = path.resolve(dir, file);
           if (fs.statSync(absoluteSrc).isFile()) {
-            assets.push({ absoluteSrc, relativeDest: path.posix.join(dest, file.replaceAll('\\', '/')) });
+            assets.push({
+              absoluteSrc,
+              relativeDest: path.posix.join(dest, file.replaceAll('\\', '/')),
+            });
           }
         }
       };

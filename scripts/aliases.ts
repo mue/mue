@@ -2,7 +2,6 @@ import path from 'node:path';
 
 const src = path.resolve(import.meta.dirname, '../src');
 
-/** Import aliases shared by the extension (WXT) and web (Vite) builds. */
 export const aliases: Record<string, string> = {
   '@': src,
   i18n: path.join(src, 'i18n'),

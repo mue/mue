@@ -3,7 +3,7 @@ const path = require('path');
 const merge = require('@eartharoid/deep-merge');
 
 const compareAndRemoveKeys = (json1, json2) => {
-  for (let key in json1) {
+  for (const key in json1) {
     if (json2.hasOwnProperty(key)) {
       if (typeof json1[key] === 'object' && typeof json2[key] === 'object') {
         compareAndRemoveKeys(json1[key], json2[key]);

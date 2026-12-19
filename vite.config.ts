@@ -1,7 +1,3 @@
-/**
- * Web build of Mue (Cloudflare Pages / Vercel previews, Docker dev server).
- * The browser extension is built by WXT instead: see wxt.config.ts.
- */
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import fs from 'node:fs';
@@ -10,8 +6,10 @@ import { aliases } from './scripts/aliases';
 
 const outDir = path.resolve(import.meta.dirname, 'dist');
 
-// The app references some assets by literal path (src/assets/...) and icons/ at the root.
-const staticDirs: Record<string, string> = { '/src/assets/': 'src/assets', '/icons/': 'src/assets/icons' };
+const staticDirs: Record<string, string> = {
+  '/src/assets/': 'src/assets',
+  '/icons/': 'src/assets/icons',
+};
 const copyAssets = (): Plugin => ({
   name: 'copyAssets',
   configureServer(server) {
@@ -20,7 +18,8 @@ const copyAssets = (): Plugin => ({
       const prefix = Object.keys(staticDirs).find((p) => url.startsWith(p));
       if (!prefix) return next();
       const file = path.resolve(staticDirs[prefix]!, url.slice(prefix.length));
-      if (!file.startsWith(path.resolve(staticDirs[prefix]!)) || !fs.existsSync(file)) return next();
+      if (!file.startsWith(path.resolve(staticDirs[prefix]!)) || !fs.existsSync(file))
+        return next();
       fs.createReadStream(file).pipe(res);
     });
   },

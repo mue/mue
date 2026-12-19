@@ -1,4 +1,3 @@
-// Copies the WXT Safari build into the Xcode project's Resources folder.
 import fs from 'node:fs';
 import path from 'node:path';
 

@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "trailingComma": "all",
+  "tabWidth": 2,
+  "semi": true,
+  "singleQuote": true,
+  "sortPackageJson": false,
+  "ignorePatterns": ["build/**", "dist/**", ".wxt/**", "safari/**", "src/i18n/locales/**"]
+}

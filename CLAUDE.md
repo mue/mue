@@ -4,26 +4,29 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What is Mue?
 
-Mue is a browser extension (Chrome, Firefox, Safari) that replaces the new tab page with a customizable dashboard featuring widgets like clock, weather, quotes, greetings, quick links, and backgrounds. Built with React 19, Vite 7, and Manifest V3.
+Mue is a browser extension (Chrome, Firefox, Safari) that replaces the new tab page with a customizable dashboard featuring widgets like clock, weather, quotes, greetings, quick links, and backgrounds. Built with React 19, WXT (Vite 8), TypeScript and Manifest V3.
 
 ## Commands
 
 ```bash
 bun install              # Install dependencies (always use bun, never npm/yarn)
-bun run dev              # Dev server with HMR (opens browser automatically)
-bun run dev:host         # Dev server exposed on network
-bun run build            # Production build for all browsers (Chrome, Firefox, Safari)
-bun run lint             # Run ESLint + Stylelint
+bun run dev              # WXT dev build, launches Chrome with the extension loaded
+bun run dev:firefox      # Same, in Firefox
+bun run dev:web          # Web build dev server (no extension APIs)
+bun run dev:host         # Web dev server exposed on network
+bun run build            # Web build (dist/) plus Chrome, Firefox and Safari extension builds
+bun run typecheck        # tsc --noEmit
+bun run lint             # oxlint
 bun run lint:fix         # Auto-fix lint issues
-bun run pretty           # Format with Prettier
+bun run format           # Format with oxfmt (format:check in CI)
 bun run translations     # Sync all locale files from en_GB.json base
 bun run translations:percentages  # Update translation completion stats
 bun run translations:unused       # Find unused translation keys
 ```
 
-Build outputs: `build/chrome/`, `build/firefox/`, `safari/Mue Extension/Resources/`. Vite's `prepareBuilds` plugin (in `vite.config.mjs`) copies dist + manifests + icons into each browser folder and creates versioned zips.
+Build outputs: `build/chrome-mv3/`, `build/firefox-mv3/`, `build/safari-mv3/` (copied into `safari/Mue Extension/Resources/`), the zips `build/chrome-<version>.zip` and `build/firefox-<version>.zip`, and `dist/` for the web build. `wxt.config.ts` generates each browser's manifest, taking the version from `package.json`. `vite.config.ts` is only the web build.
 
-E2E tests use Cypress:
+E2E tests use Cypress against the web dev server (`bun run dev:web`, port 5173):
 
 ```bash
 bun run test:e2e          # Open Cypress UI
@@ -36,7 +39,7 @@ Tests live in `cypress/e2e/`.
 
 ### Bootstrap Flow
 
-1. `src/index.jsx` - Initializes i18n from localStorage language, sets up Sentry, runs data migrations, exposes global `window.t()`, renders `<RouterProvider router={router} />`
+1. `src/entrypoints/newtab/main.jsx` - Initializes i18n from localStorage language, sets up Sentry, runs data migrations, exposes global `window.t()`, renders `<RouterProvider router={router} />`
 2. `src/router/` - Hash-based router (`createHashRouter`) required for extension compatibility (no physical file routing). `ModalRouter.jsx` and `RouterBridge.jsx` handle modal deep-linking.
 3. `src/App.jsx` - `useAppSetup()` checks first-run state, calls `loadSettings()` (which applies theme, fonts, custom CSS to the DOM), listens for EventBus `'refresh'` events. Renders: `<TranslationProvider>` → `<Background>` + `<CustomWidgets>` + `<Widgets>` + `<Modals>`
 
@@ -90,7 +93,7 @@ Singleton object holding `language` (i18n instance), `languagecode`, `stats`, an
 - `useCachedFetch()` - fetch with localStorage caching and TTL
 - `useT()` / `useTranslation()` - access translation function from context
 
-### Path Aliases (configured in `vite.config.mjs`)
+### Path Aliases (defined in `scripts/aliases.ts`)
 
 Use these instead of relative imports: `@/`, `components/`, `contexts/`, `hooks/`, `assets/`, `config/`, `features/`, `lib/`, `scss/`, `translations/`, `utils/`, `i18n/`
 
