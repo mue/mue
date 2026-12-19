@@ -39,7 +39,7 @@ Each key needs: a schema entry, a migration from 7.x localStorage, and a decisio
 - [ ] `authorLink` (default: `true`)
 - [ ] `autocompleteProvider` (default: `"google"`)
 - [ ] `favouriteEnabled` (default: `true`)
-- [x] `hourHand` (default: `true`)
+- [x] `hourHand` (default: `true`; no effect since react-clock 6 dropped renderHourHand)
 - [x] `minuteHand` (default: `true`)
 - [ ] `searchBar` (default: `true`)
 - [ ] `searchEngine` (default: `"duckduckgo"`)
@@ -202,9 +202,9 @@ Each key needs: a schema entry, a migration from 7.x localStorage, and a decisio
 - [x] `voiceSearch`
 
 ### features/stats
-- [ ] `achievementTimestamps`
-- [ ] `achievements`
-- [ ] `statsData` (default: `"{}"`)
+- [x] `achievementTimestamps`
+- [x] `achievements`
+- [x] `statsData` (default: `"{}"`)
 
 ### features/time
 - [ ] `clockColor`

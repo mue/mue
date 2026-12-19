@@ -5,6 +5,8 @@ const num = (fallback: number): Codec<number> => ({ kind: 'number', fallback });
 const str = (fallback: string): Codec<string> => ({ kind: 'string', fallback });
 const json = <T>(fallback: T): Codec<T> => ({ kind: 'json', fallback });
 
+export type StatsData = { 'tabs-opened'?: number; [type: string]: Record<string, number> | number | undefined };
+
 export const schema = {
   time: bool(true),
   greeting: bool(true),
@@ -66,7 +68,10 @@ export const schema = {
   photoInformation: bool(true),
   backgroundFilterAmount: num(0),
   stats: bool(false),
-  statsData: json<Record<string, unknown>>({}),
+  statsData: json<StatsData>({}),
+  achievements: json<string[]>([]),
+  language: str('en_GB'),
+  achievementTimestamps: json<Record<string, number>>({}),
   localeFormatting: bool(true),
   offlineMode: bool(false),
   animations: bool(true),

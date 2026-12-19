@@ -4,7 +4,7 @@ import { decode, encode, type SettingKey, type SettingValue } from './schema';
 import { setRaw, settingsStore } from './store';
 
 export { initSettings, settingsStore } from './store';
-export { schema, type SettingKey, type SettingValue } from './schema';
+export { schema, type SettingKey, type SettingValue, type StatsData } from './schema';
 
 export function getSetting<K extends SettingKey>(key: K): SettingValue<K> {
   return decode(key, settingsStore.getState().raw[key]);

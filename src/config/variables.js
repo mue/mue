@@ -4,7 +4,7 @@ import Stats from 'features/stats/api/stats';
 const variables = {
   language: {},
   languagecode: '',
-  getMessage: (key) => key,
+  getMessage: (key, _values) => key,
   stats: Stats,
   constants,
 };
