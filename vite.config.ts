@@ -2,25 +2,25 @@
  * Web build of Mue (Cloudflare Pages / Vercel previews, Docker dev server).
  * The browser extension is built by WXT instead: see wxt.config.ts.
  */
-import { defineConfig, loadEnv } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import fs from 'node:fs';
 import path from 'node:path';
-import { aliases } from './scripts/aliases.mjs';
+import { aliases } from './scripts/aliases';
 
 const outDir = path.resolve(import.meta.dirname, 'dist');
 
 // The app references some assets by literal path (src/assets/...) and icons/ at the root.
-const staticDirs = { '/src/assets/': 'src/assets', '/icons/': 'src/assets/icons' };
-const copyAssets = () => ({
+const staticDirs: Record<string, string> = { '/src/assets/': 'src/assets', '/icons/': 'src/assets/icons' };
+const copyAssets = (): Plugin => ({
   name: 'copyAssets',
   configureServer(server) {
     server.middlewares.use((req, res, next) => {
-      const url = decodeURIComponent((req.url ?? '').split('?')[0]);
+      const url = decodeURIComponent((req.url ?? '').split('?')[0] ?? '');
       const prefix = Object.keys(staticDirs).find((p) => url.startsWith(p));
       if (!prefix) return next();
-      const file = path.resolve(staticDirs[prefix], url.slice(prefix.length));
-      if (!file.startsWith(path.resolve(staticDirs[prefix])) || !fs.existsSync(file)) return next();
+      const file = path.resolve(staticDirs[prefix]!, url.slice(prefix.length));
+      if (!file.startsWith(path.resolve(staticDirs[prefix]!)) || !fs.existsSync(file)) return next();
       fs.createReadStream(file).pipe(res);
     });
   },
@@ -44,6 +44,5 @@ export default defineConfig(({ mode }) => {
       target: 'esnext',
     },
     resolve: { alias: aliases },
-    css: { preprocessorOptions: { scss: { api: 'modern-compiler' } } },
   };
 });

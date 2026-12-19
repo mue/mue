@@ -1,7 +1,7 @@
 import { defineConfig } from 'wxt';
 import fs from 'node:fs';
 import path from 'node:path';
-import { aliases } from './scripts/aliases.mjs';
+import { aliases } from './scripts/aliases';
 
 const permissions: Record<string, string[]> = {
   chrome: ['search', 'bookmarks'],
@@ -57,8 +57,5 @@ export default defineConfig({
       add('src/assets/icons', 'icons');
     },
   },
-  vite: () => ({
-    resolve: { alias: aliases },
-    css: { preprocessorOptions: { scss: { api: 'modern-compiler' } } },
-  }),
+  alias: aliases,
 });
