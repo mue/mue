@@ -1,0 +1,276 @@
+# Port parity checklist
+
+Generated from dev on 2026-12-19. Tick an item when the `next` build matches dev's behaviour for it.
+
+## Features
+- [ ] background
+- [ ] greeting
+- [ ] helpers
+- [ ] marketplace
+- [ ] message
+- [ ] misc
+- [ ] modals
+- [ ] navbar
+- [ ] quicklinks
+- [ ] quote
+- [ ] search
+- [ ] stats
+- [ ] time
+- [ ] weather
+- [ ] welcome
+- [ ] settings modal (all tabs, search, reset)
+- [ ] marketplace (browse, install, uninstall, photo/quote packs, presets)
+- [ ] welcome / onboarding flow
+- [ ] import settings (incl. 7.x export files)
+- [ ] export settings
+- [ ] reset settings
+- [ ] i18n: every locale loads, RTL
+- [ ] themes: auto / light / dark
+- [ ] web build (Vercel) still works without extension APIs
+- [ ] Chrome, Firefox, Safari builds
+
+## Storage keys (192 total, 73 with defaults)
+
+Keys marked "(default only)" are read and written through generic settings components (`<Checkbox name=...>` and similar), not literal `localStorage` calls. More keys may be written that way too, so grep the `name=` props of the settings components before closing this list.
+
+Each key needs: a schema entry, a migration from 7.x localStorage, and a decision on whether it goes to storage.sync or storage.local.
+
+### (default only)
+- [ ] `authorLink` (default: `true`)
+- [ ] `autocompleteProvider` (default: `"google"`)
+- [ ] `favouriteEnabled` (default: `true`)
+- [ ] `hourHand` (default: `true`)
+- [ ] `minuteHand` (default: `true`)
+- [ ] `searchBar` (default: `true`)
+- [ ] `searchEngine` (default: `"duckduckgo"`)
+- [ ] `showlocation` (default: `true`)
+- [ ] `weatherEnabled` (default: `false`)
+
+### App.jsx
+- [ ] `firstRun`
+- [ ] `stats` (default: `false`)
+- [ ] `toastDisplayTime` (default: `2500`)
+
+### components/Elements
+- [ ] `experimental` (default: `false`)
+- [ ] `quicklink_modal_emoji`
+- [ ] `quicklink_modal_iconType`
+- [ ] `quicklink_modal_icon_url`
+- [ ] `quicklink_modal_name`
+- [ ] `quicklink_modal_url`
+- [ ] `sidebarCollapsed`
+
+### contexts/TranslationContext.jsx
+- [ ] `tabName`
+
+### features/background
+- [ ] `apiCategories`
+- [ ] `apiQuality` (default: `"high"`)
+- [ ] `api_pack_cache`
+- [ ] `api_packs_ready`
+- [ ] `background` (default: `true`)
+- [ ] `backgroundAPI` (default: `"mue"`)
+- [ ] `backgroundExclude` (default: `"[]"`)
+- [ ] `backgroundFilter` (default: `"none"`)
+- [ ] `backgroundFilterAmount` (default: `0`)
+- [ ] `backgroundFrequency` (default: `"refresh"`)
+- [ ] `backgroundStartTime`
+- [ ] `backgroundType` (default: `"photo_pack"`)
+- [ ] `backgroundVideoLoop` (default: `true`)
+- [ ] `backgroundVideoMute` (default: `true`)
+- [ ] `backgroundchange`
+- [ ] `bgtransition` (default: `true`)
+- [ ] `blur` (default: `0`)
+- [ ] `brightness` (default: `90`)
+- [ ] `currentBackground`
+- [ ] `customBackground` (default: `""`)
+- [ ] `customBackgroundColour`
+- [ ] `customBackgroundCount`
+- [ ] `customImageSort`
+- [ ] `enabledPacks`
+- [ ] `favourite`
+- [ ] `installed` (default: `"[]"`)
+- [ ] `mapCrosshair`
+- [ ] `nextImage`
+- [ ] `offlineMode` (default: `false`)
+- [ ] `oldBackgroundType`
+- [ ] `photoInformation` (default: `true`)
+- [ ] `photoMap` (default: `true`)
+- [ ] `photo_packs`
+- [ ] `showWelcome` (default: `true`)
+- [ ] `theme` (default: `"auto"`)
+- [ ] `unsplashCollections`
+- [ ] `unsplashRecentPhotoIds`
+- [ ] `welcomeImage`
+- [ ] `welcomeTab`
+- [ ] `widgetStyle` (default: `"new"`)
+
+### features/greeting
+- [ ] `birthday`
+- [ ] `birthdayage`
+- [ ] `birthdayenabled`
+- [ ] `customEvents` (default: `"[{\"id\":\"widgets.greeting.christmas\",\"name\":\"Merry Ch`)
+- [ ] `defaultGreetingMessage` (default: `true`)
+- [ ] `events` (default: `true`)
+- [ ] `greeting` (default: `true`)
+- [ ] `greetingColor`
+- [ ] `greetingFont`
+- [ ] `greetingFontStyle`
+- [ ] `greetingFontWeight`
+- [ ] `greetingName` (default: `""`)
+- [ ] `timezone`
+- [ ] `zoomGreeting`
+
+### features/marketplace
+- [ ] `addonsViewType`
+- [ ] `currentPhoto`
+- [ ] `currentQuote`
+- [ ] `photoPackQueue`
+- [ ] `quoteQueue`
+- [ ] `sortAddons`
+- [ ] `sortMarketplace`
+
+### features/message
+- [ ] `message`
+- [ ] `messages`
+- [ ] `showReminder`
+- [ ] `zoomMessage`
+
+### features/misc
+- [ ] `customWidgets`
+- [ ] `order` (default: `"[\"greeting\", \"time\", \"quicklinks\", \"quote\", \"date\`)
+- [ ] `quicklinksenabled` (default: `false`)
+- [ ] `timeType` (default: `"digital"`)
+- [ ] `uninstalledPacks`
+- [ ] `welcomePreview`
+
+### features/modals
+- [ ] `quicklinksText`
+- [ ] `quicklinksnewtab`
+
+### features/navbar
+- [ ] `AppsPinned`
+- [ ] `applinks` (default: `"[]"`)
+- [ ] `appsEnabled` (default: `false`)
+- [ ] `appsPinned`
+- [ ] `language`
+- [ ] `navbarHover`
+- [ ] `notes`
+- [ ] `notesEnabled` (default: `true`)
+- [ ] `notesPinned`
+- [ ] `refresh` (default: `true`)
+- [ ] `refreshOption`
+- [ ] `todo`
+- [ ] `todoEnabled`
+- [ ] `todoPinned`
+- [ ] `view` (default: `true`)
+- [ ] `zoomNavbar`
+
+### features/quicklinks
+- [ ] `quickLinksStyle`
+- [ ] `quicklinks` (default: `"[]"`)
+- [ ] `quicklinks_config`
+- [ ] `quicklinkstooltip` (default: `true`)
+- [ ] `zoomQuicklinks`
+
+### features/quote
+- [ ] `authorDetails` (default: `true`)
+- [ ] `authorImg` (default: `true`)
+- [ ] `copyButton` (default: `false`)
+- [ ] `customQuote`
+- [ ] `customQuoteAuthor`
+- [ ] `favouriteQuote`
+- [ ] `favouriteQuoteEnabled` (default: `false`)
+- [ ] `oldQuoteType`
+- [ ] `quote` (default: `true`)
+- [ ] `quoteColor`
+- [ ] `quoteFont`
+- [ ] `quoteFontStyle`
+- [ ] `quoteFontWeight`
+- [ ] `quoteFrequency` (default: `"refresh"`)
+- [ ] `quotePrefetchEnabled`
+- [ ] `quoteShareButton` (default: `false`)
+- [ ] `quoteStartTime`
+- [ ] `quoteType` (default: `"quote_pack"`)
+- [ ] `quote_packs`
+- [ ] `quotechange`
+- [ ] `zoomQuote`
+
+### features/search
+- [ ] `autocomplete`
+- [ ] `searchFocus`
+- [ ] `voiceSearch`
+
+### features/stats
+- [ ] `achievementTimestamps`
+- [ ] `achievements`
+- [ ] `statsData` (default: `"{}"`)
+
+### features/time
+- [ ] `clockColor`
+- [ ] `clockFont`
+- [ ] `clockFontStyle`
+- [ ] `clockFontWeight`
+- [ ] `date` (default: `"false"`)
+- [ ] `dateFormat` (default: `"DMY"`)
+- [ ] `dateType`
+- [ ] `datenth`
+- [ ] `datezero` (default: `true`)
+- [ ] `dayofweek`
+- [ ] `hourColour`
+- [ ] `longFormat`
+- [ ] `minuteColour`
+- [ ] `secondColour`
+- [ ] `seconds`
+- [ ] `shortFormat` (default: `"dots"`)
+- [ ] `time` (default: `true`)
+- [ ] `timeformat` (default: `"twentyfourhour"`)
+- [ ] `weeknumber`
+- [ ] `zero` (default: `true`)
+- [ ] `zoomClock`
+- [ ] `zoomDate`
+
+### features/weather
+- [ ] `currentWeather`
+- [ ] `location`
+- [ ] `tempformat` (default: `"celsius"`)
+- [ ] `weatherType` (default: `2`)
+- [ ] `windspeed`
+- [ ] `zoomWeather`
+
+### utils/customBackgroundDB.js
+- [ ] `customBackgroundMigrated`
+
+### utils/experimental.js
+- [ ] `debug`
+- [ ] `debugtimeout` (default: `0`)
+
+### utils/formatNumber.js
+- [ ] `localeFormatting` (default: `true`)
+
+### utils/marketplace
+- [ ] `backup_settings`
+- [ ] `defaultPacksNeedInstall`
+- [ ] `marketplaceDDGProxy` (default: `false`)
+
+### utils/migrations.js
+- [ ] `api_migration_completed`
+- [ ] `imageQueue`
+
+### utils/quicklinks
+- [ ] `quicklinks_groups`
+- [ ] `quicklinks_version`
+
+### utils/settings
+- [ ] `animations` (default: `true`)
+- [ ] `customcss`
+- [ ] `font`
+- [ ] `fontstyle` (default: `"normal"`)
+- [ ] `fontweight` (default: `400`)
+- [ ] `settingsFont`
+- [ ] `settingsFontStyle`
+- [ ] `settingsFontWeight`
+- [ ] `textBorder` (default: `"new"`)
+- [ ] `widgetFont`
+- [ ] `widgetFontStyle`
+- [ ] `widgetFontWeight`
