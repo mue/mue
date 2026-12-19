@@ -12,6 +12,7 @@ safari/Mue Extension/Resources/*.html
 safari/Mue Extension/Resources/*.js
 safari/Mue Extension/Resources/*.css
 safari/Mue Extension/Resources/assets/
+safari/Mue Extension/Resources/chunks/
 safari/Mue Extension/Resources/icons/
 safari/Mue Extension/Resources/src/
 safari/Mue Extension/Resources/_locales/
@@ -40,3 +41,6 @@ yarn.lock
 keys.json
 .DS_Store
 *.zip
+
+# WXT
+.wxt/

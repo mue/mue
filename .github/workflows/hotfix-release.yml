@@ -84,8 +84,6 @@ jobs:
           bun x json -I -f package.json -e "this.version='${{ steps.version.outputs.new_version }}'"
           
           # Update manifests
-          bun x json -I -f manifest/chrome.json -e "this.version='${{ steps.version.outputs.new_version }}'"
-          bun x json -I -f manifest/firefox.json -e "this.version='${{ steps.version.outputs.new_version }}'"
           bun x json -I -f safari/Mue\ Extension/Resources/manifest.json -e "this.version='${{ steps.version.outputs.new_version }}'"
           
           # Update Safari Xcode project
@@ -104,7 +102,7 @@ jobs:
 
       - name: Commit version bump
         run: |
-          git add package.json manifest/chrome.json manifest/firefox.json safari/Mue\ Extension/Resources/manifest.json safari/Mue.xcodeproj/project.pbxproj src/config/constants.js
+          git add package.json safari/Mue\ Extension/Resources/manifest.json safari/Mue.xcodeproj/project.pbxproj src/config/constants.js
           git commit -m "chore: hotfix version bump to ${{ steps.version.outputs.new_version }}"
 
       - name: Merge hotfix to main

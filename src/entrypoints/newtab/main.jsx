@@ -4,12 +4,12 @@ import variables from 'config/variables';
 
 import * as Sentry from '@sentry/react';
 
-import App from './App';
-import ErrorBoundary from './ErrorBoundary';
-import { migrateAPIUsersToPhotoPacks } from './utils/migrations';
-import { router } from './router';
+import App from '../../App';
+import ErrorBoundary from '../../ErrorBoundary';
+import { migrateAPIUsersToPhotoPacks } from 'utils/migrations';
+import { router } from '../../router';
 
-import './scss/index.scss';
+import 'scss/index.scss';
 import 'react-toastify/dist/ReactToastify.css';
 
 import { initTranslations, loadTranslationWithFallback } from 'lib/translations';

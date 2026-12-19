@@ -45,7 +45,10 @@
     "@commitlint/config-conventional": "^21.2.0",
     "@eartharoid/deep-merge": "^0.0.2",
     "@eslint/js": "^9.39.2",
-    "@vitejs/plugin-react-swc": "^4.2.2",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@wxt-dev/module-react": "^1.2.2",
     "adm-zip": "0.6.0",
     "cypress": "^15.10.0",
     "eslint": "^9.39.2",
@@ -59,22 +62,28 @@
     "stylelint": "^17.0.0",
     "stylelint-config-standard-scss": "^17.0.0",
     "stylelint-scss": "^7.0.0",
-    "vite": "^7.3.1",
-    "vite-plugin-progress": "^0.0.7"
+    "typescript": "^7.1.2",
+    "vite": "^8.2.0",
+    "vite-plugin-progress": "^0.0.7",
+    "wxt": "^0.21.5"
   },
   "scripts": {
-    "dev": "vite",
+    "dev": "wxt",
     "dev:host": "vite --host",
     "test:e2e": "cypress open",
     "test:e2e:headless": "cypress run",
     "translations": "cd scripts && node updatetranslations.cjs",
     "translations:percentages": "node scripts/updateTranslationPercentages.cjs",
     "translations:unused": "node scripts/findUnusedTranslations.cjs",
-    "build": "vite build",
+    "build": "bun run build:web && bun run build:ext",
     "pretty": "prettier --write \"./**/*.{js,jsx,json,scss,css}\"",
     "lint": "eslint \"./src/**/*.{js,jsx}\" && stylelint \"./src/**/*.{scss,css}\"",
     "lint:fix": "eslint \"./src/**/*.{js,jsx}\" --fix && stylelint \"./src/**/*.{scss,css}\" --fix",
-    "postinstall": "husky",
-    "prepare": "husky"
+    "postinstall": "wxt prepare && husky",
+    "prepare": "husky",
+    "dev:firefox": "wxt -b firefox",
+    "dev:web": "vite",
+    "build:web": "vite build",
+    "build:ext": "wxt zip -b chrome && wxt zip -b firefox && wxt build -b safari && node scripts/copy-safari.mjs"
   }
 }
