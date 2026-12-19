@@ -1,4 +1,6 @@
 import { Suspense, lazy, memo } from 'react';
+import 'features/time/components/analogClock.css';
+import './skeletons.scss';
 const Analog = lazy(() => import('react-clock'));
 
 function ClockSkeleton() {

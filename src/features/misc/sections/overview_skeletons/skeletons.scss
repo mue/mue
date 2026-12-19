@@ -1,0 +1,27 @@
+@use 'scss/variables' as *;
+
+.analogclock {
+  margin: 0 auto;
+  border-radius: 100%;
+  cursor: initial;
+  user-select: none;
+}
+
+.clockBackground {
+  @extend %basic;
+
+  padding: 1rem;
+}
+
+.vertical-clock {
+  line-height: 100%;
+  user-select: none;
+  font-size: 4em;
+}
+
+.date {
+  cursor: initial;
+  user-select: none;
+  text-transform: capitalize;
+  font-weight: bold;
+}

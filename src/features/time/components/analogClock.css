@@ -1,0 +1,10 @@
+.analogclock,
+.react-clock__face {
+  border-radius: 100%;
+  border: 1px solid var(--glass-foreground) !important;
+}
+
+.react-clock__hand__body,
+.react-clock__mark__body {
+  background: var(--glass-foreground) !important;
+}

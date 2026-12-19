@@ -93,6 +93,21 @@ export const schema = {
   birthdayenabled: bool(false),
   birthday: str(''),
   birthdayage: bool(false),
+  seconds: bool(false),
+  zoomClock: num(100),
+  roundClock: bool(false),
+  minuteMarks: bool(false),
+  hourMarks: bool(false),
+  secondHand: bool(false),
+  hourColour: str('#ffffff'),
+  minuteColour: str('#ffffff'),
+  secondColour: str('#ffffff'),
+  weeknumber: bool(false),
+  dateType: str('long'),
+  datenth: bool(false),
+  dayofweek: bool(false),
+  longFormat: str('DMY'),
+  zoomDate: num(100),
 };
 
 export type SettingKey = keyof typeof schema;

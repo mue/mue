@@ -15,7 +15,7 @@ Generated from dev on 2026-12-19. Tick an item when the `next` build matches dev
 - [ ] quote
 - [ ] search (widget ported; options panel waits for the settings modal)
 - [ ] stats
-- [ ] time
+- [ ] time (widget ported; options panel waits for the settings modal)
 - [ ] weather
 - [ ] welcome
 - [ ] settings modal (all tabs, search, reset)
@@ -39,8 +39,8 @@ Each key needs: a schema entry, a migration from 7.x localStorage, and a decisio
 - [ ] `authorLink` (default: `true`)
 - [ ] `autocompleteProvider` (default: `"google"`)
 - [ ] `favouriteEnabled` (default: `true`)
-- [ ] `hourHand` (default: `true`)
-- [ ] `minuteHand` (default: `true`)
+- [x] `hourHand` (default: `true`)
+- [x] `minuteHand` (default: `true`)
 - [ ] `searchBar` (default: `true`)
 - [ ] `searchEngine` (default: `"duckduckgo"`)
 - [ ] `showlocation` (default: `true`)
@@ -140,7 +140,7 @@ Each key needs: a schema entry, a migration from 7.x localStorage, and a decisio
 - [ ] `customWidgets`
 - [ ] `order` (default: `"[\"greeting\", \"time\", \"quicklinks\", \"quote\", \"date\`)
 - [ ] `quicklinksenabled` (default: `false`)
-- [ ] `timeType` (default: `"digital"`)
+- [x] `timeType` (default: `"digital"`)
 - [ ] `uninstalledPacks`
 - [ ] `welcomePreview`
 
@@ -211,24 +211,24 @@ Each key needs: a schema entry, a migration from 7.x localStorage, and a decisio
 - [ ] `clockFont`
 - [ ] `clockFontStyle`
 - [ ] `clockFontWeight`
-- [ ] `date` (default: `"false"`)
-- [ ] `dateFormat` (default: `"DMY"`)
-- [ ] `dateType`
-- [ ] `datenth`
-- [ ] `datezero` (default: `true`)
-- [ ] `dayofweek`
-- [ ] `hourColour`
-- [ ] `longFormat`
-- [ ] `minuteColour`
-- [ ] `secondColour`
-- [ ] `seconds`
-- [ ] `shortFormat` (default: `"dots"`)
-- [ ] `time` (default: `true`)
-- [ ] `timeformat` (default: `"twentyfourhour"`)
-- [ ] `weeknumber`
-- [ ] `zero` (default: `true`)
-- [ ] `zoomClock`
-- [ ] `zoomDate`
+- [x] `date` (default: `"false"`)
+- [x] `dateFormat` (default: `"DMY"`)
+- [x] `dateType`
+- [x] `datenth`
+- [x] `datezero` (default: `true`)
+- [x] `dayofweek`
+- [x] `hourColour`
+- [x] `longFormat`
+- [x] `minuteColour`
+- [x] `secondColour`
+- [x] `seconds`
+- [x] `shortFormat` (default: `"dots"`)
+- [x] `time` (default: `true`)
+- [x] `timeformat` (default: `"twentyfourhour"`)
+- [x] `weeknumber`
+- [x] `zero` (default: `true`)
+- [x] `zoomClock`
+- [x] `zoomDate`
 
 ### features/weather
 - [ ] `currentWeather`

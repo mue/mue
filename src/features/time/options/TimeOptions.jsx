@@ -2,7 +2,14 @@ import { useT } from 'contexts';
 import React, { useState } from 'react';
 import EventBus from 'utils/eventbus';
 
-import { Header, Row, Content, Action, PreferencesWrapper, Section } from 'components/Layout/Settings';
+import {
+  Header,
+  Row,
+  Content,
+  Action,
+  PreferencesWrapper,
+  Section,
+} from 'components/Layout/Settings';
 import { Checkbox, ColourPicker, Dropdown, Radio } from 'components/Form/Settings';
 import googleFonts from 'config/googleFonts.json';
 
