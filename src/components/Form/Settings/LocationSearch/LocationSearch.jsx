@@ -1,4 +1,3 @@
-import { useT } from 'contexts';
 import variables from 'config/variables';
 import { memo, useState, useCallback, useRef, useEffect, useMemo } from 'react';
 import { createPortal } from 'react-dom';
@@ -74,7 +73,6 @@ const LocationSearch = memo((props) => {
         return;
       }
 
-      const t = useT();
       if (
         containerRef.current &&
         !containerRef.current.contains(event.target) &&
