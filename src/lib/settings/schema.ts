@@ -86,6 +86,8 @@ export const schema = {
   message: bool(false),
   messages: json<string[]>([]),
   zoomMessage: num(100),
+  voiceSearch: bool(false),
+  searchFocus: bool(false),
 };
 
 export type SettingKey = keyof typeof schema;

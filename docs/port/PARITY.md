@@ -13,7 +13,7 @@ Generated from dev on 2026-12-19. Tick an item when the `next` build matches dev
 - [ ] navbar
 - [ ] quicklinks
 - [ ] quote
-- [ ] search
+- [ ] search (widget ported; options panel waits for the settings modal)
 - [ ] stats
 - [ ] time
 - [ ] weather
@@ -198,8 +198,8 @@ Each key needs: a schema entry, a migration from 7.x localStorage, and a decisio
 
 ### features/search
 - [ ] `autocomplete`
-- [ ] `searchFocus`
-- [ ] `voiceSearch`
+- [x] `searchFocus`
+- [x] `voiceSearch`
 
 ### features/stats
 - [ ] `achievementTimestamps`

@@ -1,6 +1,6 @@
 @layer theme, base, components, utilities;
 @import 'tailwindcss/theme.css' layer(theme);
-@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@import 'tailwindcss/utilities.css' source(none);
 @import 'tw-animate-css';
 
 @source '../**/*.tsx';
@@ -64,6 +64,8 @@
   --glass-muted: #333333;
   --glass-ring: #e7e3e9;
   --glass-blur: 15px;
+  --glass-button: #ffffff;
+  --glass-button-hover: rgb(247 250 252 / 90%);
 
   --background: #ffffff;
   --foreground: #14110f;
@@ -98,6 +100,8 @@
   --glass-foreground: #ffffff;
   --glass-muted: #a0a0a0;
   --glass-ring: #484848;
+  --glass-button: #222222;
+  --glass-button-hover: #565656;
 
   --background: #0a0a0a;
   --foreground: #f5f3f1;
@@ -120,4 +124,62 @@
   --sidebar-accent: #262626;
   --sidebar-accent-foreground: #f5f3f1;
   --sidebar-border: rgb(255 255 255 / 10%);
+}
+
+@utility glass {
+  backdrop-filter: blur(var(--glass-blur));
+  background: var(--glass);
+  border-radius: var(--radius);
+  color: var(--glass-foreground);
+  box-shadow: 0 0 0 1px var(--glass-ring);
+}
+
+@utility glass-button {
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  border-radius: var(--radius);
+  background: var(--glass-button);
+  color: var(--glass-foreground);
+  box-shadow: 0 0 0 1px var(--glass-ring);
+  transition: 0.5s;
+
+  &:hover {
+    background: var(--glass-button-hover);
+  }
+
+  &:focus,
+  &:active {
+    background: var(--glass-button-hover);
+    box-shadow: 0 0 0 1px var(--glass-foreground);
+  }
+}
+
+@utility glass-button-plain {
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  border-radius: var(--radius);
+  transition: 0.5s;
+  background: none;
+  color: #ffffff;
+  box-shadow: none;
+
+  &:hover {
+    background: rgb(66 66 66 / 23%);
+  }
+
+  &:focus,
+  &:active {
+    background: rgb(66 66 66 / 23%);
+    box-shadow: 0 0 0 1px var(--glass-foreground);
+  }
 }

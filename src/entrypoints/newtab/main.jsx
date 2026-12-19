@@ -15,6 +15,7 @@ import 'react-toastify/dist/ReactToastify.css';
 
 import { initTranslations, loadTranslationWithFallback } from 'lib/translations';
 import { initSettings } from 'lib/settings';
+import { TooltipProvider } from '@/components/ui/tooltip';
 
 const container = document.getElementById('root');
 const root = createRoot(container);
@@ -44,7 +45,9 @@ const root = createRoot(container);
 
     root.render(
       <ErrorBoundary>
-        <RouterProvider router={router} />
+        <TooltipProvider delayDuration={0}>
+          <RouterProvider router={router} />
+        </TooltipProvider>
       </ErrorBoundary>,
     );
   } catch (error) {
