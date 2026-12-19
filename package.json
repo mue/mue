@@ -43,7 +43,8 @@
     "react-router": "^7.13.0",
     "react-toastify": "11.0.5",
     "sonner": "^2.0.8",
-    "use-debounce": "^10.1.0"
+    "use-debounce": "^10.1.0",
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
     "@babel/core": "^7",
@@ -62,6 +63,7 @@
     "babel-plugin-react-compiler": "^1.0.0",
     "cypress": "^15.10.0",
     "husky": "^9.1.7",
+    "jsdom": "^31.3.0",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
     "sass": "^1.97.3",
@@ -70,6 +72,7 @@
     "typescript": "^7.1.2",
     "vite": "^8.2.0",
     "vite-plugin-progress": "^0.0.7",
+    "vitest": "^5.1.2",
     "wxt": "^0.21.5"
   },
   "scripts": {
@@ -91,6 +94,7 @@
     "build:ext": "wxt zip -b chrome && wxt zip -b firefox && wxt build -b safari && node scripts/copy-safari.mjs",
     "typecheck": "tsc --noEmit",
     "format": "oxfmt",
-    "format:check": "oxfmt --check"
+    "format:check": "oxfmt --check",
+    "test": "vitest run"
   }
 }

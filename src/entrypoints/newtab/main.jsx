@@ -14,6 +14,7 @@ import '@/styles/tailwind.css';
 import 'react-toastify/dist/ReactToastify.css';
 
 import { initTranslations, loadTranslationWithFallback } from 'lib/translations';
+import { initSettings } from 'lib/settings';
 
 const container = document.getElementById('root');
 const root = createRoot(container);

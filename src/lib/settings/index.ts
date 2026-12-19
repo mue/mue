@@ -1,0 +1,24 @@
+import { useMemo } from 'react';
+import { useStore } from 'zustand';
+import { decode, encode, type SettingKey, type SettingValue } from './schema';
+import { setRaw, settingsStore } from './store';
+
+export { initSettings, settingsStore } from './store';
+export { schema, type SettingKey, type SettingValue } from './schema';
+
+export function getSetting<K extends SettingKey>(key: K): SettingValue<K> {
+  return decode(key, settingsStore.getState().raw[key]);
+}
+
+export function setSetting<K extends SettingKey>(key: K, value: SettingValue<K>) {
+  setRaw({ [key]: encode(key, value) });
+}
+
+export function resetSetting(key: SettingKey) {
+  setRaw({ [key]: null });
+}
+
+export function useSetting<K extends SettingKey>(key: K): SettingValue<K> {
+  const raw = useStore(settingsStore, (state) => state.raw[key]);
+  return useMemo(() => decode(key, raw), [key, raw]);
+}
