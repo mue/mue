@@ -21,6 +21,8 @@ const root = createRoot(container);
 
 (async () => {
   try {
+    await initSettings();
+
     const languagecode = localStorage.getItem('language') || 'en_GB';
 
     const translations = await loadTranslationWithFallback(languagecode);

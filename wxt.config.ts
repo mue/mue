@@ -6,9 +6,9 @@ import { reactCompiler } from './scripts/reactCompiler';
 import tailwindcss from '@tailwindcss/vite';
 
 const permissions: Record<string, string[]> = {
-  chrome: ['search', 'bookmarks'],
-  firefox: ['bookmarks'],
-  safari: ['search'],
+  chrome: ['storage', 'search', 'bookmarks'],
+  firefox: ['storage', 'bookmarks'],
+  safari: ['storage', 'search'],
 };
 
 export default defineConfig({
