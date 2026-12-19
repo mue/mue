@@ -88,6 +88,11 @@ export const schema = {
   zoomMessage: num(100),
   voiceSearch: bool(false),
   searchFocus: bool(false),
+  zoomGreeting: num(100),
+  timezone: str('auto'),
+  birthdayenabled: bool(false),
+  birthday: str(''),
+  birthdayage: bool(false),
 };
 
 export type SettingKey = keyof typeof schema;

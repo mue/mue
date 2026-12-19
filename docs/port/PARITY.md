@@ -4,7 +4,7 @@ Generated from dev on 2026-12-19. Tick an item when the `next` build matches dev
 
 ## Features
 - [ ] background
-- [ ] greeting
+- [ ] greeting (widget ported; options panel waits for the settings modal)
 - [ ] helpers
 - [ ] marketplace
 - [ ] message (widget ported to TSX; options panel waits for the settings modal)
@@ -106,20 +106,20 @@ Each key needs: a schema entry, a migration from 7.x localStorage, and a decisio
 - [ ] `widgetStyle` (default: `"new"`)
 
 ### features/greeting
-- [ ] `birthday`
-- [ ] `birthdayage`
-- [ ] `birthdayenabled`
-- [ ] `customEvents` (default: `"[{\"id\":\"widgets.greeting.christmas\",\"name\":\"Merry Ch`)
-- [ ] `defaultGreetingMessage` (default: `true`)
-- [ ] `events` (default: `true`)
+- [x] `birthday`
+- [x] `birthdayage`
+- [x] `birthdayenabled`
+- [x] `customEvents` (default: `"[{\"id\":\"widgets.greeting.christmas\",\"name\":\"Merry Ch`)
+- [x] `defaultGreetingMessage` (default: `true`)
+- [x] `events` (default: `true`)
 - [ ] `greeting` (default: `true`)
 - [ ] `greetingColor`
 - [ ] `greetingFont`
 - [ ] `greetingFontStyle`
 - [ ] `greetingFontWeight`
-- [ ] `greetingName` (default: `""`)
-- [ ] `timezone`
-- [ ] `zoomGreeting`
+- [x] `greetingName` (default: `""`)
+- [x] `timezone`
+- [x] `zoomGreeting`
 
 ### features/marketplace
 - [ ] `addonsViewType`
