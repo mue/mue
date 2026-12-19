@@ -7,7 +7,7 @@ Generated from dev on 2026-12-19. Tick an item when the `next` build matches dev
 - [ ] greeting
 - [ ] helpers
 - [ ] marketplace
-- [ ] message
+- [ ] message (widget ported to TSX; options panel waits for the settings modal)
 - [ ] misc
 - [ ] modals
 - [ ] navbar
@@ -131,10 +131,10 @@ Each key needs: a schema entry, a migration from 7.x localStorage, and a decisio
 - [ ] `sortMarketplace`
 
 ### features/message
-- [ ] `message`
-- [ ] `messages`
+- [x] `message`
+- [x] `messages`
 - [ ] `showReminder`
-- [ ] `zoomMessage`
+- [x] `zoomMessage`
 
 ### features/misc
 - [ ] `customWidgets`

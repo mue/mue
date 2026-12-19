@@ -83,6 +83,9 @@ export const schema = {
   ]),
   authorDetails: bool(true),
   marketplaceDDGProxy: bool(false),
+  message: bool(false),
+  messages: json<string[]>([]),
+  zoomMessage: num(100),
 };
 
 export type SettingKey = keyof typeof schema;
