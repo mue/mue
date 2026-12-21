@@ -11,7 +11,7 @@ Generated from dev on 2026-12-19. Tick an item when the `next` build matches dev
 - [ ] misc
 - [ ] modals
 - [ ] navbar (widget, notes, todo and apps ported; options panels wait for the settings modal)
-- [ ] quicklinks
+- [ ] quicklinks (widget ported; options panel waits for the settings modal)
 - [ ] quote
 - [ ] search (widget ported; options panel waits for the settings modal)
 - [ ] stats
@@ -139,14 +139,14 @@ Each key needs: a schema entry, a migration from 7.x localStorage, and a decisio
 ### features/misc
 - [ ] `customWidgets`
 - [ ] `order` (default: `"[\"greeting\", \"time\", \"quicklinks\", \"quote\", \"date\`)
-- [ ] `quicklinksenabled` (default: `false`)
+- [x] `quicklinksenabled` (default: `false`)
 - [x] `timeType` (default: `"digital"`)
 - [ ] `uninstalledPacks`
 - [ ] `welcomePreview`
 
 ### features/modals
 - [ ] `quicklinksText`
-- [ ] `quicklinksnewtab`
+- [x] `quicklinksnewtab`
 
 ### features/navbar
 - [ ] `AppsPinned`
@@ -167,11 +167,11 @@ Each key needs: a schema entry, a migration from 7.x localStorage, and a decisio
 - [x] `zoomNavbar`
 
 ### features/quicklinks
-- [ ] `quickLinksStyle`
-- [ ] `quicklinks` (default: `"[]"`)
-- [ ] `quicklinks_config`
-- [ ] `quicklinkstooltip` (default: `true`)
-- [ ] `zoomQuicklinks`
+- [x] `quickLinksStyle`
+- [x] `quicklinks` (default: `"[]"`)
+- [x] `quicklinks_config`
+- [x] `quicklinkstooltip` (default: `true`)
+- [x] `zoomQuicklinks`
 
 ### features/quote
 - [ ] `authorDetails` (default: `true`)
@@ -258,7 +258,7 @@ Each key needs: a schema entry, a migration from 7.x localStorage, and a decisio
 - [ ] `imageQueue`
 
 ### utils/quicklinks
-- [ ] `quicklinks_groups`
+- [x] `quicklinks_groups`
 - [ ] `quicklinks_version`
 
 ### utils/settings

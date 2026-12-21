@@ -130,6 +130,11 @@ export const schema = {
   todo: json<{ value: string; done: boolean }[]>([]),
   todoPinned: bool(false),
   appsPinned: bool(false),
+  quicklinksnewtab: bool(false),
+  quickLinksStyle: str('card'),
+  zoomQuicklinks: num(100),
+  quicklinks_config: json<Record<string, unknown>>({}),
+  quicklinks_groups: json<unknown[]>([]),
 };
 
 export type SettingKey = keyof typeof schema;
