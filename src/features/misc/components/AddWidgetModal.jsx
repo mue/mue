@@ -3,7 +3,6 @@ import { useState, memo } from 'react';
 import { MdWidgets, MdClose, MdCheck } from 'react-icons/md';
 import { Tooltip } from 'components/Elements';
 import { Button } from 'components/Elements';
-import 'components/Form/Settings/Checkbox/Checkbox.scss';
 
 function AddWidgetModal({ urlError, addWidget, closeModal, edit, editData, editWidget }) {
   const t = useT();

@@ -5,7 +5,10 @@ const num = (fallback: number): Codec<number> => ({ kind: 'number', fallback });
 const str = (fallback: string): Codec<string> => ({ kind: 'string', fallback });
 const json = <T>(fallback: T): Codec<T> => ({ kind: 'json', fallback });
 
-export type StatsData = { 'tabs-opened'?: number; [type: string]: Record<string, number> | number | undefined };
+export type StatsData = {
+  'tabs-opened'?: number;
+  [type: string]: Record<string, number> | number | undefined;
+};
 
 export const schema = {
   time: bool(true),

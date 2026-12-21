@@ -22,3 +22,11 @@ export function useSetting<K extends SettingKey>(key: K): SettingValue<K> {
   const raw = useStore(settingsStore, (state) => state.raw[key]);
   return useMemo(() => decode(key, raw), [key, raw]);
 }
+
+export function useRawSetting(key: string): string | undefined {
+  return useStore(settingsStore, (state) => state.raw[key]);
+}
+
+export function setRawSetting(key: string, value: string) {
+  setRaw({ [key]: value });
+}
