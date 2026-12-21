@@ -121,6 +121,15 @@ export const schema = {
   weatherdescription: bool(false),
   visibility: bool(false),
   humidity: bool(false),
+  refreshOption: str(''),
+  zoomNavbar: num(100),
+  navbarHover: bool(false),
+  todoEnabled: bool(false),
+  notes: str(''),
+  notesPinned: bool(false),
+  todo: json<{ value: string; done: boolean }[]>([]),
+  todoPinned: bool(false),
+  appsPinned: bool(false),
 };
 
 export type SettingKey = keyof typeof schema;

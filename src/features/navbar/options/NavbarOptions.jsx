@@ -12,6 +12,7 @@ import { Row, Content, Action } from 'components/Layout/Settings/Item';
 import { Header } from 'components/Layout/Settings';
 
 import AppsOptions from './AppsOptions';
+import './navbarOptions.scss';
 
 function NavbarOptions() {
   const t = useT();

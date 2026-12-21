@@ -1,0 +1,54 @@
+import { MdSettings } from 'react-icons/md';
+import { cn } from 'cn';
+import { useT } from 'contexts';
+import { useSetting } from 'lib/settings';
+import { Apps } from './components/Apps';
+import { Maximise } from './components/Maximise';
+import { NavbarButton } from './components/NavbarButton';
+import { Notes } from './components/Notes';
+import { Refresh } from './components/Refresh';
+import { Todo } from './components/Todo';
+
+export function Navbar({ openModal }: { openModal: (modal: string) => void }) {
+  const t = useT();
+  const hover = useSetting('navbarHover');
+  const option = useSetting('refreshOption');
+  const view = useSetting('view');
+  const background = useSetting('background');
+  const notes = useSetting('notesEnabled');
+  const todo = useSetting('todoEnabled');
+  const apps = useSetting('appsEnabled');
+  const refresh = useSetting('refresh');
+  const settingsLabel = t('modals.main.navbar.settings', {
+    type: t(`modals.main.navbar.tooltips.refresh_${option}`),
+  });
+
+  const navbar = (
+    <div className="navbar-container absolute top-4 right-4 flex flex-col">
+      <div
+        className={cn(
+          'navbar flex flex-row gap-2.5 animate-in fade-in duration-[2s] [&_button]:mt-0 [&_button]:cursor-pointer',
+          hover &&
+            'invisible opacity-0 transition-[visibility,opacity] duration-200 ease-linear group-hover:visible group-hover:opacity-100',
+        )}
+      >
+        {view && background && <Maximise />}
+        {notes && <Notes />}
+        {todo && <Todo />}
+        {apps && <Apps />}
+        {refresh && <Refresh />}
+        <NavbarButton label={settingsLabel} onClick={() => openModal('mainModal')}>
+          <MdSettings className="settings-icon topicons" />
+        </NavbarButton>
+      </div>
+    </div>
+  );
+
+  return hover ? (
+    <div className="navbar-hover group absolute top-0 right-0 h-[50px] w-[500px]">{navbar}</div>
+  ) : (
+    navbar
+  );
+}
+
+export default Navbar;

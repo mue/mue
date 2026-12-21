@@ -27,6 +27,7 @@ function TooltipTrigger({ ...props }: React.ComponentProps<typeof TooltipPrimiti
 
 function TooltipContent({
   className,
+  side = 'bottom',
   sideOffset = 15,
   children,
   ...props
@@ -35,6 +36,7 @@ function TooltipContent({
     <TooltipPrimitive.Portal>
       <TooltipPrimitive.Content
         data-slot="tooltip-content"
+        side={side}
         sideOffset={sideOffset}
         className={cn(
           'glass z-50 flex w-fit cursor-default flex-col px-2.5 py-[5px] text-center text-[0.6rem] select-none animate-in fade-in-0 duration-300 data-[side=bottom]:slide-in-from-top-[5px] data-[side=left]:slide-in-from-right-[5px] data-[side=right]:slide-in-from-left-[5px] data-[side=top]:slide-in-from-bottom-[5px] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-200',

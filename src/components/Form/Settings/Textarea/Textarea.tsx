@@ -1,10 +1,30 @@
-import { memo, useRef, useEffect, useCallback } from 'react';
+import { memo, useCallback, useEffect, useRef, type ChangeEvent, type CSSProperties } from 'react';
 
 import './Textarea.scss';
 
+type TextareaProps = {
+  value: string;
+  onChange: (event: ChangeEvent<HTMLTextAreaElement>) => void;
+  placeholder?: string;
+  minRows?: number;
+  maxRows?: number;
+  className?: string;
+  style?: CSSProperties;
+  readOnly?: boolean;
+};
+
 const Textarea = memo(
-  ({ value, onChange, placeholder, minRows = 1, maxRows, className, style, readOnly }) => {
-    const textareaRef = useRef(null);
+  ({
+    value,
+    onChange,
+    placeholder,
+    minRows = 1,
+    maxRows,
+    className,
+    style,
+    readOnly,
+  }: TextareaProps) => {
+    const textareaRef = useRef<HTMLTextAreaElement>(null);
 
     const adjustHeight = useCallback(() => {
       const textarea = textareaRef.current;

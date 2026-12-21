@@ -10,7 +10,7 @@ Generated from dev on 2026-12-19. Tick an item when the `next` build matches dev
 - [ ] message (widget ported to TSX; options panel waits for the settings modal)
 - [ ] misc
 - [ ] modals
-- [ ] navbar
+- [ ] navbar (widget, notes, todo and apps ported; options panels wait for the settings modal)
 - [ ] quicklinks
 - [ ] quote
 - [ ] search (widget ported; options panel waits for the settings modal)
@@ -103,7 +103,7 @@ Each key needs: a schema entry, a migration from 7.x localStorage, and a decisio
 - [ ] `unsplashRecentPhotoIds`
 - [ ] `welcomeImage`
 - [ ] `welcomeTab`
-- [ ] `widgetStyle` (default: `"new"`)
+- [x] `widgetStyle` (default: `"new"`)
 
 ### features/greeting
 - [x] `birthday`
@@ -150,21 +150,21 @@ Each key needs: a schema entry, a migration from 7.x localStorage, and a decisio
 
 ### features/navbar
 - [ ] `AppsPinned`
-- [ ] `applinks` (default: `"[]"`)
-- [ ] `appsEnabled` (default: `false`)
-- [ ] `appsPinned`
+- [x] `applinks` (default: `"[]"`)
+- [x] `appsEnabled` (default: `false`)
+- [x] `appsPinned`
 - [ ] `language`
-- [ ] `navbarHover`
-- [ ] `notes`
-- [ ] `notesEnabled` (default: `true`)
-- [ ] `notesPinned`
-- [ ] `refresh` (default: `true`)
-- [ ] `refreshOption`
-- [ ] `todo`
-- [ ] `todoEnabled`
-- [ ] `todoPinned`
-- [ ] `view` (default: `true`)
-- [ ] `zoomNavbar`
+- [x] `navbarHover`
+- [x] `notes`
+- [x] `notesEnabled` (default: `true`)
+- [x] `notesPinned`
+- [x] `refresh` (default: `true`)
+- [x] `refreshOption`
+- [x] `todo`
+- [x] `todoEnabled`
+- [x] `todoPinned`
+- [x] `view` (default: `true`)
+- [x] `zoomNavbar`
 
 ### features/quicklinks
 - [ ] `quickLinksStyle`
