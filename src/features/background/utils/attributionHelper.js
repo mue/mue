@@ -119,14 +119,16 @@ function getDefaultConfigForProvider(provider, photoInfo) {
   };
 
   // Return provider-specific defaults or fallback to generic defaults
-  return defaults[provider] || {
-    enabled: photoInfo.hidden !== true,
-    photographer_link: !!photoInfo.photographerURL,
-    source_link: false,
-    utm_enabled: false,
-    photo_page_link: !!photoInfo.photoURL,
-    source_name: capitalize(provider),
-  };
+  return (
+    defaults[provider] || {
+      enabled: photoInfo.hidden !== true,
+      photographer_link: !!photoInfo.photographerURL,
+      source_link: false,
+      utm_enabled: false,
+      photo_page_link: !!photoInfo.photoURL,
+      source_name: capitalize(provider),
+    }
+  );
 }
 
 /**

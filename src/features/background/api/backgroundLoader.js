@@ -29,10 +29,7 @@ export async function fetchAPIImageData(
   const collection = localStorage.getItem('unsplashCollections');
   const recentUnsplashIds = safeParseJSON('unsplashRecentPhotoIds', []);
   const unsplashExclude = Array.from(
-    new Set([
-      ...excludedUnsplashIds.filter(Boolean),
-      ...recentUnsplashIds.filter(Boolean),
-    ]),
+    new Set([...excludedUnsplashIds.filter(Boolean), ...recentUnsplashIds.filter(Boolean)]),
   ).slice(-30);
 
   const url =
@@ -55,8 +52,18 @@ export async function fetchAPIImageData(
         location: data.location.name,
         camera: data.camera,
         url: data.file,
-        photographerURL: api === 'unsplash' ? data.photographer_page : api === 'mue' && data.photographer ? `https://mue.photos/${data.photographer.toLowerCase().replace(/\s+/g, '-')}` : undefined,
-        photoURL: api === 'unsplash' ? data.photo_page : api === 'mue' && data.id ? `https://mue.photos/p/${data.id}` : undefined,
+        photographerURL:
+          api === 'unsplash'
+            ? data.photographer_page
+            : api === 'mue' && data.photographer
+              ? `https://mue.photos/${data.photographer.toLowerCase().replace(/\s+/g, '-')}`
+              : undefined,
+        photoURL:
+          api === 'unsplash'
+            ? data.photo_page
+            : api === 'mue' && data.id
+              ? `https://mue.photos/p/${data.id}`
+              : undefined,
         latitude: data.location.latitude,
         longitude: data.location.longitude,
         views: data.views ?? 0,
@@ -347,7 +354,8 @@ function getPhotoPackBackground(isOffline) {
       console.error('Failed to refresh API packs while pool is empty:', error);
     });
 
-    const fallbackAPI = getEnabledAPIPackProvider() || localStorage.getItem('backgroundAPI') || 'mue';
+    const fallbackAPI =
+      getEnabledAPIPackProvider() || localStorage.getItem('backgroundAPI') || 'mue';
     console.warn(`Photo pack pool is empty, falling back to API background (${fallbackAPI})`);
     return getAPIBackground(isOffline, fallbackAPI);
   }

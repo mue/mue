@@ -42,7 +42,9 @@ const createCircleMarker = (theme, compact) => {
   markerElement.style.borderRadius = '50%';
   markerElement.style.borderStyle = 'solid';
   markerElement.style.borderWidth = compact ? '1.5px' : '2px';
-  markerElement.style.boxShadow = compact ? '0 0 0 1px rgba(0, 0, 0, 0.2)' : '0 0 0 2px rgba(0, 0, 0, 0.2)';
+  markerElement.style.boxShadow = compact
+    ? '0 0 0 1px rgba(0, 0, 0, 0.2)'
+    : '0 0 0 2px rgba(0, 0, 0, 0.2)';
   markerElement.style.opacity = compact && theme === 'light' ? '0.82' : '1';
   markerElement.style.backgroundColor = MARKER_COLORS[theme] || MARKER_COLORS.light;
   markerElement.style.borderColor = MARKER_BORDERS[theme] || MARKER_BORDERS.light;

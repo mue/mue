@@ -25,6 +25,7 @@ import { getAttributionConfig, addUTMParams } from '../utils/attributionHelper';
 import Modal from 'react-modal';
 import { ShareModal } from 'components/Elements';
 import ExcludeModal from './ExcludeModal';
+import '../scss/_photoinformation.scss';
 const LocationMap = lazy(() => import('./LocationMap'));
 
 /**
@@ -61,7 +62,9 @@ const downloadImage = async (info) => {
   document.body.removeChild(link);
   variables.stats.postEvent('feature', 'Background download');
   if (info.source === 'mue' && info.id) {
-    fetch(`${variables.constants.API_URL}/images/${info.id}/download`, { method: 'POST' }).catch(() => {});
+    fetch(`${variables.constants.API_URL}/images/${info.id}/download`, { method: 'POST' }).catch(
+      () => {},
+    );
   }
 };
 
@@ -433,7 +436,12 @@ function PhotoInformation({ info, url, api }) {
                     </div>
                   }
                 >
-                  <LocationMap latitude={latitude} longitude={longitude} compact crosshair={crosshair} />
+                  <LocationMap
+                    latitude={latitude}
+                    longitude={longitude}
+                    compact
+                    crosshair={crosshair}
+                  />
                 </Suspense>
               )}
               <div className="photoInformation-text">

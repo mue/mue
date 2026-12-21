@@ -68,20 +68,20 @@ Each key needs: a schema entry, a migration from 7.x localStorage, and a decisio
 - [ ] `apiQuality` (default: `"high"`)
 - [ ] `api_pack_cache`
 - [ ] `api_packs_ready`
-- [ ] `background` (default: `true`)
-- [ ] `backgroundAPI` (default: `"mue"`)
-- [ ] `backgroundExclude` (default: `"[]"`)
-- [ ] `backgroundFilter` (default: `"none"`)
-- [ ] `backgroundFilterAmount` (default: `0`)
+- [x] `background` (default: `true`)
+- [x] `backgroundAPI` (default: `"mue"`)
+- [x] `backgroundExclude` (default: `"[]"`)
+- [x] `backgroundFilter` (default: `"none"`)
+- [x] `backgroundFilterAmount` (default: `0`)
 - [ ] `backgroundFrequency` (default: `"refresh"`)
 - [ ] `backgroundStartTime`
-- [ ] `backgroundType` (default: `"photo_pack"`)
-- [ ] `backgroundVideoLoop` (default: `true`)
-- [ ] `backgroundVideoMute` (default: `true`)
+- [x] `backgroundType` (default: `"photo_pack"`)
+- [x] `backgroundVideoLoop` (default: `true`)
+- [x] `backgroundVideoMute` (default: `true`)
 - [ ] `backgroundchange`
-- [ ] `bgtransition` (default: `true`)
-- [ ] `blur` (default: `0`)
-- [ ] `brightness` (default: `90`)
+- [x] `bgtransition` (default: `true`)
+- [x] `blur` (default: `0`)
+- [x] `brightness` (default: `90`)
 - [ ] `currentBackground`
 - [ ] `customBackground` (default: `""`)
 - [ ] `customBackgroundColour`
