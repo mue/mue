@@ -7,7 +7,7 @@ Generated from dev on 2026-12-19. Tick an item when the `next` build matches dev
 - [ ] greeting (widget ported; options panel waits for the settings modal)
 - [ ] helpers
 - [ ] marketplace
-- [ ] message (widget ported to TSX; options panel waits for the settings modal)
+- [x] message (widget and options panel ported)
 - [ ] misc
 - [ ] modals
 - [ ] navbar (widget, notes, todo and apps ported; options panels wait for the settings modal)
