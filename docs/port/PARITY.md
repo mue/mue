@@ -18,7 +18,7 @@ Generated from dev on 2026-12-19. Tick an item when the `next` build matches dev
 - [ ] time (widget ported; options panel waits for the settings modal)
 - [ ] weather (widget ported; options panel waits for the settings modal)
 - [ ] welcome
-- [ ] settings modal (all tabs, search, reset; switch, checkbox, radio, slider and text controls ported)
+- [ ] settings modal (all tabs, search, reset; switch, checkbox, radio, slider, text and dropdown controls ported)
 - [ ] marketplace (browse, install, uninstall, photo/quote packs, presets)
 - [ ] welcome / onboarding flow
 - [ ] import settings (incl. 7.x export files)

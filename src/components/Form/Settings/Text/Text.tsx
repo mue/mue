@@ -1,10 +1,10 @@
 import type { ChangeEvent } from 'react';
-import { MdRefresh } from 'react-icons/md';
 import { toast } from 'react-toastify';
 import { cn } from 'cn';
 import { useT } from 'contexts';
 import { setRawSetting, useRawSetting } from 'lib/settings';
-import { announce, fieldLabel, resetLink, type ControlProps } from '../control';
+import { ResetLink } from '../ResetLink';
+import { announce, fieldLabel, type ControlProps } from '../control';
 
 type Props = ControlProps<string> & {
   title?: string;
@@ -13,6 +13,7 @@ type Props = ControlProps<string> & {
   textarea?: boolean;
   customcss?: boolean;
   upperCaseFirst?: boolean;
+  fullWidth?: boolean;
 };
 
 const field =
@@ -25,6 +26,7 @@ export function Text({
   textarea,
   customcss,
   upperCaseFirst,
+  fullWidth,
   category,
   element,
   onChange,
@@ -44,22 +46,17 @@ export function Text({
     change(event.target.value);
 
   return (
-    <div className="mt-2.5 flex w-[300px] flex-col">
+    <div className={cn('mt-2.5 flex flex-col', fullWidth ? 'w-full' : 'w-[300px]')}>
       <div className="flex flex-col gap-2">
         {title && (
           <div className="mb-2 flex items-center justify-between">
             <label className={fieldLabel}>{title}</label>
-            <button
-              type="button"
-              className={resetLink}
-              onClick={() => {
+            <ResetLink
+              onReset={() => {
                 change(props.default || '');
                 toast(t('toasts.reset'));
               }}
-            >
-              <MdRefresh />
-              {t('modals.main.settings.buttons.reset')}
-            </button>
+            />
           </div>
         )}
         {textarea ? (
@@ -76,7 +73,7 @@ export function Text({
             value={value}
             onChange={update}
             placeholder={placeholder || ''}
-            className={cn(field, 'box-border h-14 px-4')}
+            className={cn(field, 'h-14 px-4 py-0')}
           />
         )}
       </div>

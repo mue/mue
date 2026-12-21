@@ -48,7 +48,7 @@ export function Checkbox({ name, text, category, element, onChange, disabled }: 
         )}
       >
         {checked && (
-          <MdCheck className="animate-in text-[1.125rem] text-white duration-300 ease-[cubic-bezier(0.68,-0.55,0.265,1.55)] zoom-in-0 fade-in-0" />
+          <MdCheck className="animate-in text-[1.125rem]! text-white duration-300 ease-[cubic-bezier(0.68,-0.55,0.265,1.55)] zoom-in-0 fade-in-0" />
         )}
       </span>
     </label>

@@ -126,6 +126,7 @@ function AddModal({ urlError, iconError, addLink, closeModal, edit, editData, ed
               key={`name-${resetKey}`}
               name="quicklink_modal_name"
               noSetting={true}
+              fullWidth
               onChange={(value) => setName(value)}
               placeholder={suggestedName || t('widgets.quicklinks.name_placeholder')}
             />
@@ -139,6 +140,7 @@ function AddModal({ urlError, iconError, addLink, closeModal, edit, editData, ed
               key={`url-${resetKey}`}
               name="quicklink_modal_url"
               noSetting={true}
+              fullWidth
               onChange={(value) => {
                 let finalValue = value;
                 if (value && !value.startsWith('http://') && !value.startsWith('https://')) {
@@ -156,6 +158,7 @@ function AddModal({ urlError, iconError, addLink, closeModal, edit, editData, ed
             label={t('widgets.quicklinks.icon_type_label')}
             name="quicklink_modal_iconType"
             noSetting={true}
+            fullWidth
             onChange={(value) => setIconType(value)}
             items={[
               { value: 'auto', text: t('widgets.quicklinks.icon_type_auto') },
@@ -173,6 +176,7 @@ function AddModal({ urlError, iconError, addLink, closeModal, edit, editData, ed
               key={`icon-url-${resetKey}`}
               name="quicklink_modal_icon_url"
               noSetting={true}
+              fullWidth
               onChange={(value) => setIcon(value)}
               placeholder={t('widgets.quicklinks.icon_url_placeholder')}
             />
@@ -206,6 +210,7 @@ function AddModal({ urlError, iconError, addLink, closeModal, edit, editData, ed
               key={`emoji-${resetKey}`}
               name="quicklink_modal_emoji"
               noSetting={true}
+              fullWidth
               onChange={(value) => setIcon(value)}
               placeholder=""
             />

@@ -16,19 +16,6 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    margin-right: 35px;
-
-    .text-field-container {
-      width: 100%;
-
-      .text-field {
-        width: 100%;
-
-        .text-field-input {
-          width: 100%;
-        }
-      }
-    }
   }
 
   .addLinkModal-labelRow {
@@ -73,9 +60,5 @@
 
   .addLinkModal-dropdownWrapper {
     grid-column: span 2;
-
-    .dropdown {
-      width: 100%;
-    }
   }
 }

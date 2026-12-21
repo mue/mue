@@ -1,9 +1,9 @@
 import { useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
-import { MdRefresh } from 'react-icons/md';
 import { toast } from 'react-toastify';
 import { useT } from 'contexts';
 import { setRawSetting, useRawSetting } from 'lib/settings';
-import { announce, resetLink, type ControlProps } from '../control';
+import { ResetLink } from '../ResetLink';
+import { announce, type ControlProps } from '../control';
 
 type Props = ControlProps<number> & {
   title?: string;
@@ -77,14 +77,10 @@ export function Slider({
     <div className="mb-[30px] w-[300px]">
       <div className="mb-3 flex items-center justify-between">
         <span className="text-[1rem] font-semibold text-glass-foreground">{value}</span>
-        <button
-          type="button"
-          className={`${resetLink} transition-all duration-200 hover:scale-105 [&_svg]:transition-transform [&_svg]:duration-200 hover:[&_svg]:rotate-180`}
-          onClick={reset}
-        >
-          <MdRefresh />
-          {t('modals.main.settings.buttons.reset')}
-        </button>
+        <ResetLink
+          onReset={reset}
+          className="transition-all duration-200 hover:scale-105 [&_svg]:transition-transform [&_svg]:duration-200 hover:[&_svg]:rotate-180"
+        />
       </div>
       <div className="relative w-full" onMouseMove={track} onMouseLeave={() => setHover(null)}>
         <input
