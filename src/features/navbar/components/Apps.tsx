@@ -2,7 +2,7 @@ import { MdOutlineApps, MdPlaylistRemove } from 'react-icons/md';
 import { SmartIcon } from 'components/Elements/SmartIcon';
 import { useT } from 'contexts';
 import { useSetting } from 'lib/settings';
-import { Hint } from './NavbarButton';
+import { Hint } from 'components/Hint';
 import { NavbarPopup, PopupTitle } from './NavbarPopup';
 
 type AppLink = { name: string; url: string };

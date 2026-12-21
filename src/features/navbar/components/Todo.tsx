@@ -30,7 +30,7 @@ import { Textarea } from 'components/Form/Settings';
 import variables from 'config/variables';
 import { useT } from 'contexts';
 import { setSetting, useSetting } from 'lib/settings';
-import { Hint } from './NavbarButton';
+import { Hint } from 'components/Hint';
 import { NavbarPopup, PopupTitle, popupButton } from './NavbarPopup';
 
 type SortableHandle = ReturnType<typeof useSortable>;

@@ -12,7 +12,7 @@ Generated from dev on 2026-12-19. Tick an item when the `next` build matches dev
 - [ ] modals
 - [ ] navbar (widget, notes, todo and apps ported; options panels wait for the settings modal)
 - [ ] quicklinks (widget ported; options panel waits for the settings modal)
-- [ ] quote
+- [ ] quote (widget ported; options panel and quote info modal wait for the settings modal)
 - [ ] search (widget ported; options panel waits for the settings modal)
 - [ ] stats
 - [ ] time (widget ported; options panel waits for the settings modal)
@@ -87,12 +87,12 @@ Each key needs: a schema entry, a migration from 7.x localStorage, and a decisio
 - [ ] `customBackgroundColour`
 - [ ] `customBackgroundCount`
 - [ ] `customImageSort`
-- [ ] `enabledPacks`
+- [x] `enabledPacks`
 - [ ] `favourite`
 - [ ] `installed` (default: `"[]"`)
 - [ ] `mapCrosshair`
 - [ ] `nextImage`
-- [ ] `offlineMode` (default: `false`)
+- [x] `offlineMode` (default: `false`)
 - [ ] `oldBackgroundType`
 - [ ] `photoInformation` (default: `true`)
 - [ ] `photoMap` (default: `true`)
@@ -174,27 +174,27 @@ Each key needs: a schema entry, a migration from 7.x localStorage, and a decisio
 - [x] `zoomQuicklinks`
 
 ### features/quote
-- [ ] `authorDetails` (default: `true`)
-- [ ] `authorImg` (default: `true`)
-- [ ] `copyButton` (default: `false`)
+- [x] `authorDetails` (default: `true`)
+- [x] `authorImg` (default: `true`)
+- [x] `copyButton` (default: `false`)
 - [ ] `customQuote`
 - [ ] `customQuoteAuthor`
-- [ ] `favouriteQuote`
-- [ ] `favouriteQuoteEnabled` (default: `false`)
+- [x] `favouriteQuote`
+- [x] `favouriteQuoteEnabled` (default: `false`)
 - [ ] `oldQuoteType`
-- [ ] `quote` (default: `true`)
+- [x] `quote` (default: `true`)
 - [ ] `quoteColor`
 - [ ] `quoteFont`
 - [ ] `quoteFontStyle`
 - [ ] `quoteFontWeight`
 - [ ] `quoteFrequency` (default: `"refresh"`)
 - [ ] `quotePrefetchEnabled`
-- [ ] `quoteShareButton` (default: `false`)
+- [x] `quoteShareButton` (default: `false`)
 - [ ] `quoteStartTime`
-- [ ] `quoteType` (default: `"quote_pack"`)
+- [x] `quoteType` (default: `"quote_pack"`)
 - [ ] `quote_packs`
 - [ ] `quotechange`
-- [ ] `zoomQuote`
+- [x] `zoomQuote`
 
 ### features/search
 - [ ] `autocomplete`

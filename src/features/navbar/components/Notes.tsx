@@ -5,7 +5,7 @@ import variables from 'config/variables';
 import { useT } from 'contexts';
 import { setSetting, useSetting } from 'lib/settings';
 import { saveFile } from 'utils/saveFile';
-import { Hint } from './NavbarButton';
+import { Hint } from 'components/Hint';
 import { NavbarPopup, PopupTitle, popupButton } from './NavbarPopup';
 
 export function Notes() {

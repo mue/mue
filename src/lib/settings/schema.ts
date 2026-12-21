@@ -135,6 +135,9 @@ export const schema = {
   zoomQuicklinks: num(100),
   quicklinks_config: json<Record<string, unknown>>({}),
   quicklinks_groups: json<unknown[]>([]),
+  zoomQuote: num(100),
+  favouriteQuote: str(''),
+  enabledPacks: json<Record<string, boolean>>({}),
 };
 
 export type SettingKey = keyof typeof schema;

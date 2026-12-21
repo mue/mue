@@ -4,6 +4,7 @@ import { MdClose, MdWarning, MdSource, MdPerson, MdCategory } from 'react-icons/
 import { HiMiniArrowUpRight } from 'react-icons/hi2';
 import { Tooltip, Button } from 'components/Elements';
 import variables from 'config/variables';
+import './quoteInfoModal.scss';
 
 /**
  * QuoteInfoModal - displays information about the current quote

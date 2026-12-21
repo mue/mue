@@ -1,7 +1,7 @@
-import type { ComponentProps, ReactNode } from 'react';
+import type { ComponentProps } from 'react';
 import { cn } from 'cn';
 import { useSetting } from 'lib/settings';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { Hint } from 'components/Hint';
 
 export function useNavbarButton() {
   const plain = useSetting('widgetStyle') === 'legacy';
@@ -10,28 +10,6 @@ export function useNavbarButton() {
     className: plain ? 'glass-button-plain' : 'glass-button',
     style: { fontSize: `${(zoom / 100) * 1.2}rem` },
   };
-}
-
-export function Hint({
-  label,
-  subtitle,
-  side,
-  children,
-}: {
-  label: string;
-  subtitle?: string;
-  side?: ComponentProps<typeof TooltipContent>['side'];
-  children: ReactNode;
-}) {
-  return (
-    <Tooltip>
-      <TooltipTrigger asChild>{children}</TooltipTrigger>
-      <TooltipContent side={side}>
-        {label}
-        {subtitle && <span className="text-[8px]">{subtitle}</span>}
-      </TooltipContent>
-    </Tooltip>
-  );
 }
 
 export function NavbarButton({
