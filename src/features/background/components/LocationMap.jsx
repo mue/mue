@@ -3,6 +3,7 @@ import { useT } from 'contexts';
 import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import variables from 'config/variables';
+import './locationMap.scss';
 
 const MAP_STYLES = {
   light: 'https://tiles.openfreemap.org/styles/liberty',

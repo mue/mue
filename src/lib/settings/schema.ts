@@ -138,6 +138,8 @@ export const schema = {
   zoomQuote: num(100),
   favouriteQuote: str(''),
   enabledPacks: json<Record<string, boolean>>({}),
+  favourite: str(''),
+  mapCrosshair: bool(false),
 };
 
 export type SettingKey = keyof typeof schema;

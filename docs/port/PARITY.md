@@ -3,7 +3,7 @@
 Generated from dev on 2026-12-19. Tick an item when the `next` build matches dev's behaviour for it.
 
 ## Features
-- [ ] background
+- [ ] background (widget and photo information ported; options panel, exclude modal and map styles wait for the settings modal)
 - [ ] greeting (widget ported; options panel waits for the settings modal)
 - [ ] helpers
 - [ ] marketplace
@@ -88,14 +88,14 @@ Each key needs: a schema entry, a migration from 7.x localStorage, and a decisio
 - [ ] `customBackgroundCount`
 - [ ] `customImageSort`
 - [x] `enabledPacks`
-- [ ] `favourite`
+- [x] `favourite`
 - [ ] `installed` (default: `"[]"`)
-- [ ] `mapCrosshair`
+- [x] `mapCrosshair`
 - [ ] `nextImage`
 - [x] `offlineMode` (default: `false`)
 - [ ] `oldBackgroundType`
-- [ ] `photoInformation` (default: `true`)
-- [ ] `photoMap` (default: `true`)
+- [x] `photoInformation` (default: `true`)
+- [x] `photoMap` (default: `true`)
 - [ ] `photo_packs`
 - [ ] `showWelcome` (default: `true`)
 - [ ] `theme` (default: `"auto"`)
