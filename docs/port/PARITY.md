@@ -13,7 +13,7 @@ Generated from dev on 2026-12-19. Tick an item when the `next` build matches dev
 - [ ] navbar (widget, notes, todo and apps ported; options panels wait for the settings modal)
 - [ ] quicklinks (widget ported; options panel waits for the settings modal)
 - [ ] quote (widget ported; options panel and quote info modal wait for the settings modal)
-- [ ] search (widget ported; options panel waits for the settings modal)
+- [x] search (widget and options panel ported)
 - [ ] stats
 - [ ] time (widget ported; options panel waits for the settings modal)
 - [ ] weather (widget ported; options panel waits for the settings modal)

@@ -463,6 +463,7 @@
             "voice_search": "Búsqueda por voz",
             "dropdown": "Menú desplegable de búsqueda",
             "focus": "Centrarse en la pestaña abierta",
+            "chrome_policy_title": "Search Engine Selection Removed",
             "chrome_policy_warning": "En la versión 7.2, la posibilidad de elegir un motor de búsqueda en Mue se ha quitado para cumplir las nuevas directrices de la Chrome Web Store. Mue ahora utiliza el motor de búsqueda predeterminado de tu navegador. Puedes cambiarlo en la configuración de Chrome."
           },
           "weather": {

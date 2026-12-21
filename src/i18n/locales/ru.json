@@ -463,6 +463,7 @@
             "voice_search": "Поиск голосом",
             "dropdown": "Выпадающий список поиска",
             "focus": "Фокус на открытой вкладке",
+            "chrome_policy_title": "Search Engine Selection Removed",
             "chrome_policy_warning": "In version 7.2, the ability to choose your search engine within Mue was removed to comply with new Chrome Web Store guidelines. Mue now uses your browser's default search engine. You can change this in Chrome Settings."
           },
           "weather": {
