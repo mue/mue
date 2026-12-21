@@ -126,6 +126,8 @@
         "sections": {
           "header": {
             "more_info": "更多資訊",
+            "hide": "Hide",
+            "show": "Show",
             "report_issue": "報告問題",
             "enabled": "選擇是否顯示此小工具",
             "size": "滑桿控制小部件的大小"

@@ -126,6 +126,8 @@
         "sections": {
           "header": {
             "more_info": "Daugiau informacijos",
+            "hide": "Hide",
+            "show": "Show",
             "report_issue": "Pranešti apie problemą",
             "enabled": "Pasirinkite, ar rodyti šį valdiklį",
             "size": "Slankiklis valdiklio dydžiui reguliuoti"

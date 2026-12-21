@@ -126,6 +126,8 @@
         "sections": {
           "header": {
             "more_info": "Vairāk informācijas",
+            "hide": "Hide",
+            "show": "Show",
             "report_issue": "Ziņot par problēmu",
             "enabled": "Izvēlieties, vai rādīt šo logrīku",
             "size": "Slīdnis, lai kontrolētu logrīka izmēru"

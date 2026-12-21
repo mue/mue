@@ -126,6 +126,8 @@
         "sections": {
           "header": {
             "more_info": "Mehr Information",
+            "hide": "Hide",
+            "show": "Show",
             "report_issue": "Fehler Melden",
             "enabled": "Wählen Sie, ob dieses Widget angezeigt werden soll oder nicht",
             "size": "Slider zur Steuerung der Größe des Widgets"

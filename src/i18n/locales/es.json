@@ -126,6 +126,8 @@
         "sections": {
           "header": {
             "more_info": "Más información",
+            "hide": "Hide",
+            "show": "Show",
             "report_issue": "Informar del problema",
             "enabled": "Elija si desea mostrar o no este widget",
             "size": "Control del deslizamiento para controlar el tamaño del widget"

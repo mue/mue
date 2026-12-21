@@ -126,6 +126,8 @@
         "sections": {
           "header": {
             "more_info": "Info lebih lanjut",
+            "hide": "Hide",
+            "show": "Show",
             "report_issue": "Laporkan Masalah",
             "enabled": "Pilih apakah akan menampilkan widget ini atau tidak",
             "size": "Slider untuk mengontrol seberapa besar widget tersebut"

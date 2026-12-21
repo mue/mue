@@ -126,6 +126,8 @@
         "sections": {
           "header": {
             "more_info": "更多信息",
+            "hide": "Hide",
+            "show": "Show",
             "report_issue": "报告 Issue",
             "enabled": "选择是否显示此小部件",
             "size": "滑动以控制该小部件的大小"

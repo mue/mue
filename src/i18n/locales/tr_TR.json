@@ -126,6 +126,8 @@
         "sections": {
           "header": {
             "more_info": "Daha fazla bilgi",
+            "hide": "Hide",
+            "show": "Show",
             "report_issue": "Hata Bildir",
             "enabled": "Bu aracın gösterilip gösterilmeyeceğini seçin.",
             "size": "Aracın büyüklüğünü kontrol etmek için kaydırın."

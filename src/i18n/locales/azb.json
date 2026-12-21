@@ -126,6 +126,8 @@
         "sections": {
           "header": {
             "more_info": "Daha çox məlumat",
+            "hide": "Hide",
+            "show": "Show",
             "report_issue": "Problemi Bildir",
             "enabled": "Bu vidjeti göstərmək və ya gizlətmək seçimi",
             "size": "Vidjetin ölçüsünü idarə etmək üçün sürgü"
