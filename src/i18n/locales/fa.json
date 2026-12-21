@@ -115,6 +115,7 @@
       "settings": {
         "enabled": "Enabled",
         "additional_settings": "Additional Settings",
+        "select_options": "Select options...",
         "reminder": {
           "title": "NOTICE",
           "message": "In order for all of the changes to take place, the page must be refreshed."

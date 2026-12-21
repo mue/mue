@@ -115,6 +115,7 @@
       "settings": {
         "enabled": "Activé",
         "additional_settings": "Paramètres additionnels",
+        "select_options": "Select options...",
         "reminder": {
           "title": "AVIS",
           "message": "Pour que tous les changements prennent effet, la page doit être rafraîchie."

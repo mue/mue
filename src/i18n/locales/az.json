@@ -115,6 +115,7 @@
       "settings": {
         "enabled": "Aktivdir",
         "additional_settings": "Əlavə Parametrlər",
+        "select_options": "Select options...",
         "reminder": {
           "title": "XƏBƏRDARLIQ",
           "message": "Bütün dəyişikliklərin qüvvəyə minməsi üçün səhifə yenilənməlidir."

@@ -115,6 +115,7 @@
       "settings": {
         "enabled": "Activado",
         "additional_settings": "Additional Settings",
+        "select_options": "Select options...",
         "reminder": {
           "title": "AVISO",
           "message": "Para que todos los cambios surjan efecto, recarga la pestaña."

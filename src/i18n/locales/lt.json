@@ -115,6 +115,7 @@
       "settings": {
         "enabled": "Įjungta",
         "additional_settings": "Papildomi nustatymai",
+        "select_options": "Select options...",
         "reminder": {
           "title": "PASTABA",
           "message": "Kad visi pakeitimai įsigaliotų, puslapį reikia atnaujinti."

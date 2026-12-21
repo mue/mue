@@ -115,6 +115,7 @@
       "settings": {
         "enabled": "مفعّل",
         "additional_settings": "إعدادات إضافية",
+        "select_options": "Select options...",
         "reminder": {
           "title": "تنبيه",
           "message": "لتطبيق جميع التغييرات، يجب تحديث الصفحة."

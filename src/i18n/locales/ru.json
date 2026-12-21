@@ -115,6 +115,7 @@
       "settings": {
         "enabled": "Включено",
         "additional_settings": "Дополнительные настройки",
+        "select_options": "Select options...",
         "reminder": {
           "title": "NOTICE",
           "message": "Для того чтобы все изменения произошли, необходимо обновить страницу."

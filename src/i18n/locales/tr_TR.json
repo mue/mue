@@ -115,6 +115,7 @@
       "settings": {
         "enabled": "Etkinleştir",
         "additional_settings": "Ek Ayarlar",
+        "select_options": "Select options...",
         "reminder": {
           "title": "BİLDİRİM",
           "message": "Tüm değişikliklerin gerçekleşmesi için sayfanın yenilenmesi gerekir."

@@ -115,6 +115,7 @@
       "settings": {
         "enabled": "已启用",
         "additional_settings": "更多设置",
+        "select_options": "Select options...",
         "reminder": {
           "title": "注意",
           "message": "刷新页面后设置才会生效"

@@ -115,6 +115,7 @@
       "settings": {
         "enabled": "সক্রিয়",
         "additional_settings": "অতিরিক্ত সেটিংস",
+        "select_options": "Select options...",
         "reminder": {
           "title": "নোটিশ",
           "message": "সমস্ত পরিবর্তন ঘটানোর জন্য, পৃষ্ঠাটি অবশ্যই রিফ্রেশ করা উচিত।"

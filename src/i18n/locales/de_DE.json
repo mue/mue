@@ -115,6 +115,7 @@
       "settings": {
         "enabled": "Aktivieren",
         "additional_settings": "Zusätzliche Einstellungen",
+        "select_options": "Select options...",
         "reminder": {
           "title": "HINWEIS",
           "message": "Damit alle Änderungen vorgenommen werden können, muss die Seite aktualisiert werden."

@@ -183,7 +183,7 @@ const Tabs = ({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={t('widgets.search')}
-                fullWidth
+                compact
               />
             )}
           </div>

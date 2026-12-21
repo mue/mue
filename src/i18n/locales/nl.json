@@ -115,6 +115,7 @@
       "settings": {
         "enabled": "Ingeschakeld",
         "additional_settings": "Aanvullende Instellingen",
+        "select_options": "Select options...",
         "reminder": {
           "title": "AANKONDIGING",
           "message": "De pagina moet ververst worden om alle wijzigingen toe te passen."

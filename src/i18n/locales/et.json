@@ -115,6 +115,7 @@
       "settings": {
         "enabled": "Lubatud",
         "additional_settings": "Lisaseaded",
+        "select_options": "Select options...",
         "reminder": {
           "title": "MÄRKUS",
           "message": "Kõigi muudatuste rakendamiseks tuleb leht värskendada."

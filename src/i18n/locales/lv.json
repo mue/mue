@@ -115,6 +115,7 @@
       "settings": {
         "enabled": "Iespējots",
         "additional_settings": "Papildu iestatījumi",
+        "select_options": "Select options...",
         "reminder": {
           "title": "PAZIŅOJUMS",
           "message": "Lai visas izmaiņas stātos spēkā, lapa ir jāatsvaidzina."

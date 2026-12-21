@@ -115,6 +115,7 @@
       "settings": {
         "enabled": "Увімкнено",
         "additional_settings": "Додаткові налаштування",
+        "select_options": "Select options...",
         "reminder": {
           "title": "ЗАМІТКА",
           "message": "Щоб всі зміни набули чинності, сторінку необхідно оновити."

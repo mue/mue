@@ -115,6 +115,7 @@
       "settings": {
         "enabled": "Activado",
         "additional_settings": "Ajustes adicionales",
+        "select_options": "Select options...",
         "reminder": {
           "title": "AVISO",
           "message": "Para que se produzcan todos los cambios hay que recargar la página."

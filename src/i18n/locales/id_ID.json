@@ -115,6 +115,7 @@
       "settings": {
         "enabled": "Aktif",
         "additional_settings": "Pengaturan Tambahan",
+        "select_options": "Select options...",
         "reminder": {
           "title": "PERHATIAN",
           "message": "Agar semua perubahan dapat diterapkan, harap muat ulang halaman ini"
