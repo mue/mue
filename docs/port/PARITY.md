@@ -16,7 +16,7 @@ Generated from dev on 2026-12-19. Tick an item when the `next` build matches dev
 - [ ] search (widget ported; options panel waits for the settings modal)
 - [ ] stats
 - [ ] time (widget ported; options panel waits for the settings modal)
-- [ ] weather
+- [ ] weather (widget ported; options panel waits for the settings modal)
 - [ ] welcome
 - [ ] settings modal (all tabs, search, reset)
 - [ ] marketplace (browse, install, uninstall, photo/quote packs, presets)
@@ -44,7 +44,7 @@ Each key needs: a schema entry, a migration from 7.x localStorage, and a decisio
 - [ ] `searchBar` (default: `true`)
 - [ ] `searchEngine` (default: `"duckduckgo"`)
 - [ ] `showlocation` (default: `true`)
-- [ ] `weatherEnabled` (default: `false`)
+- [x] `weatherEnabled` (default: `false`)
 
 ### App.jsx
 - [ ] `firstRun`
@@ -231,12 +231,12 @@ Each key needs: a schema entry, a migration from 7.x localStorage, and a decisio
 - [x] `zoomDate`
 
 ### features/weather
-- [ ] `currentWeather`
-- [ ] `location`
-- [ ] `tempformat` (default: `"celsius"`)
-- [ ] `weatherType` (default: `2`)
-- [ ] `windspeed`
-- [ ] `zoomWeather`
+- [x] `currentWeather`
+- [x] `location`
+- [x] `tempformat` (default: `"celsius"`)
+- [x] `weatherType` (default: `2`)
+- [x] `windspeed`
+- [x] `zoomWeather`
 
 ### utils/customBackgroundDB.js
 - [ ] `customBackgroundMigrated`

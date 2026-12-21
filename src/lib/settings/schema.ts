@@ -113,6 +113,14 @@ export const schema = {
   dayofweek: bool(false),
   longFormat: str('DMY'),
   zoomDate: num(100),
+  location: str(''),
+  zoomWeather: num(100),
+  cloudiness: bool(false),
+  windspeed: bool(false),
+  atmosphericpressure: bool(false),
+  weatherdescription: bool(false),
+  visibility: bool(false),
+  humidity: bool(false),
 };
 
 export type SettingKey = keyof typeof schema;

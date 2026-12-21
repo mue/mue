@@ -1,21 +1,20 @@
-import { memo } from 'react';
-
 import {
-  WiDaySunny,
-  WiNightClear,
-  WiDayCloudy,
-  WiNightCloudy,
   WiCloud,
   WiCloudy,
+  WiDayCloudy,
   WiDayShowers,
+  WiDaySunny,
+  WiFog,
+  WiNightClear,
+  WiNightCloudy,
   WiNightShowers,
   WiRain,
-  WiThunderstorm,
   WiSnow,
-  WiFog,
+  WiThunderstorm,
 } from 'react-icons/wi';
+import type { IconType } from 'react-icons';
 
-const iconMap = {
+const icons: Record<string, IconType> = {
   '01d': WiDaySunny,
   '01n': WiNightClear,
   '02d': WiDayCloudy,
@@ -36,9 +35,7 @@ const iconMap = {
   '50n': WiFog,
 };
 
-function WeatherIcon({ name }) {
-  const IconComponent = iconMap[name];
-  return IconComponent ? <IconComponent className="weatherIcon" /> : null;
+export function WeatherIcon({ name, className }: { name: string; className?: string }) {
+  const Icon = icons[name];
+  return Icon ? <Icon className={className} /> : null;
 }
-
-export default memo(WeatherIcon);
