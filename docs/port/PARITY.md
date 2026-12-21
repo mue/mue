@@ -18,7 +18,7 @@ Generated from dev on 2026-12-19. Tick an item when the `next` build matches dev
 - [ ] time (widget ported; options panel waits for the settings modal)
 - [ ] weather (widget ported; options panel waits for the settings modal)
 - [ ] welcome
-- [ ] settings modal (all tabs, search, reset; switch, checkbox, radio, slider, text, dropdown, chip select, search input, file upload, colour picker, date picker and location search controls ported; sidebar, reminder banner and loading skeleton ported)
+- [ ] settings modal (all tabs, search, reset; switch, checkbox, radio, slider, text, dropdown, chip select, search input, file upload, colour picker, date picker and location search controls ported; sidebar, top bar, reminder banner and loading skeleton ported)
 - [ ] marketplace (browse, install, uninstall, photo/quote packs, presets)
 - [ ] welcome / onboarding flow
 - [ ] import settings (incl. 7.x export files)
