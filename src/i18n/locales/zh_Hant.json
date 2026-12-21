@@ -116,6 +116,9 @@
         "enabled": "已啟用",
         "additional_settings": "附加設定",
         "select_options": "Select options...",
+        "select_date": "Select Date",
+        "previous_month": "Previous month",
+        "next_month": "Next month",
         "reminder": {
           "title": "注意",
           "message": "為了使所有變更生效，必須重新整理頁面。"

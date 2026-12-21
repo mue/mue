@@ -116,6 +116,9 @@
         "enabled": "Включено",
         "additional_settings": "Дополнительные настройки",
         "select_options": "Select options...",
+        "select_date": "Select Date",
+        "previous_month": "Previous month",
+        "next_month": "Next month",
         "reminder": {
           "title": "NOTICE",
           "message": "Для того чтобы все изменения произошли, необходимо обновить страницу."

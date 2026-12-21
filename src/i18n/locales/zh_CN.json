@@ -116,6 +116,9 @@
         "enabled": "已启用",
         "additional_settings": "更多设置",
         "select_options": "Select options...",
+        "select_date": "Select Date",
+        "previous_month": "Previous month",
+        "next_month": "Next month",
         "reminder": {
           "title": "注意",
           "message": "刷新页面后设置才会生效"

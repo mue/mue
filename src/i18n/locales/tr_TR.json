@@ -116,6 +116,9 @@
         "enabled": "Etkinleştir",
         "additional_settings": "Ek Ayarlar",
         "select_options": "Select options...",
+        "select_date": "Select Date",
+        "previous_month": "Previous month",
+        "next_month": "Next month",
         "reminder": {
           "title": "BİLDİRİM",
           "message": "Tüm değişikliklerin gerçekleşmesi için sayfanın yenilenmesi gerekir."

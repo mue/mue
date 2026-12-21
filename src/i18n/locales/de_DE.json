@@ -116,6 +116,9 @@
         "enabled": "Aktivieren",
         "additional_settings": "Zusätzliche Einstellungen",
         "select_options": "Select options...",
+        "select_date": "Select Date",
+        "previous_month": "Previous month",
+        "next_month": "Next month",
         "reminder": {
           "title": "HINWEIS",
           "message": "Damit alle Änderungen vorgenommen werden können, muss die Seite aktualisiert werden."

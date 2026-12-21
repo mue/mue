@@ -116,6 +116,9 @@
         "enabled": "Aktif",
         "additional_settings": "Pengaturan Tambahan",
         "select_options": "Select options...",
+        "select_date": "Select Date",
+        "previous_month": "Previous month",
+        "next_month": "Next month",
         "reminder": {
           "title": "PERHATIAN",
           "message": "Agar semua perubahan dapat diterapkan, harap muat ulang halaman ini"

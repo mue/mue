@@ -116,6 +116,9 @@
         "enabled": "Lubatud",
         "additional_settings": "Lisaseaded",
         "select_options": "Select options...",
+        "select_date": "Select Date",
+        "previous_month": "Previous month",
+        "next_month": "Next month",
         "reminder": {
           "title": "MÄRKUS",
           "message": "Kõigi muudatuste rakendamiseks tuleb leht värskendada."

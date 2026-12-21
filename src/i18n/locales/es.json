@@ -116,6 +116,9 @@
         "enabled": "Activado",
         "additional_settings": "Ajustes adicionales",
         "select_options": "Select options...",
+        "select_date": "Select Date",
+        "previous_month": "Previous month",
+        "next_month": "Next month",
         "reminder": {
           "title": "AVISO",
           "message": "Para que se produzcan todos los cambios hay que recargar la página."

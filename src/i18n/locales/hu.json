@@ -116,6 +116,9 @@
         "enabled": "Enabled",
         "additional_settings": "Additional Settings",
         "select_options": "Select options...",
+        "select_date": "Select Date",
+        "previous_month": "Previous month",
+        "next_month": "Next month",
         "reminder": {
           "title": "NOTICE",
           "message": "In order for all of the changes to take place, the page must be refreshed."

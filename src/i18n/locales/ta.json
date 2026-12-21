@@ -116,6 +116,9 @@
         "enabled": "இயக்கப்பட்டது",
         "additional_settings": "கூடுதல் அமைப்புகள்",
         "select_options": "Select options...",
+        "select_date": "Select Date",
+        "previous_month": "Previous month",
+        "next_month": "Next month",
         "reminder": {
           "title": "அறிவிப்பு",
           "message": "அனைத்து மாற்றங்களும் நடக்க, பக்கம் புதுப்பிக்கப்பட வேண்டும்."
