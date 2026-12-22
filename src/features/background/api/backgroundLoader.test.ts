@@ -33,7 +33,7 @@ describe('getBackgroundData', () => {
     localStorage.setItem('backgroundType', 'api');
     localStorage.setItem('offlineMode', 'false');
     let call = 0;
-    const fetch = vi.fn(() =>
+    const fetch = vi.fn((_url: string) =>
       Promise.resolve(new Response(JSON.stringify(apiImage(`i${call++}`)))),
     );
     vi.stubGlobal('fetch', fetch);

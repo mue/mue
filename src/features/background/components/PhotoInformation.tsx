@@ -48,14 +48,6 @@ type Info = PhotoInfo & {
   likes?: number;
 };
 
-type Attribution = {
-  photographer_link?: boolean;
-  source_link?: boolean;
-  source_name?: string;
-  source_url?: string;
-  photo_page_link?: boolean;
-};
-
 const slug = (text: string) => text.toLowerCase().replaceAll(',', '').replaceAll(' ', '-');
 const locationName = (location: Info['location']) =>
   typeof location === 'string' ? location : location?.name || '';
@@ -104,7 +96,7 @@ const linkClass = 'text-brand no-underline hover:underline';
 
 function Credit({ info }: { info: Info }) {
   const t = useT();
-  const config = getAttributionConfig(info) as Attribution;
+  const config = getAttributionConfig(info);
   const external = { target: '_blank', rel: 'noopener noreferrer', className: linkClass };
 
   let credit: ReactNode = info.credit;
