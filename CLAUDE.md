@@ -26,14 +26,15 @@ bun run translations:unused       # Find unused translation keys
 
 Build outputs: `build/chrome-mv3/`, `build/firefox-mv3/`, `build/safari-mv3/` (copied into `safari/Mue Extension/Resources/`), the zips `build/chrome-<version>.zip` and `build/firefox-<version>.zip`, and `dist/` for the web build. `wxt.config.ts` generates each browser's manifest, taking the version from `package.json`. `vite.config.ts` is only the web build.
 
-E2E tests use Cypress against the web dev server (`bun run dev:web`, port 5173):
+E2E tests use Playwright against a preview of the web build (port 4173, started for you unless one is already running; set `E2E_PORT` to change it):
 
 ```bash
-bun run test:e2e          # Open Cypress UI
-bun run test:e2e:headless # Run headlessly (CI)
+bun run test:e2e          # Run headlessly
+bun run test:e2e:ui       # Open the Playwright UI
+bun run test              # Unit tests (Vitest)
 ```
 
-Tests live in `cypress/e2e/`.
+Tests live in `e2e/`. `e2e/extension.spec.ts` loads `build/chrome-mv3`, so run `bun run build` first or it is skipped.
 
 ## Architecture
 

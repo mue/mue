@@ -44,3 +44,5 @@ keys.json
 
 # WXT
 .wxt/
+test-results/
+playwright-report/

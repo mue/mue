@@ -61,7 +61,6 @@
     "@wxt-dev/module-react": "^1.2.2",
     "adm-zip": "0.6.0",
     "babel-plugin-react-compiler": "^1.0.0",
-    "cypress": "^15.10.0",
     "husky": "^9.1.7",
     "jsdom": "^31.3.0",
     "oxfmt": "^0.83.0",
@@ -78,8 +77,8 @@
   "scripts": {
     "dev": "wxt",
     "dev:host": "vite --host",
-    "test:e2e": "cypress open",
-    "test:e2e:headless": "cypress run",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
     "translations": "cd scripts && node updatetranslations.cjs",
     "translations:percentages": "node scripts/updateTranslationPercentages.cjs",
     "translations:unused": "node scripts/findUnusedTranslations.cjs",
@@ -92,7 +91,7 @@
     "dev:web": "vite",
     "build:web": "vite build",
     "build:ext": "wxt zip -b chrome && wxt zip -b firefox && wxt build -b safari && node scripts/copy-safari.mjs",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc -p e2e --noEmit",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "test": "vitest run"
