@@ -6,7 +6,7 @@ Generated from dev on 2026-12-19. Tick an item when the `next` build matches dev
 - [ ] background (widget, photo information, options panel and custom images ported; map styles wait)
 - [x] greeting (widget and options panel ported)
 - [ ] helpers
-- [ ] marketplace
+- [x] marketplace (discover, library, item cards, pack settings, suggested packs)
 - [x] message (widget and options panel ported)
 - [ ] misc
 - [ ] modals
@@ -19,7 +19,7 @@ Generated from dev on 2026-12-19. Tick an item when the `next` build matches dev
 - [x] weather (widget and options panel ported)
 - [x] welcome (flow and every step ported)
 - [ ] settings modal (all tabs, search, reset; every section ported (widget order, appearance, language, advanced with custom widgets, experimental, changelog, about); switch, checkbox, radio, slider, text, dropdown, chip select, search input, file upload, colour picker, date picker and location search controls ported; modal shell on Radix Dialog, sidebar, top bar, reminder banner and loading skeleton ported)
-- [ ] marketplace (browse, install, uninstall, photo/quote packs, presets)
+- [x] marketplace (browse, install, uninstall, photo/quote packs, presets)
 - [x] welcome / onboarding flow
 - [ ] import settings (incl. 7.x export files)
 - [ ] export settings
@@ -122,13 +122,13 @@ Each key needs: a schema entry, a migration from 7.x localStorage, and a decisio
 - [x] `zoomGreeting`
 
 ### features/marketplace
-- [ ] `addonsViewType`
-- [ ] `currentPhoto`
-- [ ] `currentQuote`
-- [ ] `photoPackQueue`
-- [ ] `quoteQueue`
-- [ ] `sortAddons`
-- [ ] `sortMarketplace`
+- [x] `addonsViewType`
+- [x] `currentPhoto`
+- [x] `currentQuote`
+- [x] `photoPackQueue`
+- [x] `quoteQueue`
+- [x] `sortAddons`
+- [x] `sortMarketplace`
 
 ### features/message
 - [x] `message`
