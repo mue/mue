@@ -60,6 +60,9 @@ test('turns widgets off and on from settings', async ({ page }) => {
     ['#/settings/greeting', '.greeting'],
     ['#/settings/time', '.clock-container'],
     ['#/settings/quote', '.quotediv'],
+    ['#/settings/date', '.date'],
+    ['#/settings/quicklinks', '.quicklinkscontainer'],
+    ['#/settings/message', '.message'],
   ] as const) {
     await page.evaluate((h) => (location.hash = h), hash);
     await page.getByRole('button', { name: 'Hide' }).click();
@@ -67,4 +70,12 @@ test('turns widgets off and on from settings', async ({ page }) => {
     await page.getByRole('button', { name: 'Show' }).click();
     await expect(page.locator('#widgets').locator(selector)).toHaveCount(1);
   }
+});
+
+test('turns the search bar off and on from settings', async ({ page }) => {
+  await page.evaluate(() => (location.hash = '#/settings/search'));
+  await page.getByRole('button', { name: 'Hide' }).click();
+  await expect(page.locator('#searchtext')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Show' }).click();
+  await expect(page.locator('#searchtext')).toHaveCount(1);
 });
