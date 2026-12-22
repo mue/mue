@@ -16,7 +16,9 @@ async function trackDownload(id: string) {
 
 export function install(type: string, input: Pack, sideload?: boolean, _collection?: boolean) {
   const installed = readJSON<Pack[]>('installed', []);
-  if (installed.some((item) => item.id === input.id || item.name === input.name)) return;
+  const duplicate = (item: Pack) =>
+    (input.id !== undefined && item.id === input.id) || item.name === input.name;
+  if (installed.some(duplicate)) return;
 
   const refreshEvent =
     getHandler(type)?.install(input, { isNewInstall: true, installed }).refreshEvent ?? null;

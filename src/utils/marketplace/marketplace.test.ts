@@ -6,7 +6,10 @@ const json = (key: string) => JSON.parse(localStorage.getItem(key) ?? 'null');
 
 beforeEach(() => {
   localStorage.clear();
-  vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(new Response('{}'))));
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(() => Promise.resolve(new Response('{}'))),
+  );
 });
 
 describe('quote packs', () => {
@@ -34,6 +37,20 @@ describe('quote packs', () => {
     expect(json('installed')).toEqual([]);
     expect(json('enabledPacks')).toEqual({});
     expect(json('uninstalledPacks')).toEqual(['q1']);
+  });
+});
+
+describe('sideloading', () => {
+  it('installs packs without an id alongside each other', () => {
+    const quotes = [{ quote: 'Hi', author: 'A' }];
+    install('quotes', { name: 'First', type: 'quotes', quotes }, true);
+    install('quotes', { name: 'Second', type: 'quotes', quotes }, true);
+    install('quotes', { name: 'Second', type: 'quotes', quotes }, true);
+    expect(json('installed').map((pack: { name: string }) => pack.name)).toEqual([
+      'First',
+      'Second',
+    ]);
+    expect(json('installed')[1].sideload).toBe(true);
   });
 });
 

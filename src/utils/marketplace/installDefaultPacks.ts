@@ -29,7 +29,13 @@ export async function installDefaultPacks() {
         enabledPacks[data.id ?? data.name] = pack.enabled;
         install(type, data, false, true);
 
-        if (type === 'photos' && data.id && data.api_enabled && pack.enabled && !data.requires_api_key) {
+        if (
+          type === 'photos' &&
+          data.id &&
+          data.api_enabled &&
+          pack.enabled &&
+          !data.requires_api_key
+        ) {
           refreshAPIPackCache(data.id);
         }
       } catch (error) {
