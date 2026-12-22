@@ -28,6 +28,11 @@ export type MarketplaceItem = {
   sideload?: boolean;
   api_enabled?: boolean;
   requires_api_key?: boolean;
+  api_endpoint?: string;
+  api_provider?: string;
+  direct_api?: boolean;
+  cache_refresh_interval?: number;
+  attribution?: unknown;
   settings?: Record<string, string>;
   updated_at?: string;
   settings_schema?: SettingsField[];
