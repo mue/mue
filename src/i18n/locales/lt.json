@@ -417,6 +417,7 @@
               "formats": "Galimi formatai: {list}",
               "select": "Arba pasirinkite",
               "add_url": "Pridėti URL",
+              "image_url": "Image URL",
               "disabled": "Išjungta",
               "loop_video": "Kartoti vaizdo įrašą",
               "mute_video": "Nutildyti vaizdo įrašą",

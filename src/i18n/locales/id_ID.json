@@ -417,6 +417,7 @@
               "formats": "Available formats: {list}",
               "select": "Or Select",
               "add_url": "Tambah URL",
+              "image_url": "Image URL",
               "disabled": "Nonaktif",
               "loop_video": "Ulang video",
               "mute_video": "Bisukan video",

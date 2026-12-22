@@ -417,6 +417,7 @@
               "formats": "উপলব্ধ ফরম্যাট: {list}",
               "select": "অথবা নির্বাচন করুন",
               "add_url": "URL যোগ করুন",
+              "image_url": "Image URL",
               "disabled": "অক্ষম",
               "loop_video": "ভিডিও পুনরায় চালান",
               "mute_video": "ভিডিও নিঃশব্দ করুন",

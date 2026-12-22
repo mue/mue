@@ -417,6 +417,7 @@
               "formats": "支持的格式: {list}",
               "select": "或者选择文件",
               "add_url": "添加 URL",
+              "image_url": "Image URL",
               "disabled": "已禁用",
               "loop_video": "循环播放",
               "mute_video": "静音",

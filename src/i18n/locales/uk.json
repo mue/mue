@@ -417,6 +417,7 @@
               "formats": "Доступні формати: {list}",
               "select": "Або виберіть",
               "add_url": "Додати URL",
+              "image_url": "Image URL",
               "disabled": "Вимкнено",
               "loop_video": "Циклічне відео",
               "mute_video": "Вимкнути звук відео",

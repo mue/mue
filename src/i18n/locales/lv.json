@@ -417,6 +417,7 @@
               "formats": "Pieejamie formāti: {list}",
               "select": "Vai izvēlieties",
               "add_url": "Pievienot URL",
+              "image_url": "Image URL",
               "disabled": "Atspējots",
               "loop_video": "Atkārtot video",
               "mute_video": "Izslēgt video skaņu",

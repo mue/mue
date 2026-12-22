@@ -417,6 +417,7 @@
               "formats": "Kullanılabilir formatlar: {list}",
               "select": "Veya Seç",
               "add_url": "URL ekle",
+              "image_url": "Image URL",
               "disabled": "Kullanılamaz",
               "loop_video": "Tekrarlayan video",
               "mute_video": "Videonun sesini kapat",

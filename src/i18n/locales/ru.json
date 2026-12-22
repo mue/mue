@@ -417,6 +417,7 @@
               "formats": "Доступные форматы: {list}",
               "select": "Или выберите",
               "add_url": "Add URL",
+              "image_url": "Image URL",
               "disabled": "Выключен",
               "loop_video": "Зацикленное видео",
               "mute_video": "Отключить звук видео",

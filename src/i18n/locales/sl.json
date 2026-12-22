@@ -417,6 +417,7 @@
               "formats": "Razpoložljivi formati: {list}",
               "select": "Ali izberite",
               "add_url": "Dodaj URL",
+              "image_url": "Image URL",
               "disabled": "Onemogočeno",
               "loop_video": "Ponovi video",
               "mute_video": "Utišaj video",

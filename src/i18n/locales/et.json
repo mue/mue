@@ -417,6 +417,7 @@
               "formats": "Saadaolevad formaadid: {list}",
               "select": "Või vali",
               "add_url": "Lisa URL",
+              "image_url": "Image URL",
               "disabled": "Keelatud",
               "loop_video": "Korda videot",
               "mute_video": "Vaigista video",

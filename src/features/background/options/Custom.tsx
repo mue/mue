@@ -8,6 +8,7 @@ import {
   MdChevronRight,
   MdFolder,
   MdImage,
+  MdOutlineAddLink,
   MdOutlineFileUpload,
   MdPersonalVideo,
 } from 'react-icons/md';
@@ -39,6 +40,7 @@ import {
 } from 'utils/imageMetadata';
 import { generateBlurHashDataUrl } from '../api/blurHash';
 import videoCheck from '../api/videoCheck';
+import { CustomURLModal } from './CustomURLModal';
 import { FolderTaggingModal } from './FolderTaggingModal';
 
 type Upload = { dataUrl: string; metadata: Omit<Background, 'url' | 'uploadDate'> };
@@ -93,6 +95,7 @@ export function CustomSettings() {
   const [backgrounds, setBackgrounds] = useState<Background[]>([]);
   const [pending, setPending] = useState<File[]>([]);
   const [tagging, setTagging] = useState(false);
+  const [adding, setAdding] = useState(false);
   const [loading, setLoading] = useState(true);
   const [progress, setProgress] = useState<{ current: number; total: number } | null>(null);
   const [dragging, setDragging] = useState(false);
@@ -227,6 +230,27 @@ export function CustomSettings() {
     }
   };
 
+  const addURL = async (url: string) => {
+    setAdding(false);
+    const [dimensions, blurHash] = await Promise.all([
+      getImageDimensions(url).catch(() => null),
+      generateBlurHash(url).catch(() => null),
+    ]);
+    const name = decodeURIComponent(new URL(url).pathname.split('/').pop() || '') || url;
+    await change(() =>
+      addBackground({
+        url,
+        name,
+        uploadDate: Date.now(),
+        dimensions,
+        blurHash,
+        fileSize: null,
+        folder: '',
+        thumbnail: null,
+      }),
+    );
+  };
+
   const closeTagging = () => {
     setTagging(false);
     setPending([]);
@@ -332,6 +356,12 @@ export function CustomSettings() {
               onClick={openPicker}
               icon={<MdOutlineFileUpload />}
               label={t(`${source}.upload`)}
+            />
+            <Button
+              type="settings"
+              onClick={() => setAdding(true)}
+              icon={<MdOutlineAddLink />}
+              label={t(`${source}.add_url`)}
             />
           </div>
         </div>
@@ -569,6 +599,16 @@ export function CustomSettings() {
           }}
           onCancel={closeTagging}
         />
+      </Modal>
+      <Modal
+        closeTimeoutMS={100}
+        onRequestClose={() => setAdding(false)}
+        isOpen={adding}
+        className="Modal resetmodal mainModal"
+        overlayClassName="Overlay resetoverlay"
+        ariaHideApp={false}
+      >
+        <CustomURLModal onAdd={addURL} onCancel={() => setAdding(false)} />
       </Modal>
     </>
   );

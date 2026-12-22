@@ -417,6 +417,7 @@
               "formats": "Available formats: {list}",
               "select": "Or Select",
               "add_url": "Add URL",
+              "image_url": "Image URL",
               "disabled": "Disabled",
               "loop_video": "Loop video",
               "mute_video": "Mute video",

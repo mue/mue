@@ -417,6 +417,7 @@
               "formats": "الصيغ المتاحة: {list}",
               "select": "أو اختر",
               "add_url": "إضافة رابط",
+              "image_url": "Image URL",
               "disabled": "معطل",
               "loop_video": "تكرار الفيديو",
               "mute_video": "كتم الفيديو",
