@@ -32,6 +32,7 @@ const Tooltip = LegacyTooltip as unknown as ComponentType<{ title: string; child
 
 const section = 'modals.main.settings.sections.about';
 const repo = `${ORG_NAME}/${REPO_NAME}`;
+const year = new Date().getFullYear();
 const row = 'settingsRow flex-col! items-start!';
 const avatars =
   'flex flex-wrap gap-[15px] [&_img]:h-auto [&_img]:w-[75px] [&_img]:animate-[fadeIn_0.5s_ease-in-out_forwards] [&_img]:rounded-[12px] [&_img]:opacity-0';
@@ -156,7 +157,7 @@ export function About() {
             <span className="subtitle">
               {t(`${section}.copyright`, {
                 startYear: 2018,
-                currentYear: new Date().getFullYear(),
+                currentYear: year,
               })}{' '}
               <Link href={`https://github.com/${repo}/graphs/contributors`}>
                 {t(`${section}.authors`)}
