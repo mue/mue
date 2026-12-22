@@ -1,30 +1,61 @@
-import { memo, useMemo, lazy, Suspense } from 'react';
-import { useT } from 'contexts/TranslationContext';
+import { Suspense, lazy, type ComponentProps, type ComponentType } from 'react';
+import { TabPanel, Tabs } from 'components/Elements/MainModal/backend/Tabs';
+import { useT } from 'contexts';
+import { SettingsLoader } from '../components/SettingsLoader';
 
-import Tabs from 'components/Elements/MainModal/backend/Tabs';
-import SettingsLoader from '../components/SettingsLoader';
-import './Settings.scss';
+type SectionProps = {
+  currentSubSection?: string | null;
+  onSubSectionChange: (subSection: string | null, sectionName: string) => void;
+  sectionName: string;
+};
 
-const NavbarOptions = lazy(() => import('features/navbar').then((m) => ({ default: m.NavbarOptions })));
-const GreetingOptions = lazy(() => import('features/greeting').then((m) => ({ default: m.GreetingOptions })));
+type Props = Omit<ComponentProps<typeof Tabs>, 'children' | 'sections'> &
+  Omit<SectionProps, 'sectionName'>;
+
+const NavbarOptions = lazy(() =>
+  import('features/navbar').then((m) => ({ default: m.NavbarOptions })),
+);
+const GreetingOptions = lazy(() =>
+  import('features/greeting').then((m) => ({ default: m.GreetingOptions })),
+);
 const TimeOptions = lazy(() => import('features/time').then((m) => ({ default: m.TimeOptions })));
 const DateOptions = lazy(() => import('features/time').then((m) => ({ default: m.DateOptions })));
-const QuickLinksOptions = lazy(() => import('features/quicklinks').then((m) => ({ default: m.QuickLinksOptions })));
-const QuoteOptions = lazy(() => import('features/quote').then((m) => ({ default: m.QuoteOptions })));
-const MessageOptions = lazy(() => import('features/message').then((m) => ({ default: m.MessageOptions })));
-const BackgroundOptions = lazy(() => import('features/background').then((m) => ({ default: m.BackgroundOptions })));
-const SearchOptions = lazy(() => import('features/search').then((m) => ({ default: m.SearchOptions })));
-const WeatherOptions = lazy(() => import('features/weather').then((m) => ({ default: m.WeatherOptions })));
+const QuickLinksOptions = lazy(() =>
+  import('features/quicklinks').then((m) => ({ default: m.QuickLinksOptions })),
+);
+const QuoteOptions = lazy(() =>
+  import('features/quote').then((m) => ({ default: m.QuoteOptions })),
+);
+const MessageOptions = lazy(() =>
+  import('features/message').then((m) => ({ default: m.MessageOptions })),
+);
+const BackgroundOptions = lazy(() =>
+  import('features/background').then((m) => ({ default: m.BackgroundOptions })),
+);
+const SearchOptions = lazy(() =>
+  import('features/search').then((m) => ({ default: m.SearchOptions })),
+);
+const WeatherOptions = lazy(() =>
+  import('features/weather').then((m) => ({ default: m.WeatherOptions })),
+);
 const Stats = lazy(() => import('features/stats').then((m) => ({ default: m.Stats })));
 const About = lazy(() => import('../sections').then((m) => ({ default: m.About })));
-const AdvancedOptions = lazy(() => import('../sections').then((m) => ({ default: m.AdvancedOptions })));
-const AppearanceOptions = lazy(() => import('../sections').then((m) => ({ default: m.AppearanceOptions })));
+const AdvancedOptions = lazy(() =>
+  import('../sections').then((m) => ({ default: m.AdvancedOptions })),
+);
+const AppearanceOptions = lazy(() =>
+  import('../sections').then((m) => ({ default: m.AppearanceOptions })),
+);
 const Changelog = lazy(() => import('../sections').then((m) => ({ default: m.Changelog })));
-const ExperimentalOptions = lazy(() => import('../sections').then((m) => ({ default: m.ExperimentalOptions })));
-const LanguageOptions = lazy(() => import('../sections').then((m) => ({ default: m.LanguageOptions })));
+const ExperimentalOptions = lazy(() =>
+  import('../sections').then((m) => ({ default: m.ExperimentalOptions })),
+);
+const LanguageOptions = lazy(() =>
+  import('../sections').then((m) => ({ default: m.LanguageOptions })),
+);
 const Overview = lazy(() => import('../sections').then((m) => ({ default: m.Overview })));
 
-const sections = [
+const sections: { label: string; name: string; component: ComponentType<SectionProps> }[] = [
   { label: 'modals.main.settings.sections.order.title', name: 'order', component: Overview },
   {
     label: 'modals.main.settings.sections.appearance.navbar.title',
@@ -89,45 +120,26 @@ const sections = [
   { label: 'modals.main.settings.sections.about.title', name: 'about', component: About },
 ];
 
-function Settings(props) {
+export function Settings({ currentSubSection, onSubSectionChange, ...tabs }: Props) {
   const t = useT();
 
-  const translatedSections = useMemo(
-    () =>
-      sections.map((section) => ({
-        ...section,
-        translatedLabel: t(section.label),
-      })),
-    [t],
-  );
-
   return (
-    <Tabs
-      changeTab={(type) => props.changeTab(type)}
-      current="settings"
-      currentTab={props.currentTab}
-      onSectionChange={props.onSectionChange}
-      onSubSectionChange={props.onSubSectionChange}
-      currentSubSection={props.currentSubSection}
-      deepLinkData={props.deepLinkData}
-      navigationTrigger={props.navigationTrigger}
-      sections={sections}
-    >
-      {translatedSections.map(({ label, name, component: Component, translatedLabel }) => (
-        <div key={name} label={translatedLabel} name={name}>
+    <Tabs {...tabs} sections={sections}>
+      {sections.map(({ label, name, component: Section }) => (
+        <TabPanel key={name} label={t(label)} name={name}>
           <Suspense fallback={<SettingsLoader />}>
-            <div className="settings-content-wrapper">
-              <Component
-                currentSubSection={props.currentSubSection}
-                onSubSectionChange={props.onSubSectionChange}
+            <div className="h-full animate-[fadeIn_0.3s_ease-out_both]">
+              <Section
+                currentSubSection={currentSubSection}
+                onSubSectionChange={onSubSectionChange}
                 sectionName={name}
               />
             </div>
           </Suspense>
-        </div>
+        </TabPanel>
       ))}
     </Tabs>
   );
 }
 
-export default memo(Settings);
+export default Settings;

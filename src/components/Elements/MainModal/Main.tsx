@@ -37,8 +37,8 @@ const Library = lazy(() => import('../../../features/misc/views/Library'));
 const Discover = lazy(() => import('../../../features/misc/views/Discover'));
 
 const views: Record<string, ComponentType<Record<string, unknown>>> = {
-  [TAB_TYPES.SETTINGS]: Settings,
-  [TAB_TYPES.LIBRARY]: Library,
+  [TAB_TYPES.SETTINGS]: Settings as unknown as ComponentType<Record<string, unknown>>,
+  [TAB_TYPES.LIBRARY]: Library as unknown as ComponentType<Record<string, unknown>>,
   [TAB_TYPES.DISCOVER]: Discover,
 };
 
@@ -228,7 +228,7 @@ function MainModal({
     restore(history.current[next]!);
   };
 
-  const View = views[currentTab] ?? Settings;
+  const View = views[currentTab] ?? views[TAB_TYPES.SETTINGS]!;
 
   return (
     <div className="frame">

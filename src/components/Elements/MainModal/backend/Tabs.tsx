@@ -20,10 +20,15 @@ import { ReminderInfo } from '../components/ReminderInfo';
 import { SidebarToggle } from '../components/SidebarToggle';
 import { DIVIDER_LABELS, getIconComponent, TAB_TYPES } from '../constants/tabConfig';
 
-type Panel = ReactElement<{ label: string; name: string; children?: ReactNode }>;
+type PanelProps = { label: string; name: string; children?: ReactNode };
+type Panel = ReactElement<PanelProps>;
+
+export function TabPanel({ children }: PanelProps) {
+  return <>{children}</>;
+}
 type Section = { name: string; label: string };
 type Trigger = { type: string; data: unknown; timestamp: number } | null;
-type DeepLink = { section?: string; category?: string } | null | undefined;
+type DeepLink = { section?: string | null; category?: string } | null | undefined;
 
 type Props = {
   children: ReactNode;
@@ -118,7 +123,7 @@ export function Tabs({
   const panels = Children.toArray(children).filter(isValidElement) as Panel[];
   const first = panels[0]?.props;
 
-  const sectionByName = (name?: string) =>
+  const sectionByName = (name?: string | null) =>
     name ? sections?.find((section) => section.name === name) : undefined;
 
   const [currentName, setCurrentName] = useState(() => {
