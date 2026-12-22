@@ -1,12 +1,5 @@
 import { compressAccurately, filetoDataURL } from 'image-conversion';
-import {
-  useEffect,
-  useRef,
-  useState,
-  type ComponentType,
-  type DragEvent,
-  type ReactNode,
-} from 'react';
+import { useEffect, useRef, useState, type DragEvent, type ReactNode } from 'react';
 import { BiSolidFilm } from 'react-icons/bi';
 import {
   MdAddPhotoAlternate,
@@ -22,7 +15,7 @@ import Modal from 'react-modal';
 import { toast } from 'react-toastify';
 import { cn } from 'cn';
 import { Button } from 'components/Elements/Button';
-import { Tooltip as LegacyTooltip } from 'components/Elements';
+import { Hint } from 'components/Hint';
 import { Checkbox, Dropdown, FileUpload } from 'components/Form/Settings';
 import { useT } from 'contexts';
 import { useRawSetting } from 'lib/settings';
@@ -46,8 +39,6 @@ import {
 import { generateBlurHashDataUrl } from '../api/blurHash';
 import videoCheck from '../api/videoCheck';
 import { FolderTaggingModal } from './FolderTaggingModal';
-
-const Tooltip = LegacyTooltip as unknown as ComponentType<{ title: string; children: ReactNode }>;
 
 type Dimensions = { width: number; height: number };
 type Background = {
@@ -367,15 +358,17 @@ export function CustomSettings() {
                 {' '}
                 · {formatBytes(used)} / {formatBytes(quota)}
                 {percent > 80 && typeof navigator.storage?.persist === 'function' && (
-                  <Tooltip title={t(`${source}.persistent_storage_tooltip`)}>
-                    <button
-                      type="button"
-                      onClick={protect}
-                      className={cn(link, 'text-[13px] text-[#ff5c25]')}
-                    >
-                      {t(`${source}.protect_images`)}
-                    </button>
-                  </Tooltip>
+                  <Hint label={t(`${source}.persistent_storage_tooltip`)}>
+                    <div className="relative grid">
+                      <button
+                        type="button"
+                        onClick={protect}
+                        className={cn(link, 'text-[13px] text-[#ff5c25]')}
+                      >
+                        {t(`${source}.protect_images`)}
+                      </button>
+                    </div>
+                  </Hint>
                 )}
               </span>
             </span>
@@ -523,16 +516,18 @@ export function CustomSettings() {
                         )}
                       </div>
                     </div>
-                    <Tooltip title={t(`${source}.remove`)}>
-                      <button
-                        type="button"
-                        aria-label={t(`${source}.remove`)}
-                        onClick={() => change(() => deleteBackground(index))}
-                        className="absolute top-2 right-2 z-11 flex size-8 cursor-pointer items-center justify-center rounded-full border-0 bg-[rgb(255_71_87/90%)] text-white opacity-0 shadow-[0_2px_8px_rgb(0_0_0/30%)] transition-all duration-200 group-hover:opacity-100 group-has-checked:opacity-100 hover:scale-110 hover:bg-[rgb(255_71_87)] [&_svg]:text-[20px]"
-                      >
-                        <MdCancel />
-                      </button>
-                    </Tooltip>
+                    <Hint label={t(`${source}.remove`)}>
+                      <div className="relative grid">
+                        <button
+                          type="button"
+                          aria-label={t(`${source}.remove`)}
+                          onClick={() => change(() => deleteBackground(index))}
+                          className="absolute top-2 right-2 z-11 flex size-8 cursor-pointer items-center justify-center rounded-full border-0 bg-[rgb(255_71_87/90%)] text-white opacity-0 shadow-[0_2px_8px_rgb(0_0_0/30%)] transition-all duration-200 group-hover:opacity-100 group-has-checked:opacity-100 hover:scale-110 hover:bg-[rgb(255_71_87)] [&_svg]:text-[20px]"
+                        >
+                          <MdCancel />
+                        </button>
+                      </div>
+                    </Hint>
                   </div>
                 );
               })}

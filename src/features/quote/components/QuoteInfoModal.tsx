@@ -1,14 +1,12 @@
-import type { ComponentType, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { HiMiniArrowUpRight } from 'react-icons/hi2';
 import { MdCategory, MdClose, MdPerson, MdSource, MdWarning } from 'react-icons/md';
 import { useNavigate } from 'react-router';
 import { Button } from 'components/Elements/Button';
-import { Tooltip as LegacyTooltip } from 'components/Elements';
+import { Hint } from 'components/Hint';
 import { useT } from 'contexts';
 import { useSetting } from 'lib/settings';
 import type { QuoteData } from '../api/quoteLoader';
-
-const Tooltip = LegacyTooltip as unknown as ComponentType<{ title: string; children: ReactNode }>;
 
 const link =
   'inline-flex cursor-pointer items-center gap-1 text-[#ff5c25] no-underline transition-opacity duration-200 hover:underline hover:opacity-80 [&_svg]:text-[0.9rem] [&_svg]:transition-transform [&_svg]:duration-200 hover:[&_svg]:translate-x-0.5';
@@ -65,16 +63,18 @@ export default function QuoteInfoModal({ modalClose, quoteData }: Props) {
     <div className="flex w-[550px] flex-col gap-[15px] bg-modal-secondary p-[15px]">
       <div className="flex items-center justify-between">
         <h4 className="m-0 text-[1.25rem]">{t('widgets.quote.info.title')}</h4>
-        <Tooltip title={t('modals.welcome.buttons.close')}>
-          <button
-            type="button"
-            onClick={modalClose}
-            aria-label={t('modals.welcome.buttons.close')}
-            className="grid cursor-pointer place-items-center rounded-[8px] border-0 bg-transparent p-2 text-inherit transition-[background] duration-200 hover:bg-modal-active [&_svg]:text-[1.5rem]"
-          >
-            <MdClose />
-          </button>
-        </Tooltip>
+        <Hint label={t('modals.welcome.buttons.close')}>
+          <div className="relative grid">
+            <button
+              type="button"
+              onClick={modalClose}
+              aria-label={t('modals.welcome.buttons.close')}
+              className="grid cursor-pointer place-items-center rounded-[8px] border-0 bg-transparent p-2 text-inherit transition-[background] duration-200 hover:bg-modal-active [&_svg]:text-[1.5rem]"
+            >
+              <MdClose />
+            </button>
+          </div>
+        </Hint>
       </div>
       <div className="grid grid-cols-1 gap-6 py-4">
         {(quoteData.authorimg || quoteData.authorOccupation) && (

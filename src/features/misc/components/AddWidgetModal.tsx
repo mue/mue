@@ -1,12 +1,10 @@
-import { useState, type ComponentType, type ReactNode } from 'react';
+import { useState } from 'react';
 import { MdCheck, MdClose, MdWidgets } from 'react-icons/md';
 import { cn } from 'cn';
 import { Button } from 'components/Elements/Button';
-import { Tooltip as LegacyTooltip } from 'components/Elements';
+import { Hint } from 'components/Hint';
 import { useT } from 'contexts';
 import type { CustomWidget } from './CustomWidgetList';
-
-const Tooltip = LegacyTooltip as unknown as ComponentType<{ title: string; children: ReactNode }>;
 
 const section = 'modals.main.settings.sections.advanced.custom_widget';
 const places = ['center', 'top-left', 'top-right', 'bottom-left', 'bottom-right'];
@@ -32,16 +30,18 @@ export function AddWidgetModal({ error, editing, onSave, onClose }: Props) {
     <div className="addLinkModal">
       <div className="shareHeader">
         <span className="title">{t(`${section}.${editing ? 'edit' : 'new'}`)}</span>
-        <Tooltip title={t('modals.main.settings.buttons.close')}>
-          <button
-            type="button"
-            className="close float-none! grid! h-auto! bg-transparent! shadow-none!"
-            onClick={onClose}
-            aria-label={t('modals.main.settings.buttons.close')}
-          >
-            <MdClose />
-          </button>
-        </Tooltip>
+        <Hint label={t('modals.main.settings.buttons.close')}>
+          <div className="relative grid">
+            <button
+              type="button"
+              className="close float-none! grid! h-auto! bg-transparent! shadow-none!"
+              onClick={onClose}
+              aria-label={t('modals.main.settings.buttons.close')}
+            >
+              <MdClose />
+            </button>
+          </div>
+        </Hint>
       </div>
       <div className="quicklinkModalTextbox">
         <div className="text-field col-span-2">

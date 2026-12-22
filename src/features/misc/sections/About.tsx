@@ -1,11 +1,11 @@
-import { useEffect, useState, type ComponentType, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { BiDonateHeart } from 'react-icons/bi';
 import { FaDiscord } from 'react-icons/fa';
 import { MdContactPage, MdEmail } from 'react-icons/md';
 import { SiX } from 'react-icons/si';
 import logo from 'assets/icons/mue_about.png';
 import { Button } from 'components/Elements/Button';
-import { Tooltip as LegacyTooltip } from 'components/Elements';
+import { Hint } from 'components/Hint';
 import {
   API_URL,
   DISCORD_SERVER,
@@ -21,8 +21,6 @@ import {
 import { useT } from 'contexts';
 import { useSetting } from 'lib/settings';
 import others from 'utils/data/other_contributors.json';
-
-const Tooltip = LegacyTooltip as unknown as ComponentType<{ title: string; children: ReactNode }>;
 
 const section = 'modals.main.settings.sections.about';
 const repo = `${ORG_NAME}/${REPO_NAME}`;
@@ -55,11 +53,13 @@ function Link({ href, children }: { href: string; children: ReactNode }) {
 
 function Avatars({ people }: { people: Person[] }) {
   return people.map(({ login, avatar }) => (
-    <Tooltip title={login} key={login}>
-      <Link href={`https://github.com/${login}`}>
-        <img draggable={false} src={avatar} alt={login} />
-      </Link>
-    </Tooltip>
+    <Hint label={login} key={login}>
+      <div className="relative grid">
+        <Link href={`https://github.com/${login}`}>
+          <img draggable={false} src={avatar} alt={login} />
+        </Link>
+      </div>
+    </Hint>
   ));
 }
 
