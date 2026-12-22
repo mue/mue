@@ -133,6 +133,9 @@
       "settings": {
         "enabled": "Etkinleştir",
         "additional_settings": "Ek Ayarlar",
+        "slider": {
+          "edit": "Edit value for {title}"
+        },
         "select_options": "Select options...",
         "select_date": "Select Date",
         "previous_month": "Previous month",

@@ -1,4 +1,12 @@
-import { useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
+import {
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+  type MouseEvent,
+  type ReactNode,
+} from 'react';
+import { MdEdit } from 'react-icons/md';
 import { toast } from 'react-toastify';
 import { useT } from 'contexts';
 import { setRawSetting, useRawSetting } from 'lib/settings';
@@ -36,6 +44,7 @@ export function Slider({
   const fallback = Number(props.default ?? 0);
   const value = Number(useRawSetting(name) || fallback);
   const [hover, setHover] = useState<{ value: number; position: number } | null>(null);
+  const [draft, setDraft] = useState<string | null>(null);
   const animation = useRef(0);
   const input = useRef<HTMLInputElement>(null);
   const percent = (position: number) => ((position - min) / (max - min)) * 100;
@@ -45,6 +54,22 @@ export function Slider({
     setRawSetting(name, String(clamped));
     onChange?.(clamped);
     announce({ category, element });
+  };
+
+  const commit = () => {
+    if (draft === null) return;
+    const typed = Number(draft);
+    setDraft(null);
+    if (draft.trim() === '' || Number.isNaN(typed)) return;
+    change(Math.round(typed / step) * step);
+  };
+
+  const editKey = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === 'Enter') event.currentTarget.blur();
+    if (event.key === 'Escape' && draft !== null) {
+      event.stopPropagation();
+      setDraft(null);
+    }
   };
 
   const reset = () => {
@@ -76,7 +101,29 @@ export function Slider({
   return (
     <div className="mb-[30px] w-[300px]">
       <div className="mb-3 flex items-center justify-between">
-        <span className="text-[1rem] font-semibold text-glass-foreground">{value}</span>
+        <label className="group -ml-1.5 flex cursor-text items-center gap-1 rounded-md px-1.5 py-0.5 transition-colors focus-within:bg-modal-active hover:bg-modal-active">
+          <input
+            type="number"
+            inputMode="decimal"
+            value={draft ?? value}
+            min={min}
+            max={max}
+            step={step}
+            disabled={disabled}
+            aria-label={t('modals.main.settings.slider.edit', { title: title ?? '' })}
+            onChange={(event) => setDraft(event.target.value)}
+            onBlur={commit}
+            onKeyDown={editKey}
+            style={{ width: `${Math.max(String(draft ?? value).length, 2) + 1}ch` }}
+            className="appearance-none border-0 bg-transparent p-0 text-[1rem] font-semibold text-glass-foreground outline-none [appearance:textfield] [font-family:inherit] disabled:cursor-not-allowed [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+          />
+          {!disabled && (
+            <MdEdit
+              aria-hidden
+              className="text-[14px] text-glass-muted opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100"
+            />
+          )}
+        </label>
         <ResetLink
           onReset={reset}
           className="transition-all duration-200 hover:scale-105 [&_svg]:transition-transform [&_svg]:duration-200 hover:[&_svg]:rotate-180"

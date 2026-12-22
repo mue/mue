@@ -35,6 +35,7 @@ export function PreferencesWrapper({
           <Action>
             <Slider
               name={zoomSetting}
+              title={t('modals.main.settings.sections.appearance.accessibility.widget_zoom')}
               min={10}
               max={400}
               default={100}

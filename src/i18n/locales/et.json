@@ -133,6 +133,9 @@
       "settings": {
         "enabled": "Lubatud",
         "additional_settings": "Lisaseaded",
+        "slider": {
+          "edit": "Edit value for {title}"
+        },
         "select_options": "Select options...",
         "select_date": "Select Date",
         "previous_month": "Previous month",
