@@ -1,9 +1,9 @@
-import { useEffect, useState, type ComponentType, type ReactNode } from 'react';
-import { MdOutlineAutoAwesome, MdOutlineKeyboardArrowRight, MdPhotoLibrary } from 'react-icons/md';
+import { useEffect, useState, type ComponentType } from 'react';
+import { MdOutlineAutoAwesome, MdPhotoLibrary } from 'react-icons/md';
 import { useNavigate } from 'react-router';
 import { toast } from 'react-toastify';
 import { Dropdown } from 'components/Form/Settings';
-import { Header } from 'components/Layout/Settings';
+import { Header, Section } from 'components/Layout/Settings';
 import variables from 'config/variables';
 import { useT } from 'contexts';
 import { useRawSetting, useSetting } from 'lib/settings';
@@ -23,42 +23,7 @@ const CustomSettings = LegacyCustomSettings as ComponentType;
 const background = 'modals.main.settings.sections.background';
 const generated = ['colour', 'random_colour', 'random_gradient'];
 
-type CardProps = {
-  icon: ReactNode;
-  title: string;
-  subtitle: string;
-  onClick: () => void;
-  action?: ReactNode;
-};
-
-function NavigationCard({ icon, title, subtitle, onClick, action }: CardProps) {
-  return (
-    <div
-      className="moreSettings"
-      role="button"
-      tabIndex={0}
-      onClick={onClick}
-      onKeyDown={(event) => {
-        if (event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')) {
-          event.preventDefault();
-          onClick();
-        }
-      }}
-    >
-      <div className="left">
-        {icon}
-        <div className="content">
-          <span className="title">{title}</span>
-          <span className="subtitle">{subtitle}</span>
-        </div>
-      </div>
-      <div className="action">{action || <MdOutlineKeyboardArrowRight />}</div>
-    </div>
-  );
-}
-
-const isOffline = () =>
-  navigator.onLine === false || localStorage.getItem('offlineMode') === 'true';
+const isOffline = () => navigator.onLine === false || localStorage.getItem('offlineMode') === 'true';
 
 type Props = {
   currentSubSection?: string | null;
@@ -184,7 +149,7 @@ export function BackgroundOptions({ currentSubSection, onSubSectionChange, secti
         category="background"
         element="#backgroundImage"
       />
-      <NavigationCard
+      <Section
         icon={<MdPhotoLibrary />}
         title={t(`${background}.source.title`)}
         subtitle={t(`${background}.source.subtitle`)}
@@ -201,7 +166,7 @@ export function BackgroundOptions({ currentSubSection, onSubSectionChange, secti
       />
       {showEffects && (
         <>
-          <NavigationCard
+          <Section
             icon={<MdOutlineAutoAwesome />}
             title={t(`${background}.effects.title`)}
             subtitle={t(`${background}.effects.subtitle`)}

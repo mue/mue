@@ -6,33 +6,30 @@ type Props = {
   subtitle?: ReactNode;
   icon?: ReactNode;
   onClick?: () => void;
+  action?: ReactNode;
   children?: ReactNode;
 };
 
-export function Section({ title, subtitle, icon, onClick, children }: Props) {
+export function Section({ title, subtitle, icon, onClick, action, children }: Props) {
   return (
-    <div
-      className="moreSettings"
-      role="button"
-      tabIndex={0}
-      onClick={onClick}
-      onKeyDown={(event) => {
-        if (event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')) {
-          event.preventDefault();
-          onClick?.();
-        }
-      }}
-    >
-      <div className="left">
+    <div className="moreSettings" role="presentation" onClick={onClick}>
+      <button
+        type="button"
+        className="left m-0 cursor-pointer rounded-[12px] border-0 bg-transparent p-0 text-start text-inherit [font:inherit] focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-glass-foreground"
+      >
         {icon}
-        <div className="content">
+        <span className="content">
           <span className="title">{title}</span>
           <span className="subtitle">{subtitle}</span>
-        </div>
-      </div>
+        </span>
+      </button>
       <div className="action">
-        {children}
-        <MdOutlineKeyboardArrowRight />
+        {action ?? (
+          <>
+            {children}
+            <MdOutlineKeyboardArrowRight />
+          </>
+        )}
       </div>
     </div>
   );
