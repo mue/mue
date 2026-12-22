@@ -63,8 +63,8 @@ test('turns widgets off and on from settings', async ({ page }) => {
   ] as const) {
     await page.evaluate((h) => (location.hash = h), hash);
     await page.getByRole('button', { name: 'Hide' }).click();
-    await expect(page.locator(selector)).toHaveCount(0);
+    await expect(page.locator('#widgets').locator(selector)).toHaveCount(0);
     await page.getByRole('button', { name: 'Show' }).click();
-    await expect(page.locator(selector)).toHaveCount(1);
+    await expect(page.locator('#widgets').locator(selector)).toHaveCount(1);
   }
 });
