@@ -161,7 +161,7 @@ export async function withAuthor(quote: QuoteData): Promise<QuoteData> {
   };
 }
 
-function prefetch(queue: QueueManager) {
+function prefetch(queue: QueueManager<QuoteData>) {
   setTimeout(() => {
     Promise.all(
       Array.from({ length: queue.getSpaceNeeded() }, () => {
@@ -171,7 +171,7 @@ function prefetch(queue: QueueManager) {
     )
       .then((quotes) => {
         const valid = quotes.filter(Boolean);
-        if (valid.length) queue.push(valid);
+        if (valid.length) queue.push(valid as QuoteData[]);
       })
       .catch((error) => console.error('Failed to prefetch quotes:', error));
   }, 100);
@@ -200,10 +200,10 @@ export async function loadQuote(show: (quote: QuoteData) => void) {
     return show({ quote, author, ...data });
   }
 
-  const queue = new QueueManager('quoteQueue', 3);
+  const queue = new QueueManager<QuoteData>('quoteQueue', 3);
   let current: QuoteData;
   if (queue.getQueue().length > 0) {
-    current = queue.shift();
+    current = queue.shift() as QuoteData;
     show(current);
   } else {
     current = selectQuote();
