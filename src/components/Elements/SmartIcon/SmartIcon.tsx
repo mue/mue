@@ -27,8 +27,8 @@ export function SmartIcon({ item, size = 32, fallbackChain, className }: Props) 
     );
   }
 
-  const found: string | string[] = IconService.getIconUrl(item, fallbackChain);
-  const urls = Array.isArray(found) ? found : [found];
+  const found = IconService.getIconUrl(item, fallbackChain);
+  const urls = found === null ? [] : Array.isArray(found) ? found : [found];
   const url = item.iconType === 'letter' ? undefined : urls[index];
 
   if (!url) {
