@@ -1,10 +1,9 @@
 import maplibregl, { type LngLatBoundsLike } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { useEffect, useRef, useState } from 'react';
-import { cn } from 'cn';
 import variables from 'config/variables';
 import { useT } from 'contexts';
-import './locationMap.scss';
+import { mapContainer, mapSection } from './mapClasses';
 
 type Theme = 'light' | 'dark';
 type Props = { latitude: number; longitude: number; compact?: boolean; crosshair?: boolean };
@@ -35,7 +34,6 @@ function resolveTheme(): Theme {
 
 function createMarker(theme: Theme, compact: boolean) {
   const marker = document.createElement('div');
-  marker.className = cn('location-map-marker', compact && 'location-map-marker--compact');
   Object.assign(marker.style, {
     width: compact ? '8px' : '12px',
     height: compact ? '8px' : '12px',
@@ -163,24 +161,21 @@ export function LocationMap({ latitude, longitude, compact = false, crosshair = 
   }, [compact, bounds, crosshair, latitude, longitude, theme]);
 
   return (
-    <div className={cn('location-map-section', compact && 'location-map-section--compact')}>
+    <div className={mapSection(compact)}>
       <a
         href={`${variables.constants.OPENSTREETMAP_URL}/?mlat=${latitude}&mlon=${longitude}`}
         target="_blank"
         rel="noopener noreferrer"
+        className="block"
       >
         <div
           ref={container}
-          className={cn(
-            'location-map-container',
-            compact && 'location-map-container--compact',
-            crosshair && 'location-map-container--crosshair',
-          )}
+          className={mapContainer(compact, crosshair)}
           aria-label={t('common.alt_text.location')}
         />
       </a>
       {!compact && (
-        <div className="map-copyright">
+        <div className="mt-2 flex flex-wrap gap-[5px] text-[0.75em] [&_a]:text-glass-muted [&_a]:no-underline [&_a:hover]:underline">
           {credits.map(([href, label], index) => (
             <span key={href} className="contents">
               {index > 0 && ' • '}

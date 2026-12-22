@@ -22,6 +22,7 @@ import variables from 'config/variables';
 import { useT } from 'contexts';
 import { getSetting, useSetting } from 'lib/settings';
 import { getProxiedImageUrl } from 'utils/marketplace';
+import { mapContainer, mapSection } from './mapClasses';
 import type { PhotoInfo } from '../api/transition';
 import { addUTMParams, getAttributionConfig } from '../utils/attributionHelper';
 import { ExcludeModal } from './ExcludeModal';
@@ -341,8 +342,8 @@ function PhotoInformation({ info }: { info: Info; api?: string; url?: string }) 
               {showMap && (
                 <Suspense
                   fallback={
-                    <div className="location-map-section location-map-section--compact">
-                      <div className="location-map-container location-map-container--compact" />
+                    <div className={mapSection(true)}>
+                      <div className={mapContainer(true)} />
                     </div>
                   }
                 >
@@ -373,7 +374,7 @@ function PhotoInformation({ info }: { info: Info; api?: string; url?: string }) 
           <div className="hidden w-full flex-col opacity-0 transition-[opacity,translate] -translate-y-2.5 delay-100 duration-600 group-hover/photo:mt-2.5 group-hover/photo:grid group-hover/photo:translate-y-0 group-hover/photo:grid-cols-[auto_auto] group-hover/photo:gap-2.5 group-hover/photo:opacity-100 motion-reduce:transition-none">
             {showMap && (
               <div className={cn(next(), 'col-span-full')}>
-                <Suspense fallback={<div className="location-map-container" />}>
+                <Suspense fallback={<div className={mapContainer()} />}>
                   <LocationMap latitude={latitude} longitude={longitude} crosshair={crosshair} />
                 </Suspense>
               </div>
