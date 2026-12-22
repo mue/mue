@@ -69,7 +69,7 @@ const compare: Record<string, (a: Background, b: Background) => number> = {
 const link =
   'ms-[5px] cursor-pointer border-0 bg-transparent p-0 underline transition-opacity duration-200 hover:opacity-80';
 const corner =
-  'absolute top-2 right-2 z-2 flex items-center justify-center rounded-[4px] bg-black/60 p-1 [&_svg]:text-[20px] [&_svg]:text-white';
+  'absolute top-2 right-2 z-2 flex items-center justify-center rounded-[4px] bg-black/60 p-1 [&_svg]:text-[20px] [&_svg]:text-white transition-opacity duration-200 group-hover:opacity-0 group-has-checked:opacity-0';
 
 const sizeOf = (list: Background[]) =>
   list.reduce(
@@ -549,16 +549,17 @@ export function CustomSettings() {
                       </div>
                     </div>
                     <Hint label={t(`${source}.remove`)}>
-                      <div className="relative grid">
-                        <button
-                          type="button"
-                          aria-label={t(`${source}.remove`)}
-                          onClick={() => change(() => deleteBackground(index))}
-                          className="absolute top-2 right-2 z-11 flex size-8 cursor-pointer items-center justify-center rounded-full border-0 bg-[rgb(255_71_87/90%)] text-white opacity-0 shadow-[0_2px_8px_rgb(0_0_0/30%)] transition-all duration-200 group-hover:opacity-100 group-has-checked:opacity-100 hover:scale-110 hover:bg-[rgb(255_71_87)] [&_svg]:text-[20px]"
-                        >
-                          <MdCancel />
-                        </button>
-                      </div>
+                      <button
+                        type="button"
+                        aria-label={t(`${source}.remove`)}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          void change(() => deleteBackground(index));
+                        }}
+                        className="absolute top-2 right-2 z-11 flex size-8 cursor-pointer items-center justify-center rounded-full border-0 bg-[rgb(255_71_87/90%)] text-white opacity-0 shadow-[0_2px_8px_rgb(0_0_0/30%)] transition-all duration-200 group-hover:opacity-100 group-has-checked:opacity-100 hover:scale-110 hover:bg-[rgb(255_71_87)] [&_svg]:text-[20px]"
+                      >
+                        <MdCancel />
+                      </button>
                     </Hint>
                   </div>
                 );
