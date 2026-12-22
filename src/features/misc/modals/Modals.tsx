@@ -120,16 +120,17 @@ export function Modals() {
 
   const closeWelcome = async () => {
     localStorage.setItem('showWelcome', 'false');
+    localStorage.setItem('justCompletedWelcome', 'true');
     setWelcomeModal(false);
     await installDefaultPack();
     EventBus.emit('refresh', 'widgetsWelcomeDone');
     EventBus.emit('refresh', 'widgets');
-    EventBus.emit('refresh', 'backgroundwelcome');
   };
 
   const previewWelcome = () => {
     localStorage.setItem('showWelcome', 'false');
     localStorage.setItem('welcomePreview', 'true');
+    localStorage.setItem('justCompletedWelcome', 'true');
     setWelcomeModal(false);
     setPreview(true);
     EventBus.emit('refresh', 'widgetsWelcome');
@@ -187,8 +188,8 @@ export function Modals() {
         closeTimeoutMS={300}
         onRequestClose={() => closeWelcome()}
         isOpen={welcomeModal}
-        className="Modal mainModal bg-background"
-        overlayClassName="Overlay mainModal"
+        className="Modal welcomemodal mainModal bg-background"
+        overlayClassName="Overlay welcomeOverlay"
         shouldCloseOnOverlayClick={false}
         ariaHideApp={false}
       >

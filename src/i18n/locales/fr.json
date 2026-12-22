@@ -914,7 +914,11 @@
       "sections": {
         "intro": {
           "title": "Bienvenue sur Mue Tab",
+          "subtitle": "Your new tab, your way",
           "description": "Merci d'avoir installé Mue, nous espérons que vous apprécierez votre expérience avec notre extension.",
+          "name_label": "So, what should we call you?",
+          "name_placeholder": "Name",
+          "name_helper": "We'll use this in your tab",
           "notices": {
             "discord_title": "Rejoignez notre Discord",
             "discord_description": "Discutez avec la communauté Mue et les développeurs",
@@ -967,7 +971,9 @@
         "preview": "Aperçu",
         "previous": "Précédent",
         "close": "Fermer",
-        "finish": "Terminer"
+        "finish": "Terminer",
+        "continue": "Continue",
+        "skip": "Skip"
       },
       "preview": {
         "description": "Vous êtes actuellement en mode aperçu. Les paramètres seront réinitialisés à la fermeture de cet onglet.",

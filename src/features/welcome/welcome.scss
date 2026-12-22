@@ -3,3 +3,26 @@
 .welcomeContent {
   @extend %tabText;
 }
+
+.welcomemodal.ReactModal__Content {
+  transform: scale(1);
+  opacity: 1;
+
+  &--before-close {
+    opacity: 0;
+    transition: opacity 0.3s ease-out;
+  }
+}
+
+.welcomeOverlay {
+  background-color: rgb(0 0 0 / 90%) !important;
+
+  &.ReactModal__Overlay {
+    opacity: 1;
+    transition: opacity 0.3s ease-out;
+  }
+
+  &.ReactModal__Overlay--before-close {
+    opacity: 0;
+  }
+}

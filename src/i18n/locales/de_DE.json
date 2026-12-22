@@ -914,7 +914,11 @@
       "sections": {
         "intro": {
           "title": "Willkommen bei Mue Tab",
+          "subtitle": "Your new tab, your way",
           "description": "Vielen Dank für die Installation, wir wünschen Ihnen viel Spaß mit unserer Erweiterung.",
+          "name_label": "So, what should we call you?",
+          "name_placeholder": "Name",
+          "name_helper": "We'll use this in your tab",
           "notices": {
             "discord_title": "Unserem Discord beitreten",
             "discord_description": "Sprechen Sie mit der Mue-Community und den Entwicklern",
@@ -967,7 +971,9 @@
         "preview": "Vorschau",
         "previous": "Zurück",
         "close": "Schließen",
-        "finish": "Fertig"
+        "finish": "Fertig",
+        "continue": "Continue",
+        "skip": "Skip"
       },
       "preview": {
         "description": "Sie befinden sich derzeit im Vorschaumodus. Die Einstellungen werden beim Schließen dieser Registerkarte zurückgesetzt.",

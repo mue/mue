@@ -914,7 +914,11 @@
       "sections": {
         "intro": {
           "title": "Добро пожаловать в Mue Tab",
+          "subtitle": "Your new tab, your way",
           "description": "Спасибо за установку Mue, мы надеемся, что вам понравится ваше время с нашим расширением.",
+          "name_label": "So, what should we call you?",
+          "name_placeholder": "Name",
+          "name_helper": "We'll use this in your tab",
           "notices": {
             "discord_title": "Присоединяйтесь к нашему дискорду",
             "discord_description": "Поговорите с сообществом Mue и разработчиками",
@@ -967,7 +971,9 @@
         "preview": "Preview",
         "previous": "Previous",
         "close": "Закрыть",
-        "finish": "Завершить"
+        "finish": "Завершить",
+        "continue": "Continue",
+        "skip": "Skip"
       },
       "preview": {
         "description": "You are currently in preview mode. Settings will be reset on closing this tab.",

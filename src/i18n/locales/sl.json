@@ -914,7 +914,11 @@
       "sections": {
         "intro": {
           "title": "Dobrodošli v Mue Tab",
+          "subtitle": "Your new tab, your way",
           "description": "Hvala, ker ste namestili Mue, upamo, da boste uživali v našem razširitvi.",
+          "name_label": "So, what should we call you?",
+          "name_placeholder": "Name",
+          "name_helper": "We'll use this in your tab",
           "notices": {
             "discord_title": "Pridružite se našemu Discordu",
             "discord_description": "Pogovarjajte se s skupnostjo in razvijalci Mue",
@@ -967,7 +971,9 @@
         "preview": "Predogled",
         "previous": "Nazaj",
         "close": "Zapri",
-        "finish": "Končaj"
+        "finish": "Končaj",
+        "continue": "Continue",
+        "skip": "Skip"
       },
       "preview": {
         "description": "Trenutno ste v načinu predogleda. Nastavitve bodo ob zapiranju tega zavihka ponastavljene.",

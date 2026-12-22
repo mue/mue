@@ -50,8 +50,6 @@ export default function Background() {
     if (loading.current) return;
     loading.current = true;
     try {
-      const welcome = localStorage.getItem('welcomeTab') && readCache('welcomeImage');
-      if (welcome) return setData(welcome);
       const next = await getBackgroundData();
       if (next) {
         setData(next);
@@ -85,11 +83,7 @@ export default function Background() {
 
   useEffect(() => {
     const handle = (event: string) => {
-      if (event === 'welcomeLanguage') {
-        localStorage.setItem('welcomeImage', JSON.stringify(latest.current));
-      } else if (REFRESH_EVENTS.includes(event)) {
-        refresh();
-      }
+      if (REFRESH_EVENTS.includes(event)) refresh();
     };
     EventBus.on('refresh', handle);
     return () => EventBus.off('refresh', handle);

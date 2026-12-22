@@ -36,6 +36,37 @@ body {
     align-items: center;
     gap: 20px;
     animation: fadeIn 1s;
+
+    &.fade-in-widgets {
+      animation: none;
+
+      > * {
+        opacity: 0;
+        animation: fadeInWidget 0.8s ease-out forwards;
+      }
+
+      @for $i from 1 through 6 {
+        > :nth-child(#{$i}) {
+          animation-delay: #{0.1 + $i * 0.2}s;
+        }
+      }
+    }
+
+    &.behind-welcome {
+      animation: none;
+    }
+  }
+
+  @keyframes fadeInWidget {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   &.no-textBorder {
@@ -93,7 +124,7 @@ body {
   font-style: normal;
   font-display: swap;
   font-weight: 400;
-  src: url("../../node_modules/@fontsource/lexend-deca/files/lexend-deca-latin-400-normal.woff2")
+  src: url('../../node_modules/@fontsource/lexend-deca/files/lexend-deca-latin-400-normal.woff2')
     format('woff2');
   /* stylelint-disable-next-line unit-no-unknown */
   unicode-range:
@@ -106,7 +137,7 @@ body {
   font-style: normal;
   font-display: swap;
   font-weight: 400;
-  src: url("../../node_modules/@fontsource/lexend-deca/files/lexend-deca-latin-ext-400-normal.woff2")
+  src: url('../../node_modules/@fontsource/lexend-deca/files/lexend-deca-latin-ext-400-normal.woff2')
     format('woff2');
   /* stylelint-disable-next-line unit-no-unknown */
   unicode-range:
@@ -119,7 +150,7 @@ body {
   font-style: normal;
   font-display: swap;
   font-weight: 400;
-  src: url("../../node_modules/@fontsource/lexend-deca/files/lexend-deca-vietnamese-400-normal.woff2")
+  src: url('../../node_modules/@fontsource/lexend-deca/files/lexend-deca-vietnamese-400-normal.woff2')
     format('woff2');
   /* stylelint-disable-next-line unit-no-unknown */
   unicode-range:

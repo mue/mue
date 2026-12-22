@@ -914,7 +914,11 @@
       "sections": {
         "intro": {
           "title": "Selamat datang di Mue Tab",
+          "subtitle": "Your new tab, your way",
           "description": "Terima kasih sudah menginstal Mue, kami harap Anda dapat menikmati pengalaman bersama Mue",
+          "name_label": "So, what should we call you?",
+          "name_placeholder": "Name",
+          "name_helper": "We'll use this in your tab",
           "notices": {
             "discord_title": "Join our Discord",
             "discord_description": "Talk with the Mue community and developers",
@@ -967,7 +971,9 @@
         "preview": "Pratinjau",
         "previous": "Kembali",
         "close": "Tutup",
-        "finish": "Finish"
+        "finish": "Finish",
+        "continue": "Continue",
+        "skip": "Skip"
       },
       "preview": {
         "description": "Kamu dalam mode Pratinjau. Pengaturan akan direset ketika tab ini ditutup.",

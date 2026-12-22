@@ -914,7 +914,11 @@
       "sections": {
         "intro": {
           "title": "Ласкаво просимо до Mue Tab",
+          "subtitle": "Your new tab, your way",
           "description": "Дякуємо, що встановили Mue, сподіваємося, вам сподобається наше розширення.",
+          "name_label": "So, what should we call you?",
+          "name_placeholder": "Name",
+          "name_helper": "We'll use this in your tab",
           "notices": {
             "discord_title": "Приєднуйтесь до нашого Discord",
             "discord_description": "Поспілкуйтеся зі спільнотою та розробниками Mue",
@@ -967,7 +971,9 @@
         "preview": "Попередній перегляд",
         "previous": "Попередні",
         "close": "Закрити",
-        "finish": "Фініш"
+        "finish": "Фініш",
+        "continue": "Continue",
+        "skip": "Skip"
       },
       "preview": {
         "description": "Наразі ви перебуваєте в режимі попереднього перегляду. Після закриття цієї вкладки налаштування буде скинуто.",

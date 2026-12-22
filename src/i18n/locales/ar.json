@@ -914,7 +914,11 @@
       "sections": {
         "intro": {
           "title": "مرحبًا بك في Mue Tab",
+          "subtitle": "Your new tab, your way",
           "description": "شكرًا لتثبيت Mue، نأمل أن تستمتع بتجربتك مع إضافتنا.",
+          "name_label": "So, what should we call you?",
+          "name_placeholder": "Name",
+          "name_helper": "We'll use this in your tab",
           "notices": {
             "discord_title": "انضم إلى Discord الخاص بنا",
             "discord_description": "تحدث مع مجتمع Mue والمطورين",
@@ -967,7 +971,9 @@
         "preview": "معاينة",
         "previous": "السابق",
         "close": "إغلاق",
-        "finish": "إنهاء"
+        "finish": "إنهاء",
+        "continue": "Continue",
+        "skip": "Skip"
       },
       "preview": {
         "description": "أنت حاليًا في وضع المعاينة. سيتم إعادة تعيين الإعدادات عند إغلاق علامة التبويب.",

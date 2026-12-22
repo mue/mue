@@ -17,6 +17,7 @@ const showWelcome = () => settingsStore.getState().raw.showWelcome;
 export function Widgets() {
   const order = useSetting('order') as string[];
   const [welcome, setWelcome] = useState(showWelcome);
+  const [fadeIn, setFadeIn] = useState(false);
   const enabled = {
     time: useRawSetting('time') === 'true',
     greeting: useRawSetting('greeting') === 'true',
@@ -47,6 +48,10 @@ export function Widgets() {
       } else if (data === 'widgetsWelcomeDone') {
         setWelcome(showWelcome());
         window.onbeforeunload = null;
+        if (localStorage.getItem('justCompletedWelcome') === 'true') {
+          setFadeIn(true);
+          setTimeout(() => localStorage.removeItem('justCompletedWelcome'), 2000);
+        }
       }
     };
 
@@ -54,10 +59,11 @@ export function Widgets() {
     return () => EventBus.off('refresh', refresh);
   }, []);
 
-  if (welcome !== 'false') return <div id="widgets" />;
-
   return (
-    <div id="widgets">
+    <div
+      id="widgets"
+      className={welcome !== 'false' ? 'behind-welcome' : fadeIn ? 'fade-in-widgets' : undefined}
+    >
       <Suspense fallback={null}>
         {search && <Search />}
         {order.map((id, index) => (

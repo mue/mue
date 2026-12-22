@@ -914,7 +914,11 @@
       "sections": {
         "intro": {
           "title": "MUE தாவலுக்கு வருக",
+          "subtitle": "Your new tab, your way",
           "description": "MUE ஐ நிறுவியதற்கு நன்றி, எங்கள் நீட்டிப்புடன் உங்கள் நேரத்தை நீங்கள் அனுபவிப்பீர்கள் என்று நம்புகிறோம்.",
+          "name_label": "So, what should we call you?",
+          "name_placeholder": "Name",
+          "name_helper": "We'll use this in your tab",
           "notices": {
             "discord_title": "எங்கள் கருத்து வேறுபாட்டில் சேரவும்",
             "discord_description": "MUE சமூகம் மற்றும் டெவலப்பர்களுடன் பேசுங்கள்",
@@ -967,7 +971,9 @@
         "preview": "முன்னோட்டம்",
         "previous": "முந்தைய",
         "close": "மூடு",
-        "finish": "முடிக்க"
+        "finish": "முடிக்க",
+        "continue": "Continue",
+        "skip": "Skip"
       },
       "preview": {
         "description": "நீங்கள் தற்போது முன்னோட்ட பயன்முறையில் இருக்கிறீர்கள். இந்த தாவலை மூடுவதற்கு அமைப்புகள் மீட்டமைக்கப்படும்.",

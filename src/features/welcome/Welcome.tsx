@@ -1,120 +1,97 @@
-import { useState } from 'react';
-import { MdArrowBackIosNew, MdArrowForwardIos, MdOutlinePreview } from 'react-icons/md';
-import addFiles from 'assets/icons/undraw_add_files_modified.svg';
-import aroundTheWorld from 'assets/icons/undraw_around_the_world_modified.svg';
-import celebration from 'assets/icons/undraw_celebration.svg';
-import darkMode from 'assets/icons/undraw_dark_mode.svg';
-import makingArt from 'assets/icons/undraw_making_art.svg';
-import privateData from 'assets/icons/undraw_private_data_modified.svg';
-import upgrade from 'assets/icons/undraw_upgrade_modified.svg';
-import { cn } from 'cn';
+import { useState, type ChangeEvent } from 'react';
+import { FaDiscord, FaGithub, FaTwitter } from 'react-icons/fa';
+import logo from 'assets/icons/mue_about.png';
 import { Button } from 'components/Elements/Button';
+import variables from 'config/variables';
 import { useT } from 'contexts';
-import { ChooseLanguage } from './steps/ChooseLanguage';
-import { Final } from './steps/Final';
-import { ImportSettings, type ImportedSetting } from './steps/ImportSettings';
-import { Intro } from './steps/Intro';
-import { PrivacyOptions } from './steps/PrivacyOptions';
-import { StyleSelection } from './steps/StyleSelection';
-import { ThemeSelection } from './steps/ThemeSelection';
+import EventBus from 'utils/eventbus';
 import './welcome.scss';
 
-const images = [
-  [celebration, 'celebration'],
-  [aroundTheWorld, 'around_the_world'],
-  [addFiles, 'add_files'],
-  [darkMode, 'dark_mode'],
-  [makingArt, 'making_art'],
-  [privateData, 'private_data'],
-  [upgrade, 'upgrade'],
-] as const;
-const last = images.length - 1;
+const continueStyle = {
+  minWidth: 120,
+  padding: '0.75rem 2rem',
+  fontSize: '1rem',
+  borderRadius: 10,
+};
 
 type Props = { modalClose: () => void; modalSkip: () => void };
 
+const { DISCORD_SERVER, ORG_NAME, TWITTER_HANDLE } = variables.constants;
+const links = [
+  [`https://discord.gg/${DISCORD_SERVER}`, FaDiscord, 'Discord'],
+  [`https://github.com/${ORG_NAME}`, FaGithub, 'GitHub'],
+  [`https://twitter.com/${TWITTER_HANDLE}`, FaTwitter, 'Twitter'],
+] as const;
+
 export function Welcome({ modalClose, modalSkip }: Props) {
   const t = useT();
-  const [step, setStep] = useState(() =>
-    Math.min(Number(localStorage.getItem('welcomeTab')) || 0, last),
-  );
-  const [imported, setImported] = useState<ImportedSetting[]>([]);
+  const [name, setName] = useState('');
 
-  const goTo = (next: number) => {
-    setStep(next);
-    localStorage.setItem('bgtransition', 'true');
-    localStorage.removeItem('welcomeTab');
+  const changeName = (event: ChangeEvent<HTMLInputElement>) => {
+    const value = event.target.value;
+    setName(value);
+    if (value.trim()) localStorage.setItem('greetingName', value.trim());
+    else localStorage.removeItem('greetingName');
+    EventBus.emit('refresh', 'greeting');
   };
 
-  const steps = [
-    <Intro key="intro" />,
-    <ChooseLanguage key="language" />,
-    <ImportSettings
-      key="import"
-      onImport={(settings) => {
-        setImported(settings);
-        goTo(last);
-      }}
-    />,
-    <ThemeSelection key="theme" />,
-    <StyleSelection key="style" />,
-    <PrivacyOptions key="privacy" />,
-    <Final key="final" goTo={goTo} imported={imported} />,
-  ];
-  const [image, alt] = images[step]!;
-
   return (
-    <div className="welcomeContent grid h-[80vh] w-[clamp(60vw,1200px,90vw)] grid-cols-2 grid-rows-1 gap-0 bg-background">
-      <section className="flex items-center justify-center bg-modal">
+    <div className="welcomeContent relative flex h-[80vh] w-[clamp(60vw,1200px,90vw)] flex-col items-center justify-center bg-background text-glass-foreground">
+      <div className="mb-12">
         <img
-          className="h-auto w-[350px]"
-          alt={t(`common.alt_text.welcome.${alt}`)}
+          src={logo}
+          alt={t('common.alt_text.logo')}
+          className="absolute top-[50px] left-1/2 h-auto w-[50px] -translate-x-1/2"
           draggable={false}
-          src={image}
         />
-        <div className="fixed bottom-[50px] inline overflow-hidden text-center text-[18px] whitespace-nowrap">
-          {images.map((_, index) => (
-            <button
-              key={index}
-              type="button"
-              onClick={() => goTo(index)}
-              aria-current={index === step ? 'step' : undefined}
-              className={cn(
-                'm-[5px] inline-block cursor-pointer rounded-[10px_10px_0_0] border-0 border-b-2 border-solid border-[grey] bg-transparent px-5 py-2.5 text-inherit transition-all duration-200 ease-in-out [font:inherit] hover:rounded-[10px] hover:border-[#dd4038] hover:bg-[#dd4038]',
-                index === step && 'rounded-[10px] border-[#d21a11] bg-[#d21a11]',
-              )}
+      </div>
+      <div className="mb-12 flex w-full max-w-[400px] flex-col items-center gap-4">
+        <label htmlFor="welcome-name" className="text-[1rem] font-normal opacity-70">
+          {t('modals.welcome.sections.intro.name_label')}
+        </label>
+        <input
+          id="welcome-name"
+          type="text"
+          value={name}
+          onChange={changeName}
+          onKeyDown={(event) => event.key === 'Enter' && modalClose()}
+          placeholder={t('modals.welcome.sections.intro.name_placeholder')}
+          autoFocus
+          className="w-full rounded-[12px] border border-solid border-white/10 bg-white/3 px-6 py-4 text-center text-[1.1rem] text-inherit transition-all duration-200 [font-family:inherit] placeholder:opacity-40 focus:border-[rgba(210,26,17,0.5)] focus:bg-white/5 focus:shadow-[0_0_0_3px_rgba(210,26,17,0.1)] focus:outline-none"
+        />
+      </div>
+      <div className="flex items-center gap-8">
+        <button
+          type="button"
+          onClick={modalSkip}
+          className="cursor-pointer border-0 bg-transparent px-4 py-3 text-[1rem] text-inherit opacity-60 transition-opacity duration-200 [font-family:inherit] hover:opacity-100"
+        >
+          {t('modals.welcome.buttons.skip')}
+        </button>
+        <Button
+          type="settings"
+          label={t('modals.welcome.buttons.continue')}
+          onClick={modalClose}
+          style={continueStyle}
+        />
+      </div>
+      <div className="absolute bottom-8 flex flex-col items-center gap-1 text-[1rem] font-light opacity-40">
+        <div className="flex gap-2">
+          {links.map(([href, Icon, label]) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={label}
+              className="font-medium text-glass-foreground no-underline transition-all duration-200 hover:scale-110 hover:text-[#ff5c25]"
             >
-              <span>{index + 1}</span>
-            </button>
+              <Icon />
+            </a>
           ))}
         </div>
-      </section>
-      <section className="flex flex-col justify-between overflow-y-auto">
-        {steps[step]}
-        <div className="sticky bottom-0 z-999 flex justify-end gap-5 p-[25px] backdrop-blur-[2px]">
-          {step === 0 ? (
-            <Button
-              type="settings"
-              onClick={modalSkip}
-              icon={<MdOutlinePreview />}
-              label={t('modals.welcome.buttons.preview')}
-            />
-          ) : (
-            <Button
-              type="settings"
-              onClick={() => goTo(step - 1)}
-              icon={<MdArrowBackIosNew />}
-              label={t('modals.welcome.buttons.previous')}
-            />
-          )}
-          <Button
-            type="settings"
-            onClick={() => (step === last ? modalClose() : goTo(step + 1))}
-            icon={<MdArrowForwardIos />}
-            label={t(`modals.welcome.buttons.${step === last ? 'finish' : 'next'}`)}
-            iconPlacement="right"
-          />
-        </div>
-      </section>
+        <span>© {t('branding.author')}</span>
+      </div>
     </div>
   );
 }

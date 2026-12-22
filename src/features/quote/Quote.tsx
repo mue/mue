@@ -11,13 +11,7 @@ import { loadQuote, type QuoteData } from './api/quoteLoader';
 import { AuthorInfo, AuthorInfoLegacy } from './components/AuthorInfo';
 import QuoteInfoModal from './components/QuoteInfoModal';
 
-const RELOAD_EVENTS = [
-  'marketplacequoteuninstall',
-  'quoterefresh',
-  'language',
-  'other',
-  'welcomeLanguage',
-];
+const RELOAD_EVENTS = ['marketplacequoteuninstall', 'quoterefresh', 'language', 'other'];
 
 export function Quote() {
   const t = useT();

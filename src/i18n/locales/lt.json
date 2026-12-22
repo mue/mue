@@ -914,7 +914,11 @@
       "sections": {
         "intro": {
           "title": "Sveiki atvykę į Mue Tab",
+          "subtitle": "Your new tab, your way",
           "description": "Dėkojame, kad įdiegėte Mue, tikimės, kad mėgausitės mūsų plėtiniu.",
+          "name_label": "So, what should we call you?",
+          "name_placeholder": "Name",
+          "name_helper": "We'll use this in your tab",
           "notices": {
             "discord_title": "Prisijunkite prie mūsų Discord",
             "discord_description": "Bendraukite su Mue bendruomene ir kūrėjais",
@@ -967,7 +971,9 @@
         "preview": "Peržiūra",
         "previous": "Ankstesnis",
         "close": "Uždaryti",
-        "finish": "Baigti"
+        "finish": "Baigti",
+        "continue": "Continue",
+        "skip": "Skip"
       },
       "preview": {
         "description": "Šiuo metu esate peržiūros režime. Uždarius šį skirtuką, nustatymai bus atstatyti.",

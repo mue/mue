@@ -275,9 +275,7 @@ async function getCustomBackground(isOffline) {
  * Gets background data based on current configuration
  */
 export async function getBackgroundData() {
-  const isOffline =
-    localStorage.getItem('offlineMode') === 'true' ||
-    localStorage.getItem('showWelcome') === 'true';
+  const isOffline = localStorage.getItem('offlineMode') === 'true';
 
   const fav = safeParseJSON('favourite');
   if (fav) {

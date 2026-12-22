@@ -914,7 +914,11 @@
       "sections": {
         "intro": {
           "title": "Mue Tab'a Hoş Geldiniz",
+          "subtitle": "Your new tab, your way",
           "description": "Mue Tab'ı yüklediğiniz için teşekkür ederiz, umarız uzantımızla iyi vakit geçirirsiniz.",
+          "name_label": "So, what should we call you?",
+          "name_placeholder": "Name",
+          "name_helper": "We'll use this in your tab",
           "notices": {
             "discord_title": "Discord Kanalımıza Katılın",
             "discord_description": "Mue topluluğu ve geliştiricileri ile konuşun.",
@@ -967,7 +971,9 @@
         "preview": "Ön İzleme",
         "previous": "Öncesi",
         "close": "Kapat",
-        "finish": "Bitir"
+        "finish": "Bitir",
+        "continue": "Continue",
+        "skip": "Skip"
       },
       "preview": {
         "description": "Şu anda önizleme modundasınız. Bu sekme kapatıldığında ayarlar sıfırlanacak.",

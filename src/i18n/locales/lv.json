@@ -914,7 +914,11 @@
       "sections": {
         "intro": {
           "title": "Laipni lūdzam Mue cilnē",
+          "subtitle": "Your new tab, your way",
           "description": "Paldies, ka instalējāt Mue, mēs ceram, ka jums patiks mūsu paplašinājums.",
+          "name_label": "So, what should we call you?",
+          "name_placeholder": "Name",
+          "name_helper": "We'll use this in your tab",
           "notices": {
             "discord_title": "Pievienojieties mūsu Discord",
             "discord_description": "Sarunājieties ar Mue kopienu un izstrādātājiem",
@@ -967,7 +971,9 @@
         "preview": "Priekšskatīt",
         "previous": "Iepriekšējais",
         "close": "Aizvērt",
-        "finish": "Pabeigt"
+        "finish": "Pabeigt",
+        "continue": "Continue",
+        "skip": "Skip"
       },
       "preview": {
         "description": "Jūs pašlaik esat priekšskatījuma režīmā. Iestatījumi tiks atiestatīti, aizverot šo cilni.",

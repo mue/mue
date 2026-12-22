@@ -914,7 +914,11 @@
       "sections": {
         "intro": {
           "title": "Tere tulemast Mue Tabi",
+          "subtitle": "Your new tab, your way",
           "description": "Täname, et installisid Mue, loodame, et naudid meie laiendust.",
+          "name_label": "So, what should we call you?",
+          "name_placeholder": "Name",
+          "name_helper": "We'll use this in your tab",
           "notices": {
             "discord_title": "Liitu meie Discordiga",
             "discord_description": "Suhtle Mue kogukonna ja arendajatega",
@@ -967,7 +971,9 @@
         "preview": "Eelvaade",
         "previous": "Eelmine",
         "close": "Sulge",
-        "finish": "Lõpeta"
+        "finish": "Lõpeta",
+        "continue": "Continue",
+        "skip": "Skip"
       },
       "preview": {
         "description": "Oled praegu eelvaaterežiimis. Seaded lähtestatakse selle vahelehe sulgemisel.",

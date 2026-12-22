@@ -914,7 +914,11 @@
       "sections": {
         "intro": {
           "title": "欢迎使用 Mue 新标签插件",
+          "subtitle": "Your new tab, your way",
           "description": "感谢您的安装。祝您使用愉快。",
+          "name_label": "So, what should we call you?",
+          "name_placeholder": "Name",
+          "name_helper": "We'll use this in your tab",
           "notices": {
             "discord_title": "Join our Discord",
             "discord_description": "Talk with the Mue community and developers",
@@ -967,7 +971,9 @@
         "preview": "Preview",
         "previous": "上一步",
         "close": "关闭",
-        "finish": "Finish"
+        "finish": "Finish",
+        "continue": "Continue",
+        "skip": "Skip"
       },
       "preview": {
         "description": "You are currently in preview mode. Settings will be reset on closing this tab.",
