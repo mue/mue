@@ -1,43 +1,40 @@
-export const quotePackHandler = {
-  install: (packData, context) => {
-    const currentQuotes = JSON.parse(localStorage.getItem('quote_packs')) || [];
-    packData.quotes.forEach((quote) => {
-      currentQuotes.push(quote);
-    });
-    localStorage.setItem('quote_packs', JSON.stringify(currentQuotes));
+import { readJSON, writeJSON, type PackHandler } from 'utils/marketplace/types';
+
+type PackQuote = { quote: string; author: string };
+
+const clearQuoteState = () => {
+  for (const key of ['quotechange', 'quoteQueue', 'currentQuote']) localStorage.removeItem(key);
+};
+
+export const quotePackHandler: PackHandler = {
+  install: (pack) => {
+    writeJSON('quote_packs', [
+      ...readJSON<PackQuote[]>('quote_packs', []),
+      ...((pack.quotes ?? []) as PackQuote[]),
+    ]);
 
     if (localStorage.getItem('quoteType') !== 'quote_pack') {
-      localStorage.setItem('oldQuoteType', localStorage.getItem('quoteType'));
+      localStorage.setItem('oldQuoteType', String(localStorage.getItem('quoteType')));
     }
     localStorage.setItem('quoteType', 'quote_pack');
-    localStorage.removeItem('quotechange');
-    localStorage.removeItem('quoteQueue');
-    localStorage.removeItem('currentQuote');
-
+    clearQuoteState();
     return { refreshEvent: 'quote' };
   },
 
-  uninstall: (packData, context) => {
-    let installedContents = JSON.parse(localStorage.getItem('quote_packs')) || [];
+  uninstall: (pack) => {
+    const removed = (pack.quotes ?? []) as PackQuote[];
+    const remaining = readJSON<PackQuote[]>('quote_packs', []).filter(
+      (item) =>
+        !removed.some(({ quote, author }) => quote === item.quote && author === item.author),
+    );
+    writeJSON('quote_packs', remaining);
 
-    if (packData && packData.quotes) {
-      installedContents = installedContents.filter((item) => {
-        return !packData.quotes.some(
-          (content) => content.quote === item.quote && content.author === item.author,
-        );
-      });
-    }
-    localStorage.setItem('quote_packs', JSON.stringify(installedContents));
-
-    if (installedContents.length === 0) {
+    if (remaining.length === 0) {
       localStorage.setItem('quoteType', localStorage.getItem('oldQuoteType') || 'api');
       localStorage.removeItem('oldQuoteType');
       localStorage.removeItem('quote_packs');
     }
-    localStorage.removeItem('quotechange');
-    localStorage.removeItem('quoteQueue');
-    localStorage.removeItem('currentQuote');
-
+    clearQuoteState();
     return { refreshEvent: 'marketplacequoteuninstall' };
   },
 };

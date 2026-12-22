@@ -10,15 +10,12 @@ import { Widgets } from 'features/misc/views/Widgets';
 import { getLoadedTranslations } from 'lib/translations';
 import EventBus from 'utils/eventbus';
 import { installDefaultPacks } from 'utils/marketplace/installDefaultPacks';
-import { registerAllHandlers } from 'utils/marketplace/registerHandlers';
 import { loadSettings, moveSettings } from 'utils/settings';
 
 const reloadsSettings = ['other', 'greeting', 'clock', 'quote'];
 
 function useAppSetup() {
   useEffect(() => {
-    registerAllHandlers();
-
     if (!localStorage.getItem('firstRun') || !localStorage.getItem('stats')) {
       moveSettings();
       window.location.reload();

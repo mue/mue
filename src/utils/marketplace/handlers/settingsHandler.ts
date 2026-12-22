@@ -1,36 +1,28 @@
-import EventBus from 'utils/eventbus';
+import { readJSON, writeJSON, type PackHandler } from '../types';
+import { showReminder } from './reminder';
 
-function showReminder() {
-  localStorage.setItem('showReminder', 'true');
-  EventBus.emit('showReminder');
-}
+type Backup = { name: string; value: string | null }[];
 
-export const settingsHandler = {
-  install: (packData, context) => {
+export const settingsHandler: PackHandler = {
+  install: (pack) => {
     localStorage.removeItem('backup_settings');
+    const backup: Backup = Object.keys(localStorage).map((name) => ({
+      name,
+      value: localStorage.getItem(name),
+    }));
+    writeJSON('backup_settings', backup);
 
-    const oldSettings = [];
-    Object.keys(localStorage).forEach((key) => {
-      oldSettings.push({ name: key, value: localStorage.getItem(key) });
-    });
-
-    localStorage.setItem('backup_settings', JSON.stringify(oldSettings));
-    Object.keys(packData.settings).forEach((key) => {
-      localStorage.setItem(key, packData.settings[key]);
-    });
+    for (const [key, value] of Object.entries(pack.settings ?? {}))
+      localStorage.setItem(key, value);
     showReminder();
-
     return { refreshEvent: null };
   },
 
-  uninstall: (packData, context) => {
-    const oldSettings = JSON.parse(localStorage.getItem('backup_settings'));
+  uninstall: () => {
+    const backup = readJSON<Backup>('backup_settings', []);
     localStorage.clear();
-    oldSettings.forEach((item) => {
-      localStorage.setItem(item.name, item.value);
-    });
+    for (const { name, value } of backup) localStorage.setItem(name, value ?? '');
     showReminder();
-
     return { refreshEvent: null };
   },
 };

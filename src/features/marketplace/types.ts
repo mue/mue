@@ -27,6 +27,8 @@ export type MarketplaceItem = {
   colour?: string;
   sideload?: boolean;
   api_enabled?: boolean;
+  requires_api_key?: boolean;
+  settings?: Record<string, string>;
   updated_at?: string;
   settings_schema?: SettingsField[];
   in_collections?: { name: string; display_name?: string }[];
