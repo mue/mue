@@ -4,7 +4,7 @@ Generated from dev on 2026-12-19. Tick an item when the `next` build matches dev
 
 ## Features
 - [ ] background (widget and photo information ported; options panel, exclude modal and map styles wait for the settings modal)
-- [ ] greeting (widget ported; options panel waits for the settings modal)
+- [x] greeting (widget and options panel ported)
 - [ ] helpers
 - [ ] marketplace
 - [x] message (widget and options panel ported)

@@ -5,7 +5,12 @@ import { cn } from 'cn';
 import { useT } from 'contexts';
 import { useTranslation } from 'contexts/TranslationContext';
 
-type Props = { value?: Date; onChange?: (date: Date) => void; hideYear?: boolean };
+type Props = {
+  value?: Date;
+  onChange?: (date: Date) => void;
+  hideYear?: boolean;
+  className?: string;
+};
 
 const pad = (number: number) => String(number).padStart(2, '0');
 const sunday = new Date(2023, 0, 1);
@@ -13,7 +18,7 @@ const sunday = new Date(2023, 0, 1);
 const navButton =
   'flex cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-1 text-glass-muted transition-all duration-200 hover:bg-modal-active hover:text-glass-foreground [&_svg]:text-[1.25rem]';
 
-export function DatePicker({ value, onChange, hideYear }: Props) {
+export function DatePicker({ value, onChange, hideYear, className }: Props) {
   const t = useT();
   const { language } = useTranslation();
   const locale = language.replace('_', '-');
@@ -45,7 +50,7 @@ export function DatePicker({ value, onChange, hideYear }: Props) {
 
   return (
     <div
-      className="relative w-full max-w-[300px] min-w-[200px]"
+      className={cn('relative w-full max-w-[300px] min-w-[200px]', className)}
       onClick={(event) => event.stopPropagation()}
     >
       <PopoverPrimitive.Root
