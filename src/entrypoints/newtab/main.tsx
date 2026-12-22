@@ -11,6 +11,8 @@ import { router } from '../../router';
 
 import 'scss/index.scss';
 import '@/styles/tailwind.css';
+import '@/styles/base.css';
+import '@/styles/vendor.css';
 import 'react-toastify/dist/ReactToastify.css';
 
 declare global {

@@ -96,7 +96,7 @@ export function Stats() {
         <Header title={t(`${section}.title`)} report={false} />
         <div className="emptyItems">
           <div className="emptyMessage">
-            <div className="loaderHolder">
+            <div className="flex flex-col items-center gap-[15px]">
               <MdError />
               <span className="title">
                 {t('modals.main.settings.sections.advanced.preview_data_disabled.title')}

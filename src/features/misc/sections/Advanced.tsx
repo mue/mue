@@ -64,7 +64,7 @@ function DataSection() {
     return (
       <div className="emptyItems">
         <div className="emptyMessage">
-          <div className="loaderHolder">
+          <div className="flex flex-col items-center gap-[15px]">
             <MdError />
             <span className="title">{t(`${section}.preview_data_disabled.title`)}</span>
             <span className="subtitle">{t(`${section}.preview_data_disabled.description`)}</span>

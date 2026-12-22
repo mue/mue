@@ -79,8 +79,8 @@ const sizeOf = (list: Background[]) =>
 
 const loader = (lines: ReactNode[]) => (
   <div className="photosEmpty">
-    <div className="loaderHolder">
-      <div id="loader"></div>
+    <div className="flex flex-col items-center gap-[15px]">
+      <div className="spinner" />
       {lines.map((line, index) => (
         <span key={index} className="subtitle">
           {line}

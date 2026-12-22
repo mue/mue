@@ -33,8 +33,8 @@ export function Changelog() {
   return (
     <div className="relative size-full">
       {loading && (
-        <div className="loaderHolder absolute! top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2">
-          <div id="loader"></div>
+        <div className="flex flex-col items-center gap-[15px] absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2">
+          <div className="spinner" />
           <span className="subtitle">{t('modals.main.loading')}</span>
         </div>
       )}

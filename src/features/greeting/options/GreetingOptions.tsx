@@ -112,7 +112,7 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
           <Row final>
             <Content title={t(`${section}.custom`)} />
             <Action>
-              <div className="headerActions">
+              <div className="flex flex-row items-center justify-center gap-5">
                 <Button
                   type="settings"
                   onClick={() => {

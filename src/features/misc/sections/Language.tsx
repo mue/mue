@@ -59,7 +59,7 @@ export function LanguageOptions() {
     <>
       <div className="modalHeader">
         <span className="mainTitle">{t(`${section}.title`)}</span>
-        <div className="headerActions">
+        <div className="flex flex-row items-center justify-center gap-5 [&_.link]:flex [&_.link]:flex-row [&_.link]:items-center [&_.link]:gap-[15px]">
           <a
             className="link"
             href="https://hosted.weblate.org/new-lang/mue/mue-tab/"

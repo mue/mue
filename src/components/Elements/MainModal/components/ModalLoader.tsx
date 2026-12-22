@@ -12,8 +12,8 @@ export function ModalLoader({ currentTab }: { currentTab: string }) {
       <div className="modalTabContent">
         <div className="emptyItems">
           <div className="emptyMessage">
-            <div className="loaderHolder">
-              <div id="loader"></div>
+            <div className="flex flex-col items-center gap-[15px]">
+              <div className="spinner" />
               <span className="subtitle">{t('modals.main.loading')}</span>
             </div>
           </div>

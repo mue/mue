@@ -27,7 +27,7 @@ export function Lightbox({ img, onClose }: Props) {
         type="button"
         onClick={onClose}
         aria-label={t('common.actions.close')}
-        className="closeModal border-0 bg-transparent text-[24px] text-white! [text-shadow:0_0_20px_rgb(0_0_0/30%)]"
+        className="grid cursor-pointer place-items-center rounded-[12px] border-none bg-transparent p-[0.5em] text-[24px] text-white outline-none transition duration-500 [text-shadow:0_0_20px_rgb(0_0_0/30%)] hover:bg-modal-active [&_svg]:text-[2em]"
       >
         <MdClose />
       </button>

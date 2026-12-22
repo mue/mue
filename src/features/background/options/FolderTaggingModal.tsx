@@ -18,7 +18,7 @@ export function FolderTaggingModal({ files, onConfirm, onCancel }: Props) {
         <span className="title">{t(`${source}.tag_images`)}</span>
         <button
           type="button"
-          className="closeModal"
+          className="grid cursor-pointer place-items-center rounded-[12px] border-none bg-transparent p-[0.5em] text-glass-foreground outline-none transition duration-500 hover:bg-modal-active [&_svg]:text-[2em]"
           onClick={onCancel}
           aria-label={t('modals.main.settings.buttons.cancel')}
         >

@@ -177,8 +177,8 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
     <div className="relative min-h-screen w-full">
       <Lightbox img={lightbox} onClose={() => setLightbox(null)} />
       {loading && (
-        <div className="loaderHolder absolute top-[20%] left-1/2 z-10 -translate-1/2">
-          <div id="loader" />
+        <div className="flex flex-col items-center gap-[15px] absolute top-[20%] left-1/2 z-10 -translate-1/2">
+          <div className="spinner" />
           <span className="subtitle">{t('modals.main.loading')}</span>
         </div>
       )}

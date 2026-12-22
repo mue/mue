@@ -12,18 +12,22 @@ type Props = {
 
 export function Section({ title, subtitle, icon, onClick, action, children }: Props) {
   return (
-    <div className="moreSettings" role="presentation" onClick={onClick}>
+    <div
+      className="mt-5 flex cursor-pointer flex-row justify-between rounded-[12px] bg-modal p-[25px] shadow-[0_0_0_1px_var(--sidebar-border)] transition duration-500 hover:bg-modal-active [&_svg]:text-[20px]"
+      role="presentation"
+      onClick={onClick}
+    >
       <button
         type="button"
-        className="left m-0 cursor-pointer rounded-[12px] border-0 bg-transparent p-0 text-start text-inherit [font:inherit] focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-glass-foreground"
+        className="m-0 flex flex-row items-center gap-[25px] [&_svg]:shrink-0 [&_svg]:rounded-full [&_svg]:bg-[linear-gradient(#fff,#ddd)] [&_svg]:p-[15px] [&_svg]:shadow-[0_0_0_1px_var(--glass-ring)] dark:[&_svg]:bg-[linear-gradient(#0e1013,#322a2a)] cursor-pointer rounded-[12px] border-0 bg-transparent p-0 text-start text-inherit [font:inherit] focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-glass-foreground"
       >
         {icon}
-        <span className="content">
+        <span className="flex flex-col">
           <span className="title">{title}</span>
           <span className="subtitle">{subtitle}</span>
         </span>
       </button>
-      <div className="action">
+      <div className="flex flex-row items-center gap-5">
         {action ?? (
           <>
             {children}
