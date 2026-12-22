@@ -4,6 +4,8 @@ import { decode, encode, type SettingKey, type SettingValue } from './schema';
 import { setRaw, settingsStore } from './store';
 
 export { initSettings, settingsStore } from './store';
+export { isExtension } from './backend';
+export { startSync, SYNC_TOGGLE } from './sync';
 export { schema, type SettingKey, type SettingValue, type StatsData } from './schema';
 
 export function getSetting<K extends SettingKey>(key: K): SettingValue<K> {

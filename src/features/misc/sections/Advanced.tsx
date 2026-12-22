@@ -19,7 +19,7 @@ import { useT } from 'contexts';
 import { AddWidgetModal, type WidgetFields } from 'features/misc/components/AddWidgetModal';
 import { CustomWidgetList, type CustomWidget } from 'features/misc/components/CustomWidgetList';
 import timezones from 'features/time/timezones.json';
-import { setRawSetting, useRawSetting } from 'lib/settings';
+import { isExtension, setRawSetting, SYNC_TOGGLE, useRawSetting } from 'lib/settings';
 import EventBus from 'utils/eventbus';
 import { isValidUrl } from 'utils/links';
 import { clearBackgroundQueues } from 'utils/queueOperations';
@@ -283,6 +283,14 @@ export function AdvancedOptions({ currentSubSection, onSubSectionChange, section
         onClick={open('customwidget')}
         icon={<MdWidgets />}
       />
+      {isExtension && (
+        <Row>
+          <Content title={t(`${section}.sync`)} subtitle={t(`${section}.sync_subtitle`)} />
+          <Action>
+            <Switch name={SYNC_TOGGLE} element=".other" />
+          </Action>
+        </Row>
+      )}
       <Row>
         <Content title={t(`${section}.offline_mode`)} subtitle={t(`${section}.offline_subtitle`)} />
         <Action>

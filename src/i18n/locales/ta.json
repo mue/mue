@@ -720,6 +720,8 @@
             "title": "மேம்பட்ட",
             "offline_mode": "இணைப்பில்லாத பயன்முறை",
             "offline_subtitle": "இயக்கப்பட்டால், நிகழ்நிலை சேவைகளுக்கான அனைத்து கோரிக்கைகளும் முடக்கப்படும்.",
+            "sync": "Sync settings",
+            "sync_subtitle": "Keep your preferences the same in every browser signed in to your account. If settings have already been synced from another device, they replace the ones here.",
             "marketplace_img_proxy": "Use DuckDuckGo Image Proxy",
             "marketplace_img_proxy_subtitle": "Proxy marketplace and photo pack images through DuckDuckGo for enhanced privacy. Useful if Imgur is blocked in your region.",
             "data": "தகவல்கள்",
