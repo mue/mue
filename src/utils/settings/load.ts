@@ -122,7 +122,10 @@ export function loadSettings(hotreload = false) {
   applyWidgetFont('quote', '.quote, .quoteauthor');
 
   if (setting('applinks') === null) localStorage.setItem('applinks', JSON.stringify([]));
-  if (setting('appsEnabled') === null) localStorage.setItem('showWelcome', 'false');
+  if (setting('appsEnabled') === null) {
+    localStorage.setItem('showWelcome', 'false');
+    localStorage.setItem('appsEnabled', 'false');
+  }
 
   if (hotreload) return;
 
