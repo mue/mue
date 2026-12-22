@@ -39,7 +39,7 @@ const Discover = lazy(() => import('../../../features/misc/views/Discover'));
 const views: Record<string, ComponentType<Record<string, unknown>>> = {
   [TAB_TYPES.SETTINGS]: Settings as unknown as ComponentType<Record<string, unknown>>,
   [TAB_TYPES.LIBRARY]: Library as unknown as ComponentType<Record<string, unknown>>,
-  [TAB_TYPES.DISCOVER]: Discover,
+  [TAB_TYPES.DISCOVER]: Discover as unknown as ComponentType<Record<string, unknown>>,
 };
 
 function MainModal({
