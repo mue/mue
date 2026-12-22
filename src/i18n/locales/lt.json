@@ -230,6 +230,10 @@
             "suggested_packs_subtitle": "Trending packs you might like",
             "explore_all": "Explore All",
             "no_quotes": "Nėra citatų",
+            "quote_count": {
+              "singular": "quote",
+              "plural": "quotes"
+            },
             "author": "Autorius",
             "custom_buttons": "Mygtukai",
             "custom_author": "Pasirinktinis autorius",

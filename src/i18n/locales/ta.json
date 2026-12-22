@@ -230,6 +230,10 @@
             "suggested_packs_subtitle": "Trending packs you might like",
             "explore_all": "Explore All",
             "no_quotes": "மேற்கோள்கள் இல்லை",
+            "quote_count": {
+              "singular": "quote",
+              "plural": "quotes"
+            },
             "author": "நூலாசிரியர்",
             "custom_buttons": "பொத்தான்கள்",
             "custom_author": "தனிப்பயன் ஆசிரியர்",

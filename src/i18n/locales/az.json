@@ -230,6 +230,10 @@
             "suggested_packs_subtitle": "Trending packs you might like",
             "explore_all": "Explore All",
             "no_quotes": "Sitat yoxdur",
+            "quote_count": {
+              "singular": "quote",
+              "plural": "quotes"
+            },
             "author": "Müəllif",
             "custom_buttons": "Düymələr",
             "custom_author": "Xüsusi müəllif",

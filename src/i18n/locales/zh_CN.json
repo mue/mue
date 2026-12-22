@@ -230,6 +230,10 @@
             "suggested_packs_subtitle": "Trending packs you might like",
             "explore_all": "Explore All",
             "no_quotes": "没有名言",
+            "quote_count": {
+              "singular": "quote",
+              "plural": "quotes"
+            },
             "author": "作者",
             "custom_buttons": "按钮",
             "custom_author": "自定义出处",

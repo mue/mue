@@ -230,6 +230,10 @@
             "suggested_packs_subtitle": "Trending packs you might like",
             "explore_all": "Explore All",
             "no_quotes": "sem aspas",
+            "quote_count": {
+              "singular": "quote",
+              "plural": "quotes"
+            },
             "author": "Autor",
             "custom_buttons": "Botões",
             "custom_author": "Autor personalizado",

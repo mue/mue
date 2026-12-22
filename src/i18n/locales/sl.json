@@ -230,6 +230,10 @@
             "suggested_packs_subtitle": "Trending packs you might like",
             "explore_all": "Explore All",
             "no_quotes": "Brez citatov",
+            "quote_count": {
+              "singular": "quote",
+              "plural": "quotes"
+            },
             "author": "Avtor",
             "custom_buttons": "Gumbi",
             "custom_author": "Lastni avtor",

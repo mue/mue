@@ -12,7 +12,7 @@ Generated from dev on 2026-12-19. Tick an item when the `next` build matches dev
 - [ ] modals
 - [x] navbar (widget, notes, todo, apps and options panels ported)
 - [ ] quicklinks (widget ported; options panel waits for the settings modal)
-- [ ] quote (widget ported; options panel and quote info modal wait for the settings modal)
+- [ ] quote (widget and options panel ported; quote info modal still JSX)
 - [x] search (widget and options panel ported)
 - [x] stats (API, options panel and clear dialog ported)
 - [x] time (widget, time and date options panels ported)
