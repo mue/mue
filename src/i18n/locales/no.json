@@ -1008,7 +1008,17 @@
       "preview": "Preview",
       "location": "Location",
       "screenshot": "Screenshot",
-      "logo": "Logo"
+      "logo": "Logo",
+      "example_setup": "Example Mue setup",
+      "welcome": {
+        "celebration": "Celebration icon",
+        "around_the_world": "Around the world icon",
+        "add_files": "Add files icon",
+        "dark_mode": "Dark mode icon",
+        "making_art": "Making art icon",
+        "private_data": "Private data icon",
+        "upgrade": "Upgrade icon"
+      }
     },
     "add_translation": "Add translation",
     "above_widgets": "Above widgets",

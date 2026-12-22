@@ -187,7 +187,7 @@ export function Modals() {
         closeTimeoutMS={300}
         onRequestClose={() => closeWelcome()}
         isOpen={welcomeModal}
-        className="Modal welcomemodal mainModal"
+        className="Modal mainModal bg-background"
         overlayClassName="Overlay mainModal"
         shouldCloseOnOverlayClick={false}
         ariaHideApp={false}
