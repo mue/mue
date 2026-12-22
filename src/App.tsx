@@ -8,6 +8,7 @@ import { CustomWidgets } from 'features/misc/CustomWidgets';
 import Modals from 'features/misc/modals/Modals';
 import { Widgets } from 'features/misc/views/Widgets';
 import { getLoadedTranslations } from 'lib/translations';
+import { useSetting } from 'lib/settings';
 import EventBus from 'utils/eventbus';
 import { installDefaultPacks } from 'utils/marketplace/installDefaultPacks';
 import { loadSettings, moveSettings } from 'utils/settings';
@@ -39,7 +40,7 @@ export function App() {
   const [toastDisplayTime] = useState(
     () => parseInt(localStorage.getItem('toastDisplayTime') ?? '', 10) || 2500,
   );
-  const [showBackground] = useState(() => localStorage.getItem('background') === 'true');
+  const showBackground = useSetting('background');
 
   useAppSetup();
 
