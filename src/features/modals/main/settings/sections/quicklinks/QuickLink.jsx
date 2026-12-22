@@ -1,7 +1,7 @@
 import { useT } from 'contexts';
 
 import { MdEdit, MdCancel } from 'react-icons/md';
-import { Button } from 'components/Elements';
+import { Button } from 'components/Elements/Button';
 
 const QuickLink = ({ item, deleteLink, startEditLink }) => {
   const t = useT();

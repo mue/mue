@@ -2,7 +2,7 @@ import { Suspense, lazy, useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import Modal from 'react-modal';
 import { Dialog } from 'radix-ui';
-import { MainModal } from 'components/Elements';
+import { MainModal } from 'components/Elements/MainModal';
 import variables from 'config/variables';
 import { useT } from 'contexts';
 import EventBus from 'utils/eventbus';
