@@ -469,6 +469,7 @@
           "weather": {
             "title": "Laikapstākļi",
             "location": "Atrašanās vieta",
+            "location_placeholder": "London",
             "auto": "Automātiski",
             "widget_type": "Logrīka veids",
             "temp_format": {

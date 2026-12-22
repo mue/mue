@@ -469,6 +469,7 @@
           "weather": {
             "title": "Orai",
             "location": "Vieta",
+            "location_placeholder": "London",
             "auto": "Automatiškai",
             "widget_type": "Valdiklio tipas",
             "temp_format": {

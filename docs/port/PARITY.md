@@ -16,7 +16,7 @@ Generated from dev on 2026-12-19. Tick an item when the `next` build matches dev
 - [x] search (widget and options panel ported)
 - [ ] stats
 - [x] time (widget, time and date options panels ported)
-- [ ] weather (widget ported; options panel waits for the settings modal)
+- [x] weather (widget and options panel ported)
 - [ ] welcome
 - [ ] settings modal (all tabs, search, reset; switch, checkbox, radio, slider, text, dropdown, chip select, search input, file upload, colour picker, date picker and location search controls ported; modal shell on Radix Dialog, sidebar, top bar, reminder banner and loading skeleton ported)
 - [ ] marketplace (browse, install, uninstall, photo/quote packs, presets)

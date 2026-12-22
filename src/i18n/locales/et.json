@@ -469,6 +469,7 @@
           "weather": {
             "title": "Ilm",
             "location": "Asukoht",
+            "location_placeholder": "London",
             "auto": "Automaatne",
             "widget_type": "Vidina tüüp",
             "temp_format": {

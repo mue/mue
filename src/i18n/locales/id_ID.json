@@ -469,6 +469,7 @@
           "weather": {
             "title": "Cuaca",
             "location": "Lokasi",
+            "location_placeholder": "London",
             "auto": "Otomatis",
             "widget_type": "Widget Type",
             "temp_format": {

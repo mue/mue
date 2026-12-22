@@ -469,6 +469,7 @@
           "weather": {
             "title": "Vreme",
             "location": "Lokacija",
+            "location_placeholder": "London",
             "auto": "Samodejno",
             "widget_type": "Tip pripomočka",
             "temp_format": {

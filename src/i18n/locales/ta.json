@@ -469,6 +469,7 @@
           "weather": {
             "title": "வானிலை",
             "location": "இடம்",
+            "location_placeholder": "London",
             "auto": "தானி",
             "widget_type": "விட்செட் வகை",
             "temp_format": {

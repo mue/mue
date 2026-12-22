@@ -469,6 +469,7 @@
           "weather": {
             "title": "Hava",
             "location": "Yer",
+            "location_placeholder": "London",
             "auto": "Avtomatik",
             "widget_type": "Vidjet Növü",
             "temp_format": {

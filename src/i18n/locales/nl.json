@@ -469,6 +469,7 @@
           "weather": {
             "title": "Weather",
             "location": "Location",
+            "location_placeholder": "London",
             "auto": "Auto",
             "widget_type": "Widgettype",
             "temp_format": {

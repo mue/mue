@@ -469,6 +469,7 @@
           "weather": {
             "title": "Hava Durumu",
             "location": "Konum",
+            "location_placeholder": "London",
             "auto": "Otomatik",
             "widget_type": "Araç Türü",
             "temp_format": {

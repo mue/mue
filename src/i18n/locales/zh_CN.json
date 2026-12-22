@@ -469,6 +469,7 @@
           "weather": {
             "title": "天气",
             "location": "位置",
+            "location_placeholder": "London",
             "auto": "自动定位",
             "widget_type": "Widget Type",
             "temp_format": {

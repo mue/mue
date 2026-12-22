@@ -469,6 +469,7 @@
           "weather": {
             "title": "Погода",
             "location": "Місцезнаходження",
+            "location_placeholder": "London",
             "auto": "Auto",
             "widget_type": "Тип віджету",
             "temp_format": {

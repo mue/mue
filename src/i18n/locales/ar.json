@@ -469,6 +469,7 @@
           "weather": {
             "title": "الطقس",
             "location": "الموقع",
+            "location_placeholder": "London",
             "auto": "تلقائي",
             "widget_type": "نوع العنصر",
             "temp_format": {

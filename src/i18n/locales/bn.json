@@ -469,6 +469,7 @@
           "weather": {
             "title": "আবহাওয়া",
             "location": "অবস্থান",
+            "location_placeholder": "London",
             "auto": "অটো",
             "widget_type": "উইজেটের ধরণ",
             "temp_format": {
