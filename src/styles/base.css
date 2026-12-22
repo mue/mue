@@ -15,3 +15,20 @@ h3 {
 h5 {
   font-size: 0.8rem;
 }
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+  border-radius: 12px;
+  background: var(--modal);
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 25px;
+  background: var(--modal-active);
+
+  &:hover,
+  &:active {
+    background: var(--glass-button-hover);
+  }
+}

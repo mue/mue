@@ -4,8 +4,10 @@ import { FaDiscord } from 'react-icons/fa';
 import { MdContactPage, MdEmail } from 'react-icons/md';
 import { SiX } from 'react-icons/si';
 import logo from 'assets/icons/mue_about.png';
+import { cn } from 'cn';
 import { Button } from 'components/Elements/Button';
 import { Hint } from 'components/Hint';
+import { rowClass } from 'components/Layout/Settings';
 import {
   API_URL,
   DISCORD_SERVER,
@@ -25,7 +27,7 @@ import others from 'utils/data/other_contributors.json';
 const section = 'modals.main.settings.sections.about';
 const repo = `${ORG_NAME}/${REPO_NAME}`;
 const year = new Date().getFullYear();
-const row = 'settingsRow flex-col! items-start!';
+const row = cn(rowClass, 'flex-col items-start');
 const avatars =
   'flex flex-wrap gap-[15px] [&_img]:h-auto [&_img]:w-[75px] [&_img]:animate-[fadeIn_0.5s_ease-in-out_forwards] [&_img]:rounded-[12px] [&_img]:opacity-0';
 const person = 'text-[16px] text-glass-foreground';
@@ -131,8 +133,8 @@ export function About() {
       });
 
   return (
-    <div className="modalInfoPage">
-      <div className="settingsRow justify-center!">
+    <div>
+      <div className={cn(rowClass, 'justify-center')}>
         <div className="flex flex-col gap-[5px]">
           <img
             draggable={false}
@@ -252,7 +254,7 @@ export function About() {
         </ul>
       </div>
 
-      <div className={`${row} min-h-2.5 border-b-0!`}>
+      <div className={`${row} min-h-2.5 border-b-0`}>
         <span className="title">{t(`${section}.curators`)}</span>
         {loading && <p>{loading}</p>}
         <ul>

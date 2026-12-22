@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { cn } from 'cn';
 import { Slider } from 'components/Form/Settings/Slider/Slider';
 import { useT } from 'contexts';
 import { useRawSetting } from 'lib/settings';
@@ -25,7 +26,12 @@ export function PreferencesWrapper({
   const shown = useRawSetting(setting) === 'true';
 
   return (
-    <div className={shown ? 'preferences' : 'preferencesInactive'}>
+    <div
+      className={cn(
+        'transition duration-400 ease-in-out',
+        !shown && 'pointer-events-none opacity-50',
+      )}
+    >
       {zoomSetting && (
         <Row>
           <Content

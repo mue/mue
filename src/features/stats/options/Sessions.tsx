@@ -57,7 +57,7 @@ export function Sessions({ refresh }: { refresh: unknown }) {
     <div className="flex flex-col gap-4">
       <span className="text-[24px] font-semibold">{t(`${section}.title`)}</span>
       <div className="max-h-[400px] w-full overflow-auto rounded-[12px] bg-modal-secondary shadow-[0_0_0_1px_var(--modal-active)]">
-        <table className="mt-0! w-full border-collapse! text-left text-[14px] shadow-none! [&_td]:p-4! [&_th]:table-cell! [&_th]:p-4! [&_tr]:tracking-normal! [&_tr]:text-inherit!">
+        <table className="w-full border-collapse text-left text-[14px]">
           <thead className="sticky top-0 bg-modal-secondary">
             <tr className="border-0 border-b border-solid border-modal-active">
               {COLUMNS.map(([column, label]) => (

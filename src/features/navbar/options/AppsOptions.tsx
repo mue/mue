@@ -89,7 +89,7 @@ export function AppsOptions({ appsEnabled }: { appsEnabled: boolean }) {
           />
         </Action>
       </Row>
-      <div className="messagesContainer">
+      <div className="flex flex-col gap-[25px] pb-[50px]">
         {links.map((link) => (
           <QuickLink
             key={link.key}

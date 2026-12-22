@@ -1,7 +1,6 @@
 @use 'scss/variables' as *;
 
 .smallModal {
-  @extend %tabText;
 
   display: flex;
   flex-flow: column;

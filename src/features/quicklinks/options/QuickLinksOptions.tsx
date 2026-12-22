@@ -29,8 +29,6 @@ import { getTitleFromUrl, isValidUrl } from 'utils/links';
 import { BookmarkService } from 'utils/quicklinks';
 import { SortableList, type Link } from './components/SortableList';
 
-
-
 const section = 'modals.main.settings.sections.quicklinks';
 
 const updateConfig = (changes: Record<string, unknown>) => {
@@ -435,7 +433,7 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
             <Action>{addButton(!enabled)}</Action>
           </Row>
           {links.length === 0 && (
-            <div className="photosEmpty">
+            <div className="grid h-[400px] place-items-center [&_button]:px-5">
               <div className="emptyNewMessage">
                 <MdLinkOff />
                 <span className="title">{t(`${section}.no_quicklinks`)}</span>

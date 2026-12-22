@@ -243,7 +243,10 @@ export function Tabs({
       )}
       <div className="flex min-w-0 flex-1 flex-col">
         <ReminderInfo visible={reminder} onHide={() => setRawSetting('showReminder', 'false')} />
-        <div className="modalTabContent" ref={content}>
+        <div
+          className="modalTabContent mb-0 flex min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto rounded-[12px] bg-background px-8 pt-4 pb-8"
+          ref={content}
+        >
           {panels.map((panel, index) =>
             panel.props.label === currentLabel ? (
               <ErrorBoundary key={`error-boundary-${index}`}>{panel.props.children}</ErrorBoundary>

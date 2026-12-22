@@ -1,0 +1,39 @@
+:is(.modalTabContent, .welcomeContent, .smallModal, .addLinkModal) {
+  .mainTitle {
+    display: flex;
+    align-items: center;
+    font-size: 38px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    text-transform: capitalize;
+    color: var(--glass-foreground);
+  }
+
+  .title {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--glass-foreground);
+  }
+
+  .subtitle {
+    font-size: 16px;
+    color: var(--glass-muted);
+  }
+
+  .link {
+    font-size: 16px;
+    text-decoration: none;
+    cursor: pointer;
+    color: var(--brand);
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+}
+
+.modalTabContent hr {
+  width: 100%;
+  background: rgb(196 196 196 / 74%);
+  outline: none;
+}

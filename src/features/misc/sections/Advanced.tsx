@@ -78,7 +78,7 @@ function DataSection() {
     <>
       <Row final>
         <Content title={t(`${section}.data`)} subtitle={t(`${section}.data_description`)} />
-        <div className="resetDataButtonsLayout">
+        <div className="grid grid-cols-2 gap-5 [&_button]:px-2.5 [&_button]:py-[5px] [&>:first-child]:col-span-2">
           <Button
             onClick={() => setResetting(true)}
             icon={<MdRestartAlt />}
@@ -196,7 +196,7 @@ function WidgetSection() {
         <Action>{add}</Action>
       </Row>
       {widgets.length === 0 ? (
-        <div className="photosEmpty">
+        <div className="grid h-[400px] place-items-center [&_button]:px-5">
           <div className="emptyNewMessage">
             <MdWidgets />
             <span className="title">{t(`${widgetSection}.no_widgets`)}</span>
@@ -205,7 +205,7 @@ function WidgetSection() {
           </div>
         </div>
       ) : (
-        <div className="messagesContainer w-full p-0">
+        <div className="flex w-full flex-col gap-[25px] pb-[50px]">
           <CustomWidgetList
             widgets={widgets}
             onMove={move}

@@ -78,7 +78,7 @@ const sizeOf = (list: Background[]) =>
   );
 
 const loader = (lines: ReactNode[]) => (
-  <div className="photosEmpty">
+  <div className="grid h-[400px] place-items-center [&_button]:px-5">
     <div className="flex flex-col items-center gap-[15px]">
       <div className="spinner" />
       {lines.map((line, index) => (
@@ -566,7 +566,7 @@ export function CustomSettings() {
               })}
             </div>
           ) : (
-            <div className="photosEmpty flex! items-center justify-center px-5 py-[60px]">
+            <div className="flex h-[400px] items-center justify-center px-5 py-[60px] [&_button]:px-5">
               <div className="emptyNewMessage flex flex-col items-center gap-[15px] text-center [&_.subtitle]:text-[14px]! [&_.title]:text-[18px]! [&_.title]:font-medium!">
                 <MdAddPhotoAlternate />
                 <span className="title">{t(`${source}.drop_to_upload`)}</span>

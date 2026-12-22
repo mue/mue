@@ -84,7 +84,7 @@ export function MessageOptions() {
           ))}
         </div>
         {messages.length === 0 && (
-          <div className="photosEmpty">
+          <div className="grid h-[400px] place-items-center [&_button]:px-5">
             <div className="emptyNewMessage">
               <MdOutlineTextsms />
               <span className="title">{t(`${section}.no_messages`)}</span>

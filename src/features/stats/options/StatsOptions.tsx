@@ -166,7 +166,7 @@ export function Stats() {
             )}
           </button>
           {showLocked && (
-            <div className="preferencesInactive grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-2.5">
+            <div className="pointer-events-none grid opacity-50 transition duration-400 ease-in-out grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-2.5">
               {locked.map((achievement) => (
                 <Achievement key={achievement.id} {...achievement} />
               ))}

@@ -62,7 +62,7 @@ export default function QuoteInfoModal({ modalClose, quoteData }: Props) {
   return (
     <div className="flex w-[550px] flex-col gap-[15px] bg-modal-secondary p-[15px]">
       <div className="flex items-center justify-between">
-        <h4 className="m-0 text-[1.25rem]">{t('widgets.quote.info.title')}</h4>
+        <h4 className="m-0 cursor-pointer text-[1.25rem]">{t('widgets.quote.info.title')}</h4>
         <Hint label={t('modals.welcome.buttons.close')}>
           <div className="relative grid">
             <button

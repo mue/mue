@@ -1,5 +1,6 @@
 import { MdAdd, MdCancel, MdEventNote, MdPalette, MdRefresh } from 'react-icons/md';
 import { toast } from 'react-toastify';
+import { cn } from 'cn';
 import { Button } from 'components/Elements/Button';
 import { Checkbox, ColourPicker, Dropdown, Switch, Text } from 'components/Form/Settings';
 import { DatePicker } from 'components/Form/Settings/DatePicker';
@@ -94,7 +95,12 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
               text={t('modals.main.settings.enabled')}
               category="greeting"
             />
-            <div className={birthdayEnabled ? 'preferences' : 'preferencesInactive'}>
+            <div
+              className={cn(
+                'transition duration-400 ease-in-out',
+                !birthdayEnabled && 'pointer-events-none opacity-50',
+              )}
+            >
               <Checkbox
                 name="birthdayage"
                 text={t(`${section}.birthday_age`)}
@@ -108,7 +114,12 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
             </div>
           </Action>
         </Row>
-        <div className={eventsEnabled ? 'preferences' : 'preferencesInactive'}>
+        <div
+          className={cn(
+            'transition duration-400 ease-in-out',
+            !eventsEnabled && 'pointer-events-none opacity-50',
+          )}
+        >
           <Row final>
             <Content title={t(`${section}.custom`)} />
             <Action>
@@ -169,7 +180,7 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
             ))}
           </div>
           {events.length === 0 && (
-            <div className="photosEmpty">
+            <div className="grid h-[400px] place-items-center [&_button]:px-5">
               <div className="emptyNewMessage">
                 <MdEventNote />
                 <span className="title">{t(`${section}.no_events`)}</span>

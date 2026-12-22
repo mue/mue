@@ -1,7 +1,6 @@
 @use 'scss/variables' as *;
 
 .welcomeContent {
-  @extend %tabText;
 }
 
 .welcomemodal.ReactModal__Content {
