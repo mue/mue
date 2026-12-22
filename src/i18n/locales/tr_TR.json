@@ -102,7 +102,8 @@
         "title": "Yapılacaklar",
         "pin": "Tuttur",
         "add": "Ekle",
-        "no_todos": "Yapılacaklar listesi şu an boş"
+        "no_todos": "Yapılacaklar listesi şu an boş",
+        "done": "Done"
       },
       "apps": {
         "title": "Uygulamalar",

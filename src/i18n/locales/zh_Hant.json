@@ -102,7 +102,8 @@
         "title": "待辦事項",
         "pin": "釘選",
         "add": "增加",
-        "no_todos": "無待辦事項"
+        "no_todos": "無待辦事項",
+        "done": "Done"
       },
       "apps": {
         "title": "應用程式",

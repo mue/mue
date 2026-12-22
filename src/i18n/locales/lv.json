@@ -102,7 +102,8 @@
         "title": "Darāmo lietu saraksts",
         "pin": "Piespraust",
         "add": "Pievienot",
-        "no_todos": "Nav darāmo lietu"
+        "no_todos": "Nav darāmo lietu",
+        "done": "Done"
       },
       "apps": {
         "title": "Lietotnes",

@@ -102,7 +102,8 @@
         "title": "Görüləcək İşlər",
         "pin": "Sanca",
         "add": "Əlavə et",
-        "no_todos": "Görüləcək iş yoxdur"
+        "no_todos": "Görüləcək iş yoxdur",
+        "done": "Done"
       },
       "apps": {
         "title": "Tətbiqlər",

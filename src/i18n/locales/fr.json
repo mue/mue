@@ -102,7 +102,8 @@
         "title": "À faire",
         "pin": "Épingler",
         "add": "Ajouter",
-        "no_todos": "Aucune tâche"
+        "no_todos": "Aucune tâche",
+        "done": "Done"
       },
       "apps": {
         "title": "Applications",

@@ -102,7 +102,8 @@
         "title": "Ediləcək",
         "pin": "Sancaqla",
         "add": "Əlavə et",
-        "no_todos": "Ediləcək tapşırıq yoxdur"
+        "no_todos": "Ediləcək tapşırıq yoxdur",
+        "done": "Done"
       },
       "apps": {
         "title": "Tətbiqlər",

@@ -119,8 +119,15 @@ export function Todo() {
                             item.done && 'line-through',
                           )}
                         >
-                          <div
-                            className={cn('todo-checkbox', item.done && 'checked')}
+                          <button
+                            type="button"
+                            role="checkbox"
+                            aria-checked={item.done}
+                            aria-label={t('widgets.navbar.todo.done')}
+                            className={cn(
+                              'mx-2 grid size-5 shrink-0 cursor-pointer place-items-center rounded-[6px] border-2 border-solid border-current bg-transparent p-0 text-inherit opacity-70 transition-opacity hover:opacity-100',
+                              item.done && 'opacity-100',
+                            )}
                             onClick={() =>
                               update(
                                 todo.map((row, i) =>
@@ -129,8 +136,8 @@ export function Todo() {
                               )
                             }
                           >
-                            {item.done && <MdCheck className={rowIcon} />}
-                          </div>
+                            {item.done && <MdCheck className="text-[14px]" />}
+                          </button>
                           <Textarea
                             className={cn(
                               'w-[120px]! text-glass-foreground!',

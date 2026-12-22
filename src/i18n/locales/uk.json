@@ -102,7 +102,8 @@
         "title": "Todo",
         "pin": "Прикріпити",
         "add": "Додати",
-        "no_todos": "Немає Todos"
+        "no_todos": "Немає Todos",
+        "done": "Done"
       },
       "apps": {
         "title": "Додатки",
