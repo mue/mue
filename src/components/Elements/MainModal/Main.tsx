@@ -10,22 +10,12 @@ import {
 } from 'react';
 import { useNavigate } from 'react-router';
 import { useT } from 'contexts';
-import { useRouterBridge } from '../../../router/RouterBridge';
+import { useRouterBridge, type DeepLink } from '../../../router/RouterBridge';
 import { ModalLoader } from './components/ModalLoader';
 import { ModalTopBar } from './components/ModalTopBar';
 import { TAB_TYPES } from './constants/tabConfig';
 
 import './scss/index.scss';
-
-export type DeepLink = {
-  tab?: string;
-  section?: string | null;
-  subSection?: string | null;
-  category?: string;
-  itemId?: string | null;
-  collection?: string;
-  fromCollection?: boolean;
-} | null;
 
 type Trigger = { type: string; data: unknown; timestamp: number } | null;
 type HistoryEntry = { section: string; sectionName: string; subSection: string | null };
@@ -51,7 +41,7 @@ function MainModal({
 }) {
   const t = useT();
   const navigate = useNavigate();
-  const { deepLinkData: routerDeepLink } = useRouterBridge() as { deepLinkData: DeepLink };
+  const { deepLinkData: routerDeepLink } = useRouterBridge();
   const linkKey = JSON.stringify(routerDeepLink || deepLinkData || null);
   const link = useMemo(() => JSON.parse(linkKey) as DeepLink, [linkKey]);
 

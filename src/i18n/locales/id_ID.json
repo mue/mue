@@ -1038,7 +1038,8 @@
     "message": "The new tab page could not be loaded. Please uninstall the extension and try again.",
     "report_button": "Report Issue",
     "sent_successfully": "Sent Successfully",
-    "support_discord": "Support Discord"
+    "support_discord": "Support Discord",
+    "details": "Error details"
   },
   "toasts": {
     "quote": "Berhasil menyalin kutipan",
