@@ -19,6 +19,9 @@ type Props = {
   onClose: () => void;
 };
 
+const field =
+  'h-14 rounded-[12px] border border-solid border-modal-active bg-modal px-4 py-0 text-[1rem] text-glass-foreground outline-none transition-all duration-200 ease-[ease] placeholder:text-glass-muted hover:border-glass-foreground focus:border-glass-foreground';
+
 export function AddWidgetModal({ error, editing, onSave, onClose }: Props) {
   const t = useT();
   const [name, setName] = useState(editing?.name ?? '');
@@ -44,29 +47,29 @@ export function AddWidgetModal({ error, editing, onSave, onClose }: Props) {
         </Hint>
       </div>
       <div className="quicklinkModalTextbox">
-        <div className="text-field col-span-2">
+        <div className="col-span-2 flex flex-col gap-2">
           <input
             type="text"
-            className="text-field-input"
+            className={field}
             placeholder={t(`${section}.name`)}
             aria-label={t(`${section}.name`)}
             value={name}
             onChange={(event) => setName(singleLine(event.target.value))}
           />
         </div>
-        <div className="text-field col-span-2">
+        <div className="col-span-2 flex flex-col gap-2">
           <input
             type="text"
-            className="text-field-input"
+            className={field}
             placeholder={t(`${section}.url`)}
             aria-label={t(`${section}.url`)}
             value={url}
             onChange={(event) => setUrl(singleLine(event.target.value))}
           />
         </div>
-        <div className="text-field col-span-2">
+        <div className="col-span-2 flex flex-col gap-2">
           <select
-            className="text-field-input"
+            className={field}
             value={position}
             onChange={(event) => setPosition(event.target.value)}
           >
@@ -77,7 +80,7 @@ export function AddWidgetModal({ error, editing, onSave, onClose }: Props) {
             ))}
           </select>
         </div>
-        <div className="text-field col-span-2">
+        <div className="col-span-2 flex flex-col gap-2">
           <label className="group relative flex w-full cursor-pointer items-center justify-between py-2">
             <span className="pointer-events-none flex-1 text-[1rem] text-glass-foreground transition-colors duration-200 group-hover:text-[#ff5c25]">
               {t(`${section}.render_above`)}

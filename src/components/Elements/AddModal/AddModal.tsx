@@ -59,7 +59,7 @@ const suggest = (url: string) => {
 
 const label =
   'flex items-center gap-1 text-[12px] font-medium tracking-[0.5px] text-glass-muted uppercase';
-const span2 = 'text-field col-span-2';
+const span2 = 'col-span-2 flex flex-col gap-2';
 
 export function AddModal<T extends Editable>({
   urlError,
