@@ -4,7 +4,7 @@ import { Button as LegacyButton } from 'components/Elements';
 import { Dropdown } from 'components/Form/Settings';
 import { Action, Content, Row } from 'components/Layout/Settings/Item';
 import { useT } from 'contexts';
-import LegacyItems from 'features/marketplace/components/Items/Items';
+import { Items } from 'features/marketplace/components/Items/Items';
 import LegacySuggestedPacks from 'features/marketplace/components/SuggestedPacks';
 import { sourceItems } from './items';
 
@@ -23,16 +23,6 @@ const Button = LegacyButton as ComponentType<{
   label: string;
 }>;
 
-const Items = LegacyItems as unknown as ComponentType<{
-  items: PhotoPack[];
-  isAdded: boolean;
-  filter: string;
-  toggleFunction: (pack: PhotoPack) => void;
-  onUninstall: (type: string, name: string) => void;
-  onTogglePack: () => void;
-  viewType: string;
-  showChips: boolean;
-}>;
 
 const SuggestedPacks = LegacySuggestedPacks as ComponentType<{ category: string }>;
 

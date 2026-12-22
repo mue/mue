@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react';
 import { TabPanel, Tabs } from 'components/Elements/MainModal/backend/Tabs';
 import { useT } from 'contexts';
-import Added from 'features/marketplace/views/Added';
+import { Added } from 'features/marketplace/views/Added';
 
 type Props = Pick<ComponentProps<typeof Tabs>, 'currentTab' | 'onSectionChange'>;
 

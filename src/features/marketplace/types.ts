@@ -1,0 +1,41 @@
+export type SettingsField = {
+  key: string;
+  label: string;
+  type: string;
+  required?: boolean;
+  secure?: boolean;
+  default?: unknown;
+  placeholder?: string;
+  help_text?: string;
+  options?: { value: string; label: string }[];
+  dynamic?: boolean;
+  options_source?: string;
+  min?: number;
+  max?: number;
+  step?: number;
+};
+
+export type MarketplaceItem = {
+  id?: string;
+  name: string;
+  display_name?: string;
+  author?: string;
+  type: string;
+  version?: string;
+  description?: string;
+  icon_url?: string;
+  colour?: string;
+  sideload?: boolean;
+  api_enabled?: boolean;
+  updated_at?: string;
+  settings_schema?: SettingsField[];
+  in_collections?: { name: string; display_name?: string }[];
+  photos?: unknown[];
+  quotes?: unknown[];
+};
+
+export const typeKeys: Record<string, string> = {
+  photos: 'photo_packs',
+  quotes: 'quote_packs',
+  settings: 'preset_settings',
+};

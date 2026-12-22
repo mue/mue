@@ -23,7 +23,7 @@ import {
 import googleFonts from 'config/googleFonts.json';
 import variables from 'config/variables';
 import { useT } from 'contexts';
-import LegacyItems from 'features/marketplace/components/Items/Items';
+import { Items } from 'features/marketplace/components/Items/Items';
 import LegacySuggestedPacks from 'features/marketplace/components/SuggestedPacks';
 import { setRawSetting, useRawSetting, useSetting } from 'lib/settings';
 import EventBus from 'utils/eventbus';
@@ -39,16 +39,6 @@ const Button = LegacyButton as ComponentType<{
 
 type Pack = { id?: string; name: string; type: string; quotes?: unknown[] };
 
-const Items = LegacyItems as unknown as ComponentType<{
-  items: Pack[];
-  isAdded: boolean;
-  filter: string;
-  toggleFunction: (pack: Pack) => void;
-  onUninstall: (type: string, name: string) => void;
-  onTogglePack: () => void;
-  viewType: string;
-  showChips: boolean;
-}>;
 
 const SuggestedPacks = LegacySuggestedPacks as ComponentType<{ category: string }>;
 

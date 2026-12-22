@@ -96,7 +96,12 @@ const ItemSettingsModal = ({ pack, isOpen, onClose, isEnabled }) => {
       localStorage.setItem('api_pack_cache', JSON.stringify(apiPackCache));
     }
 
-    if (fieldType === 'dropdown' || fieldType === 'switch' || fieldType === 'slider' || fieldType === 'chipselect') {
+    if (
+      fieldType === 'dropdown' ||
+      fieldType === 'switch' ||
+      fieldType === 'slider' ||
+      fieldType === 'chipselect'
+    ) {
       setRefreshing(true);
       refreshAPIPackCache(pack.id).then(() => {
         setRefreshing(false);
