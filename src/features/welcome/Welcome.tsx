@@ -1,4 +1,4 @@
-import { useState, type ComponentType, type ReactNode } from 'react';
+import { useState } from 'react';
 import { MdArrowBackIosNew, MdArrowForwardIos, MdOutlinePreview } from 'react-icons/md';
 import addFiles from 'assets/icons/undraw_add_files_modified.svg';
 import aroundTheWorld from 'assets/icons/undraw_around_the_world_modified.svg';
@@ -8,7 +8,7 @@ import makingArt from 'assets/icons/undraw_making_art.svg';
 import privateData from 'assets/icons/undraw_private_data_modified.svg';
 import upgrade from 'assets/icons/undraw_upgrade_modified.svg';
 import { cn } from 'cn';
-import { Button as LegacyButton } from 'components/Elements';
+import { Button } from 'components/Elements/Button';
 import { useT } from 'contexts';
 import { ChooseLanguage } from './steps/ChooseLanguage';
 import { Final } from './steps/Final';
@@ -18,14 +18,6 @@ import { PrivacyOptions } from './steps/PrivacyOptions';
 import { StyleSelection } from './steps/StyleSelection';
 import { ThemeSelection } from './steps/ThemeSelection';
 import './welcome.scss';
-
-const Button = LegacyButton as ComponentType<{
-  type: string;
-  onClick: () => void;
-  icon: ReactNode;
-  label: string;
-  iconPlacement?: string;
-}>;
 
 const images = [
   [celebration, 'celebration'],

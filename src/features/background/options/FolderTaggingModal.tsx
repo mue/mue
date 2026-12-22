@@ -1,9 +1,7 @@
-import { useState, type ComponentType } from 'react';
+import { useState } from 'react';
 import { MdClose } from 'react-icons/md';
-import { Button as LegacyButton } from 'components/Elements';
+import { Button } from 'components/Elements/Button';
 import { useT } from 'contexts';
-
-const Button = LegacyButton as ComponentType<{ type: string; onClick: () => void; label: string }>;
 
 const source = 'modals.main.settings.sections.background.source';
 

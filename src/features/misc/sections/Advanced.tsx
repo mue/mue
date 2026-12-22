@@ -1,6 +1,6 @@
 import { arrayMove } from '@dnd-kit/sortable';
 import type { DragEndEvent } from '@dnd-kit/core';
-import { useState, type ComponentType, type ReactNode } from 'react';
+import { useState, type ComponentType } from 'react';
 import {
   MdCode,
   MdDataUsage,
@@ -11,7 +11,8 @@ import {
   MdWidgets,
 } from 'react-icons/md';
 import Modal from 'react-modal';
-import { Button as LegacyButton, ResetModal as LegacyResetModal } from 'components/Elements';
+import { Button } from 'components/Elements/Button';
+import { ResetModal as LegacyResetModal } from 'components/Elements';
 import { Dropdown, FileUpload, Switch, Text } from 'components/Form/Settings';
 import { Action, Content, Header, Row, Section } from 'components/Layout/Settings';
 import { useT } from 'contexts';
@@ -24,12 +25,6 @@ import { isValidUrl } from 'utils/links';
 import { clearBackgroundQueues } from 'utils/queueOperations';
 import { exportSettings, importSettings } from 'utils/settings';
 
-const Button = LegacyButton as ComponentType<{
-  type?: string;
-  onClick: () => void;
-  icon: ReactNode;
-  label: string;
-}>;
 const ResetModal = LegacyResetModal as ComponentType<{ modalClose: () => void }>;
 
 const section = 'modals.main.settings.sections.advanced';

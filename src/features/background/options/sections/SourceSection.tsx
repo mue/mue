@@ -1,6 +1,5 @@
-import type { ComponentType, ReactNode } from 'react';
 import { MdExplore } from 'react-icons/md';
-import { Button as LegacyButton } from 'components/Elements';
+import { Button } from 'components/Elements/Button';
 import { Dropdown } from 'components/Form/Settings';
 import { Action, Content, Row } from 'components/Layout/Settings/Item';
 import { useT } from 'contexts';
@@ -15,13 +14,6 @@ export type PhotoPack = {
   api_enabled?: boolean;
   photos?: unknown[];
 };
-
-const Button = LegacyButton as ComponentType<{
-  type: string;
-  onClick: () => void;
-  icon: ReactNode;
-  label: string;
-}>;
 
 const background = 'modals.main.settings.sections.background';
 

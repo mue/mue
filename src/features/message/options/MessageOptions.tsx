@@ -1,18 +1,10 @@
-import type { ComponentType, ReactNode } from 'react';
 import { MdAdd, MdCancel, MdOutlineTextsms } from 'react-icons/md';
-import { Button as LegacyButton } from 'components/Elements';
+import { Button } from 'components/Elements/Button';
 import { Textarea } from 'components/Form/Settings';
 import { Action, Content, Header, PreferencesWrapper, Row } from 'components/Layout/Settings';
 import { useT } from 'contexts';
 import { setSetting, useSetting } from 'lib/settings';
 import EventBus from 'utils/eventbus';
-
-const Button = LegacyButton as ComponentType<{
-  type: string;
-  onClick: () => void;
-  icon: ReactNode;
-  label: string;
-}>;
 
 const section = 'modals.main.settings.sections.message';
 

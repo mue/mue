@@ -1,15 +1,7 @@
-import type { ComponentType, ReactNode } from 'react';
 import { MdClose, MdRestartAlt } from 'react-icons/md';
-import { Button as LegacyButton } from 'components/Elements';
+import { Button } from 'components/Elements/Button';
 import { Hint } from 'components/Hint';
 import { useT } from 'contexts';
-
-const Button = LegacyButton as ComponentType<{
-  type: string;
-  onClick: () => void;
-  icon: ReactNode;
-  label: string;
-}>;
 
 export function ClearModal({
   modalClose,

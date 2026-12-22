@@ -1,7 +1,7 @@
-import type { ComponentType, MouseEvent, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { MdPalette, MdRefresh } from 'react-icons/md';
 import { toast } from 'react-toastify';
-import { Button as LegacyButton } from 'components/Elements';
+import { Button } from 'components/Elements/Button';
 import { Checkbox, ColourPicker, Dropdown, Radio } from 'components/Form/Settings';
 import {
   Action,
@@ -15,13 +15,6 @@ import googleFonts from 'config/googleFonts.json';
 import { useT } from 'contexts';
 import { setRawSetting, useSetting } from 'lib/settings';
 import EventBus from 'utils/eventbus';
-
-const Button = LegacyButton as ComponentType<{
-  type: string;
-  onClick: (event: MouseEvent) => void;
-  icon: ReactNode;
-  label: string;
-}>;
 
 const section = 'modals.main.settings.sections.time';
 

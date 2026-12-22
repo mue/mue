@@ -10,7 +10,7 @@ import {
   MdSync,
 } from 'react-icons/md';
 import Modal from 'react-modal';
-import { Button as LegacyButton } from 'components/Elements';
+import { Button } from 'components/Elements/Button';
 import { AddModal as LegacyAddModal } from 'components/Elements/AddModal';
 import { Checkbox, Dropdown } from 'components/Form/Settings';
 import {
@@ -29,13 +29,6 @@ import { getTitleFromUrl, isValidUrl } from 'utils/links';
 import { BookmarkService } from 'utils/quicklinks';
 import { SortableList, type Link } from './components/SortableList';
 
-const Button = LegacyButton as ComponentType<{
-  type: string;
-  onClick: () => void;
-  icon: ReactNode;
-  label: string;
-  disabled?: boolean;
-}>;
 
 const AddModal = LegacyAddModal as ComponentType<{
   urlError: string;

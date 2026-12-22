@@ -2,12 +2,12 @@ import type { ComponentType, ReactNode } from 'react';
 import { HiMiniArrowUpRight } from 'react-icons/hi2';
 import { MdCategory, MdClose, MdPerson, MdSource, MdWarning } from 'react-icons/md';
 import { useNavigate } from 'react-router';
-import { Button as LegacyButton, Tooltip as LegacyTooltip } from 'components/Elements';
+import { Button } from 'components/Elements/Button';
+import { Tooltip as LegacyTooltip } from 'components/Elements';
 import { useT } from 'contexts';
 import { useSetting } from 'lib/settings';
 import type { QuoteData } from '../api/quoteLoader';
 
-const Button = LegacyButton as ComponentType<{ type: string; onClick: () => void; label: string }>;
 const Tooltip = LegacyTooltip as unknown as ComponentType<{ title: string; children: ReactNode }>;
 
 const link =

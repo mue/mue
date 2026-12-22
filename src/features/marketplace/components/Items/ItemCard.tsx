@@ -1,8 +1,8 @@
-import { useState, type ComponentType, type MouseEvent, type ReactNode } from 'react';
+import { useState, type MouseEvent } from 'react';
 import { MdAdd, MdCheckCircle, MdClose, MdOutlineUploadFile, MdSettings } from 'react-icons/md';
 import placeholderIcon from 'assets/icons/marketplace-placeholder.png';
 import { cn } from 'cn';
-import { Button as LegacyButton } from 'components/Elements';
+import { Button } from 'components/Elements/Button';
 import { Hint } from 'components/Hint';
 import { useT } from 'contexts';
 import { refreshAPIPackCache } from 'features/background/api/photoPackAPI';
@@ -10,13 +10,6 @@ import EventBus from 'utils/eventbus';
 import { getProxiedImageUrl } from 'utils/marketplace';
 import { ItemSettingsModal } from '../Modals/ItemSettingsModal';
 import { typeKeys, type MarketplaceItem } from '../../types';
-
-const Button = LegacyButton as ComponentType<{
-  type: string;
-  onClick: (event: MouseEvent) => void;
-  icon: ReactNode;
-  style?: object;
-}>;
 
 export type CardProps = {
   item: MarketplaceItem;

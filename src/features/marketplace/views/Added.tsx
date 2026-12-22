@@ -1,4 +1,4 @@
-import { useState, type ComponentType, type ReactNode } from 'react';
+import { useState } from 'react';
 import {
   MdExplore,
   MdOutlineExtensionOff,
@@ -11,7 +11,7 @@ import Modal from 'react-modal';
 import { useNavigate } from 'react-router';
 import { toast } from 'react-toastify';
 import { cn } from 'cn';
-import { Button as LegacyButton } from 'components/Elements';
+import { Button } from 'components/Elements/Button';
 import { Dropdown } from 'components/Form/Settings/Dropdown/Dropdown';
 import { FileUpload } from 'components/Form/Settings/FileUpload/FileUpload';
 import { CustomActions, Header } from 'components/Layout/Settings/Header/Header';
@@ -21,13 +21,6 @@ import { install, uninstall } from 'utils/marketplace';
 import { SideloadFailedModal } from '../components/Elements/SideloadFailedModal/SideloadFailedModal';
 import { Items } from '../components/Items/Items';
 import type { MarketplaceItem } from '../types';
-
-const Button = LegacyButton as ComponentType<{
-  type: string;
-  onClick: () => void;
-  icon: ReactNode;
-  label: string;
-}>;
 
 type Sideload = MarketplaceItem & {
   photos?: { url?: { default?: string }; photographer?: string; location?: string }[];

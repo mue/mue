@@ -4,7 +4,8 @@ import { FaDiscord } from 'react-icons/fa';
 import { MdContactPage, MdEmail } from 'react-icons/md';
 import { SiX } from 'react-icons/si';
 import logo from 'assets/icons/mue_about.png';
-import { Button as LegacyButton, Tooltip as LegacyTooltip } from 'components/Elements';
+import { Button } from 'components/Elements/Button';
+import { Tooltip as LegacyTooltip } from 'components/Elements';
 import {
   API_URL,
   DISCORD_SERVER,
@@ -21,13 +22,6 @@ import { useT } from 'contexts';
 import { useSetting } from 'lib/settings';
 import others from 'utils/data/other_contributors.json';
 
-const Button = LegacyButton as ComponentType<{
-  type: string;
-  href: string;
-  icon: ReactNode;
-  label?: string;
-  tooltipTitle?: string;
-}>;
 const Tooltip = LegacyTooltip as unknown as ComponentType<{ title: string; children: ReactNode }>;
 
 const section = 'modals.main.settings.sections.about';

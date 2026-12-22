@@ -1,7 +1,7 @@
-import { useState, type ComponentType, type ReactNode } from 'react';
+import { useState } from 'react';
 import { MdExplore } from 'react-icons/md';
 import { useNavigate } from 'react-router';
-import { Button as LegacyButton } from 'components/Elements';
+import { Button } from 'components/Elements/Button';
 import { Action, Content, Row } from 'components/Layout/Settings/Item';
 import { API_URL } from 'config/constants';
 import { useT } from 'contexts';
@@ -9,13 +9,6 @@ import type { MarketplaceItem } from '../../types';
 import { useMarketplaceInstall } from '../hooks/useMarketplaceInstall';
 import { Items } from '../Items/Items';
 import { useSuggestedPacks } from './useSuggestedPacks';
-
-const Button = LegacyButton as ComponentType<{
-  type: string;
-  onClick: () => void;
-  icon: ReactNode;
-  label: string;
-}>;
 
 type Props = { category: 'quote_packs' | 'photo_packs'; limit?: number; minToShow?: number };
 

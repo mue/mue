@@ -1,17 +1,10 @@
-import type { ComponentType, MouseEvent, ReactNode } from 'react';
+import type { ComponentType, MouseEvent } from 'react';
 import { MdCancel, MdDragHandle, MdEdit } from 'react-icons/md';
-import { Button as LegacyButton } from 'components/Elements';
+import { Button } from 'components/Elements/Button';
 import { SmartIcon as LegacySmartIcon } from 'components/Elements/SmartIcon';
 import { useT } from 'contexts';
 
 type Item = { key: string; name: string; url: string; icon?: string };
-
-const Button = LegacyButton as ComponentType<{
-  type: string;
-  onClick: (event: MouseEvent) => void;
-  icon: ReactNode;
-  label: string;
-}>;
 
 const SmartIcon = LegacySmartIcon as unknown as ComponentType<{ item: Item; size: number }>;
 

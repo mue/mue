@@ -1,17 +1,10 @@
-import type { ComponentType, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { MdFlag, MdOutlineVisibility, MdOutlineVisibilityOff } from 'react-icons/md';
-import { Button as LegacyButton } from 'components/Elements';
+import { Button } from 'components/Elements/Button';
 import variables from 'config/variables';
 import { useT } from 'contexts';
 import { setRawSetting, useRawSetting } from 'lib/settings';
 import EventBus from 'utils/eventbus';
-
-const Button = LegacyButton as ComponentType<{
-  type: string;
-  onClick: () => void;
-  icon: ReactNode;
-  label: string;
-}>;
 
 type Props = {
   title: string;

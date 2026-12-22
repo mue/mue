@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { MdCancel, MdCheckCircle, MdClose, MdRefresh, MdWarning } from 'react-icons/md';
 import Modal from 'react-modal';
 import placeholderIcon from 'assets/icons/marketplace-placeholder.png';
 import { cn } from 'cn';
-import { Button as LegacyButton } from 'components/Elements';
+import { Button } from 'components/Elements/Button';
 import { ChipSelect } from 'components/Form/Settings/ChipSelect/ChipSelect';
 import { Dropdown } from 'components/Form/Settings/Dropdown/Dropdown';
 import { Slider } from 'components/Form/Settings/Slider/Slider';
@@ -14,13 +14,6 @@ import { refreshAPIPackCache } from 'features/background/api/photoPackAPI';
 import EventBus from 'utils/eventbus';
 import { getProxiedImageUrl } from 'utils/marketplace';
 import type { MarketplaceItem, SettingsField } from '../../types';
-
-const Button = LegacyButton as ComponentType<{
-  onClick: () => void;
-  icon: ReactNode;
-  label: string;
-  disabled?: boolean;
-}>;
 
 type Props = { pack: MarketplaceItem; isOpen: boolean; onClose: () => void; isEnabled: boolean };
 type Values = Record<string, unknown>;

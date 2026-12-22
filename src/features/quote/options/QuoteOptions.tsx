@@ -1,4 +1,4 @@
-import { useEffect, type ComponentType, type MouseEvent, type ReactNode } from 'react';
+import { useEffect } from 'react';
 import {
   MdAdd,
   MdCancel,
@@ -10,7 +10,7 @@ import {
 } from 'react-icons/md';
 import { useNavigate } from 'react-router';
 import { toast } from 'react-toastify';
-import { Button as LegacyButton } from 'components/Elements';
+import { Button } from 'components/Elements/Button';
 import { Checkbox, ColourPicker, Dropdown, Textarea } from 'components/Form/Settings';
 import {
   Action,
@@ -29,13 +29,6 @@ import { setRawSetting, useRawSetting, useSetting } from 'lib/settings';
 import EventBus from 'utils/eventbus';
 import { FREQUENCY_OPTIONS } from 'utils/frequencyManager';
 import { uninstall } from 'utils/marketplace';
-
-const Button = LegacyButton as ComponentType<{
-  type: string;
-  onClick: (event: MouseEvent) => void;
-  icon: ReactNode;
-  label: string;
-}>;
 
 type Pack = { id?: string; name: string; type: string; quotes?: unknown[] };
 

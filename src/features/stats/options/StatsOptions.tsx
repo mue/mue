@@ -1,4 +1,4 @@
-import { useEffect, useState, type ComponentType, type ReactNode } from 'react';
+import { useEffect, useState } from 'react';
 import Modal from 'react-modal';
 import { FaTrophy } from 'react-icons/fa';
 import {
@@ -10,7 +10,7 @@ import {
   MdShowChart,
 } from 'react-icons/md';
 import { toast } from 'react-toastify';
-import { Button as LegacyButton } from 'components/Elements';
+import { Button } from 'components/Elements/Button';
 import { Header } from 'components/Layout/Settings';
 import { useT } from 'contexts';
 import {
@@ -22,13 +22,6 @@ import { setSetting, useRawSetting, useSetting, type StatsData } from 'lib/setti
 import { formatNumber } from 'utils/formatNumber';
 import { saveFile } from 'utils/saveFile';
 import { ClearModal } from './ClearModal';
-
-const Button = LegacyButton as ComponentType<{
-  type: string;
-  onClick: () => void;
-  icon: ReactNode;
-  label: string;
-}>;
 
 const section = 'modals.main.settings.sections.stats';
 const subtitle = 'text-glass-muted';

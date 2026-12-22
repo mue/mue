@@ -1,16 +1,11 @@
 import { useState, type ComponentType, type ReactNode } from 'react';
 import { MdCheck, MdClose, MdWidgets } from 'react-icons/md';
 import { cn } from 'cn';
-import { Button as LegacyButton, Tooltip as LegacyTooltip } from 'components/Elements';
+import { Button } from 'components/Elements/Button';
+import { Tooltip as LegacyTooltip } from 'components/Elements';
 import { useT } from 'contexts';
 import type { CustomWidget } from './CustomWidgetList';
 
-const Button = LegacyButton as ComponentType<{
-  type: string;
-  onClick: () => void;
-  icon: ReactNode;
-  label: string;
-}>;
 const Tooltip = LegacyTooltip as unknown as ComponentType<{ title: string; children: ReactNode }>;
 
 const section = 'modals.main.settings.sections.advanced.custom_widget';

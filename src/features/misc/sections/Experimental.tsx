@@ -1,14 +1,12 @@
-import { useState, type ComponentType } from 'react';
+import { useState } from 'react';
 import { toast } from 'react-toastify';
-import { Button as LegacyButton } from 'components/Elements';
+import { Button } from 'components/Elements/Button';
 import { Checkbox, Slider } from 'components/Form/Settings';
 import { fieldLabel } from 'components/Form/Settings/control';
 import { Action, Content, Row } from 'components/Layout/Settings';
 import { useT } from 'contexts';
 import values from 'utils/data/slider_values.json';
 import EventBus from 'utils/eventbus';
-
-const Button = LegacyButton as ComponentType<{ type: string; onClick: () => void; label: string }>;
 
 const section = 'modals.main.settings.sections.experimental';
 const input =

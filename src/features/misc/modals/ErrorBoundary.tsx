@@ -1,15 +1,8 @@
 import { captureException } from '@sentry/react';
-import { Component, useState, type ComponentType, type ReactNode } from 'react';
+import { Component, useState, type ReactNode } from 'react';
 import { MdErrorOutline, MdRefresh } from 'react-icons/md';
-import { Button as LegacyButton } from 'components/Elements';
+import { Button } from 'components/Elements/Button';
 import { useT } from 'contexts';
-
-const Button = LegacyButton as ComponentType<{
-  type: string;
-  icon: ReactNode;
-  label: string;
-  onClick: () => void;
-}>;
 
 const section = 'modals.main.error_boundary';
 

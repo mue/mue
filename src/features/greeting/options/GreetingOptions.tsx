@@ -1,7 +1,6 @@
-import type { ComponentType, MouseEvent, ReactNode } from 'react';
 import { MdAdd, MdCancel, MdEventNote, MdPalette, MdRefresh } from 'react-icons/md';
 import { toast } from 'react-toastify';
-import { Button as LegacyButton } from 'components/Elements';
+import { Button } from 'components/Elements/Button';
 import { Checkbox, ColourPicker, Dropdown, Switch, Text } from 'components/Form/Settings';
 import { DatePicker } from 'components/Form/Settings/DatePicker';
 import {
@@ -17,13 +16,6 @@ import { useT } from 'contexts';
 import { setRawSetting, setSetting, useSetting } from 'lib/settings';
 import EventBus from 'utils/eventbus';
 import defaultEvents from '../events.json';
-
-const Button = LegacyButton as ComponentType<{
-  type: string;
-  onClick: (event: MouseEvent) => void;
-  icon: ReactNode;
-  label: string;
-}>;
 
 type GreetingEvent = { id: string; name: string; month: number; date: number };
 

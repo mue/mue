@@ -1,7 +1,7 @@
-import { useState, type ComponentType, type MouseEvent, type ReactNode } from 'react';
+import { useState, type ComponentType, type MouseEvent } from 'react';
 import Modal from 'react-modal';
 import { MdAddLink } from 'react-icons/md';
-import { Button as LegacyButton } from 'components/Elements';
+import { Button } from 'components/Elements/Button';
 import { AddModal as LegacyAddModal } from 'components/Elements/AddModal';
 import { Action, Content, Row } from 'components/Layout/Settings/Item';
 import variables from 'config/variables';
@@ -10,13 +10,6 @@ import { QuickLink } from 'features/quicklinks/options/QuickLink';
 import { setRawSetting, useRawSetting } from 'lib/settings';
 import EventBus from 'utils/eventbus';
 import { getTitleFromUrl, isValidUrl } from 'utils/links';
-
-const Button = LegacyButton as ComponentType<{
-  type: string;
-  onClick: () => void;
-  icon: ReactNode;
-  label: string;
-}>;
 
 type AppLink = { name: string; url: string; icon: string; key: string };
 

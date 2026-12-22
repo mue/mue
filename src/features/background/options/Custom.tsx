@@ -21,7 +21,8 @@ import {
 import Modal from 'react-modal';
 import { toast } from 'react-toastify';
 import { cn } from 'cn';
-import { Button as LegacyButton, Tooltip as LegacyTooltip } from 'components/Elements';
+import { Button } from 'components/Elements/Button';
+import { Tooltip as LegacyTooltip } from 'components/Elements';
 import { Checkbox, Dropdown, FileUpload } from 'components/Form/Settings';
 import { useT } from 'contexts';
 import { useRawSetting } from 'lib/settings';
@@ -46,12 +47,6 @@ import { generateBlurHashDataUrl } from '../api/blurHash';
 import videoCheck from '../api/videoCheck';
 import { FolderTaggingModal } from './FolderTaggingModal';
 
-const Button = LegacyButton as ComponentType<{
-  type: string;
-  onClick: () => void;
-  icon: ReactNode;
-  label: string;
-}>;
 const Tooltip = LegacyTooltip as unknown as ComponentType<{ title: string; children: ReactNode }>;
 
 type Dimensions = { width: number; height: number };

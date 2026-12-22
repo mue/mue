@@ -1,21 +1,12 @@
-import { useEffect, useState, type ComponentType, type ReactNode } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { MdArrowBack, MdArrowForward, MdChevronRight, MdClose } from 'react-icons/md';
 import { cn } from 'cn';
 import mueAboutIcon from 'assets/icons/mue_about.png';
-import { Button as LegacyButton } from 'components/Elements';
+import { Button } from 'components/Elements/Button';
 import { Hint } from 'components/Hint';
 import { useT } from 'contexts';
 import { NAVBAR_BUTTONS, TAB_TYPES } from '../constants/tabConfig';
-
-const Button = LegacyButton as ComponentType<{
-  type: string;
-  onClick: () => void;
-  active: boolean;
-  icon: ReactNode;
-  label: string;
-  badge?: number;
-}>;
 
 const marketplaceKeys: Record<string, string> = {
   photo_packs: 'modals.main.marketplace.photo_packs',
