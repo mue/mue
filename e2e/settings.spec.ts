@@ -13,7 +13,8 @@ test('exports settings as JSON', async ({ page }) => {
 });
 
 test('imports a settings file', async ({ page }) => {
-  await openWith(page, { ...ready, greeting: 'true' }, '#/settings/advanced/data');
+  await openWith(page, { ...ready, greeting: 'true', theme: 'dark' }, '#/settings/advanced/data');
+  await expect(page.locator('body')).toHaveClass(/\bdark\b/);
   await page.locator('#file-input').setInputFiles({
     name: 'mue-settings.json',
     mimeType: 'application/json',
@@ -23,6 +24,7 @@ test('imports a settings file', async ({ page }) => {
   });
   await expect(page.locator('.greeting')).toContainText('Imported');
   expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('light');
+  await expect(page.locator('body')).not.toHaveClass(/\bdark\b/);
   expect(await page.evaluate(() => localStorage.getItem('backgroundType'))).toBe('photo_pack');
 });
 
