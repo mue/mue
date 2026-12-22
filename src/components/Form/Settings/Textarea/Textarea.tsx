@@ -1,6 +1,6 @@
 import { memo, useCallback, useEffect, useRef, type ChangeEvent, type CSSProperties } from 'react';
 
-import './Textarea.scss';
+import { cn } from 'cn';
 
 type TextareaProps = {
   value: string;
@@ -59,7 +59,10 @@ const Textarea = memo(
     return (
       <textarea
         ref={textareaRef}
-        className={`textarea-autosize${className ? ` ${className}` : ''}`}
+        className={cn(
+          'w-full resize-none overflow-hidden rounded-[12px] border border-solid border-modal-active bg-modal px-4 py-3 text-[0.9375rem] leading-6 text-glass-foreground outline-none transition-all duration-200 ease-[ease] placeholder:text-glass-muted read-only:cursor-not-allowed read-only:opacity-60 hover:border-glass-foreground focus:border-glass-foreground',
+          className,
+        )}
         value={value}
         onChange={onChange}
         placeholder={placeholder}

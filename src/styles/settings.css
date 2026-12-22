@@ -87,3 +87,50 @@
     font-size: 1rem;
   }
 }
+
+.smallModal {
+  display: flex;
+  flex-flow: column;
+  gap: 15px;
+  padding: 15px;
+  width: 320px;
+  background: var(--modal-secondary);
+
+  .resetFooter {
+    display: flex;
+    flex-flow: row;
+    justify-content: flex-end;
+    gap: 20px;
+  }
+
+  input[type='text'] {
+    background: var(--modal);
+    border-radius: 12px;
+    box-shadow: 0 0 0 1px var(--modal-active);
+    padding: 11px;
+    flex: 1;
+    color: var(--glass-foreground);
+    border: none;
+    outline: none;
+  }
+}
+
+.shareHeader {
+  display: flex;
+  flex-flow: row;
+  justify-content: space-between;
+  align-items: center;
+
+  .close {
+    padding: 15px;
+    place-items: center;
+    display: grid;
+    cursor: pointer;
+    transition: 0.3s;
+    border-radius: 12px;
+
+    &:hover {
+      background: var(--modal-active);
+    }
+  }
+}

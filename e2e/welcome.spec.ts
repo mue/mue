@@ -24,5 +24,5 @@ test('asks for a name on first run and shows the dashboard after', async ({ page
 
 test('skipping opens preview mode', async ({ page }) => {
   await page.getByRole('button', { name: 'Skip' }).click();
-  await expect(page.locator('.preview-mode')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Continue setup' })).toBeVisible();
 });

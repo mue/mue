@@ -7,7 +7,6 @@ import { toast } from 'react-toastify';
 import { Button } from 'components/Elements/Button';
 import { Hint } from 'components/Hint';
 import { useT } from 'contexts';
-import './sharemodal.scss';
 
 type Props = { data: string; modalClose: () => void };
 
@@ -64,7 +63,7 @@ export function ShareModal({ data, modalClose }: Props) {
           </button>
         </Hint>
       </div>
-      <div className="shareButtons">
+      <div className="flex justify-between gap-[15px] [&_button]:w-10">
         {targets.map(([icon, social, url]) => (
           <Button
             key={social}
@@ -75,7 +74,7 @@ export function ShareModal({ data, modalClose }: Props) {
           />
         ))}
       </div>
-      <div className="copy">
+      <div className="flex flex-row gap-[15px] [&_button]:w-10">
         <input type="text" value={data} className="left field" readOnly />
         <Button
           type="icon"

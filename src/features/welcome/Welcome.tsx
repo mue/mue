@@ -5,7 +5,6 @@ import { Button } from 'components/Elements/Button';
 import variables from 'config/variables';
 import { useT } from 'contexts';
 import EventBus from 'utils/eventbus';
-import './welcome.scss';
 
 const continueStyle = {
   minWidth: 120,
