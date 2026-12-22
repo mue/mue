@@ -91,10 +91,10 @@ export function TranslationProvider({ children, initialLanguage, initialTranslat
   const t = useCallback<Translate>(
     (key, values = {}) => {
       try {
-        return i18n.current.getMessage(language, key, values) ?? key;
+        return i18n.current.getMessage(language, key, values) ?? '';
       } catch {
         try {
-          return i18n.current.getMessage('en_GB', key, values) ?? key;
+          return i18n.current.getMessage('en_GB', key, values) ?? '';
         } catch {
           return key;
         }
