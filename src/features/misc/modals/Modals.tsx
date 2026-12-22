@@ -45,6 +45,21 @@ const installDefaultPack = async () => {
 const insideLegacyModal = (target: EventTarget | null) =>
   target instanceof Element && target.closest('.ReactModalPortal') !== null;
 
+const NON_TEXT_INPUTS = new Set([
+  'checkbox',
+  'radio',
+  'range',
+  'button',
+  'submit',
+  'reset',
+  'color',
+]);
+
+const editingText = (target: EventTarget | null) =>
+  (target instanceof HTMLInputElement && !NON_TEXT_INPUTS.has(target.type)) ||
+  target instanceof HTMLTextAreaElement ||
+  (target instanceof HTMLElement && target.isContentEditable);
+
 export function Modals() {
   const t = useT();
   const location = useLocation();
@@ -175,7 +190,8 @@ export function Modals() {
             }}
             onInteractOutside={(event) => event.preventDefault()}
             onEscapeKeyDown={(event) => {
-              if (insideLegacyModal(event.target)) event.preventDefault();
+              if (insideLegacyModal(event.target) || editingText(event.target))
+                event.preventDefault();
             }}
             className="mainModal fixed top-1/2 left-1/2 z-99 h-[80vh] w-[clamp(60vw,1400px,90vw)] -translate-1/2 overflow-hidden rounded-[12px] bg-background text-glass-foreground shadow-[0_0_20px_rgb(0_0_0/30%)] outline-none backdrop-blur-[16px] backdrop-saturate-180 select-none duration-400 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95"
           >
