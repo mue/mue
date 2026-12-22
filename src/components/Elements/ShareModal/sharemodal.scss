@@ -26,14 +26,6 @@
     border: none !important;
   }
 
-  .tooltipTitle {
-    @include themed {
-      background: t($modal-sidebar);
-      box-shadow: 0 0 0 1px t($modal-sidebarActive);
-      color: t($color);
-    }
-  }
-
   .shareButtons {
     justify-content: space-between;
     display: flex;

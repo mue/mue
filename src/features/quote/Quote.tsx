@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import Modal from 'react-modal';
 import { toast } from 'react-toastify';
-import { ShareModal } from 'components/Elements';
+import { ShareModal } from 'components/Elements/ShareModal';
 import variables from 'config/variables';
 import { useT } from 'contexts';
 import { useFrequencyInterval } from 'hooks/useFrequencyInterval';

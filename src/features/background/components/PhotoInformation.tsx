@@ -16,7 +16,7 @@ import {
 import Modal from 'react-modal';
 import { useNavigate } from 'react-router';
 import { cn } from 'cn';
-import { ShareModal } from 'components/Elements';
+import { ShareModal } from 'components/Elements/ShareModal';
 import { Hint } from 'components/Hint';
 import variables from 'config/variables';
 import { useT } from 'contexts';
@@ -320,7 +320,7 @@ function PhotoInformation({ info }: { info: Info; api?: string; url?: string }) 
         ariaHideApp={false}
         onRequestClose={close}
       >
-        <ShareModal data={info.photoURL || info.url} modalClose={close} />
+        <ShareModal data={info.photoURL || info.url || ''} modalClose={close} />
       </Modal>
       <Modal
         closeTimeoutMS={300}
