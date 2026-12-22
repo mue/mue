@@ -3,19 +3,10 @@ import { useFrequencyInterval } from 'hooks/useFrequencyInterval';
 import { useSetting } from 'lib/settings';
 import EventBus from 'utils/eventbus';
 import { resetStartTime, shouldUpdateByFrequency } from 'utils/frequencyManager';
-import { getBackgroundData } from './api/backgroundLoader';
+import { getBackgroundData, type BackgroundData } from './api/backgroundLoader';
 import { overlayStyle, videoFilter } from './api/filters';
-import { showImage, type PhotoInfo } from './api/transition';
+import { showImage } from './api/transition';
 import { BackgroundImage } from './components/BackgroundImage';
-
-export type BackgroundData = {
-  url?: string;
-  style?: string;
-  type?: string;
-  currentAPI?: string;
-  video?: boolean;
-  photoInfo?: PhotoInfo;
-};
 
 const REFRESH_EVENTS = ['marketplacebackgrounduninstall', 'backgroundwelcome', 'backgroundrefresh'];
 

@@ -7,7 +7,7 @@ export type PhotoInfo = {
   offline?: boolean;
   credit?: string;
   colour?: string;
-  blur_hash?: string;
+  blur_hash?: string | null;
   pun?: string;
   [key: string]: unknown;
 };

@@ -21,6 +21,7 @@ import { useT } from 'contexts';
 import { useRawSetting } from 'lib/settings';
 import {
   addBackground,
+  type CustomBackground as Background,
   deleteBackground,
   deleteMultipleBackgrounds,
   getAllBackgroundsWithMetadata,
@@ -40,22 +41,7 @@ import { generateBlurHashDataUrl } from '../api/blurHash';
 import videoCheck from '../api/videoCheck';
 import { FolderTaggingModal } from './FolderTaggingModal';
 
-type Dimensions = { width: number; height: number };
-type Background = {
-  id?: number;
-  url: string;
-  name?: string;
-  uploadDate?: number;
-  dimensions?: Dimensions | null;
-  fileSize?: number | null;
-  folder?: string;
-  blurHash?: string | null;
-  thumbnail?: string | null;
-};
 type Upload = { dataUrl: string; metadata: Omit<Background, 'url' | 'uploadDate'> };
-
-const loadAll = getAllBackgroundsWithMetadata as () => Promise<Background[]>;
-const save = addBackground as (background: Background) => Promise<unknown>;
 
 const source = 'modals.main.settings.sections.background.source';
 const fallbackLimit = 50000000;
@@ -134,7 +120,7 @@ export function CustomSettings() {
     const load = async () => {
       try {
         await migrateFromLocalStorage();
-        const list = await loadAll();
+        const list = await getAllBackgroundsWithMetadata();
         setBackgrounds(list);
 
         for (const bg of list) {
@@ -143,7 +129,7 @@ export function CustomSettings() {
             const dimensions = await getImageDimensions(bg.url);
             const blurHash = await generateBlurHash(bg.url);
             await updateBackgroundMetadata(bg.id as number, { dimensions, blurHash });
-            setBackgrounds(await loadAll());
+            setBackgrounds(await getAllBackgroundsWithMetadata());
           } catch (error) {
             console.warn('Could not extract metadata for existing image:', error);
           }
@@ -212,8 +198,8 @@ export function CustomSettings() {
     for (const [index, file] of files.entries()) {
       try {
         const { dataUrl, metadata } = await prepare(file, folder);
-        await save({ url: dataUrl, uploadDate: Date.now(), thumbnail: null, ...metadata });
-        publish(await loadAll());
+        await addBackground({ url: dataUrl, uploadDate: Date.now(), thumbnail: null, ...metadata });
+        publish(await getAllBackgroundsWithMetadata());
         setProgress({ current: index + 1, total: files.length });
       } catch (error) {
         if ((error as Error).message === 'no_storage') {
@@ -249,7 +235,7 @@ export function CustomSettings() {
   const change = async (action: () => Promise<unknown>, message?: string) => {
     try {
       await action();
-      publish(await loadAll());
+      publish(await getAllBackgroundsWithMetadata());
       EventBus.emit('refresh', 'background');
       if (message) toast(message);
     } catch (error) {
