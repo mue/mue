@@ -846,6 +846,7 @@
             },
             "license": "Licensed under the BSD-3-Clause License",
             "copyright": "Copyright {startYear}-{currentYear}",
+            "authors": "The Mue Authors",
             "image_count": "{count} images"
           }
         },
