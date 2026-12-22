@@ -25,7 +25,7 @@ const classes: Record<string, string> = {
 
 const navigationActive = 'bg-black/6 hover:bg-black/6 dark:bg-white/10 dark:hover:bg-white/10';
 
-const badge = (active?: boolean) =>
+const badgeClass = (active?: boolean) =>
   cn(
     'ms-[3px] inline-flex min-w-[18px] items-center justify-center rounded-[6px] px-[7px] py-[5px] text-[0.75em]! leading-none font-bold',
     active
@@ -82,7 +82,7 @@ export function Button({
     >
       {icon}
       {label}
-      {badge ? <span className={badge(active)}>{badge}</span> : null}
+      {badge ? <span className={badgeClass(active)}>{badge}</span> : null}
     </a>
   ) : (
     <button
@@ -95,7 +95,7 @@ export function Button({
     >
       {icon}
       {label}
-      {badge !== undefined && badge !== null && <span className={badge(active)}>{badge}</span>}
+      {badge !== undefined && badge !== null && <span className={badgeClass(active)}>{badge}</span>}
     </button>
   );
 
