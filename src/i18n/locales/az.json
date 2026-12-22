@@ -420,6 +420,8 @@
               "select": "Yaxud Seçin",
               "add_url": "URL əlavə et",
               "image_url": "Image URL",
+              "show_previous": "Show the previous image",
+              "show_next": "Show the next image",
               "disabled": "Deaktiv",
               "loop_video": "Videonu dövr et",
               "mute_video": "Videonu səssizləşdir",

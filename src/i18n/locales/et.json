@@ -420,6 +420,8 @@
               "select": "Või vali",
               "add_url": "Lisa URL",
               "image_url": "Image URL",
+              "show_previous": "Show the previous image",
+              "show_next": "Show the next image",
               "disabled": "Keelatud",
               "loop_video": "Korda videot",
               "mute_video": "Vaigista video",

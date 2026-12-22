@@ -420,6 +420,8 @@
               "select": "অথবা নির্বাচন করুন",
               "add_url": "URL যোগ করুন",
               "image_url": "Image URL",
+              "show_previous": "Show the previous image",
+              "show_next": "Show the next image",
               "disabled": "অক্ষম",
               "loop_video": "ভিডিও পুনরায় চালান",
               "mute_video": "ভিডিও নিঃশব্দ করুন",

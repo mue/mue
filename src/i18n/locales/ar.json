@@ -420,6 +420,8 @@
               "select": "أو اختر",
               "add_url": "إضافة رابط",
               "image_url": "Image URL",
+              "show_previous": "Show the previous image",
+              "show_next": "Show the next image",
               "disabled": "معطل",
               "loop_video": "تكرار الفيديو",
               "mute_video": "كتم الفيديو",

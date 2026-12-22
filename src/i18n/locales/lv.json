@@ -420,6 +420,8 @@
               "select": "Vai izvēlieties",
               "add_url": "Pievienot URL",
               "image_url": "Image URL",
+              "show_previous": "Show the previous image",
+              "show_next": "Show the next image",
               "disabled": "Atspējots",
               "loop_video": "Atkārtot video",
               "mute_video": "Izslēgt video skaņu",

@@ -29,6 +29,7 @@ import {
   migrateFromLocalStorage,
   updateBackgroundMetadata,
 } from 'utils/customBackgroundDB';
+import { QueueManager } from 'utils/backgroundQueue';
 import EventBus from 'utils/eventbus';
 import {
   extractVideoThumbnail,
@@ -57,8 +58,8 @@ const sorts = [
 ] as const;
 
 const compare: Record<string, (a: Background, b: Background) => number> = {
-  date_asc: (a, b) => (a.uploadDate || 0) - (b.uploadDate || 0),
-  date_desc: (a, b) => (b.uploadDate || 0) - (a.uploadDate || 0),
+  date_asc: (a, b) => (a.uploadDate || 0) - (b.uploadDate || 0) || (a.id ?? 0) - (b.id ?? 0),
+  date_desc: (a, b) => (b.uploadDate || 0) - (a.uploadDate || 0) || (b.id ?? 0) - (a.id ?? 0),
   name_asc: (a, b) => (a.name || '').localeCompare(b.name || ''),
   name_desc: (a, b) => (b.name || '').localeCompare(a.name || ''),
   size_asc: (a, b) => (a.fileSize || 0) - (b.fileSize || 0),
@@ -251,6 +252,14 @@ export function CustomSettings() {
     );
   };
 
+  const showBackground = (bg: Background) => {
+    if (bg.id !== undefined) {
+      const queue = new QueueManager<number | undefined>('customQueue', 3);
+      queue.setQueue([bg.id, ...queue.getQueue().filter((id) => id !== bg.id)]);
+    }
+    EventBus.emit('refresh', 'backgroundrefresh');
+  };
+
   const closeTagging = () => {
     setTagging(false);
     setPending([]);
@@ -439,7 +448,8 @@ export function CustomSettings() {
                 const blur =
                   bg.blurHash && !video ? generateBlurHashDataUrl(bg.blurHash, 32, 32) : null;
                 const neighbour = (offset: number) => {
-                  if (sorted[position + offset]) EventBus.emit('refresh', 'background');
+                  const target = sorted[position + offset];
+                  if (target) showBackground(target);
                 };
 
                 return (
@@ -489,17 +499,23 @@ export function CustomSettings() {
                       )}
                       <div
                         data-nav
-                        className="pointer-events-none absolute top-1/2 right-0 left-0 flex -translate-y-1/2 justify-between px-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                        className="pointer-events-none absolute top-1/2 right-0 left-0 z-2 flex -translate-y-1/2 justify-between px-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                       >
                         {(
                           [
-                            [-1, <MdChevronLeft key="icon" />, position === 0],
-                            [1, <MdChevronRight key="icon" />, position === sorted.length - 1],
+                            [-1, <MdChevronLeft key="icon" />, position === 0, 'show_previous'],
+                            [
+                              1,
+                              <MdChevronRight key="icon" />,
+                              position === sorted.length - 1,
+                              'show_next',
+                            ],
                           ] as const
-                        ).map(([offset, icon, disabled]) => (
+                        ).map(([offset, icon, disabled, label]) => (
                           <button
                             key={offset}
                             type="button"
+                            aria-label={t(`${source}.${label}`)}
                             onClick={() => neighbour(offset)}
                             disabled={disabled}
                             className="pointer-events-auto flex size-9 cursor-pointer items-center justify-center rounded-full border-0 bg-black/60 text-white backdrop-blur-[8px] transition-all duration-200 enabled:hover:scale-110 enabled:hover:bg-black/80 disabled:cursor-not-allowed disabled:opacity-30 [&_svg]:text-[24px]"

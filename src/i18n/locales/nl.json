@@ -420,6 +420,8 @@
               "select": "Of Selecteer",
               "add_url": "Add URL",
               "image_url": "Image URL",
+              "show_previous": "Show the previous image",
+              "show_next": "Show the next image",
               "disabled": "Uitgeschakeld",
               "loop_video": "Loop video",
               "mute_video": "Mute video",

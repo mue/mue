@@ -420,6 +420,8 @@
               "select": "Veya Seç",
               "add_url": "URL ekle",
               "image_url": "Image URL",
+              "show_previous": "Show the previous image",
+              "show_next": "Show the next image",
               "disabled": "Kullanılamaz",
               "loop_video": "Tekrarlayan video",
               "mute_video": "Videonun sesini kapat",

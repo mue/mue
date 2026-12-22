@@ -420,6 +420,8 @@
               "select": "அல்லது தேர்ந்தெடுக்கவும்",
               "add_url": "முகவரி ஐச் சேர்க்கவும்",
               "image_url": "Image URL",
+              "show_previous": "Show the previous image",
+              "show_next": "Show the next image",
               "disabled": "முடக்கப்பட்டது",
               "loop_video": "லூப் வீடியோ",
               "mute_video": "முடக்கு வீடியோ",

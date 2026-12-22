@@ -420,6 +420,8 @@
               "select": "Ou sélectionnez",
               "add_url": "Ajouter une URL",
               "image_url": "Image URL",
+              "show_previous": "Show the previous image",
+              "show_next": "Show the next image",
               "disabled": "Désactivé",
               "loop_video": "Vidéo en boucle",
               "mute_video": "Muet",

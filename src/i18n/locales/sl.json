@@ -420,6 +420,8 @@
               "select": "Ali izberite",
               "add_url": "Dodaj URL",
               "image_url": "Image URL",
+              "show_previous": "Show the previous image",
+              "show_next": "Show the next image",
               "disabled": "Onemogočeno",
               "loop_video": "Ponovi video",
               "mute_video": "Utišaj video",
