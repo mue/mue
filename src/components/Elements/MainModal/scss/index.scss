@@ -222,36 +222,6 @@ h5 {
   align-items: center;
 }
 
-.languageSettings {
-  padding-bottom: 50px;
-
-  .MuiFormGroup-root {
-    gap: 5px;
-  }
-
-  .MuiFormControl-root {
-    width: 100% !important;
-    gap: 15px;
-
-    .MuiFormControlLabel-root {
-      display: flex;
-      flex-direction: row-reverse;
-      justify-content: space-between;
-      padding: 5px 5px 5px 20px;
-      transition: 0.3s;
-
-      @include themed {
-        background: t($modal-sidebar);
-        border-radius: t($borderRadius);
-
-        &:hover {
-          background: t($modal-sidebarActive);
-        }
-      }
-    }
-  }
-}
-
 .sliderTitle {
   width: 100%;
   display: flex;
