@@ -23,7 +23,6 @@ import EventBus from 'utils/eventbus';
 import { isValidUrl } from 'utils/links';
 import { clearBackgroundQueues } from 'utils/queueOperations';
 import { exportSettings, importSettings } from 'utils/settings';
-import '../customwidgets.scss';
 
 const Button = LegacyButton as ComponentType<{
   type?: string;
