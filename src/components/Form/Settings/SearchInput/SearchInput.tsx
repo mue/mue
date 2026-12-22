@@ -21,7 +21,7 @@ export function SearchInput({ value, onChange, placeholder, fullWidth, compact }
       <MdSearch
         className={cn(
           'pointer-events-none absolute start-4 shrink-0 text-glass-muted',
-          compact ? 'text-[18px]!' : 'text-[1.25rem]!',
+          compact ? 'w-5 text-[18px]!' : 'text-[1.25rem]!',
         )}
       />
       <input
