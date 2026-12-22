@@ -1,0 +1,349 @@
+import { arrayMove } from '@dnd-kit/sortable';
+import type { DragEndEvent } from '@dnd-kit/core';
+import { useState, type ComponentType, type ReactNode } from 'react';
+import {
+  MdCode,
+  MdDataUsage,
+  MdDownload,
+  MdError,
+  MdRestartAlt,
+  MdUpload,
+  MdWidgets,
+} from 'react-icons/md';
+import Modal from 'react-modal';
+import { Button as LegacyButton, ResetModal as LegacyResetModal } from 'components/Elements';
+import { Dropdown, FileUpload, Switch, Text } from 'components/Form/Settings';
+import { Action, Content, Header, Row, Section } from 'components/Layout/Settings';
+import { useT } from 'contexts';
+import { AddWidgetModal, type WidgetFields } from 'features/misc/components/AddWidgetModal';
+import { CustomWidgetList, type CustomWidget } from 'features/misc/components/CustomWidgetList';
+import timezones from 'features/time/timezones.json';
+import { setRawSetting, useRawSetting } from 'lib/settings';
+import EventBus from 'utils/eventbus';
+import { isValidUrl } from 'utils/links';
+import { clearBackgroundQueues } from 'utils/queueOperations';
+import { exportSettings, importSettings } from 'utils/settings';
+import '../customwidgets.scss';
+
+const Button = LegacyButton as ComponentType<{
+  type?: string;
+  onClick: () => void;
+  icon: ReactNode;
+  label: string;
+}>;
+const ResetModal = LegacyResetModal as ComponentType<{ modalClose: () => void }>;
+
+const section = 'modals.main.settings.sections.advanced';
+const widgetSection = `${section}.custom_widget`;
+const modal = {
+  className: 'Modal resetmodal mainModal',
+  overlayClassName: 'Overlay resetoverlay',
+  closeTimeoutMS: 100,
+  ariaHideApp: false,
+};
+
+type Props = {
+  currentSubSection?: string | null;
+  onSubSectionChange: (subSection: string | null, sectionName: string) => void;
+  sectionName: string;
+};
+
+const parse = (raw: string | undefined): CustomWidget[] => {
+  try {
+    return JSON.parse(raw || '[]');
+  } catch {
+    return [];
+  }
+};
+
+const uniqueId = (name: string, widgets: CustomWidget[], self?: string) => {
+  const base = (name || 'widget').toLowerCase().replace(/[^a-z0-9]/g, '-');
+  const taken = widgets.filter((widget) => widget.key !== self).map((widget) => widget.id || '');
+  let id = base;
+  for (let counter = 1; taken.includes(id); counter++) id = `${base}-${counter}`;
+  return id;
+};
+
+function DataSection() {
+  const t = useT();
+  const [resetting, setResetting] = useState(false);
+
+  if (useRawSetting('welcomePreview') === 'true') {
+    return (
+      <div className="emptyItems">
+        <div className="emptyMessage">
+          <div className="loaderHolder">
+            <MdError />
+            <span className="title">{t(`${section}.preview_data_disabled.title`)}</span>
+            <span className="subtitle">{t(`${section}.preview_data_disabled.description`)}</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <Row final>
+        <Content title={t(`${section}.data`)} subtitle={t(`${section}.data_description`)} />
+        <div className="resetDataButtonsLayout">
+          <Button
+            onClick={() => setResetting(true)}
+            icon={<MdRestartAlt />}
+            label={t('modals.main.settings.buttons.reset')}
+          />
+          <Button
+            onClick={() => exportSettings()}
+            icon={<MdDownload />}
+            label={t('modals.main.settings.buttons.export')}
+          />
+          <Button
+            onClick={() => document.getElementById('file-input')?.click()}
+            icon={<MdUpload />}
+            label={t('modals.main.settings.buttons.import')}
+          />
+        </div>
+        <FileUpload
+          id="file-input"
+          accept="application/json"
+          type="settings"
+          loadFunction={(file: unknown) => importSettings(file)}
+        />
+      </Row>
+      <Modal {...modal} onRequestClose={() => setResetting(false)} isOpen={resetting}>
+        <ResetModal modalClose={() => setResetting(false)} />
+      </Modal>
+    </>
+  );
+}
+
+function WidgetSection() {
+  const t = useT();
+  const widgets = parse(useRawSetting('customWidgets'));
+  const [open, setOpen] = useState(false);
+  const [editing, setEditing] = useState<CustomWidget | null>(null);
+  const [error, setError] = useState('');
+
+  const save = (next: CustomWidget[]) => {
+    setRawSetting('customWidgets', JSON.stringify(next));
+    EventBus.emit('refresh-widgets');
+  };
+
+  const close = () => {
+    setOpen(false);
+    setError('');
+    setEditing(null);
+  };
+
+  const submit = ({ name, url, position, renderAbove }: WidgetFields) => {
+    const label = name || 'Widget';
+    const fields = {
+      name: label,
+      position: position || 'center',
+      renderAbove: renderAbove || false,
+    };
+
+    if (editing) {
+      save(
+        widgets.map((widget) =>
+          widget.key === editing.key
+            ? {
+                ...widget,
+                ...fields,
+                url,
+                id:
+                  widget.name !== label || !widget.id
+                    ? uniqueId(label, widgets, widget.key)
+                    : widget.id,
+              }
+            : widget,
+        ),
+      );
+      close();
+      return;
+    }
+
+    const full = url.startsWith('http://') || url.startsWith('https://') ? url : `https://${url}`;
+    if (!isValidUrl(full)) {
+      setError(t('widgets.quicklinks.url_error'));
+      return;
+    }
+
+    save([
+      ...widgets,
+      {
+        ...fields,
+        url: full,
+        id: uniqueId(label, widgets),
+        key: Date.now().toString() + Math.random().toString(36).substring(2),
+      },
+    ]);
+    close();
+  };
+
+  const move = ({ active, over }: DragEndEvent) => {
+    if (!over || active.id === over.id) return;
+    const from = widgets.findIndex((widget) => widget.key === active.id);
+    const to = widgets.findIndex((widget) => widget.key === over.id);
+    if (from !== -1 && to !== -1) save(arrayMove(widgets, from, to));
+  };
+
+  const add = (
+    <Button
+      type="settings"
+      onClick={() => setOpen(true)}
+      icon={<MdWidgets />}
+      label={t(`${widgetSection}.add`)}
+    />
+  );
+
+  return (
+    <>
+      <Row>
+        <Content title={t(`${widgetSection}.title`)} subtitle={t(`${widgetSection}.subtitle`)} />
+        <Action>{add}</Action>
+      </Row>
+      {widgets.length === 0 ? (
+        <div className="photosEmpty">
+          <div className="emptyNewMessage">
+            <MdWidgets />
+            <span className="title">{t(`${widgetSection}.no_widgets`)}</span>
+            <span className="subtitle">{t(`${widgetSection}.add_some`)}</span>
+            {add}
+          </div>
+        </div>
+      ) : (
+        <div className="messagesContainer w-full p-0">
+          <CustomWidgetList
+            widgets={widgets}
+            onMove={move}
+            onEdit={(widget) => {
+              setEditing(widget);
+              setOpen(true);
+            }}
+            onRemove={(key) => save(widgets.filter((widget) => widget.key !== key))}
+          />
+        </div>
+      )}
+      <Modal {...modal} onRequestClose={close} isOpen={open}>
+        <AddWidgetModal
+          key={editing?.key ?? 'new'}
+          error={error}
+          editing={editing}
+          onSave={submit}
+          onClose={close}
+        />
+      </Modal>
+    </>
+  );
+}
+
+export function AdvancedOptions({ currentSubSection, onSubSectionChange, sectionName }: Props) {
+  const t = useT();
+  const sub = {
+    data: { title: `${section}.data`, content: <DataSection /> },
+    customcss: {
+      title: `${section}.custom_css`,
+      content: (
+        <Row final>
+          <Content
+            title={t(`${section}.custom_css`)}
+            subtitle={t(`${section}.custom_css_subtitle`)}
+          />
+          <Action>
+            <Text name="customcss" textarea category="other" customcss />
+          </Action>
+        </Row>
+      ),
+    },
+    customwidget: { title: `${widgetSection}.title`, content: <WidgetSection /> },
+  }[currentSubSection ?? ''];
+
+  if (sub) {
+    return (
+      <>
+        <Header title={t(`${section}.title`)} secondaryTitle={t(sub.title)} report={false} />
+        {sub.content}
+      </>
+    );
+  }
+
+  const open = (name: string) => () => onSubSectionChange(name, sectionName);
+
+  return (
+    <>
+      <Header title={t(`${section}.title`)} report={false} />
+      <Section
+        title={t(`${section}.data`)}
+        subtitle={t(`${section}.data_subtitle`)}
+        onClick={open('data')}
+        icon={<MdDataUsage />}
+      />
+      <Section
+        title={t(`${section}.custom_css`)}
+        subtitle={t(`${section}.custom_css_subtitle`)}
+        onClick={open('customcss')}
+        icon={<MdCode />}
+      />
+      <Section
+        title={t(`${widgetSection}.title`)}
+        subtitle={t(`${widgetSection}.subtitle`)}
+        onClick={open('customwidget')}
+        icon={<MdWidgets />}
+      />
+      <Row>
+        <Content title={t(`${section}.offline_mode`)} subtitle={t(`${section}.offline_subtitle`)} />
+        <Action>
+          <Switch name="offlineMode" element=".other" />
+        </Action>
+      </Row>
+      <Row>
+        <Content
+          title={t(`${section}.marketplace_img_proxy`)}
+          subtitle={t(`${section}.marketplace_img_proxy_subtitle`)}
+        />
+        <Action>
+          <Switch
+            name="marketplaceDDGProxy"
+            element=".other"
+            onChange={() => clearBackgroundQueues('all')}
+          />
+        </Action>
+      </Row>
+      <Row>
+        <Content
+          title={t(`${section}.timezone.title`)}
+          subtitle={t(`${section}.timezone.subtitle`)}
+        />
+        <Action>
+          <Dropdown
+            name="timezone"
+            category="timezone"
+            searchable
+            items={[
+              { value: 'auto', text: t(`${section}.timezone.automatic`) },
+              ...timezones.map((zone: string) => ({ value: zone, text: zone })),
+            ]}
+          />
+        </Action>
+      </Row>
+      <Row>
+        <Content title={t(`${section}.tab_name`)} subtitle={t(`${section}.tab_name_subtitle`)} />
+        <Action>
+          <Text name="tabName" default={t('tabname')} category="other" />
+        </Action>
+      </Row>
+      <Row final>
+        <Content
+          title={t('modals.main.settings.sections.experimental.title')}
+          subtitle={t(`${section}.experimental_warning`)}
+        />
+        <Action>
+          <Switch name="experimental" text={t('modals.main.settings.enabled')} element=".other" />
+        </Action>
+      </Row>
+    </>
+  );
+}
+
+export default AdvancedOptions;

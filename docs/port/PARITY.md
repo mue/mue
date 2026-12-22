@@ -18,7 +18,7 @@ Generated from dev on 2026-12-19. Tick an item when the `next` build matches dev
 - [x] time (widget, time and date options panels ported)
 - [x] weather (widget and options panel ported)
 - [ ] welcome
-- [ ] settings modal (all tabs, search, reset; switch, checkbox, radio, slider, text, dropdown, chip select, search input, file upload, colour picker, date picker and location search controls ported; modal shell on Radix Dialog, sidebar, top bar, reminder banner and loading skeleton ported)
+- [ ] settings modal (all tabs, search, reset; every section ported (widget order, appearance, language, advanced with custom widgets, experimental, changelog, about); switch, checkbox, radio, slider, text, dropdown, chip select, search input, file upload, colour picker, date picker and location search controls ported; modal shell on Radix Dialog, sidebar, top bar, reminder banner and loading skeleton ported)
 - [ ] marketplace (browse, install, uninstall, photo/quote packs, presets)
 - [ ] welcome / onboarding flow
 - [ ] import settings (incl. 7.x export files)
@@ -137,8 +137,8 @@ Each key needs: a schema entry, a migration from 7.x localStorage, and a decisio
 - [x] `zoomMessage`
 
 ### features/misc
-- [ ] `customWidgets`
-- [ ] `order` (default: `"[\"greeting\", \"time\", \"quicklinks\", \"quote\", \"date\`)
+- [x] `customWidgets`
+- [x] `order` (default: `"[\"greeting\", \"time\", \"quicklinks\", \"quote\", \"date\`)
 - [x] `quicklinksenabled` (default: `false`)
 - [x] `timeType` (default: `"digital"`)
 - [ ] `uninstalledPacks`
