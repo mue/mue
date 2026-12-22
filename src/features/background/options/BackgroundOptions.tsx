@@ -11,19 +11,18 @@ import EventBus from 'utils/eventbus';
 import { uninstall } from 'utils/marketplace';
 import { clearQueuesOnSettingChange } from 'utils/queueOperations';
 import { ColourSettings } from './Colour';
-import LegacyCustomSettings from './Custom';
+import { CustomSettings } from './Custom';
 import { APISettings, type Category } from './sections/APISettings';
 import { DisplaySettings } from './sections/DisplaySettings';
 import { EffectsSettings } from './sections/EffectsSettings';
 import { sourceItems } from './sections/items';
 import { SourceSection, type PhotoPack } from './sections/SourceSection';
 
-const CustomSettings = LegacyCustomSettings as ComponentType;
-
 const background = 'modals.main.settings.sections.background';
 const generated = ['colour', 'random_colour', 'random_gradient'];
 
-const isOffline = () => navigator.onLine === false || localStorage.getItem('offlineMode') === 'true';
+const isOffline = () =>
+  navigator.onLine === false || localStorage.getItem('offlineMode') === 'true';
 
 type Props = {
   currentSubSection?: string | null;

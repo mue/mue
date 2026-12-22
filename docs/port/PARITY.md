@@ -3,7 +3,7 @@
 Generated from dev on 2026-12-19. Tick an item when the `next` build matches dev's behaviour for it.
 
 ## Features
-- [ ] background (widget, photo information and options panel ported; custom image settings, their modals and map styles still JSX)
+- [ ] background (widget, photo information, options panel and custom images ported; map styles wait)
 - [x] greeting (widget and options panel ported)
 - [ ] helpers
 - [ ] marketplace

@@ -1,0 +1,69 @@
+import { useState, type ComponentType } from 'react';
+import { MdClose } from 'react-icons/md';
+import { Button as LegacyButton } from 'components/Elements';
+import { useT } from 'contexts';
+
+const Button = LegacyButton as ComponentType<{ type: string; onClick: () => void; label: string }>;
+
+const source = 'modals.main.settings.sections.background.source';
+
+type Props = { files: File[]; onConfirm: (folder: string) => void; onCancel: () => void };
+
+export function FolderTaggingModal({ files, onConfirm, onCancel }: Props) {
+  const t = useT();
+  const [folder, setFolder] = useState('');
+  const confirm = () => onConfirm(folder.trim());
+
+  return (
+    <div className="smallModal">
+      <div className="shareHeader">
+        <span className="title">{t(`${source}.tag_images`)}</span>
+        <button
+          type="button"
+          className="closeModal"
+          onClick={onCancel}
+          aria-label={t('modals.main.settings.buttons.cancel')}
+        >
+          <MdClose />
+        </button>
+      </div>
+      <div className="p-5">
+        <p className="subtitle mb-5!">{t(`${source}.tag_description`, { count: files.length })}</p>
+        <div className="flex flex-col gap-2">
+          <label
+            htmlFor="folder-name"
+            className="text-[12px] font-medium tracking-[0.5px] text-glass-muted uppercase"
+          >
+            {t(`${source}.folder_name`)}
+          </label>
+          <input
+            id="folder-name"
+            type="text"
+            placeholder={t(`${source}.folder_placeholder`)}
+            value={folder}
+            onChange={(event) => setFolder(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter') confirm();
+            }}
+            autoFocus
+            className="rounded-[8px] border border-solid border-modal-active bg-background px-4 py-3 text-[14px] text-glass-foreground transition-all duration-200 focus:border-[#ff5c25] focus:shadow-[0_0_0_3px_rgb(255_92_37/10%)]"
+          />
+        </div>
+      </div>
+      <div className="resetFooter">
+        <Button
+          type="settings"
+          onClick={onCancel}
+          label={t('modals.main.settings.buttons.cancel')}
+        />
+        <Button
+          type="settings"
+          onClick={confirm}
+          label={t('modals.main.settings.buttons.continue')}
+        />
+      </div>
+    </div>
+  );
+}
+
+export default FolderTaggingModal;

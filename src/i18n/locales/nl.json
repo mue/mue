@@ -455,6 +455,17 @@
                 "singular": "photo",
                 "plural": "photos"
               },
+              "image_count": {
+                "singular": "image",
+                "plural": "images"
+              },
+              "protect_images": "Protect images",
+              "persistent_storage_error": "Could not request persistent storage",
+              "selected": "{count} selected",
+              "delete": "Delete",
+              "select_all": "Select all",
+              "deselect_all": "Deselect all",
+              "unnamed": "Unnamed",
               "get_more": "Get more"
             },
             "display": "Weergave",
