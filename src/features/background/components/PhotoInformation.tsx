@@ -24,7 +24,7 @@ import { getSetting, useSetting } from 'lib/settings';
 import { getProxiedImageUrl } from 'utils/marketplace';
 import type { PhotoInfo } from '../api/transition';
 import { addUTMParams, getAttributionConfig } from '../utils/attributionHelper';
-import ExcludeModal from './ExcludeModal';
+import { ExcludeModal } from './ExcludeModal';
 import { useFavourite } from './Favourite';
 
 const LocationMap = lazy(() => import('./LocationMap'));
