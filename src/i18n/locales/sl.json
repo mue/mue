@@ -367,6 +367,7 @@
             "show_map": "Prikaži zemljevid lokacije na informacijah o fotografiji, če je na voljo",
             "map_crosshair": "Use crosshair marker on location map",
             "categories": "Kategorije",
+            "categories_unavailable": "Categories can't be loaded right now",
             "buttons": {
               "title": "Gumbi",
               "view": "Povečaj",

@@ -367,6 +367,7 @@
             "show_map": "在图片信息内显示位置信息 (如果可用)",
             "map_crosshair": "Use crosshair marker on location map",
             "categories": "分类",
+            "categories_unavailable": "Categories can't be loaded right now",
             "buttons": {
               "title": "显示顶部按钮",
               "view": "仅显示背景",

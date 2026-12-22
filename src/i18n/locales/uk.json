@@ -367,6 +367,7 @@
             "show_map": "Показувати карту місцезнаходження на інформації про фото, якщо вона доступна",
             "map_crosshair": "Use crosshair marker on location map",
             "categories": "Категорії",
+            "categories_unavailable": "Categories can't be loaded right now",
             "buttons": {
               "title": "Кнопки",
               "view": "Перегляд",

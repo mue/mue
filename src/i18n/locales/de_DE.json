@@ -367,6 +367,7 @@
             "show_map": "Standortkarte auf dem Foto anzeigen, falls verfügbar",
             "map_crosshair": "Use crosshair marker on location map",
             "categories": "Kategorien",
+            "categories_unavailable": "Categories can't be loaded right now",
             "buttons": {
               "title": "Schaltflächen",
               "view": "Vollbild",

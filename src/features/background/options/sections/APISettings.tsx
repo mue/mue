@@ -27,10 +27,14 @@ export function APISettings({ backgroundAPI, categories }: Props) {
                 { value: 'loading', text: t('modals.main.loading') },
               ]}
             />
+          ) : categories === 'offline' ? (
+            <span className="text-[14px] text-glass-muted">
+              {t(`${background}.categories_unavailable`)}
+            </span>
           ) : (
             <ChipSelect
               label={t(`${background}.categories`)}
-              options={Array.isArray(categories) ? categories : []}
+              options={categories}
               name="apiCategories"
               onChange={() => clearQueuesOnSettingChange('apiCategories')}
             />

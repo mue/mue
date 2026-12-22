@@ -367,6 +367,7 @@
             "show_map": "Mövcuddursa, foto məlumatında yerləşmə xəritəsini göstərin",
             "map_crosshair": "Use crosshair marker on location map",
             "categories": "Kateqoriyalar",
+            "categories_unavailable": "Categories can't be loaded right now",
             "buttons": {
               "title": "Düymələr",
               "view": "Maksimallaşdır",

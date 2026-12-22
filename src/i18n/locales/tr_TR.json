@@ -367,6 +367,7 @@
             "show_map": "Varsa fotoğraf bilgilerinde konum bilgisini göster.",
             "map_crosshair": "Use crosshair marker on location map",
             "categories": "Kategoriler",
+            "categories_unavailable": "Categories can't be loaded right now",
             "buttons": {
               "title": "Butonlar",
               "view": "Arka Planı Görüntüle",

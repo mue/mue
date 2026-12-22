@@ -64,7 +64,9 @@ export function BackgroundOptions({ currentSubSection, onSubSectionChange, secti
           backgroundAPI === 'mue' ? data : data.map(({ count: _count, ...category }) => category),
         );
       })
-      .catch(() => {});
+      .catch(() => {
+        if (!controller.signal.aborted) setCategories('offline');
+      });
 
     return () => controller.abort();
   }, [backgroundAPI]);

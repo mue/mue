@@ -367,6 +367,7 @@
             "show_map": "Tampilkan informasi lokasi foto jika ada",
             "map_crosshair": "Use crosshair marker on location map",
             "categories": "Categories",
+            "categories_unavailable": "Categories can't be loaded right now",
             "buttons": {
               "title": "Aksi",
               "view": "Layar Penuh",

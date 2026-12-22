@@ -367,6 +367,7 @@
             "show_map": "Rodyti vietos žemėlapį nuotraukos informacijoje, jei įmanoma",
             "map_crosshair": "Use crosshair marker on location map",
             "categories": "Kategorijos",
+            "categories_unavailable": "Categories can't be loaded right now",
             "buttons": {
               "title": "Mygtukai",
               "view": "Padidinti",

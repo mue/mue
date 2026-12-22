@@ -367,6 +367,7 @@
             "show_map": "إظهار خريطة الموقع في معلومات الصورة إذا كانت متاحة",
             "map_crosshair": "Use crosshair marker on location map",
             "categories": "الفئات",
+            "categories_unavailable": "Categories can't be loaded right now",
             "buttons": {
               "title": "الأزرار",
               "view": "التكبير",

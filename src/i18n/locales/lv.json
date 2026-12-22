@@ -367,6 +367,7 @@
             "show_map": "Rādīt atrašanās vietas karti fotogrāfijas informācijā, ja pieejama",
             "map_crosshair": "Use crosshair marker on location map",
             "categories": "Kategorijas",
+            "categories_unavailable": "Categories can't be loaded right now",
             "buttons": {
               "title": "Pogas",
               "view": "Maksimizēt",

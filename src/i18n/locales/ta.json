@@ -367,6 +367,7 @@
             "show_map": "கிடைத்தால் புகைப்படத் தகவல்களில் இருப்பிட வரைபடத்தைக் காட்டு",
             "map_crosshair": "Use crosshair marker on location map",
             "categories": "வகைகள்",
+            "categories_unavailable": "Categories can't be loaded right now",
             "buttons": {
               "title": "பொத்தான்கள்",
               "view": "அதிகரிக்கவும்",

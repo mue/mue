@@ -367,6 +367,7 @@
             "show_map": "উপলব্ধ থাকলে ছবির তথ্যে অবস্থান মানচিত্র দেখান",
             "map_crosshair": "Use crosshair marker on location map",
             "categories": "ক্যাটাগরি",
+            "categories_unavailable": "Categories can't be loaded right now",
             "buttons": {
               "title": "বোতাম",
               "view": "বড় করুন",

@@ -367,6 +367,7 @@
             "show_map": "Näita asukoha kaarti foto teabes, kui saadaval",
             "map_crosshair": "Use crosshair marker on location map",
             "categories": "Kategooriad",
+            "categories_unavailable": "Categories can't be loaded right now",
             "buttons": {
               "title": "Nupud",
               "view": "Suurenda",
