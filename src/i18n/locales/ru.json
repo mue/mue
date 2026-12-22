@@ -68,6 +68,24 @@
       "copy": "Копировать",
       "favourite": "Избранное",
       "unfavourite": "Не нравится",
+      "info": {
+        "title": "Quote Information",
+        "warning": "The author's image, occupation and wikipedia page are automatically sourced from Wikipedia and Wikidata and may not always be accurate.",
+        "type": "Type",
+        "original_author": "Original Author",
+        "source": "Source",
+        "occupation": "Occupation",
+        "wikipedia": "Wikipedia",
+        "view_article": "View Article",
+        "source_offline": "Offline Mode",
+        "source_custom": "Custom Quote",
+        "source_pack": "Quote Pack",
+        "source_unknown": "Unknown",
+        "type_offline": "Offline",
+        "type_custom": "Custom",
+        "type_pack": "Quote Pack",
+        "type_unknown": "Unknown"
+      },
       "author_info_aria": "Learn about the author of the quote."
     },
     "navbar": {
