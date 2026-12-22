@@ -8,3 +8,7 @@
 .react-clock__mark__body {
   background: var(--glass-foreground) !important;
 }
+
+.analogclock.no-hour-hand .react-clock__hour-hand {
+  display: none;
+}
