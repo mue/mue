@@ -1,6 +1,4 @@
 @use 'scss/variables' as *;
-@use 'modules/material-ui' as *;
-@use 'modules/tabs/changelog' as *;
 
 input {
   /* date picker */
@@ -63,3 +61,15 @@ h4 {
   transition: 0.4s ease-in-out;
 }
 
+
+legend {
+  @include themed {
+    color: t($color) !important;
+  }
+}
+
+.settingsRow p {
+  @include themed {
+    color: t($subColor) !important;
+  }
+}
