@@ -6,7 +6,7 @@ import { AddModal as LegacyAddModal } from 'components/Elements/AddModal';
 import { Action, Content, Row } from 'components/Layout/Settings/Item';
 import variables from 'config/variables';
 import { useT } from 'contexts';
-import { QuickLink as LegacyQuickLink } from 'features/quicklinks/options/QuickLink';
+import { QuickLink } from 'features/quicklinks/options/QuickLink';
 import { setRawSetting, useRawSetting } from 'lib/settings';
 import EventBus from 'utils/eventbus';
 import { getTitleFromUrl, isValidUrl } from 'utils/links';
@@ -19,12 +19,6 @@ const Button = LegacyButton as ComponentType<{
 }>;
 
 type AppLink = { name: string; url: string; icon: string; key: string };
-
-const QuickLink = LegacyQuickLink as ComponentType<{
-  item: AppLink;
-  startEditLink: () => void;
-  deleteLink: (key: string, event: MouseEvent) => void;
-}>;
 
 const AddModal = LegacyAddModal as ComponentType<{
   urlError: string;
