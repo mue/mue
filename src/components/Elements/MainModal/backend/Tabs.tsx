@@ -157,7 +157,9 @@ export function Tabs({
 
   useEffect(() => {
     const target = sectionByName(deepLinkData?.section || deepLinkData?.category);
-    if (target && target.name !== currentName) show(target.name);
+    if (!target || target.name === currentName) return;
+    show(target.name);
+    onSectionChange?.(t(target.label), target.name);
   }, [deepLinkData, sections, currentName]);
 
   useLayoutEffect(() => {
