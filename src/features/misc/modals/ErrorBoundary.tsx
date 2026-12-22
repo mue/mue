@@ -16,7 +16,7 @@ function Fallback({ error }: { error: unknown }) {
         <MdErrorOutline />
         <span className="title">{t(`${section}.title`)}</span>
         <span className="subtitle">{t(`${section}.message`)}</span>
-        <div className="buttonsRow">
+        <div className="flex flex-row items-center gap-[30px]">
           {reported ? (
             <span className="subtitle">{t(`${section}.sent`)}</span>
           ) : (

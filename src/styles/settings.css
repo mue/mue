@@ -37,3 +37,53 @@
   background: rgb(196 196 196 / 74%);
   outline: none;
 }
+
+.emptyItems {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.emptyMessage {
+  display: grid;
+  place-items: center;
+  gap: 5px;
+  padding: 50px;
+
+  .title,
+  svg {
+    margin: 10px;
+  }
+
+  svg {
+    font-size: 70px;
+  }
+
+  button {
+    display: flex;
+    flex-flow: row;
+  }
+}
+
+.emptyNewMessage {
+  display: flex;
+  gap: 20px;
+  flex-flow: column;
+  text-align: center;
+  align-items: center;
+  user-select: none;
+
+  img {
+    width: 200px;
+    height: auto;
+  }
+
+  svg {
+    font-size: 70px;
+  }
+
+  button svg {
+    font-size: 1rem;
+  }
+}

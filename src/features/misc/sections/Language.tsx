@@ -57,7 +57,7 @@ export function LanguageOptions() {
 
   return (
     <>
-      <div className="modalHeader">
+      <div className="mb-[15px] flex items-center justify-between [&_.mainTitle]:mb-0!">
         <span className="mainTitle">{t(`${section}.title`)}</span>
         <div className="flex flex-row items-center justify-center gap-5 [&_.link]:flex [&_.link]:flex-row [&_.link]:items-center [&_.link]:gap-[15px]">
           <a

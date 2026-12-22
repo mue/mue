@@ -15,8 +15,6 @@ import { ModalLoader } from './components/ModalLoader';
 import { ModalTopBar } from './components/ModalTopBar';
 import { TAB_TYPES } from './constants/tabConfig';
 
-import './scss/index.scss';
-
 type Trigger = { type: string; data: unknown; timestamp: number } | null;
 type HistoryEntry = { section: string; sectionName: string; subSection: string | null };
 type ProductView = Parameters<typeof ModalTopBar>[0]['productView'];

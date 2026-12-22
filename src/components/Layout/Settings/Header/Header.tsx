@@ -49,7 +49,7 @@ export function Header({
   };
 
   return (
-    <div className="modalHeader">
+    <div className="mb-[15px] flex items-center justify-between [&_.mainTitle]:mb-0!">
       <span className="mainTitle">{secondaryTitle || title}</span>
       <div className="flex flex-row items-center justify-center gap-5">
         {visibilityToggle && (
