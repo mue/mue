@@ -13,7 +13,7 @@ export function ResetModal({ modalClose }: { modalClose: () => void }) {
 
   const reset = () => {
     variables.stats.postEvent('setting', 'Reset');
-    setDefaultSettings('reset');
+    setDefaultSettings(true);
     window.location.reload();
   };
 

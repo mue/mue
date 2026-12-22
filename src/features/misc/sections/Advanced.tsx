@@ -99,7 +99,7 @@ function DataSection() {
           id="file-input"
           accept="application/json"
           type="settings"
-          loadFunction={(file: unknown) => importSettings(file)}
+          loadFunction={(file: string) => importSettings(file)}
         />
       </Row>
       <Modal {...modal} onRequestClose={() => setResetting(false)} isOpen={resetting}>
