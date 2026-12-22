@@ -487,7 +487,11 @@
             "explore_all": "Explore All",
             "photo_pack_settings": {
               "title": "{name} Settings",
-              "refresh_photos": "Refresh Photos"
+              "refresh_photos": "Refresh Photos",
+              "enabled": "Enabled",
+              "disabled": "Disabled",
+              "incomplete": "Configuration incomplete: {fields}",
+              "required": "{field} is required"
             }
           },
           "search": {
@@ -1048,6 +1052,9 @@
     "no_storage": "Yeteri kadar yer yok",
     "quote_pack_only_one": "Cannot remove the only remaining quote pack",
     "link_copied": "Bağlantı kopyalandı",
-    "stats_reset": "İstatistikler sıfırlandı"
+    "stats_reset": "İstatistikler sıfırlandı",
+    "enabled": "Pack enabled",
+    "disabled": "Pack disabled",
+    "uninstalled_all": "Removed all addons"
   }
 }

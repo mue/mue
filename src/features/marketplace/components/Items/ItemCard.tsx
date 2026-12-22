@@ -8,7 +8,7 @@ import { useT } from 'contexts';
 import { refreshAPIPackCache } from 'features/background/api/photoPackAPI';
 import EventBus from 'utils/eventbus';
 import { getProxiedImageUrl } from 'utils/marketplace';
-import LegacyItemSettingsModal from '../Modals/ItemSettingsModal';
+import { ItemSettingsModal } from '../Modals/ItemSettingsModal';
 import { typeKeys, type MarketplaceItem } from '../../types';
 
 const Button = LegacyButton as ComponentType<{
@@ -16,13 +16,6 @@ const Button = LegacyButton as ComponentType<{
   onClick: (event: MouseEvent) => void;
   icon: ReactNode;
   style?: object;
-}>;
-
-const ItemSettingsModal = LegacyItemSettingsModal as ComponentType<{
-  pack: MarketplaceItem;
-  isOpen: boolean;
-  onClose: () => void;
-  isEnabled: boolean;
 }>;
 
 export type CardProps = {

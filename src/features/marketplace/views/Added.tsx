@@ -68,10 +68,7 @@ const problem = (input: Sideload) => {
   if (!input.type) return `${errors}.no_type`;
   if (!input.version) return `${errors}.no_version`;
   const photo = input.photos?.[0];
-  if (
-    input.type === 'photos' &&
-    (!photo?.url?.default || !photo.photographer || !photo.location)
-  ) {
+  if (input.type === 'photos' && (!photo?.url?.default || !photo.photographer || !photo.location)) {
     return `${errors}.invalid_photos`;
   }
   const quote = input.quotes?.[0];
