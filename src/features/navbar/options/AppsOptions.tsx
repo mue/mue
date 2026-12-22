@@ -1,8 +1,8 @@
-import { useState, type ComponentType, type MouseEvent } from 'react';
+import { useState, type MouseEvent } from 'react';
 import Modal from 'react-modal';
 import { MdAddLink } from 'react-icons/md';
 import { Button } from 'components/Elements/Button';
-import { AddModal as LegacyAddModal } from 'components/Elements/AddModal';
+import { AddModal } from 'components/Elements/AddModal';
 import { Action, Content, Row } from 'components/Layout/Settings/Item';
 import variables from 'config/variables';
 import { useT } from 'contexts';
@@ -13,15 +13,6 @@ import { getTitleFromUrl, isValidUrl } from 'utils/links';
 
 type AppLink = { name: string; url: string; icon: string; key: string };
 
-const AddModal = LegacyAddModal as ComponentType<{
-  urlError: string;
-  iconError: string;
-  addLink: (name: string, url: string, icon: string) => void;
-  editLink: (original: AppLink, name: string, url: string, icon: string) => void;
-  edit: boolean;
-  editData: AppLink | null;
-  closeModal: () => void;
-}>;
 
 export function AppsOptions({ appsEnabled }: { appsEnabled: boolean }) {
   const t = useT();

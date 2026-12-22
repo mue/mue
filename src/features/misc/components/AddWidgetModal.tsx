@@ -27,7 +27,7 @@ export function AddWidgetModal({ error, editing, onSave, onClose }: Props) {
   const [renderAbove, setRenderAbove] = useState(editing?.renderAbove ?? false);
 
   return (
-    <div className="addLinkModal">
+    <div className="addLinkModal w-[600px] max-w-[90vw]">
       <div className="shareHeader">
         <span className="title">{t(`${section}.${editing ? 'edit' : 'new'}`)}</span>
         <Hint label={t('modals.main.settings.buttons.close')}>

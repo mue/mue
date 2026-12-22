@@ -1,6 +1,6 @@
 import type { DragEndEvent } from '@dnd-kit/core';
 import { arrayMove } from '@dnd-kit/sortable';
-import { useState, type ComponentType, type MouseEvent, type ReactNode } from 'react';
+import { useState, type MouseEvent, type ReactNode } from 'react';
 import {
   MdAddLink,
   MdLinkOff,
@@ -11,7 +11,7 @@ import {
 } from 'react-icons/md';
 import Modal from 'react-modal';
 import { Button } from 'components/Elements/Button';
-import { AddModal as LegacyAddModal } from 'components/Elements/AddModal';
+import { AddModal } from 'components/Elements/AddModal';
 import { Checkbox, Dropdown } from 'components/Form/Settings';
 import {
   Action,
@@ -30,22 +30,6 @@ import { BookmarkService } from 'utils/quicklinks';
 import { SortableList, type Link } from './components/SortableList';
 
 
-const AddModal = LegacyAddModal as ComponentType<{
-  urlError: string;
-  iconError: string;
-  addLink: (name: string, url: string, icon: string, iconType?: string, iconData?: unknown) => void;
-  editLink: (
-    original: Link,
-    name: string,
-    url: string,
-    icon: string,
-    iconType?: string,
-    iconData?: unknown,
-  ) => void;
-  edit: boolean;
-  editData: Link | null;
-  closeModal: () => void;
-}>;
 
 const section = 'modals.main.settings.sections.quicklinks';
 
