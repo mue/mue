@@ -704,7 +704,13 @@
             }
           },
           "order": {
-            "title": "Orden de los widgets"
+            "title": "Orden de los widgets",
+            "preview": {
+              "date": "Thursday January 1st",
+              "quote": "Never gonna give you up",
+              "author": "Rick Astley",
+              "occupation": "English singer-songwriter"
+            }
           },
           "advanced": {
             "title": "Avanzado",

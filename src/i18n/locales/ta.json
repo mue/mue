@@ -704,7 +704,13 @@
             }
           },
           "order": {
-            "title": "விட்செட் ஆர்டர்"
+            "title": "விட்செட் ஆர்டர்",
+            "preview": {
+              "date": "Thursday January 1st",
+              "quote": "Never gonna give you up",
+              "author": "Rick Astley",
+              "occupation": "English singer-songwriter"
+            }
           },
           "advanced": {
             "title": "மேம்பட்ட",
