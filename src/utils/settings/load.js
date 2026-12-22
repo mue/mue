@@ -127,7 +127,7 @@ export function loadSettings(hotreload) {
       `
         <style id='customwidgetfont'>
           .greeting, .clock, .quote, .quoteauthor, .date, .weather, .navbar, #center {
-            font-family: '${widgetFont}', 'Lexend Deca', 'Inter', sans-serif !important;
+            font-family: '${widgetFont}', 'Lexend Deca', sans-serif !important;
             font-weight: ${widgetFontWeight};
             font-style: ${widgetFontStyle};
           }
@@ -153,7 +153,7 @@ export function loadSettings(hotreload) {
       `
         <style id='customsettingsfont'>
           .modal-content, .settings, .preferences, .marketplace, .welcome {
-            font-family: '${settingsFont}', 'Lexend Deca', 'Inter', sans-serif !important;
+            font-family: '${settingsFont}', 'Lexend Deca', sans-serif !important;
             font-weight: ${settingsFontWeight};
             font-style: ${settingsFontStyle};
           }
@@ -175,7 +175,7 @@ export function loadSettings(hotreload) {
 
     let styleContent = '.greeting {';
     if (greetingFont) {
-      styleContent += `font-family: '${greetingFont}', 'Lexend Deca', 'Inter', sans-serif !important;`;
+      styleContent += `font-family: '${greetingFont}', 'Lexend Deca', sans-serif !important;`;
     }
     if (greetingFontWeight) {
       styleContent += `font-weight: ${greetingFontWeight} !important;`;
@@ -211,7 +211,7 @@ export function loadSettings(hotreload) {
 
     let styleContent = '.clock, .date {';
     if (clockFont) {
-      styleContent += `font-family: '${clockFont}', 'Lexend Deca', 'Inter', sans-serif !important;`;
+      styleContent += `font-family: '${clockFont}', 'Lexend Deca', sans-serif !important;`;
     }
     if (clockFontWeight) {
       styleContent += `font-weight: ${clockFontWeight} !important;`;
@@ -247,7 +247,7 @@ export function loadSettings(hotreload) {
 
     let styleContent = '.quote, .quoteauthor {';
     if (quoteFont) {
-      styleContent += `font-family: '${quoteFont}', 'Lexend Deca', 'Inter', sans-serif !important;`;
+      styleContent += `font-family: '${quoteFont}', 'Lexend Deca', sans-serif !important;`;
     }
     if (quoteFontWeight) {
       styleContent += `font-weight: ${quoteFontWeight} !important;`;

@@ -72,7 +72,7 @@ export function MessageOptions() {
                   <MdOutlineTextsms />
                 </div>
                 <div className="flex grow-3 flex-col">
-                  <span className="font-[family-name:Inter,sans-serif]! text-[13px] text-glass-muted">{t(`${section}.title`)}</span>
+                  <span className="text-[13px] text-glass-muted">{t(`${section}.title`)}</span>
                   <Textarea
                     value={message}
                     placeholder={t(`${section}.content`)}

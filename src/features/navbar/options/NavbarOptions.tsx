@@ -51,7 +51,7 @@ function NavbarButton({
       >
         {icon}
       </span>
-      <span className="font-[family-name:Inter,sans-serif]! text-[12px] text-glass-muted">
+      <span className="text-[12px] text-glass-muted">
         {label}
       </span>
     </button>

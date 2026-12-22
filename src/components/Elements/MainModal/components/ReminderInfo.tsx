@@ -10,7 +10,7 @@ export function ReminderInfo({ visible, onHide }: { visible: boolean; onHide: ()
       <span className="text-[24px] font-semibold whitespace-nowrap text-glass-foreground">
         {t('modals.main.settings.reminder.title')}
       </span>
-      <span className="flex-1 font-[family-name:Inter,sans-serif]! text-[16px] text-glass-muted opacity-70">
+      <span className="flex-1 text-[16px] text-glass-muted opacity-70">
         {t('modals.main.settings.reminder.message')}
       </span>
       <button

@@ -31,7 +31,7 @@ const Button = LegacyButton as ComponentType<{
 }>;
 
 const section = 'modals.main.settings.sections.stats';
-const subtitle = 'font-[family-name:Inter,sans-serif]! text-glass-muted';
+const subtitle = 'text-glass-muted';
 const badge = 'rounded-full p-[15px] text-[20px]! shadow-[0_0_0_1px_var(--glass-ring)]';
 
 const count = (stats: StatsData, type: string, name: string) => {
