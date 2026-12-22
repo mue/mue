@@ -8,7 +8,7 @@ import { useT } from 'contexts';
 import EventBus from 'utils/eventbus';
 import { shouldAutoOpenModal } from 'utils/deepLinking';
 import { install } from 'utils/marketplace';
-import Preview from '../../helpers/preview/Preview';
+import { Preview } from '../../helpers/preview/Preview';
 import { Navbar } from '../../navbar/Navbar';
 import { useRouterBridge } from '../../../router/RouterBridge';
 

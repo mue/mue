@@ -59,15 +59,7 @@ function offlineQuote(): QuoteData {
 export async function getAuthorData(author: string): Promise<AuthorData> {
   if (!getSetting('authorImg') || author === 'Unknown') return noAuthor;
   try {
-    const result = (await fetchAuthorFromWikidata(
-      author,
-      variables.languagecode.split('_')[0],
-    )) as {
-      imageUrl?: string;
-      imageLicense?: string;
-      occupation?: string;
-      wikipediaLink?: string;
-    } | null;
+    const result = await fetchAuthorFromWikidata(author, variables.languagecode.split('_')[0]);
     if (!result) return noAuthor;
     return {
       authorimg: result.imageUrl || null,
