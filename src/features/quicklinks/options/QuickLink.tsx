@@ -1,12 +1,11 @@
-import type { ComponentType, MouseEvent } from 'react';
+import type { MouseEvent } from 'react';
 import { MdCancel, MdDragHandle, MdEdit } from 'react-icons/md';
 import { Button } from 'components/Elements/Button';
-import { SmartIcon as LegacySmartIcon } from 'components/Elements/SmartIcon';
+import { SmartIcon } from 'components/Elements/SmartIcon';
 import { useT } from 'contexts';
 
 type Item = { key: string; name: string; url: string; icon?: string };
 
-const SmartIcon = LegacySmartIcon as unknown as ComponentType<{ item: Item; size: number }>;
 
 type Props = {
   item: Item;

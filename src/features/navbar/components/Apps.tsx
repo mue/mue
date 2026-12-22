@@ -27,7 +27,7 @@ export function Apps() {
                   href={app.url}
                   className="group inline-flex h-[4.7rem] w-20 cursor-pointer flex-col items-center justify-center rounded-[0.8em] p-2.5 text-glass-foreground no-underline transition-all duration-500 hover:h-max hover:bg-modal-active [&_img]:rounded-[0.6rem]"
                 >
-                  <SmartIcon item={app} size={40} fallbackChain={undefined} />
+                  <SmartIcon item={app} size={40} />
                   <span className="mt-2.5 inline-block w-full overflow-hidden text-center text-ellipsis whitespace-nowrap group-hover:whitespace-normal">
                     {app.name}
                   </span>

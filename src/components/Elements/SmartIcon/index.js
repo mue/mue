@@ -1,1 +1,0 @@
-export { SmartIcon } from './SmartIcon';

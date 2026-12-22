@@ -14,10 +14,10 @@ import {
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import type { ComponentType, MouseEvent } from 'react';
+import type { MouseEvent } from 'react';
 import { MdDelete, MdEdit, MdOutlineDragIndicator } from 'react-icons/md';
 import { cn } from 'cn';
-import { SmartIcon as LegacySmartIcon } from 'components/Elements/SmartIcon';
+import { SmartIcon } from 'components/Elements/SmartIcon';
 import { useT } from 'contexts';
 
 export type Link = {
@@ -28,7 +28,6 @@ export type Link = {
   [field: string]: unknown;
 };
 
-const SmartIcon = LegacySmartIcon as unknown as ComponentType<{ item: Link; size: number }>;
 
 const action =
   'flex cursor-pointer items-center gap-1.5 rounded-[8px] border border-solid border-black/15 bg-black/5 px-4 py-2 text-[14px] whitespace-nowrap text-black transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60 dark:border-white/15 dark:bg-white/5 dark:text-white [&_svg]:shrink-0 [&_svg]:text-[16px]';

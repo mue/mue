@@ -72,7 +72,7 @@ function QuickLink({
         {...props}
         className="quickLinksMetro glass flex min-w-[100px] flex-col items-center gap-2.5 px-10 py-5 text-left no-underline transition-all duration-800 hover:bg-glass-button-hover! [&_img]:w-auto [&_img]:self-center"
       >
-        <SmartIcon item={item} size={size} fallbackChain={undefined} />
+        <SmartIcon item={item} size={size} />
         <span className="subtitle text-glass-muted">{item.name}</span>
       </a>
     );
@@ -85,7 +85,7 @@ function QuickLink({
         className="quickLinksCard group flex flex-col items-center justify-start gap-1.5 rounded-[12px] p-[5px] no-underline transition-all duration-200 hover:bg-white/20"
       >
         <div className="flex size-[50px] items-center justify-center rounded-[14px] bg-modal transition-all duration-200 group-hover:scale-110 group-hover:bg-modal-active [&_img]:w-8 [&_img]:object-contain">
-          <SmartIcon item={item} size={size} fallbackChain={undefined} />
+          <SmartIcon item={item} size={size} />
         </div>
         <span className="line-clamp-2 max-w-[76px] overflow-hidden text-center leading-[1.2] text-ellipsis break-words text-glass-foreground [text-shadow:0_0_10px_rgb(0_0_0/30%)]">
           {item.name}
@@ -96,7 +96,7 @@ function QuickLink({
 
   const link = (
     <a {...props}>
-      <SmartIcon item={item} size={size} fallbackChain={undefined} />
+      <SmartIcon item={item} size={size} />
     </a>
   );
 
