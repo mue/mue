@@ -26,7 +26,7 @@ import {
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { cn } from 'cn';
-import { Textarea } from 'components/Form/Settings';
+import { Textarea } from 'components/Form/Settings/Textarea/Textarea';
 import variables from 'config/variables';
 import { useT } from 'contexts';
 import { setSetting, useSetting } from 'lib/settings';

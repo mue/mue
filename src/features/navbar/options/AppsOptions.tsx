@@ -13,7 +13,6 @@ import { getTitleFromUrl, isValidUrl } from 'utils/links';
 
 type AppLink = { name: string; url: string; icon: string; key: string };
 
-
 export function AppsOptions({ appsEnabled }: { appsEnabled: boolean }) {
   const t = useT();
   const links: AppLink[] = JSON.parse(useRawSetting('applinks') || '[]');

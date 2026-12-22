@@ -1,6 +1,6 @@
 import { MdAssignment, MdContentCopy, MdDownload, MdPushPin } from 'react-icons/md';
 import { toast } from 'react-toastify';
-import { Textarea } from 'components/Form/Settings';
+import { Textarea } from 'components/Form/Settings/Textarea/Textarea';
 import variables from 'config/variables';
 import { useT } from 'contexts';
 import { setSetting, useSetting } from 'lib/settings';

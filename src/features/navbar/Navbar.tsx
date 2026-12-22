@@ -1,3 +1,4 @@
+import { Suspense, lazy } from 'react';
 import { MdSettings } from 'react-icons/md';
 import { cn } from 'cn';
 import { useT } from 'contexts';
@@ -7,7 +8,8 @@ import { Maximise } from './components/Maximise';
 import { NavbarButton } from './components/NavbarButton';
 import { Notes } from './components/Notes';
 import { Refresh } from './components/Refresh';
-import { Todo } from './components/Todo';
+
+const Todo = lazy(() => import('./components/Todo').then((module) => ({ default: module.Todo })));
 
 export function Navbar({ openModal }: { openModal: (modal: string) => void }) {
   const t = useT();
@@ -34,7 +36,11 @@ export function Navbar({ openModal }: { openModal: (modal: string) => void }) {
       >
         {view && background && <Maximise />}
         {notes && <Notes />}
-        {todo && <Todo />}
+        {todo && (
+          <Suspense fallback={null}>
+            <Todo />
+          </Suspense>
+        )}
         {apps && <Apps />}
         {refresh && <Refresh />}
         <NavbarButton label={settingsLabel} onClick={() => openModal('mainModal')}>

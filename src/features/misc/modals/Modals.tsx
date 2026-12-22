@@ -2,7 +2,6 @@ import { Suspense, lazy, useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import Modal from 'react-modal';
 import { Dialog } from 'radix-ui';
-import { MainModal } from 'components/Elements/MainModal';
 import variables from 'config/variables';
 import { useT } from 'contexts';
 import EventBus from 'utils/eventbus';
@@ -13,6 +12,8 @@ import { Navbar } from '../../navbar/Navbar';
 import { useRouterBridge } from '../../../router/RouterBridge';
 
 const Welcome = lazy(() => import('features/welcome/Welcome'));
+const loadMainModal = () => import('components/Elements/MainModal');
+const MainModal = lazy(() => loadMainModal().then((module) => ({ default: module.MainModal })));
 
 const defaultPackId = '0c8a5bdebd13';
 const closeDuration = 400;
@@ -67,6 +68,11 @@ export function Modals() {
   const { deepLinkData } = useRouterBridge();
 
   const [mainModal, setMainModal] = useState(false);
+
+  useEffect(() => {
+    const idle = window.requestIdleCallback ?? ((callback: () => void) => setTimeout(callback, 1));
+    idle(() => void loadMainModal());
+  }, []);
   const [welcomeModal, setWelcomeModal] = useState(false);
   const [preview, setPreview] = useState(false);
   const [closing, setClosing] = useState(false);
@@ -196,7 +202,9 @@ export function Modals() {
             className="mainModal fixed top-1/2 left-1/2 z-99 h-[80vh] w-[clamp(60vw,1400px,90vw)] -translate-1/2 overflow-hidden rounded-[12px] bg-background text-glass-foreground shadow-[0_0_20px_rgb(0_0_0/30%)] outline-none backdrop-blur-[16px] backdrop-saturate-180 select-none duration-400 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95"
           >
             <Dialog.Title className="sr-only">{t('modals.main.navbar.settings')}</Dialog.Title>
-            <MainModal modalClose={closeMain} deepLinkData={deepLinkData} />
+            <Suspense fallback={null}>
+              <MainModal modalClose={closeMain} deepLinkData={deepLinkData} />
+            </Suspense>
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>

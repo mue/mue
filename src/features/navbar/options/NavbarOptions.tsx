@@ -51,9 +51,7 @@ function NavbarButton({
       >
         {icon}
       </span>
-      <span className="text-[12px] text-glass-muted">
-        {label}
-      </span>
+      <span className="text-[12px] text-glass-muted">{label}</span>
     </button>
   );
 }
