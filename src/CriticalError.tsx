@@ -2,11 +2,8 @@ import { useState } from 'react';
 import { captureException } from '@sentry/react';
 import variables from 'config/variables';
 
-type I18n = { getMessage?: (locale: string, key: string) => string };
-
 const message = (key: string, fallback: string) =>
-  (variables.language as I18n).getMessage?.(variables.languagecode, `error_boundary.${key}`) ??
-  fallback;
+  variables.language?.getMessage(variables.languagecode, `error_boundary.${key}`) ?? fallback;
 
 type Props = { error: unknown; details?: string };
 

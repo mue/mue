@@ -177,7 +177,7 @@ export function ItemCard({
         </span>
         {!isCurator && (
           <span className="text-[14px] text-glass-muted group-data-[view=list]/items:text-[13px]">
-            {t('modals.main.marketplace.by', { author: item.author })}
+            {t('modals.main.marketplace.by', { author: item.author ?? '' })}
           </span>
         )}
         {showChips && (

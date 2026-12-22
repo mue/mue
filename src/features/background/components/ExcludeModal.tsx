@@ -35,7 +35,7 @@ export function ExcludeModal({ modalClose, info }: Props) {
         </Hint>
       </div>
       <span className="subtitle">
-        {t('widgets.background.exclude_confirm', { category: info.category })}
+        {t('widgets.background.exclude_confirm', { category: info.category ?? '' })}
       </span>
       <div className="resetFooter">
         <Button type="secondary" onClick={modalClose} icon={<MdClose />} label={cancel} />
