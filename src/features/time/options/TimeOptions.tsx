@@ -10,11 +10,13 @@ import {
   PreferencesWrapper,
   Row,
   Section,
+  WidgetPreview,
 } from 'components/Layout/Settings';
 import googleFonts from 'config/googleFonts.json';
 import { useT } from 'contexts';
 import { setRawSetting, useSetting } from 'lib/settings';
 import EventBus from 'utils/eventbus';
+import { Clock } from '../Clock';
 
 const section = 'modals.main.settings.sections.time';
 
@@ -208,6 +210,9 @@ export function TimeOptions({ currentSubSection, onSubSectionChange, sectionName
         element=".clock-container"
         visibilityToggle
       />
+      <WidgetPreview setting="time">
+        <Clock preview />
+      </WidgetPreview>
       <PreferencesWrapper setting="time" zoomSetting="zoomClock" category="clock" visibilityToggle>
         <Section
           title={t(`${section}.appearance.title`)}

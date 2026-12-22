@@ -1,7 +1,15 @@
 import { Checkbox, Dropdown } from 'components/Form/Settings';
-import { Action, Content, Header, PreferencesWrapper, Row } from 'components/Layout/Settings';
+import {
+  Action,
+  Content,
+  Header,
+  PreferencesWrapper,
+  Row,
+  WidgetPreview,
+} from 'components/Layout/Settings';
 import { useT } from 'contexts';
 import { useSetting } from 'lib/settings';
+import { DateWidget } from '../Date';
 
 const section = 'modals.main.settings.sections.date';
 const formats = ['DMY', 'MDY', 'YMD'].map((format) => ({ value: format, text: format }));
@@ -19,6 +27,9 @@ export function DateOptions() {
         element=".date"
         visibilityToggle
       />
+      <WidgetPreview setting="date">
+        <DateWidget preview />
+      </WidgetPreview>
       <PreferencesWrapper setting="date" category="date" zoomSetting="zoomDate" visibilityToggle>
         <Row>
           <Content

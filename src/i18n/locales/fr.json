@@ -147,6 +147,7 @@
             "hide": "Hide",
             "show": "Show",
             "report_issue": "Signaler un problème",
+            "preview": "Preview",
             "enabled": "Choisissez d'afficher ou non ce widget",
             "size": "Curseur pour contrôler la taille du widget"
           },

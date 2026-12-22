@@ -147,6 +147,7 @@
             "hide": "Hide",
             "show": "Show",
             "report_issue": "報告問題",
+            "preview": "Preview",
             "enabled": "選擇是否顯示此小工具",
             "size": "滑桿控制小部件的大小"
           },

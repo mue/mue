@@ -6,7 +6,7 @@ import { clockParts, clockText, dayPercentage } from './format';
 
 const AnalogClock = lazy(() => import('./components/AnalogClock'));
 
-export function Clock() {
+export function Clock({ preview = false }: { preview?: boolean }) {
   const enabled = useSetting('time');
   const type = useSetting('timeType');
   const timezone = useSetting('timezone');
@@ -24,7 +24,7 @@ export function Clock() {
   const local = useAlignedNow(settings.seconds || type === 'analogue' ? 1000 : 60_000);
   const now = timezone && timezone !== 'auto' ? convertTimezone(local, timezone) : local;
 
-  if (!enabled) return null;
+  if (!enabled && !preview) return null;
 
   if (type === 'analogue') {
     return (

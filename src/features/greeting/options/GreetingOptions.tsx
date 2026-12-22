@@ -10,12 +10,14 @@ import {
   PreferencesWrapper,
   Row,
   Section,
+  WidgetPreview,
 } from 'components/Layout/Settings';
 import googleFonts from 'config/googleFonts.json';
 import { useT } from 'contexts';
 import { setRawSetting, setSetting, useSetting } from 'lib/settings';
 import EventBus from 'utils/eventbus';
 import defaultEvents from '../events.json';
+import { Greeting } from '../Greeting';
 
 type GreetingEvent = { id: string; name: string; month: number; date: number };
 
@@ -272,6 +274,9 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
         element=".greeting"
         visibilityToggle
       />
+      <WidgetPreview setting="greeting">
+        <Greeting preview />
+      </WidgetPreview>
       <PreferencesWrapper
         setting="greeting"
         zoomSetting="zoomGreeting"

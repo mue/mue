@@ -5,7 +5,7 @@ import { useSetting } from 'lib/settings';
 import { convertTimezone } from 'utils/date';
 import { greetingText } from './greetingText';
 
-export function Greeting() {
+export function Greeting({ preview = false }: { preview?: boolean }) {
   const t = useT();
   const enabled = useSetting('greeting');
   const zoom = useSetting('zoomGreeting');
@@ -22,7 +22,7 @@ export function Greeting() {
   const local = useAlignedNow(60_000);
   const now = timezone && timezone !== 'auto' ? convertTimezone(local, timezone) : local;
 
-  if (!enabled) return null;
+  if (!enabled && !preview) return null;
 
   return (
     <span

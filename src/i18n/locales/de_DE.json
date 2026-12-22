@@ -147,6 +147,7 @@
             "hide": "Hide",
             "show": "Show",
             "report_issue": "Fehler Melden",
+            "preview": "Preview",
             "enabled": "Wählen Sie, ob dieses Widget angezeigt werden soll oder nicht",
             "size": "Slider zur Steuerung der Größe des Widgets"
           },

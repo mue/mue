@@ -42,7 +42,7 @@ function IconButton({
   );
 }
 
-export function Search() {
+export function Search({ preview = false }: { preview?: boolean }) {
   const t = useT();
   const voiceSearch = useSetting('voiceSearch');
   const searchFocus = useSetting('searchFocus');
@@ -50,8 +50,8 @@ export function Search() {
   const input = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (searchFocus) input.current?.focus();
-  }, [searchFocus]);
+    if (searchFocus && !preview) input.current?.focus();
+  }, [searchFocus, preview]);
 
   const buttonClass = plain ? 'glass-button-plain' : 'glass-button';
 
@@ -81,7 +81,7 @@ export function Search() {
   };
 
   return (
-    <div className="searchComponents absolute top-4 left-4 flex flex-col">
+    <div className={`searchComponents flex flex-col ${preview ? '' : 'absolute top-4 left-4'}`}>
       <div className="flex animate-in fade-in duration-[2s]">
         <div className="mt-px mr-2.5 flex gap-2.5">
           {voiceSearch && (
@@ -109,7 +109,7 @@ export function Search() {
           <input
             ref={input}
             type="text"
-            id="searchtext"
+            id={preview ? undefined : 'searchtext'}
             placeholder={t('widgets.search')}
             className="glass border-none py-2.5 pr-0 pl-5 text-[1.2rem] outline-none placeholder:text-glass-foreground"
           />

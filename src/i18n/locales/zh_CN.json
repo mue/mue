@@ -147,6 +147,7 @@
             "hide": "Hide",
             "show": "Show",
             "report_issue": "报告 Issue",
+            "preview": "Preview",
             "enabled": "选择是否显示此小部件",
             "size": "滑动以控制该小部件的大小"
           },

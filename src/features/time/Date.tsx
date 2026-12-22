@@ -5,7 +5,7 @@ import { useSetting } from 'lib/settings';
 import { convertTimezone } from 'utils/date';
 import { dateText, isoWeek, weekText } from './format';
 
-export function DateWidget() {
+export function DateWidget({ preview = false }: { preview?: boolean }) {
   const t = useT();
   const enabled = useSetting('date');
   const timezone = useSetting('timezone');
@@ -23,7 +23,7 @@ export function DateWidget() {
   const local = useAlignedNow(60_000);
   const now = timezone && timezone !== 'auto' ? convertTimezone(local, timezone) : local;
 
-  if (!enabled) return null;
+  if (!enabled && !preview) return null;
 
   return (
     <span
