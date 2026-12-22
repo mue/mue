@@ -1,0 +1,67 @@
+import { ChipSelect, Dropdown, Text } from 'components/Form/Settings';
+import { Action, Content, Row } from 'components/Layout/Settings/Item';
+import { useT } from 'contexts';
+import { clearQueuesOnSettingChange } from 'utils/queueOperations';
+import { qualityItems } from './items';
+
+const background = 'modals.main.settings.sections.background';
+
+export type Category = { name: string; count?: number };
+
+type Props = { backgroundAPI: string; categories: Category[] | 'loading' | 'offline' };
+
+export function APISettings({ backgroundAPI, categories }: Props) {
+  const t = useT();
+
+  return (
+    <>
+      <Row final={backgroundAPI === 'mue'}>
+        <Content title={t(`${background}.api`)} subtitle={t(`${background}.api_subtitle`)} />
+        <Action>
+          {categories === 'loading' ? (
+            <Dropdown
+              label={t(`${background}.category`)}
+              name="apiCategories"
+              items={[
+                { value: 'loading', text: t('modals.main.loading') },
+                { value: 'loading', text: t('modals.main.loading') },
+              ]}
+            />
+          ) : (
+            <ChipSelect
+              label={t(`${background}.categories`)}
+              options={Array.isArray(categories) ? categories : []}
+              name="apiCategories"
+              onChange={() => clearQueuesOnSettingChange('apiCategories')}
+            />
+          )}
+          <Dropdown
+            label={t(`${background}.source.quality.title`)}
+            name="apiQuality"
+            element=".other"
+            items={qualityItems(t)}
+            onChange={() => clearQueuesOnSettingChange('apiQuality')}
+          />
+        </Action>
+      </Row>
+      {backgroundAPI === 'unsplash' && (
+        <Row final>
+          <Content
+            title={t(`${background}.unsplash.title`)}
+            subtitle={t(`${background}.unsplash.subtitle`)}
+          />
+          <Action>
+            <Text
+              title={t(`${background}.unsplash.id`)}
+              placeholder={t(`${background}.source.collection_placeholder`)}
+              name="unsplashCollections"
+              category="background"
+              element="#backgroundImage"
+              onChange={() => clearQueuesOnSettingChange('unsplashCollections')}
+            />
+          </Action>
+        </Row>
+      )}
+    </>
+  );
+}

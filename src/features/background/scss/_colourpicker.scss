@@ -194,33 +194,3 @@ input[id*='rbgcp'],
     }
   }
 }
-
-/* Reset button styling */
-.colourReset {
-  margin-top: 12px;
-
-  .link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 14px;
-    cursor: pointer;
-    padding: 8px 12px;
-    border-radius: 8px;
-    transition: all 0.2s ease;
-
-    @include themed {
-      color: t($link);
-      background: t($modal-secondaryColour);
-
-      &:hover {
-        background: t($btn-backgroundHover);
-        transform: translateY(-1px);
-      }
-    }
-
-    svg {
-      font-size: 16px;
-    }
-  }
-}
