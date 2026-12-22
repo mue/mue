@@ -785,6 +785,32 @@
             "achievement_unlocked": "சாதனை திறக்கப்பட்டது: {name}",
             "unlocked": "{count} திறக்கப்பட்டது",
             "locked": "பூட்டப்பட்டுள்ளது",
+            "level": "Level {level}",
+            "xp_to_next": "{xp} XP until the next level",
+            "level_up": "Level up! You are now level {level}",
+            "streak": "Streak",
+            "streak_days": "{count}-day streak",
+            "streak_best": "Best: {count} days",
+            "activity": "Activity",
+            "activity_chart": "Tabs opened by hour of the day",
+            "activity_hour": "{hour}:00, {count} events",
+            "xp_earned": "XP earned",
+            "total_xp": "Total XP",
+            "ranges": {
+              "today": "Today",
+              "yesterday": "Yesterday",
+              "week": "Week",
+              "month": "Month",
+              "year": "Year"
+            },
+            "sessions": {
+              "title": "Sessions",
+              "start": "Started",
+              "duration": "Duration",
+              "events": "Events",
+              "xp": "XP gained",
+              "empty": "No sessions recorded yet"
+            },
             "clear_modal": {
               "question": "உங்கள் புள்ளிவிவரங்களை அழிக்க விரும்புகிறீர்களா?",
               "information": "இது அனைத்து சாதனைகள் மற்றும் பயன்பாட்டு புள்ளிவிவரங்களை அழிக்கும்."

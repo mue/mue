@@ -15,6 +15,7 @@ const LOCAL_ONLY = new Set<string>([
   'enabledPacks',
   'showWelcome',
   'statsData',
+  'statsProgress',
   'achievements',
   'achievementTimestamps',
   'favourite',

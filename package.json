@@ -61,6 +61,7 @@
     "@wxt-dev/module-react": "^1.2.2",
     "adm-zip": "0.6.0",
     "babel-plugin-react-compiler": "^1.0.0",
+    "fake-indexeddb": "^6.2.9",
     "husky": "^9.1.7",
     "jsdom": "^31.3.0",
     "oxfmt": "^0.83.0",

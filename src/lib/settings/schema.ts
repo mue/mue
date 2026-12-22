@@ -1,3 +1,5 @@
+import type { StatsProgress } from 'features/stats/api/progress';
+
 type Codec<T> = { kind: 'boolean' | 'number' | 'string' | 'json'; fallback: T };
 
 const bool = (fallback: boolean): Codec<boolean> => ({ kind: 'boolean', fallback });
@@ -72,6 +74,7 @@ export const schema = {
   backgroundFilterAmount: num(0),
   stats: bool(false),
   statsData: json<StatsData>({}),
+  statsProgress: json<Partial<StatsProgress>>({}),
   achievements: json<string[]>([]),
   language: str('en_GB'),
   achievementTimestamps: json<Record<string, number>>({}),

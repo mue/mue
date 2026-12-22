@@ -5,9 +5,10 @@ import {
   MdAccessTime,
   MdDownload,
   MdError,
+  MdExpandLess,
+  MdExpandMore,
   MdLock,
   MdRestartAlt,
-  MdShowChart,
 } from 'react-icons/md';
 import { toast } from 'react-toastify';
 import { Button } from 'components/Elements/Button';
@@ -18,19 +19,18 @@ import {
   getLocalisedAchievementData,
   type CheckedAchievement,
 } from 'features/stats/api/achievements';
-import { setSetting, useRawSetting, useSetting, type StatsData } from 'lib/settings';
-import { formatNumber } from 'utils/formatNumber';
+import { clearEventLog } from 'features/stats/api/eventLog';
+import { initialProgress } from 'features/stats/api/progress';
+import { setSetting, useRawSetting, useSetting } from 'lib/settings';
 import { saveFile } from 'utils/saveFile';
 import { ClearModal } from './ClearModal';
+import { Dashboard } from './Dashboard';
+import { Overview } from './Overview';
+import { Sessions } from './Sessions';
 
 const section = 'modals.main.settings.sections.stats';
 const subtitle = 'text-glass-muted';
 const badge = 'rounded-full p-[15px] text-[20px]! shadow-[0_0_0_1px_var(--glass-ring)]';
-
-const count = (stats: StatsData, type: string, name: string) => {
-  const events = stats[type];
-  return typeof events === 'object' ? (events[name] ?? 0) : 0;
-};
 
 const pad = (value: number) => value.toString().padStart(2, '0');
 
@@ -66,6 +66,8 @@ function Achievement({ id, achieved, timestamp }: CheckedAchievement) {
 export function Stats() {
   const t = useT();
   const stats = useSetting('statsData');
+  const progress = { ...initialProgress(), ...useSetting('statsProgress') };
+  const [showLocked, setShowLocked] = useState(false);
   const preview = useRawSetting('welcomePreview') === 'true';
   const [clearing, setClearing] = useState(false);
   const achievements = checkAchievements(stats);
@@ -76,6 +78,8 @@ export function Stats() {
     setSetting('statsData', {});
     setSetting('achievements', []);
     setSetting('achievementTimestamps', {});
+    setSetting('statsProgress', initialProgress());
+    clearEventLog().catch((error) => console.error('Failed to clear the stats log', error));
     setClearing(false);
     toast(t('toasts.stats_reset'));
   };
@@ -83,7 +87,7 @@ export function Stats() {
   const download = () => {
     const date = new Date();
     const stamp = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}_${pad(date.getHours())}-${pad(date.getMinutes())}-${pad(date.getSeconds())}`;
-    saveFile(JSON.stringify(stats, null, 2), `mue_stats_${stamp}.json`);
+    saveFile(JSON.stringify({ ...stats, progress }, null, 2), `mue_stats_${stamp}.json`);
   };
 
   if (preview) {
@@ -106,16 +110,6 @@ export function Stats() {
       </>
     );
   }
-
-  const figures = [
-    ['tabs_opened', stats['tabs-opened'] ?? 0],
-    ['backgrounds_favourited', count(stats, 'feature', 'background-favourite')],
-    ['backgrounds_downloaded', count(stats, 'feature', 'background-download')],
-    ['quotes_favourited', count(stats, 'feature', 'quote-favourite')],
-    ['quicklinks_added', count(stats, 'feature', 'quicklink-add')],
-    ['settings_changed', typeof stats.setting === 'object' ? Object.keys(stats.setting).length : 0],
-    ['addons_installed', count(stats, 'marketplace', 'install')],
-  ] as const;
 
   return (
     <>
@@ -144,19 +138,7 @@ export function Stats() {
         <ClearModal modalClose={() => setClearing(false)} resetStats={reset} />
       </Modal>
       <div className="modalInfoPage flex w-full flex-col gap-[30px]">
-        <div className="rounded-[12px] bg-modal-secondary p-[25px] shadow-[0_0_0_1px_var(--modal-active)]">
-          <div className="mb-[30px] flex justify-center">
-            <MdShowChart className="text-[50px] text-glass-muted" />
-          </div>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-2.5">
-            {figures.map(([key, value]) => (
-              <div key={key} className="flex flex-col text-[20px]">
-                <span className={`${subtitle} capitalize`}>{t(`${section}.sections.${key}`)}</span>
-                <span>{formatNumber(value)}</span>
-              </div>
-            ))}
-          </div>
-        </div>
+        <Overview progress={progress} />
         <div>
           <span className="text-[24px] font-semibold">{t(`${section}.achievements`)}</span>
           <br />
@@ -170,13 +152,29 @@ export function Stats() {
               <Achievement key={achievement.id} {...achievement} />
             ))}
           </div>
-          <span className="text-[24px] font-semibold">{t(`${section}.locked`)}</span>
-          <div className="preferencesInactive grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-2.5">
-            {locked.map((achievement) => (
-              <Achievement key={achievement.id} {...achievement} />
-            ))}
-          </div>
+          <button
+            type="button"
+            aria-expanded={showLocked}
+            onClick={() => setShowLocked(!showLocked)}
+            className="flex cursor-pointer items-center justify-between border-0 bg-transparent p-0 text-left text-inherit [font:inherit]"
+          >
+            <span className="text-[24px] font-semibold">{t(`${section}.locked`)}</span>
+            {showLocked ? (
+              <MdExpandLess className="text-[24px]" />
+            ) : (
+              <MdExpandMore className="text-[24px]" />
+            )}
+          </button>
+          {showLocked && (
+            <div className="preferencesInactive grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-2.5">
+              {locked.map((achievement) => (
+                <Achievement key={achievement.id} {...achievement} />
+              ))}
+            </div>
+          )}
         </div>
+        <Dashboard progress={progress} />
+        <Sessions refresh={progress.totalXp} />
       </div>
     </>
   );
