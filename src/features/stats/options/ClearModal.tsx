@@ -22,7 +22,7 @@ export function ClearModal({
         <Hint label={cancel}>
           <button
             type="button"
-            className="close border-0 font-[inherit]"
+            className="close border-0 bg-transparent text-inherit [font:inherit]"
             onClick={modalClose}
             aria-label={cancel}
           >
