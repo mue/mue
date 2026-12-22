@@ -5,6 +5,15 @@ type DefaultPack = { id: string; enabled: boolean };
 const readJSON = <T>(key: string, fallback: string): T =>
   JSON.parse(localStorage.getItem(key) || fallback);
 
+const SOURCE_KEYS = ['backgroundType', 'oldBackgroundType', 'quoteType', 'oldQuoteType'];
+
+function restore(saved: Record<string, string | null>) {
+  for (const [key, value] of Object.entries(saved)) {
+    if (value === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, value);
+  }
+}
+
 export async function migrateAPIUsersToPhotoPacks() {
   if (localStorage.getItem('api_migration_completed') === 'true') return;
 
@@ -29,6 +38,8 @@ export async function migrateAPIUsersToPhotoPacks() {
   const photoPacks: DefaultPack[] = defaultPacks.photos || [];
   const quotePacks: DefaultPack[] = defaultPacks.quotes || [];
   const enabledPacks: Record<string, boolean> = {};
+  const packSettings: Record<string, object> = {};
+  const sources = Object.fromEntries(SOURCE_KEYS.map((key) => [key, localStorage.getItem(key)]));
 
   const fetchItem = async (id: string) => {
     const response = await fetch(`${variables.constants.API_URL}/marketplace/item/${id}`);
@@ -57,8 +68,7 @@ export async function migrateAPIUsersToPhotoPacks() {
         if (data?.type !== 'photos' || !data.id) continue;
 
         const settings = settingsFor[data.api_provider ?? ''];
-        if (settings)
-          localStorage.setItem(`photopack_settings_${data.id}`, JSON.stringify(settings));
+        if (settings) packSettings[data.id] = settings;
 
         install('photos', data, false, false);
         const active = data.api_provider === backgroundAPI;
@@ -68,9 +78,6 @@ export async function migrateAPIUsersToPhotoPacks() {
         console.error(`[Migration] Failed to install photo pack ${pack.id}:`, error);
       }
     }
-
-    localStorage.setItem('backgroundType', 'photo_pack');
-    localStorage.removeItem('imageQueue');
   } else {
     for (const pack of photoPacks) {
       try {
@@ -102,7 +109,17 @@ export async function migrateAPIUsersToPhotoPacks() {
     }
   }
 
+  restore(sources);
+  if (wasUsingAPIBackgrounds) {
+    localStorage.setItem('backgroundType', 'photo_pack');
+    localStorage.removeItem('imageQueue');
+  }
   if (wasUsingAPIQuotes) localStorage.setItem('quoteType', 'quote_pack');
+
+  for (const [id, settings] of Object.entries(packSettings)) {
+    const key = `photopack_settings_${id}`;
+    localStorage.setItem(key, JSON.stringify({ ...readJSON<object>(key, '{}'), ...settings }));
+  }
 
   localStorage.setItem(
     'enabledPacks',

@@ -42,7 +42,7 @@ describe('migrateAPIUsersToPhotoPacks', () => {
     expect(localStorage.getItem('installed')).toBeNull();
   });
 
-  it('moves API background users onto the matching photo pack, though install resets the saved settings', async () => {
+  it('moves API background users onto the matching photo pack and keeps their settings', async () => {
     localStorage.setItem('backgroundType', 'api');
     localStorage.setItem('backgroundAPI', 'mue');
     localStorage.setItem('apiQuality', 'low');
@@ -55,7 +55,10 @@ describe('migrateAPIUsersToPhotoPacks', () => {
       c0094361594f: false,
       '0c8a5bdebd13': true,
     });
-    expect(json('photopack_settings_d58909e759ec')).toEqual({});
+    expect(json('photopack_settings_d58909e759ec')).toEqual({
+      quality: 'datasaver',
+      categories: ['nature'],
+    });
     expect(localStorage.getItem('backgroundType')).toBe('photo_pack');
     expect(localStorage.getItem('quoteType')).toBe('quote_pack');
     expect(
@@ -65,15 +68,18 @@ describe('migrateAPIUsersToPhotoPacks', () => {
     ).toEqual(Object.keys(items).sort());
   });
 
-  it('installs the default packs for other users, and install switches them to photo packs', async () => {
+  it('installs the default packs for other users without changing their sources', async () => {
     localStorage.setItem('backgroundType', 'colour');
+    localStorage.setItem('quoteType', 'custom');
     await migrateAPIUsersToPhotoPacks();
     expect(json('enabledPacks')).toEqual({
       d58909e759ec: true,
       c0094361594f: false,
       '0c8a5bdebd13': true,
     });
-    expect(localStorage.getItem('backgroundType')).toBe('photo_pack');
-    expect(localStorage.getItem('oldBackgroundType')).toBe('colour');
+    expect(localStorage.getItem('backgroundType')).toBe('colour');
+    expect(localStorage.getItem('oldBackgroundType')).toBeNull();
+    expect(localStorage.getItem('quoteType')).toBe('custom');
+    expect(localStorage.getItem('oldQuoteType')).toBeNull();
   });
 });
