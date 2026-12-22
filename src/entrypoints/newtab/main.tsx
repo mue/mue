@@ -9,7 +9,6 @@ import { migrateAPIUsersToPhotoPacks } from 'utils/migrations';
 import { ErrorBoundary } from '../../ErrorBoundary';
 import { router } from '../../router';
 
-import 'scss/index.scss';
 import '@/styles/tailwind.css';
 import '@/styles/base.css';
 import '@/styles/settings.css';

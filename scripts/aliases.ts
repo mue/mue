@@ -12,7 +12,6 @@ export const aliases: Record<string, string> = {
   config: path.join(src, 'config'),
   features: path.join(src, 'features'),
   lib: path.join(src, 'lib'),
-  scss: path.join(src, 'scss'),
   translations: path.join(src, 'i18n/locales'),
   utils: path.join(src, 'utils'),
 };

@@ -74,9 +74,12 @@ feature/
 ├── options/index.jsx   # Settings panel UI
 ├── hooks/              # Feature-specific hooks (useQuoteState, useQuoteLoader, etc.)
 ├── components/         # Subcomponents
-├── api/                # Data fetching/processing
-└── scss/               # Styles
+└── api/                # Data fetching/processing
 ```
+
+### Styling
+
+Components are styled with Tailwind utilities in their markup (preflight is off, so native buttons need `border-0 bg-transparent text-inherit`). Theme colours are CSS variables in `src/styles/tailwind.css`, which also defines the shared `glass`, `glass-button` and `spinner` utilities. Plain CSS in `src/styles/` covers what markup can't: `base.css` (global elements, fonts, keyframes), `settings.css` (settings typography and the shared modal and empty state classes) and `vendor.css` (react-modal, react-toastify and the colour picker). That CSS is unlayered, so it beats utilities; use `!` to override it.
 
 The `misc` feature is special - it contains the modal system (`modals/Modals.jsx`), widget layout (`CustomWidgets.jsx`, `views/Widgets.jsx`), and the settings view (`views/Settings.jsx`).
 
@@ -95,7 +98,7 @@ Singleton object holding `language` (i18n instance), `languagecode`, `stats`, an
 
 ### Path Aliases (defined in `scripts/aliases.ts`)
 
-Use these instead of relative imports: `@/`, `components/`, `contexts/`, `hooks/`, `assets/`, `config/`, `features/`, `lib/`, `scss/`, `translations/`, `utils/`, `i18n/`
+Use these instead of relative imports: `@/`, `components/`, `contexts/`, `hooks/`, `assets/`, `config/`, `features/`, `lib/`, `translations/`, `utils/`, `i18n/`
 
 ## Code Rules
 
