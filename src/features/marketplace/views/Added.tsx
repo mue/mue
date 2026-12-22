@@ -209,7 +209,7 @@ export function Added() {
             type="settings"
             onClick={removeAll}
             icon={<MdOutlineExtensionOff />}
-            label={t('modals.main.marketplace.addons.remove_all')}
+            label={t('modals.main.addons.remove_all')}
           />
         </CustomActions>
       </Header>
