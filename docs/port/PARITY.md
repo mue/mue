@@ -14,7 +14,7 @@ Generated from dev on 2026-12-19. Tick an item when the `next` build matches dev
 - [ ] quicklinks (widget ported; options panel waits for the settings modal)
 - [ ] quote (widget ported; options panel and quote info modal wait for the settings modal)
 - [x] search (widget and options panel ported)
-- [ ] stats
+- [x] stats (API, options panel and clear dialog ported)
 - [x] time (widget, time and date options panels ported)
 - [x] weather (widget and options panel ported)
 - [ ] welcome
