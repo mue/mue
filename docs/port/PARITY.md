@@ -17,10 +17,10 @@ Generated from dev on 2026-12-19. Tick an item when the `next` build matches dev
 - [x] stats (API, options panel and clear dialog ported)
 - [x] time (widget, time and date options panels ported)
 - [x] weather (widget and options panel ported)
-- [ ] welcome
+- [x] welcome (flow and every step ported)
 - [ ] settings modal (all tabs, search, reset; every section ported (widget order, appearance, language, advanced with custom widgets, experimental, changelog, about); switch, checkbox, radio, slider, text, dropdown, chip select, search input, file upload, colour picker, date picker and location search controls ported; modal shell on Radix Dialog, sidebar, top bar, reminder banner and loading skeleton ported)
 - [ ] marketplace (browse, install, uninstall, photo/quote packs, presets)
-- [ ] welcome / onboarding flow
+- [x] welcome / onboarding flow
 - [ ] import settings (incl. 7.x export files)
 - [ ] export settings
 - [ ] reset settings
