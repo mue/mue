@@ -5,7 +5,6 @@ import { Action, Content, Row } from 'components/Layout/Settings/Item';
 import { useT } from 'contexts';
 import { setRawSetting, useRawSetting } from 'lib/settings';
 import EventBus from 'utils/eventbus';
-import '../scss/_colourpicker.scss';
 
 const fallback = 'rgba(0, 0, 0, 100)';
 
