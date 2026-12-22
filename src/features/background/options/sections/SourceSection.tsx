@@ -5,7 +5,7 @@ import { Dropdown } from 'components/Form/Settings';
 import { Action, Content, Row } from 'components/Layout/Settings/Item';
 import { useT } from 'contexts';
 import { Items } from 'features/marketplace/components/Items/Items';
-import LegacySuggestedPacks from 'features/marketplace/components/SuggestedPacks';
+import { SuggestedPacks } from 'features/marketplace/components/SuggestedPacks/SuggestedPacks';
 import { sourceItems } from './items';
 
 export type PhotoPack = {
@@ -22,9 +22,6 @@ const Button = LegacyButton as ComponentType<{
   icon: ReactNode;
   label: string;
 }>;
-
-
-const SuggestedPacks = LegacySuggestedPacks as ComponentType<{ category: string }>;
 
 const background = 'modals.main.settings.sections.background';
 

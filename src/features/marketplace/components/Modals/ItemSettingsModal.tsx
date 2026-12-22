@@ -183,7 +183,12 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
       overlayClassName="Overlay bg-black/70!"
       ariaHideApp={false}
     >
-      <div className={cn('flex items-center justify-between border-0 border-b border-solid p-6', divider)}>
+      <div
+        className={cn(
+          'flex items-center justify-between border-0 border-b border-solid p-6',
+          divider,
+        )}
+      >
         <div className="flex items-center gap-4">
           {pack.icon_url ? (
             <img

@@ -24,7 +24,7 @@ import googleFonts from 'config/googleFonts.json';
 import variables from 'config/variables';
 import { useT } from 'contexts';
 import { Items } from 'features/marketplace/components/Items/Items';
-import LegacySuggestedPacks from 'features/marketplace/components/SuggestedPacks';
+import { SuggestedPacks } from 'features/marketplace/components/SuggestedPacks/SuggestedPacks';
 import { setRawSetting, useRawSetting, useSetting } from 'lib/settings';
 import EventBus from 'utils/eventbus';
 import { FREQUENCY_OPTIONS } from 'utils/frequencyManager';
@@ -38,9 +38,6 @@ const Button = LegacyButton as ComponentType<{
 }>;
 
 type Pack = { id?: string; name: string; type: string; quotes?: unknown[] };
-
-
-const SuggestedPacks = LegacySuggestedPacks as ComponentType<{ category: string }>;
 
 type CustomQuote = { quote: string; author: string };
 
