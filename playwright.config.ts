@@ -17,6 +17,16 @@ export default defineConfig({
       name: 'chromium',
       use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 720 } },
     },
+    {
+      name: 'firefox',
+      testIgnore: 'extension.spec.ts',
+      use: { ...devices['Desktop Firefox'], viewport: { width: 1280, height: 720 } },
+    },
+    {
+      name: 'webkit',
+      testIgnore: 'extension.spec.ts',
+      use: { ...devices['Desktop Safari'], viewport: { width: 1280, height: 720 } },
+    },
   ],
   webServer: {
     command: `bun run build:web && bunx vite preview --port ${port} --strictPort`,
