@@ -58,6 +58,7 @@
     },
     "weather": {
       "not_found": "கண்டுபிடிக்கப்படவில்லை",
+      "fetch_error": "Weather unavailable",
       "meters": "{amount} மீட்டர்",
       "extra_information": "கூடுதல் செய்தி",
       "feels_like": "{amount} போல உணர்கிறது"

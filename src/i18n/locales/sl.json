@@ -58,6 +58,7 @@
     },
     "weather": {
       "not_found": "Ni najdeno",
+      "fetch_error": "Weather unavailable",
       "meters": "{amount} metrov",
       "extra_information": "Dodatne informacije",
       "feels_like": "Občutek kot {amount}"

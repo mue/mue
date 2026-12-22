@@ -58,6 +58,7 @@
     },
     "weather": {
       "not_found": "Не найдено",
+      "fetch_error": "Weather unavailable",
       "meters": "{amount} метры",
       "extra_information": "Дополнительная информация",
       "feels_like": "По ощущениям {amount}"

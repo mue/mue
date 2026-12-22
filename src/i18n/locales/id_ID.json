@@ -58,6 +58,7 @@
     },
     "weather": {
       "not_found": "Tidak Ditemukan",
+      "fetch_error": "Weather unavailable",
       "meters": "{amount} meter",
       "extra_information": "Informasi Tambahan",
       "feels_like": "Terasa seperti {jumlah}"

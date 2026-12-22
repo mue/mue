@@ -58,6 +58,7 @@
     },
     "weather": {
       "not_found": "Ei leitud",
+      "fetch_error": "Weather unavailable",
       "meters": "{amount} meetrit",
       "extra_information": "Lisateave",
       "feels_like": "Tundub nagu {amount}"

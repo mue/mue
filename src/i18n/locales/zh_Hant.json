@@ -58,6 +58,7 @@
     },
     "weather": {
       "not_found": "找不到",
+      "fetch_error": "Weather unavailable",
       "meters": "{amount} 公尺",
       "extra_information": "額外資訊",
       "feels_like": "感覺像 {amount}"

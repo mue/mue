@@ -58,6 +58,7 @@
     },
     "weather": {
       "not_found": "Nav atrasts",
+      "fetch_error": "Weather unavailable",
       "meters": "{amount} metri",
       "extra_information": "Papildu informācija",
       "feels_like": "Pēc sajūtām {amount}"

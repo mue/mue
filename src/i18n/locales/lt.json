@@ -58,6 +58,7 @@
     },
     "weather": {
       "not_found": "Nerasta",
+      "fetch_error": "Weather unavailable",
       "meters": "{amount} metrų",
       "extra_information": "Papildoma informacija",
       "feels_like": "Jaučiasi kaip {amount}"

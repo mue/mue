@@ -58,6 +58,7 @@
     },
     "weather": {
       "not_found": "Не знайдено",
+      "fetch_error": "Weather unavailable",
       "meters": "{amount} метрів",
       "extra_information": "Додаткова інформація",
       "feels_like": "Відчувається як {amount}"

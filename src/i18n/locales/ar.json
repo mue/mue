@@ -58,6 +58,7 @@
     },
     "weather": {
       "not_found": "غير موجود",
+      "fetch_error": "Weather unavailable",
       "meters": "{amount} متر",
       "extra_information": "معلومات إضافية",
       "feels_like": "الإحساس بدرجة حرارة {amount}"

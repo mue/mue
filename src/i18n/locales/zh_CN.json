@@ -58,6 +58,7 @@
     },
     "weather": {
       "not_found": "未找到",
+      "fetch_error": "Weather unavailable",
       "meters": "{amount}米",
       "extra_information": "更多信息",
       "feels_like": "体感温度 {amount}"

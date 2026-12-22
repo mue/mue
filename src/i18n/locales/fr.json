@@ -58,6 +58,7 @@
     },
     "weather": {
       "not_found": "Non trouvé",
+      "fetch_error": "Weather unavailable",
       "meters": "{amount} mètres",
       "extra_information": "Informations supplémentaires",
       "feels_like": "Ressenti {amount}"

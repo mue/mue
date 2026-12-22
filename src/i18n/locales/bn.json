@@ -58,6 +58,7 @@
     },
     "weather": {
       "not_found": "পাওয়া যায়নি",
+      "fetch_error": "Weather unavailable",
       "meters": "{amount} মিটার",
       "extra_information": "অতিরিক্ত তথ্য",
       "feels_like": "মনে হচ্ছে {amount}"

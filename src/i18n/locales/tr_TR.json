@@ -58,6 +58,7 @@
     },
     "weather": {
       "not_found": "Bulunamadı",
+      "fetch_error": "Weather unavailable",
       "meters": "{amount} metre",
       "extra_information": "Ek Bilgilendirme",
       "feels_like": "Hissedilen {amount}"

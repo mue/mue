@@ -58,6 +58,7 @@
     },
     "weather": {
       "not_found": "Tapılmadı",
+      "fetch_error": "Weather unavailable",
       "meters": "{amount} metr",
       "extra_information": "Əlavə Məlumat",
       "feels_like": "Hiss Olunan {amount}"
