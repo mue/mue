@@ -41,7 +41,7 @@ Tests live in `e2e/`. `e2e/extension.spec.ts` loads `build/chrome-mv3`, so run `
 ### Bootstrap Flow
 
 1. `src/entrypoints/newtab/main.jsx` - Initializes i18n from localStorage language, sets up Sentry, runs data migrations, exposes global `window.t()`, renders `<RouterProvider router={router} />`
-2. `src/router/` - Hash-based router (`createHashRouter`) required for extension compatibility (no physical file routing). `ModalRouter.jsx` and `RouterBridge.jsx` handle modal deep-linking.
+2. `src/router/` - Hash-based router (`createHashRouter`) required for extension compatibility (no physical file routing). `RouterBridge.ts` handles modal deep-linking.
 3. `src/App.jsx` - `useAppSetup()` checks first-run state, calls `loadSettings()` (which applies theme, fonts, custom CSS to the DOM), listens for EventBus `'refresh'` events. Renders: `<TranslationProvider>` → `<Background>` + `<CustomWidgets>` + `<Widgets>` + `<Modals>`
 
 ### State Management (no Redux/Zustand)
@@ -91,7 +91,6 @@ Singleton object holding `language` (i18n instance), `languagecode`, `stats`, an
 ### Hooks
 
 - `useFrequencyInterval()` - configurable update intervals with visibility-aware pause/resume
-- `useCachedFetch()` - fetch with localStorage caching and TTL
 - `useT()` / `useTranslation()` - access translation function from context
 
 ### Path Aliases (defined in `scripts/aliases.ts`)

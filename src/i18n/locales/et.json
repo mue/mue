@@ -948,68 +948,20 @@
       }
     },
     "welcome": {
-      "tip": "Kiire nõuanne",
       "sections": {
         "intro": {
-          "title": "Tere tulemast Mue Tabi",
-          "subtitle": "Your new tab, your way",
-          "description": "Täname, et installisid Mue, loodame, et naudid meie laiendust.",
           "name_label": "So, what should we call you?",
-          "name_placeholder": "Name",
-          "name_helper": "We'll use this in your tab",
-          "notices": {
-            "discord_title": "Liitu meie Discordiga",
-            "discord_description": "Suhtle Mue kogukonna ja arendajatega",
-            "discord_join": "Liitu",
-            "github_title": "Panusta GitHubis",
-            "github_description": "Teata vigadest, lisa funktsioone või anneta",
-            "github_open": "Ava"
-          }
-        },
-        "language": {
-          "title": "Vali oma keel",
-          "description": "Mued saab kuvada allpool loetletud keeltes. Saad ka lisada uusi tõlkeid meie"
-        },
-        "theme": {
-          "title": "Vali teema",
-          "description": "Mue on saadaval nii heleda kui ka tumeda teemaga või see võib olla automaatselt seadistatud vastavalt teie süsteemi teemale.",
-          "tip": "Automaatse seadistuse kasutamine kasutab teie arvutis olevat teemat. See seadistus mõjutab modaalaknaid ja mõningaid ekraanil kuvatavaid vidinaid, nagu ilm ja märkmed."
-        },
-        "style": {
-          "title": "Vali stiil",
-          "description": "Mue pakub praegu valikut pärand-stiili ja äsja välja lastud moodsa stiili vahel.",
-          "legacy": "Pärand",
-          "modern": "Moodne"
-        },
-        "settings": {
-          "title": "Impordi seaded",
-          "description": "Paigaldad Mue uuele seadmele? Võid vabalt importida oma vanad seaded!",
-          "tip": "Saad oma vanad seaded eksportida, navigeerides oma vanas Mue seadistuses Täpsemad seaded vahelehele. Seejärel pead klõpsama ekspordinuppu, mis laadib alla JSON-faili. Saad selle faili siia üles laadida, et kanda üle oma seaded ja eelistused eelmisest Mue paigaldusest."
+          "name_placeholder": "Name"
         },
         "privacy": {
-          "title": "Privaatsuse valikud",
-          "description": "Luba seaded, et veelgi kaitsta oma privaatsust Mue-ga.",
-          "offline_mode_description": "Võrguühenduseta režiimi lubamine keelab kõik päringud mis tahes teenusele. See tähendab, et võrgupõhised taustad, võrgupõhised tsitaadid, turg, ilm, kiirlingid, muudatuste logi ja osa teabe vahelehe infost keelatakse.",
           "links": {
-            "title": "Lingid",
-            "privacy_policy": "Privaatsuspoliitika",
-            "source_code": "Lähtekood"
+            "privacy_policy": "Privaatsuspoliitika"
           }
-        },
-        "final": {
-          "title": "Viimane samm",
-          "description": "Sinu Mue vahelehe kogemus on kohe algamas.",
-          "changes": "Muudatused",
-          "changes_description": "Seadete hilisemaks muutmiseks klõpsa seadete ikoonil vahelehe ülemises parempoolses nurgas.",
-          "imported": "Imporditud {amount} seadet"
         }
       },
       "buttons": {
-        "next": "Järgmine",
         "preview": "Eelvaade",
-        "previous": "Eelmine",
         "close": "Sulge",
-        "finish": "Lõpeta",
         "continue": "Continue",
         "skip": "Skip"
       },

@@ -20,12 +20,6 @@
     gap: 20px;
   }
 
-  .textButton {
-    @include basicIconButton(11px, 1.3rem, modal-text);
-
-    border: none !important;
-  }
-
   .shareButtons {
     justify-content: space-between;
     display: flex;

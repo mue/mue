@@ -948,68 +948,20 @@
       }
     },
     "welcome": {
-      "tip": "Hiter nasvet",
       "sections": {
         "intro": {
-          "title": "Dobrodošli v Mue Tab",
-          "subtitle": "Your new tab, your way",
-          "description": "Hvala, ker ste namestili Mue, upamo, da boste uživali v našem razširitvi.",
           "name_label": "So, what should we call you?",
-          "name_placeholder": "Name",
-          "name_helper": "We'll use this in your tab",
-          "notices": {
-            "discord_title": "Pridružite se našemu Discordu",
-            "discord_description": "Pogovarjajte se s skupnostjo in razvijalci Mue",
-            "discord_join": "Pridruži se",
-            "github_title": "Prispevajte na GitHubu",
-            "github_description": "Prijavite napake, dodajte funkcije ali donirajte",
-            "github_open": "Odpri"
-          }
-        },
-        "language": {
-          "title": "Izberite svoj jezik",
-          "description": "Mue je lahko prikazan v spodaj navedenih jezikih. Nove prevode lahko dodate tudi na našem"
-        },
-        "theme": {
-          "title": "Izberite temo",
-          "description": "Mue je na voljo v svetli in temni temi, lahko pa se samodejno nastavi glede na temo vašega sistema.",
-          "tip": "Uporaba samodejnih nastavitev bo uporabila temo na vašem računalniku. Ta nastavitev bo vplivala na modale in nekatere pripomočke, prikazane na zaslonu, kot so vreme in opombe."
-        },
-        "style": {
-          "title": "Izberite slog",
-          "description": "Mue trenutno ponuja izbiro med zapuščenim slogom in novim modernim slogom.",
-          "legacy": "Zapuščeno",
-          "modern": "Moderno"
-        },
-        "settings": {
-          "title": "Uvozi nastavitve",
-          "description": "Nameščate Mue na novo napravo? Lahko uvozite svoje stare nastavitve!",
-          "tip": "Svoje stare nastavitve lahko izvozite tako, da se pomaknete na zavihek Napredno v stari nastavitvi Mue. Nato morate klikniti gumb za izvoz, ki bo prenesel datoteko JSON. To datoteko lahko tukaj naložite, da prenesete svoje nastavitve in preference iz prejšnje namestitve Mue."
+          "name_placeholder": "Name"
         },
         "privacy": {
-          "title": "Možnosti zasebnosti",
-          "description": "Omogočite nastavitve za nadaljnjo zaščito vaše zasebnosti z Mue.",
-          "offline_mode_description": "Če omogočite način brez povezave, bodo vse zahteve do katere koli storitve onemogočene. To bo povzročilo, da bodo spletna ozadja, spletni citati, tržnica, vreme, hitre povezave, dnevnik sprememb in nekatere informacije o zavihku »O nas« onemogočene.",
           "links": {
-            "title": "Povezave",
-            "privacy_policy": "Pravilnik o zasebnosti",
-            "source_code": "Izvorna koda"
+            "privacy_policy": "Pravilnik o zasebnosti"
           }
-        },
-        "final": {
-          "title": "Končni korak",
-          "description": "Vaša izkušnja z Mue Tab se bo kmalu začela.",
-          "changes": "Spremembe",
-          "changes_description": "Če želite kasneje spremeniti nastavitve, kliknite ikono nastavitev v zgornjem desnem kotu vašega zavihka.",
-          "imported": "Uvoženo {amount} nastavitev"
         }
       },
       "buttons": {
-        "next": "Naprej",
         "preview": "Predogled",
-        "previous": "Nazaj",
         "close": "Zapri",
-        "finish": "Končaj",
         "continue": "Continue",
         "skip": "Skip"
       },

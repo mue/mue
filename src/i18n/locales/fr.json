@@ -948,68 +948,20 @@
       }
     },
     "welcome": {
-      "tip": "Astuce rapide",
       "sections": {
         "intro": {
-          "title": "Bienvenue sur Mue Tab",
-          "subtitle": "Your new tab, your way",
-          "description": "Merci d'avoir installé Mue, nous espérons que vous apprécierez votre expérience avec notre extension.",
           "name_label": "So, what should we call you?",
-          "name_placeholder": "Name",
-          "name_helper": "We'll use this in your tab",
-          "notices": {
-            "discord_title": "Rejoignez notre Discord",
-            "discord_description": "Discutez avec la communauté Mue et les développeurs",
-            "discord_join": "Rejoindre",
-            "github_title": "Contribuer sur GitHub",
-            "github_description": "Signalez des bugs, ajoutez des fonctionnalités ou faites un don",
-            "github_open": "Ouvrir"
-          }
-        },
-        "language": {
-          "title": "Choisissez votre langue",
-          "description": "Mue peut être affiché dans les langues listées ci-dessous. Vous pouvez également ajouter de nouvelles traductions sur notre"
-        },
-        "theme": {
-          "title": "Sélectionnez un thème",
-          "description": "Mue est disponible en thème clair et sombre, ou cela peut être automatiquement défini en fonction du thème de votre système.",
-          "tip": "En utilisant les paramètres Auto, le thème de votre ordinateur sera utilisé. Ce paramètre affectera les modals et certains widgets affichés à l'écran, tels que la météo et les notes."
-        },
-        "style": {
-          "title": "Choisissez un style",
-          "description": "Mue offre actuellement le choix entre le style hérité et le nouveau style moderne.",
-          "legacy": "Héritage",
-          "modern": "Moderne"
-        },
-        "settings": {
-          "title": "Importer les paramètres",
-          "description": "Vous installez Mue sur un nouvel appareil ? N'hésitez pas à importer vos anciens paramètres !",
-          "tip": "Vous pouvez exporter vos anciens paramètres en naviguant vers l'onglet Avancé dans votre ancienne configuration Mue. Ensuite, vous devez cliquer sur le bouton d'exportation qui téléchargera le fichier JSON. Vous pouvez télécharger ce fichier ici pour transférer vos paramètres et préférences de votre précédente installation de Mue."
+          "name_placeholder": "Name"
         },
         "privacy": {
-          "title": "Options de confidentialité",
-          "description": "Activez les paramètres pour protéger davantage votre vie privée avec Mue.",
-          "offline_mode_description": "Activer le mode hors ligne désactivera toutes les requêtes vers n'importe quel service. Cela aura pour conséquence que les fonds d'écran en ligne, les citations en ligne, le marché, la météo, les liens rapides, le journal des modifications et certaines informations de l'onglet À propos soient désactivés.",
           "links": {
-            "title": "Liens",
-            "privacy_policy": "Politique de confidentialité",
-            "source_code": "Code source"
+            "privacy_policy": "Politique de confidentialité"
           }
-        },
-        "final": {
-          "title": "Dernière étape",
-          "description": "Votre expérience Mue Tab est sur le point de commencer.",
-          "changes": "Modifications",
-          "changes_description": "Pour modifier les paramètres plus tard, cliquez sur l'icône des paramètres dans le coin supérieur droit de votre onglet.",
-          "imported": "{amount} paramètres importés"
         }
       },
       "buttons": {
-        "next": "Suivant",
         "preview": "Aperçu",
-        "previous": "Précédent",
         "close": "Fermer",
-        "finish": "Terminer",
         "continue": "Continue",
         "skip": "Skip"
       },

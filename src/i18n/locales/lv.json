@@ -948,68 +948,20 @@
       }
     },
     "welcome": {
-      "tip": "Ātrs padoms",
       "sections": {
         "intro": {
-          "title": "Laipni lūdzam Mue cilnē",
-          "subtitle": "Your new tab, your way",
-          "description": "Paldies, ka instalējāt Mue, mēs ceram, ka jums patiks mūsu paplašinājums.",
           "name_label": "So, what should we call you?",
-          "name_placeholder": "Name",
-          "name_helper": "We'll use this in your tab",
-          "notices": {
-            "discord_title": "Pievienojieties mūsu Discord",
-            "discord_description": "Sarunājieties ar Mue kopienu un izstrādātājiem",
-            "discord_join": "Pievienoties",
-            "github_title": "Piedalieties GitHub",
-            "github_description": "Ziņojiet par kļūdām, pievienojiet funkcijas vai ziedojiet",
-            "github_open": "Atvērt"
-          }
-        },
-        "language": {
-          "title": "Izvēlieties valodu",
-          "description": "Mue var tikt attēlots zemāk uzskaitītajās valodās. Jūs varat arī pievienot jaunus tulkojumus mūsu"
-        },
-        "theme": {
-          "title": "Izvēlieties tēmu",
-          "description": "Mue ir pieejams gan gaišā, gan tumšā tēmā, vai arī to var automātiski iestatīt atkarībā no jūsu sistēmas tēmas.",
-          "tip": "Izmantojot automātiskos iestatījumus, tiks izmantota jūsu datora tēma. Šis iestatījums ietekmēs modālos logus un dažus logrīkus, kas tiek attēloti ekrānā, piemēram, laikapstākļus un piezīmes."
-        },
-        "style": {
-          "title": "Izvēlieties stilu",
-          "description": "Mue pašlaik piedāvā izvēli starp mantoto stilu un jaunizlaisto moderno stilu.",
-          "legacy": "Mantotais",
-          "modern": "Modernais"
-        },
-        "settings": {
-          "title": "Importēt iestatījumus",
-          "description": "Instalējat Mue jaunā ierīcē? Droši importējiet savus vecos iestatījumus!",
-          "tip": "Jūs varat eksportēt savus vecos iestatījumus, dodoties uz sadaļu Papildu jūsu vecajā Mue iestatījumā. Pēc tam jums jānoklikšķina uz eksportēšanas pogas, kas lejupielādēs JSON failu. Jūs varat augšupielādēt šo failu šeit, lai pārnestu savus iestatījumus un preferences no iepriekšējās Mue instalācijas."
+          "name_placeholder": "Name"
         },
         "privacy": {
-          "title": "Privātuma opcijas",
-          "description": "Iespējot iestatījumus, lai vēl vairāk aizsargātu jūsu privātumu ar Mue.",
-          "offline_mode_description": "Iespējojot bezsaistes režīmu, tiks atspējoti visi pieprasījumi jebkādam pakalpojumam. Tas izraisīs tiešsaistes fonu, tiešsaistes citātu, tirgus, laikapstākļu, ātro saišu, izmaiņu žurnāla un dažas informācijas par cilni atspējošanu.",
           "links": {
-            "title": "Saites",
-            "privacy_policy": "Privātuma politika",
-            "source_code": "Pirmkods"
+            "privacy_policy": "Privātuma politika"
           }
-        },
-        "final": {
-          "title": "Pēdējais solis",
-          "description": "Jūsu Mue cilnes pieredze drīz sāksies.",
-          "changes": "Izmaiņas",
-          "changes_description": "Lai vēlāk mainītu iestatījumus, noklikšķiniet uz iestatījumu ikonas cilnes augšējā labajā stūrī.",
-          "imported": "Importēti {amount} iestatījumi"
         }
       },
       "buttons": {
-        "next": "Tālāk",
         "preview": "Priekšskatīt",
-        "previous": "Iepriekšējais",
         "close": "Aizvērt",
-        "finish": "Pabeigt",
         "continue": "Continue",
         "skip": "Skip"
       },

@@ -948,68 +948,20 @@
       }
     },
     "welcome": {
-      "tip": "Tez Məsləhət",
       "sections": {
         "intro": {
-          "title": "Mue Tab-a xoş gəlmisiniz",
-          "subtitle": "Your new tab, your way",
-          "description": "Mue-ni quraşdırdığınız üçün təşəkkür edirik, ümid edirik ki, genişləndirməmizdən zövq alacaqsınız.",
           "name_label": "So, what should we call you?",
-          "name_placeholder": "Name",
-          "name_helper": "We'll use this in your tab",
-          "notices": {
-            "discord_title": "Discord-a qoşulun",
-            "discord_description": "Mue icması və inkişaf etdiriciləri ilə danışın",
-            "discord_join": "Qoşulun",
-            "github_title": "GitHub-da töhfə verin",
-            "github_description": "Xətaları bildirin, xüsusiyyətlər əlavə edin və ya ianə edin",
-            "github_open": "Açıq"
-          }
-        },
-        "language": {
-          "title": "Dil seçin",
-          "description": "Mue aşağıda sadalanan dillərdə göstərilə bilər. Siz də bizimlə yeni tərcümələr əlavə edə bilərsiniz"
-        },
-        "theme": {
-          "title": "Tema seçin",
-          "description": "Mue həm işıqlı, həm də qaranlıq temada mövcuddur və ya bu, sistem temanızdan asılı olaraq avtomatik təyin edilə bilər.",
-          "tip": "Avtomatik parametrləri istifadə etmək kompüterinizdəki temadan istifadə edəcək. Bu parametr modallara və ekranda göstərilən bəzi vidjetlərə təsir edəcək, məsələn, hava və qeydlər."
-        },
-        "style": {
-          "title": "Üslub seçin",
-          "description": "Mue hazırda köhnə üslub və yeni buraxılmış müasir üslub arasında seçim təklif edir.",
-          "legacy": "Köhnə",
-          "modern": "Müasir"
-        },
-        "settings": {
-          "title": "Parametrləri İdxal Et",
-          "description": "Mue-ni yeni bir cihazda quraşdırırsınız? Köhnə parametrlərinizi idxal etməkdən çəkinməyin!",
-          "tip": "Köhnə parametrlərinizi ixrac etmək üçün köhnə Mue quraşdırmanızda Qabaqcıl sekmesine keçin. Sonra JSON faylını yükləyəcək ixrac düyməsini klikləməlisiniz. Bu faylı burada yükləyə bilərsiniz ki, əvvəlki Mue quraşdırmanızdakı parametrləri və seçimləri daşıyasınız."
+          "name_placeholder": "Name"
         },
         "privacy": {
-          "title": "Gizlilik Seçimləri",
-          "description": "Mue ilə məxfiliyinizi daha da qorumaq üçün parametrləri aktivləşdirin.",
-          "offline_mode_description": "Offline rejimini aktivləşdirmək hər hansı bir xidmətə edilən bütün sorğuları deaktiv edəcək. Bu, onlayn arxa fondların, onlayn sitatların, bazarın, havanın, sürətli linklərin, dəyişiklik jurnalının və bəzi haqqında sekmesinin məlumatlarının deaktiv edilməsinə səbəb olacaq.",
           "links": {
-            "title": "Linklər",
-            "privacy_policy": "Gizlilik Siyasəti",
-            "source_code": "Mənbə Kodu"
+            "privacy_policy": "Gizlilik Siyasəti"
           }
-        },
-        "final": {
-          "title": "Son addım",
-          "description": "Mue Tab təcrübəniz başlamaq üzrədir.",
-          "changes": "Dəyişikliklər",
-          "changes_description": "Parametrləri sonra dəyişdirmək üçün tabınızın sağ üst küncündəki parametrlər ikonuna klikləyin.",
-          "imported": "{amount} parametr idxal edildi"
         }
       },
       "buttons": {
-        "next": "Növbəti",
         "preview": "Ön Baxış",
-        "previous": "Əvvəlki",
         "close": "Bağla",
-        "finish": "Bitir",
         "continue": "Continue",
         "skip": "Skip"
       },

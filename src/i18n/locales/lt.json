@@ -948,68 +948,20 @@
       }
     },
     "welcome": {
-      "tip": "Greitas patarimas",
       "sections": {
         "intro": {
-          "title": "Sveiki atvykę į Mue Tab",
-          "subtitle": "Your new tab, your way",
-          "description": "Dėkojame, kad įdiegėte Mue, tikimės, kad mėgausitės mūsų plėtiniu.",
           "name_label": "So, what should we call you?",
-          "name_placeholder": "Name",
-          "name_helper": "We'll use this in your tab",
-          "notices": {
-            "discord_title": "Prisijunkite prie mūsų Discord",
-            "discord_description": "Bendraukite su Mue bendruomene ir kūrėjais",
-            "discord_join": "Prisijungti",
-            "github_title": "Prisidėkite GitHub",
-            "github_description": "Praneškite apie klaidas, pridėkite funkcijų arba paaukokite",
-            "github_open": "Atidaryti"
-          }
-        },
-        "language": {
-          "title": "Pasirinkite kalbą",
-          "description": "Mue gali būti rodomas žemiau išvardintomis kalbomis. Taip pat galite pridėti naujų vertimų mūsų"
-        },
-        "theme": {
-          "title": "Pasirinkite temą",
-          "description": "Mue galima naudoti tiek šviesioje, tiek tamsioje temoje, arba ji gali būti automatiškai nustatyta pagal jūsų sistemos temą.",
-          "tip": "Naudojant automatinį nustatymą, bus naudojama jūsų kompiuterio tema. Šis nustatymas paveiks modalus ir kai kuriuos ekrane rodomus valdiklius, pvz., orų ir užrašų."
-        },
-        "style": {
-          "title": "Pasirinkite stilių",
-          "description": "Šiuo metu Mue siūlo pasirinkimą tarp pasenusio stiliaus ir naujai išleisto modernaus stiliaus.",
-          "legacy": "Pasenęs",
-          "modern": "Modernus"
-        },
-        "settings": {
-          "title": "Importuoti nustatymus",
-          "description": "Diegiate Mue naujame įrenginyje? Drąsiai importuokite savo senus nustatymus!",
-          "tip": "Galite eksportuoti savo senus nustatymus pereidami į skiltį Išplėstiniai senoje Mue sąrankoje. Tada turite spustelėti eksportavimo mygtuką, kuris atsisiųs JSON failą. Galite įkelti šį failą čia, kad perkeltumėte savo nustatymus ir nuostatas iš ankstesnio Mue diegimo."
+          "name_placeholder": "Name"
         },
         "privacy": {
-          "title": "Privatumo parinktys",
-          "description": "Įjunkite nustatymus, kad dar labiau apsaugotumėte savo privatumą naudodami Mue.",
-          "offline_mode_description": "Įjungus neprisijungimo režimą, bus išjungti visi užklausų siuntimo į bet kokią tarnybą. Dėl to bus išjungti internetiniai fonai, internetinės citatos, prekyvietė, orai, greitosios nuorodos, pakeitimų žurnalas ir kai kuri informacija apie skiltį.",
           "links": {
-            "title": "Nuorodos",
-            "privacy_policy": "Privatumo politika",
-            "source_code": "Šaltinio kodas"
+            "privacy_policy": "Privatumo politika"
           }
-        },
-        "final": {
-          "title": "Paskutinis žingsnis",
-          "description": "Jūsų Mue Tab patirtis tuoj prasidės.",
-          "changes": "Pakeitimai",
-          "changes_description": "Norėdami vėliau pakeisti nustatymus, spustelėkite nustatymų piktogramą viršutiniame dešiniajame skirtuko kampe.",
-          "imported": "Importuota {amount} nustatymų"
         }
       },
       "buttons": {
-        "next": "Kitas",
         "preview": "Peržiūra",
-        "previous": "Ankstesnis",
         "close": "Uždaryti",
-        "finish": "Baigti",
         "continue": "Continue",
         "skip": "Skip"
       },

@@ -46,16 +46,6 @@ export function getFileName(file: File | null | undefined, index: number) {
   return file?.name || `Image ${index + 1}`;
 }
 
-export function calculateStorageSize() {
-  return 0;
-}
-
-export function calculateTotalStorageSize() {
-  const settings: Record<string, string | null> = {};
-  for (const key of Object.keys(localStorage)) settings[key] = localStorage.getItem(key);
-  return new TextEncoder().encode(JSON.stringify(settings)).length;
-}
-
 export function formatBytes(bytes: number | null | undefined) {
   if (bytes === 0) return '0 Bytes';
   if (!bytes) return 'Unknown';

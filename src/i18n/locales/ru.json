@@ -948,68 +948,20 @@
       }
     },
     "welcome": {
-      "tip": "Быстрый совет",
       "sections": {
         "intro": {
-          "title": "Добро пожаловать в Mue Tab",
-          "subtitle": "Your new tab, your way",
-          "description": "Спасибо за установку Mue, мы надеемся, что вам понравится ваше время с нашим расширением.",
           "name_label": "So, what should we call you?",
-          "name_placeholder": "Name",
-          "name_helper": "We'll use this in your tab",
-          "notices": {
-            "discord_title": "Присоединяйтесь к нашему дискорду",
-            "discord_description": "Поговорите с сообществом Mue и разработчиками",
-            "discord_join": "Присоединиться",
-            "github_title": "Внесите свой вклад в GitHub",
-            "github_description": "Сообщайте об ошибках, добавляйте функции или пожертвуйте",
-            "github_open": "Открыть"
-          }
-        },
-        "language": {
-          "title": "Выберите свой язык",
-          "description": "Mue может отображаться на языках, перечисленных ниже. Вы также можете добавить новые переводы на свой"
-        },
-        "theme": {
-          "title": "Выберите тему",
-          "description": "Mue доступен как в светлой, так и в темной теме, или это может быть автоматически установлено в зависимости от темы вашей системы.",
-          "tip": "С помощью настроек авто будет использоваться тема на вашем компьютере. Эта настройка повлияет на модалы и некоторые виджеты, отображаемые на экране, такие как погода и заметки."
-        },
-        "style": {
-          "title": "Выберите стиль",
-          "description": "В настоящее время Mue предлагает выбор между устаревшим стилем и недавно выпущенным современным стилем.",
-          "legacy": "Устаревший",
-          "modern": "Современное"
-        },
-        "settings": {
-          "title": "Импортировать настройки",
-          "description": "Установили Мue на новом устройстве? Не стесняйтесь импортировать свои старые настройки!",
-          "tip": "You can export your old settings by navigating to the Advanced tab in your old Mue setup. Then you need to click the export button which will download the JSON file. You can upload this file here to carry across your settings and preferences from your previous Mue installation."
+          "name_placeholder": "Name"
         },
         "privacy": {
-          "title": "Privacy Options",
-          "description": "Enable settings to further protect your privacy with Mue.",
-          "offline_mode_description": "Enabling offline mode will disable all requests to any service. This will result in online backgrounds, online quotes, marketplace, weather, quick links, change log and some about tab information to be disabled.",
           "links": {
-            "title": "Links",
-            "privacy_policy": "Privacy Policy",
-            "source_code": "Source Code"
+            "privacy_policy": "Privacy Policy"
           }
-        },
-        "final": {
-          "title": "Последний шаг",
-          "description": "Your Mue Tab experience is about to begin.",
-          "changes": "Изменения",
-          "changes_description": "To change settings later click on the settings icon in the top right corner of your tab.",
-          "imported": "Imported {amount} settings"
         }
       },
       "buttons": {
-        "next": "Next",
         "preview": "Preview",
-        "previous": "Previous",
         "close": "Закрыть",
-        "finish": "Завершить",
         "continue": "Continue",
         "skip": "Skip"
       },

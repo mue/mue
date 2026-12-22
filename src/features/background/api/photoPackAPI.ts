@@ -1,4 +1,3 @@
-import variables from 'config/variables';
 import type { MarketplaceItem } from 'features/marketplace/types';
 
 export type Photo = {
@@ -228,22 +227,6 @@ export async function fetchFromProvider(packId: string, pack: MarketplaceItem, s
     console.error(`Fetch from ${pack.api_provider} failed:`, error);
     return null;
   }
-}
-
-const legacyPack = (path: string, provider: string): MarketplaceItem => ({
-  name: provider,
-  type: 'photos',
-  api_endpoint: `${variables.constants.API_URL}/images/${path}`,
-  api_provider: provider,
-  settings_schema: [],
-});
-
-export async function fetchFromMUE(packId: string, settings: Settings) {
-  return fetchFromProvider(packId, legacyPack('random', 'mue'), settings);
-}
-
-export async function fetchFromUnsplash(packId: string, settings: Settings) {
-  return fetchFromProvider(packId, legacyPack('unsplash', 'unsplash'), settings);
 }
 
 function markReady(packId: string) {
