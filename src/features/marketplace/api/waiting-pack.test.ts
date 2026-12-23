@@ -69,7 +69,7 @@ describe('installing a photo pack', () => {
     install('photos', photos('new'));
     install('photos', photos('newer'));
     expect(getSetting('background.type')).toBe('photo_pack');
-    uninstall('photos', 'newer');
+    uninstall('newer');
     expect(getSetting('background.type')).toBe('custom');
   });
 
@@ -90,7 +90,7 @@ describe('removing or switching off a photo pack', () => {
   it('leaves the page alone and replaces its photo on the next tab', () => {
     const before = requests();
 
-    uninstall('photos', 'old');
+    uninstall('old');
     expect(requests()).toEqual(before);
     expect(shouldReplaceOnOpen()).toBe(true);
   });
@@ -114,7 +114,7 @@ describe('quote packs', () => {
   });
 
   it('replaces the quote of a removed pack on the next tab', () => {
-    uninstall('quotes', 'old-quotes');
+    uninstall('old-quotes');
     expect(shouldReplaceQuoteOnOpen()).toBe(true);
   });
 });

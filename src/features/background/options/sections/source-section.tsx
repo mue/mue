@@ -6,24 +6,25 @@ import { useT } from '@/lib/i18n';
 
 import { Items } from '@/features/marketplace/components/items';
 import { SuggestedPacks } from '@/features/marketplace/components/suggested-packs';
-
-export type PhotoPack = {
-  id?: string;
-  name: string;
-  type: string;
-  api_enabled?: boolean;
-  photos?: unknown[];
-};
+import type { MarketplaceItem } from '@/features/marketplace/types';
 
 type Props = {
-  packs: PhotoPack[];
+  packs: MarketplaceItem[];
   photoCount: number;
-  onUninstall: (type: string, name: string) => void;
+  onUninstall: (pack: MarketplaceItem) => void;
+  onSettings: (pack: MarketplaceItem) => void;
   onGetMore: () => void;
-  onOpen: (pack: PhotoPack) => void;
+  onOpen: (pack: MarketplaceItem) => void;
 };
 
-export function SourceSection({ packs, photoCount, onUninstall, onGetMore, onOpen }: Props) {
+export function SourceSection({
+  packs,
+  photoCount,
+  onUninstall,
+  onSettings,
+  onGetMore,
+  onOpen,
+}: Props) {
   const t = useT();
 
   return (
@@ -40,7 +41,7 @@ export function SourceSection({ packs, photoCount, onUninstall, onGetMore, onOpe
         }
       />
 
-      <Items items={packs} onOpen={onOpen} onUninstall={onUninstall} />
+      <Items items={packs} onOpen={onOpen} onUninstall={onUninstall} onSettings={onSettings} />
 
       <SuggestedPacks category="photo_packs" />
     </>

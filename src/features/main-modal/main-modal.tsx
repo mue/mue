@@ -108,7 +108,7 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
     }
 
     if (shown?.tab === TAB_TYPES.LIBRARY) {
-      return <Library />;
+      return <Library pack={shown.subSection} />;
     }
 
     return <Settings section={shownName} subSection={shown?.subSection ?? null} />;

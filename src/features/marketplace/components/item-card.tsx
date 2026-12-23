@@ -2,21 +2,17 @@ import { IconButton } from '@mue/ui/button';
 import { PackCard, packTitleStyles } from '@mue/ui/pack-card';
 import { cn } from 'cn';
 import { FileUpIcon, PlusIcon, SettingsIcon, Trash2Icon } from 'lucide-react';
-import { useState } from 'react';
 
 import { Switch } from '@/components/settings/controls/switch';
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
 
-import { refreshAPIPackCache } from '@/features/background/api/photo-pack-api';
-import { ItemSettingsModal } from '@/features/marketplace/components/item-settings-modal';
+import { setPackEnabled } from '@/features/marketplace/api/pack-enabled';
 import { packArt, PackTile } from '@/features/marketplace/components/pack-icon';
 import {
-  getLibrary,
   hasPackSettings,
   isPackEnabled,
-  packId,
-  updateLibrary,
+  packName,
   useLibrary,
 } from '@/features/marketplace/library';
 import { typeKeys, type MarketplaceItem } from '@/features/marketplace/types';
@@ -26,7 +22,8 @@ export type CardProps = {
   view?: 'grid' | 'list';
   onOpen: (item: MarketplaceItem) => void;
   onInstall?: (item: MarketplaceItem) => void;
-  onUninstall?: (type: string, name: string) => void;
+  onUninstall?: (item: MarketplaceItem) => void;
+  onSettings?: (item: MarketplaceItem) => void;
   onTogglePack?: (enabled: boolean) => void;
 };
 
@@ -59,33 +56,27 @@ export function ItemCard({
   onOpen,
   onInstall,
   onUninstall,
+  onSettings,
   onTogglePack,
 }: CardProps) {
   const t = useT();
   const enabled = useLibrary((library) => isPackEnabled(item, library));
 
-  const [settingsOpen, setSettingsOpen] = useState(false);
-
-  const id = packId(item);
-  const name = item.display_name || item.name;
+  const name = packName(item);
   const type = typeKeys[item.type];
 
   const list = view === 'list';
   const dimmed = !!onUninstall && !enabled;
-  const hasSettings = !!onUninstall && hasPackSettings(item);
+  const hasSettings = !!onSettings && hasPackSettings(item);
 
   const author = item.author && t('marketplace.by', { author: item.author });
   const caption = [type && t(`marketplace.types.${type}`), describeContents(t, item)]
     .filter(Boolean)
     .join(' · ');
 
-  const toggle = async (next: boolean) => {
-    updateLibrary({ enabled: { ...getLibrary().enabled, [id]: next } });
+  const toggle = (next: boolean) => {
+    void setPackEnabled(item, next);
     onTogglePack?.(next);
-
-    if (next && item.type === 'photos' && item.api_enabled) {
-      await refreshAPIPackCache(id);
-    }
   };
 
   const title = item.sideload ? (
@@ -117,7 +108,7 @@ export function ItemCard({
             variant="ghost"
             size="sm"
             label={t('app.tabs.settings')}
-            onClick={() => setSettingsOpen(true)}
+            onClick={() => onSettings(item)}
           >
             <SettingsIcon />
           </IconButton>
@@ -129,21 +120,12 @@ export function ItemCard({
           variant="ghost"
           size="sm"
           label={t('common.actions.remove')}
-          onClick={() => onUninstall(item.type, item.name)}
+          onClick={() => onUninstall(item)}
         >
           <Trash2Icon />
         </IconButton>
       </Hint>
     </>
-  );
-
-  const settings = hasSettings && (
-    <ItemSettingsModal
-      pack={item}
-      isOpen={settingsOpen}
-      onClose={() => setSettingsOpen(false)}
-      isEnabled={enabled}
-    />
   );
 
   if (list) {
@@ -168,8 +150,6 @@ export function ItemCard({
             </span>
           </div>
         )}
-
-        {settings}
       </li>
     );
   }
@@ -210,8 +190,6 @@ export function ItemCard({
           )
         }
       />
-
-      {settings}
     </li>
   );
 }

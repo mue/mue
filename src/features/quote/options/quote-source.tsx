@@ -14,15 +14,14 @@ import { useT } from '@/lib/i18n';
 import { useSetting, useSettingActions, useWidgetScope } from '@/lib/settings';
 import { requestNewQuote } from '@/lib/ui';
 
-import { uninstall } from '@/features/marketplace/api/uninstall';
+import { uninstallWithUndo } from '@/features/marketplace/api/uninstall';
 import { Items } from '@/features/marketplace/components/items';
 import { SuggestedPacks } from '@/features/marketplace/components/suggested-packs';
+import type { MarketplaceItem } from '@/features/marketplace/types';
 import { editShownQuote } from '@/features/quote/api/quote-loader';
 import { QuoteSourceDropdown, useQuotePacks } from '@/features/quote/options/quote-controls';
 import type { CustomQuote } from '@/features/quote/settings';
 import { postEvent } from '@/features/stats/api/stats';
-
-const defaultPack = '0c8a5bdebd13';
 
 function CustomQuotes() {
   const t = useT();
@@ -99,18 +98,14 @@ function QuotePacks() {
 
   const totalQuotes = quotePacks.reduce((total, pack) => total + (pack.quotes?.length || 0), 0);
 
-  const removePack = (type: string, name: string) => {
-    if (
-      quotePacks.length === 1 &&
-      (quotePacks[0]?.id === defaultPack || quotePacks[0]?.name === name)
-    ) {
+  const removePack = (pack: MarketplaceItem) => {
+    if (quotePacks.length === 1) {
       toast(t('toasts.last_quote_pack'));
       return;
     }
 
-    uninstall(type, name);
-    toast(t('toasts.uninstalled'));
-    postEvent('marketplace-item', `${name} uninstalled`);
+    uninstallWithUndo(pack);
+    postEvent('marketplace-item', `${pack.name} uninstalled`);
     postEvent('marketplace', 'Uninstall');
   };
 

@@ -11,6 +11,7 @@ export type DeepLink = {
   collection?: string | null;
   fromCollection?: boolean;
   page?: string;
+  packSettings?: boolean;
 } | null;
 
 const MARKETPLACE_PAGES = ['author', 'authors', 'create'];
@@ -51,10 +52,12 @@ const MOVED_SECTIONS: Record<string, string> = {
   ...Object.fromEntries(WIDGET_SECTIONS.map((widget) => [widget, `widgets/${widget}`])),
 };
 
+const PACK_SETTINGS = 'settings';
+
 const TABS: string[] = Object.values(TAB_TYPES);
 
 export function parseLocation(pathname: string): DeepLink {
-  const [root, section, subSection, collectionItem] = pathname.split('/').filter(Boolean);
+  const [root, section, subSection, ...rest] = pathname.split('/').filter(Boolean);
   const tab = root === 'marketplace' ? TAB_TYPES.DISCOVER : root;
 
   if (!tab || !TABS.includes(tab)) {
@@ -85,17 +88,22 @@ export function parseLocation(pathname: string): DeepLink {
   }
 
   if (section === 'collection') {
+    const [collectionItem, page] = rest;
+
     return {
       ...link,
       category: 'collections',
       collection: subSection,
       fromCollection: Boolean(collectionItem),
       itemId: collectionItem || null,
+      ...(collectionItem && page === PACK_SETTINGS && { packSettings: true }),
     };
   }
 
+  const settings = subSection && rest[0] === PACK_SETTINGS && { packSettings: true };
+
   if (section === 'item') {
-    return { ...link, category: 'all', itemId: subSection || null };
+    return { ...link, category: 'all', itemId: subSection || null, ...settings };
   }
 
   if (section && MARKETPLACE_PAGES.includes(section)) {
@@ -105,7 +113,7 @@ export function parseLocation(pathname: string): DeepLink {
   const category = section ? (CATEGORY_ALIASES[section] ?? section) : null;
   const itemId = category && PACK_CATEGORIES.includes(category) && subSection ? subSection : null;
 
-  return { ...link, section: category, category, itemId };
+  return { ...link, section: category, category, itemId, ...(itemId && settings) };
 }
 
 export function discoverPath(href: string, category = 'all', collection?: string | null) {
@@ -147,13 +155,25 @@ export function discoverPath(href: string, category = 'all', collection?: string
   return null;
 }
 
+export const packSettingsPath = (path: string) => `${path}/${PACK_SETTINGS}`;
+
 export function parentPath(link: DeepLink) {
+  if (link?.tab === TAB_TYPES.LIBRARY && link.subSection) {
+    return `/library/${link.section}`;
+  }
+
   if (link?.tab === TAB_TYPES.SETTINGS && link.subSection) {
     return ['/settings', link.section, ...link.subSection.split('/').slice(0, -1)].join('/');
   }
 
   if (link?.tab !== TAB_TYPES.DISCOVER || !(link.itemId || link.collection || link.page)) {
     return null;
+  }
+
+  if (link.packSettings) {
+    return link.fromCollection
+      ? `/discover/collection/${link.collection}/${link.itemId}`
+      : `/discover/${link.section}/${link.itemId}`;
   }
 
   return link.fromCollection

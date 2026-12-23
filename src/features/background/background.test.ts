@@ -179,7 +179,7 @@ describe('Background', () => {
     const pack = { id: 'p', name: 'p', type: 'photos', photos: [{ url: 'https://img/pack' }] };
 
     await change(() => void install('photos', pack));
-    await change(() => uninstall('photos', 'p'));
+    await change(() => uninstall('p'));
     expect(layers()).toEqual(before);
 
     await change(() => void install('photos', pack));

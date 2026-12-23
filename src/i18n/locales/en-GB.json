@@ -73,11 +73,10 @@
       "map_crosshair": "Use crosshair marker on location map",
       "photo_information": "Show photo information",
       "photo_pack": {
-        "disabled": "Disabled",
-        "enabled": "Enabled",
-        "incomplete": "Configuration incomplete: {fields}",
-        "refresh_photos": "Refresh photos",
-        "required": "{field} is required"
+        "incomplete": "Fill in {fields} to see photos from this pack.",
+        "refresh": "Refresh",
+        "refresh_description": "Fetch a new set with these settings.",
+        "refresh_photos": "Refresh photos"
       },
       "show_another": "Show another background",
       "show_map": "Show location map on photo information if available",
@@ -444,8 +443,9 @@
       },
       "no_updates": "No updates available",
       "recently_updated": "Recently updated",
-      "remove_all": "Remove all addons",
-      "remove_all_confirm": "Every pack you have added will be removed, including sideloaded ones.",
+      "remove_all": "Remove all packs",
+      "remove_all_button": "Remove all",
+      "remove_all_description": "Clears your library. You can undo it straight after.",
       "search": "Search packs or authors",
       "sideload": {
         "errors": {
@@ -472,6 +472,15 @@
     "offline": {
       "description": "Please connect to the internet",
       "title": "Looks like you're offline"
+    },
+    "pack_settings": {
+      "missing": {
+        "description": "It may have been removed. Add it again to change its settings.",
+        "find": "Find it in Discover",
+        "title": "This pack isn't in your library"
+      },
+      "title": "Pack settings",
+      "use": "Show photos from this pack"
     },
     "setting_count_one": "{count} setting",
     "setting_count_other": "{count} settings",
@@ -1136,8 +1145,9 @@
     "show_now": "Show now",
     "stats_reset": "Stats reset",
     "todo_cleared": "Completed todos cleared",
-    "uninstalled": "Successfully removed",
-    "uninstalled_all": "Removed all addons"
+    "uninstalled": "{name} removed",
+    "uninstalled_all_one": "{count} pack removed",
+    "uninstalled_all_other": "{count} packs removed"
   },
   "todo": {
     "settings": {

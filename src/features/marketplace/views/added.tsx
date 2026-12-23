@@ -1,4 +1,3 @@
-import { IconButton } from '@mue/ui/button';
 import { Segmented } from '@mue/ui/segmented';
 import { TabPanel, Tabs } from '@mue/ui/tabs';
 import {
@@ -17,25 +16,27 @@ import { navigate } from 'wouter/use-hash-location';
 import { useStore } from 'zustand';
 
 import { emptyItems } from '@/components/classes';
-import { ConfirmModal } from '@/components/modals/confirm-modal';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { FileUpload } from '@/components/settings/controls/file-upload';
 import { SearchInput } from '@/components/settings/controls/search-input';
+import { Group } from '@/components/settings/group';
 import { Header } from '@/components/settings/header';
+import { Row } from '@/components/settings/row';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
-import { Hint } from '@/components/ui/hint';
 import { Modal } from '@/components/ui/modal';
 import { appState, setAppState } from '@/lib/app-state';
 import { useT } from '@/lib/i18n';
+import { undoToast } from '@/lib/undo-toast';
 
 import { install } from '@/features/marketplace/api/install';
 import { installedToast } from '@/features/marketplace/api/installed-toast';
 import { fetchMarketplaceItem } from '@/features/marketplace/api/item';
-import { uninstall } from '@/features/marketplace/api/uninstall';
+import { removePacks, uninstallWithUndo } from '@/features/marketplace/api/uninstall';
 import { Items } from '@/features/marketplace/components/items';
 import { SideloadFailedModal } from '@/features/marketplace/components/sideload-failed-modal';
-import { useInstalled } from '@/features/marketplace/library';
+import { packId, packName, useInstalled } from '@/features/marketplace/library';
+import { packPath } from '@/features/marketplace/pack-path';
 import { typeKeys, type MarketplaceItem } from '@/features/marketplace/types';
 import { postEvent } from '@/features/stats/api/stats';
 
@@ -52,11 +53,7 @@ const sorted = (installed: MarketplaceItem[], value: string) => {
   }
 
   if (value === 'a-z') {
-    return items.sort((a, b) =>
-      (a.display_name || a.name || '')
-        .toLowerCase()
-        .localeCompare((b.display_name || b.name || '').toLowerCase()),
-    );
+    return items.sort((a, b) => packName(a).toLowerCase().localeCompare(packName(b).toLowerCase()));
   }
 
   if (value === 'recently-updated') {
@@ -120,7 +117,6 @@ export function Added() {
   const installed = useMemo(() => sorted(library, sort), [library, sort]);
 
   const [failure, setFailure] = useState<string | null>(null);
-  const [removing, setRemoving] = useState(false);
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
 
@@ -136,6 +132,8 @@ export function Added() {
   const current = filter !== 'all' && present.includes(filter) ? filter : 'all';
 
   const shown = current === 'all' ? found : found.filter((item) => typeKeys[item.type] === current);
+
+  const everything = current === 'all' && !query.trim();
 
   const sideload = (input: Sideload) => {
     const error = problem(input);
@@ -174,22 +172,11 @@ export function Added() {
   };
 
   const removeAll = () => {
-    for (const item of installed) {
-      uninstall(item.type, item.name);
-    }
-
-    setRemoving(false);
-    toast(t('toasts.uninstalled_all'));
-  };
-
-  const remove = (type: string, name: string) => {
-    uninstall(type, name);
-    toast(t('toasts.uninstalled'));
+    undoToast(t('toasts.uninstalled_all', { count: library.length }), removePacks(library));
+    postEvent('marketplace', 'Uninstall all');
   };
 
   const switchView = (type: 'grid' | 'list') => setAppState({ libraryView: type });
-
-  const removeAllTitle = t('marketplace.library.remove_all');
 
   const header = (
     <>
@@ -213,14 +200,6 @@ export function Added() {
           icon={<PackagePlusIcon />}
           label={t('marketplace.library.sideload.title')}
         />
-
-        {installed.length > 0 && (
-          <Hint label={removeAllTitle}>
-            <IconButton label={removeAllTitle} onClick={() => setRemoving(true)}>
-              <Trash2Icon />
-            </IconButton>
-          </Hint>
-        )}
       </Header>
 
       <FileUpload
@@ -235,17 +214,6 @@ export function Added() {
         title={t('marketplace.library.sideload.failed')}
       >
         <SideloadFailedModal modalClose={() => setFailure(null)} reason={failure ?? ''} />
-      </Modal>
-
-      <Modal open={removing} onClose={() => setRemoving(false)} title={removeAllTitle}>
-        <ConfirmModal
-          title={removeAllTitle}
-          description={t('marketplace.library.remove_all_confirm')}
-          icon={<Trash2Icon />}
-          label={t('common.actions.remove')}
-          onConfirm={removeAll}
-          modalClose={() => setRemoving(false)}
-        />
       </Modal>
     </>
   );
@@ -281,7 +249,8 @@ export function Added() {
           navigate(`/discover/item/${item.id || item.name}`);
           postEvent('marketplace', 'ItemPage viewed');
         }}
-        onUninstall={remove}
+        onUninstall={uninstallWithUndo}
+        onSettings={(item) => navigate(packPath('/library/added', packId(item)))}
         onTogglePack={(enabled) =>
           toast(enabled ? t('toasts.pack_enabled') : t('toasts.pack_disabled'))
         }
@@ -356,6 +325,23 @@ export function Added() {
         </Tabs>
       ) : (
         results
+      )}
+
+      {everything && installed.length > 1 && (
+        <div className="mt-auto pt-6">
+          <Group>
+            <Row
+              title={t('marketplace.library.remove_all')}
+              description={t('marketplace.library.remove_all_description')}
+            >
+              <Button
+                onClick={removeAll}
+                icon={<Trash2Icon />}
+                label={t('marketplace.library.remove_all_button')}
+              />
+            </Row>
+          </Group>
+        </div>
       )}
     </>
   );

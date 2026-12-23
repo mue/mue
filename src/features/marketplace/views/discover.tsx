@@ -15,18 +15,20 @@ import { appState } from '@/lib/app-state';
 import { useT, type TranslationKey } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
-import { discoverPath, parseLocation, type DeepLink } from '@/app/router';
+import { discoverPath, packSettingsPath, parseLocation, type DeepLink } from '@/app/router';
+import { Page } from '@/features/main-modal/components/page';
 import { fetchMarketplaceItem } from '@/features/marketplace/api/item';
-import { ItemSettingsModal } from '@/features/marketplace/components/item-settings-modal';
 import { Lightbox } from '@/features/marketplace/components/lightbox';
+import { PackSettings } from '@/features/marketplace/components/pack-settings';
 import { useMarketplaceInstall } from '@/features/marketplace/hooks/use-marketplace-install';
 import {
+  findPack,
   getLibrary,
   hasPackSettings,
-  isPackEnabled,
+  libraryStore,
   packId,
-  useLibrary,
 } from '@/features/marketplace/library';
+import { packFromPath } from '@/features/marketplace/pack-path';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 
 type FrameCrumb = { label: string };
@@ -73,16 +75,12 @@ const resolvedTheme = (theme: string) => {
     : theme;
 };
 
-const readInstalled = (): MarketplaceItem[] => getLibrary().installed;
-
 const itemPath = (deep: NonNullable<DeepLink>) => {
   if (deep.category && deep.category !== 'all') {
     return categoryPaths[deep.category] || 'packs';
   }
 
-  const item = readInstalled().find(
-    (entry) => entry.name === deep.itemId || entry.id === deep.itemId,
-  );
+  const item = deep.itemId ? findPack(packFromPath(deep.itemId)) : undefined;
 
   return (item && typePaths[item.type]) || 'packs';
 };
@@ -107,21 +105,27 @@ const frameUrl = (category: string, deep: DeepLink | undefined, query: string) =
   return `${MARKETPLACE_URL}?embed=true&type=${category}${query}`;
 };
 
+const samePage = (from: DeepLink, to: DeepLink) => {
+  return (
+    Boolean(from?.packSettings || to?.packSettings) &&
+    from?.itemId === to?.itemId &&
+    from?.tab === to?.tab
+  );
+};
+
 function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps) {
   const t = useT();
   const { installItem, uninstallItem } = useMarketplaceInstall();
   const offline = useOffline();
   const preview = useStore(appState, (state) => state.showWelcome);
 
-  const [settingsId, setSettingsId] = useState<string | null>(null);
   const [lightbox, setLightbox] = useState<string | null>(null);
   const frame = useRef<HTMLIFrameElement>(null);
 
   const theme = resolvedTheme(useSetting('app.theme'));
 
-  const settingsPack = useLibrary(({ installed }) =>
-    installed.find((item) => packId(item) === settingsId),
-  );
+  const settingsId =
+    deepLinkData?.packSettings && deepLinkData.itemId ? packFromPath(deepLinkData.itemId) : null;
 
   const query = `${preview ? '&preview=true' : ''}&theme=${theme}`;
 
@@ -148,6 +152,11 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
       onTitleChange('');
     }
 
+    if (samePage(parseLocation(new URL(event.oldURL).hash.slice(1)), link)) {
+      window.history.replaceState({ ...window.history.state, framed: true }, '');
+      return;
+    }
+
     if (event.oldURL !== event.newURL && window.history.state?.framed) {
       return;
     }
@@ -172,6 +181,8 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
       navigate(next, { replace: true, state });
     }
   });
+
+  const openSettings = useEffectEvent(() => navigate(packSettingsPath(path)));
 
   const claimInitial = useEffectEvent(() => claimEntry(deepLinkData));
 
@@ -206,7 +217,7 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
     };
 
     const announce = (id: string | undefined, installed: boolean) => {
-      const pack = readInstalled().find((item) => packId(item) === id);
+      const pack = getLibrary().installed.find((item) => packId(item) === id);
       const settings = installed && pack !== undefined && hasPackSettings(pack);
 
       return post('marketplace:item:installed', { id, installed, settings });
@@ -252,7 +263,7 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
             break;
           }
 
-          uninstallItem(item.type, item.name || item.display_name || '');
+          uninstallItem(item.id || item.name);
           announce(item.id || item.name, false);
           break;
         }
@@ -260,14 +271,14 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
           if (payload?.id) {
             announce(
               payload.id,
-              readInstalled().some((item) => item.id === payload.id),
+              getLibrary().installed.some((item) => item.id === payload.id),
             );
           }
 
           break;
         case 'marketplace:item:settings':
           if (payload?.id) {
-            setSettingsId(payload.id);
+            openSettings();
           }
 
           break;
@@ -304,8 +315,18 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
       }
     };
 
+    const restored = libraryStore.subscribe(({ installed }, previous) => {
+      installed
+        .filter((item) => !previous.installed.some((other) => packId(other) === packId(item)))
+        .forEach((item) => announce(packId(item), true));
+    });
+
     window.addEventListener('message', receive);
-    return () => window.removeEventListener('message', receive);
+
+    return () => {
+      window.removeEventListener('message', receive);
+      restored();
+    };
   }, [installItem, uninstallItem, onTitleChange, t]);
 
   const load = () => {
@@ -332,17 +353,7 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
     <div className="relative min-h-0 flex-1">
       <Lightbox img={lightbox} onClose={() => setLightbox(null)} />
 
-      {settingsPack && (
-        <ItemSettingsModal
-          key={settingsId}
-          pack={settingsPack}
-          isOpen
-          onClose={() => setSettingsId(null)}
-          isEnabled={isPackEnabled(settingsPack)}
-        />
-      )}
-
-      {loading && (
+      {loading && !settingsId && (
         <div className="flex flex-col items-center gap-[15px] absolute top-[20%] left-1/2 z-10 -translate-1/2">
           <div className="spinner" />
           <span className={subtitleStyle}>{t('app.loading')}</span>
@@ -354,9 +365,26 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
         src={src}
         onLoad={load}
         title={t('marketplace.title')}
-        className="block size-full border-0 transition-opacity duration-200 ease-in-out"
-        style={{ opacity: loading ? 0 : 1 }}
+        inert={settingsId !== null}
+        className={cn(
+          'block size-full border-0 transition-opacity duration-200 ease-in-out',
+          (loading || settingsId) && 'opacity-0',
+        )}
       />
+
+      <div
+        className={cn(
+          'absolute inset-0 overflow-y-auto px-8 pt-6 pb-8 [scrollbar-gutter:stable] max-md:px-4 max-md:pt-4',
+          !settingsId && 'hidden',
+        )}
+      >
+        <Page
+          path={settingsId}
+          className="mx-auto box-border flex min-h-full w-full max-w-[860px] flex-col gap-6 pb-6"
+        >
+          {settingsId && <PackSettings id={settingsId} />}
+        </Page>
+      </div>
     </div>
   );
 }
@@ -368,22 +396,29 @@ function Discover({ deepLinkData }: Pick<ContentProps, 'deepLinkData'>) {
   const category = sections.find(({ name }) => name === deepLinkData?.category)?.name ?? 'all';
   const nested = Boolean(deepLinkData?.itemId || deepLinkData?.collection || deepLinkData?.page);
 
+  const settings = Boolean(deepLinkData?.packSettings);
+
   return (
     <>
-      <Header title={(nested && title) || t('app.tabs.discover')}>
-        {!nested && (
-          <Button
-            type="linkButton"
-            href={`${MARKETPLACE_URL}/create`}
-            icon={<PlusIcon />}
-            label={t('marketplace.create')}
-          />
-        )}
-      </Header>
+      {!settings && (
+        <Header title={(nested && title) || t('app.tabs.discover')}>
+          {!nested && (
+            <Button
+              type="linkButton"
+              href={`${MARKETPLACE_URL}/create`}
+              icon={<PlusIcon />}
+              label={t('marketplace.create')}
+            />
+          )}
+        </Header>
+      )}
 
       <nav
         aria-label={t('app.tabs.discover')}
-        className="flex shrink-0 overflow-x-auto border-0 border-b border-solid border-border px-5 [scrollbar-width:none] max-md:px-1"
+        className={cn(
+          'flex shrink-0 overflow-x-auto border-0 border-b border-solid border-border px-5 [scrollbar-width:none] max-md:px-1',
+          settings && 'hidden',
+        )}
       >
         {sections.map(({ name, label }) => {
           const active = category === name;

@@ -120,7 +120,7 @@ test('scrolls the marketplace to the end inside its own frame', async ({ page })
   ).toBe(0);
 });
 
-test("opens an installed pack's settings from its page", async ({ page }) => {
+test("opens a pack's settings from its page and from the library", async ({ page }) => {
   const pack = {
     id: 'abc',
     name: 'Live photos',
@@ -131,8 +131,12 @@ test("opens an installed pack's settings from its page", async ({ page }) => {
 
   await openWith(page, { ...ready, offlineMode: 'false', installed: JSON.stringify([pack]) });
 
-  await page.route('https://muetab.com/marketplace/**', (route) =>
-    route.fulfill({
+  let loads = 0;
+
+  await page.route('https://muetab.com/marketplace/**', (route) => {
+    loads += 1;
+
+    return route.fulfill({
       contentType: 'text/html',
       body: `<!doctype html><button hidden>Settings</button>
         <script>
@@ -146,16 +150,45 @@ test("opens an installed pack's settings from its page", async ({ page }) => {
           button.addEventListener('click', () => send('marketplace:item:settings'));
           send('marketplace:item:check-installed');
         </script>`,
-    }),
-  );
+    });
+  });
 
   await page.evaluate(() => (location.hash = '#/discover/item/abc'));
   await page.frameLocator('iframe').getByRole('button', { name: 'Settings' }).click();
 
-  const dialog = page.getByRole('dialog', { name: 'Live photos' });
+  await expect(page).toHaveURL(/#\/discover\/item\/abc\/settings$/);
+  await expect(page.getByRole('heading', { name: 'Live photos' })).toBeVisible();
+  await page.getByRole('textbox', { name: 'Access token' }).fill('mine');
 
-  await expect(dialog.getByRole('textbox', { name: 'Access token' })).toBeVisible();
-  await dialog.getByRole('button', { name: 'Close' }).click();
-  await expect(dialog).toHaveCount(0);
-  await expect(page.locator('iframe')).toBeVisible();
+  await page.getByRole('button', { name: 'Navigate back' }).click();
+  await expect(page).toHaveURL(/#\/discover\/item\/abc$/);
+  await expect(page.frameLocator('iframe').getByRole('button', { name: 'Settings' })).toBeVisible();
+  expect(loads).toBe(1);
+
+  await page.evaluate(() => (location.hash = '#/library/added'));
+  await page.locator('.modalTabContent').getByRole('button', { name: 'Settings' }).click();
+  await expect(page).toHaveURL(/#\/library\/added\/abc$/);
+  await expect(page.getByRole('textbox', { name: 'Access token' })).toHaveValue('mine');
+  await page.getByRole('button', { name: 'Navigate back' }).click();
+  await expect(page).toHaveURL(/#\/library\/added$/);
+
+  await page.evaluate(() => (location.hash = '#/library/added/gone'));
+  await expect(page.getByText("This pack isn't in your library")).toBeVisible();
+});
+
+test('removes every pack from the library and puts them back', async ({ page }) => {
+  const pack = (id: string) => ({ id, name: id, type: 'photos', photos: [] });
+
+  await openWith(
+    page,
+    { ...ready, installed: JSON.stringify([pack('Harbours'), pack('Fjords')]) },
+    '#/library/added',
+  );
+
+  await page.getByRole('switch', { name: 'Fjords' }).click();
+  await page.getByRole('button', { name: 'Remove all' }).click();
+  await expect(page.getByText('No packs yet')).toBeVisible();
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await expect(page.getByRole('switch', { name: 'Harbours' })).toBeChecked();
+  await expect(page.getByRole('switch', { name: 'Fjords' })).not.toBeChecked();
 });

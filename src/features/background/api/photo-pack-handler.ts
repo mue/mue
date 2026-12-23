@@ -38,15 +38,29 @@ export const photoPackHandler: PackHandler = {
   },
 
   uninstall: (pack) => {
-    if (pack.api_enabled && pack.id) {
-      forgetAPIPack(pack.id);
+    const id = packId(pack);
+    const { waitingPack, packCache } = backgroundState.getState();
+    const waiting = waitingPack?.id === id ? waitingPack : null;
+    const cached = packCache[id];
+
+    if (cached) {
+      forgetAPIPack(id);
     }
 
-    const { waitingPack } = backgroundState.getState();
-
-    if (waitingPack?.id === packId(pack)) {
-      setSetting('background.type', waitingPack.previousType);
+    if (waiting) {
+      setSetting('background.type', waiting.previousType);
       backgroundState.setState({ waitingPack: null });
     }
+
+    return () => {
+      if (cached) {
+        backgroundState.setState((state) => ({ packCache: { ...state.packCache, [id]: cached } }));
+      }
+
+      if (waiting && getSetting('background.type') === waiting.previousType) {
+        backgroundState.setState({ waitingPack: waiting });
+        setSetting('background.type', 'photo_pack');
+      }
+    };
   },
 };

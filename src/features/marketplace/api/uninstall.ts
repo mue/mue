@@ -1,25 +1,84 @@
+import { t } from '@/lib/i18n';
+import { undoToast } from '@/lib/undo-toast';
+
 import { getHandler } from '@/features/marketplace/api/handler-registry';
-import { getLibrary, packId, updateLibrary } from '@/features/marketplace/library';
+import type { Pack } from '@/features/marketplace/api/types';
+import {
+  findPack,
+  getLibrary,
+  packId,
+  packName,
+  updateLibrary,
+  type Library,
+} from '@/features/marketplace/library';
 
-export function uninstall(type: string, name: string) {
+const without = <T>(record: Record<string, T>, ids: string[]) => {
+  return Object.fromEntries(Object.entries(record).filter(([id]) => !ids.includes(id)));
+};
+
+const only = <T>(record: Record<string, T>, ids: string[]) => {
+  return Object.fromEntries(Object.entries(record).filter(([id]) => ids.includes(id)));
+};
+
+function putBack(packs: Pack[], before: Library) {
   const { installed, enabled, packSettings, uninstalled } = getLibrary();
-  const pack = installed.find((item) => item.name === name);
 
-  if (!pack) {
-    return;
-  }
+  const present = new Map(installed.map((pack) => [packId(pack), pack]));
+  const known = new Set(before.installed.map(packId));
 
-  const id = packId(pack);
-  const { [id]: _enabled, ...remainingEnabled } = enabled;
-  const { [id]: _settings, ...remainingSettings } = packSettings;
+  const missing = packs.filter((pack) => !present.has(packId(pack)));
+  const ids = missing.map(packId);
 
-  updateLibrary({
-    installed: installed.filter((item) => item !== pack),
-    enabled: remainingEnabled,
-    packSettings: remainingSettings,
-    uninstalled:
-      pack.id && !uninstalled.includes(pack.id) ? [...uninstalled, pack.id] : uninstalled,
+  const ordered = before.installed.flatMap((pack) => {
+    const current = missing.includes(pack) ? pack : present.get(packId(pack));
+
+    return current ? [current] : [];
   });
 
-  getHandler(type)?.uninstall(pack);
+  updateLibrary({
+    installed: [...ordered, ...installed.filter((pack) => !known.has(packId(pack)))],
+    enabled: { ...enabled, ...only(before.enabled, ids) },
+    packSettings: { ...packSettings, ...only(before.packSettings, ids) },
+    uninstalled: uninstalled.filter((id) => !ids.includes(id) || before.uninstalled.includes(id)),
+  });
+
+  return missing;
+}
+
+export function removePacks(packs: Pack[]) {
+  const before = getLibrary();
+  const ids = packs.map(packId);
+  const marketplaceIds = packs.flatMap(({ id }) => (id ? [id] : []));
+
+  updateLibrary({
+    installed: before.installed.filter((pack) => !ids.includes(packId(pack))),
+    enabled: without(before.enabled, ids),
+    packSettings: without(before.packSettings, ids),
+    uninstalled: [...new Set([...before.uninstalled, ...marketplaceIds])],
+  });
+
+  const restorers = packs.map((pack) => ({
+    pack,
+    restore: getHandler(pack.type)?.uninstall(pack),
+  }));
+
+  return () => {
+    const restored = putBack(packs, before);
+
+    for (const { pack, restore } of restorers.toReversed()) {
+      if (restored.includes(pack)) {
+        restore?.();
+      }
+    }
+  };
+}
+
+export function uninstall(key: string) {
+  const pack = findPack(key);
+
+  return pack && removePacks([pack]);
+}
+
+export function uninstallWithUndo(pack: Pack) {
+  undoToast(t('toasts.uninstalled', { name: packName(pack) }), removePacks([pack]));
 }

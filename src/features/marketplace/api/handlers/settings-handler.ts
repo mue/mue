@@ -41,11 +41,30 @@ export const settingsHandler: PackHandler = {
   uninstall: () => {
     const { presetBackup } = getLibrary();
 
-    if (presetBackup) {
-      settingsStore.replace(withoutNavbar(presetBackup));
+    if (!presetBackup) {
+      refresh();
+      return undefined;
     }
 
+    const before = settingsStore.getState();
+
+    settingsStore.replace(withoutNavbar(presetBackup));
     updateLibrary({ presetBackup: null });
     refresh();
+
+    const after = settingsStore.getState();
+
+    return () => {
+      const current = settingsStore.getState();
+      const sections = Object.keys(current) as (keyof Settings)[];
+      const untouched = sections.filter((section) => current[section] === after[section]);
+
+      settingsStore.setState(
+        Object.fromEntries(untouched.map((section) => [section, before[section]])),
+      );
+
+      updateLibrary({ presetBackup });
+      refresh();
+    };
   },
 };

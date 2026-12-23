@@ -26,9 +26,18 @@ export const quotePackHandler: PackHandler = {
   uninstall: (pack) => {
     const { waitingPack } = quoteState.getState();
 
-    if (waitingPack?.id === packId(pack)) {
-      setSetting('quote.type', waitingPack.previousType);
-      quoteState.setState({ waitingPack: null });
+    if (waitingPack?.id !== packId(pack)) {
+      return undefined;
     }
+
+    setSetting('quote.type', waitingPack.previousType);
+    quoteState.setState({ waitingPack: null });
+
+    return () => {
+      if (getSetting('quote.type') === waitingPack.previousType) {
+        quoteState.setState({ waitingPack });
+        setSetting('quote.type', 'quote_pack');
+      }
+    };
   },
 };

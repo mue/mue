@@ -100,6 +100,11 @@ describe('parentPath', () => {
     ['/discover/item/abc', '/discover/all'],
     ['/discover/collection/red', '/discover/collections'],
     ['/discover/collection/red/abc', '/discover/collection/red'],
+    ['/library/added/abc', '/library/added'],
+    ['/settings/background/source/abc', '/settings/background/source'],
+    ['/discover/item/abc/settings', '/discover/item/abc'],
+    ['/discover/photo_packs/abc/settings', '/discover/photo_packs/abc'],
+    ['/discover/collection/red/abc/settings', '/discover/collection/red/abc'],
   ])('goes up from %s to %s', (path, parent) => {
     expect(parentPath(parseLocation(path))).toBe(parent);
   });
