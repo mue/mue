@@ -12,6 +12,7 @@ export type AuthorData = {
   authorimg: string | null;
   authorimglicense: string | null;
   authorOccupation: string | null;
+  authorDescription: string | null;
   authorlink: string | null;
 };
 
@@ -34,6 +35,7 @@ const noAuthor: AuthorData = {
   authorimg: null,
   authorimglicense: null,
   authorOccupation: null,
+  authorDescription: null,
   authorlink: null,
 };
 
@@ -75,6 +77,7 @@ export async function getAuthorData(author: string): Promise<AuthorData> {
     authorimg: result.imageUrl || null,
     authorimglicense: result.imageLicense || null,
     authorOccupation: result.occupation || null,
+    authorDescription: result.description || null,
     authorlink: result.wikipediaLink || null,
   };
 }

@@ -63,6 +63,21 @@ describe('fetchAuthorFromWikidata', () => {
     expect(fetch).toHaveBeenCalledTimes(8);
   });
 
+  it('asks for the addresses of articles and tries again after a failure', async () => {
+    vi.mocked(fetch).mockImplementationOnce(() => {
+      return Promise.resolve(new Response('', { status: 429 }));
+    });
+
+    expect(await fetchAuthorFromWikidata('Ada')).toBeNull();
+    expect((await fetchAuthorFromWikidata('Ada'))?.occupation).toBe('poet');
+
+    const props = vi.mocked(fetch).mock.calls.map(([url]) => {
+      return new URL(String(url)).searchParams.get('props');
+    });
+
+    expect(props).toContain('claims|sitelinks/urls|descriptions');
+  });
+
   it('skips unknown authors', async () => {
     expect(await fetchAuthorFromWikidata('Unknown')).toBeNull();
     expect(fetch).not.toHaveBeenCalled();

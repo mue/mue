@@ -61,20 +61,15 @@ function cache(author: string, language: string, data: WikidataAuthor | null) {
 }
 
 async function searchAuthorEntity(author: string, language: string) {
-  try {
-    const data = await query(WIKIDATA_API, {
-      action: 'wbsearchentities',
-      search: author,
-      language,
-      limit: '1',
-      type: 'item',
-    });
+  const data = await query(WIKIDATA_API, {
+    action: 'wbsearchentities',
+    search: author,
+    language,
+    limit: '1',
+    type: 'item',
+  });
 
-    return (data.search?.[0]?.id as string | undefined) ?? null;
-  } catch (error) {
-    console.error('Error searching Wikidata author:', error);
-    return null;
-  }
+  return (data.search?.[0]?.id as string | undefined) ?? null;
 }
 
 async function topOccupation(claims: Record<string, Claim[]> | undefined, language: string) {
@@ -158,7 +153,7 @@ export async function fetchAuthorFromWikidata(author: string, language = 'en') {
     const data = await query(WIKIDATA_API, {
       action: 'wbgetentities',
       ids: entityId,
-      props: 'claims|sitelinks|descriptions',
+      props: 'claims|sitelinks/urls|descriptions',
       languages: `${language}|en`,
     });
 

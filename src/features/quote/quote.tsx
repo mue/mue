@@ -19,8 +19,8 @@ import {
   withAuthor,
 } from '@/features/quote/api/quote-loader';
 import { AuthorInfo, AuthorInfoLegacy } from '@/features/quote/components/author-info';
-import QuoteInfoModal from '@/features/quote/components/quote-info-modal';
 import { quoteSlot, quoteState } from '@/features/quote/state';
+import { useEditorRoute } from '@/features/widgets/editor/route';
 
 const opened = new Set<string | null>();
 
@@ -54,15 +54,24 @@ export function Quote() {
 
   const authorName = current.realAuthor || current.author || '';
   const [lookupName] = useDebounce(authorName, 500);
+  const { open: editing } = useEditorRoute();
+  const maximised = useStore(uiStore, (state) => state.maximised);
 
-  const { data: author } = useQuery({
+  const [infoOpen, setInfoOpen] = useState(false);
+
+  const wanted = Boolean(current.needsAuthorData && (authorImage || infoOpen));
+
+  const { data: author, isPaused } = useQuery({
     queryKey: ['quote', 'author', lookupName],
     queryFn: () => getAuthorData(lookupName),
-    enabled: Boolean(current.needsAuthorData && authorImage && lookupName),
+    enabled: Boolean(wanted && lookupName),
     staleTime: Infinity,
   });
 
-  const details = withAuthor(current, lookupName === authorName ? author : undefined);
+  const found = lookupName === authorName ? author : undefined;
+  const loading = wanted && Boolean(authorName) && !found && !isPaused;
+
+  const details = withAuthor(current, found);
   const quote = authorLink ? details : { ...details, authorlink: null };
 
   const enabled = useSetting('quote.enabled');
@@ -70,8 +79,6 @@ export function Quote() {
   const authorDetails = useSetting('quote.authorDetails');
 
   const sharing = useStore(uiStore, ({ sharedQuote }) => scope !== null && sharedQuote === scope);
-
-  const [info, setInfo] = useState(false);
 
   const legacy = useSetting('app.widgetStyle') === 'legacy';
 
@@ -117,10 +124,6 @@ export function Quote() {
         <ShareModal data={quoteText(quote)} modalClose={() => setSharedQuote(null)} />
       </Modal>
 
-      <Modal open={info} onClose={() => setInfo(false)} title={t('quote.widget.info.title')}>
-        <QuoteInfoModal quoteData={quote} modalClose={() => setInfo(false)} />
-      </Modal>
-
       <span
         role="button"
         tabIndex={0}
@@ -137,7 +140,12 @@ export function Quote() {
         (legacy ? (
           <AuthorInfoLegacy quote={quote} />
         ) : (
-          <AuthorInfo quote={quote} onInfo={() => setInfo(true)} />
+          <AuthorInfo
+            quote={quote}
+            loading={loading}
+            open={infoOpen && !editing && !maximised}
+            onOpenChange={setInfoOpen}
+          />
         ))}
     </div>
   );
