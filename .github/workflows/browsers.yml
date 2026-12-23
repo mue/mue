@@ -1,0 +1,37 @@
+name: Browser tests
+
+on:
+  push:
+    branches: [main, next, 'agent/**']
+  pull_request:
+
+concurrency:
+  group: browsers-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    name: ${{ matrix.browser }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bunx playwright install --with-deps ${{ matrix.browser }}
+      - if: matrix.browser == 'chromium'
+        run: bun run build
+      - run: bunx playwright test --project=${{ matrix.browser }}
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: traces-${{ matrix.browser }}
+          path: test-results
+          retention-days: 7
