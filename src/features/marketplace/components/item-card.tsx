@@ -13,6 +13,7 @@ import { ItemSettingsModal } from '@/features/marketplace/components/item-settin
 import { PackIcon } from '@/features/marketplace/components/pack-icon';
 import {
   getLibrary,
+  hasPackSettings,
   isPackEnabled,
   packId,
   updateLibrary,
@@ -71,7 +72,7 @@ export function ItemCard({
 
   const list = view === 'list';
   const dimmed = !!onUninstall && !enabled;
-  const hasSettings = !!onUninstall && type === 'photo_packs' && !!item.settings_schema?.length;
+  const hasSettings = !!onUninstall && hasPackSettings(item);
 
   const author = item.author && t('marketplace.by', { author: item.author });
   const caption = [type && t(`marketplace.types.${type}`), describeContents(t, item)]

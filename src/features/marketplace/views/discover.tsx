@@ -17,9 +17,16 @@ import { useSetting } from '@/lib/settings';
 
 import { discoverPath, parseLocation, type DeepLink } from '@/app/router';
 import { fetchMarketplaceItem } from '@/features/marketplace/api/item';
+import { ItemSettingsModal } from '@/features/marketplace/components/item-settings-modal';
 import { Lightbox } from '@/features/marketplace/components/lightbox';
 import { useMarketplaceInstall } from '@/features/marketplace/hooks/use-marketplace-install';
-import { getLibrary } from '@/features/marketplace/library';
+import {
+  getLibrary,
+  hasPackSettings,
+  isPackEnabled,
+  packId,
+  useLibrary,
+} from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 
 type FrameCrumb = { label: string };
@@ -106,10 +113,15 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
   const offline = useOffline();
   const preview = useStore(appState, (state) => state.showWelcome);
 
+  const [settingsId, setSettingsId] = useState<string | null>(null);
   const [lightbox, setLightbox] = useState<string | null>(null);
   const frame = useRef<HTMLIFrameElement>(null);
 
   const theme = resolvedTheme(useSetting('app.theme'));
+
+  const settingsPack = useLibrary(({ installed }) =>
+    installed.find((item) => packId(item) === settingsId),
+  );
 
   const query = `${preview ? '&preview=true' : ''}&theme=${theme}`;
 
@@ -194,7 +206,10 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
     };
 
     const announce = (id: string | undefined, installed: boolean) => {
-      return post('marketplace:item:installed', { id, installed });
+      const pack = readInstalled().find((item) => packId(item) === id);
+      const settings = installed && pack !== undefined && hasPackSettings(pack);
+
+      return post('marketplace:item:installed', { id, installed, settings });
     };
 
     const receive = (event: MessageEvent) => {
@@ -247,6 +262,12 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
               payload.id,
               readInstalled().some((item) => item.id === payload.id),
             );
+          }
+
+          break;
+        case 'marketplace:item:settings':
+          if (payload?.id) {
+            setSettingsId(payload.id);
           }
 
           break;
@@ -310,6 +331,16 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
   return (
     <div className="relative min-h-0 flex-1">
       <Lightbox img={lightbox} onClose={() => setLightbox(null)} />
+
+      {settingsPack && (
+        <ItemSettingsModal
+          key={settingsId}
+          pack={settingsPack}
+          isOpen
+          onClose={() => setSettingsId(null)}
+          isEnabled={isPackEnabled(settingsPack)}
+        />
+      )}
 
       {loading && (
         <div className="flex flex-col items-center gap-[15px] absolute top-[20%] left-1/2 z-10 -translate-1/2">

@@ -31,6 +31,10 @@ export const useLibrary = <T>(select: (library: Library) => T) => useStore(libra
 
 export const useInstalled = () => useLibrary((library) => library.installed);
 
+export const hasPackSettings = (item: MarketplaceItem) => {
+  return item.type === 'photos' && Boolean(item.settings_schema?.length);
+};
+
 export const isPackEnabled = (item: MarketplaceItem, library = getLibrary()) => {
   return library.enabled[packId(item)] !== false;
 };

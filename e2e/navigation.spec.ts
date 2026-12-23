@@ -114,3 +114,43 @@ test('scrolls the marketplace to the end inside its own frame', async ({ page })
       .evaluate((content) => content.scrollHeight - content.clientHeight),
   ).toBe(0);
 });
+
+test("opens an installed pack's settings from its page", async ({ page }) => {
+  const pack = {
+    id: 'abc',
+    name: 'Live photos',
+    type: 'photos',
+    photos: [],
+    settings_schema: [{ key: 'token', type: 'text', label: 'Access token' }],
+  };
+
+  await openWith(page, { ...ready, offlineMode: 'false', installed: JSON.stringify([pack]) });
+
+  await page.route('https://muetab.com/marketplace/**', (route) =>
+    route.fulfill({
+      contentType: 'text/html',
+      body: `<!doctype html><button hidden>Settings</button>
+        <script>
+          const button = document.querySelector('button');
+          const send = (type) => parent.postMessage({ type, payload: { id: 'abc' } }, '*');
+          addEventListener('message', ({ data }) => {
+            if (data.type === 'marketplace:item:installed') {
+              button.hidden = !data.payload.settings;
+            }
+          });
+          button.addEventListener('click', () => send('marketplace:item:settings'));
+          send('marketplace:item:check-installed');
+        </script>`,
+    }),
+  );
+
+  await page.evaluate(() => (location.hash = '#/discover/item/abc'));
+  await page.frameLocator('iframe').getByRole('button', { name: 'Settings' }).click();
+
+  const dialog = page.getByRole('dialog', { name: 'Live photos' });
+
+  await expect(dialog.getByRole('textbox', { name: 'Access token' })).toBeVisible();
+  await dialog.getByRole('button', { name: 'Close' }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(page.locator('iframe')).toBeVisible();
+});
