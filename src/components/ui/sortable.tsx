@@ -5,6 +5,7 @@ import {
   PointerSensor,
   useSensor,
   useSensors,
+  type Modifier,
 } from '@dnd-kit/core';
 import {
   arrayMove,
@@ -16,15 +17,26 @@ import {
 import { CSS } from '@dnd-kit/utilities';
 import { useState, type ReactNode } from 'react';
 
+const withinList: Modifier = ({ transform, draggingNodeRect: row, containerNodeRect: list }) => {
+  if (!row || !list) {
+    return { ...transform, x: 0 };
+  }
+
+  const y = Math.max(list.top - row.top, Math.min(list.bottom - row.bottom, transform.y));
+
+  return { ...transform, x: 0, y };
+};
+
 type Id = string | number;
 type Props<T> = {
   items: T[];
   getId: (item: T, index: number) => Id;
   onChange: (items: T[]) => void;
+  onRelease?: () => void;
   children: ReactNode;
 };
 
-export function Sortable<T>({ items, getId, onChange, children }: Props<T>) {
+export function Sortable<T>({ items, getId, onChange, onRelease, children }: Props<T>) {
   const ids = items.map(getId);
 
   const sensors = useSensors(
@@ -36,7 +48,11 @@ export function Sortable<T>({ items, getId, onChange, children }: Props<T>) {
     <DndContext
       sensors={sensors}
       collisionDetection={closestCenter}
+      modifiers={[withinList]}
+      onDragCancel={onRelease}
       onDragEnd={({ active, over }) => {
+        onRelease?.();
+
         if (over && active.id !== over.id) {
           onChange(arrayMove(items, ids.indexOf(active.id), ids.indexOf(over.id)));
         }
@@ -76,5 +92,6 @@ export function useSortableItem(id: Id, disabled = false) {
       },
     },
     handle: { ...attributes, ...listeners },
+    dragging: isDragging,
   };
 }

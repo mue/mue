@@ -18,7 +18,7 @@ export function Notes() {
 
   return (
     <WidgetCard
-      title={title}
+      type="notes"
       zoom={zoom}
       className="notesContainer"
       actions={

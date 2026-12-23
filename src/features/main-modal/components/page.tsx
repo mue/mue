@@ -1,5 +1,7 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
 
+import { prefersLessMotion } from '@/utils/less-motion';
+
 type Props = { path?: string | null; className?: string; children: ReactNode };
 
 const depthOf = (path: string) => path.split('/').filter(Boolean).length;
@@ -22,11 +24,7 @@ export function Page({ path, className, children }: Props) {
 
     page.parentElement?.scrollTo(0, 0);
 
-    const still =
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-      document.body.classList.contains('no-animations');
-
-    if (still) {
+    if (prefersLessMotion()) {
       return;
     }
 

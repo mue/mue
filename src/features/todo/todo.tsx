@@ -1,106 +1,39 @@
 import { cn } from 'cn';
-import { CheckIcon, GripVerticalIcon, PlusIcon, Trash2Icon } from 'lucide-react';
-import { useRef, useState, type FormEvent } from 'react';
+import { ChevronDownIcon, ListXIcon, PlusIcon } from 'lucide-react';
+import { useState, type FormEvent } from 'react';
 
 import { GlassAction } from '@/components/ui/glass-action';
-import { GrowingTextarea } from '@/components/ui/growing-textarea';
-import { Sortable, useSortableItem } from '@/components/ui/sortable';
+import { Sortable } from '@/components/ui/sortable';
+import { useListMotion } from '@/hooks/use-list-motion';
 import { useT } from '@/lib/i18n';
 import { useSetting, useSettingActions } from '@/lib/settings';
+import { prefersLessMotion } from '@/utils/less-motion';
 
-import type { TodoItem } from '@/features/todo/settings';
+import { ActiveRow, CompletedRow } from '@/features/todo/todo-row';
+import { useTodo, type Todo as Item } from '@/features/todo/use-todo';
 import { WidgetCard } from '@/features/widgets/components/widget-card';
-
-const rowAction =
-  'opacity-0 transition-[color,background-color,opacity] group-focus-within/todo:opacity-100 group-hover/todo:opacity-100 pointer-coarse:opacity-100';
-
-type RowProps = {
-  id: number;
-  todo: TodoItem;
-  onChange: (change: Partial<TodoItem>) => void;
-  onRemove: () => void;
-};
-
-function TodoRow({ id, todo, onChange, onRemove }: RowProps) {
-  const t = useT();
-  const { item, handle } = useSortableItem(id);
-
-  return (
-    <div
-      {...item}
-      className="group/todo flex items-start rounded-(--radius-control) ps-2 focus-within:bg-glass-foreground/5 hover:bg-glass-foreground/5"
-    >
-      <button
-        type="button"
-        role="checkbox"
-        aria-checked={todo.done}
-        aria-label={todo.value || t('todo.widget.done')}
-        className="grid size-8 shrink-0 cursor-pointer place-items-center rounded-(--radius-control) border-0 bg-transparent p-0 focus-visible:ring-2 focus-visible:ring-glass-foreground"
-        onClick={() => onChange({ done: !todo.done })}
-      >
-        <span
-          className={cn(
-            'grid size-[18px] place-items-center rounded-[6px] text-[12px] transition-colors duration-150',
-            todo.done
-              ? 'bg-primary text-primary-foreground'
-              : 'ring-[1.5px] ring-glass-muted ring-inset',
-          )}
-        >
-          {todo.done && <CheckIcon strokeWidth={3} />}
-        </span>
-      </button>
-
-      <GrowingTextarea
-        aria-label={t('todo.settings.title')}
-        className={cn(
-          'min-w-0 flex-1 resize-none border-0 bg-transparent px-1 py-1.5 text-[14px] leading-5 text-glass-foreground',
-          todo.done && 'text-glass-muted line-through',
-        )}
-        value={todo.value}
-        onChange={(event) => onChange({ value: event.target.value })}
-        readOnly={todo.done}
-        minRows={1}
-      />
-
-      <GlassAction label={t('common.actions.remove')} className={rowAction} onClick={onRemove}>
-        <Trash2Icon />
-      </GlassAction>
-
-      <button
-        type="button"
-        {...handle}
-        aria-label={t('todo.widget.reorder')}
-        className={cn(
-          'todo-drag-handle grid h-8 w-6 shrink-0 cursor-grab touch-none place-items-center rounded-(--radius-control) border-0 bg-transparent p-0 text-[16px] text-glass-muted focus-visible:ring-2 focus-visible:ring-glass-foreground',
-          rowAction,
-        )}
-      >
-        <GripVerticalIcon />
-      </button>
-    </div>
-  );
-}
 
 export function Todo() {
   const t = useT();
-  const todo = useSetting('todo.items');
-  const name = useSetting('todo.name');
   const zoom = useSetting('todo.zoom');
+  const collapsed = useSetting('todo.hideCompleted');
   const { setSetting } = useSettingActions();
+  const { active, completed, change, toggle, add, remove, reorder, clearCompleted } = useTodo();
 
   const [draft, setDraft] = useState('');
-  const list = useRef<HTMLDivElement>(null);
 
-  const remaining = todo.filter((item) => !item.done).length;
+  const empty = active.length + completed.length === 0;
+  const remaining = active.filter(({ done }) => !done).length;
+  const shown = collapsed ? [] : completed;
   const addLabel = t('todo.widget.add');
 
-  const update = (next: TodoItem[]) => setSetting('todo.items', next);
+  const order = [...active, '|', ...shown, completed.length > 0]
+    .map((row) => (typeof row === 'object' ? row.id : row))
+    .join();
 
-  const change = (index: number, value: Partial<TodoItem>) => {
-    update(todo.map((item, i) => (i === index ? { ...item, ...value } : item)));
-  };
+  const { list, release } = useListMotion(order);
 
-  const add = (event: FormEvent) => {
+  const submit = (event: FormEvent) => {
     event.preventDefault();
 
     const value = draft.trim();
@@ -109,42 +42,86 @@ export function Todo() {
       return;
     }
 
-    update([...todo, { value, done: false }]);
+    const id = add(value);
+
     setDraft('');
 
-    requestAnimationFrame(() => list.current?.scrollTo({ top: list.current.scrollHeight }));
+    requestAnimationFrame(() => {
+      list.current?.querySelector(`[data-row="${id}"]`)?.scrollIntoView({
+        block: 'nearest',
+        behavior: prefersLessMotion() ? 'auto' : 'smooth',
+      });
+    });
   };
+
+  const rowProps = (item: Item) => ({
+    todo: item,
+    onToggle: () => toggle(item),
+    onEdit: (value: string) => change(item.id, { value }),
+    onRemove: () => remove(item.id),
+  });
 
   return (
     <WidgetCard
-      title={name || t('todo.settings.title')}
+      type="todo"
       zoom={zoom}
       className="notesContainer todoContainer"
-      subtitle={todo.length > 0 ? t('todo.widget.remaining', { count: remaining }) : undefined}
+      subtitle={empty ? undefined : t('todo.widget.remaining', { count: remaining })}
     >
-      {todo.length === 0 ? (
-        <p className="m-0 px-4 py-6 text-center text-[14px] text-glass-muted select-none">
-          {t('todo.widget.empty')}
-        </p>
-      ) : (
-        <div ref={list} className="max-h-[45vh] overflow-x-hidden overflow-y-auto px-2 pb-2">
-          <Sortable items={todo} getId={(_, index) => index} onChange={update}>
-            {todo.map((item, index) => (
-              <TodoRow
-                key={index}
-                id={index}
-                todo={item}
-                onChange={(value) => change(index, value)}
-                onRemove={() => update(todo.filter((_, i) => i !== index))}
-              />
+      <div className="max-h-[45vh] overflow-x-hidden overflow-y-auto px-2 pb-2">
+        <div ref={list} className="relative">
+          {empty && (
+            <p
+              data-row="empty"
+              className="m-0 px-2 pt-3 pb-5 text-center text-[14px] text-glass-muted select-none"
+            >
+              {t('todo.widget.empty')}
+            </p>
+          )}
+
+          <Sortable items={active} getId={({ id }) => id} onChange={reorder} onRelease={release}>
+            {active.map((item) => (
+              <ActiveRow key={item.id} {...rowProps(item)} />
             ))}
           </Sortable>
+
+          {completed.length > 0 && (
+            <div data-row="completed" className="group/completed flex items-center pt-1">
+              <button
+                type="button"
+                aria-expanded={!collapsed}
+                onClick={() => setSetting('todo.hideCompleted', !collapsed)}
+                className="flex h-8 flex-1 cursor-pointer items-center gap-1.5 rounded-(--radius-control) border-0 bg-transparent px-2 text-start text-[13px] font-medium text-glass-muted transition-colors duration-150 [font-family:inherit] hover:text-glass-foreground focus-visible:ring-2 focus-visible:ring-glass-foreground"
+              >
+                <ChevronDownIcon
+                  className={cn(
+                    'mx-0.5 text-[14px] transition-transform duration-200 ease-out-expo motion-reduce:transition-none',
+                    collapsed && '-rotate-90 rtl:rotate-90',
+                  )}
+                />
+                {t('todo.widget.completed')}
+                <span className="tabular-nums opacity-70">{completed.length}</span>
+              </button>
+
+              <GlassAction
+                label={t('todo.widget.clear_completed')}
+                onClick={clearCompleted}
+                className="opacity-0 transition-[color,background-color,opacity] group-focus-within/completed:opacity-100 group-hover/completed:opacity-100 pointer-coarse:opacity-100"
+              >
+                <ListXIcon />
+              </GlassAction>
+            </div>
+          )}
+
+          {shown.map((item) => (
+            <CompletedRow key={item.id} {...rowProps(item)} />
+          ))}
         </div>
-      )}
+      </div>
 
       <form
         className="flex items-center border-0 border-t border-solid border-glass-foreground/12 py-1.5 ps-4 pe-2"
-        onSubmit={add}
+        onSubmit={submit}
       >
         <input
           type="text"

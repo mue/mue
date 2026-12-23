@@ -1,4 +1,4 @@
-import { expect, test, type Locator } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 import { openWith, ready } from './helpers';
 
@@ -59,27 +59,97 @@ test('keeps separate notes across reloads', async ({ page }) => {
   await expect(notes.last()).toHaveValue('Second note');
 });
 
-test('ticks off todos and clears the finished ones', async ({ page }) => {
+const addTodos = async (page: Page, items: string[]) => {
   await page.locator('[data-page]').click({ button: 'right', position: { x: 300, y: 200 } });
   await page.getByRole('menuitem', { name: 'Add a widget' }).click();
   await page.getByRole('menuitem', { name: 'Todo', exact: true }).click();
 
-  const todo = page.getByRole('region', { name: 'Todo' });
+  const todo = page.locator('.todoContainer');
   const draft = todo.getByRole('textbox', { name: 'Add a todo' });
 
-  for (const item of ['Milk', 'Bread']) {
+  for (const item of items) {
     await draft.fill(item);
     await draft.press('Enter');
   }
 
-  await todo.getByRole('checkbox', { name: 'Milk' }).click();
-  await expect(todo).toContainText('1 left');
-  await page.reload();
-  await expect(todo.getByRole('checkbox', { name: 'Milk' })).toBeChecked();
+  const labels = () => {
+    return todo
+      .getByRole('checkbox')
+      .evaluateAll((boxes) => boxes.map((box) => box.getAttribute('aria-label')));
+  };
 
-  await todo.getByText('1 left').click({ button: 'right' });
-  await page.getByRole('menuitem', { name: 'Clear completed' }).click();
-  await expect(todo.getByRole('checkbox')).toHaveCount(1);
+  return { todo, labels };
+};
+
+test('moves finished todos into their own section and clears them', async ({ page }) => {
+  const { todo, labels } = await addTodos(page, ['Milk', 'Bread', 'Eggs']);
+  const completed = todo.getByRole('button', { name: /^Completed/ });
+
+  await todo.getByRole('checkbox', { name: 'Milk' }).click();
+  await expect(todo).toContainText('2 left');
+  await expect.poll(labels).toEqual(['Bread', 'Eggs', 'Milk']);
+
+  await completed.click();
+  await expect.poll(labels).toEqual(['Bread', 'Eggs']);
+  await page.reload();
+  await expect.poll(labels).toEqual(['Bread', 'Eggs']);
+  await completed.click();
+
+  await todo.getByRole('checkbox', { name: 'Milk' }).click();
+  await expect.poll(labels).toEqual(['Bread', 'Eggs', 'Milk']);
+  await expect(completed).toHaveCount(0);
+
+  await todo.getByRole('checkbox', { name: 'Bread' }).click();
+  await expect(completed).toBeVisible();
+  await todo.getByRole('button', { name: 'Clear completed' }).click();
+  await expect.poll(labels).toEqual(['Eggs', 'Milk']);
+});
+
+test('drags todos up and down only', async ({ page }) => {
+  const { todo, labels } = await addTodos(page, ['Milk', 'Bread', 'Eggs']);
+  const row = todo.locator('[data-row]').first();
+  const handle = row.getByRole('button', { name: 'Reorder' });
+
+  await row.hover();
+  await page.waitForTimeout(400);
+
+  const start = (await row.boundingBox())!;
+  const grip = (await handle.boundingBox())!;
+  const from = { x: grip.x + grip.width / 2, y: grip.y + grip.height / 2 };
+
+  await page.mouse.move(from.x, from.y);
+  await page.mouse.down();
+  await page.mouse.move(from.x + 120, from.y + 40, { steps: 6 });
+  expect((await row.boundingBox())!.x).toBeCloseTo(start.x, 0);
+
+  await page.mouse.move(from.x + 120, from.y + 600, { steps: 6 });
+
+  const list = (await todo.locator('[data-row]').first().locator('..').boundingBox())!;
+  const dragged = (await row.boundingBox())!;
+
+  expect(dragged.y + dragged.height).toBeLessThanOrEqual(list.y + list.height + 1);
+  await page.mouse.up();
+  await expect.poll(labels).toEqual(['Bread', 'Eggs', 'Milk']);
+});
+
+test('renames a list from its title and its menu', async ({ page }) => {
+  const { todo } = await addTodos(page, []);
+  const field = todo.getByRole('textbox', { name: 'Rename' });
+
+  await todo.getByRole('button', { name: 'Todo', exact: true }).click();
+  await field.fill('Shopping');
+  await field.press('Enter');
+
+  const title = todo.getByRole('button', { name: 'Shopping' });
+
+  await title.click({ button: 'right' });
+  await page.getByRole('menuitem', { name: 'Rename' }).click();
+  await expect(field).toBeFocused();
+  await field.fill('Not this');
+  await field.press('Escape');
+  await expect(title).toBeVisible();
+  await page.reload();
+  await expect(title).toBeVisible();
 });
 
 test('maximises and restores the background', async ({ page }) => {

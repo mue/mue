@@ -1060,6 +1060,7 @@
     "widget": {
       "add": "Add a todo",
       "clear_completed": "Clear completed",
+      "completed": "Completed",
       "done": "Done",
       "empty": "No todos",
       "remaining_one": "{count} left",
@@ -1201,6 +1202,7 @@
         "was_reset": "Layout reset"
       },
       "on_page": "On your page",
+      "rename": "Rename",
       "title": "Widgets"
     }
   }

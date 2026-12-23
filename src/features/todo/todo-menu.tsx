@@ -1,41 +1,26 @@
 import { ListXIcon } from 'lucide-react';
 import { ContextMenu } from 'radix-ui';
-import { toast } from 'sonner';
 
 import { useT } from '@/lib/i18n';
-import { useSetting, useSettingActions } from '@/lib/settings';
 
+import { useTodo } from '@/features/todo/use-todo';
 import { menuEntry, menuSeparator } from '@/features/widgets/components/menu-classes';
+import { RenameAction } from '@/features/widgets/components/rename-action';
 
 export function TodoMenu() {
   const t = useT();
-  const items = useSetting('todo.items');
-  const { setSetting } = useSettingActions();
-
-  if (!items.some(({ done }) => done)) {
-    return null;
-  }
-
-  const clear = () => {
-    setSetting(
-      'todo.items',
-      items.filter(({ done }) => !done),
-    );
-
-    toast(t('toasts.todo_cleared'), {
-      action: {
-        label: t('widgets.editor.undo'),
-        onClick: () => setSetting('todo.items', items),
-      },
-    });
-  };
+  const { completed, clearCompleted } = useTodo();
 
   return (
     <>
-      <ContextMenu.Item className={menuEntry} onSelect={clear}>
-        <ListXIcon />
-        {t('todo.widget.clear_completed')}
-      </ContextMenu.Item>
+      <RenameAction />
+
+      {completed.length > 0 && (
+        <ContextMenu.Item className={menuEntry} onSelect={clearCompleted}>
+          <ListXIcon />
+          {t('todo.widget.clear_completed')}
+        </ContextMenu.Item>
+      )}
 
       <ContextMenu.Separator className={menuSeparator} />
     </>

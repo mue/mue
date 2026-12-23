@@ -6,6 +6,7 @@ import { navigate } from 'wouter/use-hash-location';
 import { useStore } from 'zustand';
 
 import { useT } from '@/lib/i18n';
+import { uiStore } from '@/lib/ui';
 
 import { menuContent, menuEntry, menuSeparator } from '@/features/widgets/components/menu-classes';
 import { editorPath, isEditorPath } from '@/features/widgets/editor/route';
@@ -27,12 +28,18 @@ export function WidgetMenu({ id, onEdit, actions, children }: Props) {
     }
   };
 
+  const keepFocus = (event: Event) => {
+    if (uiStore.getState().renaming === id) {
+      event.preventDefault();
+    }
+  };
+
   return (
     <ContextMenu.Root modal={false}>
       <ContextMenu.Trigger asChild>{children}</ContextMenu.Trigger>
 
       <ContextMenu.Portal>
-        <ContextMenu.Content className={menuContent}>
+        <ContextMenu.Content className={menuContent} onCloseAutoFocus={keepFocus}>
           {actions}
 
           {onEdit && (

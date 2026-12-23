@@ -1,8 +1,13 @@
 import { cn } from 'cn';
 import type { ReactNode } from 'react';
 
+import { useT } from '@/lib/i18n';
+import { useSetting } from '@/lib/settings';
+
+import { CardTitle } from '@/features/widgets/components/card-title';
+
 type Props = {
-  title: string;
+  type: 'notes' | 'todo';
   subtitle?: string;
   zoom: number;
   actions?: ReactNode;
@@ -10,7 +15,12 @@ type Props = {
   children: ReactNode;
 };
 
-export function WidgetCard({ title, subtitle, zoom, actions, className, children }: Props) {
+export function WidgetCard({ type, subtitle, zoom, actions, className, children }: Props) {
+  const t = useT();
+  const name = useSetting(`${type}.name`);
+
+  const title = name || t(`${type}.settings.title`);
+
   return (
     <section
       aria-label={title}
@@ -21,8 +31,8 @@ export function WidgetCard({ title, subtitle, zoom, actions, className, children
       )}
     >
       <div className="flex min-h-8 items-center gap-0.5 py-2 ps-4 pe-2">
-        <div className="me-auto flex min-w-0 cursor-default items-baseline gap-2 select-none">
-          <span className="title truncate text-[15px] font-medium">{title}</span>
+        <div className="me-auto flex min-w-0 flex-1 cursor-default items-center gap-3 select-none">
+          <CardTitle type={type} name={name} title={title} />
 
           {subtitle && (
             <span className="subtitle shrink-0 text-[13px] text-glass-muted">{subtitle}</span>
