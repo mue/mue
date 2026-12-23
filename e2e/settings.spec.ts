@@ -142,7 +142,13 @@ test('keeps the background until the next tab after installing a pack', async ({
 
   const taj = pack('taj', 'Taj Mahal', 'Agra');
 
-  await page.route('https://img.test/**', (route) => route.fulfill({ status: 404, body: '' }));
+  await page.route('https://img.test/**', (route) => {
+    return route.fulfill({
+      contentType: 'image/svg+xml',
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><rect width="8" height="8"/></svg>',
+      headers: { 'Access-Control-Allow-Origin': '*' },
+    });
+  });
 
   await openWith(page, {
     ...ready,
@@ -163,7 +169,7 @@ test('keeps the background until the next tab after installing a pack', async ({
 
   await expect(credit).toContainText('Whitby');
   await page.evaluate(() => (location.hash = '#/settings/background/source'));
-  await page.getByRole('button', { name: 'Taj Mahal' }).click();
+  await page.getByRole('button', { name: 'Add: Taj Mahal' }).click();
   await expect(message).toBeVisible();
   await expect(credit).toContainText('Whitby');
 
