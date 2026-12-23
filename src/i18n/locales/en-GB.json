@@ -829,12 +829,22 @@
     },
     "language": {
       "add_translation": "Add translation",
-      "current": "Current",
+      "all": "All languages",
+      "complete": "Fully translated",
+      "example": "Example: {number}",
+      "improve": "Improve translation",
       "locale_formatting": "Format numbers for your language",
+      "missing": "Can't find your language?",
+      "missing_description": "Anyone can start a translation on Weblate.",
+      "no_results": "No languages found",
+      "no_results_description": "Check the spelling, or add a translation for it.",
+      "partial": "{percent} translated. The rest shows in English.",
       "quote": "Quote language",
       "search_placeholder": "Search languages...",
-      "title": "Language",
-      "use_system": "Use system language"
+      "starting": "Just getting started",
+      "starting_description": "Most of Mue will still show in English.",
+      "suggested": "From your browser",
+      "title": "Language"
     },
     "reminder": {
       "message": "In order for all of the changes to take place, the page must be refreshed.",
