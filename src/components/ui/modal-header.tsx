@@ -1,8 +1,8 @@
+import { IconButton } from '@mue/ui/button';
 import { XIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 
-import { closeButton, modalHeader, titleStyle } from '@/components/classes';
-import { Hint } from '@/components/ui/hint';
+import { modalHeader, titleStyle } from '@/components/classes';
 import { useT } from '@/lib/i18n';
 
 type Props = {
@@ -18,11 +18,9 @@ export function ModalHeader({ title, onClose }: Props) {
     <div className={modalHeader}>
       <span className={titleStyle}>{title}</span>
 
-      <Hint label={close}>
-        <button type="button" className={closeButton} onClick={onClose} aria-label={close}>
-          <XIcon />
-        </button>
-      </Hint>
+      <IconButton variant="ghost" size="sm" label={close} onClick={onClose}>
+        <XIcon />
+      </IconButton>
     </div>
   );
 }

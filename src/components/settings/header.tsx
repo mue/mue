@@ -16,7 +16,7 @@ export function Header({ title, description, children }: Props) {
           className={cn(
             'm-0 leading-[1.2] font-bold text-foreground',
             slot
-              ? 'text-[20px] tracking-[-0.02em] in-data-compact:truncate in-data-compact:text-[14px] in-data-compact:font-semibold in-data-compact:tracking-normal'
+              ? '-translate-y-px text-[20px] tracking-[-0.02em] in-data-compact:truncate in-data-compact:text-[14px] in-data-compact:font-semibold in-data-compact:tracking-normal'
               : 'text-[28px] tracking-[-0.03em]',
           )}
         >

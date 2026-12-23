@@ -1,11 +1,11 @@
 import { cn } from 'cn';
 import { ChevronDownIcon, LayoutTemplateIcon, RotateCcwIcon } from 'lucide-react';
 import { useId, useState, type CSSProperties } from 'react';
-import { toast } from 'sonner';
 
 import { panel } from '@/components/classes';
 import { Button } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
+import { undoToast } from '@/lib/undo-toast';
 
 import { placementStyle } from '@/features/widgets/api/geometry';
 import { COLUMNS } from '@/features/widgets/api/items';
@@ -79,7 +79,7 @@ export function LayoutIdeas() {
   const change = (message: string, action: () => () => void) => {
     const undo = widgetUndo.run(action);
 
-    toast(message, { action: { label: t('widgets.editor.undo'), onClick: undo } });
+    undoToast(message, undo);
   };
 
   const title = t('widgets.settings.layouts.title');

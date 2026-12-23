@@ -106,16 +106,17 @@ export function CustomBackgroundCard({
               [1, <ChevronRightIcon key="icon" />, last, 'show_next'],
             ] as const
           ).map(([offset, icon, disabled, label]) => (
-            <button
-              key={offset}
-              type="button"
-              aria-label={t(`background.settings.source.${label}`)}
-              onClick={() => onNeighbour(offset)}
-              disabled={disabled}
-              className="pointer-events-auto flex size-9 cursor-pointer items-center justify-center rounded-full border-0 bg-black/60 text-white backdrop-blur-[8px] transition-all duration-200 enabled:hover:scale-110 enabled:hover:bg-black/80 disabled:cursor-not-allowed disabled:opacity-30 [&_svg]:text-[24px]"
-            >
-              {icon}
-            </button>
+            <Hint key={offset} label={t(`background.settings.source.${label}`)}>
+              <button
+                type="button"
+                aria-label={t(`background.settings.source.${label}`)}
+                onClick={() => !disabled && onNeighbour(offset)}
+                aria-disabled={disabled}
+                className="pointer-events-auto flex size-9 cursor-pointer items-center justify-center rounded-full border-0 bg-black/60 text-white backdrop-blur-[8px] transition-all duration-200 not-aria-disabled:hover:scale-110 not-aria-disabled:hover:bg-black/80 aria-disabled:cursor-not-allowed aria-disabled:opacity-30 [&_svg]:text-[24px]"
+              >
+                {icon}
+              </button>
+            </Hint>
           ))}
         </div>
       </div>

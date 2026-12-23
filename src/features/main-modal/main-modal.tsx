@@ -1,12 +1,12 @@
+import { IconButton } from '@mue/ui/button';
 import { cn } from 'cn';
 import { ArrowLeftIcon, XIcon } from 'lucide-react';
 import { Suspense, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import { navigate } from 'wouter/use-hash-location';
 
-import { closeButton, pageScroll } from '@/components/classes';
+import { pageScroll } from '@/components/classes';
 import { HeaderSlot } from '@/components/settings/header';
-import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
 import { lazyPage } from '@/lib/lazy-page';
 import { isReloading } from '@/lib/outdated';
@@ -124,30 +124,27 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
       <div className="group/page flex min-h-0 min-w-0 flex-1 flex-col">
         <div className="modalTopBar box-border flex min-h-16 shrink-0 items-center gap-2 border-0 border-b border-solid border-border py-3 ps-8 pe-3 group-has-[.page-tabs]/page:border-transparent max-md:ps-4">
           {parent && (
-            <Hint label={t('common.navigation.back')}>
-              <button
-                type="button"
-                onClick={back}
-                aria-label={t('common.navigation.navigate_back')}
-                className={cn(closeButton, '-ms-2 rtl:-scale-x-100')}
-              >
-                <ArrowLeftIcon />
-              </button>
-            </Hint>
+            <IconButton
+              variant="ghost"
+              size="sm"
+              label={t('common.navigation.navigate_back')}
+              onClick={back}
+              className="-ms-2 rtl:-scale-x-100"
+            >
+              <ArrowLeftIcon />
+            </IconButton>
           )}
 
           <div ref={setSlot} className="min-w-0 flex-1" />
 
-          <Hint label={t('welcome.buttons.close')}>
-            <button
-              type="button"
-              onClick={modalClose}
-              aria-label={t('welcome.buttons.close')}
-              className={closeButton}
-            >
-              <XIcon />
-            </button>
-          </Hint>
+          <IconButton
+            variant="ghost"
+            size="sm"
+            label={t('welcome.buttons.close')}
+            onClick={modalClose}
+          >
+            <XIcon />
+          </IconButton>
         </div>
 
         <div

@@ -1,3 +1,4 @@
+import { IconButton } from '@mue/ui/button';
 import { cn } from 'cn';
 import { ArrowLeftIcon, XIcon } from 'lucide-react';
 import {
@@ -12,9 +13,7 @@ import {
 } from 'react';
 import { navigate } from 'wouter/use-hash-location';
 
-import { closeButton } from '@/components/classes';
 import { HeaderSlot } from '@/components/settings/header';
-import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
 
 import { panelTop, SCREEN_MARGIN, type PanelSpot } from '@/features/widgets/api/geometry';
@@ -144,16 +143,15 @@ export function PanelFrame({
       <div ref={setContent} className="flex flex-col" style={{ maxHeight: place.maxHeight }}>
         <header className="flex h-11 shrink-0 items-center gap-0.5 border-0 border-b border-solid border-border ps-3 pe-1.5">
           {onBack && (
-            <Hint label={t('common.navigation.back')}>
-              <button
-                type="button"
-                aria-label={t('common.navigation.back')}
-                onClick={onBack}
-                className={cn(closeButton, '-ms-2 me-1 rtl:-scale-x-100')}
-              >
-                <ArrowLeftIcon />
-              </button>
-            </Hint>
+            <IconButton
+              variant="ghost"
+              size="sm"
+              label={t('common.navigation.back')}
+              onClick={onBack}
+              className="-ms-2 me-1 rtl:-scale-x-100"
+            >
+              <ArrowLeftIcon />
+            </IconButton>
           )}
 
           <div ref={setSlot} className={cn('min-w-0 flex-1', title && 'hidden')} />
@@ -164,16 +162,14 @@ export function PanelFrame({
           <UndoButtons />
           {menu}
 
-          <Hint label={t('common.actions.close')}>
-            <button
-              type="button"
-              aria-label={t('common.actions.close')}
-              onClick={() => navigate('/')}
-              className={closeButton}
-            >
-              <XIcon />
-            </button>
-          </Hint>
+          <IconButton
+            variant="ghost"
+            size="sm"
+            label={t('common.actions.close')}
+            onClick={() => navigate('/')}
+          >
+            <XIcon />
+          </IconButton>
         </header>
 
         <HeaderSlot value={slot}>

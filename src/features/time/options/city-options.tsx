@@ -6,6 +6,7 @@ import { field, panelRows } from '@/components/classes';
 import { Combobox, ComboboxOption } from '@/components/settings/controls/combobox';
 import { Group } from '@/components/settings/group';
 import { Button } from '@/components/ui/button';
+import { Hint } from '@/components/ui/hint';
 import { Sortable, useSortableItem } from '@/components/ui/sortable';
 import { useT } from '@/lib/i18n';
 import { useSetting, useSettingActions } from '@/lib/settings';
@@ -26,14 +27,16 @@ function CityRow({ city, onRename, onRemove }: RowProps) {
       {...item}
       className="flex min-h-13 items-center gap-2 bg-card px-3 py-2 first:rounded-t-[12px] last:rounded-b-[12px]"
     >
-      <button
-        type="button"
-        {...handle}
-        aria-label={t('todo.widget.reorder')}
-        className="grid size-7 shrink-0 cursor-grab touch-none place-items-center rounded-[6px] border-0 bg-transparent p-0 text-[16px] text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing"
-      >
-        <GripVerticalIcon />
-      </button>
+      <Hint label={t('todo.widget.reorder')}>
+        <button
+          type="button"
+          {...handle}
+          aria-label={t('todo.widget.reorder')}
+          className="grid size-7 shrink-0 cursor-grab touch-none place-items-center rounded-[6px] border-0 bg-transparent p-0 text-[16px] text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing"
+        >
+          <GripVerticalIcon />
+        </button>
+      </Hint>
 
       <input
         type="text"

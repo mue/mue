@@ -1,4 +1,3 @@
-import { iconButtonStyles } from '@mue/ui/button';
 import { inputStyles } from '@mue/ui/input';
 import { panelRowsStyles, panelStyles } from '@mue/ui/panel';
 
@@ -26,7 +25,6 @@ export const emptyNewMessage =
 
 export const smallModal = 'box-border flex w-[360px] max-w-[90vw] flex-col gap-4 bg-background p-5';
 export const modalHeader = 'flex flex-row items-center justify-between gap-3';
-export const closeButton = iconButtonStyles({ variant: 'ghost', size: 'sm' });
 
 export const pageScroll =
   'overflow-y-auto ps-8 pe-6 pt-6 pb-8 [scrollbar-gutter:stable] max-md:px-4';
@@ -35,7 +33,7 @@ export const pageTabs = 'page-tabs px-5 max-md:px-1';
 export const modalFooter = 'flex flex-row justify-end gap-2';
 
 export const glassIconButton =
-  'grid size-8 shrink-0 cursor-pointer place-items-center rounded-(--radius-control) border-0 bg-transparent p-0 text-[16px] text-glass-muted transition-colors duration-150 hover:bg-glass-foreground/10 hover:text-glass-foreground focus-visible:ring-2 focus-visible:ring-glass-foreground disabled:pointer-events-none disabled:opacity-40';
+  'grid size-8 shrink-0 cursor-pointer place-items-center rounded-(--radius-control) border-0 bg-transparent p-0 text-[16px] text-glass-muted transition-colors duration-150 not-aria-disabled:hover:bg-glass-foreground/10 not-aria-disabled:hover:text-glass-foreground focus-visible:ring-2 focus-visible:ring-glass-foreground aria-disabled:cursor-not-allowed aria-disabled:opacity-40';
 
 export const glassAction =
   'flex h-9 flex-1 cursor-pointer items-center justify-center rounded-[10px] border-0 bg-glass-foreground/8 p-0 text-[17px] text-inherit transition-colors duration-150 hover:bg-glass-foreground/16 focus-visible:ring-2 focus-visible:ring-glass-foreground';

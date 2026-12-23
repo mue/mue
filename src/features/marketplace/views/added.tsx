@@ -374,6 +374,7 @@ export function Added() {
           value: type,
           icon: <Icon aria-hidden />,
           label: <span className="sr-only">{t(`common.view_mode.options.${type}`)}</span>,
+          tooltip: t(`common.view_mode.options.${type}`),
         }))}
       />
     </div>

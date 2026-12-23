@@ -1,8 +1,8 @@
+import { IconButton } from '@mue/ui/button';
 import { cn } from 'cn';
 import { CopyPlusIcon, EllipsisIcon, Share2Icon, Trash2Icon } from 'lucide-react';
 import { DropdownMenu } from 'radix-ui';
 
-import { closeButton } from '@/components/classes';
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
 
@@ -21,8 +21,10 @@ export function PanelMenu({ onDuplicate, onShare, onDelete }: Props) {
   return (
     <DropdownMenu.Root modal={false}>
       <Hint label={label}>
-        <DropdownMenu.Trigger aria-label={label} className={closeButton}>
-          <EllipsisIcon />
+        <DropdownMenu.Trigger asChild>
+          <IconButton variant="ghost" size="sm" label={label}>
+            <EllipsisIcon />
+          </IconButton>
         </DropdownMenu.Trigger>
       </Hint>
 

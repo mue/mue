@@ -18,10 +18,11 @@ export function PreferencesWrapper({
 
   return (
     <div
-      inert={!shown}
-      className={cn('flex flex-col gap-6 transition-opacity duration-200', !shown && 'opacity-50')}
+      className={cn('transition-opacity duration-200', !shown && 'cursor-not-allowed opacity-50')}
     >
-      {children}
+      <div inert={!shown} className="flex flex-col gap-6">
+        {children}
+      </div>
     </div>
   );
 }

@@ -4,6 +4,7 @@ import type { ComponentProps, KeyboardEvent } from 'react';
 
 import { GlassAction } from '@/components/ui/glass-action';
 import { GrowingTextarea } from '@/components/ui/growing-textarea';
+import { Hint } from '@/components/ui/hint';
 import { useSortableItem } from '@/components/ui/sortable';
 import { useT } from '@/lib/i18n';
 
@@ -135,17 +136,19 @@ export function ActiveRow(props: RowProps) {
           'relative z-1 bg-glass shadow-[0_6px_20px_rgb(0_0_0/35%)] backdrop-blur-sm hover:bg-glass',
       )}
     >
-      <button
-        type="button"
-        {...handle}
-        aria-label={t('todo.widget.reorder')}
-        className={cn(
-          'todo-drag-handle grid h-8 w-6 shrink-0 cursor-grab touch-none place-items-center rounded-(--radius-control) border-0 bg-transparent p-0 text-[16px] text-glass-muted focus-visible:ring-2 focus-visible:ring-glass-foreground active:cursor-grabbing',
-          rowAction,
-        )}
-      >
-        <GripVerticalIcon />
-      </button>
+      <Hint label={t('todo.widget.reorder')}>
+        <button
+          type="button"
+          {...handle}
+          aria-label={t('todo.widget.reorder')}
+          className={cn(
+            'todo-drag-handle grid h-8 w-6 shrink-0 cursor-grab touch-none place-items-center rounded-(--radius-control) border-0 bg-transparent p-0 text-[16px] text-glass-muted focus-visible:ring-2 focus-visible:ring-glass-foreground active:cursor-grabbing',
+            rowAction,
+          )}
+        >
+          <GripVerticalIcon />
+        </button>
+      </Hint>
     </TodoRow>
   );
 }

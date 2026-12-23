@@ -83,11 +83,7 @@ export function Dropdown({
 
   return (
     <div
-      className={cn(
-        'max-w-full',
-        fullWidth ? 'w-full' : 'min-w-[112px]',
-        disabled && 'pointer-events-none opacity-50',
-      )}
+      className={cn('max-w-full', fullWidth ? 'w-full' : 'min-w-[112px]', disabled && 'opacity-50')}
     >
       {searchable ? (
         <Combobox
@@ -122,7 +118,11 @@ export function Dropdown({
             <div
               {...inField}
               tabIndex={disabled ? -1 : 0}
-              className={cn(menuField, !fullWidth && 'max-w-[240px]')}
+              className={cn(
+                menuField,
+                !fullWidth && 'max-w-[240px]',
+                disabled && 'cursor-not-allowed hover:ring-transparent',
+              )}
             >
               <span className="flex-1 truncate">{text}</span>
               <ChevronDownIcon className={menuChevron} />

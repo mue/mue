@@ -110,28 +110,24 @@ export function ItemCard({
   const actions = onUninstall && (
     <>
       {hasSettings && (
-        <Hint label={t('app.tabs.settings')}>
-          <IconButton
-            variant="ghost"
-            size="sm"
-            label={t('app.tabs.settings')}
-            onClick={() => onSettings(item)}
-          >
-            <SettingsIcon />
-          </IconButton>
-        </Hint>
-      )}
-
-      <Hint label={t('common.actions.remove')}>
         <IconButton
           variant="ghost"
           size="sm"
-          label={t('common.actions.remove')}
-          onClick={() => onUninstall(item)}
+          label={t('app.tabs.settings')}
+          onClick={() => onSettings(item)}
         >
-          <Trash2Icon />
+          <SettingsIcon />
         </IconButton>
-      </Hint>
+      )}
+
+      <IconButton
+        variant="ghost"
+        size="sm"
+        label={t('common.actions.remove')}
+        onClick={() => onUninstall(item)}
+      >
+        <Trash2Icon />
+      </IconButton>
     </>
   );
 

@@ -2,6 +2,7 @@ import { cn } from 'cn';
 import { XIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
+import { Hint } from '@/components/ui/hint';
 import { Modal } from '@/components/ui/modal';
 import { useT } from '@/lib/i18n';
 
@@ -62,14 +63,16 @@ export function Lightbox({ img, onClose }: Props) {
         {shown && <Photo key={shown} url={shown} />}
       </div>
 
-      <button
-        type="button"
-        onClick={onClose}
-        aria-label={t('common.actions.close')}
-        className="absolute end-4 top-4 grid size-10 cursor-pointer place-items-center rounded-full border-0 bg-black/50 p-0 text-[20px] text-white transition-colors duration-150 hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-white"
-      >
-        <XIcon />
-      </button>
+      <Hint label={t('common.actions.close')}>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label={t('common.actions.close')}
+          className="absolute end-4 top-4 grid size-10 cursor-pointer place-items-center rounded-full border-0 bg-black/50 p-0 text-[20px] text-white transition-colors duration-150 hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-white"
+        >
+          <XIcon />
+        </button>
+      </Hint>
     </Modal>
   );
 }

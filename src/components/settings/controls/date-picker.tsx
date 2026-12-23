@@ -1,10 +1,11 @@
 import { cn } from 'cn';
 import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
 import { Popover as PopoverPrimitive } from 'radix-ui';
-import { useState } from 'react';
+import { useState, type ComponentProps } from 'react';
 import { DayPicker } from 'react-day-picker';
 
 import { menuChevron, menuContent, menuField } from '@/components/settings/controls/menu-classes';
+import { Hint } from '@/components/ui/hint';
 import { useLanguage, useT } from '@/lib/i18n';
 
 type Props = {
@@ -22,7 +23,15 @@ const firstWeekday = (locale: string) => {
 };
 
 const navButton =
-  'flex cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-1 text-muted-foreground transition-all duration-200 hover:bg-secondary hover:text-foreground [&_svg]:text-[18px]';
+  'flex cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-1 text-muted-foreground transition-all duration-200 not-aria-disabled:hover:bg-secondary not-aria-disabled:hover:text-foreground aria-disabled:cursor-not-allowed aria-disabled:opacity-40 [&_svg]:text-[18px]';
+
+function MonthButton(props: ComponentProps<'button'>) {
+  return (
+    <Hint label={props['aria-label']}>
+      <button type="button" {...props} />
+    </Hint>
+  );
+}
 
 export function DatePicker({ value, onChange, hideYear, className }: Props) {
   const t = useT();
@@ -97,6 +106,8 @@ export function DatePicker({ value, onChange, hideYear, className }: Props) {
                 labelNext: () => t('settings.controls.next_month'),
               }}
               components={{
+                PreviousMonthButton: MonthButton,
+                NextMonthButton: MonthButton,
                 Chevron: ({ orientation }) =>
                   orientation === 'left' ? <ChevronLeftIcon /> : <ChevronRightIcon />,
               }}

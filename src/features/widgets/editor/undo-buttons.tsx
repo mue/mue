@@ -1,9 +1,7 @@
-import { cn } from 'cn';
+import { IconButton } from '@mue/ui/button';
 import { Redo2Icon, Undo2Icon } from 'lucide-react';
 import { useStore } from 'zustand';
 
-import { closeButton } from '@/components/classes';
-import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
 
 import { widgetUndo } from '@/features/widgets/editor/undo';
@@ -28,20 +26,16 @@ export function UndoButtons() {
   ];
 
   return steps.map(({ label, icon: Icon, run, off }) => (
-    <Hint key={label} label={label}>
-      <button
-        type="button"
-        aria-label={label}
-        aria-disabled={off}
-        onClick={run}
-        className={cn(
-          closeButton,
-          'rtl:-scale-x-100',
-          off && 'cursor-default opacity-35 hover:bg-transparent',
-        )}
-      >
-        <Icon />
-      </button>
-    </Hint>
+    <IconButton
+      key={label}
+      variant="ghost"
+      size="sm"
+      label={label}
+      disabled={off}
+      onClick={run}
+      className="rtl:-scale-x-100"
+    >
+      <Icon />
+    </IconButton>
   ));
 }
