@@ -1,4 +1,5 @@
-import { useMemo } from 'react';
+import { useStore } from 'zustand';
+import { useShallow } from 'zustand/react/shallow';
 
 import {
   getSetting,
@@ -6,7 +7,6 @@ import {
   schema,
   setSetting,
   settingsStore,
-  useSetting,
   type Settings,
 } from '@/lib/settings';
 
@@ -54,32 +54,10 @@ export const isShown = (state: Settings, { type, settings }: WidgetItem) => {
 };
 
 export function useShownWidgets() {
-  const all = useSetting('widgets.items');
-
-  const enabled = {
-    search: useSetting('search.enabled'),
-    greeting: useSetting('greeting.enabled'),
-    time: useSetting('time.enabled'),
-    quicklinks: useSetting('quicklinks.enabled'),
-    quote: useSetting('quote.enabled'),
-    date: useSetting('date.enabled'),
-    message: useSetting('message.enabled'),
-    weather: useSetting('weather.enabled'),
-    notes: useSetting('notes.enabled'),
-    todo: useSetting('todo.enabled'),
-    countdown: useSetting('countdown.enabled'),
-    news: useSetting('news.enabled'),
-  };
-
-  const shown = JSON.stringify(enabled);
-
-  return useMemo(() => {
-    const visible = JSON.parse(shown) as Record<PrimaryType, boolean>;
-
-    return all.filter(
-      ({ type, settings }) => settings !== null || (isPrimary(type) && visible[type]),
-    );
-  }, [all, shown]);
+  return useStore(
+    settingsStore,
+    useShallow((state) => state.widgets.items.filter((item) => isShown(state, item))),
+  );
 }
 
 export const findWidget = (id: string | null | undefined) => {
