@@ -75,7 +75,7 @@ export function PanelFrame({
 
       <div
         data-compact
-        className="flex min-h-0 flex-1 flex-col gap-4 overflow-x-hidden overflow-y-auto p-3 [scrollbar-color:var(--border)_transparent] [scrollbar-width:thin]"
+        className="flex min-h-0 flex-1 flex-col gap-4 overflow-x-hidden overflow-y-auto p-3"
       >
         {children}
       </div>

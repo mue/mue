@@ -418,3 +418,9 @@ h5 {
     background: var(--glass-button-hover);
   }
 }
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: var(--modal-active) transparent;
+  }
+}
