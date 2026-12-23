@@ -36,10 +36,10 @@ export async function generateBlurHash(source: Source, componentX = 4, component
 }
 
 export function getDataUrlSize(dataUrl: string) {
-  const base64 = dataUrl.split(',')[1];
-  if (!base64) return 0;
-  const padding = (base64.match(/=/g) || []).length;
-  return Math.floor((base64.length * 3) / 4 - padding);
+  const start = dataUrl.indexOf(',') + 1;
+  if (!start) return 0;
+  const padding = dataUrl.endsWith('==') ? 2 : dataUrl.endsWith('=') ? 1 : 0;
+  return Math.max(0, Math.floor(((dataUrl.length - start) * 3) / 4 - padding));
 }
 
 export function getFileName(file: File | null | undefined, index: number) {

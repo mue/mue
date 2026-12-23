@@ -93,16 +93,8 @@ export async function updateBackground(index: number, background: CustomBackgrou
   await store.put(item);
 }
 
-export async function deleteBackground(index: number) {
+export async function deleteBackgrounds(ids: number[]) {
   const store = await writableStore();
-  const item = (await store.getAll())[index];
-  if (item) await store.delete(item.id as number);
-}
-
-export async function deleteMultipleBackgrounds(indices: number[]) {
-  const store = await writableStore();
-  const items = await store.getAll();
-  const ids = indices.filter((index) => items[index]).map((index) => items[index]!.id as number);
   await Promise.all(ids.map((id) => store.delete(id)));
 }
 

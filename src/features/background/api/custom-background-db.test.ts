@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import {
   addBackground,
   clearAllBackgrounds,
-  deleteMultipleBackgrounds,
+  deleteBackgrounds,
   getAllBackgrounds,
   getAllBackgroundsWithMetadata,
   getBackgroundCount,
@@ -17,14 +17,14 @@ describe('custom background database', () => {
   it('adds, updates and deletes backgrounds', async () => {
     const id = await addBackground('a');
     await addBackground({ url: 'b', name: 'B' });
-    await addBackground('c');
+    const last = await addBackground('c');
 
     await updateBackground(1, 'b2');
     await updateBackgroundMetadata(id, { folder: 'trees' });
     expect(await getAllBackgrounds()).toEqual(['a', 'b2', 'c']);
     expect((await getAllBackgroundsWithMetadata())[0]).toMatchObject({ id, folder: 'trees' });
 
-    await deleteMultipleBackgrounds([0, 2]);
+    await deleteBackgrounds([id, last]);
     expect(await getAllBackgrounds()).toEqual(['b2']);
     expect(await getBackgroundCount()).toBe(1);
   });

@@ -13,8 +13,7 @@ import { useSetting } from '@/lib/settings';
 import {
   addBackground,
   type CustomBackground as Background,
-  deleteBackground,
-  deleteMultipleBackgrounds,
+  deleteBackgrounds,
   getAllBackgroundsWithMetadata,
   updateBackgroundMetadata,
 } from '@/features/background/api/custom-background-db';
@@ -70,7 +69,6 @@ export function CustomSettings() {
   const sort = useSetting('background.customSort');
   const [backgrounds, setBackgrounds] = useState<Background[]>([]);
   const [pending, setPending] = useState<File[]>([]);
-  const [tagging, setTagging] = useState(false);
   const [adding, setAdding] = useState(false);
   const [loading, setLoading] = useState(true);
   const [progress, setProgress] = useState<{ current: number; total: number } | null>(null);
@@ -82,7 +80,7 @@ export function CustomSettings() {
       ?.estimate?.()
       .then((estimate) => setQuota(estimate.quota || fallbackLimit))
       .catch(() => setQuota(fallbackLimit));
-  }, [backgrounds]);
+  }, []);
 
   useEffect(() => {
     const load = async () => {
@@ -90,17 +88,19 @@ export function CustomSettings() {
         const list = await getAllBackgroundsWithMetadata();
         setBackgrounds(list);
 
-        for (const bg of list) {
-          if (bg.dimensions || !bg.url || videoCheck(bg.url)) continue;
+        const missing = list.filter((bg) => !bg.dimensions && bg.url && !videoCheck(bg.url));
+        for (const bg of missing) {
           try {
-            const dimensions = await getImageDimensions(bg.url);
-            const blurHash = await generateBlurHash(bg.url);
+            const [dimensions, blurHash] = await Promise.all([
+              getImageDimensions(bg.url),
+              generateBlurHash(bg.url),
+            ]);
             await updateBackgroundMetadata(bg.id as number, { dimensions, blurHash });
-            setBackgrounds(await getAllBackgroundsWithMetadata());
           } catch (error) {
             console.warn('Could not extract metadata for existing image:', error);
           }
         }
+        if (missing.length) setBackgrounds(await getAllBackgroundsWithMetadata());
       } catch (error) {
         console.error('Error loading backgrounds:', error);
         toast(t('toasts.error'));
@@ -141,12 +141,8 @@ export function CustomSettings() {
   };
 
   const receive = async (files: File[]) => {
-    if (files.length > 1) {
-      setPending(files);
-      setTagging(true);
-    } else {
-      await upload(files);
-    }
+    if (files.length > 1) setPending(files);
+    else await upload(files);
   };
 
   const addURL = async (url: string) => {
@@ -175,11 +171,6 @@ export function CustomSettings() {
     requestNewBackground();
   };
 
-  const closeTagging = () => {
-    setTagging(false);
-    setPending([]);
-  };
-
   const change = async (action: () => Promise<unknown>, message?: string) => {
     try {
       await action();
@@ -193,18 +184,18 @@ export function CustomSettings() {
 
   const removeSelected = () =>
     change(async () => {
-      await deleteMultipleBackgrounds([...selected].sort((a, b) => b - a));
+      await deleteBackgrounds([...selected]);
       setSelected(new Set());
     }, t('toasts.deleted'));
 
-  const toggle = (index: number) => {
+  const toggle = (id: number) => {
     const next = new Set(selected);
-    if (next.has(index)) next.delete(index);
-    else next.add(index);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
     setSelected(next);
   };
 
-  const selectAll = () => setSelected(new Set(backgrounds.map((_, index) => index)));
+  const selectAll = () => setSelected(new Set(backgrounds.map((bg) => bg.id as number)));
 
   const protect = async () => {
     try {
@@ -236,17 +227,13 @@ export function CustomSettings() {
   if (loading) return loader([t('app.loading')]);
   if (progress) {
     return loader([
-      t('background.settings.source.uploading', {
-        current: progress.current,
-        total: progress.total,
-      }),
+      t('background.settings.source.uploading', progress),
       `${Math.round((progress.current / progress.total) * 100)}%`,
     ]);
   }
 
   const sorted = [...backgrounds].sort(compare[sort] || (() => 0));
-  const hasVideo = sorted.some((bg) => videoCheck(bg.url));
-  const count = backgrounds.length;
+  const hasVideo = backgrounds.some((bg) => videoCheck(bg.url));
 
   return (
     <>
@@ -288,7 +275,7 @@ export function CustomSettings() {
 
         <div className="sticky top-[68px] z-89 mb-[15px] flex items-center justify-between border-0 border-b border-solid border-modal-active bg-background py-3">
           <CustomSelectionBar
-            count={count}
+            count={backgrounds.length}
             selected={selected.size}
             used={used}
             quota={quota}
@@ -311,25 +298,22 @@ export function CustomSettings() {
         <div className="min-h-[200px]">
           {sorted.length > 0 ? (
             <div className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-5 p-px">
-              {sorted.map((bg, position) => {
-                const index = backgrounds.indexOf(bg);
-                return (
-                  <CustomBackgroundCard
-                    key={index}
-                    bg={bg}
-                    selected={selected.has(index)}
-                    selecting={selected.size > 0}
-                    first={position === 0}
-                    last={position === sorted.length - 1}
-                    onToggle={() => toggle(index)}
-                    onNeighbour={(offset) => {
-                      const target = sorted[position + offset];
-                      if (target) showBackground(target);
-                    }}
-                    onRemove={() => void change(() => deleteBackground(index))}
-                  />
-                );
-              })}
+              {sorted.map((bg, position) => (
+                <CustomBackgroundCard
+                  key={bg.id}
+                  bg={bg}
+                  selected={selected.has(bg.id as number)}
+                  selecting={selected.size > 0}
+                  first={position === 0}
+                  last={position === sorted.length - 1}
+                  onToggle={() => toggle(bg.id as number)}
+                  onNeighbour={(offset) => {
+                    const target = sorted[position + offset];
+                    if (target) showBackground(target);
+                  }}
+                  onRemove={() => void change(() => deleteBackgrounds([bg.id as number]))}
+                />
+              ))}
             </div>
           ) : (
             <EmptyState
@@ -359,18 +343,18 @@ export function CustomSettings() {
       )}
 
       <Modal
-        open={tagging}
-        onClose={closeTagging}
+        open={pending.length > 0}
+        onClose={() => setPending([])}
         title={t('background.settings.source.tag.title')}
       >
         <FolderTaggingModal
           files={pending}
           onConfirm={async (folder) => {
-            setTagging(false);
-            await upload(pending, folder);
+            const files = pending;
             setPending([]);
+            await upload(files, folder);
           }}
-          onCancel={closeTagging}
+          onCancel={() => setPending([])}
         />
       </Modal>
       <Modal
