@@ -333,6 +333,26 @@
       "newyear": "Happy New Year"
     }
   },
+  "group": {
+    "settings": {
+      "background": {
+        "colour": "Colour",
+        "glass": "Glass",
+        "none": "None"
+      },
+      "description": "Description",
+      "description_side": "Description position",
+      "direction": {
+        "column": "Down",
+        "row": "Across",
+        "title": "Direction"
+      },
+      "title": "Group"
+    },
+    "widget": {
+      "empty": "Drop widgets here"
+    }
+  },
   "marketplace": {
     "by": "by {author}",
     "categories": {
@@ -1093,15 +1113,19 @@
       },
       "deselect": "Deselect widget",
       "done": "Done",
+      "edit_button": "Edit button",
       "free": "Free",
       "height": "Height",
-      "hint": "Drag a widget to move it, or click one to edit it. Drop it at the side or middle of the screen to stack it. Hold Alt to turn off snapping.",
+      "hint": "Drag a widget to move it, or click one to edit it. Hold Alt to move freely, without snapping or pushing.",
+      "in_group": "In {name}",
       "move_down": "Move down",
       "move_up": "Move up",
       "offset_x": "Horizontal offset",
       "offset_y": "Vertical offset",
       "order": "Order",
+      "photo": "Photo information",
       "position": "Position",
+      "push": "Push other widgets away",
       "redo": "Redo",
       "removed": "{name} removed",
       "resize": "Resize widget",

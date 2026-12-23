@@ -1,7 +1,6 @@
 import { cn } from 'cn';
-import { LayoutDashboardIcon, SettingsIcon } from 'lucide-react';
+import { SettingsIcon } from 'lucide-react';
 import { Suspense, lazy } from 'react';
-import { navigate } from 'wouter/use-hash-location';
 
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
@@ -11,7 +10,8 @@ import { Maximise } from '@/features/navbar/components/maximise';
 import { NavbarButton } from '@/features/navbar/components/navbar-button';
 import { Notes } from '@/features/navbar/components/notes';
 import { Refresh } from '@/features/navbar/components/refresh';
-import { editorPath } from '@/features/widgets/editor/route';
+import { ControlFrame, revealArea, revealed } from '@/features/widgets/components/control-frame';
+import { useEditorRoute } from '@/features/widgets/editor/route';
 
 const Todo = lazy(() =>
   import('@/features/navbar/components/todo').then((module) => ({ default: module.Todo })),
@@ -27,15 +27,20 @@ export function Navbar({ openModal }: { openModal: (modal: string) => void }) {
   const apps = useSetting('navbar.apps.enabled');
   const refresh = useSetting('navbar.refresh');
 
-  const settingsLabel = t('app.tabs.settings');
+  const { open: editing } = useEditorRoute();
 
-  const navbar = (
-    <div className="navbar-container absolute top-4 right-4 flex flex-col">
+  const settingsLabel = t('app.tabs.settings');
+  const hidden = hover && !editing;
+
+  return (
+    <ControlFrame
+      id="navbar"
+      className={cn('navbar-container z-20 flex flex-col', hidden && revealArea)}
+    >
       <div
         className={cn(
           'navbar flex flex-row gap-2.5 animate-in fade-in duration-[2s] [&_button]:mt-0 [&_button]:cursor-pointer',
-          hover &&
-            'invisible opacity-0 transition-[visibility,opacity] duration-200 ease-linear group-hover:visible group-hover:opacity-100',
+          hidden && revealed,
         )}
       >
         {view && background && <Maximise />}
@@ -50,20 +55,10 @@ export function Navbar({ openModal }: { openModal: (modal: string) => void }) {
         {apps && <Apps />}
         {refresh && <Refresh />}
 
-        <NavbarButton label={t('widgets.editor.title')} onClick={() => navigate(editorPath())}>
-          <LayoutDashboardIcon className="topicons" />
-        </NavbarButton>
-
         <NavbarButton label={settingsLabel} onClick={() => openModal('mainModal')}>
           <SettingsIcon className="settings-icon topicons" />
         </NavbarButton>
       </div>
-    </div>
-  );
-
-  return hover ? (
-    <div className="navbar-hover group absolute top-0 right-0 h-[50px] w-[500px]">{navbar}</div>
-  ) : (
-    navbar
+    </ControlFrame>
   );
 }

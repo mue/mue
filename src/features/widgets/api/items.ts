@@ -10,15 +10,32 @@ import {
   type Settings,
 } from '@/lib/settings';
 
-import type { Column, PrimaryType, WidgetItem, WidgetType } from '@/features/widgets/settings';
+import {
+  isControl,
+  type Column,
+  type Position,
+  type PrimaryType,
+  type WidgetItem,
+  type WidgetType,
+} from '@/features/widgets/settings';
 
 export const EMBED_SIZE = { width: 400, height: 300 };
 export const COLUMNS: Column[] = ['left', 'center', 'right'];
 
 export const columnOf = (item: WidgetItem) => item.column ?? 'center';
-export const anchorOf = (item: WidgetItem) => item.position?.anchor ?? columnOf(item);
+export const isSide = (column: string): column is Column => {
+  return (COLUMNS as string[]).includes(column);
+};
 
-export const inColumn = (items: WidgetItem[], column: Column) => {
+export const anchorOf = (item: WidgetItem) => {
+  const column = columnOf(item);
+
+  return item.position?.anchor ?? (isSide(column) ? column : 'center');
+};
+
+const isPrimary = (type: WidgetType): type is PrimaryType => type !== 'embed' && type !== 'group';
+
+export const inColumn = (items: WidgetItem[], column: string) => {
   return items.filter((item) => item.position === null && columnOf(item) === column);
 };
 
@@ -26,7 +43,7 @@ const items = () => getSetting('widgets.items');
 const save = (next: WidgetItem[]) => setSetting('widgets.items', next);
 
 export const isShown = (state: Settings, { type, settings }: WidgetItem) => {
-  return settings !== null || (type !== 'embed' && state[type].enabled);
+  return settings !== null || (isPrimary(type) && state[type].enabled);
 };
 
 export function useShownWidgets() {
@@ -49,7 +66,7 @@ export function useShownWidgets() {
     const visible = JSON.parse(shown) as Record<PrimaryType, boolean>;
 
     return all.filter(
-      ({ type, settings }) => settings !== null || (type !== 'embed' && visible[type]),
+      ({ type, settings }) => settings !== null || (isPrimary(type) && visible[type]),
     );
   }, [all, shown]);
 }
@@ -72,7 +89,7 @@ function createCopy(type: WidgetType, settings: object): WidgetItem {
     width: type === 'embed' ? EMBED_SIZE.width : null,
     height: type === 'embed' ? EMBED_SIZE.height : null,
     settings: structuredClone(
-      type === 'embed' ? settings : { ...settings, enabled: true },
+      isPrimary(type) ? { ...settings, enabled: true } : settings,
     ) as Record<string, unknown>,
   };
 }
@@ -80,7 +97,7 @@ function createCopy(type: WidgetType, settings: object): WidgetItem {
 export function addWidget(type: WidgetType) {
   const primary = items().find((item) => item.id === type);
 
-  if (primary && type !== 'embed' && !isShown(settingsStore.getState(), primary)) {
+  if (primary && isPrimary(type) && !isShown(settingsStore.getState(), primary)) {
     setEnabled(type, true);
     return primary.id;
   }
@@ -111,7 +128,18 @@ export function duplicateWidget(id: string) {
     height,
   };
 
-  save(all.toSpliced(index + 1, 0, copy));
+  const state = settingsStore.getState();
+
+  const members = inColumn(all, id)
+    .filter((item) => type === 'group' && isShown(state, item))
+    .map((item) => ({
+      ...createCopy(item.type, item.settings ?? state[item.type]),
+      column: copy.id,
+      width: item.width,
+      height: item.height,
+    }));
+
+  save(all.toSpliced(index + 1, 0, copy, ...members));
   return copy.id;
 }
 
@@ -126,18 +154,24 @@ export function removeWidget(id: string) {
 
   const { type } = item;
 
-  if (item.settings === null && type !== 'embed') {
+  if (item.settings === null && isPrimary(type)) {
     setEnabled(type, false);
     return () => setEnabled(type, true);
   }
 
-  save(all.toSpliced(index, 1));
+  const members = new Set(type === 'group' ? inColumn(all, id).map((member) => member.id) : []);
+
+  const moveMembers = (list: WidgetItem[], column: string) => {
+    return list.map((other) => (members.has(other.id) ? { ...other, column } : other));
+  };
+
+  save(moveMembers(all.toSpliced(index, 1), 'center'));
 
   return () => {
     const current = items();
 
     if (!current.some((other) => other.id === id)) {
-      save(current.toSpliced(index, 0, item));
+      save(moveMembers(current, id).toSpliced(index, 0, item));
     }
   };
 }
@@ -149,7 +183,27 @@ export function updateWidget(
   return save(items().map((item) => (item.id === id ? { ...item, ...changes } : item)));
 }
 
-export function moveToColumn(id: string, index: number, column: Column = 'center') {
+export function placeAll(positions: Record<string, Position>) {
+  const ids = Object.keys(positions);
+
+  if (ids.some((id) => !isControl(id))) {
+    save(
+      items().map((item) => {
+        const position = positions[item.id];
+
+        return position ? { ...item, position } : item;
+      }),
+    );
+  }
+
+  const controls = Object.fromEntries(Object.entries(positions).filter(([id]) => isControl(id)));
+
+  if (Object.keys(controls).length) {
+    setSetting('widgets.controls', { ...getSetting('widgets.controls'), ...controls });
+  }
+}
+
+export function moveToColumn(id: string, index: number, column = 'center') {
   const state = settingsStore.getState();
   const moved = findWidget(id);
 
@@ -175,13 +229,13 @@ export function reorderWidgets(shown: WidgetItem[]) {
 }
 
 export const widgetZoom = (id: string, type: WidgetType) => {
-  return type === 'embed'
-    ? 100
-    : (readScoped(settingsStore.getState(), `${type}.zoom`, id) as number);
+  return isPrimary(type)
+    ? (readScoped(settingsStore.getState(), `${type}.zoom`, id) as number)
+    : 100;
 };
 
 export function setWidgetZoom(id: string, type: WidgetType, zoom: number) {
-  if (type !== 'embed') {
+  if (isPrimary(type)) {
     setSetting(`${type}.zoom`, zoom, id);
   }
 }

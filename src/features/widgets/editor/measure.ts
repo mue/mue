@@ -7,7 +7,11 @@ export type Rects = Record<string, Rect & { empty: boolean }>;
 export const screenSize = () => ({ width: window.innerWidth, height: window.innerHeight });
 
 export const widgetElement = (id: string) => {
-  return document.querySelector<HTMLElement>(`#widgets [data-widget='${CSS.escape(id)}']`);
+  const name = CSS.escape(id);
+
+  return document.querySelector<HTMLElement>(
+    `#widgets [data-widget='${name}'], [data-control='${name}']`,
+  );
 };
 
 export function measureWidget(id: string): Rect | null {
@@ -20,18 +24,6 @@ export function measureWidget(id: string): Rect | null {
   const { x, y, width, height } = element.getBoundingClientRect();
 
   return { x, y, width, height };
-}
-
-const PAGE_CONTROLS = ['.navbar', '.photoInformationHolder'];
-
-export function measureObstacles(widgets: { id: string }[]): Rect[] {
-  const controls = PAGE_CONTROLS.flatMap((selector) => {
-    const rect = document.querySelector(selector)?.getBoundingClientRect();
-
-    return rect?.width ? [rect] : [];
-  });
-
-  return [...controls, ...widgets.flatMap(({ id }) => measureWidget(id) ?? [])];
 }
 
 export function useWidgetRects(ids: string[]) {

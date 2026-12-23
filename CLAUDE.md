@@ -112,12 +112,14 @@ feature/
 
 ### Widgets (`src/features/widgets/`)
 
-`widgets.items` lists every widget: `position` is `null` when stacked in a `column` (`left`, `center` or `right`, centre when missing; array order) or `{ anchor, x, y }` with offsets measured inwards from one of nine anchors. The first widget of a type has the type as its id, `settings: null`, and uses the normal section with its `enabled` flag. Copies and embeds carry their own `settings`.
+`widgets.items` lists every widget: `position` is `null` when stacked in a `column` (`left`, `center`, `right` or the id of a `group` widget, centre when missing; array order) or `{ anchor, x, y }` with offsets measured inwards from one of nine anchors. The first widget of a type has the type as its id, `settings: null`, and uses the normal section with its `enabled` flag. Copies and embeds carry their own `settings`.
 
 - `api/items.ts` adds, duplicates, removes and moves widgets; `api/geometry.ts` holds the pure anchor, snapping and scaling maths
 - `editor/` is the on-page layout editor at `#/edit/<id>`, loaded on demand. It draws boxes over the live widgets rather than wrapping them
 - The editor shows only `toolbar.tsx` until a widget is selected, then `panel.tsx` beside it; both hide while dragging. Right-clicking opens only the menu. `undo.ts` records changes to the widget settings, one step per gesture. It is shared with the right-click menu (`components/widget-menu.tsx`) and forgets its steps when widgets change outside the editor
 - Everything that can be dragged also has a button in `layout-section.tsx`; `pinTo` in `api/geometry.ts` keeps pinned widgets clear of the navbar and each other
+- `widgets.controls` holds the positions of the navbar, photo information and edit button. They render in a `ControlFrame` and can be moved in the editor like widgets
+- `editor/push.ts` moves other free widgets out of the way (`widgets.push`), live while dragging. Stacked widgets stay put. Call `settle(id)` after anything that moves or resizes a widget in the editor
 - `widget-types.ts` lists the types. A new type also needs an entry in `widgets.tsx` and `options/widget-options.tsx`
 - Option pages render both in settings (`#/settings/widgets/<id>/<page>`) and in the editor panel, where `in-data-compact:` classes apply
 - Widgets must not position themselves. `in-data-sized:` applies when the user has set a width

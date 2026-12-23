@@ -17,6 +17,7 @@ import { DateWidget } from '@/features/time/date';
 import { inColumn, useShownWidgets } from '@/features/widgets/api/items';
 import { Embed } from '@/features/widgets/components/embed';
 import { WidgetFrame } from '@/features/widgets/components/widget-frame';
+import { WidgetGroup } from '@/features/widgets/components/widget-group';
 import { useEditorRoute } from '@/features/widgets/editor/route';
 import { widgetUndo } from '@/features/widgets/editor/undo';
 import type { WidgetItem, WidgetType } from '@/features/widgets/settings';
@@ -24,7 +25,7 @@ import type { WidgetItem, WidgetType } from '@/features/widgets/settings';
 const Weather = lazy(() => import('@/features/weather/weather'));
 const Editor = lazy(() => import('@/features/widgets/editor/editor'));
 
-const components: Record<WidgetType, ComponentType> = {
+const components: Record<Exclude<WidgetType, 'group'>, ComponentType> = {
   search: Search,
   greeting: Greeting,
   time: Clock,
@@ -72,6 +73,18 @@ export function Widgets() {
   }, []);
 
   const renderWidget = (item: WidgetItem) => {
+    if (item.type === 'group') {
+      const members = inColumn(shown, item.id);
+
+      return (
+        <WidgetFrame key={item.id} item={item} editing={editing}>
+          <WidgetGroup empty={members.length === 0} editing={editing}>
+            {members.map(renderWidget)}
+          </WidgetGroup>
+        </WidgetFrame>
+      );
+    }
+
     const Component = components[item.type];
 
     return (
@@ -84,7 +97,12 @@ export function Widgets() {
   };
 
   const sides = SIDE_NAMES.map((side) => ({ side, items: inColumn(shown, side) }));
-  const stacked = new Set(sides.flatMap(({ items }) => items));
+  const groups = shown.filter(({ type }) => type === 'group');
+
+  const stacked = new Set([
+    ...sides.flatMap(({ items }) => items),
+    ...groups.flatMap(({ id }) => inColumn(shown, id)),
+  ]);
 
   return (
     <>

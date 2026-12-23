@@ -10,6 +10,7 @@ import {
   inColumn,
   isShown,
   moveToColumn,
+  placeAll,
   removeWidget,
   reorderWidgets,
   updateWidget,
@@ -114,7 +115,52 @@ describe('removing widgets', () => {
   });
 });
 
+describe('groups', () => {
+  const members = (id: string) =>
+    inColumn(getSetting('widgets.items'), id).map((item) => item.type);
+
+  it('hold widgets, and let go of them when removed', () => {
+    const group = addWidget('group');
+
+    moveToColumn('time', 0, group);
+    moveToColumn('quote', 0, group);
+    expect(members(group)).toEqual(['quote', 'time']);
+
+    const undo = removeWidget(group);
+
+    expect(findWidget('time')?.column).toBe('center');
+
+    undo();
+    expect(members(group)).toEqual(['quote', 'time']);
+  });
+
+  it('are duplicated with what is in them', () => {
+    const group = addWidget('group');
+
+    setSetting('group.description', 'Clocks', group);
+    moveToColumn('time', 0, group);
+
+    const copy = duplicateWidget(group)!;
+
+    expect(getSetting('group.description', copy)).toBe('Clocks');
+    expect(members(copy)).toEqual(['time']);
+    expect(members(group)).toEqual(['time']);
+  });
+});
+
 describe('ordering', () => {
+  it('places widgets and page controls together', () => {
+    const position = { anchor: 'top', x: 0, y: 40 } as const;
+
+    placeAll({ time: position, navbar: position });
+
+    expect(findWidget('time')?.position).toEqual(position);
+    expect(getSetting('widgets.controls')).toMatchObject({
+      navbar: position,
+      photo: { anchor: 'bottom-left' },
+    });
+  });
+
   it('moves widgets within and into the column', () => {
     moveToColumn('quote', 0);
     expect(column()).toEqual(['quote', 'greeting', 'time']);

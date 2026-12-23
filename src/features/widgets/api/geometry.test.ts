@@ -7,11 +7,13 @@ import {
   keepOnScreen,
   moveBy,
   nearestAnchor,
+  nearestClear,
   overlaps,
   pinTo,
   placeBeside,
   pinnedPoint,
   positionOf,
+  pushAway,
   scaleRatio,
   snapLines,
   snapRect,
@@ -144,6 +146,38 @@ describe('scaling', () => {
     expect(pinned).toEqual({ x: 100, y: 100 });
     expect(scaleRatio(pinned, { x: 200, y: 150 }, { x: 300, y: 200 })).toBe(2);
     expect(scaleRatio(pinned, { x: 200, y: 150 }, { x: 0, y: 0 })).toBe(0);
+  });
+});
+
+describe('pushing', () => {
+  it('moves a widget the shortest way out of the others', () => {
+    expect(nearestClear(box(100, 130), [box(100, 100)], screen)).toEqual(box(100, 158));
+    expect(nearestClear(box(100, 200), [box(100, 100)], screen)).toEqual(box(100, 200));
+  });
+
+  it('stays on screen', () => {
+    expect(nearestClear(box(0, 0), [box(0, 10)], screen)).toEqual(box(0, 68));
+  });
+
+  it('pushes a chain of widgets along', () => {
+    const others = [
+      { id: 'a', rect: box(100, 140) },
+      { id: 'b', rect: box(100, 195) },
+      { id: 'far', rect: box(900, 700) },
+    ];
+
+    const { rect, pushed } = pushAway(box(100, 100), [], others, screen);
+
+    expect(rect).toEqual(box(100, 100));
+
+    expect(pushed).toEqual([
+      { id: 'a', rect: box(100, 158) },
+      { id: 'b', rect: box(100, 216) },
+    ]);
+  });
+
+  it('goes around stacked widgets instead of pushing them', () => {
+    expect(pushAway(box(500, 390), [box(500, 400, 200)], [], screen).rect).toEqual(box(500, 342));
   });
 });
 

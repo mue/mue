@@ -3,6 +3,7 @@ import {
   AppWindowIcon,
   CalendarDaysIcon,
   CloudIcon,
+  GroupIcon,
   HandIcon,
   LinkIcon,
   MessageSquareTextIcon,
@@ -29,6 +30,7 @@ export const WIDGET_TYPES: Record<WidgetType, Definition> = {
   search: { icon: SearchIcon, title: 'search.settings.title', resizableWidth: true },
   weather: { icon: CloudIcon, title: 'weather.settings.title', resizableWidth: false },
   embed: { icon: AppWindowIcon, title: 'embed.settings.title', resizableWidth: true },
+  group: { icon: GroupIcon, title: 'group.settings.title', resizableWidth: false },
 };
 
 export const WIDGET_TYPE_NAMES = Object.keys(WIDGET_TYPES) as WidgetType[];
@@ -47,6 +49,10 @@ export function useWidgetNames() {
 
     if (item.type === 'embed' && item.settings?.name) {
       return String(item.settings.name);
+    }
+
+    if (item.type === 'group' && item.settings?.description) {
+      return String(item.settings.description);
     }
 
     const title = t(WIDGET_TYPES[item.type].title);

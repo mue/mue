@@ -12,7 +12,7 @@ import { WIDGET_TYPES } from '@/features/widgets/widget-types';
 export type Handle = { x: -1 | 0 | 1; y: -1 | 0 | 1 };
 
 type Props = {
-  item: WidgetItem;
+  item?: WidgetItem;
   name: string;
   rect: Rect;
   selected: boolean;
@@ -28,6 +28,11 @@ const SIDES = { start: [1], middle: [-1, 1], end: [-1] } as const;
 
 function handlesFor(item: WidgetItem): Handle[] {
   const { type } = item;
+
+  if (type === 'group') {
+    return [];
+  }
+
   const [horizontal, vertical] = edgesOf(anchorOf(item));
   const columns = SIDES[horizontal];
   const rows = SIDES[vertical];
@@ -65,39 +70,50 @@ export function WidgetBox({
 }: Props) {
   const t = useT();
 
+  const button = (
+    <button
+      type="button"
+      aria-label={name}
+      aria-pressed={selected}
+      onPointerDown={onMoveStart}
+      onMouseDown={(event) => {
+        if (event.button === 2) {
+          event.preventDefault();
+        }
+      }}
+      onKeyDown={onKeyDown}
+      onFocus={onSelect}
+      className={cn(
+        'absolute -inset-1.5 touch-none rounded-[10px] border-[1.5px] bg-transparent p-0 transition-[border-color,box-shadow] duration-150',
+        dragging ? 'cursor-grabbing' : 'cursor-grab',
+        selected
+          ? 'border-solid border-brand shadow-[0_0_0_1px_rgb(0_0_0/25%)]'
+          : empty
+            ? 'border-dashed border-white/70 hover:border-white'
+            : 'border-solid border-transparent hover:border-white hover:shadow-[0_0_0_1px_rgb(0_0_0/25%)]',
+      )}
+    />
+  );
+
   return (
     <div
-      className={cn('group absolute top-0 left-0', selected ? 'z-2' : 'z-1')}
+      className={cn(
+        'group absolute top-0 left-0',
+        item?.type === 'group' ? 'z-1' : selected ? 'z-3' : 'z-2',
+      )}
       style={{
         width: rect.width,
         height: rect.height,
         translate: `${rect.x}px ${rect.y}px`,
       }}
     >
-      <WidgetMenu id={item.id} onEdit={selected ? undefined : onSelect}>
-        <button
-          type="button"
-          aria-label={name}
-          aria-pressed={selected}
-          onPointerDown={onMoveStart}
-          onMouseDown={(event) => {
-            if (event.button === 2) {
-              event.preventDefault();
-            }
-          }}
-          onKeyDown={onKeyDown}
-          onFocus={onSelect}
-          className={cn(
-            'absolute -inset-1.5 touch-none rounded-[10px] border-[1.5px] bg-transparent p-0 transition-[border-color,box-shadow] duration-150',
-            dragging ? 'cursor-grabbing' : 'cursor-grab',
-            selected
-              ? 'border-solid border-brand shadow-[0_0_0_1px_rgb(0_0_0/25%)]'
-              : empty
-                ? 'border-dashed border-white/70 hover:border-white'
-                : 'border-solid border-transparent hover:border-white hover:shadow-[0_0_0_1px_rgb(0_0_0/25%)]',
-          )}
-        />
-      </WidgetMenu>
+      {item ? (
+        <WidgetMenu id={item.id} onEdit={selected ? undefined : onSelect}>
+          {button}
+        </WidgetMenu>
+      ) : (
+        button
+      )}
 
       <span
         className={cn(
@@ -109,7 +125,8 @@ export function WidgetBox({
         {name}
       </span>
 
-      {selected &&
+      {item &&
+        selected &&
         !dragging &&
         handlesFor(item).map((handle) => (
           <button

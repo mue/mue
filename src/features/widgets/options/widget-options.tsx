@@ -39,6 +39,9 @@ const components: Record<WidgetType, ComponentType<SectionProps>> = {
       default: m.WeatherOptions,
     })),
   ),
+  group: lazy(() =>
+    import('@/features/widgets/options/group-options').then((m) => ({ default: m.GroupOptions })),
+  ),
   embed: lazy(() =>
     import('@/features/widgets/options/embed-options').then((m) => ({ default: m.EmbedOptions })),
   ),

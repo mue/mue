@@ -9,7 +9,7 @@ import { appSettings, experimentalSettings } from '@/features/settings/app-setti
 import { statsSettings } from '@/features/stats/settings';
 import { dateSettings, timeSettings } from '@/features/time/settings';
 import { weatherSettings } from '@/features/weather/settings';
-import { embedSettings, widgetSettings } from '@/features/widgets/settings';
+import { embedSettings, groupSettings, widgetSettings } from '@/features/widgets/settings';
 
 export const schema = {
   app: appSettings,
@@ -18,6 +18,7 @@ export const schema = {
   date: dateSettings,
   embed: embedSettings,
   greeting: greetingSettings,
+  group: groupSettings,
   message: messageSettings,
   navbar: navbarSettings,
   quicklinks: quicklinksSettings,

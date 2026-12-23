@@ -8,7 +8,15 @@ export type PrimaryType =
   | 'message'
   | 'weather';
 
-export type WidgetType = PrimaryType | 'embed';
+export type WidgetType = PrimaryType | 'embed' | 'group';
+
+export const CONTROL_IDS = ['navbar', 'photo', 'edit'] as const;
+
+export type ControlId = (typeof CONTROL_IDS)[number];
+
+export const isControl = (id: string | null): id is ControlId => {
+  return (CONTROL_IDS as readonly (string | null)[]).includes(id);
+};
 
 export type Anchor =
   | 'top-left'
@@ -29,7 +37,7 @@ export type WidgetItem = {
   id: string;
   type: WidgetType;
   position: Position | null;
-  column?: Column;
+  column?: string;
   width: number | null;
   height: number | null;
   settings: Record<string, unknown> | null;
@@ -48,8 +56,22 @@ export const widgetSettings = {
     primary('quote'),
     primary('date'),
     primary('message'),
-    primary('weather', { anchor: 'bottom-right', x: 16, y: 16 }),
+    primary('weather', { anchor: 'bottom-right', x: 16, y: 76 }),
   ],
+  push: true,
+  controls: {
+    navbar: { anchor: 'top-right', x: 16, y: 16 },
+    photo: { anchor: 'bottom-left', x: 16, y: 16 },
+    edit: { anchor: 'bottom-right', x: 16, y: 16 },
+  } as Record<ControlId, Position>,
+};
+
+export const groupSettings = {
+  description: '',
+  descriptionSide: 'top' as 'top' | 'bottom' | 'left' | 'right',
+  background: 'glass' as 'glass' | 'colour' | 'none',
+  colour: '#1f2937',
+  direction: 'column' as 'column' | 'row',
 };
 
 export const embedSettings = {

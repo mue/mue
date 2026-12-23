@@ -5,6 +5,7 @@ import { navigate } from 'wouter/use-hash-location';
 import { WidgetScope } from '@/lib/settings';
 
 import { placementStyle } from '@/features/widgets/api/geometry';
+import { dragOffset } from '@/features/widgets/components/drag-offset';
 import { WidgetMenu } from '@/features/widgets/components/widget-menu';
 import { editorPath } from '@/features/widgets/editor/route';
 import type { WidgetItem } from '@/features/widgets/settings';
@@ -30,7 +31,8 @@ export function WidgetFrame({ item, editing, children }: Props) {
           data-widget={id}
           data-sized={width === null ? undefined : true}
           className={cn(
-            'flex max-w-full translate-x-[calc(var(--shift-x,0px)+var(--drag-x,0px))] translate-y-[calc(var(--shift-y,0px)+var(--drag-y,0px))] flex-col',
+            'flex max-w-full flex-col',
+            dragOffset,
             layer,
             width === null ? 'items-center' : 'items-stretch',
             position && 'absolute',

@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { navigate } from 'wouter/use-hash-location';
 
 import { useT } from '@/lib/i18n';
+import { getSetting, useSetting } from '@/lib/settings';
 
 import {
   columnIndex,
@@ -27,12 +28,15 @@ import {
   COLUMNS,
   columnOf,
   inColumn,
+  isSide,
   moveToColumn,
+  placeAll,
   setWidgetZoom,
   updateWidget,
   useShownWidgets,
   widgetZoom,
 } from '@/features/widgets/api/items';
+import { ControlPanel } from '@/features/widgets/editor/control-panel';
 import {
   measureWidget,
   screenSize,
@@ -40,6 +44,7 @@ import {
   widgetElement,
 } from '@/features/widgets/editor/measure';
 import { EditorPanel } from '@/features/widgets/editor/panel';
+import { settle, startPush } from '@/features/widgets/editor/push';
 import { editorPath } from '@/features/widgets/editor/route';
 import {
   MIN_HEIGHT,
@@ -52,17 +57,59 @@ import { trackPointer } from '@/features/widgets/editor/track-pointer';
 import { isTyping, useUndo } from '@/features/widgets/editor/use-undo';
 import { WidgetBox, type Handle } from '@/features/widgets/editor/widget-box';
 import { useWidgetActions } from '@/features/widgets/hooks';
-import type { Column, WidgetItem } from '@/features/widgets/settings';
+import {
+  CONTROL_IDS,
+  isControl,
+  type Column,
+  type Position,
+  type WidgetItem,
+} from '@/features/widgets/settings';
 import { useWidgetNames } from '@/features/widgets/widget-types';
 
-type Slot = { side: Column; index: number; line: number };
+type Slot = { column: string; index: number; line: Rect };
+type Movable = { id: string; name: string; position: Position | null; item?: WidgetItem };
 type Drag = { id: string; rect: Rect; guides: Guide[]; slot: Slot | null };
 
 const COLUMN_GAP = 10;
 const LEAVE_COLUMN = 60;
 const JOIN_COLUMN = 16;
 
-const LINE = { left: 'left-4', center: 'left-1/2 -translate-x-1/2', right: 'right-4' };
+const LINE = { width: 240, height: 4 };
+
+const contains = ({ x, y, width, height }: Rect, point: { x: number; y: number }) => {
+  return point.x >= x && point.x <= x + width && point.y >= y && point.y <= y + height;
+};
+
+const columnLine = (side: Column, y: number, screen: Size): Rect => {
+  const x = {
+    left: SCREEN_MARGIN,
+    center: (screen.width - LINE.width) / 2,
+    right: screen.width - SCREEN_MARGIN - LINE.width,
+  }[side];
+
+  return { x, y: y - LINE.height / 2, ...LINE };
+};
+
+function groupSlot(id: string, area: Rect, members: Rect[], point: { x: number; y: number }): Slot {
+  const row = getSetting('group.direction', id) === 'row';
+  const [start, length] = row ? (['x', 'width'] as const) : (['y', 'height'] as const);
+
+  const index = members.filter((rect) => rect[start] + rect[length] / 2 < point[start]).length;
+  const next = members[index];
+  const last = members.at(-1);
+
+  const at = next
+    ? next[start] - COLUMN_GAP
+    : last
+      ? last[start] + last[length] + COLUMN_GAP
+      : area[start] + area[length] / 2;
+
+  const line = row
+    ? { x: at - 2, y: area.y + 8, width: 4, height: area.height - 16 }
+    : { x: area.x + 8, y: at - 2, width: area.width - 16, height: 4 };
+
+  return { column: id, index, line };
+}
 
 const clamp = (value: number, min: number, max: number) => {
   return Math.round(Math.max(min, Math.min(max, value)));
@@ -83,7 +130,8 @@ export default function Editor({ selected }: { selected: string | null }) {
   const shown = useShownWidgets();
   const nameOf = useWidgetNames();
   const { remove } = useWidgetActions();
-  const rects = useWidgetRects(shown.map((item) => item.id));
+  const controls = useSetting('widgets.controls');
+  const rects = useWidgetRects([...shown.map((item) => item.id), ...CONTROL_IDS]);
 
   const [drag, setDrag] = useState<Drag | null>(null);
   const [guides, setGuides] = useState<Guide[]>([]);
@@ -92,12 +140,19 @@ export default function Editor({ selected }: { selected: string | null }) {
   const undo = useUndo();
 
   const current = shown.find((item) => item.id === selected);
-  const currentId = current?.id;
-  const slot = current && `${anchorOf(current)} ${current.position === null}`;
+  const control = isControl(selected) ? selected : null;
+  const currentId = current?.id ?? control;
+
+  const slot = current
+    ? `${current.position?.anchor} ${columnOf(current)}`
+    : control && controls[control].anchor;
+
   const moving = drag !== null || resizing;
 
   const taken = (top: boolean) => {
-    return shown.some(({ id }) => rects[id] && overlaps(rects[id], toolbarZone(top, screenSize())));
+    return [...shown.map((item) => item.id), ...CONTROL_IDS].some(
+      (id) => rects[id] && overlaps(rects[id], toolbarZone(top, screenSize())),
+    );
   };
 
   const toolbarOnTop = taken(false) && !taken(true);
@@ -156,25 +211,46 @@ export default function Editor({ selected }: { selected: string | null }) {
     });
   };
 
-  const startMove = (event: PointerEvent<HTMLElement>, item: WidgetItem) => {
-    const element = widgetElement(item.id);
-    const start = measureWidget(item.id);
+  const startMove = (event: PointerEvent<HTMLElement>, { id, item }: Movable) => {
+    const element = widgetElement(id);
+    const start = measureWidget(id);
 
     if (event.button !== 0 || !element || !start) {
       return;
     }
 
-    select(item.id);
+    select(id);
 
     const screen = screenSize();
-    const lines = snapLines(rectsExcept(item.id), screen);
+    const lines = snapLines(rectsExcept(id), screen);
+    const joinsGroups = item !== undefined && item.type !== 'group';
+    const push = startPush(id, joinsGroups);
+
     const columns = COLUMNS.map((side) => ({
       side,
-      rects: rectsExcept(item.id, inColumn(shown, side)),
-      reach: !item.position && columnOf(item) === side ? LEAVE_COLUMN : JOIN_COLUMN,
+      rects: rectsExcept(id, inColumn(shown, side)),
+      reach: item && !item.position && columnOf(item) === side ? LEAVE_COLUMN : JOIN_COLUMN,
     }));
 
-    const slotFor = (rect: Rect): Slot | null => {
+    const groups = shown.flatMap((group) => {
+      const area = joinsGroups && group.type === 'group' ? measureWidget(group.id) : null;
+
+      return area
+        ? [{ id: group.id, area, members: rectsExcept(id, inColumn(shown, group.id)) }]
+        : [];
+    });
+
+    const slotFor = (rect: Rect, point: { x: number; y: number }): Slot | null => {
+      const group = groups.find(({ area }) => contains(area, point));
+
+      if (group) {
+        return groupSlot(group.id, group.area, group.members, point);
+      }
+
+      if (!item) {
+        return null;
+      }
+
       for (const { side, rects: column, reach } of columns) {
         const index = columnIndex(rect, column, screen, reach, side);
 
@@ -191,22 +267,33 @@ export default function Editor({ selected }: { selected: string | null }) {
             ? last.y + last.height + COLUMN_GAP
             : screen.height / 2;
 
-        return { side, index, line };
+        return { column: side, index, line: columnLine(side, line, screen) };
       }
 
       return null;
     };
 
     let result: Drag | null = null;
+    let free = false;
 
     trackPointer(
       event,
       (move) => {
         const moved = keepOnScreen({ ...start, x: start.x + move.x, y: start.y + move.y }, screen);
-        const slot = move.free ? null : slotFor(moved);
-        const snapped = move.free || slot ? { rect: moved, guides: [] } : snapRect(moved, lines);
+        const point = { x: event.clientX + move.x, y: event.clientY + move.y };
+        const slot = move.free ? null : slotFor(moved, point);
 
-        result = { id: item.id, ...snapped, slot };
+        if (move.free || slot) {
+          push.clear();
+          result = { id, rect: moved, guides: [], slot };
+        } else {
+          const snapped = snapRect(moved, lines);
+          const rect = push.preview(snapped.rect) ?? snapped.rect;
+
+          result = { id, rect, guides: rect === snapped.rect ? snapped.guides : [], slot };
+        }
+
+        free = move.free;
 
         element.style.setProperty('--drag-x', `${result.rect.x - start.x}px`);
         element.style.setProperty('--drag-y', `${result.rect.y - start.y}px`);
@@ -217,14 +304,20 @@ export default function Editor({ selected }: { selected: string | null }) {
         element.style.removeProperty('--drag-y');
         setDrag(null);
 
+        push.end(finished);
+
         if (!finished || !result) {
           return;
         }
 
         if (result.slot) {
-          moveToColumn(item.id, result.slot.index, result.slot.side);
+          moveToColumn(id, result.slot.index, result.slot.column);
         } else {
-          updateWidget(item.id, { position: positionOf(result.rect, screen) });
+          placeAll({ [id]: positionOf(result.rect, screen) });
+        }
+
+        if (!free) {
+          settle(id);
         }
       },
     );
@@ -244,6 +337,11 @@ export default function Editor({ selected }: { selected: string | null }) {
     const lines = snapLines(rectsExcept(id), screen);
     const pinned = pinnedPoint(start, anchor);
     const zoom = widgetZoom(id, type);
+    const push = startPush(id);
+
+    const pushOthers = () => {
+      requestAnimationFrame(() => push.preview(item.position && measureWidget(id)));
+    };
 
     const corner = {
       x: handle.x > 0 ? start.x + start.width : start.x,
@@ -265,6 +363,7 @@ export default function Editor({ selected }: { selected: string | null }) {
       event,
       (move) => {
         setResizing(true);
+        pushOthers();
 
         if (type !== 'embed' && handle.x && handle.y) {
           const pointer = { x: corner.x + move.x, y: corner.y + move.y };
@@ -291,19 +390,24 @@ export default function Editor({ selected }: { selected: string | null }) {
 
         setGuides([...(across?.guides ?? []), ...(down?.guides ?? [])]);
       },
-      () => {
+      (finished) => {
         setGuides([]);
         setResizing(false);
+        push.end(finished);
+
+        if (finished) {
+          settle(id);
+        }
       },
     );
   };
 
-  const nudge = (event: KeyboardEvent<HTMLElement>, item: WidgetItem) => {
+  const nudge = (event: KeyboardEvent<HTMLElement>, { id, item, position }: Movable) => {
     const box = event.currentTarget;
 
-    if (event.key === 'Delete' || event.key === 'Backspace') {
+    if (item && (event.key === 'Delete' || event.key === 'Backspace')) {
       event.preventDefault();
-      remove(item.id);
+      remove(id);
       return;
     }
 
@@ -322,20 +426,38 @@ export default function Editor({ selected }: { selected: string | null }) {
     event.preventDefault();
     const [x, y] = direction as [number, number];
 
-    if (item.position) {
-      updateWidget(item.id, { position: moveBy(item.position, x * step, y * step) });
+    if (position) {
+      placeAll({ [id]: moveBy(position, x * step, y * step) });
+      settle(id);
       return;
     }
 
-    const side = columnOf(item);
-    const target = COLUMNS[COLUMNS.indexOf(side) + x];
-    const index = x ? Infinity : inColumn(shown, side).indexOf(item) + y;
+    if (!item) {
+      return;
+    }
+
+    const column = columnOf(item);
+    const across = isSide(column) && x !== 0;
+    const target = across ? COLUMNS[COLUMNS.indexOf(column) + x] : column;
+    const index = across ? Infinity : inColumn(shown, column).indexOf(item) + (y || x);
 
     if (target && index >= 0) {
-      moveToColumn(item.id, index, target);
+      moveToColumn(id, index, target);
+      settle(id);
       requestAnimationFrame(() => box.focus());
     }
   };
+
+  const controlNames = {
+    navbar: t('navbar.settings.title'),
+    photo: t('widgets.editor.photo'),
+    edit: t('widgets.editor.edit_button'),
+  };
+
+  const movables: Movable[] = [
+    ...CONTROL_IDS.map((id) => ({ id, name: controlNames[id], position: controls[id] })),
+    ...shown.map((item) => ({ id: item.id, name: nameOf(item.id), position: item.position, item })),
+  ];
 
   return createPortal(
     <>
@@ -348,26 +470,27 @@ export default function Editor({ selected }: { selected: string | null }) {
           className="absolute inset-0 cursor-default border-0 bg-transparent p-0"
         />
 
-        {shown.map((item) => {
-          const rect = drag?.id === item.id ? drag.rect : rects[item.id];
+        {movables.map((movable) => {
+          const { id, item, name } = movable;
+          const rect = drag?.id === id ? drag.rect : rects[id];
 
-          if (!rect) {
+          if (!rect?.width) {
             return null;
           }
 
           return (
             <WidgetBox
-              key={item.id}
+              key={id}
               item={item}
-              name={nameOf(item.id)}
+              name={name}
               rect={rect}
-              selected={item.id === selected}
-              dragging={drag?.id === item.id}
-              empty={rects[item.id]?.empty ?? false}
-              onMoveStart={(event) => startMove(event, item)}
-              onResizeStart={(event, handle) => startResize(event, item, handle)}
-              onKeyDown={(event) => nudge(event, item)}
-              onSelect={() => select(item.id)}
+              selected={id === selected}
+              dragging={drag?.id === id}
+              empty={rects[id]?.empty ?? false}
+              onMoveStart={(event) => startMove(event, movable)}
+              onResizeStart={(event, handle) => item && startResize(event, item, handle)}
+              onKeyDown={(event) => nudge(event, movable)}
+              onSelect={() => select(id)}
             />
           );
         })}
@@ -375,15 +498,19 @@ export default function Editor({ selected }: { selected: string | null }) {
         {[...(drag?.guides ?? []), ...guides].map(({ axis, at }) => (
           <div
             key={`${axis}${at}`}
-            className={`pointer-events-none absolute z-3 bg-brand ${axis === 'x' ? 'inset-y-0 w-px' : 'inset-x-0 h-px'}`}
+            className={`pointer-events-none absolute z-4 bg-brand ${axis === 'x' ? 'inset-y-0 w-px' : 'inset-x-0 h-px'}`}
             style={axis === 'x' ? { left: at } : { top: at }}
           />
         ))}
 
         {drag?.slot && (
           <div
-            className={`pointer-events-none absolute z-3 h-1 w-60 -translate-y-1/2 rounded-full bg-brand ${LINE[drag.slot.side]}`}
-            style={{ top: drag.slot.line }}
+            className="pointer-events-none absolute top-0 left-0 z-4 rounded-full bg-brand"
+            style={{
+              width: drag.slot.line.width,
+              height: drag.slot.line.height,
+              translate: `${drag.slot.line.x}px ${drag.slot.line.y}px`,
+            }}
           />
         )}
       </div>
@@ -398,12 +525,26 @@ export default function Editor({ selected }: { selected: string | null }) {
         />
       )}
 
+      {control && place && (
+        <ControlPanel
+          key={control}
+          id={control}
+          title={controlNames[control]}
+          place={place}
+          hidden={moving}
+          onSelect={select}
+        />
+      )}
+
       <EditorToolbar
         undo={undo}
         top={toolbarOnTop}
         hidden={moving}
-        showHint={!current}
-        onAdd={select}
+        showHint={!currentId}
+        onAdd={(id) => {
+          select(id);
+          settle(id);
+        }}
       />
     </>,
     document.body,

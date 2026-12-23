@@ -13,6 +13,7 @@ import { Actions } from '@/features/background/components/photo-actions';
 import { Credit } from '@/features/background/components/photo-credit';
 import type { Info } from '@/features/background/components/photo-info';
 import { Metadata } from '@/features/background/components/photo-metadata';
+import { ControlFrame } from '@/features/widgets/components/control-frame';
 
 const LocationMap = lazy(() => import('@/features/background/components/location-map'));
 
@@ -67,7 +68,10 @@ function PhotoInformation({ info }: { info: Info }) {
   const revealAt = (index: number) => cn(reveal, delays[index]);
 
   return (
-    <div className="photoInformationHolder group/photo absolute bottom-4 left-4 flex flex-col-reverse">
+    <ControlFrame
+      id="photo"
+      className="photoInformationHolder group/photo z-10 flex flex-col-reverse"
+    >
       <Modal open={modal === 'share'} onClose={close} title={t('quote.widget.share')}>
         <ShareModal data={info.photoURL || info.url || ''} modalClose={close} />
       </Modal>
@@ -151,7 +155,7 @@ function PhotoInformation({ info }: { info: Info }) {
           </div>
         </div>
       )}
-    </div>
+    </ControlFrame>
   );
 }
 
