@@ -11,15 +11,19 @@ import { TodoMenu } from '@/features/todo/todo-menu';
 import { keepsBrowserMenu } from '@/features/widgets/api/browser-menu';
 import { besideNavbar, clearOfControls, placementStyle } from '@/features/widgets/api/geometry';
 import { columnOf, isSide } from '@/features/widgets/api/items';
+import { CardMenu } from '@/features/widgets/components/card-menu';
 import { dragOffset } from '@/features/widgets/components/drag-offset';
 import { WidgetMenu } from '@/features/widgets/components/widget-menu';
 import { editorPath } from '@/features/widgets/editor/route';
 import type { WidgetItem, WidgetType } from '@/features/widgets/settings';
 
 const MENUS: Partial<Record<WidgetType, ReactNode>> = {
+  countdown: <CardMenu />,
+  news: <CardMenu />,
   notes: <NotesMenu />,
   quote: <QuoteMenu />,
   search: <SearchMenu />,
+  time: <CardMenu />,
   todo: <TodoMenu />,
 };
 

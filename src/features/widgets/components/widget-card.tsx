@@ -4,10 +4,11 @@ import type { ReactNode } from 'react';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
-import { CardTitle } from '@/features/widgets/components/card-title';
+import { CardTitle, type CardType } from '@/features/widgets/components/card-title';
 
 type Props = {
-  type: 'notes' | 'todo';
+  type: CardType;
+  fallback?: string;
   subtitle?: string;
   zoom: number;
   actions?: ReactNode;
@@ -15,11 +16,20 @@ type Props = {
   children: ReactNode;
 };
 
-export function WidgetCard({ type, subtitle, zoom, actions, className, children }: Props) {
+export function WidgetCard({
+  type,
+  fallback,
+  subtitle,
+  zoom,
+  actions,
+  className,
+  children,
+}: Props) {
   const t = useT();
   const name = useSetting(`${type}.name`);
 
-  const title = name || t(`${type}.settings.title`);
+  const defaultTitle = fallback ?? t(`${type}.settings.title`);
+  const title = name || defaultTitle;
 
   return (
     <section
@@ -32,7 +42,7 @@ export function WidgetCard({ type, subtitle, zoom, actions, className, children 
     >
       <div className="flex min-h-8 items-center gap-0.5 py-2 ps-4 pe-2">
         <div className="me-auto flex min-w-0 flex-1 cursor-default items-center gap-3 select-none">
-          <CardTitle type={type} name={name} title={title} />
+          <CardTitle type={type} name={name} title={title} fallback={defaultTitle} />
 
           {subtitle && (
             <span className="subtitle shrink-0 text-[13px] text-glass-muted">{subtitle}</span>

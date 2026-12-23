@@ -1,6 +1,7 @@
 import { ColourPicker } from '@/components/settings/controls/colour-picker';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Segmented } from '@/components/settings/controls/segmented';
+import { Text } from '@/components/settings/controls/text';
 import { Group } from '@/components/settings/group';
 import { PreferencesWrapper, ZoomRow } from '@/components/settings/preferences-wrapper';
 import { WidgetPreview } from '@/components/settings/preview';
@@ -10,6 +11,7 @@ import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
 import { Clock } from '@/features/time/clock';
+import { CityOptions } from '@/features/time/options/city-options';
 import timezones from '@/features/time/timezones.json';
 import { WidgetHeader } from '@/features/widgets/options/widget-header';
 
@@ -34,6 +36,9 @@ export function TimeOptions() {
 
   const type = t('time.settings.type.title');
   const timezone = t('settings.advanced.timezone.title');
+  const world = timeType === 'world';
+  const nameTitle = t('embed.settings.name');
+  const layoutTitle = t('time.settings.world.layout.title');
   const vertical = timeType === 'verticalClock';
   const digital = t('time.settings.digital.title');
 
@@ -56,26 +61,55 @@ export function TimeOptions() {
                 { value: 'analogue', text: t('time.settings.analogue.title') },
                 { value: 'percentageComplete', text: t('time.settings.percentage_complete') },
                 { value: 'verticalClock', text: t('time.settings.vertical_clock.title') },
+                { value: 'world', text: t('time.settings.world.title') },
               ]}
             />
           </Row>
 
-          <Row title={timezone} description={t('time.settings.timezone.description')}>
-            <Dropdown
-              label={timezone}
-              name="time.timezone"
-              searchable
-              items={[
-                { value: 'auto', text: t('time.settings.timezone.same') },
-                ...timezones.map((zone) => ({ value: zone, text: zone })),
-              ]}
+          {!world && (
+            <Row title={timezone} description={t('time.settings.timezone.description')}>
+              <Dropdown
+                label={timezone}
+                name="time.timezone"
+                searchable
+                items={[
+                  { value: 'auto', text: t('time.settings.timezone.same') },
+                  ...timezones.map((zone) => ({ value: zone, text: zone })),
+                ]}
+              />
+            </Row>
+          )}
+
+          {world && (
+            <Row title={layoutTitle}>
+              <Segmented
+                name="time.worldLayout"
+                label={layoutTitle}
+                options={[
+                  { value: 'list', label: t('time.settings.world.layout.options.list') },
+                  { value: 'row', label: t('time.settings.world.layout.options.row') },
+                ]}
+              />
+            </Row>
+          )}
+
+          <Row
+            title={nameTitle}
+            description={world ? undefined : t('time.settings.name_description')}
+          >
+            <Text
+              label={nameTitle}
+              name="time.name"
+              placeholder={world ? t('time.settings.world.title') : undefined}
             />
           </Row>
 
           <ZoomRow name="time.zoom" />
         </Group>
 
-        {(timeType === 'digital' || vertical) && (
+        {world && <CityOptions />}
+
+        {(timeType === 'digital' || vertical || world) && (
           <Group title={digital}>
             <Row title={t('time.settings.digital.format')}>
               <Segmented

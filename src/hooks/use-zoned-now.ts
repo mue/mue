@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useSetting } from '@/lib/settings';
 import { convertTimezone } from '@/utils/date';
 
-function useAlignedNow(unit: number) {
+export function useAlignedNow(unit: number) {
   const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {

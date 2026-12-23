@@ -1,0 +1,128 @@
+import { cn } from 'cn';
+import { RefreshCwIcon } from 'lucide-react';
+import { navigate } from 'wouter/use-hash-location';
+
+import { GlassAction } from '@/components/ui/glass-action';
+import { useAlignedNow } from '@/hooks/use-zoned-now';
+import { useLanguage, useT } from '@/lib/i18n';
+import { useSetting, useWidgetScope } from '@/lib/settings';
+import { timeAgo } from '@/utils/units';
+
+import { pickHeadlines, useFeeds, type Headline } from '@/features/news/api/feeds';
+import { WidgetCard } from '@/features/widgets/components/widget-card';
+import { editorPath } from '@/features/widgets/editor/route';
+
+function HeadlineRow({ story, now }: { story: Headline; now: number }) {
+  const language = useLanguage();
+  const images = useSetting('news.images');
+
+  return (
+    <li>
+      <a
+        href={story.link}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex items-start gap-3 px-4 py-2.5 text-glass-foreground no-underline transition-colors duration-150 hover:bg-glass-foreground/8 focus-visible:ring-2 focus-visible:ring-glass-foreground focus-visible:ring-inset"
+      >
+        <span className="min-w-0 flex-1">
+          <span className="line-clamp-3 text-[14px] leading-snug font-medium wrap-anywhere">
+            {story.title}
+          </span>
+
+          <span className="mt-0.5 flex gap-1.5 text-[12px] text-glass-muted">
+            <span className="truncate">{story.source}</span>
+
+            {story.time !== null && (
+              <span className="shrink-0 before:me-1.5 before:content-['·']">
+                {timeAgo(story.time, now, language)}
+              </span>
+            )}
+          </span>
+        </span>
+
+        {images && story.image && (
+          <img
+            src={story.image}
+            alt=""
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            onError={(event) => (event.currentTarget.hidden = true)}
+            className="size-14 shrink-0 rounded-(--radius-control) object-cover"
+          />
+        )}
+      </a>
+    </li>
+  );
+}
+
+export function News() {
+  const t = useT();
+  const id = useWidgetScope();
+  const zoom = useSetting('news.zoom');
+  const sources = useSetting('news.feeds');
+  const count = useSetting('news.count');
+  const now = useAlignedNow(60_000).getTime();
+
+  const { feeds, loading, fetching, refresh } = useFeeds(sources);
+
+  const headlines = pickHeadlines(
+    sources.map(({ title }, index) => ({ source: title, stories: feeds[index] ?? [] })),
+    count,
+  );
+
+  const message = 'flex flex-col items-center gap-3 px-4 pt-2 pb-5 text-center text-glass-muted';
+
+  const button =
+    'cursor-pointer rounded-(--radius-control) border-0 bg-glass-foreground/10 px-3 py-1.5 text-[13px] font-medium text-glass-foreground [font-family:inherit] hover:bg-glass-foreground/20 focus-visible:ring-2 focus-visible:ring-glass-foreground';
+
+  return (
+    <WidgetCard
+      type="news"
+      zoom={zoom}
+      className="news"
+      subtitle={sources.length === 1 ? sources[0]!.title : undefined}
+      actions={
+        <GlassAction label={t('navbar.widget.refresh')} onClick={refresh} disabled={fetching}>
+          <RefreshCwIcon className={cn(fetching && 'animate-spin motion-reduce:animate-none')} />
+        </GlassAction>
+      }
+    >
+      {headlines.length > 0 ? (
+        <ul className="m-0 max-h-[60vh] list-none divide-y divide-glass-foreground/10 overflow-y-auto p-0 pb-1">
+          {headlines.map((story) => (
+            <HeadlineRow key={story.link} story={story} now={now} />
+          ))}
+        </ul>
+      ) : loading ? (
+        <div
+          role="status"
+          aria-label={t('app.loading')}
+          className="flex flex-col gap-4 px-4 pt-2 pb-5"
+        >
+          {[0, 1, 2].map((line) => (
+            <span
+              key={line}
+              className="block h-9 animate-pulse rounded-[6px] bg-glass-foreground/10 motion-reduce:animate-none"
+            />
+          ))}
+        </div>
+      ) : sources.length === 0 ? (
+        <div className={message}>
+          {t('news.widget.no_sources')}
+          <button type="button" className={button} onClick={() => navigate(editorPath(id))}>
+            {t('news.widget.choose')}
+          </button>
+        </div>
+      ) : (
+        <div className={message}>
+          {t('news.widget.failed')}
+          <button type="button" className={button} onClick={refresh}>
+            {t('news.widget.try_again')}
+          </button>
+        </div>
+      )}
+    </WidgetCard>
+  );
+}
+
+export default News;

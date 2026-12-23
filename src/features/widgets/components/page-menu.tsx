@@ -19,15 +19,11 @@ import { findSpace } from '@/features/widgets/editor/push';
 import { editorPath } from '@/features/widgets/editor/route';
 import { widgetUndo } from '@/features/widgets/editor/undo';
 import { useWidgetActions } from '@/features/widgets/hooks';
-import type { WidgetType } from '@/features/widgets/settings';
-import {
-  WIDGET_CATEGORIES,
-  WIDGET_TYPE_NAMES,
-  WIDGET_TYPES,
-} from '@/features/widgets/widget-types';
+import { WIDGET_CHOICES, type WidgetChoice } from '@/features/widgets/widget-types';
 
-const startsEmpty = (id: string, type: WidgetType) => {
+const startsEmpty = (id: string, type: WidgetChoice) => {
   switch (type) {
+    case 'countdown':
     case 'embed':
     case 'group':
       return true;
@@ -47,7 +43,7 @@ export function PageMenu({ onAdd, children }: Props) {
   const { add } = useWidgetActions();
   const canUndo = useStore(widgetUndo.steps, ({ recent }) => recent > 0);
 
-  const addToPage = (type: WidgetType) => {
+  const addToPage = (type: WidgetChoice) => {
     const id = widgetUndo.run(() => add(type));
 
     if (onAdd) {
@@ -80,20 +76,18 @@ export function PageMenu({ onAdd, children }: Props) {
 
             <ContextMenu.Portal>
               <ContextMenu.SubContent className={menuContent} collisionPadding={8}>
-                {WIDGET_CATEGORIES.map((category, index) => (
+                {WIDGET_CHOICES.map(({ category, choices }, index) => (
                   <Fragment key={category}>
                     {index > 0 && <ContextMenu.Separator className={menuSeparator} />}
 
-                    {WIDGET_TYPE_NAMES.filter(
-                      (type) => WIDGET_TYPES[type].category === category,
-                    ).map((type) => (
+                    {choices.map(({ id, icon, title }) => (
                       <ContextMenu.Item
-                        key={type}
+                        key={id}
                         className={menuEntry}
-                        onSelect={() => addToPage(type)}
+                        onSelect={() => addToPage(id)}
                       >
-                        {createElement(WIDGET_TYPES[type].icon)}
-                        {t(WIDGET_TYPES[type].title)}
+                        {createElement(icon)}
+                        {t(title)}
                       </ContextMenu.Item>
                     ))}
                   </Fragment>

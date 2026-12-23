@@ -5,10 +5,11 @@ import { useZonedNow } from '@/hooks/use-zoned-now';
 import { useSetting } from '@/lib/settings';
 
 import { clockParts, clockText, dayPercentage } from '@/features/time/format';
+import { WorldClock } from '@/features/time/world-clock';
 
 const AnalogClock = lazy(() => import('@/features/time/components/analog-clock'));
 
-export function Clock({ preview = false }: { preview?: boolean }) {
+function ClockFace({ preview }: { preview: boolean }) {
   const enabled = useSetting('time.enabled');
   const type = useSetting('time.type');
   const zoom = useSetting('time.zoom');
@@ -32,6 +33,10 @@ export function Clock({ preview = false }: { preview?: boolean }) {
 
   if (!enabled && !preview) {
     return null;
+  }
+
+  if (type === 'world') {
+    return <WorldClock settings={settings} zoom={zoom} />;
   }
 
   if (type === 'analogue') {
@@ -82,5 +87,28 @@ export function Clock({ preview = false }: { preview?: boolean }) {
       {percentage ? dayPercentage(now, locale) : clockText(parts)}
       <span className="ampm text-[0.5em]">{percentage ? '' : parts.ampm}</span>
     </span>
+  );
+}
+
+export function Clock({ preview = false }: { preview?: boolean }) {
+  const name = useSetting('time.name');
+  const zoom = useSetting('time.zoom');
+  const named = useSetting('time.type') !== 'world' && name !== '';
+
+  if (!named) {
+    return <ClockFace preview={preview} />;
+  }
+
+  return (
+    <div className="flex flex-col items-center">
+      <ClockFace preview={preview} />
+
+      <span
+        className="clock-name cursor-default leading-[1.3] font-medium select-none"
+        style={{ fontSize: `${0.8 * (zoom / 100)}em` }}
+      >
+        {name}
+      </span>
+    </div>
   );
 }

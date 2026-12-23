@@ -1,9 +1,11 @@
 import { unsetFont } from '@/features/settings/app-settings';
+import type { City } from '@/features/time/cities';
 
 export const timeSettings = {
   enabled: true,
   zoom: 100,
-  type: 'digital' as 'digital' | 'analogue' | 'percentageComplete' | 'verticalClock',
+  name: '',
+  type: 'digital' as 'digital' | 'analogue' | 'percentageComplete' | 'verticalClock' | 'world',
   format: 'twentyfourhour' as 'twentyfourhour' | 'twelvehour',
   timezone: 'auto',
   seconds: false,
@@ -16,6 +18,12 @@ export const timeSettings = {
     minuteMarks: false,
     round: false,
   },
+  cities: [
+    { id: 'london', zone: 'Europe/London', name: '' },
+    { id: 'new-york', zone: 'America/New_York', name: '' },
+    { id: 'tokyo', zone: 'Asia/Tokyo', name: '' },
+  ] as City[],
+  worldLayout: 'list' as 'list' | 'row',
   verticalColours: { hour: '#ffffff', minute: '#ffffff', second: '#ffffff' },
   font: unsetFont,
   colour: '',

@@ -32,6 +32,8 @@ const WIDGET_SECTIONS = [
   'weather',
   'notes',
   'todo',
+  'countdown',
+  'news',
 ];
 
 const SETTINGS_SECTIONS = ['widgets', 'background', 'appearance', 'general', 'stats', 'about'];

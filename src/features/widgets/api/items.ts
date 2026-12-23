@@ -36,8 +36,11 @@ export const anchorOf = (item: WidgetItem) => {
 export const isPrimary = (type: WidgetType): type is PrimaryType =>
   type !== 'embed' && type !== 'group';
 
-export const isCard = (type: WidgetType): type is 'notes' | 'todo' =>
-  type === 'notes' || type === 'todo';
+const CARDS = ['notes', 'todo', 'countdown', 'news'] as const satisfies PrimaryType[];
+
+export const isCard = (type: WidgetType): type is (typeof CARDS)[number] => {
+  return (CARDS as readonly WidgetType[]).includes(type);
+};
 
 export const inColumn = (items: WidgetItem[], column: string) => {
   return items.filter((item) => item.position === null && columnOf(item) === column);
@@ -64,6 +67,8 @@ export function useShownWidgets() {
     weather: useSetting('weather.enabled'),
     notes: useSetting('notes.enabled'),
     todo: useSetting('todo.enabled'),
+    countdown: useSetting('countdown.enabled'),
+    news: useSetting('news.enabled'),
   };
 
   const shown = JSON.stringify(enabled);
@@ -101,6 +106,16 @@ function createCopy(type: WidgetType, settings: object): WidgetItem {
 }
 
 const defaultItem = (type: PrimaryType) => schema.widgets.items.find(({ id }) => id === type)!;
+
+export function addWorldClock() {
+  const copy = {
+    ...createCopy('time', { ...schema.time, type: 'world' }),
+    position: { anchor: 'left', x: 16, y: 0 } as Position,
+  };
+
+  save([...items(), copy]);
+  return copy.id;
+}
 
 export function addWidget(type: WidgetType) {
   const primary = items().find((item) => item.id === type);

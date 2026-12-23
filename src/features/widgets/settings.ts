@@ -8,7 +8,9 @@ export type PrimaryType =
   | 'message'
   | 'weather'
   | 'notes'
-  | 'todo';
+  | 'todo'
+  | 'countdown'
+  | 'news';
 
 export type WidgetType = PrimaryType | 'embed' | 'group';
 
@@ -61,6 +63,8 @@ export const widgetSettings = {
     primary('weather', { anchor: 'bottom-right', x: 16, y: 16 }),
     primary('notes', { anchor: 'top-right', x: 16, y: 80 }),
     primary('todo', { anchor: 'top-left', x: 16, y: 80 }),
+    primary('countdown', { anchor: 'left', x: 16, y: 0 }),
+    primary('news', { anchor: 'right', x: 16, y: 0 }),
   ],
   push: true,
   controls: {

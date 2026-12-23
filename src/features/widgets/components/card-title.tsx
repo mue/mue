@@ -6,9 +6,11 @@ import { useT } from '@/lib/i18n';
 import { useSettingActions, useWidgetScope } from '@/lib/settings';
 import { setRenaming, uiStore } from '@/lib/ui';
 
-type Props = { type: 'notes' | 'todo'; name: string; title: string };
+export type CardType = 'notes' | 'todo' | 'countdown' | 'news' | 'time';
 
-export function CardTitle({ type, name, title }: Props) {
+type Props = { type: CardType; name: string; title: string; fallback: string };
+
+export function CardTitle({ type, name, title, fallback }: Props) {
   const t = useT();
   const id = useWidgetScope();
   const { setSetting } = useSettingActions();
@@ -42,7 +44,7 @@ export function CardTitle({ type, name, title }: Props) {
         type="text"
         autoFocus
         defaultValue={name}
-        placeholder={t(`${type}.settings.title`)}
+        placeholder={fallback}
         aria-label={t('widgets.settings.rename')}
         maxLength={60}
         onFocus={(event) => event.target.select()}
@@ -57,6 +59,7 @@ export function CardTitle({ type, name, title }: Props) {
     <Hint label={t('widgets.settings.rename')}>
       <button
         type="button"
+        data-card-title
         onClick={() => setRenaming(id)}
         className={`${box} cursor-text truncate bg-transparent transition-colors duration-150 hover:bg-glass-foreground/10 focus-visible:ring-2 focus-visible:ring-glass-foreground`}
       >

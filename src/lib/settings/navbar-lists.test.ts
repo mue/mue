@@ -4,7 +4,8 @@ import { schema } from '@/lib/settings';
 import { fromLegacy } from '@/lib/settings/legacy';
 import { moveNavbarLists } from '@/lib/settings/navbar-lists';
 
-const older = schema.widgets.items.filter(({ id }) => id !== 'notes' && id !== 'todo');
+const moving = schema.widgets.items.filter(({ id }) => id === 'notes' || id === 'todo');
+const older = schema.widgets.items.filter((item) => !moving.includes(item));
 const todo = [{ value: 'Milk', done: false }];
 
 it('moves notes and todos from the navbar into widgets', () => {
@@ -19,7 +20,7 @@ it('moves notes and todos from the navbar into widgets', () => {
   expect(moved).toEqual({
     'settings:notes': { enabled: true, text: 'Remember' },
     'settings:todo': { enabled: false, items: todo },
-    'settings:widgets': { push: false, items: schema.widgets.items },
+    'settings:widgets': { push: false, items: [...older, ...moving] },
   });
 });
 

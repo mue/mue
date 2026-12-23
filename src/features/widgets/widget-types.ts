@@ -3,11 +3,14 @@ import {
   AppWindowIcon,
   CalendarDaysIcon,
   CloudIcon,
+  GlobeIcon,
   GroupIcon,
   HandIcon,
   LinkIcon,
   ListChecksIcon,
+  HourglassIcon,
   MessageSquareTextIcon,
+  NewspaperIcon,
   QuoteIcon,
   SearchIcon,
   StickyNoteIcon,
@@ -18,7 +21,7 @@ import { useT, type TranslationKey } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
 import { useShownWidgets } from '@/features/widgets/api/items';
-import type { WidgetType } from '@/features/widgets/settings';
+import type { WidgetItem, WidgetType } from '@/features/widgets/settings';
 
 export const WIDGET_CATEGORIES = ['time_weather', 'text', 'search_links', 'custom'] as const;
 
@@ -57,6 +60,18 @@ export const WIDGET_TYPES: Record<WidgetType, Definition> = {
   quote: {
     icon: QuoteIcon,
     title: 'quote.settings.title',
+    category: 'text',
+    resizableWidth: true,
+  },
+  countdown: {
+    icon: HourglassIcon,
+    title: 'countdown.settings.title',
+    category: 'time_weather',
+    resizableWidth: true,
+  },
+  news: {
+    icon: NewspaperIcon,
+    title: 'news.settings.title',
     category: 'text',
     resizableWidth: true,
   },
@@ -106,15 +121,44 @@ export const WIDGET_TYPES: Record<WidgetType, Definition> = {
 
 export const WIDGET_TYPE_NAMES = Object.keys(WIDGET_TYPES) as WidgetType[];
 
+export type WidgetChoice = WidgetType | 'world_clock';
+
+const WORLD_CLOCK = {
+  icon: GlobeIcon,
+  title: 'time.settings.world.title',
+  category: 'time_weather',
+} as const;
+
+const CHOICES = WIDGET_TYPE_NAMES.flatMap((type) => {
+  const choice = { id: type as WidgetChoice, ...WIDGET_TYPES[type] };
+
+  return type === 'time' ? [choice, { id: 'world_clock' as const, ...WORLD_CLOCK }] : [choice];
+});
+
+export const WIDGET_CHOICES = WIDGET_CATEGORIES.map((category) => ({
+  category,
+  choices: CHOICES.filter((choice) => choice.category === category),
+}));
+
+type Named = keyof ReturnType<typeof useNames>;
+
+function useNames() {
+  return {
+    notes: useSetting('notes.name'),
+    todo: useSetting('todo.name'),
+    countdown: useSetting('countdown.name'),
+    news: useSetting('news.name'),
+    time: useSetting('time.name'),
+  };
+}
+
 export function useWidgetNames() {
   const t = useT();
   const all = useSetting('widgets.items');
   const shown = useShownWidgets();
 
-  const names = {
-    notes: useSetting('notes.name'),
-    todo: useSetting('todo.name'),
-  };
+  const names = useNames();
+  const mainClock = useSetting('time.type');
 
   return (id: string) => {
     const item = all.find((other) => other.id === id);
@@ -127,8 +171,8 @@ export function useWidgetNames() {
       return String(item.settings.name);
     }
 
-    if (item.type === 'notes' || item.type === 'todo') {
-      const name = item.settings ? item.settings.name : names[item.type];
+    if (item.type in names) {
+      const name = item.settings ? item.settings.name : names[item.type as Named];
 
       if (name) {
         return String(name);
@@ -139,8 +183,15 @@ export function useWidgetNames() {
       return String(item.settings.description);
     }
 
-    const title = t(WIDGET_TYPES[item.type].title);
-    const index = shown.filter((other) => other.type === item.type).indexOf(item);
+    const isWorld = (other: WidgetItem) => {
+      return other.type === 'time' && (other.settings?.type ?? mainClock) === 'world';
+    };
+
+    const title = t(isWorld(item) ? WORLD_CLOCK.title : WIDGET_TYPES[item.type].title);
+
+    const index = shown
+      .filter((other) => other.type === item.type && isWorld(other) === isWorld(item))
+      .indexOf(item);
 
     return index > 0 ? `${title} ${index + 1}` : title;
   };

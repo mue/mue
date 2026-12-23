@@ -7,6 +7,7 @@ import { useSetting } from '@/lib/settings';
 import { resetStorage } from '@/lib/storage/persisted';
 import { uiStore } from '@/lib/ui';
 
+import { Countdown } from '@/features/countdown/countdown';
 import { Greeting } from '@/features/greeting/greeting';
 import { Message } from '@/features/message/message';
 import { Notes } from '@/features/notes/notes';
@@ -25,6 +26,7 @@ import { widgetUndo } from '@/features/widgets/editor/undo';
 import type { WidgetItem, WidgetType } from '@/features/widgets/settings';
 
 const Weather = lazy(() => import('@/features/weather/weather'));
+const News = lazy(() => import('@/features/news/news'));
 const Todo = lazy(() =>
   import('@/features/todo/todo').then((module) => ({ default: module.Todo })),
 );
@@ -42,6 +44,8 @@ const components: Record<Exclude<WidgetType, 'group'>, ComponentType> = {
   weather: Weather,
   notes: Notes,
   todo: Todo,
+  countdown: Countdown,
+  news: News,
   embed: Embed,
 };
 

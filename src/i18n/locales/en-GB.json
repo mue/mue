@@ -277,6 +277,45 @@
       "title": "View"
     }
   },
+  "countdown": {
+    "settings": {
+      "after": {
+        "options": {
+          "count": "Count up",
+          "hide": "Hide"
+        },
+        "title": "Afterwards"
+      },
+      "date": {
+        "description": "Counts down to New Year until you pick a date",
+        "title": "Date"
+      },
+      "name_example": "Summer holiday",
+      "style": {
+        "options": {
+          "card": "Card",
+          "plain": "Text"
+        },
+        "title": "Style"
+      },
+      "time": {
+        "description": "Leave empty to count down to the start of the day",
+        "title": "Time"
+      },
+      "title": "Countdown",
+      "yearly": {
+        "description": "For birthdays and other yearly events",
+        "title": "Repeat every year"
+      }
+    },
+    "widget": {
+      "ago": "{unit} ago",
+      "new_year": "New Year",
+      "since": "since {name}",
+      "today": "Today!",
+      "until": "until {name}"
+    }
+  },
   "date": {
     "settings": {
       "day_of_week": "Day of week",
@@ -487,6 +526,33 @@
       },
       "pin": "Pin",
       "refresh": "Refresh"
+    }
+  },
+  "news": {
+    "settings": {
+      "add": {
+        "checking": "Checking…",
+        "description": "Paste the address of a news site or an RSS feed",
+        "not_found": "There's no news feed at this address",
+        "title": "Add another source",
+        "unreachable": "This site couldn't be read. It may be down or not allow it."
+      },
+      "count": "Headlines",
+      "images": {
+        "description": "Pictures load straight from the news sites, so they can see that you opened a tab",
+        "title": "Show pictures"
+      },
+      "sources": {
+        "description": "Mue reads feeds through muetab.com, because most news sites only allow that. Which ones you pick is not stored there.",
+        "title": "Sources"
+      },
+      "title": "News"
+    },
+    "widget": {
+      "choose": "Choose sources",
+      "failed": "The news couldn't be loaded",
+      "no_sources": "No news sources yet",
+      "try_again": "Try again"
     }
   },
   "notes": {
@@ -1013,6 +1079,7 @@
         "title": "Digital",
         "zero": "Zero-padded"
       },
+      "name_description": "Shown under the clock, such as a city",
       "percentage_complete": "Percentage complete",
       "timezone": {
         "description": "Show the time somewhere else in the world",
@@ -1027,7 +1094,27 @@
         "minute_colour": "Change minute text colour",
         "second_colour": "Change second text colour",
         "title": "Vertical clock"
+      },
+      "world": {
+        "add": "Add a city",
+        "cities": "Cities",
+        "city_name": "Name for {city}",
+        "description": "Rename a city to anything you like, such as who lives there",
+        "empty": "No cities yet",
+        "layout": {
+          "options": {
+            "list": "List",
+            "row": "Row"
+          },
+          "title": "Layout"
+        },
+        "title": "World clock"
       }
+    },
+    "widget": {
+      "ahead": "{amount} ahead",
+      "behind": "{amount} behind",
+      "same_time": "same time"
     }
   },
   "toasts": {

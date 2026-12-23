@@ -1,7 +1,9 @@
 import { backgroundSettings } from '@/features/background/settings';
+import { countdownSettings } from '@/features/countdown/settings';
 import { greetingSettings } from '@/features/greeting/settings';
 import { messageSettings } from '@/features/message/settings';
 import { navbarSettings } from '@/features/navbar/settings';
+import { newsSettings } from '@/features/news/settings';
 import { notesSettings } from '@/features/notes/settings';
 import { quicklinksSettings } from '@/features/quicklinks/settings';
 import { quoteSettings } from '@/features/quote/settings';
@@ -17,12 +19,14 @@ export const schema = {
   app: appSettings,
   experimental: experimentalSettings,
   background: backgroundSettings,
+  countdown: countdownSettings,
   date: dateSettings,
   embed: embedSettings,
   greeting: greetingSettings,
   group: groupSettings,
   message: messageSettings,
   navbar: navbarSettings,
+  news: newsSettings,
   notes: notesSettings,
   quicklinks: quicklinksSettings,
   quote: quoteSettings,

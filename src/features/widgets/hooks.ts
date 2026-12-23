@@ -5,23 +5,23 @@ import { useT } from '@/lib/i18n';
 import { postEvent } from '@/features/stats/api/stats';
 import {
   addWidget,
+  addWorldClock,
   duplicateWidget,
   findWidget,
   isCard,
   removeWidget,
 } from '@/features/widgets/api/items';
 import { findSpace } from '@/features/widgets/editor/push';
-import type { WidgetType } from '@/features/widgets/settings';
-import { useWidgetNames } from '@/features/widgets/widget-types';
+import { useWidgetNames, type WidgetChoice } from '@/features/widgets/widget-types';
 
 export function useWidgetActions() {
   const t = useT();
   const nameOf = useWidgetNames();
 
-  const add = (type: WidgetType) => {
-    const id = addWidget(type);
+  const add = (type: WidgetChoice) => {
+    const id = type === 'world_clock' ? addWorldClock() : addWidget(type);
 
-    if (isCard(type)) {
+    if (type === 'world_clock' || isCard(type)) {
       findSpace(id);
     }
 

@@ -8,7 +8,7 @@ import { useT } from '@/lib/i18n';
 
 import type { Rect } from '@/features/widgets/api/geometry';
 import { useShownWidgets } from '@/features/widgets/api/items';
-import { measureWidget } from '@/features/widgets/editor/measure';
+import { measureWidget, widgetElement } from '@/features/widgets/editor/measure';
 import { MoveGuides } from '@/features/widgets/editor/move-guides';
 import { editorPath } from '@/features/widgets/editor/route';
 import { useMove } from '@/features/widgets/editor/use-move';
@@ -16,6 +16,7 @@ import type { WidgetType } from '@/features/widgets/settings';
 import { useWidgetNames } from '@/features/widgets/widget-types';
 
 const SHOW_DELAY = 120;
+const FADE = 200;
 const HIDE_DELAY = 250;
 const IFRAME_HIDE_DELAY = 1500;
 
@@ -24,7 +25,14 @@ const INSIDE = 14;
 const HALF_HEIGHT = 11;
 const ABOVE_TEXT = 19;
 
-const PLAIN_TEXT = new Set<WidgetType>(['date', 'greeting', 'message', 'quote', 'time']);
+const PLAIN_TEXT = new Set<WidgetType>([
+  'countdown',
+  'date',
+  'greeting',
+  'message',
+  'quote',
+  'time',
+]);
 
 type Target = { id: string; rect: Rect };
 
@@ -34,6 +42,7 @@ export default function MoveHandle() {
   const nameOf = useWidgetNames();
 
   const [target, setTarget] = useState<Target | null>(null);
+  const [leaving, setLeaving] = useState(false);
 
   const handle = useRef<HTMLButtonElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -73,13 +82,22 @@ export default function MoveHandle() {
 
     timer.current = setTimeout(() => {
       waitingFor.current = null;
-      setTarget(next);
+
+      if (next) {
+        setTarget(next);
+        setLeaving(false);
+        return;
+      }
+
+      setLeaving(true);
+      timer.current = setTimeout(() => setTarget(null), FADE);
     }, delay);
   };
 
   const stay = () => {
     clearTimeout(timer.current);
     waitingFor.current = null;
+    setLeaving(false);
   };
 
   const track = useEffectEvent((event: PointerEvent) => {
@@ -104,14 +122,17 @@ export default function MoveHandle() {
     } else if (next) {
       schedule(next, SHOW_DELAY);
     } else if (target) {
-      schedule(null, HIDE_DELAY);
+      if (!leaving || waitingFor.current) {
+        schedule(null, leaving ? 0 : HIDE_DELAY);
+      }
     } else {
-      stay();
+      clearTimeout(timer.current);
+      waitingFor.current = null;
     }
   });
 
   const hide = useEffectEvent(() => {
-    if (!drag && target) {
+    if (!drag && target && !leaving) {
       schedule(null, HIDE_DELAY);
     }
   });
@@ -136,7 +157,10 @@ export default function MoveHandle() {
     return null;
   }
 
-  const lift = PLAIN_TEXT.has(item.type) ? ABOVE_TEXT : HALF_HEIGHT;
+  const lift =
+    PLAIN_TEXT.has(item.type) && !widgetElement(item.id)?.querySelector('.glass')
+      ? ABOVE_TEXT
+      : HALF_HEIGHT;
 
   return createPortal(
     <div
@@ -161,10 +185,11 @@ export default function MoveHandle() {
           aria-label={t('widgets.editor.move', { name: nameOf(item.id) })}
           onMouseDown={(event) => event.preventDefault()}
           onPointerDown={(event) => startMove(event, { id: item.id, item })}
-          onLostPointerCapture={() => setTarget(null)}
+          onLostPointerCapture={() => schedule(null, 0)}
           className={cn(
-            'pointer-events-auto relative grid h-[22px] w-11 touch-none place-items-center rounded-full border-0 bg-white p-0 text-[13px] text-neutral-900 shadow-[0_2px_8px_rgb(0_0_0/30%),0_0_0_1px_rgb(0_0_0/8%)] duration-150 ease-out animate-in fade-in zoom-in-90 before:absolute before:-inset-2 before:content-[""] motion-reduce:animate-none',
+            'pointer-events-auto relative grid h-[22px] w-11 touch-none place-items-center rounded-full border-0 bg-white p-0 text-[13px] text-neutral-900 shadow-[0_2px_8px_rgb(0_0_0/30%),0_0_0_1px_rgb(0_0_0/8%)] transition-[opacity,scale,translate] duration-250 ease-out starting:translate-y-1 starting:scale-75 starting:opacity-0 before:absolute before:-inset-2 before:content-[""] motion-reduce:transition-none',
             drag ? 'cursor-grabbing' : 'cursor-grab',
+            leaving && !drag && 'pointer-events-none translate-y-1 scale-75 opacity-0 duration-200',
           )}
         >
           <MoveIcon aria-hidden />

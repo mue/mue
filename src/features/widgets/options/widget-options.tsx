@@ -27,6 +27,10 @@ const components = {
   weather: lazyPage(() =>
     import('@/features/weather/options/weather-options').then((m) => m.WeatherOptions),
   ),
+  countdown: lazyPage(() =>
+    import('@/features/countdown/options/countdown-options').then((m) => m.CountdownOptions),
+  ),
+  news: lazyPage(() => import('@/features/news/options/news-options').then((m) => m.NewsOptions)),
   notes: lazyPage(() =>
     import('@/features/notes/options/notes-options').then((m) => m.NotesOptions),
   ),
