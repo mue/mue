@@ -342,7 +342,6 @@
       "data": {
         "title": "Dati"
       },
-      "experimental_warning": "Lūdzu, ņemiet vērā, ka Mue komanda nevar nodrošināt atbalstu, ja jums ir ieslēgts eksperimentālais režīms. Lūdzu, vispirms atspējojiet to un pārbaudiet, vai problēma joprojām pastāv, pirms sazināties ar atbalsta dienestu.",
       "offline_mode": {
         "description": "Kad iespējots, visi pieprasījumi tiešsaistes pakalpojumiem tiks atspējoti.",
         "title": "Bezsaistes režīms"
@@ -408,11 +407,6 @@
     "controls": {
       "additional_settings": "Papildu iestatījumi",
       "enabled": "Iespējots"
-    },
-    "experimental": {
-      "developer": "Izstrādātājs",
-      "title": "Eksperimentāls",
-      "warning": "Šie iestatījumi nav pilnībā pārbaudīti/ieviesti un var nedarboties pareizi!"
     },
     "header": {
       "more_info": "Vairāk informācijas",

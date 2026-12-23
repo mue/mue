@@ -264,7 +264,6 @@
       "data": {
         "title": "Datos"
       },
-      "experimental_warning": "Por favor, ten en cuenta que el equipo de Mue no puede dar soporte si tienes el modo experimental activado. Por favor, desactívalo primero y comprueba si el problema sigue ocurriendo antes de contactar al equipo de soporte.",
       "offline_mode": {
         "title": "Modo sin conexión"
       },
@@ -305,10 +304,6 @@
     },
     "controls": {
       "enabled": "Activado"
-    },
-    "experimental": {
-      "developer": "Desarrollador",
-      "warning": "¡Estas configuraciones no han sido completamente probadas/implementadas y es posible que no funcionen correctamente!"
     },
     "language": {
       "quote": "Idioma de las citaciones",

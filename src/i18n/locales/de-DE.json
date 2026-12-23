@@ -323,7 +323,6 @@
       "data": {
         "title": "Daten"
       },
-      "experimental_warning": "Bitte beachten Sie, dass das Mue Team keinen Support leisten kann, wenn Sie den experimentellen Modus aktiviert haben. Bitte deaktivieren Sie ihn zuerst und schauen Sie, ob das Problem weiterhin auftritt, bevor Sie den Support kontaktieren.",
       "offline_mode": {
         "description": "Wenn diese Option aktiviert ist, werden alle Anfragen an Online-Dienste deaktiviert.",
         "title": "Offline Modus"
@@ -384,11 +383,6 @@
     "controls": {
       "additional_settings": "Zusätzliche Einstellungen",
       "enabled": "Aktivieren"
-    },
-    "experimental": {
-      "developer": "Entwickler",
-      "title": "Experimentell",
-      "warning": "Diese Einstellungen sind nicht vollständig getestet/implementiert und funktionieren möglicherweise nicht korrekt!"
     },
     "header": {
       "more_info": "Mehr Information",

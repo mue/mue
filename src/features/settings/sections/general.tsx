@@ -12,7 +12,6 @@ import { Row, SwitchRow } from '@/components/settings/row';
 import { Button } from '@/components/ui/button';
 import { Modal } from '@/components/ui/modal';
 import { useLanguage, useT } from '@/lib/i18n';
-import { useSetting } from '@/lib/settings';
 import { isExtension } from '@/lib/storage/backend';
 import { requestNewBackground, requestNewQuote, setSetupDialog, uiStore } from '@/lib/ui';
 
@@ -102,7 +101,6 @@ export function GeneralOptions({
 }: SectionProps) {
   const t = useT();
   const language = useLanguage();
-  const experimental = useSetting('experimental.enabled');
 
   const tabName = t('settings.advanced.tab_name.title');
   const timezone = t('settings.advanced.timezone.title');
@@ -180,20 +178,7 @@ export function GeneralOptions({
 
       <DataGroup />
 
-      <Group title={t('settings.experimental.developer')}>
-        <SwitchRow
-          name="experimental.enabled"
-          title={t('settings.experimental.title')}
-          description={t('settings.advanced.experimental_warning')}
-        />
-
-        {experimental && (
-          <Row
-            title={t('settings.experimental.open')}
-            onClick={() => onSubSectionChange('experimental', sectionName)}
-          />
-        )}
-
+      <Group title={t('settings.advanced.customisation')}>
         <Row
           title={customCss}
           description={customCssDescription}

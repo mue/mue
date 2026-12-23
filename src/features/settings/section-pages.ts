@@ -24,10 +24,6 @@ export const Changelog = lazyPage(() =>
   import('@/features/settings/sections/changelog').then((m) => m.Changelog),
 );
 
-export const ExperimentalOptions = lazyPage(() =>
-  import('@/features/settings/sections/experimental').then((m) => m.ExperimentalOptions),
-);
-
 export const KeybindOptions = lazyPage(() =>
   import('@/features/settings/sections/keybinds').then((m) => m.KeybindOptions),
 );

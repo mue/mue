@@ -7,17 +7,15 @@ import { isExtension } from '@/lib/storage/backend';
 const PREFIX = 'sync:';
 const PUSH_DELAY = 2000;
 const MAX_ITEM_BYTES = 8192;
-const LOCAL_ONLY = new Set(['experimental', 'app.sync']);
+const LOCAL_ONLY = 'app.sync';
 
 type Values = Record<string, unknown>;
 type Area = Pick<Browser.storage.StorageArea, 'get' | 'set' | 'remove'>;
 
 const syncedKeys = Object.entries(schema).flatMap(([section, fields]) =>
-  LOCAL_ONLY.has(section)
-    ? []
-    : Object.keys(fields)
-        .map((field) => `${section}.${field}`)
-        .filter((key) => !LOCAL_ONLY.has(key)),
+  Object.keys(fields)
+    .map((field) => `${section}.${field}`)
+    .filter((key) => key !== LOCAL_ONLY),
 );
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);

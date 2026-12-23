@@ -342,7 +342,6 @@
       "data": {
         "title": "Məlumat"
       },
-      "experimental_warning": "Zəhmət olmasa qeyd edin ki, Mue komandası eksperimental rejim aktiv olduqda dəstək göstərə bilmir. Zəhmət olmasa, dəstək ilə əlaqə saxlamazdan əvvəl onu söndürün və problemin davam edib-etmədiyini yoxlayın.",
       "offline_mode": {
         "description": "Aktiv olduqda, bütün onlayn xidmətlərə sorğular dayandırılacaq.",
         "title": "Oflayn rejim"
@@ -408,11 +407,6 @@
     "controls": {
       "additional_settings": "Əlavə Parametrlər",
       "enabled": "Aktivdir"
-    },
-    "experimental": {
-      "developer": "Yaradıcı",
-      "title": "Eksperimental",
-      "warning": "Bu parametrlər tam sınaqdan keçirilməyib/tətbiq edilməyib və düzgün işləməyə bilər!"
     },
     "header": {
       "more_info": "Daha çox məlumat",

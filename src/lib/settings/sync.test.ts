@@ -51,7 +51,6 @@ describe('settings sync', () => {
 
     expect(synced['sync:time.zoom']).toBe(120);
     expect(synced).not.toHaveProperty('sync:app.sync');
-    expect(synced).not.toHaveProperty('sync:experimental.enabled');
   });
 
   it('adopts settings synced from another device when turned on', async () => {

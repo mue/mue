@@ -1,9 +1,7 @@
-import { InfoIcon } from 'lucide-react';
-
 import { Group } from '@/components/settings/group';
 import { PreferencesWrapper, ZoomRow } from '@/components/settings/preferences-wrapper';
 import { WidgetPreview } from '@/components/settings/preview';
-import { Row, SwitchRow } from '@/components/settings/row';
+import { SwitchRow } from '@/components/settings/row';
 import { useT } from '@/lib/i18n';
 
 import { Search } from '@/features/search/search';
@@ -42,14 +40,6 @@ export function SearchOptions() {
         <Group>
           <SearchQuick />
           <ZoomRow name="search.zoom" />
-        </Group>
-
-        <Group>
-          <Row
-            icon={<InfoIcon />}
-            title={t('search.settings.chrome_policy.title')}
-            description={t('search.settings.chrome_policy.description')}
-          />
         </Group>
       </PreferencesWrapper>
     </>

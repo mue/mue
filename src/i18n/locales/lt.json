@@ -342,7 +342,6 @@
       "data": {
         "title": "Duomenys"
       },
-      "experimental_warning": "Atkreipkite dėmesį, kad Mue komanda negali suteikti pagalbos, jei įjungtas eksperimentinis režimas. Prieš kreipdamiesi pagalbos, pirmiausia jį išjunkite ir pažiūrėkite, ar problema išlieka.",
       "offline_mode": {
         "description": "Kai įjungta, visi prašymai į internetines paslaugas bus išjungti.",
         "title": "Autonominis režimas"
@@ -408,11 +407,6 @@
     "controls": {
       "additional_settings": "Papildomi nustatymai",
       "enabled": "Įjungta"
-    },
-    "experimental": {
-      "developer": "Kūrėjas",
-      "title": "Eksperimentiniai",
-      "warning": "Šie nustatymai nebuvo pilnai išbandyti/įgyvendinti ir gali veikti neteisingai!"
     },
     "header": {
       "more_info": "Daugiau informacijos",

@@ -47,8 +47,9 @@ describe('parseLocation', () => {
     ['/settings/navbar', '/settings/widgets'],
     ['/settings/advanced', '/settings/general'],
     ['/settings/language', '/settings/general/language'],
-    ['/settings/experimental', '/settings/general/experimental'],
     ['/settings/keybinds', '/settings/general/keybinds'],
+    ['/settings/experimental', '/settings/general'],
+    ['/settings/general/experimental', '/settings/general'],
     ['/settings/changelog', '/settings/about/changelog'],
     ['/settings/nope', '/settings/widgets'],
   ])('sends %s to %s', (old, current) => {

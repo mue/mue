@@ -278,9 +278,6 @@
   },
   "search": {
     "settings": {
-      "chrome_policy": {
-        "description": "En la versión 7.2, la posibilidad de elegir un motor de búsqueda en Mue se ha quitado para cumplir las nuevas directrices de la Chrome Web Store. Mue ahora utiliza el motor de búsqueda predeterminado de tu navegador. Puedes cambiarlo en la configuración de Chrome."
-      },
       "focus": "Centrarse en la pestaña abierta",
       "title": "Búsqueda",
       "voice_search": "Búsqueda por voz"
@@ -321,7 +318,6 @@
       "data": {
         "title": "Datos"
       },
-      "experimental_warning": "Por favor, ten en cuenta que el equipo de Mue no puede dar soporte si tienes el modo experimental activado. Por favor, desactívalo primero y comprueba si el problema sigue ocurriendo antes de contactar con el equipo de soporte.",
       "offline_mode": {
         "description": "Cuando esté activada, se desactivarán todas las solicitudes a los servicios en línea.",
         "title": "Modo sin conexión"
@@ -374,10 +370,6 @@
     "controls": {
       "additional_settings": "Ajustes adicionales",
       "enabled": "Activado"
-    },
-    "experimental": {
-      "developer": "Desarrollador",
-      "warning": "¡Estos ajustes no han sido totalmente probados/implementados y pueden no funcionar correctamente!"
     },
     "header": {
       "more_info": "Más información",

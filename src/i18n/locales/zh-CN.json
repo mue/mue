@@ -307,7 +307,6 @@
       "data": {
         "title": "数据和设置"
       },
-      "experimental_warning": "请注意 Mue 团队无法提供实验性功能的支持。若您遇到问题，请先关闭实验性功能，再寻求帮助。",
       "offline_mode": {
         "title": "启用离线模式"
       },
@@ -348,11 +347,6 @@
     "controls": {
       "additional_settings": "更多设置",
       "enabled": "已启用"
-    },
-    "experimental": {
-      "developer": "开发者",
-      "title": "实验性功能",
-      "warning": "以下设置仍未完成编写或测试，可能无法正常运作！"
     },
     "header": {
       "more_info": "更多信息",

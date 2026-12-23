@@ -1,4 +1,3 @@
-import ExperimentalInit from '@/lib/experimental';
 import { t } from '@/lib/i18n';
 import { readScoped, settingsStore, type Settings } from '@/lib/settings';
 
@@ -139,7 +138,6 @@ export function applySettings(state: Settings = settingsStore.getState()) {
 
 export function loadSettings() {
   applySettings();
-  ExperimentalInit();
 
   console.log(`
   █████████████████████████████████████████████████████████████

@@ -32,10 +32,12 @@ const MOVED_SECTIONS: Record<string, string> = {
   advanced: 'general',
   language: 'general/language',
   keybinds: 'general/keybinds',
-  experimental: 'general/experimental',
+  experimental: 'general',
   changelog: 'about/changelog',
   ...Object.fromEntries(PRIMARY_TYPES.map((widget) => [widget, `widgets/${widget}`])),
 };
+
+const REMOVED_PAGES: Record<string, string> = { 'general/experimental': 'general' };
 
 const PACK_SETTINGS = 'settings';
 
@@ -52,7 +54,8 @@ export function parseLocation(pathname: string): DeepLink {
   if (tab === TAB_TYPES.SETTINGS) {
     const [first = '', ...others] = pathname.split('/').filter(Boolean).slice(1);
     const moved = MOVED_SECTIONS[first] ?? first;
-    const [name, ...rest] = [...moved.split('/'), ...others];
+    const path = [...moved.split('/'), ...others].join('/');
+    const [name, ...rest] = (REMOVED_PAGES[path] ?? path).split('/');
 
     if (name && !SETTINGS_SECTIONS.includes(name)) {
       return { tab, section: 'widgets', subSection: null, itemId: null };

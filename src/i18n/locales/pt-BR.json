@@ -338,7 +338,6 @@
       "data": {
         "title": "Dados"
       },
-      "experimental_warning": "Observe que a equipe Mue não pode fornecer suporte se você tiver o modo experimental ativado. Desative-o primeiro e veja se o problema continua antes de entrar em contato com o suporte.",
       "offline_mode": {
         "description": "Quando ativado, todos os pedidos de serviços online serão desativados.",
         "title": "Modo offline"
@@ -403,10 +402,6 @@
     "controls": {
       "additional_settings": "Configurações adicionais",
       "enabled": "Habilitado"
-    },
-    "experimental": {
-      "developer": "Desenvolvedor",
-      "warning": "Essas configurações não foram totalmente testadas/implementadas e podem não funcionar corretamente!"
     },
     "header": {
       "more_info": "Mais informações",

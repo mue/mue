@@ -255,11 +255,6 @@
     }
   },
   "search": {
-    "settings": {
-      "chrome_policy": {
-        "title": "Search Engine Selection Removed"
-      }
-    },
     "widget": {
       "voice": "Microphone Search"
     }
@@ -305,13 +300,6 @@
     "controls": {
       "additional_settings": "Additional Settings",
       "select_date": "Select Date"
-    },
-    "experimental": {
-      "clear_storage": "Clear LocalStorage",
-      "toast": {
-        "achievement": "Achievement Unlocked Toast",
-        "normal": "Normal Toast"
-      }
     },
     "header": {
       "report_issue": "Report Issue"

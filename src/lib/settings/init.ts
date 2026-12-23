@@ -44,10 +44,17 @@ async function upgradeSettings(values: StoredValues): Promise<StoredValues> {
   };
 }
 
+const REMOVED = ['settings:experimental'];
+
 async function upgrade(values: StoredValues): Promise<StoredValues> {
   const upgraded = await upgradeSettings(values);
+  const removed = REMOVED.filter((key) => key in values).map((key) => [key, undefined]);
 
-  return { ...upgraded, ...renamePacks({ ...values, ...upgraded }) };
+  return {
+    ...upgraded,
+    ...renamePacks({ ...values, ...upgraded }),
+    ...Object.fromEntries(removed),
+  };
 }
 
 export const initSettings = () => initStorage(upgrade);

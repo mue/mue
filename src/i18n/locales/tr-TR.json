@@ -343,7 +343,6 @@
       "data": {
         "title": "Verileriniz"
       },
-      "experimental_warning": "Deneysel modunuz açıksa Mue ekibinin destek sağlayamadığını lütfen unutmayın. Lütfen önce devre dışı bırakın ve desteğe başvurmadan önce sorunun devam edip etmediğini görün.",
       "offline_mode": {
         "description": "Etkinleştirildiğinde, çevrimiçi hizmetlere yönelik tüm talepler devre dışı bırakılır.",
         "title": "Çevrimdışı Mod"
@@ -409,11 +408,6 @@
     "controls": {
       "additional_settings": "Ek Ayarlar",
       "enabled": "Etkinleştir"
-    },
-    "experimental": {
-      "developer": "Geliştirici",
-      "title": "Deneysel",
-      "warning": "Bu ayarlar tam olarak test edilmemiştir/uygulanmamıştır ve doğru çalışmayabilir!"
     },
     "header": {
       "more_info": "Daha fazla bilgi",

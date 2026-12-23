@@ -342,7 +342,6 @@
       "data": {
         "title": "Andmed"
       },
-      "experimental_warning": "Palun pange tähele, et Mue meeskond ei saa pakkuda tuge, kui eksperimentaalrežiim on sisse lülitatud. Enne toe poole pöördumist lülitage see välja ja vaadake, kas probleem jätkub.",
       "offline_mode": {
         "description": "Kui see on lubatud, keelatakse kõik päringud veebiteenustele.",
         "title": "Võrguühenduseta režiim"
@@ -408,11 +407,6 @@
     "controls": {
       "additional_settings": "Lisaseaded",
       "enabled": "Lubatud"
-    },
-    "experimental": {
-      "developer": "Arendaja",
-      "title": "Eksperimentaalne",
-      "warning": "Neid seadeid pole täielikult testitud/rakendatud ja need ei pruugi korrektselt töötada!"
     },
     "header": {
       "more_info": "Lisateave",

@@ -19,9 +19,3 @@ export const appSettings = {
   imageProxy: false,
   sync: false,
 };
-
-export const experimentalSettings = {
-  enabled: false,
-  debug: false,
-  debugTimeout: 0,
-};

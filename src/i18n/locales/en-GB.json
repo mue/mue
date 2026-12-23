@@ -253,11 +253,12 @@
         "title": "Text colour"
       },
       "font": {
+        "family": "Typeface",
         "style": {
           "italic": "Italic",
           "normal": "Normal",
           "oblique": "Oblique",
-          "title": "Font style"
+          "title": "Style"
         },
         "title": "Font",
         "weight": {
@@ -269,7 +270,7 @@
           "normal": "Normal",
           "semi_bold": "Semi bold",
           "thin": "Thin",
-          "title": "Font weight"
+          "title": "Weight"
         }
       },
       "title": "Appearance"
@@ -870,10 +871,6 @@
   "search": {
     "settings": {
       "about": "Search the web",
-      "chrome_policy": {
-        "description": "In version 7.2, the ability to choose your search engine within Mue was removed to comply with new Chrome Web Store guidelines. Mue now uses your browser's default search engine. You can change this in Chrome Settings.",
-        "title": "Search engine selection removed"
-      },
       "focus": "Focus on tab open",
       "title": "Search",
       "voice_search": "Voice search"
@@ -933,7 +930,6 @@
         },
         "title": "Data"
       },
-      "experimental_warning": "Adds a page of unfinished features. Turn this off and check if a problem still happens before contacting support.",
       "marketplace_img_proxy": {
         "description": "Loads marketplace and photo pack images through DuckDuckGo for more privacy. Useful if Imgur is blocked in your region.",
         "title": "Use DuckDuckGo image proxy"
@@ -974,7 +970,7 @@
           "options": {
             "new": "New",
             "none": "None",
-            "old": "Old"
+            "old": "Legacy"
           },
           "title": "Text shadow"
         },
@@ -1022,21 +1018,6 @@
       "select_date": "Select date",
       "select_options": "Select options..."
     },
-    "experimental": {
-      "clear_storage": "Clear local storage",
-      "data": "Data",
-      "debug_hotkey": "Debug hotkey (Ctrl + #)",
-      "debug_timeout": "Debug timeout",
-      "developer": "Developer",
-      "open": "Experimental settings",
-      "title": "Experimental",
-      "toast": {
-        "achievement": "Achievement unlocked toast",
-        "normal": "Normal toast",
-        "success": "Toasted successfully"
-      },
-      "warning": "These settings have not been fully tested/implemented and may not work correctly!"
-    },
     "groups": {
       "general": "General"
     },
@@ -1082,14 +1063,14 @@
       "unset": "Not set"
     },
     "language": {
-      "add_translation": "Add translation",
+      "add_translation": "Add a language",
       "all": "All languages",
       "complete": "Fully translated",
       "example": "Example: {number}",
       "improve": "Improve translation",
       "locale_formatting": "Format numbers for your language",
-      "missing": "Can't find your language?",
-      "missing_description": "Anyone can start a translation on Weblate.",
+      "missing": "Help translate Mue",
+      "missing_description": "Fix a word or add your language on Weblate. Anyone can join in.",
       "no_results": "No languages found",
       "no_results_description": "Check the spelling, or add a translation for it.",
       "partial": "{percent} translated. The rest shows in English.",

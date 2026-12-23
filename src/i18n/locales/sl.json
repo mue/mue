@@ -342,7 +342,6 @@
       "data": {
         "title": "Podatki"
       },
-      "experimental_warning": "Upoštevajte, da ekipa Mue ne more nuditi podpore, če imate vklopljen eksperimentalni način. Prosimo, najprej ga onemogočite in preverite, ali se težava še vedno pojavlja, preden stopite v stik s podporo.",
       "offline_mode": {
         "description": "Ko je omogočen, bodo vse zahteve do spletnih storitev onemogočene.",
         "title": "Način brez povezave"
@@ -408,11 +407,6 @@
     "controls": {
       "additional_settings": "Dodatne nastavitve",
       "enabled": "Omogočeno"
-    },
-    "experimental": {
-      "developer": "Razvijalec",
-      "title": "Eksperimentalno",
-      "warning": "Te nastavitve niso bile popolnoma preizkušene/implementirane in morda ne bodo delovale pravilno!"
     },
     "header": {
       "more_info": "Več informacij",
