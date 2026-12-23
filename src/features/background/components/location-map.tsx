@@ -212,15 +212,11 @@ function LocationMap({ latitude, longitude, compact = false, crosshair = false }
       </a>
 
       {!compact && (
-        <div className="mt-2 flex flex-wrap gap-[5px] text-[0.75em] [&_a]:text-glass-muted [&_a]:no-underline [&_a:hover]:underline">
-          {credits.map(([href, label], index) => (
-            <span key={href} className="contents">
-              {index > 0 && ' • '}
-
-              <a href={href} target="_blank" rel="noopener noreferrer">
-                {label}
-              </a>
-            </span>
+        <div className="absolute right-1.5 bottom-1.5 flex gap-1.5 rounded-[6px] bg-glass px-1.5 py-0.5 text-[9px] [&_a]:text-glass-muted [&_a]:no-underline [&_a:hover]:underline">
+          {credits.map(([href, label]) => (
+            <a key={href} href={href} target="_blank" rel="noopener noreferrer">
+              {label}
+            </a>
           ))}
         </div>
       )}

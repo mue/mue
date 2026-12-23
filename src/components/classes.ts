@@ -24,4 +24,3 @@ export const modalHeader = 'flex flex-row items-center justify-between gap-3';
 export const closeButton = iconButtonStyles({ variant: 'ghost', size: 'sm' });
 
 export const modalFooter = 'flex flex-row justify-end gap-2';
-export const modalInput = `${field} min-w-0 flex-1`;

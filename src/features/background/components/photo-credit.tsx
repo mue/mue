@@ -5,7 +5,8 @@ import { useT } from '@/lib/i18n';
 import { addUTMParams, getAttributionConfig } from '@/features/background/api/attribution-helper';
 import type { Info } from '@/features/background/components/photo-info';
 
-const linkClass = 'text-brand no-underline hover:underline';
+const linkClass =
+  'text-inherit underline decoration-current/35 underline-offset-3 hover:decoration-current';
 
 export function Credit({ info }: { info: Info }) {
   const t = useT();

@@ -91,6 +91,11 @@ body {
   }
 }
 
+::selection {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
 @layer base {
   ::placeholder {
     color: var(--glass-foreground);

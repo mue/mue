@@ -445,9 +445,13 @@
       },
       "refresh": "Refresh",
       "todo": {
+        "add": "Add a todo",
         "done": "Done",
         "empty": "No todos",
         "pin": "Pin",
+        "remaining_one": "{count} left",
+        "remaining_other": "{count} left",
+        "reorder": "Reorder",
         "title": "Todo"
       }
     }
@@ -848,7 +852,6 @@
     "item_type": {
       "options": {
         "image": "this image",
-        "marketplace_item": "this marketplace item",
         "quote": "this quote"
       }
     },

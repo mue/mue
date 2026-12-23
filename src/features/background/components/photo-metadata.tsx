@@ -1,14 +1,4 @@
-import {
-  ArrowUpRightIcon,
-  CameraIcon,
-  DownloadIcon,
-  EyeIcon,
-  HeartIcon,
-  ImagesIcon,
-  MapPinIcon,
-  ShapesIcon,
-  type LucideIcon,
-} from 'lucide-react';
+import { ArrowUpRightIcon, DownloadIcon, EyeIcon, HeartIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { navigate } from 'wouter/use-hash-location';
 
@@ -38,96 +28,69 @@ function packDisplayName(packId?: string, packName?: string) {
     .join(' ');
 }
 
-function MetadataItem({
-  icon: Icon,
-  label,
-  value,
-}: {
-  icon: LucideIcon;
-  label: string;
-  value: ReactNode;
-}) {
-  return (
-    <div className="flex items-start gap-2.5 last:odd:col-span-full" title={label}>
-      <Icon className="mt-0.5 shrink-0 text-[18px] text-glass-muted" />
-
-      <div className="flex min-w-0 flex-col gap-0.5">
-        <span className="text-[11px] tracking-[0.5px] text-glass-muted uppercase opacity-70">
-          {label}
-        </span>
-
-        <span className="overflow-hidden text-[13px] text-ellipsis text-glass-foreground">
-          {value}
-        </span>
-      </div>
-    </div>
-  );
-}
-
-export function Metadata({ info }: { info: Info }) {
+export function Metadata({ info, title }: { info: Info; title: string | null }) {
   const t = useT();
 
   const location = locationName(info.location);
   const pack = packDisplayName(info.pack_id, info.pack_name);
 
-  const count = (value?: number) => (value != null ? value.toLocaleString() : null);
-
-  const items = [
+  const details = [
     location &&
-      location !== 'N/A' && {
-        icon: MapPinIcon,
-        label: t('background.widget.location'),
-        value: location,
-      },
+      location !== 'N/A' &&
+      location !== title && { label: t('background.widget.location'), value: location },
     info.camera &&
-      info.camera !== 'N/A' && {
-        icon: CameraIcon,
-        label: t('background.widget.camera'),
-        value: info.camera,
-      },
+      info.camera !== 'N/A' && { label: t('background.widget.camera'), value: info.camera },
     info.category && {
-      icon: ShapesIcon,
       label: t('background.widget.category'),
       value: info.category[0]!.toUpperCase() + info.category.slice(1),
     },
     pack && {
-      icon: ImagesIcon,
       label: t('background.widget.source'),
       value: (
-        <span
-          className="inline-flex cursor-pointer items-center gap-1 text-brand hover:underline [&>svg]:text-[14px]"
-          onClick={(event) => {
-            event.stopPropagation();
-            navigate(`/discover/item/${info.pack_id}`);
-          }}
+        <button
+          type="button"
+          className="inline-flex max-w-full cursor-pointer items-center gap-1 border-0 bg-transparent p-0 text-start text-[13px] text-inherit underline decoration-current/35 underline-offset-3 hover:decoration-current"
+          onClick={() => navigate(`/discover/item/${info.pack_id}`)}
         >
           {pack}
-          <ArrowUpRightIcon />
-        </span>
+          <ArrowUpRightIcon className="shrink-0 text-[14px] text-glass-muted" />
+        </button>
       ),
     },
-    count(info.views) && {
-      icon: EyeIcon,
-      label: t('background.widget.views'),
-      value: count(info.views),
-    },
-    count(info.downloads) && {
-      icon: DownloadIcon,
-      label: t('background.widget.downloads'),
-      value: count(info.downloads),
-    },
-    count(info.likes) && {
-      icon: HeartIcon,
-      label: t('background.widget.likes'),
-      value: count(info.likes),
-    },
-  ].filter(Boolean) as { icon: LucideIcon; label: string; value: ReactNode }[];
+  ].filter(Boolean) as { label: string; value: ReactNode }[];
+
+  const stats = [
+    { icon: EyeIcon, label: t('background.widget.views'), value: info.views },
+    { icon: DownloadIcon, label: t('background.widget.downloads'), value: info.downloads },
+    { icon: HeartIcon, label: t('background.widget.likes'), value: info.likes },
+  ].filter(({ value }) => value != null);
 
   return (
-    <div className="mt-3.5 grid grid-cols-2 gap-3">
-      {items.map((item) => (
-        <MetadataItem key={item.label} {...item} />
-      ))}
-    </div>
+    <>
+      {stats.length > 0 && (
+        <div className="flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-glass-muted">
+          {stats.map(({ icon: Icon, label, value }) => (
+            <span key={label} className="inline-flex items-center gap-1.5" title={label}>
+              <Icon className="text-[14px]" />
+              <span className="sr-only">{label}</span>
+              {value?.toLocaleString()}
+            </span>
+          ))}
+        </div>
+      )}
+
+      {details.length > 0 && (
+        <dl className="m-0 flex flex-col gap-2 text-[13px]">
+          {details.map(({ label, value }) => (
+            <div key={label} className="flex items-baseline justify-between gap-4">
+              <dt className="shrink-0 text-glass-muted">{label}</dt>
+              <dd className="m-0 min-w-0 text-end wrap-break-word text-glass-foreground">
+                {value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </>
   );
 }

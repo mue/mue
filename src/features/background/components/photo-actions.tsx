@@ -1,4 +1,3 @@
-import { cn } from 'cn';
 import { DownloadIcon, EyeOffIcon, ShareIcon, StarIcon } from 'lucide-react';
 
 import { Hint } from '@/components/ui/hint';
@@ -28,7 +27,8 @@ async function download(info: Info) {
   }
 }
 
-const actionIcon = 'glass-button p-[11px]! text-[1.3rem]!';
+const actionButton =
+  'flex h-9 flex-1 cursor-pointer items-center justify-center rounded-[10px] border-0 bg-glass-foreground/8 p-0 text-[17px] text-inherit transition-colors duration-150 hover:bg-glass-foreground/16 focus-visible:ring-2 focus-visible:ring-glass-foreground';
 
 export function Actions({
   info,
@@ -43,32 +43,56 @@ export function Actions({
   const favourite = useFavourite(info);
 
   return (
-    <div className="hidden items-center gap-5 group-hover/photo:flex">
+    <div className="flex gap-2">
       {!info.offline && (
         <Hint label={t('quote.widget.share')} side="top">
-          <ShareIcon className={actionIcon} onClick={onShare} />
+          <button
+            type="button"
+            className={actionButton}
+            aria-label={t('quote.widget.share')}
+            onClick={onShare}
+          >
+            <ShareIcon />
+          </button>
         </Hint>
       )}
 
       {!favourite.hidden && (
         <Hint label={favourite.label} side="top">
-          <StarIcon
-            fill={favourite.favourited ? 'currentColor' : 'none'}
-            className={cn(actionIcon, 'topicons')}
+          <button
+            type="button"
+            className={actionButton}
+            aria-label={favourite.label}
             onClick={favourite.toggle}
-          />
+          >
+            <StarIcon fill={favourite.favourited ? 'currentColor' : 'none'} />
+          </button>
         </Hint>
       )}
 
       {!info.offline && (
         <Hint label={t('background.widget.download')} side="top">
-          <DownloadIcon className={actionIcon} onClick={() => download(info)} />
+          <button
+            type="button"
+            className={actionButton}
+            aria-label={t('background.widget.download')}
+            onClick={() => download(info)}
+          >
+            <DownloadIcon />
+          </button>
         </Hint>
       )}
 
       {info.pun && info.category && (
         <Hint label={t('background.widget.exclude.title')} side="top">
-          <EyeOffIcon className={actionIcon} onClick={onExclude} />
+          <button
+            type="button"
+            className={actionButton}
+            aria-label={t('background.widget.exclude.title')}
+            onClick={onExclude}
+          >
+            <EyeOffIcon />
+          </button>
         </Hint>
       )}
     </div>

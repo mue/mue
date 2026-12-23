@@ -8,6 +8,7 @@
 @source '../**/*.ts';
 
 @custom-variant dark (&:where(.dark, .dark *));
+@custom-variant photo-open (&:is(:where(.group\/photo):is(:hover, :has(:focus-visible)) *));
 
 @theme inline {
   --color-glass-button-hover: var(--glass-button-hover);
@@ -146,18 +147,6 @@
 @keyframes spinner {
   to {
     transform: rotate(360deg);
-  }
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(-5px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
 

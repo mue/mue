@@ -19,28 +19,42 @@ const LocationMap = lazy(() => import('@/features/background/components/location
 
 function primaryText(info: Info) {
   if (info.description) {
-    return info.description.length > 50
-      ? `${info.description.substring(0, 50)}...`
-      : info.description;
+    return info.description;
   }
 
   if (typeof info.location === 'string') {
-    return info.location.split(',').slice(-2).join(', ').trim();
+    return info.location
+      .split(',')
+      .slice(-2)
+      .map((part) => part.trim())
+      .join(', ');
   }
 
   return info.location?.name || null;
 }
 
-const reveal =
-  'opacity-0 [transform:translateY(-5px)] group-hover/photo:animate-[fadeInUp_0.4s_ease_forwards] motion-reduce:animate-none!';
+const timing = 'delay-120 duration-450 ease-out-expo motion-reduce:transition-none';
+
+const panel = cn(
+  'invisible grid w-0 min-w-full grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity,visibility] photo-open:visible photo-open:grid-rows-[1fr] photo-open:opacity-100',
+  timing,
+);
+
+const thumbnail = cn(
+  'me-3 w-[46px] shrink-0 overflow-hidden transition-[width,margin,opacity] photo-open:me-0 photo-open:w-0 photo-open:opacity-0',
+  timing,
+);
 
 function PhotoInformation({ info }: { info: Info }) {
   const t = useT();
   const enabled = useSetting('background.photoInformation');
 
   const [modal, setModal] = useState<'share' | 'exclude' | null>(null);
+  const [mapReady, setMapReady] = useState(false);
 
   const legacy = useSetting('app.widgetStyle') === 'legacy';
+
+  const opensDown = useSetting('widgets.controls.photo').anchor.startsWith('top');
 
   const map = useSetting('background.photoMap');
   const crosshair = useSetting('background.mapCrosshair');
@@ -62,18 +76,13 @@ function PhotoInformation({ info }: { info: Info }) {
 
   const close = () => setModal(null);
 
-  const delays = ['[animation-delay:0.05s]', '[animation-delay:0.1s]', '[animation-delay:0.15s]'];
-  const offset = showMap ? 1 : 0;
-
-  const revealAt = (index: number) => cn(reveal, delays[index]);
-
   return (
     <ControlFrame
       id="photo"
       className="photoInformationHolder group/photo z-10 flex flex-col-reverse"
     >
       <Modal open={modal === 'share'} onClose={close} title={t('quote.widget.share')}>
-        <ShareModal data={info.photoURL || info.url || ''} modalClose={close} />
+        <ShareModal data={info.photoURL || info.url || ''} image={info.url} modalClose={close} />
       </Modal>
 
       <Modal
@@ -95,10 +104,52 @@ function PhotoInformation({ info }: { info: Info }) {
           </span>
         </div>
       ) : (
-        <div className="photoInformation glass z-99 flex max-w-[400px] min-w-[320px] flex-row items-center px-[18px] py-3.5 text-[0.8em] font-light transition-[height] duration-800 ease-[cubic-bezier(0.075,0.82,0.165,1)] [animation:fadeIn_2s] group-hover/photo:h-auto group-hover/photo:flex-col group-hover/photo:items-start motion-reduce:transition-none motion-reduce:[animation:none]">
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-between gap-3.5">
-              {showMap && (
+        <div
+          className={cn(
+            'photoInformation glass z-99 flex max-w-[400px] min-w-[320px] flex-col overflow-hidden [animation:fadeIn_2s] motion-reduce:[animation:none]',
+            opensDown && 'flex-col-reverse',
+          )}
+          onPointerEnter={() => setMapReady(true)}
+          onFocus={() => setMapReady(true)}
+        >
+          <div className={panel}>
+            <div className="min-h-0 overflow-hidden">
+              {showMap && mapReady && (
+                <Suspense fallback={<div className={mapContainer()} />}>
+                  <LocationMap latitude={latitude} longitude={longitude} crosshair={crosshair} />
+                </Suspense>
+              )}
+
+              {showMap && !mapReady && <div className={mapContainer()} />}
+
+              <div className="flex flex-col gap-3 p-4">
+                {info.description && info.description.length > 40 && (
+                  <p className="m-0 text-[13px] leading-normal text-glass-foreground">
+                    {info.description}
+                  </p>
+                )}
+
+                <Metadata info={info} title={text} />
+
+                <Actions
+                  info={info}
+                  onShare={() => setModal('share')}
+                  onExclude={() => setModal('exclude')}
+                />
+              </div>
+            </div>
+          </div>
+
+          <div
+            className={cn(
+              'flex items-center border-0 border-solid border-transparent px-4 py-3 photo-open:border-glass-foreground/12',
+              timing,
+              'transition-[border-color]',
+              opensDown ? 'border-b' : 'border-t',
+            )}
+          >
+            {showMap && (
+              <div className={thumbnail}>
                 <Suspense
                   fallback={
                     <div className={mapSection(true)}>
@@ -113,44 +164,25 @@ function PhotoInformation({ info }: { info: Info }) {
                     crosshair={crosshair}
                   />
                 </Suspense>
-              )}
-
-              <div className="flex min-w-0 flex-1 flex-col gap-[3px]">
-                {text && (
-                  <span
-                    className="title overflow-hidden text-[18px] font-medium text-ellipsis whitespace-nowrap text-glass-foreground"
-                    title={info.description || ''}
-                  >
-                    {text}
-                  </span>
-                )}
-
-                <span className="subtitle attribution text-[14px] text-glass-muted" id="credit">
-                  <Credit info={info} />
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <div className="hidden w-full flex-col opacity-0 transition-[opacity,translate] -translate-y-2.5 delay-100 duration-600 group-hover/photo:mt-2.5 group-hover/photo:grid group-hover/photo:translate-y-0 group-hover/photo:grid-cols-[auto_auto] group-hover/photo:gap-2.5 group-hover/photo:opacity-100 motion-reduce:transition-none">
-            {showMap && (
-              <div className={cn(revealAt(0), 'col-span-full')}>
-                <Suspense fallback={<div className={mapContainer()} />}>
-                  <LocationMap latitude={latitude} longitude={longitude} crosshair={crosshair} />
-                </Suspense>
               </div>
             )}
 
-            <div className={revealAt(offset)}>
-              <Metadata info={info} />
-            </div>
+            <div className="flex min-w-0 flex-1 flex-col gap-1">
+              {text && (
+                <span
+                  className="title truncate text-[17px] leading-snug font-medium text-glass-foreground"
+                  title={info.description}
+                >
+                  {text}
+                </span>
+              )}
 
-            <div className={cn(revealAt(offset + 1), 'col-span-full pt-4')}>
-              <Actions
-                info={info}
-                onShare={() => setModal('share')}
-                onExclude={() => setModal('exclude')}
-              />
+              <span
+                className="subtitle attribution text-[13px] leading-snug text-glass-muted"
+                id="credit"
+              >
+                <Credit info={info} />
+              </span>
             </div>
           </div>
         </div>
