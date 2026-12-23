@@ -24,7 +24,13 @@ import variables from '@/config/variables';
 import { useT } from '@/lib/i18n/translation-context';
 import { Items } from '@/features/marketplace/components/items';
 import { SuggestedPacks } from '@/features/marketplace/components/suggested-packs';
-import { setRawSetting, useRawSetting, useSetting } from '@/lib/settings';
+import {
+  getRawSetting,
+  removeRawSetting,
+  setRawSetting,
+  useRawSetting,
+  useSetting,
+} from '@/lib/settings';
 import { FREQUENCY_OPTIONS } from '@/lib/frequency-manager';
 import { uninstall } from '@/features/marketplace/api/uninstall';
 
@@ -64,8 +70,8 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
   );
 
   useEffect(() => {
-    localStorage.removeItem('quoteQueue');
-    localStorage.removeItem('currentQuote');
+    removeRawSetting('quoteQueue');
+    removeRawSetting('currentQuote');
   }, [quoteType]);
 
   const saveQuotes = (quotes: CustomQuote[]) =>
@@ -82,15 +88,15 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
 
   const resizeQuotes = (quotes: CustomQuote[]) => {
     saveQuotes(quotes);
-    localStorage.removeItem('quoteQueue');
-    localStorage.removeItem('currentQuote');
+    removeRawSetting('quoteQueue');
+    removeRawSetting('currentQuote');
   };
 
   const addQuote = () => resizeQuotes([...customQuotes, { quote: '', author: '' }]);
 
   const resetAppearance = () => {
-    localStorage.removeItem('quoteFont');
-    localStorage.removeItem('quoteFontStyle');
+    removeRawSetting('quoteFont');
+    removeRawSetting('quoteFontStyle');
     setRawSetting('quoteFontWeight', '700');
     setRawSetting('quoteColor', '#ffffff');
     toast(t('toasts.reset'));
@@ -385,9 +391,9 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
               name="quoteFrequency"
               label={t(`${section}.frequency.title`)}
               onChange={(value: string) => {
-                localStorage.setItem('quoteStartTime', String(Date.now()));
-                if (localStorage.getItem('quoteFrequency') === 'refresh' && value !== 'refresh') {
-                  localStorage.removeItem('quoteQueue');
+                setRawSetting('quoteStartTime', String(Date.now()));
+                if (getRawSetting('quoteFrequency') === 'refresh' && value !== 'refresh') {
+                  removeRawSetting('quoteQueue');
                 }
                 window.dispatchEvent(
                   new CustomEvent('frequencyChanged', { detail: { type: 'quote' } }),

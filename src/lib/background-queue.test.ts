@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { QueueManager } from '@/lib/background-queue';
 import { clearQueuesOnSettingChange } from '@/features/background/api/queue-operations';
+import { clearSettings, getRawSetting, setRawSetting } from '@/lib/settings';
 
-beforeEach(() => localStorage.clear());
+beforeEach(() => clearSettings());
 
 describe('QueueManager', () => {
   it('fills to its target size and hands items out in order', () => {
@@ -21,13 +22,12 @@ describe('QueueManager', () => {
 
 describe('clearQueuesOnSettingChange', () => {
   it('clears only the queues the setting affects', () => {
-    for (const key of ['imageQueue', 'photoPackQueue', 'customQueue'])
-      localStorage.setItem(key, '[1]');
+    for (const key of ['imageQueue', 'photoPackQueue', 'customQueue']) setRawSetting(key, '[1]');
     clearQueuesOnSettingChange('packInstall');
-    expect(localStorage.getItem('photoPackQueue')).toBeNull();
-    expect(localStorage.getItem('imageQueue')).toBe('[1]');
+    expect(getRawSetting('photoPackQueue')).toBeNull();
+    expect(getRawSetting('imageQueue')).toBe('[1]');
     clearQueuesOnSettingChange('backgroundType');
-    expect(localStorage.getItem('imageQueue')).toBeNull();
-    expect(localStorage.getItem('customQueue')).toBeNull();
+    expect(getRawSetting('imageQueue')).toBeNull();
+    expect(getRawSetting('customQueue')).toBeNull();
   });
 });

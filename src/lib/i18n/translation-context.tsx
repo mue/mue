@@ -15,6 +15,7 @@ import {
   initTranslations,
   loadTranslationWithFallback,
 } from '@/lib/i18n/translations';
+import { getRawSetting, removeRawSetting, setRawSetting } from '@/lib/settings';
 
 type Values = Record<string, string | number>;
 export type Translate = (key: string, values?: Values) => string;
@@ -60,7 +61,7 @@ export function TranslationProvider({ children, initialLanguage, initialTranslat
       setIsLoading(true);
       try {
         const translated = initTranslations(next, await loadTranslationWithFallback(next));
-        const tabName = localStorage.getItem('tabName');
+        const tabName = getRawSetting('tabName');
         const oldDefault = i18n.current.getMessage(language, 'tabname');
 
         i18n.current = translated;
@@ -71,12 +72,12 @@ export function TranslationProvider({ children, initialLanguage, initialTranslat
         if (!tabName || tabName === oldDefault) {
           const loaded = getLoadedTranslation(next) as { tabname?: string } | undefined;
           const newTabName = loaded?.tabname || translated.getMessage(next, 'tabname') || 'Mue';
-          localStorage.setItem('tabName', newTabName);
+          setRawSetting('tabName', newTabName);
           document.title = newTabName;
         }
 
-        localStorage.setItem('language', next);
-        localStorage.removeItem('currentWeather');
+        setRawSetting('language', next);
+        removeRawSetting('currentWeather');
         setLanguage(next);
       } catch (error) {
         console.error('Failed to load language:', error);

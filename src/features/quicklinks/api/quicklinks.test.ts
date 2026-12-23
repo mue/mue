@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { IconService } from '@/features/quicklinks/api/icon-service';
 import { readQuicklinks, writeQuicklinks } from '@/features/quicklinks/api/quicklinks-utils';
+import { clearSettings, setRawSetting } from '@/lib/settings';
 
-beforeEach(() => localStorage.clear());
+beforeEach(() => clearSettings());
 
 describe('IconService', () => {
   it('builds the provider chain from the domain', () => {
@@ -35,9 +36,9 @@ describe('IconService', () => {
 describe('quick link storage', () => {
   it('falls back to an empty list for missing or corrupt data', () => {
     expect(readQuicklinks()).toEqual([]);
-    localStorage.setItem('quicklinks', '{bad');
+    setRawSetting('quicklinks', '{bad');
     expect(readQuicklinks()).toEqual([]);
-    localStorage.setItem('quicklinks', '{"a":1}');
+    setRawSetting('quicklinks', '{"a":1}');
     expect(readQuicklinks()).toEqual([]);
   });
 

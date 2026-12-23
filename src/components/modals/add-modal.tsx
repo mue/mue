@@ -5,7 +5,7 @@ import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Text } from '@/components/settings/controls/text';
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n/translation-context';
-import { setRawSetting } from '@/lib/settings';
+import { removeRawSetting, setRawSetting } from '@/lib/settings';
 import { IconService } from '@/features/quicklinks/api/icon-service';
 import { cn } from 'cn';
 import {
@@ -93,7 +93,7 @@ export function AddModal<T extends Editable>({
   const suggested = !name && url ? suggest(url) : '';
 
   useEffect(() => {
-    Object.values(keys).forEach((key) => localStorage.removeItem(key));
+    Object.values(keys).forEach((key) => removeRawSetting(key));
     if (!current) return;
     setRawSetting(keys.name, current.name);
     setRawSetting(keys.url, current.url);

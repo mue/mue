@@ -4,6 +4,7 @@ import logo from '@/assets/icons/mue_about.png';
 import { Button } from '@/components/ui/button';
 import variables from '@/config/variables';
 import { useT } from '@/lib/i18n/translation-context';
+import { removeRawSetting, setRawSetting } from '@/lib/settings';
 
 const continueStyle = {
   minWidth: 120,
@@ -28,8 +29,8 @@ export function Welcome({ modalClose, modalSkip }: Props) {
   const changeName = (event: ChangeEvent<HTMLInputElement>) => {
     const value = event.target.value;
     setName(value);
-    if (value.trim()) localStorage.setItem('greetingName', value.trim());
-    else localStorage.removeItem('greetingName');
+    if (value.trim()) setRawSetting('greetingName', value.trim());
+    else removeRawSetting('greetingName');
   };
 
   return (

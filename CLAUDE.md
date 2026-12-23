@@ -50,7 +50,7 @@ src/
 │   ├── modals/    # Shared modals: add, reset, share
 │   ├── settings/  # Settings page layout (section, header, settings item, preview) and controls/
 │   └── classes.ts # Tailwind class strings reused across components
-├── lib/           # Infrastructure: settings store, i18n, eventbus, migrations, frequency manager
+├── lib/           # Infrastructure: settings store, UI store, i18n, migrations, frequency manager
 ├── hooks/         # Shared React hooks
 ├── utils/         # Small pure helpers (dates, numbers, links, file saving)
 ├── config/        # Constants, global variables and shared JSON data
@@ -65,27 +65,20 @@ Files and folders are kebab-case (`settings-item.tsx`, `use-frequency-interval.t
 
 1. `src/entrypoints/newtab/main.tsx` - Initializes i18n, sets up Sentry, runs data migrations, exposes global `window.t()`, renders `<RouterProvider router={router} />`
 2. `src/app/router/` - Hash-based router (`createHashRouter`) required for extension compatibility. `router-bridge.ts` handles modal deep-linking.
-3. `src/app/app.tsx` - Checks first-run state, calls `loadSettings()` (which applies theme, fonts and custom CSS to the DOM), listens for EventBus `'refresh'` events. Renders `<TranslationProvider>` → `<Background>` + `<CustomWidgets>` + `<Widgets>` + `<Modals>`
+3. `src/app/app.tsx` - Checks first-run state, calls `loadSettings()` (which applies theme, fonts and custom CSS to the DOM) and reapplies it when those settings change. Renders `<TranslationProvider>` → `<Background>` + `<CustomWidgets>` + `<Widgets>` + `<Modals>`
 
 ### Settings (`src/lib/settings/`)
 
-Settings live in a Zustand store backed by `browser.storage.local` in the extension and `localStorage` on the web, with optional sync (`sync.ts`). Every key and its default is declared in `schema.ts`.
+Settings live in a Zustand store backed by `browser.storage.local` in the extension and `localStorage` on the web, with optional sync (`sync.ts`). The store mirrors every value into `localStorage`, but always read and write through it, never through `localStorage` directly. Every typed key and its default is declared in `schema.ts`.
 
-- Read in components with `useSetting('key')`, outside React with `getSetting('key')`
-- Write with `setSetting('key', value)`, reset with `resetSetting('key')`
-- `src/features/settings/api/load.ts` applies settings to the DOM (theme classes, custom fonts and CSS)
+- Typed: `useSetting('key')` in components, `getSetting('key')` / `setSetting('key', value)` / `resetSetting('key')` elsewhere
+- Raw strings (caches and keys outside the schema): `useRawSetting`, `getRawSetting`, `setRawSetting`, `removeRawSetting`, `rawSettingKeys`, `clearSettings`
+- Components re-render when a setting they read changes, so there is nothing to broadcast after a write
+- `src/app/app.tsx` reapplies theme, fonts and custom CSS (`features/settings/api/load.ts`) when those settings change
 
-### EventBus (`src/lib/eventbus.ts`)
+### UI requests (`src/lib/ui.ts`)
 
-Static class wrapping DOM CustomEvents, used between the settings UI and widgets.
-
-Key events:
-
-- `'refresh'` with payload: `'quote'`, `'greeting'`, `'background'`, `'widgets'`, `'clock'`, `'other'` - triggers widget reload
-- `'languageChange'` with `{language: 'en_GB'}` - switches locale
-- `'modal'` with `'openMainModal'` - opens settings modal
-
-Pattern: register in `useEffect`, clean up with `EventBus.off()` on unmount.
+A second Zustand store for one-off requests between components: `requestNewBackground()`, `requestNewQuote()` and `setWelcomeStatus()`. Listeners subscribe with `uiStore.subscribe`.
 
 ### Features (`src/features/`)
 

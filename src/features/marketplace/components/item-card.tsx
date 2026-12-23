@@ -9,6 +9,7 @@ import { refreshAPIPackCache } from '@/features/background/api/photo-pack-api';
 import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
 import { ItemSettingsModal } from '@/features/marketplace/components/item-settings-modal';
 import { typeKeys, type MarketplaceItem } from '@/features/marketplace/types';
+import { getRawSetting, removeRawSetting, setRawSetting } from '@/lib/settings';
 
 export type CardProps = {
   item: MarketplaceItem;
@@ -35,7 +36,7 @@ const initials = (name?: string) => {
 };
 
 const readEnabled = (): Record<string, boolean> =>
-  JSON.parse(localStorage.getItem('enabledPacks') || '{}');
+  JSON.parse(getRawSetting('enabledPacks') || '{}');
 
 const chip =
   'rounded-[150px] border border-solid px-[15px] py-0.5 text-[12px] [font-weight:bolder] text-glass-muted';
@@ -67,15 +68,15 @@ export function ItemCard({
   const toggle = async () => {
     const next = !enabled;
     setEnabled(next);
-    localStorage.setItem('enabledPacks', JSON.stringify({ ...readEnabled(), [packId]: next }));
+    setRawSetting('enabledPacks', JSON.stringify({ ...readEnabled(), [packId]: next }));
     onTogglePack?.(packId, next);
 
     if (item.type === 'quotes') {
-      localStorage.removeItem('quoteQueue');
-      localStorage.removeItem('currentQuote');
+      removeRawSetting('quoteQueue');
+      removeRawSetting('currentQuote');
     } else if (item.type === 'photos') {
-      localStorage.removeItem('photoPackQueue');
-      localStorage.removeItem('currentPhoto');
+      removeRawSetting('photoPackQueue');
+      removeRawSetting('currentPhoto');
       if (next && item.api_enabled) await refreshAPIPackCache(packId);
     }
   };

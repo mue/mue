@@ -5,7 +5,7 @@ import { useDebouncedCallback } from 'use-debounce';
 import { cn } from 'cn';
 import variables from '@/config/variables';
 import { useT } from '@/lib/i18n/translation-context';
-import { setRawSetting, useRawSetting } from '@/lib/settings';
+import { removeRawSetting, setRawSetting, useRawSetting } from '@/lib/settings';
 import { fieldLabel } from '@/components/settings/controls/control';
 
 type Place = {
@@ -53,7 +53,7 @@ export function LocationSearch({ label, name, placeholder, disabled }: Props) {
   const save = (place: Place) => {
     const { name: placeName, displayName, lat, lon, country, state } = place;
     setRawSetting(name, JSON.stringify({ name: placeName, displayName, lat, lon, country, state }));
-    localStorage.removeItem('currentWeather');
+    removeRawSetting('currentWeather');
     setQuery('');
     setPlaces([]);
     setOpen(false);

@@ -1,4 +1,5 @@
 import { safeParseJSON } from '@/lib/json-storage';
+import { rawSettingKeys, removeRawSetting, setRawSetting } from '@/lib/settings';
 
 export type WikidataAuthor = {
   entityId: string;
@@ -22,7 +23,7 @@ const RANK_ORDER: Record<string, number> = { preferred: 0, normal: 1, deprecated
 
 const cacheKey = (author: string, language: string) =>
   `${CACHE_PREFIX}${author.toLowerCase()}_${language}`;
-const cacheKeys = () => Object.keys(localStorage).filter((key) => key.startsWith(CACHE_PREFIX));
+const cacheKeys = () => rawSettingKeys().filter((key) => key.startsWith(CACHE_PREFIX));
 
 async function query(api: string, params: Record<string, string>) {
   const search = new URLSearchParams({ ...params, format: 'json', origin: '*' });
@@ -37,7 +38,7 @@ function pruneCache() {
     .map((key) => ({ key, timestamp: safeParseJSON<Cached>(key)?.timestamp || 0 }))
     .sort((a, b) => a.timestamp - b.timestamp);
   for (const entry of entries.slice(0, Math.max(0, entries.length - MAX_CACHE_ENTRIES))) {
-    localStorage.removeItem(entry.key);
+    removeRawSetting(entry.key);
   }
 }
 
@@ -46,14 +47,14 @@ function getCached(author: string, language: string) {
   const cached = safeParseJSON<Cached>(key);
   if (!cached) return null;
   if (cached.timestamp && Date.now() - cached.timestamp > CACHE_EXPIRY) {
-    localStorage.removeItem(key);
+    removeRawSetting(key);
     return null;
   }
   return cached.data;
 }
 
 function cache(author: string, language: string, data: WikidataAuthor | null) {
-  localStorage.setItem(cacheKey(author, language), JSON.stringify({ timestamp: Date.now(), data }));
+  setRawSetting(cacheKey(author, language), JSON.stringify({ timestamp: Date.now(), data }));
   pruneCache();
 }
 
@@ -167,5 +168,5 @@ export async function fetchAuthorFromWikidata(author: string, language = 'en') {
 }
 
 export function clearWikidataCache() {
-  for (const key of cacheKeys()) localStorage.removeItem(key);
+  for (const key of cacheKeys()) removeRawSetting(key);
 }

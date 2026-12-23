@@ -11,6 +11,7 @@ import {
   subtitleStyle,
   titleStyle,
 } from '@/components/classes';
+import { getRawSetting, setRawSetting } from '@/lib/settings';
 
 type Props = { modalClose: () => void; info: { pun?: string; category?: string } };
 
@@ -19,8 +20,8 @@ export function ExcludeModal({ modalClose, info }: Props) {
   const cancel = t('modals.main.settings.sections.advanced.reset_modal.cancel');
 
   const exclude = () => {
-    const excluded: unknown[] = JSON.parse(localStorage.getItem('backgroundExclude') || '[]');
-    localStorage.setItem('backgroundExclude', JSON.stringify([...excluded, info.pun].slice(-50)));
+    const excluded: unknown[] = JSON.parse(getRawSetting('backgroundExclude') || '[]');
+    setRawSetting('backgroundExclude', JSON.stringify([...excluded, info.pun].slice(-50)));
     modalClose();
   };
 

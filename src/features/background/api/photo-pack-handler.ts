@@ -2,6 +2,7 @@ import { refreshAPIPackCache } from '@/features/background/api/photo-pack-api';
 import { readJSON, writeJSON, type Pack, type PackHandler } from '@/features/marketplace/api/types';
 import { clearQueuesOnSettingChange } from '@/features/background/api/queue-operations';
 import { requestNewBackground } from '@/lib/ui';
+import { getRawSetting, removeRawSetting, setRawSetting } from '@/lib/settings';
 
 type PackPhoto = { url?: { default?: string } };
 type ApiCache = Record<
@@ -32,11 +33,11 @@ export const photoPackHandler: PackHandler = {
     if (pack.api_enabled) installApiPack(pack, photos.length > 0);
     else writeJSON('photo_packs', [...photos, ...((pack.photos ?? []) as PackPhoto[])]);
 
-    if (localStorage.getItem('backgroundType') !== 'photo_pack') {
-      localStorage.setItem('oldBackgroundType', String(localStorage.getItem('backgroundType')));
+    if (getRawSetting('backgroundType') !== 'photo_pack') {
+      setRawSetting('oldBackgroundType', String(getRawSetting('backgroundType')));
     }
-    localStorage.setItem('backgroundType', 'photo_pack');
-    localStorage.removeItem('backgroundchange');
+    setRawSetting('backgroundType', 'photo_pack');
+    removeRawSetting('backgroundchange');
     clearQueuesOnSettingChange('packInstall');
 
     const background = document.getElementById('backgroundImage');
@@ -63,12 +64,12 @@ export const photoPackHandler: PackHandler = {
     }
 
     if (!installed.some((item) => item.type === 'photos' && item.name !== name)) {
-      localStorage.setItem('backgroundType', localStorage.getItem('oldBackgroundType') || 'api');
-      localStorage.removeItem('oldBackgroundType');
-      localStorage.removeItem('photo_packs');
+      setRawSetting('backgroundType', getRawSetting('oldBackgroundType') || 'api');
+      removeRawSetting('oldBackgroundType');
+      removeRawSetting('photo_packs');
     }
 
-    localStorage.removeItem('backgroundchange');
+    removeRawSetting('backgroundchange');
     clearQueuesOnSettingChange('packUninstall');
     return {};
   },

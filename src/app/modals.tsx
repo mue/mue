@@ -10,6 +10,7 @@ import { Preview } from '@/features/welcome/preview';
 import { Navbar } from '@/features/navbar/navbar';
 import { useRouterBridge } from '@/app/router/router-bridge';
 import { requestNewBackground, setWelcomeStatus } from '@/lib/ui';
+import { getRawSetting, setRawSetting } from '@/lib/settings';
 
 const Welcome = lazy(() => import('@/features/welcome/welcome'));
 const loadMainModal = () => import('@/features/main-modal/main-modal');
@@ -18,11 +19,11 @@ const MainModal = lazy(() => loadMainModal().then((module) => ({ default: module
 const defaultPackId = '0c8a5bdebd13';
 const closeDuration = 400;
 
-const readList = (key: string): unknown[] => JSON.parse(localStorage.getItem(key) || '[]');
+const readList = (key: string): unknown[] => JSON.parse(getRawSetting(key) || '[]');
 
 const installDefaultPack = async () => {
   if (
-    localStorage.getItem('offlineMode') === 'true' ||
+    getRawSetting('offlineMode') === 'true' ||
     readList('installed').some((item) => (item as { id: string }).id === defaultPackId) ||
     readList('uninstalledPacks').includes(defaultPackId)
   ) {
@@ -96,7 +97,7 @@ export function Modals() {
   }, [routed, mainModal, linkedTab, closing, welcomeModal]);
 
   useEffect(() => {
-    const welcomePending = localStorage.getItem('showWelcome') === 'true';
+    const welcomePending = getRawSetting('showWelcome') === 'true';
     const noIntro = window.location.search === '?nointro=true';
 
     if (welcomePending && shouldAutoOpenModal()) {
@@ -114,31 +115,31 @@ export function Modals() {
     }
 
     if (noIntro && welcomePending) {
-      localStorage.setItem('showWelcome', 'false');
+      setRawSetting('showWelcome', 'false');
       requestNewBackground();
     }
 
     if (!shouldAutoOpenModal() && !noIntro) {
-      localStorage.setItem('showReminder', 'false');
+      setRawSetting('showReminder', 'false');
     }
 
-    if (localStorage.getItem('showWelcome') !== 'true') {
+    if (getRawSetting('showWelcome') !== 'true') {
       void installDefaultPack();
     }
   }, [navigate]);
 
   const closeWelcome = async () => {
-    localStorage.setItem('showWelcome', 'false');
-    localStorage.setItem('justCompletedWelcome', 'true');
+    setRawSetting('showWelcome', 'false');
+    setRawSetting('justCompletedWelcome', 'true');
     setWelcomeModal(false);
     await installDefaultPack();
     setWelcomeStatus('done');
   };
 
   const previewWelcome = () => {
-    localStorage.setItem('showWelcome', 'false');
-    localStorage.setItem('welcomePreview', 'true');
-    localStorage.setItem('justCompletedWelcome', 'true');
+    setRawSetting('showWelcome', 'false');
+    setRawSetting('welcomePreview', 'true');
+    setRawSetting('justCompletedWelcome', 'true');
     setWelcomeModal(false);
     setPreview(true);
     setWelcomeStatus('preview');

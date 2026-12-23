@@ -29,6 +29,22 @@ export function useRawSetting(key: string): string | undefined {
   return useStore(settingsStore, (state) => state.raw[key]);
 }
 
+export function getRawSetting(key: string): string | null {
+  return settingsStore.getState().raw[key] ?? null;
+}
+
 export function setRawSetting(key: string, value: string) {
   setRaw({ [key]: value });
+}
+
+export function removeRawSetting(key: string) {
+  setRaw({ [key]: null });
+}
+
+export function rawSettingKeys(): string[] {
+  return Object.keys(settingsStore.getState().raw);
+}
+
+export function clearSettings() {
+  setRaw(Object.fromEntries(rawSettingKeys().map((key) => [key, null])));
 }

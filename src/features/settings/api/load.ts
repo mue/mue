@@ -1,5 +1,6 @@
 import variables from '@/config/variables';
 import ExperimentalInit from '@/lib/experimental';
+import { getRawSetting, removeRawSetting, setRawSetting } from '@/lib/settings';
 
 const FONT_WEIGHTS =
   'ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800';
@@ -19,7 +20,7 @@ const RENAMED_FONT_KEYS = [
   ['fontstyle', 'widgetFontStyle'],
 ] as const;
 
-const setting = (key: string) => localStorage.getItem(key);
+const setting = (key: string) => getRawSetting(key);
 
 function loadGoogleFont(family: string, id: string) {
   document.getElementById(id)?.remove();
@@ -89,8 +90,8 @@ export function loadSettings(hotreload = false) {
   for (const [old, current] of RENAMED_FONT_KEYS) {
     const value = setting(old);
     if (value && !setting(current)) {
-      localStorage.setItem(current, value);
-      localStorage.removeItem(old);
+      setRawSetting(current, value);
+      removeRawSetting(old);
     }
   }
 
@@ -121,10 +122,10 @@ export function loadSettings(hotreload = false) {
   applyWidgetFont('clock', '.clock, .date');
   applyWidgetFont('quote', '.quote, .quoteauthor');
 
-  if (setting('applinks') === null) localStorage.setItem('applinks', JSON.stringify([]));
+  if (setting('applinks') === null) setRawSetting('applinks', JSON.stringify([]));
   if (setting('appsEnabled') === null) {
-    localStorage.setItem('showWelcome', 'false');
-    localStorage.setItem('appsEnabled', 'false');
+    setRawSetting('showWelcome', 'false');
+    setRawSetting('appsEnabled', 'false');
   }
 
   if (hotreload) return;

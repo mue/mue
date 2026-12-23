@@ -4,18 +4,14 @@ import { fakeBrowser } from 'wxt/testing/fake-browser';
 const wikidata = vi.hoisted(() => ({ fetchAuthorFromWikidata: vi.fn() }));
 vi.mock('@/features/quote/api/wikidata-author-fetcher', () => wikidata);
 
-const native = {
-  setItem: Storage.prototype.setItem,
-  removeItem: Storage.prototype.removeItem,
-  clear: Storage.prototype.clear,
-};
+let settings: typeof import('@/lib/settings');
 
 async function load(values: Record<string, string> = {}) {
   vi.resetModules();
   fakeBrowser.reset();
-  native.clear.call(localStorage);
+  localStorage.clear();
   for (const [key, value] of Object.entries(values)) localStorage.setItem(key, value);
-  const settings = await import('@/lib/settings');
+  settings = await import('@/lib/settings');
   await settings.initSettings();
   return import('@/features/quote/api/quote-loader');
 }
@@ -34,7 +30,6 @@ const pack = (quotes: object[], extra: object = {}) =>
   ]);
 
 afterEach(() => {
-  Object.assign(Storage.prototype, native);
   wikidata.fetchAuthorFromWikidata.mockReset();
 });
 
@@ -50,7 +45,7 @@ describe('selectQuote', () => {
       needsAuthorData: true,
     });
 
-    localStorage.setItem('customQuote', '[]');
+    settings.setRawSetting('customQuote', '[]');
     expect(selectQuote()).toEqual({ noQuote: true });
   });
 
@@ -74,7 +69,7 @@ describe('selectQuote', () => {
       needsAuthorData: true,
     });
 
-    localStorage.setItem('enabledPacks', '{"pack":false}');
+    settings.setRawSetting('enabledPacks', '{"pack":false}');
     expect(selectQuote()).toMatchObject({ needsAuthorData: false, packName: null });
   });
 

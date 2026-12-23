@@ -1,16 +1,17 @@
 import { setDefaultSettings } from '@/features/settings/api/default';
+import { clearSettings, getRawSetting, rawSettingKeys, setRawSetting } from '@/lib/settings';
 
 export function moveSettings() {
-  const keys = Object.keys(localStorage);
+  const keys = rawSettingKeys();
   if (keys.length === 0) {
     setDefaultSettings();
     return;
   }
 
-  const settings = keys.map((key) => [key, localStorage.getItem(key) ?? ''] as const);
+  const settings = keys.map((key) => [key, getRawSetting(key) ?? ''] as const);
 
-  localStorage.clear();
+  clearSettings();
   setDefaultSettings();
 
-  for (const [key, value] of settings) localStorage.setItem(key, value);
+  for (const [key, value] of settings) setRawSetting(key, value);
 }

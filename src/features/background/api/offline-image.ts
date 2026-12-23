@@ -1,4 +1,5 @@
 import offlineImages from '@/features/background/offline-images.json';
+import { setRawSetting } from '@/lib/settings';
 
 type Photographers = Record<string, { photo: number[] }>;
 
@@ -15,6 +16,6 @@ export function getOfflineImage(type: string) {
     photoInfo: { offline: true, credit: photographer },
   };
 
-  localStorage.setItem('currentBackground', JSON.stringify(background));
+  setRawSetting('currentBackground', JSON.stringify(background));
   return background;
 }

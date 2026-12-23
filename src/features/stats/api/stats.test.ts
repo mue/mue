@@ -1,14 +1,8 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
 
 const toast = vi.hoisted(() => ({ info: vi.fn() }));
 vi.mock('react-toastify', () => ({ toast }));
-
-const native = {
-  setItem: Storage.prototype.setItem,
-  removeItem: Storage.prototype.removeItem,
-  clear: Storage.prototype.clear,
-};
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 
@@ -24,9 +18,6 @@ async function load(values: Record<string, string> = {}) {
 }
 
 beforeEach(() => toast.info.mockClear());
-afterEach(() => {
-  Object.assign(Storage.prototype, native);
-});
 
 describe('stats', () => {
   it('counts events by type and slug', async () => {

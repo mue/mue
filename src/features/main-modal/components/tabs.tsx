@@ -13,7 +13,7 @@ import { SearchInput } from '@/components/settings/controls/search-input';
 import { Hint } from '@/components/ui/hint';
 import variables from '@/config/variables';
 import { useT } from '@/lib/i18n/translation-context';
-import { setRawSetting, useRawSetting } from '@/lib/settings';
+import { getRawSetting, setRawSetting, useRawSetting } from '@/lib/settings';
 import ErrorBoundary from '@/features/main-modal/components/tab-error-boundary';
 import { ReminderInfo } from '@/features/main-modal/components/reminder-info';
 import { SidebarToggle } from '@/features/main-modal/components/sidebar-toggle';
@@ -59,7 +59,7 @@ function TabButton({
 
   if (
     label === t('modals.main.settings.sections.experimental.title') &&
-    localStorage.getItem('experimental') === 'false'
+    getRawSetting('experimental') === 'false'
   ) {
     return <hr className={divider} />;
   }
@@ -175,7 +175,7 @@ export function Tabs({
 
   const sidebar = activeTab === TAB_TYPES.SETTINGS || activeTab === TAB_TYPES.DISCOVER;
   const toggleSidebar = () =>
-    setRawSetting('sidebarCollapsed', String(localStorage.getItem('sidebarCollapsed') !== 'true'));
+    setRawSetting('sidebarCollapsed', String(getRawSetting('sidebarCollapsed') !== 'true'));
 
   useEffect(() => {
     const shortcut = (event: KeyboardEvent) => {

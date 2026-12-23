@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { migrateAPIUsersToPhotoPacks } from '@/lib/migrations';
+import { clearSettings, getRawSetting, setRawSetting } from '@/lib/settings';
 
 const items: Record<string, object> = {
   d58909e759ec: {
@@ -22,10 +23,10 @@ const items: Record<string, object> = {
   '0c8a5bdebd13': { id: '0c8a5bdebd13', name: 'Quotes', type: 'quotes', quotes: [] },
 };
 
-const json = (key: string) => JSON.parse(localStorage.getItem(key) ?? 'null');
+const json = (key: string) => JSON.parse(getRawSetting(key) ?? 'null');
 
 beforeEach(() => {
-  localStorage.clear();
+  clearSettings();
   vi.stubGlobal(
     'fetch',
     vi.fn((url: string) => {
@@ -38,15 +39,15 @@ beforeEach(() => {
 describe('migrateAPIUsersToPhotoPacks', () => {
   it('marks fresh installs as migrated without installing anything', async () => {
     await migrateAPIUsersToPhotoPacks();
-    expect(localStorage.getItem('api_migration_completed')).toBe('true');
-    expect(localStorage.getItem('installed')).toBeNull();
+    expect(getRawSetting('api_migration_completed')).toBe('true');
+    expect(getRawSetting('installed')).toBeNull();
   });
 
   it('moves API background users onto the matching photo pack and keeps their settings', async () => {
-    localStorage.setItem('backgroundType', 'api');
-    localStorage.setItem('backgroundAPI', 'mue');
-    localStorage.setItem('apiQuality', 'low');
-    localStorage.setItem('quoteType', 'api');
+    setRawSetting('backgroundType', 'api');
+    setRawSetting('backgroundAPI', 'mue');
+    setRawSetting('apiQuality', 'low');
+    setRawSetting('quoteType', 'api');
 
     await migrateAPIUsersToPhotoPacks();
 
@@ -59,8 +60,8 @@ describe('migrateAPIUsersToPhotoPacks', () => {
       quality: 'datasaver',
       categories: ['nature'],
     });
-    expect(localStorage.getItem('backgroundType')).toBe('photo_pack');
-    expect(localStorage.getItem('quoteType')).toBe('quote_pack');
+    expect(getRawSetting('backgroundType')).toBe('photo_pack');
+    expect(getRawSetting('quoteType')).toBe('quote_pack');
     expect(
       json('installed')
         .map((pack: { id: string }) => pack.id)
@@ -69,17 +70,17 @@ describe('migrateAPIUsersToPhotoPacks', () => {
   });
 
   it('installs the default packs for other users without changing their sources', async () => {
-    localStorage.setItem('backgroundType', 'colour');
-    localStorage.setItem('quoteType', 'custom');
+    setRawSetting('backgroundType', 'colour');
+    setRawSetting('quoteType', 'custom');
     await migrateAPIUsersToPhotoPacks();
     expect(json('enabledPacks')).toEqual({
       d58909e759ec: true,
       c0094361594f: false,
       '0c8a5bdebd13': true,
     });
-    expect(localStorage.getItem('backgroundType')).toBe('colour');
-    expect(localStorage.getItem('oldBackgroundType')).toBeNull();
-    expect(localStorage.getItem('quoteType')).toBe('custom');
-    expect(localStorage.getItem('oldQuoteType')).toBeNull();
+    expect(getRawSetting('backgroundType')).toBe('colour');
+    expect(getRawSetting('oldBackgroundType')).toBeNull();
+    expect(getRawSetting('quoteType')).toBe('custom');
+    expect(getRawSetting('oldQuoteType')).toBeNull();
   });
 });

@@ -5,7 +5,7 @@ import { Action, Content, Row } from '@/components/settings/settings-item';
 import { Header } from '@/components/settings/header';
 import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
 import { useT } from '@/lib/i18n/translation-context';
-import { setSetting, useSetting } from '@/lib/settings';
+import { setRawSetting, setSetting, useSetting } from '@/lib/settings';
 import { emptyNewMessage, subtitleStyle, titleStyle } from '@/components/classes';
 
 const section = 'modals.main.settings.sections.message';
@@ -28,7 +28,7 @@ export function MessageOptions() {
       'messages',
       messages.map((message, position) => (position === index ? text : message)),
     );
-    localStorage.setItem('showReminder', 'true');
+    setRawSetting('showReminder', 'true');
   };
 
   const addButton = (

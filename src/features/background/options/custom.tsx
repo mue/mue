@@ -21,7 +21,7 @@ import { Checkbox } from '@/components/settings/controls/checkbox';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { FileUpload } from '@/components/settings/controls/file-upload';
 import { useT } from '@/lib/i18n/translation-context';
-import { useRawSetting } from '@/lib/settings';
+import { setRawSetting, useRawSetting } from '@/lib/settings';
 import {
   addBackground,
   type CustomBackground as Background,
@@ -110,9 +110,9 @@ export function CustomSettings() {
   const publish = (list: Background[]) => {
     setBackgrounds(list);
     try {
-      localStorage.setItem('customBackground', JSON.stringify(list.map((bg) => bg.url)));
+      setRawSetting('customBackground', JSON.stringify(list.map((bg) => bg.url)));
     } catch {
-      localStorage.setItem('customBackgroundCount', list.length.toString());
+      setRawSetting('customBackgroundCount', list.length.toString());
     }
   };
 

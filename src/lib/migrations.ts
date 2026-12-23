@@ -1,33 +1,34 @@
 import type { MarketplaceItem } from '@/features/marketplace/types';
+import { getRawSetting, removeRawSetting, setRawSetting } from '@/lib/settings';
 
 type DefaultPack = { id: string; enabled: boolean };
 
 const readJSON = <T>(key: string, fallback: string): T =>
-  JSON.parse(localStorage.getItem(key) || fallback);
+  JSON.parse(getRawSetting(key) || fallback);
 
 const SOURCE_KEYS = ['backgroundType', 'oldBackgroundType', 'quoteType', 'oldQuoteType'];
 
 function restore(saved: Record<string, string | null>) {
   for (const [key, value] of Object.entries(saved)) {
-    if (value === null) localStorage.removeItem(key);
-    else localStorage.setItem(key, value);
+    if (value === null) removeRawSetting(key);
+    else setRawSetting(key, value);
   }
 }
 
 export async function migrateAPIUsersToPhotoPacks() {
-  if (localStorage.getItem('api_migration_completed') === 'true') return;
+  if (getRawSetting('api_migration_completed') === 'true') return;
 
-  const backgroundType = localStorage.getItem('backgroundType');
+  const backgroundType = getRawSetting('backgroundType');
   const installed = readJSON<MarketplaceItem[]>('installed', '[]');
 
   if (!backgroundType && installed.length === 0) {
-    localStorage.setItem('api_migration_completed', 'true');
+    setRawSetting('api_migration_completed', 'true');
     return;
   }
 
-  const backgroundAPI = localStorage.getItem('backgroundAPI') || 'mue';
+  const backgroundAPI = getRawSetting('backgroundAPI') || 'mue';
   const wasUsingAPIBackgrounds = backgroundType === 'api';
-  const wasUsingAPIQuotes = localStorage.getItem('quoteType') === 'api';
+  const wasUsingAPIQuotes = getRawSetting('quoteType') === 'api';
 
   const { default: variables } = await import('@/config/variables');
   const { default: defaultPacks } = await import('@/config/default-packs.json');
@@ -39,7 +40,7 @@ export async function migrateAPIUsersToPhotoPacks() {
   const quotePacks: DefaultPack[] = defaultPacks.quotes || [];
   const enabledPacks: Record<string, boolean> = {};
   const packSettings: Record<string, object> = {};
-  const sources = Object.fromEntries(SOURCE_KEYS.map((key) => [key, localStorage.getItem(key)]));
+  const sources = Object.fromEntries(SOURCE_KEYS.map((key) => [key, getRawSetting(key)]));
 
   const fetchItem = async (id: string) => {
     const response = await fetch(`${variables.constants.API_URL}/marketplace/item/${id}`);
@@ -47,13 +48,13 @@ export async function migrateAPIUsersToPhotoPacks() {
   };
 
   if (wasUsingAPIBackgrounds) {
-    const quality = localStorage.getItem('apiQuality') || 'high';
+    const quality = getRawSetting('apiQuality') || 'high';
     const settingsFor: Record<string, object> = {
       mue: {
         quality: quality === 'low' ? 'datasaver' : quality,
         categories: readJSON<string[]>('apiCategories', '["nature"]'),
       },
-      unsplash: { collections: localStorage.getItem('unsplashCollections') || '' },
+      unsplash: { collections: getRawSetting('unsplashCollections') || '' },
     };
 
     for (const pack of photoPacks) {
@@ -111,19 +112,19 @@ export async function migrateAPIUsersToPhotoPacks() {
 
   restore(sources);
   if (wasUsingAPIBackgrounds) {
-    localStorage.setItem('backgroundType', 'photo_pack');
-    localStorage.removeItem('imageQueue');
+    setRawSetting('backgroundType', 'photo_pack');
+    removeRawSetting('imageQueue');
   }
-  if (wasUsingAPIQuotes) localStorage.setItem('quoteType', 'quote_pack');
+  if (wasUsingAPIQuotes) setRawSetting('quoteType', 'quote_pack');
 
   for (const [id, settings] of Object.entries(packSettings)) {
     const key = `photopack_settings_${id}`;
-    localStorage.setItem(key, JSON.stringify({ ...readJSON<object>(key, '{}'), ...settings }));
+    setRawSetting(key, JSON.stringify({ ...readJSON<object>(key, '{}'), ...settings }));
   }
 
-  localStorage.setItem(
+  setRawSetting(
     'enabledPacks',
     JSON.stringify({ ...readJSON<Record<string, boolean>>('enabledPacks', '{}'), ...enabledPacks }),
   );
-  localStorage.setItem('api_migration_completed', 'true');
+  setRawSetting('api_migration_completed', 'true');
 }

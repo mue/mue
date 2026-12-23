@@ -6,7 +6,15 @@ import Quote from '@/features/quote/quote';
 import Search from '@/features/search/search';
 import Clock from '@/features/time/clock';
 import DateWidget from '@/features/time/date';
-import { settingsStore, useRawSetting, useSetting } from '@/lib/settings';
+import {
+  clearSettings,
+  getRawSetting,
+  removeRawSetting,
+  setRawSetting,
+  settingsStore,
+  useRawSetting,
+  useSetting,
+} from '@/lib/settings';
 import { CustomWidgets } from '@/features/widgets/custom-widgets';
 import { uiStore } from '@/lib/ui';
 
@@ -44,14 +52,14 @@ export function Widgets() {
       if (welcome === previous.welcome) return;
       if (welcome === 'preview') {
         setWelcome(showWelcome());
-        localStorage.setItem('showWelcome', 'true');
-        window.onbeforeunload = () => localStorage.clear();
+        setRawSetting('showWelcome', 'true');
+        window.onbeforeunload = () => clearSettings();
       } else if (welcome === 'done') {
         setWelcome(showWelcome());
         window.onbeforeunload = null;
-        if (localStorage.getItem('justCompletedWelcome') === 'true') {
+        if (getRawSetting('justCompletedWelcome') === 'true') {
           setFadeIn(true);
-          setTimeout(() => localStorage.removeItem('justCompletedWelcome'), 2000);
+          setTimeout(() => removeRawSetting('justCompletedWelcome'), 2000);
         }
       }
     });

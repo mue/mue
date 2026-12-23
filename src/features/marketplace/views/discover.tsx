@@ -7,7 +7,7 @@ import { useT } from '@/lib/i18n/translation-context';
 import { useMarketplaceInstall } from '@/features/marketplace/hooks/use-marketplace-install';
 import { Lightbox } from '@/features/marketplace/components/lightbox';
 import type { MarketplaceItem } from '@/features/marketplace/types';
-import { useRawSetting } from '@/lib/settings';
+import { getRawSetting, useRawSetting } from '@/lib/settings';
 import { emptyItems, emptyMessage, subtitleStyle } from '@/components/classes';
 
 type Crumb = { label: string; href?: string; clickable?: boolean };
@@ -43,8 +43,7 @@ const resolvedTheme = (theme: string) =>
       : 'light'
     : theme;
 
-const readInstalled = (): MarketplaceItem[] =>
-  JSON.parse(localStorage.getItem('installed') || '[]');
+const readInstalled = (): MarketplaceItem[] => JSON.parse(getRawSetting('installed') || '[]');
 
 const itemPath = (deep: NonNullable<DeepLink>) => {
   if (deep.category && deep.category !== 'all') return categoryPaths[deep.category] || 'packs';

@@ -6,6 +6,7 @@ import { Action, Content, Row } from '@/components/settings/settings-item';
 import { useT } from '@/lib/i18n/translation-context';
 import values from '@/config/slider-values.json';
 import { mainTitleStyle, subtitleStyle } from '@/components/classes';
+import { clearSettings } from '@/lib/settings';
 
 const section = 'modals.main.settings.sections.experimental';
 export function ExperimentalOptions() {
@@ -46,7 +47,7 @@ export function ExperimentalOptions() {
         <Action>
           <Button
             type="settings"
-            onClick={() => localStorage.clear()}
+            onClick={() => clearSettings()}
             label={t(`${section}.clear_localstorage`)}
           />
         </Action>

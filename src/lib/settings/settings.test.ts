@@ -1,11 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
-
-const native = {
-  setItem: Storage.prototype.setItem,
-  removeItem: Storage.prototype.removeItem,
-  clear: Storage.prototype.clear,
-};
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 const stored = () => fakeBrowser.storage.local.get(null);
@@ -19,11 +13,7 @@ async function load() {
 
 beforeEach(() => {
   fakeBrowser.reset();
-  native.clear.call(localStorage);
-});
-
-afterEach(() => {
-  Object.assign(Storage.prototype, native);
+  localStorage.clear();
 });
 
 describe('first run of the new storage', () => {
@@ -58,38 +48,6 @@ describe('later runs', () => {
     expect(getSetting('blur')).toBe(9);
     expect(localStorage.getItem('blur')).toBe('9');
     expect(localStorage.getItem('stale')).toBeNull();
-  });
-});
-
-describe('legacy localStorage bridge', () => {
-  it('forwards setItem, removeItem and clear to the store and extension storage', async () => {
-    const { settingsStore } = await load();
-
-    localStorage.setItem('zero', false as unknown as string);
-    localStorage.setItem('greetingName', 'Sam');
-    await settle();
-    expect(settingsStore.getState().raw).toEqual({ zero: 'false', greetingName: 'Sam' });
-    expect(await stored()).toMatchObject({
-      'setting:zero': 'false',
-      'setting:greetingName': 'Sam',
-    });
-
-    localStorage.removeItem('zero');
-    await settle();
-    expect(settingsStore.getState().raw).toEqual({ greetingName: 'Sam' });
-    expect(await stored()).not.toHaveProperty('setting:zero');
-
-    localStorage.clear();
-    await settle();
-    expect(settingsStore.getState().raw).toEqual({});
-    expect(await stored()).toEqual({ settingsMigrated: true });
-  });
-
-  it('leaves sessionStorage alone', async () => {
-    const { settingsStore } = await load();
-    sessionStorage.setItem('tab', '1');
-    await settle();
-    expect(settingsStore.getState().raw).toEqual({});
   });
 });
 

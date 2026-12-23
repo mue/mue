@@ -4,6 +4,7 @@ import { cn } from 'cn';
 import { useT } from '@/lib/i18n/translation-context';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { ItemCard, type CardProps } from '@/features/marketplace/components/item-card';
+import { getRawSetting } from '@/lib/settings';
 
 const categories = {
   quotes: 'quote_packs',
@@ -24,9 +25,7 @@ const matches = (item: MarketplaceItem, filter: string, category: Category) => {
 
 const installedNames = () =>
   new Set(
-    (JSON.parse(localStorage.getItem('installed') || '[]') as MarketplaceItem[]).map(
-      (item) => item.name,
-    ),
+    (JSON.parse(getRawSetting('installed') || '[]') as MarketplaceItem[]).map((item) => item.name),
   );
 
 type Props = Pick<

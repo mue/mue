@@ -5,7 +5,13 @@ import { ShareModal } from '@/components/modals/share-modal';
 import variables from '@/config/variables';
 import { useT } from '@/lib/i18n/translation-context';
 import { useFrequencyInterval } from '@/hooks/use-frequency-interval';
-import { setSetting, useSetting } from '@/lib/settings';
+import {
+  getRawSetting,
+  removeRawSetting,
+  setRawSetting,
+  setSetting,
+  useSetting,
+} from '@/lib/settings';
 import { loadQuote, type QuoteData } from '@/features/quote/api/quote-loader';
 import { AuthorInfo, AuthorInfoLegacy } from '@/features/quote/components/author-info';
 import QuoteInfoModal from '@/features/quote/components/quote-info-modal';
@@ -26,16 +32,16 @@ export function Quote() {
   useFrequencyInterval('quote', getQuote);
 
   useEffect(() => {
-    const quotechange = localStorage.getItem('quotechange');
+    const quotechange = getRawSetting('quotechange');
     if (quotechange === 'refresh' || quotechange === null) {
       getQuote();
-      localStorage.setItem('quoteStartTime', String(Date.now()));
+      setRawSetting('quoteStartTime', String(Date.now()));
     }
 
     return uiStore.subscribe(({ quoteRequest }, previous) => {
       if (quoteRequest === previous.quoteRequest) return;
-      localStorage.removeItem('quoteQueue');
-      localStorage.removeItem('currentQuote');
+      removeRawSetting('quoteQueue');
+      removeRawSetting('currentQuote');
       getQuote();
     });
   }, [getQuote]);

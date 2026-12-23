@@ -3,7 +3,7 @@ import { MdFlag, MdOutlineVisibility, MdOutlineVisibilityOff } from 'react-icons
 import { Button } from '@/components/ui/button';
 import variables from '@/config/variables';
 import { useT } from '@/lib/i18n/translation-context';
-import { setRawSetting, useRawSetting } from '@/lib/settings';
+import { getRawSetting, setRawSetting, useRawSetting } from '@/lib/settings';
 import { mainTitleStyle } from '@/components/classes';
 import { cn } from 'cn';
 import { announce } from '@/components/settings/controls/control';
@@ -34,7 +34,7 @@ export function Header({
 
   const toggle = () => {
     if (!setting) return;
-    const next = localStorage.getItem(setting) !== 'true';
+    const next = getRawSetting(setting) !== 'true';
     setRawSetting(setting, String(next));
     variables.stats.postEvent('setting', `${name ?? setting} ${next ? 'enabled' : 'disabled'}`);
     announce(element);

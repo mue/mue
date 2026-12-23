@@ -1,10 +1,11 @@
 import { readJSON, writeJSON, type PackHandler } from '@/features/marketplace/api/types';
 import { requestNewQuote } from '@/lib/ui';
+import { getRawSetting, removeRawSetting, setRawSetting } from '@/lib/settings';
 
 type PackQuote = { quote: string; author: string };
 
 const clearQuoteState = () => {
-  for (const key of ['quotechange', 'quoteQueue', 'currentQuote']) localStorage.removeItem(key);
+  for (const key of ['quotechange', 'quoteQueue', 'currentQuote']) removeRawSetting(key);
 };
 
 export const quotePackHandler: PackHandler = {
@@ -14,10 +15,10 @@ export const quotePackHandler: PackHandler = {
       ...((pack.quotes ?? []) as PackQuote[]),
     ]);
 
-    if (localStorage.getItem('quoteType') !== 'quote_pack') {
-      localStorage.setItem('oldQuoteType', String(localStorage.getItem('quoteType')));
+    if (getRawSetting('quoteType') !== 'quote_pack') {
+      setRawSetting('oldQuoteType', String(getRawSetting('quoteType')));
     }
-    localStorage.setItem('quoteType', 'quote_pack');
+    setRawSetting('quoteType', 'quote_pack');
     clearQuoteState();
     return {};
   },
@@ -31,9 +32,9 @@ export const quotePackHandler: PackHandler = {
     writeJSON('quote_packs', remaining);
 
     if (remaining.length === 0) {
-      localStorage.setItem('quoteType', localStorage.getItem('oldQuoteType') || 'api');
-      localStorage.removeItem('oldQuoteType');
-      localStorage.removeItem('quote_packs');
+      setRawSetting('quoteType', getRawSetting('oldQuoteType') || 'api');
+      removeRawSetting('oldQuoteType');
+      removeRawSetting('quote_packs');
     }
     clearQuoteState();
     return { refresh: requestNewQuote };

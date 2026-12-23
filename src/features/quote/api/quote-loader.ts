@@ -1,5 +1,5 @@
 import variables from '@/config/variables';
-import { getSetting } from '@/lib/settings';
+import { getRawSetting, getSetting, setRawSetting } from '@/lib/settings';
 import { QueueManager } from '@/lib/background-queue';
 import { resetStartTime, shouldUpdateByFrequency } from '@/lib/frequency-manager';
 import { fetchAuthorFromWikidata } from '@/features/quote/api/wikidata-author-fetcher';
@@ -75,12 +75,12 @@ export async function getAuthorData(author: string): Promise<AuthorData> {
 
 function customQuotes(): { quote?: string; author?: string }[] {
   try {
-    return JSON.parse(localStorage.getItem('customQuote') ?? 'null') ?? [];
+    return JSON.parse(getRawSetting('customQuote') ?? 'null') ?? [];
   } catch {
     return [
       {
-        quote: localStorage.getItem('customQuote') ?? '',
-        author: localStorage.getItem('customQuoteAuthor') ?? '',
+        quote: getRawSetting('customQuote') ?? '',
+        author: getRawSetting('customQuoteAuthor') ?? '',
       },
     ];
   }
@@ -90,7 +90,7 @@ export function selectQuote(): QuoteData {
   let type = getSetting('quoteType');
   if (type === 'api') {
     type = 'quote_pack';
-    localStorage.setItem('quoteType', 'quote_pack');
+    setRawSetting('quoteType', 'quote_pack');
   }
 
   if (type === 'custom') {
@@ -170,14 +170,14 @@ function prefetch(queue: QueueManager<QuoteData>) {
 }
 
 export async function loadQuote(show: (quote: QuoteData) => void) {
-  if (localStorage.getItem('quoteQueue') === null) localStorage.setItem('quoteQueue', '[]');
-  if (localStorage.getItem('quotePrefetchEnabled') === null) {
-    localStorage.setItem('quotePrefetchEnabled', 'true');
+  if (getRawSetting('quoteQueue') === null) setRawSetting('quoteQueue', '[]');
+  if (getRawSetting('quotePrefetchEnabled') === null) {
+    setRawSetting('quotePrefetchEnabled', 'true');
   }
 
   if (!shouldUpdateByFrequency('quote')) {
     try {
-      const cached = JSON.parse(localStorage.getItem('currentQuote') ?? 'null');
+      const cached = JSON.parse(getRawSetting('currentQuote') ?? 'null');
       if (cached) return show(cached);
     } catch {
       console.warn('Ignoring an unreadable cached quote');
@@ -215,7 +215,7 @@ export async function loadQuote(show: (quote: QuoteData) => void) {
   }
 
   try {
-    localStorage.setItem('currentQuote', JSON.stringify(current));
+    setRawSetting('currentQuote', JSON.stringify(current));
     resetStartTime('quote');
   } catch (error) {
     console.warn('Could not save currentQuote to localStorage:', error);

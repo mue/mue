@@ -4,6 +4,7 @@ import { Action, Content, Row } from '@/components/settings/settings-item';
 import { useT } from '@/lib/i18n/translation-context';
 import { FREQUENCY_OPTIONS } from '@/lib/frequency-manager';
 import { clearQueuesOnSettingChange } from '@/features/background/api/queue-operations';
+import { getRawSetting, setRawSetting } from '@/lib/settings';
 
 const background = 'modals.main.settings.sections.background';
 
@@ -22,11 +23,8 @@ export function DisplaySettings({ usingImage }: { usingImage: boolean }) {
             name="backgroundFrequency"
             label={t(`${background}.frequency.title`)}
             onChange={(value: string) => {
-              localStorage.setItem('backgroundStartTime', String(Date.now()));
-              if (
-                localStorage.getItem('backgroundFrequency') === 'refresh' &&
-                value !== 'refresh'
-              ) {
+              setRawSetting('backgroundStartTime', String(Date.now()));
+              if (getRawSetting('backgroundFrequency') === 'refresh' && value !== 'refresh') {
                 clearQueuesOnSettingChange('backgroundFrequency');
               }
               window.dispatchEvent(

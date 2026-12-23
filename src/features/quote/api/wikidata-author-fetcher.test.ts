@@ -3,6 +3,7 @@ import {
   clearWikidataCache,
   fetchAuthorFromWikidata,
 } from '@/features/quote/api/wikidata-author-fetcher';
+import { clearSettings, rawSettingKeys } from '@/lib/settings';
 
 const responses: Record<string, unknown> = {
   wbsearchentities: { search: [{ id: 'Q1' }] },
@@ -26,7 +27,7 @@ const responses: Record<string, unknown> = {
 };
 
 beforeEach(() => {
-  localStorage.clear();
+  clearSettings();
   vi.stubGlobal(
     'fetch',
     vi.fn((url: string) => {
@@ -53,7 +54,7 @@ describe('fetchAuthorFromWikidata', () => {
     expect(fetch).toHaveBeenCalledTimes(4);
 
     clearWikidataCache();
-    expect(Object.keys(localStorage)).toEqual([]);
+    expect(rawSettingKeys()).toEqual([]);
   });
 
   it('skips unknown authors', async () => {

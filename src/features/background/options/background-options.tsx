@@ -7,7 +7,7 @@ import { Header } from '@/components/settings/header';
 import { Section } from '@/components/settings/section';
 import variables from '@/config/variables';
 import { useT } from '@/lib/i18n/translation-context';
-import { useRawSetting, useSetting } from '@/lib/settings';
+import { getRawSetting, useRawSetting, useSetting } from '@/lib/settings';
 import { uninstall } from '@/features/marketplace/api/uninstall';
 import { clearQueuesOnSettingChange } from '@/features/background/api/queue-operations';
 import { ColourSettings } from '@/features/background/options/colour';
@@ -24,8 +24,7 @@ import {
 const background = 'modals.main.settings.sections.background';
 const generated = ['colour', 'random_colour', 'random_gradient'];
 
-const isOffline = () =>
-  navigator.onLine === false || localStorage.getItem('offlineMode') === 'true';
+const isOffline = () => navigator.onLine === false || getRawSetting('offlineMode') === 'true';
 
 type Props = {
   currentSubSection?: string | null;

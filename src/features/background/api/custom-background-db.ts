@@ -1,3 +1,4 @@
+import { getRawSetting, setRawSetting } from '@/lib/settings';
 const DB_NAME = 'MueCustomBackgrounds';
 const DB_VERSION = 1;
 const STORE_NAME = 'backgrounds';
@@ -131,7 +132,7 @@ function storedBackgrounds(stored: string) {
 
 export async function migrateFromLocalStorage() {
   try {
-    const stored = localStorage.getItem('customBackground');
+    const stored = getRawSetting('customBackground');
     if (!stored || stored === 'null' || stored === '[]') return false;
 
     const backgrounds = storedBackgrounds(stored).filter(
@@ -143,7 +144,7 @@ export async function migrateFromLocalStorage() {
     for (const bg of backgrounds) await addBackground(bg);
 
     console.log(`Migrated ${backgrounds.length} backgrounds from localStorage to IndexedDB`);
-    localStorage.setItem('customBackgroundMigrated', 'true');
+    setRawSetting('customBackgroundMigrated', 'true');
     return true;
   } catch (error) {
     console.error('Error migrating backgrounds:', error);

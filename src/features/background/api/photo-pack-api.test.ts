@@ -1,16 +1,17 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildPhotoPool, refreshAPIPackCache } from '@/features/background/api/photo-pack-api';
+import { clearSettings, getRawSetting, setRawSetting } from '@/lib/settings';
 
-const json = (key: string) => JSON.parse(localStorage.getItem(key) ?? 'null');
+const json = (key: string) => JSON.parse(getRawSetting(key) ?? 'null');
 
 beforeEach(() => {
-  localStorage.clear();
+  clearSettings();
   vi.unstubAllGlobals();
 });
 
 describe('buildPhotoPool', () => {
   it('combines enabled static packs with ready API caches', () => {
-    localStorage.setItem(
+    setRawSetting(
       'installed',
       JSON.stringify([
         {
@@ -24,9 +25,9 @@ describe('buildPhotoPool', () => {
         { id: 'q', name: 'Quotes', type: 'quotes' },
       ]),
     );
-    localStorage.setItem('enabledPacks', JSON.stringify({ off: false }));
-    localStorage.setItem('api_packs_ready', JSON.stringify(['api']));
-    localStorage.setItem(
+    setRawSetting('enabledPacks', JSON.stringify({ off: false }));
+    setRawSetting('api_packs_ready', JSON.stringify(['api']));
+    setRawSetting(
       'api_pack_cache',
       JSON.stringify({ api: { photos: [{ url: { default: 'b' } }] } }),
     );
@@ -40,7 +41,7 @@ describe('buildPhotoPool', () => {
 
 describe('refreshAPIPackCache', () => {
   it('stores unique photos from the provider and marks the pack ready', async () => {
-    localStorage.setItem(
+    setRawSetting(
       'installed',
       JSON.stringify([
         { id: 'p', name: 'P', type: 'photos', api_enabled: true, api_endpoint: 'https://x.test/r' },
@@ -66,7 +67,7 @@ describe('refreshAPIPackCache', () => {
   });
 
   it('skips packs that are not API packs', async () => {
-    localStorage.setItem('installed', JSON.stringify([{ id: 's', name: 'S', type: 'photos' }]));
+    setRawSetting('installed', JSON.stringify([{ id: 's', name: 'S', type: 'photos' }]));
     expect(await refreshAPIPackCache('s')).toBe(false);
   });
 });

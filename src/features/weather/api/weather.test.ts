@@ -6,6 +6,7 @@ import {
   parseLocation,
   temperatureSymbol,
 } from '@/features/weather/api/weather';
+import { clearSettings, setRawSetting } from '@/lib/settings';
 
 const body = {
   weather: [{ icon: '10d', description: 'light rain' }],
@@ -25,7 +26,7 @@ const body = {
 const respond = (value: unknown, ok = true) =>
   vi.fn().mockResolvedValue({ ok, status: ok ? 200 : 500, json: async () => value });
 
-beforeEach(() => localStorage.clear());
+beforeEach(() => clearSettings());
 afterEach(() => vi.unstubAllGlobals());
 
 describe('temperatures', () => {
@@ -68,10 +69,7 @@ describe('fetchWeather', () => {
   });
 
   it('refetches for another location or an old cache entry', async () => {
-    localStorage.setItem(
-      'currentWeather',
-      JSON.stringify({ data: { done: true }, cachedAt: Date.now() }),
-    );
+    setRawSetting('currentWeather', JSON.stringify({ data: { done: true }, cachedAt: Date.now() }));
     const fetch = respond(body);
     vi.stubGlobal('fetch', fetch);
     await fetchWeather('Paris');

@@ -1,19 +1,20 @@
 import { useEffect, useState } from 'react';
 import { API_URL } from '@/config/constants';
 import type { MarketplaceItem } from '@/features/marketplace/types';
+import { getRawSetting, setRawSetting } from '@/lib/settings';
 
 const hour = 60 * 60 * 1000;
 
 const read = <T>(key: string, fallback: T): T => {
   try {
-    return JSON.parse(localStorage.getItem(key) ?? '') ?? fallback;
+    return JSON.parse(getRawSetting(key) ?? '') ?? fallback;
   } catch {
     return fallback;
   }
 };
 
 const cached = (key: string) => {
-  const stamp = Number(localStorage.getItem(`${key}_timestamp`));
+  const stamp = Number(getRawSetting(`${key}_timestamp`));
   const items = read<unknown>(key, null);
   return stamp && Date.now() - stamp < hour && Array.isArray(items)
     ? (items as MarketplaceItem[])
@@ -26,7 +27,7 @@ export function useSuggestedPacks(category: string, limit = 4, minToShow = 2) {
   const key = `suggested_${category}`;
 
   useEffect(() => {
-    if (localStorage.getItem('offlineMode') === 'true') return;
+    if (getRawSetting('offlineMode') === 'true') return;
     const controller = new AbortController();
 
     const load = async () => {
@@ -43,8 +44,8 @@ export function useSuggestedPacks(category: string, limit = 4, minToShow = 2) {
         if (!response.ok) throw new Error(`API responded with status ${response.status}`);
         const items: MarketplaceItem[] = (await response.json()).data || [];
         try {
-          localStorage.setItem(key, JSON.stringify(items));
-          localStorage.setItem(`${key}_timestamp`, Date.now().toString());
+          setRawSetting(key, JSON.stringify(items));
+          setRawSetting(`${key}_timestamp`, Date.now().toString());
         } catch (error) {
           console.warn('Failed to cache suggestions:', error);
         }

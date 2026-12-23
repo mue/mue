@@ -1,5 +1,6 @@
 import { getHandler } from '@/features/marketplace/api/handler-registry';
 import { readJSON, writeJSON, type Pack } from '@/features/marketplace/api/types';
+import { removeRawSetting } from '@/lib/settings';
 
 export function uninstall(type: string, name: string) {
   const before = readJSON<Pack[]>('installed', []);
@@ -19,7 +20,7 @@ export function uninstall(type: string, name: string) {
     }
     const packId = removed.id || removed.name;
     delete enabledPacks[packId];
-    if (removed.api_enabled) localStorage.removeItem(`photopack_settings_${packId}`);
+    if (removed.api_enabled) removeRawSetting(`photopack_settings_${packId}`);
     installed.splice(index, 1);
   }
 

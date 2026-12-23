@@ -1,3 +1,4 @@
+import { setRawSetting } from '@/lib/settings';
 export function showReminder() {
-  localStorage.setItem('showReminder', 'true');
+  setRawSetting('showReminder', 'true');
 }

@@ -1,4 +1,5 @@
 import variables from '@/config/variables';
+import { getRawSetting, setRawSetting } from '@/lib/settings';
 
 export type WeatherLocation =
   | string
@@ -67,7 +68,7 @@ function weatherUrl(location: WeatherLocation) {
 
 function readCache(url: string): WeatherData | null {
   try {
-    const cached = JSON.parse(localStorage.getItem(CACHE_KEY) ?? 'null');
+    const cached = JSON.parse(getRawSetting(CACHE_KEY) ?? 'null');
     if (cached?.url === url && Date.now() - cached.cachedAt < CACHE_TTL) return cached.data;
   } catch {
     return null;
@@ -100,7 +101,7 @@ export async function fetchWeather(location: WeatherLocation): Promise<WeatherRe
       visibility: body.visibility,
       pressure: body.main.pressure,
     };
-    localStorage.setItem(CACHE_KEY, JSON.stringify({ url, cachedAt: Date.now(), data }));
+    setRawSetting(CACHE_KEY, JSON.stringify({ url, cachedAt: Date.now(), data }));
     return { status: 'ok', data };
   } catch (error) {
     console.error('Fetch Error: ', error);

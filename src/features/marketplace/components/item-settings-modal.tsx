@@ -13,6 +13,7 @@ import { useT } from '@/lib/i18n/translation-context';
 import { refreshAPIPackCache } from '@/features/background/api/photo-pack-api';
 import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
 import type { MarketplaceItem, SettingsField } from '@/features/marketplace/types';
+import { getRawSetting, setRawSetting } from '@/lib/settings';
 
 type Props = { pack: MarketplaceItem; isOpen: boolean; onClose: () => void; isEnabled: boolean };
 type Values = Record<string, unknown>;
@@ -23,11 +24,11 @@ const instant = ['dropdown', 'switch', 'slider', 'chipselect'];
 const divider = 'border-black/10 dark:border-white/10';
 
 const markReady = (id: string | undefined, ready: boolean) => {
-  const list: (string | undefined)[] = JSON.parse(localStorage.getItem('api_packs_ready') || '[]');
+  const list: (string | undefined)[] = JSON.parse(getRawSetting('api_packs_ready') || '[]');
   const listed = list.includes(id);
-  if (ready && !listed) localStorage.setItem('api_packs_ready', JSON.stringify([...list, id]));
+  if (ready && !listed) setRawSetting('api_packs_ready', JSON.stringify([...list, id]));
   if (!ready && listed) {
-    localStorage.setItem('api_packs_ready', JSON.stringify(list.filter((entry) => entry !== id)));
+    setRawSetting('api_packs_ready', JSON.stringify(list.filter((entry) => entry !== id)));
   }
 };
 
@@ -35,7 +36,7 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
   const t = useT();
   const fields = pack.settings_schema ?? [];
   const [values, setValues] = useState<Values>(() =>
-    JSON.parse(localStorage.getItem(settingsKey(pack.id)) || '{}'),
+    JSON.parse(getRawSetting(settingsKey(pack.id)) || '{}'),
   );
   const [categories, setCategories] = useState<Record<string, { name: string }[]>>({});
   const [refreshing, setRefreshing] = useState(false);
@@ -77,12 +78,12 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
   const change = (field: SettingsField, value: unknown) => {
     const next = { ...values, [field.key]: field.secure ? btoa(String(value)) : value };
     setValues(next);
-    localStorage.setItem(settingsKey(pack.id), JSON.stringify(next));
+    setRawSetting(settingsKey(pack.id), JSON.stringify(next));
 
-    const cache = JSON.parse(localStorage.getItem('api_pack_cache') || '{}');
+    const cache = JSON.parse(getRawSetting('api_pack_cache') || '{}');
     if (pack.id && cache[pack.id]) {
       delete cache[pack.id];
-      localStorage.setItem('api_pack_cache', JSON.stringify(cache));
+      setRawSetting('api_pack_cache', JSON.stringify(cache));
     }
 
     clearTimeout(timer.current);

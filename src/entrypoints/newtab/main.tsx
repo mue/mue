@@ -3,7 +3,7 @@ import { RouterProvider } from 'react-router';
 import * as Sentry from '@sentry/react';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import variables from '@/config/variables';
-import { initSettings, startSync } from '@/lib/settings';
+import { getRawSetting, initSettings, startSync } from '@/lib/settings';
 import { initTranslations, loadTranslationWithFallback } from '@/lib/i18n/translations';
 import { migrateAPIUsersToPhotoPacks } from '@/lib/migrations';
 import { ErrorBoundary } from '@/app/error-boundary';
@@ -27,7 +27,7 @@ const root = createRoot(document.getElementById('root')!);
     await initSettings();
     await startSync();
 
-    const languagecode = localStorage.getItem('language') || 'en_GB';
+    const languagecode = getRawSetting('language') || 'en_GB';
     const language = initTranslations(
       languagecode,
       await loadTranslationWithFallback(languagecode),

@@ -15,7 +15,7 @@ import { Section } from '@/components/settings/section';
 import { WidgetPreview } from '@/components/settings/preview';
 import googleFonts from '@/config/google-fonts.json';
 import { useT } from '@/lib/i18n/translation-context';
-import { setRawSetting, setSetting, useSetting } from '@/lib/settings';
+import { removeRawSetting, setRawSetting, setSetting, useSetting } from '@/lib/settings';
 import defaultEvents from '@/features/greeting/events.json';
 import { Greeting } from '@/features/greeting/greeting';
 import { emptyNewMessage, subtitleStyle, titleStyle } from '@/components/classes';
@@ -49,8 +49,8 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
     );
 
   const resetAppearance = () => {
-    localStorage.removeItem('greetingFont');
-    localStorage.removeItem('greetingFontStyle');
+    removeRawSetting('greetingFont');
+    removeRawSetting('greetingFontStyle');
     setRawSetting('greetingFontWeight', '700');
     setRawSetting('greetingColor', '#ffffff');
     toast(t('toasts.reset'));

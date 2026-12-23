@@ -1,4 +1,5 @@
 import { safeParseJSON } from '@/lib/json-storage';
+import { removeRawSetting, setRawSetting } from '@/lib/settings';
 
 export class QueueManager<T = unknown> {
   constructor(
@@ -12,10 +13,10 @@ export class QueueManager<T = unknown> {
 
   setQueue(queue: T[]) {
     try {
-      localStorage.setItem(this.storageKey, JSON.stringify(queue));
+      setRawSetting(this.storageKey, JSON.stringify(queue));
     } catch (error) {
       console.error(`Failed to save queue to ${this.storageKey}:`, error);
-      if ((error as Error).name === 'QuotaExceededError') localStorage.removeItem(this.storageKey);
+      if ((error as Error).name === 'QuotaExceededError') removeRawSetting(this.storageKey);
     }
   }
 
@@ -32,7 +33,7 @@ export class QueueManager<T = unknown> {
   }
 
   clear() {
-    localStorage.removeItem(this.storageKey);
+    removeRawSetting(this.storageKey);
   }
 
   needsPrefetch() {

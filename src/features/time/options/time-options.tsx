@@ -13,7 +13,7 @@ import { Section } from '@/components/settings/section';
 import { WidgetPreview } from '@/components/settings/preview';
 import googleFonts from '@/config/google-fonts.json';
 import { useT } from '@/lib/i18n/translation-context';
-import { setRawSetting, useSetting } from '@/lib/settings';
+import { removeRawSetting, setRawSetting, useSetting } from '@/lib/settings';
 import { Clock } from '@/features/time/clock';
 
 const section = 'modals.main.settings.sections.time';
@@ -29,8 +29,8 @@ export function TimeOptions({ currentSubSection, onSubSectionChange, sectionName
   const timeType = useSetting('timeType');
 
   const resetAppearance = () => {
-    localStorage.removeItem('clockFont');
-    localStorage.removeItem('clockFontStyle');
+    removeRawSetting('clockFont');
+    removeRawSetting('clockFontStyle');
     setRawSetting('clockFontWeight', '700');
     for (const key of ['clockColor', 'hourColour', 'minuteColour', 'secondColour']) {
       setRawSetting(key, '#ffffff');

@@ -1,6 +1,7 @@
 import { toast } from 'react-toastify';
 import variables from '@/config/variables';
 import { requestNewQuote } from '@/lib/ui';
+import { getRawSetting, removeRawSetting, setRawSetting } from '@/lib/settings';
 
 const legacyTypes = [
   ['backgroundType', 'photo_pack'],
@@ -10,12 +11,12 @@ const legacyTypes = [
 export function importSettings(json: string, initial = false) {
   const content = JSON.parse(json) as Record<string, unknown>;
 
-  for (const [key, value] of Object.entries(content)) localStorage.setItem(key, String(value));
+  for (const [key, value] of Object.entries(content)) setRawSetting(key, String(value));
 
   for (const [key, replacement] of legacyTypes) {
-    if (localStorage.getItem(key) === 'api') {
-      localStorage.setItem(key, replacement);
-      localStorage.removeItem('api_migration_completed');
+    if (getRawSetting(key) === 'api') {
+      setRawSetting(key, replacement);
+      removeRawSetting('api_migration_completed');
     }
   }
 

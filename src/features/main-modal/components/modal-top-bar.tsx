@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n/translation-context';
 import { NAVBAR_BUTTONS, TAB_TYPES } from '@/features/main-modal/tab-config';
+import { getRawSetting } from '@/lib/settings';
 
 const marketplaceKeys: Record<string, string> = {
   photo_packs: 'modals.main.marketplace.photo_packs',
@@ -59,7 +60,7 @@ type Props = {
 
 const installedCount = () => {
   try {
-    return (JSON.parse(localStorage.getItem('installed') ?? '[]') ?? []).length as number;
+    return (JSON.parse(getRawSetting('installed') ?? '[]') ?? []).length as number;
   } catch {
     return 0;
   }

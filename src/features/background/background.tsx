@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useFrequencyInterval } from '@/hooks/use-frequency-interval';
-import { useSetting } from '@/lib/settings';
+import { getRawSetting, useSetting } from '@/lib/settings';
 import { resetStartTime, shouldUpdateByFrequency } from '@/lib/frequency-manager';
 import {
   getBackgroundData,
@@ -13,7 +13,7 @@ import { uiStore } from '@/lib/ui';
 
 function readCache(key: string): BackgroundData | null {
   try {
-    return JSON.parse(localStorage.getItem(key) ?? 'null');
+    return JSON.parse(getRawSetting(key) ?? 'null');
   } catch {
     return null;
   }

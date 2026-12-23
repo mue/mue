@@ -1,3 +1,4 @@
+import { removeRawSetting } from '@/lib/settings';
 const QUEUE_KEYS = {
   api: 'imageQueue',
   photo_pack: 'photoPackQueue',
@@ -22,9 +23,9 @@ const CLEAR_TRIGGERS: Record<string, QueueType | 'all'> = {
 export function clearBackgroundQueues(type: QueueType | 'all' = 'all') {
   try {
     if (type === 'all') {
-      for (const key of Object.values(QUEUE_KEYS)) localStorage.removeItem(key);
+      for (const key of Object.values(QUEUE_KEYS)) removeRawSetting(key);
     } else if (QUEUE_KEYS[type]) {
-      localStorage.removeItem(QUEUE_KEYS[type]);
+      removeRawSetting(QUEUE_KEYS[type]);
     } else {
       console.warn(`Unknown queue type: ${type}`);
     }

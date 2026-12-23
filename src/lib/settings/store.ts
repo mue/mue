@@ -3,13 +3,14 @@ import { backend, isExtension, type RawChanges, type RawSettings } from '@/lib/s
 
 type SettingsState = { raw: RawSettings };
 
-export const settingsStore = createStore<SettingsState>()(() => ({ raw: {} }));
+const snapshot = (): RawSettings =>
+  typeof localStorage === 'undefined'
+    ? {}
+    : Object.fromEntries(
+        Object.keys(localStorage).map((key) => [key, localStorage.getItem(key) ?? '']),
+      );
 
-const native = {
-  setItem: Storage.prototype.setItem,
-  removeItem: Storage.prototype.removeItem,
-  clear: Storage.prototype.clear,
-};
+export const settingsStore = createStore<SettingsState>()(() => ({ raw: snapshot() }));
 
 let pending: RawChanges = {};
 let flushQueued = false;
@@ -63,48 +64,15 @@ function apply(changes: RawChanges) {
 
 function mirror(changes: RawChanges) {
   for (const [key, value] of Object.entries(changes)) {
-    if (value === null) native.removeItem.call(localStorage, key);
-    else native.setItem.call(localStorage, key, value);
+    if (value === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, value);
   }
 }
-
-const snapshot = (): RawSettings =>
-  Object.fromEntries(
-    Object.keys(localStorage).map((key) => [key, localStorage.getItem(key) ?? '']),
-  );
 
 export function setRaw(changes: RawChanges) {
   mirror(changes);
   apply(changes);
   persist(changes);
-}
-
-function installBridge() {
-  Storage.prototype.setItem = function (key: string, value: string) {
-    native.setItem.call(this, key, value);
-    if (this === localStorage) {
-      const change = { [key]: String(value) };
-      apply(change);
-      persist(change);
-    }
-  };
-  Storage.prototype.removeItem = function (key: string) {
-    native.removeItem.call(this, key);
-    if (this === localStorage) {
-      apply({ [key]: null });
-      persist({ [key]: null });
-    }
-  };
-  Storage.prototype.clear = function () {
-    native.clear.call(this);
-    if (this === localStorage) {
-      const removed = Object.fromEntries(
-        Object.keys(settingsStore.getState().raw).map((key) => [key, null]),
-      );
-      apply(removed);
-      persist(removed);
-    }
-  };
 }
 
 export async function initSettings() {
@@ -134,6 +102,4 @@ export async function initSettings() {
       apply(changes);
     }
   });
-
-  installBridge();
 }

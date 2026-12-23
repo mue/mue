@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import variables from '@/config/variables';
 import { useT } from '@/lib/i18n/translation-context';
 import { mapContainer, mapSection } from '@/features/background/components/map-classes';
+import { getRawSetting } from '@/lib/settings';
 
 type Theme = 'light' | 'dark';
 type Props = { latitude: number; longitude: number; compact?: boolean; crosshair?: boolean };
@@ -25,7 +26,7 @@ const credits = [
 ] as const;
 
 function resolveTheme(): Theme {
-  const theme = localStorage.getItem('theme') || 'auto';
+  const theme = getRawSetting('theme') || 'auto';
   if (theme === 'auto') {
     return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
@@ -92,7 +93,7 @@ function useResolvedTheme() {
   useEffect(() => {
     const update = () => setTheme(resolveTheme());
     const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const mediaChange = () => localStorage.getItem('theme') === 'auto' && update();
+    const mediaChange = () => getRawSetting('theme') === 'auto' && update();
 
     media.addEventListener('change', mediaChange);
     const observer = new MutationObserver(update);

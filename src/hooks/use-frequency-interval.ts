@@ -5,9 +5,9 @@ import {
   type Frequency,
   type FrequencyType,
 } from '@/lib/frequency-manager';
+import { getRawSetting } from '@/lib/settings';
 
-const read = (type: FrequencyType) =>
-  (localStorage.getItem(`${type}Frequency`) || 'refresh') as Frequency;
+const read = (type: FrequencyType) => (getRawSetting(`${type}Frequency`) || 'refresh') as Frequency;
 
 export function useFrequencyInterval(type: FrequencyType, update: () => void) {
   const [frequency, setFrequency] = useState(() => read(type));

@@ -1,6 +1,7 @@
+import { getRawSetting, setRawSetting } from '@/lib/settings';
 export function readList<T>(key: string, label: string): T[] {
   try {
-    const raw = localStorage.getItem(key);
+    const raw = getRawSetting(key);
     if (!raw) return [];
     const data: unknown = JSON.parse(raw);
     return Array.isArray(data) ? data : [];
@@ -13,7 +14,7 @@ export function readList<T>(key: string, label: string): T[] {
 export function writeList(key: string, label: string, data: unknown) {
   try {
     if (!Array.isArray(data)) throw new Error(`${label} data must be an array`);
-    localStorage.setItem(key, JSON.stringify(data));
+    setRawSetting(key, JSON.stringify(data));
     return true;
   } catch (e) {
     console.error(`Failed to write ${label}:`, e);

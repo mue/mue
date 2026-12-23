@@ -23,14 +23,14 @@ import { SideloadFailedModal } from '@/features/marketplace/components/sideload-
 import { Items } from '@/features/marketplace/components/items';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { emptyItems, emptyNewMessage, subtitleStyle, titleStyle } from '@/components/classes';
+import { getRawSetting, setRawSetting } from '@/lib/settings';
 
 type Sideload = MarketplaceItem & {
   photos?: { url?: { default?: string }; photographer?: string; location?: string }[];
   quotes?: { quote?: string; author?: string }[];
 };
 
-const readInstalled = (): MarketplaceItem[] =>
-  JSON.parse(localStorage.getItem('installed') || '[]');
+const readInstalled = (): MarketplaceItem[] => JSON.parse(getRawSetting('installed') || '[]');
 
 const sorted = (value: string | null) => {
   const items = readInstalled();
@@ -76,10 +76,10 @@ const problem = (input: Sideload) => {
 export function Added() {
   const t = useT();
   const navigate = useNavigate();
-  const [installed, setInstalled] = useState(() => sorted(localStorage.getItem('sortAddons')));
+  const [installed, setInstalled] = useState(() => sorted(getRawSetting('sortAddons')));
   const [failure, setFailure] = useState<string | null>(null);
   const [view, setView] = useState<'grid' | 'list'>(
-    localStorage.getItem('addonsViewType') === 'list' ? 'list' : 'grid',
+    getRawSetting('addonsViewType') === 'list' ? 'list' : 'grid',
   );
 
   const sideload = (input: Sideload) => {
@@ -123,7 +123,7 @@ export function Added() {
     try {
       installed.forEach((item) => uninstall(item.type, item.name));
     } catch {}
-    localStorage.setItem('installed', JSON.stringify([]));
+    setRawSetting('installed', JSON.stringify([]));
     toast(t('toasts.uninstalled_all'));
     setInstalled([]);
     changed();
@@ -138,7 +138,7 @@ export function Added() {
 
   const switchView = (type: 'grid' | 'list') => {
     setView(type);
-    localStorage.setItem('addonsViewType', type);
+    setRawSetting('addonsViewType', type);
   };
 
   const sideloadButton = (

@@ -1,4 +1,5 @@
 import type { MarketplaceItem } from '@/features/marketplace/types';
+import { getRawSetting, setRawSetting } from '@/lib/settings';
 
 export type Photo = {
   photographer?: string;
@@ -44,8 +45,7 @@ const FLICKR_LICENSES: Record<string, string> = {
   cc0: '9,10',
 };
 
-const read = <T>(key: string, fallback: string): T =>
-  JSON.parse(localStorage.getItem(key) || fallback);
+const read = <T>(key: string, fallback: string): T => JSON.parse(getRawSetting(key) || fallback);
 const randomItem = <T>(items: T[]) => items[Math.floor(Math.random() * items.length)] as T;
 const randomPage = (pages: number) => String(Math.floor(Math.random() * pages) + 1);
 
@@ -233,7 +233,7 @@ function markReady(packId: string) {
   const ready = read<string[]>('api_packs_ready', '[]');
   if (!ready.includes(packId)) {
     ready.push(packId);
-    localStorage.setItem('api_packs_ready', JSON.stringify(ready));
+    setRawSetting('api_packs_ready', JSON.stringify(ready));
   }
 }
 
@@ -264,19 +264,19 @@ export async function refreshAPIPackCache(packId: string) {
 
   if (photos.length === 0) {
     console.warn(`No photos fetched for pack ${packId}`);
-    localStorage.setItem('api_pack_cache', JSON.stringify(cache));
+    setRawSetting('api_pack_cache', JSON.stringify(cache));
     markReady(packId);
     return false;
   }
 
   try {
-    localStorage.setItem('api_pack_cache', JSON.stringify(cache));
+    setRawSetting('api_pack_cache', JSON.stringify(cache));
     markReady(packId);
     return true;
   } catch (error) {
     if ((error as Error).name === 'QuotaExceededError') {
       cache[packId] = { photos: photos.slice(0, 10), last_fetched: now, last_refresh_attempt: now };
-      localStorage.setItem('api_pack_cache', JSON.stringify(cache));
+      setRawSetting('api_pack_cache', JSON.stringify(cache));
       markReady(packId);
     }
     return false;

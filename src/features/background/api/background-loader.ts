@@ -17,6 +17,7 @@ import {
 import { randomColourStyleBuilder } from '@/features/background/api/random-colour';
 import type { PhotoInfo } from '@/features/background/api/transition';
 import videoCheck from '@/features/background/api/video-check';
+import { getRawSetting, setRawSetting } from '@/lib/settings';
 
 export type BackgroundData = {
   id?: number;
@@ -36,15 +37,15 @@ const shuffle = <T>(items: T[]) => items.sort(() => Math.random() - 0.5);
 
 function saveCurrent(data: unknown) {
   try {
-    localStorage.setItem('currentBackground', JSON.stringify(data));
+    setRawSetting('currentBackground', JSON.stringify(data));
   } catch (error) {
     console.warn('Could not save currentBackground to localStorage:', error);
   }
 }
 
 function apiUrl(api: string, excludedPun: string | null, unsplashExclude: string[]) {
-  const quality = localStorage.getItem('apiQuality') || 'high';
-  const categories = safeParseJSON('apiCategories', localStorage.getItem('apiCategories'));
+  const quality = getRawSetting('apiQuality') || 'high';
+  const categories = safeParseJSON('apiCategories', getRawSetting('apiCategories'));
   const excludes = [
     ...(safeParseJSON<string[]>('backgroundExclude', []) ?? []),
     ...(excludedPun ? [excludedPun] : []),
@@ -55,7 +56,7 @@ function apiUrl(api: string, excludedPun: string | null, unsplashExclude: string
     return `${baseURL}/random?categories=${categories || ''}&quality=${quality}&exclude=${excludes}`;
   }
 
-  const collection = localStorage.getItem('unsplashCollections');
+  const collection = getRawSetting('unsplashCollections');
   const filter = collection ? `collections=${collection}` : `categories=${categories || ''}`;
   const exclude =
     api === 'unsplash' && unsplashExclude.length > 0
@@ -71,7 +72,7 @@ export async function fetchAPIImageData(
   excludedUnsplashIds: (string | undefined)[] = [],
   forcedAPI: string | null = null,
 ): Promise<ApiImage | null> {
-  const api = forcedAPI || localStorage.getItem('backgroundAPI') || 'mue';
+  const api = forcedAPI || getRawSetting('backgroundAPI') || 'mue';
   const recent = safeParseJSON<string[]>('unsplashRecentPhotoIds', []) ?? [];
   const unsplashExclude = Array.from(
     new Set([...excludedUnsplashIds.filter(Boolean), ...recent.filter(Boolean)]),
@@ -123,7 +124,7 @@ export async function fetchAPIImageData(
 
     if (api === 'unsplash' && data.id) {
       try {
-        localStorage.setItem(
+        setRawSetting(
           'unsplashRecentPhotoIds',
           JSON.stringify([...unsplashExclude, data.id].slice(-30)),
         );
@@ -142,7 +143,7 @@ export async function fetchAPIImageData(
 function getColourBackground(): BackgroundData {
   return {
     type: 'colour',
-    style: `background: ${localStorage.getItem('customBackgroundColour') || 'rgb(0,0,0)'}`,
+    style: `background: ${getRawSetting('customBackgroundColour') || 'rgb(0,0,0)'}`,
   };
 }
 
@@ -317,8 +318,7 @@ function getPhotoPackBackground(offline: boolean) {
     checkAndRefreshAPIPacks().catch((error) =>
       console.error('Failed to refresh API packs while pool is empty:', error),
     );
-    const fallbackAPI =
-      getEnabledAPIPackProvider() || localStorage.getItem('backgroundAPI') || 'mue';
+    const fallbackAPI = getEnabledAPIPackProvider() || getRawSetting('backgroundAPI') || 'mue';
     console.warn(`Photo pack pool is empty, falling back to API background (${fallbackAPI})`);
     return getAPIBackground(offline, fallbackAPI);
   }
@@ -341,7 +341,7 @@ function getPhotoPackBackground(offline: boolean) {
 type Favourite = { type?: string; url: string } & PhotoInfo;
 
 export async function getBackgroundData(): Promise<BackgroundData | null> {
-  const offline = localStorage.getItem('offlineMode') === 'true';
+  const offline = getRawSetting('offlineMode') === 'true';
 
   const fav = safeParseJSON<Favourite>('favourite');
   if (fav) {
@@ -351,7 +351,7 @@ export async function getBackgroundData(): Promise<BackgroundData | null> {
     return { url: fav.url, photoInfo: { ...fav, url: fav.url } };
   }
 
-  const type = localStorage.getItem('backgroundType');
+  const type = getRawSetting('backgroundType');
 
   switch (type) {
     case 'api':

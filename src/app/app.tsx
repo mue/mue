@@ -8,7 +8,7 @@ import { CustomWidgets } from '@/features/widgets/custom-widgets';
 import Modals from '@/app/modals';
 import { Widgets } from '@/features/widgets/widgets';
 import { getLoadedTranslations } from '@/lib/i18n/translations';
-import { useSetting } from '@/lib/settings';
+import { getRawSetting, useSetting } from '@/lib/settings';
 import { installDefaultPacks } from '@/features/marketplace/api/install-default-packs';
 import { loadSettings } from '@/features/settings/api/load';
 import { moveSettings } from '@/features/settings/api/move';
@@ -24,7 +24,7 @@ const domSettingsChanged = (raw: Record<string, string>, previous: Record<string
 
 function useAppSetup() {
   useEffect(() => {
-    if (!localStorage.getItem('firstRun') || !localStorage.getItem('stats')) {
+    if (!getRawSetting('firstRun') || !getRawSetting('stats')) {
       moveSettings();
       window.location.reload();
     }
@@ -43,7 +43,7 @@ function useAppSetup() {
 
 export function App() {
   const [toastDisplayTime] = useState(
-    () => parseInt(localStorage.getItem('toastDisplayTime') ?? '', 10) || 2500,
+    () => parseInt(getRawSetting('toastDisplayTime') ?? '', 10) || 2500,
   );
   const showBackground = useSetting('background');
 
@@ -51,7 +51,7 @@ export function App() {
 
   return (
     <TranslationProvider
-      initialLanguage={variables.languagecode || localStorage.getItem('language') || 'en_GB'}
+      initialLanguage={variables.languagecode || getRawSetting('language') || 'en_GB'}
       initialTranslations={getLoadedTranslations()}
     >
       {showBackground && <Background />}

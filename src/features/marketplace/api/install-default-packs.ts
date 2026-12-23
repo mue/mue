@@ -3,11 +3,12 @@ import defaultPacks from '@/config/default-packs.json';
 import { refreshAPIPackCache } from '@/features/background/api/photo-pack-api';
 import { install } from '@/features/marketplace/api/install';
 import { readJSON, writeJSON, type Pack } from '@/features/marketplace/api/types';
+import { getRawSetting, removeRawSetting } from '@/lib/settings';
 
 type DefaultPack = { id: string; enabled: boolean };
 
 export async function installDefaultPacks() {
-  if (localStorage.getItem('defaultPacksNeedInstall') !== 'true') {
+  if (getRawSetting('defaultPacksNeedInstall') !== 'true') {
     console.log('[Default Packs] Already installed, skipping');
     return;
   }
@@ -47,7 +48,7 @@ export async function installDefaultPacks() {
   if (installed.length === 0) return;
 
   writeJSON('enabledPacks', { ...readJSON('enabledPacks', {}), ...enabledPacks });
-  localStorage.removeItem('defaultPacksNeedInstall');
+  removeRawSetting('defaultPacksNeedInstall');
   window.dispatchEvent(new Event('installedAddonsChanged'));
   console.log('[Default Packs] Installation complete');
 }
