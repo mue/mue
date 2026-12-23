@@ -16,6 +16,7 @@ import {
   useLibrary,
 } from '@/features/marketplace/library';
 import { typeKeys, type MarketplaceItem } from '@/features/marketplace/types';
+import { SetupControl } from '@/features/setups/components/setup-control';
 
 export type CardProps = {
   item: MarketplaceItem;
@@ -40,10 +41,6 @@ const describeContents = (t: ReturnType<typeof useT>, item: MarketplaceItem) => 
     case 'quote_packs':
       return t('quote.settings.quote_count', {
         count: item.quotes?.length ?? item.item_count ?? 0,
-      });
-    case 'preset_settings':
-      return t('marketplace.setting_count', {
-        count: item.settings ? Object.keys(item.settings).length : (item.item_count ?? 0),
       });
     default:
       return null;
@@ -78,6 +75,13 @@ export function ItemCard({
     void setPackEnabled(item, next);
     onTogglePack?.(next);
   };
+
+  const control =
+    type === 'preset_settings' ? (
+      <SetupControl pack={item} />
+    ) : (
+      <Switch label={name} value={enabled} onChange={toggle} />
+    );
 
   const title = item.sideload ? (
     <span className="flex min-w-0 items-center gap-1.5 text-[15px] leading-snug font-semibold">
@@ -145,9 +149,7 @@ export function ItemCard({
           <div className="relative z-1 flex shrink-0 items-center gap-1">
             {actions}
 
-            <span className="ms-2 flex">
-              <Switch label={name} value={enabled} onChange={toggle} />
-            </span>
+            <span className="ms-2 flex">{control}</span>
           </div>
         )}
       </li>
@@ -181,9 +183,7 @@ export function ItemCard({
         footer={
           actions && (
             <>
-              <span className="me-auto flex">
-                <Switch label={name} value={enabled} onChange={toggle} />
-              </span>
+              <span className="me-auto flex">{control}</span>
 
               {actions}
             </>

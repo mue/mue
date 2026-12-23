@@ -1,13 +1,13 @@
 import { useEffect, useLayoutEffect } from 'react';
 import { Toaster } from 'sonner';
 
+import { getAppState } from '@/lib/app-state';
 import { startFrameNavigation } from '@/lib/frame-navigation';
 import { settingsStore, useSetting } from '@/lib/settings';
 
 import { Modals } from '@/app/modals';
 import Background from '@/features/background/background';
 import { startKeybinds } from '@/features/keybinds/listen';
-import { installDefaultPacks } from '@/features/marketplace/api/install-default-packs';
 import { applySettings, loadSettings } from '@/features/settings/api/load';
 import { tabLoad } from '@/features/stats/api/stats';
 import { Widgets } from '@/features/widgets/widgets';
@@ -20,7 +20,11 @@ function useAppSetup() {
   useEffect(() => startKeybinds(), []);
 
   useEffect(() => {
-    void installDefaultPacks();
+    if (getAppState().defaultPacksPending) {
+      void import('@/features/marketplace/api/install-default-packs').then((module) => {
+        return module.installDefaultPacks();
+      });
+    }
 
     const unsubscribe = settingsStore.subscribe((state, previous) => {
       if (

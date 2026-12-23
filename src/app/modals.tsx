@@ -1,13 +1,14 @@
 import { Dialog } from 'radix-ui';
 import { Suspense, useEffect, useState } from 'react';
-import { navigate } from 'wouter/use-hash-location';
+import { navigate, useHashLocation } from 'wouter/use-hash-location';
+import { useStore } from 'zustand';
 
 import { Modal } from '@/components/ui/modal';
 import { getAppState, setAppState } from '@/lib/app-state';
 import { shouldAutoOpenModal } from '@/lib/deep-linking';
 import { useT } from '@/lib/i18n';
 import { lazyPage } from '@/lib/lazy-page';
-import { requestNewBackground, setWelcomeStatus } from '@/lib/ui';
+import { requestNewBackground, setSetupDialog, setWelcomeStatus, uiStore } from '@/lib/ui';
 import { editingText } from '@/utils/editing-text';
 import { whenIdle } from '@/utils/when-idle';
 
@@ -17,6 +18,9 @@ import { postEvent } from '@/features/stats/api/stats';
 import { Preview } from '@/features/welcome/preview';
 
 const Welcome = lazyPage(() => import('@/features/welcome/welcome').then((m) => m.default));
+const SetupDialogs = lazyPage(() =>
+  import('@/features/setups/setup-dialogs').then((m) => m.SetupDialogs),
+);
 const MainModal = lazyPage(() => import('@/features/main-modal/main-modal').then((m) => m.default));
 
 const closeDuration = 400;
@@ -42,6 +46,17 @@ export function Modals() {
   const [welcomeModal, setWelcomeModal] = useState(startsWithWelcome);
   const [preview, setPreview] = useState(false);
   const [closing, setClosing] = useState(false);
+
+  const [path] = useHashLocation();
+  const setupLink = path.startsWith('/setup/') && !welcomeModal ? path : null;
+  const setupsUsed = useStore(uiStore, (state) => state.setupsUsed);
+
+  useEffect(() => {
+    if (setupLink) {
+      setSetupDialog({ kind: 'link', text: `#${setupLink}` });
+      navigate('/', { replace: true });
+    }
+  }, [setupLink]);
 
   const routed = deepLinkData !== null;
   const linkedTab = deepLinkData?.tab;
@@ -151,6 +166,12 @@ export function Modals() {
           <Welcome modalClose={() => closeWelcome()} modalSkip={() => previewWelcome()} />
         </Suspense>
       </Modal>
+
+      {setupsUsed && (
+        <Suspense fallback={null}>
+          <SetupDialogs />
+        </Suspense>
+      )}
 
       <KeybindHelp />
       {preview && <Preview setup={() => window.location.reload()} />}

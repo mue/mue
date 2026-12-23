@@ -1,4 +1,4 @@
-import { DownloadIcon, RotateCcwIcon, UploadIcon } from 'lucide-react';
+import { DownloadIcon, RotateCcwIcon, Share2Icon, UploadIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useStore } from 'zustand';
 
@@ -14,7 +14,7 @@ import { Modal } from '@/components/ui/modal';
 import { useLanguage, useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import { isExtension } from '@/lib/storage/backend';
-import { requestNewBackground, requestNewQuote, uiStore } from '@/lib/ui';
+import { requestNewBackground, requestNewQuote, setSetupDialog, uiStore } from '@/lib/ui';
 
 import { exportSettings } from '@/features/settings/api/export';
 import { importSettings } from '@/features/settings/api/import';
@@ -57,6 +57,14 @@ function DataGroup() {
             onClick={() => exportSettings()}
             icon={<DownloadIcon />}
             label={t('common.actions.export')}
+          />
+        </Row>
+
+        <Row title={t('setups.share.setup')} description={t('setups.share.settings_description')}>
+          <Button
+            onClick={() => setSetupDialog({ kind: 'share' })}
+            icon={<Share2Icon />}
+            label={t('setups.share.button')}
           />
         </Row>
 

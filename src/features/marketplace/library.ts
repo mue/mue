@@ -5,6 +5,7 @@ import { createPersistedStore } from '@/lib/storage/persisted';
 
 import { currentPackName } from '@/features/marketplace/api/renamed-packs';
 import type { MarketplaceItem } from '@/features/marketplace/types';
+import type { SetupBackup } from '@/features/setups/api/snapshot';
 
 export type PackSettings = Record<string, string>;
 
@@ -14,7 +15,7 @@ export const libraryStore = createPersistedStore(
     installed: [] as MarketplaceItem[],
     enabled: {} as Record<string, boolean>,
     packSettings: {} as Record<string, PackSettings>,
-    presetBackup: null as Settings | null,
+    presetBackup: null as SetupBackup | Settings | null,
     uninstalled: [] as string[],
   },
   { split: true },

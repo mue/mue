@@ -114,7 +114,7 @@ const defaultItem = (type: PrimaryType) => schema.widgets.items.find(({ id }) =>
 const DOWN = { x: 0, y: 48 };
 const ACROSS = { x: 51, y: 0 };
 
-function stagger(start: Position, step = DOWN): Position {
+export function stagger(start: Position, step = DOWN): Position {
   const state = settingsStore.getState();
 
   const taken = items().some(

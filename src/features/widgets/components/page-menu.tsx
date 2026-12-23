@@ -5,6 +5,7 @@ import {
   LayoutDashboardIcon,
   PlusIcon,
   SettingsIcon,
+  Share2Icon,
   Undo2Icon,
 } from 'lucide-react';
 import { ContextMenu } from 'radix-ui';
@@ -14,7 +15,7 @@ import { useStore } from 'zustand';
 
 import { useT } from '@/lib/i18n';
 import { settingsStore, useSetting } from '@/lib/settings';
-import { setKeybindHelp } from '@/lib/ui';
+import { setKeybindHelp, setSetupDialog } from '@/lib/ui';
 
 import { KeyHint } from '@/features/keybinds/key-hint';
 import { findWidget } from '@/features/widgets/api/items';
@@ -105,6 +106,16 @@ export function PageMenu({ onAdd, children }: Props) {
             <ContextMenu.Item className={menuEntry} onSelect={widgetUndo.undo}>
               <Undo2Icon />
               {t('widgets.editor.undo')}
+            </ContextMenu.Item>
+          )}
+
+          {!children && (
+            <ContextMenu.Item
+              className={menuEntry}
+              onSelect={() => setSetupDialog({ kind: 'share' })}
+            >
+              <Share2Icon />
+              {t('setups.share.setup')}
             </ContextMenu.Item>
           )}
 

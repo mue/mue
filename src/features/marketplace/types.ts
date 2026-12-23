@@ -34,6 +34,7 @@ export type MarketplaceItem = {
   cache_refresh_interval?: number;
   attribution?: unknown;
   settings?: Record<string, string>;
+  setup?: unknown;
   updated_at?: string;
   settings_schema?: SettingsField[];
   in_collections?: { name: string; display_name?: string }[];

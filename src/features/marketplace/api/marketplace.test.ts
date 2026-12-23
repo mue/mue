@@ -2,7 +2,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getSetting, setSetting } from '@/lib/settings';
 import { resetStorage } from '@/lib/storage/persisted';
-import { uiStore } from '@/lib/ui';
 
 import { install } from '@/features/marketplace/api/install';
 import { removePacks, uninstall } from '@/features/marketplace/api/uninstall';
@@ -60,29 +59,6 @@ describe('photo packs', () => {
   });
 });
 
-describe('preset settings', () => {
-  it('applies a 7.x preset and restores the backup on uninstall', () => {
-    setSetting('app.theme', 'light');
-    const before = uiStore.getState();
-
-    install('settings', {
-      name: 'Dark',
-      type: 'settings',
-      settings: { theme: 'dark', zoomClock: '150' },
-    });
-
-    expect(getSetting('app.theme')).toBe('dark');
-    expect(getSetting('time.zoom')).toBe(150);
-    expect(uiStore.getState().backgroundRequest).toBe(before.backgroundRequest + 1);
-    expect(uiStore.getState().quoteRequest).toBe(before.quoteRequest + 1);
-
-    uninstall('Dark');
-    expect(getSetting('app.theme')).toBe('light');
-    expect(getSetting('time.zoom')).toBe(100);
-    expect(getLibrary().presetBackup).toBeNull();
-  });
-});
-
 describe('undoing a removal', () => {
   const photos = (id: string) => ({ id, name: id, type: 'photos', photos: [] });
 
@@ -110,19 +86,5 @@ describe('undoing a removal', () => {
     install('photos', photos('c'));
     undo?.();
     expect(names()).toEqual(['a', 'c']);
-  });
-
-  it('puts back the settings of a preset, but not over a change made since', () => {
-    setSetting('app.theme', 'light');
-    install('settings', { name: 'Dark', type: 'settings', settings: { theme: 'dark' } });
-    const undo = uninstall('Dark');
-
-    setSetting('background.blur', 7);
-    undo?.();
-
-    expect(getSetting('app.theme')).toBe('dark');
-    expect(getSetting('background.blur')).toBe(7);
-    uninstall('Dark');
-    expect(getSetting('app.theme')).toBe('light');
   });
 });

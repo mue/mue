@@ -5,7 +5,7 @@ import { withCurrentName } from '@/features/marketplace/api/renamed-packs';
 import type { Pack } from '@/features/marketplace/api/types';
 import { getLibrary, packId, updateLibrary } from '@/features/marketplace/library';
 
-async function trackDownload(id: string) {
+export async function trackDownload(id: string) {
   try {
     await fetch(`${API_URL}/marketplace/item/${id}/download`, {
       method: 'POST',

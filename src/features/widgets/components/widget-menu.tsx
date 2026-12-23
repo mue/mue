@@ -1,14 +1,16 @@
 import { cn } from 'cn';
-import { CopyPlusIcon, PencilIcon, Trash2Icon, Undo2Icon } from 'lucide-react';
+import { CopyPlusIcon, PencilIcon, Share2Icon, Trash2Icon, Undo2Icon } from 'lucide-react';
 import { ContextMenu } from 'radix-ui';
 import { useRef, type ReactElement, type ReactNode } from 'react';
 import { navigate } from 'wouter/use-hash-location';
 import { useStore } from 'zustand';
 
 import { useT } from '@/lib/i18n';
-import { uiStore } from '@/lib/ui';
+import { setSetupDialog, uiStore } from '@/lib/ui';
 
+import { findWidget } from '@/features/widgets/api/items';
 import { menuContent, menuEntry, menuSeparator } from '@/features/widgets/components/menu-classes';
+import { isButton } from '@/features/widgets/definitions';
 import { editorPath, isEditorPath } from '@/features/widgets/editor/route';
 import { widgetUndo } from '@/features/widgets/editor/undo';
 import { useWidgetActions } from '@/features/widgets/hooks';
@@ -18,6 +20,7 @@ type Props = { id: string; onEdit?: () => void; actions?: ReactNode; children: R
 export function WidgetMenu({ id, onEdit, actions, children }: Props) {
   const t = useT();
   const { duplicate, remove } = useWidgetActions();
+  const type = findWidget(id)?.type;
   const usedKeyboard = useRef(false);
   const canUndo = useStore(widgetUndo.steps, ({ recent }) => recent > 0);
 
@@ -65,6 +68,16 @@ export function WidgetMenu({ id, onEdit, actions, children }: Props) {
             <CopyPlusIcon />
             {t('widgets.settings.duplicate')}
           </ContextMenu.Item>
+
+          {type && !isButton(type) && (
+            <ContextMenu.Item
+              className={menuEntry}
+              onSelect={() => setSetupDialog({ kind: 'share', widget: id })}
+            >
+              <Share2Icon />
+              {t('setups.share.widget')}
+            </ContextMenu.Item>
+          )}
 
           {canUndo && (
             <ContextMenu.Item className={menuEntry} onSelect={widgetUndo.undo}>

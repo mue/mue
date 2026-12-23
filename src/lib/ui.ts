@@ -1,6 +1,10 @@
 import { createStore } from 'zustand/vanilla';
 
+import type { SetupDialog } from '@/features/setups/dialog';
+
 type UiState = {
+  setupDialog: SetupDialog | null;
+  setupsUsed: boolean;
   backgroundRequest: number;
   quoteRequest: number;
   sharedQuote: string | null;
@@ -14,6 +18,8 @@ type UiState = {
 };
 
 export const uiStore = createStore<UiState>()(() => ({
+  setupDialog: null,
+  setupsUsed: false,
   backgroundRequest: 0,
   quoteRequest: 0,
   sharedQuote: null,
@@ -37,6 +43,10 @@ export const requestNewQuote = () => {
 export const setSharedQuote = (sharedQuote: string | null) => uiStore.setState({ sharedQuote });
 
 export const setWelcomeStatus = (welcome: UiState['welcome']) => uiStore.setState({ welcome });
+
+export const setSetupDialog = (setupDialog: SetupDialog | null) => {
+  return uiStore.setState({ setupDialog, setupsUsed: true });
+};
 
 export const setRenaming = (renaming: string | null) => uiStore.setState({ renaming });
 

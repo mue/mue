@@ -89,6 +89,14 @@ Every persisted store is made with `createPersistedStore(name, defaults, { split
 
 `initSettings()` (`lib/settings/init.ts`) loads everything before the first render. A 7.x install (flat keys in `localStorage`) is converted once by `lib/settings/legacy.ts`, which also reads 7.x export files and preset packs. Only 7.x to 8.0 is supported.
 
+### Setups (`src/features/setups/`)
+
+A setup is a look and layout without anything personal. Marketplace items of type `settings`, share links and shared widgets all use the format in [`@mue/widget-kit`](https://github.com/mue/widget-kit) (read its `llms.txt`). Change the format, links or recipes there, not here.
+
+- `api/apply.ts` applies one. It never writes to anything a person wrote: a widget that brings its own content is always a new copy, and widgets without a place are hidden, never deleted. The settings button always stays
+- `api/start-setup.ts` keeps a snapshot of the look and layout in `library.presetBackup`. `goBack` restores that and keeps everything written since. `api/preset.ts` reduces flat 7.x presets to a setup, and also understands backups made before setups
+- Dialogs open with `setSetupDialog` from `lib/ui.ts` and load on demand: `use`, `add` (shared widgets), `share` and `link`. `#/setup/<code>` opens a link. Nothing is applied without the preview
+
 ### Installing packs
 
 Installing or removing a pack never changes what is on the page. `install()` marks a photo or quote pack as `waitingPack` in `state:background` or `state:quote`, and the next tab or refresh shows it once, whatever the update frequency. It returns a function that shows it straight away, for the message's Show now button, or nothing when it would have no effect (a favourite is pinned, offline mode, the widget is off, or the pack needs an API key). Default packs pass `now: true`.
@@ -141,7 +149,9 @@ feature/
 - `lib/settings/navbar.ts` converts the old navbar (7.x and earlier 8.0 versions), including its notes, todos and apps. It also adds the settings button once for people who had Mue before it existed; `uiStore.placing` then moves it off anything it covers
 - `editor/push.ts` moves other free widgets out of the way (`widgets.push`), live while dragging. Stacked widgets stay put. Call `settle(id)` after anything that moves or resizes a widget in the editor
 - A group sizes itself to its widgets and `components/use-fit.ts` scales it down with CSS `zoom` when it is too big for the screen or column. Divide on-screen distances by `zoomOf(element)` before writing them to a widget's styles
-- `widget-types.ts` lists the types. A new type also needs an entry in `widgets.tsx` and `options/widget-options.tsx`
+- Every widget is described once, in `features/<name>/widget.ts` with `defineWidget`: icon, title, category, first place, kind (`card` or `button`), resizing, defaults, and for every setting whether it can be shared. List it in `definitions.ts`, and its component, menu and options page in `views.tsx`. Types, menus, undo, router sections and the settings schema follow. `widget.ts` files must not import components, because the settings store reads them
+- A setting's `sharing` is `look` (always shared), `content` (only when ticked) or `private` (never leaves the device). A test fails when one is missing. Changing a default changes how links people already shared look, so a snapshot pins them
+- A copy with `hidden` is kept but not shown. Setups use it, and adding a widget of that type brings it back
 - Option pages render both in settings (`#/settings/widgets/<id>/<page>`) and in the editor panel, where `in-data-compact:` classes apply
 - Browsers hide whether an embed was refused, so `api/embed-check.ts` asks muetab.com/embed-check when an address is saved and keeps the answer in `embed.refusedUrl`. Local addresses are never sent
 - `editor/move-handle.tsx` is the pill that appears when the pointer is near a widget's top edge outside the editor. It and the editor share the dragging in `editor/use-move.ts` On button widgets it appears a little later and clear of the button (`pillLift`), and tooltips and the quick links popup leave a gap for it (`use-pill-room.ts`)

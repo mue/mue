@@ -443,7 +443,7 @@
       "all": "All",
       "collections": "Collections",
       "photo_packs": "Photo packs",
-      "preset_settings": "Preset settings",
+      "preset_settings": "Setups",
       "quote_packs": "Quote packs"
     },
     "create": "Create an addon",
@@ -451,7 +451,7 @@
       "added": "Added",
       "check_updates": "Check for updates",
       "empty": {
-        "description": "Add photos, quotes and presets from the marketplace.",
+        "description": "Add photos, quotes and setups from the marketplace.",
         "title": "No packs yet"
       },
       "get_some": "Browse the marketplace",
@@ -500,12 +500,10 @@
       "title": "Pack settings",
       "use": "Show photos from this pack"
     },
-    "setting_count_one": "{count} setting",
-    "setting_count_other": "{count} settings",
     "title": "Marketplace",
     "types": {
       "photo_packs": "Photo pack",
-      "preset_settings": "Preset",
+      "preset_settings": "Setup",
       "quote_packs": "Quote pack"
     }
   },
@@ -1033,6 +1031,66 @@
     },
     "reminder": {
       "title": "Notice"
+    }
+  },
+  "setups": {
+    "add": {
+      "added_one": "Widget added",
+      "added_other": "Widgets added",
+      "button": "Add to my page",
+      "site": "It shows a page from {site}.",
+      "title_one": "Add this widget?",
+      "title_other": "Add these widgets?",
+      "widgets": "Adds"
+    },
+    "link": {
+      "description": "Paste a link someone shared. You’ll see what it does before anything changes.",
+      "errors": {
+        "broken": "This link is damaged or incomplete. Copy the whole link and try again.",
+        "empty": "There is no setup in this link. Copy the whole link and try again.",
+        "newer": "This link was made with a newer version of Mue. Update Mue and try again.",
+        "not_a_link": "This isn’t a Mue share link. Copy the whole link and try again.",
+        "too_big": "This is too big for a link. Leave something out.",
+        "too_long": "This link is too long to be a Mue share link."
+      },
+      "label": "Link",
+      "nothing": "There is nothing to add in this link.",
+      "placeholder": "https://share.muetab.com/#…",
+      "title": "Add from a link",
+      "paste": "Paste a link"
+    },
+    "share": {
+      "button": "Share",
+      "copied": "Copied",
+      "copy": "Copy link",
+      "copy_failed": "Couldn’t copy it. Select the link and copy it yourself.",
+      "description": "Anyone with the link can use your layout and look. Nothing you’ve written is included unless you tick it.",
+      "include": "Also include",
+      "link": "Link",
+      "name": "Name",
+      "name_placeholder": "Shared setup",
+      "nothing_written": "Anyone with the link can use it. Nothing you’ve written is included.",
+      "preview": "How it looks",
+      "settings_description": "Make a link with your layout and look, and nothing you’ve written.",
+      "setup": "Share my setup",
+      "widget": "Share this widget",
+      "widget_description": "Anyone with the link can add this widget. Nothing you’ve written is included unless you tick it."
+    },
+    "shared_setup": "Shared setup",
+    "use": {
+      "again": "Use",
+      "brings": "Comes with",
+      "button": "Use this setup",
+      "changes": "Changes",
+      "go_back": "Go back",
+      "hides": "Hides",
+      "kept": "Your notes, links and everything else you’ve written stay. Hidden widgets come back when you add them again.",
+      "left_out": "A widget was left out, because Mue can’t add it from here.",
+      "pack_switch": "Add the packs it uses",
+      "shows": "Shows",
+      "title": "Use {name}?",
+      "used": "Now using {name}",
+      "went_back": "Your page is back to how it was"
     }
   },
   "share": {

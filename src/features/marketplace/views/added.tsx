@@ -4,11 +4,13 @@ import { cn } from 'cn';
 import {
   CompassIcon,
   Grid3x3Icon,
+  LinkIcon,
   ListIcon,
   PackageOpenIcon,
   PackagePlusIcon,
   RefreshCwIcon,
   SearchIcon,
+  Share2Icon,
   Trash2Icon,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
@@ -28,6 +30,7 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { Modal } from '@/components/ui/modal';
 import { appState, setAppState } from '@/lib/app-state';
 import { useT } from '@/lib/i18n';
+import { setSetupDialog } from '@/lib/ui';
 import { undoToast } from '@/lib/undo-toast';
 
 import { install } from '@/features/marketplace/api/install';
@@ -146,6 +149,11 @@ export function Added() {
       return;
     }
 
+    if (input.type === 'settings') {
+      setSetupDialog({ kind: 'use', pack: { ...input, sideload: true } });
+      return;
+    }
+
     installedToast(install(input.type, input, { sideload: true }));
     postEvent('marketplace', 'Sideload');
   };
@@ -180,6 +188,26 @@ export function Added() {
   };
 
   const switchView = (type: 'grid' | 'list') => setAppState({ libraryView: type });
+
+  const shareRows = (
+    <Group>
+      <Row title={t('setups.share.setup')} description={t('setups.share.settings_description')}>
+        <Button
+          onClick={() => setSetupDialog({ kind: 'share' })}
+          icon={<Share2Icon />}
+          label={t('setups.share.button')}
+        />
+      </Row>
+
+      <Row title={t('setups.link.title')} description={t('setups.link.description')}>
+        <Button
+          onClick={() => setSetupDialog({ kind: 'link' })}
+          icon={<LinkIcon />}
+          label={t('setups.link.paste')}
+        />
+      </Row>
+    </Group>
+  );
 
   const header = (
     <>
@@ -239,6 +267,8 @@ export function Added() {
             label={t('marketplace.library.get_some')}
           />
         </EmptyState>
+
+        {shareRows}
       </>
     );
   }
@@ -335,6 +365,8 @@ export function Added() {
           {results}
         </>
       )}
+
+      {shareRows}
 
       {everything && installed.length > 1 && (
         <div className="mt-auto pt-6">

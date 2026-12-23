@@ -252,7 +252,7 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
               console.error('Failed to fetch item from API, using iframe data:', error);
               installItem(item.type, item);
             })
-            .finally(() => announce(id, true));
+            .finally(() => announce(id, Boolean(findPack(id))));
 
           break;
         }
