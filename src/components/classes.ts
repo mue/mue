@@ -36,3 +36,6 @@ export const modalFooter = 'flex flex-row justify-end gap-2';
 
 export const glassIconButton =
   'grid size-8 shrink-0 cursor-pointer place-items-center rounded-(--radius-control) border-0 bg-transparent p-0 text-[16px] text-glass-muted transition-colors duration-150 hover:bg-glass-foreground/10 hover:text-glass-foreground focus-visible:ring-2 focus-visible:ring-glass-foreground disabled:pointer-events-none disabled:opacity-40';
+
+export const glassAction =
+  'flex h-9 flex-1 cursor-pointer items-center justify-center rounded-[10px] border-0 bg-glass-foreground/8 p-0 text-[17px] text-inherit transition-colors duration-150 hover:bg-glass-foreground/16 focus-visible:ring-2 focus-visible:ring-glass-foreground';

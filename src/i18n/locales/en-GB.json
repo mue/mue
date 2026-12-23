@@ -69,6 +69,27 @@
         "description": "How often the background changes",
         "title": "Update frequency"
       },
+      "hidden": {
+        "categories": {
+          "description": "Choose which categories {name} picks from",
+          "title": "Tired of a whole kind of photo?"
+        },
+        "category": "Photos in “{category}”",
+        "count_one": "{count} hidden",
+        "count_other": "{count} hidden",
+        "description": "Photos you choose not to see again are kept here",
+        "empty": {
+          "description": "Choose \"Don't show again\" on a photo's information to hide it.",
+          "title": "No hidden photos"
+        },
+        "no_details": "Hidden before Mue kept a picture of it",
+        "show_again": "Show again",
+        "show_all": "Show all again",
+        "shown_one": "Mue can show this photo again",
+        "shown_other": "Mue can show {count} photos again",
+        "title": "Hidden photos",
+        "unnamed": "Photo"
+      },
       "installed_packs": "Your photo packs",
       "map_crosshair": "Use crosshair marker on location map",
       "photo_information": "Show photo information",
@@ -187,9 +208,6 @@
       "download": "Download",
       "downloads": "Downloads",
       "exclude": {
-        "category": "Not keen on this kind of photo? You can turn off the \"{category}\" category.",
-        "choose_categories": "Choose categories",
-        "description": "Mue will skip this photo from now on and show you another one.",
         "title": "Don't show again"
       },
       "likes": "Likes",
@@ -748,29 +766,18 @@
       "copy": "Copy",
       "favourite": "Favourite",
       "info": {
-        "occupation": "Occupation",
         "original_author": "Original author",
         "source": {
           "options": {
             "custom": "Custom quote",
-            "offline": "Offline mode",
-            "pack": "Quote pack",
-            "unknown": "Unknown"
+            "offline": "Built into Mue",
+            "pack": "Quote pack"
           },
           "title": "Source"
         },
         "title": "Quote information",
-        "type": {
-          "options": {
-            "custom": "Custom",
-            "offline": "Offline",
-            "pack": "Quote pack",
-            "unknown": "Unknown"
-          },
-          "title": "Type"
-        },
         "view_article": "View article",
-        "warning": "The author's image, occupation and wikipedia page are automatically sourced from Wikipedia and Wikidata and may not always be accurate.",
+        "warning": "Details about the author come from Wikipedia and Wikidata, and may be wrong.",
         "wikipedia": "Wikipedia"
       },
       "share": "Share",
@@ -1215,6 +1222,7 @@
     "notes_copied": "Notes copied",
     "pack_disabled": "Pack disabled",
     "pack_enabled": "Pack enabled",
+    "photo_hidden": "Photo hidden. You can bring it back in the background settings.",
     "quote_copied": "Quote copied",
     "quote_favourited": "Quote favourited. It stays until you unfavourite it.",
     "quote_pinned": "Unfavourite this quote to see a new one",

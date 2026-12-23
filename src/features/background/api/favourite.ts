@@ -1,6 +1,7 @@
-import { getSetting } from '@/lib/settings';
+import { getSetting, updateSetting } from '@/lib/settings';
 import { readDataUrl } from '@/utils/read-data-url';
 
+import { photoKey } from '@/features/background/api/hidden-photos';
 import type { PhotoInfo } from '@/features/background/media/transition';
 import { backgroundState, type Favourite } from '@/features/background/state';
 import { postEvent } from '@/features/stats/api/stats';
@@ -57,6 +58,7 @@ export async function toggleFavourite(info: PhotoInfo) {
         : {
             type,
             url,
+            original: photoKey({ url: info.url }),
             credit: info.credit || '',
             location: locationText(info.location),
             camera: info.camera,
@@ -66,6 +68,10 @@ export async function toggleFavourite(info: PhotoInfo) {
           },
     );
   }
+
+  updateSetting('background.exclude', (hidden) => {
+    return hidden.filter((key) => key !== photoKey(info));
+  });
 
   postEvent('feature', 'Background unfavourite');
 }

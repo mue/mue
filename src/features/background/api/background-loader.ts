@@ -6,6 +6,7 @@ import {
   getAllBackgroundsWithMetadata,
   getBackground,
 } from '@/features/background/api/custom-background-db';
+import { isHidden } from '@/features/background/api/hidden-photos';
 import { getOfflineImage } from '@/features/background/api/offline-image';
 import {
   buildPhotoPool,
@@ -117,12 +118,15 @@ function toPackImage(photo: PoolPhoto): BackgroundData {
 }
 
 async function photoPackImage() {
-  const exclude = getSetting('background.exclude');
-  const { waitingPack } = backgroundState.getState();
+  const { waitingPack, returning } = backgroundState.getState();
+
+  if (returning) {
+    return returning;
+  }
 
   const available = (only?: string) => {
     return buildPhotoPool(only).filter((photo) => {
-      return ![photo.pun, photoUrl(photo)].some((key) => key && exclude.includes(key));
+      return !isHidden({ ...photo, url: photoUrl(photo) });
     });
   };
 
@@ -222,6 +226,7 @@ export async function loadBackground(show: Show = () => Promise.resolve(true)) {
       current: data && { ...storable(data), source },
       startTime: Date.now(),
       next: null,
+      returning: null,
       waitingPack: null,
     });
   }

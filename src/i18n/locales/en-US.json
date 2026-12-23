@@ -245,11 +245,6 @@
           }
         },
         "title": "Quote Information",
-        "type": {
-          "options": {
-            "pack": "Quote Pack"
-          }
-        },
         "view_article": "View Article"
       }
     }

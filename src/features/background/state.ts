@@ -22,6 +22,8 @@ export type Favourite = { type: string; url: string } & PhotoInfo;
 
 type BackgroundType = ReturnType<typeof getSetting<'background.type'>>;
 
+export type HiddenPhoto = { url?: string; title?: string; credit?: string };
+
 export type PackCache = { photos: Photo[]; fetchedAt: number };
 
 export const backgroundState = createPersistedStore(
@@ -33,6 +35,8 @@ export const backgroundState = createPersistedStore(
     favourite: null as Favourite | null,
     next: null as number | null,
     waitingPack: null as { id: string; previousType: BackgroundType } | null,
+    returning: null as BackgroundData | null,
+    hidden: {} as Record<string, HiddenPhoto>,
     packCache: {} as Record<string, PackCache>,
   },
   { split: true },

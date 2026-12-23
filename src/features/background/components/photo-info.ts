@@ -2,6 +2,7 @@ import type { PhotoInfo } from '@/features/background/media/transition';
 
 export type Info = PhotoInfo & {
   url?: string;
+  original?: string;
   id?: string;
   source?: string;
   description?: string;

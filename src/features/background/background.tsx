@@ -12,6 +12,7 @@ import {
   shouldReplaceOnOpen,
   type BackgroundData,
 } from '@/features/background/api/background-loader';
+import { isHidden } from '@/features/background/api/hidden-photos';
 import { BackgroundLayer, type Layer } from '@/features/background/components/background-layer';
 import { NoImages } from '@/features/background/components/no-images';
 import PhotoInformation from '@/features/background/components/photo-information';
@@ -181,10 +182,7 @@ export default function Background() {
       }
 
       const info = shownBackground.getState().data?.photoInfo;
-
-      const excluded = [info?.pun, info?.url].some(
-        (key) => typeof key === 'string' && background.exclude.includes(key),
-      );
+      const excluded = info !== undefined && isHidden(info, background.exclude);
 
       if (background.type !== previous.type) {
         load();

@@ -1,6 +1,6 @@
 import {
-  BanIcon,
   DownloadIcon,
+  EyeOffIcon,
   ImagesIcon,
   LinkIcon,
   MapPinIcon,
@@ -15,6 +15,7 @@ import { useT } from '@/lib/i18n';
 import { setSetting } from '@/lib/settings';
 import { requestNewBackground } from '@/lib/ui';
 
+import { hideWithUndo, photoKey } from '@/features/background/api/hidden-photos';
 import { useFavourite } from '@/features/background/components/favourite';
 import { download } from '@/features/background/components/photo-actions';
 import type { Info } from '@/features/background/components/photo-info';
@@ -24,11 +25,10 @@ type Props = {
   info: Info;
   coordinates: { latitude: number; longitude: number } | null;
   onShare: () => void;
-  onExclude: () => void;
   children: ReactNode;
 };
 
-export function PhotoMenu({ info, coordinates, onShare, onExclude, children }: Props) {
+export function PhotoMenu({ info, coordinates, onShare, children }: Props) {
   const t = useT();
   const favourite = useFavourite(info);
 
@@ -94,11 +94,11 @@ export function PhotoMenu({ info, coordinates, onShare, onExclude, children }: P
         />
       )}
 
-      {!info.offline && !favourite.favourited && (
+      {!info.offline && photoKey(info) && (
         <MenuAction
-          icon={BanIcon}
+          icon={EyeOffIcon}
           label={t('background.widget.exclude.title')}
-          onSelect={onExclude}
+          onSelect={() => hideWithUndo(info)}
         />
       )}
     </>

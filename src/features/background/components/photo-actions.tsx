@@ -1,9 +1,11 @@
 import { DownloadIcon, EyeOffIcon, ShareIcon, StarIcon } from 'lucide-react';
 
+import { glassAction } from '@/components/classes';
 import { Hint } from '@/components/ui/hint';
 import { API_URL } from '@/config/constants';
 import { useT } from '@/lib/i18n';
 
+import { hideWithUndo, photoKey } from '@/features/background/api/hidden-photos';
 import { useFavourite } from '@/features/background/components/favourite';
 import { locationName, type Info } from '@/features/background/components/photo-info';
 import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
@@ -27,18 +29,7 @@ export async function download(info: Info) {
   }
 }
 
-const actionButton =
-  'flex h-9 flex-1 cursor-pointer items-center justify-center rounded-[10px] border-0 bg-glass-foreground/8 p-0 text-[17px] text-inherit transition-colors duration-150 hover:bg-glass-foreground/16 focus-visible:ring-2 focus-visible:ring-glass-foreground';
-
-export function Actions({
-  info,
-  onShare,
-  onExclude,
-}: {
-  info: Info;
-  onShare: () => void;
-  onExclude: () => void;
-}) {
+export function Actions({ info, onShare }: { info: Info; onShare: () => void }) {
   const t = useT();
   const favourite = useFavourite(info);
 
@@ -48,7 +39,7 @@ export function Actions({
         <Hint label={t('quote.widget.share')} side="top">
           <button
             type="button"
-            className={actionButton}
+            className={glassAction}
             aria-label={t('quote.widget.share')}
             onClick={onShare}
           >
@@ -61,7 +52,7 @@ export function Actions({
         <Hint label={favourite.label} side="top">
           <button
             type="button"
-            className={actionButton}
+            className={glassAction}
             aria-label={favourite.label}
             onClick={favourite.toggle}
           >
@@ -74,7 +65,7 @@ export function Actions({
         <Hint label={t('background.widget.download')} side="top">
           <button
             type="button"
-            className={actionButton}
+            className={glassAction}
             aria-label={t('background.widget.download')}
             onClick={() => download(info)}
           >
@@ -83,13 +74,13 @@ export function Actions({
         </Hint>
       )}
 
-      {!info.offline && !favourite.favourited && (
+      {!info.offline && photoKey(info) && (
         <Hint label={t('background.widget.exclude.title')} side="top">
           <button
             type="button"
-            className={actionButton}
+            className={glassAction}
             aria-label={t('background.widget.exclude.title')}
-            onClick={onExclude}
+            onClick={() => hideWithUndo(info)}
           >
             <EyeOffIcon />
           </button>

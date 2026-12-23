@@ -11,6 +11,7 @@ import { useSetting } from '@/lib/settings';
 
 import { ColourSettings } from '@/features/background/options/colour';
 import { CustomSettings } from '@/features/background/options/custom';
+import { HiddenPhotos } from '@/features/background/options/hidden-photos';
 import { BackgroundPreview } from '@/features/background/options/sections/background-preview';
 import {
   DisplaySettings,
@@ -37,6 +38,7 @@ export function BackgroundOptions({
 }: SectionProps) {
   const t = useT();
   const backgroundType = useSetting('background.type');
+  const hidden = useSetting('background.exclude').length;
   const packCache = useStore(backgroundState, (state) => state.packCache);
 
   const packs = useInstalled().filter((item) => item.type === 'photos');
@@ -67,6 +69,10 @@ export function BackgroundOptions({
 
   if (currentSubSection?.startsWith('source/')) {
     return <PackSettings id={packFromPath(currentSubSection.slice('source/'.length))} />;
+  }
+
+  if (currentSubSection === 'hidden') {
+    return <HiddenPhotos />;
   }
 
   if (managing && usingImage) {
@@ -114,6 +120,18 @@ export function BackgroundOptions({
             title={t('background.settings.installed_packs')}
             description={`${t('background.settings.source.pack_count', { count: packs.length })}, ${t('background.settings.source.photo_count', { count: photoCount() })}`}
             onClick={manage}
+          />
+        )}
+
+        {backgroundType === 'photo_pack' && (
+          <Row
+            title={t('background.settings.hidden.title')}
+            description={
+              hidden > 0
+                ? t('background.settings.hidden.count', { count: hidden })
+                : t('background.settings.hidden.description')
+            }
+            onClick={() => onSubSectionChange('hidden', sectionName)}
           />
         )}
 
