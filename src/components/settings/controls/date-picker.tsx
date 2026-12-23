@@ -26,7 +26,7 @@ export function DatePicker({ value, onChange, hideYear, className }: Props) {
 
   const label = value
     ? `${pad(value.getMonth() + 1)}/${pad(value.getDate())}${hideYear ? '' : `/${value.getFullYear()}`}`
-    : t('modals.main.settings.select_date');
+    : t('settings.controls.select_date');
   const month = new Intl.DateTimeFormat(
     locale,
     hideYear ? { month: 'long' } : { month: 'long', year: 'numeric' },
@@ -87,7 +87,7 @@ export function DatePicker({ value, onChange, hideYear, className }: Props) {
                 type="button"
                 className={navButton}
                 onClick={() => shift(-1)}
-                aria-label={t('modals.main.settings.previous_month')}
+                aria-label={t('settings.controls.previous_month')}
               >
                 <MdChevronLeft />
               </button>
@@ -98,7 +98,7 @@ export function DatePicker({ value, onChange, hideYear, className }: Props) {
                 type="button"
                 className={navButton}
                 onClick={() => shift(1)}
-                aria-label={t('modals.main.settings.next_month')}
+                aria-label={t('settings.controls.next_month')}
               >
                 <MdChevronRight />
               </button>

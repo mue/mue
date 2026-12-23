@@ -14,9 +14,9 @@ export function Apps() {
   const pinned = useSetting('appsPinned');
 
   return (
-    <NavbarPopup icon={MdOutlineApps} label={t('widgets.navbar.apps.title')} pinned={pinned}>
+    <NavbarPopup icon={MdOutlineApps} label={t('navbar.widget.apps.title')} pinned={pinned}>
       <div className="flex w-[223px] flex-col gap-[15px]">
-        <PopupTitle icon={MdOutlineApps}>{t('widgets.navbar.apps.title')}</PopupTitle>
+        <PopupTitle icon={MdOutlineApps}>{t('navbar.widget.apps.title')}</PopupTitle>
       </div>
       {apps.length > 0 ? (
         <div className="grid max-h-[35rem] auto-rows-[100px] grid-cols-[repeat(3,auto)] place-items-center gap-2.5 overflow-y-auto rounded-[0.8em] bg-modal-secondary p-[1.2em]">
@@ -41,7 +41,7 @@ export function Apps() {
         <div className="grid h-[200px] place-items-center">
           <div className={emptyNewMessage}>
             <MdPlaylistRemove />
-            <span className="title">{t('widgets.navbar.apps.no_apps')}</span>
+            <span className="title">{t('navbar.widget.apps.no_apps')}</span>
           </div>
         </div>
       )}

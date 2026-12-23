@@ -21,7 +21,7 @@ export function ResetLink({ onReset, className }: { onReset: () => void; classNa
       )}
     >
       <MdRefresh />
-      {t('modals.main.settings.buttons.reset')}
+      {t('common.actions.reset')}
     </span>
   );
 }

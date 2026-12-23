@@ -66,7 +66,7 @@ export function useFavourite(info: PhotoInfo) {
   return {
     hidden: type === 'colour',
     favourited,
-    label: favourited ? t('widgets.quote.unfavourite') : t('widgets.quote.favourite'),
+    label: favourited ? t('quote.widget.unfavourite') : t('quote.widget.favourite'),
     toggle,
     Icon: favourited ? MdStar : MdStarBorder,
   };

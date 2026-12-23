@@ -109,8 +109,8 @@ export function BackgroundOptions({ currentSubSection, onSubSectionChange, secti
     return (
       <>
         <Header
-          title={t('modals.main.settings.sections.background.title')}
-          secondaryTitle={t('modals.main.settings.sections.background.source.title')}
+          title={t('background.settings.title')}
+          secondaryTitle={t('background.settings.source.title')}
         />
         <SourceSection
           backgroundType={backgroundType}
@@ -134,8 +134,8 @@ export function BackgroundOptions({ currentSubSection, onSubSectionChange, secti
     return (
       <>
         <Header
-          title={t('modals.main.settings.sections.background.title')}
-          secondaryTitle={t('modals.main.settings.sections.background.effects.title')}
+          title={t('background.settings.title')}
+          secondaryTitle={t('background.settings.effects.title')}
         />
         {showEffects && <EffectsSettings />}
       </>
@@ -145,18 +145,18 @@ export function BackgroundOptions({ currentSubSection, onSubSectionChange, secti
   return (
     <>
       <Header
-        title={t('modals.main.settings.sections.background.title')}
+        title={t('background.settings.title')}
         setting="background"
         element="#backgroundImage"
       />
       <Section
         icon={<MdPhotoLibrary />}
-        title={t('modals.main.settings.sections.background.source.title')}
-        subtitle={t('modals.main.settings.sections.background.source.subtitle')}
+        title={t('background.settings.source.title')}
+        subtitle={t('background.settings.source.description')}
         onClick={() => onSubSectionChange('source', sectionName)}
         action={
           <Dropdown
-            label={t('modals.main.settings.sections.background.type.title')}
+            label={t('background.settings.type.title')}
             name="backgroundType"
             onChange={changeType}
             items={sourceItems(t, marketplaceEnabled)}
@@ -167,8 +167,8 @@ export function BackgroundOptions({ currentSubSection, onSubSectionChange, secti
         <>
           <Section
             icon={<MdOutlineAutoAwesome />}
-            title={t('modals.main.settings.sections.background.effects.title')}
-            subtitle={t('modals.main.settings.sections.background.effects.subtitle')}
+            title={t('background.settings.effects.title')}
+            subtitle={t('background.settings.effects.description')}
             onClick={() => onSubSectionChange('effects', sectionName)}
           />
           <DisplaySettings usingImage={usingImage} />

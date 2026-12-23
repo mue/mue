@@ -44,7 +44,7 @@ export function Welcome({ modalClose, modalSkip }: Props) {
       </div>
       <div className="mb-12 flex w-full max-w-[400px] flex-col items-center gap-4">
         <label htmlFor="welcome-name" className="text-[1rem] font-normal opacity-70">
-          {t('modals.welcome.sections.intro.name_label')}
+          {t('welcome.intro.name_label')}
         </label>
         <input
           id="welcome-name"
@@ -52,7 +52,7 @@ export function Welcome({ modalClose, modalSkip }: Props) {
           value={name}
           onChange={changeName}
           onKeyDown={(event) => event.key === 'Enter' && modalClose()}
-          placeholder={t('modals.welcome.sections.intro.name_placeholder')}
+          placeholder={t('welcome.intro.name_placeholder')}
           autoFocus
           className="w-full rounded-[12px] border border-solid border-white/10 bg-white/3 px-6 py-4 text-center text-[1.1rem] text-inherit transition-all duration-200 [font-family:inherit] placeholder:opacity-40 focus:border-[rgba(210,26,17,0.5)] focus:bg-white/5 focus:shadow-[0_0_0_3px_rgba(210,26,17,0.1)] focus:outline-none"
         />
@@ -63,11 +63,11 @@ export function Welcome({ modalClose, modalSkip }: Props) {
           onClick={modalSkip}
           className="cursor-pointer border-0 bg-transparent px-4 py-3 text-[1rem] text-inherit opacity-60 transition-opacity duration-200 [font-family:inherit] hover:opacity-100"
         >
-          {t('modals.welcome.buttons.skip')}
+          {t('welcome.buttons.skip')}
         </button>
         <Button
           type="settings"
-          label={t('modals.welcome.buttons.continue')}
+          label={t('welcome.buttons.continue')}
           onClick={modalClose}
           style={continueStyle}
         />
@@ -87,7 +87,7 @@ export function Welcome({ modalClose, modalSkip }: Props) {
             </a>
           ))}
         </div>
-        <span>© {t('branding.author')}</span>
+        <span>© {t('app.author')}</span>
       </div>
     </div>
   );

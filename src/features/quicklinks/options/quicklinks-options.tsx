@@ -38,7 +38,7 @@ function SyncSection() {
 
   const sync = async () => {
     setSyncing(true);
-    setStatus(t('modals.main.settings.sections.quicklinks.syncing'));
+    setStatus(t('quicklinks.settings.syncing'));
     try {
       if (!getSetting('quicklinks_config').bookmarkSyncEnabled) {
         setSetting('quicklinks_config', {
@@ -51,14 +51,14 @@ function SyncSection() {
         !(await BookmarkService.checkPermissions()) &&
         !(await BookmarkService.requestPermissions())
       ) {
-        setStatus(t('modals.main.settings.sections.quicklinks.permission_denied'));
+        setStatus(t('quicklinks.settings.permission_denied'));
         setSyncing(false);
         return;
       }
 
       const result = await BookmarkService.syncBookmarks();
       setStatus(
-        t('modals.main.settings.sections.quicklinks.sync_success', {
+        t('quicklinks.settings.sync_success', {
           imported: result.imported,
           updated: result.updated,
           removed: result.removed,
@@ -66,7 +66,7 @@ function SyncSection() {
       );
     } catch (error) {
       setStatus(
-        t('modals.main.settings.sections.quicklinks.sync_error', {
+        t('quicklinks.settings.sync_error', {
           message: (error as Error).message,
         }),
       );
@@ -78,13 +78,13 @@ function SyncSection() {
     <>
       <Row>
         <Content
-          title={t('modals.main.settings.sections.quicklinks.bookmark_sync_title')}
-          subtitle={t('modals.main.settings.sections.quicklinks.bookmark_sync_subtitle')}
+          title={t('quicklinks.settings.bookmark_sync.automatic.title')}
+          subtitle={t('quicklinks.settings.bookmark_sync.automatic.description')}
         />
         <Action>
           <Checkbox
             name="quicklinks_bookmarkSyncEnabled"
-            text={t('modals.main.settings.sections.quicklinks.enable_bookmark_sync')}
+            text={t('quicklinks.settings.enable_bookmark_sync')}
             onChange={(value: boolean) =>
               setSetting('quicklinks_config', {
                 ...getSetting('quicklinks_config'),
@@ -96,15 +96,15 @@ function SyncSection() {
       </Row>
       <Row>
         <Content
-          title={t('modals.main.settings.sections.quicklinks.manual_sync_title')}
-          subtitle={t('modals.main.settings.sections.quicklinks.manual_sync_subtitle')}
+          title={t('quicklinks.settings.manual_sync.title')}
+          subtitle={t('quicklinks.settings.manual_sync.description')}
         />
         <Action>
           <Button
             type="settings"
             onClick={sync}
             icon={<MdSync />}
-            label={t('modals.main.settings.sections.quicklinks.sync_bookmarks_button')}
+            label={t('quicklinks.settings.sync_bookmarks_button')}
             disabled={syncing}
           />
           {status && <p className="mt-2 text-[14px]">{status}</p>}
@@ -157,12 +157,12 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
     const full = url.startsWith('http://') || url.startsWith('https://') ? url : `https://${url}`;
 
     if (!isValidUrl(full)) {
-      setUrlError(t('widgets.quicklinks.url_error'));
+      setUrlError(t('quicklinks.widget.url_error'));
       return;
     }
 
     if (iconType === 'custom_url' && icon.length > 0 && !isValidUrl(icon)) {
-      setIconError(t('widgets.quicklinks.url_error'));
+      setIconError(t('quicklinks.widget.url_error'));
       return;
     }
 
@@ -234,16 +234,10 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
     save(arrayMove(links, from, to));
   };
 
-  const subPage = (
-    key:
-      | 'appearance_title'
-      | 'display_title'
-      | 'organization_title'
-      | 'bookmark_sync_section_title',
-  ) => (
+  const subPage = (key: 'appearance' | 'display' | 'organization' | 'bookmark_sync') => (
     <Header
-      title={t('modals.main.settings.sections.quicklinks.title')}
-      secondaryTitle={t(`modals.main.settings.sections.quicklinks.${key}`)}
+      title={t('quicklinks.settings.title')}
+      secondaryTitle={t(`quicklinks.settings.${key}.title`)}
     />
   );
 
@@ -262,34 +256,34 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
 
     return (
       <>
-        {subPage('appearance_title')}
+        {subPage('appearance')}
         {wrap(
           <>
             <Row>
               <Content
-                title={t('modals.main.settings.sections.quicklinks.styling')}
-                subtitle={t('modals.main.settings.sections.quicklinks.styling_description')}
+                title={t('quicklinks.settings.styling.title')}
+                subtitle={t('quicklinks.settings.styling.description')}
               />
               <Action>
                 <Dropdown
-                  label={t('modals.main.settings.sections.quicklinks.style')}
+                  label={t('quicklinks.settings.style.title')}
                   name="quickLinksStyle"
                   items={[
                     {
                       value: 'card',
-                      text: t('modals.main.settings.sections.quicklinks.layout_card'),
+                      text: t('quicklinks.settings.layout_mode.options.card'),
                     },
                     {
                       value: 'icon',
-                      text: t('modals.main.settings.sections.quicklinks.options.icon'),
+                      text: t('quicklinks.settings.style.options.icon'),
                     },
                     {
                       value: 'text_only',
-                      text: t('modals.main.settings.sections.quicklinks.options.text_only'),
+                      text: t('quicklinks.settings.style.options.text_only'),
                     },
                     {
                       value: 'metro',
-                      text: t('modals.main.settings.sections.quicklinks.options.metro'),
+                      text: t('quicklinks.settings.style.options.metro'),
                     },
                   ]}
                 />
@@ -297,49 +291,49 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
             </Row>
             <Row>
               <Content
-                title={t('modals.main.settings.sections.quicklinks.layout')}
-                subtitle={t('modals.main.settings.sections.quicklinks.layout_description')}
+                title={t('quicklinks.settings.layout.title')}
+                subtitle={t('quicklinks.settings.layout.description')}
               />
               <Action>
                 <Dropdown
-                  label={t('modals.main.settings.sections.quicklinks.layout_mode')}
+                  label={t('quicklinks.settings.layout_mode.title')}
                   name="quicklinks_layoutMode"
                   onChange={(value: string) => updateConfig({ layoutMode: value })}
                   items={[
                     {
                       value: 'flex',
-                      text: t('modals.main.settings.sections.quicklinks.layout_flex'),
+                      text: t('quicklinks.settings.layout_mode.options.flex'),
                     },
                     {
                       value: 'grid',
-                      text: t('modals.main.settings.sections.quicklinks.layout_grid'),
+                      text: t('quicklinks.settings.layout_mode.options.grid'),
                     },
                     {
                       value: 'compact',
-                      text: t('modals.main.settings.sections.quicklinks.layout_compact'),
+                      text: t('quicklinks.settings.layout_mode.options.compact'),
                     },
                   ]}
                 />
                 <Dropdown
-                  label={t('modals.main.settings.sections.quicklinks.grid_columns')}
+                  label={t('quicklinks.settings.grid_columns')}
                   name="quicklinks_gridColumns"
                   onChange={(value: string) => updateConfig({ gridColumns: value })}
                   items={[
                     {
                       value: 'auto',
-                      text: t('modals.main.settings.sections.quicklinks.grid_columns_auto'),
+                      text: t('quicklinks.settings.grid_columns_auto'),
                     },
                     ...numbers(['2', '3', '4', '5', '6']),
                   ]}
                 />
                 <Dropdown
-                  label={t('modals.main.settings.sections.quicklinks.grid_rows')}
+                  label={t('quicklinks.settings.grid_rows')}
                   name="quicklinks_gridRows"
                   onChange={(value: string) => updateConfig({ gridRows: value })}
                   items={[
                     {
                       value: 'auto',
-                      text: t('modals.main.settings.sections.quicklinks.grid_columns_auto'),
+                      text: t('quicklinks.settings.grid_columns_auto'),
                     },
                     ...numbers(['2', '3', '4']),
                   ]}
@@ -356,22 +350,16 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
   if (currentSubSection === 'display') {
     return (
       <>
-        {subPage('display_title')}
+        {subPage('display')}
         {wrap(
           <Row>
             <Content
-              title={t('modals.main.settings.additional_settings')}
-              subtitle={t('modals.main.settings.sections.quicklinks.additional')}
+              title={t('settings.controls.additional_settings')}
+              subtitle={t('quicklinks.settings.additional')}
             />
             <Action>
-              <Checkbox
-                name="quicklinksnewtab"
-                text={t('modals.main.settings.sections.quicklinks.open_new')}
-              />
-              <Checkbox
-                name="quicklinkstooltip"
-                text={t('modals.main.settings.sections.quicklinks.tooltip')}
-              />
+              <Checkbox name="quicklinksnewtab" text={t('quicklinks.settings.open_new')} />
+              <Checkbox name="quicklinkstooltip" text={t('quicklinks.settings.tooltip')} />
             </Action>
           </Row>,
         )}
@@ -382,17 +370,17 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
   if (currentSubSection === 'organization') {
     return (
       <>
-        {subPage('organization_title')}
+        {subPage('organization')}
         {wrap(
           <Row>
             <Content
-              title={t('modals.main.settings.sections.quicklinks.grouping')}
-              subtitle={t('modals.main.settings.sections.quicklinks.grouping_description')}
+              title={t('quicklinks.settings.grouping.title')}
+              subtitle={t('quicklinks.settings.grouping.description')}
             />
             <Action>
               <Checkbox
                 name="quicklinks_groupingEnabled"
-                text={t('modals.main.settings.sections.quicklinks.enable_grouping')}
+                text={t('quicklinks.settings.enable_grouping')}
                 onChange={(value: boolean) =>
                   updateConfig({ groupingEnabled: value, showGroupHeaders: value })
                 }
@@ -407,7 +395,7 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
   if (currentSubSection === 'sync') {
     return (
       <>
-        {subPage('bookmark_sync_section_title')}
+        {subPage('bookmark_sync')}
         {wrap(<SyncSection />)}
       </>
     );
@@ -418,7 +406,7 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
       type="settings"
       onClick={() => setOpen(true)}
       icon={<MdAddLink />}
-      label={t('modals.main.settings.sections.quicklinks.add_link')}
+      label={t('quicklinks.settings.add_link')}
       disabled={disabled}
     />
   );
@@ -426,7 +414,7 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
   return (
     <>
       <Header
-        title={t('modals.main.settings.sections.quicklinks.title')}
+        title={t('quicklinks.settings.title')}
         setting="quicklinksenabled"
         element=".quicklinks-container"
         visibilityToggle
@@ -437,13 +425,13 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
             ['appearance', 'appearance', <MdOutlineStyle key="icon" />],
             ['display', 'display', <MdOutlineVisibility key="icon" />],
             ['organization', 'organization', <MdOutlineFolderOpen key="icon" />],
-            ['sync', 'bookmark_sync_section', <MdSync key="icon" />],
+            ['sync', 'bookmark_sync', <MdSync key="icon" />],
           ] as const
         ).map(([page, key, icon]) => (
           <Section
             key={page}
-            title={t(`modals.main.settings.sections.quicklinks.${key}_title`)}
-            subtitle={t(`modals.main.settings.sections.quicklinks.${key}_subtitle`)}
+            title={t(`quicklinks.settings.${key}.title`)}
+            subtitle={t(`quicklinks.settings.${key}.description`)}
             icon={icon}
             onClick={() => onSubSectionChange(page, sectionName)}
           />
@@ -452,19 +440,15 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
       {wrap(
         <>
           <Row final>
-            <Content title={t('modals.main.settings.sections.quicklinks.title')} />
+            <Content title={t('quicklinks.settings.title')} />
             <Action>{addButton(!enabled)}</Action>
           </Row>
           {links.length === 0 && (
             <div className="grid h-[400px] place-items-center [&_button]:px-5">
               <div className={emptyNewMessage}>
                 <MdLinkOff />
-                <span className={titleStyle}>
-                  {t('modals.main.settings.sections.quicklinks.no_quicklinks')}
-                </span>
-                <span className={subtitleStyle}>
-                  {t('modals.main.settings.sections.message.add_some')}
-                </span>
+                <span className={titleStyle}>{t('quicklinks.settings.no_quicklinks')}</span>
+                <span className={subtitleStyle}>{t('message.settings.add_some')}</span>
                 {addButton(false)}
               </div>
             </div>

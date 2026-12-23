@@ -96,7 +96,7 @@ export function loadSettings(hotreload = false) {
   }
 
   applyTheme();
-  document.title = setting('tabName') || t('tabname');
+  document.title = setting('tabName') || t('app.tab_name');
 
   if (hotreload) {
     for (const id of CUSTOM_STYLES) document.getElementById(id)?.remove();

@@ -10,10 +10,10 @@ export function Library({ currentTab, onSectionChange }: Props) {
 
   return (
     <Tabs currentTab={currentTab} onSectionChange={onSectionChange}>
-      <TabPanel label={t('modals.main.addons.added')} name="added">
+      <TabPanel label={t('marketplace.library.added')} name="added">
         <Added />
       </TabPanel>
-      <TabPanel label={t('modals.main.addons.create.title')} name="create" />
+      <TabPanel label={t('marketplace.library.create.title')} name="create" />
     </Tabs>
   );
 }

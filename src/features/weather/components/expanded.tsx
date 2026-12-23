@@ -68,7 +68,7 @@ export function Expanded({ weather, type }: { weather: WeatherData; type: number
   return (
     <div className="weatherExpandedInfo border-t border-glass-button-hover px-[25px] pb-[25px] text-left">
       <span className="subtitle text-[14px] text-glass-muted">
-        {t('widgets.weather.extra_information')}
+        {t('weather.widget.extra_information')}
       </span>
       <div className="grid grid-cols-2 gap-2.5 text-[18px] capitalize [&_svg]:text-glass-muted">
         {shown.map(({ setting, key, title, icon: Icon, unit }) => (
@@ -88,9 +88,7 @@ export function Expanded({ weather, type }: { weather: WeatherData; type: number
                 )}
               </span>
             </TooltipTrigger>
-            <TooltipContent side="left">
-              {t(`modals.main.settings.sections.weather.extra_info.${title}`)}
-            </TooltipContent>
+            <TooltipContent side="left">{t(`weather.settings.extra_info.${title}`)}</TooltipContent>
           </Tooltip>
         ))}
       </div>

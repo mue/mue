@@ -34,7 +34,7 @@ const origin = new URL(MARKETPLACE_URL).origin;
 
 const sections = (
   ['all', 'photo_packs', 'quote_packs', 'preset_settings', 'collections'] as const
-).map((name) => ({ name, label: `modals.main.marketplace.${name}` as const }));
+).map((name) => ({ name, label: `marketplace.${name}` as const }));
 
 const resolvedTheme = (theme: string) =>
   theme === 'auto'
@@ -164,8 +164,8 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
       <div className={emptyItems}>
         <div className={emptyMessage}>
           <MdOutlineWifiOff />
-          <h1>{t('modals.main.marketplace.offline.title')}</h1>
-          <p className="description">{t('modals.main.marketplace.offline.description')}</p>
+          <h1>{t('marketplace.offline.title')}</h1>
+          <p className="description">{t('marketplace.offline.description')}</p>
         </div>
       </div>
     );
@@ -179,7 +179,7 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
       {loading && (
         <div className="flex flex-col items-center gap-[15px] absolute top-[20%] left-1/2 z-10 -translate-1/2">
           <div className="spinner" />
-          <span className={subtitleStyle}>{t('modals.main.loading')}</span>
+          <span className={subtitleStyle}>{t('app.loading')}</span>
         </div>
       )}
       <iframe
@@ -187,7 +187,7 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
         src={src}
         onLoad={load}
         scrolling="no"
-        title={t('modals.main.marketplace.title')}
+        title={t('marketplace.title')}
         className="h-[1500px] min-h-screen w-full border-0 transition-opacity duration-200 ease-in-out"
         style={{ opacity: loading ? 0 : 1 }}
       />

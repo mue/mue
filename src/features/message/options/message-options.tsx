@@ -30,25 +30,20 @@ export function MessageOptions() {
   };
 
   const addButton = (
-    <Button
-      type="settings"
-      onClick={add}
-      icon={<MdAdd />}
-      label={t('modals.main.settings.sections.message.add')}
-    />
+    <Button type="settings" onClick={add} icon={<MdAdd />} label={t('message.settings.add')} />
   );
 
   return (
     <>
       <Header
-        title={t('modals.main.settings.sections.message.title')}
+        title={t('message.settings.title')}
         setting="message"
         element=".message"
         visibilityToggle
       />
       <PreferencesWrapper setting="message" zoomSetting="zoomMessage" visibilityToggle>
         <Row final>
-          <Content title={t('modals.main.settings.sections.message.messages')} />
+          <Content title={t('message.settings.messages')} />
           <Action>{addButton}</Action>
         </Row>
         <div className="flex flex-col gap-2 pb-[50px]">
@@ -63,11 +58,11 @@ export function MessageOptions() {
                 </div>
                 <div className="flex grow-3 flex-col">
                   <span className="text-[13px] text-glass-muted">
-                    {t('modals.main.settings.sections.message.title')}
+                    {t('message.settings.title')}
                   </span>
                   <Textarea
                     value={message}
-                    placeholder={t('modals.main.settings.sections.message.content')}
+                    placeholder={t('message.settings.content')}
                     onChange={(event) => edit(index, event.target.value)}
                     minRows={2}
                     className="w-auto"
@@ -87,12 +82,8 @@ export function MessageOptions() {
           <div className="grid h-[400px] place-items-center [&_button]:px-5">
             <div className={emptyNewMessage}>
               <MdOutlineTextsms />
-              <span className={titleStyle}>
-                {t('modals.main.settings.sections.message.no_messages')}
-              </span>
-              <span className={subtitleStyle}>
-                {t('modals.main.settings.sections.message.add_some')}
-              </span>
+              <span className={titleStyle}>{t('message.settings.no_messages')}</span>
+              <span className={subtitleStyle}>{t('message.settings.add_some')}</span>
               {addButton}
             </div>
           </div>

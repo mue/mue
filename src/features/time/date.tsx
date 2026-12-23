@@ -32,7 +32,7 @@ export function DateWidget({ preview = false }: { preview?: boolean }) {
     >
       {dateText(now, settings, language)}
       <br />
-      {weekNumber && weekText(t('widgets.date.week'), isoWeek(now))}
+      {weekNumber && weekText(t('date.widget.week'), isoWeek(now))}
     </span>
   );
 }

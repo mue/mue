@@ -20,8 +20,8 @@ const kind = (data: string) => {
 
 export function ShareModal({ data, modalClose }: Props) {
   const t = useT();
-  const name = t(`modals.share.item_type.${kind(data)}`);
-  const close = t('modals.welcome.buttons.close');
+  const name = t(`share.item_type.${kind(data)}`);
+  const close = t('welcome.buttons.close');
 
   const open = (url: string) => window.open(url, '_blank')?.focus();
 
@@ -29,13 +29,13 @@ export function ShareModal({ data, modalClose }: Props) {
     [
       <SiX key="x" />,
       'twitter',
-      `https://x.com/intent/tweet?text=${t('modals.share.twitter_message', { name })}: ${data}`,
+      `https://x.com/intent/tweet?text=${t('share.twitter_message', { name })}: ${data}`,
     ],
     [<FaFacebookF key="f" />, 'facebook', `https://www.facebook.com/sharer/sharer.php?u=${data}`],
     [
       <MdEmail key="e" />,
       'email',
-      `mailto:email@example.com?subject=${encodeURIComponent(t('modals.share.email_subject'))}&body=${encodeURIComponent(t('modals.share.email_body', { name, url: data }))}`,
+      `mailto:email@example.com?subject=${encodeURIComponent(t('share.email_subject'))}&body=${encodeURIComponent(t('share.email_body', { name, url: data }))}`,
     ],
     [
       <AiFillWechat key="w" />,
@@ -53,7 +53,7 @@ export function ShareModal({ data, modalClose }: Props) {
   return (
     <div className={smallModal}>
       <div className={modalHeader}>
-        <span className={titleStyle}>{t('widgets.quote.share')}</span>
+        <span className={titleStyle}>{t('quote.widget.share')}</span>
         <Hint label={close}>
           <button
             type="button"
@@ -72,7 +72,7 @@ export function ShareModal({ data, modalClose }: Props) {
             type="icon"
             icon={icon}
             onClick={() => open(url)}
-            tooltipTitle={t(`modals.share.social.${social}`)}
+            tooltipTitle={t(`share.social.${social}`)}
           />
         ))}
       </div>
@@ -82,7 +82,7 @@ export function ShareModal({ data, modalClose }: Props) {
           type="icon"
           icon={<MdContentCopy />}
           onClick={copy}
-          tooltipTitle={t('modals.share.copy_link')}
+          tooltipTitle={t('share.copy_link')}
         />
       </div>
     </div>

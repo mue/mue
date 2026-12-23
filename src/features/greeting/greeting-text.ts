@@ -26,10 +26,10 @@ export function greetingText(
   const hour = now.getHours();
   let message =
     hour < 12
-      ? t('widgets.greeting.morning')
+      ? t('greeting.widget.morning')
       : hour < 18
-        ? t('widgets.greeting.afternoon')
-        : t('widgets.greeting.evening');
+        ? t('greeting.widget.afternoon')
+        : t('greeting.widget.evening');
 
   if (!settings.defaultGreetingMessage) {
     message = '';
@@ -51,10 +51,10 @@ export function greetingText(
     if (birth.getDate() === now.getDate() && birth.getMonth() === now.getMonth()) {
       const years = age(birth, now.getTime());
       if (settings.birthdayage && years !== 0) {
-        const [before, after] = t('widgets.greeting.birthday').split(' ');
+        const [before, after] = t('greeting.widget.birthday').split(' ');
         message = `${before} ${nth(years, language.split('-')[0])} ${after}`;
       } else {
-        message = t('widgets.greeting.birthday');
+        message = t('greeting.widget.birthday');
       }
     }
   }

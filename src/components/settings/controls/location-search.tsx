@@ -86,7 +86,7 @@ export function LocationSearch({ label, name, placeholder, disabled }: Props) {
   }, 300);
 
   const locate = () => {
-    setQuery(t('modals.main.loading'));
+    setQuery(t('app.loading'));
     setPlaces([]);
     navigator.geolocation.getCurrentPosition(
       async ({ coords }) => {
@@ -141,9 +141,9 @@ export function LocationSearch({ label, name, placeholder, disabled }: Props) {
 
   const message =
     places.length === 0 && query.length >= 2 && !loading
-      ? t('widgets.weather.not_found')
+      ? t('weather.widget.not_found')
       : query.length > 0 && query.length < 2
-        ? `${t('modals.main.settings.sections.weather.location')}...`
+        ? `${t('weather.settings.location')}...`
         : null;
   const listbox = `location-search-${name}`;
 
@@ -172,7 +172,7 @@ export function LocationSearch({ label, name, placeholder, disabled }: Props) {
             className="flex cursor-pointer items-center gap-[5px] text-[0.75rem] font-medium tracking-[0.5px] text-brand uppercase outline-none hover:opacity-80 focus-visible:underline [&_svg]:text-[0.875rem]!"
           >
             <MdMyLocation />
-            {t('modals.main.settings.sections.weather.auto')}
+            {t('weather.settings.auto')}
           </span>
         </div>
       )}

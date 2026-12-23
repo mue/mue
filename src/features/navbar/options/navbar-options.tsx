@@ -62,42 +62,39 @@ export function NavbarOptions() {
     {
       icon: <MdCropFree />,
       setting: 'view',
-      label: t('modals.main.settings.sections.background.buttons.view'),
+      label: t('background.settings.buttons.view'),
     },
     {
       icon: <MdAssignment />,
       setting: 'notesEnabled',
-      label: t('modals.main.settings.sections.appearance.navbar.notes'),
+      label: t('navbar.settings.notes'),
     },
-    { icon: <MdChecklist />, setting: 'todoEnabled', label: t('widgets.navbar.todo.title') },
+    { icon: <MdChecklist />, setting: 'todoEnabled', label: t('navbar.widget.todo.title') },
     {
       icon: <MdRefresh />,
       setting: 'refresh',
-      label: t('modals.main.settings.sections.appearance.navbar.refresh'),
+      label: t('navbar.settings.refresh.title'),
     },
-    { icon: <MdOutlineApps />, setting: 'appsEnabled', label: t('widgets.navbar.apps.title') },
+    { icon: <MdOutlineApps />, setting: 'appsEnabled', label: t('navbar.widget.apps.title') },
   ];
 
-  const background = t('modals.main.settings.sections.background.title');
-  const quote = t('modals.main.settings.sections.quote.title');
+  const background = t('background.settings.title');
+  const quote = t('quote.settings.title');
 
   return (
     <>
-      <Header title={t('modals.main.settings.sections.appearance.navbar.title')} setting="navbar" />
+      <Header title={t('navbar.settings.title')} setting="navbar" />
       <Row>
         <Content
-          title={t('modals.main.settings.additional_settings')}
-          subtitle={t('modals.main.settings.sections.appearance.navbar.additional')}
+          title={t('settings.controls.additional_settings')}
+          subtitle={t('navbar.settings.additional')}
         />
         <Action>
-          <Checkbox
-            name="navbarHover"
-            text={t('modals.main.settings.sections.appearance.navbar.hover')}
-          />
+          <Checkbox name="navbarHover" text={t('navbar.settings.hover')} />
         </Action>
       </Row>
       <Row>
-        <Content title={t('modals.main.settings.sections.appearance.navbar.widgets')} />
+        <Content title={t('navbar.settings.widgets')} />
         <Action>
           <div className="flex flex-row gap-2.5">
             {buttons.map((button) => (
@@ -108,8 +105,8 @@ export function NavbarOptions() {
       </Row>
       <Row inactive={!refresh}>
         <Content
-          title={t('modals.main.settings.sections.appearance.navbar.refresh')}
-          subtitle={t('modals.main.settings.sections.appearance.navbar.refresh_subtitle')}
+          title={t('navbar.settings.refresh.title')}
+          subtitle={t('navbar.settings.refresh.description')}
         />
         <Action>
           <Dropdown
@@ -117,7 +114,7 @@ export function NavbarOptions() {
             items={[
               {
                 value: 'page',
-                text: t('modals.main.settings.sections.appearance.navbar.refresh_options.page'),
+                text: t('navbar.settings.refresh.options.page'),
               },
               { value: 'background', text: background },
               { value: 'quote', text: quote },

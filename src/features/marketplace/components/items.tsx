@@ -92,12 +92,12 @@ export function Items({
             ))}
           </div>
           <Dropdown
-            label={t('modals.main.addons.sort.title')}
+            label={t('marketplace.library.sort.title')}
             name="sortMarketplace"
             onChange={(value) => onSortChange?.(value)}
             items={[
-              { value: 'a-z', text: t('modals.main.addons.sort.a_z') },
-              { value: 'z-a', text: t('modals.main.addons.sort.z_a') },
+              { value: 'a-z', text: t('marketplace.library.sort.options.a_z') },
+              { value: 'z-a', text: t('marketplace.library.sort.options.z_a') },
             ]}
           />
         </div>

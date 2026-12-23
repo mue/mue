@@ -101,7 +101,7 @@ export function Slider({ name, title, element, onChange, disabled, marks, ...pro
             max={max}
             step={step}
             disabled={disabled}
-            aria-label={t('modals.main.settings.slider.edit', { title: title ?? '' })}
+            aria-label={t('settings.controls.edit_value', { title: title ?? '' })}
             onChange={(event) => setDraft(event.target.value)}
             onBlur={commit}
             onKeyDown={editKey}

@@ -1,24 +1,24 @@
 {
-  "tabname": "新しいタブ",
-  "branding": {
-    "name": "ミュー"
+  "app": {
+    "name": "ミュー",
+    "tab_name": "新しいタブ"
   },
-  "widgets": {
-    "greeting": {
-      "morning": "おはようございます",
+  "greeting": {
+    "widget": {
       "afternoon": "こんにちは",
-      "evening": "こんばんは",
+      "birthday": "誕生日おめでとう",
       "christmas": "メリークリスマス",
-      "newyear": "あけましておめでとうございます",
-      "birthday": "誕生日おめでとう"
+      "evening": "こんばんは",
+      "morning": "おはようございます",
+      "newyear": "あけましておめでとうございます"
     }
   },
-  "modals": {
-    "main": {
-      "addons": {
-        "sort": {
-          "newest": "Installed (Newest)",
-          "a_z": "Alphabetical (A-Z)"
+  "marketplace": {
+    "library": {
+      "sort": {
+        "options": {
+          "a_z": "Alphabetical (A-Z)",
+          "newest": "Installed (Newest)"
         }
       }
     }

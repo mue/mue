@@ -39,10 +39,7 @@ export function Maximise() {
   };
 
   return (
-    <NavbarButton
-      label={t('modals.main.settings.sections.background.buttons.view')}
-      onClick={toggle}
-    >
+    <NavbarButton label={t('background.settings.buttons.view')} onClick={toggle}>
       <MdCropFree className="topicons" />
     </NavbarButton>
   );

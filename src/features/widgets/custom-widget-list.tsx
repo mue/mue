@@ -68,9 +68,9 @@ function Item({ widget, onEdit, onRemove }: { widget: CustomWidget } & Actions) 
         <div className="truncate text-[13px] text-black/50 dark:text-white/50">{widget.url}</div>
         <div className="text-[11px] text-black/40 dark:text-white/40 italic">
           {t(
-            `modals.main.settings.sections.advanced.custom_widget.positions.${POSITION_KEYS[widget.position as keyof typeof POSITION_KEYS] ?? 'top_right'}`,
+            `widgets.settings.position.options.${POSITION_KEYS[widget.position as keyof typeof POSITION_KEYS] ?? 'top_right'}`,
           )}
-          {widget.renderAbove ? ` • ${t('common.above_widgets')}` : ''}
+          {widget.renderAbove ? ` • ${t('widgets.settings.above_widgets')}` : ''}
         </div>
       </div>
       <div className="flex shrink-0 gap-2">

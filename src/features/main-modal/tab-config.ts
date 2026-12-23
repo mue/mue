@@ -63,34 +63,34 @@ export const ICON_COMPONENTS = {
 };
 
 export const MESSAGE_KEYS = {
-  OVERVIEW: 'modals.main.settings.sections.order.title',
-  SETTINGS: 'modals.main.navbar.settings',
-  LIBRARY: 'modals.main.navbar.library',
-  DISCOVER: 'modals.main.navbar.discover',
-  NAVBAR: 'modals.main.settings.sections.appearance.navbar.title',
-  GREETING: 'modals.main.settings.sections.greeting.title',
-  TIME: 'modals.main.settings.sections.time.title',
-  QUICKLINKS: 'modals.main.settings.sections.quicklinks.title',
-  QUOTE: 'modals.main.settings.sections.quote.title',
-  DATE: 'modals.main.settings.sections.date.title',
-  MESSAGE: 'modals.main.settings.sections.message.title',
-  BACKGROUND: 'modals.main.settings.sections.background.title',
-  SEARCH: 'modals.main.settings.sections.search.title',
-  WEATHER: 'modals.main.settings.sections.weather.title',
-  APPEARANCE: 'modals.main.settings.sections.appearance.title',
-  LANGUAGE: 'modals.main.settings.sections.language.title',
-  ADVANCED: 'modals.main.settings.sections.advanced.title',
-  STATS: 'modals.main.settings.sections.stats.title',
-  EXPERIMENTAL: 'modals.main.settings.sections.experimental.title',
-  CHANGELOG: 'modals.main.settings.sections.changelog.title',
-  ABOUT: 'modals.main.settings.sections.about.title',
-  ADDED: 'modals.main.addons.added',
-  CREATE: 'modals.main.addons.create.title',
-  ALL_MARKETPLACE: 'modals.main.marketplace.all',
-  PHOTO_PACKS: 'modals.main.marketplace.photo_packs',
-  QUOTE_PACKS: 'modals.main.marketplace.quote_packs',
-  PRESET_SETTINGS: 'modals.main.marketplace.preset_settings',
-  COLLECTIONS: 'modals.main.marketplace.collections',
+  OVERVIEW: 'settings.order.title',
+  SETTINGS: 'app.tabs.settings',
+  LIBRARY: 'app.tabs.library',
+  DISCOVER: 'app.tabs.discover',
+  NAVBAR: 'navbar.settings.title',
+  GREETING: 'greeting.settings.title',
+  TIME: 'time.settings.title',
+  QUICKLINKS: 'quicklinks.settings.title',
+  QUOTE: 'quote.settings.title',
+  DATE: 'date.settings.title',
+  MESSAGE: 'message.settings.title',
+  BACKGROUND: 'background.settings.title',
+  SEARCH: 'search.settings.title',
+  WEATHER: 'weather.settings.title',
+  APPEARANCE: 'settings.appearance.title',
+  LANGUAGE: 'settings.language.title',
+  ADVANCED: 'settings.advanced.title',
+  STATS: 'stats.settings.title',
+  EXPERIMENTAL: 'settings.experimental.title',
+  CHANGELOG: 'settings.changelog.title',
+  ABOUT: 'settings.about.title',
+  ADDED: 'marketplace.library.added',
+  CREATE: 'marketplace.library.create.title',
+  ALL_MARKETPLACE: 'marketplace.all',
+  PHOTO_PACKS: 'marketplace.photo_packs',
+  QUOTE_PACKS: 'marketplace.quote_packs',
+  PRESET_SETTINGS: 'marketplace.preset_settings',
+  COLLECTIONS: 'marketplace.collections',
 } as const satisfies Record<string, TranslationKey>;
 
 const LABEL_ICONS: [TranslationKey, IconType][] = [
@@ -124,6 +124,19 @@ const LABEL_ICONS: [TranslationKey, IconType][] = [
   [MESSAGE_KEYS.COLLECTIONS, ICON_COMPONENTS.COLLECTIONS],
 ];
 
+const SETTINGS_ONLY_SECTIONS = [
+  'appearance',
+  'order',
+  'advanced',
+  'experimental',
+  'language',
+  'changelog',
+  'about',
+];
+
+export const settingsSectionKey = (name: string) =>
+  SETTINGS_ONLY_SECTIONS.includes(name) ? `settings.${name}` : `${name}.settings`;
+
 export const getIconComponent = (label: string, t: Translate) =>
   LABEL_ICONS.find(([key]) => t(key) === label)?.[1];
 
@@ -131,23 +144,23 @@ export const NAVBAR_BUTTONS: { tab: TabType; icon: IconType; messageKey: Transla
   {
     tab: TAB_TYPES.SETTINGS,
     icon: ICON_COMPONENTS.SETTINGS,
-    messageKey: 'modals.main.navbar.settings',
+    messageKey: 'app.tabs.settings',
   },
   {
     tab: TAB_TYPES.LIBRARY,
     icon: ICON_COMPONENTS.LIBRARY,
-    messageKey: 'modals.main.navbar.library',
+    messageKey: 'app.tabs.library',
   },
   {
     tab: TAB_TYPES.DISCOVER,
     icon: ICON_COMPONENTS.DISCOVER,
-    messageKey: 'modals.main.navbar.discover',
+    messageKey: 'app.tabs.discover',
   },
 ];
 
 export const DIVIDER_LABELS: TranslationKey[] = [
-  'modals.main.settings.sections.weather.title',
-  'modals.main.settings.sections.language.title',
-  'modals.main.marketplace.all',
-  'modals.main.settings.sections.experimental.title',
+  'weather.settings.title',
+  'settings.language.title',
+  'marketplace.all',
+  'settings.experimental.title',
 ];

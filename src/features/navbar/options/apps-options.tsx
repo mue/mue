@@ -33,12 +33,12 @@ export function AppsOptions({ appsEnabled }: { appsEnabled: boolean }) {
   const addLink = async (name: string, url: string, icon: string) => {
     const full = url.startsWith('http://') || url.startsWith('https://') ? url : `https://${url}`;
     if (!isValidUrl(full)) {
-      setUrlError(t('widgets.quicklinks.url_error'));
+      setUrlError(t('quicklinks.widget.url_error'));
       return;
     }
     setUrlError('');
     if (icon.length > 0 && !isValidUrl(icon)) {
-      setIconError(t('widgets.quicklinks.icon_error'));
+      setIconError(t('quicklinks.widget.icon_error'));
       return;
     }
     setIconError('');
@@ -76,15 +76,15 @@ export function AppsOptions({ appsEnabled }: { appsEnabled: boolean }) {
     <>
       <Row final inactive={!appsEnabled}>
         <Content
-          title={t('widgets.navbar.apps.title')}
-          subtitle={t('modals.main.settings.sections.appearance.navbar.apps_subtitle')}
+          title={t('navbar.widget.apps.title')}
+          subtitle={t('navbar.settings.apps_description')}
         />
         <Action>
           <Button
             type="settings"
             onClick={() => setAdding(true)}
             icon={<MdAddLink />}
-            label={t('modals.main.settings.sections.quicklinks.add_link')}
+            label={t('quicklinks.settings.add_link')}
           />
         </Action>
       </Row>

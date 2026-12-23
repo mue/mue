@@ -56,20 +56,18 @@ const changed = () => window.dispatchEvent(new Event('installedAddonsChanged'));
 const viewButton =
   'flex size-10 cursor-pointer items-center justify-center rounded-[8px] border-0 p-0 text-[20px] select-none transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/50';
 
-const errors = 'modals.main.addons.sideload.errors';
-
 const problem = (input: Sideload) => {
-  if (!input.name) return `${errors}.no_name`;
-  if (!input.author) return `${errors}.no_author`;
-  if (!input.type) return `${errors}.no_type`;
-  if (!input.version) return `${errors}.no_version`;
+  if (!input.name) return 'marketplace.library.sideload.errors.no_name';
+  if (!input.author) return 'marketplace.library.sideload.errors.no_author';
+  if (!input.type) return 'marketplace.library.sideload.errors.no_type';
+  if (!input.version) return 'marketplace.library.sideload.errors.no_version';
   const photo = input.photos?.[0];
   if (input.type === 'photos' && (!photo?.url?.default || !photo.photographer || !photo.location)) {
-    return `${errors}.invalid_photos`;
+    return 'marketplace.library.sideload.errors.invalid_photos';
   }
   const quote = input.quotes?.[0];
   if (input.type === 'quotes' && (!quote?.quote || !quote.author)) {
-    return `${errors}.invalid_quotes`;
+    return 'marketplace.library.sideload.errors.invalid_quotes';
   }
   return null;
 };
@@ -113,8 +111,8 @@ export function Added() {
     const updates = results.filter(Boolean).length;
     toast(
       updates > 0
-        ? t('modals.main.addons.updates_available', { amount: updates })
-        : t('modals.main.addons.no_updates'),
+        ? t('marketplace.library.updates_available', { amount: updates })
+        : t('marketplace.library.no_updates'),
     );
   };
 
@@ -145,7 +143,7 @@ export function Added() {
       type="settings"
       onClick={() => document.getElementById('file-input')?.click()}
       icon={<MdSendTimeExtension />}
-      label={t('modals.main.addons.sideload.title')}
+      label={t('marketplace.library.sideload.title')}
     />
   );
 
@@ -173,20 +171,20 @@ export function Added() {
   if (installed.length === 0) {
     return (
       <>
-        <Header title={t('modals.main.navbar.library')} report={false}>
+        <Header title={t('app.tabs.library')} report={false}>
           <CustomActions>{sideloadButton}</CustomActions>
         </Header>
         {sideloadElements}
         <div className={emptyItems}>
           <div className={emptyNewMessage}>
             <MdOutlineExtensionOff />
-            <span className={titleStyle}>{t('modals.main.addons.empty.title')}</span>
-            <span className={subtitleStyle}>{t('modals.main.addons.empty.description')}</span>
+            <span className={titleStyle}>{t('marketplace.library.empty.title')}</span>
+            <span className={subtitleStyle}>{t('marketplace.library.empty.description')}</span>
             <Button
               type="collection"
               onClick={() => navigate('/discover/all')}
               icon={<MdExplore />}
-              label={t('modals.main.addons.get_some')}
+              label={t('marketplace.library.get_some')}
             />
           </div>
         </div>
@@ -196,7 +194,7 @@ export function Added() {
 
   return (
     <>
-      <Header title={t('modals.main.addons.added')} report={false}>
+      <Header title={t('marketplace.library.added')} report={false}>
         <CustomActions>
           {sideloadButton}
           {sideloadElements}
@@ -204,30 +202,30 @@ export function Added() {
             type="settings"
             onClick={checkUpdates}
             icon={<MdUpdate />}
-            label={t('modals.main.addons.check_updates')}
+            label={t('marketplace.library.check_updates')}
           />
           <Button
             type="settings"
             onClick={removeAll}
             icon={<MdOutlineExtensionOff />}
-            label={t('modals.main.addons.remove_all')}
+            label={t('marketplace.library.remove_all')}
           />
         </CustomActions>
       </Header>
       <div className="mb-[15px] flex items-center justify-between gap-[15px]">
         <Dropdown
-          label={t('modals.main.addons.sort.title')}
+          label={t('marketplace.library.sort.title')}
           name="sortAddons"
           onChange={(value) => {
             setInstalled(sorted(value));
             postEvent('marketplace', 'Sort');
           }}
           items={[
-            { value: 'newest', text: t('modals.main.addons.sort.newest') },
-            { value: 'a-z', text: t('modals.main.addons.sort.a_z') },
+            { value: 'newest', text: t('marketplace.library.sort.options.newest') },
+            { value: 'a-z', text: t('marketplace.library.sort.options.a_z') },
             {
               value: 'recently-updated',
-              text: t('modals.main.addons.recently_updated'),
+              text: t('marketplace.library.recently_updated'),
             },
           ]}
         />

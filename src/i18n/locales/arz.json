@@ -1,15 +1,15 @@
 {
-  "widgets": {
-    "greeting": {
+  "greeting": {
+    "widget": {
       "morning": "‬dsdsdsdfdfffs"
     }
   },
-  "modals": {
-    "main": {
-      "addons": {
-        "sort": {
-          "newest": "Installed (Newest)",
-          "a_z": "Alphabetical (A-Z)"
+  "marketplace": {
+    "library": {
+      "sort": {
+        "options": {
+          "a_z": "Alphabetical (A-Z)",
+          "newest": "Installed (Newest)"
         }
       }
     }

@@ -109,28 +109,21 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
         resetAppearance();
       }}
       icon={<MdRefresh />}
-      label={t('modals.main.settings.buttons.reset')}
+      label={t('common.actions.reset')}
     />
   );
 
   const addButton = (
-    <Button
-      type="settings"
-      onClick={addQuote}
-      icon={<MdAdd />}
-      label={t('modals.main.settings.sections.quote.add')}
-    />
+    <Button type="settings" onClick={addQuote} icon={<MdAdd />} label={t('quote.settings.add')} />
   );
 
   const sourceDropdown = (
     <Dropdown
       name="quoteType"
-      label={t('modals.main.settings.sections.background.type.title')}
+      label={t('background.settings.type.title')}
       items={[
-        ...(quotePacksAvailable
-          ? [{ value: 'quote_pack', text: t('modals.main.marketplace.title') }]
-          : []),
-        { value: 'custom', text: t('modals.main.settings.sections.quote.custom') },
+        ...(quotePacksAvailable ? [{ value: 'quote_pack', text: t('marketplace.title') }] : []),
+        { value: 'custom', text: t('quote.settings.custom.title') },
       ]}
     />
   );
@@ -157,14 +150,14 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
     return (
       <>
         <Header
-          title={t('modals.main.settings.sections.quote.title')}
-          secondaryTitle={t('modals.main.settings.sections.background.source.title')}
+          title={t('quote.settings.title')}
+          secondaryTitle={t('background.settings.source.title')}
           report={false}
         />
         <Row final>
           <Content
-            title={t('modals.main.settings.sections.background.source.title')}
-            subtitle={t('modals.main.settings.sections.quote.source_subtitle')}
+            title={t('background.settings.source.title')}
+            subtitle={t('quote.settings.source_description')}
           />
           <Action>{sourceDropdown}</Action>
         </Row>
@@ -172,8 +165,8 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
           <>
             <Row final>
               <Content
-                title={t('modals.main.settings.sections.quote.custom')}
-                subtitle={t('modals.main.settings.sections.quote.custom_subtitle')}
+                title={t('quote.settings.custom.title')}
+                subtitle={t('quote.settings.custom.description')}
               />
               <Action>{addButton}</Action>
             </Row>
@@ -188,7 +181,7 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
                       <div className="flex items-center justify-between">
                         <span className="flex items-center gap-2 text-[0.75rem] font-semibold tracking-[0.8px] text-glass-foreground uppercase opacity-70">
                           <MdOutlineFormatQuote className="text-[1rem] opacity-60" />
-                          {t('modals.main.settings.sections.quote.title')}
+                          {t('quote.settings.title')}
                         </span>
                         <button
                           type="button"
@@ -204,7 +197,7 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
                       <div className="flex w-full flex-col gap-2">
                         <Textarea
                           value={quote.quote}
-                          placeholder={t('modals.main.settings.sections.quote.title')}
+                          placeholder={t('quote.settings.title')}
                           onChange={(event) => editQuote(index, { quote: event.target.value })}
                           minRows={3}
                           className={`${field} min-h-20 resize-y! rounded-[8px]! border-black/10! bg-background! px-3.5! py-3! text-[1rem]! leading-[1.6]! focus:border-[#ff5c25]! dark:border-white/10!`}
@@ -212,12 +205,12 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
                       </div>
                       <div className="flex w-full flex-col gap-2">
                         <label className="block text-[16px] text-glass-foreground">
-                          {t('modals.main.settings.sections.quote.author')}
+                          {t('quote.settings.author')}
                         </label>
                         <input
                           type="text"
                           value={quote.author}
-                          placeholder={t('modals.main.settings.sections.quote.author')}
+                          placeholder={t('quote.settings.author')}
                           onChange={(event) => editQuote(index, { author: event.target.value })}
                           className={`${field} px-3.5 py-2.5 font-[inherit] text-[0.95rem]`}
                         />
@@ -230,10 +223,10 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
               <div className="flex flex-col items-center justify-center gap-4 px-5 py-[60px] text-center">
                 <MdOutlineFormatQuote className="mb-2 text-[4rem] text-glass-muted opacity-30" />
                 <span className="text-[1.25rem] font-semibold text-glass-foreground">
-                  {t('modals.main.settings.sections.quote.no_quotes')}
+                  {t('quote.settings.no_quotes')}
                 </span>
                 <span className="mb-2 max-w-[400px] text-[0.95rem] text-glass-muted">
-                  {t('modals.main.settings.sections.message.add_some')}
+                  {t('message.settings.add_some')}
                 </span>
                 {addButton}
               </div>
@@ -244,15 +237,15 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
           <>
             <Row final>
               <Content
-                title={t('modals.main.settings.sections.quote.installed_packs_title')}
-                subtitle={`${t('modals.main.settings.sections.background.source.pack_count', { count: quotePacks.length })} • ${t('modals.main.settings.sections.quote.quote_count', { count: totalQuotes })}`}
+                title={t('quote.settings.installed_packs')}
+                subtitle={`${t('background.settings.source.pack_count', { count: quotePacks.length })} • ${t('quote.settings.quote_count', { count: totalQuotes })}`}
               />
               <Action>
                 <Button
                   type="settings"
                   onClick={() => navigate('/discover/quote_packs')}
                   icon={<MdExplore />}
-                  label={t('modals.main.settings.sections.quote.get_more')}
+                  label={t('quote.settings.get_more')}
                 />
               </Action>
             </Row>
@@ -280,20 +273,20 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
     return (
       <>
         <Header
-          title={t('modals.main.settings.sections.quote.title')}
-          secondaryTitle={t('modals.main.settings.sections.quote.appearance.title')}
+          title={t('quote.settings.title')}
+          secondaryTitle={t('common.appearance.title')}
           report={false}
         >
           {resetButton(false)}
         </Header>
         <Row>
           <Content
-            title={t('modals.main.settings.sections.quote.appearance.font.title')}
-            subtitle={t('modals.main.settings.sections.quote.appearance.font.description')}
+            title={t('common.appearance.font.title')}
+            subtitle={t('quote.settings.appearance.font.description')}
           />
           <Action>
             <Dropdown
-              label={t('modals.main.settings.sections.quote.appearance.font.custom')}
+              label={t('common.appearance.font.custom')}
               name="quoteFont"
               searchable
               items={googleFonts.map((font: string) => ({ value: font, text: font }))}
@@ -302,12 +295,12 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
         </Row>
         <Row>
           <Content
-            title={t('modals.main.settings.sections.quote.appearance.font_weight.title')}
-            subtitle={t('modals.main.settings.sections.quote.appearance.font_weight.description')}
+            title={t('common.appearance.font.weight.title')}
+            subtitle={t('quote.settings.appearance.font.weight.description')}
           />
           <Action>
             <Dropdown
-              label={t('modals.main.settings.sections.quote.appearance.font_weight.title')}
+              label={t('common.appearance.font.weight.title')}
               name="quoteFontWeight"
               items={(
                 [
@@ -322,36 +315,36 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
                 ] as const
               ).map(([value, key]) => ({
                 value,
-                text: t(`modals.main.settings.sections.quote.appearance.font_weight.${key}`),
+                text: t(`common.appearance.font.weight.${key}`),
               }))}
             />
           </Action>
         </Row>
         <Row>
           <Content
-            title={t('modals.main.settings.sections.quote.appearance.font_style.title')}
-            subtitle={t('modals.main.settings.sections.quote.appearance.font_style.description')}
+            title={t('common.appearance.font.style.title')}
+            subtitle={t('quote.settings.appearance.font.style.description')}
           />
           <Action>
             <Dropdown
-              label={t('modals.main.settings.sections.quote.appearance.font_style.title')}
+              label={t('common.appearance.font.style.title')}
               name="quoteFontStyle"
               items={(['normal', 'italic', 'oblique'] as const).map((value) => ({
                 value,
-                text: t(`modals.main.settings.sections.quote.appearance.font_style.${value}`),
+                text: t(`common.appearance.font.style.${value}`),
               }))}
             />
           </Action>
         </Row>
         <Row final>
           <Content
-            title={t('modals.main.settings.sections.quote.appearance.color.title')}
-            subtitle={t('modals.main.settings.sections.quote.appearance.color.description')}
+            title={t('common.appearance.color.title')}
+            subtitle={t('quote.settings.appearance.color.description')}
           />
           <Action>
             <ColourPicker
               name="quoteColor"
-              label={t('modals.main.settings.sections.quote.appearance.color.title')}
+              label={t('common.appearance.color.title')}
               defaultValue="#ffffff"
             />
           </Action>
@@ -363,7 +356,7 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
   return (
     <>
       <Header
-        title={t('modals.main.settings.sections.quote.title')}
+        title={t('quote.settings.title')}
         setting="quote"
         element=".quotediv"
         visibilityToggle
@@ -371,46 +364,40 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
       <PreferencesWrapper setting="quote" zoomSetting="zoomQuote" visibilityToggle>
         <Section
           icon={<MdPalette />}
-          title={t('modals.main.settings.sections.quote.appearance.title')}
-          subtitle={t('modals.main.settings.sections.quote.appearance.description')}
+          title={t('common.appearance.title')}
+          subtitle={t('quote.settings.appearance.description')}
           onClick={() => onSubSectionChange('appearance', sectionName)}
         >
           {resetButton(true)}
         </Section>
         <Section
           icon={<MdSource />}
-          title={t('modals.main.settings.sections.background.source.title')}
-          subtitle={t('modals.main.settings.sections.quote.source_subtitle')}
+          title={t('background.settings.source.title')}
+          subtitle={t('quote.settings.source_description')}
           onClick={() => onSubSectionChange('source', sectionName)}
         >
           {sourceDropdown}
         </Section>
         <Row>
           <Content
-            title={t('modals.main.settings.sections.quote.buttons.title')}
-            subtitle={t('modals.main.settings.sections.quote.buttons.subtitle')}
+            title={t('quote.settings.buttons.title')}
+            subtitle={t('quote.settings.buttons.description')}
           />
           <Action>
-            <Checkbox
-              name="copyButton"
-              text={t('modals.main.settings.sections.quote.buttons.copy')}
-            />
-            <Checkbox name="quoteShareButton" text={t('widgets.quote.share')} />
-            <Checkbox
-              name="favouriteQuoteEnabled"
-              text={t('modals.main.settings.sections.quote.buttons.favourite')}
-            />
+            <Checkbox name="copyButton" text={t('quote.settings.buttons.copy')} />
+            <Checkbox name="quoteShareButton" text={t('quote.widget.share')} />
+            <Checkbox name="favouriteQuoteEnabled" text={t('quote.settings.buttons.favourite')} />
           </Action>
         </Row>
         <Row>
           <Content
-            title={t('modals.main.settings.sections.quote.frequency.title')}
-            subtitle={t('modals.main.settings.sections.quote.frequency.subtitle')}
+            title={t('quote.settings.frequency.title')}
+            subtitle={t('quote.settings.frequency.description')}
           />
           <Action>
             <Dropdown
               name="quoteFrequency"
-              label={t('modals.main.settings.sections.quote.frequency.title')}
+              label={t('quote.settings.frequency.title')}
               onChange={(value: string) => {
                 setRawSetting('quoteStartTime', String(Date.now()));
                 if (getRawSetting('quoteFrequency') === 'refresh' && value !== 'refresh') {
@@ -429,24 +416,24 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
         </Row>
         <Row final>
           <Content
-            title={t('modals.main.settings.additional_settings')}
-            subtitle={t('modals.main.settings.sections.quote.additional')}
+            title={t('settings.controls.additional_settings')}
+            subtitle={t('quote.settings.additional')}
           />
           <Action>
             <Checkbox
               name="authorDetails"
-              text={t('modals.main.settings.sections.quote.author_details')}
+              text={t('quote.settings.author_details')}
               element=".other"
             />
             <Checkbox
               name="authorLink"
-              text={t('modals.main.settings.sections.quote.author_link')}
+              text={t('quote.settings.author_link')}
               element=".other"
               disabled={!authorDetails}
             />
             <Checkbox
               name="authorImg"
-              text={t('modals.main.settings.sections.quote.author_img')}
+              text={t('quote.settings.author_img')}
               element=".other"
               disabled={!authorDetails}
             />

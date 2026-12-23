@@ -1,19 +1,21 @@
 {
-  "tabname": "Ny flik",
-  "widgets": {
-    "greeting": {
-      "morning": "God morgon",
+  "app": {
+    "tab_name": "Ny flik"
+  },
+  "greeting": {
+    "widget": {
       "afternoon": "Bra eftermiddag",
       "evening": "God kväll",
+      "morning": "God morgon",
       "newyear": "Glad nyår"
     }
   },
-  "modals": {
-    "main": {
-      "addons": {
-        "sort": {
-          "newest": "Installed (Newest)",
-          "a_z": "Alphabetical (A-Z)"
+  "marketplace": {
+    "library": {
+      "sort": {
+        "options": {
+          "a_z": "Alphabetical (A-Z)",
+          "newest": "Installed (Newest)"
         }
       }
     }

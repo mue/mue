@@ -18,12 +18,12 @@ export function SideloadFailedModal({
   reason: string;
 }) {
   const t = useT();
-  const cancel = t('modals.main.settings.sections.advanced.reset_modal.cancel');
+  const cancel = t('settings.advanced.reset_modal.cancel');
 
   return (
     <div className={smallModal}>
       <div className={modalHeader}>
-        <span className={titleStyle}>{t('modals.main.error_boundary.title')}</span>
+        <span className={titleStyle}>{t('app.tab_error.title')}</span>
         <Hint label={cancel}>
           <button
             type="button"
@@ -35,7 +35,7 @@ export function SideloadFailedModal({
           </button>
         </Hint>
       </div>
-      <span>{t('modals.main.addons.sideload.failed')}</span>
+      <span>{t('marketplace.library.sideload.failed')}</span>
       <span className={subtitleStyle}>{reason}</span>
     </div>
   );

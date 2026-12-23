@@ -47,11 +47,9 @@ export function AddWidgetModal({ error, editing, onSave, onClose }: Props) {
     <div className={cn(addModal, 'w-[600px] max-w-[90vw]')}>
       <div className={modalHeader}>
         <span className={titleStyle}>
-          {editing
-            ? t('modals.main.settings.sections.advanced.custom_widget.edit')
-            : t('modals.main.settings.sections.advanced.custom_widget.new')}
+          {editing ? t('widgets.settings.edit') : t('widgets.settings.new')}
         </span>
-        <Hint label={t('modals.main.settings.buttons.close')}>
+        <Hint label={t('common.actions.close')}>
           <div className="relative grid">
             <button
               type="button"
@@ -60,7 +58,7 @@ export function AddWidgetModal({ error, editing, onSave, onClose }: Props) {
                 'float-none! grid! h-auto! bg-transparent! p-[15px]! shadow-none!',
               )}
               onClick={onClose}
-              aria-label={t('modals.main.settings.buttons.close')}
+              aria-label={t('common.actions.close')}
             >
               <MdClose />
             </button>
@@ -72,8 +70,8 @@ export function AddWidgetModal({ error, editing, onSave, onClose }: Props) {
           <input
             type="text"
             className={field}
-            placeholder={t('modals.main.settings.sections.advanced.custom_widget.name')}
-            aria-label={t('modals.main.settings.sections.advanced.custom_widget.name')}
+            placeholder={t('widgets.settings.name')}
+            aria-label={t('widgets.settings.name')}
             value={name}
             onChange={(event) => setName(singleLine(event.target.value))}
           />
@@ -82,8 +80,8 @@ export function AddWidgetModal({ error, editing, onSave, onClose }: Props) {
           <input
             type="text"
             className={field}
-            placeholder={t('modals.main.settings.sections.advanced.custom_widget.url')}
-            aria-label={t('modals.main.settings.sections.advanced.custom_widget.url')}
+            placeholder={t('widgets.settings.url')}
+            aria-label={t('widgets.settings.url')}
             value={url}
             onChange={(event) => setUrl(singleLine(event.target.value))}
           />
@@ -96,9 +94,7 @@ export function AddWidgetModal({ error, editing, onSave, onClose }: Props) {
           >
             {places.map((place) => (
               <option key={place} value={place}>
-                {t(
-                  `modals.main.settings.sections.advanced.custom_widget.positions.${POSITION_KEYS[place]}`,
-                )}
+                {t(`widgets.settings.position.options.${POSITION_KEYS[place]}`)}
               </option>
             ))}
           </select>
@@ -106,7 +102,7 @@ export function AddWidgetModal({ error, editing, onSave, onClose }: Props) {
         <div className="col-span-2 flex flex-col gap-2">
           <label className="group relative flex w-full cursor-pointer items-center justify-between py-2">
             <span className="pointer-events-none flex-1 text-[1rem] text-glass-foreground transition-colors duration-200 group-hover:text-[#ff5c25]">
-              {t('modals.main.settings.sections.advanced.custom_widget.render_above')}
+              {t('widgets.settings.render_above')}
             </span>
             <input
               type="checkbox"
@@ -131,11 +127,7 @@ export function AddWidgetModal({ error, editing, onSave, onClose }: Props) {
           type="settings"
           onClick={() => onSave({ name, url, position, renderAbove })}
           icon={<MdWidgets />}
-          label={
-            editing
-              ? t('modals.main.settings.sections.advanced.custom_widget.edit')
-              : t('modals.main.settings.sections.advanced.custom_widget.add')
-          }
+          label={editing ? t('widgets.settings.edit') : t('widgets.settings.add')}
         />
       </div>
     </div>

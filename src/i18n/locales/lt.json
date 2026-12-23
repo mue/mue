@@ -1,559 +1,612 @@
 {
-  "tabname": "Naujas skirtukas",
-  "widgets": {
-    "greeting": {
-      "morning": "Labas rytas",
-      "afternoon": "Laba diena",
-      "evening": "Labas vakaras",
-      "christmas": "Linksmų Kalėdų",
-      "newyear": "Laimingų Naujųjų metų",
-      "halloween": "Linksmojo Helovino",
-      "birthday": "Su gimtadieniu"
+  "app": {
+    "loading": "Įkeliama...",
+    "tab_error": {
+      "message": "Nepavyko įkelti šio Mue komponento",
+      "refresh": "Atnaujinti",
+      "report_error": "Siųsti klaidos ataskaitą",
+      "sent": "Išsiųsta!",
+      "title": "Klaida"
     },
-    "background": {
+    "tab_name": "Naujas skirtukas",
+    "tabs": {
+      "discover": "Prekyvietė",
+      "library": "Priedai",
+      "settings": "Nustatymai"
+    }
+  },
+  "background": {
+    "settings": {
+      "api": {
+        "description": "Parinktys paveikslėlio gavimui iš išorinės paslaugos (API)",
+        "title": "API nustatymai"
+      },
+      "buttons": {
+        "view": "Padidinti"
+      },
+      "categories": "Kategorijos",
+      "display": {
+        "description": "Keisti, kaip įkeliamas fonas ir nuotraukos informacija",
+        "title": "Rodymas"
+      },
+      "effects": {
+        "blur": "Reguliuoti suliejimą",
+        "brightness": "Reguliuoti ryškumą",
+        "description": "Pridėti efektų fono paveikslėliams",
+        "filters": {
+          "amount": "Filtro kiekis",
+          "options": {
+            "contrast": "Kontrastas",
+            "grayscale": "Pilkos spalvos",
+            "invert": "Invertuoti",
+            "saturate": "Sodrinti",
+            "sepia": "Sepija"
+          },
+          "title": "Fono filtras"
+        },
+        "title": "Efektai"
+      },
+      "photo_information": "Rodyti nuotraukos informaciją",
+      "show_map": "Rodyti vietos žemėlapį nuotraukos informacijoje, jei įmanoma",
+      "source": {
+        "add_background": "Pridėti foną",
+        "add_colour": "Pridėti spalvą",
+        "add_url": "Pridėti URL",
+        "api": {
+          "title": "Fono API"
+        },
+        "custom": {
+          "description": "Pasirinkite paveikslėlius iš savo kompiuterio",
+          "title": "Pasirinktiniai paveikslėliai"
+        },
+        "custom_background": "Pasirinktinis fonas",
+        "custom_colour": "Pasirinktinė fono spalva",
+        "description": "Pasirinkite, iš kur gauti fono paveikslėlius",
+        "disabled": "Išjungta",
+        "drop_to_upload": "Nutempkite, kad įkeltumėte",
+        "formats": "Galimi formatai: {list}",
+        "loop_video": "Kartoti vaizdo įrašą",
+        "mute_video": "Nutildyti vaizdo įrašą",
+        "quality": {
+          "options": {
+            "datasaver": "Duomenų taupymas",
+            "high": "Aukšta kokybė",
+            "normal": "Normali kokybė",
+            "original": "Originali"
+          },
+          "title": "Kokybė"
+        },
+        "remove": "Pašalinti paveikslėlį",
+        "select": "Arba pasirinkite",
+        "title": "Šaltinis",
+        "upload": "Įkelti"
+      },
+      "title": "Fonas",
+      "transition": "Išblukimo perėjimas",
+      "type": {
+        "options": {
+          "custom_colour": "Pasirinktinė spalva/gradientas",
+          "custom_image": "Pasirinktinis paveikslėlis",
+          "random_colour": "Atsitiktinė spalva",
+          "random_gradient": "Atsitiktinis gradientas"
+        },
+        "title": "Tipas"
+      },
+      "unsplash": {
+        "description": "Pasirinkite kolekciją(-as), kurią(-as) norite naudoti fonui",
+        "id": {
+          "title": "Kolekcijos ID"
+        },
+        "title": "Unsplash kolekcija(-os)"
+      }
+    },
+    "widget": {
+      "camera": "Fotoaparatas",
+      "category": "Kategorija",
+      "confirm": "Patvirtinti",
       "credit": "Nuotrauka",
-      "information": "Informacija",
       "download": "Atsisiųsti",
       "downloads": "Atsisiuntimai",
-      "views": "Peržiūros",
-      "likes": "Patinka",
-      "location": "Vieta",
-      "camera": "Fotoaparatas",
-      "resolution": "Rezoliucija",
-      "source": "Šaltinis",
-      "category": "Kategorija",
       "exclude": "Daugiau nerodyti",
       "exclude_confirm": "Ar tikrai nenorite matyti šio paveikslėlio?\nPastaba: jei nepatinka \"{category}\" paveikslėliai, galite atšaukti šios kategorijos pasirinkimą fono šaltinio nustatymuose.",
-      "confirm": "Patvirtinti"
+      "likes": "Patinka",
+      "location": "Vieta",
+      "source": "Šaltinis",
+      "views": "Peržiūros"
+    }
+  },
+  "common": {
+    "actions": {
+      "export": "Eksportuoti",
+      "import": "Importuoti",
+      "reset": "Atstatyti"
+    }
+  },
+  "date": {
+    "settings": {
+      "day_of_week": "Savaitės diena",
+      "long_format": "Ilgas formatas",
+      "ordinal": "Data su galūne",
+      "short_format": "Trumpas formatas",
+      "short_separator": {
+        "options": {
+          "dash": "Brūkšnys",
+          "dots": "Taškai",
+          "gaps": "Tarpai",
+          "slashes": "Pasvirieji brūkšniai"
+        },
+        "title": "Trumpas skirtukas"
+      },
+      "title": "Data",
+      "type": {
+        "description": "Ar rodyti datą trumpuoju, ar ilguoju formatu",
+        "options": {
+          "long": "Ilga",
+          "short": "Trumpa"
+        }
+      },
+      "type_settings": "Pasirinkto datos tipo rodymo nustatymai ir formatas",
+      "week_number": "Savaitės numeris"
     },
-    "search": "Ieškoti",
-    "quicklinks": {
-      "new": "Nauja nuoroda",
-      "edit": "Redaguoti nuorodą",
-      "name": "Pavadinimas",
-      "icon": "Piktograma (neprivaloma)",
-      "add": "Pridėti",
-      "name_error": "Būtina įvesti pavadinimą",
-      "url_error": "Būtina įvesti URL"
-    },
-    "date": {
+    "widget": {
       "week": "Savaitė"
+    }
+  },
+  "greeting": {
+    "settings": {
+      "add_event": "Pridėti įvykį",
+      "additional": "Pasisveikinimo rodymo nustatymai",
+      "birthday": {
+        "description": "Rodyti „Su gimtadieniu",
+        "title": "Gimtadienis"
+      },
+      "birthday_age": "Gimtadienio amžius",
+      "birthday_date": "Gimtadienio data",
+      "custom": "Pasirinktiniai įvykiai",
+      "default": "Numatytasis pasisveikinimo pranešimas",
+      "enable_events": "Rodyti pranešimus specialiomis dienomis",
+      "event_name": "Įvykio pavadinimas",
+      "events": {
+        "description": "Valdykite Mue įvykius, pvz., gimtadienius.",
+        "title": "Įvykiai"
+      },
+      "name": "Vardas pasisveikinimui",
+      "no_events": {
+        "description": "Pridėkite įvykių",
+        "title": "Nėra įvykių"
+      },
+      "title": "Pasisveikinimas"
     },
-    "weather": {
-      "not_found": "Nerasta",
-      "meters": "{amount} metrų",
-      "extra_information": "Papildoma informacija",
-      "feels_like": "Jaučiasi kaip {amount}"
+    "widget": {
+      "afternoon": "Laba diena",
+      "birthday": "Su gimtadieniu",
+      "christmas": "Linksmų Kalėdų",
+      "evening": "Labas vakaras",
+      "halloween": "Linksmojo Helovino",
+      "morning": "Labas rytas",
+      "newyear": "Laimingų Naujųjų metų"
+    }
+  },
+  "marketplace": {
+    "all": "Visi",
+    "by": "autorius {author}",
+    "collections": "Kolekcijos",
+    "library": {
+      "added": "Pridėta",
+      "check_updates": "Tikrinti atnaujinimus",
+      "empty": {
+        "description": "Nėra įdiegtų priedų",
+        "title": "Tuščia"
+      },
+      "no_updates": "Nėra atnaujinimų",
+      "sideload": {
+        "errors": {
+          "invalid_photos": "Neteisingas nuotraukų objektas",
+          "invalid_quotes": "Neteisingas citatų objektas",
+          "no_author": "Nepateiktas autorius",
+          "no_name": "Nepateiktas pavadinimas",
+          "no_type": "Nepateiktas tipas"
+        },
+        "failed": "Nepavyko įkelti priedo iš šalies",
+        "title": "Įkelti iš šalies"
+      },
+      "sort": {
+        "options": {
+          "a_z": "Abėcėlės tvarka (A-Ž)",
+          "newest": "Įdiegta (Naujausi)"
+        },
+        "title": "Rūšiuoti"
+      },
+      "updates_available": "Yra atnaujinimų: {amount}"
     },
-    "quote": {
-      "link_tooltip": "Atidaryti Vikipedijoje",
-      "share": "Dalintis",
-      "copy": "Kopijuoti",
-      "favourite": "Įtraukti į mėgstamus",
-      "unfavourite": "Pašalinti iš mėgstamų"
+    "offline": {
+      "description": "Prisijunkite prie interneto",
+      "title": "Atrodo, kad esate neprisijungę"
     },
-    "navbar": {
-      "tooltips": {
-        "refresh": "Atnaujinti"
+    "photo_packs": "Nuotraukų rinkiniai",
+    "preset_settings": "Iš anksto nustatyti nustatymai",
+    "quote_packs": "Citatų rinkiniai"
+  },
+  "message": {
+    "settings": {
+      "add": "Pridėti pranešimą",
+      "add_some": "Eikite ir pridėkite keletą.",
+      "content": "Pranešimo turinys",
+      "messages": "Pranešimai",
+      "no_messages": "Nėra pranešimų",
+      "title": "Pranešimas"
+    }
+  },
+  "navbar": {
+    "settings": {
+      "additional": "Keiskite naršymo juostos stilių ir pasirinkite, kuriuos mygtukus norite rodyti",
+      "apps_description": "Sukurkite nuorodas į kitas dažnai naudojamas svetaines.",
+      "hover": "Rodyti tik užvedus pelę",
+      "notes": "Užrašai",
+      "refresh": {
+        "description": "Pasirinkite, kas atnaujinama, kai spaudžiate atnaujinimo mygtuką",
+        "options": {
+          "none": "Nieko",
+          "page": "Puslapis"
+        },
+        "title": "Atnaujinti"
+      },
+      "title": "Naršymo juosta",
+      "widgets": "Naršymo juostos valdikliai"
+    },
+    "widget": {
+      "apps": {
+        "no_apps": "Nerasta programų nuorodų",
+        "title": "Programos"
       },
       "notes": {
-        "title": "Užrašai",
-        "placeholder": "Rašykite čia"
+        "placeholder": "Rašykite čia",
+        "title": "Užrašai"
       },
       "todo": {
-        "title": "Užduotys",
-        "pin": "Prisegti",
         "add": "Pridėti",
-        "no_todos": "Nėra užduočių"
+        "no_todos": "Nėra užduočių",
+        "pin": "Prisegti",
+        "title": "Užduotys"
       },
-      "apps": {
-        "title": "Programos",
-        "no_apps": "Nerasta programų nuorodų"
+      "tooltips": {
+        "refresh": "Atnaujinti"
       }
     }
   },
-  "modals": {
-    "main": {
-      "title": "Parinktys",
-      "loading": "Įkeliama...",
-      "file_upload_error": "Failas viršija 2MB",
-      "navbar": {
-        "settings": "Nustatymai",
-        "library": "Priedai",
-        "discover": "Prekyvietė"
-      },
-      "error_boundary": {
-        "title": "Klaida",
-        "message": "Nepavyko įkelti šio Mue komponento",
-        "report_error": "Siųsti klaidos ataskaitą",
-        "sent": "Išsiųsta!",
-        "refresh": "Atnaujinti"
-      },
-      "settings": {
-        "enabled": "Įjungta",
-        "additional_settings": "Papildomi nustatymai",
-        "reminder": {
-          "title": "PASTABA",
-          "message": "Kad visi pakeitimai įsigaliotų, puslapį reikia atnaujinti."
+  "quicklinks": {
+    "settings": {
+      "add_link": "Pridėti nuorodą",
+      "additional": "Papildomi greitųjų nuorodų rodymo ir funkcijų nustatymai",
+      "edit": "Redaguoti",
+      "no_quicklinks": "Nėra greitųjų nuorodų",
+      "open_new": "Atidaryti naujame skirtuke",
+      "style": {
+        "options": {
+          "icon": "Piktograma",
+          "text_only": "Tik tekstas"
         },
-        "sections": {
-          "header": {
-            "more_info": "Daugiau informacijos",
-            "report_issue": "Pranešti apie problemą",
-            "enabled": "Pasirinkite, ar rodyti šį valdiklį",
-            "size": "Slankiklis valdiklio dydžiui reguliuoti"
-          },
-          "time": {
-            "title": "Laikas",
-            "format": "Formatas",
-            "type": "Tipas",
-            "type_subtitle": "Pasirinkite, ar rodyti laiką skaitmeniniu formatu, analoginiu formatu, ar kaip dienos užbaigimo procentą",
-            "digital": {
-              "title": "Skaitmeninis",
-              "subtitle": "Keisti skaitmeninio laikrodžio išvaizdą",
-              "seconds": "Sekundės",
-              "twentyfourhour": "24 valandų",
-              "twelvehour": "12 valandų",
-              "zero": "Su nuliais"
-            },
-            "analogue": {
-              "title": "Analoginis",
-              "subtitle": "Keisti analoginio laikrodžio išvaizdą",
-              "second_hand": "Sekundžių rodyklė",
-              "minute_hand": "Minučių rodyklė",
-              "hour_hand": "Valandų rodyklė",
-              "hour_marks": "Valandų žymės",
-              "minute_marks": "Minučių žymės",
-              "round_clock": "Apvalus fonas"
-            },
-            "percentage_complete": "Užbaigimo procentas",
-            "vertical_clock": {
-              "title": "Vertikalus laikrodis",
-              "change_hour_colour": "Keisti valandų teksto spalvą",
-              "change_minute_colour": "Keisti minučių teksto spalvą",
-              "change_second_colour": "Keisti sekundžių teksto spalvą"
-            }
-          },
-          "date": {
-            "title": "Data",
-            "week_number": "Savaitės numeris",
-            "day_of_week": "Savaitės diena",
-            "datenth": "Data su galūne",
-            "type": {
-              "short": "Trumpa",
-              "long": "Ilga",
-              "subtitle": "Ar rodyti datą trumpuoju, ar ilguoju formatu"
-            },
-            "type_settings": "Pasirinkto datos tipo rodymo nustatymai ir formatas",
-            "short_date": "Trumpa data",
-            "short_format": "Trumpas formatas",
-            "long_format": "Ilgas formatas",
-            "short_separator": {
-              "title": "Trumpas skirtukas",
-              "dots": "Taškai",
-              "dash": "Brūkšnys",
-              "gaps": "Tarpai",
-              "slashes": "Pasvirieji brūkšniai"
-            }
-          },
-          "quote": {
-            "title": "Citata",
-            "additional": "Kiti nustatymai citatos valdiklio stiliui pritaikyti",
-            "author_link": "Autoriaus nuoroda",
-            "author_details": "Rodyti autoriaus informaciją",
-            "custom": "Pasirinktinė citata",
-            "custom_subtitle": "Nustatykite savo pasirinktines citatas",
-            "no_quotes": "Nėra citatų",
-            "author": "Autorius",
-            "custom_buttons": "Mygtukai",
-            "custom_author": "Pasirinktinis autorius",
-            "author_img": "Rodyti autoriaus nuotrauką",
-            "add": "Pridėti citatą",
-            "source_subtitle": "Pasirinkite, iš kur gauti citatas",
-            "buttons": {
-              "title": "Mygtukai",
-              "subtitle": "Pasirinkite, kuriuos mygtukus rodyti prie citatos",
-              "copy": "Kopijuoti",
-              "tweet": "Tviteryje",
-              "favourite": "Mėgstama"
-            }
-          },
-          "greeting": {
-            "title": "Pasisveikinimas",
-            "events": "Įvykiai",
-            "events_description": "Valdykite Mue įvykius, pvz., gimtadienius.",
-            "enable_events": "Rodyti pranešimus specialiomis dienomis",
-            "default": "Numatytasis pasisveikinimo pranešimas",
-            "name": "Vardas pasisveikinimui",
-            "birthday": "Gimtadienis",
-            "birthday_subtitle": "Rodyti „Su gimtadieniu",
-            "birthday_age": "Gimtadienio amžius",
-            "birthday_date": "Gimtadienio data",
-            "additional": "Pasisveikinimo rodymo nustatymai",
-            "custom": "Pasirinktiniai įvykiai",
-            "event_name": "Įvykio pavadinimas",
-            "day": "Diena",
-            "month": "Mėnuo",
-            "no_events": "Nėra įvykių",
-            "no_events_description": "Pridėkite įvykių",
-            "add_event": "Pridėti įvykį"
-          },
-          "background": {
-            "title": "Fonas",
-            "transition": "Išblukimo perėjimas",
-            "photo_information": "Rodyti nuotraukos informaciją",
-            "show_map": "Rodyti vietos žemėlapį nuotraukos informacijoje, jei įmanoma",
-            "categories": "Kategorijos",
-            "buttons": {
-              "title": "Mygtukai",
-              "view": "Padidinti",
-              "favourite": "Mėgstama",
-              "download": "Atsisiųsti"
-            },
-            "effects": {
-              "title": "Efektai",
-              "subtitle": "Pridėti efektų fono paveikslėliams",
-              "blur": "Reguliuoti suliejimą",
-              "brightness": "Reguliuoti ryškumą",
-              "filters": {
-                "title": "Fono filtras",
-                "amount": "Filtro kiekis",
-                "grayscale": "Pilkos spalvos",
-                "sepia": "Sepija",
-                "invert": "Invertuoti",
-                "saturate": "Sodrinti",
-                "contrast": "Kontrastas"
-              }
-            },
-            "type": {
-              "title": "Tipas",
-              "custom_image": "Pasirinktinis paveikslėlis",
-              "custom_colour": "Pasirinktinė spalva/gradientas",
-              "random_colour": "Atsitiktinė spalva",
-              "random_gradient": "Atsitiktinis gradientas"
-            },
-            "unsplash": {
-              "title": "Unsplash kolekcija(-os)",
-              "subtitle": "Pasirinkite kolekciją(-as), kurią(-as) norite naudoti fonui",
-              "id": "Kolekcijos ID",
-              "id_subtitle": "Įveskite kableliais atskirtą Unsplash ID sąrašą"
-            },
-            "source": {
-              "title": "Šaltinis",
-              "subtitle": "Pasirinkite, iš kur gauti fono paveikslėlius",
-              "api": "Fono API",
-              "custom_background": "Pasirinktinis fonas",
-              "custom_colour": "Pasirinktinė fono spalva",
-              "upload": "Įkelti",
-              "add_colour": "Pridėti spalvą",
-              "add_background": "Pridėti foną",
-              "drop_to_upload": "Nutempkite, kad įkeltumėte",
-              "formats": "Galimi formatai: {list}",
-              "select": "Arba pasirinkite",
-              "add_url": "Pridėti URL",
-              "disabled": "Išjungta",
-              "loop_video": "Kartoti vaizdo įrašą",
-              "mute_video": "Nutildyti vaizdo įrašą",
-              "quality": {
-                "title": "Kokybė",
-                "original": "Originali",
-                "high": "Aukšta kokybė",
-                "normal": "Normali kokybė",
-                "datasaver": "Duomenų taupymas"
-              },
-              "custom_title": "Pasirinktiniai paveikslėliai",
-              "custom_description": "Pasirinkite paveikslėlius iš savo kompiuterio",
-              "remove": "Pašalinti paveikslėlį"
-            },
-            "display": "Rodymas",
-            "display_subtitle": "Keisti, kaip įkeliamas fonas ir nuotraukos informacija",
-            "api": "API nustatymai",
-            "api_subtitle": "Parinktys paveikslėlio gavimui iš išorinės paslaugos (API)"
-          },
-          "search": {
-            "title": "Paieška",
-            "additional": "Papildomos paieškos valdiklio rodymo ir funkcionalumo parinktys",
-            "voice_search": "Paieška balsu",
-            "dropdown": "Paieškos išskleidžiamasis sąrašas",
-            "focus": "Fokusuoti atidarius skirtuką"
-          },
-          "weather": {
-            "title": "Orai",
-            "location": "Vieta",
-            "auto": "Automatiškai",
-            "widget_type": "Valdiklio tipas",
-            "temp_format": {
-              "title": "Temperatūros formatas",
-              "celsius": "Celsijus",
-              "fahrenheit": "Farenheitas",
-              "kelvin": "Kelvinas"
-            },
-            "extra_info": {
-              "title": "Papildoma informacija",
-              "show_location": "Rodyti vietą",
-              "show_description": "Rodyti aprašymą",
-              "weather_description": "Orų aprašymas",
-              "cloudiness": "Debesuotumas",
-              "humidity": "Drėgmė",
-              "visibility": "Matomumas",
-              "wind_speed": "Vėjo greitis",
-              "wind_direction": "Vėjo kryptis",
-              "min_temp": "Minimali temperatūra",
-              "max_temp": "Maksimali temperatūra",
-              "atmospheric_pressure": "Atmosferos slėgis"
-            },
-            "options": {
-              "basic": "Paprasta",
-              "standard": "Standartinė",
-              "expanded": "Išplėstinė",
-              "custom": "Pasirinktinė"
-            },
-            "custom_settings": "Pasirinktiniai nustatymai"
-          },
-          "quicklinks": {
-            "title": "Greitos nuorodos",
-            "additional": "Papildomi greitųjų nuorodų rodymo ir funkcijų nustatymai",
-            "open_new": "Atidaryti naujame skirtuke",
-            "tooltip": "Paaiškinimas",
-            "text_only": "Rodyti tik tekstą",
-            "add_link": "Pridėti nuorodą",
-            "no_quicklinks": "Nėra greitųjų nuorodų",
-            "edit": "Redaguoti",
-            "style": "Stilius",
-            "options": {
-              "icon": "Piktograma",
-              "text_only": "Tik tekstas"
-            },
-            "styling": "Stilizavimas",
-            "styling_description": "Pritaikykite greitųjų nuorodų išvaizdą"
-          },
-          "message": {
-            "title": "Pranešimas",
-            "add": "Pridėti pranešimą",
-            "messages": "Pranešimai",
-            "text": "Tekstas",
-            "no_messages": "Nėra pranešimų",
-            "add_some": "Eikite ir pridėkite keletą.",
-            "content": "Pranešimo turinys"
-          },
-          "appearance": {
-            "title": "Išvaizda",
-            "style": {
-              "title": "Valdiklių stilius",
-              "description": "Pasirinkite vieną iš dviejų stilių: senąjį (įjungtas naudotojams iki 7.0 versijos) arba mūsų dailų modernų stilių.",
-              "legacy": "Senasis",
-              "new": "Naujasis"
-            },
-            "theme": {
-              "title": "Tema",
-              "description": "Keiskite Mue valdiklių ir modalinių langų temą",
-              "auto": "Automatiškai",
-              "light": "Šviesi",
-              "dark": "Tamsi"
-            },
-            "navbar": {
-              "title": "Naršymo juosta",
-              "widgets": "Naršymo juostos valdikliai",
-              "notes": "Užrašai",
-              "refresh": "Atnaujinti",
-              "refresh_subtitle": "Pasirinkite, kas atnaujinama, kai spaudžiate atnaujinimo mygtuką",
-              "hover": "Rodyti tik užvedus pelę",
-              "additional": "Keiskite naršymo juostos stilių ir pasirinkite, kuriuos mygtukus norite rodyti",
-              "refresh_options": {
-                "none": "Nieko",
-                "page": "Puslapis"
-              },
-              "apps_subtitle": "Sukurkite nuorodas į kitas dažnai naudojamas svetaines."
-            },
-            "accessibility": {
-              "title": "Prieinamumas",
-              "description": "Padarykite Mue patogų ir prieinamą",
-              "animations": "Animacijos",
-              "text_shadow": {
-                "title": "Valdiklių teksto šešėlis",
-                "new": "Naujas",
-                "old": "Senas",
-                "none": "Nėra"
-              },
-              "widget_zoom": "Valdiklių mastelis",
-              "toast_duration": "Pranešimų trukmė",
-              "milliseconds": "milisekundžių"
-            }
-          },
-          "order": {
-            "title": "Valdiklių tvarka"
-          },
-          "advanced": {
-            "title": "Išplėstiniai",
-            "offline_mode": "Autonominis režimas",
-            "offline_subtitle": "Kai įjungta, visi prašymai į internetines paslaugas bus išjungti.",
-            "data": "Duomenys",
-            "data_description": "Pasirinkite, ar eksportuoti Mue nustatymus į savo kompiuterį, importuoti esamą nustatymų failą, ar atstatyti nustatymus į numatytuosius",
-            "data_subtitle": "Tvarkykite savo duomenis Mue.",
-            "reset_modal": {
-              "title": "ĮSPĖJIMAS",
-              "question": "Ar norite atstatyti Mue?",
-              "information": "Tai ištrins visus duomenis. Jei norite išsaugoti savo duomenis ir nuostatas, pirmiausia juos eksportuokite.",
-              "cancel": "Atšaukti"
-            },
-            "customisation": "Pritaikymas",
-            "custom_css": "Pasirinktinis CSS",
-            "custom_css_subtitle": "Pritaikykite Mue stilių sau naudodami kaskadines stilių lenteles (CSS).",
-            "custom_js": "Pasirinktinis JS",
-            "tab_name": "Skirtuko pavadinimas",
-            "tab_name_subtitle": "Keiskite skirtuko, kuris rodomas naršyklėje, pavadinimą",
-            "timezone": {
-              "title": "Laiko juosta",
-              "subtitle": "Pasirinkite laiko juostą iš sąrašo vietoj automatinio nustatymo iš jūsų kompiuterio",
-              "automatic": "Automatiškai"
-            },
-            "experimental_warning": "Atkreipkite dėmesį, kad Mue komanda negali suteikti pagalbos, jei įjungtas eksperimentinis režimas. Prieš kreipdamiesi pagalbos, pirmiausia jį išjunkite ir pažiūrėkite, ar problema išlieka.",
-            "preview_data_disabled": {
-              "title": "Duomenų nustatymai išjungti",
-              "description": "Duomenų nustatymai yra išjungti peržiūros režime. Norėdami naudoti šią funkciją, išeikite iš peržiūros režimo."
-            }
-          },
-          "stats": {
-            "title": "Statistika",
-            "sections": {
-              "tabs_opened": "Atidaryta skirtukų",
-              "backgrounds_favourited": "Pamėgta fonų",
-              "backgrounds_downloaded": "Atsisiųsta fonų",
-              "quotes_favourited": "Pamėgta citatų",
-              "quicklinks_added": "Pridėta greitųjų nuorodų",
-              "settings_changed": "Pakeista nustatymų",
-              "addons_installed": "Įdiegta priedų"
-            },
-            "usage": "Naudojimo statistika",
-            "achievements": "Pasiekimai",
-            "achievement_unlocked": "Pasiekimas atrakinta: {name}",
-            "unlocked": "Atrakinta: {count}",
-            "locked": "Užrakinta",
-            "clear_modal": {
-              "question": "Ar norite išvalyti savo statistiką?",
-              "information": "Tai išvalys visus pasiekimus ir naudojimo statistiką."
-            }
-          },
-          "experimental": {
-            "title": "Eksperimentiniai",
-            "warning": "Šie nustatymai nebuvo pilnai išbandyti/įgyvendinti ir gali veikti neteisingai!",
-            "developer": "Kūrėjas"
-          },
-          "language": {
-            "title": "Kalba",
-            "quote": "Citatų kalba"
-          },
-          "changelog": {
-            "title": "Pakeitimų žurnalas",
-            "by": "Autorius: {author}"
-          },
-          "about": {
-            "title": "Apie",
-            "version": {
-              "title": "Versija",
-              "checking_update": "Tikrinama, ar yra atnaujinimų",
-              "update_available": "Yra atnaujinimas",
-              "no_update": "Nėra atnaujinimų",
-              "offline_mode": "Negalima patikrinti atnaujinimų autonominiame režime",
-              "error": {
-                "title": "Nepavyko gauti atnaujinimo informacijos",
-                "description": "Įvyko klaida"
-              }
-            },
-            "contact_us": "Susisiekite su mumis",
-            "support_mue": "Paremkite Mue",
-            "support_subtitle": "Kadangi Mue yra visiškai nemokamas, mes pasikliaujame aukomis, kad padengtume serverio sąskaitas ir finansuotume plėtrą",
-            "support_donate": "Paaukoti",
-            "form_button": "Forma",
-            "resources_used": {
-              "title": "Naudojami ištekliai",
-              "bg_images": "Autonominiai fono paveikslėliai"
-            },
-            "contributors": "Prisidėjusieji",
-            "supporters": "Rėmėjai",
-            "no_supporters": "Šiuo metu nėra Mue rėmėjų",
-            "photographers": "Fotografai",
-            "curators": "Priedų kūrėjai"
-          }
-        },
-        "buttons": {
-          "reset": "Atstatyti",
-          "import": "Importuoti",
-          "export": "Eksportuoti"
-        }
+        "title": "Stilius"
       },
-      "marketplace": {
-        "by": "autorius {author}",
-        "all": "Visi",
-        "photo_packs": "Nuotraukų rinkiniai",
-        "quote_packs": "Citatų rinkiniai",
-        "preset_settings": "Iš anksto nustatyti nustatymai",
-        "collections": "Kolekcijos",
-        "offline": {
-          "title": "Atrodo, kad esate neprisijungę",
-          "description": "Prisijunkite prie interneto"
-        }
+      "styling": {
+        "description": "Pritaikykite greitųjų nuorodų išvaizdą",
+        "title": "Stilizavimas"
       },
-      "addons": {
-        "added": "Pridėta",
-        "check_updates": "Tikrinti atnaujinimus",
-        "no_updates": "Nėra atnaujinimų",
-        "updates_available": "Yra atnaujinimų: {amount}",
-        "empty": {
-          "title": "Tuščia",
-          "description": "Nėra įdiegtų priedų"
-        },
-        "sideload": {
-          "title": "Įkelti iš šalies",
-          "description": "Įdiekite Mue priedą, kurio nėra prekyvietėje, iš savo kompiuterio",
-          "failed": "Nepavyko įkelti priedo iš šalies",
-          "errors": {
-            "no_name": "Nepateiktas pavadinimas",
-            "no_author": "Nepateiktas autorius",
-            "no_type": "Nepateiktas tipas",
-            "invalid_photos": "Neteisingas nuotraukų objektas",
-            "invalid_quotes": "Neteisingas citatų objektas"
-          }
-        },
-        "sort": {
-          "title": "Rūšiuoti",
-          "newest": "Įdiegta (Naujausi)",
-          "a_z": "Abėcėlės tvarka (A-Ž)"
-        }
-      }
+      "text_only": "Rodyti tik tekstą",
+      "title": "Greitos nuorodos",
+      "tooltip": "Paaiškinimas"
     },
-    "welcome": {
-      "sections": {
-        "privacy": {
-          "links": {
-            "privacy_policy": "Privatumo politika"
-          }
-        }
-      },
+    "widget": {
+      "add": "Pridėti",
+      "edit": "Redaguoti nuorodą",
+      "name": "Pavadinimas",
+      "new": "Nauja nuoroda",
+      "url_error": "Būtina įvesti URL"
+    }
+  },
+  "quote": {
+    "settings": {
+      "add": "Pridėti citatą",
+      "additional": "Kiti nustatymai citatos valdiklio stiliui pritaikyti",
+      "author": "Autorius",
+      "author_details": "Rodyti autoriaus informaciją",
+      "author_img": "Rodyti autoriaus nuotrauką",
+      "author_link": "Autoriaus nuoroda",
       "buttons": {
-        "preview": "Peržiūra",
-        "close": "Uždaryti"
+        "copy": "Kopijuoti",
+        "description": "Pasirinkite, kuriuos mygtukus rodyti prie citatos",
+        "favourite": "Mėgstama",
+        "title": "Mygtukai"
       },
-      "preview": {
-        "description": "Šiuo metu esate peržiūros režime. Uždarius šį skirtuką, nustatymai bus atstatyti.",
-        "continue": "Tęsti sąranką"
+      "custom": {
+        "description": "Nustatykite savo pasirinktines citatas",
+        "title": "Pasirinktinė citata"
+      },
+      "no_quotes": "Nėra citatų",
+      "source_description": "Pasirinkite, iš kur gauti citatas",
+      "title": "Citata"
+    },
+    "widget": {
+      "copy": "Kopijuoti",
+      "favourite": "Įtraukti į mėgstamus",
+      "share": "Dalintis",
+      "unfavourite": "Pašalinti iš mėgstamų"
+    }
+  },
+  "search": {
+    "settings": {
+      "additional": "Papildomos paieškos valdiklio rodymo ir funkcionalumo parinktys",
+      "focus": "Fokusuoti atidarius skirtuką",
+      "title": "Paieška",
+      "voice_search": "Paieška balsu"
+    },
+    "widget": {
+      "placeholder": "Ieškoti"
+    }
+  },
+  "settings": {
+    "about": {
+      "contact_us": "Susisiekite su mumis",
+      "contributors": "Prisidėjusieji",
+      "curators": "Priedų kūrėjai",
+      "form_button": "Forma",
+      "no_supporters": "Šiuo metu nėra Mue rėmėjų",
+      "photographers": "Fotografai",
+      "resources_used": {
+        "bg_images": "Autonominiai fono paveikslėliai",
+        "title": "Naudojami ištekliai"
+      },
+      "support_description": "Kadangi Mue yra visiškai nemokamas, mes pasikliaujame aukomis, kad padengtume serverio sąskaitas ir finansuotume plėtrą",
+      "support_donate": "Paaukoti",
+      "support_mue": "Paremkite Mue",
+      "supporters": "Rėmėjai",
+      "title": "Apie",
+      "version": {
+        "checking_update": "Tikrinama, ar yra atnaujinimų",
+        "error": {
+          "description": "Įvyko klaida",
+          "title": "Nepavyko gauti atnaujinimo informacijos"
+        },
+        "no_update": "Nėra atnaujinimų",
+        "offline_mode": "Negalima patikrinti atnaujinimų autonominiame režime",
+        "title": "Versija",
+        "update_available": "Yra atnaujinimas"
       }
     },
-    "share": {
-      "copy_link": "Kopijuoti nuorodą"
+    "advanced": {
+      "custom_css": {
+        "description": "Pritaikykite Mue stilių sau naudodami kaskadines stilių lenteles (CSS).",
+        "title": "Pasirinktinis CSS"
+      },
+      "custom_js": "Pasirinktinis JS",
+      "customisation": "Pritaikymas",
+      "data": {
+        "description": "Tvarkykite savo duomenis Mue.",
+        "details": "Pasirinkite, ar eksportuoti Mue nustatymus į savo kompiuterį, importuoti esamą nustatymų failą, ar atstatyti nustatymus į numatytuosius",
+        "title": "Duomenys"
+      },
+      "experimental_warning": "Atkreipkite dėmesį, kad Mue komanda negali suteikti pagalbos, jei įjungtas eksperimentinis režimas. Prieš kreipdamiesi pagalbos, pirmiausia jį išjunkite ir pažiūrėkite, ar problema išlieka.",
+      "offline_mode": {
+        "description": "Kai įjungta, visi prašymai į internetines paslaugas bus išjungti.",
+        "title": "Autonominis režimas"
+      },
+      "preview_data_disabled": {
+        "description": "Duomenų nustatymai yra išjungti peržiūros režime. Norėdami naudoti šią funkciją, išeikite iš peržiūros režimo.",
+        "title": "Duomenų nustatymai išjungti"
+      },
+      "reset_modal": {
+        "cancel": "Atšaukti",
+        "information": "Tai ištrins visus duomenis. Jei norite išsaugoti savo duomenis ir nuostatas, pirmiausia juos eksportuokite.",
+        "question": "Ar norite atstatyti Mue?",
+        "title": "ĮSPĖJIMAS"
+      },
+      "tab_name": {
+        "description": "Keiskite skirtuko, kuris rodomas naršyklėje, pavadinimą",
+        "title": "Skirtuko pavadinimas"
+      },
+      "timezone": {
+        "automatic": "Automatiškai",
+        "description": "Pasirinkite laiko juostą iš sąrašo vietoj automatinio nustatymo iš jūsų kompiuterio",
+        "title": "Laiko juosta"
+      },
+      "title": "Išplėstiniai"
+    },
+    "appearance": {
+      "accessibility": {
+        "animations": "Animacijos",
+        "description": "Padarykite Mue patogų ir prieinamą",
+        "milliseconds": "milisekundžių",
+        "text_shadow": {
+          "options": {
+            "new": "Naujas",
+            "none": "Nėra",
+            "old": "Senas"
+          },
+          "title": "Valdiklių teksto šešėlis"
+        },
+        "title": "Prieinamumas",
+        "toast_duration": "Pranešimų trukmė",
+        "widget_zoom": "Valdiklių mastelis"
+      },
+      "style": {
+        "description": "Pasirinkite vieną iš dviejų stilių: senąjį (įjungtas naudotojams iki 7.0 versijos) arba mūsų dailų modernų stilių.",
+        "options": {
+          "legacy": "Senasis",
+          "new": "Naujasis"
+        },
+        "title": "Valdiklių stilius"
+      },
+      "theme": {
+        "description": "Keiskite Mue valdiklių ir modalinių langų temą",
+        "options": {
+          "auto": "Automatiškai",
+          "dark": "Tamsi",
+          "light": "Šviesi"
+        },
+        "title": "Tema"
+      },
+      "title": "Išvaizda"
+    },
+    "changelog": {
+      "by": "Autorius: {author}",
+      "title": "Pakeitimų žurnalas"
+    },
+    "controls": {
+      "additional_settings": "Papildomi nustatymai",
+      "enabled": "Įjungta"
+    },
+    "experimental": {
+      "developer": "Kūrėjas",
+      "title": "Eksperimentiniai",
+      "warning": "Šie nustatymai nebuvo pilnai išbandyti/įgyvendinti ir gali veikti neteisingai!"
+    },
+    "header": {
+      "enabled": "Pasirinkite, ar rodyti šį valdiklį",
+      "more_info": "Daugiau informacijos",
+      "report_issue": "Pranešti apie problemą",
+      "size": "Slankiklis valdiklio dydžiui reguliuoti"
+    },
+    "language": {
+      "quote": "Citatų kalba",
+      "title": "Kalba"
+    },
+    "order": {
+      "title": "Valdiklių tvarka"
+    },
+    "reminder": {
+      "message": "Kad visi pakeitimai įsigaliotų, puslapį reikia atnaujinti.",
+      "title": "PASTABA"
+    }
+  },
+  "share": {
+    "copy_link": "Kopijuoti nuorodą"
+  },
+  "stats": {
+    "settings": {
+      "achievement_unlocked": "Pasiekimas atrakinta: {name}",
+      "achievements": "Pasiekimai",
+      "clear_modal": {
+        "information": "Tai išvalys visus pasiekimus ir naudojimo statistiką.",
+        "question": "Ar norite išvalyti savo statistiką?"
+      },
+      "locked": "Užrakinta",
+      "sections": {
+        "addons_installed": "Įdiegta priedų",
+        "backgrounds_downloaded": "Atsisiųsta fonų",
+        "backgrounds_favourited": "Pamėgta fonų",
+        "quicklinks_added": "Pridėta greitųjų nuorodų",
+        "quotes_favourited": "Pamėgta citatų",
+        "settings_changed": "Pakeista nustatymų",
+        "tabs_opened": "Atidaryta skirtukų"
+      },
+      "title": "Statistika",
+      "unlocked": "Atrakinta: {count}",
+      "usage": "Naudojimo statistika"
+    }
+  },
+  "time": {
+    "settings": {
+      "analogue": {
+        "description": "Keisti analoginio laikrodžio išvaizdą",
+        "hour_hand": "Valandų rodyklė",
+        "hour_marks": "Valandų žymės",
+        "minute_hand": "Minučių rodyklė",
+        "minute_marks": "Minučių žymės",
+        "round_clock": "Apvalus fonas",
+        "second_hand": "Sekundžių rodyklė",
+        "title": "Analoginis"
+      },
+      "digital": {
+        "description": "Keisti skaitmeninio laikrodžio išvaizdą",
+        "options": {
+          "twelve_hour": "12 valandų",
+          "twenty_four_hour": "24 valandų"
+        },
+        "seconds": "Sekundės",
+        "title": "Skaitmeninis",
+        "zero": "Su nuliais"
+      },
+      "percentage_complete": "Užbaigimo procentas",
+      "title": "Laikas",
+      "type": {
+        "description": "Pasirinkite, ar rodyti laiką skaitmeniniu formatu, analoginiu formatu, ar kaip dienos užbaigimo procentą",
+        "title": "Tipas"
+      },
+      "vertical_clock": {
+        "change_hour_colour": "Keisti valandų teksto spalvą",
+        "change_minute_colour": "Keisti minučių teksto spalvą",
+        "change_second_colour": "Keisti sekundžių teksto spalvą",
+        "title": "Vertikalus laikrodis"
+      }
     }
   },
   "toasts": {
-    "quote": "Citata nukopijuota",
-    "notes": "Užrašai nukopijuoti",
-    "reset": "Sėkmingai atstatyta",
-    "installed": "Sėkmingai įdiegta",
-    "uninstalled": "Sėkmingai pašalinta",
-    "updated": "Sėkmingai atnaujinta",
     "error": "Kažkas nepavyko",
     "imported": "Sėkmingai importuota",
-    "no_storage": "Nepakanka saugyklos vietos",
+    "installed": "Sėkmingai įdiegta",
     "link_copied": "Nuoroda nukopijuota",
-    "stats_reset": "Statistika atstatyta"
+    "no_storage": "Nepakanka saugyklos vietos",
+    "notes": "Užrašai nukopijuoti",
+    "quote": "Citata nukopijuota",
+    "reset": "Sėkmingai atstatyta",
+    "stats_reset": "Statistika atstatyta",
+    "uninstalled": "Sėkmingai pašalinta"
+  },
+  "weather": {
+    "settings": {
+      "auto": "Automatiškai",
+      "custom_settings": "Pasirinktiniai nustatymai",
+      "extra_info": {
+        "atmospheric_pressure": "Atmosferos slėgis",
+        "cloudiness": "Debesuotumas",
+        "humidity": "Drėgmė",
+        "max_temp": "Maksimali temperatūra",
+        "min_temp": "Minimali temperatūra",
+        "show_description": "Rodyti aprašymą",
+        "show_location": "Rodyti vietą",
+        "title": "Papildoma informacija",
+        "visibility": "Matomumas",
+        "weather_description": "Orų aprašymas",
+        "wind_direction": "Vėjo kryptis",
+        "wind_speed": "Vėjo greitis"
+      },
+      "location": "Vieta",
+      "temp_format": {
+        "options": {
+          "celsius": "Celsijus",
+          "fahrenheit": "Farenheitas",
+          "kelvin": "Kelvinas"
+        },
+        "title": "Temperatūros formatas"
+      },
+      "title": "Orai",
+      "widget_type": {
+        "options": {
+          "basic": "Paprasta",
+          "custom": "Pasirinktinė",
+          "expanded": "Išplėstinė",
+          "standard": "Standartinė"
+        },
+        "title": "Valdiklio tipas"
+      }
+    },
+    "widget": {
+      "extra_information": "Papildoma informacija",
+      "feels_like": "Jaučiasi kaip {amount}",
+      "not_found": "Nerasta"
+    }
+  },
+  "welcome": {
+    "buttons": {
+      "close": "Uždaryti",
+      "preview": "Peržiūra"
+    },
+    "preview": {
+      "continue": "Tęsti sąranką",
+      "description": "Šiuo metu esate peržiūros režime. Uždarius šį skirtuką, nustatymai bus atstatyti."
+    },
+    "privacy": {
+      "policy_link": "Privatumo politika"
+    }
   }
 }

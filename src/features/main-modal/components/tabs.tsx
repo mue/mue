@@ -57,10 +57,7 @@ function TabButton({
   const Icon = getIconComponent(label, t);
   const divided = DIVIDER_LABELS.some((key) => t(key) === label);
 
-  if (
-    label === t('modals.main.settings.sections.experimental.title') &&
-    getRawSetting('experimental') === 'false'
-  ) {
+  if (label === t('settings.experimental.title') && getRawSetting('experimental') === 'false') {
     return <hr className={divider} />;
   }
 
@@ -213,7 +210,7 @@ export function Tabs({
               <SearchInput
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder={t('widgets.search')}
+                placeholder={t('search.widget.placeholder')}
                 compact
               />
             )}
@@ -229,7 +226,7 @@ export function Tabs({
           ))}
           {query.trim() && visible.length === 0 && (
             <div className="px-4 py-8 text-center text-[14px] text-glass-foreground opacity-60">
-              {t('widgets.weather.not_found')}
+              {t('weather.widget.not_found')}
             </div>
           )}
         </div>

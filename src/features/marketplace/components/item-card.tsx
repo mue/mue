@@ -119,7 +119,7 @@ export function ItemCard({
         </button>
       )}
       {sideloaded && (
-        <Hint label={t('modals.main.addons.sideload.title')}>
+        <Hint label={t('marketplace.library.sideload.title')}>
           <div className={cn('absolute top-3 z-2 grid', isAdded ? 'right-12' : 'right-3')}>
             <div className="flex size-7 cursor-help items-center justify-center rounded-full bg-[rgb(100_100_100/90%)] text-[16px] text-white">
               <MdOutlineUploadFile />
@@ -174,16 +174,14 @@ export function ItemCard({
         </span>
         {!isCurator && (
           <span className="text-[14px] text-glass-muted group-data-[view=list]/items:text-[13px]">
-            {t('modals.main.marketplace.by', { author: item.author ?? '' })}
+            {t('marketplace.by', { author: item.author ?? '' })}
           </span>
         )}
         {showChips && (
           <div className="mt-5 flex flex-row flex-wrap gap-2 group-data-[view=list]/items:ms-auto group-data-[view=list]/items:mt-0">
             {item.type && (
               <span className={cn(chip, 'border-[rgb(209_213_219/30%)] bg-white/10')}>
-                {typeKeys[item.type]
-                  ? t(`modals.main.marketplace.${typeKeys[item.type]!}`)
-                  : item.type}
+                {typeKeys[item.type] ? t(`marketplace.${typeKeys[item.type]!}`) : item.type}
               </span>
             )}
             {collection && !onCollection && !isAdded && (

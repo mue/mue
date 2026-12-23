@@ -22,21 +22,19 @@ export function FolderTaggingModal({ files, onConfirm, onCancel }: Props) {
   return (
     <div className={smallModal}>
       <div className={modalHeader}>
-        <span className={titleStyle}>
-          {t('modals.main.settings.sections.background.source.tag_images')}
-        </span>
+        <span className={titleStyle}>{t('background.settings.source.tag_images')}</span>
         <button
           type="button"
           className="grid cursor-pointer place-items-center rounded-[12px] border-none bg-transparent p-[0.5em] text-glass-foreground outline-none transition duration-500 hover:bg-modal-active [&_svg]:text-[2em]"
           onClick={onCancel}
-          aria-label={t('modals.main.settings.buttons.cancel')}
+          aria-label={t('common.actions.cancel')}
         >
           <MdClose />
         </button>
       </div>
       <div className="p-5">
         <p className={cn(subtitleStyle, 'mb-5')}>
-          {t('modals.main.settings.sections.background.source.tag_description', {
+          {t('background.settings.source.tag_description', {
             count: files.length,
           })}
         </p>
@@ -45,12 +43,12 @@ export function FolderTaggingModal({ files, onConfirm, onCancel }: Props) {
             htmlFor="folder-name"
             className="text-[12px] font-medium tracking-[0.5px] text-glass-muted uppercase"
           >
-            {t('modals.main.settings.sections.background.source.folder_name')}
+            {t('background.settings.source.folder_name')}
           </label>
           <input
             id="folder-name"
             type="text"
-            placeholder={t('modals.main.settings.sections.background.source.folder_placeholder')}
+            placeholder={t('background.settings.source.folder_placeholder')}
             value={folder}
             onChange={(event) => setFolder(event.target.value)}
             onKeyDown={(event) => {
@@ -62,16 +60,8 @@ export function FolderTaggingModal({ files, onConfirm, onCancel }: Props) {
         </div>
       </div>
       <div className={modalFooter}>
-        <Button
-          type="settings"
-          onClick={onCancel}
-          label={t('modals.main.settings.buttons.cancel')}
-        />
-        <Button
-          type="settings"
-          onClick={confirm}
-          label={t('modals.main.settings.buttons.continue')}
-        />
+        <Button type="settings" onClick={onCancel} label={t('common.actions.cancel')} />
+        <Button type="settings" onClick={confirm} label={t('common.actions.continue')} />
       </div>
     </div>
   );

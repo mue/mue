@@ -15,7 +15,7 @@ export function setDefaultSettings(reset = false) {
   for (const { name, value } of defaultSettings) setRawSetting(name, String(value));
 
   setRawSetting('language', browserLanguage() ?? 'en-GB');
-  setRawSetting('tabName', t('tabname'));
+  setRawSetting('tabName', t('app.tab_name'));
 
   if (reset) {
     setRawSetting('showWelcome', 'false');

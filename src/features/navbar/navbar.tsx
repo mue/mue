@@ -22,7 +22,7 @@ export function Navbar({ openModal }: { openModal: (modal: string) => void }) {
   const todo = useSetting('todoEnabled');
   const apps = useSetting('appsEnabled');
   const refresh = useSetting('refresh');
-  const settingsLabel = t('modals.main.navbar.settings');
+  const settingsLabel = t('app.tabs.settings');
 
   const navbar = (
     <div className="navbar-container absolute top-4 right-4 flex flex-col">

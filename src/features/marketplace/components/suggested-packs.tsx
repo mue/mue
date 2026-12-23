@@ -21,10 +21,7 @@ export function SuggestedPacks({ category, limit = 4, minToShow = 2 }: Props) {
 
   if (!suggestions?.length) return null;
 
-  const section =
-    category === 'quote_packs'
-      ? 'modals.main.settings.sections.quote'
-      : 'modals.main.settings.sections.background';
+  const quotes = category === 'quote_packs';
 
   const install = async (item: MarketplaceItem) => {
     const id = item.id || item.name;
@@ -50,15 +47,23 @@ export function SuggestedPacks({ category, limit = 4, minToShow = 2 }: Props) {
     <>
       <Row final={false}>
         <Content
-          title={t(`${section}.suggested_packs_title`)}
-          subtitle={t(`${section}.suggested_packs_subtitle`)}
+          title={
+            quotes
+              ? t('quote.settings.suggested_packs.title')
+              : t('background.settings.suggested_packs.title')
+          }
+          subtitle={
+            quotes
+              ? t('quote.settings.suggested_packs.description')
+              : t('background.settings.suggested_packs.description')
+          }
         />
         <Action>
           <Button
             type="settings"
             onClick={() => navigate(`/discover/${category}`)}
             icon={<MdExplore />}
-            label={t(`${section}.explore_all`)}
+            label={quotes ? t('quote.settings.explore_all') : t('background.settings.explore_all')}
           />
         </Action>
       </Row>

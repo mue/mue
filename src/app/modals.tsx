@@ -188,7 +188,7 @@ export function Modals() {
             }}
             className="mainModal fixed top-1/2 flex items-start left-1/2 z-99 h-[80vh] w-[clamp(60vw,1400px,90vw)] -translate-1/2 overflow-hidden rounded-[12px] bg-background text-glass-foreground shadow-[0_0_20px_rgb(0_0_0/30%)] outline-none backdrop-blur-[16px] backdrop-saturate-180 select-none duration-400 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95"
           >
-            <Dialog.Title className="sr-only">{t('modals.main.navbar.settings')}</Dialog.Title>
+            <Dialog.Title className="sr-only">{t('app.tabs.settings')}</Dialog.Title>
             <Suspense fallback={null}>
               <MainModal modalClose={closeMain} deepLinkData={deepLinkData} />
             </Suspense>

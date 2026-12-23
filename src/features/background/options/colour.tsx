@@ -17,7 +17,7 @@ export function ColourSettings() {
 
   return (
     <Row final>
-      <Content title={t('modals.main.settings.sections.background.source.custom_colour')} />
+      <Content title={t('background.settings.source.custom_colour')} />
       <Action>
         <ColorPicker
           value={colour}
@@ -40,7 +40,7 @@ export function ColourSettings() {
             className="flex cursor-pointer items-center gap-[15px] rounded-[8px] border-0 bg-modal-secondary px-3 py-2 font-[inherit] text-[14px] text-[#ff5c25] transition-all duration-200 hover:-translate-y-px hover:bg-(--glass-button-hover) [&_svg]:text-[16px]"
           >
             <MdRefresh />
-            {t('modals.main.settings.buttons.reset')}
+            {t('common.actions.reset')}
           </button>
         </div>
       </Action>

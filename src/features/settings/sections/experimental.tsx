@@ -13,22 +13,14 @@ export function ExperimentalOptions() {
 
   return (
     <>
-      <span className={mainTitleStyle}>
-        {t('modals.main.settings.sections.experimental.title')}
-      </span>
-      <span className={subtitleStyle}>
-        {t('modals.main.settings.sections.experimental.warning')}
-      </span>
+      <span className={mainTitleStyle}>{t('settings.experimental.title')}</span>
+      <span className={subtitleStyle}>{t('settings.experimental.warning')}</span>
       <Row>
-        <Content title={t('modals.main.settings.sections.experimental.developer')} />
+        <Content title={t('settings.experimental.developer')} />
         <Action>
-          <Checkbox
-            name="debug"
-            text={t('modals.main.settings.sections.experimental.debug_hotkey')}
-            element=".other"
-          />
+          <Checkbox name="debug" text={t('settings.experimental.debug_hotkey')} element=".other" />
           <Slider
-            title={t('modals.main.settings.sections.experimental.debug_timeout')}
+            title={t('settings.experimental.debug_timeout')}
             name="debugtimeout"
             min="0"
             max="5000"
@@ -39,25 +31,23 @@ export function ExperimentalOptions() {
           />
           <Button
             type="settings"
-            onClick={() => toast(t('modals.main.settings.sections.experimental.toast_success'))}
-            label={t('modals.main.settings.sections.experimental.normal_toast')}
+            onClick={() => toast(t('settings.experimental.toast_success'))}
+            label={t('settings.experimental.normal_toast')}
           />
           <Button
             type="settings"
-            onClick={() =>
-              toast.success(t('modals.main.settings.sections.experimental.toast_success'))
-            }
-            label={t('modals.main.settings.sections.experimental.achievement_toast')}
+            onClick={() => toast.success(t('settings.experimental.toast_success'))}
+            label={t('settings.experimental.achievement_toast')}
           />
         </Action>
       </Row>
       <Row final>
-        <Content title={t('modals.main.settings.sections.experimental.data_section')} />
+        <Content title={t('settings.experimental.data_section')} />
         <Action>
           <Button
             type="settings"
             onClick={() => clearSettings()}
-            label={t('modals.main.settings.sections.experimental.clear_localstorage')}
+            label={t('settings.experimental.clear_localstorage')}
           />
         </Action>
       </Row>

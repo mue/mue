@@ -79,13 +79,13 @@ export async function initI18n() {
 export async function changeLanguage(code: string) {
   const language = normalizeLanguage(code);
   const tabName = getRawSetting('tabName');
-  const previousDefault = t('tabname');
+  const previousDefault = t('app.tab_name');
 
   await apply(language);
 
   if (!tabName || tabName === previousDefault) {
-    setRawSetting('tabName', t('tabname'));
-    document.title = t('tabname');
+    setRawSetting('tabName', t('app.tab_name'));
+    document.title = t('app.tab_name');
   }
   setRawSetting('language', language);
   removeRawSetting('currentWeather');

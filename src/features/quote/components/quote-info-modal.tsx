@@ -52,7 +52,7 @@ export default function QuoteInfoModal({ modalClose, quoteData }: Props) {
   const source =
     kind === 'pack' && quoteData.packName
       ? quoteData.packName
-      : t(`widgets.quote.info.source_${kind}`);
+      : t(`quote.widget.info.source_${kind}`);
 
   const openPack = (packId: string) => {
     modalClose();
@@ -62,13 +62,13 @@ export default function QuoteInfoModal({ modalClose, quoteData }: Props) {
   return (
     <div className="flex w-[550px] flex-col gap-[15px] bg-modal-secondary p-[15px]">
       <div className="flex items-center justify-between">
-        <h4 className="m-0 cursor-pointer text-[1.25rem]">{t('widgets.quote.info.title')}</h4>
-        <Hint label={t('modals.welcome.buttons.close')}>
+        <h4 className="m-0 cursor-pointer text-[1.25rem]">{t('quote.widget.info.title')}</h4>
+        <Hint label={t('welcome.buttons.close')}>
           <div className="relative grid">
             <button
               type="button"
               onClick={modalClose}
-              aria-label={t('modals.welcome.buttons.close')}
+              aria-label={t('welcome.buttons.close')}
               className="grid cursor-pointer place-items-center rounded-[8px] border-0 bg-transparent p-2 text-inherit transition-[background] duration-200 hover:bg-modal-active [&_svg]:text-[1.5rem]"
             >
               <MdClose />
@@ -84,21 +84,21 @@ export default function QuoteInfoModal({ modalClose, quoteData }: Props) {
             </div>
             <div className="flex-1 wrap-break-word">
               <p className="m-0 text-[0.9rem] leading-[1.5] text-glass-foreground">
-                {t('widgets.quote.info.warning')}
+                {t('quote.widget.info.warning')}
               </p>
             </div>
           </div>
         )}
         <div className="grid grid-cols-2 gap-3">
-          <InfoRow icon={<MdCategory />} label={t('widgets.quote.info.type')}>
-            {t(`widgets.quote.info.type_${kind}`)}
+          <InfoRow icon={<MdCategory />} label={t('quote.widget.info.type')}>
+            {t(`quote.widget.info.type_${kind}`)}
           </InfoRow>
           {quoteData.realAuthor && quoteData.realAuthor !== quoteData.author && (
-            <InfoRow icon={<MdPerson />} label={t('widgets.quote.info.original_author')}>
+            <InfoRow icon={<MdPerson />} label={t('quote.widget.info.original_author')}>
               {quoteData.realAuthor}
             </InfoRow>
           )}
-          <InfoRow icon={<MdSource />} label={t('widgets.quote.info.source')}>
+          <InfoRow icon={<MdSource />} label={t('quote.widget.info.source')}>
             {quoteData.packId ? (
               <button
                 type="button"
@@ -113,26 +113,26 @@ export default function QuoteInfoModal({ modalClose, quoteData }: Props) {
             )}
           </InfoRow>
           {quoteData.authorOccupation && quoteData.authorOccupation !== 'Unknown' && (
-            <InfoRow icon={<MdPerson />} label={t('widgets.quote.info.occupation')}>
+            <InfoRow icon={<MdPerson />} label={t('quote.widget.info.occupation')}>
               {quoteData.authorOccupation}
             </InfoRow>
           )}
           {quoteData.authorlink && (
-            <InfoRow icon={<MdSource />} label={t('widgets.quote.info.wikipedia')}>
+            <InfoRow icon={<MdSource />} label={t('quote.widget.info.wikipedia')}>
               <a
                 href={quoteData.authorlink}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={link}
               >
-                {t('widgets.quote.info.view_article')}
+                {t('quote.widget.info.view_article')}
                 <HiMiniArrowUpRight />
               </a>
             </InfoRow>
           )}
         </div>
         <div className="flex justify-end border-0 border-t border-solid border-modal-active pt-4">
-          <Button type="settings" onClick={modalClose} label={t('modals.welcome.buttons.close')} />
+          <Button type="settings" onClick={modalClose} label={t('welcome.buttons.close')} />
         </div>
       </div>
     </div>

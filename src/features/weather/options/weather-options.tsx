@@ -25,37 +25,33 @@ export function WeatherOptions() {
 
   return (
     <>
-      <Header
-        title={t('modals.main.settings.sections.weather.title')}
-        setting="weatherEnabled"
-        visibilityToggle
-      />
+      <Header title={t('weather.settings.title')} setting="weatherEnabled" visibilityToggle />
       <PreferencesWrapper setting="weatherEnabled" zoomSetting="zoomWeather" visibilityToggle>
         <Row>
-          <Content title={t('modals.main.settings.sections.weather.widget_type')} />
+          <Content title={t('weather.settings.widget_type.title')} />
           <Action>
             <Dropdown
-              label={t('modals.main.settings.sections.time.type')}
+              label={t('time.settings.type.title')}
               name="weatherType"
               items={(['basic', 'standard', 'expanded', 'custom'] as const).map((key, index) => ({
                 value: String(index + 1),
-                text: t(`modals.main.settings.sections.weather.options.${key}`),
+                text: t(`weather.settings.widget_type.options.${key}`),
               }))}
             />
           </Action>
         </Row>
         <Row>
-          <Content title={t('modals.main.settings.sections.weather.location')} />
+          <Content title={t('weather.settings.location')} />
           <Action>
             <LocationSearch
-              label={t('modals.main.settings.sections.weather.location')}
+              label={t('weather.settings.location')}
               name="location"
-              placeholder={t('modals.main.settings.sections.weather.location_placeholder')}
+              placeholder={t('weather.settings.location_placeholder')}
             />
           </Action>
         </Row>
         <Row final={!custom}>
-          <Content title={t('modals.main.settings.sections.weather.temp_format.title')} />
+          <Content title={t('weather.settings.temp_format.title')} />
           <Action>
             <Radio
               name="tempformat"
@@ -66,7 +62,7 @@ export function WeatherOptions() {
                   ['kelvin', 'K'],
                 ] as const
               ).map(([value, unit]) => ({
-                name: `${t(`modals.main.settings.sections.weather.temp_format.${value}`)} (${unit})`,
+                name: `${t(`weather.settings.temp_format.options.${value}`)} (${unit})`,
                 value,
               }))}
             />
@@ -74,13 +70,13 @@ export function WeatherOptions() {
         </Row>
         {custom && (
           <Row final>
-            <Content title={t('modals.main.settings.sections.weather.custom_settings')} />
+            <Content title={t('weather.settings.custom_settings')} />
             <Action>
               {extras.map(([name, key]) => (
                 <Checkbox
                   key={name}
                   name={name}
-                  text={t(`modals.main.settings.sections.weather.extra_info.${key}`)}
+                  text={t(`weather.settings.extra_info.${key}`)}
                   disabled={name === 'windDirection' && windSpeedOff}
                 />
               ))}

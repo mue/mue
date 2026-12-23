@@ -10,7 +10,7 @@ export function SidebarToggle({
   onToggle: () => void;
 }) {
   const t = useT();
-  const label = collapsed ? t('modals.main.sidebar.expand') : t('modals.main.sidebar.collapse');
+  const label = collapsed ? t('app.sidebar.expand') : t('app.sidebar.collapse');
 
   return (
     <Hint label={label} side="right">

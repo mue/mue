@@ -1,18 +1,20 @@
 {
-  "tabname": "Tab mới",
-  "widgets": {
-    "greeting": {
-      "morning": "Chào buổi sáng",
+  "app": {
+    "tab_name": "Tab mới"
+  },
+  "greeting": {
+    "widget": {
       "afternoon": "Chào buổi chiều",
-      "evening": "Chào buổi tối"
+      "evening": "Chào buổi tối",
+      "morning": "Chào buổi sáng"
     }
   },
-  "modals": {
-    "main": {
-      "addons": {
-        "sort": {
-          "newest": "Installed (Newest)",
-          "a_z": "Alphabetical (A-Z)"
+  "marketplace": {
+    "library": {
+      "sort": {
+        "options": {
+          "a_z": "Alphabetical (A-Z)",
+          "newest": "Installed (Newest)"
         }
       }
     }

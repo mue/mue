@@ -1,7 +1,7 @@
 import { toast } from 'react-toastify';
 import { t } from '@/lib/i18n';
 import { getSetting, setSetting, type StatsData } from '@/lib/settings';
-import { getLocalisedAchievementData, newAchievements } from '@/features/stats/api/achievements';
+import { achievementText, newAchievements } from '@/features/stats/api/achievements';
 import { logEvent } from '@/features/stats/api/event-log';
 import {
   addXp,
@@ -21,20 +21,17 @@ export const getProgress = (): StatsProgress => ({
   ...getSetting('statsProgress'),
 });
 
-async function announceAchievements(stats: StatsData) {
+function announceAchievements(stats: StatsData) {
   if (getSetting('showWelcome')) return;
   for (const achievement of newAchievements(stats)) {
-    const { name } = await getLocalisedAchievementData(achievement.id);
-    toast.info(
-      `🏆 ${t('modals.main.settings.sections.stats.achievement_unlocked', { name })}`,
-      quiet,
-    );
+    const { name } = achievementText(achievement.id);
+    toast.info(`🏆 ${t('stats.settings.achievement_unlocked', { name })}`, quiet);
   }
 }
 
 function record(type: string, name: string, stats: StatsData) {
   setSetting('statsData', stats);
-  void announceAchievements(stats);
+  announceAchievements(stats);
 
   const now = new Date();
   const streaked = updateStreak(getProgress(), now);
@@ -42,10 +39,7 @@ function record(type: string, name: string, stats: StatsData) {
   const { progress, levelled } = addXp(streaked, xp);
   setSetting('statsProgress', progress);
   if (levelled && !getSetting('showWelcome')) {
-    toast.info(
-      `🎉 ${t('modals.main.settings.sections.stats.level_up', { level: progress.level })}`,
-      quiet,
-    );
+    toast.info(`🎉 ${t('stats.settings.level_up', { level: progress.level })}`, quiet);
   }
 
   logEvent({ type, name, timestamp: now.getTime(), xp, tabId }).catch((error) =>

@@ -1,14 +1,14 @@
 {
-  "tabname": "Νέα καρτέλα",
-  "branding": {
-    "name": "Μιου"
+  "app": {
+    "name": "Μιου",
+    "tab_name": "Νέα καρτέλα"
   },
-  "modals": {
-    "main": {
-      "addons": {
-        "sort": {
-          "newest": "Installed (Newest)",
-          "a_z": "Alphabetical (A-Z)"
+  "marketplace": {
+    "library": {
+      "sort": {
+        "options": {
+          "a_z": "Alphabetical (A-Z)",
+          "newest": "Installed (Newest)"
         }
       }
     }

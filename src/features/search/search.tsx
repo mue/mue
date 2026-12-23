@@ -86,8 +86,8 @@ export function Search({ preview = false }: { preview?: boolean }) {
         <div className="mt-px mr-2.5 flex gap-2.5">
           {voiceSearch && (
             <IconButton
-              label={t('modals.main.settings.sections.search.voice_search')}
-              aria-label={t('common.microphone_search')}
+              label={t('search.settings.voice_search')}
+              aria-label={t('search.widget.voice')}
               className={buttonClass}
               onClick={startVoiceSearch}
             >
@@ -98,8 +98,8 @@ export function Search({ preview = false }: { preview?: boolean }) {
         <form onSubmit={submit} className="flex flex-row justify-start rounded-xl">
           <div className="mt-px mr-2.5 flex gap-2.5">
             <IconButton
-              label={t('widgets.search')}
-              aria-label={t('common.search_label')}
+              label={t('search.widget.placeholder')}
+              aria-label={t('search.widget.label')}
               className={buttonClass}
               type="submit"
             >
@@ -110,7 +110,7 @@ export function Search({ preview = false }: { preview?: boolean }) {
             ref={input}
             type="text"
             id={preview ? undefined : 'searchtext'}
-            placeholder={t('widgets.search')}
+            placeholder={t('search.widget.placeholder')}
             className="glass border-none py-2.5 pr-0 pl-5 text-[1.2rem] outline-none placeholder:text-glass-foreground"
           />
         </form>

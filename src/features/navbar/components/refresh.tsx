@@ -17,8 +17,8 @@ export function Refresh() {
   const t = useT();
   const option = useSetting('refreshOption');
   const language = useSetting('language');
-  const quote = t('modals.main.settings.sections.quote.title');
-  const background = t('modals.main.settings.sections.background.title');
+  const quote = t('quote.settings.title');
+  const background = t('background.settings.title');
   const subtitle =
     option === 'background'
       ? background
@@ -29,11 +29,11 @@ export function Refresh() {
               style: 'long',
               type: 'conjunction',
             }).format([quote, background])
-          : t('modals.main.settings.sections.appearance.navbar.refresh_options.page');
+          : t('navbar.settings.refresh.options.page');
 
   return (
     <NavbarButton
-      label={t('widgets.navbar.tooltips.refresh')}
+      label={t('navbar.widget.tooltips.refresh')}
       subtitle={subtitle}
       onClick={() => refresh(option)}
     >

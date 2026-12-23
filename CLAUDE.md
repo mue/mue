@@ -19,9 +19,7 @@ bun run typecheck        # tsc --noEmit
 bun run lint             # oxlint
 bun run lint:fix         # Auto-fix lint issues
 bun run format           # Format with oxfmt (format:check in CI)
-bun run translations     # Prune locale files against en-GB.json (drops removed keys and copied English)
-bun run translations:percentages  # Update translation completion stats
-bun run translations:unused       # Find unused translation keys
+bun run translations     # Prune and sort locale files, update completion percentages, list unused keys
 ```
 
 Build outputs: `build/chrome-mv3/`, `build/firefox-mv3/`, `build/safari-mv3/` (copied into `safari/Mue Extension/Resources/`), the zips `build/chrome-<version>.zip` and `build/firefox-<version>.zip`, and `dist/` for the web build. `wxt.config.ts` generates each browser's manifest, taking the version from `package.json`. `vite.config.ts` is only the web build.
@@ -108,6 +106,8 @@ Class names such as `greeting`, `clock` and `quotediv` carry no styles but stay 
 One i18next instance. English (`en-GB.json`) is bundled and is the fallback for every missing string; other locales load on demand. Locale codes are BCP 47 (`en-GB`, `zh-Hant`); only `public/_locales` keeps the browser's underscore names.
 
 - `useT()` in components, `t()` everywhere else; `useLanguage()` for the current code
+- Keys are grouped by feature: `<feature>.widget.*` for the new tab, `<feature>.settings.*` for its settings section, `settings.*` for settings-only sections (appearance, advanced, about...), `app.*` for the shell, `common.*` for shared words, `toasts.*`. Achievements live under `stats.achievements.<id>`
+- A setting row is `{ title, description }`; dropdown and radio choices go under `options`
 - Keys are typed from `en-GB.json` (`i18next.d.ts`), so an unknown key fails the typecheck. Write keys literally, or build them from typed unions; `TranslationKey` types a key held in data
 - Placeholders are `{name}`; plurals use `_one` / `_other` keys with `t(key, { count })`
 - `changeLanguage(code)` switches language; the saved `language` setting is followed too, so imports and sync apply
@@ -128,10 +128,10 @@ No emojis in console logs, placeholders, or code strings. Exception: user-facing
 
 ### All user-visible strings must use i18n
 
-Never hardcode user-facing text. Use `const t = useT(); t('widgets.greeting.morning')` in components, or `t()` from `@/lib/i18n` elsewhere. Console logs don't need i18n.
+Never hardcode user-facing text. Use `const t = useT(); t('greeting.widget.morning')` in components, or `t()` from `@/lib/i18n` elsewhere. Console logs don't need i18n.
 
 ### Translation workflow
-Add or change strings in `src/i18n/locales/en-GB.json` (the base file) only; other locales come from Weblate. Locale files hold only real translations, never copied English. Run `bun run translations` after removing or renaming keys.
+Add or change strings in `src/i18n/locales/en-GB.json` (the base file) only; other locales come from Weblate. Locale files hold only real translations, never copied English. Run `bun run translations` after adding, removing or renaming keys: it keeps every file sorted alphabetically and reports keys nothing uses.
 
 ### Naming conventions
 Concise names without redundant prefixes. `const [open, setOpen] = useState(false)` not `const [isOpen, setIsOpen]`. Exception: `is` prefix is fine for boolean-returning functions (`isValid()`), `has` prefix for boolean properties.

@@ -200,7 +200,7 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
           <div className="flex flex-col gap-1">
             <h2 className="m-0 text-[20px] font-semibold">{title}</h2>
             <span className="flex flex-wrap items-center gap-2 text-[14px] text-black/60 dark:text-white/60">
-              {pack.author && t('modals.main.marketplace.by', { author: pack.author })}
+              {pack.author && t('marketplace.by', { author: pack.author })}
               {pack.version && (
                 <span className="rounded-[4px] bg-black/5 px-2 py-0.5 text-[12px] font-medium dark:bg-white/10">
                   v{pack.version}
@@ -216,8 +216,8 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
               >
                 {isEnabled ? <MdCheckCircle /> : <MdCancel />}
                 {isEnabled
-                  ? t('modals.main.settings.sections.background.photo_pack_settings.enabled')
-                  : t('modals.main.settings.sections.background.photo_pack_settings.disabled')}
+                  ? t('background.settings.photo_pack_settings.enabled')
+                  : t('background.settings.photo_pack_settings.disabled')}
               </span>
             </span>
           </div>
@@ -236,10 +236,10 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
           <div className="flex items-center gap-2 rounded-[8px] border border-solid border-[rgb(244_67_54/30%)] bg-[rgb(244_67_54/10%)] px-4 py-3 text-[14px] text-[#f44336] [&_svg]:shrink-0 [&_svg]:text-[20px]">
             <MdWarning />
             <span>
-              {t('modals.main.settings.sections.background.photo_pack_settings.incomplete', {
+              {t('background.settings.photo_pack_settings.incomplete', {
                 fields: missing
                   .map((field) =>
-                    t('modals.main.settings.sections.background.photo_pack_settings.required', {
+                    t('background.settings.photo_pack_settings.required', {
                       field: field.label,
                     }),
                   )
@@ -259,7 +259,7 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
           <Button
             onClick={refresh}
             icon={<MdRefresh />}
-            label={t('modals.main.settings.sections.background.photo_pack_settings.refresh_photos')}
+            label={t('background.settings.photo_pack_settings.refresh_photos')}
             disabled={refreshing || !ready}
           />
         </div>

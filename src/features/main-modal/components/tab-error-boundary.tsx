@@ -13,16 +13,16 @@ function Fallback({ error }: { error: unknown }) {
     <div className={emptyItems}>
       <div className={emptyNewMessage}>
         <MdErrorOutline />
-        <span className={titleStyle}>{t('modals.main.error_boundary.title')}</span>
-        <span className={subtitleStyle}>{t('modals.main.error_boundary.message')}</span>
+        <span className={titleStyle}>{t('app.tab_error.title')}</span>
+        <span className={subtitleStyle}>{t('app.tab_error.message')}</span>
         <div className="flex flex-row items-center gap-[30px]">
           {reported ? (
-            <span className={subtitleStyle}>{t('modals.main.error_boundary.sent')}</span>
+            <span className={subtitleStyle}>{t('app.tab_error.sent')}</span>
           ) : (
             <Button
               type="settings"
               icon={<MdErrorOutline />}
-              label={t('modals.main.error_boundary.report_error')}
+              label={t('app.tab_error.report_error')}
               onClick={() => {
                 captureException(error);
                 setReported(true);
@@ -32,7 +32,7 @@ function Fallback({ error }: { error: unknown }) {
           <Button
             type="settings"
             icon={<MdRefresh />}
-            label={t('modals.main.error_boundary.refresh')}
+            label={t('app.tab_error.refresh')}
             onClick={() => window.location.reload()}
           />
         </div>

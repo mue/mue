@@ -1,546 +1,598 @@
 {
-  "tabname": "Nova guia",
-  "widgets": {
-    "greeting": {
-      "morning": "Bom Dia",
-      "afternoon": "Boa Tarde",
-      "evening": "Boa noite",
-      "christmas": "Feliz Natal",
-      "newyear": "Feliz Ano Novo",
-      "halloween": "Feliz Dia das Bruxas",
-      "birthday": "Feliz Aniversário"
+  "app": {
+    "loading": "Carregando...",
+    "tab_error": {
+      "message": "Falha ao carregar este componente do Mue",
+      "refresh": "Atualizar",
+      "report_error": "Enviar relatório de erro",
+      "sent": "Enviei!",
+      "title": "Erro"
     },
-    "background": {
+    "tab_name": "Nova guia",
+    "tabs": {
+      "discover": "Mercado",
+      "library": "Complementos",
+      "settings": "Configurações"
+    }
+  },
+  "background": {
+    "settings": {
+      "api": {
+        "description": "Opções para obter uma imagem de um serviço externo (API)",
+        "title": "Configurações da API"
+      },
+      "buttons": {
+        "view": "Maximizar"
+      },
+      "categories": "Categorias",
+      "display": {
+        "description": "Alterar como as informações de plano de fundo e foto são carregadas",
+        "title": "Tela"
+      },
+      "effects": {
+        "blur": "Ajustar desfoque",
+        "brightness": "Ajustar o brilho",
+        "description": "Adicione efeitos às imagens de fundo",
+        "filters": {
+          "amount": "Quantidade de filtro",
+          "options": {
+            "contrast": "Contraste",
+            "grayscale": "Escala de cinza",
+            "invert": "Invertido",
+            "saturate": "Saturação",
+            "sepia": "Sépia"
+          },
+          "title": "Filtro de fundo"
+        },
+        "title": "efeitos"
+      },
+      "photo_information": "Mostrar informações da foto",
+      "show_map": "Mostrar mapa de localização nas informações da foto, se disponível",
+      "source": {
+        "add_background": "Adicionar plano de fundo",
+        "add_colour": "Adicionar cor",
+        "add_url": "Adicione URL",
+        "api": {
+          "title": "API de Planos de fundo"
+        },
+        "custom": {
+          "description": "Selecione imagens do seu computador",
+          "title": "Imagens personalizadas"
+        },
+        "custom_background": "Plano de fundo personalizado",
+        "custom_colour": "Cor de fundo personalizada",
+        "description": "Selecione de onde obter as imagens de plano de fundo",
+        "disabled": "Desativado",
+        "drop_to_upload": "Solte para carregar",
+        "formats": "Formatos disponíveis: {list}",
+        "loop_video": "Vídeo em loop",
+        "mute_video": "mutar vídeo",
+        "quality": {
+          "options": {
+            "datasaver": "Economizar dados",
+            "high": "Alta qualidade",
+            "normal": "qualidade normal"
+          },
+          "title": "Qualidade"
+        },
+        "remove": "Remover imagem",
+        "select": "Ou selecione",
+        "title": "Fonte",
+        "upload": "Carregar"
+      },
+      "title": "Plano de fundo",
+      "transition": "Transição gradual",
+      "type": {
+        "options": {
+          "custom_colour": "Cor/gradiente personalizados",
+          "custom_image": "Imagem personalizada",
+          "random_colour": "cor aleatória",
+          "random_gradient": "Gradiente aleatório"
+        },
+        "title": "Tipo"
+      },
+      "unsplash": {
+        "description": "Selecione as coleções que deseja usar como plano de fundo",
+        "id": {
+          "title": "ID(s) da coleção"
+        },
+        "title": "Coleções Unsplash"
+      }
+    },
+    "widget": {
+      "camera": "Câmera",
+      "category": "Categoria",
+      "confirm": "Confirmar",
       "credit": "Foto por",
-      "information": "Informação",
       "download": "Baixar",
       "downloads": "Baixados",
-      "views": "Visualizações",
-      "likes": "Curtidas",
-      "location": "Localização",
-      "camera": "Câmera",
-      "resolution": "Resolução",
-      "source": "Fonte",
-      "category": "Categoria",
       "exclude": "Não mostrar novamente",
       "exclude_confirm": "Tem certeza de que não deseja ver esta imagem novamente?\nNota: se você não gosta de imagens \"{category}\", pode desmarcar a categoria nas configurações de origem do plano de fundo.",
-      "confirm": "Confirmar"
+      "likes": "Curtidas",
+      "location": "Localização",
+      "source": "Fonte",
+      "views": "Visualizações"
+    }
+  },
+  "common": {
+    "actions": {
+      "export": "Exportar",
+      "import": "Importar",
+      "reset": "Redefinir"
+    }
+  },
+  "date": {
+    "settings": {
+      "day_of_week": "Dia da semana",
+      "long_format": "formato longo",
+      "ordinal": "Data nth",
+      "short_format": "formato curto",
+      "short_separator": {
+        "options": {
+          "dash": "Traço",
+          "dots": "pontos",
+          "gaps": "Traço espaçado",
+          "slashes": "Barras"
+        },
+        "title": "Separador curto"
+      },
+      "title": "Data",
+      "type": {
+        "description": "Se a data deve ser exibida em forma longa ou abreviada",
+        "options": {
+          "long": "Longo",
+          "short": "Curto"
+        }
+      },
+      "type_settings": "Exibir configurações e formato para o tipo de data selecionado",
+      "week_number": "Número da semana"
     },
-    "search": "Pesquisar",
-    "quicklinks": {
-      "new": "Novo link",
-      "edit": "Editar Link",
-      "name": "Nome",
-      "icon": "Ícone (opcional)",
-      "add": "Adicionar",
-      "name_error": "Deve fornecer o nome",
-      "url_error": "Forneça uma URL"
-    },
-    "date": {
+    "widget": {
       "week": "Semana"
+    }
+  },
+  "greeting": {
+    "settings": {
+      "additional": "Configurações para a exibição de saudação",
+      "birthday": {
+        "description": "Mostrar uma mensagem de feliz aniversário quando for seu aniversário",
+        "title": "Aniversário"
+      },
+      "birthday_age": "idade de aniversário",
+      "birthday_date": "Data de nascimento",
+      "custom": "Eventos customizados",
+      "default": "Mensagem de saudação padrão",
+      "enable_events": "Mostrar mensagens em dias especiais",
+      "events": {
+        "description": "Controle eventos no Mue como aniversários.",
+        "title": "Eventos"
+      },
+      "name": "Nome para saudação",
+      "no_events": {
+        "description": "Adicionar Alguns Eventos"
+      },
+      "title": "Saudações"
     },
-    "weather": {
-      "not_found": "Não encontrado",
-      "meters": "{amount} metros",
-      "extra_information": "Informação extra",
-      "feels_like": "Parece {amount}"
+    "widget": {
+      "afternoon": "Boa Tarde",
+      "birthday": "Feliz Aniversário",
+      "christmas": "Feliz Natal",
+      "evening": "Boa noite",
+      "halloween": "Feliz Dia das Bruxas",
+      "morning": "Bom Dia",
+      "newyear": "Feliz Ano Novo"
+    }
+  },
+  "marketplace": {
+    "all": "Todos",
+    "by": "Por {author}",
+    "collections": "Coleções",
+    "library": {
+      "added": "Adicionado",
+      "check_updates": "Verifique se há atualizações",
+      "empty": {
+        "description": "Nenhum complemento está instalado",
+        "title": "Vazio"
+      },
+      "no_updates": "Nenhuma atualização disponível",
+      "sideload": {
+        "errors": {
+          "invalid_photos": "Objeto de fotos inválido",
+          "invalid_quotes": "Objeto de citações inválido",
+          "no_author": "Nenhum autor fornecido",
+          "no_name": "Nenhum nome fornecido",
+          "no_type": "Nenhum tipo fornecido"
+        },
+        "failed": "Falha ao carregar o complemento",
+        "title": "Carregar localmente"
+      },
+      "sort": {
+        "options": {
+          "a_z": "Alfabética (A-Z)",
+          "newest": "Instalado (mais recente)"
+        },
+        "title": "Organizar"
+      },
+      "updates_available": "Atualizações disponíveis {amount}"
     },
-    "quote": {
-      "link_tooltip": "Abrir na Wikipédia",
-      "share": "Compartilhar",
-      "copy": "Copiar",
-      "favourite": "Favorito",
-      "unfavourite": "Não favorito"
+    "offline": {
+      "description": "Conecte-se à Internet",
+      "title": "Parece que você está offline"
     },
-    "navbar": {
-      "tooltips": {
-        "refresh": "Atualizar"
+    "photo_packs": "Pacotes de fotos",
+    "preset_settings": "Configurações predefinidas",
+    "quote_packs": "Pacotes de citações"
+  },
+  "message": {
+    "settings": {
+      "add": "Adicionar mensagem",
+      "add_some": "Vá em frente e adicione alguns.",
+      "content": "Conteúdo da mensagem",
+      "messages": "Mensagens",
+      "no_messages": "Sem mensagens",
+      "title": "Mensagem"
+    }
+  },
+  "navbar": {
+    "settings": {
+      "additional": "Modifique o estilo da barra de navegação e quais botões você deseja exibir",
+      "apps_description": "Crie um atalho de seus outros sites comumente usados.",
+      "hover": "Exibir apenas ao passar o mouse",
+      "notes": "Notas",
+      "refresh": {
+        "description": "Escolha o que é atualizado quando você clica no botão de atualização",
+        "options": {
+          "none": "Nenhum",
+          "page": "Página"
+        },
+        "title": "Botão atualizar"
+      },
+      "title": "Barra de navegação",
+      "widgets": "Widgets da barra de navegação"
+    },
+    "widget": {
+      "apps": {
+        "no_apps": "Nenhum link encontrado",
+        "title": "Aplicações"
       },
       "notes": {
-        "title": "Notas",
-        "placeholder": "Digite aqui"
+        "placeholder": "Digite aqui",
+        "title": "Notas"
       },
       "todo": {
-        "title": "Tarefas",
-        "pin": "Fixar",
         "add": "Adicionar",
-        "no_todos": "Sem afazeres"
+        "no_todos": "Sem afazeres",
+        "pin": "Fixar",
+        "title": "Tarefas"
       },
-      "apps": {
-        "title": "Aplicações",
-        "no_apps": "Nenhum link encontrado"
+      "tooltips": {
+        "refresh": "Atualizar"
       }
     }
   },
-  "modals": {
-    "main": {
-      "title": "Opções",
-      "loading": "Carregando...",
-      "file_upload_error": "O arquivo tem mais de 2 MB",
-      "navbar": {
-        "settings": "Configurações",
-        "library": "Complementos",
-        "discover": "Mercado"
-      },
-      "error_boundary": {
-        "title": "Erro",
-        "message": "Falha ao carregar este componente do Mue",
-        "report_error": "Enviar relatório de erro",
-        "sent": "Enviei!",
-        "refresh": "Atualizar"
-      },
-      "settings": {
-        "enabled": "Habilitado",
-        "additional_settings": "Configurações adicionais",
-        "reminder": {
-          "title": "AVISO",
-          "message": "Para que todas as alterações ocorram, a página deve ser atualizada."
+  "quicklinks": {
+    "settings": {
+      "add_link": "Adicionar link",
+      "additional": "Configurações adicionais para exibição e funções de links rápidos",
+      "edit": "Editar",
+      "no_quicklinks": "Sem links rápidos",
+      "open_new": "Abrir em nova guia",
+      "style": {
+        "options": {
+          "icon": "Ícone",
+          "text_only": "Somente texto"
         },
-        "sections": {
-          "header": {
-            "more_info": "Mais informações",
-            "report_issue": "Relatório De Problema",
-            "enabled": "Escolha se deseja ou não mostrar este widget",
-            "size": "Controle deslizante para controlar o tamanho do widget"
-          },
-          "time": {
-            "title": "Hora",
-            "format": "Formato",
-            "type": "Modelo",
-            "type_subtitle": "Escolha se deseja exibir a hora em formato digital, analógico ou em uma porcentagem de duração do dia",
-            "digital": {
-              "subtitle": "Alterar a aparência do relógio digital",
-              "seconds": "Segundos",
-              "twentyfourhour": "24 Horas",
-              "twelvehour": "12 horas",
-              "zero": "Preenchimento com zeros"
-            },
-            "analogue": {
-              "title": "Analógico",
-              "subtitle": "Alterar a aparência do relógio analógico",
-              "second_hand": "Ponteiro dos segundos",
-              "minute_hand": "ponteiro dos minutos",
-              "hour_hand": "Ponteiro das horas",
-              "hour_marks": "Marcas de horas",
-              "minute_marks": "Marcas de minutos",
-              "round_clock": "Fundo arredondado"
-            },
-            "percentage_complete": "Porcentagem concluída",
-            "vertical_clock": {
-              "title": "Relógio Vertical",
-              "change_hour_colour": "Alterar a cor das horas",
-              "change_minute_colour": "Alterar a cor dos minutos",
-              "change_second_colour": "Mudar a cor do segundo texto"
-            }
-          },
-          "date": {
-            "title": "Data",
-            "week_number": "Número da semana",
-            "day_of_week": "Dia da semana",
-            "datenth": "Data nth",
-            "type": {
-              "short": "Curto",
-              "long": "Longo",
-              "subtitle": "Se a data deve ser exibida em forma longa ou abreviada"
-            },
-            "type_settings": "Exibir configurações e formato para o tipo de data selecionado",
-            "short_date": "Data curta",
-            "short_format": "formato curto",
-            "long_format": "formato longo",
-            "short_separator": {
-              "title": "Separador curto",
-              "dots": "pontos",
-              "dash": "Traço",
-              "gaps": "Traço espaçado",
-              "slashes": "Barras"
-            }
-          },
-          "quote": {
-            "title": "Citações",
-            "additional": "Outras configurações para personalizar o estilo do widget de citações",
-            "author_link": "link do autor",
-            "author_details": "Detalhes do autor",
-            "custom": "Citação personalizada",
-            "custom_subtitle": "Defina suas próprias citações personalizadas",
-            "no_quotes": "sem aspas",
-            "author": "Autor",
-            "custom_buttons": "Botões",
-            "custom_author": "Autor personalizado",
-            "author_img": "Mostrar imagem do autor",
-            "add": "Adicionar citação",
-            "source_subtitle": "Escolha de onde obter citações",
-            "buttons": {
-              "title": "Botões",
-              "subtitle": "Escolha quais botões mostrar na citação",
-              "copy": "Copiar",
-              "tweet": "Tweetar",
-              "favourite": "Favorito"
-            }
-          },
-          "greeting": {
-            "title": "Saudações",
-            "events": "Eventos",
-            "events_description": "Controle eventos no Mue como aniversários.",
-            "enable_events": "Mostrar mensagens em dias especiais",
-            "default": "Mensagem de saudação padrão",
-            "name": "Nome para saudação",
-            "birthday": "Aniversário",
-            "birthday_subtitle": "Mostrar uma mensagem de feliz aniversário quando for seu aniversário",
-            "birthday_age": "idade de aniversário",
-            "birthday_date": "Data de nascimento",
-            "additional": "Configurações para a exibição de saudação",
-            "custom": "Eventos customizados",
-            "month": "Mês",
-            "no_events_description": "Adicionar Alguns Eventos"
-          },
-          "background": {
-            "title": "Plano de fundo",
-            "transition": "Transição gradual",
-            "photo_information": "Mostrar informações da foto",
-            "show_map": "Mostrar mapa de localização nas informações da foto, se disponível",
-            "categories": "Categorias",
-            "buttons": {
-              "title": "Botões",
-              "view": "Maximizar",
-              "favourite": "Favorito",
-              "download": "Baixar"
-            },
-            "effects": {
-              "title": "efeitos",
-              "subtitle": "Adicione efeitos às imagens de fundo",
-              "blur": "Ajustar desfoque",
-              "brightness": "Ajustar o brilho",
-              "filters": {
-                "title": "Filtro de fundo",
-                "amount": "Quantidade de filtro",
-                "grayscale": "Escala de cinza",
-                "sepia": "Sépia",
-                "invert": "Invertido",
-                "saturate": "Saturação",
-                "contrast": "Contraste"
-              }
-            },
-            "type": {
-              "title": "Tipo",
-              "custom_image": "Imagem personalizada",
-              "custom_colour": "Cor/gradiente personalizados",
-              "random_colour": "cor aleatória",
-              "random_gradient": "Gradiente aleatório"
-            },
-            "unsplash": {
-              "title": "Coleções Unsplash",
-              "subtitle": "Selecione as coleções que deseja usar como plano de fundo",
-              "id": "ID(s) da coleção",
-              "id_subtitle": "Insira uma lista de IDs Unsplash separada por vírgula"
-            },
-            "source": {
-              "title": "Fonte",
-              "subtitle": "Selecione de onde obter as imagens de plano de fundo",
-              "api": "API de Planos de fundo",
-              "custom_background": "Plano de fundo personalizado",
-              "custom_colour": "Cor de fundo personalizada",
-              "upload": "Carregar",
-              "add_colour": "Adicionar cor",
-              "add_background": "Adicionar plano de fundo",
-              "drop_to_upload": "Solte para carregar",
-              "formats": "Formatos disponíveis: {list}",
-              "select": "Ou selecione",
-              "add_url": "Adicione URL",
-              "disabled": "Desativado",
-              "loop_video": "Vídeo em loop",
-              "mute_video": "mutar vídeo",
-              "quality": {
-                "title": "Qualidade",
-                "high": "Alta qualidade",
-                "normal": "qualidade normal",
-                "datasaver": "Economizar dados"
-              },
-              "custom_title": "Imagens personalizadas",
-              "custom_description": "Selecione imagens do seu computador",
-              "remove": "Remover imagem"
-            },
-            "display": "Tela",
-            "display_subtitle": "Alterar como as informações de plano de fundo e foto são carregadas",
-            "api": "Configurações da API",
-            "api_subtitle": "Opções para obter uma imagem de um serviço externo (API)"
-          },
-          "search": {
-            "title": "Pesquisar",
-            "additional": "Opções adicionais para exibição e funcionalidade do widget de pesquisa",
-            "voice_search": "Pesquisa por voz",
-            "dropdown": "Lista suspensa de pesquisa",
-            "focus": "Foco na guia aberta"
-          },
-          "weather": {
-            "title": "Tempo",
-            "location": "Localização",
-            "widget_type": "Tipo de widget",
-            "temp_format": {
-              "title": "Unidade de temperatura"
-            },
-            "extra_info": {
-              "title": "Informação extra",
-              "show_location": "Mostrar localização",
-              "show_description": "Mostrar descrição",
-              "weather_description": "Descrição do tempo",
-              "cloudiness": "Nebulosidade",
-              "humidity": "Umidade",
-              "visibility": "Visibilidade",
-              "wind_speed": "Velocidade do vento",
-              "wind_direction": "Direção do vento",
-              "min_temp": "Temperatura mínima",
-              "max_temp": "Temperatura máxima",
-              "atmospheric_pressure": "Pressão atmosférica"
-            },
-            "options": {
-              "basic": "básico",
-              "standard": "Padrão",
-              "expanded": "expandido",
-              "custom": "Personalizado"
-            },
-            "custom_settings": "Configurações personalizadas"
-          },
-          "quicklinks": {
-            "title": "Links Rápidos",
-            "additional": "Configurações adicionais para exibição e funções de links rápidos",
-            "open_new": "Abrir em nova guia",
-            "tooltip": "Dica de ferramenta",
-            "text_only": "Mostrar apenas texto",
-            "add_link": "Adicionar link",
-            "no_quicklinks": "Sem links rápidos",
-            "edit": "Editar",
-            "style": "Estilo",
-            "options": {
-              "icon": "Ícone",
-              "text_only": "Somente texto"
-            },
-            "styling": "Estilizar links rápidos",
-            "styling_description": "Personalizar a aparência dos Links rápidos"
-          },
-          "message": {
-            "title": "Mensagem",
-            "add": "Adicionar mensagem",
-            "messages": "Mensagens",
-            "text": "Texto",
-            "no_messages": "Sem mensagens",
-            "add_some": "Vá em frente e adicione alguns.",
-            "content": "Conteúdo da mensagem"
-          },
-          "appearance": {
-            "title": "Aparência",
-            "style": {
-              "title": "Estilo do widget",
-              "description": "Escolha entre os dois estilos, legado (ativado para usuários pré 7.0) e nosso estilo moderno e elegante.",
-              "legacy": "Legado",
-              "new": "Novo"
-            },
-            "theme": {
-              "title": "Tema",
-              "description": "Alterar o tema dos widgets e modais do Mue",
-              "light": "Claro",
-              "dark": "Escuro"
-            },
-            "navbar": {
-              "title": "Barra de navegação",
-              "widgets": "Widgets da barra de navegação",
-              "notes": "Notas",
-              "refresh": "Botão atualizar",
-              "refresh_subtitle": "Escolha o que é atualizado quando você clica no botão de atualização",
-              "hover": "Exibir apenas ao passar o mouse",
-              "additional": "Modifique o estilo da barra de navegação e quais botões você deseja exibir",
-              "refresh_options": {
-                "none": "Nenhum",
-                "page": "Página"
-              },
-              "apps_subtitle": "Crie um atalho de seus outros sites comumente usados."
-            },
-            "accessibility": {
-              "title": "Acessibilidade",
-              "description": "Configurações de acessibilidade para Mue",
-              "animations": "Animações",
-              "text_shadow": {
-                "title": "Sombra de texto do widget",
-                "new": "Novo",
-                "old": "Velho",
-                "none": "Nenhum"
-              },
-              "widget_zoom": "Zoom do widget",
-              "toast_duration": "Duração do Toast de notificação",
-              "milliseconds": "milissegundos"
-            }
-          },
-          "order": {
-            "title": "Ordem do widget"
-          },
-          "advanced": {
-            "title": "Avançado",
-            "offline_mode": "Modo offline",
-            "offline_subtitle": "Quando ativado, todos os pedidos de serviços online serão desativados.",
-            "data": "Dados",
-            "data_description": "Escolha se deseja exportar suas configurações do Mue para o computador, importar um arquivo de configurações existente ou redefinir suas configurações para os valores padrão",
-            "data_subtitle": "Gerencie seus dados no Mue.",
-            "reset_modal": {
-              "title": "AVISO",
-              "question": "Deseja redefinir o Mue?",
-              "information": "Isso excluirá todos os dados. Se você deseja manter seus dados e preferências, exporte-os primeiro.",
-              "cancel": "Cancelar"
-            },
-            "customisation": "Customização",
-            "custom_css": "CSS customizado",
-            "custom_css_subtitle": "Faça o estilo de Mue personalizado para você com Cascading Style Sheets (CSS).",
-            "custom_js": "JS personalizado",
-            "tab_name": "Nome da guia",
-            "tab_name_subtitle": "Mude o nome da aba que aparece no seu navegador",
-            "timezone": {
-              "title": "Fuso horário",
-              "subtitle": "Escolha um fuso horário na lista em vez do padrão automático do seu computador",
-              "automatic": "Automático"
-            },
-            "experimental_warning": "Observe que a equipe Mue não pode fornecer suporte se você tiver o modo experimental ativado. Desative-o primeiro e veja se o problema continua antes de entrar em contato com o suporte.",
-            "preview_data_disabled": {
-              "title": "Configurações de Dados Desativadas",
-              "description": "As configurações de dados estão desativadas no modo de visualização. Saia do modo de visualização para usar essa função."
-            }
-          },
-          "stats": {
-            "title": "Estatísticas",
-            "sections": {
-              "tabs_opened": "Abas abertas",
-              "backgrounds_favourited": "Planos de fundo favoritos",
-              "backgrounds_downloaded": "Planos de fundo baixados",
-              "quotes_favourited": "Citações favoritas",
-              "quicklinks_added": "Links rápidos adicionados",
-              "settings_changed": "Configurações alteradas",
-              "addons_installed": "Complementos instalados"
-            },
-            "usage": "Estatísticas de uso",
-            "achievements": "Conquistas",
-            "achievement_unlocked": "Conquista Desbloqueada: {name}",
-            "unlocked": "{count} Desbloqueado",
-            "locked": "Bloqueado",
-            "clear_modal": {
-              "question": "Deseja limpar suas estatísticas?",
-              "information": "Isso limpará todas as conquistas e estatísticas em uso."
-            }
-          },
-          "experimental": {
-            "warning": "Essas configurações não foram totalmente testadas/implementadas e podem não funcionar corretamente!",
-            "developer": "Desenvolvedor"
-          },
-          "language": {
-            "title": "Idioma",
-            "quote": "Idioma das citações"
-          },
-          "changelog": {
-            "title": "Registo de alterações",
-            "by": "Por {author}"
-          },
-          "about": {
-            "title": "Sobre",
-            "version": {
-              "title": "Versão",
-              "checking_update": "Verificando atualização",
-              "update_available": "Atualização disponível",
-              "no_update": "Nenhuma atualização disponível",
-              "offline_mode": "Não é possível verificar por atualizações no modo offline",
-              "error": {
-                "title": "Falha ao obter informações de atualização",
-                "description": "Ocorreu um erro"
-              }
-            },
-            "contact_us": "Contate-nos",
-            "support_mue": "Apoie Mue",
-            "support_subtitle": "Como o Mue é totalmente gratuito, contamos com doações para cobrir as contas do servidor e financiar o desenvolvimento",
-            "support_donate": "Doar",
-            "form_button": "Formulário",
-            "resources_used": {
-              "title": "Recursos usados",
-              "bg_images": "Imagens de plano de fundo offline"
-            },
-            "contributors": "Contribuintes",
-            "supporters": "Apoiadores",
-            "no_supporters": "Atualmente não há apoiadores do Mue",
-            "photographers": "Fotógrafos",
-            "curators": "Criadores de complemento"
-          }
-        },
-        "buttons": {
-          "reset": "Redefinir",
-          "import": "Importar",
-          "export": "Exportar"
-        }
+        "title": "Estilo"
       },
-      "marketplace": {
-        "by": "Por {author}",
-        "all": "Todos",
-        "photo_packs": "Pacotes de fotos",
-        "quote_packs": "Pacotes de citações",
-        "preset_settings": "Configurações predefinidas",
-        "collections": "Coleções",
-        "offline": {
-          "title": "Parece que você está offline",
-          "description": "Conecte-se à Internet"
-        }
+      "styling": {
+        "description": "Personalizar a aparência dos Links rápidos",
+        "title": "Estilizar links rápidos"
       },
-      "addons": {
-        "added": "Adicionado",
-        "check_updates": "Verifique se há atualizações",
-        "no_updates": "Nenhuma atualização disponível",
-        "updates_available": "Atualizações disponíveis {amount}",
-        "empty": {
-          "title": "Vazio",
-          "description": "Nenhum complemento está instalado"
-        },
-        "sideload": {
-          "title": "Carregar localmente",
-          "description": "Instale um complemento Mue que não esteja no mercado a partir do seu computador",
-          "failed": "Falha ao carregar o complemento",
-          "errors": {
-            "no_name": "Nenhum nome fornecido",
-            "no_author": "Nenhum autor fornecido",
-            "no_type": "Nenhum tipo fornecido",
-            "invalid_photos": "Objeto de fotos inválido",
-            "invalid_quotes": "Objeto de citações inválido"
-          }
-        },
-        "sort": {
-          "title": "Organizar",
-          "newest": "Instalado (mais recente)",
-          "a_z": "Alfabética (A-Z)"
-        }
-      }
+      "text_only": "Mostrar apenas texto",
+      "title": "Links Rápidos",
+      "tooltip": "Dica de ferramenta"
     },
-    "welcome": {
-      "sections": {
-        "privacy": {
-          "links": {
-            "privacy_policy": "Política de Privacidade"
-          }
-        }
-      },
+    "widget": {
+      "add": "Adicionar",
+      "edit": "Editar Link",
+      "name": "Nome",
+      "new": "Novo link",
+      "url_error": "Forneça uma URL"
+    }
+  },
+  "quote": {
+    "settings": {
+      "add": "Adicionar citação",
+      "additional": "Outras configurações para personalizar o estilo do widget de citações",
+      "author": "Autor",
+      "author_details": "Detalhes do autor",
+      "author_img": "Mostrar imagem do autor",
+      "author_link": "link do autor",
       "buttons": {
-        "preview": "Pré-visualizar",
-        "close": "Fechar"
+        "copy": "Copiar",
+        "description": "Escolha quais botões mostrar na citação",
+        "favourite": "Favorito",
+        "title": "Botões"
       },
-      "preview": {
-        "description": "Você está atualmente no modo de visualização. As configurações serão redefinidas ao fechar esta guia.",
-        "continue": "Continuar configuração"
+      "custom": {
+        "description": "Defina suas próprias citações personalizadas",
+        "title": "Citação personalizada"
+      },
+      "no_quotes": "sem aspas",
+      "source_description": "Escolha de onde obter citações",
+      "title": "Citações"
+    },
+    "widget": {
+      "copy": "Copiar",
+      "favourite": "Favorito",
+      "share": "Compartilhar",
+      "unfavourite": "Não favorito"
+    }
+  },
+  "search": {
+    "settings": {
+      "additional": "Opções adicionais para exibição e funcionalidade do widget de pesquisa",
+      "focus": "Foco na guia aberta",
+      "title": "Pesquisar",
+      "voice_search": "Pesquisa por voz"
+    },
+    "widget": {
+      "placeholder": "Pesquisar"
+    }
+  },
+  "settings": {
+    "about": {
+      "contact_us": "Contate-nos",
+      "contributors": "Contribuintes",
+      "curators": "Criadores de complemento",
+      "form_button": "Formulário",
+      "no_supporters": "Atualmente não há apoiadores do Mue",
+      "photographers": "Fotógrafos",
+      "resources_used": {
+        "bg_images": "Imagens de plano de fundo offline",
+        "title": "Recursos usados"
+      },
+      "support_description": "Como o Mue é totalmente gratuito, contamos com doações para cobrir as contas do servidor e financiar o desenvolvimento",
+      "support_donate": "Doar",
+      "support_mue": "Apoie Mue",
+      "supporters": "Apoiadores",
+      "title": "Sobre",
+      "version": {
+        "checking_update": "Verificando atualização",
+        "error": {
+          "description": "Ocorreu um erro",
+          "title": "Falha ao obter informações de atualização"
+        },
+        "no_update": "Nenhuma atualização disponível",
+        "offline_mode": "Não é possível verificar por atualizações no modo offline",
+        "title": "Versão",
+        "update_available": "Atualização disponível"
       }
     },
-    "share": {
-      "copy_link": "Copiar link"
+    "advanced": {
+      "custom_css": {
+        "description": "Faça o estilo de Mue personalizado para você com Cascading Style Sheets (CSS).",
+        "title": "CSS customizado"
+      },
+      "custom_js": "JS personalizado",
+      "customisation": "Customização",
+      "data": {
+        "description": "Gerencie seus dados no Mue.",
+        "details": "Escolha se deseja exportar suas configurações do Mue para o computador, importar um arquivo de configurações existente ou redefinir suas configurações para os valores padrão",
+        "title": "Dados"
+      },
+      "experimental_warning": "Observe que a equipe Mue não pode fornecer suporte se você tiver o modo experimental ativado. Desative-o primeiro e veja se o problema continua antes de entrar em contato com o suporte.",
+      "offline_mode": {
+        "description": "Quando ativado, todos os pedidos de serviços online serão desativados.",
+        "title": "Modo offline"
+      },
+      "preview_data_disabled": {
+        "description": "As configurações de dados estão desativadas no modo de visualização. Saia do modo de visualização para usar essa função.",
+        "title": "Configurações de Dados Desativadas"
+      },
+      "reset_modal": {
+        "cancel": "Cancelar",
+        "information": "Isso excluirá todos os dados. Se você deseja manter seus dados e preferências, exporte-os primeiro.",
+        "question": "Deseja redefinir o Mue?",
+        "title": "AVISO"
+      },
+      "tab_name": {
+        "description": "Mude o nome da aba que aparece no seu navegador",
+        "title": "Nome da guia"
+      },
+      "timezone": {
+        "automatic": "Automático",
+        "description": "Escolha um fuso horário na lista em vez do padrão automático do seu computador",
+        "title": "Fuso horário"
+      },
+      "title": "Avançado"
+    },
+    "appearance": {
+      "accessibility": {
+        "animations": "Animações",
+        "description": "Configurações de acessibilidade para Mue",
+        "milliseconds": "milissegundos",
+        "text_shadow": {
+          "options": {
+            "new": "Novo",
+            "none": "Nenhum",
+            "old": "Velho"
+          },
+          "title": "Sombra de texto do widget"
+        },
+        "title": "Acessibilidade",
+        "toast_duration": "Duração do Toast de notificação",
+        "widget_zoom": "Zoom do widget"
+      },
+      "style": {
+        "description": "Escolha entre os dois estilos, legado (ativado para usuários pré 7.0) e nosso estilo moderno e elegante.",
+        "options": {
+          "legacy": "Legado",
+          "new": "Novo"
+        },
+        "title": "Estilo do widget"
+      },
+      "theme": {
+        "description": "Alterar o tema dos widgets e modais do Mue",
+        "options": {
+          "dark": "Escuro",
+          "light": "Claro"
+        },
+        "title": "Tema"
+      },
+      "title": "Aparência"
+    },
+    "changelog": {
+      "by": "Por {author}",
+      "title": "Registo de alterações"
+    },
+    "controls": {
+      "additional_settings": "Configurações adicionais",
+      "enabled": "Habilitado"
+    },
+    "experimental": {
+      "developer": "Desenvolvedor",
+      "warning": "Essas configurações não foram totalmente testadas/implementadas e podem não funcionar corretamente!"
+    },
+    "header": {
+      "enabled": "Escolha se deseja ou não mostrar este widget",
+      "more_info": "Mais informações",
+      "report_issue": "Relatório De Problema",
+      "size": "Controle deslizante para controlar o tamanho do widget"
+    },
+    "language": {
+      "quote": "Idioma das citações",
+      "title": "Idioma"
+    },
+    "order": {
+      "title": "Ordem do widget"
+    },
+    "reminder": {
+      "message": "Para que todas as alterações ocorram, a página deve ser atualizada.",
+      "title": "AVISO"
+    }
+  },
+  "share": {
+    "copy_link": "Copiar link"
+  },
+  "stats": {
+    "settings": {
+      "achievement_unlocked": "Conquista Desbloqueada: {name}",
+      "achievements": "Conquistas",
+      "clear_modal": {
+        "information": "Isso limpará todas as conquistas e estatísticas em uso.",
+        "question": "Deseja limpar suas estatísticas?"
+      },
+      "locked": "Bloqueado",
+      "sections": {
+        "addons_installed": "Complementos instalados",
+        "backgrounds_downloaded": "Planos de fundo baixados",
+        "backgrounds_favourited": "Planos de fundo favoritos",
+        "quicklinks_added": "Links rápidos adicionados",
+        "quotes_favourited": "Citações favoritas",
+        "settings_changed": "Configurações alteradas",
+        "tabs_opened": "Abas abertas"
+      },
+      "title": "Estatísticas",
+      "unlocked": "{count} Desbloqueado",
+      "usage": "Estatísticas de uso"
+    }
+  },
+  "time": {
+    "settings": {
+      "analogue": {
+        "description": "Alterar a aparência do relógio analógico",
+        "hour_hand": "Ponteiro das horas",
+        "hour_marks": "Marcas de horas",
+        "minute_hand": "ponteiro dos minutos",
+        "minute_marks": "Marcas de minutos",
+        "round_clock": "Fundo arredondado",
+        "second_hand": "Ponteiro dos segundos",
+        "title": "Analógico"
+      },
+      "digital": {
+        "description": "Alterar a aparência do relógio digital",
+        "options": {
+          "twelve_hour": "12 horas",
+          "twenty_four_hour": "24 Horas"
+        },
+        "seconds": "Segundos",
+        "zero": "Preenchimento com zeros"
+      },
+      "percentage_complete": "Porcentagem concluída",
+      "title": "Hora",
+      "type": {
+        "description": "Escolha se deseja exibir a hora em formato digital, analógico ou em uma porcentagem de duração do dia",
+        "title": "Modelo"
+      },
+      "vertical_clock": {
+        "change_hour_colour": "Alterar a cor das horas",
+        "change_minute_colour": "Alterar a cor dos minutos",
+        "change_second_colour": "Mudar a cor do segundo texto",
+        "title": "Relógio Vertical"
+      }
     }
   },
   "toasts": {
-    "quote": "Citação copiada",
-    "notes": "Notas copiadas",
-    "reset": "Redefinido com sucesso",
-    "installed": "Instalado com sucesso",
-    "uninstalled": "Removido com sucesso",
-    "updated": "Atualizado com sucesso",
     "error": "Algo deu errado",
     "imported": "Importado com sucesso",
+    "installed": "Instalado com sucesso",
+    "link_copied": "Link copiado",
     "no_storage": "Espaço de armazenamento insuficiente",
-    "link_copied": "Link copiado"
+    "notes": "Notas copiadas",
+    "quote": "Citação copiada",
+    "reset": "Redefinido com sucesso",
+    "uninstalled": "Removido com sucesso"
+  },
+  "weather": {
+    "settings": {
+      "custom_settings": "Configurações personalizadas",
+      "extra_info": {
+        "atmospheric_pressure": "Pressão atmosférica",
+        "cloudiness": "Nebulosidade",
+        "humidity": "Umidade",
+        "max_temp": "Temperatura máxima",
+        "min_temp": "Temperatura mínima",
+        "show_description": "Mostrar descrição",
+        "show_location": "Mostrar localização",
+        "title": "Informação extra",
+        "visibility": "Visibilidade",
+        "weather_description": "Descrição do tempo",
+        "wind_direction": "Direção do vento",
+        "wind_speed": "Velocidade do vento"
+      },
+      "location": "Localização",
+      "temp_format": {
+        "title": "Unidade de temperatura"
+      },
+      "title": "Tempo",
+      "widget_type": {
+        "options": {
+          "basic": "básico",
+          "custom": "Personalizado",
+          "expanded": "expandido",
+          "standard": "Padrão"
+        },
+        "title": "Tipo de widget"
+      }
+    },
+    "widget": {
+      "extra_information": "Informação extra",
+      "feels_like": "Parece {amount}",
+      "not_found": "Não encontrado"
+    }
+  },
+  "welcome": {
+    "buttons": {
+      "close": "Fechar",
+      "preview": "Pré-visualizar"
+    },
+    "preview": {
+      "continue": "Continuar configuração",
+      "description": "Você está atualmente no modo de visualização. As configurações serão redefinidas ao fechar esta guia."
+    },
+    "privacy": {
+      "policy_link": "Política de Privacidade"
+    }
   }
 }

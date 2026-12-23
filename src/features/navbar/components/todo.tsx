@@ -75,16 +75,16 @@ export function Todo() {
   };
 
   return (
-    <NavbarPopup icon={MdChecklist} label={t('widgets.navbar.todo.title')} pinned={pinned}>
+    <NavbarPopup icon={MdChecklist} label={t('navbar.widget.todo.title')} pinned={pinned}>
       <div className="flex w-[223px] flex-col gap-[15px]">
-        <PopupTitle icon={MdChecklist}>{t('widgets.navbar.todo.title')}</PopupTitle>
+        <PopupTitle icon={MdChecklist}>{t('navbar.widget.todo.title')}</PopupTitle>
         <div className="flex gap-2.5">
-          <Hint label={t('widgets.navbar.todo.pin')}>
+          <Hint label={t('navbar.widget.todo.pin')}>
             <button className={popupButton} onClick={pin}>
               <MdPushPin />
             </button>
           </Hint>
-          <Hint label={t('widgets.navbar.todo.add')}>
+          <Hint label={t('navbar.widget.todo.add')}>
             <button
               className={popupButton}
               onClick={() => update([...todo, { value: '', done: false }])}
@@ -98,10 +98,8 @@ export function Todo() {
             <div className="grid h-[200px] place-items-center">
               <div className={emptyNewMessage}>
                 <MdPlaylistRemove />
-                <span className="title">{t('widgets.navbar.todo.no_todos')}</span>
-                <span className="subtitle">
-                  {t('modals.main.settings.sections.message.add_some')}
-                </span>
+                <span className="title">{t('navbar.widget.todo.no_todos')}</span>
+                <span className="subtitle">{t('message.settings.add_some')}</span>
               </div>
             </div>
           ) : (
@@ -124,7 +122,7 @@ export function Todo() {
                             type="button"
                             role="checkbox"
                             aria-checked={item.done}
-                            aria-label={t('widgets.navbar.todo.done')}
+                            aria-label={t('navbar.widget.todo.done')}
                             className={cn(
                               'mx-2 grid size-5 shrink-0 cursor-pointer place-items-center rounded-[6px] border-2 border-solid border-current bg-transparent p-0 text-inherit opacity-70 transition-opacity hover:opacity-100',
                               item.done && 'opacity-100',
@@ -144,7 +142,7 @@ export function Todo() {
                               'w-[120px]! text-glass-foreground!',
                               item.done && 'cursor-not-allowed',
                             )}
-                            placeholder={t('widgets.navbar.notes.placeholder')}
+                            placeholder={t('navbar.widget.notes.placeholder')}
                             value={item.value}
                             onChange={(event) =>
                               update(

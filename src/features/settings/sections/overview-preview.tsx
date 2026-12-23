@@ -64,19 +64,17 @@ function Quote() {
 
   return (
     <div className="mt-[5px] flex flex-col items-center gap-[5px]">
-      <span className={subtitleStyle}>
-        &ldquo;{t('modals.main.settings.sections.order.preview.quote')}&rdquo;
-      </span>
+      <span className={subtitleStyle}>&ldquo;{t('settings.order.preview.quote')}&rdquo;</span>
       <div className="flex items-center gap-[25px] rounded-[12px] bg-modal-active py-0 ps-[5px] pe-5 text-[smaller]">
         <div className="flex">
           <MdPerson className="rounded-[12px] bg-modal p-2.5" />
         </div>
         <div className="flex flex-col p-[5px]">
           <span className="font-semibold text-glass-foreground text-[length:medium]">
-            {t('modals.main.settings.sections.order.preview.author')}
+            {t('settings.order.preview.author')}
           </span>
           <span className="text-glass-muted text-[smaller]">
-            {t('modals.main.settings.sections.order.preview.occupation')}
+            {t('settings.order.preview.occupation')}
           </span>
         </div>
       </div>
@@ -89,7 +87,7 @@ export function WidgetPreview({ id }: { id: string }) {
 
   switch (id) {
     case 'greeting':
-      return <span className="text-[1.6em] font-bold">{t('widgets.greeting.morning')}</span>;
+      return <span className="text-[1.6em] font-bold">{t('greeting.widget.morning')}</span>;
     case 'time':
       return <Clock />;
     case 'quicklinks':
@@ -98,16 +96,10 @@ export function WidgetPreview({ id }: { id: string }) {
       return <Quote />;
     case 'date':
       return (
-        <span className="font-bold capitalize select-none">
-          {t('modals.main.settings.sections.order.preview.date')}
-        </span>
+        <span className="font-bold capitalize select-none">{t('settings.order.preview.date')}</span>
       );
     case 'message':
-      return (
-        <h2 className="m-0 text-[1rem] font-bold">
-          {t('modals.main.settings.sections.message.title')}
-        </h2>
-      );
+      return <h2 className="m-0 text-[1rem] font-bold">{t('message.settings.title')}</h2>;
     default:
       return null;
   }

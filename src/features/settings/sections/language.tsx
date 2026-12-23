@@ -9,7 +9,7 @@ import percentages from '@/i18n/translation-percentages.json';
 import { linkStyle, mainTitleStyle } from '@/components/classes';
 import { cn } from 'cn';
 
-const completion = percentages as Record<string, { percent?: number }>;
+const completion = percentages as Record<string, number>;
 
 const browser = navigator.language;
 const system =
@@ -32,7 +32,7 @@ export function LanguageOptions() {
   const names = new Intl.DisplayNames([language], { type: 'language' });
   const options = languages
     .map((lang) => {
-      const percent = completion[lang.value]?.percent || 0;
+      const percent = completion[lang.value] ?? 0;
       const local = localName(names, lang.value) || lang.name;
       return {
         value: lang.value,
@@ -61,9 +61,7 @@ export function LanguageOptions() {
   return (
     <>
       <div className="mb-[15px] flex items-center justify-between">
-        <span className={cn(mainTitleStyle, 'mb-0')}>
-          {t('modals.main.settings.sections.language.title')}
-        </span>
+        <span className={cn(mainTitleStyle, 'mb-0')}>{t('settings.language.title')}</span>
         <div className="flex flex-row items-center justify-center gap-5">
           <a
             className={cn(linkStyle, 'flex flex-row items-center gap-[15px]')}
@@ -71,26 +69,23 @@ export function LanguageOptions() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            {t('common.add_translation')}
+            {t('settings.language.add_translation')}
             <MdOutlineOpenInNew />
           </a>
         </div>
       </div>
       <div className="mb-4">
-        <Checkbox
-          name="localeFormatting"
-          text={t('modals.main.settings.sections.language.locale_formatting')}
-        />
+        <Checkbox name="localeFormatting" text={t('settings.language.locale_formatting')} />
       </div>
       <div className="mb-4 flex items-center justify-between">
         <SearchInput
-          placeholder={t('modals.main.settings.sections.language.search')}
+          placeholder={t('settings.language.search')}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
         {current && (
           <div className="whitespace-nowrap text-[#888]">
-            {t('modals.main.settings.sections.language.current')}: <strong>{current.native}</strong>
+            {t('settings.language.current')}: <strong>{current.native}</strong>
           </div>
         )}
       </div>
@@ -101,7 +96,7 @@ export function LanguageOptions() {
           className="mb-4 flex cursor-pointer items-center gap-2 rounded-[8px] border border-solid border-black/10 bg-black/5 px-4 py-2.5 text-[14px] text-glass-foreground transition-all duration-200 hover:border-black/20 hover:bg-black/10 dark:border-white/10 dark:bg-white/8 dark:hover:border-white/20 dark:hover:bg-white/12"
         >
           <MdComputer className="text-[18px] opacity-80" />
-          {t('modals.main.settings.sections.language.use_system')}
+          {t('settings.language.use_system')}
           <span className="opacity-60">• {system.name}</span>
         </button>
       )}

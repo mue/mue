@@ -64,7 +64,7 @@ function HourChart({ events }: { events: StatsEvent[] }) {
     <svg
       viewBox="-30 -30 560 560"
       role="img"
-      aria-label={t('modals.main.settings.sections.stats.activity_chart')}
+      aria-label={t('stats.settings.activity_chart')}
       className="w-full max-w-[400px]"
     >
       <circle cx={CENTER} cy={CENTER} r={INNER} className="fill-modal-active" />
@@ -104,9 +104,7 @@ function HourChart({ events }: { events: StatsEvent[] }) {
                 d={`M ${x1} ${y1} L ${x2} ${y2} A ${outer} ${outer} 0 0 1 ${x3} ${y3} L ${x4} ${y4} A ${INNER} ${INNER} 0 0 0 ${x1} ${y1} Z`}
                 fill="#d21a11"
               >
-                <title>
-                  {t('modals.main.settings.sections.stats.activity_hour', { hour, count })}
-                </title>
+                <title>{t('stats.settings.activity_hour', { hour, count })}</title>
               </path>
             )}
           </g>
@@ -145,9 +143,7 @@ export function Dashboard({ progress }: { progress: StatsProgress }) {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-row flex-wrap items-center justify-between gap-2.5">
-        <span className="text-[24px] font-semibold">
-          {t('modals.main.settings.sections.stats.activity')}
-        </span>
+        <span className="text-[24px] font-semibold">{t('stats.settings.activity')}</span>
         <div className="flex flex-row gap-1">
           {RANGES.map((value) => (
             <button
@@ -162,7 +158,7 @@ export function Dashboard({ progress }: { progress: StatsProgress }) {
                   : 'bg-modal-secondary hover:bg-modal-active',
               )}
             >
-              {t(`modals.main.settings.sections.stats.ranges.${value}`)}
+              {t(`stats.settings.ranges.${value}`)}
             </button>
           ))}
         </div>
@@ -172,18 +168,15 @@ export function Dashboard({ progress }: { progress: StatsProgress }) {
           <HourChart events={events} />
         </div>
         <div className="grid grid-cols-2 gap-8 rounded-[12px] bg-modal-secondary p-8 shadow-[0_0_0_1px_var(--modal-active)]">
-          <Figure label={t('modals.main.settings.sections.stats.xp_earned')} value={xp} />
+          <Figure label={t('stats.settings.xp_earned')} value={xp} />
           {FIGURES.map(([key, matches]) => (
             <Figure
               key={key}
-              label={t(`modals.main.settings.sections.stats.${key}`)}
+              label={t(`stats.settings.${key}`)}
               value={events.filter(matches).length}
             />
           ))}
-          <Figure
-            label={t('modals.main.settings.sections.stats.total_xp')}
-            value={progress.totalXp}
-          />
+          <Figure label={t('stats.settings.total_xp')} value={progress.totalXp} />
         </div>
       </div>
     </div>

@@ -6,21 +6,21 @@ import mueAboutIcon from '@/assets/icons/mue_about.png';
 import { Button } from '@/components/ui/button';
 import { Hint } from '@/components/ui/hint';
 import { useT, translationExists, type TranslationKey } from '@/lib/i18n';
-import { NAVBAR_BUTTONS, TAB_TYPES } from '@/features/main-modal/tab-config';
+import { NAVBAR_BUTTONS, TAB_TYPES, settingsSectionKey } from '@/features/main-modal/tab-config';
 import { getRawSetting } from '@/lib/settings';
 
 const marketplaceKeys: Record<string, TranslationKey> = {
-  photo_packs: 'modals.main.marketplace.photo_packs',
-  'photo packs': 'modals.main.marketplace.photo_packs',
-  photos: 'modals.main.marketplace.photo_packs',
-  quote_packs: 'modals.main.marketplace.quote_packs',
-  'quote packs': 'modals.main.marketplace.quote_packs',
-  quotes: 'modals.main.marketplace.quote_packs',
-  preset_settings: 'modals.main.marketplace.preset_settings',
-  'preset settings': 'modals.main.marketplace.preset_settings',
-  settings: 'modals.main.marketplace.preset_settings',
-  collections: 'modals.main.marketplace.collections',
-  all: 'modals.main.marketplace.all',
+  photo_packs: 'marketplace.photo_packs',
+  'photo packs': 'marketplace.photo_packs',
+  photos: 'marketplace.photo_packs',
+  quote_packs: 'marketplace.quote_packs',
+  'quote packs': 'marketplace.quote_packs',
+  quotes: 'marketplace.quote_packs',
+  preset_settings: 'marketplace.preset_settings',
+  'preset settings': 'marketplace.preset_settings',
+  settings: 'marketplace.preset_settings',
+  collections: 'marketplace.collections',
+  all: 'marketplace.all',
 };
 
 const crumbCategories: Record<string, string> = {
@@ -99,7 +99,7 @@ export function ModalTopBar({
   }, []);
 
   const subSectionLabel = (subSection: string, sectionName: string) => {
-    const key = `modals.main.settings.sections.${sectionName}.${subSection}.title`;
+    const key = `${settingsSectionKey(sectionName)}.${subSection}.title`;
     return translationExists(key)
       ? t(key as TranslationKey)
       : subSection.charAt(0).toUpperCase() + subSection.slice(1);
@@ -267,11 +267,11 @@ export function ModalTopBar({
             />
           ))}
         </div>
-        <Hint label={t('modals.welcome.buttons.close')}>
+        <Hint label={t('welcome.buttons.close')}>
           <button
             type="button"
             onClick={onClose}
-            aria-label={t('modals.welcome.buttons.close')}
+            aria-label={t('welcome.buttons.close')}
             className={cn(iconButton, 'rounded-[12px] p-[0.4rem] duration-500')}
           >
             <MdClose className="text-[24px]" />

@@ -5,7 +5,7 @@ import { useRawSetting } from '@/lib/settings';
 export function WidgetPreview({ setting, children }: { setting: string; children: ReactNode }) {
   const t = useT();
   const enabled = useRawSetting(setting) === 'true';
-  const label = t('modals.main.settings.sections.header.preview');
+  const label = t('settings.header.preview');
 
   return (
     <figure className="m-0 mb-5 flex flex-col gap-2">

@@ -24,8 +24,8 @@ export function Changelog() {
       <div className={emptyItems}>
         <div className={emptyMessage}>
           <MdOutlineWifiOff />
-          <h1>{t('modals.main.marketplace.offline.title')}</h1>
-          <p className="description">{t('modals.main.marketplace.offline.description')}</p>
+          <h1>{t('marketplace.offline.title')}</h1>
+          <p className="description">{t('marketplace.offline.description')}</p>
         </div>
       </div>
     );
@@ -36,7 +36,7 @@ export function Changelog() {
       {loading && (
         <div className="flex flex-col items-center gap-[15px] absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2">
           <div className="spinner" />
-          <span className={subtitleStyle}>{t('modals.main.loading')}</span>
+          <span className={subtitleStyle}>{t('app.loading')}</span>
         </div>
       )}
       <iframe
@@ -50,7 +50,7 @@ export function Changelog() {
           );
         }}
         className={`size-full border-0 transition-opacity duration-200 ease-in-out ${loading ? 'opacity-0' : 'opacity-100'}`}
-        title={t('modals.main.settings.sections.changelog.iframe_title')}
+        title={t('settings.changelog.iframe')}
       />
     </div>
   );

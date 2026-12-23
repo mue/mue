@@ -27,25 +27,25 @@ export function Notes() {
   const download = () => {
     if (!notes) return;
     postEvent('feature', 'Notes download');
-    saveFile(notes, t('widgets.navbar.notes.export_filename'), 'text/plain');
+    saveFile(notes, t('navbar.widget.notes.export_filename'), 'text/plain');
   };
 
   return (
-    <NavbarPopup icon={MdAssignment} label={t('widgets.navbar.notes.title')} pinned={pinned}>
+    <NavbarPopup icon={MdAssignment} label={t('navbar.widget.notes.title')} pinned={pinned}>
       <div className="flex flex-col gap-[15px]">
-        <PopupTitle icon={MdAssignment}>{t('widgets.navbar.notes.title')}</PopupTitle>
+        <PopupTitle icon={MdAssignment}>{t('navbar.widget.notes.title')}</PopupTitle>
         <div className="flex gap-2.5">
-          <Hint label={t('widgets.navbar.todo.pin')}>
+          <Hint label={t('navbar.widget.todo.pin')}>
             <button className={popupButton} onClick={pin}>
               <MdPushPin />
             </button>
           </Hint>
-          <Hint label={t('widgets.quote.copy')}>
+          <Hint label={t('quote.widget.copy')}>
             <button className={popupButton} onClick={copy} disabled={!notes}>
               <MdContentCopy />
             </button>
           </Hint>
-          <Hint label={t('widgets.background.download')}>
+          <Hint label={t('background.widget.download')}>
             <button className={popupButton} onClick={download} disabled={!notes}>
               <MdDownload />
             </button>
@@ -53,7 +53,7 @@ export function Notes() {
         </div>
         <Textarea
           className="glass! max-h-[65vh]! w-[200px]! rounded-[12px]! border-none! p-[15px]! placeholder:text-[#636e72]!"
-          placeholder={t('widgets.navbar.notes.placeholder')}
+          placeholder={t('navbar.widget.notes.placeholder')}
           value={notes}
           onChange={(event) => setSetting('notes', event.target.value)}
           minRows={5}

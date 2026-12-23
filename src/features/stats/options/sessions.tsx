@@ -54,9 +54,7 @@ export function Sessions({ refresh }: { refresh: unknown }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <span className="text-[24px] font-semibold">
-        {t('modals.main.settings.sections.stats.sessions.title')}
-      </span>
+      <span className="text-[24px] font-semibold">{t('stats.settings.sessions.title')}</span>
       <div className="max-h-[400px] w-full overflow-auto rounded-[12px] bg-modal-secondary shadow-[0_0_0_1px_var(--modal-active)]">
         <table className="w-full border-collapse text-left text-[14px]">
           <thead className="sticky top-0 bg-modal-secondary">
@@ -74,7 +72,7 @@ export function Sessions({ refresh }: { refresh: unknown }) {
                     onClick={() => toggle(column)}
                     className="inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 font-medium text-inherit [font:inherit]"
                   >
-                    {t(`modals.main.settings.sections.stats.sessions.${label}`)}
+                    {t(`stats.settings.sessions.${label}`)}
                     {sort.column === column &&
                       (sort.ascending ? (
                         <MdArrowUpward aria-hidden />
@@ -90,7 +88,7 @@ export function Sessions({ refresh }: { refresh: unknown }) {
             {sorted.length === 0 ? (
               <tr>
                 <td colSpan={4} className="p-4 text-center text-glass-muted">
-                  {t('modals.main.settings.sections.stats.sessions.empty')}
+                  {t('stats.settings.sessions.empty')}
                 </td>
               </tr>
             ) : (

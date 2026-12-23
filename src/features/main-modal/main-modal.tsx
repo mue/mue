@@ -155,11 +155,11 @@ function MainModal({
     if (currentTab === TAB_TYPES.DISCOVER) {
       if (link?.itemId) return;
       const sectionKeys: Record<string, string> = {
-        [t('modals.main.marketplace.all')]: 'all',
-        [t('modals.main.marketplace.photo_packs')]: 'photo_packs',
-        [t('modals.main.marketplace.quote_packs')]: 'quote_packs',
-        [t('modals.main.marketplace.preset_settings')]: 'preset_settings',
-        [t('modals.main.marketplace.collections')]: 'collections',
+        [t('marketplace.all')]: 'all',
+        [t('marketplace.photo_packs')]: 'photo_packs',
+        [t('marketplace.quote_packs')]: 'quote_packs',
+        [t('marketplace.preset_settings')]: 'preset_settings',
+        [t('marketplace.collections')]: 'collections',
       };
       const key = sectionKeys[section];
       if (key) navigate(`/${currentTab}/${key}`);

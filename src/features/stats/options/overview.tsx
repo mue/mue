@@ -43,10 +43,10 @@ export function Overview({ progress }: { progress: StatsProgress }) {
         </div>
         <div className="flex flex-col">
           <span className="text-[24px] font-bold">
-            {t('modals.main.settings.sections.stats.level', { level: progress.level })}
+            {t('stats.settings.level', { level: progress.level })}
           </span>
           <span className="text-glass-muted">
-            {t('modals.main.settings.sections.stats.xp_to_next', {
+            {t('stats.settings.xp_to_next', {
               xp: formatNumber(Math.round(progress.nextLevelXp - progress.currentLevelXp)),
             })}
           </span>
@@ -54,16 +54,14 @@ export function Overview({ progress }: { progress: StatsProgress }) {
       </div>
       <div className={card}>
         <div className="flex flex-col">
-          <span className="text-[24px] font-bold">
-            {t('modals.main.settings.sections.stats.streak')}
-          </span>
+          <span className="text-[24px] font-bold">{t('stats.settings.streak')}</span>
           <span>
-            {t('modals.main.settings.sections.stats.streak_days', {
+            {t('stats.settings.streak_days', {
               count: progress.streak.current,
             })}
           </span>
           <span className="text-glass-muted">
-            {t('modals.main.settings.sections.stats.streak_best', {
+            {t('stats.settings.streak_best', {
               count: progress.streak.highest,
             })}
           </span>

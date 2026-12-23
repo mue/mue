@@ -10,7 +10,6 @@ import googleFonts from '@/config/google-fonts.json';
 import { useT } from '@/lib/i18n';
 import values from '@/config/slider-values.json';
 
-const section = 'modals.main.settings.sections.appearance';
 const weights = [
   ['400', 'normal'],
   ['100', 'thin'],
@@ -32,7 +31,7 @@ type Props = {
 
 function FontOptions({ type }: { type: 'widget' | 'settings' }) {
   const t = useT();
-  const key = `${section}.${type}_font` as const;
+  const key = `settings.appearance.${type}_font` as const;
 
   return (
     <Row>
@@ -42,12 +41,18 @@ function FontOptions({ type }: { type: 'widget' | 'settings' }) {
         <Dropdown
           label={t(`${key}.weight.title`)}
           name={`${type}FontWeight`}
-          items={weights.map(([value, name]) => ({ value, text: t(`${key}.weight.${name}`) }))}
+          items={weights.map(([value, name]) => ({
+            value,
+            text: t(`common.appearance.font.weight.${name}`),
+          }))}
         />
         <Dropdown
           label={t(`${key}.style.title`)}
           name={`${type}FontStyle`}
-          items={styles.map((value) => ({ value, text: t(`${key}.style.${value}`) }))}
+          items={styles.map((value) => ({
+            value,
+            text: t(`common.appearance.font.style.${value}`),
+          }))}
         />
       </Action>
     </Row>
@@ -61,42 +66,37 @@ export function AppearanceOptions({ currentSubSection, onSubSectionChange, secti
     return (
       <>
         <Header
-          title={t('modals.main.settings.sections.appearance.title')}
-          secondaryTitle={t('modals.main.settings.sections.appearance.accessibility.title')}
+          title={t('settings.appearance.title')}
+          secondaryTitle={t('settings.appearance.accessibility.title')}
           report={false}
         />
         <Row final>
           <Content
-            title={t('modals.main.settings.sections.appearance.accessibility.title')}
-            subtitle={t('modals.main.settings.sections.appearance.accessibility.description')}
+            title={t('settings.appearance.accessibility.title')}
+            subtitle={t('settings.appearance.accessibility.description')}
           />
           <Action>
             <Dropdown
-              label={t('modals.main.settings.sections.appearance.accessibility.text_shadow.title')}
+              label={t('settings.appearance.accessibility.text_shadow.title')}
               name="textBorder"
               items={[
                 {
                   value: 'new',
-                  text: t('modals.main.settings.sections.appearance.accessibility.text_shadow.new'),
+                  text: t('settings.appearance.accessibility.text_shadow.options.new'),
                 },
                 {
                   value: 'true',
-                  text: t('modals.main.settings.sections.appearance.accessibility.text_shadow.old'),
+                  text: t('settings.appearance.accessibility.text_shadow.options.old'),
                 },
                 {
                   value: 'none',
-                  text: t(
-                    'modals.main.settings.sections.appearance.accessibility.text_shadow.none',
-                  ),
+                  text: t('settings.appearance.accessibility.text_shadow.options.none'),
                 },
               ]}
             />
-            <Checkbox
-              text={t('modals.main.settings.sections.appearance.accessibility.animations')}
-              name="animations"
-            />
+            <Checkbox text={t('settings.appearance.accessibility.animations')} name="animations" />
             <Slider
-              title={t('modals.main.settings.sections.appearance.accessibility.toast_duration')}
+              title={t('settings.appearance.accessibility.toast_duration')}
               name="toastDisplayTime"
               default="2500"
               step="100"
@@ -112,23 +112,23 @@ export function AppearanceOptions({ currentSubSection, onSubSectionChange, secti
 
   return (
     <>
-      <Header title={t('modals.main.settings.sections.appearance.title')} report={false} />
+      <Header title={t('settings.appearance.title')} report={false} />
       <Section
-        title={t('modals.main.settings.sections.appearance.accessibility.title')}
-        subtitle={t('modals.main.settings.sections.appearance.accessibility.description')}
+        title={t('settings.appearance.accessibility.title')}
+        subtitle={t('settings.appearance.accessibility.description')}
         icon={<MdAccessibility />}
         onClick={() => onSubSectionChange('accessibility', sectionName)}
       />
       <Row>
         <Content
-          title={t('modals.main.settings.sections.appearance.theme.title')}
-          subtitle={t('modals.main.settings.sections.appearance.theme.description')}
+          title={t('settings.appearance.theme.title')}
+          subtitle={t('settings.appearance.theme.description')}
         />
         <Action>
           <Radio
             name="theme"
             options={(['auto', 'light', 'dark'] as const).map((value) => ({
-              name: t(`modals.main.settings.sections.appearance.theme.${value}`),
+              name: t(`settings.appearance.theme.options.${value}`),
               value,
             }))}
           />
@@ -138,16 +138,16 @@ export function AppearanceOptions({ currentSubSection, onSubSectionChange, secti
       <FontOptions type="settings" />
       <Row final>
         <Content
-          title={t('modals.main.settings.sections.appearance.style.title')}
-          subtitle={t('modals.main.settings.sections.appearance.style.description')}
+          title={t('settings.appearance.style.title')}
+          subtitle={t('settings.appearance.style.description')}
         />
         <Action>
           <Radio
             name="widgetStyle"
             element=".other"
             options={[
-              { name: t('modals.main.settings.sections.appearance.style.legacy'), value: 'legacy' },
-              { name: t('modals.main.settings.sections.appearance.style.new'), value: 'new' },
+              { name: t('settings.appearance.style.options.legacy'), value: 'legacy' },
+              { name: t('settings.appearance.style.options.new'), value: 'new' },
             ]}
           />
         </Action>

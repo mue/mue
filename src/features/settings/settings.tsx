@@ -77,72 +77,72 @@ const Overview = lazy(() =>
 
 const sections: { label: TranslationKey; name: string; component: ComponentType<SectionProps> }[] =
   [
-    { label: 'modals.main.settings.sections.order.title', name: 'order', component: Overview },
+    { label: 'settings.order.title', name: 'order', component: Overview },
     {
-      label: 'modals.main.settings.sections.appearance.navbar.title',
+      label: 'navbar.settings.title',
       name: 'navbar',
       component: NavbarOptions,
     },
     {
-      label: 'modals.main.settings.sections.greeting.title',
+      label: 'greeting.settings.title',
       name: 'greeting',
       component: GreetingOptions,
     },
-    { label: 'modals.main.settings.sections.time.title', name: 'time', component: TimeOptions },
+    { label: 'time.settings.title', name: 'time', component: TimeOptions },
     {
-      label: 'modals.main.settings.sections.quicklinks.title',
+      label: 'quicklinks.settings.title',
       name: 'quicklinks',
       component: QuickLinksOptions,
     },
-    { label: 'modals.main.settings.sections.quote.title', name: 'quote', component: QuoteOptions },
-    { label: 'modals.main.settings.sections.date.title', name: 'date', component: DateOptions },
+    { label: 'quote.settings.title', name: 'quote', component: QuoteOptions },
+    { label: 'date.settings.title', name: 'date', component: DateOptions },
     {
-      label: 'modals.main.settings.sections.message.title',
+      label: 'message.settings.title',
       name: 'message',
       component: MessageOptions,
     },
     {
-      label: 'modals.main.settings.sections.background.title',
+      label: 'background.settings.title',
       name: 'background',
       component: BackgroundOptions,
     },
     {
-      label: 'modals.main.settings.sections.search.title',
+      label: 'search.settings.title',
       name: 'search',
       component: SearchOptions,
     },
     {
-      label: 'modals.main.settings.sections.weather.title',
+      label: 'weather.settings.title',
       name: 'weather',
       component: WeatherOptions,
     },
     {
-      label: 'modals.main.settings.sections.appearance.title',
+      label: 'settings.appearance.title',
       name: 'appearance',
       component: AppearanceOptions,
     },
     {
-      label: 'modals.main.settings.sections.language.title',
+      label: 'settings.language.title',
       name: 'language',
       component: LanguageOptions,
     },
     {
-      label: 'modals.main.settings.sections.advanced.title',
+      label: 'settings.advanced.title',
       name: 'advanced',
       component: AdvancedOptions,
     },
-    { label: 'modals.main.settings.sections.stats.title', name: 'stats', component: Stats },
+    { label: 'stats.settings.title', name: 'stats', component: Stats },
     {
-      label: 'modals.main.settings.sections.experimental.title',
+      label: 'settings.experimental.title',
       name: 'experimental',
       component: ExperimentalOptions,
     },
     {
-      label: 'modals.main.settings.sections.changelog.title',
+      label: 'settings.changelog.title',
       name: 'changelog',
       component: Changelog,
     },
-    { label: 'modals.main.settings.sections.about.title', name: 'about', component: About },
+    { label: 'settings.about.title', name: 'about', component: About },
   ];
 
 export function Settings({ currentSubSection, onSubSectionChange, ...tabs }: Props) {

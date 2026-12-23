@@ -21,6 +21,7 @@ import { useT, type TranslationKey } from '@/lib/i18n';
 import { setSetting, useRawSetting, useSetting } from '@/lib/settings';
 import { WidgetPreview } from '@/features/settings/sections/overview-preview';
 import { mainTitleStyle, titleStyle } from '@/components/classes';
+import { settingsSectionKey } from '@/features/main-modal/tab-config';
 
 function Item({ id }: { id: string }) {
   const t = useT();
@@ -34,7 +35,7 @@ function Item({ id }: { id: string }) {
       {...listeners}
       className="z-999! mb-2.5 flex w-[200px] cursor-move items-center justify-between rounded-[12px] bg-modal-secondary p-[15px] text-[1.325rem] text-glass-foreground! shadow-[0_0_0_1px_var(--glass-ring)] hover:bg-modal-active! [&_svg]:text-[1.3rem] [&_svg]:text-glass-muted"
     >
-      {t(`modals.main.settings.sections.${id}.title` as TranslationKey)}
+      {t(`${settingsSectionKey(id)}.title` as TranslationKey)}
       <MdOutlineDragIndicator />
     </li>
   );
@@ -70,10 +71,10 @@ export function Overview() {
 
   return (
     <>
-      <span className={mainTitleStyle}>{t('modals.main.settings.sections.order.title')}</span>
+      <span className={mainTitleStyle}>{t('settings.order.title')}</span>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-[30px]">
         <div>
-          <span className={titleStyle}>{t('modals.welcome.buttons.preview')}</span>
+          <span className={titleStyle}>{t('welcome.buttons.preview')}</span>
           <div className="mt-4 flex aspect-2/1 w-full items-center justify-center rounded-[12px] bg-modal-secondary shadow-[0_0_0_1px_var(--glass-ring)]">
             <div className="flex max-w-1/2 flex-col items-center">
               {visible.map((id) => (
@@ -85,7 +86,7 @@ export function Overview() {
           </div>
         </div>
         <div>
-          <span className={titleStyle}>{t('modals.main.settings.sections.order.title')}</span>
+          <span className={titleStyle}>{t('settings.order.title')}</span>
           <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={move}>
             <SortableContext items={order} strategy={verticalListSortingStrategy}>
               <ul>

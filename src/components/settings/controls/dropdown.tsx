@@ -54,7 +54,7 @@ export function Dropdown({
   };
 
   const choose = (next: string | undefined) => {
-    if (next === undefined || next === t('modals.main.loading')) return;
+    if (next === undefined || next === t('app.loading')) return;
     postEvent('setting', `${name} from ${value} to ${next}`);
     close();
     if (noSetting) setLocal(next);
@@ -209,7 +209,7 @@ export function Dropdown({
                     {item.value === fallback && (
                       <span className="text-glass-muted opacity-70">
                         {' '}
-                        ({t('modals.main.settings.buttons.default')})
+                        ({t('common.actions.default')})
                       </span>
                     )}
                   </span>

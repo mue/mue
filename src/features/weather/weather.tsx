@@ -48,8 +48,8 @@ export function WeatherWidget() {
       <div className={shell} style={style}>
         <span className="loc">
           {value.status === 'not_found'
-            ? t('widgets.weather.not_found')
-            : t('widgets.weather.fetch_error')}
+            ? t('weather.widget.not_found')
+            : t('weather.widget.fetch_error')}
         </span>
       </div>
     );
@@ -79,7 +79,7 @@ export function WeatherWidget() {
         {type >= 2 && (
           <div className="flex w-full flex-row items-center justify-between gap-[25px] text-[18px] text-[#333] dark:text-[#e7e7e7] [&>span]:flex [&>span]:items-center">
             <span>
-              {t('widgets.weather.feels_like', { amount: temperature(weather.feels_like) })}
+              {t('weather.widget.feels_like', { amount: temperature(weather.feels_like) })}
             </span>
             <span className="loc">{locationName(location)}</span>
           </div>

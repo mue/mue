@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Modal from 'react-modal';
 import { FaTrophy } from 'react-icons/fa';
 import {
@@ -16,7 +16,7 @@ import { Header } from '@/components/settings/header';
 import { useT } from '@/lib/i18n';
 import {
   checkAchievements,
-  getLocalisedAchievementData,
+  achievementText,
   type CheckedAchievement,
 } from '@/features/stats/api/achievements';
 import { clearEventLog } from '@/features/stats/api/event-log';
@@ -36,11 +36,8 @@ const badge = 'rounded-full p-[15px] text-[20px]! shadow-[0_0_0_1px_var(--glass-
 const pad = (value: number) => value.toString().padStart(2, '0');
 
 function Achievement({ id, achieved, timestamp }: CheckedAchievement) {
-  const [data, setData] = useState({ name: '', description: '' });
-
-  useEffect(() => {
-    getLocalisedAchievementData(id).then(setData);
-  }, [id]);
+  useT();
+  const data = achievementText(id);
 
   return (
     <div className="flex flex-row! items-center gap-2.5 rounded-[12px] border border-solid border-modal-active bg-modal-secondary px-2.5 py-5">
@@ -94,16 +91,16 @@ export function Stats() {
   if (preview) {
     return (
       <>
-        <Header title={t('modals.main.settings.sections.stats.title')} report={false} />
+        <Header title={t('stats.settings.title')} report={false} />
         <div className={emptyItems}>
           <div className={emptyMessage}>
             <div className="flex flex-col items-center gap-[15px]">
               <MdError />
               <span className={cn(titleStyle, 'm-[10px]')}>
-                {t('modals.main.settings.sections.advanced.preview_data_disabled.title')}
+                {t('settings.advanced.preview_data_disabled.title')}
               </span>
               <span className={subtitleStyle}>
-                {t('modals.main.settings.sections.advanced.preview_data_disabled.description')}
+                {t('settings.advanced.preview_data_disabled.description')}
               </span>
             </div>
           </div>
@@ -114,18 +111,18 @@ export function Stats() {
 
   return (
     <>
-      <Header title={t('modals.main.settings.sections.stats.title')} report={false}>
+      <Header title={t('stats.settings.title')} report={false}>
         <Button
           type="settings"
           onClick={download}
           icon={<MdDownload />}
-          label={t('widgets.background.download')}
+          label={t('background.widget.download')}
         />
         <Button
           type="settings"
           onClick={() => setClearing(true)}
           icon={<MdRestartAlt />}
-          label={t('modals.main.settings.buttons.reset')}
+          label={t('common.actions.reset')}
         />
       </Header>
       <Modal
@@ -141,12 +138,10 @@ export function Stats() {
       <div className="modalInfoPage flex w-full flex-col gap-[30px]">
         <Overview progress={progress} />
         <div>
-          <span className="text-[24px] font-semibold">
-            {t('modals.main.settings.sections.stats.achievements')}
-          </span>
+          <span className="text-[24px] font-semibold">{t('stats.settings.achievements')}</span>
           <br />
           <span className={subtitle}>
-            {t('modals.main.settings.sections.stats.unlocked', {
+            {t('stats.settings.unlocked', {
               count: `${unlocked.length}/${achievements.length}`,
             })}
           </span>
@@ -163,9 +158,7 @@ export function Stats() {
             onClick={() => setShowLocked(!showLocked)}
             className="flex cursor-pointer items-center justify-between border-0 bg-transparent p-0 text-left text-inherit [font:inherit]"
           >
-            <span className="text-[24px] font-semibold">
-              {t('modals.main.settings.sections.stats.locked')}
-            </span>
+            <span className="text-[24px] font-semibold">{t('stats.settings.locked')}</span>
             {showLocked ? (
               <MdExpandLess className="text-[24px]" />
             ) : (

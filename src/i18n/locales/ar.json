@@ -1,565 +1,615 @@
 {
-  "tabname": "علامة تبويب جديدة",
-  "branding": {
-    "name": "ميو"
-  },
-  "widgets": {
-    "greeting": {
-      "morning": "صباح الخير",
-      "afternoon": "مساء الخير",
-      "evening": "ليلة سعيدة",
-      "christmas": "عيد ميلاد مجيد",
-      "newyear": "سنة جديدة سعيدة",
-      "halloween": "هالوين سعيد",
-      "birthday": "عيد ميلاد سعيد"
+  "app": {
+    "loading": "جارٍ التحميل...",
+    "name": "ميو",
+    "tab_error": {
+      "message": "فشل تحميل هذا المكون من Mue",
+      "refresh": "تحديث",
+      "report_error": "إرسال تقرير الخطأ",
+      "sent": "تم الإرسال!",
+      "title": "خطأ"
     },
-    "background": {
+    "tab_name": "علامة تبويب جديدة",
+    "tabs": {
+      "discover": "السوق",
+      "library": "الإضافات",
+      "settings": "الإعدادات"
+    }
+  },
+  "background": {
+    "settings": {
+      "api": {
+        "description": "خيارات الحصول على صورة من خدمة خارجية (واجهة برمجية)",
+        "title": "إعدادات الواجهة البرمجية"
+      },
+      "buttons": {
+        "view": "التكبير"
+      },
+      "categories": "الفئات",
+      "display": {
+        "description": "تغيير طريقة تحميل الخلفية ومعلومات الصور",
+        "title": "العرض"
+      },
+      "effects": {
+        "blur": "ضبط التمويه",
+        "brightness": "ضبط السطوع",
+        "description": "إضافة تأثيرات لصور الخلفية",
+        "filters": {
+          "amount": "كمية الفلتر",
+          "options": {
+            "contrast": "التباين",
+            "grayscale": "التدرج الرمادي",
+            "invert": "عكس",
+            "saturate": "التشبع",
+            "sepia": "سيبيا"
+          },
+          "title": "فلتر الخلفية"
+        },
+        "title": "التأثيرات"
+      },
+      "photo_information": "إظهار معلومات الصورة",
+      "show_map": "إظهار خريطة الموقع في معلومات الصورة إذا كانت متاحة",
+      "source": {
+        "add_background": "إضافة خلفية",
+        "add_colour": "إضافة لون",
+        "add_url": "إضافة رابط",
+        "api": {
+          "title": "واجهة برمجية للخلفية"
+        },
+        "custom": {
+          "description": "اختر الصور من جهازك المحلي",
+          "title": "الصور المخصصة"
+        },
+        "custom_background": "خلفية مخصصة",
+        "custom_colour": "لون خلفية مخصص",
+        "description": "اختر مصدر صور الخلفية",
+        "disabled": "معطل",
+        "drop_to_upload": "اسحب للرفع",
+        "formats": "الصيغ المتاحة: {list}",
+        "loop_video": "تكرار الفيديو",
+        "mute_video": "كتم الفيديو",
+        "quality": {
+          "options": {
+            "datasaver": "توفير البيانات",
+            "high": "جودة عالية",
+            "normal": "جودة عادية",
+            "original": "الأصلية"
+          },
+          "title": "الجودة"
+        },
+        "remove": "إزالة الصورة",
+        "select": "أو اختر",
+        "title": "المصدر",
+        "upload": "رفع"
+      },
+      "title": "الخلفية",
+      "transition": "انتقال التدرج",
+      "type": {
+        "options": {
+          "custom_colour": "لون/تدرج مخصص",
+          "custom_image": "صورة مخصصة",
+          "random_colour": "لون عشوائي",
+          "random_gradient": "تدرج عشوائي"
+        },
+        "title": "النوع"
+      },
+      "unsplash": {
+        "description": "اختر المجموعة (المجموعات) التي تريد استخدامها للخلفية",
+        "id": {
+          "title": "معرفات المجموعات"
+        },
+        "title": "مجموعات Unsplash"
+      }
+    },
+    "widget": {
+      "camera": "الكاميرا",
+      "category": "الفئة",
+      "confirm": "تأكيد",
       "credit": "الصورة بواسطة",
-      "information": "معلومات",
       "download": "تنزيل",
       "downloads": "التنزيلات",
-      "views": "المشاهدات",
-      "likes": "الإعجابات",
-      "location": "الموقع",
-      "camera": "الكاميرا",
-      "resolution": "الدقة",
-      "source": "المصدر",
-      "category": "الفئة",
       "exclude": "عدم العرض مرة أخرى",
       "exclude_confirm": "هل أنت متأكد من أنك لا تريد رؤية هذه الصورة مجددًا؟\nملاحظة: إذا لم تعجبك صور فئة \"{category}\"، يمكنك إلغاء تحديد الفئة في إعدادات مصدر الخلفية.",
-      "confirm": "تأكيد"
+      "likes": "الإعجابات",
+      "location": "الموقع",
+      "source": "المصدر",
+      "views": "المشاهدات"
+    }
+  },
+  "common": {
+    "actions": {
+      "export": "تصدير",
+      "import": "استيراد",
+      "reset": "إعادة تعيين"
+    }
+  },
+  "date": {
+    "settings": {
+      "day_of_week": "يوم الأسبوع",
+      "long_format": "تنسيق طويل",
+      "ordinal": "ترتيب التاريخ",
+      "short_format": "تنسيق قصير",
+      "short_separator": {
+        "options": {
+          "dash": "شرطة",
+          "dots": "نقاط",
+          "gaps": "فراغات",
+          "slashes": "شرطات مائلة"
+        },
+        "title": "فاصل قصير"
+      },
+      "title": "التاريخ",
+      "type": {
+        "description": "اختر عرض التاريخ بصيغة طويلة أو قصيرة",
+        "options": {
+          "long": "طويل",
+          "short": "قصير"
+        }
+      },
+      "type_settings": "إعدادات العرض وتنسيق نوع التاريخ المحدد",
+      "week_number": "رقم الأسبوع"
     },
-    "search": "بحث",
-    "quicklinks": {
-      "new": "رابط جديد",
-      "edit": "تعديل الرابط",
-      "name": "الاسم",
-      "url": "الرابط",
-      "icon": "الأيقونة (اختياري)",
-      "add": "إضافة",
-      "name_error": "يجب إدخال الاسم",
-      "url_error": "يجب إدخال الرابط"
-    },
-    "date": {
+    "widget": {
       "week": "الأسبوع"
+    }
+  },
+  "greeting": {
+    "settings": {
+      "add_event": "إضافة حدث",
+      "additional": "إعدادات عرض التحية",
+      "birthday": {
+        "description": "إظهار رسالة عيد ميلاد سعيد في عيد ميلادك",
+        "title": "عيد الميلاد"
+      },
+      "birthday_age": "عمر عيد الميلاد",
+      "birthday_date": "تاريخ عيد الميلاد",
+      "custom": "أحداث مخصصة",
+      "default": "رسالة التحية الافتراضية",
+      "enable_events": "إظهار رسائل في الأيام الخاصة",
+      "event_name": "اسم الحدث",
+      "events": {
+        "description": "التحكم في أحداث Mue مثل أعياد الميلاد.",
+        "title": "الأحداث"
+      },
+      "name": "الاسم للتحية",
+      "no_events": {
+        "description": "أضف بعض الأحداث",
+        "title": "لا توجد أحداث"
+      },
+      "title": "التحية"
     },
-    "weather": {
-      "not_found": "غير موجود",
-      "meters": "{amount} متر",
-      "extra_information": "معلومات إضافية",
-      "feels_like": "الإحساس بدرجة حرارة {amount}"
+    "widget": {
+      "afternoon": "مساء الخير",
+      "birthday": "عيد ميلاد سعيد",
+      "christmas": "عيد ميلاد مجيد",
+      "evening": "ليلة سعيدة",
+      "halloween": "هالوين سعيد",
+      "morning": "صباح الخير",
+      "newyear": "سنة جديدة سعيدة"
+    }
+  },
+  "marketplace": {
+    "all": "الكل",
+    "by": "بواسطة {author}",
+    "collections": "المجموعات",
+    "library": {
+      "added": "تمت الإضافة",
+      "check_updates": "التحقق من التحديثات",
+      "empty": {
+        "description": "لم يتم تثبيت أي إضافات",
+        "title": "فارغ"
+      },
+      "no_updates": "لا توجد تحديثات متاحة",
+      "sideload": {
+        "errors": {
+          "invalid_photos": "كائن الصور غير صالح",
+          "invalid_quotes": "كائن الاقتباسات غير صالح",
+          "no_author": "لم يتم تقديم مؤلف",
+          "no_name": "لم يتم تقديم اسم",
+          "no_type": "لم يتم تقديم نوع"
+        },
+        "failed": "فشل التثبيت الجانبي للإضافة",
+        "title": "التثبيت الجانبي"
+      },
+      "sort": {
+        "options": {
+          "a_z": "أبجدي (أ-ي)",
+          "newest": "المثبتة (الأحدث)"
+        },
+        "title": "ترتيب"
+      },
+      "updates_available": "تحديثات متاحة {amount}"
     },
-    "quote": {
-      "link_tooltip": "فتح على ويكيبيديا",
-      "share": "مشاركة",
-      "copy": "نسخ",
-      "favourite": "إضافة إلى المفضلة",
-      "unfavourite": "إزالة من المفضلة"
+    "offline": {
+      "description": "يرجى الاتصال بالإنترنت",
+      "title": "يبدو أنك غير متصل"
     },
-    "navbar": {
-      "tooltips": {
-        "refresh": "تحديث"
+    "photo_packs": "حزم الصور",
+    "preset_settings": "إعدادات مسبقة",
+    "quote_packs": "حزم الاقتباسات"
+  },
+  "message": {
+    "settings": {
+      "add": "إضافة رسالة",
+      "add_some": "أضف بعض الرسائل.",
+      "content": "محتوى الرسالة",
+      "messages": "الرسائل",
+      "no_messages": "لا توجد رسائل",
+      "title": "الرسالة"
+    }
+  },
+  "navbar": {
+    "settings": {
+      "additional": "تعديل نمط شريط التنقل والأزرار المعروضة",
+      "apps_description": "إنشاء اختصارات لمواقعك الأخرى المستخدمة بشكل متكرر.",
+      "hover": "العرض عند التمرير",
+      "notes": "الملاحظات",
+      "refresh": {
+        "description": "اختر ما يتم تحديثه عند النقر على زر التحديث",
+        "options": {
+          "none": "لا شيء",
+          "page": "الصفحة"
+        },
+        "title": "تحديث"
+      },
+      "title": "شريط التنقل",
+      "widgets": "عناصر شريط التنقل"
+    },
+    "widget": {
+      "apps": {
+        "no_apps": "لم يتم العثور على روابط تطبيقات",
+        "title": "التطبيقات"
       },
       "notes": {
-        "title": "الملاحظات",
-        "placeholder": "اكتب هنا"
+        "placeholder": "اكتب هنا",
+        "title": "الملاحظات"
       },
       "todo": {
-        "title": "المهام",
-        "pin": "تثبيت",
         "add": "إضافة",
-        "no_todos": "لا توجد مهام"
+        "no_todos": "لا توجد مهام",
+        "pin": "تثبيت",
+        "title": "المهام"
       },
-      "apps": {
-        "title": "التطبيقات",
-        "no_apps": "لم يتم العثور على روابط تطبيقات"
+      "tooltips": {
+        "refresh": "تحديث"
       }
     }
   },
-  "modals": {
-    "main": {
-      "title": "الخيارات",
-      "loading": "جارٍ التحميل...",
-      "file_upload_error": "الملف يتجاوز 2 ميغابايت",
-      "navbar": {
-        "settings": "الإعدادات",
-        "library": "الإضافات",
-        "discover": "السوق"
-      },
-      "error_boundary": {
-        "title": "خطأ",
-        "message": "فشل تحميل هذا المكون من Mue",
-        "report_error": "إرسال تقرير الخطأ",
-        "sent": "تم الإرسال!",
-        "refresh": "تحديث"
-      },
-      "settings": {
-        "enabled": "مفعّل",
-        "additional_settings": "إعدادات إضافية",
-        "reminder": {
-          "title": "تنبيه",
-          "message": "لتطبيق جميع التغييرات، يجب تحديث الصفحة."
+  "quicklinks": {
+    "settings": {
+      "add_link": "إضافة رابط",
+      "additional": "إعدادات إضافية لعرض ووظائف الروابط السريعة",
+      "edit": "تعديل",
+      "no_quicklinks": "لا توجد روابط سريعة",
+      "open_new": "فتح في علامة تبويب جديدة",
+      "style": {
+        "options": {
+          "icon": "أيقونة",
+          "metro": "ميترو",
+          "text_only": "نص فقط"
         },
-        "sections": {
-          "header": {
-            "more_info": "معلومات إضافية",
-            "report_issue": "الإبلاغ عن مشكلة",
-            "enabled": "اختر ما إذا كنت تريد إظهار هذا العنصر",
-            "size": "شريط التمرير للتحكم في حجم العنصر"
-          },
-          "time": {
-            "title": "الوقت",
-            "format": "التنسيق",
-            "type": "النوع",
-            "type_subtitle": "اختر عرض الوقت بتنسيق رقمي، تناظري، أو نسبة اكتمال اليوم",
-            "digital": {
-              "title": "رقمي",
-              "subtitle": "تغيير مظهر الساعة الرقمية",
-              "seconds": "الثواني",
-              "twentyfourhour": "24 ساعة",
-              "twelvehour": "12 ساعة",
-              "zero": "إضافة صفر"
-            },
-            "analogue": {
-              "title": "تناظري",
-              "subtitle": "تغيير مظهر الساعة التناظرية",
-              "second_hand": "عقرب الثواني",
-              "minute_hand": "عقرب الدقائق",
-              "hour_hand": "عقرب الساعات",
-              "hour_marks": "علامات الساعات",
-              "minute_marks": "علامات الدقائق",
-              "round_clock": "خلفية دائرية"
-            },
-            "percentage_complete": "نسبة الاكتمال",
-            "vertical_clock": {
-              "title": "ساعة عمودية",
-              "change_hour_colour": "تغيير لون نص الساعات",
-              "change_minute_colour": "تغيير لون نص الدقائق",
-              "change_second_colour": "تغيير لون نص الثواني"
-            }
-          },
-          "date": {
-            "title": "التاريخ",
-            "week_number": "رقم الأسبوع",
-            "day_of_week": "يوم الأسبوع",
-            "datenth": "ترتيب التاريخ",
-            "type": {
-              "short": "قصير",
-              "long": "طويل",
-              "subtitle": "اختر عرض التاريخ بصيغة طويلة أو قصيرة"
-            },
-            "type_settings": "إعدادات العرض وتنسيق نوع التاريخ المحدد",
-            "short_date": "تاريخ قصير",
-            "short_format": "تنسيق قصير",
-            "long_format": "تنسيق طويل",
-            "short_separator": {
-              "title": "فاصل قصير",
-              "dots": "نقاط",
-              "dash": "شرطة",
-              "gaps": "فراغات",
-              "slashes": "شرطات مائلة"
-            }
-          },
-          "quote": {
-            "title": "الاقتباس",
-            "additional": "إعدادات أخرى لتخصيص نمط عنصر الاقتباس",
-            "author_link": "رابط المؤلف",
-            "author_details": "تفاصيل المؤلف",
-            "custom": "اقتباس مخصص",
-            "custom_subtitle": "قم بتعيين اقتباساتك المخصصة",
-            "no_quotes": "لا توجد اقتباسات",
-            "author": "المؤلف",
-            "custom_buttons": "الأزرار",
-            "custom_author": "مؤلف مخصص",
-            "author_img": "إظهار صورة المؤلف",
-            "add": "إضافة اقتباس",
-            "source_subtitle": "اختر مصدر الاقتباسات",
-            "buttons": {
-              "title": "الأزرار",
-              "subtitle": "اختر الأزرار التي ستظهر على الاقتباس",
-              "copy": "نسخ",
-              "tweet": "تغريد",
-              "favourite": "إضافة إلى المفضلة"
-            }
-          },
-          "greeting": {
-            "title": "التحية",
-            "events": "الأحداث",
-            "events_description": "التحكم في أحداث Mue مثل أعياد الميلاد.",
-            "enable_events": "إظهار رسائل في الأيام الخاصة",
-            "default": "رسالة التحية الافتراضية",
-            "name": "الاسم للتحية",
-            "birthday": "عيد الميلاد",
-            "birthday_subtitle": "إظهار رسالة عيد ميلاد سعيد في عيد ميلادك",
-            "birthday_age": "عمر عيد الميلاد",
-            "birthday_date": "تاريخ عيد الميلاد",
-            "additional": "إعدادات عرض التحية",
-            "custom": "أحداث مخصصة",
-            "event_name": "اسم الحدث",
-            "day": "اليوم",
-            "month": "الشهر",
-            "no_events": "لا توجد أحداث",
-            "no_events_description": "أضف بعض الأحداث",
-            "add_event": "إضافة حدث"
-          },
-          "background": {
-            "title": "الخلفية",
-            "transition": "انتقال التدرج",
-            "photo_information": "إظهار معلومات الصورة",
-            "show_map": "إظهار خريطة الموقع في معلومات الصورة إذا كانت متاحة",
-            "categories": "الفئات",
-            "buttons": {
-              "title": "الأزرار",
-              "view": "التكبير",
-              "favourite": "إضافة إلى المفضلة",
-              "download": "تنزيل"
-            },
-            "effects": {
-              "title": "التأثيرات",
-              "subtitle": "إضافة تأثيرات لصور الخلفية",
-              "blur": "ضبط التمويه",
-              "brightness": "ضبط السطوع",
-              "filters": {
-                "title": "فلتر الخلفية",
-                "amount": "كمية الفلتر",
-                "grayscale": "التدرج الرمادي",
-                "sepia": "سيبيا",
-                "invert": "عكس",
-                "saturate": "التشبع",
-                "contrast": "التباين"
-              }
-            },
-            "type": {
-              "title": "النوع",
-              "api": "واجهة برمجية",
-              "custom_image": "صورة مخصصة",
-              "custom_colour": "لون/تدرج مخصص",
-              "random_colour": "لون عشوائي",
-              "random_gradient": "تدرج عشوائي"
-            },
-            "unsplash": {
-              "title": "مجموعات Unsplash",
-              "subtitle": "اختر المجموعة (المجموعات) التي تريد استخدامها للخلفية",
-              "id": "معرفات المجموعات",
-              "id_subtitle": "أدخل قائمة مفصولة بفواصل لمعرفات Unsplash"
-            },
-            "source": {
-              "title": "المصدر",
-              "subtitle": "اختر مصدر صور الخلفية",
-              "api": "واجهة برمجية للخلفية",
-              "custom_background": "خلفية مخصصة",
-              "custom_colour": "لون خلفية مخصص",
-              "upload": "رفع",
-              "add_colour": "إضافة لون",
-              "add_background": "إضافة خلفية",
-              "drop_to_upload": "اسحب للرفع",
-              "formats": "الصيغ المتاحة: {list}",
-              "select": "أو اختر",
-              "add_url": "إضافة رابط",
-              "disabled": "معطل",
-              "loop_video": "تكرار الفيديو",
-              "mute_video": "كتم الفيديو",
-              "quality": {
-                "title": "الجودة",
-                "original": "الأصلية",
-                "high": "جودة عالية",
-                "normal": "جودة عادية",
-                "datasaver": "توفير البيانات"
-              },
-              "custom_title": "الصور المخصصة",
-              "custom_description": "اختر الصور من جهازك المحلي",
-              "remove": "إزالة الصورة"
-            },
-            "display": "العرض",
-            "display_subtitle": "تغيير طريقة تحميل الخلفية ومعلومات الصور",
-            "api": "إعدادات الواجهة البرمجية",
-            "api_subtitle": "خيارات الحصول على صورة من خدمة خارجية (واجهة برمجية)"
-          },
-          "search": {
-            "title": "البحث",
-            "additional": "خيارات إضافية لعرض ووظائف عنصر البحث",
-            "voice_search": "البحث الصوتي",
-            "dropdown": "قائمة البحث المنسدلة",
-            "focus": "التركيز عند فتح علامة التبويب"
-          },
-          "weather": {
-            "title": "الطقس",
-            "location": "الموقع",
-            "auto": "تلقائي",
-            "widget_type": "نوع العنصر",
-            "temp_format": {
-              "title": "تنسيق درجة الحرارة",
-              "celsius": "مئوية",
-              "fahrenheit": "فهرنهايت",
-              "kelvin": "كلفن"
-            },
-            "extra_info": {
-              "title": "معلومات إضافية",
-              "show_location": "إظهار الموقع",
-              "show_description": "إظهار الوصف",
-              "weather_description": "وصف الطقس",
-              "cloudiness": "الغيوم",
-              "humidity": "الرطوبة",
-              "visibility": "الرؤية",
-              "wind_speed": "سرعة الرياح",
-              "wind_direction": "اتجاه الرياح",
-              "min_temp": "الحد الأدنى لدرجة الحرارة",
-              "max_temp": "الحد الأقصى لدرجة الحرارة",
-              "atmospheric_pressure": "الضغط الجوي"
-            },
-            "options": {
-              "basic": "أساسي",
-              "standard": "قياسي",
-              "expanded": "موسع",
-              "custom": "مخصص"
-            },
-            "custom_settings": "إعدادات مخصصة"
-          },
-          "quicklinks": {
-            "title": "الروابط السريعة",
-            "additional": "إعدادات إضافية لعرض ووظائف الروابط السريعة",
-            "open_new": "فتح في علامة تبويب جديدة",
-            "tooltip": "تلميح",
-            "text_only": "إظهار النص فقط",
-            "add_link": "إضافة رابط",
-            "no_quicklinks": "لا توجد روابط سريعة",
-            "edit": "تعديل",
-            "style": "النمط",
-            "options": {
-              "icon": "أيقونة",
-              "text_only": "نص فقط",
-              "metro": "ميترو"
-            },
-            "styling": "التصميم",
-            "styling_description": "تخصيص مظهر الروابط السريعة"
-          },
-          "message": {
-            "title": "الرسالة",
-            "add": "إضافة رسالة",
-            "messages": "الرسائل",
-            "text": "النص",
-            "no_messages": "لا توجد رسائل",
-            "add_some": "أضف بعض الرسائل.",
-            "content": "محتوى الرسالة"
-          },
-          "appearance": {
-            "title": "المظهر",
-            "style": {
-              "title": "نمط العنصر",
-              "description": "اختر بين النمطين، القديم (مفعل لمستخدمي ما قبل الإصدار 7.0) أو التصميم الحديث الأنيق.",
-              "legacy": "قديم",
-              "new": "جديد"
-            },
-            "theme": {
-              "title": "السمة",
-              "description": "تغيير سمة عناصر ونوافذ Mue",
-              "auto": "تلقائي",
-              "light": "فاتح",
-              "dark": "داكن"
-            },
-            "navbar": {
-              "title": "شريط التنقل",
-              "widgets": "عناصر شريط التنقل",
-              "notes": "الملاحظات",
-              "refresh": "تحديث",
-              "refresh_subtitle": "اختر ما يتم تحديثه عند النقر على زر التحديث",
-              "hover": "العرض عند التمرير",
-              "additional": "تعديل نمط شريط التنقل والأزرار المعروضة",
-              "refresh_options": {
-                "none": "لا شيء",
-                "page": "الصفحة"
-              },
-              "apps_subtitle": "إنشاء اختصارات لمواقعك الأخرى المستخدمة بشكل متكرر."
-            },
-            "accessibility": {
-              "title": "إمكانية الوصول",
-              "description": "جعل Mue مريحًا ومتاحًا",
-              "animations": "الرسوم المتحركة",
-              "text_shadow": {
-                "title": "ظل نص العنصر",
-                "new": "جديد",
-                "old": "قديم",
-                "none": "بدون"
-              },
-              "widget_zoom": "تكبير العنصر",
-              "toast_duration": "مدة الإشعار",
-              "milliseconds": "ميلي ثانية"
-            }
-          },
-          "order": {
-            "title": "ترتيب العناصر"
-          },
-          "advanced": {
-            "title": "متقدم",
-            "offline_mode": "وضع عدم الاتصال",
-            "offline_subtitle": "عند التفعيل، سيتم تعطيل جميع الطلبات إلى الخدمات عبر الإنترنت.",
-            "data": "البيانات",
-            "data_description": "اختر تصدير إعدادات Mue إلى جهازك، استيراد ملف إعدادات موجود، أو إعادة تعيين الإعدادات إلى قيمها الافتراضية",
-            "data_subtitle": "إدارة بياناتك على Mue.",
-            "reset_modal": {
-              "title": "تحذير",
-              "question": "هل تريد إعادة تعيين Mue؟",
-              "information": "سيؤدي هذا إلى حذف جميع البيانات. إذا كنت ترغب في الاحتفاظ ببياناتك وتفضيلاتك، يرجى تصديرها أولاً.",
-              "cancel": "إلغاء"
-            },
-            "customisation": "التخصيص",
-            "custom_css": "CSS مخصص",
-            "custom_css_subtitle": "تخصيص تصميم Mue باستخدام أوراق الأنماط المتتالية (CSS).",
-            "custom_js": "JS مخصص",
-            "tab_name": "اسم علامة التبويب",
-            "tab_name_subtitle": "تغيير اسم علامة التبويب التي تظهر في متصفحك",
-            "timezone": {
-              "title": "المنطقة الزمنية",
-              "subtitle": "اختر منطقة زمنية من القائمة بدلاً من الافتراضي التلقائي من جهازك",
-              "automatic": "تلقائي"
-            },
-            "experimental_warning": "يرجى ملاحظة أن فريق Mue لا يمكنه تقديم الدعم إذا كان وضع التجربة مفعلاً. يرجى تعطيله أولاً ومعرفة ما إذا كانت المشكلة مستمرة قبل التواصل مع الدعم.",
-            "preview_data_disabled": {
-              "title": "إعدادات البيانات معطلة",
-              "description": "إعدادات البيانات معطلة في وضع المعاينة. يرجى الخروج من وضع المعاينة لاستخدام هذه الميزة."
-            }
-          },
-          "stats": {
-            "title": "الإحصائيات",
-            "sections": {
-              "tabs_opened": "علامات التبويب المفتوحة",
-              "backgrounds_favourited": "الخلفيات المفضلة",
-              "backgrounds_downloaded": "الخلفيات التي تم تنزيلها",
-              "quotes_favourited": "الاقتباسات المفضلة",
-              "quicklinks_added": "الروابط السريعة المضافة",
-              "settings_changed": "الإعدادات التي تم تغييرها",
-              "addons_installed": "الإضافات المثبتة"
-            },
-            "usage": "إحصائيات الاستخدام",
-            "achievements": "الإنجازات",
-            "achievement_unlocked": "تم فتح الإنجاز: {name}",
-            "unlocked": "{count} مفتوح",
-            "locked": "مغلق",
-            "clear_modal": {
-              "question": "هل تريد مسح إحصائياتك؟",
-              "information": "سيؤدي هذا إلى مسح جميع الإنجازات وإحصائيات الاستخدام."
-            }
-          },
-          "experimental": {
-            "title": "تجريبي",
-            "warning": "هذه الإعدادات لم يتم اختبارها/تنفيذها بالكامل وقد لا تعمل بشكل صحيح!",
-            "developer": "المطور"
-          },
-          "language": {
-            "title": "اللغة",
-            "quote": "لغة الاقتباس"
-          },
-          "changelog": {
-            "title": "سجل التغييرات",
-            "by": "بواسطة {author}"
-          },
-          "about": {
-            "title": "حول",
-            "version": {
-              "title": "الإصدار",
-              "checking_update": "التحقق من التحديث",
-              "update_available": "تحديث متاح",
-              "no_update": "لا توجد تحديثات متاحة",
-              "offline_mode": "لا يمكن التحقق من التحديث في وضع عدم الاتصال",
-              "error": {
-                "title": "فشل الحصول على معلومات التحديث",
-                "description": "حدث خطأ"
-              }
-            },
-            "contact_us": "تواصل معنا",
-            "support_mue": "دعم Mue",
-            "support_subtitle": "بما أن Mue مجاني بالكامل، نحن نعتمد على التبرعات لتغطية فواتير الخادم وتمويل التطوير",
-            "support_donate": "التبرع",
-            "form_button": "نموذج",
-            "resources_used": {
-              "title": "الموارد المستخدمة",
-              "bg_images": "صور خلفية غير متصلة"
-            },
-            "contributors": "المساهمون",
-            "supporters": "الداعمون",
-            "no_supporters": "لا يوجد داعمون لـ Mue حاليًا",
-            "photographers": "المصورون",
-            "curators": "مبدعو الإضافات"
-          }
-        },
-        "buttons": {
-          "reset": "إعادة تعيين",
-          "import": "استيراد",
-          "export": "تصدير"
-        }
+        "title": "النمط"
       },
-      "marketplace": {
-        "by": "بواسطة {author}",
-        "all": "الكل",
-        "photo_packs": "حزم الصور",
-        "quote_packs": "حزم الاقتباسات",
-        "preset_settings": "إعدادات مسبقة",
-        "collections": "المجموعات",
-        "offline": {
-          "title": "يبدو أنك غير متصل",
-          "description": "يرجى الاتصال بالإنترنت"
-        }
+      "styling": {
+        "description": "تخصيص مظهر الروابط السريعة",
+        "title": "التصميم"
       },
-      "addons": {
-        "added": "تمت الإضافة",
-        "check_updates": "التحقق من التحديثات",
-        "no_updates": "لا توجد تحديثات متاحة",
-        "updates_available": "تحديثات متاحة {amount}",
-        "empty": {
-          "title": "فارغ",
-          "description": "لم يتم تثبيت أي إضافات"
-        },
-        "sideload": {
-          "title": "التثبيت الجانبي",
-          "description": "تثبيت إضافة Mue غير موجودة في السوق من جهازك",
-          "failed": "فشل التثبيت الجانبي للإضافة",
-          "errors": {
-            "no_name": "لم يتم تقديم اسم",
-            "no_author": "لم يتم تقديم مؤلف",
-            "no_type": "لم يتم تقديم نوع",
-            "invalid_photos": "كائن الصور غير صالح",
-            "invalid_quotes": "كائن الاقتباسات غير صالح"
-          }
-        },
-        "sort": {
-          "title": "ترتيب",
-          "newest": "المثبتة (الأحدث)",
-          "a_z": "أبجدي (أ-ي)"
-        }
-      }
+      "text_only": "إظهار النص فقط",
+      "title": "الروابط السريعة",
+      "tooltip": "تلميح"
     },
-    "welcome": {
-      "sections": {
-        "privacy": {
-          "links": {
-            "privacy_policy": "سياسة الخصوصية"
-          }
-        }
-      },
+    "widget": {
+      "add": "إضافة",
+      "edit": "تعديل الرابط",
+      "name": "الاسم",
+      "new": "رابط جديد",
+      "url": "الرابط",
+      "url_error": "يجب إدخال الرابط"
+    }
+  },
+  "quote": {
+    "settings": {
+      "add": "إضافة اقتباس",
+      "additional": "إعدادات أخرى لتخصيص نمط عنصر الاقتباس",
+      "author": "المؤلف",
+      "author_details": "تفاصيل المؤلف",
+      "author_img": "إظهار صورة المؤلف",
+      "author_link": "رابط المؤلف",
       "buttons": {
-        "preview": "معاينة",
-        "close": "إغلاق"
+        "copy": "نسخ",
+        "description": "اختر الأزرار التي ستظهر على الاقتباس",
+        "favourite": "إضافة إلى المفضلة",
+        "title": "الأزرار"
       },
-      "preview": {
-        "description": "أنت حاليًا في وضع المعاينة. سيتم إعادة تعيين الإعدادات عند إغلاق علامة التبويب.",
-        "continue": "متابعة الإعداد"
+      "custom": {
+        "description": "قم بتعيين اقتباساتك المخصصة",
+        "title": "اقتباس مخصص"
+      },
+      "no_quotes": "لا توجد اقتباسات",
+      "source_description": "اختر مصدر الاقتباسات",
+      "title": "الاقتباس"
+    },
+    "widget": {
+      "copy": "نسخ",
+      "favourite": "إضافة إلى المفضلة",
+      "share": "مشاركة",
+      "unfavourite": "إزالة من المفضلة"
+    }
+  },
+  "search": {
+    "settings": {
+      "additional": "خيارات إضافية لعرض ووظائف عنصر البحث",
+      "focus": "التركيز عند فتح علامة التبويب",
+      "title": "البحث",
+      "voice_search": "البحث الصوتي"
+    },
+    "widget": {
+      "placeholder": "بحث"
+    }
+  },
+  "settings": {
+    "about": {
+      "contact_us": "تواصل معنا",
+      "contributors": "المساهمون",
+      "curators": "مبدعو الإضافات",
+      "form_button": "نموذج",
+      "no_supporters": "لا يوجد داعمون لـ Mue حاليًا",
+      "photographers": "المصورون",
+      "resources_used": {
+        "bg_images": "صور خلفية غير متصلة",
+        "title": "الموارد المستخدمة"
+      },
+      "support_description": "بما أن Mue مجاني بالكامل، نحن نعتمد على التبرعات لتغطية فواتير الخادم وتمويل التطوير",
+      "support_donate": "التبرع",
+      "support_mue": "دعم Mue",
+      "supporters": "الداعمون",
+      "title": "حول",
+      "version": {
+        "checking_update": "التحقق من التحديث",
+        "error": {
+          "description": "حدث خطأ",
+          "title": "فشل الحصول على معلومات التحديث"
+        },
+        "no_update": "لا توجد تحديثات متاحة",
+        "offline_mode": "لا يمكن التحقق من التحديث في وضع عدم الاتصال",
+        "title": "الإصدار",
+        "update_available": "تحديث متاح"
       }
     },
-    "share": {
-      "copy_link": "نسخ الرابط"
+    "advanced": {
+      "custom_css": {
+        "description": "تخصيص تصميم Mue باستخدام أوراق الأنماط المتتالية (CSS).",
+        "title": "CSS مخصص"
+      },
+      "custom_js": "JS مخصص",
+      "customisation": "التخصيص",
+      "data": {
+        "description": "إدارة بياناتك على Mue.",
+        "details": "اختر تصدير إعدادات Mue إلى جهازك، استيراد ملف إعدادات موجود، أو إعادة تعيين الإعدادات إلى قيمها الافتراضية",
+        "title": "البيانات"
+      },
+      "experimental_warning": "يرجى ملاحظة أن فريق Mue لا يمكنه تقديم الدعم إذا كان وضع التجربة مفعلاً. يرجى تعطيله أولاً ومعرفة ما إذا كانت المشكلة مستمرة قبل التواصل مع الدعم.",
+      "offline_mode": {
+        "description": "عند التفعيل، سيتم تعطيل جميع الطلبات إلى الخدمات عبر الإنترنت.",
+        "title": "وضع عدم الاتصال"
+      },
+      "preview_data_disabled": {
+        "description": "إعدادات البيانات معطلة في وضع المعاينة. يرجى الخروج من وضع المعاينة لاستخدام هذه الميزة.",
+        "title": "إعدادات البيانات معطلة"
+      },
+      "reset_modal": {
+        "cancel": "إلغاء",
+        "information": "سيؤدي هذا إلى حذف جميع البيانات. إذا كنت ترغب في الاحتفاظ ببياناتك وتفضيلاتك، يرجى تصديرها أولاً.",
+        "question": "هل تريد إعادة تعيين Mue؟",
+        "title": "تحذير"
+      },
+      "tab_name": {
+        "description": "تغيير اسم علامة التبويب التي تظهر في متصفحك",
+        "title": "اسم علامة التبويب"
+      },
+      "timezone": {
+        "automatic": "تلقائي",
+        "description": "اختر منطقة زمنية من القائمة بدلاً من الافتراضي التلقائي من جهازك",
+        "title": "المنطقة الزمنية"
+      },
+      "title": "متقدم"
+    },
+    "appearance": {
+      "accessibility": {
+        "animations": "الرسوم المتحركة",
+        "description": "جعل Mue مريحًا ومتاحًا",
+        "milliseconds": "ميلي ثانية",
+        "text_shadow": {
+          "options": {
+            "new": "جديد",
+            "none": "بدون",
+            "old": "قديم"
+          },
+          "title": "ظل نص العنصر"
+        },
+        "title": "إمكانية الوصول",
+        "toast_duration": "مدة الإشعار",
+        "widget_zoom": "تكبير العنصر"
+      },
+      "style": {
+        "description": "اختر بين النمطين، القديم (مفعل لمستخدمي ما قبل الإصدار 7.0) أو التصميم الحديث الأنيق.",
+        "options": {
+          "legacy": "قديم",
+          "new": "جديد"
+        },
+        "title": "نمط العنصر"
+      },
+      "theme": {
+        "description": "تغيير سمة عناصر ونوافذ Mue",
+        "options": {
+          "auto": "تلقائي",
+          "dark": "داكن",
+          "light": "فاتح"
+        },
+        "title": "السمة"
+      },
+      "title": "المظهر"
+    },
+    "changelog": {
+      "by": "بواسطة {author}",
+      "title": "سجل التغييرات"
+    },
+    "controls": {
+      "additional_settings": "إعدادات إضافية",
+      "enabled": "مفعّل"
+    },
+    "experimental": {
+      "developer": "المطور",
+      "title": "تجريبي",
+      "warning": "هذه الإعدادات لم يتم اختبارها/تنفيذها بالكامل وقد لا تعمل بشكل صحيح!"
+    },
+    "header": {
+      "enabled": "اختر ما إذا كنت تريد إظهار هذا العنصر",
+      "more_info": "معلومات إضافية",
+      "report_issue": "الإبلاغ عن مشكلة",
+      "size": "شريط التمرير للتحكم في حجم العنصر"
+    },
+    "language": {
+      "quote": "لغة الاقتباس",
+      "title": "اللغة"
+    },
+    "order": {
+      "title": "ترتيب العناصر"
+    },
+    "reminder": {
+      "message": "لتطبيق جميع التغييرات، يجب تحديث الصفحة.",
+      "title": "تنبيه"
+    }
+  },
+  "share": {
+    "copy_link": "نسخ الرابط"
+  },
+  "stats": {
+    "settings": {
+      "achievement_unlocked": "تم فتح الإنجاز: {name}",
+      "achievements": "الإنجازات",
+      "clear_modal": {
+        "information": "سيؤدي هذا إلى مسح جميع الإنجازات وإحصائيات الاستخدام.",
+        "question": "هل تريد مسح إحصائياتك؟"
+      },
+      "locked": "مغلق",
+      "sections": {
+        "addons_installed": "الإضافات المثبتة",
+        "backgrounds_downloaded": "الخلفيات التي تم تنزيلها",
+        "backgrounds_favourited": "الخلفيات المفضلة",
+        "quicklinks_added": "الروابط السريعة المضافة",
+        "quotes_favourited": "الاقتباسات المفضلة",
+        "settings_changed": "الإعدادات التي تم تغييرها",
+        "tabs_opened": "علامات التبويب المفتوحة"
+      },
+      "title": "الإحصائيات",
+      "unlocked": "{count} مفتوح",
+      "usage": "إحصائيات الاستخدام"
+    }
+  },
+  "time": {
+    "settings": {
+      "analogue": {
+        "description": "تغيير مظهر الساعة التناظرية",
+        "hour_hand": "عقرب الساعات",
+        "hour_marks": "علامات الساعات",
+        "minute_hand": "عقرب الدقائق",
+        "minute_marks": "علامات الدقائق",
+        "round_clock": "خلفية دائرية",
+        "second_hand": "عقرب الثواني",
+        "title": "تناظري"
+      },
+      "digital": {
+        "description": "تغيير مظهر الساعة الرقمية",
+        "options": {
+          "twelve_hour": "12 ساعة",
+          "twenty_four_hour": "24 ساعة"
+        },
+        "seconds": "الثواني",
+        "title": "رقمي",
+        "zero": "إضافة صفر"
+      },
+      "percentage_complete": "نسبة الاكتمال",
+      "title": "الوقت",
+      "type": {
+        "description": "اختر عرض الوقت بتنسيق رقمي، تناظري، أو نسبة اكتمال اليوم",
+        "title": "النوع"
+      },
+      "vertical_clock": {
+        "change_hour_colour": "تغيير لون نص الساعات",
+        "change_minute_colour": "تغيير لون نص الدقائق",
+        "change_second_colour": "تغيير لون نص الثواني",
+        "title": "ساعة عمودية"
+      }
     }
   },
   "toasts": {
-    "quote": "تم نسخ الاقتباس",
-    "notes": "تم نسخ الملاحظات",
-    "reset": "تم إعادة التعيين بنجاح",
-    "installed": "تم التثبيت بنجاح",
-    "uninstalled": "تم الإزالة بنجاح",
-    "updated": "تم التحديث بنجاح",
     "error": "حدث خطأ ما",
     "imported": "تم الاستيراد بنجاح",
-    "no_storage": "مساحة التخزين غير كافية",
+    "installed": "تم التثبيت بنجاح",
     "link_copied": "تم نسخ الرابط",
-    "stats_reset": "تم إعادة تعيين الإحصائيات"
+    "no_storage": "مساحة التخزين غير كافية",
+    "notes": "تم نسخ الملاحظات",
+    "quote": "تم نسخ الاقتباس",
+    "reset": "تم إعادة التعيين بنجاح",
+    "stats_reset": "تم إعادة تعيين الإحصائيات",
+    "uninstalled": "تم الإزالة بنجاح"
+  },
+  "weather": {
+    "settings": {
+      "auto": "تلقائي",
+      "custom_settings": "إعدادات مخصصة",
+      "extra_info": {
+        "atmospheric_pressure": "الضغط الجوي",
+        "cloudiness": "الغيوم",
+        "humidity": "الرطوبة",
+        "max_temp": "الحد الأقصى لدرجة الحرارة",
+        "min_temp": "الحد الأدنى لدرجة الحرارة",
+        "show_description": "إظهار الوصف",
+        "show_location": "إظهار الموقع",
+        "title": "معلومات إضافية",
+        "visibility": "الرؤية",
+        "weather_description": "وصف الطقس",
+        "wind_direction": "اتجاه الرياح",
+        "wind_speed": "سرعة الرياح"
+      },
+      "location": "الموقع",
+      "temp_format": {
+        "options": {
+          "celsius": "مئوية",
+          "fahrenheit": "فهرنهايت",
+          "kelvin": "كلفن"
+        },
+        "title": "تنسيق درجة الحرارة"
+      },
+      "title": "الطقس",
+      "widget_type": {
+        "options": {
+          "basic": "أساسي",
+          "custom": "مخصص",
+          "expanded": "موسع",
+          "standard": "قياسي"
+        },
+        "title": "نوع العنصر"
+      }
+    },
+    "widget": {
+      "extra_information": "معلومات إضافية",
+      "feels_like": "الإحساس بدرجة حرارة {amount}",
+      "not_found": "غير موجود"
+    }
+  },
+  "welcome": {
+    "buttons": {
+      "close": "إغلاق",
+      "preview": "معاينة"
+    },
+    "preview": {
+      "continue": "متابعة الإعداد",
+      "description": "أنت حاليًا في وضع المعاينة. سيتم إعادة تعيين الإعدادات عند إغلاق علامة التبويب."
+    },
+    "privacy": {
+      "policy_link": "سياسة الخصوصية"
+    }
   }
 }

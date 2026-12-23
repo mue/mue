@@ -128,7 +128,7 @@ function Credit({ info }: { info: Info }) {
     );
   }
 
-  const label = t('widgets.background.credit');
+  const label = t('background.widget.credit');
   const photo =
     config.photo_page_link && info.photoURL ? (
       <a href={addUTMParams(info.photoURL, config)} {...external}>
@@ -180,23 +180,23 @@ function Metadata({ info }: { info: Info }) {
     location &&
       location !== 'N/A' && {
         icon: MdLocationOn,
-        label: t('widgets.background.location'),
+        label: t('background.widget.location'),
         value: location,
       },
     info.camera &&
       info.camera !== 'N/A' && {
         icon: MdPhotoCamera,
-        label: t('widgets.background.camera'),
+        label: t('background.widget.camera'),
         value: info.camera,
       },
     info.category && {
       icon: MdCategory,
-      label: t('widgets.background.category'),
+      label: t('background.widget.category'),
       value: info.category[0]!.toUpperCase() + info.category.slice(1),
     },
     pack && {
       icon: MdPhotoLibrary,
-      label: t('widgets.background.source'),
+      label: t('background.widget.source'),
       value: (
         <span
           className="inline-flex cursor-pointer items-center gap-1 text-brand hover:underline [&>svg]:text-[14px]"
@@ -212,17 +212,17 @@ function Metadata({ info }: { info: Info }) {
     },
     count(info.views) && {
       icon: MdVisibility,
-      label: t('widgets.background.views'),
+      label: t('background.widget.views'),
       value: count(info.views),
     },
     count(info.downloads) && {
       icon: MdGetApp,
-      label: t('widgets.background.downloads'),
+      label: t('background.widget.downloads'),
       value: count(info.downloads),
     },
     count(info.likes) && {
       icon: MdFavorite,
-      label: t('widgets.background.likes'),
+      label: t('background.widget.likes'),
       value: count(info.likes),
     },
   ].filter(Boolean) as { icon: IconType; label: string; value: ReactNode }[];
@@ -253,7 +253,7 @@ function Actions({
   return (
     <div className="hidden items-center gap-5 group-hover/photo:flex">
       {!info.offline && (
-        <Hint label={t('widgets.quote.share')} side="top">
+        <Hint label={t('quote.widget.share')} side="top">
           <MdIosShare className={actionIcon} onClick={onShare} />
         </Hint>
       )}
@@ -263,12 +263,12 @@ function Actions({
         </Hint>
       )}
       {!info.offline && (
-        <Hint label={t('widgets.background.download')} side="top">
+        <Hint label={t('background.widget.download')} side="top">
           <MdGetApp className={actionIcon} onClick={() => download(info)} />
         </Hint>
       )}
       {info.pun && info.category && (
-        <Hint label={t('widgets.background.exclude')} side="top">
+        <Hint label={t('background.widget.exclude')} side="top">
           <MdVisibilityOff className={actionIcon} onClick={onExclude} />
         </Hint>
       )}

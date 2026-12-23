@@ -15,7 +15,7 @@ export function ModalLoader({ currentTab }: { currentTab: string }) {
           <div className={emptyMessage}>
             <div className="flex flex-col items-center gap-[15px]">
               <div className="spinner" />
-              <span className={subtitleStyle}>{t('modals.main.loading')}</span>
+              <span className={subtitleStyle}>{t('app.loading')}</span>
             </div>
           </div>
         </div>

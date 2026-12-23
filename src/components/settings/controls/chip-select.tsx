@@ -45,7 +45,7 @@ export function ChipSelect({ label, options, name = 'apiCategories', onChange }:
           >
             <div className="min-w-0 flex-1 py-2">
               {selected.length === 0 ? (
-                <span className="text-glass-muted">{t('modals.main.settings.select_options')}</span>
+                <span className="text-glass-muted">{t('settings.controls.select_options')}</span>
               ) : (
                 <div className="flex flex-wrap gap-1.5">
                   {selected.map((value) => (

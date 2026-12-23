@@ -63,7 +63,7 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
         resetAppearance();
       }}
       icon={<MdRefresh />}
-      label={t('modals.main.settings.buttons.reset')}
+      label={t('common.actions.reset')}
     />
   );
 
@@ -75,37 +75,34 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
     return (
       <>
         <Header
-          title={t('modals.main.settings.sections.greeting.title')}
-          secondaryTitle={t('modals.main.settings.sections.greeting.events')}
+          title={t('greeting.settings.title')}
+          secondaryTitle={t('greeting.settings.events.title')}
           report={false}
         />
         <Row>
           <Content
-            title={t('modals.main.settings.sections.greeting.events')}
-            subtitle={t('modals.main.settings.sections.greeting.enable_events')}
+            title={t('greeting.settings.events.title')}
+            subtitle={t('greeting.settings.enable_events')}
           />
           <Action>
-            <Checkbox name="events" text={t('modals.main.settings.sections.greeting.events')} />
+            <Checkbox name="events" text={t('greeting.settings.events.title')} />
           </Action>
         </Row>
         <Row>
           <Content
-            title={t('modals.main.settings.sections.greeting.birthday')}
-            subtitle={t('modals.main.settings.sections.greeting.birthday_subtitle')}
+            title={t('greeting.settings.birthday.title')}
+            subtitle={t('greeting.settings.birthday.description')}
           />
           <Action>
-            <Switch name="birthdayenabled" text={t('modals.main.settings.enabled')} />
+            <Switch name="birthdayenabled" text={t('settings.controls.enabled')} />
             <div
               className={cn(
                 'transition duration-400 ease-in-out',
                 !birthdayEnabled && 'pointer-events-none opacity-50',
               )}
             >
-              <Checkbox
-                name="birthdayage"
-                text={t('modals.main.settings.sections.greeting.birthday_age')}
-              />
-              <p className="me-auto">{t('modals.main.settings.sections.greeting.birthday_date')}</p>
+              <Checkbox name="birthdayage" text={t('greeting.settings.birthday_age')} />
+              <p className="me-auto">{t('greeting.settings.birthday_date')}</p>
               <DatePicker
                 value={birthday}
                 onChange={(date) => setSetting('birthday', date.toString())}
@@ -120,7 +117,7 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
           )}
         >
           <Row final>
-            <Content title={t('modals.main.settings.sections.greeting.custom')} />
+            <Content title={t('greeting.settings.custom')} />
             <Action>
               <div className="flex flex-row items-center justify-center gap-5">
                 <Button
@@ -130,9 +127,9 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
                     toast(t('toasts.reset'));
                   }}
                   icon={<MdRefresh />}
-                  label={t('modals.main.settings.buttons.reset')}
+                  label={t('common.actions.reset')}
                 />
-                {addButton(t('widgets.quicklinks.add'))}
+                {addButton(t('quicklinks.widget.add'))}
               </div>
             </Action>
           </Row>
@@ -148,12 +145,12 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
                   </div>
                   <div className="flex grow-3 flex-col">
                     <span className="text-[13px] text-glass-muted">
-                      {t('modals.main.settings.sections.greeting.event_name')}
+                      {t('greeting.settings.event_name')}
                     </span>
                     <input
                       type="text"
                       value={event.name}
-                      placeholder={t('modals.main.settings.sections.greeting.event_name')}
+                      placeholder={t('greeting.settings.event_name')}
                       onChange={(change) => updateEvent(index, { name: change.target.value })}
                       className="h-14 rounded-[12px] border border-solid border-modal-active bg-modal px-4 py-0 font-[inherit] text-[16px] text-glass-foreground outline-none transition duration-200 placeholder:text-glass-muted hover:border-glass-foreground focus:border-glass-foreground"
                     />
@@ -182,13 +179,11 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
             <div className="grid h-[400px] place-items-center [&_button]:px-5">
               <div className={emptyNewMessage}>
                 <MdEventNote />
-                <span className={titleStyle}>
-                  {t('modals.main.settings.sections.greeting.no_events')}
-                </span>
+                <span className={titleStyle}>{t('greeting.settings.no_events.title')}</span>
                 <span className={subtitleStyle}>
-                  {t('modals.main.settings.sections.greeting.no_events_description')}
+                  {t('greeting.settings.no_events.description')}
                 </span>
-                {addButton(t('modals.main.settings.sections.greeting.add_event'))}
+                {addButton(t('greeting.settings.add_event'))}
               </div>
             </div>
           )}
@@ -201,20 +196,20 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
     return (
       <>
         <Header
-          title={t('modals.main.settings.sections.greeting.title')}
-          secondaryTitle={t('modals.main.settings.sections.greeting.appearance.title')}
+          title={t('greeting.settings.title')}
+          secondaryTitle={t('common.appearance.title')}
           report={false}
         >
           {resetButton(false)}
         </Header>
         <Row>
           <Content
-            title={t('modals.main.settings.sections.greeting.appearance.font.title')}
-            subtitle={t('modals.main.settings.sections.greeting.appearance.font.description')}
+            title={t('common.appearance.font.title')}
+            subtitle={t('greeting.settings.appearance.font.description')}
           />
           <Action>
             <Dropdown
-              label={t('modals.main.settings.sections.greeting.appearance.font.custom')}
+              label={t('common.appearance.font.custom')}
               name="greetingFont"
               searchable
               items={googleFonts.map((font: string) => ({ value: font, text: font }))}
@@ -223,14 +218,12 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
         </Row>
         <Row>
           <Content
-            title={t('modals.main.settings.sections.greeting.appearance.font_weight.title')}
-            subtitle={t(
-              'modals.main.settings.sections.greeting.appearance.font_weight.description',
-            )}
+            title={t('common.appearance.font.weight.title')}
+            subtitle={t('greeting.settings.appearance.font.weight.description')}
           />
           <Action>
             <Dropdown
-              label={t('modals.main.settings.sections.greeting.appearance.font_weight.title')}
+              label={t('common.appearance.font.weight.title')}
               name="greetingFontWeight"
               items={(
                 [
@@ -245,36 +238,36 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
                 ] as const
               ).map(([value, key]) => ({
                 value,
-                text: t(`modals.main.settings.sections.greeting.appearance.font_weight.${key}`),
+                text: t(`common.appearance.font.weight.${key}`),
               }))}
             />
           </Action>
         </Row>
         <Row>
           <Content
-            title={t('modals.main.settings.sections.greeting.appearance.font_style.title')}
-            subtitle={t('modals.main.settings.sections.greeting.appearance.font_style.description')}
+            title={t('common.appearance.font.style.title')}
+            subtitle={t('greeting.settings.appearance.font.style.description')}
           />
           <Action>
             <Dropdown
-              label={t('modals.main.settings.sections.greeting.appearance.font_style.title')}
+              label={t('common.appearance.font.style.title')}
               name="greetingFontStyle"
               items={(['normal', 'italic', 'oblique'] as const).map((value) => ({
                 value,
-                text: t(`modals.main.settings.sections.greeting.appearance.font_style.${value}`),
+                text: t(`common.appearance.font.style.${value}`),
               }))}
             />
           </Action>
         </Row>
         <Row final>
           <Content
-            title={t('modals.main.settings.sections.greeting.appearance.color.title')}
-            subtitle={t('modals.main.settings.sections.greeting.appearance.color.description')}
+            title={t('common.appearance.color.title')}
+            subtitle={t('greeting.settings.appearance.color.description')}
           />
           <Action>
             <ColourPicker
               name="greetingColor"
-              label={t('modals.main.settings.sections.greeting.appearance.color.title')}
+              label={t('common.appearance.color.title')}
               defaultValue="#ffffff"
             />
           </Action>
@@ -286,7 +279,7 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
   return (
     <>
       <Header
-        title={t('modals.main.settings.sections.greeting.title')}
+        title={t('greeting.settings.title')}
         setting="greeting"
         element=".greeting"
         visibilityToggle
@@ -297,28 +290,25 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
       <PreferencesWrapper setting="greeting" zoomSetting="zoomGreeting" visibilityToggle>
         <Row final>
           <Content
-            title={t('modals.main.settings.additional_settings')}
-            subtitle={t('modals.main.settings.sections.greeting.additional')}
+            title={t('settings.controls.additional_settings')}
+            subtitle={t('greeting.settings.additional')}
           />
           <Action>
-            <Checkbox
-              name="defaultGreetingMessage"
-              text={t('modals.main.settings.sections.greeting.default')}
-            />
-            <Text title={t('modals.main.settings.sections.greeting.name')} name="greetingName" />
+            <Checkbox name="defaultGreetingMessage" text={t('greeting.settings.default')} />
+            <Text title={t('greeting.settings.name')} name="greetingName" />
           </Action>
         </Row>
         <Section
-          title={t('modals.main.settings.sections.greeting.appearance.title')}
-          subtitle={t('modals.main.settings.sections.greeting.appearance.description')}
+          title={t('common.appearance.title')}
+          subtitle={t('greeting.settings.appearance.description')}
           onClick={() => onSubSectionChange('appearance', sectionName)}
           icon={<MdPalette />}
         >
           {resetButton(true)}
         </Section>
         <Section
-          title={t('modals.main.settings.sections.greeting.events')}
-          subtitle={t('modals.main.settings.sections.greeting.events_description')}
+          title={t('greeting.settings.events.title')}
+          subtitle={t('greeting.settings.events.description')}
           onClick={() => onSubSectionChange('events', sectionName)}
           icon={<MdEventNote />}
         />

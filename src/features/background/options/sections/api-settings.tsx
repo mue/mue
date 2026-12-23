@@ -17,33 +17,33 @@ export function APISettings({ backgroundAPI, categories }: Props) {
     <>
       <Row final={backgroundAPI === 'mue'}>
         <Content
-          title={t('modals.main.settings.sections.background.api')}
-          subtitle={t('modals.main.settings.sections.background.api_subtitle')}
+          title={t('background.settings.api.title')}
+          subtitle={t('background.settings.api.description')}
         />
         <Action>
           {categories === 'loading' ? (
             <Dropdown
-              label={t('modals.main.settings.sections.background.categories')}
+              label={t('background.settings.categories')}
               name="apiCategories"
               items={[
-                { value: 'loading', text: t('modals.main.loading') },
-                { value: 'loading', text: t('modals.main.loading') },
+                { value: 'loading', text: t('app.loading') },
+                { value: 'loading', text: t('app.loading') },
               ]}
             />
           ) : categories === 'offline' ? (
             <span className="text-[14px] text-glass-muted">
-              {t('modals.main.settings.sections.background.categories_unavailable')}
+              {t('background.settings.categories_unavailable')}
             </span>
           ) : (
             <ChipSelect
-              label={t('modals.main.settings.sections.background.categories')}
+              label={t('background.settings.categories')}
               options={categories}
               name="apiCategories"
               onChange={() => clearQueuesOnSettingChange('apiCategories')}
             />
           )}
           <Dropdown
-            label={t('modals.main.settings.sections.background.source.quality.title')}
+            label={t('background.settings.source.quality.title')}
             name="apiQuality"
             element=".other"
             items={qualityItems(t)}
@@ -54,15 +54,13 @@ export function APISettings({ backgroundAPI, categories }: Props) {
       {backgroundAPI === 'unsplash' && (
         <Row final>
           <Content
-            title={t('modals.main.settings.sections.background.unsplash.title')}
-            subtitle={t('modals.main.settings.sections.background.unsplash.subtitle')}
+            title={t('background.settings.unsplash.title')}
+            subtitle={t('background.settings.unsplash.description')}
           />
           <Action>
             <Text
-              title={t('modals.main.settings.sections.background.unsplash.id')}
-              placeholder={t(
-                'modals.main.settings.sections.background.source.collection_placeholder',
-              )}
+              title={t('background.settings.unsplash.id.title')}
+              placeholder={t('background.settings.source.collection_placeholder')}
               name="unsplashCollections"
               element="#backgroundImage"
               onChange={() => clearQueuesOnSettingChange('unsplashCollections')}

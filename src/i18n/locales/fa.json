@@ -1,36 +1,37 @@
 {
-  "branding": {
-    "name": "ميو"
-  },
-  "widgets": {
-    "greeting": {
-      "morning": "صبح بخیر",
-      "afternoon": "ظهر بخیر",
-      "evening": "عصر بخیر",
-      "christmas": "سال نو مبارک",
-      "newyear": "سال جدید مبارک",
-      "halloween": "هالوین مبارک",
-      "birthday": "تولدت مبارک"
-    },
-    "background": {
-      "credit": "عکس متوسط",
-      "information": "اطلاعات",
-      "download": "دانلود",
-      "downloads": "دانلودها",
-      "views": "بازدید ها",
-      "likes": "لایک ها"
+  "app": {
+    "name": "ميو",
+    "tabs": {
+      "discover": "Marketplace",
+      "library": "Add-ons"
     }
   },
-  "modals": {
-    "main": {
-      "navbar": {
-        "library": "Add-ons",
-        "discover": "Marketplace"
-      },
-      "addons": {
-        "sort": {
-          "newest": "Installed (Newest)",
-          "a_z": "Alphabetical (A-Z)"
+  "background": {
+    "widget": {
+      "credit": "عکس متوسط",
+      "download": "دانلود",
+      "downloads": "دانلودها",
+      "likes": "لایک ها",
+      "views": "بازدید ها"
+    }
+  },
+  "greeting": {
+    "widget": {
+      "afternoon": "ظهر بخیر",
+      "birthday": "تولدت مبارک",
+      "christmas": "سال نو مبارک",
+      "evening": "عصر بخیر",
+      "halloween": "هالوین مبارک",
+      "morning": "صبح بخیر",
+      "newyear": "سال جدید مبارک"
+    }
+  },
+  "marketplace": {
+    "library": {
+      "sort": {
+        "options": {
+          "a_z": "Alphabetical (A-Z)",
+          "newest": "Installed (Newest)"
         }
       }
     }

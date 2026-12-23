@@ -20,14 +20,12 @@ export function ClearModal({
   resetStats: () => void;
 }) {
   const t = useT();
-  const cancel = t('modals.main.settings.sections.advanced.reset_modal.cancel');
+  const cancel = t('settings.advanced.reset_modal.cancel');
 
   return (
     <div className={smallModal}>
       <div className={modalHeader}>
-        <span className={titleStyle}>
-          {t('modals.main.settings.sections.advanced.reset_modal.title')}
-        </span>
+        <span className={titleStyle}>{t('settings.advanced.reset_modal.title')}</span>
         <Hint label={cancel}>
           <button
             type="button"
@@ -39,19 +37,15 @@ export function ClearModal({
           </button>
         </Hint>
       </div>
-      <span className={titleStyle}>
-        {t('modals.main.settings.sections.stats.clear_modal.question')}
-      </span>
-      <span className={subtitleStyle}>
-        {t('modals.main.settings.sections.stats.clear_modal.information')}
-      </span>
+      <span className={titleStyle}>{t('stats.settings.clear_modal.question')}</span>
+      <span className={subtitleStyle}>{t('stats.settings.clear_modal.information')}</span>
       <div className={modalFooter}>
         <Button type="secondary" onClick={modalClose} icon={<MdClose />} label={cancel} />
         <Button
           type="settings"
           onClick={resetStats}
           icon={<MdRestartAlt />}
-          label={t('modals.main.settings.buttons.reset')}
+          label={t('common.actions.reset')}
         />
       </div>
     </div>

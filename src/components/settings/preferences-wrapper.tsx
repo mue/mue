@@ -27,13 +27,13 @@ export function PreferencesWrapper({ setting, zoomSetting, children }: Props) {
       {zoomSetting && (
         <Row>
           <Content
-            title={t('modals.main.settings.sections.appearance.accessibility.widget_zoom')}
-            subtitle={t('modals.main.settings.sections.header.size')}
+            title={t('settings.appearance.accessibility.widget_zoom')}
+            subtitle={t('settings.header.size')}
           />
           <Action>
             <Slider
               name={zoomSetting}
-              title={t('modals.main.settings.sections.appearance.accessibility.widget_zoom')}
+              title={t('settings.appearance.accessibility.widget_zoom')}
               min={10}
               max={400}
               default={100}

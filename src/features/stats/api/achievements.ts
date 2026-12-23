@@ -1,17 +1,11 @@
-import { DEFAULT_LANGUAGE, getLanguage } from '@/lib/i18n';
+import { t, type TranslationKey } from '@/lib/i18n';
 import { getSetting, setSetting, type StatsData } from '@/lib/settings';
 import data from '@/features/stats/achievements.json';
 
 export type Achievement = { id: string; condition: { type: string; amount: number } };
 export type CheckedAchievement = Achievement & { achieved: boolean; timestamp?: number };
-type Translations = Record<string, { name: string; description: string }>;
 
 export const achievements = data as Achievement[];
-
-const loaders = import.meta.glob<{ default: Translations }>(
-  '../../../i18n/locales/achievements/*.json',
-);
-const loaded: Record<string, Translations> = {};
 
 function isMet({ condition }: Achievement, stats: StatsData) {
   if (condition.type === 'tabsOpened') return (stats['tabs-opened'] ?? 0) >= condition.amount;
@@ -47,22 +41,7 @@ export function newAchievements(stats: StatsData) {
   return fresh;
 }
 
-async function loadTranslations(locale: string): Promise<Translations> {
-  if (loaded[locale]) return loaded[locale];
-  const key = Object.keys(loaders).find((path) => path.endsWith(`/${locale}.json`));
-  if (!key) {
-    return (loaded[locale] = {});
-  }
-  try {
-    return (loaded[locale] = (await loaders[key]!()).default);
-  } catch (error) {
-    console.error(`Error loading achievement translation for ${locale}:`, error);
-    return {};
-  }
-}
-
-export async function getLocalisedAchievementData(id: string) {
-  const english = (await loadTranslations(DEFAULT_LANGUAGE))[id];
-  const localised = (await loadTranslations(getLanguage()))[id];
-  return { name: id, description: '', ...english, ...localised };
-}
+export const achievementText = (id: string) => ({
+  name: t(`stats.achievements.${id}.name` as TranslationKey),
+  description: t(`stats.achievements.${id}.description` as TranslationKey),
+});

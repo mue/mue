@@ -47,12 +47,12 @@ export function SourceSection({
         }
       >
         <Content
-          title={t('modals.main.settings.sections.background.source.title')}
-          subtitle={t('modals.main.settings.sections.background.source.subtitle')}
+          title={t('background.settings.source.title')}
+          subtitle={t('background.settings.source.description')}
         />
         <Action>
           <Dropdown
-            label={t('modals.main.settings.sections.background.type.title')}
+            label={t('background.settings.type.title')}
             name="backgroundType"
             onChange={onTypeChange}
             items={sourceItems(t, marketplaceEnabled)}
@@ -63,15 +63,15 @@ export function SourceSection({
         <>
           <Row final>
             <Content
-              title={t('modals.main.settings.sections.background.installed_packs_title')}
-              subtitle={`${t('modals.main.settings.sections.background.source.pack_count', { count: packs.length })} • ${t('modals.main.settings.sections.background.source.photo_count', { count: photoCount })}`}
+              title={t('background.settings.installed_packs')}
+              subtitle={`${t('background.settings.source.pack_count', { count: packs.length })} • ${t('background.settings.source.photo_count', { count: photoCount })}`}
             />
             <Action>
               <Button
                 type="settings"
                 onClick={onGetMore}
                 icon={<MdExplore />}
-                label={t('modals.main.settings.sections.background.source.get_more')}
+                label={t('background.settings.source.get_more')}
               />
             </Action>
           </Row>

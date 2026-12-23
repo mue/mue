@@ -20,20 +20,20 @@ export function QuoteButtons({ onCopy, onFavourite, onShare, favourited }: Quote
 
   if (!copy && !share && !favourite) return null;
 
-  const favouriteLabel = favourited ? t('widgets.quote.unfavourite') : t('widgets.quote.favourite');
+  const favouriteLabel = favourited ? t('quote.widget.unfavourite') : t('quote.widget.favourite');
 
   return (
     <div className="quote-buttons flex items-center gap-2.5 p-5">
       {copy && (
-        <Hint label={t('widgets.quote.copy')}>
-          <button className={button} onClick={onCopy} aria-label={t('widgets.quote.copy')}>
+        <Hint label={t('quote.widget.copy')}>
+          <button className={button} onClick={onCopy} aria-label={t('quote.widget.copy')}>
             <MdContentCopy className="copyButton" />
           </button>
         </Hint>
       )}
       {share && (
-        <Hint label={t('widgets.quote.share')}>
-          <button className={button} onClick={onShare} aria-label={t('widgets.quote.share')}>
+        <Hint label={t('quote.widget.share')}>
+          <button className={button} onClick={onShare} aria-label={t('quote.widget.share')}>
             <MdIosShare className="copyButton" />
           </button>
         </Hint>

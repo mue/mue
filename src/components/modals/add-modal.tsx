@@ -128,13 +128,13 @@ export function AddModal<T extends Editable>({
     }
   };
 
-  const close = t('modals.welcome.buttons.close');
+  const close = t('welcome.buttons.close');
 
   return (
     <div className={cn(addModal, 'w-[600px] max-w-[90vw]')} onKeyDown={keyDown}>
       <div className={modalHeader}>
         <span className={titleStyle}>
-          {edit ? t('widgets.quicklinks.edit') : t('widgets.quicklinks.new')}
+          {edit ? t('quicklinks.widget.edit') : t('quicklinks.widget.new')}
         </span>
         <Hint label={close}>
           <button
@@ -154,10 +154,10 @@ export function AddModal<T extends Editable>({
         <div className="col-span-2 grid grid-cols-[1fr_1fr] gap-4">
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between gap-3">
-              <label className={label}>{t('widgets.quicklinks.name')}</label>
+              <label className={label}>{t('quicklinks.widget.name')}</label>
               {suggested && (
                 <span className="text-[11px] whitespace-nowrap text-[#ff5c25] opacity-80">
-                  {t('widgets.quicklinks.suggested', { name: suggested })}
+                  {t('quicklinks.widget.suggested', { name: suggested })}
                 </span>
               )}
             </div>
@@ -165,35 +165,35 @@ export function AddModal<T extends Editable>({
               name={keys.name}
               fullWidth
               onChange={setName}
-              placeholder={suggested || t('widgets.quicklinks.name_placeholder')}
+              placeholder={suggested || t('quicklinks.widget.name_placeholder')}
             />
           </div>
           <div className="flex flex-col gap-2">
             <label className={label}>
-              {t('widgets.quicklinks.url')}
+              {t('quicklinks.widget.url')}
               <span className="text-[#ff5c25]">*</span>
             </label>
             <Text
               name={keys.url}
               fullWidth
               onChange={(value) => setUrl(withProtocol(value))}
-              placeholder={t('widgets.quicklinks.url_placeholder')}
+              placeholder={t('quicklinks.widget.url_placeholder')}
             />
           </div>
         </div>
         <div className="col-span-2">
           <Dropdown
-            label={t('widgets.quicklinks.icon_type_label')}
+            label={t('quicklinks.widget.icon_type.label')}
             name={keys.iconType}
             noSetting
             fullWidth
             onChange={setIconType}
             items={[
-              { value: 'auto', text: t('widgets.quicklinks.icon_type_auto') },
-              { value: 'custom_url', text: t('widgets.quicklinks.icon_type_custom_url') },
-              { value: 'custom_upload', text: t('widgets.quicklinks.icon_type_upload') },
-              { value: 'emoji', text: t('widgets.quicklinks.icon_type_emoji') },
-              { value: 'letter', text: t('widgets.quicklinks.icon_type_letter') },
+              { value: 'auto', text: t('quicklinks.widget.icon_type.options.auto') },
+              { value: 'custom_url', text: t('quicklinks.widget.icon_type.options.custom_url') },
+              { value: 'custom_upload', text: t('quicklinks.widget.icon_type.options.upload') },
+              { value: 'emoji', text: t('quicklinks.widget.icon_type.options.emoji') },
+              { value: 'letter', text: t('quicklinks.widget.icon_type.options.letter') },
             ]}
           />
         </div>
@@ -203,7 +203,7 @@ export function AddModal<T extends Editable>({
               name={keys.iconUrl}
               fullWidth
               onChange={setIcon}
-              placeholder={t('widgets.quicklinks.icon_url_placeholder')}
+              placeholder={t('quicklinks.widget.icon_url_placeholder')}
             />
           </div>
         )}
@@ -236,9 +236,7 @@ export function AddModal<T extends Editable>({
           type="settings"
           onClick={submit}
           icon={<MdAddLink />}
-          label={
-            edit ? t('modals.main.settings.sections.quicklinks.edit') : t('widgets.quicklinks.add')
-          }
+          label={edit ? t('quicklinks.settings.edit') : t('quicklinks.widget.add')}
         />
       </div>
     </div>

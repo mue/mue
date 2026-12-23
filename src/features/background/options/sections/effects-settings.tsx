@@ -24,28 +24,20 @@ export function EffectsSettings() {
   return (
     <Row final>
       <Content
-        title={t('modals.main.settings.sections.background.effects.title')}
-        subtitle={t('modals.main.settings.sections.background.effects.subtitle')}
+        title={t('background.settings.effects.title')}
+        subtitle={t('background.settings.effects.description')}
       />
       <Action>
-        {slider('blur', t('modals.main.settings.sections.background.effects.blur'), '0')}
-        {slider(
-          'brightness',
-          t('modals.main.settings.sections.background.effects.brightness'),
-          '100',
-        )}
+        {slider('blur', t('background.settings.effects.blur'), '0')}
+        {slider('brightness', t('background.settings.effects.brightness'), '100')}
         <Dropdown
-          label={t('modals.main.settings.sections.background.effects.filters.title')}
+          label={t('background.settings.effects.filters.title')}
           name="backgroundFilter"
           element="#backgroundImage"
           items={filterItems(t)}
         />
         {filter !== 'none' &&
-          slider(
-            'backgroundFilterAmount',
-            t('modals.main.settings.sections.background.effects.filters.amount'),
-            '0',
-          )}
+          slider('backgroundFilterAmount', t('background.settings.effects.filters.amount'), '0')}
       </Action>
     </Row>
   );

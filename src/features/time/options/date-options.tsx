@@ -16,27 +16,22 @@ export function DateOptions() {
 
   return (
     <>
-      <Header
-        title={t('modals.main.settings.sections.date.title')}
-        setting="date"
-        element=".date"
-        visibilityToggle
-      />
+      <Header title={t('date.settings.title')} setting="date" element=".date" visibilityToggle />
       <WidgetPreview setting="date">
         <DateWidget preview />
       </WidgetPreview>
       <PreferencesWrapper setting="date" zoomSetting="zoomDate" visibilityToggle>
         <Row>
           <Content
-            title={t('modals.main.settings.sections.time.type')}
-            subtitle={t('modals.main.settings.sections.date.type.subtitle')}
+            title={t('time.settings.type.title')}
+            subtitle={t('date.settings.type.description')}
           />
           <Action>
             <Dropdown
               name="dateType"
               items={[
-                { value: 'long', text: t('modals.main.settings.sections.date.type.long') },
-                { value: 'short', text: t('modals.main.settings.sections.date.type.short') },
+                { value: 'long', text: t('date.settings.type.options.long') },
+                { value: 'short', text: t('date.settings.type.options.short') },
               ]}
             />
           </Action>
@@ -44,48 +39,40 @@ export function DateOptions() {
         <Row final>
           <Content
             title={
-              long
-                ? t('modals.main.settings.sections.date.type.long')
-                : t('modals.main.settings.sections.date.type.short')
+              long ? t('date.settings.type.options.long') : t('date.settings.type.options.short')
             }
-            subtitle={t('modals.main.settings.sections.date.type_settings')}
+            subtitle={t('date.settings.type_settings')}
           />
           <Action>
             {long ? (
               <>
                 <Dropdown
-                  label={t('modals.main.settings.sections.date.long_format')}
+                  label={t('date.settings.long_format')}
                   name="longFormat"
                   items={formats}
                 />
-                <Checkbox
-                  name="dayofweek"
-                  text={t('modals.main.settings.sections.date.day_of_week')}
-                />
-                <Checkbox name="datenth" text={t('modals.main.settings.sections.date.datenth')} />
+                <Checkbox name="dayofweek" text={t('date.settings.day_of_week')} />
+                <Checkbox name="datenth" text={t('date.settings.ordinal')} />
               </>
             ) : (
               <>
                 <Dropdown
-                  label={t('modals.main.settings.sections.date.short_format')}
+                  label={t('date.settings.short_format')}
                   name="dateFormat"
                   items={formats}
                 />
                 <Dropdown
-                  label={t('modals.main.settings.sections.date.short_separator.title')}
+                  label={t('date.settings.short_separator.title')}
                   name="shortFormat"
                   items={(['dash', 'dots', 'gaps', 'slashes'] as const).map((value) => ({
                     value,
-                    text: t(`modals.main.settings.sections.date.short_separator.${value}`),
+                    text: t(`date.settings.short_separator.options.${value}`),
                   }))}
                 />
               </>
             )}
-            <Checkbox
-              name="weeknumber"
-              text={t('modals.main.settings.sections.date.week_number')}
-            />
-            <Checkbox name="datezero" text={t('modals.main.settings.sections.time.digital.zero')} />
+            <Checkbox name="weeknumber" text={t('date.settings.week_number')} />
+            <Checkbox name="datezero" text={t('time.settings.digital.zero')} />
           </Action>
         </Row>
       </PreferencesWrapper>

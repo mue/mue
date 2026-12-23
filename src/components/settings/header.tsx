@@ -50,11 +50,7 @@ export function Header({
             type="settings"
             onClick={toggle}
             icon={shown ? <MdOutlineVisibilityOff /> : <MdOutlineVisibility />}
-            label={
-              shown
-                ? t('modals.main.settings.sections.header.hide')
-                : t('modals.main.settings.sections.header.show')
-            }
+            label={shown ? t('settings.header.hide') : t('settings.header.show')}
           />
         )}
         {report !== false && (
@@ -62,7 +58,7 @@ export function Header({
             type="settings"
             onClick={() => window.open(BUG_REPORT + title.split(' ').join('+'), '_blank')}
             icon={<MdFlag />}
-            label={t('modals.main.settings.sections.header.report_issue')}
+            label={t('settings.header.report_issue')}
           />
         )}
         {children}

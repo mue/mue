@@ -1,39 +1,39 @@
 {
-  "tabname": "تب جدید",
-  "branding": {
-    "name": "ميو"
+  "app": {
+    "name": "ميو",
+    "tab_name": "تب جدید"
   },
-  "widgets": {
-    "greeting": {
-      "morning": "صبح بخیر",
-      "afternoon": "بعدازظهر بخیر",
-      "evening": "شب بخیر",
-      "christmas": "کریسمس مبارک",
-      "newyear": "سال نو مبارک",
-      "halloween": "هالووین مبارک",
-      "birthday": "تولدت مبارک"
-    },
-    "background": {
-      "information": "اطلاعات",
+  "background": {
+    "widget": {
+      "camera": "دوربین",
+      "category": "دسته بندی",
       "download": "دانلود",
       "downloads": "دانلودها",
-      "views": "نمایش ها",
+      "exclude": "مجدد نشان نده",
+      "exclude_confirm": "مطمئنی که نمیخوای دوباره این تصویر رو ببینی؟\n\nتوجه: اگر تصاویر \"{دسته بندی}\" را دوست ندارید، می توانید دسته بندی را در تنظیمات منبع پس زمینه انتخاب کنید.",
       "likes": "علاقه ها",
       "location": "مکان",
-      "camera": "دوربین",
-      "resolution": "وضوح",
       "source": "منبع",
-      "category": "دسته بندی",
-      "exclude": "مجدد نشان نده",
-      "exclude_confirm": "مطمئنی که نمیخوای دوباره این تصویر رو ببینی؟\n\nتوجه: اگر تصاویر \"{دسته بندی}\" را دوست ندارید، می توانید دسته بندی را در تنظیمات منبع پس زمینه انتخاب کنید."
+      "views": "نمایش ها"
     }
   },
-  "modals": {
-    "main": {
-      "addons": {
-        "sort": {
-          "newest": "Installed (Newest)",
-          "a_z": "Alphabetical (A-Z)"
+  "greeting": {
+    "widget": {
+      "afternoon": "بعدازظهر بخیر",
+      "birthday": "تولدت مبارک",
+      "christmas": "کریسمس مبارک",
+      "evening": "شب بخیر",
+      "halloween": "هالووین مبارک",
+      "morning": "صبح بخیر",
+      "newyear": "سال نو مبارک"
+    }
+  },
+  "marketplace": {
+    "library": {
+      "sort": {
+        "options": {
+          "a_z": "Alphabetical (A-Z)",
+          "newest": "Installed (Newest)"
         }
       }
     }

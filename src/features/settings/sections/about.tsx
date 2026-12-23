@@ -108,15 +108,15 @@ export function About() {
         });
         setStatus({
           update: newer(latest)
-            ? `${t('modals.main.settings.sections.about.version.update_available')}: ${latest}`
-            : t('modals.main.settings.sections.about.version.no_update'),
+            ? `${t('settings.about.version.update_available')}: ${latest}`
+            : t('settings.about.version.no_update'),
           loading: null,
         });
       } catch {
         if (controller.signal.aborted) return;
         setStatus({
-          update: t('modals.main.settings.sections.about.version.error.title'),
-          loading: t('modals.main.settings.sections.about.version.error.description'),
+          update: t('settings.about.version.error.title'),
+          loading: t('settings.about.version.error.description'),
         });
       }
     })();
@@ -124,12 +124,12 @@ export function About() {
     return () => controller.abort();
   }, [offline, t]);
 
-  const offlineText = t('modals.main.marketplace.offline.description');
+  const offlineText = t('marketplace.offline.description');
   const { update, loading } = offline
     ? { update: offlineText, loading: offlineText }
     : (status ?? {
-        update: t('modals.main.settings.sections.about.version.checking_update'),
-        loading: t('modals.main.loading'),
+        update: t('settings.about.version.checking_update'),
+        loading: t('app.loading'),
       });
 
   return (
@@ -143,90 +143,84 @@ export function About() {
             alt={t('common.alt_text.logo')}
           />
           <div className="flex flex-col text-center">
-            <span className={titleStyle}>{t('branding.name')}</span>
+            <span className={titleStyle}>{t('app.name')}</span>
             <span className={subtitleStyle}>
-              {t('modals.main.settings.sections.about.version.title')} {VERSION}
+              {t('settings.about.version.title')} {VERSION}
             </span>
             <span className={subtitleStyle}>({update})</span>
           </div>
           <div>
             <span className={subtitleStyle}>
-              {t('modals.main.settings.sections.about.copyright', {
+              {t('settings.about.copyright', {
                 startYear: 2018,
                 currentYear: year,
               })}{' '}
               <Link href={`https://github.com/${repo}/graphs/contributors`}>
-                {t('modals.main.settings.sections.about.authors')}
+                {t('settings.about.authors')}
               </Link>
             </span>
           </div>
-          <span className={subtitleStyle}>{t('modals.main.settings.sections.about.license')}</span>
+          <span className={subtitleStyle}>{t('settings.about.license')}</span>
           <span className={subtitleStyle}>
-            <Link href={PRIVACY_URL}>
-              {t('modals.welcome.sections.privacy.links.privacy_policy')}
-            </Link>
+            <Link href={PRIVACY_URL}>{t('welcome.privacy.policy_link')}</Link>
           </span>
         </div>
       </div>
 
       <div className={row}>
-        <span className={cn(titleStyle, 'mb-[1em]')}>
-          {t('modals.main.settings.sections.about.contact_us')}
-        </span>
+        <span className={cn(titleStyle, 'mb-[1em]')}>{t('settings.about.contact_us')}</span>
         <div className="flex gap-[15px] [&_a]:no-underline">
           <Button
             type="linkButton"
             href="https://muetab.com/contact"
             icon={<MdContactPage />}
-            label={t('modals.main.settings.sections.about.form_button')}
+            label={t('settings.about.form_button')}
           />
           <Button
             type="linkIconButton"
             href={`mailto:${EMAIL}`}
             icon={<MdEmail />}
-            tooltipTitle={t('modals.main.settings.sections.about.social.email')}
+            tooltipTitle={t('settings.about.social.email')}
           />
           <Button
             type="linkIconButton"
             href={`https://x.com/${TWITTER_HANDLE}`}
             icon={<SiX />}
-            tooltipTitle={t('modals.main.settings.sections.about.social.twitter')}
+            tooltipTitle={t('settings.about.social.twitter')}
           />
           <Button
             type="linkIconButton"
             href={`https://discord.gg/${DISCORD_SERVER}`}
             icon={<FaDiscord />}
-            tooltipTitle={t('modals.main.settings.sections.about.social.discord')}
+            tooltipTitle={t('settings.about.social.discord')}
           />
         </div>
       </div>
 
       <div className={row}>
-        <span className={titleStyle}>{t('modals.main.settings.sections.about.support_mue')}</span>
-        <p>{t('modals.main.settings.sections.about.support_subtitle')}</p>
+        <span className={titleStyle}>{t('settings.about.support_mue')}</span>
+        <p>{t('settings.about.support_description')}</p>
         <div className="flex gap-[15px] [&_a]:no-underline">
           <Button
             type="linkButton"
             href={`https://github.com/sponsors/${ORG_NAME}`}
             icon={<BiDonateHeart />}
-            label={t('modals.main.settings.sections.about.support_donate')}
+            label={t('settings.about.support_donate')}
           />
         </div>
       </div>
 
       <div className={`${row} min-h-[70px]`}>
-        <span className={titleStyle}>
-          {t('modals.main.settings.sections.about.resources_used.title')}
-        </span>
+        <span className={titleStyle}>{t('settings.about.resources_used.title')}</span>
         <span className={subtitleStyle}>
           <Link href="https://www.pexels.com">Pexels</Link>,{' '}
           <Link href="https://unsplash.com">Unsplash</Link> (
-          {t('modals.main.settings.sections.about.resources_used.bg_images')})
+          {t('settings.about.resources_used.bg_images')})
         </span>
       </div>
 
       <div className={row}>
-        <span className={titleStyle}>{t('modals.main.settings.sections.about.contributors')}</span>
+        <span className={titleStyle}>{t('settings.about.contributors')}</span>
         <p>{loading}</p>
         <div className={avatars}>
           <Avatars people={credits.contributors} />
@@ -234,19 +228,19 @@ export function About() {
       </div>
 
       <div className={row}>
-        <span className={titleStyle}>{t('modals.main.settings.sections.about.supporters')}</span>
+        <span className={titleStyle}>{t('settings.about.supporters')}</span>
         <p>{loading}</p>
         <div className={avatars}>
           {credits.sponsors ? (
             <Avatars people={credits.sponsors} />
           ) : (
-            <p>{t('modals.main.settings.sections.about.no_supporters')}</p>
+            <p>{t('settings.about.no_supporters')}</p>
           )}
         </div>
       </div>
 
       <div className={`${row} min-h-2.5`}>
-        <span className={titleStyle}>{t('modals.main.settings.sections.about.photographers')}</span>
+        <span className={titleStyle}>{t('settings.about.photographers')}</span>
         {loading && <p>{loading}</p>}
         <ul>
           {credits.photographers.map(({ name, count }) => (
@@ -254,7 +248,7 @@ export function About() {
               {name}
               <span className="text-glass-muted">
                 {' '}
-                ({t('modals.main.settings.sections.about.image_count', { count })})
+                ({t('settings.about.image_count', { count })})
               </span>
             </li>
           ))}
@@ -262,7 +256,7 @@ export function About() {
       </div>
 
       <div className={`${row} min-h-2.5 border-b-0`}>
-        <span className={titleStyle}>{t('modals.main.settings.sections.about.curators')}</span>
+        <span className={titleStyle}>{t('settings.about.curators')}</span>
         {loading && <p>{loading}</p>}
         <ul>
           {credits.curators.map((name) => (

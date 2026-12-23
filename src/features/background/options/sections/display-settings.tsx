@@ -13,13 +13,13 @@ export function DisplaySettings({ usingImage }: { usingImage: boolean }) {
     <>
       <Row>
         <Content
-          title={t('modals.main.settings.sections.background.frequency.title')}
-          subtitle={t('modals.main.settings.sections.background.frequency.subtitle')}
+          title={t('background.settings.frequency.title')}
+          subtitle={t('background.settings.frequency.description')}
         />
         <Action>
           <Dropdown
             name="backgroundFrequency"
-            label={t('modals.main.settings.sections.background.frequency.title')}
+            label={t('background.settings.frequency.title')}
             onChange={(value: string) => {
               setRawSetting('backgroundStartTime', String(Date.now()));
               if (getRawSetting('backgroundFrequency') === 'refresh' && value !== 'refresh') {
@@ -38,30 +38,30 @@ export function DisplaySettings({ usingImage }: { usingImage: boolean }) {
       </Row>
       <Row final>
         <Content
-          title={t('modals.main.settings.sections.background.display')}
-          subtitle={t('modals.main.settings.sections.background.display_subtitle')}
+          title={t('background.settings.display.title')}
+          subtitle={t('background.settings.display.description')}
         />
         <Action>
           <Checkbox
             name="bgtransition"
-            text={t('modals.main.settings.sections.background.transition')}
+            text={t('background.settings.transition')}
             element=".other"
             disabled={!usingImage}
           />
           <Checkbox
             name="photoInformation"
-            text={t('modals.main.settings.sections.background.photo_information')}
+            text={t('background.settings.photo_information')}
             element=".other"
           />
           <Checkbox
             name="photoMap"
-            text={t('modals.main.settings.sections.background.show_map')}
+            text={t('background.settings.show_map')}
             element=".other"
             disabled={!usingImage}
           />
           <Checkbox
             name="mapCrosshair"
-            text={t('modals.main.settings.sections.background.map_crosshair')}
+            text={t('background.settings.map_crosshair')}
             element=".other"
             disabled={!usingImage}
           />
