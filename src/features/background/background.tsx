@@ -225,7 +225,7 @@ export default function Background() {
 
       <div
         id="backgroundFilterOverlay"
-        className="pointer-events-none fixed top-0 left-0 z-0 h-screen w-full transition-[backdrop-filter,background-color] duration-300 ease-in-out"
+        className="pointer-events-none fixed top-0 left-0 z-0 h-screen w-full transition-[backdrop-filter,background-color] duration-400 ease-in-out motion-reduce:transition-none"
         style={overlayStyle(maximised ? UNFILTERED : filters)}
       />
     </>

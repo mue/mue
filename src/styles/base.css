@@ -141,6 +141,7 @@ a:not([class*='focus-visible:ring']):focus-visible {
     animation: none !important;
   }
 
+  #backgroundFilterOverlay,
   [role='dialog'],
   button,
   svg,

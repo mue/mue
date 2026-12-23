@@ -1,15 +1,19 @@
 export type FilterSettings = { blur: number; brightness: number; filter: string; amount: number };
 
-function extraFilter({ filter, amount }: FilterSettings) {
-  return filter && filter !== 'none' ? ` ${filter}(${amount}%)` : '';
+const NO_EFFECT = { grayscale: 0, sepia: 0, invert: 0, saturate: 100, contrast: 100 };
+
+function colourFilters({ filter, amount }: FilterSettings) {
+  return Object.entries(NO_EFFECT)
+    .map(([name, neutral]) => `${name}(${name === filter ? amount : neutral}%)`)
+    .join(' ');
 }
 
 export function videoFilter(settings: FilterSettings) {
-  return `blur(${settings.blur}px) brightness(${settings.brightness}%)${extraFilter(settings)}`;
+  return `blur(${settings.blur}px) brightness(${settings.brightness}%) ${colourFilters(settings)}`;
 }
 
 export function overlayStyle(settings: FilterSettings) {
-  const backdrop = `blur(${settings.blur}px)${extraFilter(settings)}`;
+  const backdrop = `blur(${settings.blur}px) ${colourFilters(settings)}`;
 
   return {
     backdropFilter: backdrop,

@@ -31,7 +31,10 @@ export function Photo({ filters }: { filters?: FilterSettings }) {
 
   return (
     <span aria-hidden className={cn(layer, 'block overflow-hidden bg-[#2e2e2e]')}>
-      <span className="absolute block" style={{ ...effects, background: paintOf(style) }}>
+      <span
+        className="absolute block transition-[filter] duration-400 ease-in-out motion-reduce:transition-none"
+        style={{ ...effects, background: paintOf(style) }}
+      >
         {url &&
           (video ? (
             <video muted preload="metadata" src={url} className={cn(layer, 'object-cover')} />
