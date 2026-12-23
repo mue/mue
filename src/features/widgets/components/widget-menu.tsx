@@ -1,7 +1,7 @@
 import { cn } from 'cn';
 import { CopyPlusIcon, PencilIcon, Trash2Icon, Undo2Icon } from 'lucide-react';
 import { ContextMenu } from 'radix-ui';
-import type { ReactElement, ReactNode } from 'react';
+import { useRef, type ReactElement, type ReactNode } from 'react';
 import { navigate } from 'wouter/use-hash-location';
 import { useStore } from 'zustand';
 
@@ -18,6 +18,7 @@ type Props = { id: string; onEdit?: () => void; actions?: ReactNode; children: R
 export function WidgetMenu({ id, onEdit, actions, children }: Props) {
   const t = useT();
   const { duplicate, remove } = useWidgetActions();
+  const usedKeyboard = useRef(false);
   const canUndo = useStore(widgetUndo.steps, ({ recent }) => recent > 0);
 
   const copy = () => {
@@ -29,9 +30,11 @@ export function WidgetMenu({ id, onEdit, actions, children }: Props) {
   };
 
   const keepFocus = (event: Event) => {
-    if (uiStore.getState().renaming === id) {
+    if (uiStore.getState().renaming === id || !usedKeyboard.current) {
       event.preventDefault();
     }
+
+    usedKeyboard.current = false;
   };
 
   return (
@@ -39,7 +42,16 @@ export function WidgetMenu({ id, onEdit, actions, children }: Props) {
       <ContextMenu.Trigger asChild>{children}</ContextMenu.Trigger>
 
       <ContextMenu.Portal>
-        <ContextMenu.Content className={menuContent} onCloseAutoFocus={keepFocus}>
+        <ContextMenu.Content
+          className={menuContent}
+          onKeyDown={() => {
+            usedKeyboard.current = true;
+          }}
+          onPointerMove={() => {
+            usedKeyboard.current = false;
+          }}
+          onCloseAutoFocus={keepFocus}
+        >
           {actions}
 
           {onEdit && (
