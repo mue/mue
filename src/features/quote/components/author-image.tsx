@@ -29,11 +29,11 @@ function Portrait({ url }: { url: string }) {
 }
 
 export function AuthorImage({ quote, className }: { quote: QuoteData; className?: string }) {
-  const { authorimg, authorimglicense, fallbackauthorimg, packId } = quote;
+  const { authorimg, authorimglicense, fallbackauthorimg, needsAuthorData, packId } = quote;
   const pack = useLibrary((library) => (packId ? findPack(packId, library) : undefined));
 
-  const packIcon = Boolean(fallbackauthorimg && pack);
-  const portrait = authorimg && !(packIcon && authorimg === fallbackauthorimg) ? authorimg : null;
+  const packIcon = Boolean(fallbackauthorimg && pack && !needsAuthorData);
+  const portrait = authorimg && authorimg !== fallbackauthorimg ? authorimg : null;
 
   const image = (
     <div
