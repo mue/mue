@@ -1,6 +1,7 @@
 import { API_URL } from '@/config/constants';
 import { getHandler } from '@/features/marketplace/api/handler-registry';
-import { readJSON, writeJSON, type Pack } from '@/features/marketplace/api/types';
+import type { Pack } from '@/features/marketplace/api/types';
+import { getLibrary, packId, updateLibrary } from '@/features/marketplace/library';
 
 async function trackDownload(id: string) {
   try {
@@ -13,22 +14,19 @@ async function trackDownload(id: string) {
   }
 }
 
-export function install(type: string, input: Pack, sideload?: boolean, _collection?: boolean) {
-  const installed = readJSON<Pack[]>('installed', []);
+export function install(type: string, input: Pack, { sideload = false, enabled = true } = {}) {
+  const { installed, enabled: enabledPacks } = getLibrary();
   const duplicate = (item: Pack) =>
     (input.id !== undefined && item.id === input.id) || item.name === input.name;
   if (installed.some(duplicate)) return;
 
-  const result = getHandler(type)?.install(input, { isNewInstall: true, installed });
-
-  if (sideload) input.sideload = true;
-  writeJSON('installed', [...installed, input]);
-
-  writeJSON('enabledPacks', {
-    ...readJSON<Record<string, boolean>>('enabledPacks', {}),
-    [input.id || input.name]: true,
+  const pack = sideload ? { ...input, sideload: true } : input;
+  updateLibrary({
+    installed: [...installed, pack],
+    enabled: { ...enabledPacks, [packId(pack)]: enabled },
   });
+  const result = getHandler(type)?.install(pack, { installed });
 
-  if (input.id) trackDownload(input.id);
+  if (pack.id && !sideload) void trackDownload(pack.id);
   result?.refresh?.();
 }

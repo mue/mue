@@ -39,13 +39,13 @@ function FontOptions({ type }: { type: 'widget' | 'settings' }) {
       <Action>
         <Dropdown
           label={t('common.appearance.font.custom')}
-          name={`${type}Font`}
+          name={`app.${type}Font.family`}
           searchable
           items={fonts}
         />
         <Dropdown
           label={t('common.appearance.font.weight.title')}
-          name={`${type}FontWeight`}
+          name={`app.${type}Font.weight`}
           items={weights.map(([value, name]) => ({
             value,
             text: t(`common.appearance.font.weight.${name}`),
@@ -53,7 +53,7 @@ function FontOptions({ type }: { type: 'widget' | 'settings' }) {
         />
         <Dropdown
           label={t('common.appearance.font.style.title')}
-          name={`${type}FontStyle`}
+          name={`app.${type}Font.style`}
           items={styles.map((value) => ({
             value,
             text: t(`common.appearance.font.style.${value}`),
@@ -83,7 +83,7 @@ export function AppearanceOptions({ currentSubSection, onSubSectionChange, secti
           <Action>
             <Dropdown
               label={t('settings.appearance.accessibility.text_shadow.title')}
-              name="textBorder"
+              name="app.textShadow"
               items={[
                 {
                   value: 'new',
@@ -99,11 +99,13 @@ export function AppearanceOptions({ currentSubSection, onSubSectionChange, secti
                 },
               ]}
             />
-            <Checkbox text={t('settings.appearance.accessibility.animations')} name="animations" />
+            <Checkbox
+              text={t('settings.appearance.accessibility.animations')}
+              name="app.animations"
+            />
             <Slider
               title={t('settings.appearance.accessibility.toast_duration')}
-              name="toastDisplayTime"
-              default="2500"
+              name="app.toastDuration"
               step="100"
               min="500"
               max="5000"
@@ -131,7 +133,7 @@ export function AppearanceOptions({ currentSubSection, onSubSectionChange, secti
         />
         <Action>
           <Radio
-            name="theme"
+            name="app.theme"
             options={(['auto', 'light', 'dark'] as const).map((value) => ({
               name: t(`settings.appearance.theme.options.${value}`),
               value,
@@ -148,7 +150,7 @@ export function AppearanceOptions({ currentSubSection, onSubSectionChange, secti
         />
         <Action>
           <Radio
-            name="widgetStyle"
+            name="app.widgetStyle"
             element=".other"
             options={[
               { name: t('settings.appearance.style.options.legacy'), value: 'legacy' },

@@ -20,7 +20,6 @@ type Props = {
   marketplaceEnabled: boolean;
   packs: PhotoPack[];
   photoCount: number;
-  onTypeChange: (value: string) => void;
   onUninstall: (type: string, name: string) => void;
   onGetMore: () => void;
   onOpen: (pack: PhotoPack) => void;
@@ -31,7 +30,6 @@ export function SourceSection({
   marketplaceEnabled,
   packs,
   photoCount,
-  onTypeChange,
   onUninstall,
   onGetMore,
   onOpen,
@@ -53,8 +51,7 @@ export function SourceSection({
         <Action>
           <Dropdown
             label={t('background.settings.type.title')}
-            name="backgroundType"
-            onChange={onTypeChange}
+            name="background.type"
             items={sourceItems(t, marketplaceEnabled)}
           />
         </Action>

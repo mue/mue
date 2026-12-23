@@ -17,11 +17,6 @@
   },
   "background": {
     "settings": {
-      "api": {
-        "description": "Parinktys paveikslėlio gavimui iš išorinės paslaugos (API)",
-        "title": "API nustatymai"
-      },
-      "categories": "Kategorijos",
       "display": {
         "description": "Keisti, kaip įkeliamas fonas ir nuotraukos informacija",
         "title": "Rodymas"
@@ -88,11 +83,6 @@
           "random_gradient": "Atsitiktinis gradientas"
         },
         "title": "Tipas"
-      },
-      "unsplash": {
-        "collection_id": "Kolekcijos ID",
-        "description": "Pasirinkite kolekciją(-as), kurią(-as) norite naudoti fonui",
-        "title": "Unsplash kolekcija(-os)"
       }
     },
     "widget": {

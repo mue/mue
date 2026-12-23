@@ -1,11 +1,10 @@
-import { useEffect, useState, type ChangeEvent, type KeyboardEvent } from 'react';
+import { useState, type ChangeEvent, type KeyboardEvent } from 'react';
 import { MdAddLink, MdClose } from 'react-icons/md';
 import { Button } from '@/components/ui/button';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Text } from '@/components/settings/controls/text';
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
-import { removeRawSetting, setRawSetting } from '@/lib/settings';
 import { IconService } from '@/features/quicklinks/api/icon-service';
 import { cn } from 'cn';
 import {
@@ -40,14 +39,6 @@ type Props<T extends Editable> = {
   edit: boolean;
   editData: T | null;
   closeModal: () => void;
-};
-
-const keys = {
-  name: 'quicklink_modal_name',
-  url: 'quicklink_modal_url',
-  iconType: 'quicklink_modal_iconType',
-  iconUrl: 'quicklink_modal_icon_url',
-  emoji: 'quicklink_modal_emoji',
 };
 
 const withProtocol = (value: string) =>
@@ -91,16 +82,6 @@ export function AddModal<T extends Editable>({
   const [preview, setPreview] = useState<string | null>(null);
   const [uploadError, setUploadError] = useState('');
   const suggested = !name && url ? suggest(url) : '';
-
-  useEffect(() => {
-    Object.values(keys).forEach((key) => removeRawSetting(key));
-    if (!current) return;
-    setRawSetting(keys.name, current.name);
-    setRawSetting(keys.url, current.url);
-    setRawSetting(keys.iconType, iconType);
-    if (iconType === 'custom_url') setRawSetting(keys.iconUrl, current.icon ?? '');
-    if (iconType === 'emoji') setRawSetting(keys.emoji, current.icon ?? '');
-  }, []);
 
   const upload = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -162,7 +143,7 @@ export function AddModal<T extends Editable>({
               )}
             </div>
             <Text
-              name={keys.name}
+              value={name}
               fullWidth
               onChange={setName}
               placeholder={suggested || t('quicklinks.widget.name_placeholder')}
@@ -174,7 +155,7 @@ export function AddModal<T extends Editable>({
               <span className="text-[#ff5c25]">*</span>
             </label>
             <Text
-              name={keys.url}
+              value={url}
               fullWidth
               onChange={(value) => setUrl(withProtocol(value))}
               placeholder={t('quicklinks.widget.url_placeholder')}
@@ -184,8 +165,7 @@ export function AddModal<T extends Editable>({
         <div className="col-span-2">
           <Dropdown
             label={t('quicklinks.icon_type.title')}
-            name={keys.iconType}
-            noSetting
+            value={iconType}
             fullWidth
             onChange={setIconType}
             items={[
@@ -200,7 +180,7 @@ export function AddModal<T extends Editable>({
         {iconType === 'custom_url' && (
           <div className={span2}>
             <Text
-              name={keys.iconUrl}
+              value={icon}
               fullWidth
               onChange={setIcon}
               placeholder={t('quicklinks.widget.icon_url_placeholder')}
@@ -224,7 +204,7 @@ export function AddModal<T extends Editable>({
         )}
         {iconType === 'emoji' && (
           <div className={span2}>
-            <Text name={keys.emoji} fullWidth onChange={setIcon} placeholder="" />
+            <Text value={icon} fullWidth onChange={setIcon} placeholder="" />
           </div>
         )}
       </div>

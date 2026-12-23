@@ -7,7 +7,8 @@ import { Header } from '@/components/settings/header';
 import { Action, Content, Row } from '@/components/settings/settings-item';
 import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
-import { setRawSetting, useRawSetting } from '@/lib/settings';
+import { useSetting, type PathOf } from '@/lib/settings';
+import { useControlValue, writeControl } from '@/components/settings/controls/control';
 import { AppsOptions } from '@/features/navbar/options/apps-options';
 
 function NavbarButton({
@@ -16,13 +17,13 @@ function NavbarButton({
   label,
 }: {
   icon: ReactNode;
-  setting: string;
+  setting: PathOf<boolean>;
   label: string;
 }) {
-  const enabled = useRawSetting(setting) === 'true';
+  const enabled = useControlValue<boolean>(setting);
 
   const toggle = () => {
-    setRawSetting(setting, String(!enabled));
+    writeControl(setting, !enabled);
     postEvent('setting', `${setting} ${enabled ? 'disabled' : 'enabled'}`);
   };
 
@@ -55,27 +56,31 @@ function NavbarButton({
 
 export function NavbarOptions() {
   const t = useT();
-  const refresh = useRawSetting('refresh') === 'true';
-  const apps = useRawSetting('appsEnabled') === 'true';
+  const refresh = useSetting('navbar.refresh');
+  const apps = useSetting('navbar.apps.enabled');
 
-  const buttons = [
+  const buttons: { icon: ReactNode; setting: PathOf<boolean>; label: string }[] = [
     {
       icon: <MdCropFree />,
-      setting: 'view',
+      setting: 'navbar.maximise',
       label: t('navbar.widget.maximise'),
     },
     {
       icon: <MdAssignment />,
-      setting: 'notesEnabled',
+      setting: 'navbar.notes.enabled',
       label: t('navbar.settings.notes'),
     },
-    { icon: <MdChecklist />, setting: 'todoEnabled', label: t('navbar.widget.todo.title') },
+    { icon: <MdChecklist />, setting: 'navbar.todo.enabled', label: t('navbar.widget.todo.title') },
     {
       icon: <MdRefresh />,
-      setting: 'refresh',
+      setting: 'navbar.refresh',
       label: t('navbar.settings.refresh.title'),
     },
-    { icon: <MdOutlineApps />, setting: 'appsEnabled', label: t('navbar.widget.apps.title') },
+    {
+      icon: <MdOutlineApps />,
+      setting: 'navbar.apps.enabled',
+      label: t('navbar.widget.apps.title'),
+    },
   ];
 
   const background = t('background.settings.title');
@@ -83,14 +88,14 @@ export function NavbarOptions() {
 
   return (
     <>
-      <Header title={t('navbar.settings.title')} setting="navbar" />
+      <Header title={t('navbar.settings.title')} />
       <Row>
         <Content
           title={t('settings.controls.additional_settings')}
           subtitle={t('navbar.settings.description')}
         />
         <Action>
-          <Checkbox name="navbarHover" text={t('navbar.settings.hover')} />
+          <Checkbox name="navbar.hover" text={t('navbar.settings.hover')} />
         </Action>
       </Row>
       <Row>
@@ -110,7 +115,7 @@ export function NavbarOptions() {
         />
         <Action>
           <Dropdown
-            name="refreshOption"
+            name="navbar.refreshOption"
             items={[
               {
                 value: 'page',

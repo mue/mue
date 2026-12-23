@@ -10,8 +10,8 @@ type AppLink = { name: string; url: string };
 
 export function Apps() {
   const t = useT();
-  const apps = useSetting('applinks') as AppLink[];
-  const pinned = useSetting('appsPinned');
+  const apps = useSetting('navbar.apps.links') as AppLink[];
+  const pinned = useSetting('navbar.apps.pinned');
 
   return (
     <NavbarPopup icon={MdOutlineApps} label={t('navbar.widget.apps.title')} pinned={pinned}>

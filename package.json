@@ -22,6 +22,7 @@
     "@dnd-kit/utilities": "^3.2.2",
     "@fontsource/lexend-deca": "5.0.14",
     "@sentry/react": "^10.36.0",
+    "@tanstack/react-query": "^5.108.9",
     "blurhash": "^2.0.5",
     "cn": "^0.5.2",
     "fast-blurhash": "^1.1.4",

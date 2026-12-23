@@ -15,13 +15,13 @@ const Todo = lazy(() =>
 
 export function Navbar({ openModal }: { openModal: (modal: string) => void }) {
   const t = useT();
-  const hover = useSetting('navbarHover');
-  const view = useSetting('view');
-  const background = useSetting('background');
-  const notes = useSetting('notesEnabled');
-  const todo = useSetting('todoEnabled');
-  const apps = useSetting('appsEnabled');
-  const refresh = useSetting('refresh');
+  const hover = useSetting('navbar.hover');
+  const view = useSetting('navbar.maximise');
+  const background = useSetting('background.enabled');
+  const notes = useSetting('navbar.notes.enabled');
+  const todo = useSetting('navbar.todo.enabled');
+  const apps = useSetting('navbar.apps.enabled');
+  const refresh = useSetting('navbar.refresh');
   const settingsLabel = t('app.tabs.settings');
 
   const navbar = (

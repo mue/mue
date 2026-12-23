@@ -24,7 +24,7 @@ function AuthorImage({ quote }: { quote: QuoteData }) {
 }
 
 export function AuthorInfo({ quote, onInfo, ...actions }: AuthorProps) {
-  const showImage = useSetting('authorImg');
+  const showImage = useSetting('quote.authorImage');
 
   return (
     <div className="author-holder flex flex-col items-center justify-center animate-in fade-in duration-1000">

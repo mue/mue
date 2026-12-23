@@ -9,16 +9,21 @@ import {
 import { MdEdit } from 'react-icons/md';
 import { toast } from 'react-toastify';
 import { useT } from '@/lib/i18n';
-import { setRawSetting, useRawSetting } from '@/lib/settings';
 import { ResetLink } from '@/components/settings/controls/reset-link';
-import { announce, type ControlProps } from '@/components/settings/controls/control';
+import {
+  announce,
+  defaultOf,
+  useControl,
+  type ControlProps,
+} from '@/components/settings/controls/control';
 
-type Props = ControlProps<number> & {
+type Props = Omit<ControlProps<number>, 'name'> & {
+  name?: ControlProps<number>['name'];
+  value?: number;
   title?: string;
   min: number | string;
   max: number | string;
   step?: number | string;
-  default?: number | string;
   marks?: { value: number; label: ReactNode }[];
 };
 
@@ -27,13 +32,22 @@ const thumb = [
   '[&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:cursor-pointer [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-solid [&::-moz-range-thumb]:border-brand [&::-moz-range-thumb]:bg-glass-foreground [&::-moz-range-thumb]:shadow-[0_2px_6px_rgb(0_0_0/20%)] [&::-moz-range-thumb]:transition-all [&::-moz-range-thumb]:duration-300 hover:[&::-moz-range-thumb]:scale-110 focus-visible:[&::-moz-range-thumb]:scale-115 focus-visible:[&::-moz-range-thumb]:ring-3 focus-visible:[&::-moz-range-thumb]:ring-brand enabled:active:[&::-moz-range-thumb]:scale-120 disabled:[&::-moz-range-thumb]:cursor-not-allowed',
 ].join(' ');
 
-export function Slider({ name, title, element, onChange, disabled, marks, ...props }: Props) {
+export function Slider({
+  name,
+  value: initial,
+  title,
+  element,
+  onChange,
+  disabled,
+  marks,
+  ...props
+}: Props) {
   const t = useT();
   const min = Number(props.min);
   const max = Number(props.max);
   const step = Number(props.step) || 1;
-  const fallback = Number(props.default ?? 0);
-  const value = Number(useRawSetting(name) || fallback);
+  const fallback = name ? defaultOf<number>(name) : (initial ?? min);
+  const [value, setValue] = useControl<number>(name, initial ?? min);
   const [hover, setHover] = useState<{ value: number; position: number } | null>(null);
   const [draft, setDraft] = useState<string | null>(null);
   const animation = useRef(0);
@@ -42,7 +56,7 @@ export function Slider({ name, title, element, onChange, disabled, marks, ...pro
 
   const change = (next: number) => {
     const clamped = Math.min(max, Math.max(min, next));
-    setRawSetting(name, String(clamped));
+    setValue(clamped);
     onChange?.(clamped);
     announce(element);
   };
@@ -71,7 +85,7 @@ export function Slider({ name, title, element, onChange, disabled, marks, ...pro
       const progress = Math.min((now - startTime) / 300, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
       if (progress < 1) {
-        setRawSetting(name, String(Math.round((start + (fallback - start) * eased) / step) * step));
+        setValue(Math.round((start + (fallback - start) * eased) / step) * step);
         animation.current = requestAnimationFrame(frame);
       } else {
         change(fallback);

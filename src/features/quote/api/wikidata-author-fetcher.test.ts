@@ -3,7 +3,7 @@ import {
   clearWikidataCache,
   fetchAuthorFromWikidata,
 } from '@/features/quote/api/wikidata-author-fetcher';
-import { clearSettings, rawSettingKeys } from '@/lib/settings';
+import { resetStorage } from '@/lib/storage/persisted';
 
 const responses: Record<string, unknown> = {
   wbsearchentities: { search: [{ id: 'Q1' }] },
@@ -27,7 +27,7 @@ const responses: Record<string, unknown> = {
 };
 
 beforeEach(() => {
-  clearSettings();
+  resetStorage();
   vi.stubGlobal(
     'fetch',
     vi.fn((url: string) => {
@@ -54,7 +54,8 @@ describe('fetchAuthorFromWikidata', () => {
     expect(fetch).toHaveBeenCalledTimes(4);
 
     clearWikidataCache();
-    expect(rawSettingKeys()).toEqual([]);
+    await fetchAuthorFromWikidata('Ada', 'fr');
+    expect(fetch).toHaveBeenCalledTimes(8);
   });
 
   it('skips unknown authors', async () => {

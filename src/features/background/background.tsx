@@ -1,52 +1,45 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useFrequencyInterval } from '@/hooks/use-frequency-interval';
-import { getRawSetting, useSetting } from '@/lib/settings';
-import { resetStartTime, shouldUpdateByFrequency } from '@/lib/frequency-manager';
+import { getSetting, useSetting } from '@/lib/settings';
+import { isDue } from '@/lib/frequency-manager';
 import {
-  getBackgroundData,
+  loadBackground,
+  restoreBackground,
   type BackgroundData,
 } from '@/features/background/api/background-loader';
+import { backgroundState } from '@/features/background/state';
 import { overlayStyle, videoFilter } from '@/features/background/api/filters';
 import { showImage } from '@/features/background/api/transition';
 import { BackgroundImage } from '@/features/background/components/background-image';
 import { uiStore } from '@/lib/ui';
 
-function readCache(key: string): BackgroundData | null {
-  try {
-    return JSON.parse(getRawSetting(key) ?? 'null');
-  } catch {
-    return null;
-  }
-}
+const due = () => isDue(getSetting('background.frequency'), backgroundState.getState().startTime);
 
 export default function Background() {
   const [data, setData] = useState<BackgroundData>({ photoInfo: { hidden: false } });
   const loading = useRef(false);
   const image = useRef<HTMLDivElement>(null);
   const overlay = useRef<HTMLDivElement>(null);
-  const enabled = useSetting('background');
-  const type = useSetting('backgroundType');
-  const api = useSetting('backgroundAPI');
-  const exclude = useSetting('backgroundExclude') as string[];
-  const transition = useSetting('bgtransition');
-  const muted = useSetting('backgroundVideoMute');
-  const loop = useSetting('backgroundVideoLoop');
+  const enabled = useSetting('background.enabled');
+  const type = useSetting('background.type');
+  const frequency = useSetting('background.frequency');
+  const exclude = useSetting('background.exclude');
+  const transition = useSetting('background.transition');
+  const muted = useSetting('background.videoMute');
+  const loop = useSetting('background.videoLoop');
   const filters = {
-    blur: useSetting('blur'),
-    brightness: useSetting('brightness'),
-    filter: useSetting('backgroundFilter'),
-    amount: useSetting('backgroundFilterAmount'),
+    blur: useSetting('background.blur'),
+    brightness: useSetting('background.brightness'),
+    filter: useSetting('background.filter'),
+    amount: useSetting('background.filterAmount'),
   };
 
   const load = useCallback(async () => {
     if (loading.current) return;
     loading.current = true;
     try {
-      const next = await getBackgroundData();
-      if (next) {
-        setData(next);
-        resetStartTime('background');
-      }
+      const next = await loadBackground();
+      if (next) setData(next);
     } catch (error) {
       console.error('Failed to load background:', error);
     } finally {
@@ -55,17 +48,18 @@ export default function Background() {
   }, []);
 
   const refresh = useCallback(() => {
-    resetStartTime('background');
     setData({ photoInfo: { hidden: true } });
     load();
   }, [load]);
 
-  useFrequencyInterval('background', load);
+  useFrequencyInterval(frequency, due, load);
 
   useEffect(() => {
-    const cached = !shouldUpdateByFrequency('background') && readCache('currentBackground');
-    if (cached) setData(cached);
-    else load();
+    if (due()) {
+      load();
+      return;
+    }
+    restoreBackground().then((cached) => (cached ? setData(cached) : load()));
   }, [load]);
 
   const latest = useRef(data);
@@ -87,12 +81,11 @@ export default function Background() {
     }
     const current = latest.current;
     if (!enabled) return;
-    const stale =
-      type !== current.type ||
-      (current.type === 'api' && api !== current.currentAPI) ||
-      Boolean(current.photoInfo?.pun && exclude.includes(current.photoInfo.pun));
-    if (stale) refresh();
-  }, [enabled, type, api, exclude, refresh]);
+    const excluded = [current.photoInfo?.pun, current.photoInfo?.url].some(
+      (key) => typeof key === 'string' && exclude.includes(key),
+    );
+    if (excluded || (type !== current.type && current.type !== 'api')) refresh();
+  }, [enabled, type, exclude, refresh]);
 
   useEffect(() => {
     if (data.video || !image.current || !overlay.current) return;
@@ -136,13 +129,7 @@ export default function Background() {
         </video>
       ) : (
         <>
-          <BackgroundImage
-            ref={image}
-            hidden={!enabled}
-            photoInfo={data.photoInfo}
-            currentAPI={data.currentAPI}
-            url={data.url}
-          />
+          <BackgroundImage ref={image} hidden={!enabled} photoInfo={data.photoInfo} />
           <div
             id="backgroundOverlay"
             ref={overlay}

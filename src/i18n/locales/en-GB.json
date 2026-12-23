@@ -32,12 +32,6 @@
   },
   "background": {
     "settings": {
-      "api": {
-        "description": "Options for getting an image from an external service (API)",
-        "title": "API settings"
-      },
-      "categories": "Categories",
-      "categories_unavailable": "Categories can't be loaded right now",
       "display": {
         "description": "Change how background and photo information are loaded",
         "title": "Display"
@@ -173,11 +167,6 @@
           "random_gradient": "Random gradient"
         },
         "title": "Type"
-      },
-      "unsplash": {
-        "collection_id": "Collection ID(s)",
-        "description": "Select the collection(s) you want to use for your background",
-        "title": "Unsplash collection(s)"
       }
     },
     "widget": {

@@ -1,12 +1,15 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { install } from '@/features/marketplace/api/install';
 import { uninstall } from '@/features/marketplace/api/uninstall';
-import { clearSettings, getRawSetting, setRawSetting } from '@/lib/settings';
+import { getLibrary } from '@/features/marketplace/library';
+import { getSetting, setSetting } from '@/lib/settings';
+import { uiStore } from '@/lib/ui';
+import { resetStorage } from '@/lib/storage/persisted';
 
-const json = (key: string) => JSON.parse(getRawSetting(key) ?? 'null');
+const names = () => getLibrary().installed.map((pack) => pack.name);
 
 beforeEach(() => {
-  clearSettings();
+  resetStorage();
   vi.stubGlobal(
     'fetch',
     vi.fn(() => Promise.resolve(new Response('{}'))),
@@ -14,75 +17,60 @@ beforeEach(() => {
 });
 
 describe('quote packs', () => {
-  const pack = {
-    id: 'q1',
-    name: 'Wise',
-    type: 'quotes',
-    quotes: [{ quote: 'Hi', author: 'A' }],
-  };
+  const pack = { id: 'q1', name: 'Wise', type: 'quotes', quotes: [{ quote: 'Hi', author: 'A' }] };
 
-  it('installs, switches the quote type and restores it on uninstall', () => {
-    setRawSetting('quoteType', 'custom');
+  it('installs once, switches to quote packs and forgets the pack on uninstall', () => {
+    setSetting('quote.type', 'custom');
     install('quotes', pack);
-    expect(json('quote_packs')).toEqual(pack.quotes);
-    expect(getRawSetting('quoteType')).toBe('quote_pack');
-    expect(getRawSetting('oldQuoteType')).toBe('custom');
-    expect(json('enabledPacks')).toEqual({ q1: true });
-
     install('quotes', pack);
-    expect(json('installed')).toHaveLength(1);
+    expect(names()).toEqual(['Wise']);
+    expect(getSetting('quote.type')).toBe('quote_pack');
+    expect(getLibrary().enabled).toEqual({ q1: true });
 
     uninstall('quotes', 'Wise');
-    expect(getRawSetting('quote_packs')).toBeNull();
-    expect(getRawSetting('quoteType')).toBe('custom');
-    expect(json('installed')).toEqual([]);
-    expect(json('enabledPacks')).toEqual({});
-    expect(json('uninstalledPacks')).toEqual(['q1']);
+    expect(getLibrary()).toMatchObject({ installed: [], enabled: {}, uninstalled: ['q1'] });
   });
 });
 
 describe('sideloading', () => {
   it('installs packs without an id alongside each other', () => {
     const quotes = [{ quote: 'Hi', author: 'A' }];
-    install('quotes', { name: 'First', type: 'quotes', quotes }, true);
-    install('quotes', { name: 'Second', type: 'quotes', quotes }, true);
-    install('quotes', { name: 'Second', type: 'quotes', quotes }, true);
-    expect(json('installed').map((pack: { name: string }) => pack.name)).toEqual([
-      'First',
-      'Second',
-    ]);
-    expect(json('installed')[1].sideload).toBe(true);
+    install('quotes', { name: 'First', type: 'quotes', quotes }, { sideload: true });
+    install('quotes', { name: 'Second', type: 'quotes', quotes }, { sideload: true });
+    install('quotes', { name: 'Second', type: 'quotes', quotes }, { sideload: true });
+    expect(names()).toEqual(['First', 'Second']);
+    expect(getLibrary().installed[1]?.sideload).toBe(true);
   });
 });
 
 describe('photo packs', () => {
-  it('adds photos and removes only that pack', () => {
-    setRawSetting('backgroundType', 'api');
-    const a = { id: 'a', name: 'A', type: 'photos', photos: [{ url: { default: 'a.jpg' } }] };
-    const b = { id: 'b', name: 'B', type: 'photos', photos: [{ url: { default: 'b.jpg' } }] };
-    install('photos', a);
-    install('photos', b, true);
-    expect(json('photo_packs')).toHaveLength(2);
-    expect(json('installed')[1].sideload).toBe(true);
+  it('switches the background to photo packs and removes only that pack', () => {
+    setSetting('background.type', 'colour');
+    install('photos', { id: 'a', name: 'A', type: 'photos', photos: [] });
+    install('photos', { id: 'b', name: 'B', type: 'photos', photos: [] }, { enabled: false });
+    expect(getSetting('background.type')).toBe('photo_pack');
+    expect(getLibrary().enabled).toEqual({ a: true, b: false });
 
     uninstall('photos', 'A');
-    expect(json('photo_packs')).toEqual(b.photos);
-    expect(getRawSetting('backgroundType')).toBe('photo_pack');
-
-    uninstall('photos', 'B');
-    expect(getRawSetting('photo_packs')).toBeNull();
-    expect(getRawSetting('backgroundType')).toBe('api');
+    expect(names()).toEqual(['B']);
   });
 });
 
 describe('preset settings', () => {
-  it('applies a preset and restores the backup on uninstall', () => {
-    setRawSetting('theme', 'light');
-    install('settings', { name: 'Dark', type: 'settings', settings: { theme: 'dark' } });
-    expect(getRawSetting('theme')).toBe('dark');
-    expect(getRawSetting('showReminder')).toBe('true');
+  it('applies a 7.x preset and restores the backup on uninstall', () => {
+    setSetting('app.theme', 'light');
+    install('settings', {
+      name: 'Dark',
+      type: 'settings',
+      settings: { theme: 'dark', zoomClock: '150' },
+    });
+    expect(getSetting('app.theme')).toBe('dark');
+    expect(getSetting('time.zoom')).toBe(150);
+    expect(uiStore.getState().reminder).toBe(true);
 
     uninstall('settings', 'Dark');
-    expect(getRawSetting('theme')).toBe('light');
+    expect(getSetting('app.theme')).toBe('light');
+    expect(getSetting('time.zoom')).toBe(100);
+    expect(getLibrary().presetBackup).toBeNull();
   });
 });

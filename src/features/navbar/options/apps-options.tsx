@@ -7,23 +7,20 @@ import { Action, Content, Row } from '@/components/settings/settings-item';
 import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
 import { QuickLink } from '@/features/quicklinks/options/quicklink';
-import { setRawSetting, useRawSetting } from '@/lib/settings';
+import { setSetting, useSetting } from '@/lib/settings';
+import type { AppLink } from '@/features/navbar/settings';
 import { getTitleFromUrl } from '@/utils/get-title-from-url';
 import { isValidUrl } from '@/utils/is-valid-url';
 
-type AppLink = { name: string; url: string; icon: string; key: string };
-
 export function AppsOptions({ appsEnabled }: { appsEnabled: boolean }) {
   const t = useT();
-  const links: AppLink[] = JSON.parse(useRawSetting('applinks') || '[]');
+  const links = useSetting('navbar.apps.links');
   const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState<AppLink | null>(null);
   const [urlError, setUrlError] = useState('');
   const [iconError, setIconError] = useState('');
 
-  const save = (next: AppLink[]) => {
-    setRawSetting('applinks', JSON.stringify(next));
-  };
+  const save = (next: AppLink[]) => setSetting('navbar.apps.links', next);
 
   const close = () => {
     setAdding(false);

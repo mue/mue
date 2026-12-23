@@ -12,7 +12,7 @@ const Analog = lazy(() => import('react-clock'));
 const clock = 'clock-container leading-none font-bold select-none';
 
 function Clock() {
-  const type = useSetting('timeType');
+  const type = useSetting('time.type');
 
   if (type === 'analogue') {
     return (

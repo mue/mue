@@ -1,45 +1,27 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { getTimeUntilUpdate, shouldUpdateByFrequency } from '@/lib/frequency-manager';
-import { clearSettings, getRawSetting, setRawSetting } from '@/lib/settings';
+import { describe, expect, it } from 'vitest';
+import { isDue, timeUntilDue } from '@/lib/frequency-manager';
 
 const NOW = 1_700_000_000_000;
 
-beforeEach(() => {
-  clearSettings();
-  vi.useFakeTimers();
-  vi.setSystemTime(NOW);
-});
-
-afterEach(() => vi.useRealTimers());
-
-describe('shouldUpdateByFrequency', () => {
-  it('always updates on every refresh', () => {
-    expect(shouldUpdateByFrequency('quote')).toBe(true);
-    expect(getRawSetting('quoteStartTime')).toBeNull();
+describe('isDue', () => {
+  it('is always due on every refresh', () => {
+    expect(isDue('refresh', NOW, NOW)).toBe(true);
+    expect(timeUntilDue('refresh', NOW, NOW)).toBe(0);
   });
 
-  it('starts the clock on the first check', () => {
-    setRawSetting('backgroundFrequency', 'hour');
-    expect(shouldUpdateByFrequency('background')).toBe(true);
-    expect(getRawSetting('backgroundStartTime')).toBe(String(NOW));
+  it('is due when nothing has been shown yet', () => {
+    expect(isDue('hour', 0, NOW)).toBe(true);
   });
 
   it('waits for the interval to pass', () => {
-    setRawSetting('quoteFrequency', 'minute');
-    setRawSetting('quoteStartTime', String(NOW - 30_000));
-    expect(shouldUpdateByFrequency('quote')).toBe(false);
-    expect(getTimeUntilUpdate('quote')).toBe(30_000);
-    setRawSetting('quoteStartTime', String(NOW - 60_000));
-    expect(shouldUpdateByFrequency('quote')).toBe(true);
-    expect(getTimeUntilUpdate('quote')).toBe(0);
+    expect(isDue('minute', NOW - 30_000, NOW)).toBe(false);
+    expect(timeUntilDue('minute', NOW - 30_000, NOW)).toBe(30_000);
+    expect(isDue('minute', NOW - 60_000, NOW)).toBe(true);
+    expect(timeUntilDue('minute', NOW - 60_000, NOW)).toBe(0);
   });
 
-  it('restarts the clock when the stored time is in the future or over a week old', () => {
-    setRawSetting('quoteFrequency', 'day');
-    for (const start of [NOW + 1000, NOW - 8 * 24 * 60 * 60 * 1000]) {
-      setRawSetting('quoteStartTime', String(start));
-      expect(shouldUpdateByFrequency('quote')).toBe(true);
-      expect(getRawSetting('quoteStartTime')).toBe(String(NOW));
-    }
+  it('is due when the start time is in the future or over a week old', () => {
+    expect(isDue('day', NOW + 1000, NOW)).toBe(true);
+    expect(isDue('day', NOW - 8 * 24 * 60 * 60 * 1000, NOW)).toBe(true);
   });
 });

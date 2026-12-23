@@ -6,35 +6,35 @@ import { Action, Content, Row } from '@/components/settings/settings-item';
 import { Header } from '@/components/settings/header';
 import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
 import { useT } from '@/lib/i18n';
-import { useRawSetting } from '@/lib/settings';
+import { useSetting } from '@/lib/settings';
 
 const extras = [
-  ['weatherdescription', 'show_description'],
-  ['cloudiness', 'cloudiness'],
-  ['humidity', 'humidity'],
-  ['visibility', 'visibility'],
-  ['windspeed', 'wind_speed'],
-  ['windDirection', 'wind_direction'],
-  ['atmosphericpressure', 'atmospheric_pressure'],
+  ['weather.extraInfo.description', 'show_description'],
+  ['weather.extraInfo.cloudiness', 'cloudiness'],
+  ['weather.extraInfo.humidity', 'humidity'],
+  ['weather.extraInfo.visibility', 'visibility'],
+  ['weather.extraInfo.windSpeed', 'wind_speed'],
+  ['weather.extraInfo.windDirection', 'wind_direction'],
+  ['weather.extraInfo.atmosphericPressure', 'atmospheric_pressure'],
 ] as const;
 
 export function WeatherOptions() {
   const t = useT();
-  const custom = (useRawSetting('weatherType') ?? '1') === '4';
-  const windSpeedOff = (useRawSetting('windspeed') ?? 'true') !== 'true';
+  const custom = useSetting('weather.type') === 'custom';
+  const windSpeedOff = !useSetting('weather.extraInfo.windSpeed');
 
   return (
     <>
-      <Header title={t('weather.settings.title')} setting="weatherEnabled" visibilityToggle />
-      <PreferencesWrapper setting="weatherEnabled" zoomSetting="zoomWeather" visibilityToggle>
+      <Header title={t('weather.settings.title')} setting="weather.enabled" visibilityToggle />
+      <PreferencesWrapper setting="weather.enabled" zoomSetting="weather.zoom" visibilityToggle>
         <Row>
           <Content title={t('weather.settings.widget_type.title')} />
           <Action>
             <Dropdown
               label={t('time.settings.type.title')}
-              name="weatherType"
-              items={(['basic', 'standard', 'expanded', 'custom'] as const).map((key, index) => ({
-                value: String(index + 1),
+              name="weather.type"
+              items={(['basic', 'standard', 'expanded', 'custom'] as const).map((key) => ({
+                value: key,
                 text: t(`weather.settings.widget_type.options.${key}`),
               }))}
             />
@@ -45,7 +45,6 @@ export function WeatherOptions() {
           <Action>
             <LocationSearch
               label={t('weather.settings.location.title')}
-              name="location"
               placeholder={t('weather.settings.location.placeholder')}
             />
           </Action>
@@ -54,7 +53,7 @@ export function WeatherOptions() {
           <Content title={t('weather.settings.temp_format.title')} />
           <Action>
             <Radio
-              name="tempformat"
+              name="weather.tempFormat"
               options={(
                 [
                   ['celsius', '°C'],
@@ -77,7 +76,7 @@ export function WeatherOptions() {
                   key={name}
                   name={name}
                   text={t(`weather.settings.extra_info.${key}`)}
-                  disabled={name === 'windDirection' && windSpeedOff}
+                  disabled={name === 'weather.extraInfo.windDirection' && windSpeedOff}
                 />
               ))}
             </Action>

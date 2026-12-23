@@ -17,11 +17,6 @@
   },
   "background": {
     "settings": {
-      "api": {
-        "description": "Options pour obtenir une image à partir d'un service externe (API)",
-        "title": "Paramètres de l'API"
-      },
-      "categories": "Catégories",
       "display": {
         "description": "Modifier la façon dont le fond d'écran et les informations photo sont chargés",
         "title": "Afficher"
@@ -85,11 +80,6 @@
           "random_colour": "Couleur aléatoire",
           "random_gradient": "Dégradé aléatoire"
         }
-      },
-      "unsplash": {
-        "collection_id": "ID(s) de collection",
-        "description": "Sélectionnez la(les) collection(s) que vous souhaitez utiliser pour votre fond d'écran",
-        "title": "Collection(s) Unsplash"
       }
     },
     "widget": {

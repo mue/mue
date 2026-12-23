@@ -2,20 +2,21 @@ import type { ReactNode } from 'react';
 import { cn } from 'cn';
 import { Slider } from '@/components/settings/controls/slider';
 import { useT } from '@/lib/i18n';
-import { useRawSetting } from '@/lib/settings';
+import type { PathOf } from '@/lib/settings';
+import { useControlValue } from '@/components/settings/controls/control';
 import values from '@/config/slider-values.json';
 import { Action, Content, Row } from '@/components/settings/settings-item';
 
 type Props = {
-  setting: string;
-  zoomSetting?: string;
+  setting: PathOf<boolean>;
+  zoomSetting?: PathOf<number>;
   visibilityToggle?: boolean;
   children?: ReactNode;
 };
 
 export function PreferencesWrapper({ setting, zoomSetting, children }: Props) {
   const t = useT();
-  const shown = useRawSetting(setting) === 'true';
+  const shown = useControlValue<boolean>(setting);
 
   return (
     <div
@@ -36,7 +37,6 @@ export function PreferencesWrapper({ setting, zoomSetting, children }: Props) {
               title={t('settings.appearance.accessibility.widget_zoom')}
               min={10}
               max={400}
-              default={100}
               marks={values.zoom}
             />
           </Action>

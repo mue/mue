@@ -7,18 +7,18 @@ import { dateText, isoWeek, weekText } from '@/features/time/format';
 export function DateWidget({ preview = false }: { preview?: boolean }) {
   const t = useT();
   const language = useLanguage();
-  const enabled = useSetting('date');
-  const timezone = useSetting('timezone');
-  const zoom = useSetting('zoomDate');
-  const weekNumber = useSetting('weeknumber');
+  const enabled = useSetting('date.enabled');
+  const timezone = useSetting('app.timezone');
+  const zoom = useSetting('date.zoom');
+  const weekNumber = useSetting('date.weekNumber');
   const settings = {
-    dateType: useSetting('dateType'),
-    datezero: useSetting('datezero'),
-    dateFormat: useSetting('dateFormat'),
-    shortFormat: useSetting('shortFormat'),
-    datenth: useSetting('datenth'),
-    dayofweek: useSetting('dayofweek'),
-    longFormat: useSetting('longFormat'),
+    dateType: useSetting('date.type'),
+    datezero: useSetting('date.zeroPadded'),
+    dateFormat: useSetting('date.shortFormat'),
+    shortFormat: useSetting('date.shortSeparator'),
+    datenth: useSetting('date.ordinal'),
+    dayofweek: useSetting('date.dayOfWeek'),
+    longFormat: useSetting('date.longFormat'),
   };
   const local = useAlignedNow(60_000);
   const now = timezone && timezone !== 'auto' ? convertTimezone(local, timezone) : local;

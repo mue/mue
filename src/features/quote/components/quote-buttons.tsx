@@ -14,9 +14,9 @@ const button = 'glass-button p-[11px]! text-[1.3rem]!';
 
 export function QuoteButtons({ onCopy, onFavourite, onShare, favourited }: QuoteActions) {
   const t = useT();
-  const copy = useSetting('copyButton');
-  const share = useSetting('quoteShareButton');
-  const favourite = useSetting('favouriteQuoteEnabled');
+  const copy = useSetting('quote.buttons.copy');
+  const share = useSetting('quote.buttons.share');
+  const favourite = useSetting('quote.buttons.favourite');
 
   if (!copy && !share && !favourite) return null;
 

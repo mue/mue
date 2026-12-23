@@ -11,56 +11,57 @@ async function load(values: Record<string, string> = {}) {
   fakeBrowser.reset();
   localStorage.clear();
   for (const [key, value] of Object.entries(values)) localStorage.setItem(key, value);
-  const settings = await import('@/lib/settings');
-  await settings.initSettings();
+  const { initSettings } = await import('@/lib/settings/init');
+  const { statsStore } = await import('@/features/stats/api/store');
+  await initSettings();
   const stats = await import('@/features/stats/api/stats');
-  return { ...settings, ...stats };
+  return { ...stats, statsStore };
 }
 
 beforeEach(() => toast.info.mockClear());
 
 describe('stats', () => {
   it('counts events by type and slug', async () => {
-    const { postEvent, getSetting } = await load();
+    const { postEvent, statsStore } = await load();
     postEvent('feature', 'Voice search');
     postEvent('feature', 'Voice search');
     postEvent('marketplace', 'Install');
-    expect(getSetting('statsData')).toEqual({
+    expect(statsStore.getState().data).toEqual({
       feature: { 'voice-search': 2 },
       marketplace: { install: 1 },
     });
   });
 
   it('keeps counts from existing 7.x data', async () => {
-    const { tabLoad, getSetting } = await load({
+    const { tabLoad, statsStore } = await load({
       showWelcome: 'false',
       statsData: '{"tabs-opened":9,"feature":{"search":3}}',
     });
     tabLoad();
     await settle();
-    expect(getSetting('statsData')).toEqual({ 'tabs-opened': 10, feature: { search: 3 } });
-    expect(getSetting('achievements')).toEqual(['tentabs']);
-    expect(getSetting('achievementTimestamps').tentabs).toBeTypeOf('number');
+    expect(statsStore.getState().data).toEqual({ 'tabs-opened': 10, feature: { search: 3 } });
+    expect(statsStore.getState().achievements).toEqual(['tentabs']);
+    expect(statsStore.getState().achievementTimestamps.tentabs).toBeTypeOf('number');
     await vi.waitFor(() => expect(toast.info).toHaveBeenCalledTimes(1));
   });
 
   it('unlocks each achievement once', async () => {
-    const { tabLoad, getSetting } = await load({
+    const { tabLoad, statsStore } = await load({
       showWelcome: 'false',
       statsData: '{"tabs-opened":20}',
       achievements: '["tentabs"]',
     });
     tabLoad();
     await settle();
-    expect(getSetting('achievements')).toEqual(['tentabs']);
+    expect(statsStore.getState().achievements).toEqual(['tentabs']);
     expect(toast.info).not.toHaveBeenCalled();
   });
 
   it('announces nothing during the welcome flow', async () => {
-    const { tabLoad, getSetting } = await load({ statsData: '{"tabs-opened":9}' });
+    const { tabLoad, statsStore } = await load({ statsData: '{"tabs-opened":9}' });
     tabLoad();
     await settle();
-    expect(getSetting('achievements')).toEqual([]);
+    expect(statsStore.getState().achievements).toEqual([]);
     expect(toast.info).not.toHaveBeenCalled();
   });
 });

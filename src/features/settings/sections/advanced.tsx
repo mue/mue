@@ -24,9 +24,11 @@ import { useT } from '@/lib/i18n';
 import { AddWidgetModal, type WidgetFields } from '@/features/widgets/add-widget-modal';
 import { CustomWidgetList, type CustomWidget } from '@/features/widgets/custom-widget-list';
 import timezones from '@/features/time/timezones.json';
-import { isExtension, setRawSetting, SYNC_TOGGLE, useRawSetting } from '@/lib/settings';
+import { useStore } from 'zustand';
+import { setSetting, useSetting } from '@/lib/settings';
+import { isExtension } from '@/lib/storage/backend';
+import { uiStore } from '@/lib/ui';
 import { isValidUrl } from '@/utils/is-valid-url';
-import { clearBackgroundQueues } from '@/features/background/api/queue-operations';
 import { exportSettings } from '@/features/settings/api/export';
 import { importSettings } from '@/features/settings/api/import';
 import {
@@ -52,14 +54,6 @@ type Props = {
   sectionName: string;
 };
 
-const parse = (raw: string | undefined): CustomWidget[] => {
-  try {
-    return JSON.parse(raw || '[]');
-  } catch {
-    return [];
-  }
-};
-
 const uniqueId = (name: string, widgets: CustomWidget[], self?: string) => {
   const base = (name || 'widget').toLowerCase().replace(/[^a-z0-9]/g, '-');
   const taken = widgets.filter((widget) => widget.key !== self).map((widget) => widget.id || '');
@@ -72,7 +66,7 @@ function DataSection() {
   const t = useT();
   const [resetting, setResetting] = useState(false);
 
-  if (useRawSetting('welcomePreview') === 'true') {
+  if (useStore(uiStore, (state) => state.welcome === 'preview')) {
     return (
       <div className={emptyItems}>
         <div className={emptyMessage}>
@@ -130,14 +124,12 @@ function DataSection() {
 
 function WidgetSection() {
   const t = useT();
-  const widgets = parse(useRawSetting('customWidgets'));
+  const widgets = useSetting('widgets.custom');
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<CustomWidget | null>(null);
   const [error, setError] = useState('');
 
-  const save = (next: CustomWidget[]) => {
-    setRawSetting('customWidgets', JSON.stringify(next));
-  };
+  const save = (next: CustomWidget[]) => setSetting('widgets.custom', next);
 
   const close = () => {
     setOpen(false);
@@ -261,7 +253,7 @@ export function AdvancedOptions({ currentSubSection, onSubSectionChange, section
             subtitle={t('settings.advanced.custom_css.description')}
           />
           <Action>
-            <Text name="customcss" textarea customcss />
+            <Text name="app.customCss" textarea customcss />
           </Action>
         </Row>
       ),
@@ -308,7 +300,7 @@ export function AdvancedOptions({ currentSubSection, onSubSectionChange, section
             subtitle={t('settings.advanced.sync.description')}
           />
           <Action>
-            <Switch name={SYNC_TOGGLE} element=".other" />
+            <Switch name="app.sync" element=".other" />
           </Action>
         </Row>
       )}
@@ -318,7 +310,7 @@ export function AdvancedOptions({ currentSubSection, onSubSectionChange, section
           subtitle={t('settings.advanced.offline_mode.description')}
         />
         <Action>
-          <Switch name="offlineMode" element=".other" />
+          <Switch name="app.offlineMode" element=".other" />
         </Action>
       </Row>
       <Row>
@@ -327,11 +319,7 @@ export function AdvancedOptions({ currentSubSection, onSubSectionChange, section
           subtitle={t('settings.advanced.marketplace_img_proxy.description')}
         />
         <Action>
-          <Switch
-            name="marketplaceDDGProxy"
-            element=".other"
-            onChange={() => clearBackgroundQueues('all')}
-          />
+          <Switch name="app.imageProxy" element=".other" />
         </Action>
       </Row>
       <Row>
@@ -341,7 +329,7 @@ export function AdvancedOptions({ currentSubSection, onSubSectionChange, section
         />
         <Action>
           <Dropdown
-            name="timezone"
+            name="app.timezone"
             searchable
             items={[
               {
@@ -359,7 +347,7 @@ export function AdvancedOptions({ currentSubSection, onSubSectionChange, section
           subtitle={t('settings.advanced.tab_name.description')}
         />
         <Action>
-          <Text name="tabName" default={t('app.tab_name')} />
+          <Text name="app.tabName" placeholder={t('app.tab_name')} />
         </Action>
       </Row>
       <Row final>
@@ -368,7 +356,11 @@ export function AdvancedOptions({ currentSubSection, onSubSectionChange, section
           subtitle={t('settings.advanced.experimental_warning')}
         />
         <Action>
-          <Switch name="experimental" text={t('settings.controls.enabled')} element=".other" />
+          <Switch
+            name="experimental.enabled"
+            text={t('settings.controls.enabled')}
+            element=".other"
+          />
         </Action>
       </Row>
     </>

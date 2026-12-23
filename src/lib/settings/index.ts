@@ -1,50 +1,45 @@
-import { useMemo } from 'react';
 import { useStore } from 'zustand';
-import { decode, encode, type SettingKey, type SettingValue } from '@/lib/settings/schema';
-import { setRaw, settingsStore } from '@/lib/settings/store';
+import { createPersistedStore } from '@/lib/storage/persisted';
+import {
+  schema,
+  type PathValue,
+  type Section,
+  type SettingPath,
+  type Settings,
+} from '@/lib/settings/schema';
 
-export { initSettings, settingsStore } from '@/lib/settings/store';
-export { isExtension } from '@/lib/settings/backend';
-export { startSync, SYNC_TOGGLE } from '@/lib/settings/sync';
-export { schema, type SettingKey, type SettingValue, type StatsData } from '@/lib/settings/schema';
+export { schema };
+export type { PathOf, PathValue, Section, SettingPath, Settings } from '@/lib/settings/schema';
 
-export function getSetting<K extends SettingKey>(key: K): SettingValue<K> {
-  return decode(key, settingsStore.getState().raw[key]);
+export const settingsStore = createPersistedStore('settings', schema, { split: true });
+
+export const read = (state: object, path: string): unknown =>
+  path.split('.').reduce<unknown>((value, key) => (value as Record<string, unknown>)?.[key], state);
+
+function write(state: Record<string, unknown>, [key, ...rest]: string[], value: unknown): object {
+  return {
+    ...state,
+    [key!]: rest.length ? write(state[key!] as Record<string, unknown>, rest, value) : value,
+  };
 }
 
-export function setSetting<K extends SettingKey>(key: K, value: SettingValue<K>) {
-  setRaw({ [key]: encode(key, value) });
+export const getSetting = <P extends SettingPath>(path: P) =>
+  read(settingsStore.getState(), path) as PathValue<P>;
+
+export const useSetting = <P extends SettingPath>(path: P) =>
+  useStore(settingsStore, (state) => read(state, path)) as PathValue<P>;
+
+export function setSetting<P extends SettingPath>(path: P, value: PathValue<P>) {
+  if (Object.is(getSetting(path), value)) return;
+  settingsStore.setState((state) => write(state, path.split('.'), value) as Settings, true);
 }
 
-export function resetSetting(key: SettingKey) {
-  setRaw({ [key]: null });
-}
+export const updateSetting = <P extends SettingPath>(
+  path: P,
+  update: (value: PathValue<P>) => PathValue<P>,
+) => setSetting(path, update(getSetting(path)));
 
-export function useSetting<K extends SettingKey>(key: K): SettingValue<K> {
-  const raw = useStore(settingsStore, (state) => state.raw[key]);
-  return useMemo(() => decode(key, raw), [key, raw]);
-}
+export const resetSetting = (path: SettingPath) => setSetting(path, read(schema, path) as never);
 
-export function useRawSetting(key: string): string | undefined {
-  return useStore(settingsStore, (state) => state.raw[key]);
-}
-
-export function getRawSetting(key: string): string | null {
-  return settingsStore.getState().raw[key] ?? null;
-}
-
-export function setRawSetting(key: string, value: string) {
-  setRaw({ [key]: value });
-}
-
-export function removeRawSetting(key: string) {
-  setRaw({ [key]: null });
-}
-
-export function rawSettingKeys(): string[] {
-  return Object.keys(settingsStore.getState().raw);
-}
-
-export function clearSettings() {
-  setRaw(Object.fromEntries(rawSettingKeys().map((key) => [key, null])));
-}
+export const resetSection = (section: Section) =>
+  settingsStore.setState((state) => ({ ...state, [section]: schema[section] }), true);

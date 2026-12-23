@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { OPENSTREETMAP_URL } from '@/config/constants';
 import { useT } from '@/lib/i18n';
 import { mapContainer, mapSection } from '@/features/background/components/map-classes';
-import { getRawSetting } from '@/lib/settings';
+import { getSetting } from '@/lib/settings';
 
 type Theme = 'light' | 'dark';
 type Props = { latitude: number; longitude: number; compact?: boolean; crosshair?: boolean };
@@ -26,7 +26,7 @@ const credits = [
 ] as const;
 
 function resolveTheme(): Theme {
-  const theme = getRawSetting('theme') || 'auto';
+  const theme = getSetting('app.theme');
   if (theme === 'auto') {
     return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
@@ -93,7 +93,7 @@ function useResolvedTheme() {
   useEffect(() => {
     const update = () => setTheme(resolveTheme());
     const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const mediaChange = () => getRawSetting('theme') === 'auto' && update();
+    const mediaChange = () => getSetting('app.theme') === 'auto' && update();
 
     media.addEventListener('change', mediaChange);
     const observer = new MutationObserver(update);

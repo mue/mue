@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   MdExplore,
   MdOutlineExtensionOff,
@@ -24,17 +24,17 @@ import { SideloadFailedModal } from '@/features/marketplace/components/sideload-
 import { Items } from '@/features/marketplace/components/items';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { emptyItems, emptyNewMessage, subtitleStyle, titleStyle } from '@/components/classes';
-import { getRawSetting, setRawSetting } from '@/lib/settings';
+import { useStore } from 'zustand';
+import { useInstalled } from '@/features/marketplace/library';
+import { appState, setAppState } from '@/lib/app-state';
 
 type Sideload = MarketplaceItem & {
   photos?: { url?: { default?: string }; photographer?: string; location?: string }[];
   quotes?: { quote?: string; author?: string }[];
 };
 
-const readInstalled = (): MarketplaceItem[] => JSON.parse(getRawSetting('installed') || '[]');
-
-const sorted = (value: string | null) => {
-  const items = readInstalled();
+const sorted = (installed: MarketplaceItem[], value: string) => {
+  const items = [...installed];
   if (value === 'newest') return items.reverse();
   if (value === 'a-z') {
     return items.sort((a, b) =>
@@ -50,8 +50,6 @@ const sorted = (value: string | null) => {
   }
   return items;
 };
-
-const changed = () => window.dispatchEvent(new Event('installedAddonsChanged'));
 
 const viewButton =
   'flex size-10 cursor-pointer items-center justify-center rounded-[8px] border-0 p-0 text-[20px] select-none transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/50';
@@ -75,11 +73,11 @@ const problem = (input: Sideload) => {
 export function Added() {
   const t = useT();
   const navigate = useNavigate();
-  const [installed, setInstalled] = useState(() => sorted(getRawSetting('sortAddons')));
+  const library = useInstalled();
+  const sort = useStore(appState, (state) => state.librarySort);
+  const view = useStore(appState, (state) => (state.libraryView === 'list' ? 'list' : 'grid'));
+  const installed = useMemo(() => sorted(library, sort), [library, sort]);
   const [failure, setFailure] = useState<string | null>(null);
-  const [view, setView] = useState<'grid' | 'list'>(
-    getRawSetting('addonsViewType') === 'list' ? 'list' : 'grid',
-  );
 
   const sideload = (input: Sideload) => {
     const error = problem(input);
@@ -87,11 +85,9 @@ export function Added() {
       setFailure(t(error));
       return;
     }
-    install(input.type, input, true, false);
+    install(input.type, input, { sideload: true });
     toast(t('toasts.installed'));
     postEvent('marketplace', 'Sideload');
-    setInstalled(readInstalled());
-    changed();
   };
 
   const checkUpdates = async () => {
@@ -117,26 +113,16 @@ export function Added() {
   };
 
   const removeAll = () => {
-    try {
-      installed.forEach((item) => uninstall(item.type, item.name));
-    } catch {}
-    setRawSetting('installed', JSON.stringify([]));
+    for (const item of installed) uninstall(item.type, item.name);
     toast(t('toasts.uninstalled_all'));
-    setInstalled([]);
-    changed();
   };
 
   const remove = (type: string, name: string) => {
     uninstall(type, name);
     toast(t('toasts.uninstalled'));
-    setInstalled(readInstalled());
-    changed();
   };
 
-  const switchView = (type: 'grid' | 'list') => {
-    setView(type);
-    setRawSetting('addonsViewType', type);
-  };
+  const switchView = (type: 'grid' | 'list') => setAppState({ libraryView: type });
 
   const sideloadButton = (
     <Button
@@ -215,9 +201,9 @@ export function Added() {
       <div className="mb-[15px] flex items-center justify-between gap-[15px]">
         <Dropdown
           label={t('marketplace.library.sort.title')}
-          name="sortAddons"
+          value={sort}
           onChange={(value) => {
-            setInstalled(sorted(value));
+            setAppState({ librarySort: value });
             postEvent('marketplace', 'Sort');
           }}
           items={[

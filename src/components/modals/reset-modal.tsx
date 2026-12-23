@@ -3,7 +3,10 @@ import { Button } from '@/components/ui/button';
 import { Hint } from '@/components/ui/hint';
 import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
-import { setDefaultSettings } from '@/features/settings/api/default';
+import { setAppState } from '@/lib/app-state';
+import { setSetting } from '@/lib/settings';
+import { browserLanguage } from '@/lib/settings/init';
+import { flushStorage, resetStorage } from '@/lib/storage/persisted';
 import { cn } from 'cn';
 import {
   closeButton,
@@ -18,9 +21,12 @@ export function ResetModal({ modalClose }: { modalClose: () => void }) {
   const t = useT();
   const cancel = t('common.actions.cancel');
 
-  const reset = () => {
+  const reset = async () => {
     postEvent('setting', 'Reset');
-    setDefaultSettings(true);
+    resetStorage();
+    setSetting('app.language', browserLanguage());
+    setAppState({ showWelcome: false, defaultPacksPending: true });
+    await flushStorage();
     window.location.reload();
   };
 

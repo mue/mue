@@ -17,11 +17,6 @@
   },
   "background": {
     "settings": {
-      "api": {
-        "description": "Valikud pildi saamiseks välisest teenusest (API)",
-        "title": "API seaded"
-      },
-      "categories": "Kategooriad",
       "display": {
         "description": "Muuda tausta ja foto teabe laadimise viisi",
         "title": "Kuva"
@@ -88,11 +83,6 @@
           "random_gradient": "Juhuslik gradient"
         },
         "title": "Tüüp"
-      },
-      "unsplash": {
-        "collection_id": "Kollektsiooni ID(d)",
-        "description": "Vali kollektsioon(id), mida soovid taustaks kasutada",
-        "title": "Unsplash kollektsioon(id)"
       }
     },
     "widget": {

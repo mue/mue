@@ -1,11 +1,13 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { MdCheck, MdClose, MdExpandMore, MdMyLocation } from 'react-icons/md';
 import { Popover as PopoverPrimitive } from 'radix-ui';
-import { useDebouncedCallback } from 'use-debounce';
+import { useDebounce } from 'use-debounce';
+import { useQuery } from '@tanstack/react-query';
 import { cn } from 'cn';
 import { API_URL } from '@/config/constants';
 import { useT } from '@/lib/i18n';
-import { removeRawSetting, setRawSetting, useRawSetting } from '@/lib/settings';
+import { setSetting, useSetting } from '@/lib/settings';
+import { fetchJSON } from '@/lib/query';
 import { fieldLabel } from '@/components/settings/controls/control';
 
 type Place = {
@@ -18,76 +20,47 @@ type Place = {
 };
 type Props = {
   label?: string;
-  name: string;
   placeholder?: string;
   disabled?: boolean;
 };
 
-function storedName(raw: string | undefined) {
-  if (!raw) return null;
-  try {
-    const parsed = JSON.parse(raw);
-    return parsed && typeof parsed === 'object' && parsed.displayName
-      ? (parsed.displayName as string)
-      : null;
-  } catch {
-    return raw;
-  }
-}
+const name = 'weather-location';
 
 const roundIcon =
   'shrink-0 cursor-pointer rounded-full p-1 text-glass-muted transition-all duration-200 hover:bg-modal-active hover:text-glass-foreground';
 
-export function LocationSearch({ label, name, placeholder, disabled }: Props) {
+export function LocationSearch({ label, placeholder, disabled }: Props) {
   const t = useT();
-  const current = storedName(useRawSetting(name));
+  const location = useSetting('weather.location');
+  const current = location?.displayName || location?.name || null;
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
-  const [places, setPlaces] = useState<Place[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [locating, setLocating] = useState(false);
   const [focused, setFocused] = useState(-1);
   const input = useRef<HTMLInputElement>(null);
   const container = useRef<HTMLDivElement>(null);
-  const request = useRef<AbortController>(null);
+  const [debounced] = useDebounce(query, 300);
+  const searching = query.length >= 2;
+  const { data = [], isFetching } = useQuery({
+    queryKey: ['geocode', debounced],
+    queryFn: ({ signal }) =>
+      fetchJSON<Place[]>(`${API_URL}/geocode?q=${encodeURIComponent(debounced)}`, { signal }),
+    enabled: debounced.length >= 2,
+    staleTime: Infinity,
+  });
+  const places = searching ? data : [];
+  const loading = searching && (isFetching || query !== debounced);
 
-  const save = (place: Place) => {
-    const { name: placeName, displayName, lat, lon, country, state } = place;
-    setRawSetting(name, JSON.stringify({ name: placeName, displayName, lat, lon, country, state }));
-    removeRawSetting('currentWeather');
+  const save = ({ name: placeName, displayName, lat, lon }: Place) => {
+    setSetting('weather.location', { name: placeName, displayName, lat, lon });
     setQuery('');
-    setPlaces([]);
     setOpen(false);
     setFocused(-1);
   };
 
-  const search = useDebouncedCallback(async (text: string) => {
-    if (text.length < 2) {
-      setPlaces([]);
-      setLoading(false);
-      return;
-    }
-    request.current?.abort();
-    request.current = new AbortController();
-    try {
-      const response = await fetch(`${API_URL}/geocode?q=${encodeURIComponent(text)}`, {
-        signal: request.current.signal,
-      });
-      if (!response.ok) throw new Error('Search failed');
-      setPlaces(await response.json());
-      setFocused(-1);
-    } catch (error) {
-      if ((error as Error).name !== 'AbortError') {
-        console.error('Location search error:', error);
-        setPlaces([]);
-      }
-    } finally {
-      setLoading(false);
-    }
-  }, 300);
-
   const locate = () => {
-    setQuery(t('app.loading'));
-    setPlaces([]);
+    setLocating(true);
+    setQuery('');
     navigator.geolocation.getCurrentPosition(
       async ({ coords }) => {
         try {
@@ -107,12 +80,12 @@ export function LocationSearch({ label, name, placeholder, disabled }: Props) {
           }
         } catch (error) {
           console.error('Auto location error:', error);
-          setQuery('');
         }
+        setLocating(false);
       },
       (error) => {
         console.error('Geolocation error:', error);
-        setQuery('');
+        setLocating(false);
       },
       { enableHighAccuracy: true },
     );
@@ -125,10 +98,8 @@ export function LocationSearch({ label, name, placeholder, disabled }: Props) {
       const place = places[focused >= 0 ? focused : 0];
       if (open && place) save(place);
     } else if (event.key === 'Escape') {
-      if (query) {
-        setQuery('');
-        setPlaces([]);
-      } else setOpen(false);
+      if (query) setQuery('');
+      else setOpen(false);
     } else if (event.key === 'ArrowDown') {
       event.preventDefault();
       if (!open && query.length >= 2) setOpen(true);
@@ -199,12 +170,11 @@ export function LocationSearch({ label, name, placeholder, disabled }: Props) {
               aria-activedescendant={focused >= 0 ? `${listbox}-${focused}` : undefined}
               disabled={disabled}
               placeholder={current || placeholder}
-              value={query}
+              value={locating ? t('app.loading') : query}
               onChange={(event) => {
                 const text = event.target.value;
                 setQuery(text);
-                setLoading(text.length >= 2);
-                search(text);
+                setFocused(-1);
                 if (text) setOpen(true);
               }}
               onKeyDown={keys}
@@ -216,7 +186,6 @@ export function LocationSearch({ label, name, placeholder, disabled }: Props) {
                 onClick={(event) => {
                   event.stopPropagation();
                   setQuery('');
-                  setPlaces([]);
                   input.current?.focus();
                 }}
               />

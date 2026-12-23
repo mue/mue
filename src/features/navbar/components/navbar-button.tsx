@@ -4,8 +4,8 @@ import { useSetting } from '@/lib/settings';
 import { Hint } from '@/components/ui/hint';
 
 export function useNavbarButton() {
-  const plain = useSetting('widgetStyle') === 'legacy';
-  const zoom = useSetting('zoomNavbar');
+  const plain = useSetting('app.widgetStyle') === 'legacy';
+  const zoom = useSetting('navbar.zoom');
   return {
     className: plain ? 'glass-button-plain' : 'glass-button',
     style: { fontSize: `${(zoom / 100) * 1.2}rem` },

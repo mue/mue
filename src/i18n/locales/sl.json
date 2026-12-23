@@ -17,11 +17,6 @@
   },
   "background": {
     "settings": {
-      "api": {
-        "description": "Možnosti za pridobivanje slike iz zunanje storitve (API)",
-        "title": "API nastavitve"
-      },
-      "categories": "Kategorije",
       "display": {
         "description": "Spremenite, kako se ozadje in informacije o fotografiji nalagajo",
         "title": "Prikaz"
@@ -88,11 +83,6 @@
           "random_gradient": "Naključni gradient"
         },
         "title": "Tip"
-      },
-      "unsplash": {
-        "collection_id": "ID zbirke",
-        "description": "Izberite zbirke, ki jih želite uporabiti za svoje ozadje",
-        "title": "Unsplash zbirke"
       }
     },
     "widget": {

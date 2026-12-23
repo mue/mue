@@ -13,7 +13,10 @@ import { SearchInput } from '@/components/settings/controls/search-input';
 import { Hint } from '@/components/ui/hint';
 import { postEvent } from '@/features/stats/api/stats';
 import { useT, type TranslationKey } from '@/lib/i18n';
-import { getRawSetting, setRawSetting, useRawSetting } from '@/lib/settings';
+import { useStore } from 'zustand';
+import { useSetting } from '@/lib/settings';
+import { appState, getAppState, setAppState } from '@/lib/app-state';
+import { hideReminder, uiStore } from '@/lib/ui';
 import ErrorBoundary from '@/features/main-modal/components/tab-error-boundary';
 import { ReminderInfo } from '@/features/main-modal/components/reminder-info';
 import { SidebarToggle } from '@/features/main-modal/components/sidebar-toggle';
@@ -57,7 +60,8 @@ function TabButton({
   const Icon = getIconComponent(label, t);
   const divided = DIVIDER_LABELS.some((key) => t(key) === label);
 
-  if (label === t('settings.experimental.title') && getRawSetting('experimental') === 'false') {
+  const experimental = useSetting('experimental.enabled');
+  if (label === t('settings.experimental.title') && !experimental) {
     return <hr className={divider} />;
   }
 
@@ -126,8 +130,8 @@ export function Tabs({
     const linked = sectionByName(deepLinkData?.section) ?? sectionByName(deepLinkData?.category);
     return linked?.name ?? first?.name;
   });
-  const reminder = useRawSetting('showReminder') === 'true';
-  const collapsed = useRawSetting('sidebarCollapsed') === 'true';
+  const reminder = useStore(uiStore, (state) => state.reminder);
+  const collapsed = useStore(appState, (state) => state.sidebarCollapsed);
   const [query, setQuery] = useState('');
   const content = useRef<HTMLDivElement>(null);
 
@@ -171,8 +175,7 @@ export function Tabs({
   }, [resetToFirst]);
 
   const sidebar = activeTab === TAB_TYPES.SETTINGS || activeTab === TAB_TYPES.DISCOVER;
-  const toggleSidebar = () =>
-    setRawSetting('sidebarCollapsed', String(getRawSetting('sidebarCollapsed') !== 'true'));
+  const toggleSidebar = () => setAppState({ sidebarCollapsed: !getAppState().sidebarCollapsed });
 
   useEffect(() => {
     const shortcut = (event: KeyboardEvent) => {
@@ -232,7 +235,7 @@ export function Tabs({
         </div>
       )}
       <div className="flex min-w-0 flex-1 flex-col">
-        <ReminderInfo visible={reminder} onHide={() => setRawSetting('showReminder', 'false')} />
+        <ReminderInfo visible={reminder} onHide={hideReminder} />
         <div
           className="modalTabContent mb-0 flex min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto rounded-[12px] bg-background px-8 pt-4 pb-8 [&_hr]:w-full [&_hr]:bg-[rgb(196_196_196/74%)] [&_hr]:outline-none"
           ref={content}

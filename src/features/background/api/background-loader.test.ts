@@ -1,6 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { getBackgroundData } from '@/features/background/api/background-loader';
-import { clearSettings, getRawSetting, setRawSetting } from '@/lib/settings';
+import { loadBackground } from '@/features/background/api/background-loader';
+import { backgroundState } from '@/features/background/state';
+import { updateLibrary } from '@/features/marketplace/library';
+import { setSetting } from '@/lib/settings';
+import { resetStorage } from '@/lib/storage/persisted';
 
 vi.mock('@/features/background/api/avif-support', () => ({
   supportsAVIF: () => Promise.resolve(false),
@@ -14,58 +17,36 @@ const apiImage = (id: string) => ({
   location: { name: 'Somewhere', latitude: 1, longitude: 2 },
 });
 
+const pack = (urls: string[]) => ({
+  id: 'p',
+  name: 'Pack',
+  type: 'photos',
+  photos: urls.map((url) => ({ photographer: 'P', location: 'L', url: { default: url } })),
+});
+
 beforeEach(() => {
-  clearSettings();
+  resetStorage();
   vi.unstubAllGlobals();
 });
 
-describe('getBackgroundData', () => {
+describe('loadBackground', () => {
   it('returns the favourite before anything else', async () => {
-    setRawSetting('backgroundType', 'colour');
-    setRawSetting('favourite', JSON.stringify({ type: 'random_colour', url: '#123456' }));
-    expect(await getBackgroundData()).toEqual({ type: 'colour', style: 'background:#123456' });
+    setSetting('background.type', 'colour');
+    backgroundState.setState({ favourite: { type: 'random_colour', url: '#123456' } });
+    expect(await loadBackground()).toEqual({ type: 'colour', style: 'background:#123456' });
   });
 
-  it('builds a colour background', async () => {
-    setRawSetting('backgroundType', 'colour');
-    setRawSetting('customBackgroundColour', 'rgb(1,2,3)');
-    expect(await getBackgroundData()).toEqual({ type: 'colour', style: 'background: rgb(1,2,3)' });
-  });
-
-  it('fetches an API image, maps its credit links and queues more', async () => {
-    setRawSetting('backgroundType', 'api');
-    setRawSetting('offlineMode', 'false');
-    let call = 0;
-    const fetch = vi.fn((_url: string) =>
-      Promise.resolve(new Response(JSON.stringify(apiImage(`i${call++}`)))),
-    );
-    vi.stubGlobal('fetch', fetch);
-
-    const data = await getBackgroundData();
-    expect(data?.url).toBe('https://img/i0');
-    expect(data?.photoInfo?.photographerURL).toBe('https://mue.photos/jane-doe');
-    expect(data?.photoInfo?.photoURL).toBe('https://mue.photos/p/i0');
-    expect(String(fetch.mock.calls[0]?.[0])).toContain('/images/random?categories=&quality=high');
-
-    await vi.waitFor(() => expect(JSON.parse(getRawSetting('imageQueue') ?? '[]')).toHaveLength(5));
-    expect(JSON.parse(getRawSetting('currentBackground') ?? '{}').url).toBe('https://img/i0');
+  it('builds a colour background and remembers when it was shown', async () => {
+    setSetting('background.type', 'colour');
+    setSetting('background.colour', 'rgb(1,2,3)');
+    expect(await loadBackground()).toEqual({ type: 'colour', style: 'background: rgb(1,2,3)' });
+    expect(backgroundState.getState().current?.style).toBe('background: rgb(1,2,3)');
+    expect(backgroundState.getState().startTime).toBeGreaterThan(0);
   });
 
   it('serves a photo pack image from the pool', async () => {
-    setRawSetting('backgroundType', 'photo_pack');
-    setRawSetting('offlineMode', 'false');
-    setRawSetting(
-      'installed',
-      JSON.stringify([
-        {
-          id: 'p',
-          name: 'Pack',
-          type: 'photos',
-          photos: [{ photographer: 'P', location: 'L', url: { default: 'https://a/1.jpg' } }],
-        },
-      ]),
-    );
-    const data = await getBackgroundData();
+    updateLibrary({ installed: [pack(['https://a/1.jpg'])] });
+    const data = await loadBackground();
     expect(data?.type).toBe('photo_pack');
     expect(data?.photoInfo).toMatchObject({
       credit: 'P',
@@ -73,5 +54,22 @@ describe('getBackgroundData', () => {
       pack_name: 'Pack',
       source: 'static',
     });
+  });
+
+  it('avoids photos it showed recently', async () => {
+    updateLibrary({ installed: [pack(['https://a/1.jpg', 'https://a/2.jpg'])] });
+    const first = await loadBackground();
+    const second = await loadBackground();
+    expect(first?.photoInfo?.url).not.toBe(second?.photoInfo?.url);
+  });
+
+  it('falls back to a Mue image when no photo pack is installed', async () => {
+    const fetch = vi.fn(() => Promise.resolve(new Response(JSON.stringify(apiImage('i0')))));
+    vi.stubGlobal('fetch', fetch);
+
+    const data = await loadBackground();
+    expect(data?.url).toBe('https://img/i0');
+    expect(data?.photoInfo?.photographerURL).toBe('https://mue.photos/jane-doe');
+    expect(data?.photoInfo?.photoURL).toBe('https://mue.photos/p/i0');
   });
 });

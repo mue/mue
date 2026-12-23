@@ -44,9 +44,9 @@ function IconButton({
 
 export function Search({ preview = false }: { preview?: boolean }) {
   const t = useT();
-  const voiceSearch = useSetting('voiceSearch');
-  const searchFocus = useSetting('searchFocus');
-  const plain = useSetting('widgetStyle') === 'legacy';
+  const voiceSearch = useSetting('search.voice');
+  const searchFocus = useSetting('search.focus');
+  const plain = useSetting('app.widgetStyle') === 'legacy';
   const input = useRef<HTMLInputElement>(null);
 
   useEffect(() => {

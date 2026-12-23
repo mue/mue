@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { useLanguage, useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import { formatNumber } from '@/utils/format-number';
@@ -6,9 +6,9 @@ import {
   convertTemperature,
   fetchWeather,
   locationName,
-  parseLocation,
+  resolveLocation,
   temperatureSymbol,
-  type WeatherResult,
+  WEATHER_LEVELS,
 } from '@/features/weather/api/weather';
 import { Expanded } from '@/features/weather/components/expanded';
 import { WeatherIcon } from '@/features/weather/components/weather-icon';
@@ -17,26 +17,19 @@ import { WeatherSkeleton } from '@/features/weather/components/weather-skeleton'
 export function WeatherWidget() {
   const t = useT();
   const language = useLanguage();
-  const storedLocation = useSetting('location');
-  const format = useSetting('tempformat');
-  const type = useSetting('weatherType');
-  const zoom = useSetting('zoomWeather');
-  const [result, setResult] = useState<{ location: string; value: WeatherResult } | null>(null);
-  const location = parseLocation(storedLocation);
+  const location = resolveLocation(useSetting('weather.location'));
+  const format = useSetting('weather.tempFormat');
+  const type = WEATHER_LEVELS[useSetting('weather.type')];
+  const zoom = useSetting('weather.zoom');
+  const { data: value } = useQuery({
+    queryKey: ['weather', location],
+    queryFn: ({ signal }) => fetchWeather(location, signal),
+    staleTime: 5 * 60 * 1000,
+    refetchInterval: 15 * 60 * 1000,
+  });
 
-  useEffect(() => {
-    let current = true;
-    fetchWeather(parseLocation(storedLocation)).then((value) => {
-      if (current) setResult({ location: storedLocation, value });
-    });
-    return () => {
-      current = false;
-    };
-  }, [storedLocation]);
+  if (!value) return <WeatherSkeleton type={type} />;
 
-  if (result?.location !== storedLocation) return <WeatherSkeleton type={type} />;
-
-  const { value } = result;
   const temperature = (kelvin: number) =>
     `${formatNumber(convertTemperature(kelvin, format))}${temperatureSymbol(format, language)}`;
   const style = { fontSize: `${zoom / 100}em` };

@@ -18,7 +18,6 @@
   },
   "background": {
     "settings": {
-      "categories": "ক্যাটাগরি",
       "display": {
         "description": "পটভূমি এবং ছবির তথ্য কিভাবে লোড হয় তা পরিবর্তন করুন",
         "title": "প্রদর্শন"

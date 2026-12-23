@@ -4,15 +4,20 @@ import { Button } from '@/components/ui/button';
 import { BUG_REPORT } from '@/config/constants';
 import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
-import { getRawSetting, setRawSetting, useRawSetting } from '@/lib/settings';
+import type { PathOf } from '@/lib/settings';
 import { mainTitleStyle } from '@/components/classes';
 import { cn } from 'cn';
-import { announce } from '@/components/settings/controls/control';
+import {
+  announce,
+  readControl,
+  useControlValue,
+  writeControl,
+} from '@/components/settings/controls/control';
 
 type Props = {
   title: string;
   secondaryTitle?: ReactNode;
-  setting?: string;
+  setting?: PathOf<boolean>;
   element?: string;
   name?: string;
   visibilityToggle?: boolean;
@@ -31,12 +36,12 @@ export function Header({
   children,
 }: Props) {
   const t = useT();
-  const shown = useRawSetting(setting ?? '') === 'true';
+  const shown = useControlValue<boolean>(setting);
 
   const toggle = () => {
     if (!setting) return;
-    const next = getRawSetting(setting) !== 'true';
-    setRawSetting(setting, String(next));
+    const next = !readControl<boolean>(setting);
+    writeControl(setting, next);
     postEvent('setting', `${name ?? setting} ${next ? 'enabled' : 'disabled'}`);
     announce(element);
   };

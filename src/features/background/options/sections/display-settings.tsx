@@ -3,8 +3,7 @@ import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Action, Content, Row } from '@/components/settings/settings-item';
 import { useT } from '@/lib/i18n';
 import { FREQUENCY_OPTIONS } from '@/lib/frequency-manager';
-import { clearQueuesOnSettingChange } from '@/features/background/api/queue-operations';
-import { getRawSetting, setRawSetting } from '@/lib/settings';
+import { backgroundState } from '@/features/background/state';
 
 export function DisplaySettings({ usingImage }: { usingImage: boolean }) {
   const t = useT();
@@ -18,17 +17,9 @@ export function DisplaySettings({ usingImage }: { usingImage: boolean }) {
         />
         <Action>
           <Dropdown
-            name="backgroundFrequency"
+            name="background.frequency"
             label={t('background.settings.frequency.title')}
-            onChange={(value: string) => {
-              setRawSetting('backgroundStartTime', String(Date.now()));
-              if (getRawSetting('backgroundFrequency') === 'refresh' && value !== 'refresh') {
-                clearQueuesOnSettingChange('backgroundFrequency');
-              }
-              window.dispatchEvent(
-                new CustomEvent('frequencyChanged', { detail: { type: 'background' } }),
-              );
-            }}
+            onChange={() => backgroundState.setState({ startTime: Date.now() })}
             items={FREQUENCY_OPTIONS.map((option) => ({
               value: option.value,
               text: t(option.text),
@@ -43,24 +34,24 @@ export function DisplaySettings({ usingImage }: { usingImage: boolean }) {
         />
         <Action>
           <Checkbox
-            name="bgtransition"
+            name="background.transition"
             text={t('background.settings.transition')}
             element=".other"
             disabled={!usingImage}
           />
           <Checkbox
-            name="photoInformation"
+            name="background.photoInformation"
             text={t('background.settings.photo_information')}
             element=".other"
           />
           <Checkbox
-            name="photoMap"
+            name="background.photoMap"
             text={t('background.settings.show_map')}
             element=".other"
             disabled={!usingImage}
           />
           <Checkbox
-            name="mapCrosshair"
+            name="background.mapCrosshair"
             text={t('background.settings.map_crosshair')}
             element=".other"
             disabled={!usingImage}

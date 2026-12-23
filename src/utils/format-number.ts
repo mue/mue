@@ -1,6 +1,6 @@
-import { getRawSetting } from '@/lib/settings';
+import { getSetting } from '@/lib/settings';
 export function getLocaleCode() {
-  const language = getRawSetting('language') || 'en-GB';
+  const language = getSetting('app.language');
 
   const numberingSystems: Record<string, string> = {
     ar: 'arab',
@@ -22,8 +22,7 @@ export function getLocaleCode() {
 }
 
 export function formatNumber(value: number, options: Intl.NumberFormatOptions = {}) {
-  const localeFormatting = getRawSetting('localeFormatting');
-  if (localeFormatting === 'false' || localeFormatting === null) {
+  if (!getSetting('app.localeFormatting')) {
     return String(value);
   }
   try {
@@ -34,8 +33,7 @@ export function formatNumber(value: number, options: Intl.NumberFormatOptions = 
 }
 
 export function formatPercentage(value: number) {
-  const localeFormatting = getRawSetting('localeFormatting');
-  if (localeFormatting === 'false') {
+  if (!getSetting('app.localeFormatting')) {
     return Math.round(value * 100) + '%';
   }
   try {
@@ -49,8 +47,7 @@ export function formatPercentage(value: number) {
 }
 
 export function formatDigits(value: string | number) {
-  const localeFormatting = getRawSetting('localeFormatting');
-  if (localeFormatting === 'false') {
+  if (!getSetting('app.localeFormatting')) {
     return String(value);
   }
   try {

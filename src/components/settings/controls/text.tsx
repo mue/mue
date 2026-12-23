@@ -2,14 +2,20 @@ import type { ChangeEvent } from 'react';
 import { toast } from 'react-toastify';
 import { cn } from 'cn';
 import { useT } from '@/lib/i18n';
-import { setRawSetting, useRawSetting } from '@/lib/settings';
 import { ResetLink } from '@/components/settings/controls/reset-link';
-import { announce, fieldLabel, type ControlProps } from '@/components/settings/controls/control';
+import {
+  announce,
+  defaultOf,
+  fieldLabel,
+  useControl,
+  type ControlProps,
+} from '@/components/settings/controls/control';
 
-type Props = ControlProps<string> & {
+type Props = Omit<ControlProps<string>, 'name'> & {
+  name?: ControlProps<string>['name'];
+  value?: string;
   title?: string;
   placeholder?: string;
-  default?: string;
   textarea?: boolean;
   customcss?: boolean;
   upperCaseFirst?: boolean;
@@ -29,14 +35,14 @@ export function Text({
   fullWidth,
   element,
   onChange,
-  ...props
+  value: initial,
 }: Props) {
   const t = useT();
-  const value = useRawSetting(name) ?? '';
+  const [value, setValue] = useControl<string>(name, initial ?? '');
 
   const change = (next: string) => {
     const text = upperCaseFirst ? next.charAt(0).toUpperCase() + next.slice(1) : next;
-    setRawSetting(name, text);
+    setValue(text);
     onChange?.(text);
     announce(element);
   };
@@ -52,7 +58,7 @@ export function Text({
             <label className={fieldLabel}>{title}</label>
             <ResetLink
               onReset={() => {
-                change(props.default || '');
+                change(name ? defaultOf<string>(name) : '');
                 toast(t('toasts.reset'));
               }}
             />

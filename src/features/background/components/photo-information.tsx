@@ -21,7 +21,8 @@ import { Hint } from '@/components/ui/hint';
 import { API_URL } from '@/config/constants';
 import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
-import { getSetting, useSetting } from '@/lib/settings';
+import { useSetting } from '@/lib/settings';
+import { getLibrary } from '@/features/marketplace/library';
 import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
 import { mapContainer, mapSection } from '@/features/background/components/map-classes';
 import type { PhotoInfo } from '@/features/background/api/transition';
@@ -71,9 +72,7 @@ async function download(info: Info) {
 function packDisplayName(packId?: string, packName?: string) {
   if (packName) return packName;
   if (!packId) return null;
-  const pack = (
-    getSetting('installed') as { id?: string; name: string; display_name?: string }[]
-  ).find((item) => item.id === packId);
+  const pack = getLibrary().installed.find((item) => item.id === packId);
   if (pack) return pack.display_name || pack.name;
   return packId
     .split('_')
@@ -279,12 +278,12 @@ function Actions({
 const reveal =
   'opacity-0 [transform:translateY(-5px)] group-hover/photo:animate-[fadeInUp_0.4s_ease_forwards] motion-reduce:animate-none!';
 
-function PhotoInformation({ info }: { info: Info; api?: string; url?: string }) {
+function PhotoInformation({ info }: { info: Info }) {
   const [modal, setModal] = useState<'share' | 'exclude' | null>(null);
-  const enabled = useSetting('photoInformation');
-  const legacy = useSetting('widgetStyle') === 'legacy';
-  const map = useSetting('photoMap');
-  const crosshair = useSetting('mapCrosshair');
+  const enabled = useSetting('background.photoInformation');
+  const legacy = useSetting('app.widgetStyle') === 'legacy';
+  const map = useSetting('background.photoMap');
+  const crosshair = useSetting('background.mapCrosshair');
 
   if (info.hidden === true || !info.credit || !enabled) return null;
 

@@ -1,7 +1,7 @@
 import i18next, { type ParseKeys, type TFunction } from 'i18next';
 import { useSyncExternalStore } from 'react';
 import english from '@/i18n/locales/en-GB.json';
-import { getRawSetting, removeRawSetting, setRawSetting, settingsStore } from '@/lib/settings';
+import { getSetting, setSetting, settingsStore } from '@/lib/settings';
 
 export type Translate = TFunction;
 export type TranslationKey = ParseKeys;
@@ -65,31 +65,18 @@ async function apply(language: string) {
 }
 
 export async function initI18n() {
-  const stored = getRawSetting('language');
+  const stored = getSetting('app.language');
   const language = normalizeLanguage(stored);
-  if (stored !== language) setRawSetting('language', language);
+  if (stored !== language) setSetting('app.language', language);
   await apply(language);
 
   settingsStore.subscribe((state) => {
-    const next = state.raw.language;
-    if (next && normalizeLanguage(next) !== i18n.language) void apply(normalizeLanguage(next));
+    const next = normalizeLanguage(state.app.language);
+    if (next !== i18n.language) void apply(next);
   });
 }
 
-export async function changeLanguage(code: string) {
-  const language = normalizeLanguage(code);
-  const tabName = getRawSetting('tabName');
-  const previousDefault = t('app.tab_name');
-
-  await apply(language);
-
-  if (!tabName || tabName === previousDefault) {
-    setRawSetting('tabName', t('app.tab_name'));
-    document.title = t('app.tab_name');
-  }
-  setRawSetting('language', language);
-  removeRawSetting('currentWeather');
-}
+export const changeLanguage = (code: string) => setSetting('app.language', normalizeLanguage(code));
 
 const subscribe = (onChange: () => void) => {
   i18n.on('languageChanged', onChange);

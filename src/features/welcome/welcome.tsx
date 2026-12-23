@@ -4,7 +4,7 @@ import logo from '@/assets/icons/mue_about.png';
 import { Button } from '@/components/ui/button';
 import { DISCORD_SERVER, ORG_NAME, TWITTER_HANDLE } from '@/config/constants';
 import { useT } from '@/lib/i18n';
-import { removeRawSetting, setRawSetting } from '@/lib/settings';
+import { setSetting } from '@/lib/settings';
 
 const continueStyle = {
   minWidth: 120,
@@ -28,8 +28,7 @@ export function Welcome({ modalClose, modalSkip }: Props) {
   const changeName = (event: ChangeEvent<HTMLInputElement>) => {
     const value = event.target.value;
     setName(value);
-    if (value.trim()) setRawSetting('greetingName', value.trim());
-    else removeRawSetting('greetingName');
+    setSetting('greeting.name', value.trim());
   };
 
   return (

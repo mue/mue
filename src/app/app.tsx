@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { Outlet } from 'react-router';
 import { ToastContainer } from 'react-toastify';
 import { tabLoad } from '@/features/stats/api/stats';
@@ -6,32 +6,27 @@ import Background from '@/features/background/background';
 import { CustomWidgets } from '@/features/widgets/custom-widgets';
 import Modals from '@/app/modals';
 import { Widgets } from '@/features/widgets/widgets';
-import { getRawSetting, useSetting } from '@/lib/settings';
+import { settingsStore, useSetting } from '@/lib/settings';
 import { installDefaultPacks } from '@/features/marketplace/api/install-default-packs';
-import { loadSettings } from '@/features/settings/api/load';
-import { moveSettings } from '@/features/settings/api/move';
-import { settingsStore } from '@/lib/settings';
-
-const DOM_SETTING =
-  /^(theme|tabName|animations|textBorder|customcss|font|fontweight|fontstyle|(widget|settings|greeting|clock|quote)(Font|FontWeight|FontStyle|Color))$/;
-
-const domSettingsChanged = (raw: Record<string, string>, previous: Record<string, string>) =>
-  Object.keys({ ...raw, ...previous }).some(
-    (key) => raw[key] !== previous[key] && DOM_SETTING.test(key),
-  );
+import { applySettings, loadSettings } from '@/features/settings/api/load';
 
 function useAppSetup() {
   useEffect(() => {
-    if (!getRawSetting('firstRun') || !getRawSetting('stats')) {
-      moveSettings();
-      window.location.reload();
-    }
-
     loadSettings();
-    installDefaultPacks();
+    void installDefaultPacks();
 
-    const unsubscribe = settingsStore.subscribe(({ raw }, { raw: previous }) => {
-      if (domSettingsChanged(raw, previous)) loadSettings(true);
+    const unsubscribe = settingsStore.subscribe((state, previous) => {
+      if (
+        state.app !== previous.app ||
+        state.greeting.font !== previous.greeting.font ||
+        state.greeting.colour !== previous.greeting.colour ||
+        state.time.font !== previous.time.font ||
+        state.time.colour !== previous.time.colour ||
+        state.quote.font !== previous.quote.font ||
+        state.quote.colour !== previous.quote.colour
+      ) {
+        applySettings(state);
+      }
     });
     tabLoad();
 
@@ -40,10 +35,8 @@ function useAppSetup() {
 }
 
 export function App() {
-  const [toastDisplayTime] = useState(
-    () => parseInt(getRawSetting('toastDisplayTime') ?? '', 10) || 2500,
-  );
-  const showBackground = useSetting('background');
+  const toastDisplayTime = useSetting('app.toastDuration');
+  const showBackground = useSetting('background.enabled');
 
   useAppSetup();
 

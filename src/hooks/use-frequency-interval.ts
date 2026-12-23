@@ -1,25 +1,7 @@
-import { useEffect, useState } from 'react';
-import {
-  FREQUENCY_INTERVALS,
-  shouldUpdateByFrequency,
-  type Frequency,
-  type FrequencyType,
-} from '@/lib/frequency-manager';
-import { getRawSetting } from '@/lib/settings';
+import { useEffect } from 'react';
+import { FREQUENCY_INTERVALS, type Frequency } from '@/lib/frequency-manager';
 
-const read = (type: FrequencyType) => (getRawSetting(`${type}Frequency`) || 'refresh') as Frequency;
-
-export function useFrequencyInterval(type: FrequencyType, update: () => void) {
-  const [frequency, setFrequency] = useState(() => read(type));
-
-  useEffect(() => {
-    const changed = (event: Event) => {
-      if ((event as CustomEvent<{ type?: string }>).detail?.type === type) setFrequency(read(type));
-    };
-    window.addEventListener('frequencyChanged', changed);
-    return () => window.removeEventListener('frequencyChanged', changed);
-  }, [type]);
-
+export function useFrequencyInterval(frequency: Frequency, due: () => boolean, update: () => void) {
   useEffect(() => {
     const interval = FREQUENCY_INTERVALS[frequency];
     if (!interval) return;
@@ -27,7 +9,7 @@ export function useFrequencyInterval(type: FrequencyType, update: () => void) {
     let timer: ReturnType<typeof setInterval> | undefined;
 
     const updateIfDue = () => {
-      if (shouldUpdateByFrequency(type)) update();
+      if (due()) update();
     };
     const start = () => {
       timer = setInterval(updateIfDue, interval);
@@ -52,5 +34,5 @@ export function useFrequencyInterval(type: FrequencyType, update: () => void) {
       stop();
       document.removeEventListener('visibilitychange', visibilityChanged);
     };
-  }, [type, update, frequency]);
+  }, [frequency, due, update]);
 }

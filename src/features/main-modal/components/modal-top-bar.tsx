@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { MdArrowBack, MdArrowForward, MdChevronRight, MdClose } from 'react-icons/md';
 import { cn } from 'cn';
@@ -7,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Hint } from '@/components/ui/hint';
 import { useT, translationExists, type TranslationKey } from '@/lib/i18n';
 import { NAVBAR_BUTTONS, TAB_TYPES, settingsSectionKey } from '@/features/main-modal/tab-config';
-import { getRawSetting } from '@/lib/settings';
+import { useLibrary } from '@/features/marketplace/library';
 
 const marketplaceKeys: Record<string, TranslationKey> = {
   photo_packs: 'marketplace.categories.photo_packs',
@@ -58,14 +57,6 @@ type Props = {
   canGoForward: boolean;
 };
 
-const installedCount = () => {
-  try {
-    return (JSON.parse(getRawSetting('installed') ?? '[]') ?? []).length as number;
-  } catch {
-    return 0;
-  }
-};
-
 const iconButton =
   'grid shrink-0 cursor-pointer place-items-center border-0 bg-transparent font-[inherit] text-glass-foreground transition-all hover:bg-modal-active';
 
@@ -86,17 +77,7 @@ export function ModalTopBar({
 }: Props) {
   const t = useT();
   const navigate = useNavigate();
-  const [installed, setInstalled] = useState(installedCount);
-
-  useEffect(() => {
-    const update = () => setInstalled(installedCount());
-    window.addEventListener('storage', update);
-    window.addEventListener('installedAddonsChanged', update);
-    return () => {
-      window.removeEventListener('storage', update);
-      window.removeEventListener('installedAddonsChanged', update);
-    };
-  }, []);
+  const installed = useLibrary((library) => library.installed.length);
 
   const subSectionLabel = (subSection: string, sectionName: string) => {
     const key = `${settingsSectionKey(sectionName)}.${subSection}.title`;

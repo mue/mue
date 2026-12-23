@@ -1,5 +1,5 @@
 import { t, type TranslationKey } from '@/lib/i18n';
-import { getSetting, setSetting, type StatsData } from '@/lib/settings';
+import { statsStore, type StatsData } from '@/features/stats/api/store';
 import data from '@/features/stats/achievements.json';
 
 export type Achievement = { id: string; condition: { type: string; amount: number } };
@@ -17,8 +17,7 @@ function isMet({ condition }: Achievement, stats: StatsData) {
 }
 
 export function checkAchievements(stats: StatsData): CheckedAchievement[] {
-  const unlocked = getSetting('achievements');
-  const timestamps = getSetting('achievementTimestamps');
+  const { achievements: unlocked, achievementTimestamps: timestamps } = statsStore.getState();
   return achievements.map((achievement) => ({
     ...achievement,
     achieved: unlocked.includes(achievement.id) || isMet(achievement, stats),
@@ -27,17 +26,21 @@ export function checkAchievements(stats: StatsData): CheckedAchievement[] {
 }
 
 export function newAchievements(stats: StatsData) {
-  const unlocked = getSetting('achievements');
+  const { achievements: unlocked, achievementTimestamps } = statsStore.getState();
   const now = Date.now();
   const fresh = checkAchievements(stats)
     .filter((achievement) => achievement.achieved && !unlocked.includes(achievement.id))
     .map((achievement) => ({ ...achievement, timestamp: now }));
 
-  setSetting('achievements', [...unlocked, ...fresh.map((achievement) => achievement.id)]);
-  setSetting('achievementTimestamps', {
-    ...getSetting('achievementTimestamps'),
-    ...Object.fromEntries(fresh.map((achievement) => [achievement.id, now])),
-  });
+  if (fresh.length) {
+    statsStore.setState({
+      achievements: [...unlocked, ...fresh.map((achievement) => achievement.id)],
+      achievementTimestamps: {
+        ...achievementTimestamps,
+        ...Object.fromEntries(fresh.map((achievement) => [achievement.id, now])),
+      },
+    });
+  }
   return fresh;
 }
 

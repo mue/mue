@@ -18,7 +18,7 @@ import { CSS } from '@dnd-kit/utilities';
 import { MdOutlineDragIndicator } from 'react-icons/md';
 import { postEvent } from '@/features/stats/api/stats';
 import { useT, type TranslationKey } from '@/lib/i18n';
-import { setSetting, useRawSetting, useSetting } from '@/lib/settings';
+import { setSetting, useSetting } from '@/lib/settings';
 import { WidgetPreview } from '@/features/settings/sections/overview-preview';
 import { mainTitleStyle, titleStyle } from '@/components/classes';
 import { settingsSectionKey } from '@/features/main-modal/tab-config';
@@ -43,23 +43,23 @@ function Item({ id }: { id: string }) {
 
 export function Overview() {
   const t = useT();
-  const order = useSetting('order') as string[];
+  const order = useSetting('app.widgetOrder');
   const sensors = useSensors(
     useSensor(PointerSensor),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
   );
   const enabled: Record<string, boolean> = {
-    greeting: useRawSetting('greeting') === 'true',
-    time: useRawSetting('time') === 'true',
-    quicklinks: useRawSetting('quicklinksenabled') === 'true',
-    quote: useRawSetting('quote') === 'true',
-    date: useRawSetting('date') === 'true',
-    message: useRawSetting('message') === 'true',
+    greeting: useSetting('greeting.enabled'),
+    time: useSetting('time.enabled'),
+    quicklinks: useSetting('quicklinks.enabled'),
+    quote: useSetting('quote.enabled'),
+    date: useSetting('date.enabled'),
+    message: useSetting('message.enabled'),
   };
   const visible = order.filter((id) => enabled[id]);
 
   const save = (next: string[]) => {
-    setSetting('order', next);
+    setSetting('app.widgetOrder', next);
     postEvent('setting', 'Widget order');
   };
 

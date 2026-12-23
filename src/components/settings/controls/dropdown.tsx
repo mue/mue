@@ -5,17 +5,23 @@ import { toast } from 'react-toastify';
 import { cn } from 'cn';
 import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
-import { setRawSetting, useRawSetting } from '@/lib/settings';
 import { ResetLink } from '@/components/settings/controls/reset-link';
-import { announce, fieldLabel, type ControlProps } from '@/components/settings/controls/control';
+import {
+  announce,
+  defaultOf,
+  fieldLabel,
+  useControl,
+  type ControlProps,
+} from '@/components/settings/controls/control';
 
 type Item = { value: string; text: string } | null;
 
-type Props = ControlProps<string> & {
+type Props = Omit<ControlProps<string>, 'name'> & {
+  name?: ControlProps<string>['name'];
+  value?: string;
   label?: string;
   items: Item[];
   default?: string;
-  noSetting?: boolean;
   searchable?: boolean;
   fullWidth?: boolean;
 };
@@ -30,17 +36,15 @@ export function Dropdown({
   element,
   onChange,
   disabled,
-  noSetting,
   searchable,
   fullWidth,
   ...props
 }: Props) {
   const t = useT();
-  const stored = useRawSetting(name);
-  const [local, setLocal] = useState(stored);
   const options = items.filter((item): item is NonNullable<Item> => item !== null);
-  const fallback = props.default || options[0]?.value;
-  const value = (noSetting ? local : stored) || options[0]?.value;
+  const [current, setCurrent] = useControl<string>(name, props.value ?? '');
+  const fallback = props.default || (name ? defaultOf<string>(name) : options[0]?.value);
+  const value = current || options[0]?.value;
   const selected = options.find((item) => item.value === value);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -57,8 +61,7 @@ export function Dropdown({
     if (next === undefined || next === t('app.loading')) return;
     postEvent('setting', `${name} from ${value} to ${next}`);
     close();
-    if (noSetting) setLocal(next);
-    else setRawSetting(name, next);
+    setCurrent(next);
     onChange?.(next);
     announce(element);
   };

@@ -1,136 +1,98 @@
 import { t } from '@/lib/i18n';
 import ExperimentalInit from '@/lib/experimental';
-import { getRawSetting, removeRawSetting, setRawSetting } from '@/lib/settings';
+import { settingsStore, type Settings } from '@/lib/settings';
+import { unsetFont, type Font } from '@/features/settings/app-settings';
 
 const FONT_WEIGHTS =
   'ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800';
 const FALLBACK = "'Lexend Deca', sans-serif";
-const CUSTOM_STYLES = [
-  'customcss',
-  'customwidgetfont',
-  'customsettingsfont',
-  'customgreetingfont',
-  'customclockfont',
-  'customquotefont',
-];
 const SHADOWED = ['greeting', 'clock', 'quote', 'quoteauthor', 'date'];
-const RENAMED_FONT_KEYS = [
-  ['font', 'widgetFont'],
-  ['fontweight', 'widgetFontWeight'],
-  ['fontstyle', 'widgetFontStyle'],
-] as const;
-
-const setting = (key: string) => getRawSetting(key);
 
 function loadGoogleFont(family: string, id: string) {
-  document.getElementById(id)?.remove();
+  const href = `https://fonts.googleapis.com/css2?family=${family.replace(/ /g, '+')}:${FONT_WEIGHTS}&display=swap`;
+  const existing = document.getElementById(id) as HTMLLinkElement | null;
+  if (existing?.href === href) return;
+  existing?.remove();
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = `https://fonts.googleapis.com/css2?family=${family.replace(/ /g, '+')}:${FONT_WEIGHTS}&display=swap`;
+  link.href = href;
   link.id = id;
   document.head.appendChild(link);
 }
 
-function injectStyle(id: string, css: string) {
-  document.getElementById(id)?.remove();
-  document.head.insertAdjacentHTML('beforeend', `<style id="${id}">${css}</style>`);
+function setStyle(id: string, css: string) {
+  let style = document.getElementById(id);
+  if (!css) {
+    style?.remove();
+    document.getElementById(`${id}-link`)?.remove();
+    return;
+  }
+  if (!style) {
+    style = document.createElement('style');
+    style.id = id;
+    document.head.appendChild(style);
+  }
+  style.textContent = css;
 }
 
-function applyTheme() {
+function applyTheme(theme: Settings['app']['theme']) {
   const { classList } = document.body;
-  const theme = setting('theme');
   const dark =
     theme === 'dark' ||
     (theme === 'auto' && window.matchMedia?.('(prefers-color-scheme: dark)').matches);
-
-  if (dark) {
-    classList.add('dark');
-    if (theme === 'dark') classList.remove('light');
-  } else {
-    classList.remove('dark');
-    classList.add('light');
-  }
+  classList.toggle('dark', dark);
+  classList.toggle('light', !dark);
 }
 
-function applyGlobalFont(prefix: 'widget' | 'settings', selectors: string) {
-  const family = setting(`${prefix}Font`);
-  if (!family) return;
-
-  loadGoogleFont(family, `custom${prefix}font-link`);
-  injectStyle(
-    `custom${prefix}font`,
-    `${selectors} {
-      font-family: '${family}', ${FALLBACK} !important;
-      font-weight: ${setting(`${prefix}FontWeight`) || '400'};
-      font-style: ${setting(`${prefix}FontStyle`) || 'normal'};
-    }`,
+function applyGlobalFont(id: string, font: Font, selectors: string) {
+  if (!font.family) return setStyle(id, '');
+  loadGoogleFont(font.family, `${id}-link`);
+  setStyle(
+    id,
+    `${selectors} { font-family: '${font.family}', ${FALLBACK} !important; font-weight: ${font.weight}; font-style: ${font.style}; }`,
   );
 }
 
-function applyWidgetFont(prefix: 'greeting' | 'clock' | 'quote', selectors: string) {
-  const family = setting(`${prefix}Font`);
-  const weight = setting(`${prefix}FontWeight`);
-  const style = setting(`${prefix}FontStyle`);
-  const color = setting(`${prefix}Color`);
-  if (!family && !weight && !style && !color) return;
-
-  if (family) loadGoogleFont(family, `custom${prefix}font-link`);
-
+function applyWidgetFont(id: string, font: Font, colour: string, selectors: string) {
+  if (font.family) loadGoogleFont(font.family, `${id}-link`);
   const rules = [
-    family && `font-family: '${family}', ${FALLBACK} !important;`,
-    weight && `font-weight: ${weight} !important;`,
-    style && `font-style: ${style} !important;`,
-    color && `color: ${color} !important;`,
+    font.family && `font-family: '${font.family}', ${FALLBACK} !important;`,
+    font.weight !== unsetFont.weight && `font-weight: ${font.weight} !important;`,
+    font.style !== unsetFont.style && `font-style: ${font.style} !important;`,
+    colour && `color: ${colour} !important;`,
   ].filter(Boolean);
-
-  injectStyle(`custom${prefix}font`, `${selectors} {${rules.join('')}}`);
+  setStyle(id, rules.length ? `${selectors} {${rules.join('')}}` : '');
 }
 
-export function loadSettings(hotreload = false) {
-  for (const [old, current] of RENAMED_FONT_KEYS) {
-    const value = setting(old);
-    if (value && !setting(current)) {
-      setRawSetting(current, value);
-      removeRawSetting(old);
-    }
-  }
+export function applySettings({ app, greeting, time, quote }: Settings = settingsStore.getState()) {
+  applyTheme(app.theme);
+  document.title = app.tabName || t('app.tab_name');
+  document.body.classList.toggle('no-animations', !app.animations);
 
-  applyTheme();
-  document.title = setting('tabName') || t('app.tab_name');
-
-  if (hotreload) {
-    for (const id of CUSTOM_STYLES) document.getElementById(id)?.remove();
-  }
-
-  document.body.classList.toggle('no-animations', setting('animations') === 'false');
-
-  const textBorder = setting('textBorder');
   for (const name of SHADOWED) {
-    document.querySelector(`.${name}`)?.classList.toggle('textBorder', textBorder === 'true');
+    document.querySelector(`.${name}`)?.classList.toggle('textBorder', app.textShadow === 'old');
   }
-  document.getElementById('center')?.classList.toggle('no-textBorder', textBorder === 'none');
+  document.getElementById('center')?.classList.toggle('no-textBorder', app.textShadow === 'none');
 
-  const css = setting('customcss');
-  if (css) document.head.insertAdjacentHTML('beforeend', `<style id="customcss">${css}</style>`);
-
+  setStyle('customcss', app.customCss);
   applyGlobalFont(
-    'widget',
+    'customwidgetfont',
+    app.widgetFont,
     '.greeting, .clock, .quote, .quoteauthor, .date, .weather, .navbar, #center',
   );
-  applyGlobalFont('settings', '.modal-content, .settings, .preferences, .marketplace, .welcome');
-  applyWidgetFont('greeting', '.greeting');
-  applyWidgetFont('clock', '.clock, .date');
-  applyWidgetFont('quote', '.quote, .quoteauthor');
+  applyGlobalFont(
+    'customsettingsfont',
+    app.settingsFont,
+    '.modal-content, .settings, .preferences, .marketplace, .welcome',
+  );
+  applyWidgetFont('customgreetingfont', greeting.font, greeting.colour, '.greeting');
+  applyWidgetFont('customclockfont', time.font, time.colour, '.clock, .date');
+  applyWidgetFont('customquotefont', quote.font, quote.colour, '.quote, .quoteauthor');
+}
 
-  if (setting('applinks') === null) setRawSetting('applinks', JSON.stringify([]));
-  if (setting('appsEnabled') === null) {
-    setRawSetting('showWelcome', 'false');
-    setRawSetting('appsEnabled', 'false');
-  }
-
-  if (hotreload) return;
-
-  if (setting('experimental') === 'true') ExperimentalInit();
+export function loadSettings() {
+  applySettings();
+  if (settingsStore.getState().experimental.enabled) ExperimentalInit();
 
   console.log(`
   █████████████████████████████████████████████████████████████

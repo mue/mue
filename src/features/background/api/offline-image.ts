@@ -1,5 +1,4 @@
 import offlineImages from '@/features/background/offline-images.json';
-import { setRawSetting } from '@/lib/settings';
 
 type Photographers = Record<string, { photo: number[] }>;
 
@@ -10,12 +9,9 @@ export function getOfflineImage(type: string) {
   const photographer = pick(Object.keys(images));
   const image = pick(images[photographer]?.photo ?? []);
 
-  const background = {
+  return {
     url: `src/assets/offline-images/${image}.webp`,
     type,
     photoInfo: { offline: true, credit: photographer },
   };
-
-  setRawSetting('currentBackground', JSON.stringify(background));
-  return background;
 }

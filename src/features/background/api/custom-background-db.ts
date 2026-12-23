@@ -1,5 +1,4 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
-import { getRawSetting, setRawSetting } from '@/lib/settings';
 
 const STORE_NAME = 'backgrounds';
 
@@ -124,33 +123,16 @@ export async function updateBackgroundMetadata(id: number, metadata: Partial<Cus
   await store.put(item);
 }
 
-function storedBackgrounds(stored: string) {
+export async function getBackground(id: number) {
   try {
-    const parsed: unknown = JSON.parse(stored);
-    return Array.isArray(parsed) ? parsed : [stored];
-  } catch {
-    return [stored];
+    return await (await open()).get(STORE_NAME, id);
+  } catch (error) {
+    console.error('Error getting a background from IndexedDB:', error);
+    return undefined;
   }
 }
 
-export async function migrateFromLocalStorage() {
-  try {
-    const stored = getRawSetting('customBackground');
-    if (!stored || stored === 'null' || stored === '[]') return false;
-
-    const backgrounds = storedBackgrounds(stored).filter(
-      (bg): bg is string => typeof bg === 'string' && bg.trim() !== '',
-    );
-    if (backgrounds.length === 0) return false;
-    if ((await getBackgroundCount()) > 0) return false;
-
-    for (const bg of backgrounds) await addBackground(bg);
-
-    console.log(`Migrated ${backgrounds.length} backgrounds from localStorage to IndexedDB`);
-    setRawSetting('customBackgroundMigrated', 'true');
-    return true;
-  } catch (error) {
-    console.error('Error migrating backgrounds:', error);
-    return false;
-  }
+export async function importBackgrounds(urls: string[]) {
+  if (!urls.length || (await getBackgroundCount()) > 0) return;
+  for (const url of urls) await addBackground(url);
 }

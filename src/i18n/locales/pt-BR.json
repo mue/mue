@@ -17,11 +17,6 @@
   },
   "background": {
     "settings": {
-      "api": {
-        "description": "Opções para obter uma imagem de um serviço externo (API)",
-        "title": "Configurações da API"
-      },
-      "categories": "Categorias",
       "display": {
         "description": "Alterar como as informações de plano de fundo e foto são carregadas",
         "title": "Tela"
@@ -87,11 +82,6 @@
           "random_gradient": "Gradiente aleatório"
         },
         "title": "Tipo"
-      },
-      "unsplash": {
-        "collection_id": "ID(s) da coleção",
-        "description": "Selecione as coleções que deseja usar como plano de fundo",
-        "title": "Coleções Unsplash"
       }
     },
     "widget": {

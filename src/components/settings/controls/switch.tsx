@@ -1,19 +1,23 @@
 import type { ReactNode } from 'react';
 import { cn } from 'cn';
 import { postEvent } from '@/features/stats/api/stats';
-import { setRawSetting, useRawSetting } from '@/lib/settings';
-import { announce, type ControlProps } from '@/components/settings/controls/control';
+import { announce, useControl, type ControlProps } from '@/components/settings/controls/control';
 
-type Props = ControlProps<boolean> & { text?: ReactNode; header?: boolean };
+type Props = Omit<ControlProps<boolean>, 'name'> & {
+  name?: ControlProps<boolean>['name'];
+  value?: boolean;
+  text?: ReactNode;
+  header?: boolean;
+};
 
-export function Switch({ name, text, header, element, onChange, disabled }: Props) {
-  const checked = useRawSetting(name) === 'true';
+export function Switch({ name, value, text, header, element, onChange, disabled }: Props) {
+  const [checked, setChecked] = useControl<boolean>(name, value ?? false);
 
   const toggle = () => {
-    const value = !checked;
-    setRawSetting(name, String(value));
-    onChange?.(value);
-    postEvent('setting', `${name} ${value ? 'enabled' : 'disabled'}`);
+    const next = !checked;
+    setChecked(next);
+    onChange?.(next);
+    if (name) postEvent('setting', `${name} ${next ? 'enabled' : 'disabled'}`);
     announce(element);
   };
 
@@ -24,7 +28,7 @@ export function Switch({ name, text, header, element, onChange, disabled }: Prop
         type="button"
         role="switch"
         aria-checked={checked}
-        aria-label={typeof text === 'string' ? text : name}
+        aria-label={typeof text === 'string' ? text : (name ?? undefined)}
         disabled={disabled}
         onClick={toggle}
         className={cn(

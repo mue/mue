@@ -17,11 +17,6 @@
   },
   "background": {
     "settings": {
-      "api": {
-        "description": "Optionen für den Abruf eines Bildes von einem externen Anbieter (API)",
-        "title": "API Einstellung"
-      },
-      "categories": "Kategorien",
       "display": {
         "description": "Ändern Sie, wie Hintergrund- und Fotodaten geladen werden",
         "title": "Anzeige"

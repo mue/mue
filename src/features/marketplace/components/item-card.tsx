@@ -9,7 +9,7 @@ import { refreshAPIPackCache } from '@/features/background/api/photo-pack-api';
 import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
 import { ItemSettingsModal } from '@/features/marketplace/components/item-settings-modal';
 import { typeKeys, type MarketplaceItem } from '@/features/marketplace/types';
-import { getRawSetting, removeRawSetting, setRawSetting } from '@/lib/settings';
+import { getLibrary, updateLibrary, useLibrary } from '@/features/marketplace/library';
 
 export type CardProps = {
   item: MarketplaceItem;
@@ -35,9 +35,6 @@ const initials = (name?: string) => {
     .toUpperCase();
 };
 
-const readEnabled = (): Record<string, boolean> =>
-  JSON.parse(getRawSetting('enabledPacks') || '{}');
-
 const chip =
   'rounded-[150px] border border-solid px-[15px] py-0.5 text-[12px] [font-weight:bolder] text-glass-muted';
 const icon =
@@ -60,25 +57,16 @@ export function ItemCard({
   const packId = item.id || item.name;
   const photoPack = item.type === 'photos' || item.type === 'photo_packs';
   const hasSettings = photoPack && !!item.settings_schema?.length;
-  const [enabled, setEnabled] = useState(() => readEnabled()[packId] !== false);
+  const enabled = useLibrary((library) => library.enabled[packId] !== false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const name = item.display_name || item.name;
   const collection = item.in_collections?.[0];
 
   const toggle = async () => {
     const next = !enabled;
-    setEnabled(next);
-    setRawSetting('enabledPacks', JSON.stringify({ ...readEnabled(), [packId]: next }));
+    updateLibrary({ enabled: { ...getLibrary().enabled, [packId]: next } });
     onTogglePack?.(packId, next);
-
-    if (item.type === 'quotes') {
-      removeRawSetting('quoteQueue');
-      removeRawSetting('currentQuote');
-    } else if (item.type === 'photos') {
-      removeRawSetting('photoPackQueue');
-      removeRawSetting('currentPhoto');
-      if (next && item.api_enabled) await refreshAPIPackCache(packId);
-    }
+    if (next && item.type === 'photos' && item.api_enabled) await refreshAPIPackCache(packId);
   };
 
   const stop =

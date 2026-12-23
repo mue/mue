@@ -1,65 +1,57 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { fakeBrowser } from 'wxt/testing/fake-browser';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+  getAuthorData,
+  loadQuote,
+  selectQuote,
+  withAuthor,
+} from '@/features/quote/api/quote-loader';
+import { quoteState } from '@/features/quote/state';
+import { updateLibrary } from '@/features/marketplace/library';
+import { setSetting } from '@/lib/settings';
+import { resetStorage } from '@/lib/storage/persisted';
 
 const wikidata = vi.hoisted(() => ({ fetchAuthorFromWikidata: vi.fn() }));
 vi.mock('@/features/quote/api/wikidata-author-fetcher', () => wikidata);
 
-let settings: typeof import('@/lib/settings');
+const pack = (quotes: { quote: string; author?: string }[]) =>
+  updateLibrary({
+    installed: [
+      {
+        type: 'quotes',
+        id: 'pack',
+        name: 'pack',
+        display_name: 'Pack',
+        icon_url: 'icon.png',
+        quotes,
+      },
+    ],
+  });
 
-async function load(values: Record<string, string> = {}) {
-  vi.resetModules();
-  fakeBrowser.reset();
-  localStorage.clear();
-  for (const [key, value] of Object.entries(values)) localStorage.setItem(key, value);
-  settings = await import('@/lib/settings');
-  await settings.initSettings();
-  return import('@/features/quote/api/quote-loader');
-}
-
-const pack = (quotes: object[], extra: object = {}) =>
-  JSON.stringify([
-    {
-      type: 'quotes',
-      id: 'pack',
-      name: 'pack',
-      display_name: 'Pack',
-      icon_url: 'icon.png',
-      quotes,
-      ...extra,
-    },
-  ]);
+beforeEach(() => resetStorage());
 
 afterEach(() => {
   wikidata.fetchAuthorFromWikidata.mockReset();
 });
 
 describe('selectQuote', () => {
-  it('picks a valid custom quote and reports none when empty', async () => {
-    const { selectQuote } = await load({
-      quoteType: 'custom',
-      customQuote: '[{"quote":"  "},{"quote":"Be kind"}]',
-    });
+  it('picks a valid custom quote and reports none when empty', () => {
+    setSetting('quote.type', 'custom');
+    setSetting('quote.custom', [
+      { quote: '  ', author: '' },
+      { quote: 'Be kind', author: '' },
+    ]);
     expect(selectQuote()).toMatchObject({
       quote: '"Be kind"',
       author: 'Unknown',
       needsAuthorData: true,
     });
 
-    settings.setRawSetting('customQuote', '[]');
+    setSetting('quote.custom', []);
     expect(selectQuote()).toEqual({ noQuote: true });
   });
 
-  it('reads a 7.x plain text custom quote', async () => {
-    const { selectQuote } = await load({
-      quoteType: 'custom',
-      customQuote: 'Plain',
-      customQuoteAuthor: 'Me',
-    });
-    expect(selectQuote()).toMatchObject({ quote: '"Plain"', author: 'Me' });
-  });
-
-  it('uses enabled quote packs and falls back to offline quotes', async () => {
-    const { selectQuote } = await load({ installed: pack([{ quote: 'Packed', author: 'Ada' }]) });
+  it('uses enabled quote packs and falls back to offline quotes', () => {
+    pack([{ quote: 'Packed', author: 'Ada' }]);
     expect(selectQuote()).toMatchObject({
       quote: '"Packed"',
       author: 'Ada',
@@ -69,12 +61,13 @@ describe('selectQuote', () => {
       needsAuthorData: true,
     });
 
-    settings.setRawSetting('enabledPacks', '{"pack":false}');
-    expect(selectQuote()).toMatchObject({ needsAuthorData: false, packName: null });
+    updateLibrary({ enabled: { pack: false } });
+    expect(selectQuote()).toMatchObject({ needsAuthorData: false });
+    expect(selectQuote().packName).toBeUndefined();
   });
 
-  it('shows the pack name when a quote has no author', async () => {
-    const { selectQuote } = await load({ installed: pack([{ quote: 'Anon' }]) });
+  it('shows the pack name when a quote has no author', () => {
+    pack([{ quote: 'Anon' }]);
     expect(selectQuote()).toMatchObject({
       author: 'Pack',
       realAuthor: null,
@@ -82,14 +75,14 @@ describe('selectQuote', () => {
     });
   });
 
-  it('migrates the old api quote type', async () => {
-    const { selectQuote } = await load({ quoteType: 'api', offlineMode: 'true' });
-    selectQuote();
-    expect(localStorage.getItem('quoteType')).toBe('quote_pack');
+  it('avoids quotes it showed recently', () => {
+    pack([{ quote: 'One' }, { quote: 'Two' }]);
+    const first = selectQuote().quote;
+    expect(selectQuote().quote).not.toBe(first);
   });
 });
 
-describe('withAuthor', () => {
+describe('author details', () => {
   it('adds Wikidata details', async () => {
     wikidata.fetchAuthorFromWikidata.mockResolvedValue({
       imageUrl: 'ada.jpg',
@@ -97,8 +90,8 @@ describe('withAuthor', () => {
       occupation: 'mathematician',
       wikipediaLink: 'https://wiki/Ada',
     });
-    const { withAuthor } = await load();
-    expect(await withAuthor({ quote: '"q"', author: 'Ada', needsAuthorData: true })).toMatchObject({
+    const author = await getAuthorData('Ada');
+    expect(withAuthor({ quote: '"q"', author: 'Ada' }, author)).toMatchObject({
       authorimg: 'ada.jpg',
       authorimglicense: 'CC BY',
       authorOccupation: 'mathematician',
@@ -108,36 +101,30 @@ describe('withAuthor', () => {
 
   it('falls back to the pack icon without an author photo', async () => {
     wikidata.fetchAuthorFromWikidata.mockResolvedValue({ occupation: 'poet' });
-    const { withAuthor } = await load();
-    expect(
-      await withAuthor({ author: 'Ada', needsAuthorData: true, fallbackauthorimg: 'icon.png' }),
-    ).toMatchObject({ authorimg: 'icon.png', authorimglicense: null, authorOccupation: 'poet' });
+    const author = await getAuthorData('Ada');
+    expect(withAuthor({ author: 'Ada', fallbackauthorimg: 'icon.png' }, author)).toMatchObject({
+      authorimg: 'icon.png',
+      authorimglicense: null,
+      authorOccupation: 'poet',
+    });
   });
 
-  it('skips lookups when author images are off', async () => {
-    const { withAuthor } = await load({ authorImg: 'false' });
-    expect(await withAuthor({ author: 'Ada', needsAuthorData: true })).toMatchObject({
-      authorimg: null,
-    });
+  it('skips unknown authors', async () => {
+    expect((await getAuthorData('Unknown')).authorimg).toBeNull();
     expect(wikidata.fetchAuthorFromWikidata).not.toHaveBeenCalled();
   });
 });
 
 describe('loadQuote', () => {
-  it('shows the favourite quote first', async () => {
-    wikidata.fetchAuthorFromWikidata.mockResolvedValue(null);
-    const { loadQuote } = await load({ favouriteQuote: '"Stay" - Ada' });
-    const show = vi.fn();
-    await loadQuote(show);
-    expect(show).toHaveBeenLastCalledWith(
-      expect.objectContaining({ quote: '"Stay"', author: 'Ada' }),
-    );
+  it('shows the favourite quote first', () => {
+    quoteState.setState({ favourite: { quote: '"Stay"', author: 'Ada' } });
+    expect(loadQuote()).toMatchObject({ quote: '"Stay"', author: 'Ada' });
   });
 
-  it('saves the shown quote as current', async () => {
-    const { loadQuote } = await load({ offlineMode: 'true' });
-    const show = vi.fn();
-    await loadQuote(show);
-    expect(JSON.parse(localStorage.getItem('currentQuote')!)).toEqual(show.mock.calls[0]![0]);
+  it('saves the shown quote as current', () => {
+    setSetting('app.offlineMode', true);
+    const quote = loadQuote();
+    expect(quoteState.getState().current).toEqual(quote);
+    expect(quoteState.getState().startTime).toBeGreaterThan(0);
   });
 });

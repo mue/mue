@@ -67,7 +67,7 @@ function Avatars({ people }: { people: Person[] }) {
 
 export function About() {
   const t = useT();
-  const offline = useSetting('offlineMode') || navigator.onLine === false;
+  const offline = useSetting('app.offlineMode') || navigator.onLine === false;
   const [credits, setCredits] = useState(empty);
   const [status, setStatus] = useState<{ update: string; loading: string | null } | null>(null);
 

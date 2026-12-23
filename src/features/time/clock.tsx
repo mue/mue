@@ -7,19 +7,19 @@ import { clockParts, clockText, dayPercentage } from '@/features/time/format';
 const AnalogClock = lazy(() => import('@/features/time/components/analog-clock'));
 
 export function Clock({ preview = false }: { preview?: boolean }) {
-  const enabled = useSetting('time');
-  const type = useSetting('timeType');
-  const timezone = useSetting('timezone');
-  const zoom = useSetting('zoomClock');
+  const enabled = useSetting('time.enabled');
+  const type = useSetting('time.type');
+  const timezone = useSetting('app.timezone');
+  const zoom = useSetting('time.zoom');
   const settings = {
-    timeformat: useSetting('timeformat'),
-    zero: useSetting('zero'),
-    seconds: useSetting('seconds'),
+    timeformat: useSetting('time.format'),
+    zero: useSetting('time.zeroPadded'),
+    seconds: useSetting('time.seconds'),
   };
   const colours = {
-    hour: useSetting('hourColour'),
-    minute: useSetting('minuteColour'),
-    second: useSetting('secondColour'),
+    hour: useSetting('time.verticalColours.hour'),
+    minute: useSetting('time.verticalColours.minute'),
+    second: useSetting('time.verticalColours.second'),
   };
   const local = useAlignedNow(settings.seconds || type === 'analogue' ? 1000 : 60_000);
   const now = timezone && timezone !== 'auto' ? convertTimezone(local, timezone) : local;

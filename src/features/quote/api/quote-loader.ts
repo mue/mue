@@ -1,8 +1,8 @@
 import { getLanguage } from '@/lib/i18n';
-import { getRawSetting, getSetting, setRawSetting } from '@/lib/settings';
-import { QueueManager } from '@/lib/background-queue';
-import { resetStartTime, shouldUpdateByFrequency } from '@/lib/frequency-manager';
+import { getSetting } from '@/lib/settings';
+import { getLibrary, isPackEnabled } from '@/features/marketplace/library';
 import { fetchAuthorFromWikidata } from '@/features/quote/api/wikidata-author-fetcher';
+import { quoteState } from '@/features/quote/state';
 import offlineQuotes from '@/features/quote/offline-quotes.json';
 
 export type AuthorData = {
@@ -24,15 +24,8 @@ export type QuoteData = Partial<AuthorData> & {
 };
 
 type PackQuote = { quote: string; author?: string; noAuthorImg?: boolean };
-type InstalledItem = {
-  type: string;
-  id?: string;
-  name: string;
-  display_name?: string;
-  icon_url?: string;
-  noAuthorImg?: boolean;
-  quotes: PackQuote[];
-};
+
+const RECENT_LIMIT = 20;
 
 const noAuthor: AuthorData = {
   authorimg: null,
@@ -43,79 +36,60 @@ const noAuthor: AuthorData = {
 
 const random = <T>(items: T[]) => items[Math.floor(Math.random() * items.length)]!;
 
+function pickFresh<T extends { quote?: string }>(items: T[]) {
+  const { recent } = quoteState.getState();
+  const fresh = items.filter((item) => !recent.includes(item.quote ?? ''));
+  const selected = random(fresh.length ? fresh : items);
+  quoteState.setState((state) => ({
+    recent: [selected.quote ?? '', ...state.recent.filter((item) => item !== selected.quote)].slice(
+      0,
+      RECENT_LIMIT,
+    ),
+  }));
+  return selected;
+}
+
 function offlineQuote(): QuoteData {
   const { quote, author } = random(offlineQuotes);
-  return {
-    quote: `"${quote}"`,
-    author,
-    authorlink: null,
-    packName: null,
-    packId: null,
-    realAuthor: null,
-    needsAuthorData: false,
-  };
+  return { quote: `"${quote}"`, author, needsAuthorData: false };
 }
 
 export async function getAuthorData(author: string): Promise<AuthorData> {
-  if (!getSetting('authorImg') || author === 'Unknown') return noAuthor;
-  try {
-    const result = await fetchAuthorFromWikidata(author, getLanguage().split('-')[0]);
-    if (!result) return noAuthor;
-    return {
-      authorimg: result.imageUrl || null,
-      authorimglicense: result.imageLicense || null,
-      authorOccupation: result.occupation || null,
-      authorlink: result.wikipediaLink || null,
-    };
-  } catch (error) {
-    console.error('Error fetching author data from Wikidata:', error);
-    return noAuthor;
-  }
+  if (!author || author === 'Unknown') return noAuthor;
+  const result = await fetchAuthorFromWikidata(author, getLanguage().split('-')[0]);
+  if (!result) return noAuthor;
+  return {
+    authorimg: result.imageUrl || null,
+    authorimglicense: result.imageLicense || null,
+    authorOccupation: result.occupation || null,
+    authorlink: result.wikipediaLink || null,
+  };
 }
 
-function customQuotes(): { quote?: string; author?: string }[] {
-  try {
-    return JSON.parse(getRawSetting('customQuote') ?? 'null') ?? [];
-  } catch {
-    return [
-      {
-        quote: getRawSetting('customQuote') ?? '',
-        author: getRawSetting('customQuoteAuthor') ?? '',
-      },
-    ];
-  }
+export function withAuthor(quote: QuoteData, author: AuthorData | undefined): QuoteData {
+  if (!author) return { ...quote, authorimg: quote.authorimg ?? quote.fallbackauthorimg ?? null };
+  if (author.authorimg || !quote.fallbackauthorimg) return { ...quote, ...author };
+  return { ...quote, ...author, authorimg: quote.fallbackauthorimg, authorimglicense: null };
 }
 
 export function selectQuote(): QuoteData {
-  let type = getSetting('quoteType');
-  if (type === 'api') {
-    type = 'quote_pack';
-    setRawSetting('quoteType', 'quote_pack');
-  }
-
-  if (type === 'custom') {
-    const valid = customQuotes().filter((quote) => quote.quote && quote.quote.trim() !== '');
+  if (getSetting('quote.type') === 'custom') {
+    const valid = getSetting('quote.custom').filter((quote) => quote.quote.trim() !== '');
     if (!valid.length) return { noQuote: true };
-    const selected = random(valid);
+    const selected = pickFresh(valid);
     return {
       quote: `"${selected.quote}"`,
       author: selected.author || 'Unknown',
-      authorlink: null,
-      packName: null,
-      packId: null,
-      realAuthor: null,
       needsAuthorData: true,
-      noQuote: false,
     };
   }
 
-  if (getSetting('offlineMode')) return offlineQuote();
+  if (getSetting('app.offlineMode')) return offlineQuote();
 
-  const enabled = getSetting('enabledPacks');
-  const pool = (getSetting('installed') as InstalledItem[])
-    .filter((item) => item.type === 'quotes' && enabled[item.id || item.name] !== false)
+  const pool = getLibrary()
+    .installed.filter((item) => item.type === 'quotes' && isPackEnabled(item))
     .flatMap((item) =>
-      item.quotes.map((quote) => ({
+      ((item.quotes ?? []) as PackQuote[]).map((quote) => ({
         ...quote,
         fallbackauthorimg: item.icon_url,
         packName: item.display_name || item.name,
@@ -126,13 +100,12 @@ export function selectQuote(): QuoteData {
 
   if (!pool.length) return offlineQuote();
 
-  const data = random(pool);
-  const hasAuthor = Boolean(data.author && data.author.trim() !== '');
+  const data = pickFresh(pool);
+  const hasAuthor = Boolean(data.author?.trim());
   return {
     quote: `"${data.quote}"`,
     author: hasAuthor ? data.author : data.packName,
     realAuthor: hasAuthor ? data.author : null,
-    authorlink: null,
     fallbackauthorimg: data.fallbackauthorimg,
     packName: data.packName,
     packId: data.packId,
@@ -140,86 +113,8 @@ export function selectQuote(): QuoteData {
   };
 }
 
-export async function withAuthor(quote: QuoteData): Promise<QuoteData> {
-  if (quote.noQuote || !quote.needsAuthorData) return quote;
-  const author = await getAuthorData(quote.realAuthor || quote.author || '');
-  if (author.authorimg || !quote.fallbackauthorimg) return { ...quote, ...author };
-  return {
-    ...quote,
-    authorimg: quote.fallbackauthorimg,
-    authorimglicense: null,
-    authorOccupation: author.authorOccupation,
-    authorlink: author.authorlink || quote.authorlink || null,
-  };
-}
-
-function prefetch(queue: QueueManager<QuoteData>) {
-  setTimeout(() => {
-    Promise.all(
-      Array.from({ length: queue.getSpaceNeeded() }, () => {
-        const raw = selectQuote();
-        return raw.noQuote ? null : withAuthor(raw);
-      }),
-    )
-      .then((quotes) => {
-        const valid = quotes.filter(Boolean);
-        if (valid.length) queue.push(valid as QuoteData[]);
-      })
-      .catch((error) => console.error('Failed to prefetch quotes:', error));
-  }, 100);
-}
-
-export async function loadQuote(show: (quote: QuoteData) => void) {
-  if (getRawSetting('quoteQueue') === null) setRawSetting('quoteQueue', '[]');
-  if (getRawSetting('quotePrefetchEnabled') === null) {
-    setRawSetting('quotePrefetchEnabled', 'true');
-  }
-
-  if (!shouldUpdateByFrequency('quote')) {
-    try {
-      const cached = JSON.parse(getRawSetting('currentQuote') ?? 'null');
-      if (cached) return show(cached);
-    } catch {
-      console.warn('Ignoring an unreadable cached quote');
-    }
-  }
-
-  const favourite = getSetting('favouriteQuote');
-  if (favourite) {
-    const [quote, author = ''] = favourite.split(' - ');
-    show({ quote, author, ...noAuthor });
-    const data = await getAuthorData(author);
-    return show({ quote, author, ...data });
-  }
-
-  const queue = new QueueManager<QuoteData>('quoteQueue', 3);
-  let current: QuoteData;
-  if (queue.getQueue().length > 0) {
-    current = queue.shift() as QuoteData;
-    show(current);
-  } else {
-    current = selectQuote();
-    if (current.noQuote) return show({ noQuote: true });
-    if (current.needsAuthorData) {
-      show({
-        ...current,
-        authorimg: current.fallbackauthorimg || null,
-        authorimglicense: null,
-        authorOccupation: null,
-      });
-      const raw = current;
-      setTimeout(() => withAuthor(raw).then(show), 0);
-    } else {
-      show(current);
-    }
-  }
-
-  try {
-    setRawSetting('currentQuote', JSON.stringify(current));
-    resetStartTime('quote');
-  } catch (error) {
-    console.warn('Could not save currentQuote to localStorage:', error);
-  }
-
-  if (queue.needsPrefetch() && !getSetting('offlineMode')) prefetch(queue);
+export function loadQuote() {
+  const quote = quoteState.getState().favourite ?? selectQuote();
+  quoteState.setState({ current: quote, startTime: Date.now() });
+  return quote;
 }

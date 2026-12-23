@@ -1,8 +1,12 @@
 import { MdStar, MdStarBorder } from 'react-icons/md';
 import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
-import { resetSetting, setSetting, useSetting } from '@/lib/settings';
+import { useStore } from 'zustand';
+import { useSetting } from '@/lib/settings';
+import { backgroundState, type Favourite } from '@/features/background/state';
 import type { PhotoInfo } from '@/features/background/api/transition';
+
+const setFavourite = (favourite: Favourite | null) => backgroundState.setState({ favourite });
 
 async function currentImage() {
   const element = document.getElementById('backgroundImage');
@@ -23,41 +27,38 @@ function locationText(location: unknown) {
 
 export function useFavourite(info: PhotoInfo) {
   const t = useT();
-  const type = useSetting('backgroundType');
-  const favourite = useSetting('favourite');
+  const type = useSetting('background.type');
+  const favourite = useStore(backgroundState, (state) => state.favourite);
   const favourited = Boolean(favourite);
 
   const toggle = async () => {
     if (favourited) {
-      resetSetting('favourite');
+      setFavourite(null);
       postEvent('feature', 'Background favourite');
       return;
     }
     if (type === 'colour') return;
     if (type === 'random_colour' || type === 'random_gradient') {
-      setSetting(
-        'favourite',
-        JSON.stringify({ type, url: document.getElementById('backgroundImage')?.style.background }),
-      );
+      setFavourite({
+        type,
+        url: document.getElementById('backgroundImage')?.style.background ?? '',
+      });
     } else {
       const url = await currentImage();
       if (!url) return;
-      setSetting(
-        'favourite',
-        JSON.stringify(
-          type === 'custom'
-            ? { type, url }
-            : {
-                type,
-                url,
-                credit: info.credit || '',
-                location: locationText(info.location),
-                camera: info.camera,
-                resolution: '',
-                offline: info.offline,
-                pun: info.pun,
-              },
-        ),
+      setFavourite(
+        type === 'custom'
+          ? { type, url }
+          : {
+              type,
+              url,
+              credit: info.credit || '',
+              location: locationText(info.location),
+              camera: info.camera,
+              resolution: '',
+              offline: info.offline,
+              pun: info.pun,
+            },
       );
     }
     postEvent('feature', 'Background unfavourite');

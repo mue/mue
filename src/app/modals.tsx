@@ -2,46 +2,20 @@ import { Suspense, lazy, useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import Modal from 'react-modal';
 import { Dialog } from 'radix-ui';
-import { API_URL } from '@/config/constants';
 import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
 import { shouldAutoOpenModal } from '@/lib/deep-linking';
-import { install } from '@/features/marketplace/api/install';
 import { Preview } from '@/features/welcome/preview';
 import { Navbar } from '@/features/navbar/navbar';
 import { useRouterBridge } from '@/app/router/router-bridge';
-import { requestNewBackground, setWelcomeStatus } from '@/lib/ui';
-import { getRawSetting, setRawSetting } from '@/lib/settings';
+import { hideReminder, requestNewBackground, setWelcomeStatus } from '@/lib/ui';
+import { getAppState, setAppState } from '@/lib/app-state';
 
 const Welcome = lazy(() => import('@/features/welcome/welcome'));
 const loadMainModal = () => import('@/features/main-modal/main-modal');
 const MainModal = lazy(() => loadMainModal().then((module) => ({ default: module.default })));
 
-const defaultPackId = '0c8a5bdebd13';
 const closeDuration = 400;
-
-const readList = (key: string): unknown[] => JSON.parse(getRawSetting(key) || '[]');
-
-const installDefaultPack = async () => {
-  if (
-    getRawSetting('offlineMode') === 'true' ||
-    readList('installed').some((item) => (item as { id: string }).id === defaultPackId) ||
-    readList('uninstalledPacks').includes(defaultPackId)
-  ) {
-    return false;
-  }
-
-  try {
-    const response = await fetch(`${API_URL}/marketplace/item/${defaultPackId}`);
-    const { data } = await response.json();
-    install(data.type, data, false, true);
-    window.dispatchEvent(new Event('installedAddonsChanged'));
-    return true;
-  } catch (error) {
-    console.error('Failed to install default pack:', error);
-    return false;
-  }
-};
 
 const insideLegacyModal = (target: EventTarget | null) =>
   target instanceof Element && target.closest('.ReactModalPortal') !== null;
@@ -96,7 +70,7 @@ export function Modals() {
   }, [routed, mainModal, linkedTab, closing, welcomeModal]);
 
   useEffect(() => {
-    const welcomePending = getRawSetting('showWelcome') === 'true';
+    const welcomePending = getAppState().showWelcome;
     const noIntro = window.location.search === '?nointro=true';
 
     if (welcomePending && shouldAutoOpenModal()) {
@@ -114,31 +88,20 @@ export function Modals() {
     }
 
     if (noIntro && welcomePending) {
-      setRawSetting('showWelcome', 'false');
+      setAppState({ showWelcome: false });
       requestNewBackground();
     }
 
-    if (!shouldAutoOpenModal() && !noIntro) {
-      setRawSetting('showReminder', 'false');
-    }
-
-    if (getRawSetting('showWelcome') !== 'true') {
-      void installDefaultPack();
-    }
+    if (!shouldAutoOpenModal() && !noIntro) hideReminder();
   }, [navigate]);
 
-  const closeWelcome = async () => {
-    setRawSetting('showWelcome', 'false');
-    setRawSetting('justCompletedWelcome', 'true');
+  const closeWelcome = () => {
+    setAppState({ showWelcome: false });
     setWelcomeModal(false);
-    await installDefaultPack();
     setWelcomeStatus('done');
   };
 
   const previewWelcome = () => {
-    setRawSetting('showWelcome', 'false');
-    setRawSetting('welcomePreview', 'true');
-    setRawSetting('justCompletedWelcome', 'true');
     setWelcomeModal(false);
     setPreview(true);
     setWelcomeStatus('preview');

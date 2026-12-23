@@ -21,7 +21,3 @@ export type QuickLink = {
   accessCount?: number;
   lastAccessed?: number | null;
 };
-
-export type QuickLinksConfig = ReturnType<
-  typeof import('@/features/quicklinks/api/config-utils').getDefaultConfig
->;

@@ -6,7 +6,7 @@ import { Action, Content, Row } from '@/components/settings/settings-item';
 import { useT } from '@/lib/i18n';
 import values from '@/config/slider-values.json';
 import { mainTitleStyle, subtitleStyle } from '@/components/classes';
-import { clearSettings } from '@/lib/settings';
+import { flushStorage, resetStorage } from '@/lib/storage/persisted';
 
 export function ExperimentalOptions() {
   const t = useT();
@@ -18,13 +18,16 @@ export function ExperimentalOptions() {
       <Row>
         <Content title={t('settings.experimental.developer')} />
         <Action>
-          <Checkbox name="debug" text={t('settings.experimental.debug_hotkey')} element=".other" />
+          <Checkbox
+            name="experimental.debug"
+            text={t('settings.experimental.debug_hotkey')}
+            element=".other"
+          />
           <Slider
             title={t('settings.experimental.debug_timeout')}
-            name="debugtimeout"
+            name="experimental.debugTimeout"
             min="0"
             max="5000"
-            default="0"
             step="100"
             marks={values.experimental}
             element=".other"
@@ -46,7 +49,11 @@ export function ExperimentalOptions() {
         <Action>
           <Button
             type="settings"
-            onClick={() => clearSettings()}
+            onClick={async () => {
+              resetStorage();
+              await flushStorage();
+              window.location.reload();
+            }}
             label={t('settings.experimental.clear_storage')}
           />
         </Action>

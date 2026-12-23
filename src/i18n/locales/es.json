@@ -16,11 +16,6 @@
   },
   "background": {
     "settings": {
-      "api": {
-        "description": "Opciones para obtener una imagen de un servicio externo (API)",
-        "title": "Configuración de la API"
-      },
-      "categories": "Categorías",
       "display": {
         "description": "Cambiar cómo se carga la información de fondo y de la foto",
         "title": "Mostrar"

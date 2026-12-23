@@ -1,9 +1,12 @@
 import { API_URL } from '@/config/constants';
-import { getRawSetting, setRawSetting } from '@/lib/settings';
+import type { WeatherLocation, WeatherType } from '@/features/weather/settings';
 
-export type WeatherLocation =
-  | string
-  | { name?: string; displayName?: string; lat?: number; lon?: number };
+export const WEATHER_LEVELS: Record<WeatherType, number> = {
+  basic: 1,
+  standard: 2,
+  expanded: 3,
+  custom: 4,
+};
 
 export type WeatherData = {
   icon: string;
@@ -38,51 +41,26 @@ type ApiResponse = {
   visibility: number;
 };
 
-const CACHE_KEY = 'currentWeather';
-const CACHE_TTL = 5 * 60 * 1000;
+const DEFAULT_LOCATION: WeatherLocation = { name: 'London' };
 
-export function parseLocation(stored: string): WeatherLocation {
-  try {
-    const parsed: unknown = JSON.parse(stored);
-    if (parsed && typeof parsed === 'object') return parsed as WeatherLocation;
-  } catch {
-    return stored || 'London';
-  }
-  return stored || 'London';
-}
+export const resolveLocation = (location: WeatherLocation | null) => location ?? DEFAULT_LOCATION;
 
-export function locationName(location: WeatherLocation) {
-  const name =
-    typeof location === 'object' ? location.displayName || location.name || '' : location;
-  return name.split(',')[0];
-}
+export const locationName = (location: WeatherLocation) =>
+  (location.displayName || location.name).split(',')[0];
 
-function weatherUrl(location: WeatherLocation) {
-  if (typeof location === 'object' && location.lat && location.lon) {
+export function weatherUrl(location: WeatherLocation) {
+  if (location.lat && location.lon) {
     return `${API_URL}/weather?lat=${location.lat}&lon=${location.lon}`;
   }
-  const city =
-    typeof location === 'object' ? location.displayName || location.name || '' : location;
-  return `${API_URL}/weather?city=${encodeURIComponent(city)}`;
+  return `${API_URL}/weather?city=${encodeURIComponent(location.displayName || location.name)}`;
 }
 
-function readCache(url: string): WeatherData | null {
+export async function fetchWeather(
+  location: WeatherLocation,
+  signal?: AbortSignal,
+): Promise<WeatherResult> {
   try {
-    const cached = JSON.parse(getRawSetting(CACHE_KEY) ?? 'null');
-    if (cached?.url === url && Date.now() - cached.cachedAt < CACHE_TTL) return cached.data;
-  } catch {
-    return null;
-  }
-  return null;
-}
-
-export async function fetchWeather(location: WeatherLocation): Promise<WeatherResult> {
-  const url = weatherUrl(location);
-  const cached = readCache(url);
-  if (cached) return { status: 'ok', data: cached };
-
-  try {
-    const response = await fetch(url);
+    const response = await fetch(weatherUrl(location), { signal });
     if (!response.ok) throw new Error(`Network response was not ok: ${response.status}`);
     const body: ApiResponse = await response.json();
     if (body.status === 404) return { status: 'not_found' };
@@ -101,7 +79,6 @@ export async function fetchWeather(location: WeatherLocation): Promise<WeatherRe
       visibility: body.visibility,
       pressure: body.main.pressure,
     };
-    setRawSetting(CACHE_KEY, JSON.stringify({ url, cachedAt: Date.now(), data }));
     return { status: 'ok', data };
   } catch (error) {
     console.error('Fetch Error: ', error);

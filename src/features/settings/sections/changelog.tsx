@@ -16,8 +16,8 @@ export function Changelog() {
   const t = useT();
   const [loading, setLoading] = useState(true);
   const frame = useRef<HTMLIFrameElement>(null);
-  const theme = resolve(useSetting('theme'));
-  const offline = useSetting('offlineMode') || navigator.onLine === false;
+  const theme = resolve(useSetting('app.theme'));
+  const offline = useSetting('app.offlineMode') || navigator.onLine === false;
 
   if (offline) {
     return (

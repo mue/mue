@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import {
   MdAdd,
   MdCancel,
@@ -24,31 +23,17 @@ import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
 import { Items } from '@/features/marketplace/components/items';
 import { SuggestedPacks } from '@/features/marketplace/components/suggested-packs';
-import {
-  getRawSetting,
-  removeRawSetting,
-  setRawSetting,
-  useRawSetting,
-  useSetting,
-} from '@/lib/settings';
+import { resetSetting, setSetting, useSetting } from '@/lib/settings';
+import { useInstalled } from '@/features/marketplace/library';
+import type { CustomQuote } from '@/features/quote/settings';
+import { quoteState } from '@/features/quote/state';
+import { requestNewQuote, showReminder } from '@/lib/ui';
 import { FREQUENCY_OPTIONS } from '@/lib/frequency-manager';
 import { uninstall } from '@/features/marketplace/api/uninstall';
-
-type Pack = { id?: string; name: string; type: string; quotes?: unknown[] };
-
-type CustomQuote = { quote: string; author: string };
 
 const defaultPack = '0c8a5bdebd13';
 const field =
   'box-border w-full rounded-[8px] border border-solid border-black/10 bg-background text-glass-foreground outline-none transition-all duration-200 placeholder:text-glass-muted placeholder:opacity-50 focus:border-[#ff5c25] dark:border-white/10';
-
-const parseQuotes = (raw: string | undefined): CustomQuote[] => {
-  try {
-    return JSON.parse(raw || '[]') || [];
-  } catch {
-    return [];
-  }
-};
 
 type Props = {
   currentSubSection?: string | null;
@@ -59,22 +44,13 @@ type Props = {
 export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionName }: Props) {
   const t = useT();
   const navigate = useNavigate();
-  const quoteType = useSetting('quoteType');
-  const authorDetails = useSetting('authorDetails');
-  const quotePacksAvailable = useRawSetting('quote_packs');
-  const customQuotes = parseQuotes(useRawSetting('customQuote'));
-  const installed = useSetting('installed') as Pack[];
-  const quotePacks = (Array.isArray(installed) ? installed : []).filter(
-    (item) => item.type === 'quotes',
-  );
+  const quoteType = useSetting('quote.type');
+  const authorDetails = useSetting('quote.authorDetails');
+  const customQuotes = useSetting('quote.custom');
+  const quotePacks = useInstalled().filter((item) => item.type === 'quotes');
+  const quotePacksAvailable = quotePacks.length > 0;
 
-  useEffect(() => {
-    removeRawSetting('quoteQueue');
-    removeRawSetting('currentQuote');
-  }, [quoteType]);
-
-  const saveQuotes = (quotes: CustomQuote[]) =>
-    setRawSetting('customQuote', JSON.stringify(quotes));
+  const saveQuotes = (quotes: CustomQuote[]) => setSetting('quote.custom', quotes);
 
   const editQuote = (index: number, changes: Partial<CustomQuote>) => {
     saveQuotes(
@@ -82,22 +58,19 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
         position === index ? { ...quote, ...changes } : quote,
       ),
     );
-    setRawSetting('showReminder', 'true');
+    showReminder();
   };
 
   const resizeQuotes = (quotes: CustomQuote[]) => {
     saveQuotes(quotes);
-    removeRawSetting('quoteQueue');
-    removeRawSetting('currentQuote');
+    requestNewQuote();
   };
 
   const addQuote = () => resizeQuotes([...customQuotes, { quote: '', author: '' }]);
 
   const resetAppearance = () => {
-    removeRawSetting('quoteFont');
-    removeRawSetting('quoteFontStyle');
-    setRawSetting('quoteFontWeight', '700');
-    setRawSetting('quoteColor', '#ffffff');
+    resetSetting('quote.font');
+    resetSetting('quote.colour');
     toast(t('toasts.reset'));
   };
 
@@ -119,7 +92,8 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
 
   const sourceDropdown = (
     <Dropdown
-      name="quoteType"
+      name="quote.type"
+      onChange={requestNewQuote}
       label={t('background.settings.type.title')}
       items={[
         ...(quotePacksAvailable ? [{ value: 'quote_pack', text: t('marketplace.title') }] : []),
@@ -141,7 +115,6 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
     toast(t('toasts.uninstalled'));
     postEvent('marketplace-item', `${name} uninstalled`);
     postEvent('marketplace', 'Uninstall');
-    window.dispatchEvent(new Event('installedAddonsChanged'));
   };
 
   if (currentSubSection === 'source') {
@@ -287,7 +260,7 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
           <Action>
             <Dropdown
               label={t('common.appearance.font.custom')}
-              name="quoteFont"
+              name="quote.font.family"
               searchable
               items={googleFonts.map((font: string) => ({ value: font, text: font }))}
             />
@@ -301,7 +274,7 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
           <Action>
             <Dropdown
               label={t('common.appearance.font.weight.title')}
-              name="quoteFontWeight"
+              name="quote.font.weight"
               items={(
                 [
                   ['700', 'bold'],
@@ -328,7 +301,7 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
           <Action>
             <Dropdown
               label={t('common.appearance.font.style.title')}
-              name="quoteFontStyle"
+              name="quote.font.style"
               items={(['normal', 'italic', 'oblique'] as const).map((value) => ({
                 value,
                 text: t(`common.appearance.font.style.${value}`),
@@ -343,7 +316,7 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
           />
           <Action>
             <ColourPicker
-              name="quoteColor"
+              name="quote.colour"
               label={t('common.appearance.color.title')}
               defaultValue="#ffffff"
             />
@@ -357,11 +330,11 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
     <>
       <Header
         title={t('quote.settings.title')}
-        setting="quote"
+        setting="quote.enabled"
         element=".quotediv"
         visibilityToggle
       />
-      <PreferencesWrapper setting="quote" zoomSetting="zoomQuote" visibilityToggle>
+      <PreferencesWrapper setting="quote.enabled" zoomSetting="quote.zoom" visibilityToggle>
         <Section
           icon={<MdPalette />}
           title={t('common.appearance.title')}
@@ -384,9 +357,9 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
             subtitle={t('quote.settings.buttons.description')}
           />
           <Action>
-            <Checkbox name="copyButton" text={t('quote.settings.buttons.copy')} />
-            <Checkbox name="quoteShareButton" text={t('quote.widget.share')} />
-            <Checkbox name="favouriteQuoteEnabled" text={t('quote.settings.buttons.favourite')} />
+            <Checkbox name="quote.buttons.copy" text={t('quote.settings.buttons.copy')} />
+            <Checkbox name="quote.buttons.share" text={t('quote.widget.share')} />
+            <Checkbox name="quote.buttons.favourite" text={t('quote.settings.buttons.favourite')} />
           </Action>
         </Row>
         <Row>
@@ -396,17 +369,9 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
           />
           <Action>
             <Dropdown
-              name="quoteFrequency"
+              name="quote.frequency"
               label={t('quote.settings.frequency.title')}
-              onChange={(value: string) => {
-                setRawSetting('quoteStartTime', String(Date.now()));
-                if (getRawSetting('quoteFrequency') === 'refresh' && value !== 'refresh') {
-                  removeRawSetting('quoteQueue');
-                }
-                window.dispatchEvent(
-                  new CustomEvent('frequencyChanged', { detail: { type: 'quote' } }),
-                );
-              }}
+              onChange={() => quoteState.setState({ startTime: Date.now() })}
               items={FREQUENCY_OPTIONS.map((option) => ({
                 value: option.value,
                 text: t(option.text),
@@ -421,18 +386,18 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
           />
           <Action>
             <Checkbox
-              name="authorDetails"
+              name="quote.authorDetails"
               text={t('quote.settings.author_details')}
               element=".other"
             />
             <Checkbox
-              name="authorLink"
+              name="quote.authorLink"
               text={t('quote.settings.author_link')}
               element=".other"
               disabled={!authorDetails}
             />
             <Checkbox
-              name="authorImg"
+              name="quote.authorImage"
               text={t('quote.settings.author_img')}
               element=".other"
               disabled={!authorDetails}

@@ -1,33 +1,30 @@
-import { readJSON, writeJSON, type PackHandler } from '@/features/marketplace/api/types';
-import { showReminder } from '@/features/marketplace/api/handlers/reminder';
-import {
-  clearSettings,
-  getRawSetting,
-  rawSettingKeys,
-  removeRawSetting,
-  setRawSetting,
-} from '@/lib/settings';
-
-type Backup = { name: string; value: string | null }[];
+import type { PackHandler } from '@/features/marketplace/api/types';
+import { getLibrary, updateLibrary } from '@/features/marketplace/library';
+import { settingsStore } from '@/lib/settings';
+import { legacySettings, stringify } from '@/lib/settings/legacy';
+import { showReminder } from '@/lib/ui';
 
 export const settingsHandler: PackHandler = {
   install: (pack) => {
-    removeRawSetting('backup_settings');
-    const backup: Backup = rawSettingKeys().map((name) => ({
-      name,
-      value: getRawSetting(name),
-    }));
-    writeJSON('backup_settings', backup);
-
-    for (const [key, value] of Object.entries(pack.settings ?? {})) setRawSetting(key, value);
+    const current = settingsStore.getState();
+    updateLibrary({ presetBackup: getLibrary().presetBackup ?? current });
+    const preset = legacySettings(stringify(pack.settings ?? {}));
+    settingsStore.replace(
+      Object.fromEntries(
+        Object.entries(current).map(([section, value]) => [
+          section,
+          { ...value, ...(preset[section as keyof typeof preset] ?? {}) },
+        ]),
+      ),
+    );
     showReminder();
     return {};
   },
 
   uninstall: () => {
-    const backup = readJSON<Backup>('backup_settings', []);
-    clearSettings();
-    for (const { name, value } of backup) setRawSetting(name, value ?? '');
+    const { presetBackup } = getLibrary();
+    if (presetBackup) settingsStore.replace(presetBackup);
+    updateLibrary({ presetBackup: null });
     showReminder();
     return {};
   },

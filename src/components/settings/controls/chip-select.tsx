@@ -3,30 +3,28 @@ import { MdCheck, MdClose, MdExpandMore } from 'react-icons/md';
 import { Popover as PopoverPrimitive } from 'radix-ui';
 import { cn } from 'cn';
 import { useT } from '@/lib/i18n';
-import { setRawSetting, useRawSetting } from '@/lib/settings';
 import { fieldLabel } from '@/components/settings/controls/control';
 
 type Option = { name: string; count?: number };
 type Props = {
   label?: string;
   options: Option[];
-  name?: string;
+  value: string[];
   onChange?: (selected: string[]) => void;
 };
 
 const capitalise = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
-export function ChipSelect({ label, options, name = 'apiCategories', onChange }: Props) {
+export function ChipSelect({ label, options, value, onChange }: Props) {
   const t = useT();
-  const stored = useRawSetting(name);
-  const selected = stored ? stored.split(',') : [];
+  const [selected, setSelected] = useState(value);
   const [open, setOpen] = useState(false);
 
   const toggle = (option: string) => {
     const next = selected.includes(option)
       ? selected.filter((item) => item !== option)
       : [...selected, option];
-    setRawSetting(name, next.join(','));
+    setSelected(next);
     onChange?.(next);
   };
 
@@ -40,7 +38,7 @@ export function ChipSelect({ label, options, name = 'apiCategories', onChange }:
             tabIndex={0}
             aria-haspopup="listbox"
             aria-expanded={open}
-            aria-label={label || name}
+            aria-label={label}
             className="flex min-h-14 cursor-pointer items-center justify-between rounded-[12px] border border-modal-active bg-modal px-4 text-glass-foreground transition-all duration-200 outline-none hover:border-glass-foreground focus-visible:ring-3 focus-visible:ring-brand"
           >
             <div className="min-w-0 flex-1 py-2">

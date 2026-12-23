@@ -75,7 +75,7 @@ export function LanguageOptions() {
         </div>
       </div>
       <div className="mb-4">
-        <Checkbox name="localeFormatting" text={t('settings.language.locale_formatting')} />
+        <Checkbox name="app.localeFormatting" text={t('settings.language.locale_formatting')} />
       </div>
       <div className="mb-4 flex items-center justify-between">
         <SearchInput
@@ -101,7 +101,7 @@ export function LanguageOptions() {
         </button>
       )}
       <div className="pb-[50px]">
-        <Radio name="language" options={shown} element=".other" />
+        <Radio name="app.language" options={shown} element=".other" />
       </div>
     </>
   );

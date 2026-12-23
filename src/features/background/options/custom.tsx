@@ -21,17 +21,16 @@ import { Checkbox } from '@/components/settings/controls/checkbox';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { FileUpload } from '@/components/settings/controls/file-upload';
 import { useT } from '@/lib/i18n';
-import { setRawSetting, useRawSetting } from '@/lib/settings';
+import { useSetting } from '@/lib/settings';
 import {
   addBackground,
   type CustomBackground as Background,
   deleteBackground,
   deleteMultipleBackgrounds,
   getAllBackgroundsWithMetadata,
-  migrateFromLocalStorage,
   updateBackgroundMetadata,
 } from '@/features/background/api/custom-background-db';
-import { QueueManager } from '@/lib/background-queue';
+import { backgroundState } from '@/features/background/state';
 import {
   extractVideoThumbnail,
   formatBytes,
@@ -94,7 +93,7 @@ const loader = (lines: ReactNode[]) => (
 
 export function CustomSettings() {
   const t = useT();
-  const sort = useRawSetting('customImageSort') || 'date_desc';
+  const sort = useSetting('background.customSort');
   const [backgrounds, setBackgrounds] = useState<Background[]>([]);
   const [pending, setPending] = useState<File[]>([]);
   const [tagging, setTagging] = useState(false);
@@ -106,15 +105,6 @@ export function CustomSettings() {
   const [quota, setQuota] = useState(fallbackLimit);
   const dragDepth = useRef(0);
 
-  const publish = (list: Background[]) => {
-    setBackgrounds(list);
-    try {
-      setRawSetting('customBackground', JSON.stringify(list.map((bg) => bg.url)));
-    } catch {
-      setRawSetting('customBackgroundCount', list.length.toString());
-    }
-  };
-
   useEffect(() => {
     navigator.storage
       ?.estimate?.()
@@ -125,7 +115,6 @@ export function CustomSettings() {
   useEffect(() => {
     const load = async () => {
       try {
-        await migrateFromLocalStorage();
         const list = await getAllBackgroundsWithMetadata();
         setBackgrounds(list);
 
@@ -205,7 +194,7 @@ export function CustomSettings() {
       try {
         const { dataUrl, metadata } = await prepare(file, folder);
         await addBackground({ url: dataUrl, uploadDate: Date.now(), thumbnail: null, ...metadata });
-        publish(await getAllBackgroundsWithMetadata());
+        setBackgrounds(await getAllBackgroundsWithMetadata());
         setProgress({ current: index + 1, total: files.length });
       } catch (error) {
         if ((error as Error).message === 'no_storage') {
@@ -254,10 +243,7 @@ export function CustomSettings() {
   };
 
   const showBackground = (bg: Background) => {
-    if (bg.id !== undefined) {
-      const queue = new QueueManager<number | undefined>('customQueue', 3);
-      queue.setQueue([bg.id, ...queue.getQueue().filter((id) => id !== bg.id)]);
-    }
+    backgroundState.setState({ next: bg.id ?? null });
     requestNewBackground();
   };
 
@@ -269,7 +255,7 @@ export function CustomSettings() {
   const change = async (action: () => Promise<unknown>, message?: string) => {
     try {
       await action();
-      publish(await getAllBackgroundsWithMetadata());
+      setBackgrounds(await getAllBackgroundsWithMetadata());
       if (message) toast(message);
     } catch (error) {
       console.error('Error changing backgrounds:', error);
@@ -441,7 +427,7 @@ export function CustomSettings() {
           </div>
           <div className="flex items-center">
             <Dropdown
-              name="customImageSort"
+              name="background.customSort"
               items={sorts.map(([value, key]) => ({
                 value,
                 text: t(`background.settings.source.sort.options.${key}`),
@@ -609,8 +595,8 @@ export function CustomSettings() {
 
       {hasVideo && (
         <>
-          <Checkbox name="backgroundVideoLoop" text={t('background.settings.source.loop_video')} />
-          <Checkbox name="backgroundVideoMute" text={t('background.settings.source.mute_video')} />
+          <Checkbox name="background.videoLoop" text={t('background.settings.source.loop_video')} />
+          <Checkbox name="background.videoMute" text={t('background.settings.source.mute_video')} />
         </>
       )}
 

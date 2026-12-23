@@ -17,11 +17,6 @@
   },
   "background": {
     "settings": {
-      "api": {
-        "description": "Opcijas attēla iegūšanai no ārēja pakalpojuma (API)",
-        "title": "API iestatījumi"
-      },
-      "categories": "Kategorijas",
       "display": {
         "description": "Mainīt, kā tiek ielādēts fons un fotogrāfijas informācija",
         "title": "Attēlošana"
@@ -88,11 +83,6 @@
           "random_gradient": "Nejaušs gradients"
         },
         "title": "Veids"
-      },
-      "unsplash": {
-        "collection_id": "Kolekcijas ID",
-        "description": "Izvēlieties kolekciju(as), kuras vēlaties izmantot savam fonam",
-        "title": "Unsplash kolekcija(s)"
       }
     },
     "widget": {

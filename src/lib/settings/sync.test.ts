@@ -7,13 +7,15 @@ const settle = async () => {
   await vi.advanceTimersByTimeAsync(0);
 };
 
-async function start(local: Record<string, string>, synced: Record<string, string> = {}) {
-  for (const [key, value] of Object.entries(local)) localStorage.setItem(key, value);
+async function start(local: Record<string, unknown> = {}, synced: Record<string, unknown> = {}) {
+  await fakeBrowser.storage.local.set(local);
   await fakeBrowser.storage.sync.set(synced);
   vi.resetModules();
   const settings = await import('@/lib/settings');
-  await settings.initSettings();
-  await settings.startSync();
+  const { initSettings } = await import('@/lib/settings/init');
+  const { startSync } = await import('@/lib/settings/sync');
+  await initSettings();
+  await startSync();
   return settings;
 }
 
@@ -29,48 +31,60 @@ afterEach(() => {
 
 describe('settings sync', () => {
   it('does nothing until it is turned on', async () => {
-    const settings = await start({ theme: 'dark' });
-    settings.setRawSetting('theme', 'light');
+    const settings = await start();
+    settings.setSetting('app.theme', 'light');
     await settle();
     expect(await remote()).toEqual({});
   });
 
   it('uploads this device when nothing has been synced yet, skipping local-only settings', async () => {
-    const settings = await start({ theme: 'dark', installed: '[]', zoomClock: '120' });
-    settings.setRawSetting('syncSettings', 'true');
+    const settings = await start({ 'settings:time': { zoom: 120 } });
+    settings.setSetting('app.sync', true);
     await settle();
-    expect(await remote()).toEqual({ 'sync:theme': 'dark', 'sync:zoomClock': '120' });
+    const synced = await remote();
+    expect(synced['sync:time.zoom']).toBe(120);
+    expect(synced).not.toHaveProperty('sync:app.sync');
+    expect(synced).not.toHaveProperty('sync:experimental.enabled');
   });
 
   it('adopts settings synced from another device when turned on', async () => {
-    const settings = await start({ theme: 'dark', zoomClock: '120' }, { 'sync:theme': 'light' });
-    settings.setRawSetting('syncSettings', 'true');
+    const settings = await start(
+      { 'settings:app': { theme: 'dark' } },
+      { 'sync:app.theme': 'light' },
+    );
+    settings.setSetting('app.sync', true);
     await settle();
-    expect(settings.settingsStore.getState().raw.theme).toBe('light');
-    expect(localStorage.getItem('theme')).toBe('light');
-    expect(await remote()).toEqual({ 'sync:theme': 'light', 'sync:zoomClock': '120' });
+    expect(settings.getSetting('app.theme')).toBe('light');
+    expect((await remote())['sync:app.theme']).toBe('light');
   });
 
   it('sends local changes and receives remote ones without echoing them back', async () => {
-    const settings = await start({ syncSettings: 'true', theme: 'dark' }, { 'sync:theme': 'dark' });
+    const settings = await start(
+      { 'settings:app': { sync: true, theme: 'dark' } },
+      { 'sync:app.theme': 'dark' },
+    );
+    await settle();
     const set = vi.spyOn(fakeBrowser.storage.sync, 'set');
 
-    settings.setRawSetting('theme', 'light');
+    settings.setSetting('app.theme', 'light');
     await settle();
-    expect(await remote()).toEqual({ 'sync:theme': 'light' });
+    expect((await remote())['sync:app.theme']).toBe('light');
 
     set.mockClear();
-    await fakeBrowser.storage.sync.set({ 'sync:theme': 'dark', 'sync:installed': '["x"]' });
+    await fakeBrowser.storage.sync.set({ 'sync:app.theme': 'dark' });
     await settle();
-    expect(settings.settingsStore.getState().raw.theme).toBe('dark');
-    expect(settings.settingsStore.getState().raw.installed).toBeUndefined();
+    expect(settings.getSetting('app.theme')).toBe('dark');
     expect(set).toHaveBeenCalledTimes(1);
   });
 
   it('does not wipe other devices when this one is reset', async () => {
-    const settings = await start({ syncSettings: 'true', theme: 'dark' }, { 'sync:theme': 'dark' });
-    settings.clearSettings();
+    const settings = await start(
+      { 'settings:app': { sync: true, theme: 'dark' } },
+      { 'sync:app.theme': 'dark' },
+    );
     await settle();
-    expect(await remote()).toEqual({ 'sync:theme': 'dark' });
+    settings.resetSection('app');
+    await settle();
+    expect((await remote())['sync:app.theme']).toBe('dark');
   });
 });

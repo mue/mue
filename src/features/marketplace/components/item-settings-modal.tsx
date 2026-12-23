@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { MdCancel, MdCheckCircle, MdClose, MdRefresh, MdWarning } from 'react-icons/md';
 import Modal from 'react-modal';
 import { useDebouncedCallback } from 'use-debounce';
@@ -11,78 +12,49 @@ import { Slider } from '@/components/settings/controls/slider';
 import { Switch } from '@/components/settings/controls/switch';
 import { API_URL } from '@/config/constants';
 import { useT } from '@/lib/i18n';
-import { refreshAPIPackCache } from '@/features/background/api/photo-pack-api';
+import { forgetAPIPack, refreshAPIPackCache } from '@/features/background/api/photo-pack-api';
+import { getLibrary, updateLibrary, type PackSettings } from '@/features/marketplace/library';
+import { fetchJSON } from '@/lib/query';
 import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
 import type { MarketplaceItem, SettingsField } from '@/features/marketplace/types';
-import { getRawSetting, setRawSetting } from '@/lib/settings';
 
 type Props = { pack: MarketplaceItem; isOpen: boolean; onClose: () => void; isEnabled: boolean };
-type Values = Record<string, unknown>;
+type Category = { name: string; count?: number };
 
-const settingsKey = (id?: string) => `photopack_settings_${id}`;
 const instant = ['dropdown', 'switch', 'slider', 'chipselect'];
 const divider = 'border-black/10 dark:border-white/10';
-
-const markReady = (id: string | undefined, ready: boolean) => {
-  const list: (string | undefined)[] = JSON.parse(getRawSetting('api_packs_ready') || '[]');
-  const listed = list.includes(id);
-  if (ready && !listed) setRawSetting('api_packs_ready', JSON.stringify([...list, id]));
-  if (!ready && listed) {
-    setRawSetting('api_packs_ready', JSON.stringify(list.filter((entry) => entry !== id)));
-  }
-};
 
 export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
   const t = useT();
   const fields = pack.settings_schema ?? [];
-  const [values, setValues] = useState<Values>(() =>
-    JSON.parse(getRawSetting(settingsKey(pack.id)) || '{}'),
-  );
-  const [categories, setCategories] = useState<Record<string, { name: string }[]>>({});
+  const id = pack.id ?? pack.name;
+  const [values, setValues] = useState<PackSettings>(() => getLibrary().packSettings[id] ?? {});
   const [refreshing, setRefreshing] = useState(false);
+  const needsCategories = fields.some(
+    (field) => field.dynamic && field.options_source === 'api:categories',
+  );
+  const { data: categories = [] } = useQuery({
+    queryKey: ['images', 'categories'],
+    queryFn: ({ signal }) => fetchJSON<Category[]>(`${API_URL}/images/categories`, { signal }),
+    enabled: isOpen && needsCategories,
+    staleTime: 60 * 60 * 1000,
+  });
 
   const missing = fields.filter((field) => field.required && !values[field.key]);
   const ready = missing.length === 0;
 
-  useEffect(() => {
-    if (fields.length) markReady(pack.id, ready);
-  }, [pack.id, fields.length, ready]);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    (pack.settings_schema ?? [])
-      .filter((field) => field.dynamic && field.options_source === 'api:categories')
-      .forEach(async (field) => {
-        try {
-          const response = await fetch(`${API_URL}/images/categories`, {
-            signal: controller.signal,
-          });
-          const list = await response.json();
-          setCategories((current) => ({ ...current, [field.key]: list }));
-        } catch (error) {
-          if (!controller.signal.aborted) console.error('Failed to load categories:', error);
-        }
-      });
-    return () => controller.abort();
-  }, [pack.settings_schema]);
-
   const refresh = async () => {
     setRefreshing(true);
-    await refreshAPIPackCache(pack.id ?? pack.name);
+    await refreshAPIPackCache(id);
     setRefreshing(false);
   };
   const refreshLater = useDebouncedCallback(refresh, 500);
 
   const change = (field: SettingsField, value: unknown) => {
-    const next = { ...values, [field.key]: field.secure ? btoa(String(value)) : value };
+    const next = { ...values, [field.key]: field.secure ? btoa(String(value)) : String(value) };
     setValues(next);
-    setRawSetting(settingsKey(pack.id), JSON.stringify(next));
-
-    const cache = JSON.parse(getRawSetting('api_pack_cache') || '{}');
-    if (pack.id && cache[pack.id]) {
-      delete cache[pack.id];
-      setRawSetting('api_pack_cache', JSON.stringify(cache));
-    }
+    updateLibrary({ packSettings: { ...getLibrary().packSettings, [id]: next } });
+    forgetAPIPack(id);
 
     refreshLater.cancel();
     if (instant.includes(field.type)) refresh();
@@ -91,15 +63,15 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
 
   const render = (field: SettingsField) => {
     const stored = values[field.key];
-    const value = field.secure && stored ? atob(String(stored)) : (stored ?? field.default);
-    const name = `${pack.id}_${field.key}`;
+    const value = field.secure && stored ? atob(stored) : (stored ?? field.default);
+    const name = `${id}_${field.key}`;
 
     switch (field.type) {
       case 'dropdown':
         return (
           <Dropdown
             label={field.label}
-            name={name}
+            value={String(value ?? '')}
             items={(field.options ?? []).map((option) => ({
               value: option.value,
               text: option.label,
@@ -111,12 +83,8 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
         return (
           <ChipSelect
             label={field.label}
-            name={name}
-            options={
-              field.dynamic
-                ? (categories[field.key] ?? [])
-                : ((field.options ?? []) as unknown as { name: string }[])
-            }
+            value={value ? String(value).split(',') : []}
+            options={field.dynamic ? categories : ((field.options ?? []) as unknown as Category[])}
             onChange={(next) => change(field, next)}
           />
         );
@@ -145,12 +113,18 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
           </div>
         );
       case 'switch':
-        return <Switch name={name} text={field.label} onChange={(next) => change(field, next)} />;
+        return (
+          <Switch
+            value={String(value) === 'true'}
+            text={field.label}
+            onChange={(next) => change(field, next)}
+          />
+        );
       case 'slider':
         return (
           <Slider
             title={field.label}
-            name={name}
+            value={Number(value ?? field.min ?? 0)}
             min={field.min || 0}
             max={field.max || 100}
             step={field.step || 1}

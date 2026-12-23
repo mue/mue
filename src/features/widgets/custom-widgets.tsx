@@ -1,6 +1,5 @@
 import { cn } from 'cn';
-import { useRawSetting } from '@/lib/settings';
-import type { CustomWidget } from '@/features/widgets/custom-widget-list';
+import { useSetting } from '@/lib/settings';
 
 const corners: Record<string, string> = {
   'top-left': 'top-5 left-5',
@@ -9,16 +8,8 @@ const corners: Record<string, string> = {
   'bottom-right': 'right-5 bottom-5',
 };
 
-const parse = (raw: string | undefined): CustomWidget[] => {
-  try {
-    return JSON.parse(raw || '[]');
-  } catch {
-    return [];
-  }
-};
-
 export function CustomWidgets({ centered = false }: { centered?: boolean }) {
-  const widgets = parse(useRawSetting('customWidgets')).filter(
+  const widgets = useSetting('widgets.custom').filter(
     (widget) => (widget.position === 'center') === centered,
   );
 

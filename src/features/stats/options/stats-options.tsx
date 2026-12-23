@@ -21,7 +21,9 @@ import {
 } from '@/features/stats/api/achievements';
 import { clearEventLog } from '@/features/stats/api/event-log';
 import { initialProgress } from '@/features/stats/api/progress';
-import { setSetting, useRawSetting, useSetting } from '@/lib/settings';
+import { useStore } from 'zustand';
+import { statsStore } from '@/features/stats/api/store';
+import { uiStore } from '@/lib/ui';
 import { saveFile } from '@/utils/save-file';
 import { ClearModal } from '@/features/stats/options/clear-modal';
 import { Dashboard } from '@/features/stats/options/dashboard';
@@ -63,20 +65,22 @@ function Achievement({ id, achieved, timestamp }: CheckedAchievement) {
 
 export function Stats() {
   const t = useT();
-  const stats = useSetting('statsData');
-  const progress = { ...initialProgress(), ...useSetting('statsProgress') };
+  const stats = useStore(statsStore, (state) => state.data);
+  const progress = { ...initialProgress(), ...useStore(statsStore, (state) => state.progress) };
   const [showLocked, setShowLocked] = useState(false);
-  const preview = useRawSetting('welcomePreview') === 'true';
+  const preview = useStore(uiStore, (state) => state.welcome === 'preview');
   const [clearing, setClearing] = useState(false);
   const achievements = checkAchievements(stats);
   const unlocked = achievements.filter((achievement) => achievement.achieved);
   const locked = achievements.filter((achievement) => !achievement.achieved);
 
   const reset = () => {
-    setSetting('statsData', {});
-    setSetting('achievements', []);
-    setSetting('achievementTimestamps', {});
-    setSetting('statsProgress', initialProgress());
+    statsStore.setState({
+      data: {},
+      achievements: [],
+      achievementTimestamps: {},
+      progress: initialProgress(),
+    });
     clearEventLog().catch((error) => console.error('Failed to clear the stats log', error));
     setClearing(false);
     toast(t('toasts.stats_reset'));

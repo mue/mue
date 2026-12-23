@@ -39,6 +39,7 @@ export type MarketplaceItem = {
   in_collections?: { name: string; display_name?: string }[];
   photos?: unknown[];
   quotes?: unknown[];
+  noAuthorImg?: boolean;
 };
 
 export const typeKeys: Record<string, 'photo_packs' | 'quote_packs' | 'preset_settings'> = {

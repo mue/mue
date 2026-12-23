@@ -10,12 +10,12 @@ import { NavbarPopup, PopupTitle, popupButton } from '@/features/navbar/componen
 
 export function Notes() {
   const t = useT();
-  const notes = useSetting('notes');
-  const pinned = useSetting('notesPinned');
+  const notes = useSetting('navbar.notes.text');
+  const pinned = useSetting('navbar.notes.pinned');
 
   const pin = () => {
     postEvent('feature', 'Notes pin');
-    setSetting('notesPinned', !pinned);
+    setSetting('navbar.notes.pinned', !pinned);
   };
 
   const copy = () => {
@@ -55,7 +55,7 @@ export function Notes() {
           className="glass! max-h-[65vh]! w-[200px]! rounded-[12px]! border-none! p-[15px]! placeholder:text-[#636e72]!"
           placeholder={t('navbar.widget.notes.placeholder')}
           value={notes}
-          onChange={(event) => setSetting('notes', event.target.value)}
+          onChange={(event) => setSetting('navbar.notes.text', event.target.value)}
           minRows={5}
         />
       </div>

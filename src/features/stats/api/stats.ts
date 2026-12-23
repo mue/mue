@@ -1,6 +1,7 @@
 import { toast } from 'react-toastify';
 import { t } from '@/lib/i18n';
-import { getSetting, setSetting, type StatsData } from '@/lib/settings';
+import { getAppState } from '@/lib/app-state';
+import { statsStore, type StatsData } from '@/features/stats/api/store';
 import { achievementText, newAchievements } from '@/features/stats/api/achievements';
 import { logEvent } from '@/features/stats/api/event-log';
 import {
@@ -18,11 +19,11 @@ export const currentTabId = () => tabId;
 
 export const getProgress = (): StatsProgress => ({
   ...initialProgress(),
-  ...getSetting('statsProgress'),
+  ...statsStore.getState().progress,
 });
 
 function announceAchievements(stats: StatsData) {
-  if (getSetting('showWelcome')) return;
+  if (getAppState().showWelcome) return;
   for (const achievement of newAchievements(stats)) {
     const { name } = achievementText(achievement.id);
     toast.info(`🏆 ${t('toasts.achievement_unlocked', { name })}`, quiet);
@@ -30,15 +31,15 @@ function announceAchievements(stats: StatsData) {
 }
 
 function record(type: string, name: string, stats: StatsData) {
-  setSetting('statsData', stats);
+  statsStore.setState({ data: stats });
   announceAchievements(stats);
 
   const now = new Date();
   const streaked = updateStreak(getProgress(), now);
   const xp = xpForEvent(type, name, streaked.streak.current);
   const { progress, levelled } = addXp(streaked, xp);
-  setSetting('statsProgress', progress);
-  if (levelled && !getSetting('showWelcome')) {
+  statsStore.setState({ progress });
+  if (levelled && !getAppState().showWelcome) {
     toast.info(`🎉 ${t('toasts.level_up', { level: progress.level })}`, quiet);
   }
 
@@ -49,12 +50,12 @@ function record(type: string, name: string, stats: StatsData) {
 
 export function postEvent(type: string, name: string) {
   const value = name.toLowerCase().replaceAll(' ', '-');
-  const stats = getSetting('statsData');
+  const stats = statsStore.getState().data;
   const events = typeof stats[type] === 'object' ? stats[type] : {};
   record(type, value, { ...stats, [type]: { ...events, [value]: (events[value] ?? 0) + 1 } });
 }
 
 export function tabLoad() {
-  const stats = getSetting('statsData');
+  const stats = statsStore.getState().data;
   record('tab-load', 'new-tab', { ...stats, 'tabs-opened': (stats['tabs-opened'] ?? 0) + 1 });
 }

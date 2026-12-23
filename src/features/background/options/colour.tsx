@@ -3,17 +3,14 @@ import ColorPicker from 'react-best-gradient-color-picker';
 import { toast } from 'react-toastify';
 import { Action, Content, Row } from '@/components/settings/settings-item';
 import { useT } from '@/lib/i18n';
-import { setRawSetting, useRawSetting } from '@/lib/settings';
+import { schema, setSetting, useSetting } from '@/lib/settings';
 
-const fallback = 'rgba(0, 0, 0, 100)';
+const fallback = schema.background.colour;
 
 export function ColourSettings() {
   const t = useT();
-  const colour = useRawSetting('customBackgroundColour') || fallback;
-
-  const change = (value: string) => {
-    setRawSetting('customBackgroundColour', value);
-  };
+  const colour = useSetting('background.colour');
+  const change = (value: string) => setSetting('background.colour', value);
 
   return (
     <Row final>

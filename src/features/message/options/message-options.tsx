@@ -5,7 +5,8 @@ import { Action, Content, Row } from '@/components/settings/settings-item';
 import { Header } from '@/components/settings/header';
 import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
 import { useT } from '@/lib/i18n';
-import { setRawSetting, setSetting, useSetting } from '@/lib/settings';
+import { setSetting, useSetting } from '@/lib/settings';
+import { showReminder } from '@/lib/ui';
 import { emptyNewMessage, subtitleStyle, titleStyle } from '@/components/classes';
 
 const badge =
@@ -13,20 +14,20 @@ const badge =
 
 export function MessageOptions() {
   const t = useT();
-  const messages = useSetting('messages');
+  const messages = useSetting('message.messages');
 
-  const add = () => setSetting('messages', [...messages, '']);
+  const add = () => setSetting('message.messages', [...messages, '']);
   const remove = (index: number) =>
     setSetting(
-      'messages',
+      'message.messages',
       messages.filter((_, position) => position !== index),
     );
   const edit = (index: number, text: string) => {
     setSetting(
-      'messages',
+      'message.messages',
       messages.map((message, position) => (position === index ? text : message)),
     );
-    setRawSetting('showReminder', 'true');
+    showReminder();
   };
 
   const addButton = (
@@ -37,11 +38,11 @@ export function MessageOptions() {
     <>
       <Header
         title={t('message.settings.title')}
-        setting="message"
+        setting="message.enabled"
         element=".message"
         visibilityToggle
       />
-      <PreferencesWrapper setting="message" zoomSetting="zoomMessage" visibilityToggle>
+      <PreferencesWrapper setting="message.enabled" zoomSetting="message.zoom" visibilityToggle>
         <Row final>
           <Content title={t('message.settings.messages')} />
           <Action>{addButton}</Action>

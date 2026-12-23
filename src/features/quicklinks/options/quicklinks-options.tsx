@@ -20,16 +20,12 @@ import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
 import { Section } from '@/components/settings/section';
 import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
-import { getSetting, setSetting, useSetting } from '@/lib/settings';
+import { setSetting, useSetting, type PathOf } from '@/lib/settings';
 import { getTitleFromUrl } from '@/utils/get-title-from-url';
 import { isValidUrl } from '@/utils/is-valid-url';
 import { BookmarkService } from '@/features/quicklinks/api/bookmark-service';
 import { SortableList, type Link } from '@/features/quicklinks/options/components/sortable-list';
 import { emptyNewMessage, subtitleStyle, titleStyle } from '@/components/classes';
-
-const updateConfig = (changes: Record<string, unknown>) => {
-  setSetting('quicklinks_config', { ...getSetting('quicklinks_config'), ...changes });
-};
 
 function SyncSection() {
   const t = useT();
@@ -40,12 +36,7 @@ function SyncSection() {
     setSyncing(true);
     setStatus(t('quicklinks.settings.bookmark_sync.syncing'));
     try {
-      if (!getSetting('quicklinks_config').bookmarkSyncEnabled) {
-        setSetting('quicklinks_config', {
-          ...getSetting('quicklinks_config'),
-          bookmarkSyncEnabled: true,
-        });
-      }
+      setSetting('quicklinks.bookmarkSync.enabled', true);
 
       if (
         !(await BookmarkService.checkPermissions()) &&
@@ -83,14 +74,8 @@ function SyncSection() {
         />
         <Action>
           <Checkbox
-            name="quicklinks_bookmarkSyncEnabled"
+            name="quicklinks.bookmarkSync.enabled"
             text={t('quicklinks.settings.bookmark_sync.enable')}
-            onChange={(value: boolean) =>
-              setSetting('quicklinks_config', {
-                ...getSetting('quicklinks_config'),
-                bookmarkSyncEnabled: value,
-              })
-            }
           />
         </Action>
       </Row>
@@ -122,16 +107,16 @@ type Props = {
 
 export function QuickLinksOptions({ currentSubSection, onSubSectionChange, sectionName }: Props) {
   const t = useT();
-  const stored = useSetting('quicklinks');
+  const stored = useSetting('quicklinks.links');
   const links = (Array.isArray(stored) ? stored : []) as Link[];
-  const enabled = useSetting('quicklinksenabled');
+  const enabled = useSetting('quicklinks.enabled');
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<Link | null>(null);
   const [urlError, setUrlError] = useState('');
   const [iconError, setIconError] = useState('');
 
   const save = (next: Link[]) => {
-    setSetting('quicklinks', next);
+    setSetting('quicklinks.links', next);
   };
 
   const close = () => {
@@ -241,9 +226,9 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
     />
   );
 
-  const wrap = (children: ReactNode, zoomSetting?: string) => (
+  const wrap = (children: ReactNode, zoomSetting?: PathOf<number>) => (
     <PreferencesWrapper
-      setting="quicklinksenabled"
+      setting="quicklinks.enabled"
       visibilityToggle={false}
       zoomSetting={zoomSetting}
     >
@@ -267,7 +252,7 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
               <Action>
                 <Dropdown
                   label={t('quicklinks.settings.style.title')}
-                  name="quickLinksStyle"
+                  name="quicklinks.style"
                   items={[
                     {
                       value: 'card',
@@ -297,8 +282,7 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
               <Action>
                 <Dropdown
                   label={t('quicklinks.settings.layout_mode.title')}
-                  name="quicklinks_layoutMode"
-                  onChange={(value: string) => updateConfig({ layoutMode: value })}
+                  name="quicklinks.layout"
                   items={[
                     {
                       value: 'flex',
@@ -316,8 +300,7 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
                 />
                 <Dropdown
                   label={t('quicklinks.settings.grid.columns')}
-                  name="quicklinks_gridColumns"
-                  onChange={(value: string) => updateConfig({ gridColumns: value })}
+                  name="quicklinks.gridColumns"
                   items={[
                     {
                       value: 'auto',
@@ -328,8 +311,7 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
                 />
                 <Dropdown
                   label={t('quicklinks.settings.grid.rows')}
-                  name="quicklinks_gridRows"
-                  onChange={(value: string) => updateConfig({ gridRows: value })}
+                  name="quicklinks.gridRows"
                   items={[
                     {
                       value: 'auto',
@@ -341,7 +323,7 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
               </Action>
             </Row>
           </>,
-          'zoomQuicklinks',
+          'quicklinks.zoom',
         )}
       </>
     );
@@ -358,8 +340,8 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
               subtitle={t('quicklinks.settings.description')}
             />
             <Action>
-              <Checkbox name="quicklinksnewtab" text={t('quicklinks.settings.open_new')} />
-              <Checkbox name="quicklinkstooltip" text={t('quicklinks.settings.tooltip')} />
+              <Checkbox name="quicklinks.newTab" text={t('quicklinks.settings.open_new')} />
+              <Checkbox name="quicklinks.tooltip" text={t('quicklinks.settings.tooltip')} />
             </Action>
           </Row>,
         )}
@@ -379,11 +361,9 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
             />
             <Action>
               <Checkbox
-                name="quicklinks_groupingEnabled"
+                name="quicklinks.grouping.enabled"
                 text={t('quicklinks.settings.grouping.enable')}
-                onChange={(value: boolean) =>
-                  updateConfig({ groupingEnabled: value, showGroupHeaders: value })
-                }
+                onChange={(value: boolean) => setSetting('quicklinks.grouping.showHeaders', value)}
               />
             </Action>
           </Row>,
@@ -415,11 +395,11 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
     <>
       <Header
         title={t('quicklinks.settings.title')}
-        setting="quicklinksenabled"
+        setting="quicklinks.enabled"
         element=".quicklinks-container"
         visibilityToggle
       />
-      <PreferencesWrapper setting="quicklinksenabled" visibilityToggle>
+      <PreferencesWrapper setting="quicklinks.enabled" visibilityToggle>
         {(
           [
             ['appearance', 'appearance', <MdOutlineStyle key="icon" />],

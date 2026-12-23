@@ -7,7 +7,10 @@ import { useT } from '@/lib/i18n';
 import { useMarketplaceInstall } from '@/features/marketplace/hooks/use-marketplace-install';
 import { Lightbox } from '@/features/marketplace/components/lightbox';
 import type { MarketplaceItem } from '@/features/marketplace/types';
-import { getRawSetting, useRawSetting } from '@/lib/settings';
+import { useStore } from 'zustand';
+import { useSetting } from '@/lib/settings';
+import { appState } from '@/lib/app-state';
+import { getLibrary } from '@/features/marketplace/library';
 import { emptyItems, emptyMessage, subtitleStyle } from '@/components/classes';
 
 type Crumb = { label: string; href?: string; clickable?: boolean };
@@ -43,7 +46,7 @@ const resolvedTheme = (theme: string) =>
       : 'light'
     : theme;
 
-const readInstalled = (): MarketplaceItem[] => JSON.parse(getRawSetting('installed') || '[]');
+const readInstalled = (): MarketplaceItem[] => getLibrary().installed;
 
 const itemPath = (deep: NonNullable<DeepLink>) => {
   if (deep.category && deep.category !== 'all') return categoryPaths[deep.category] || 'packs';
@@ -69,9 +72,9 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
   const [loaded, setLoaded] = useState<string | null>(null);
   const [lightbox, setLightbox] = useState<string | null>(null);
   const { installItem, uninstallItem } = useMarketplaceInstall();
-  const offlineMode = useRawSetting('offlineMode') === 'true';
-  const preview = useRawSetting('showWelcome') === 'true';
-  const theme = resolvedTheme(useRawSetting('theme') || 'auto');
+  const offlineMode = useSetting('app.offlineMode');
+  const preview = useStore(appState, (state) => state.showWelcome);
+  const theme = resolvedTheme(useSetting('app.theme'));
 
   const src = frameUrl(category, deepLinkData, `${preview ? '&preview=true' : ''}&theme=${theme}`);
 

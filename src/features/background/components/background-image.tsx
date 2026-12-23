@@ -11,14 +11,12 @@ type Props = {
   ref: Ref<HTMLDivElement>;
   hidden: boolean;
   photoInfo?: PhotoInfo;
-  currentAPI?: string;
-  url?: string;
 };
 
-export function BackgroundImage({ ref, hidden, photoInfo, currentAPI, url }: Props) {
+export function BackgroundImage({ ref, hidden, photoInfo }: Props) {
   const t = useT();
   const navigate = useNavigate();
-  const custom = useSetting('backgroundType') === 'custom';
+  const custom = useSetting('background.type') === 'custom';
   const [empty, setEmpty] = useState(false);
 
   useEffect(() => {
@@ -59,9 +57,7 @@ export function BackgroundImage({ ref, hidden, photoInfo, currentAPI, url }: Pro
           </button>
         </div>
       )}
-      {photoInfo?.credit && !hidden && (
-        <PhotoInformation info={photoInfo} api={currentAPI} url={url} />
-      )}
+      {photoInfo?.credit && !hidden && <PhotoInformation info={photoInfo} />}
     </>
   );
 }

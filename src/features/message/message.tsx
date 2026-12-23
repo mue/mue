@@ -6,9 +6,9 @@ function pickRandom(messages: string[]) {
 }
 
 export function Message() {
-  const enabled = useSetting('message');
-  const zoom = useSetting('zoomMessage');
-  const messages = useSetting('messages');
+  const enabled = useSetting('message.enabled');
+  const zoom = useSetting('message.zoom');
+  const messages = useSetting('message.messages');
   const [text] = useState(() => pickRandom(messages));
 
   if (!enabled || !text) return null;

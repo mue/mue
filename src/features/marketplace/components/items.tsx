@@ -1,10 +1,10 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useMemo, useState, type CSSProperties } from 'react';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { cn } from 'cn';
 import { useT } from '@/lib/i18n';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { ItemCard, type CardProps } from '@/features/marketplace/components/item-card';
-import { getRawSetting } from '@/lib/settings';
+import { useInstalled } from '@/features/marketplace/library';
 
 const categories = {
   quotes: 'quote_packs',
@@ -22,11 +22,6 @@ const matches = (item: MarketplaceItem, filter: string, category: Category) => {
     item.type?.toLowerCase().includes(needle);
   return category === 'all' ? text : text && item.type === categories[category];
 };
-
-const installedNames = () =>
-  new Set(
-    (JSON.parse(getRawSetting('installed') || '[]') as MarketplaceItem[]).map((item) => item.name),
-  );
 
 type Props = Pick<
   CardProps,
@@ -62,13 +57,8 @@ export function Items({
 }: Props) {
   const t = useT();
   const [category, setCategory] = useState<Category>('all');
-  const [installed, setInstalled] = useState(installedNames);
-
-  useEffect(() => {
-    const refresh = () => setInstalled(installedNames());
-    window.addEventListener('installedAddonsChanged', refresh);
-    return () => window.removeEventListener('installedAddonsChanged', refresh);
-  }, []);
+  const installedList = useInstalled();
+  const installed = useMemo(() => new Set(installedList.map((item) => item.name)), [installedList]);
 
   return (
     <>
@@ -93,7 +83,6 @@ export function Items({
           </div>
           <Dropdown
             label={t('marketplace.library.sort.title')}
-            name="sortMarketplace"
             onChange={(value) => onSortChange?.(value)}
             items={[
               { value: 'a-z', text: t('marketplace.library.sort.options.name_asc') },

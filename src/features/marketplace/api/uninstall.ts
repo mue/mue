@@ -1,31 +1,21 @@
 import { getHandler } from '@/features/marketplace/api/handler-registry';
-import { readJSON, writeJSON, type Pack } from '@/features/marketplace/api/types';
-import { removeRawSetting } from '@/lib/settings';
+import { getLibrary, packId, updateLibrary } from '@/features/marketplace/library';
 
 export function uninstall(type: string, name: string) {
-  const before = readJSON<Pack[]>('installed', []);
-  const pack = before.find((item) => item.name === name);
-  const result = pack ? getHandler(type)?.uninstall(pack, { name, installed: before }) : undefined;
+  const { installed, enabled, packSettings, uninstalled } = getLibrary();
+  const pack = installed.find((item) => item.name === name);
+  if (!pack) return;
 
-  const installed = readJSON<Pack[]>('installed', []);
-  const enabledPacks = readJSON<Record<string, boolean>>('enabledPacks', {});
-  const index = installed.findIndex((item) => item.name === name);
-  const removed = installed[index];
+  const id = packId(pack);
+  const { [id]: _enabled, ...remainingEnabled } = enabled;
+  const { [id]: _settings, ...remainingSettings } = packSettings;
+  updateLibrary({
+    installed: installed.filter((item) => item !== pack),
+    enabled: remainingEnabled,
+    packSettings: remainingSettings,
+    uninstalled:
+      pack.id && !uninstalled.includes(pack.id) ? [...uninstalled, pack.id] : uninstalled,
+  });
 
-  if (removed) {
-    if (removed.id) {
-      const uninstalled = readJSON<string[]>('uninstalledPacks', []);
-      if (!uninstalled.includes(removed.id))
-        writeJSON('uninstalledPacks', [...uninstalled, removed.id]);
-    }
-    const packId = removed.id || removed.name;
-    delete enabledPacks[packId];
-    if (removed.api_enabled) removeRawSetting(`photopack_settings_${packId}`);
-    installed.splice(index, 1);
-  }
-
-  writeJSON('installed', installed);
-  writeJSON('enabledPacks', enabledPacks);
-
-  result?.refresh?.();
+  getHandler(type)?.uninstall(pack, { name, installed })?.refresh?.();
 }

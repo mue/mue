@@ -11,9 +11,9 @@ import { WindDirectionIcon } from '@/features/weather/components/wind-direction-
 type Item = {
   setting:
     | 'cloudiness'
-    | 'windspeed'
-    | 'atmosphericpressure'
-    | 'weatherdescription'
+    | 'windSpeed'
+    | 'atmosphericPressure'
+    | 'description'
     | 'visibility'
     | 'humidity';
   key: keyof WeatherData;
@@ -32,15 +32,15 @@ type Item = {
 
 const items: Item[] = [
   { setting: 'cloudiness', key: 'cloudiness', title: 'cloudiness', icon: WiCloud, unit: '%' },
-  { setting: 'windspeed', key: 'wind_speed', title: 'wind_speed', icon: WiWindy, unit: 'm/s' },
+  { setting: 'windSpeed', key: 'wind_speed', title: 'wind_speed', icon: WiWindy, unit: 'm/s' },
   {
-    setting: 'atmosphericpressure',
+    setting: 'atmosphericPressure',
     key: 'pressure',
     title: 'atmospheric_pressure',
     icon: WiBarometer,
     unit: 'hPa',
   },
-  { setting: 'weatherdescription', key: 'description', title: 'weather_description' },
+  { setting: 'description', key: 'description', title: 'weather_description' },
   {
     setting: 'visibility',
     key: 'visibility',
@@ -53,14 +53,7 @@ const items: Item[] = [
 
 export function Expanded({ weather, type }: { weather: WeatherData; type: number }) {
   const t = useT();
-  const chosen = {
-    cloudiness: useSetting('cloudiness'),
-    windspeed: useSetting('windspeed'),
-    atmosphericpressure: useSetting('atmosphericpressure'),
-    weatherdescription: useSetting('weatherdescription'),
-    visibility: useSetting('visibility'),
-    humidity: useSetting('humidity'),
-  };
+  const chosen = useSetting('weather.extraInfo');
   const shown = items.filter((item) => type === 3 || (type > 3 && chosen[item.setting]));
 
   if (!shown.length) return null;
@@ -81,7 +74,7 @@ export function Expanded({ weather, type }: { weather: WeatherData; type: number
                   <WeatherIcon name={weather.icon} className="grid items-center text-[21px]" />
                 )}
                 {`${weather[key]} ${unit ?? ''}`}
-                {setting === 'windspeed' && (
+                {setting === 'windSpeed' && (
                   <div className="grid text-[25px]">
                     <WindDirectionIcon degrees={weather.wind_degrees} />
                   </div>

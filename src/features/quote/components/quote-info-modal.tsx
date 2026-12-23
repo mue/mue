@@ -40,8 +40,8 @@ type Props = { modalClose: () => void; quoteData: QuoteData };
 export default function QuoteInfoModal({ modalClose, quoteData }: Props) {
   const t = useT();
   const navigate = useNavigate();
-  const quoteType = useSetting('quoteType');
-  const offline = useSetting('offlineMode');
+  const quoteType = useSetting('quote.type');
+  const offline = useSetting('app.offlineMode');
   const kind = offline
     ? 'offline'
     : quoteType === 'custom'

@@ -13,7 +13,7 @@ import { Section } from '@/components/settings/section';
 import { WidgetPreview } from '@/components/settings/preview';
 import googleFonts from '@/config/google-fonts.json';
 import { useT } from '@/lib/i18n';
-import { removeRawSetting, setRawSetting, useSetting } from '@/lib/settings';
+import { resetSetting, useSetting, type PathOf } from '@/lib/settings';
 import { Clock } from '@/features/time/clock';
 
 type Props = {
@@ -24,15 +24,12 @@ type Props = {
 
 export function TimeOptions({ currentSubSection, onSubSectionChange, sectionName }: Props) {
   const t = useT();
-  const timeType = useSetting('timeType');
+  const timeType = useSetting('time.type');
 
   const resetAppearance = () => {
-    removeRawSetting('clockFont');
-    removeRawSetting('clockFontStyle');
-    setRawSetting('clockFontWeight', '700');
-    for (const key of ['clockColor', 'hourColour', 'minuteColour', 'secondColour']) {
-      setRawSetting(key, '#ffffff');
-    }
+    resetSetting('time.font');
+    resetSetting('time.colour');
+    resetSetting('time.verticalColours');
     toast(t('toasts.reset'));
   };
 
@@ -48,7 +45,7 @@ export function TimeOptions({ currentSubSection, onSubSectionChange, sectionName
     />
   );
 
-  const colour = (name: string, label: string, final = false) => (
+  const colour = (name: PathOf<string>, label: string, final = false) => (
     <Row final={final}>
       <Content title={label} />
       <Action>
@@ -65,7 +62,7 @@ export function TimeOptions({ currentSubSection, onSubSectionChange, sectionName
       />
       <Action>
         <Radio
-          name="timeformat"
+          name="time.format"
           options={[
             {
               name: t('time.settings.digital.options.twenty_four_hour'),
@@ -77,8 +74,8 @@ export function TimeOptions({ currentSubSection, onSubSectionChange, sectionName
             },
           ]}
         />
-        <Checkbox name="seconds" text={t('time.settings.digital.seconds')} />
-        <Checkbox name="zero" text={t('time.settings.digital.zero')} />
+        <Checkbox name="time.seconds" text={t('time.settings.digital.seconds')} />
+        <Checkbox name="time.zeroPadded" text={t('time.settings.digital.zero')} />
       </Action>
     </Row>
   );
@@ -94,12 +91,12 @@ export function TimeOptions({ currentSubSection, onSubSectionChange, sectionName
         <Action>
           {(
             [
-              ['secondHand', 'second_hand'],
-              ['minuteHand', 'minute_hand'],
-              ['hourHand', 'hour_hand'],
-              ['hourMarks', 'hour_marks'],
-              ['minuteMarks', 'minute_marks'],
-              ['roundClock', 'round_clock'],
+              ['time.analogue.secondHand', 'second_hand'],
+              ['time.analogue.minuteHand', 'minute_hand'],
+              ['time.analogue.hourHand', 'hour_hand'],
+              ['time.analogue.hourMarks', 'hour_marks'],
+              ['time.analogue.minuteMarks', 'minute_marks'],
+              ['time.analogue.round', 'round_clock'],
             ] as const
           ).map(([name, key]) => (
             <Checkbox key={name} name={name} text={t(`time.settings.analogue.${key}`)} />
@@ -109,9 +106,9 @@ export function TimeOptions({ currentSubSection, onSubSectionChange, sectionName
     ),
     verticalClock: (
       <>
-        {colour('hourColour', t('time.settings.vertical_clock.hour_colour'))}
-        {colour('minuteColour', t('time.settings.vertical_clock.minute_colour'))}
-        {colour('secondColour', t('time.settings.vertical_clock.second_colour'))}
+        {colour('time.verticalColours.hour', t('time.settings.vertical_clock.hour_colour'))}
+        {colour('time.verticalColours.minute', t('time.settings.vertical_clock.minute_colour'))}
+        {colour('time.verticalColours.second', t('time.settings.vertical_clock.second_colour'))}
         {digital}
       </>
     ),
@@ -135,7 +132,7 @@ export function TimeOptions({ currentSubSection, onSubSectionChange, sectionName
           <Action>
             <Dropdown
               label={t('common.appearance.font.custom')}
-              name="clockFont"
+              name="time.font.family"
               searchable
               items={googleFonts.map((font: string) => ({ value: font, text: font }))}
             />
@@ -149,7 +146,7 @@ export function TimeOptions({ currentSubSection, onSubSectionChange, sectionName
           <Action>
             <Dropdown
               label={t('common.appearance.font.weight.title')}
-              name="clockFontWeight"
+              name="time.font.weight"
               items={(
                 [
                   ['700', 'bold'],
@@ -176,7 +173,7 @@ export function TimeOptions({ currentSubSection, onSubSectionChange, sectionName
           <Action>
             <Dropdown
               label={t('common.appearance.font.style.title')}
-              name="clockFontStyle"
+              name="time.font.style"
               items={(['normal', 'italic', 'oblique'] as const).map((value) => ({
                 value,
                 text: t(`common.appearance.font.style.${value}`),
@@ -191,7 +188,7 @@ export function TimeOptions({ currentSubSection, onSubSectionChange, sectionName
           />
           <Action>
             <ColourPicker
-              name="clockColor"
+              name="time.colour"
               label={t('common.appearance.color.title')}
               defaultValue="#ffffff"
             />
@@ -205,14 +202,14 @@ export function TimeOptions({ currentSubSection, onSubSectionChange, sectionName
     <>
       <Header
         title={t('time.settings.title')}
-        setting="time"
+        setting="time.enabled"
         element=".clock-container"
         visibilityToggle
       />
-      <WidgetPreview setting="time">
+      <WidgetPreview setting="time.enabled">
         <Clock preview />
       </WidgetPreview>
-      <PreferencesWrapper setting="time" zoomSetting="zoomClock" visibilityToggle>
+      <PreferencesWrapper setting="time.enabled" zoomSetting="time.zoom" visibilityToggle>
         <Section
           title={t('common.appearance.title')}
           subtitle={t('time.settings.appearance.description')}
@@ -228,7 +225,7 @@ export function TimeOptions({ currentSubSection, onSubSectionChange, sectionName
           />
           <Action>
             <Dropdown
-              name="timeType"
+              name="time.type"
               items={[
                 { value: 'digital', text: t('time.settings.digital.title') },
                 { value: 'analogue', text: t('time.settings.analogue.title') },

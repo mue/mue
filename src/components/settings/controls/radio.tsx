@@ -1,27 +1,26 @@
 import type { ReactNode } from 'react';
 import { cn } from 'cn';
 import { postEvent } from '@/features/stats/api/stats';
-import { changeLanguage, useLanguage } from '@/lib/i18n';
-import { setRawSetting, useRawSetting } from '@/lib/settings';
-import { announce, fieldLabel, type ControlProps } from '@/components/settings/controls/control';
-import { requestNewQuote } from '@/lib/ui';
+import {
+  announce,
+  fieldLabel,
+  useControlValue,
+  writeControl,
+  type ControlProps,
+} from '@/components/settings/controls/control';
 
 type Option = { name: ReactNode; value: string; disabled?: boolean };
 type Props = ControlProps<string> & { title?: ReactNode; options: Option[] };
 
 export function Radio({ name, title, options, element, onChange, disabled }: Props) {
-  const language = useLanguage();
-  const stored = useRawSetting(name);
-  const value = name === 'language' ? language : stored;
+  const value = useControlValue<string>(name);
 
   const select = (next: string) => {
     if (next === 'loading') return;
-    if (name === 'language') changeLanguage(next);
-    else setRawSetting(name, next);
+    writeControl(name, next);
     onChange?.(next);
     postEvent('setting', `${name} from ${value} to ${next}`);
-    if (name === 'language') requestNewQuote();
-    else announce(element);
+    announce(element);
   };
 
   return (

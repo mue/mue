@@ -15,7 +15,7 @@ import { Section } from '@/components/settings/section';
 import { WidgetPreview } from '@/components/settings/preview';
 import googleFonts from '@/config/google-fonts.json';
 import { useT } from '@/lib/i18n';
-import { removeRawSetting, setRawSetting, setSetting, useSetting } from '@/lib/settings';
+import { resetSetting, setSetting, useSetting } from '@/lib/settings';
 import defaultEvents from '@/features/greeting/events.json';
 import { Greeting } from '@/features/greeting/greeting';
 import { emptyNewMessage, subtitleStyle, titleStyle } from '@/components/classes';
@@ -33,13 +33,13 @@ type Props = {
 
 export function GreetingOptions({ currentSubSection, onSubSectionChange, sectionName }: Props) {
   const t = useT();
-  const events = useSetting('customEvents') as GreetingEvent[];
-  const eventsEnabled = useSetting('events');
-  const birthdayEnabled = useSetting('birthdayenabled');
-  const storedBirthday = useSetting('birthday');
+  const events = useSetting('greeting.customEvents') as GreetingEvent[];
+  const eventsEnabled = useSetting('greeting.events');
+  const birthdayEnabled = useSetting('greeting.birthday.enabled');
+  const storedBirthday = useSetting('greeting.birthday.date');
   const birthday = storedBirthday ? new Date(storedBirthday) : new Date();
 
-  const saveEvents = (next: GreetingEvent[]) => setSetting('customEvents', next);
+  const saveEvents = (next: GreetingEvent[]) => setSetting('greeting.customEvents', next);
   const addEvent = () =>
     saveEvents([...events, { id: 'widgets.greeting.halloween', name: '', month: 1, date: 1 }]);
   const updateEvent = (index: number, changes: Partial<GreetingEvent>) =>
@@ -48,10 +48,8 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
     );
 
   const resetAppearance = () => {
-    removeRawSetting('greetingFont');
-    removeRawSetting('greetingFontStyle');
-    setRawSetting('greetingFontWeight', '700');
-    setRawSetting('greetingColor', '#ffffff');
+    resetSetting('greeting.font');
+    resetSetting('greeting.colour');
     toast(t('toasts.reset'));
   };
 
@@ -85,7 +83,7 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
             subtitle={t('greeting.settings.events.enable')}
           />
           <Action>
-            <Checkbox name="events" text={t('greeting.settings.events.title')} />
+            <Checkbox name="greeting.events" text={t('greeting.settings.events.title')} />
           </Action>
         </Row>
         <Row>
@@ -94,18 +92,21 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
             subtitle={t('greeting.settings.birthday.description')}
           />
           <Action>
-            <Switch name="birthdayenabled" text={t('settings.controls.enabled')} />
+            <Switch name="greeting.birthday.enabled" text={t('settings.controls.enabled')} />
             <div
               className={cn(
                 'transition duration-400 ease-in-out',
                 !birthdayEnabled && 'pointer-events-none opacity-50',
               )}
             >
-              <Checkbox name="birthdayage" text={t('greeting.settings.birthday.age')} />
+              <Checkbox
+                name="greeting.birthday.showAge"
+                text={t('greeting.settings.birthday.age')}
+              />
               <p className="me-auto">{t('greeting.settings.birthday.date')}</p>
               <DatePicker
                 value={birthday}
-                onChange={(date) => setSetting('birthday', date.toString())}
+                onChange={(date) => setSetting('greeting.birthday.date', date.toString())}
               />
             </div>
           </Action>
@@ -210,7 +211,7 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
           <Action>
             <Dropdown
               label={t('common.appearance.font.custom')}
-              name="greetingFont"
+              name="greeting.font.family"
               searchable
               items={googleFonts.map((font: string) => ({ value: font, text: font }))}
             />
@@ -224,7 +225,7 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
           <Action>
             <Dropdown
               label={t('common.appearance.font.weight.title')}
-              name="greetingFontWeight"
+              name="greeting.font.weight"
               items={(
                 [
                   ['700', 'bold'],
@@ -251,7 +252,7 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
           <Action>
             <Dropdown
               label={t('common.appearance.font.style.title')}
-              name="greetingFontStyle"
+              name="greeting.font.style"
               items={(['normal', 'italic', 'oblique'] as const).map((value) => ({
                 value,
                 text: t(`common.appearance.font.style.${value}`),
@@ -266,7 +267,7 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
           />
           <Action>
             <ColourPicker
-              name="greetingColor"
+              name="greeting.colour"
               label={t('common.appearance.color.title')}
               defaultValue="#ffffff"
             />
@@ -280,22 +281,25 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
     <>
       <Header
         title={t('greeting.settings.title')}
-        setting="greeting"
+        setting="greeting.enabled"
         element=".greeting"
         visibilityToggle
       />
-      <WidgetPreview setting="greeting">
+      <WidgetPreview setting="greeting.enabled">
         <Greeting preview />
       </WidgetPreview>
-      <PreferencesWrapper setting="greeting" zoomSetting="zoomGreeting" visibilityToggle>
+      <PreferencesWrapper setting="greeting.enabled" zoomSetting="greeting.zoom" visibilityToggle>
         <Row final>
           <Content
             title={t('settings.controls.additional_settings')}
             subtitle={t('greeting.settings.description')}
           />
           <Action>
-            <Checkbox name="defaultGreetingMessage" text={t('greeting.settings.default_message')} />
-            <Text title={t('greeting.settings.name')} name="greetingName" />
+            <Checkbox
+              name="greeting.defaultMessage"
+              text={t('greeting.settings.default_message')}
+            />
+            <Text title={t('greeting.settings.name')} name="greeting.name" />
           </Action>
         </Row>
         <Section

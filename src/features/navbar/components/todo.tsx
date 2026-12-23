@@ -56,18 +56,18 @@ const rowIcon =
 
 export function Todo() {
   const t = useT();
-  const todo = useSetting('todo');
-  const pinned = useSetting('todoPinned');
+  const todo = useSetting('navbar.todo.items');
+  const pinned = useSetting('navbar.todo.pinned');
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
   );
 
-  const update = (next: typeof todo) => setSetting('todo', next);
+  const update = (next: typeof todo) => setSetting('navbar.todo.items', next);
 
   const pin = () => {
     postEvent('feature', 'Todo pin');
-    setSetting('todoPinned', !pinned);
+    setSetting('navbar.todo.pinned', !pinned);
   };
 
   const move = ({ active, over }: DragEndEvent) => {

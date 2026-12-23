@@ -1,5 +1,5 @@
 import { browser, type Browser } from 'wxt/browser';
-import { readConfig, writeConfig } from '@/features/quicklinks/api/config-utils';
+import { getSetting, setSetting } from '@/lib/settings';
 import { readQuicklinks, writeQuicklinks } from '@/features/quicklinks/api/quicklinks-utils';
 import type { QuickLink } from '@/features/quicklinks/api/types';
 
@@ -92,9 +92,7 @@ export class BookmarkService {
   }
 
   private static markSynced() {
-    const config = readConfig();
-    config.lastSyncTimestamp = Date.now();
-    writeConfig(config);
+    setSetting('quicklinks.bookmarkSync.lastSync', Date.now());
   }
 
   static async importBookmarks(selected: Bookmark[] | null = null) {
@@ -112,12 +110,12 @@ export class BookmarkService {
   }
 
   static async syncBookmarks() {
-    const config = readConfig();
-    if (!config.bookmarkSyncEnabled) return { imported: 0, updated: 0, removed: 0 };
+    const config = getSetting('quicklinks.bookmarkSync');
+    if (!config.enabled) return { imported: 0, updated: 0, removed: 0 };
 
     await this.requirePermission();
 
-    const bookmarks = (await this.getBookmarks(config.bookmarkFolderId)) ?? [];
+    const bookmarks = (await this.getBookmarks(config.folderId)) ?? [];
     const byId = new Map(bookmarks.map((bookmark) => [bookmark.id, bookmark]));
     let updated = 0;
     let removed = 0;
@@ -138,7 +136,7 @@ export class BookmarkService {
           },
         ];
       }
-      if (config.syncDirection === 'two_way') {
+      if (config.direction === 'two_way') {
         removed++;
         return [];
       }

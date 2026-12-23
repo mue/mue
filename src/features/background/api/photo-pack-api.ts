@@ -1,5 +1,6 @@
 import type { MarketplaceItem } from '@/features/marketplace/types';
-import { getRawSetting, setRawSetting } from '@/lib/settings';
+import { getLibrary, isPackEnabled } from '@/features/marketplace/library';
+import { backgroundState } from '@/features/background/state';
 
 export type Photo = {
   photographer?: string;
@@ -27,7 +28,6 @@ export type PoolPhoto = Photo & {
 };
 
 type Settings = Record<string, string | undefined>;
-type CacheEntry = { photos: Photo[]; last_fetched: number; last_refresh_attempt: number };
 type Json = Record<string, any>;
 type Parser = (
   data: Json,
@@ -45,7 +45,6 @@ const FLICKR_LICENSES: Record<string, string> = {
   cc0: '9,10',
 };
 
-const read = <T>(key: string, fallback: string): T => JSON.parse(getRawSetting(key) || fallback);
 const randomItem = <T>(items: T[]) => items[Math.floor(Math.random() * items.length)] as T;
 const randomPage = (pages: number) => String(Math.floor(Math.random() * pages) + 1);
 
@@ -229,136 +228,80 @@ export async function fetchFromProvider(packId: string, pack: MarketplaceItem, s
   }
 }
 
-function markReady(packId: string) {
-  const ready = read<string[]>('api_packs_ready', '[]');
-  if (!ready.includes(packId)) {
-    ready.push(packId);
-    setRawSetting('api_packs_ready', JSON.stringify(ready));
-  }
-}
-
 const photoUrl = (photo: Photo) =>
-  typeof photo.url === 'string' ? photo.url : (photo.url?.default ?? photo.url);
+  typeof photo.url === 'string' ? photo.url : (photo.url?.default ?? '');
 
-export async function refreshAPIPackCache(packId: string) {
-  const pack = read<MarketplaceItem[]>('installed', '[]').find((item) => item.id === packId);
-  if (!pack?.api_enabled) return false;
+const refreshing = new Set<string>();
 
-  const settings = read<Settings>(`photopack_settings_${packId}`, '{}');
-  const results = await Promise.all(
-    Array.from({ length: 5 }, () => fetchFromProvider(packId, pack, settings)),
-  );
-
-  const seen = new Set<unknown>();
-  const photos = results.filter((photo): photo is Photo => {
-    if (!photo) return false;
-    const url = photoUrl(photo);
-    if (seen.has(url)) return false;
-    seen.add(url);
-    return true;
-  });
-
-  const cache = read<Record<string, CacheEntry>>('api_pack_cache', '{}');
-  const now = Date.now();
-  cache[packId] = { photos, last_fetched: now, last_refresh_attempt: now };
-
-  if (photos.length === 0) {
-    console.warn(`No photos fetched for pack ${packId}`);
-    setRawSetting('api_pack_cache', JSON.stringify(cache));
-    markReady(packId);
-    return false;
-  }
+export async function refreshAPIPackCache(id: string) {
+  const pack = getLibrary().installed.find((item) => item.id === id);
+  if (!pack?.api_enabled || refreshing.has(id)) return false;
+  refreshing.add(id);
 
   try {
-    setRawSetting('api_pack_cache', JSON.stringify(cache));
-    markReady(packId);
-    return true;
-  } catch (error) {
-    if ((error as Error).name === 'QuotaExceededError') {
-      cache[packId] = { photos: photos.slice(0, 10), last_fetched: now, last_refresh_attempt: now };
-      setRawSetting('api_pack_cache', JSON.stringify(cache));
-      markReady(packId);
-    }
-    return false;
+    const settings = getLibrary().packSettings[id] ?? {};
+    const results = await Promise.all(
+      Array.from({ length: 5 }, () => fetchFromProvider(id, pack, settings)),
+    );
+    const seen = new Set<string>();
+    const photos = results.filter((photo): photo is Photo => {
+      if (!photo || seen.has(photoUrl(photo))) return false;
+      seen.add(photoUrl(photo));
+      return true;
+    });
+    if (!photos.length) console.warn(`No photos fetched for pack ${id}`);
+    backgroundState.setState((state) => ({
+      packCache: { ...state.packCache, [id]: { photos, fetchedAt: Date.now() } },
+    }));
+    return photos.length > 0;
+  } finally {
+    refreshing.delete(id);
   }
 }
 
-export async function checkAndRefreshAPIPacks() {
-  const ready = read<string[]>('api_packs_ready', '[]');
-  const cache = read<Record<string, CacheEntry>>('api_pack_cache', '{}');
-  const installed = read<MarketplaceItem[]>('installed', '[]');
-  const enabledPacks = read<Record<string, boolean>>('enabledPacks', '{}');
-  const find = (id: string) => installed.find((item) => item.id === id);
+export function forgetAPIPack(id: string) {
+  backgroundState.setState((state) => {
+    const { [id]: _removed, ...packCache } = state.packCache;
+    return { packCache };
+  });
+}
 
-  const packsToCheck = new Set([
-    ...ready,
-    ...Object.keys(cache).filter(
-      (id) => cache[id]?.photos.length === 0 && !find(id)?.requires_api_key,
-    ),
-  ]);
+export function refreshStaleAPIPacks() {
+  const library = getLibrary();
+  const { packCache } = backgroundState.getState();
 
-  for (const packId of packsToCheck) {
-    const pack = find(packId);
-    if (enabledPacks[packId] === false || !pack?.api_enabled) continue;
-
-    const cached = cache[packId];
-    const interval = pack.cache_refresh_interval
-      ? pack.cache_refresh_interval * 1000
-      : DEFAULT_CACHE_REFRESH_INTERVAL;
-
-    const needsRefresh =
-      !cached || Date.now() - cached.last_fetched > interval || cached.photos.length < 5;
-
-    if (needsRefresh) {
-      refreshAPIPackCache(packId).catch((error) =>
-        console.error(`Failed to refresh ${packId}:`, error),
+  for (const pack of library.installed) {
+    if (!pack.id || !pack.api_enabled || !isPackEnabled(pack, library)) continue;
+    if (pack.requires_api_key && !library.packSettings[pack.id]?.api_key) continue;
+    const cached = packCache[pack.id];
+    const interval = (pack.cache_refresh_interval ?? 0) * 1000 || DEFAULT_CACHE_REFRESH_INTERVAL;
+    if (!cached || Date.now() - cached.fetchedAt > interval || cached.photos.length < 5) {
+      refreshAPIPackCache(pack.id).catch((error) =>
+        console.error(`Failed to refresh ${pack.id}:`, error),
       );
     }
   }
 }
 
 export function buildPhotoPool() {
+  const library = getLibrary();
+  const { packCache } = backgroundState.getState();
   const pool: PoolPhoto[] = [];
-  const installed = read<MarketplaceItem[]>('installed', '[]');
-  const enabledPacks = read<Record<string, boolean>>('enabledPacks', '{}');
-  const ready = read<string[]>('api_packs_ready', '[]');
-  const cache = read<Record<string, CacheEntry>>('api_pack_cache', '{}');
 
-  for (const pack of installed) {
-    if (pack.type !== 'photos') continue;
-    if (enabledPacks[pack.id || pack.name] === false) continue;
+  for (const pack of library.installed) {
+    if (pack.type !== 'photos' || !isPackEnabled(pack, library)) continue;
 
     const origin = {
       pack_id: pack.id,
       pack_name: pack.display_name || pack.name,
       attribution_config: pack.attribution || null,
     };
+    const photos = pack.api_enabled
+      ? (packCache[pack.id ?? '']?.photos ?? [])
+      : ((pack.photos ?? []) as Photo[]);
+    const source = pack.api_enabled ? `api:${pack.api_provider}` : 'static';
 
-    if (pack.api_enabled) {
-      const cached = pack.id && ready.includes(pack.id) ? cache[pack.id] : undefined;
-      for (const photo of cached?.photos ?? []) {
-        pool.push({ ...photo, source: `api:${pack.api_provider}`, ...origin });
-      }
-      continue;
-    }
-
-    for (const photo of (pack.photos ?? []) as Photo[]) {
-      pool.push({
-        photographer: photo.photographer,
-        location: photo.location,
-        url: photo.url,
-        blur_hash: photo.blur_hash,
-        source: 'static',
-        ...origin,
-        ...(photo.colour && { colour: photo.colour }),
-        ...(photo.camera && { camera: photo.camera }),
-        ...(photo.category && { category: photo.category }),
-        ...(photo.latitude != null &&
-          photo.longitude != null && { latitude: photo.latitude, longitude: photo.longitude }),
-        ...(photo.photo_page && { photo_page: photo.photo_page }),
-        ...(photo.photographer_page && { photographer_page: photo.photographer_page }),
-      });
-    }
+    for (const photo of photos) pool.push({ ...photo, source, ...origin });
   }
 
   return pool;

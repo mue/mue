@@ -18,7 +18,6 @@
   },
   "background": {
     "settings": {
-      "categories": "分类",
       "display": {
         "title": "显示"
       },
@@ -84,11 +83,6 @@
           "random_gradient": "随机渐变色背景"
         },
         "title": "来源"
-      },
-      "unsplash": {
-        "collection_id": "分类 ID",
-        "description": "选择背景的分类",
-        "title": "Unsplash 分类(s)"
       }
     },
     "widget": {

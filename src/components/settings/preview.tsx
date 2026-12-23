@@ -1,10 +1,17 @@
 import type { ReactNode } from 'react';
 import { useT } from '@/lib/i18n';
-import { useRawSetting } from '@/lib/settings';
+import type { PathOf } from '@/lib/settings';
+import { useControlValue } from '@/components/settings/controls/control';
 
-export function WidgetPreview({ setting, children }: { setting: string; children: ReactNode }) {
+export function WidgetPreview({
+  setting,
+  children,
+}: {
+  setting: PathOf<boolean>;
+  children: ReactNode;
+}) {
   const t = useT();
-  const enabled = useRawSetting(setting) === 'true';
+  const enabled = useControlValue<boolean>(setting);
   const label = t('settings.header.preview');
 
   return (

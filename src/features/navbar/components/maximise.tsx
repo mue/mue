@@ -8,12 +8,12 @@ import { NavbarButton } from '@/features/navbar/components/navbar-button';
 const COLOUR_TYPES = ['colour', 'random_colour', 'random_gradient'];
 
 function filterBackground(blur: number, brightness: number, withFilter: boolean) {
-  if (COLOUR_TYPES.includes(getSetting('backgroundType'))) return;
+  if (COLOUR_TYPES.includes(getSetting('background.type'))) return;
   const element = document.getElementById('backgroundImage');
   if (!element) return;
-  const filter = getSetting('backgroundFilter');
+  const filter = getSetting('background.filter');
   const extra =
-    withFilter && filter !== 'none' ? `${filter}(${getSetting('backgroundFilterAmount')}%)` : '';
+    withFilter && filter !== 'none' ? `${filter}(${getSetting('background.filterAmount')}%)` : '';
   const url = element.style.backgroundImage.replace('url("', '').replace('")', '');
   element.setAttribute(
     'style',
@@ -29,7 +29,7 @@ export function Maximise() {
     const widgets = document.getElementById('widgets');
     if (widgets) widgets.style.display = hidden ? 'flex' : 'none';
     if (hidden) {
-      filterBackground(getSetting('blur'), getSetting('brightness'), true);
+      filterBackground(getSetting('background.blur'), getSetting('background.brightness'), true);
       postEvent('feature', 'Background unmaximise');
     } else {
       filterBackground(0, 100, false);

@@ -1,5 +1,4 @@
-import { safeParseJSON } from '@/lib/json-storage';
-import { rawSettingKeys, removeRawSetting, setRawSetting } from '@/lib/settings';
+import { createPersistedStore } from '@/lib/storage/persisted';
 
 export type WikidataAuthor = {
   entityId: string;
@@ -10,20 +9,19 @@ export type WikidataAuthor = {
   imageLicense: string | null;
 };
 
-type Cached = { timestamp?: number; data: WikidataAuthor | null };
+type Cached = { timestamp: number; data: WikidataAuthor | null };
 type Claim = { rank?: string; mainsnak?: { datavalue?: { value?: any } } };
 type Labels = Record<string, { value?: string } | undefined>;
 
 const WIKIDATA_API = 'https://www.wikidata.org/w/api.php';
 const COMMONS_API = 'https://commons.wikimedia.org/w/api.php';
-const CACHE_PREFIX = 'wikidataAuthor_';
 const CACHE_EXPIRY = 7 * 24 * 60 * 60 * 1000;
 const MAX_CACHE_ENTRIES = 50;
-const RANK_ORDER: Record<string, number> = { preferred: 0, normal: 1, deprecated: 2 };
+const wikidataCache = createPersistedStore('cache:wikidata', {
+  entries: {} as Record<string, Cached>,
+});
 
-const cacheKey = (author: string, language: string) =>
-  `${CACHE_PREFIX}${author.toLowerCase()}_${language}`;
-const cacheKeys = () => rawSettingKeys().filter((key) => key.startsWith(CACHE_PREFIX));
+const RANK_ORDER: Record<string, number> = { preferred: 0, normal: 1, deprecated: 2 };
 
 async function query(api: string, params: Record<string, string>) {
   const search = new URLSearchParams({ ...params, format: 'json', origin: '*' });
@@ -33,29 +31,24 @@ async function query(api: string, params: Record<string, string>) {
 const label = (labels: Labels | undefined, language: string) =>
   labels?.[language]?.value || labels?.en?.value;
 
-function pruneCache() {
-  const entries = cacheKeys()
-    .map((key) => ({ key, timestamp: safeParseJSON<Cached>(key)?.timestamp || 0 }))
-    .sort((a, b) => a.timestamp - b.timestamp);
-  for (const entry of entries.slice(0, Math.max(0, entries.length - MAX_CACHE_ENTRIES))) {
-    removeRawSetting(entry.key);
-  }
-}
+const cacheKey = (author: string, language: string) => `${author.toLowerCase()}_${language}`;
 
 function getCached(author: string, language: string) {
-  const key = cacheKey(author, language);
-  const cached = safeParseJSON<Cached>(key);
-  if (!cached) return null;
-  if (cached.timestamp && Date.now() - cached.timestamp > CACHE_EXPIRY) {
-    removeRawSetting(key);
-    return null;
-  }
+  const cached = wikidataCache.getState().entries[cacheKey(author, language)];
+  if (!cached || Date.now() - cached.timestamp > CACHE_EXPIRY) return undefined;
   return cached.data;
 }
 
 function cache(author: string, language: string, data: WikidataAuthor | null) {
-  setRawSetting(cacheKey(author, language), JSON.stringify({ timestamp: Date.now(), data }));
-  pruneCache();
+  wikidataCache.setState((state) => {
+    const entries = Object.entries({
+      ...state.entries,
+      [cacheKey(author, language)]: { timestamp: Date.now(), data },
+    })
+      .sort(([, a], [, b]) => b.timestamp - a.timestamp)
+      .slice(0, MAX_CACHE_ENTRIES);
+    return { entries: Object.fromEntries(entries) };
+  });
 }
 
 async function searchAuthorEntity(author: string, language: string) {
@@ -126,7 +119,7 @@ export async function fetchAuthorFromWikidata(author: string, language = 'en') {
   if (!author || author === 'Unknown') return null;
 
   const cached = getCached(author, language);
-  if (cached) return cached;
+  if (cached !== undefined) return cached;
 
   try {
     const entityId = await searchAuthorEntity(author, language);
@@ -168,5 +161,5 @@ export async function fetchAuthorFromWikidata(author: string, language = 'en') {
 }
 
 export function clearWikidataCache() {
-  for (const key of cacheKeys()) removeRawSetting(key);
+  wikidataCache.reset();
 }

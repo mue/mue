@@ -1,0 +1,33 @@
+import { useStore } from 'zustand';
+import { createPersistedStore } from '@/lib/storage/persisted';
+import type { MarketplaceItem } from '@/features/marketplace/types';
+import type { Settings } from '@/lib/settings';
+
+export type PackSettings = Record<string, string>;
+
+export const libraryStore = createPersistedStore(
+  'library',
+  {
+    installed: [] as MarketplaceItem[],
+    enabled: {} as Record<string, boolean>,
+    packSettings: {} as Record<string, PackSettings>,
+    presetBackup: null as Settings | null,
+    uninstalled: [] as string[],
+  },
+  { split: true },
+);
+
+export type Library = ReturnType<typeof libraryStore.getState>;
+
+export const packId = (item: MarketplaceItem) => item.id || item.name;
+
+export const getLibrary = () => libraryStore.getState();
+
+export const updateLibrary = (changes: Partial<Library>) => libraryStore.setState(changes);
+
+export const useLibrary = <T>(select: (library: Library) => T) => useStore(libraryStore, select);
+
+export const useInstalled = () => useLibrary((library) => library.installed);
+
+export const isPackEnabled = (item: MarketplaceItem, library = getLibrary()) =>
+  library.enabled[packId(item)] !== false;

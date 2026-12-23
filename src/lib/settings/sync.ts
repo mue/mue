@@ -1,50 +1,44 @@
 import { browser } from 'wxt/browser';
-import { isExtension, type RawChanges } from '@/lib/settings/backend';
-import { schema } from '@/lib/settings/schema';
-import { setRaw, settingsStore } from '@/lib/settings/store';
-import { requestNewQuote } from '@/lib/ui';
-
-export const SYNC_TOGGLE = 'syncSettings';
+import { isExtension } from '@/lib/storage/backend';
+import { schema, type Settings } from '@/lib/settings/schema';
+import { settingsStore } from '@/lib/settings';
 
 const PREFIX = 'sync:';
 const PUSH_DELAY = 2000;
 const MAX_ITEM_BYTES = 8192;
-const LOCAL_ONLY = new Set<string>([
-  'customBackground',
-  'installed',
-  'enabledPacks',
-  'showWelcome',
-  'statsData',
-  'statsProgress',
-  'achievements',
-  'achievementTimestamps',
-  'favourite',
-  'favouriteQuote',
-  'experimental',
-  'debugtimeout',
-]);
+const LOCAL_ONLY = new Set(['experimental', 'app.sync']);
 
-export const syncedKeys = Object.keys(schema).filter((key) => !LOCAL_ONLY.has(key));
-const synced = new Set(syncedKeys);
-
+type Values = Record<string, unknown>;
 type Area = Pick<Browser.storage.StorageArea, 'get' | 'set' | 'remove'>;
 
-const fits = (key: string, value: string) =>
-  PREFIX.length + key.length + JSON.stringify(value).length <= MAX_ITEM_BYTES;
+export const syncedKeys = Object.entries(schema).flatMap(([section, fields]) =>
+  LOCAL_ONLY.has(section)
+    ? []
+    : Object.keys(fields)
+        .map((field) => `${section}.${field}`)
+        .filter((key) => !LOCAL_ONLY.has(key)),
+);
+
+const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+
+const valueOf = (state: Settings, key: string) => {
+  const [section, field] = key.split('.') as [keyof Settings, string];
+  return (state[section] as Values)[field];
+};
+
+const fits = (key: string, value: unknown) =>
+  PREFIX.length + key.length + (JSON.stringify(value)?.length ?? 0) <= MAX_ITEM_BYTES;
 
 export function createSync(area: Area) {
-  const remote = new Map<string, string>();
+  const remote = new Map<string, unknown>();
   let enabled = false;
-  let queued: RawChanges = {};
+  let queued: Values = {};
   let timer: ReturnType<typeof setTimeout> | undefined;
-
-  const local = () => settingsStore.getState().raw;
 
   async function readRemote() {
     remote.clear();
     for (const [key, value] of Object.entries(await area.get(null))) {
-      if (key.startsWith(PREFIX) && typeof value === 'string')
-        remote.set(key.slice(PREFIX.length), value);
+      if (key.startsWith(PREFIX)) remote.set(key.slice(PREFIX.length), value);
     }
   }
 
@@ -52,65 +46,49 @@ export function createSync(area: Area) {
     timer = undefined;
     const batch = queued;
     queued = {};
-    const set: Record<string, string> = {};
-    const removed: string[] = [];
+    const set: Values = {};
     for (const [key, value] of Object.entries(batch)) {
-      if (value === null) {
-        removed.push(PREFIX + key);
-        remote.delete(key);
-      } else if (fits(key, value)) {
-        set[PREFIX + key] = value;
-        remote.set(key, value);
-      } else {
+      if (!fits(key, value)) {
         console.warn(`Setting ${key} is too large to sync`);
+        continue;
       }
+      set[PREFIX + key] = value;
+      remote.set(key, value);
     }
+    if (!Object.keys(set).length) return;
     try {
-      await Promise.all([
-        Object.keys(set).length ? area.set(set) : undefined,
-        removed.length ? area.remove(removed) : undefined,
-      ]);
+      await area.set(set);
     } catch (error) {
       console.error('Failed to sync settings', error);
     }
   }
 
-  function queue(changes: RawChanges) {
+  function queue(changes: Values) {
     Object.assign(queued, changes);
     timer ??= setTimeout(flush, PUSH_DELAY);
   }
 
-  function applyRemote(changes: RawChanges) {
-    const raw = local();
-    const different = Object.fromEntries(
-      Object.entries(changes).filter(
-        ([key, value]) => synced.has(key) && (raw[key] ?? null) !== value,
-      ),
+  function applyRemote(changes: Values) {
+    const state = settingsStore.getState();
+    const different = Object.entries(changes).filter(
+      ([key, value]) => syncedKeys.includes(key) && !same(valueOf(state, key), value),
     );
-    if (!Object.keys(different).length) return;
-    setRaw(different);
-    requestNewQuote();
+    if (!different.length) return;
+    const next = { ...state } as Record<string, Values>;
+    for (const [key, value] of different) {
+      const [section, field] = key.split('.') as [string, string];
+      next[section] = { ...next[section], [field]: value };
+    }
+    settingsStore.replace(next);
   }
 
   async function enable() {
     enabled = true;
     await readRemote();
-    if (remote.size > 0) {
-      applyRemote(Object.fromEntries(remote));
-      const raw = local();
-      const missing = syncedKeys.filter((key) => raw[key] !== undefined && !remote.has(key));
-      if (missing.length)
-        queue(Object.fromEntries(missing.map((key) => [key, raw[key] as string])));
-    } else {
-      const raw = local();
-      queue(
-        Object.fromEntries(
-          syncedKeys
-            .filter((key) => raw[key] !== undefined)
-            .map((key) => [key, raw[key] as string]),
-        ),
-      );
-    }
+    if (remote.size > 0) applyRemote(Object.fromEntries(remote));
+    const state = settingsStore.getState();
+    const missing = syncedKeys.filter((key) => !remote.has(key));
+    if (missing.length) queue(Object.fromEntries(missing.map((key) => [key, valueOf(state, key)])));
   }
 
   function disable() {
@@ -120,35 +98,31 @@ export function createSync(area: Area) {
     queued = {};
   }
 
-  function onLocalChange(next: Record<string, string>, previous: Record<string, string>) {
-    const toggled = next[SYNC_TOGGLE] === 'true';
-    if (toggled !== enabled) {
-      if (toggled) void enable();
+  function onLocalChange(next: Settings, previous: Settings) {
+    if (next.app.sync !== enabled) {
+      if (next.app.sync) void enable();
       else disable();
       return;
     }
     if (!enabled) return;
 
-    const changes: RawChanges = {};
+    const changes: Values = {};
     for (const key of syncedKeys) {
-      const value = next[key] ?? null;
-      if (value !== (previous[key] ?? null) && value !== (remote.get(key) ?? null))
-        changes[key] = value;
+      const value = valueOf(next, key);
+      if (value !== valueOf(previous, key) && !same(value, remote.get(key))) changes[key] = value;
     }
     if (Object.keys(changes).length) queue(changes);
   }
 
   function onRemoteChange(changes: Record<string, { newValue?: unknown }>) {
-    const raw: RawChanges = {};
+    const values: Values = {};
     for (const [key, change] of Object.entries(changes)) {
-      if (!key.startsWith(PREFIX)) continue;
+      if (!key.startsWith(PREFIX) || change.newValue === undefined) continue;
       const name = key.slice(PREFIX.length);
-      const value = typeof change.newValue === 'string' ? change.newValue : null;
-      if (value === null) remote.delete(name);
-      else remote.set(name, value);
-      raw[name] = value;
+      remote.set(name, change.newValue);
+      values[name] = change.newValue;
     }
-    if (enabled && Object.keys(raw).length) applyRemote(raw);
+    if (enabled && Object.keys(values).length) applyRemote(values);
   }
 
   return { enable, disable, onLocalChange, onRemoteChange, flush, isEnabled: () => enabled };
@@ -158,9 +132,9 @@ export async function startSync() {
   if (!isExtension || !browser.storage.sync) return;
 
   const sync = createSync(browser.storage.sync);
-  if (settingsStore.getState().raw[SYNC_TOGGLE] === 'true') await sync.enable();
+  if (settingsStore.getState().app.sync) await sync.enable();
 
-  settingsStore.subscribe((state, previous) => sync.onLocalChange(state.raw, previous.raw));
+  settingsStore.subscribe((state, previous) => sync.onLocalChange(state, previous));
   browser.storage.onChanged.addListener((changes, areaName) => {
     if (areaName === 'sync') sync.onRemoteChange(changes);
   });

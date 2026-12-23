@@ -15,8 +15,8 @@ function refresh(option: string) {
 
 export function Refresh() {
   const t = useT();
-  const option = useSetting('refreshOption');
-  const language = useSetting('language');
+  const option = useSetting('navbar.refreshOption');
+  const language = useSetting('app.language');
   const quote = t('quote.settings.title');
   const background = t('background.settings.title');
   const subtitle =

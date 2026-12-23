@@ -1,14 +1,18 @@
 import { useRef } from 'react';
 import { toast } from 'react-toastify';
 import { useT } from '@/lib/i18n';
-import { setRawSetting, useRawSetting } from '@/lib/settings';
-import { fieldLabel } from '@/components/settings/controls/control';
+import {
+  fieldLabel,
+  useControlValue,
+  writeControl,
+  type ControlProps,
+} from '@/components/settings/controls/control';
 import { ResetLink } from '@/components/settings/controls/reset-link';
 
 type ColourEvent = { target: { value: string } };
 
 type Props = {
-  name: string;
+  name?: ControlProps<string>['name'];
   label?: string;
   defaultValue?: string;
   value?: string;
@@ -23,14 +27,12 @@ export function ColourPicker({
   onChange,
 }: Props) {
   const t = useT();
-  const stored = useRawSetting(name);
+  const stored = useControlValue<string>(name);
   const input = useRef<HTMLInputElement>(null);
   const value = controlled ?? (stored || defaultValue);
 
   const change = (event: ColourEvent) => {
-    if (controlled === undefined) {
-      setRawSetting(name, event.target.value);
-    }
+    if (controlled === undefined && name) writeControl(name, event.target.value);
     onChange?.(event);
   };
 
