@@ -51,6 +51,7 @@ export function PhotoMenu({ info, coordinates, onShare, onExclude, children }: P
         <MenuAction
           icon={ImagesIcon}
           label={t('background.widget.menu.next')}
+          keybind="newBackground"
           onSelect={requestNewBackground}
         />
       )}
@@ -59,6 +60,7 @@ export function PhotoMenu({ info, coordinates, onShare, onExclude, children }: P
         <MenuAction
           icon={StarIcon}
           label={favourite.label}
+          keybind="favouriteBackground"
           filled={favourite.favourited}
           onSelect={favourite.toggle}
         />

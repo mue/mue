@@ -546,6 +546,42 @@
       "placeholder": "Type here"
     }
   },
+  "pomodoro": {
+    "settings": {
+      "auto_start": {
+        "description": "Start the next break or focus session without pressing start",
+        "title": "Carry on automatically"
+      },
+      "long_break": "Long break",
+      "rounds": {
+        "description": "How many before a long break",
+        "title": "Focus sessions"
+      },
+      "short_break": "Short break",
+      "sound": {
+        "description": "When a break or focus session ends",
+        "title": "Play a sound"
+      },
+      "title": "Pomodoro",
+      "work": "Focus time"
+    },
+    "widget": {
+      "finished": {
+        "break": "Time to focus",
+        "work": "Time for a break"
+      },
+      "pause": "Pause",
+      "phases": {
+        "long_break": "Long break",
+        "short_break": "Short break",
+        "work": "Focus"
+      },
+      "restart": "Restart",
+      "rounds": "{done} of {total} focus sessions done",
+      "skip": "Skip",
+      "start": "Start"
+    }
+  },
   "quicklinks": {
     "icon_type": {
       "options": {
@@ -935,6 +971,40 @@
       "report_issue": "Report issue",
       "show": "Show"
     },
+    "keybinds": {
+      "actions": {
+        "copyQuote": "Copy quote",
+        "editLayout": "Edit layout",
+        "favouriteBackground": "Favourite background",
+        "favouriteQuote": "Favourite quote",
+        "help": "Show keybinds",
+        "maximise": "Maximise background",
+        "newBackground": "New background",
+        "newQuote": "New quote",
+        "notes": "Write a note",
+        "photoInformation": "Photo information",
+        "pomodoro": "Start or pause Pomodoro",
+        "search": "Search",
+        "settings": "Open or close settings",
+        "todo": "Add a todo"
+      },
+      "browser_key": "{keys} is used by your browser",
+      "change": "Change keybinds",
+      "clash": "Also used for {name}",
+      "enabled": {
+        "description": "They only work after you click on the page, and never while you type",
+        "title": "Use keybinds"
+      },
+      "quick_links": {
+        "description": "Press 1 to 9 for the first nine",
+        "title": "Open a quick link"
+      },
+      "recording": "Press keys...",
+      "remove": "Remove the key for {name}",
+      "summary": "Keys for search, new backgrounds and more",
+      "title": "Keybinds",
+      "unset": "Not set"
+    },
     "language": {
       "add_translation": "Add translation",
       "all": "All languages",
@@ -1128,6 +1198,9 @@
   },
   "toasts": {
     "achievement_unlocked": "Achievement unlocked: {name}",
+    "background_favourited": "Background favourited. It stays until you unfavourite it.",
+    "background_pinned": "Unfavourite this background to see a new one",
+    "background_unfavourited": "Background unfavourited",
     "clipboard_blocked": "Mue can't read your clipboard. Check your browser's permissions.",
     "deleted": "Successfully deleted",
     "error": "Something went wrong",
@@ -1143,6 +1216,9 @@
     "pack_disabled": "Pack disabled",
     "pack_enabled": "Pack enabled",
     "quote_copied": "Quote copied",
+    "quote_favourited": "Quote favourited. It stays until you unfavourite it.",
+    "quote_pinned": "Unfavourite this quote to see a new one",
+    "quote_unfavourited": "Quote unfavourited",
     "show_now": "Show now",
     "stats_reset": "Stats reset",
     "todo_cleared": "Completed todos cleared",

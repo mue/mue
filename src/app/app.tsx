@@ -6,6 +6,7 @@ import { settingsStore, useSetting } from '@/lib/settings';
 
 import { Modals } from '@/app/modals';
 import Background from '@/features/background/background';
+import { startKeybinds } from '@/features/keybinds/listen';
 import { installDefaultPacks } from '@/features/marketplace/api/install-default-packs';
 import { applySettings, loadSettings } from '@/features/settings/api/load';
 import { tabLoad } from '@/features/stats/api/stats';
@@ -15,6 +16,8 @@ function useAppSetup() {
   useLayoutEffect(() => loadSettings(), []);
 
   useEffect(() => startFrameNavigation(), []);
+
+  useEffect(() => startKeybinds(), []);
 
   useEffect(() => {
     void installDefaultPacks();

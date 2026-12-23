@@ -1,10 +1,12 @@
 import { backgroundSettings } from '@/features/background/settings';
 import { countdownSettings } from '@/features/countdown/settings';
 import { greetingSettings } from '@/features/greeting/settings';
+import { keybindSettings } from '@/features/keybinds/settings';
 import { maximiseSettings } from '@/features/maximise/settings';
 import { messageSettings } from '@/features/message/settings';
 import { newsSettings } from '@/features/news/settings';
 import { notesSettings } from '@/features/notes/settings';
+import { pomodoroSettings } from '@/features/pomodoro/settings';
 import { quicklinksSettings } from '@/features/quicklinks/settings';
 import { quoteSettings } from '@/features/quote/settings';
 import { refreshSettings } from '@/features/refresh/settings';
@@ -26,10 +28,12 @@ export const schema = {
   embed: embedSettings,
   greeting: greetingSettings,
   group: groupSettings,
+  keybinds: keybindSettings,
   message: messageSettings,
   maximise: maximiseSettings,
   news: newsSettings,
   notes: notesSettings,
+  pomodoro: pomodoroSettings,
   quicklinks: quicklinksSettings,
   quote: quoteSettings,
   refresh: refreshSettings,

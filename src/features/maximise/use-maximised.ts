@@ -4,7 +4,7 @@ import { useStore } from 'zustand';
 import { useSetting } from '@/lib/settings';
 import { setMaximised, uiStore } from '@/lib/ui';
 
-export function useMaximised(blocked: boolean) {
+export function useMaximised(blocked: boolean, hasButton: boolean) {
   const background = useSetting('background.enabled');
   const maximised = useStore(uiStore, (state) => state.maximised);
   const ended = maximised && (blocked || !background);
@@ -14,6 +14,12 @@ export function useMaximised(blocked: boolean) {
       setMaximised(false);
     }
   }, [ended]);
+
+  useEffect(() => {
+    if (!hasButton) {
+      setMaximised(false);
+    }
+  }, [hasButton]);
 
   useEffect(() => {
     if (!maximised) {

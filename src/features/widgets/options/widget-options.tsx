@@ -30,6 +30,9 @@ const components = {
   countdown: lazyPage(() =>
     import('@/features/countdown/options/countdown-options').then((m) => m.CountdownOptions),
   ),
+  pomodoro: lazyPage(() =>
+    import('@/features/pomodoro/options/pomodoro-options').then((m) => m.PomodoroOptions),
+  ),
   news: lazyPage(() => import('@/features/news/options/news-options').then((m) => m.NewsOptions)),
   notes: lazyPage(() =>
     import('@/features/notes/options/notes-options').then((m) => m.NotesOptions),

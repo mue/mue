@@ -122,6 +122,12 @@ export function GeneralOptions({
         />
 
         <Row
+          title={t('settings.keybinds.title')}
+          description={t('settings.keybinds.summary')}
+          onClick={() => onSubSectionChange('keybinds', sectionName)}
+        />
+
+        <Row
           title={tabName}
           description={t('settings.advanced.tab_name.description')}
           reset="app.tabName"

@@ -12,6 +12,7 @@ import {
   Changelog,
   ExperimentalOptions,
   GeneralOptions,
+  KeybindOptions,
   LanguageOptions,
   Stats,
   WidgetsSection,
@@ -39,6 +40,7 @@ const sections: Record<string, LazyPage<SectionProps>> = {
 
 const subPages: Record<string, LazyPage<SectionProps>> = {
   'general/language': LanguageOptions,
+  'general/keybinds': KeybindOptions,
   'general/experimental': ExperimentalOptions,
   'about/changelog': Changelog,
 };

@@ -10,6 +10,7 @@ export type PrimaryType =
   | 'notes'
   | 'todo'
   | 'countdown'
+  | 'pomodoro'
   | 'news'
   | 'refresh'
   | 'maximise'
@@ -67,6 +68,7 @@ export const widgetSettings = {
     primary('notes', { anchor: 'top-right', x: 16, y: 80 }),
     primary('todo', { anchor: 'top-left', x: 16, y: 80 }),
     primary('countdown', { anchor: 'left', x: 16, y: 0 }),
+    primary('pomodoro', { anchor: 'bottom', x: 0, y: 16 }),
     primary('news', { anchor: 'right', x: 16, y: 0 }),
     primary('maximise', { anchor: 'top-right', x: 118, y: 16 }),
     primary('refresh', { anchor: 'top-right', x: 67, y: 16 }),

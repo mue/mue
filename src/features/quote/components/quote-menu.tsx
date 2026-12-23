@@ -1,15 +1,14 @@
 import { CopyIcon, ShareIcon, StarIcon } from 'lucide-react';
 import { ContextMenu } from 'radix-ui';
-import { toast } from 'sonner';
 import { useStore } from 'zustand';
 
 import { useT } from '@/lib/i18n';
 import { useWidgetScope } from '@/lib/settings';
 import { setSharedQuote } from '@/lib/ui';
 
-import { quoteText } from '@/features/quote/api/quote-loader';
-import { quoteSlot, quoteState, setQuoteSlot } from '@/features/quote/state';
-import { postEvent } from '@/features/stats/api/stats';
+import { KeyHint } from '@/features/keybinds/key-hint';
+import { copyQuote, toggleFavouriteQuote } from '@/features/quote/api/quote-actions';
+import { quoteSlot, quoteState } from '@/features/quote/state';
 import { menuEntry, menuSeparator } from '@/features/widgets/components/menu-classes';
 
 export function QuoteMenu() {
@@ -24,27 +23,18 @@ export function QuoteMenu() {
 
   const favourited = favourite?.quote === current.quote;
 
-  const copy = () => {
-    postEvent('feature', 'Quote copied');
-    navigator.clipboard.writeText(quoteText(current));
-    toast(t('toasts.quote_copied'));
-  };
-
-  const toggleFavourite = () => {
-    setQuoteSlot(scope, { favourite: favourited ? null : current });
-    postEvent('feature', 'Quote favourite');
-  };
-
   return (
     <>
-      <ContextMenu.Item className={menuEntry} onSelect={copy}>
+      <ContextMenu.Item className={menuEntry} onSelect={() => copyQuote(scope)}>
         <CopyIcon />
         {t('quote.widget.copy')}
+        <KeyHint action="copyQuote" />
       </ContextMenu.Item>
 
-      <ContextMenu.Item className={menuEntry} onSelect={toggleFavourite}>
+      <ContextMenu.Item className={menuEntry} onSelect={() => toggleFavouriteQuote(scope)}>
         <StarIcon fill={favourited ? 'currentColor' : 'none'} />
         {favourited ? t('quote.widget.unfavourite') : t('quote.widget.favourite')}
+        <KeyHint action="favouriteQuote" />
       </ContextMenu.Item>
 
       <ContextMenu.Item className={menuEntry} onSelect={() => setSharedQuote(scope)}>

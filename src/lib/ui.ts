@@ -8,6 +8,9 @@ type UiState = {
   maximised: boolean;
   renaming: string | null;
   placing: string | null;
+  dialogs: number;
+  photoOpen: boolean;
+  keybindHelp: boolean;
 };
 
 export const uiStore = createStore<UiState>()(() => ({
@@ -18,6 +21,9 @@ export const uiStore = createStore<UiState>()(() => ({
   maximised: false,
   renaming: null,
   placing: null,
+  dialogs: 0,
+  photoOpen: false,
+  keybindHelp: false,
 }));
 
 export const requestNewBackground = () => {
@@ -37,3 +43,14 @@ export const setRenaming = (renaming: string | null) => uiStore.setState({ renam
 export const setPlacing = (placing: string | null) => uiStore.setState({ placing });
 
 export const setMaximised = (maximised: boolean) => uiStore.setState({ maximised });
+
+export const setPhotoOpen = (photoOpen: boolean) => uiStore.setState({ photoOpen });
+
+export const setKeybindHelp = (keybindHelp: boolean) => uiStore.setState({ keybindHelp });
+
+export function countDialog() {
+  const change = (by: number) => uiStore.setState(({ dialogs }) => ({ dialogs: dialogs + by }));
+
+  change(1);
+  return () => change(-1);
+}

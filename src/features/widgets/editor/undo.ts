@@ -15,6 +15,7 @@ const SECTIONS = [
   'notes',
   'todo',
   'countdown',
+  'pomodoro',
   'news',
   'refresh',
   'maximise',

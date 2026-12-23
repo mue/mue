@@ -13,6 +13,7 @@ import { Maximise } from '@/features/maximise/maximise';
 import { useMaximised } from '@/features/maximise/use-maximised';
 import { Message } from '@/features/message/message';
 import { Notes } from '@/features/notes/notes';
+import { Pomodoro } from '@/features/pomodoro/pomodoro';
 import { QuickLinks } from '@/features/quicklinks/quicklinks';
 import { Quote } from '@/features/quote/quote';
 import { Refresh } from '@/features/refresh/refresh';
@@ -51,6 +52,7 @@ const components: Record<Exclude<WidgetType, 'group'>, ComponentType> = {
   notes: Notes,
   todo: Todo,
   countdown: Countdown,
+  pomodoro: Pomodoro,
   news: News,
   refresh: Refresh,
   maximise: Maximise,
@@ -75,7 +77,10 @@ export function Widgets() {
   const showWelcome = useStore(appState, (state) => state.showWelcome);
   const status = useStore(uiStore, (state) => state.welcome);
 
-  const maximised = useMaximised(editing || !shown.some(({ type }) => type === 'maximise'));
+  const maximised = useMaximised(
+    editing,
+    shown.some(({ type }) => type === 'maximise'),
+  );
 
   const placing = useStore(uiStore, (state) => state.placing);
 

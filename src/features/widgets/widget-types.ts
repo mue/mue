@@ -17,6 +17,7 @@ import {
   SearchIcon,
   SettingsIcon,
   StickyNoteIcon,
+  TimerIcon,
   type LucideIcon,
 } from 'lucide-react';
 import { useStore } from 'zustand';
@@ -73,6 +74,12 @@ export const WIDGET_TYPES: Record<WidgetType, Definition> = {
   countdown: {
     icon: HourglassIcon,
     title: 'countdown.settings.title',
+    category: 'time_weather',
+    resizableWidth: true,
+  },
+  pomodoro: {
+    icon: TimerIcon,
+    title: 'pomodoro.settings.title',
     category: 'time_weather',
     resizableWidth: true,
   },
@@ -165,10 +172,11 @@ export const WIDGET_CHOICES = WIDGET_CATEGORIES.map((category) => ({
   choices: CHOICES.filter((choice) => choice.category === category),
 }));
 
-const namesOf = ({ notes, todo, countdown, news, time }: Settings) => ({
+const namesOf = ({ notes, todo, countdown, pomodoro, news, time }: Settings) => ({
   notes: notes.name,
   todo: todo.name,
   countdown: countdown.name,
+  pomodoro: pomodoro.name,
   news: news.name,
   time: time.name,
 });

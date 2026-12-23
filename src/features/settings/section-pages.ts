@@ -28,6 +28,10 @@ export const ExperimentalOptions = lazyPage(() =>
   import('@/features/settings/sections/experimental').then((m) => m.ExperimentalOptions),
 );
 
+export const KeybindOptions = lazyPage(() =>
+  import('@/features/settings/sections/keybinds').then((m) => m.KeybindOptions),
+);
+
 export const LanguageOptions = lazyPage(() =>
   import('@/features/settings/sections/language').then((m) => m.LanguageOptions),
 );

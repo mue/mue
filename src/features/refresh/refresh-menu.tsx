@@ -30,6 +30,7 @@ export function RefreshMenu() {
         <MenuAction
           icon={ImageIcon}
           label={t('refresh.widget.new_background')}
+          keybind="newBackground"
           onSelect={requestNewBackground}
         />
       )}
@@ -38,6 +39,7 @@ export function RefreshMenu() {
         <MenuAction
           icon={QuoteIcon}
           label={t('refresh.widget.new_quote')}
+          keybind="newQuote"
           onSelect={requestNewQuote}
         />
       )}

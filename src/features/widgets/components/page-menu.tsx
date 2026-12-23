@@ -1,6 +1,7 @@
 import { cn } from 'cn';
 import {
   ChevronRightIcon,
+  KeyboardIcon,
   LayoutDashboardIcon,
   PlusIcon,
   SettingsIcon,
@@ -12,8 +13,10 @@ import { navigate } from 'wouter/use-hash-location';
 import { useStore } from 'zustand';
 
 import { useT } from '@/lib/i18n';
-import { getSetting } from '@/lib/settings';
+import { getSetting, useSetting } from '@/lib/settings';
+import { setKeybindHelp } from '@/lib/ui';
 
+import { KeyHint } from '@/features/keybinds/key-hint';
 import { menuContent, menuEntry, menuSeparator } from '@/features/widgets/components/menu-classes';
 import { findSpace } from '@/features/widgets/editor/push';
 import { editorPath } from '@/features/widgets/editor/route';
@@ -41,6 +44,7 @@ type Props = { onAdd?: (id: string) => void; children?: ReactElement };
 export function PageMenu({ onAdd, children }: Props) {
   const t = useT();
   const { add } = useWidgetActions();
+  const keybinds = useSetting('keybinds.enabled');
   const canUndo = useStore(widgetUndo.steps, ({ recent }) => recent > 0);
 
   const addToPage = (type: WidgetChoice) => {
@@ -100,6 +104,7 @@ export function PageMenu({ onAdd, children }: Props) {
             <ContextMenu.Item className={menuEntry} onSelect={() => navigate(editorPath())}>
               <LayoutDashboardIcon />
               {t('widgets.editor.title')}
+              <KeyHint action="editLayout" />
             </ContextMenu.Item>
           )}
 
@@ -115,7 +120,16 @@ export function PageMenu({ onAdd, children }: Props) {
           <ContextMenu.Item className={menuEntry} onSelect={openSettings}>
             <SettingsIcon />
             {t('app.tabs.settings')}
+            <KeyHint action="settings" />
           </ContextMenu.Item>
+
+          {!children && keybinds && (
+            <ContextMenu.Item className={menuEntry} onSelect={() => setKeybindHelp(true)}>
+              <KeyboardIcon />
+              {t('settings.keybinds.title')}
+              <KeyHint action="help" />
+            </ContextMenu.Item>
+          )}
         </ContextMenu.Content>
       </ContextMenu.Portal>
 

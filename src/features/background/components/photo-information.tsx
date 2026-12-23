@@ -7,7 +7,7 @@ import { ShareModal } from '@/components/modals/share-modal';
 import { Modal } from '@/components/ui/modal';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
-import { uiStore } from '@/lib/ui';
+import { setPhotoOpen, uiStore } from '@/lib/ui';
 
 import { ExcludeModal } from '@/features/background/components/exclude-modal';
 import { mapContainer, mapSection } from '@/features/background/components/map-classes';
@@ -52,10 +52,10 @@ function PhotoInformation({ info }: { info: Info }) {
   const t = useT();
   const enabled = useSetting('background.photoInformation');
   const maximised = useStore(uiStore, (state) => state.maximised);
+  const open = useStore(uiStore, (state) => state.photoOpen);
 
   const [modal, setModal] = useState<'share' | 'exclude' | null>(null);
   const [mapReady, setMapReady] = useState(false);
-  const [open, setOpen] = useState(false);
   const card = useRef<HTMLDivElement>(null);
 
   const legacy = useSetting('app.widgetStyle') === 'legacy';
@@ -72,7 +72,7 @@ function PhotoInformation({ info }: { info: Info }) {
 
     const closeOutside = (event: Event) => {
       if (!card.current?.contains(event.target as Node)) {
-        setOpen(false);
+        setPhotoOpen(false);
       }
     };
 
@@ -102,7 +102,7 @@ function PhotoInformation({ info }: { info: Info }) {
     const pressed = event.target as Element;
 
     if (event.pointerType === 'touch' && !pressed.closest('a, button')) {
-      setOpen(!open);
+      setPhotoOpen(!open);
     }
   };
 

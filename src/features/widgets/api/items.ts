@@ -38,7 +38,7 @@ export const anchorOf = (item: WidgetItem) => {
 export const isPrimary = (type: WidgetType): type is PrimaryType =>
   type !== 'embed' && type !== 'group';
 
-const CARDS = ['notes', 'todo', 'countdown', 'news'] as const satisfies PrimaryType[];
+const CARDS = ['notes', 'todo', 'countdown', 'pomodoro', 'news'] as const satisfies PrimaryType[];
 
 export const isCard = (type: WidgetType): type is (typeof CARDS)[number] => {
   return (CARDS as readonly WidgetType[]).includes(type);

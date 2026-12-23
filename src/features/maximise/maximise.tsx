@@ -27,6 +27,7 @@ export function Maximise() {
   return (
     <ButtonWidget
       label={t('maximise.settings.title')}
+      keybind="maximise"
       aria-pressed={maximised}
       zoom={zoom}
       hover={hover && !maximised}

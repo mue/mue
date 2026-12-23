@@ -1,6 +1,8 @@
 import { cn } from 'cn';
 import { Dialog } from 'radix-ui';
-import { useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
+
+import { countDialog } from '@/lib/ui';
 
 type Props = {
   open: boolean;
@@ -25,6 +27,8 @@ export function Modal({
   children,
 }: Props) {
   const opener = useRef<Element | null>(null);
+
+  useEffect(() => (open ? countDialog() : undefined), [open]);
 
   return (
     <Dialog.Root open={open} onOpenChange={(next) => !next && onClose()}>

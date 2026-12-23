@@ -4,6 +4,8 @@ import type { ComponentProps } from 'react';
 import { Hint } from '@/components/ui/hint';
 import { useSetting } from '@/lib/settings';
 
+import { KeyHint } from '@/features/keybinds/key-hint';
+import type { KeybindAction } from '@/features/keybinds/settings';
 import { Reveal } from '@/features/widgets/components/reveal';
 import { usePillRoom } from '@/features/widgets/components/use-pill-room';
 
@@ -16,15 +18,29 @@ export function useGlassButton(zoom: number) {
   };
 }
 
-type Props = { label: string; zoom: number; hover: boolean } & ComponentProps<'button'>;
+type Props = {
+  label: string;
+  zoom: number;
+  hover: boolean;
+  keybind?: KeybindAction;
+} & ComponentProps<'button'>;
 
-export function ButtonWidget({ label, zoom, hover, ...props }: Props) {
+export function ButtonWidget({ label, zoom, hover, keybind, ...props }: Props) {
   const button = useGlassButton(zoom);
   const { room, measure } = usePillRoom();
 
+  const hint = keybind ? (
+    <>
+      {label}
+      <KeyHint action={keybind} className="ps-2" />
+    </>
+  ) : (
+    label
+  );
+
   return (
     <Reveal hover={hover}>
-      <Hint label={label}>
+      <Hint label={hint}>
         <div
           onPointerEnter={(event) => measure(event.currentTarget.querySelector('button'))}
           className={cn(

@@ -101,9 +101,13 @@ Use TanStack Query (`useQuery`, the client and `fetchJSON` are in `src/lib/query
 
 A second Zustand store, not persisted, for one-off requests between components: `requestNewBackground()`, `requestNewQuote()` and the welcome status. Listeners subscribe with `uiStore.subscribe`.
 
+### Keybinds (`src/features/keybinds/`)
+
+One listener (`listen.ts`) runs the actions in `actions.ts`. They work through the stores rather than in components, so none depends on a button being on the page; widget actions use the widget under the pointer, or the first one. Keys are ignored while typing, in menus, in dialogs (`Modal` counts open ones in `uiStore.dialogs`) and in the layout editor. A new action needs a default key and group in `settings.ts`, an entry in `actions.ts` and a name in `settings.keybinds.actions`. Show its key with `<KeyHint action>` wherever a menu offers the same thing.
+
 ### Features (`src/features/`)
 
-Widgets: background, countdown, greeting, maximise, message, news, notes, quicklinks, quote, refresh, search, settings-button, time, todo, weather. App features: main-modal (the modal shell and sidebar), settings (the settings view, its sections and import/export), marketplace (discover, library, pack install), stats, welcome, widgets (widget layout, copies, embeds and the layout editor).
+Widgets: background, countdown, greeting, maximise, message, news, notes, pomodoro, quicklinks, quote, refresh, search, settings-button, time, todo, weather. App features: keybinds, main-modal (the modal shell and sidebar), settings (the settings view, its sections and import/export), marketplace (discover, library, pack install), stats, welcome, widgets (widget layout, copies, embeds and the layout editor).
 
 ```
 feature/
@@ -136,6 +140,7 @@ feature/
 - Quick links can be shown on the page or behind a button (`quicklinks.show`). `components/links-popup.tsx` opens the same links, with the same appearance settings, in a popup. It replaced the navbar's Apps: `lib/settings/navbar.ts` turns Apps that were on into a copy where they were, and keeps the links of Apps that were off in `quicklinks.appLinks`, which quick links settings offer to add
 - The world clock is a `time` widget with `type: 'world'`, offered as its own choice in `WIDGET_CHOICES`
 - News feeds are read through muetab.com/news-feed (most can't be read by a page) and kept in `state:news` for 30 minutes, so new tabs don't fetch again
+- The pomodoro timer is kept in `state:pomodoro` as the time it ends, one per widget, so it carries on across tabs and reloads. `timer.ts` holds the pure steps
 - Widgets must not position themselves. `in-data-sized:` applies when the user has set a width
 
 ### Styling

@@ -14,6 +14,7 @@ export function SettingsButton() {
   return (
     <ButtonWidget
       label={t('app.tabs.settings')}
+      keybind="settings"
       zoom={zoom}
       hover={hover}
       onClick={() => navigate('/settings')}

@@ -8,9 +8,11 @@ import { shouldAutoOpenModal } from '@/lib/deep-linking';
 import { useT } from '@/lib/i18n';
 import { lazyPage } from '@/lib/lazy-page';
 import { requestNewBackground, setWelcomeStatus } from '@/lib/ui';
+import { editingText } from '@/utils/editing-text';
 import { whenIdle } from '@/utils/when-idle';
 
 import { useDeepLink } from '@/app/router';
+import { KeybindHelp } from '@/features/keybinds/keybind-help';
 import { postEvent } from '@/features/stats/api/stats';
 import { Preview } from '@/features/welcome/preview';
 
@@ -21,24 +23,6 @@ const closeDuration = 400;
 
 const noIntro = () => window.location.search === '?nointro=true';
 const startsWithWelcome = () => getAppState().showWelcome && (shouldAutoOpenModal() || !noIntro());
-
-const NON_TEXT_INPUTS = new Set([
-  'checkbox',
-  'radio',
-  'range',
-  'button',
-  'submit',
-  'reset',
-  'color',
-]);
-
-const editingText = (target: EventTarget | null) => {
-  return (
-    (target instanceof HTMLInputElement && !NON_TEXT_INPUTS.has(target.type)) ||
-    target instanceof HTMLTextAreaElement ||
-    (target instanceof HTMLElement && target.isContentEditable)
-  );
-};
 
 export function Modals() {
   const t = useT();
@@ -168,6 +152,7 @@ export function Modals() {
         </Suspense>
       </Modal>
 
+      <KeybindHelp />
       {preview && <Preview setup={() => window.location.reload()} />}
     </>
   );

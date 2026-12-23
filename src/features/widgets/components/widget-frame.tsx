@@ -28,6 +28,7 @@ const MENUS: Partial<Record<WidgetType, ReactNode>> = {
   countdown: <CardMenu />,
   news: <CardMenu />,
   notes: <NotesMenu />,
+  pomodoro: <CardMenu />,
   quote: <QuoteMenu />,
   refresh: <RefreshMenu />,
   search: <SearchMenu />,

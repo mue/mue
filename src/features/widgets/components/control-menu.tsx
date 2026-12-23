@@ -6,6 +6,8 @@ import { navigate } from 'wouter/use-hash-location';
 
 import { useT } from '@/lib/i18n';
 
+import { KeyHint } from '@/features/keybinds/key-hint';
+import type { KeybindAction } from '@/features/keybinds/settings';
 import { keepsBrowserMenu } from '@/features/widgets/api/browser-menu';
 import { menuContent, menuEntry, menuSeparator } from '@/features/widgets/components/menu-classes';
 import { editorPath } from '@/features/widgets/editor/route';
@@ -14,16 +16,25 @@ import type { ControlId } from '@/features/widgets/settings';
 type ActionProps = {
   icon: LucideIcon;
   label: string;
+  keybind?: KeybindAction;
   filled?: boolean;
   disabled?: boolean;
   onSelect: () => void;
 };
 
-export function MenuAction({ icon: Icon, label, filled, disabled, onSelect }: ActionProps) {
+export function MenuAction({
+  icon: Icon,
+  label,
+  keybind,
+  filled,
+  disabled,
+  onSelect,
+}: ActionProps) {
   return (
     <ContextMenu.Item className={menuEntry} disabled={disabled} onSelect={onSelect}>
       <Icon fill={filled ? 'currentColor' : 'none'} />
       {label}
+      {keybind && <KeyHint action={keybind} />}
     </ContextMenu.Item>
   );
 }
