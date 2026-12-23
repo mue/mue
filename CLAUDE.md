@@ -93,6 +93,14 @@ Every persisted store is made with `createPersistedStore(name, defaults, { split
 
 Installing or removing a pack never changes what is on the page. `install()` marks a photo or quote pack as `waitingPack` in `state:background` or `state:quote`, and the next tab or refresh shows it once, whatever the update frequency. It returns a function that shows it straight away, for the message's Show now button, or nothing when it would have no effect (a favourite is pinned, offline mode, the widget is off, or the pack needs an API key). Default packs pass `now: true`.
 
+Removing packs (`removePacks`) returns a function that puts them back with their order, on or off state and settings; use `uninstallWithUndo` for one pack. Look packs up with `findPack(key)`, which knows ids, names and former names (`api/renamed-packs.ts`).
+
+Pack settings are a page (`components/pack-settings.tsx`), under wherever it was opened from: `#/library/added/<id>`, `#/settings/background/source/<id>` and `#/discover/item/<id>/settings`. In Discover it covers the frame, which stays loaded underneath.
+
+### Hidden photos
+
+"Don't show again" adds a photo's pun or address to `background.exclude`, which syncs, and what is needed to show it in the list (`#/settings/background/hidden`) to `state:background:hidden`, which doesn't. `api/hidden-photos.ts` holds all of it. Hiding a favourite stops it being the favourite.
+
 ### Data fetching
 
 Use TanStack Query (`useQuery`, the client and `fetchJSON` are in `src/lib/query.ts`) for server data such as weather, geocoding and marketplace lists. Don't cache responses in storage by hand.
