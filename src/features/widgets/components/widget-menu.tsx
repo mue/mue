@@ -1,25 +1,23 @@
-import { menuItem, menuList, menuSurface } from '@mue/ui/menu-styles';
 import { cn } from 'cn';
 import { CopyPlusIcon, PencilIcon, Trash2Icon, Undo2Icon } from 'lucide-react';
 import { ContextMenu } from 'radix-ui';
-import type { ReactElement } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 import { navigate } from 'wouter/use-hash-location';
 import { useStore } from 'zustand';
 
 import { useT } from '@/lib/i18n';
 
+import { menuContent, menuEntry, menuSeparator } from '@/features/widgets/components/menu-classes';
 import { editorPath, isEditorPath } from '@/features/widgets/editor/route';
 import { widgetUndo } from '@/features/widgets/editor/undo';
 import { useWidgetActions } from '@/features/widgets/hooks';
 
-export const menuEntry = cn(menuItem, '[&_svg]:size-4 [&_svg]:shrink-0');
+type Props = { id: string; onEdit?: () => void; actions?: ReactNode; children: ReactElement };
 
-type Props = { id: string; onEdit?: () => void; children: ReactElement };
-
-export function WidgetMenu({ id, onEdit, children }: Props) {
+export function WidgetMenu({ id, onEdit, actions, children }: Props) {
   const t = useT();
   const { duplicate, remove } = useWidgetActions();
-  const canUndo = useStore(widgetUndo.steps, ({ past }) => past.length > 0);
+  const canUndo = useStore(widgetUndo.steps, ({ recent }) => recent > 0);
 
   const copy = () => {
     const created = widgetUndo.run(() => duplicate(id));
@@ -34,7 +32,9 @@ export function WidgetMenu({ id, onEdit, children }: Props) {
       <ContextMenu.Trigger asChild>{children}</ContextMenu.Trigger>
 
       <ContextMenu.Portal>
-        <ContextMenu.Content className={cn(menuSurface, menuList, 'min-w-40')}>
+        <ContextMenu.Content className={menuContent}>
+          {actions}
+
           {onEdit && (
             <ContextMenu.Item className={menuEntry} onSelect={onEdit}>
               <PencilIcon />
@@ -47,12 +47,14 @@ export function WidgetMenu({ id, onEdit, children }: Props) {
             {t('widgets.settings.duplicate')}
           </ContextMenu.Item>
 
-          <ContextMenu.Item className={menuEntry} disabled={!canUndo} onSelect={widgetUndo.undo}>
-            <Undo2Icon />
-            {t('widgets.editor.undo')}
-          </ContextMenu.Item>
+          {canUndo && (
+            <ContextMenu.Item className={menuEntry} onSelect={widgetUndo.undo}>
+              <Undo2Icon />
+              {t('widgets.editor.undo')}
+            </ContextMenu.Item>
+          )}
 
-          <ContextMenu.Separator className="mx-1.5 my-1 h-px bg-border" />
+          <ContextMenu.Separator className={menuSeparator} />
 
           <ContextMenu.Item
             className={cn(menuEntry, 'text-destructive')}

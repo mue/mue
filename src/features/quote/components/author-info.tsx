@@ -1,14 +1,10 @@
 import { UserIcon } from 'lucide-react';
 
-import { glassIconButton } from '@/components/classes';
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
 import type { QuoteData } from '@/features/quote/api/quote-loader';
-import { QuoteButtons, type QuoteActions } from '@/features/quote/components/quote-buttons';
-
-type AuthorProps = QuoteActions & { quote: QuoteData; onInfo: () => void };
 
 function AuthorImage({ quote }: { quote: QuoteData }) {
   const image = (
@@ -27,7 +23,7 @@ function AuthorImage({ quote }: { quote: QuoteData }) {
   );
 }
 
-export function AuthorInfo({ quote, onInfo, ...actions }: AuthorProps) {
+export function AuthorInfo({ quote, onInfo }: { quote: QuoteData; onInfo: () => void }) {
   const showImage = useSetting('quote.authorImage');
 
   return (
@@ -50,39 +46,31 @@ export function AuthorInfo({ quote, onInfo, ...actions }: AuthorProps) {
             </span>
           )}
         </button>
-
-        <QuoteButtons {...actions} buttonClass={glassIconButton} />
       </div>
     </div>
   );
 }
 
-export function AuthorInfoLegacy({ quote, onInfo: _onInfo, ...actions }: AuthorProps) {
+export function AuthorInfoLegacy({ quote }: { quote: QuoteData }) {
   const t = useT();
 
   return (
-    <>
-      <div>
-        <h1 className="quoteauthor inline text-[0.9em] tracking-[0.5px] select-none">
-          {quote.authorlink ? (
-            <a
-              href={quote.authorlink}
-              className="quoteAuthorLink text-white no-underline select-none"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={t('quote.widget.author_info_label')}
-            >
-              {quote.author}
-            </a>
-          ) : (
-            <span>{quote.author}</span>
-          )}
-        </h1>
-      </div>
-
-      <div className="flex justify-center gap-5">
-        <QuoteButtons {...actions} buttonClass="glass-button-plain" />
-      </div>
-    </>
+    <div>
+      <h1 className="quoteauthor inline text-[0.9em] tracking-[0.5px] select-none">
+        {quote.authorlink ? (
+          <a
+            href={quote.authorlink}
+            className="quoteAuthorLink text-white no-underline select-none"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t('quote.widget.author_info_label')}
+          >
+            {quote.author}
+          </a>
+        ) : (
+          <span>{quote.author}</span>
+        )}
+      </h1>
+    </div>
   );
 }

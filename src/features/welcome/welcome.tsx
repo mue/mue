@@ -79,6 +79,10 @@ function Welcome({ modalClose, modalSkip }: Props) {
         />
       </div>
 
+      <p className="mt-10 mb-0 text-center text-[1rem] opacity-70">
+        {t('welcome.intro.menu_hint')}
+      </p>
+
       <div className="absolute bottom-8 flex flex-col items-center gap-1 text-[1rem] font-light opacity-40">
         <div className="flex gap-2">
           {links.map(([href, icon, label]) => (

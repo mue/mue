@@ -298,11 +298,6 @@
       "author_details": "تفاصيل المؤلف",
       "author_img": "إظهار صورة المؤلف",
       "author_link": "رابط المؤلف",
-      "buttons": {
-        "copy": "نسخ",
-        "favourite": "إضافة إلى المفضلة",
-        "title": "الأزرار"
-      },
       "custom": {
         "description": "قم بتعيين اقتباساتك المخصصة",
         "title": "اقتباس مخصص"

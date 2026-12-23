@@ -215,11 +215,6 @@
       "author_details": "Tampilkan detail penulis",
       "author_img": "Tampilkan pemilik gambar",
       "author_link": "Pranala penulis",
-      "buttons": {
-        "copy": "Salin",
-        "favourite": "Favorit",
-        "title": "Aksi"
-      },
       "custom": {
         "description": "Tetapkan kutipan khusus Anda sendiri",
         "title": "Kutipan kustom"

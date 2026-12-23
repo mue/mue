@@ -1,19 +1,20 @@
 import { cn } from 'cn';
 import { ArrowLeftIcon, XIcon, type LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { navigate } from 'wouter/use-hash-location';
 
 import { closeButton } from '@/components/classes';
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
 
 import { PANEL_HEIGHT, PANEL_WIDTH } from '@/features/widgets/editor/size-limits';
+import { UndoButtons } from '@/features/widgets/editor/undo-buttons';
 
 type Action = { label: string; icon: LucideIcon; run: () => void };
 
 export type PanelProps = {
   place: { x: number; y: number };
   hidden: boolean;
-  onSelect: (id: string | null) => void;
 };
 
 type Props = PanelProps & {
@@ -23,17 +24,9 @@ type Props = PanelProps & {
   children: ReactNode;
 };
 
-export function PanelFrame({
-  title,
-  actions = [],
-  place,
-  hidden,
-  onBack,
-  onSelect,
-  children,
-}: Props) {
+export function PanelFrame({ title, actions = [], place, hidden, onBack, children }: Props) {
   const t = useT();
-  const close = { label: t('common.actions.close'), icon: XIcon, run: () => onSelect(null) };
+  const close = { label: t('common.actions.close'), icon: XIcon, run: () => navigate('/') };
 
   return (
     <aside
@@ -41,7 +34,7 @@ export function PanelFrame({
       inert={hidden}
       style={{
         width: PANEL_WIDTH,
-        maxHeight: `min(${PANEL_HEIGHT}px, calc(100vh - 88px))`,
+        maxHeight: `min(${PANEL_HEIGHT}px, calc(100vh - 32px))`,
         left: `min(${place.x}px, calc(100vw - ${PANEL_WIDTH + 16}px))`,
         top: place.y,
       }}
@@ -63,6 +56,8 @@ export function PanelFrame({
         )}
 
         <h1 className="m-0 min-w-0 flex-1 truncate text-[14px] font-semibold">{title}</h1>
+
+        <UndoButtons />
 
         {[...actions, close].map(({ label, icon: Icon, run }) => (
           <Hint key={label} label={label}>

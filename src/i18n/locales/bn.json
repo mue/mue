@@ -210,12 +210,7 @@
       "author": "লেখক",
       "author_details": "লেখকের বিস্তারিত তথ্য",
       "author_img": "লেখকের ছবি দেখান",
-      "author_link": "লেখকের লিঙ্ক",
-      "buttons": {
-        "copy": "কপি",
-        "favourite": "প্রিয়",
-        "title": "বোতাম"
-      }
+      "author_link": "লেখকের লিঙ্ক"
     },
     "widget": {
       "copy": "কপি করুন",

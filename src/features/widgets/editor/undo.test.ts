@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import { getSetting, setSetting, settingsStore } from '@/lib/settings';
 
-import { findWidget, removeWidget, updateWidget } from '@/features/widgets/api/items';
+import { findWidget, moveToColumn, removeWidget, updateWidget } from '@/features/widgets/api/items';
 import { createUndo, type Undo } from '@/features/widgets/editor/undo';
 
 let undo: Undo;
@@ -43,6 +43,14 @@ describe('editor undo', () => {
     expect(getSetting('time.zoom')).toBe(150);
   });
 
+  it('ignores changes that leave everything as it was', () => {
+    place(1);
+    undo.startStep();
+    place(1);
+    moveToColumn('greeting', 0);
+    expect(undo.steps.getState().past).toHaveLength(1);
+  });
+
   it('drops the redo steps after a new change', () => {
     place(1);
     undo.undo();
@@ -68,6 +76,26 @@ describe('editor undo', () => {
     expect(undo.steps.getState().past).toHaveLength(0);
     undo.undo();
     expect(getSetting('time.zoom')).toBe(150);
+  });
+
+  it('stops offering a quick undo after clicking elsewhere', () => {
+    const menu = document.createElement('div');
+    const press = (target: Element, button = 0) => {
+      target.dispatchEvent(new MouseEvent('pointerdown', { button, bubbles: true }));
+    };
+
+    menu.setAttribute('role', 'menu');
+    document.body.append(menu);
+
+    place(1);
+    press(document.body, 2);
+    press(menu);
+    expect(undo.steps.getState().recent).toBe(1);
+
+    press(document.body);
+    expect(undo.steps.getState().recent).toBe(0);
+    expect(undo.steps.getState().past).toHaveLength(1);
+    menu.remove();
   });
 
   it('leaves other settings alone', () => {

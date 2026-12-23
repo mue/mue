@@ -295,11 +295,6 @@
       "author_details": "Podrobnosti avtorja",
       "author_img": "Prikaži sliko avtorja",
       "author_link": "Povezava avtorja",
-      "buttons": {
-        "copy": "Kopiraj",
-        "favourite": "Priljubljeno",
-        "title": "Gumbi"
-      },
       "custom": {
         "description": "Nastavite svoje lastne citate",
         "title": "Lastni citat"

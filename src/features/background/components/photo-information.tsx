@@ -12,6 +12,7 @@ import { mapContainer, mapSection } from '@/features/background/components/map-c
 import { Actions } from '@/features/background/components/photo-actions';
 import { Credit } from '@/features/background/components/photo-credit';
 import type { Info } from '@/features/background/components/photo-info';
+import { PhotoMenu } from '@/features/background/components/photo-menu';
 import { Metadata } from '@/features/background/components/photo-metadata';
 import { ControlFrame } from '@/features/widgets/components/control-frame';
 
@@ -82,12 +83,13 @@ function PhotoInformation({ info }: { info: Info }) {
 
   const latitude = Number(info.latitude);
   const longitude = Number(info.longitude);
-  const showMap =
-    map &&
+  const located =
     info.latitude != null &&
     info.longitude != null &&
     Number.isFinite(latitude) &&
     Number.isFinite(longitude);
+
+  const showMap = map && located;
 
   const text = primaryText(info);
 
@@ -119,102 +121,109 @@ function PhotoInformation({ info }: { info: Info }) {
         <ExcludeModal info={info} modalClose={close} />
       </Modal>
 
-      {legacy ? (
-        <div className="photoInformation-legacy z-99 flex cursor-[initial] items-center gap-[15px] text-[1.36em] [font-weight:bolder] text-white select-none [text-shadow:0_0_10px_rgb(0_0_0/30%)] [&_a]:text-white [&_a]:no-underline [&_a:hover]:underline [&_svg]:text-[1.36em]">
-          <InfoIcon />
+      <PhotoMenu
+        info={info}
+        coordinates={located ? { latitude, longitude } : null}
+        onShare={() => setModal('share')}
+        onExclude={() => setModal('exclude')}
+      >
+        {legacy ? (
+          <div className="photoInformation-legacy z-99 flex cursor-[initial] items-center gap-[15px] text-[1.36em] [font-weight:bolder] text-white select-none [text-shadow:0_0_10px_rgb(0_0_0/30%)] [&_a]:text-white [&_a]:no-underline [&_a:hover]:underline [&_svg]:text-[1.36em]">
+            <InfoIcon />
 
-          <span className="title">
-            <span id="credit">
-              <Credit info={info} />
-            </span>
-          </span>
-        </div>
-      ) : (
-        <div
-          ref={card}
-          className={cn(
-            'photoInformation glass z-99 flex max-w-[min(400px,calc(100vw-32px))] min-w-[min(320px,calc(100vw-32px))] flex-col overflow-hidden page-fade',
-            opensDown && 'flex-col-reverse',
-          )}
-          onPointerEnter={() => setMapReady(true)}
-          onPointerUp={toggle}
-          onFocus={() => setMapReady(true)}
-        >
-          <div className={panel}>
-            <div className="min-h-0 overflow-hidden">
-              {showMap && mapReady && (
-                <Suspense fallback={<div className={mapContainer()} />}>
-                  <LocationMap latitude={latitude} longitude={longitude} crosshair={crosshair} />
-                </Suspense>
-              )}
-
-              {showMap && !mapReady && <div className={mapContainer()} />}
-
-              <div className="flex flex-col gap-3 p-4">
-                {info.description && info.description.length > 40 && (
-                  <p className="m-0 text-[13px] leading-normal text-glass-foreground">
-                    {info.description}
-                  </p>
-                )}
-
-                <Metadata info={info} title={text} />
-
-                <Actions
-                  info={info}
-                  onShare={() => setModal('share')}
-                  onExclude={() => setModal('exclude')}
-                />
-              </div>
-            </div>
-          </div>
-
-          <div
-            className={cn(
-              'flex items-center border-0 border-solid border-transparent px-4 py-3 photo-open:border-glass-foreground/12',
-              timing,
-              'transition-[border-color]',
-              opensDown ? 'border-b' : 'border-t',
-            )}
-          >
-            {showMap && (
-              <div className={thumbnail}>
-                <Suspense
-                  fallback={
-                    <div className={mapSection(true)}>
-                      <div className={mapContainer(true)} />
-                    </div>
-                  }
-                >
-                  <LocationMap
-                    latitude={latitude}
-                    longitude={longitude}
-                    compact
-                    crosshair={crosshair}
-                  />
-                </Suspense>
-              </div>
-            )}
-
-            <div className="flex min-w-0 flex-1 flex-col gap-1">
-              {text && (
-                <span
-                  className="title truncate text-[17px] leading-snug font-medium text-glass-foreground"
-                  title={info.description}
-                >
-                  {text}
-                </span>
-              )}
-
-              <span
-                className="subtitle attribution text-[13px] leading-snug text-glass-muted"
-                id="credit"
-              >
+            <span className="title">
+              <span id="credit">
                 <Credit info={info} />
               </span>
+            </span>
+          </div>
+        ) : (
+          <div
+            ref={card}
+            className={cn(
+              'photoInformation glass z-99 flex max-w-[min(400px,calc(100vw-32px))] min-w-[min(320px,calc(100vw-32px))] flex-col overflow-hidden page-fade',
+              opensDown && 'flex-col-reverse',
+            )}
+            onPointerEnter={() => setMapReady(true)}
+            onPointerUp={toggle}
+            onFocus={() => setMapReady(true)}
+          >
+            <div className={panel}>
+              <div className="min-h-0 overflow-hidden">
+                {showMap && mapReady && (
+                  <Suspense fallback={<div className={mapContainer()} />}>
+                    <LocationMap latitude={latitude} longitude={longitude} crosshair={crosshair} />
+                  </Suspense>
+                )}
+
+                {showMap && !mapReady && <div className={mapContainer()} />}
+
+                <div className="flex flex-col gap-3 p-4">
+                  {info.description && info.description.length > 40 && (
+                    <p className="m-0 text-[13px] leading-normal text-glass-foreground">
+                      {info.description}
+                    </p>
+                  )}
+
+                  <Metadata info={info} title={text} />
+
+                  <Actions
+                    info={info}
+                    onShare={() => setModal('share')}
+                    onExclude={() => setModal('exclude')}
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div
+              className={cn(
+                'flex items-center border-0 border-solid border-transparent px-4 py-3 photo-open:border-glass-foreground/12',
+                timing,
+                'transition-[border-color]',
+                opensDown ? 'border-b' : 'border-t',
+              )}
+            >
+              {showMap && (
+                <div className={thumbnail}>
+                  <Suspense
+                    fallback={
+                      <div className={mapSection(true)}>
+                        <div className={mapContainer(true)} />
+                      </div>
+                    }
+                  >
+                    <LocationMap
+                      latitude={latitude}
+                      longitude={longitude}
+                      compact
+                      crosshair={crosshair}
+                    />
+                  </Suspense>
+                </div>
+              )}
+
+              <div className="flex min-w-0 flex-1 flex-col gap-1">
+                {text && (
+                  <span
+                    className="title truncate text-[17px] leading-snug font-medium text-glass-foreground"
+                    title={info.description}
+                  >
+                    {text}
+                  </span>
+                )}
+
+                <span
+                  className="subtitle attribution text-[13px] leading-snug text-glass-muted"
+                  id="credit"
+                >
+                  <Credit info={info} />
+                </span>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </PhotoMenu>
     </ControlFrame>
   );
 }

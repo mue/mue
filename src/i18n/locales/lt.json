@@ -295,11 +295,6 @@
       "author_details": "Rodyti autoriaus informaciją",
       "author_img": "Rodyti autoriaus nuotrauką",
       "author_link": "Autoriaus nuoroda",
-      "buttons": {
-        "copy": "Kopijuoti",
-        "favourite": "Mėgstama",
-        "title": "Mygtukai"
-      },
       "custom": {
         "description": "Nustatykite savo pasirinktines citatas",
         "title": "Pasirinktinė citata"

@@ -4,6 +4,9 @@ import { navigate } from 'wouter/use-hash-location';
 
 import { useSetting, WidgetScope } from '@/lib/settings';
 
+import { QuoteMenu } from '@/features/quote/components/quote-menu';
+import { SearchMenu } from '@/features/search/search-menu';
+import { keepsBrowserMenu } from '@/features/widgets/api/browser-menu';
 import { besideNavbar, clearOfControls, placementStyle } from '@/features/widgets/api/geometry';
 import { columnOf, isSide } from '@/features/widgets/api/items';
 import { dragOffset } from '@/features/widgets/components/drag-offset';
@@ -12,13 +15,6 @@ import { editorPath } from '@/features/widgets/editor/route';
 import type { WidgetItem } from '@/features/widgets/settings';
 
 type Props = { item: WidgetItem; editing: boolean; children: ReactNode };
-
-const keepsBrowserMenu = (target: EventTarget) => {
-  return (
-    (target instanceof Element && target.closest('a, input, textarea') !== null) ||
-    getSelection()?.isCollapsed === false
-  );
-};
 
 export function WidgetFrame({ item, editing, children }: Props) {
   const { id, type, position, width, height, settings } = item;
@@ -29,7 +25,11 @@ export function WidgetFrame({ item, editing, children }: Props) {
 
   return (
     <WidgetScope value={id}>
-      <WidgetMenu id={id} onEdit={() => navigate(editorPath(id))}>
+      <WidgetMenu
+        id={id}
+        onEdit={() => navigate(editorPath(id))}
+        actions={type === 'quote' ? <QuoteMenu /> : type === 'search' && <SearchMenu />}
+      >
         <div
           data-widget={id}
           data-sized={width === null ? undefined : true}

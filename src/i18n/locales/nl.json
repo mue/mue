@@ -190,10 +190,6 @@
     "settings": {
       "author": "Auteur",
       "author_img": "Laat auteur van foto's zien",
-      "buttons": {
-        "copy": "Kopieerknop",
-        "favourite": "Knop 'Toevoegen aan favorieten'"
-      },
       "custom": {
         "description": "Schrijf je eigen citaten"
       },

@@ -3,6 +3,7 @@ import { createStore } from 'zustand/vanilla';
 type UiState = {
   backgroundRequest: number;
   quoteRequest: number;
+  sharedQuote: string | null;
   welcome: 'preview' | 'done' | null;
   maximised: boolean;
 };
@@ -10,6 +11,7 @@ type UiState = {
 export const uiStore = createStore<UiState>()(() => ({
   backgroundRequest: 0,
   quoteRequest: 0,
+  sharedQuote: null,
   welcome: null,
   maximised: false,
 }));
@@ -21,6 +23,8 @@ export const requestNewBackground = () => {
 export const requestNewQuote = () => {
   return uiStore.setState((state) => ({ quoteRequest: state.quoteRequest + 1 }));
 };
+
+export const setSharedQuote = (sharedQuote: string | null) => uiStore.setState({ sharedQuote });
 
 export const setWelcomeStatus = (welcome: UiState['welcome']) => uiStore.setState({ welcome });
 

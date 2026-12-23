@@ -234,9 +234,6 @@
   },
   "quote": {
     "settings": {
-      "buttons": {
-        "favourite": "Favorite"
-      },
       "explore_all": "Explore All",
       "frequency": {
         "title": "Update Frequency"

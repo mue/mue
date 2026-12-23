@@ -267,11 +267,6 @@
       "author_details": "Detalles del autor",
       "author_img": "Mostrar la imagen del autor",
       "author_link": "Enlace del autor",
-      "buttons": {
-        "copy": "Botón de copiar",
-        "favourite": "Botón de favoritos",
-        "title": "Botones"
-      },
       "custom": {
         "description": "Establece tus propias cotizaciones personalizados",
         "title": "Cita personalizada"

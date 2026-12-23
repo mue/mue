@@ -11,7 +11,9 @@ import { WidgetOptions } from '@/features/widgets/options/widget-options';
 import type { WidgetItem } from '@/features/widgets/settings';
 import { useWidgetNames } from '@/features/widgets/widget-types';
 
-export function EditorPanel({ item, ...panel }: PanelProps & { item: WidgetItem }) {
+type Props = PanelProps & { item: WidgetItem; onSelect: (id: string) => void };
+
+export function EditorPanel({ item, onSelect, ...panel }: Props) {
   const t = useT();
   const nameOf = useWidgetNames();
   const { duplicate, remove } = useWidgetActions();
@@ -22,7 +24,7 @@ export function EditorPanel({ item, ...panel }: PanelProps & { item: WidgetItem 
     const copy = duplicate(item.id);
 
     if (copy) {
-      panel.onSelect(copy);
+      onSelect(copy);
     }
   };
 

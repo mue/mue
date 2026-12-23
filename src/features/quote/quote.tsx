@@ -1,6 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { useCallback, useEffect, useState } from 'react';
-import { toast } from 'sonner';
+import { useCallback, useEffect, useState, type KeyboardEvent } from 'react';
 import { useDebounce } from 'use-debounce';
 import { useStore } from 'zustand';
 
@@ -10,26 +9,43 @@ import { useFrequencyInterval } from '@/hooks/use-frequency-interval';
 import { isDue } from '@/lib/frequency-manager';
 import { useT } from '@/lib/i18n';
 import { getSetting, useSetting, useWidgetScope } from '@/lib/settings';
-import { uiStore } from '@/lib/ui';
+import { setSharedQuote, uiStore } from '@/lib/ui';
 
 import {
   getAuthorData,
   loadQuote,
+  quoteText,
   shouldReplaceQuoteOnOpen,
   withAuthor,
 } from '@/features/quote/api/quote-loader';
 import { AuthorInfo, AuthorInfoLegacy } from '@/features/quote/components/author-info';
 import QuoteInfoModal from '@/features/quote/components/quote-info-modal';
-import { quoteSlot, quoteState, setQuoteSlot } from '@/features/quote/state';
-import { postEvent } from '@/features/stats/api/stats';
+import { quoteSlot, quoteState } from '@/features/quote/state';
+
+const openMenu = (event: KeyboardEvent<HTMLElement>) => {
+  if (event.key !== 'Enter' && event.key !== ' ') {
+    return;
+  }
+
+  event.preventDefault();
+
+  const { left, bottom } = event.currentTarget.getBoundingClientRect();
+
+  event.currentTarget.dispatchEvent(
+    new MouseEvent('contextmenu', {
+      bubbles: true,
+      cancelable: true,
+      clientX: left,
+      clientY: bottom,
+    }),
+  );
+};
 
 export function Quote() {
   const t = useT();
   const scope = useWidgetScope();
 
   const current = useStore(quoteState, (state) => quoteSlot(state, scope).current) ?? {};
-
-  const favourite = useStore(quoteState, (state) => quoteSlot(state, scope).favourite);
   const authorImage = useSetting('quote.authorImage');
   const authorLink = useSetting('quote.authorLink');
   const frequency = useSetting('quote.frequency');
@@ -51,10 +67,11 @@ export function Quote() {
   const zoom = useSetting('quote.zoom');
   const authorDetails = useSetting('quote.authorDetails');
 
-  const [modal, setModal] = useState<'share' | 'info' | null>(null);
+  const sharing = useStore(uiStore, ({ sharedQuote }) => scope !== null && sharedQuote === scope);
+
+  const [info, setInfo] = useState(false);
 
   const legacy = useSetting('app.widgetStyle') === 'legacy';
-  const text = `${quote.quote} - ${quote.author}`;
 
   const due = useCallback(() => {
     const slot = quoteSlot(quoteState.getState(), scope);
@@ -82,39 +99,26 @@ export function Quote() {
     return null;
   }
 
-  const actions = {
-    favourited: favourite?.quote === quote.quote,
-    onCopy: () => {
-      postEvent('feature', 'Quote copied');
-      navigator.clipboard.writeText(text);
-      toast(t('toasts.quote_copied'));
-    },
-    onFavourite: () => {
-      setQuoteSlot(scope, { favourite: favourite ? null : current });
-      postEvent('feature', 'Quote favourite');
-    },
-    onShare: () => setModal('share'),
-    onInfo: () => setModal('info'),
-  };
-
-  const close = () => setModal(null);
-
   return (
     <div
       className="quotediv flex flex-col items-center gap-2.5 in-data-[column=left]:items-start in-data-[column=right]:items-end animate-in fade-in duration-1000 data-[hidden=true]:hidden"
       data-hidden={!enabled}
       style={{ fontSize: `${1.2 * (zoom / 100)}em` }}
     >
-      <Modal open={modal === 'share'} onClose={close} title={t('quote.widget.share')}>
-        <ShareModal data={text} modalClose={close} />
+      <Modal open={sharing} onClose={() => setSharedQuote(null)} title={t('quote.widget.share')}>
+        <ShareModal data={quoteText(quote)} modalClose={() => setSharedQuote(null)} />
       </Modal>
 
-      <Modal open={modal === 'info'} onClose={close} title={t('quote.widget.info.title')}>
-        <QuoteInfoModal quoteData={quote} modalClose={close} />
+      <Modal open={info} onClose={() => setInfo(false)} title={t('quote.widget.info.title')}>
+        <QuoteInfoModal quoteData={quote} modalClose={() => setInfo(false)} />
       </Modal>
 
       <span
-        className="quote block max-w-[45vw] max-sm:max-w-[85vw] cursor-[initial] text-[0.8em] font-bold text-white in-data-sized:max-w-none select-none [text-shadow:0_0_10px_rgb(0_0_0/30%)]"
+        role="button"
+        tabIndex={0}
+        aria-haspopup="menu"
+        onKeyDown={openMenu}
+        className="quote block rounded-[4px] outline-offset-4 focus-visible:outline-2! focus-visible:outline-white! max-w-[45vw] max-sm:max-w-[85vw] cursor-[initial] text-[0.8em] font-bold text-white in-data-sized:max-w-none select-none [text-shadow:0_0_10px_rgb(0_0_0/30%)]"
         style={{ ['--shadow-shift' as string]: '0.125rem' }}
       >
         {quote.quote}
@@ -123,9 +127,9 @@ export function Quote() {
       {authorDetails &&
         quote.author &&
         (legacy ? (
-          <AuthorInfoLegacy quote={quote} {...actions} />
+          <AuthorInfoLegacy quote={quote} />
         ) : (
-          <AuthorInfo quote={quote} {...actions} />
+          <AuthorInfo quote={quote} onInfo={() => setInfo(true)} />
         ))}
     </div>
   );

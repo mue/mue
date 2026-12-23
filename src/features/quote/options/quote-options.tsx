@@ -70,12 +70,6 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
             disabled={!authorDetails}
           />
         </Group>
-
-        <Group title={t('quote.settings.buttons.title')}>
-          <SwitchRow name="quote.buttons.copy" title={t('quote.settings.buttons.copy')} />
-          <SwitchRow name="quote.buttons.share" title={t('quote.widget.share')} />
-          <SwitchRow name="quote.buttons.favourite" title={t('quote.settings.buttons.favourite')} />
-        </Group>
       </PreferencesWrapper>
     </>
   );

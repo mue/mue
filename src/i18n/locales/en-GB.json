@@ -194,6 +194,11 @@
       },
       "likes": "Likes",
       "location": "Location",
+      "menu": {
+        "map": "View on map",
+        "next": "Next photo",
+        "settings": "Background settings"
+      },
       "no_images": {
         "button": "Add images",
         "description": "Add custom images in the background settings",
@@ -214,6 +219,7 @@
       "delete": "Delete",
       "edit": "Edit",
       "export": "Export",
+      "hide": "Hide",
       "import": "Import",
       "remove": "Remove",
       "reset": "Reset"
@@ -453,6 +459,7 @@
       "apps": {
         "description": "Create a shortcut of your other commonly used websites."
       },
+      "description": "Notes, todo, apps, refresh and full page view",
       "hover": "Only display on hover",
       "notes": "Notes",
       "refresh": {
@@ -472,6 +479,16 @@
         "title": "Apps"
       },
       "maximise": "Maximise",
+      "menu": {
+        "clear_completed": "Clear completed",
+        "clear_notes": "Clear notes",
+        "copy_notes": "Copy notes",
+        "new_background": "New background",
+        "new_both": "New quote and background",
+        "new_quote": "New quote",
+        "reload": "Reload page",
+        "settings": "Navbar settings"
+      },
       "notes": {
         "export_filename": "mue-notes.txt",
         "placeholder": "Type here",
@@ -615,11 +632,6 @@
       "author_details": "Author details",
       "author_img": "Show author image",
       "author_link": "Author link",
-      "buttons": {
-        "copy": "Copy",
-        "favourite": "Favourite",
-        "title": "Buttons"
-      },
       "custom": {
         "description": "Set your own custom quotes",
         "title": "Custom quote"
@@ -689,6 +701,8 @@
     },
     "widget": {
       "label": "Search",
+      "paste": "Paste",
+      "paste_and_search": "Paste and search",
       "voice": "Voice search"
     }
   },
@@ -1025,20 +1039,24 @@
   },
   "toasts": {
     "achievement_unlocked": "Achievement unlocked: {name}",
+    "clipboard_blocked": "Mue can't read your clipboard. Check your browser's permissions.",
     "deleted": "Successfully deleted",
     "error": "Something went wrong",
+    "hidden": "{name} hidden",
     "imported": "Successfully imported",
     "installed": "Successfully installed",
     "installed_next_tab": "Installed. You'll see it the next time you open a tab.",
     "last_quote_pack": "Cannot remove the only remaining quote pack",
     "link_copied": "Link copied",
     "no_storage": "Not enough storage",
+    "notes_cleared": "Notes cleared",
     "notes_copied": "Notes copied",
     "pack_disabled": "Pack disabled",
     "pack_enabled": "Pack enabled",
     "quote_copied": "Quote copied",
     "show_now": "Show now",
     "stats_reset": "Stats reset",
+    "todo_cleared": "Completed todos cleared",
     "uninstalled": "Successfully removed",
     "uninstalled_all": "Removed all addons"
   },
@@ -1097,6 +1115,7 @@
       "skip": "Skip"
     },
     "intro": {
+      "menu_hint": "Right-click the page to add widgets or open settings.",
       "name_label": "So, what should we call you?",
       "name_placeholder": "Name"
     },
@@ -1128,11 +1147,8 @@
         "left": "Left column",
         "right": "Right column"
       },
-      "deselect": "Deselect widget",
-      "done": "Done",
       "free": "Free",
       "height": "Height",
-      "hint": "Drag a widget to move it, or click one to edit it. Hold Alt to move freely, without snapping or pushing.",
       "in_group": "In {name}",
       "move_down": "Move down",
       "move_up": "Move up",
@@ -1163,6 +1179,21 @@
         "description": "Add one below to get started",
         "title": "No widgets on your page"
       },
+      "layouts": {
+        "applied": "Layout changed",
+        "description": "Choosing one changes which widgets are shown and where. Widgets you added yourself are kept.",
+        "options": {
+          "clock": "Just the clock",
+          "default": "Default",
+          "search": "Search first",
+          "side": "To one side",
+          "spread": "Spread out"
+        },
+        "reset": "Reset layout",
+        "title": "Layout ideas",
+        "was_reset": "Layout reset"
+      },
+      "on_page": "On your page",
       "title": "Widgets"
     }
   }

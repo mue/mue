@@ -295,11 +295,6 @@
       "author_details": "Rādīt autora detaļas",
       "author_img": "Rādīt autora attēlu",
       "author_link": "Autora saite",
-      "buttons": {
-        "copy": "Kopēt",
-        "favourite": "Pievienot izlasei",
-        "title": "Pogas"
-      },
       "custom": {
         "description": "Iestatiet savus pielāgotos citātus",
         "title": "Pielāgots citāts"

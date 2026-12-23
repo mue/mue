@@ -1,5 +1,4 @@
 import { cn } from 'cn';
-import { SettingsIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { useSetting } from '@/lib/settings';
@@ -20,7 +19,7 @@ export function NavbarPreview({ icons }: { icons: ReactNode[] }) {
           hover && 'opacity-30 group-hover:opacity-100',
         )}
       >
-        {[...icons, <SettingsIcon key="settings" />].map((icon, index) => (
+        {icons.map((icon, index) => (
           <span
             key={index}
             className={cn(button.className, 'pointer-events-none')}

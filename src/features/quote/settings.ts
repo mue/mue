@@ -10,7 +10,6 @@ export const quoteSettings = {
   type: 'quote_pack' as 'quote_pack' | 'custom',
   frequency: 'refresh' as Frequency,
   custom: [] as CustomQuote[],
-  buttons: { copy: false, share: false, favourite: false },
   authorImage: true,
   authorLink: true,
   authorDetails: true,

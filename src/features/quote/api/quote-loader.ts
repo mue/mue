@@ -91,6 +91,8 @@ export function withAuthor(quote: QuoteData, author: AuthorData | undefined): Qu
   return { ...quote, ...author, authorimg: quote.fallbackauthorimg, authorimglicense: null };
 }
 
+export const quoteText = ({ quote, author }: QuoteData) => `${quote} - ${author}`;
+
 const toCustomQuote = ({ quote, author }: CustomQuote): QuoteData => ({
   quote: `"${quote}"`,
   author: author || 'Unknown',

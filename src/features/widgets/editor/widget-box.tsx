@@ -73,6 +73,7 @@ export function WidgetBox({
   const button = (
     <button
       type="button"
+      data-widget-box
       aria-label={name}
       aria-pressed={selected}
       onPointerDown={onMoveStart}
@@ -82,7 +83,11 @@ export function WidgetBox({
         }
       }}
       onKeyDown={onKeyDown}
-      onFocus={onSelect}
+      onFocus={(event) => {
+        if (event.currentTarget.matches(':focus-visible')) {
+          onSelect();
+        }
+      }}
       className={cn(
         'absolute -inset-1.5 touch-none rounded-[10px] border-[1.5px] bg-transparent p-0 transition-[border-color,box-shadow] duration-150',
         dragging ? 'cursor-grabbing' : 'cursor-grab',

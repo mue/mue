@@ -54,6 +54,4 @@ export function useUndo() {
       listeners.abort();
     };
   }, []);
-
-  return undo;
 }

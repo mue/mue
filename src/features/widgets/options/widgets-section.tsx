@@ -1,5 +1,5 @@
 import { LayoutDashboardIcon, MenuIcon, MoveIcon } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { navigate } from 'wouter/use-hash-location';
 
 import { panelRows } from '@/components/classes';
@@ -16,7 +16,7 @@ import { AddWidgetGrid } from '@/features/widgets/components/add-widget-grid';
 import { ANCHOR_KEYS } from '@/features/widgets/editor/anchor-keys';
 import { editorPath } from '@/features/widgets/editor/route';
 import { useWidgetActions } from '@/features/widgets/hooks';
-import { WidgetMap } from '@/features/widgets/options/widget-map';
+import { LayoutIdeas } from '@/features/widgets/options/layout-ideas';
 import { WidgetOptions } from '@/features/widgets/options/widget-options';
 import { WidgetRow } from '@/features/widgets/options/widget-row';
 import type { WidgetItem } from '@/features/widgets/settings';
@@ -31,8 +31,6 @@ export function WidgetsSection({
   const shown = useShownWidgets();
   const nameOf = useWidgetNames();
   const { remove } = useWidgetActions();
-
-  const [highlighted, setHighlighted] = useState<string | null>(null);
 
   const [id, subSection = null] = currentSubSection?.split('/') ?? [];
   const current = shown.find((item) => item.id === id);
@@ -56,10 +54,9 @@ export function WidgetsSection({
     );
   }
 
-  const sections = WIDGET_CATEGORIES.map((category) => ({
-    category,
-    items: shown.filter(({ type }) => WIDGET_TYPES[type].category === category),
-  })).filter(({ items }) => items.length > 0);
+  const items = WIDGET_CATEGORIES.flatMap((category) => {
+    return shown.filter(({ type }) => WIDGET_TYPES[type].category === category);
+  });
 
   const placementOf = (item: WidgetItem) => {
     if (item.position) {
@@ -85,9 +82,16 @@ export function WidgetsSection({
         />
       </Header>
 
-      <WidgetMap highlighted={highlighted} onOpen={open} />
+      <Group>
+        <Row
+          icon={<MenuIcon />}
+          title={t('navbar.settings.title')}
+          description={t('navbar.settings.description')}
+          onClick={() => open('navbar')}
+        />
+      </Group>
 
-      {shown.length === 0 && (
+      {items.length === 0 && (
         <EmptyState
           icon={<LayoutDashboardIcon />}
           title={t('widgets.settings.empty.title')}
@@ -95,9 +99,9 @@ export function WidgetsSection({
         />
       )}
 
-      {sections.map(({ category, items }) => (
-        <section key={category} className="flex flex-col gap-2.5">
-          <Group title={t(`widgets.settings.categories.${category}`)} />
+      {items.length > 0 && (
+        <section className="flex flex-col gap-2.5">
+          <Group title={t('widgets.settings.on_page')} />
 
           <ul className={panelRows}>
             {items.map((item) => (
@@ -108,25 +112,18 @@ export function WidgetsSection({
                 placement={placementOf(item)}
                 onOpen={() => open(item.id)}
                 onRemove={() => remove(item.id)}
-                onHighlight={setHighlighted}
               />
             ))}
           </ul>
         </section>
-      ))}
-
-      <Group>
-        <Row
-          icon={<MenuIcon />}
-          title={t('navbar.settings.title')}
-          onClick={() => open('navbar')}
-        />
-      </Group>
+      )}
 
       <section className="flex flex-col gap-2.5">
         <Group title={t('widgets.settings.add')} />
         <AddWidgetGrid onAdd={open} />
       </section>
+
+      <LayoutIdeas />
     </>
   );
 }

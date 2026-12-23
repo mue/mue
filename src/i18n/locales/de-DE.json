@@ -275,11 +275,6 @@
       "author_details": "Autor Details",
       "author_img": "Bild des Autors anzeigen",
       "author_link": "Autor Link",
-      "buttons": {
-        "copy": "Kopieren",
-        "favourite": "Favorit",
-        "title": "Schaltflächen"
-      },
       "custom": {
         "description": "Legen Sie Ihre eigenen Zitate fest",
         "title": "Benutzerdefiniertes Zitat"

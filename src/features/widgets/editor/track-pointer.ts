@@ -2,7 +2,7 @@ import type { PointerEvent } from 'react';
 
 export type Move = { x: number; y: number; free: boolean };
 
-const THRESHOLD = 4;
+export const DRAG_THRESHOLD = 4;
 
 export function trackPointer(
   event: PointerEvent<HTMLElement>,
@@ -29,7 +29,7 @@ export function trackPointer(
       const x = move.clientX - clientX;
       const y = move.clientY - clientY;
 
-      moving ||= Math.hypot(x, y) >= THRESHOLD;
+      moving ||= Math.hypot(x, y) >= DRAG_THRESHOLD;
 
       if (moving) {
         onMove({ x, y, free: move.altKey });

@@ -79,18 +79,23 @@ test('removes widgets from settings and puts them back', async ({ page }) => {
 test('adds a second clock, drags it out of the column and undoes it', async ({ page }) => {
   await page.locator('[data-page]').click({ button: 'right', position: { x: 300, y: 200 } });
   await page.getByRole('menuitem', { name: 'Edit layout' }).click();
+  await expect(page).toHaveURL(/#\/edit$/);
 
-  const toolbar = page.getByRole('toolbar', { name: 'Edit layout' });
   const panel = page.getByRole('complementary', { name: 'Edit layout' });
   const clocks = page.locator('#widgets .clock');
 
+  const toolbar = page.getByRole('toolbar', { name: 'Edit layout' });
+
   await expect(panel).toHaveCount(0);
-  await toolbar.getByRole('button', { name: 'Add a widget' }).click();
-  await page.getByRole('dialog').getByRole('button', { name: 'Time', exact: true }).click();
+  await expect(toolbar).toBeVisible();
+  await page.mouse.click(300, 200, { button: 'right' });
+  await page.getByRole('menuitem', { name: 'Add a widget' }).click();
+  await page.getByRole('menuitem', { name: 'Time', exact: true }).click();
   await expect(clocks).toHaveCount(2);
   await expect(panel.getByRole('radio', { name: 'Centre', exact: true })).toBeChecked();
 
-  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page.getByRole('menu')).toHaveCount(0);
+  await expect(toolbar).toHaveCount(0);
 
   const box = page.getByRole('button', { name: 'Time 2', exact: true });
   const start = (await box.boundingBox())!;
@@ -102,12 +107,14 @@ test('adds a second clock, drags it out of the column and undoes it', async ({ p
   await page.mouse.up();
 
   await expect(panel.getByRole('radio', { name: 'Free' })).toBeChecked();
-  await toolbar.getByRole('button', { name: 'Undo' }).click();
+  await panel.getByRole('button', { name: 'Undo' }).click();
   await expect(panel.getByRole('radio', { name: 'Centre', exact: true })).toBeChecked();
   await page.keyboard.press('Control+z');
   await expect(clocks).toHaveCount(1);
   await page.keyboard.press('Control+Shift+z');
   await expect(clocks).toHaveCount(2);
+  await page.mouse.click(300, 200);
+  await expect(page).not.toHaveURL(/#\/edit/);
 });
 
 test('moves a widget without dragging', async ({ page }) => {

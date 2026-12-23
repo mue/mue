@@ -295,11 +295,6 @@
       "author_details": "Näita autori üksikasju",
       "author_img": "Näita autori pilti",
       "author_link": "Autori link",
-      "buttons": {
-        "copy": "Kopeeri",
-        "favourite": "Lisa lemmikuks",
-        "title": "Nupud"
-      },
       "custom": {
         "description": "Määra oma kohandatud tsitaadid",
         "title": "Kohandatud tsitaat"

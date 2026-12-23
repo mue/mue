@@ -296,11 +296,6 @@
       "author_details": "Yazar hakkında daha fazla bilgi göster",
       "author_img": "Yazar resmini göster.",
       "author_link": "Yazara dair bilgilendirme bağlantısı göster.",
-      "buttons": {
-        "copy": "Kopyala",
-        "favourite": "Favorilere Ekle",
-        "title": "Butonlar"
-      },
       "custom": {
         "description": "Kendi özel alıntınızı belirleyin, ekleyin.",
         "title": "Özel Alıntı"

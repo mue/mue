@@ -1,12 +1,12 @@
 import { MicIcon, SearchIcon } from 'lucide-react';
 import { useEffect, useRef, type FormEvent } from 'react';
-import { browser } from 'wxt/browser';
 
 import { glassIconButton } from '@/components/classes';
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
 import { useSetting, useWidgetScope } from '@/lib/settings';
 
+import { search } from '@/features/search/api';
 import { postEvent } from '@/features/stats/api/stats';
 
 type SpeechRecognitionResultEvent = { results: { 0: { 0: { transcript: string } } } };
@@ -15,21 +15,6 @@ type SpeechRecognition = {
   onresult: (event: SpeechRecognitionResultEvent) => void;
   onend: () => void;
 };
-
-function search(text: string) {
-  const fallback = () => {
-    window.location.href = `https://www.google.com/search?q=${encodeURIComponent(text)}`;
-  };
-
-  if (!browser?.search?.query) {
-    return fallback();
-  }
-
-  browser.search.query({ text, disposition: 'CURRENT_TAB' }).catch((error) => {
-    console.error('Search API error:', error);
-    fallback();
-  });
-}
 
 export function Search({ preview = false }: { preview?: boolean }) {
   const t = useT();
@@ -98,6 +83,7 @@ export function Search({ preview = false }: { preview?: boolean }) {
         <input
           ref={input}
           type="text"
+          data-widget-menu
           id={!preview && scope === 'search' ? 'searchtext' : undefined}
           aria-label={label}
           placeholder={label}

@@ -1,4 +1,11 @@
-import { useEffect, useLayoutEffect, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type PointerEvent,
+} from 'react';
 import { createPortal } from 'react-dom';
 import { navigate } from 'wouter/use-hash-location';
 
@@ -10,7 +17,6 @@ import {
   edgesOf,
   keepOnScreen,
   moveBy,
-  overlaps,
   placeBeside,
   pinnedPoint,
   positionOf,
@@ -36,6 +42,7 @@ import {
   useShownWidgets,
   widgetZoom,
 } from '@/features/widgets/api/items';
+import { PageMenu } from '@/features/widgets/components/page-menu';
 import { ControlPanel } from '@/features/widgets/editor/control-panel';
 import {
   measureWidget,
@@ -53,8 +60,8 @@ import {
   PANEL_HEIGHT,
   PANEL_WIDTH,
 } from '@/features/widgets/editor/size-limits';
-import { EditorToolbar } from '@/features/widgets/editor/toolbar';
-import { trackPointer } from '@/features/widgets/editor/track-pointer';
+import { DRAG_THRESHOLD, trackPointer } from '@/features/widgets/editor/track-pointer';
+import { UndoButtons } from '@/features/widgets/editor/undo-buttons';
 import { isTyping, useUndo } from '@/features/widgets/editor/use-undo';
 import { WidgetBox, type Handle } from '@/features/widgets/editor/widget-box';
 import { useWidgetActions } from '@/features/widgets/hooks';
@@ -116,14 +123,6 @@ const clamp = (value: number, min: number, max: number) => {
   return Math.round(Math.max(min, Math.min(max, value)));
 };
 
-const TOOLBAR = { width: 360, height: 72 };
-
-const toolbarZone = (top: boolean, { width, height }: Size): Rect => ({
-  x: (width - TOOLBAR.width) / 2,
-  y: top ? 0 : height - TOOLBAR.height,
-  ...TOOLBAR,
-});
-
 const select = (id: string | null) => navigate(editorPath(id), { replace: true });
 
 export default function Editor({ selected }: { selected: string | null }) {
@@ -138,7 +137,9 @@ export default function Editor({ selected }: { selected: string | null }) {
   const [guides, setGuides] = useState<Guide[]>([]);
   const [resizing, setResizing] = useState(false);
   const [place, setPlace] = useState<{ x: number; y: number } | null>(null);
-  const undo = useUndo();
+  const pressed = useRef<{ x: number; y: number } | null>(null);
+
+  useUndo();
 
   const current = shown.find((item) => item.id === selected);
   const control = isControl(selected) ? selected : null;
@@ -150,14 +151,6 @@ export default function Editor({ selected }: { selected: string | null }) {
 
   const moving = drag !== null || resizing;
 
-  const taken = (top: boolean) => {
-    return [...shown.map((item) => item.id), ...CONTROL_IDS].some(
-      (id) => rects[id] && overlaps(rects[id], toolbarZone(top, screenSize())),
-    );
-  };
-
-  const toolbarOnTop = taken(false) && !taken(true);
-
   useLayoutEffect(() => {
     const rect = currentId && !moving && measureWidget(currentId);
 
@@ -166,7 +159,7 @@ export default function Editor({ selected }: { selected: string | null }) {
     }
 
     const { width, height } = screenSize();
-    const areaHeight = height - SCREEN_MARGIN - TOOLBAR.height;
+    const areaHeight = height - SCREEN_MARGIN * 2;
 
     setPlace(
       placeBeside(
@@ -174,13 +167,13 @@ export default function Editor({ selected }: { selected: string | null }) {
         { width: PANEL_WIDTH, height: Math.min(PANEL_HEIGHT, areaHeight) },
         {
           x: SCREEN_MARGIN,
-          y: toolbarOnTop ? TOOLBAR.height : SCREEN_MARGIN,
+          y: SCREEN_MARGIN,
           width: width - SCREEN_MARGIN * 2,
           height: areaHeight,
         },
       ),
     );
-  }, [currentId, slot, moving, toolbarOnTop]);
+  }, [currentId, slot, moving]);
 
   useEffect(() => {
     const onKeyDown = (event: globalThis.KeyboardEvent) => {
@@ -193,16 +186,12 @@ export default function Editor({ selected }: { selected: string | null }) {
         return;
       }
 
-      if (selected) {
-        select(null);
-      } else {
-        navigate('/');
-      }
+      navigate('/');
     };
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selected]);
+  }, []);
 
   const rectsExcept = (id: string, items = shown) => {
     return items.flatMap((item) => {
@@ -219,8 +208,6 @@ export default function Editor({ selected }: { selected: string | null }) {
     if (event.button !== 0 || !element || !start) {
       return;
     }
-
-    select(id);
 
     const screen = screenSize();
     const lines = snapLines(rectsExcept(id), screen);
@@ -281,6 +268,10 @@ export default function Editor({ selected }: { selected: string | null }) {
     trackPointer(
       event,
       (move) => {
+        if (!result && selected && selected !== id) {
+          select(null);
+        }
+
         const moved = keepOnScreen({ ...start, x: start.x + move.x, y: start.y + move.y }, screen);
         const point = { x: event.clientX + move.x, y: event.clientY + move.y };
         const slot = move.free ? null : slotFor(moved, point);
@@ -308,7 +299,12 @@ export default function Editor({ selected }: { selected: string | null }) {
 
         push.end(finished);
 
-        if (!finished || !result) {
+        if (!result) {
+          select(id);
+          return;
+        }
+
+        if (!finished) {
           return;
         }
 
@@ -468,13 +464,31 @@ export default function Editor({ selected }: { selected: string | null }) {
   return createPortal(
     <>
       <div className="fixed inset-0 z-50 overflow-hidden select-none">
-        <button
-          type="button"
-          tabIndex={-1}
-          aria-label={t('widgets.editor.deselect')}
-          onClick={() => select(null)}
-          className="absolute inset-0 cursor-default border-0 bg-transparent p-0"
-        />
+        <PageMenu
+          onAdd={(id) => {
+            select(id);
+            settle(id);
+          }}
+        >
+          <button
+            type="button"
+            tabIndex={-1}
+            aria-label={t('common.actions.close')}
+            onPointerDown={({ clientX, clientY }) => {
+              const menuOpen = document.querySelector('[role="menu"]') !== null;
+
+              pressed.current = menuOpen ? null : { x: clientX, y: clientY };
+            }}
+            onClick={({ clientX, clientY }) => {
+              const start = pressed.current;
+
+              if (start && Math.hypot(clientX - start.x, clientY - start.y) < DRAG_THRESHOLD) {
+                navigate('/');
+              }
+            }}
+            className="absolute inset-0 cursor-default border-0 bg-transparent p-0"
+          />
+        </PageMenu>
 
         {movables.map((movable) => {
           const { id, item, name } = movable;
@@ -538,20 +552,19 @@ export default function Editor({ selected }: { selected: string | null }) {
           title={controlNames[control]}
           place={place}
           hidden={moving}
-          onSelect={select}
         />
       )}
 
-      <EditorToolbar
-        undo={undo}
-        top={toolbarOnTop}
-        hidden={moving}
-        showHint={!currentId}
-        onAdd={(id) => {
-          select(id);
-          settle(id);
-        }}
-      />
+      {(!currentId || moving) && (
+        <div
+          role="toolbar"
+          aria-label={t('widgets.editor.title')}
+          className="settings fixed end-4 bottom-4 z-100 flex items-center gap-0.5 rounded-[14px] bg-background py-1.5 ps-3.5 pe-1.5 text-foreground shadow-[0_12px_32px_-12px_rgb(0_0_0/60%)] ring-1 ring-border duration-150 animate-in fade-in"
+        >
+          <span className="me-2 text-[14px] font-semibold">{t('widgets.editor.title')}</span>
+          <UndoButtons />
+        </div>
+      )}
     </>,
     document.body,
   );

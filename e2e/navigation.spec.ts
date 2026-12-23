@@ -24,6 +24,11 @@ const marketplace = `<!doctype html><title>Marketplace</title>
   show();
 </script>`;
 
+const openSettings = async (page: Page) => {
+  await page.locator('[data-page]').click({ button: 'right', position: { x: 300, y: 200 } });
+  await page.getByRole('menuitem', { name: 'Settings' }).click();
+};
+
 const openDiscover = async (page: Page) => {
   await openWith(page, { ...ready, offlineMode: 'false' });
 
@@ -35,7 +40,7 @@ const openDiscover = async (page: Page) => {
     route.fulfill({ contentType: 'text/html', body: marketplace }),
   );
 
-  await page.getByRole('button', { name: 'Settings' }).click();
+  await openSettings(page);
   await sidebar(page, 'Discover').click();
 };
 
@@ -51,7 +56,7 @@ test('switches settings sections from the sidebar and leaves a page with the bac
   page,
 }) => {
   await openWith(page, ready);
-  await page.getByRole('button', { name: 'Settings' }).click();
+  await openSettings(page);
 
   for (const name of ['Background', 'Appearance', 'Widgets']) {
     await sidebar(page, name).click();

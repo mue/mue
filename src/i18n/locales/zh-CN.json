@@ -260,11 +260,6 @@
       "author_details": "作者详情",
       "author_img": "显示作者图片",
       "author_link": "出处链接",
-      "buttons": {
-        "copy": "显示复制按钮",
-        "favourite": "显示收藏按钮",
-        "title": "下方按钮"
-      },
       "custom": {
         "description": "自定义名言",
         "title": "自定义名言"

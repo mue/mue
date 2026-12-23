@@ -92,9 +92,6 @@
   },
   "quote": {
     "settings": {
-      "buttons": {
-        "copy": "Kopier knapp"
-      },
       "title": "Sitat"
     }
   },

@@ -11,7 +11,7 @@ import { postEvent } from '@/features/stats/api/stats';
 
 const slug = (text: string) => text.toLowerCase().replaceAll(',', '').replaceAll(' ', '-');
 
-async function download(info: Info) {
+export async function download(info: Info) {
   const response = await fetch(getProxiedImageUrl(info.url ?? ''));
   const link = document.createElement('a');
 

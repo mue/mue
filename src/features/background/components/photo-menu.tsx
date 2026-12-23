@@ -1,0 +1,116 @@
+import {
+  BanIcon,
+  DownloadIcon,
+  ImagesIcon,
+  LinkIcon,
+  MapPinIcon,
+  ShareIcon,
+  StarIcon,
+} from 'lucide-react';
+import type { ReactNode } from 'react';
+import { toast } from 'sonner';
+
+import { OPENSTREETMAP_URL } from '@/config/constants';
+import { useT } from '@/lib/i18n';
+import { setSetting } from '@/lib/settings';
+import { requestNewBackground } from '@/lib/ui';
+
+import { useFavourite } from '@/features/background/components/favourite';
+import { download } from '@/features/background/components/photo-actions';
+import type { Info } from '@/features/background/components/photo-info';
+import { ControlMenu, MenuAction } from '@/features/widgets/components/control-menu';
+
+type Props = {
+  info: Info;
+  coordinates: { latitude: number; longitude: number } | null;
+  onShare: () => void;
+  onExclude: () => void;
+  children: ReactNode;
+};
+
+export function PhotoMenu({ info, coordinates, onShare, onExclude, children }: Props) {
+  const t = useT();
+  const favourite = useFavourite(info);
+
+  const link = info.photoURL || info.url;
+
+  const copyLink = (url: string) => {
+    navigator.clipboard.writeText(url);
+    toast(t('toasts.link_copied'));
+  };
+
+  const openMap = ({ latitude, longitude }: NonNullable<Props['coordinates']>) => {
+    const url = `${OPENSTREETMAP_URL}/?mlat=${latitude}&mlon=${longitude}`;
+
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
+
+  const actions = (
+    <>
+      {!favourite.favourited && (
+        <MenuAction
+          icon={ImagesIcon}
+          label={t('background.widget.menu.next')}
+          onSelect={requestNewBackground}
+        />
+      )}
+
+      {!favourite.hidden && (
+        <MenuAction
+          icon={StarIcon}
+          label={favourite.label}
+          filled={favourite.favourited}
+          onSelect={favourite.toggle}
+        />
+      )}
+
+      {!info.offline && (
+        <>
+          <MenuAction
+            icon={DownloadIcon}
+            label={t('background.widget.download')}
+            onSelect={() => download(info)}
+          />
+
+          <MenuAction icon={ShareIcon} label={t('quote.widget.share')} onSelect={onShare} />
+
+          {link?.startsWith('http') && (
+            <MenuAction
+              icon={LinkIcon}
+              label={t('share.copy_link')}
+              onSelect={() => copyLink(link)}
+            />
+          )}
+        </>
+      )}
+
+      {coordinates && (
+        <MenuAction
+          icon={MapPinIcon}
+          label={t('background.widget.menu.map')}
+          onSelect={() => openMap(coordinates)}
+        />
+      )}
+
+      {!info.offline && !favourite.favourited && (
+        <MenuAction
+          icon={BanIcon}
+          label={t('background.widget.exclude.title')}
+          onSelect={onExclude}
+        />
+      )}
+    </>
+  );
+
+  return (
+    <ControlMenu
+      id="photo"
+      name={t('widgets.editor.photo')}
+      settings={{ label: t('background.widget.menu.settings'), path: '/settings/background' }}
+      setShown={(shown) => setSetting('background.photoInformation', shown)}
+      actions={actions}
+    >
+      {children}
+    </ControlMenu>
+  );
+}

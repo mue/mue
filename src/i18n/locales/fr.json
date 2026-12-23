@@ -283,11 +283,6 @@
       "author_details": "Détails de l'auteur",
       "author_img": "Afficher l'image de l'auteur",
       "author_link": "Lien de l'auteur",
-      "buttons": {
-        "copy": "Copier",
-        "favourite": "Favori",
-        "title": "Boutons"
-      },
       "custom": {
         "description": "Définir vos propres citations",
         "title": "Citation personnalisée"

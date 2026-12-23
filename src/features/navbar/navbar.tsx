@@ -1,13 +1,11 @@
 import { cn } from 'cn';
-import { SettingsIcon } from 'lucide-react';
 import { Suspense, lazy } from 'react';
 
-import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
 import { Apps } from '@/features/navbar/components/apps';
 import { Maximise } from '@/features/navbar/components/maximise';
-import { NavbarButton } from '@/features/navbar/components/navbar-button';
+import { NavbarMenu } from '@/features/navbar/components/navbar-menu';
 import { Notes } from '@/features/navbar/components/notes';
 import { Refresh } from '@/features/navbar/components/refresh';
 import { ControlFrame, revealArea, revealed } from '@/features/widgets/components/control-frame';
@@ -17,8 +15,7 @@ const Todo = lazy(() =>
   import('@/features/navbar/components/todo').then((module) => ({ default: module.Todo })),
 );
 
-export function Navbar({ openModal }: { openModal: (modal: string) => void }) {
-  const t = useT();
+export function Navbar() {
   const hover = useSetting('navbar.hover');
   const view = useSetting('navbar.maximise');
   const background = useSetting('background.enabled');
@@ -29,7 +26,6 @@ export function Navbar({ openModal }: { openModal: (modal: string) => void }) {
 
   const { open: editing } = useEditorRoute();
 
-  const settingsLabel = t('app.tabs.settings');
   const hidden = hover && !editing;
 
   return (
@@ -43,21 +39,37 @@ export function Navbar({ openModal }: { openModal: (modal: string) => void }) {
           hidden && revealed,
         )}
       >
-        {view && background && <Maximise />}
-        {notes && <Notes />}
+        {view && background && (
+          <NavbarMenu button="maximise">
+            <Maximise />
+          </NavbarMenu>
+        )}
+
+        {notes && (
+          <NavbarMenu button="notes">
+            <Notes />
+          </NavbarMenu>
+        )}
 
         {todo && (
           <Suspense fallback={null}>
-            <Todo />
+            <NavbarMenu button="todo">
+              <Todo />
+            </NavbarMenu>
           </Suspense>
         )}
 
-        {apps && <Apps />}
-        {refresh && <Refresh />}
+        {apps && (
+          <NavbarMenu button="apps">
+            <Apps />
+          </NavbarMenu>
+        )}
 
-        <NavbarButton label={settingsLabel} onClick={() => openModal('mainModal')}>
-          <SettingsIcon className="settings-icon topicons" />
-        </NavbarButton>
+        {refresh && (
+          <NavbarMenu button="refresh">
+            <Refresh />
+          </NavbarMenu>
+        )}
       </div>
     </ControlFrame>
   );

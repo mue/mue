@@ -33,7 +33,8 @@ export const anchorOf = (item: WidgetItem) => {
   return item.position?.anchor ?? (isSide(column) ? column : 'center');
 };
 
-const isPrimary = (type: WidgetType): type is PrimaryType => type !== 'embed' && type !== 'group';
+export const isPrimary = (type: WidgetType): type is PrimaryType =>
+  type !== 'embed' && type !== 'group';
 
 export const inColumn = (items: WidgetItem[], column: string) => {
   return items.filter((item) => item.position === null && columnOf(item) === column);
@@ -213,6 +214,12 @@ export function moveToColumn(id: string, index: number, column = 'center') {
 
   const others = items().filter((item) => item.id !== id);
   const stack = inColumn(others, column).filter((item) => isShown(state, item));
+  const current = inColumn(items(), column).filter((item) => isShown(state, item));
+
+  if (current.indexOf(moved) === Math.min(index, stack.length)) {
+    return;
+  }
+
   const next = stack[index];
   const last = stack.at(-1);
 
