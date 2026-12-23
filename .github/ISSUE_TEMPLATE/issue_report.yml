@@ -21,6 +21,9 @@ body:
       label: Version
       description: What version of Mue are you running?
       options:
+        - 7.6.1
+        - 7.6.0
+        - 7.5.0
         - 7.1.2
         - 7.1.1
         - 7.1.0
