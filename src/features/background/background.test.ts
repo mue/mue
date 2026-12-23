@@ -9,6 +9,7 @@ import { requestNewBackground } from '@/lib/ui';
 import type { CustomBackground } from '@/features/background/api/custom-background-db';
 import Background from '@/features/background/background';
 import { prepareImage } from '@/features/background/media/transition';
+import { SourceTiles } from '@/features/background/options/sections/source-tiles';
 import { backgroundState, shownBackground } from '@/features/background/state';
 import { install } from '@/features/marketplace/api/install';
 import { uninstall } from '@/features/marketplace/api/uninstall';
@@ -149,6 +150,25 @@ describe('Background', () => {
     act(() => void second?.dispatchEvent(new Event('loadeddata')));
     await wait(1000);
     expect(layers()).toEqual([second]);
+  });
+
+  it('drops the favourite when another source is picked', async () => {
+    const favourite = { type: 'photo_pack', url: 'https://img/favourite' };
+
+    backgroundState.setState({ favourite });
+    await change(requestNewBackground);
+    expect(image()).toContain('https://img/favourite');
+
+    await change(() =>
+      root.render([createElement(Background, { key: 1 }), createElement(SourceTiles, { key: 2 })]),
+    );
+    await change(() => document.querySelector<HTMLInputElement>('[value=random_colour]')?.click());
+
+    expect(backgroundState.getState().favourite).toBeNull();
+    expect(shownBackground.getState().data?.type).toBe('colour');
+
+    await change(() => document.querySelector<HTMLInputElement>('[value=photo_pack]')?.click());
+    expect(image()).toContain('https://img/api');
   });
 
   it('leaves the page alone when a photo pack is installed and removed', async () => {

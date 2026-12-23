@@ -3,7 +3,9 @@ import { ImageUpIcon, ImagesIcon } from 'lucide-react';
 import { Tiles } from '@/components/settings/controls/tiles';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
+import { requestNewBackground } from '@/lib/ui';
 
+import { backgroundState } from '@/features/background/state';
 import { useInstalled } from '@/features/marketplace/library';
 
 const icon = 'text-[24px] text-muted-foreground';
@@ -33,7 +35,14 @@ function PackIcons() {
   );
 }
 
-export function SourceTiles({ hasPacks }: { hasPacks: boolean }) {
+function showSource() {
+  if (backgroundState.getState().favourite) {
+    backgroundState.setState({ favourite: null });
+    requestNewBackground();
+  }
+}
+
+export function SourceTiles() {
   const t = useT();
   const colour = useSetting('background.colour');
 
@@ -41,16 +50,13 @@ export function SourceTiles({ hasPacks }: { hasPacks: boolean }) {
     <Tiles
       name="background.type"
       label={t('background.settings.source.title')}
+      onChange={showSource}
       options={[
-        ...(hasPacks
-          ? [
-              {
-                value: 'photo_pack',
-                label: t('background.settings.type.options.photo_pack'),
-                preview: <PackIcons />,
-              },
-            ]
-          : []),
+        {
+          value: 'photo_pack',
+          label: t('background.settings.type.options.photo_pack'),
+          preview: <PackIcons />,
+        },
         {
           value: 'custom',
           label: t('background.settings.type.options.custom_image'),

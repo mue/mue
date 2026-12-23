@@ -103,7 +103,7 @@ export function BackgroundOptions({
 
       <Group>
         <Row stacked title={t('background.settings.source.title')}>
-          <SourceTiles hasPacks={packs.length > 0 || backgroundType === 'photo_pack'} />
+          <SourceTiles />
         </Row>
 
         {backgroundType === 'photo_pack' && (
