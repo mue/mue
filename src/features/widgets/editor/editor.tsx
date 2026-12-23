@@ -284,7 +284,6 @@ export default function Editor({ selected }: { selected: string | null }) {
   };
 
   const controlNames = {
-    navbar: t('navbar.settings.title'),
     photo: t('widgets.editor.photo'),
   };
 

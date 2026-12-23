@@ -29,6 +29,7 @@
             "contrast": "Contraste",
             "grayscale": "Escala de cinzento",
             "invert": "Invertido",
+            "none": "Nenhum",
             "saturate": "Saturação",
             "sepia": "Sépia"
           },
@@ -202,6 +203,11 @@
       "title": "Parece que está offline"
     }
   },
+  "maximise": {
+    "settings": {
+      "title": "Maximizar"
+    }
+  },
   "message": {
     "settings": {
       "add": "Adicionar mensagem",
@@ -212,24 +218,6 @@
       },
       "messages": "Mensagens",
       "title": "Mensagem"
-    }
-  },
-  "navbar": {
-    "settings": {
-      "hover": "Exibir apenas ao passar o mouse",
-      "refresh": {
-        "description": "Escolha o que é atualizado quando clica no botão de atualização",
-        "options": {
-          "none": "Nenhum",
-          "page": "Página"
-        },
-        "title": "Botão atualizar"
-      },
-      "title": "Barra de navegação"
-    },
-    "widget": {
-      "maximise": "Maximizar",
-      "refresh": "Atualizar"
     }
   },
   "notes": {
@@ -290,6 +278,15 @@
       "favourite": "Favorito",
       "share": "Compartilhar",
       "unfavourite": "Não favorito"
+    }
+  },
+  "refresh": {
+    "settings": {
+      "description": "Escolha o que é atualizado quando clica no botão de atualização",
+      "options": {
+        "page": "Página"
+      },
+      "title": "Atualizar"
     }
   },
   "search": {
@@ -529,6 +526,11 @@
     },
     "privacy": {
       "policy_link": "Política de Privacidade"
+    }
+  },
+  "widgets": {
+    "settings": {
+      "hover": "Exibir apenas ao passar o mouse"
     }
   }
 }

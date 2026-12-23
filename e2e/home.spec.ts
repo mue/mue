@@ -4,7 +4,6 @@ import { openWith, ready } from './helpers';
 
 const home = {
   ...ready,
-  navbarHover: 'false',
   searchBar: 'true',
   view: 'true',
   background: 'true',
@@ -233,9 +232,9 @@ test('moves a widget without dragging', async ({ page }) => {
 
   await panel.getByRole('button', { name: 'Top right' }).click();
 
-  const navbar = (await page.locator('.navbar').boundingBox())!;
+  const refresh = (await page.locator('[data-widget="refresh"]').boundingBox())!;
 
-  await expect.poll(() => top(time)).toBeGreaterThanOrEqual(navbar.y + navbar.height);
+  await expect.poll(() => top(time)).toBeGreaterThanOrEqual(refresh.y + refresh.height);
   await panel.getByRole('button', { name: 'Close' }).click();
   await expect(panel).toHaveCount(0);
 });

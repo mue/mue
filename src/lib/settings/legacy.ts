@@ -1,6 +1,6 @@
 import { normalizeLanguage } from '@/lib/i18n';
 import { read, schema, type Settings } from '@/lib/settings';
-import { moveNavbarApps } from '@/lib/settings/navbar-apps';
+import { moveNavbar, type Navbar } from '@/lib/settings/navbar';
 import type { StoredValues } from '@/lib/storage/backend';
 
 import { importBackgrounds } from '@/features/background/api/custom-background-db';
@@ -263,7 +263,7 @@ function customQuotes(flat: Flat) {
   return [{ quote: raw, author: flat.customQuoteAuthor ?? '' }];
 }
 
-export function legacySettings(flat: Flat): Settings {
+export function legacySettings(flat: Flat): Settings & { navbar?: Navbar } {
   const settings: Record<string, unknown> = {};
 
   for (const [key, path] of Object.entries(SETTING_KEYS)) {
@@ -362,7 +362,7 @@ export function legacySettings(flat: Flat): Settings {
     );
   }
 
-  return settings as Settings;
+  return settings as ReturnType<typeof legacySettings>;
 }
 
 const packSettings = (flat: Flat) => {
@@ -425,7 +425,7 @@ export function fromLegacy(flat: Flat): StoredValues {
     'state:quote:favourite': favouriteQuote(flat.favouriteQuote),
   });
 
-  return { ...values, ...moveNavbarApps(values) };
+  return { ...values, ...moveNavbar(values) };
 }
 
 export const stringify = (values: Record<string, unknown>): Flat => {

@@ -8,6 +8,7 @@ import {
   addWorldClock,
   duplicateWidget,
   findWidget,
+  isButton,
   isCard,
   removeWidget,
 } from '@/features/widgets/api/items';
@@ -21,7 +22,7 @@ export function useWidgetActions() {
   const add = (type: WidgetChoice) => {
     const id = type === 'world_clock' ? addWorldClock() : addWidget(type);
 
-    if (type === 'world_clock' || isCard(type)) {
+    if (type === 'world_clock' || isCard(type) || isButton(type)) {
       findSpace(id);
     }
 

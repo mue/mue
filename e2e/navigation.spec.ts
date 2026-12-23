@@ -64,8 +64,8 @@ test('switches settings sections from the sidebar and leaves a page with the bac
     await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
   }
 
-  await page.locator('.modalTabContent').getByRole('button', { name: 'Navbar' }).last().click();
-  await expect(page.getByRole('heading', { name: 'Navbar', exact: true })).toBeVisible();
+  await page.locator('.modalTabContent').getByRole('button', { name: 'Refresh' }).first().click();
+  await expect(page.getByRole('heading', { name: 'Refresh', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Navigate back' }).click();
   await expect(page).toHaveURL(/#\/settings\/widgets$/);
 });

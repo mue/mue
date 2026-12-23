@@ -9,9 +9,11 @@ import {
   LinkIcon,
   ListChecksIcon,
   HourglassIcon,
+  MaximizeIcon,
   MessageSquareTextIcon,
   NewspaperIcon,
   QuoteIcon,
+  RefreshCwIcon,
   SearchIcon,
   StickyNoteIcon,
   type LucideIcon,
@@ -22,6 +24,8 @@ import { useShallow } from 'zustand/react/shallow';
 import { useT, type TranslationKey } from '@/lib/i18n';
 import { settingsStore, useSetting, type Settings } from '@/lib/settings';
 
+import { REFRESH_LABELS } from '@/features/refresh/labels';
+import type { RefreshTarget } from '@/features/refresh/settings';
 import { useShownWidgets } from '@/features/widgets/api/items';
 import type { WidgetItem, WidgetType } from '@/features/widgets/settings';
 
@@ -107,6 +111,18 @@ export const WIDGET_TYPES: Record<WidgetType, Definition> = {
     category: 'time_weather',
     resizableWidth: false,
   },
+  refresh: {
+    icon: RefreshCwIcon,
+    title: 'refresh.settings.title',
+    category: 'custom',
+    resizableWidth: false,
+  },
+  maximise: {
+    icon: MaximizeIcon,
+    title: 'maximise.settings.title',
+    category: 'custom',
+    resizableWidth: false,
+  },
   embed: {
     icon: AppWindowIcon,
     title: 'embed.settings.title',
@@ -159,6 +175,7 @@ export function useWidgetNames() {
 
   const names = useStore(settingsStore, useShallow(namesOf));
   const mainClock = useStore(settingsStore, (state) => state.time.type);
+  const mainRefresh = useStore(settingsStore, (state) => state.refresh.target);
 
   return (id: string) => {
     const item = all.find((other) => other.id === id);
@@ -183,15 +200,21 @@ export function useWidgetNames() {
       return String(item.settings.description);
     }
 
-    const isWorld = (other: WidgetItem) => {
-      return other.type === 'time' && (other.settings?.type ?? mainClock) === 'world';
+    const titleOf = ({ type, settings }: WidgetItem): TranslationKey => {
+      if (type === 'time' && (settings?.type ?? mainClock) === 'world') {
+        return WORLD_CLOCK.title;
+      }
+
+      const target = type === 'refresh' && (settings?.target ?? mainRefresh);
+
+      return target && target !== 'page'
+        ? REFRESH_LABELS[target as RefreshTarget]
+        : WIDGET_TYPES[type].title;
     };
 
-    const title = t(isWorld(item) ? WORLD_CLOCK.title : WIDGET_TYPES[item.type].title);
-
-    const index = shown
-      .filter((other) => other.type === item.type && isWorld(other) === isWorld(item))
-      .indexOf(item);
+    const key = titleOf(item);
+    const title = t(key);
+    const index = shown.filter((other) => titleOf(other) === key).indexOf(item);
 
     return index > 0 ? `${title} ${index + 1}` : title;
   };

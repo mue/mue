@@ -1,10 +1,4 @@
-import {
-  CONTROL_IDS,
-  type Anchor,
-  type Column,
-  type ControlId,
-  type Position,
-} from '@/features/widgets/settings';
+import type { Anchor, Column, Position } from '@/features/widgets/settings';
 
 export type Rect = { x: number; y: number; width: number; height: number };
 export type Size = { width: number; height: number };
@@ -213,52 +207,82 @@ export function placementStyle({ anchor, x, y }: Position) {
   };
 }
 
-const CONTROL_HEIGHTS: Record<ControlId, number> = { navbar: 44, photo: 72 };
+const BUTTON_PADDING = 24;
+const BUTTON_ICON = 19.2;
+export const BUTTON_GAP = 8;
 
-export function clearOfControls({ anchor, y }: Position, controls: Record<ControlId, Position>) {
+export const buttonSize = (zoom: number) => BUTTON_PADDING + BUTTON_ICON * (zoom / 100);
+
+export function placeInRow(shown: string[], hidden: string[], start: Position, zoom = 100) {
+  const [side] = ANCHORS[start.anchor];
+  const step = buttonSize(zoom) + BUTTON_GAP;
+  const toRight = side === 'end' ? [...hidden, ...shown] : [...shown, ...hidden];
+  const middle = (shown.length - 1) / 2;
+
+  return Object.fromEntries(
+    toRight.map((id, index) => {
+      const place = { start: index, middle: index - middle, end: toRight.length - 1 - index }[side];
+
+      return [id, { ...start, x: Math.round(start.x + place * step) }];
+    }),
+  ) as Record<string, Position>;
+}
+
+export type PinnedButton = { position: Position; size: number };
+
+const PHOTO_HEIGHT = 72;
+
+const sharesRow = (y: number, button: PinnedButton) => button.position.y < y + button.size;
+
+export function clearOfEdges({ anchor, y }: Position, photo: Position, buttons: PinnedButton[]) {
   const edge = ANCHORS[anchor][1];
 
   if (edge === 'middle') {
     return {};
   }
 
-  const rooms = CONTROL_IDS.filter((id) => ANCHORS[controls[id].anchor][1] === edge).map((id) => {
-    return controls[id].y + CONTROL_HEIGHTS[id] + SCREEN_MARGIN;
-  });
+  const rooms = buttons
+    .filter((button) => ANCHORS[button.position.anchor][1] === edge && sharesRow(y, button))
+    .map(({ position, size }) => position.y + size + SCREEN_MARGIN);
+
+  if (ANCHORS[photo.anchor][1] === edge) {
+    rooms.push(photo.y + PHOTO_HEIGHT + SCREEN_MARGIN);
+  }
 
   return {
     [edge === 'start' ? 'top' : 'bottom']: `max(${y}px, var(--control-room))`,
-    '--room': `${Math.max(0, ...rooms)}px`,
+    '--room': `${Math.round(Math.max(0, ...rooms))}px`,
   };
 }
 
-const MIN_BESIDE_NAVBAR = 104;
+const MIN_BESIDE_BUTTONS = 104;
 
-export function besideNavbar({ anchor, x, y }: Position, controls: Record<ControlId, Position>) {
-  const { navbar, photo } = controls;
+export function besideButtons({ anchor, x, y }: Position, photo: Position, all: PinnedButton[]) {
   const [horizontal, vertical] = ANCHORS[anchor];
-  const [navbarSide, navbarEdge] = ANCHORS[navbar.anchor];
 
-  const sharesRow =
-    vertical !== 'middle' &&
-    vertical === navbarEdge &&
-    vertical !== ANCHORS[photo.anchor][1] &&
-    y < navbar.y + CONTROL_HEIGHTS.navbar;
-
-  const opposite =
-    (horizontal === 'start' && navbarSide === 'end') ||
-    (horizontal === 'end' && navbarSide === 'start');
-
-  if (!sharesRow || !opposite) {
+  if (horizontal === 'middle' || vertical === 'middle' || vertical === ANCHORS[photo.anchor][1]) {
     return {};
   }
 
-  const below = navbar.y + CONTROL_HEIGHTS.navbar + SCREEN_MARGIN;
-  const beside = `(100vw - ${x + navbar.x + PUSH_GAP}px - var(--navbar-width, 0px))`;
-  const whenTooNarrow = `(${MIN_BESIDE_NAVBAR}px - ${beside}) * 9999`;
+  const buttons = all.filter((button) => {
+    const [side, edge] = ANCHORS[button.position.anchor];
+
+    return edge === vertical && side !== 'middle' && side !== horizontal && sharesRow(y, button);
+  });
+
+  if (!buttons.length) {
+    return {};
+  }
+
+  const taken = Math.max(...buttons.map(({ position, size }) => position.x + size));
+
+  const below = Math.max(...buttons.map(({ position, size }) => position.y + size + SCREEN_MARGIN));
+
+  const beside = `(100vw - ${Math.round(x + taken + PUSH_GAP)}px)`;
+  const whenTooNarrow = `(${MIN_BESIDE_BUTTONS}px - ${beside}) * 9999`;
 
   return {
-    '--room': `clamp(0px, ${whenTooNarrow}, ${below}px)`,
+    '--room': `clamp(0px, ${whenTooNarrow}, ${Math.round(below)}px)`,
     '--beside': `max(${beside}, min(${whenTooNarrow}, 100vw - ${SCREEN_MARGIN * 2}px))`,
   };
 }

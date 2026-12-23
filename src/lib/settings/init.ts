@@ -1,6 +1,6 @@
 import languages from '@/i18n/languages.json';
 import { upgradeLegacy } from '@/lib/settings/legacy';
-import { moveNavbarLists } from '@/lib/settings/navbar-lists';
+import { moveNavbar } from '@/lib/settings/navbar';
 import { schema } from '@/lib/settings/schema';
 import type { StoredValues } from '@/lib/storage/backend';
 import { initStorage } from '@/lib/storage/persisted';
@@ -23,7 +23,7 @@ async function upgrade(values: StoredValues): Promise<StoredValues> {
   }
 
   if (Object.keys(values).some((key) => key.startsWith('settings:'))) {
-    return moveNavbarLists(values);
+    return moveNavbar(values);
   }
 
   return {

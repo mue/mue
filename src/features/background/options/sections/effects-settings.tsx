@@ -51,10 +51,7 @@ export function EffectsSettings() {
           onChange={(value) => setSetting('background.filterAmount', FILTERS[value as Filter])}
           options={filterNames.map((value) => ({
             value,
-            label:
-              value === 'none'
-                ? t('navbar.settings.refresh.options.none')
-                : t(`background.settings.effects.filters.options.${value}`),
+            label: t(`background.settings.effects.filters.options.${value}`),
             preview: (
               <Photo
                 filters={{ blur: 0, brightness: 100, filter: value, amount: FILTERS[value] }}

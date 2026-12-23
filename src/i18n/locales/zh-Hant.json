@@ -76,11 +76,6 @@
       }
     }
   },
-  "navbar": {
-    "widget": {
-      "refresh": "重新整理"
-    }
-  },
   "notes": {
     "settings": {
       "title": "筆記"
@@ -108,6 +103,11 @@
       "favourite": "收藏",
       "share": "分享",
       "unfavourite": "取消收藏"
+    }
+  },
+  "refresh": {
+    "settings": {
+      "title": "重新整理"
     }
   },
   "search": {

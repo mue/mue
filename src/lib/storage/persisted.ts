@@ -226,8 +226,11 @@ export async function initStorage(upgrade?: (values: StoredValues) => Promise<St
     const upgraded = await upgrade(values);
 
     if (Object.keys(upgraded).length) {
+      const removed = Object.keys(upgraded).filter((key) => upgraded[key] === undefined);
+      const kept = Object.entries(upgraded).filter(([key]) => !removed.includes(key));
+
       values = { ...values, ...upgraded };
-      await backend.write(upgraded, []);
+      await backend.write(Object.fromEntries(kept), removed);
     }
   }
 

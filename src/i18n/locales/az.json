@@ -29,6 +29,7 @@
             "contrast": "Kontrast",
             "grayscale": "Boz rəng",
             "invert": "Tərs çevir",
+            "none": "Heç biri",
             "saturate": "Doyma",
             "sepia": "Sepiya"
           },
@@ -212,6 +213,11 @@
       "title": "Görünür, oflaynsınız"
     }
   },
+  "maximise": {
+    "settings": {
+      "title": "Maksimallaşdır"
+    }
+  },
   "message": {
     "settings": {
       "add": "Mesaj əlavə et",
@@ -222,25 +228,6 @@
       },
       "messages": "Mesajlar",
       "title": "Mesaj"
-    }
-  },
-  "navbar": {
-    "settings": {
-      "hover": "Yalnız üzərində dayandıqda göstər",
-      "refresh": {
-        "description": "Yenilə düyməsinə kliklədiyiniz zaman nəyi yeniləmək istədiyinizi seçin",
-        "options": {
-          "none": "Heç biri",
-          "page": "Səhifə"
-        },
-        "title": "Yenilə"
-      },
-      "title": "Naviqasiya Çubuğu",
-      "widgets": "Naviqasiya Vidjetləri"
-    },
-    "widget": {
-      "maximise": "Maksimallaşdır",
-      "refresh": "Yenilə"
     }
   },
   "notes": {
@@ -302,6 +289,15 @@
       "favourite": "Sevimli",
       "share": "Paylaş",
       "unfavourite": "Sevimlidən çıxar"
+    }
+  },
+  "refresh": {
+    "settings": {
+      "description": "Yenilə düyməsinə kliklədiyiniz zaman nəyi yeniləmək istədiyinizi seçin",
+      "options": {
+        "page": "Səhifə"
+      },
+      "title": "Yenilə"
     }
   },
   "search": {
@@ -559,6 +555,11 @@
     },
     "privacy": {
       "policy_link": "Gizlilik Siyasəti"
+    }
+  },
+  "widgets": {
+    "settings": {
+      "hover": "Yalnız üzərində dayandıqda göstər"
     }
   }
 }

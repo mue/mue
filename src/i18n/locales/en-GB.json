@@ -56,6 +56,7 @@
             "contrast": "Contrast",
             "grayscale": "Greyscale",
             "invert": "Invert",
+            "none": "None",
             "saturate": "Saturate",
             "sepia": "Sepia"
           },
@@ -481,6 +482,11 @@
       "quote_packs": "Quote pack"
     }
   },
+  "maximise": {
+    "settings": {
+      "title": "Maximise"
+    }
+  },
   "message": {
     "settings": {
       "add": "Add message",
@@ -491,33 +497,6 @@
       },
       "messages": "Messages",
       "title": "Message"
-    }
-  },
-  "navbar": {
-    "settings": {
-      "description": "Refresh and full page view",
-      "hover": "Only display on hover",
-      "refresh": {
-        "description": "Choose what is refreshed when you click the refresh button",
-        "options": {
-          "none": "None",
-          "page": "Page"
-        },
-        "title": "Refresh"
-      },
-      "title": "Navbar",
-      "widgets": "Navbar widgets"
-    },
-    "widget": {
-      "maximise": "Maximise",
-      "menu": {
-        "new_background": "New background",
-        "new_both": "New quote and background",
-        "new_quote": "New quote",
-        "reload": "Reload page",
-        "settings": "Navbar settings"
-      },
-      "refresh": "Refresh"
     }
   },
   "news": {
@@ -751,6 +730,21 @@
       },
       "share": "Share",
       "unfavourite": "Unfavourite"
+    }
+  },
+  "refresh": {
+    "settings": {
+      "description": "Choose what is refreshed when you click the refresh button",
+      "options": {
+        "page": "Page"
+      },
+      "title": "Refresh"
+    },
+    "widget": {
+      "new_background": "New background",
+      "new_both": "New quote and background",
+      "new_quote": "New quote",
+      "reload": "Reload page"
     }
   },
   "search": {
@@ -1283,6 +1277,7 @@
         "description": "Add one below to get started",
         "title": "No widgets on your page"
       },
+      "hover": "Only display on hover",
       "layouts": {
         "applied": "Layout changed",
         "description": "Choosing one changes which widgets are shown and where. Widgets you added yourself are kept.",

@@ -30,6 +30,7 @@
             "contrast": "التباين",
             "grayscale": "التدرج الرمادي",
             "invert": "عكس",
+            "none": "لا شيء",
             "saturate": "التشبع",
             "sepia": "سيبيا"
           },
@@ -213,6 +214,11 @@
       "title": "يبدو أنك غير متصل"
     }
   },
+  "maximise": {
+    "settings": {
+      "title": "التكبير"
+    }
+  },
   "message": {
     "settings": {
       "add": "إضافة رسالة",
@@ -223,25 +229,6 @@
       },
       "messages": "الرسائل",
       "title": "الرسالة"
-    }
-  },
-  "navbar": {
-    "settings": {
-      "hover": "العرض عند التمرير",
-      "refresh": {
-        "description": "اختر ما يتم تحديثه عند النقر على زر التحديث",
-        "options": {
-          "none": "لا شيء",
-          "page": "الصفحة"
-        },
-        "title": "تحديث"
-      },
-      "title": "شريط التنقل",
-      "widgets": "عناصر شريط التنقل"
-    },
-    "widget": {
-      "maximise": "التكبير",
-      "refresh": "تحديث"
     }
   },
   "notes": {
@@ -305,6 +292,15 @@
       "favourite": "إضافة إلى المفضلة",
       "share": "مشاركة",
       "unfavourite": "إزالة من المفضلة"
+    }
+  },
+  "refresh": {
+    "settings": {
+      "description": "اختر ما يتم تحديثه عند النقر على زر التحديث",
+      "options": {
+        "page": "الصفحة"
+      },
+      "title": "تحديث"
     }
   },
   "search": {
@@ -563,6 +559,11 @@
     },
     "privacy": {
       "policy_link": "سياسة الخصوصية"
+    }
+  },
+  "widgets": {
+    "settings": {
+      "hover": "العرض عند التمرير"
     }
   }
 }

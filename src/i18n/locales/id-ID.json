@@ -22,6 +22,9 @@
         "brightness": "Sesuaikan kecerahan",
         "filters": {
           "amount": "Sesuaikan filter",
+          "options": {
+            "none": "Nonaktif"
+          },
           "title": "Filter background"
         },
         "title": "Efek"
@@ -153,26 +156,15 @@
       "title": "Sepertinya Anda sedang dalam mode luring"
     }
   },
+  "maximise": {
+    "settings": {
+      "title": "Layar Penuh"
+    }
+  },
   "message": {
     "settings": {
       "add": "Tambahkan pesan",
       "title": "Pesan"
-    }
-  },
-  "navbar": {
-    "settings": {
-      "hover": "Tampilkan ketika hover",
-      "refresh": {
-        "options": {
-          "none": "Nonaktif",
-          "page": "Halaman"
-        },
-        "title": "Muat ulang"
-      }
-    },
-    "widget": {
-      "maximise": "Layar Penuh",
-      "refresh": "Muat Ulang"
     }
   },
   "notes": {
@@ -219,6 +211,14 @@
       "favourite": "Favorit",
       "share": "Bagikan",
       "unfavourite": "Copot favorit"
+    }
+  },
+  "refresh": {
+    "settings": {
+      "options": {
+        "page": "Halaman"
+      },
+      "title": "Muat Ulang"
     }
   },
   "search": {
@@ -401,6 +401,11 @@
     },
     "privacy": {
       "policy_link": "Kebijakan Privasi"
+    }
+  },
+  "widgets": {
+    "settings": {
+      "hover": "Tampilkan ketika hover"
     }
   }
 }

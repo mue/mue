@@ -29,6 +29,7 @@
             "contrast": "Contraste",
             "grayscale": "Niveaux de gris",
             "invert": "Inverser",
+            "none": "Aucun",
             "saturate": "Saturer",
             "sepia": "Sépia"
           },
@@ -205,6 +206,11 @@
       "title": "On dirait que vous êtes hors ligne"
     }
   },
+  "maximise": {
+    "settings": {
+      "title": "Agrandir"
+    }
+  },
   "message": {
     "settings": {
       "add": "Ajouter un message",
@@ -213,24 +219,6 @@
         "description": "Allez-y et ajoutez-en.",
         "title": "Pas de messages"
       }
-    }
-  },
-  "navbar": {
-    "settings": {
-      "hover": "Afficher uniquement au survol",
-      "refresh": {
-        "description": "Choisissez ce qui est actualisé lorsque vous cliquez sur le bouton d'actualisation",
-        "options": {
-          "none": "Aucun"
-        },
-        "title": "Rafraîchir"
-      },
-      "title": "Barre de navigation",
-      "widgets": "Widgets de la barre de navigation"
-    },
-    "widget": {
-      "maximise": "Agrandir",
-      "refresh": "Rafraîchir"
     }
   },
   "notes": {
@@ -289,6 +277,12 @@
       "favourite": "Favori",
       "share": "Partager",
       "unfavourite": "Défavorisé"
+    }
+  },
+  "refresh": {
+    "settings": {
+      "description": "Choisissez ce qui est actualisé lorsque vous cliquez sur le bouton d'actualisation",
+      "title": "Rafraîchir"
     }
   },
   "search": {
@@ -538,6 +532,11 @@
     },
     "privacy": {
       "policy_link": "Politique de confidentialité"
+    }
+  },
+  "widgets": {
+    "settings": {
+      "hover": "Afficher uniquement au survol"
     }
   }
 }

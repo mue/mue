@@ -1,6 +1,13 @@
-import { getSetting, resetSetting, schema, setSetting } from '@/lib/settings';
+import { getSetting, resetSetting, schema, setSetting, settingsStore } from '@/lib/settings';
 
-import { columnOf, isPrimary, isSide } from '@/features/widgets/api/items';
+import { placeInRow } from '@/features/widgets/api/geometry';
+import {
+  columnOf,
+  isButton,
+  isPinnedButton,
+  isPrimary,
+  isSide,
+} from '@/features/widgets/api/items';
 import type { Column, Position, PrimaryType, WidgetItem } from '@/features/widgets/settings';
 
 type Layout = Partial<Record<PrimaryType, Column | Position>>;
@@ -31,6 +38,7 @@ export const LAYOUTS: Record<LayoutName, Layout> = {
   },
 };
 
+const CORNER = schema.widgets.items.find(({ id }) => id === 'refresh')!.position!;
 const PRIMARY_TYPES = schema.widgets.items.map(({ type }) => type).filter(isPrimary);
 
 const placeIn = (item: WidgetItem, place: Column | Position): WidgetItem => {
@@ -67,9 +75,16 @@ function arrange(layout: Layout) {
   });
 
   const others = defaults.filter(({ id }) => !(id in layout));
-  const added = items.filter(({ settings }) => settings !== null).map(resetItem);
+  const state = settingsStore.getState();
+  const added = items.filter(({ settings }) => settings !== null);
+  const buttons = added.filter((item) => isPinnedButton(state, item)).map(({ id }) => id);
+  const places = placeInRow([...buttons.toReversed(), 'maximise', 'refresh'], [], CORNER);
 
-  setSetting('widgets.items', [...placed, ...others, ...added]);
+  const rearranged = added.map((item) => {
+    return { ...resetItem(item), position: (buttons.includes(item.id) && places[item.id]) || null };
+  });
+
+  setSetting('widgets.items', [...placed, ...others, ...rearranged]);
   resetSetting('widgets.controls');
   PRIMARY_TYPES.forEach((type) => resetSetting(`${type}.zoom`));
 
@@ -87,7 +102,9 @@ export function applyLayout(name: LayoutName) {
   const enabled = PRIMARY_TYPES.map((type) => [type, getSetting(`${type}.enabled`)] as const);
   const undoArrange = arrange(layout);
 
-  PRIMARY_TYPES.forEach((type) => setSetting(`${type}.enabled`, type in layout));
+  PRIMARY_TYPES.filter((type) => !isButton(type)).forEach((type) => {
+    setSetting(`${type}.enabled`, type in layout);
+  });
 
   return () => {
     undoArrange();

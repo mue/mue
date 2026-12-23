@@ -144,6 +144,11 @@
       }
     }
   },
+  "maximise": {
+    "settings": {
+      "title": "বড় করুন"
+    }
+  },
   "message": {
     "settings": {
       "add": "বার্তা যোগ করুন",
@@ -154,17 +159,6 @@
       },
       "messages": "বার্তাগুলি",
       "title": "বার্তা"
-    }
-  },
-  "navbar": {
-    "settings": {
-      "refresh": {
-        "title": "Refresh button"
-      }
-    },
-    "widget": {
-      "maximise": "বড় করুন",
-      "refresh": "রিফ্রেশ"
     }
   },
   "notes": {
@@ -217,6 +211,11 @@
       "favourite": "প্রিয়",
       "share": "শেয়ার করুন",
       "unfavourite": "অপছন্দ"
+    }
+  },
+  "refresh": {
+    "settings": {
+      "title": "রিফ্রেশ"
     }
   },
   "search": {

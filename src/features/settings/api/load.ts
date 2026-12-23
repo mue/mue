@@ -125,7 +125,7 @@ export function applySettings(state: Settings = settingsStore.getState()) {
   applyGlobalFont(
     'customwidgetfont',
     app.widgetFont,
-    '.greeting, .clock, .quote, .quoteauthor, .date, .weather, .navbar, #center',
+    '.greeting, .clock, .quote, .quoteauthor, .date, .weather, #center',
   );
 
   applyGlobalFont(

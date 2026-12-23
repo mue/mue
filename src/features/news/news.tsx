@@ -85,7 +85,7 @@ export function News() {
       subtitle={sources.length === 1 ? sources[0]!.title : undefined}
       actions={
         !offline && (
-          <GlassAction label={t('navbar.widget.refresh')} onClick={refresh} disabled={fetching}>
+          <GlassAction label={t('refresh.settings.title')} onClick={refresh} disabled={fetching}>
             <RefreshCwIcon className={cn(fetching && 'animate-spin motion-reduce:animate-none')} />
           </GlassAction>
         )

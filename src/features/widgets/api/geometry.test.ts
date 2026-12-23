@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 
 import {
   ANCHOR_NAMES,
-  besideNavbar,
-  clearOfControls,
+  besideButtons,
+  clearOfEdges,
   columnIndex,
   edgesOf,
   keepOnScreen,
@@ -11,6 +11,7 @@ import {
   nearestAnchor,
   nearestClear,
   overlaps,
+  type PinnedButton,
   pinTo,
   placeBeside,
   pinnedPoint,
@@ -250,46 +251,50 @@ describe('pinning to an anchor', () => {
   });
 });
 
-describe('besideNavbar', () => {
-  const controls = {
-    navbar: { anchor: 'top-right', x: 16, y: 16 },
-    photo: { anchor: 'bottom-left', x: 16, y: 16 },
-  } as const;
+describe('keeping clear of buttons', () => {
+  const photo = { anchor: 'bottom-left', x: 16, y: 16 } as const;
 
-  it('limits the width when it shares a row with the navbar', () => {
-    const style = besideNavbar({ anchor: 'top-left', x: 16, y: 16 }, controls);
+  const buttons = [
+    { position: { anchor: 'top-right', x: 16, y: 16 }, size: 43.2 },
+    { position: { anchor: 'top-right', x: 67, y: 16 }, size: 43.2 },
+  ] as const satisfies PinnedButton[];
 
-    expect(style['--beside']).toContain('100vw - 40px - var(--navbar-width, 0px)');
+  it('limits the width when it shares a row with them', () => {
+    const style = besideButtons({ anchor: 'top-left', x: 16, y: 16 }, photo, buttons);
+
+    expect(style['--beside']).toContain('100vw - 134px');
+    expect(besideButtons({ anchor: 'top-left', x: 16, y: 16 }, photo, [])).toEqual({});
   });
 
   it.each([
-    { anchor: 'top-left', x: 16, y: 80 },
     { anchor: 'top', x: 0, y: 16 },
     { anchor: 'bottom-right', x: 16, y: 16 },
+    { anchor: 'top-right', x: 16, y: 80 },
   ] as const)('leaves $anchor at $y alone', (position) => {
-    expect(besideNavbar(position, controls)).toEqual({});
+    expect(besideButtons(position, photo, buttons)).toEqual({});
   });
-});
 
-describe('clearOfControls', () => {
-  const controls = {
-    navbar: { anchor: 'top-right', x: 16, y: 16 },
-    photo: { anchor: 'bottom-left', x: 16, y: 16 },
-  } as const;
-
-  it('leaves room for the controls on the same edge', () => {
-    expect(clearOfControls({ anchor: 'top-left', x: 16, y: 16 }, controls)).toEqual({
+  it('leaves room for buttons and photo information on the same edge', () => {
+    expect(clearOfEdges({ anchor: 'top-left', x: 16, y: 16 }, photo, buttons)).toEqual({
       top: 'max(16px, var(--control-room))',
-      '--room': '76px',
+      '--room': '75px',
     });
 
-    expect(clearOfControls({ anchor: 'bottom-right', x: 16, y: 20 }, controls)).toEqual({
+    expect(clearOfEdges({ anchor: 'bottom-right', x: 16, y: 20 }, photo, buttons)).toEqual({
       bottom: 'max(20px, var(--control-room))',
       '--room': '104px',
     });
   });
 
+  it('ignores buttons further from the edge', () => {
+    const lower = [{ position: { anchor: 'top-right', x: 16, y: 200 }, size: 43.2 } as const];
+
+    expect(clearOfEdges({ anchor: 'top-left', x: 16, y: 16 }, photo, lower)).toMatchObject({
+      '--room': '0px',
+    });
+  });
+
   it('ignores widgets pinned to the middle', () => {
-    expect(clearOfControls({ anchor: 'left', x: 16, y: 0 }, controls)).toEqual({});
+    expect(clearOfEdges({ anchor: 'left', x: 16, y: 0 }, photo, buttons)).toEqual({});
   });
 });

@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { useStore } from 'zustand';
 import { useShallow } from 'zustand/react/shallow';
 
@@ -10,6 +11,7 @@ import {
   type Settings,
 } from '@/lib/settings';
 
+import { BUTTON_GAP, buttonSize, type PinnedButton } from '@/features/widgets/api/geometry';
 import {
   isControl,
   type Column,
@@ -42,6 +44,12 @@ export const isCard = (type: WidgetType): type is (typeof CARDS)[number] => {
   return (CARDS as readonly WidgetType[]).includes(type);
 };
 
+const BUTTONS = ['refresh', 'maximise'] as const satisfies PrimaryType[];
+
+export const isButton = (type: WidgetType): type is (typeof BUTTONS)[number] => {
+  return (BUTTONS as readonly WidgetType[]).includes(type);
+};
+
 export const inColumn = (items: WidgetItem[], column: string) => {
   return items.filter((item) => item.position === null && columnOf(item) === column);
 };
@@ -63,6 +71,26 @@ export function useShownWidgets() {
 export const isShownAsButton = (state: Settings, { id, type }: WidgetItem) => {
   return type === 'quicklinks' && readScoped(state, 'quicklinks.show', id) === 'button';
 };
+
+export const isPinnedButton = (state: Settings, item: WidgetItem) => {
+  return item.position !== null && (isButton(item.type) || isShownAsButton(state, item));
+};
+
+const pinnedButtons = (state: Settings): PinnedButton[] => {
+  return state.widgets.items
+    .filter((item) => isShown(state, item) && isPinnedButton(state, item))
+    .filter(({ type }) => type !== 'maximise' || state.background.enabled)
+    .map(({ id, type, position }) => ({
+      position: position!,
+      size: buttonSize(readScoped(state, `${type}.zoom`, id) as number),
+    }));
+};
+
+export function usePinnedButtons() {
+  const buttons = useStore(settingsStore, (state) => JSON.stringify(pinnedButtons(state)));
+
+  return useMemo(() => JSON.parse(buttons) as PinnedButton[], [buttons]);
+}
 
 export const useShownAsButton = (item: WidgetItem | undefined) => {
   return useStore(settingsStore, (state) => item !== undefined && isShownAsButton(state, item));
@@ -93,7 +121,10 @@ function createCopy(type: WidgetType, settings: object): WidgetItem {
 
 const defaultItem = (type: PrimaryType) => schema.widgets.items.find(({ id }) => id === type)!;
 
-function stagger(start: Position): Position {
+const DOWN = { x: 0, y: 48 };
+const ACROSS = { x: 51, y: 0 };
+
+function stagger(start: Position, step = DOWN): Position {
   const state = settingsStore.getState();
 
   const taken = items().some(
@@ -104,7 +135,7 @@ function stagger(start: Position): Position {
       item.position.y === start.y,
   );
 
-  return taken ? stagger({ ...start, y: start.y + 48 }) : start;
+  return taken ? stagger({ ...start, x: start.x + step.x, y: start.y + step.y }, step) : start;
 }
 
 export function addWorldClock() {
@@ -131,11 +162,12 @@ export function addWidget(type: WidgetType) {
     return primary.id;
   }
 
-  const start = isCard(type) ? defaultItem(type).position : null;
+  const start =
+    isCard(type) || isButton(type) ? defaultItem(isButton(type) ? 'refresh' : type).position : null;
 
   const copy = {
     ...createCopy(type, schema[type]),
-    position: start && stagger(start),
+    position: start && stagger(start, isButton(type) ? ACROSS : DOWN),
   };
 
   save([...items(), copy]);
@@ -154,9 +186,17 @@ export function duplicateWidget(id: string) {
   const { type, position, column, width, height } = original;
   const settings = original.settings ?? settingsStore.getState()[type];
 
+  const across = isButton(type)
+    ? { x: Math.round(buttonSize(widgetZoom(id, type)) + BUTTON_GAP), y: 0 }
+    : null;
+
   const copy: WidgetItem = {
     ...createCopy(type, settings),
-    position: position && { ...position, x: position.x + 24, y: position.y + 24 },
+    position:
+      position &&
+      (across
+        ? stagger({ ...position, x: position.x + across.x }, across)
+        : { ...position, x: position.x + 24, y: position.y + 24 }),
     column,
     width,
     height,

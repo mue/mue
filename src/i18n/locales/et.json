@@ -29,6 +29,7 @@
             "contrast": "Kontrast",
             "grayscale": "Hallskaala",
             "invert": "Pööra",
+            "none": "Mitte midagi",
             "saturate": "Küllasta",
             "sepia": "Seepia"
           },
@@ -212,6 +213,11 @@
       "title": "Tundub, et oled võrguühenduseta"
     }
   },
+  "maximise": {
+    "settings": {
+      "title": "Suurenda"
+    }
+  },
   "message": {
     "settings": {
       "add": "Lisa sõnum",
@@ -222,25 +228,6 @@
       },
       "messages": "Sõnumid",
       "title": "Sõnum"
-    }
-  },
-  "navbar": {
-    "settings": {
-      "hover": "Kuva ainult hiirega üle liikudes",
-      "refresh": {
-        "description": "Vali, mida värskendatakse, kui klõpsad värskendamisnuppu",
-        "options": {
-          "none": "Mitte midagi",
-          "page": "Leht"
-        },
-        "title": "Värskenda"
-      },
-      "title": "Navigatsiooniriba",
-      "widgets": "Navigatsiooniriba vidinad"
-    },
-    "widget": {
-      "maximise": "Suurenda",
-      "refresh": "Värskenda"
     }
   },
   "notes": {
@@ -302,6 +289,15 @@
       "favourite": "Lisa lemmikuks",
       "share": "Jaga",
       "unfavourite": "Eemalda lemmikutest"
+    }
+  },
+  "refresh": {
+    "settings": {
+      "description": "Vali, mida värskendatakse, kui klõpsad värskendamisnuppu",
+      "options": {
+        "page": "Leht"
+      },
+      "title": "Värskenda"
     }
   },
   "search": {
@@ -555,6 +551,11 @@
     },
     "privacy": {
       "policy_link": "Privaatsuspoliitika"
+    }
+  },
+  "widgets": {
+    "settings": {
+      "hover": "Kuva ainult hiirega üle liikudes"
     }
   }
 }

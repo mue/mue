@@ -11,7 +11,6 @@ import { requestNewBackground, setWelcomeStatus } from '@/lib/ui';
 import { whenIdle } from '@/utils/when-idle';
 
 import { useDeepLink } from '@/app/router';
-import { Navbar } from '@/features/navbar/navbar';
 import { postEvent } from '@/features/stats/api/stats';
 import { Preview } from '@/features/welcome/preview';
 
@@ -123,8 +122,6 @@ export function Modals() {
 
   return (
     <>
-      {!welcomeModal && <Navbar />}
-
       <Dialog.Root open={mainModal} onOpenChange={(open) => !open && closeMain()} modal={false}>
         <Dialog.Portal>
           <div

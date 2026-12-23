@@ -29,6 +29,7 @@
             "contrast": "Kontrasts",
             "grayscale": "Pelēktoņu",
             "invert": "Invertēt",
+            "none": "Nekas",
             "saturate": "Piesātināt",
             "sepia": "Sēpija"
           },
@@ -212,6 +213,11 @@
       "title": "Izskatās, ka esat bezsaistē"
     }
   },
+  "maximise": {
+    "settings": {
+      "title": "Maksimizēt"
+    }
+  },
   "message": {
     "settings": {
       "add": "Pievienot ziņojumu",
@@ -222,25 +228,6 @@
       },
       "messages": "Ziņojumi",
       "title": "Ziņojums"
-    }
-  },
-  "navbar": {
-    "settings": {
-      "hover": "Rādīt tikai, kad kursors ir virs",
-      "refresh": {
-        "description": "Izvēlieties, kas tiek atsvaidzināts, kad noklikšķināt uz atsvaidzināšanas pogas",
-        "options": {
-          "none": "Nekas",
-          "page": "Lapa"
-        },
-        "title": "Atsvaidzināt"
-      },
-      "title": "Navigācijas josla",
-      "widgets": "Navigācijas joslas logrīki"
-    },
-    "widget": {
-      "maximise": "Maksimizēt",
-      "refresh": "Atsvaidzināt"
     }
   },
   "notes": {
@@ -302,6 +289,15 @@
       "favourite": "Pievienot izlasei",
       "share": "Dalīties",
       "unfavourite": "Noņemt no izlases"
+    }
+  },
+  "refresh": {
+    "settings": {
+      "description": "Izvēlieties, kas tiek atsvaidzināts, kad noklikšķināt uz atsvaidzināšanas pogas",
+      "options": {
+        "page": "Lapa"
+      },
+      "title": "Atsvaidzināt"
     }
   },
   "search": {
@@ -560,6 +556,11 @@
     },
     "privacy": {
       "policy_link": "Privātuma politika"
+    }
+  },
+  "widgets": {
+    "settings": {
+      "hover": "Rādīt tikai, kad kursors ir virs"
     }
   }
 }

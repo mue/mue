@@ -103,7 +103,7 @@ A second Zustand store, not persisted, for one-off requests between components: 
 
 ### Features (`src/features/`)
 
-Widgets: background, countdown, greeting, message, navbar, news, notes, quicklinks, quote, search, time, todo, weather. App features: main-modal (the modal shell and sidebar), settings (the settings view, its sections and import/export), marketplace (discover, library, pack install), stats, welcome, widgets (widget layout, copies, embeds and the layout editor).
+Widgets: background, countdown, greeting, maximise, message, news, notes, quicklinks, quote, refresh, search, time, todo, weather. App features: main-modal (the modal shell and sidebar), settings (the settings view, its sections and import/export), marketplace (discover, library, pack install), stats, welcome, widgets (widget layout, copies, embeds and the layout editor).
 
 ```
 feature/
@@ -122,15 +122,18 @@ feature/
 - `api/items.ts` adds, duplicates, removes and moves widgets; `api/geometry.ts` holds the pure anchor, snapping and scaling maths
 - `editor/` is the on-page layout editor at `#/edit/<id>`, loaded on demand. It draws boxes over the live widgets rather than wrapping them
 - The editor shows a small bar with undo and redo in the bottom corner. Clicking a widget selects it and shows `panel.tsx` beside it instead, with undo and redo in its header. Dragging doesn't select, and shows the bar rather than the panel. Clicking away or Escape closes the editor. Right-clicking opens only the menu, which is also how widgets are added in the editor. `undo.ts` records changes to the widget settings, one step per gesture. It is shared with the right-click menu (`components/widget-menu.tsx`, and `page-menu.tsx` for the empty page, which adds widgets and is the way into settings) where Undo only shows until the next click elsewhere (`recent`), and forgets its steps when widgets change outside the editor
-- Everything that can be dragged also has a button in `layout-section.tsx`; `pinTo` in `api/geometry.ts` keeps pinned widgets clear of the navbar and each other
-- `widgets.controls` holds the positions of the navbar and photo information. They render in a `ControlFrame` and can be moved in the editor like widgets
+- Everything that can be dragged also has a button in `layout-section.tsx`; `pinTo` in `api/geometry.ts` keeps pinned widgets clear of each other
+- `widgets.controls` holds the position of the photo information, which renders in a `ControlFrame` and can be moved in the editor like a widget
+- There is no navbar. Refresh and Maximise are button widgets (`isButton` in `api/items.ts`, `components/button-widget.tsx`), side by side at the top right by default. Layout ideas keep them there. On small screens `clearOfEdges` and `besideButtons` in `api/geometry.ts` keep other widgets clear of pinned buttons
+- Maximise hides `#widgets` with `visibility`, so its own button stays visible wherever it is, including in a group. `useMaximised` ends it on Escape, when the last maximise button is removed, when the editor opens and when the background is off
+- `lib/settings/navbar.ts` converts the old navbar (7.x and earlier 8.0 versions), including its notes, todos and apps
 - `editor/push.ts` moves other free widgets out of the way (`widgets.push`), live while dragging. Stacked widgets stay put. Call `settle(id)` after anything that moves or resizes a widget in the editor
 - A group sizes itself to its widgets and `components/use-fit.ts` scales it down with CSS `zoom` when it is too big for the screen or column. Divide on-screen distances by `zoomOf(element)` before writing them to a widget's styles
 - `widget-types.ts` lists the types. A new type also needs an entry in `widgets.tsx` and `options/widget-options.tsx`
 - Option pages render both in settings (`#/settings/widgets/<id>/<page>`) and in the editor panel, where `in-data-compact:` classes apply
 - Browsers hide whether an embed was refused, so `api/embed-check.ts` asks muetab.com/embed-check when an address is saved and keeps the answer in `embed.refusedUrl`. Local addresses are never sent
 - `editor/move-handle.tsx` is the pill that appears when the pointer is near a widget's top edge outside the editor. It and the editor share the dragging in `editor/use-move.ts`
-- Quick links can be shown on the page or behind a button (`quicklinks.show`). `components/links-popup.tsx` opens the same links, with the same appearance settings, in a popup. It replaced the navbar's Apps: `lib/settings/navbar-apps.ts` turns Apps that were on into a copy beside the navbar, and keeps the links of Apps that were off in `quicklinks.appLinks`, which quick links settings offer to add
+- Quick links can be shown on the page or behind a button (`quicklinks.show`). `components/links-popup.tsx` opens the same links, with the same appearance settings, in a popup. It replaced the navbar's Apps: `lib/settings/navbar.ts` turns Apps that were on into a copy where they were, and keeps the links of Apps that were off in `quicklinks.appLinks`, which quick links settings offer to add
 - The world clock is a `time` widget with `type: 'world'`, offered as its own choice in `WIDGET_CHOICES`
 - News feeds are read through muetab.com/news-feed (most can't be read by a page) and kept in `state:news` for 30 minutes, so new tabs don't fetch again
 - Widgets must not position themselves. `in-data-sized:` applies when the user has set a width
@@ -157,7 +160,7 @@ Pages are built from `Header`, `Group` (a titled card) and `Row` (label on the l
 
 ### Modal & Settings System
 
-`src/app/modals.tsx` orchestrates the main modal, welcome and preview. Dialogs use `Modal` from `@/components/ui/modal` (Radix Dialog), which needs a `title` for screen readers. The main modal (`features/main-modal`) has one sidebar (`SIDEBAR_GROUPS` in `tab-config.ts`) for the settings sections, Library and Discover (marketplace). Smaller pages are sub-pages of a section (`subPages` in `settings.tsx`, such as `general/language` and `widgets/navbar`), and `MOVED_SECTIONS` in `router.ts` keeps old links working. `Header` renders into the bar at the top of the modal, where sub-pages get a back arrow (`parentPath`). Deep-linking via URL hash: `#/settings/general/language`, `#/discover/quote_packs`.
+`src/app/modals.tsx` orchestrates the main modal, welcome and preview. Dialogs use `Modal` from `@/components/ui/modal` (Radix Dialog), which needs a `title` for screen readers. The main modal (`features/main-modal`) has one sidebar (`SIDEBAR_GROUPS` in `tab-config.ts`) for the settings sections, Library and Discover (marketplace). Smaller pages are sub-pages of a section (`subPages` in `settings.tsx`, such as `general/language`), and `MOVED_SECTIONS` in `router.ts` keeps old links working. `Header` renders into the bar at the top of the modal, where sub-pages get a back arrow (`parentPath`). Deep-linking via URL hash: `#/settings/general/language`, `#/discover/quote_packs`.
 
 ### i18n (`src/lib/i18n/`)
 

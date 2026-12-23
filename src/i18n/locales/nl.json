@@ -125,6 +125,11 @@
       "title": "Het lijkt er op dat je niet verbonden bent het internet"
     }
   },
+  "maximise": {
+    "settings": {
+      "title": "Weergave"
+    }
+  },
   "message": {
     "settings": {
       "content": "Berichtinhoud",
@@ -133,17 +138,6 @@
         "title": "Geen berichten"
       },
       "messages": "Berichten"
-    }
-  },
-  "navbar": {
-    "settings": {
-      "refresh": {
-        "description": "Kies wat vernieuwd wordt als je op de vernieuw knop klikt"
-      }
-    },
-    "widget": {
-      "maximise": "Weergave",
-      "refresh": "Vernieuw"
     }
   },
   "notes": {
@@ -197,6 +191,12 @@
       "favourite": "Favoriet",
       "share": "Deel",
       "unfavourite": "Verwijder als favoriet"
+    }
+  },
+  "refresh": {
+    "settings": {
+      "description": "Kies wat vernieuwd wordt als je op de vernieuw knop klikt",
+      "title": "Vernieuw"
     }
   },
   "search": {

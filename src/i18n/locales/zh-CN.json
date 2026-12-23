@@ -30,6 +30,7 @@
             "contrast": "对比度",
             "grayscale": "灰度",
             "invert": "反色",
+            "none": "不显示",
             "saturate": "饱和度",
             "sepia": "相片"
           },
@@ -198,26 +199,15 @@
       "title": "您目前似乎离线"
     }
   },
+  "maximise": {
+    "settings": {
+      "title": "仅显示背景"
+    }
+  },
   "message": {
     "settings": {
       "add": "继续添加消息",
       "title": "消息"
-    }
-  },
-  "navbar": {
-    "settings": {
-      "refresh": {
-        "options": {
-          "none": "不显示",
-          "page": "页面"
-        },
-        "title": "刷新键"
-      },
-      "title": "右上方功能键"
-    },
-    "widget": {
-      "maximise": "仅显示背景",
-      "refresh": "刷新"
     }
   },
   "notes": {
@@ -270,6 +260,14 @@
       "favourite": "收藏",
       "share": "分享",
       "unfavourite": "不感兴趣"
+    }
+  },
+  "refresh": {
+    "settings": {
+      "options": {
+        "page": "页面"
+      },
+      "title": "刷新"
     }
   },
   "search": {

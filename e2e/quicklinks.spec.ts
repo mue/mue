@@ -81,12 +81,12 @@ test('turns apps from 7.x into a button that opens on hover', async ({ page }) =
 
   const button = page.getByRole('button', { name: 'Quick links', exact: true });
   const popup = page.getByRole('dialog', { name: 'Quick links', exact: true });
-  const navbar = page.locator('.navbar');
+  const refresh = page.locator('[data-widget="refresh"]');
 
-  await expect(navbar.getByRole('button')).toHaveCount(2);
+  await expect(page.locator('#widgets .navbarButton')).toHaveCount(2);
   await expect(page.getByRole('button', { name: 'Apps' })).toHaveCount(0);
 
-  const row = (await navbar.boundingBox())!;
+  const row = (await refresh.boundingBox())!;
   const box = (await button.boundingBox())!;
 
   expect(box.y).toBeCloseTo(row.y, 0);
@@ -111,8 +111,7 @@ test('turns apps from 7.x into a button that opens on hover', async ({ page }) =
   await expect(popup).toHaveCount(0);
 
   await page.goto('/#/settings/widgets/navbar');
-  await expect(page.getByRole('heading', { name: 'Navbar', exact: true })).toBeVisible();
-  await expect(page.locator('#modal').getByText('Apps')).toHaveCount(0);
+  await expect(page).toHaveURL(/#\/settings\/widgets$/);
 });
 
 test('keeps hidden apps in quick links settings without showing them', async ({ page }) => {
@@ -236,6 +235,7 @@ test.describe('on a touch screen', () => {
     await expect(popup).toHaveCount(0);
     await button.tap();
     await expect(popup).toBeVisible();
+    await page.waitForTimeout(200);
     await page.touchscreen.tap(1000, 600);
     await expect(popup).toHaveCount(0);
   });

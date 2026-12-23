@@ -23,6 +23,7 @@
             "contrast": "Contraste",
             "grayscale": "Escala de grises",
             "invert": "Invertir",
+            "none": "Ninguno",
             "saturate": "Saturar"
           },
           "title": "Filtros del fondo"
@@ -171,27 +172,15 @@
       "title": "Parece que estás desconectado"
     }
   },
+  "maximise": {
+    "settings": {
+      "title": "Ver"
+    }
+  },
   "message": {
     "settings": {
       "add": "Añadir mensaje",
       "title": "Mensaje"
-    }
-  },
-  "navbar": {
-    "settings": {
-      "hover": "Solo mostrar al pasar el cursor",
-      "refresh": {
-        "options": {
-          "none": "Ninguno",
-          "page": "Página"
-        },
-        "title": "Botón de recargar"
-      },
-      "title": "Barra de búsqueda"
-    },
-    "widget": {
-      "maximise": "Ver",
-      "refresh": "Recargar"
     }
   },
   "notes": {
@@ -228,6 +217,14 @@
         "title": "Citación personalizada"
       },
       "title": "Citación"
+    }
+  },
+  "refresh": {
+    "settings": {
+      "options": {
+        "page": "Página"
+      },
+      "title": "Recargar"
     }
   },
   "search": {
@@ -404,6 +401,11 @@
     },
     "privacy": {
       "policy_link": "Política de privacidad"
+    }
+  },
+  "widgets": {
+    "settings": {
+      "hover": "Solo mostrar al pasar el cursor"
     }
   }
 }

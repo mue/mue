@@ -29,6 +29,7 @@
             "contrast": "Kontrast",
             "grayscale": "Črno-belo",
             "invert": "Inverzija",
+            "none": "Nič",
             "saturate": "Nasičenost",
             "sepia": "Sepija"
           },
@@ -212,6 +213,11 @@
       "title": "Videti je, da ste brez povezave"
     }
   },
+  "maximise": {
+    "settings": {
+      "title": "Povečaj"
+    }
+  },
   "message": {
     "settings": {
       "add": "Dodaj sporočilo",
@@ -222,25 +228,6 @@
       },
       "messages": "Sporočila",
       "title": "Sporočilo"
-    }
-  },
-  "navbar": {
-    "settings": {
-      "hover": "Prikaži samo ob prehodu miške",
-      "refresh": {
-        "description": "Izberite, kaj se osveži, ko kliknete gumb za osvežitev",
-        "options": {
-          "none": "Nič",
-          "page": "Stran"
-        },
-        "title": "Osveži"
-      },
-      "title": "Navigacijska vrstica",
-      "widgets": "Pripomočki navigacijske vrstice"
-    },
-    "widget": {
-      "maximise": "Povečaj",
-      "refresh": "Osveži"
     }
   },
   "notes": {
@@ -302,6 +289,15 @@
       "favourite": "Priljubljeno",
       "share": "Deli",
       "unfavourite": "Odstrani iz priljubljenih"
+    }
+  },
+  "refresh": {
+    "settings": {
+      "description": "Izberite, kaj se osveži, ko kliknete gumb za osvežitev",
+      "options": {
+        "page": "Stran"
+      },
+      "title": "Osveži"
     }
   },
   "search": {
@@ -558,6 +554,11 @@
     },
     "privacy": {
       "policy_link": "Pravilnik o zasebnosti"
+    }
+  },
+  "widgets": {
+    "settings": {
+      "hover": "Prikaži samo ob prehodu miške"
     }
   }
 }

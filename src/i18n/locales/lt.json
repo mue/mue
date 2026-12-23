@@ -29,6 +29,7 @@
             "contrast": "Kontrastas",
             "grayscale": "Pilkos spalvos",
             "invert": "Invertuoti",
+            "none": "Nieko",
             "saturate": "Sodrinti",
             "sepia": "Sepija"
           },
@@ -212,6 +213,11 @@
       "title": "Atrodo, kad esate neprisijungę"
     }
   },
+  "maximise": {
+    "settings": {
+      "title": "Padidinti"
+    }
+  },
   "message": {
     "settings": {
       "add": "Pridėti pranešimą",
@@ -222,25 +228,6 @@
       },
       "messages": "Pranešimai",
       "title": "Pranešimas"
-    }
-  },
-  "navbar": {
-    "settings": {
-      "hover": "Rodyti tik užvedus pelę",
-      "refresh": {
-        "description": "Pasirinkite, kas atnaujinama, kai spaudžiate atnaujinimo mygtuką",
-        "options": {
-          "none": "Nieko",
-          "page": "Puslapis"
-        },
-        "title": "Atnaujinti"
-      },
-      "title": "Naršymo juosta",
-      "widgets": "Naršymo juostos valdikliai"
-    },
-    "widget": {
-      "maximise": "Padidinti",
-      "refresh": "Atnaujinti"
     }
   },
   "notes": {
@@ -302,6 +289,15 @@
       "favourite": "Įtraukti į mėgstamus",
       "share": "Dalintis",
       "unfavourite": "Pašalinti iš mėgstamų"
+    }
+  },
+  "refresh": {
+    "settings": {
+      "description": "Pasirinkite, kas atnaujinama, kai spaudžiate atnaujinimo mygtuką",
+      "options": {
+        "page": "Puslapis"
+      },
+      "title": "Atnaujinti"
     }
   },
   "search": {
@@ -560,6 +556,11 @@
     },
     "privacy": {
       "policy_link": "Privatumo politika"
+    }
+  },
+  "widgets": {
+    "settings": {
+      "hover": "Rodyti tik užvedus pelę"
     }
   }
 }

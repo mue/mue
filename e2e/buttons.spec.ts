@@ -1,0 +1,199 @@
+import { expect, test, type Page } from '@playwright/test';
+
+import { openWith, ready, stored } from './helpers';
+
+const maximise = (page: Page) => page.getByRole('button', { name: 'Maximise', exact: true });
+const clock = (page: Page) => page.locator('#widgets .clock');
+
+const placeOf = async (page: Page, id: string) => {
+  const { x, y, width, height } = (await page.locator(`[data-widget="${id}"]`).boundingBox())!;
+
+  return { x: Math.round(x), y: Math.round(y), right: x + width, bottom: y + height };
+};
+
+test('shows maximise and refresh side by side in the corner', async ({ page }) => {
+  await openWith(page, ready);
+
+  const refresh = await placeOf(page, 'refresh');
+  const other = await placeOf(page, 'maximise');
+
+  expect(refresh.y).toBe(16);
+  expect(other.y).toBe(16);
+  expect(refresh.right).toBeCloseTo(1264, 0);
+  expect(refresh.x - other.right).toBeCloseTo(8, 0);
+});
+
+test('comes back from maximised with the button or Escape', async ({ page }) => {
+  await openWith(page, ready);
+
+  await maximise(page).click();
+  await expect(clock(page)).toBeHidden({ timeout: 500 });
+  await expect(maximise(page)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Reload page' })).toBeHidden();
+  await maximise(page).click();
+  await expect(clock(page)).toBeVisible();
+
+  await maximise(page).click();
+  await expect(clock(page)).toBeHidden();
+  await page.keyboard.press('Escape');
+  await expect(clock(page)).toBeVisible();
+});
+
+test('comes back when the maximise button is removed', async ({ page }) => {
+  await openWith(page, ready);
+
+  await maximise(page).click();
+  await maximise(page).click({ button: 'right' });
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('menu')).toHaveCount(0);
+  await expect(clock(page)).toBeHidden();
+
+  await maximise(page).click({ button: 'right' });
+  await page.getByRole('menuitem', { name: 'Delete' }).click();
+  await expect(maximise(page)).toHaveCount(0);
+  await expect(clock(page)).toBeVisible();
+
+  await clock(page).click({ button: 'right' });
+  await page.getByRole('menuitem', { name: 'Undo' }).click();
+  await expect(maximise(page)).toBeVisible();
+  await expect(clock(page)).toBeVisible();
+});
+
+test('keeps the maximise button usable inside a group', async ({ page }) => {
+  await openWith(page, { ...ready, refresh: 'true' });
+
+  await page.evaluate(() => {
+    const widgets = JSON.parse(localStorage.getItem('settings:widgets')!);
+    const item = widgets.items.find(({ id }: { id: string }) => id === 'maximise');
+
+    Object.assign(item, { position: null, column: 'group-1' });
+
+    widgets.items.push({
+      id: 'group-1',
+      type: 'group',
+      position: { anchor: 'left', x: 40, y: 0 },
+      width: null,
+      height: null,
+      settings: { background: 'glass', description: 'Buttons' },
+    });
+
+    localStorage.setItem('settings:widgets', JSON.stringify(widgets));
+  });
+
+  await page.reload();
+
+  const description = page.getByText('Buttons', { exact: true });
+
+  await expect(description).toBeVisible();
+  await maximise(page).click();
+  await expect(description).toBeHidden();
+  await maximise(page).click();
+  await expect(description).toBeVisible();
+});
+
+test('only shows on hover when asked, and always for the keyboard and editor', async ({ page }) => {
+  await openWith(page, { ...ready, navbarHover: 'true' });
+
+  const button = page.getByRole('button', { name: 'Reload page' });
+  const fade = button.locator('..');
+
+  await page.mouse.move(400, 500);
+  await expect(fade).toHaveCSS('opacity', '0');
+  await page.mouse.move(1180, 40);
+  await expect(fade).toHaveCSS('opacity', '1');
+  await page.mouse.move(400, 500);
+  await expect(fade).toHaveCSS('opacity', '0');
+
+  await maximise(page).focus();
+  await page.keyboard.press('Tab');
+  await expect(button).toBeFocused();
+  await expect(fade).toHaveCSS('opacity', '1');
+
+  await page.goto('/#/edit');
+  await page.mouse.move(400, 500);
+  await expect(fade).toHaveCSS('opacity', '1');
+});
+
+test('lets two refresh buttons do different things', async ({ page }) => {
+  await openWith(page, {
+    ...ready,
+    refreshOption: 'quote',
+    quoteType: 'custom',
+    customQuote: JSON.stringify([
+      { quote: 'First', author: '' },
+      { quote: 'Second', author: '' },
+    ]),
+  });
+
+  const quote = page.locator('#widgets .quote');
+  const newQuote = page.getByRole('button', { name: 'New quote', exact: true });
+
+  await newQuote.click({ button: 'right' });
+  await page.getByRole('menuitem', { name: 'Duplicate' }).click();
+  await expect(newQuote).toHaveCount(2);
+
+  await newQuote.last().click({ button: 'right' });
+  await page.getByRole('menuitem', { name: 'Edit', exact: true }).click();
+  await page.getByRole('complementary').getByRole('combobox', { name: 'Refresh' }).click();
+  await page.getByRole('option', { name: 'Page' }).click();
+  await page.getByRole('complementary').getByRole('button', { name: 'Close' }).click();
+  await expect(newQuote).toHaveCount(1);
+
+  const before = await quote.textContent();
+
+  await newQuote.click();
+  await expect.poll(() => quote.textContent()).not.toBe(before);
+
+  await Promise.all([
+    page.waitForEvent('load'),
+    page.getByRole('button', { name: 'Reload page' }).click(),
+  ]);
+});
+
+test('puts the 7.x navbar settings on both widgets', async ({ page }) => {
+  await openWith(page, { ...ready, view: 'false', refreshOption: 'background', zoomNavbar: '150' });
+
+  await expect(maximise(page)).toHaveCount(0);
+
+  const button = page.getByRole('button', { name: 'New background' });
+  const box = (await button.boundingBox())!;
+
+  expect(box.x + box.width).toBeCloseTo(1264, 0);
+  expect(box.width).toBeCloseTo(52.8, 0);
+  expect(await stored(page, 'settings:navbar')).toBeNull();
+});
+
+for (const width of [360, 640, 900]) {
+  test(`keeps everything apart at ${width}px wide`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 740 });
+    await openWith(page, { ...ready, searchBar: 'true' });
+    await expect(clock(page)).toBeVisible();
+    await expect(page.locator('#searchtext')).toBeVisible();
+
+    const boxes = await page
+      .locator('#widgets > [data-widget], [data-control]')
+      .evaluateAll((elements) =>
+        elements
+          .filter((element) => element.clientWidth > 0)
+          .map((element) => {
+            const { left, top, right, bottom } = element.getBoundingClientRect();
+            const name = element.getAttribute('data-widget') ?? 'photo';
+
+            return { name, left, top, right, bottom };
+          }),
+      );
+
+    const clashes = boxes.flatMap((a, index) =>
+      boxes
+        .slice(index + 1)
+        .filter((b) => {
+          return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+        })
+        .map((b) => `${a.name} and ${b.name}`),
+    );
+
+    expect(boxes.length).toBeGreaterThanOrEqual(6);
+    expect(boxes.every(({ left, right }) => left >= 0 && right <= width)).toBe(true);
+    expect(clashes).toEqual([]);
+  });
+}

@@ -13,7 +13,6 @@ import {
   ExperimentalOptions,
   GeneralOptions,
   LanguageOptions,
-  NavbarOptions,
   Stats,
   WidgetsSection,
 } from '@/features/settings/section-pages';
@@ -39,7 +38,6 @@ const sections: Record<string, LazyPage<SectionProps>> = {
 };
 
 const subPages: Record<string, LazyPage<SectionProps>> = {
-  'widgets/navbar': NavbarOptions,
   'general/language': LanguageOptions,
   'general/experimental': ExperimentalOptions,
   'about/changelog': Changelog,

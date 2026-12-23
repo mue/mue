@@ -9,10 +9,13 @@ import { uiStore } from '@/lib/ui';
 
 import { Countdown } from '@/features/countdown/countdown';
 import { Greeting } from '@/features/greeting/greeting';
+import { Maximise } from '@/features/maximise/maximise';
+import { useMaximised } from '@/features/maximise/use-maximised';
 import { Message } from '@/features/message/message';
 import { Notes } from '@/features/notes/notes';
 import { QuickLinks } from '@/features/quicklinks/quicklinks';
 import { Quote } from '@/features/quote/quote';
+import { Refresh } from '@/features/refresh/refresh';
 import { Search } from '@/features/search/search';
 import { Clock } from '@/features/time/clock';
 import { DateWidget } from '@/features/time/date';
@@ -47,6 +50,8 @@ const components: Record<Exclude<WidgetType, 'group'>, ComponentType> = {
   todo: Todo,
   countdown: Countdown,
   news: News,
+  refresh: Refresh,
+  maximise: Maximise,
   embed: Embed,
 };
 
@@ -63,6 +68,8 @@ export function Widgets() {
   const offline = useSetting('app.offlineMode');
   const showWelcome = useStore(appState, (state) => state.showWelcome);
   const status = useStore(uiStore, (state) => state.welcome);
+
+  const maximised = useMaximised(editing || !shown.some(({ type }) => type === 'maximise'));
 
   const [fadeIn, setFadeIn] = useState(false);
 
@@ -128,6 +135,7 @@ export function Widgets() {
         inert={editing}
         className={cn(
           'pointer-events-none',
+          maximised && 'invisible **:transition-none!',
           showWelcome && status === null ? 'behind-welcome' : fadeIn && 'fade-in-widgets',
         )}
       >
@@ -151,7 +159,7 @@ export function Widgets() {
       </div>
 
       <Suspense fallback={null}>
-        {editing ? <Editor selected={selected} /> : <MoveHandle />}
+        {editing ? <Editor selected={selected} /> : !maximised && <MoveHandle />}
       </Suspense>
     </>
   );

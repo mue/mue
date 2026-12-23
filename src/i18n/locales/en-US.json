@@ -130,21 +130,15 @@
       }
     }
   },
+  "maximise": {
+    "settings": {
+      "title": "Maximize"
+    }
+  },
   "message": {
     "settings": {
       "content": "Message Content",
       "messages": "Message"
-    }
-  },
-  "navbar": {
-    "settings": {
-      "refresh": {
-        "title": "Refresh button"
-      },
-      "widgets": "Navbar Widgets"
-    },
-    "widget": {
-      "maximise": "Maximize"
     }
   },
   "quicklinks": {
@@ -258,6 +252,11 @@
         },
         "view_article": "View Article"
       }
+    }
+  },
+  "refresh": {
+    "settings": {
+      "title": "Refresh button"
     }
   },
   "search": {

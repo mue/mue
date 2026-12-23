@@ -34,7 +34,7 @@ const customise = () => {
   moveToColumn('quote', 0, 'left');
   updateWidget('greeting', { width: 500 });
   updateWidget(embed, { position: { anchor: 'top', x: 0, y: 50 }, width: 640 });
-  placeAll({ navbar: { anchor: 'bottom', x: 0, y: 0 } });
+  placeAll({ photo: { anchor: 'bottom', x: 0, y: 0 } });
   setSetting('time.zoom', 200);
   setSetting('time.zoom', 200, clock);
   setSetting('quote.enabled', false);
@@ -93,10 +93,33 @@ describe('ready-made layouts', () => {
     const undo = applyLayout(name);
 
     expect(shownIds().toSorted()).toEqual(
-      [...Object.keys(LAYOUTS[name]), group, clock, embed].toSorted(),
+      [...Object.keys(LAYOUTS[name]), 'refresh', 'maximise', group, clock, embed].toSorted(),
     );
 
     undo();
     expect(settingsStore.getState()).toEqual(before);
+  });
+});
+
+describe('buttons', () => {
+  it('stay in a row at the top right in every layout', () => {
+    const copy = addWidget('refresh');
+
+    placeAll({
+      refresh: { anchor: 'bottom', x: 0, y: 0 },
+      [copy]: { anchor: 'left', x: 0, y: 0 },
+    });
+
+    setSetting('maximise.enabled', false);
+
+    for (const name of LAYOUT_NAMES) {
+      applyLayout(name);
+
+      expect(findWidget('refresh')?.position).toEqual({ anchor: 'top-right', x: 16, y: 16 });
+      expect(findWidget('maximise')?.position).toEqual({ anchor: 'top-right', x: 67, y: 16 });
+      expect(findWidget(copy)?.position).toEqual({ anchor: 'top-right', x: 118, y: 16 });
+      expect(getSetting('refresh.enabled')).toBe(true);
+      expect(getSetting('maximise.enabled')).toBe(false);
+    }
   });
 });

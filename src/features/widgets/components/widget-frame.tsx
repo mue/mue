@@ -6,11 +6,18 @@ import { useSetting, WidgetScope } from '@/lib/settings';
 
 import { NotesMenu } from '@/features/notes/notes-menu';
 import { QuoteMenu } from '@/features/quote/components/quote-menu';
+import { RefreshMenu } from '@/features/refresh/refresh-menu';
 import { SearchMenu } from '@/features/search/search-menu';
 import { TodoMenu } from '@/features/todo/todo-menu';
 import { keepsBrowserMenu } from '@/features/widgets/api/browser-menu';
-import { besideNavbar, clearOfControls, placementStyle } from '@/features/widgets/api/geometry';
-import { columnOf, isSide, useShownAsButton } from '@/features/widgets/api/items';
+import { besideButtons, clearOfEdges, placementStyle } from '@/features/widgets/api/geometry';
+import {
+  columnOf,
+  isButton,
+  isSide,
+  usePinnedButtons,
+  useShownAsButton,
+} from '@/features/widgets/api/items';
 import { CardMenu } from '@/features/widgets/components/card-menu';
 import { dragOffset } from '@/features/widgets/components/drag-offset';
 import { WidgetMenu } from '@/features/widgets/components/widget-menu';
@@ -22,6 +29,7 @@ const MENUS: Partial<Record<WidgetType, ReactNode>> = {
   news: <CardMenu />,
   notes: <NotesMenu />,
   quote: <QuoteMenu />,
+  refresh: <RefreshMenu />,
   search: <SearchMenu />,
   time: <CardMenu />,
   todo: <TodoMenu />,
@@ -36,8 +44,11 @@ type Props = { item: WidgetItem; editing: boolean; children: ReactNode };
 
 export function WidgetFrame({ item, editing, children }: Props) {
   const { id, type, position, height, settings } = item;
-  const controls = useSetting('widgets.controls');
-  const width = useShownAsButton(item) ? null : item.width;
+  const photo = useSetting('widgets.controls.photo');
+  const buttons = usePinnedButtons();
+  const linksButton = useShownAsButton(item);
+  const asButton = isButton(type) || linksButton;
+  const width = linksButton ? null : item.width;
 
   const [moved] = useState(() => seen.has(id));
 
@@ -78,6 +89,7 @@ export function WidgetFrame({ item, editing, children }: Props) {
               : type !== 'group' && 'max-w-full',
             dragOffset,
             layer,
+            type === 'maximise' && 'visible',
             moved &&
               '[&_.animate-in]:[animation-duration:0s]! [&_.page-fade]:[animation-duration:0s]!',
             width === null ? 'items-center' : 'items-stretch',
@@ -96,8 +108,8 @@ export function WidgetFrame({ item, editing, children }: Props) {
           style={
             {
               ...(position && placementStyle(position)),
-              ...(position && clearOfControls(position, controls)),
-              ...(position && type === 'search' && besideNavbar(position, controls)),
+              ...(position && !asButton && clearOfEdges(position, photo, buttons)),
+              ...(position && type === 'search' && besideButtons(position, photo, buttons)),
               ...(width !== null && { width }),
               ...(height !== null && { height }),
             } as CSSProperties

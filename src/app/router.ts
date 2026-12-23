@@ -34,13 +34,15 @@ const WIDGET_SECTIONS = [
   'todo',
   'countdown',
   'news',
+  'refresh',
+  'maximise',
 ];
 
 const SETTINGS_SECTIONS = ['widgets', 'background', 'appearance', 'general', 'stats', 'about'];
 
 const MOVED_SECTIONS: Record<string, string> = {
   order: 'widgets',
-  navbar: 'widgets/navbar',
+  navbar: 'widgets',
   advanced: 'general',
   language: 'general/language',
   experimental: 'general/experimental',

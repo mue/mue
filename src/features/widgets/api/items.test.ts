@@ -147,17 +147,26 @@ describe('groups', () => {
   });
 });
 
+describe('buttons', () => {
+  it('line up beside each other when more are added', () => {
+    const copy = addWidget('refresh');
+
+    setSetting('refresh.target', 'quote', copy);
+
+    expect(findWidget(copy)?.position).toEqual({ anchor: 'top-right', x: 118, y: 16 });
+    expect(getSetting('refresh.target')).toBe('page');
+    expect(getSetting('refresh.target', copy)).toBe('quote');
+  });
+});
+
 describe('ordering', () => {
   it('places widgets and page controls together', () => {
     const position = { anchor: 'top', x: 0, y: 40 } as const;
 
-    placeAll({ time: position, navbar: position });
+    placeAll({ time: position, photo: position });
 
     expect(findWidget('time')?.position).toEqual(position);
-    expect(getSetting('widgets.controls')).toMatchObject({
-      navbar: position,
-      photo: { anchor: 'bottom-left' },
-    });
+    expect(getSetting('widgets.controls')).toEqual({ photo: position });
   });
 
   it('moves widgets within and into the column', () => {

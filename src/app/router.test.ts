@@ -44,7 +44,7 @@ describe('parseLocation', () => {
   });
 
   it.each([
-    ['/settings/navbar', '/settings/widgets/navbar'],
+    ['/settings/navbar', '/settings/widgets'],
     ['/settings/advanced', '/settings/general'],
     ['/settings/language', '/settings/general/language'],
     ['/settings/experimental', '/settings/general/experimental'],

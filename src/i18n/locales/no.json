@@ -75,13 +75,6 @@
       "title": "Ser ut som at du er offiline"
     }
   },
-  "navbar": {
-    "settings": {
-      "refresh": {
-        "title": "Refresh button"
-      }
-    }
-  },
   "quicklinks": {
     "settings": {
       "empty": "No quicklinks",
@@ -93,6 +86,11 @@
   "quote": {
     "settings": {
       "title": "Sitat"
+    }
+  },
+  "refresh": {
+    "settings": {
+      "title": "Refresh button"
     }
   },
   "search": {

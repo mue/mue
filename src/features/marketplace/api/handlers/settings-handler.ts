@@ -1,6 +1,6 @@
-import { settingsStore } from '@/lib/settings';
+import { settingsStore, type Settings } from '@/lib/settings';
 import { legacySettings, stringify } from '@/lib/settings/legacy';
-import { withNavbarLists } from '@/lib/settings/navbar-lists';
+import { buttonSettings, withoutNavbar } from '@/lib/settings/navbar';
 import { requestNewBackground, requestNewQuote } from '@/lib/ui';
 
 import type { PackHandler } from '@/features/marketplace/api/types';
@@ -16,17 +16,22 @@ export const settingsHandler: PackHandler = {
     const current = settingsStore.getState();
 
     updateLibrary({ presetBackup: getLibrary().presetBackup ?? current });
-    const preset = legacySettings(stringify(pack.settings ?? {}));
+    const { navbar = {}, ...settings } = legacySettings(stringify(pack.settings ?? {}));
+    const preset: Partial<Record<keyof Settings, object>> = {
+      ...settings,
+      ...buttonSettings(navbar),
+    };
 
     settingsStore.replace(
-      withNavbarLists(
-        Object.fromEntries(
+      withoutNavbar({
+        ...Object.fromEntries(
           Object.entries(current).map(([section, value]) => [
             section,
-            { ...value, ...(preset[section as keyof typeof preset] ?? {}) },
+            { ...value, ...(preset[section as keyof Settings] ?? {}) },
           ]),
         ),
-      ),
+        ...(navbar.apps && { navbar: { apps: navbar.apps } }),
+      }),
     );
 
     refresh();
@@ -37,7 +42,7 @@ export const settingsHandler: PackHandler = {
     const { presetBackup } = getLibrary();
 
     if (presetBackup) {
-      settingsStore.replace(withNavbarLists(presetBackup));
+      settingsStore.replace(withoutNavbar(presetBackup));
     }
 
     updateLibrary({ presetBackup: null });

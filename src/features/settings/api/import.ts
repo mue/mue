@@ -3,7 +3,7 @@ import { toast } from 'sonner';
 import { t } from '@/lib/i18n';
 import { settingsStore } from '@/lib/settings';
 import { fromLegacy, isLegacyExport, stringify } from '@/lib/settings/legacy';
-import { withNavbarLists } from '@/lib/settings/navbar-lists';
+import { withoutNavbar } from '@/lib/settings/navbar';
 import { requestNewBackground, requestNewQuote } from '@/lib/ui';
 
 import { libraryStore } from '@/features/marketplace/library';
@@ -35,7 +35,7 @@ export function importSettings(json: string, initial = false) {
   const backup: Backup = isLegacyExport(content) ? fromLegacyExport(content) : content;
 
   if (backup.settings) {
-    settingsStore.replace(withNavbarLists(backup.settings));
+    settingsStore.replace(withoutNavbar(backup.settings));
   }
 
   if (backup.library) {

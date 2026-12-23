@@ -1,12 +1,13 @@
 import { backgroundSettings } from '@/features/background/settings';
 import { countdownSettings } from '@/features/countdown/settings';
 import { greetingSettings } from '@/features/greeting/settings';
+import { maximiseSettings } from '@/features/maximise/settings';
 import { messageSettings } from '@/features/message/settings';
-import { navbarSettings } from '@/features/navbar/settings';
 import { newsSettings } from '@/features/news/settings';
 import { notesSettings } from '@/features/notes/settings';
 import { quicklinksSettings } from '@/features/quicklinks/settings';
 import { quoteSettings } from '@/features/quote/settings';
+import { refreshSettings } from '@/features/refresh/settings';
 import { searchSettings } from '@/features/search/settings';
 import { appSettings, experimentalSettings } from '@/features/settings/app-settings';
 import { statsSettings } from '@/features/stats/settings';
@@ -25,11 +26,12 @@ export const schema = {
   greeting: greetingSettings,
   group: groupSettings,
   message: messageSettings,
-  navbar: navbarSettings,
+  maximise: maximiseSettings,
   news: newsSettings,
   notes: notesSettings,
   quicklinks: quicklinksSettings,
   quote: quoteSettings,
+  refresh: refreshSettings,
   search: searchSettings,
   stats: statsSettings,
   time: timeSettings,

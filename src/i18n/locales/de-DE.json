@@ -29,6 +29,7 @@
             "contrast": "Kontrast",
             "grayscale": "Graustufen",
             "invert": "Invertieren",
+            "none": "Keine",
             "saturate": "Sättigen"
           },
           "title": "Hintergrundfilter"
@@ -196,6 +197,11 @@
       "title": "Sieht aus, als ob Sie offline sind"
     }
   },
+  "maximise": {
+    "settings": {
+      "title": "Vollbild"
+    }
+  },
   "message": {
     "settings": {
       "add": "Mitteilung hinzufügen",
@@ -206,24 +212,6 @@
       },
       "messages": "Mitteilungen",
       "title": "Mitteilung"
-    }
-  },
-  "navbar": {
-    "settings": {
-      "hover": "Nur beim Hovern anzeigen",
-      "refresh": {
-        "description": "Wählen Sie aus, was aktualisiert werden soll, wenn Sie auf die Schaltfläche \"Aktualisieren\" klicken",
-        "options": {
-          "none": "Keine",
-          "page": "Seite"
-        },
-        "title": "Aktualisieren"
-      },
-      "title": "Navigationsleiste"
-    },
-    "widget": {
-      "maximise": "Vollbild",
-      "refresh": "Neuladen"
     }
   },
   "notes": {
@@ -283,6 +271,15 @@
       "favourite": "Favorit",
       "share": "Teilen",
       "unfavourite": "Unfavorit"
+    }
+  },
+  "refresh": {
+    "settings": {
+      "description": "Wählen Sie aus, was aktualisiert werden soll, wenn Sie auf die Schaltfläche \"Aktualisieren\" klicken",
+      "options": {
+        "page": "Seite"
+      },
+      "title": "Neuladen"
     }
   },
   "search": {
@@ -521,6 +518,11 @@
     },
     "privacy": {
       "policy_link": "Datenschutzerklärung"
+    }
+  },
+  "widgets": {
+    "settings": {
+      "hover": "Nur beim Hovern anzeigen"
     }
   }
 }

@@ -1,9 +1,5 @@
 import { lazyPage } from '@/lib/lazy-page';
 
-export const NavbarOptions = lazyPage(() =>
-  import('@/features/navbar/options/navbar-options').then((m) => m.NavbarOptions),
-);
-
 export const BackgroundOptions = lazyPage(() =>
   import('@/features/background/options/background-options').then((m) => m.BackgroundOptions),
 );

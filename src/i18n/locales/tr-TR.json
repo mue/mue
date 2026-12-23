@@ -30,6 +30,7 @@
             "contrast": "Kontrast",
             "grayscale": "Gri tonlama",
             "invert": "Ters çevir",
+            "none": "Hiçbiri",
             "saturate": "Doygunluk",
             "sepia": "Sepya"
           },
@@ -213,6 +214,11 @@
       "title": "Görünüşe bakılırsa çevrimdışısınız"
     }
   },
+  "maximise": {
+    "settings": {
+      "title": "Arka Planı Görüntüle"
+    }
+  },
   "message": {
     "settings": {
       "add": "Mesaj Ekle",
@@ -223,25 +229,6 @@
       },
       "messages": "Mesajlar",
       "title": "Mesaj"
-    }
-  },
-  "navbar": {
-    "settings": {
-      "hover": "Yalnızca fareyle üzerine gelindiğinde göster.",
-      "refresh": {
-        "description": "Yenile düğmesine tıkladığınızda yenilenecek öğeleri seçin.",
-        "options": {
-          "none": "Hiçbiri",
-          "page": "Sayfa"
-        },
-        "title": "Yenile Butonu"
-      },
-      "title": "Gezinme Çubuğu",
-      "widgets": "Gezinme Çubuğu Araçları"
-    },
-    "widget": {
-      "maximise": "Arka Planı Görüntüle",
-      "refresh": "Yenile"
     }
   },
   "notes": {
@@ -303,6 +290,15 @@
       "favourite": "Favorilere Ekle",
       "share": "Paylaş",
       "unfavourite": "Favorilerden Çıkar"
+    }
+  },
+  "refresh": {
+    "settings": {
+      "description": "Yenile düğmesine tıkladığınızda yenilenecek öğeleri seçin.",
+      "options": {
+        "page": "Sayfa"
+      },
+      "title": "Yenile"
     }
   },
   "search": {
@@ -560,6 +556,11 @@
     },
     "privacy": {
       "policy_link": "Gizlilik Politikası"
+    }
+  },
+  "widgets": {
+    "settings": {
+      "hover": "Yalnızca fareyle üzerine gelindiğinde göster."
     }
   }
 }

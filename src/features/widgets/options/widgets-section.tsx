@@ -1,11 +1,10 @@
-import { LayoutDashboardIcon, MenuIcon, MoveIcon } from 'lucide-react';
+import { LayoutDashboardIcon, MoveIcon } from 'lucide-react';
 import { useEffect } from 'react';
 import { navigate } from 'wouter/use-hash-location';
 
 import { panelRows } from '@/components/classes';
 import { Group } from '@/components/settings/group';
 import { Header } from '@/components/settings/header';
-import { Row } from '@/components/settings/row';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { useT } from '@/lib/i18n';
@@ -81,15 +80,6 @@ export function WidgetsSection({
           label={t('widgets.editor.title')}
         />
       </Header>
-
-      <Group>
-        <Row
-          icon={<MenuIcon />}
-          title={t('navbar.settings.title')}
-          description={t('navbar.settings.description')}
-          onClick={() => open('navbar')}
-        />
-      </Group>
 
       {items.length === 0 && (
         <EmptyState

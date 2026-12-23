@@ -11,10 +11,10 @@ import { useT } from '@/lib/i18n';
 import { useSetting, useSettingActions, useWidgetScope } from '@/lib/settings';
 import { uiStore } from '@/lib/ui';
 
-import { useGlassButton } from '@/features/navbar/components/navbar-button';
 import { nextLink } from '@/features/quicklinks/api/next-link';
 import { LinkList } from '@/features/quicklinks/components/link-list';
 import { postEvent } from '@/features/stats/api/stats';
+import { useGlassButton } from '@/features/widgets/components/button-widget';
 import { useEditorRoute } from '@/features/widgets/editor/route';
 import { useWidgetNames } from '@/features/widgets/widget-types';
 

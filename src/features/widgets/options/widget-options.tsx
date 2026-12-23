@@ -35,6 +35,12 @@ const components = {
     import('@/features/notes/options/notes-options').then((m) => m.NotesOptions),
   ),
   todo: lazyPage(() => import('@/features/todo/options/todo-options').then((m) => m.TodoOptions)),
+  refresh: lazyPage(() =>
+    import('@/features/refresh/options/refresh-options').then((m) => m.RefreshOptions),
+  ),
+  maximise: lazyPage(() =>
+    import('@/features/maximise/options/maximise-options').then((m) => m.MaximiseOptions),
+  ),
   group: lazyPage(() =>
     import('@/features/widgets/options/group-options').then((m) => m.GroupOptions),
   ),
