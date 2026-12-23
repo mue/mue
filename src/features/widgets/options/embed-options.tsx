@@ -98,23 +98,32 @@ function UrlField() {
   );
 }
 
-export function EmbedOptions() {
+export function EmbedQuick() {
   const t = useT();
   const name = t('embed.settings.name');
+
+  return (
+    <>
+      <Row title={t('embed.settings.url')} description={t('embed.settings.check_hint')}>
+        <UrlField />
+      </Row>
+
+      <Row title={name}>
+        <Text label={name} name="embed.name" />
+      </Row>
+    </>
+  );
+}
+
+export function EmbedOptions() {
+  const t = useT();
 
   return (
     <>
       <WidgetHeader />
 
       <Group>
-        <Row title={t('embed.settings.url')} description={t('embed.settings.check_hint')}>
-          <UrlField />
-        </Row>
-
-        <Row title={name}>
-          <Text label={name} name="embed.name" />
-        </Row>
-
+        <EmbedQuick />
         <SwitchRow name="embed.renderAbove" title={t('embed.settings.render_above')} />
       </Group>
     </>

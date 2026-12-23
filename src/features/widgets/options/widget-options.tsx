@@ -6,7 +6,7 @@ import type { SectionProps } from '@/features/settings/settings';
 import type { WidgetItem } from '@/features/widgets/settings';
 import { VIEWS } from '@/features/widgets/views';
 
-export const widgetPages = Object.values(VIEWS).map(({ options }) => options);
+export const widgetPages = Object.values(VIEWS).flatMap(({ options, quick }) => [options, quick]);
 
 type Props = {
   item: WidgetItem;

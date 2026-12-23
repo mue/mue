@@ -25,11 +25,8 @@ const units = [
   ['kelvin', 'K'],
 ] as const;
 
-export function WeatherOptions() {
+export function WeatherQuick() {
   const t = useT();
-
-  const custom = useSetting('weather.type') === 'custom';
-  const windSpeedOff = !useSetting('weather.extraInfo.windSpeed');
 
   const location = t('weather.settings.location.title');
   const format = t('weather.settings.temp_format.title');
@@ -37,45 +34,55 @@ export function WeatherOptions() {
 
   return (
     <>
+      <Row title={location}>
+        <LocationSearch label={location} placeholder={t('weather.settings.location.placeholder')} />
+      </Row>
+
+      <Row title={format}>
+        <Segmented
+          name="weather.tempFormat"
+          label={format}
+          options={units.map(([value, unit]) => ({
+            value,
+            label: (
+              <>
+                <span aria-hidden>{unit}</span>
+                <span className="sr-only">
+                  {t(`weather.settings.temp_format.options.${value}`)}
+                </span>
+              </>
+            ),
+          }))}
+        />
+      </Row>
+
+      <Row title={type}>
+        <Dropdown
+          label={type}
+          name="weather.type"
+          items={(['basic', 'standard', 'expanded', 'custom'] as const).map((key) => ({
+            value: key,
+            text: t(`weather.settings.widget_type.options.${key}`),
+          }))}
+        />
+      </Row>
+    </>
+  );
+}
+
+export function WeatherOptions() {
+  const t = useT();
+
+  const custom = useSetting('weather.type') === 'custom';
+  const windSpeedOff = !useSetting('weather.extraInfo.windSpeed');
+
+  return (
+    <>
       <WidgetHeader />
 
       <PreferencesWrapper setting="weather.enabled">
         <Group>
-          <Row title={location}>
-            <LocationSearch
-              label={location}
-              placeholder={t('weather.settings.location.placeholder')}
-            />
-          </Row>
-
-          <Row title={format}>
-            <Segmented
-              name="weather.tempFormat"
-              label={format}
-              options={units.map(([value, unit]) => ({
-                value,
-                label: (
-                  <>
-                    <span aria-hidden>{unit}</span>
-                    <span className="sr-only">
-                      {t(`weather.settings.temp_format.options.${value}`)}
-                    </span>
-                  </>
-                ),
-              }))}
-            />
-          </Row>
-
-          <Row title={type}>
-            <Dropdown
-              label={type}
-              name="weather.type"
-              items={(['basic', 'standard', 'expanded', 'custom'] as const).map((key) => ({
-                value: key,
-                text: t(`weather.settings.widget_type.options.${key}`),
-              }))}
-            />
-          </Row>
+          <WeatherQuick />
 
           <ZoomRow name="weather.zoom" />
         </Group>

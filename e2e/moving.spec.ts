@@ -25,6 +25,8 @@ test('keeps the same quote while it is moved between columns', async ({ page }) 
   await page.locator('#widgets .quotediv').click({ button: 'right', position: { x: 5, y: 5 } });
   await page.getByRole('menuitem', { name: 'Edit', exact: true }).click();
 
+  await page.getByRole('button', { name: 'Position' }).click();
+
   for (const place of ['Left', 'Right', 'Free', 'Centre']) {
     await page.getByRole('radio', { name: place, exact: true }).check();
     await expect(page.getByRole('radio', { name: place, exact: true })).toBeChecked();

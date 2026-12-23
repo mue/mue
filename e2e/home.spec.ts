@@ -194,7 +194,8 @@ test('adds a second clock, drags it out of the column and undoes it', async ({ p
   await page.getByRole('menuitem', { name: 'Add a widget' }).click();
   await page.getByRole('menuitem', { name: 'Time', exact: true }).click();
   await expect(clocks).toHaveCount(2);
-  await expect(panel.getByRole('radio', { name: 'Centre', exact: true })).toBeChecked();
+  await expect(panel.getByRole('button', { name: 'Position' })).toBeVisible();
+  await expect(panel).toContainText('Middle column');
 
   await expect(page.getByRole('menu')).toHaveCount(0);
   await expect(toolbar).toHaveCount(0);
@@ -208,6 +209,7 @@ test('adds a second clock, drags it out of the column and undoes it', async ({ p
   await expect(panel).toHaveCSS('opacity', '0');
   await page.mouse.up();
 
+  await panel.getByRole('button', { name: 'Position' }).click();
   await expect(panel.getByRole('radio', { name: 'Free' })).toBeChecked();
   await panel.getByRole('button', { name: 'Undo' }).click();
   await expect(panel.getByRole('radio', { name: 'Centre', exact: true })).toBeChecked();
@@ -227,6 +229,7 @@ test('moves a widget without dragging', async ({ page }) => {
   const greeting = page.locator('#widgets > [data-widget="greeting"]');
   const top = async (widget: typeof time) => (await widget.boundingBox())!.y;
 
+  await panel.getByRole('button', { name: 'Position' }).click();
   await panel.getByRole('button', { name: 'Move up' }).click();
   await expect.poll(async () => (await top(time)) < (await top(greeting))).toBe(true);
 

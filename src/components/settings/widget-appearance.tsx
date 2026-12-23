@@ -6,8 +6,8 @@ import googleFonts from '@/config/google-fonts.json';
 import { useT } from '@/lib/i18n';
 import { read, schema } from '@/lib/settings';
 
-type Widget = 'greeting' | 'quote' | 'time';
-type Font = `${Widget}.font` | 'app.widgetFont' | 'app.settingsFont';
+export type StyledWidget = 'greeting' | 'quote' | 'time';
+type Font = `${StyledWidget}.font` | 'app.widgetFont' | 'app.settingsFont';
 
 const fonts = googleFonts.map((font) => ({ value: font, text: font }));
 const weights = [
@@ -59,12 +59,14 @@ export function FontRow({ font, title }: { font: Font; title: string }) {
   );
 }
 
-export function WidgetAppearance({ widget }: { widget: Widget }) {
+type Props = { widget: StyledWidget; title?: string };
+
+export function FontAndColour({ widget, title }: Props) {
   const t = useT();
   const colour = t('common.appearance.color.title');
 
   return (
-    <Group title={t('common.appearance.title')}>
+    <Group title={title}>
       <FontRow font={`${widget}.font`} title={t('common.appearance.font.title')} />
 
       <Row title={colour} reset={`${widget}.colour`}>
@@ -72,4 +74,10 @@ export function WidgetAppearance({ widget }: { widget: Widget }) {
       </Row>
     </Group>
   );
+}
+
+export function WidgetAppearance({ widget }: { widget: StyledWidget }) {
+  const t = useT();
+
+  return <FontAndColour widget={widget} title={t('common.appearance.title')} />;
 }

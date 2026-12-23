@@ -3,6 +3,8 @@ import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Segmented } from '@/components/settings/controls/segmented';
 import { Text } from '@/components/settings/controls/text';
 import { Group } from '@/components/settings/group';
+import { Header } from '@/components/settings/header';
+import { PageRow } from '@/components/settings/page-row';
 import { PreferencesWrapper, ZoomRow } from '@/components/settings/preferences-wrapper';
 import { WidgetPreview } from '@/components/settings/preview';
 import { Row, SwitchRow } from '@/components/settings/row';
@@ -10,6 +12,7 @@ import { WidgetAppearance } from '@/components/settings/widget-appearance';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
+import type { SectionProps } from '@/features/settings/settings';
 import { Clock } from '@/features/time/clock';
 import { CityOptions } from '@/features/time/options/city-options';
 import timezones from '@/features/time/timezones.json';
@@ -30,17 +33,103 @@ const verticalColours = [
   ['time.verticalColours.second', 'second_colour'],
 ] as const;
 
-export function TimeOptions() {
+function TypeRow() {
+  const t = useT();
+  const type = t('time.settings.type.title');
+  const digital = t('time.settings.digital.title');
+
+  return (
+    <Row title={type}>
+      <Dropdown
+        label={type}
+        name="time.type"
+        items={[
+          { value: 'digital', text: digital },
+          { value: 'analogue', text: t('time.settings.analogue.title') },
+          { value: 'percentageComplete', text: t('time.settings.percentage_complete') },
+          { value: 'verticalClock', text: t('time.settings.vertical_clock.title') },
+          { value: 'world', text: t('time.settings.world.title') },
+        ]}
+      />
+    </Row>
+  );
+}
+
+function FormatRow() {
+  const t = useT();
+
+  return (
+    <Row title={t('time.settings.digital.format')}>
+      <Segmented
+        name="time.format"
+        label={t('time.settings.digital.format')}
+        options={[
+          {
+            value: 'twentyfourhour',
+            label: t('time.settings.digital.options.twenty_four_hour'),
+          },
+          {
+            value: 'twelvehour',
+            label: t('time.settings.digital.options.twelve_hour'),
+          },
+        ]}
+      />
+    </Row>
+  );
+}
+
+export function TimeQuick({ onSubSectionChange, sectionName }: SectionProps) {
+  const t = useT();
+  const type = useSetting('time.type');
+  const cities = useSetting('time.cities');
+
+  return (
+    <>
+      <TypeRow />
+
+      {type === 'world' && (
+        <PageRow
+          title={t('time.settings.world.cities')}
+          value={cities.length}
+          onClick={() => onSubSectionChange('cities', sectionName)}
+        />
+      )}
+
+      {['digital', 'verticalClock', 'world'].includes(type) && <FormatRow />}
+
+      {type === 'digital' && (
+        <SwitchRow name="time.seconds" title={t('time.settings.digital.seconds')} />
+      )}
+
+      {type === 'analogue' && (
+        <SwitchRow
+          name="time.analogue.secondHand"
+          title={t('time.settings.analogue.second_hand')}
+        />
+      )}
+    </>
+  );
+}
+
+export function TimeOptions({ currentSubSection }: SectionProps) {
   const t = useT();
   const timeType = useSetting('time.type');
 
-  const type = t('time.settings.type.title');
   const timezone = t('settings.advanced.timezone.title');
   const world = timeType === 'world';
   const nameTitle = t('embed.settings.name');
   const layoutTitle = t('time.settings.world.layout.title');
   const vertical = timeType === 'verticalClock';
   const digital = t('time.settings.digital.title');
+
+  if (currentSubSection === 'cities') {
+    return (
+      <>
+        <Header title={t('time.settings.world.cities')} />
+        <CityOptions titled={false} />
+      </>
+    );
+  }
 
   return (
     <>
@@ -52,19 +141,7 @@ export function TimeOptions() {
 
       <PreferencesWrapper setting="time.enabled">
         <Group>
-          <Row title={type}>
-            <Dropdown
-              label={type}
-              name="time.type"
-              items={[
-                { value: 'digital', text: digital },
-                { value: 'analogue', text: t('time.settings.analogue.title') },
-                { value: 'percentageComplete', text: t('time.settings.percentage_complete') },
-                { value: 'verticalClock', text: t('time.settings.vertical_clock.title') },
-                { value: 'world', text: t('time.settings.world.title') },
-              ]}
-            />
-          </Row>
+          <TypeRow />
 
           {!world && (
             <Row title={timezone} description={t('time.settings.timezone.description')}>
@@ -111,22 +188,7 @@ export function TimeOptions() {
 
         {(timeType === 'digital' || vertical || world) && (
           <Group title={digital}>
-            <Row title={t('time.settings.digital.format')}>
-              <Segmented
-                name="time.format"
-                label={t('time.settings.digital.format')}
-                options={[
-                  {
-                    value: 'twentyfourhour',
-                    label: t('time.settings.digital.options.twenty_four_hour'),
-                  },
-                  {
-                    value: 'twelvehour',
-                    label: t('time.settings.digital.options.twelve_hour'),
-                  },
-                ]}
-              />
-            </Row>
+            <FormatRow />
 
             <SwitchRow name="time.seconds" title={t('time.settings.digital.seconds')} />
             <SwitchRow name="time.zeroPadded" title={t('time.settings.digital.zero')} />

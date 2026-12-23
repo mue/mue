@@ -7,6 +7,8 @@ import { field } from '@/components/classes';
 import { Slider } from '@/components/settings/controls/slider';
 import { Text } from '@/components/settings/controls/text';
 import { Group } from '@/components/settings/group';
+import { Header } from '@/components/settings/header';
+import { PageRow } from '@/components/settings/page-row';
 import { PreferencesWrapper, ZoomRow } from '@/components/settings/preferences-wrapper';
 import { Row, SwitchRow } from '@/components/settings/row';
 import { Button } from '@/components/ui/button';
@@ -19,6 +21,7 @@ import { withProtocol } from '@/utils/with-protocol';
 import { FeedError, fetchFeed, storeFeed } from '@/features/news/api/feeds';
 import type { NewsFeed } from '@/features/news/settings';
 import { NEWS_SOURCES } from '@/features/news/sources';
+import type { SectionProps } from '@/features/settings/settings';
 import { WidgetHeader } from '@/features/widgets/options/widget-header';
 
 const suggested = new Set<string>(NEWS_SOURCES.map(({ url }) => url));
@@ -85,14 +88,12 @@ function AddFeed({ onAdd }: { onAdd: (feed: NewsFeed) => void }) {
   );
 }
 
-export function NewsOptions() {
+function Sources({ titled = true }: { titled?: boolean }) {
   const t = useT();
   const scope = useWidgetScope();
   const feeds = useSetting('news.feeds');
   const { setSetting } = useSettingActions();
 
-  const name = t('embed.settings.name');
-  const countTitle = t('news.settings.count');
   const added = feeds.filter(({ url }) => !suggested.has(url));
 
   const save = (next: NewsFeed[]) => setSetting('news.feeds', next);
@@ -107,51 +108,95 @@ export function NewsOptions() {
   };
 
   return (
+    <Group
+      title={titled && t('news.settings.sources.title')}
+      description={t('news.settings.sources.description')}
+    >
+      {NEWS_SOURCES.map(({ url, title }) => (
+        <Row key={url} title={title}>
+          <Switch
+            checked={feeds.some((feed) => feed.url === url)}
+            aria-label={title}
+            onChange={(on) => (on ? add({ url, title }) : remove(url))}
+          />
+        </Row>
+      ))}
+
+      {added.map(({ url, title }) => (
+        <Row
+          key={url}
+          icon={<RssIcon />}
+          title={title}
+          description={<span className="wrap-anywhere">{url}</span>}
+        >
+          <Button
+            type="icon"
+            onClick={() => remove(url)}
+            icon={<Trash2Icon />}
+            tooltipTitle={t('common.actions.remove')}
+          />
+        </Row>
+      ))}
+
+      <AddFeed onAdd={add} />
+    </Group>
+  );
+}
+
+function CountRow() {
+  const t = useT();
+  const countTitle = t('news.settings.count');
+
+  return (
+    <Row title={countTitle} reset="news.count">
+      <Slider title={countTitle} name="news.count" min={1} max={12} />
+    </Row>
+  );
+}
+
+export function NewsQuick({ onSubSectionChange, sectionName }: SectionProps) {
+  const t = useT();
+  const feeds = useSetting('news.feeds');
+
+  return (
+    <>
+      <PageRow
+        title={t('news.settings.sources.title')}
+        value={feeds.length}
+        onClick={() => onSubSectionChange('sources', sectionName)}
+      />
+
+      <CountRow />
+    </>
+  );
+}
+
+export function NewsOptions({ currentSubSection }: SectionProps) {
+  const t = useT();
+  const name = t('embed.settings.name');
+
+  if (currentSubSection === 'sources') {
+    return (
+      <>
+        <Header title={t('news.settings.sources.title')} />
+        <Sources titled={false} />
+      </>
+    );
+  }
+
+  return (
     <>
       <WidgetHeader />
 
       <PreferencesWrapper setting="news.enabled">
-        <Group
-          title={t('news.settings.sources.title')}
-          description={t('news.settings.sources.description')}
-        >
-          {NEWS_SOURCES.map(({ url, title }) => (
-            <Row key={url} title={title}>
-              <Switch
-                checked={feeds.some((feed) => feed.url === url)}
-                aria-label={title}
-                onChange={(on) => (on ? add({ url, title }) : remove(url))}
-              />
-            </Row>
-          ))}
-
-          {added.map(({ url, title }) => (
-            <Row
-              key={url}
-              icon={<RssIcon />}
-              title={title}
-              description={<span className="wrap-anywhere">{url}</span>}
-            >
-              <Button
-                type="icon"
-                onClick={() => remove(url)}
-                icon={<Trash2Icon />}
-                tooltipTitle={t('common.actions.remove')}
-              />
-            </Row>
-          ))}
-
-          <AddFeed onAdd={add} />
-        </Group>
+        <Sources />
 
         <Group title={t('common.appearance.title')}>
           <Row title={name}>
             <Text label={name} name="news.name" placeholder={t('news.settings.title')} />
           </Row>
 
-          <Row title={countTitle} reset="news.count">
-            <Slider title={countTitle} name="news.count" min={1} max={12} />
-          </Row>
+          <CountRow />
 
           <SwitchRow
             name="news.images"

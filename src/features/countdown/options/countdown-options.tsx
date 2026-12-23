@@ -15,6 +15,63 @@ import { Countdown } from '@/features/countdown/countdown';
 import { formatDate, parseDate } from '@/features/countdown/remaining';
 import { WidgetHeader } from '@/features/widgets/options/widget-header';
 
+function NameAndDate() {
+  const t = useT();
+  const { setSetting } = useSettingActions();
+  const date = useSetting('countdown.date');
+  const name = t('embed.settings.name');
+
+  return (
+    <>
+      <Row title={name}>
+        <Text
+          label={name}
+          name="countdown.name"
+          placeholder={t('countdown.settings.name_example')}
+        />
+      </Row>
+
+      <Row
+        title={t('countdown.settings.date.title')}
+        description={date ? undefined : t('countdown.settings.date.description')}
+        reset="countdown.date"
+      >
+        <DatePicker
+          value={parseDate(date) ?? undefined}
+          onChange={(next) => setSetting('countdown.date', formatDate(next))}
+        />
+      </Row>
+    </>
+  );
+}
+
+function StyleRow() {
+  const t = useT();
+  const styleTitle = t('countdown.settings.style.title');
+
+  return (
+    <Row title={styleTitle}>
+      <Segmented
+        name="countdown.style"
+        label={styleTitle}
+        options={[
+          { value: 'card', label: t('countdown.settings.style.options.card') },
+          { value: 'plain', label: t('countdown.settings.style.options.plain') },
+        ]}
+      />
+    </Row>
+  );
+}
+
+export function CountdownQuick() {
+  return (
+    <>
+      <NameAndDate />
+      <StyleRow />
+    </>
+  );
+}
+
 export function CountdownOptions() {
   const t = useT();
   const { setSetting } = useSettingActions();
@@ -23,9 +80,7 @@ export function CountdownOptions() {
   const yearly = useSetting('countdown.yearly');
   const style = useSetting('countdown.style');
 
-  const name = t('embed.settings.name');
   const timeTitle = t('countdown.settings.time.title');
-  const styleTitle = t('countdown.settings.style.title');
   const afterTitle = t('countdown.settings.after.title');
 
   return (
@@ -38,24 +93,7 @@ export function CountdownOptions() {
 
       <PreferencesWrapper setting="countdown.enabled">
         <Group>
-          <Row title={name}>
-            <Text
-              label={name}
-              name="countdown.name"
-              placeholder={t('countdown.settings.name_example')}
-            />
-          </Row>
-
-          <Row
-            title={t('countdown.settings.date.title')}
-            description={date ? undefined : t('countdown.settings.date.description')}
-            reset="countdown.date"
-          >
-            <DatePicker
-              value={parseDate(date) ?? undefined}
-              onChange={(next) => setSetting('countdown.date', formatDate(next))}
-            />
-          </Row>
+          <NameAndDate />
 
           <Row
             title={timeTitle}
@@ -92,16 +130,7 @@ export function CountdownOptions() {
         </Group>
 
         <Group title={t('common.appearance.title')}>
-          <Row title={styleTitle}>
-            <Segmented
-              name="countdown.style"
-              label={styleTitle}
-              options={[
-                { value: 'card', label: t('countdown.settings.style.options.card') },
-                { value: 'plain', label: t('countdown.settings.style.options.plain') },
-              ]}
-            />
-          </Row>
+          <StyleRow />
 
           {style === 'card' && (
             <SwitchRow name="countdown.seconds" title={t('time.settings.digital.seconds')} />

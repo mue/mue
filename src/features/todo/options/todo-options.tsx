@@ -6,19 +6,25 @@ import { useT } from '@/lib/i18n';
 
 import { WidgetHeader } from '@/features/widgets/options/widget-header';
 
-export function TodoOptions() {
+export function TodoQuick() {
   const t = useT();
   const name = t('embed.settings.name');
 
+  return (
+    <Row title={name}>
+      <Text label={name} name="todo.name" placeholder={t('todo.settings.title')} />
+    </Row>
+  );
+}
+
+export function TodoOptions() {
   return (
     <>
       <WidgetHeader />
 
       <PreferencesWrapper setting="todo.enabled">
         <Group>
-          <Row title={name}>
-            <Text label={name} name="todo.name" placeholder={t('todo.settings.title')} />
-          </Row>
+          <TodoQuick />
 
           <ZoomRow name="todo.zoom" />
         </Group>

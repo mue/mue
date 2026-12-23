@@ -6,19 +6,25 @@ import { useT } from '@/lib/i18n';
 
 import { WidgetHeader } from '@/features/widgets/options/widget-header';
 
-export function NotesOptions() {
+export function NotesQuick() {
   const t = useT();
   const name = t('embed.settings.name');
 
+  return (
+    <Row title={name}>
+      <Text label={name} name="notes.name" placeholder={t('notes.settings.title')} />
+    </Row>
+  );
+}
+
+export function NotesOptions() {
   return (
     <>
       <WidgetHeader />
 
       <PreferencesWrapper setting="notes.enabled">
         <Group>
-          <Row title={name}>
-            <Text label={name} name="notes.name" placeholder={t('notes.settings.title')} />
-          </Row>
+          <NotesQuick />
 
           <ZoomRow name="notes.zoom" />
         </Group>

@@ -22,6 +22,32 @@ import { WidgetHeader } from '@/features/widgets/options/widget-header';
 
 type GreetingEvent = { id: string; name: string; month: number; date: number };
 
+function NameRow() {
+  const t = useT();
+  const name = t('greeting.settings.name');
+
+  return (
+    <Row title={name} reset="greeting.name">
+      <Text label={name} name="greeting.name" />
+    </Row>
+  );
+}
+
+export function GreetingQuick({ onSubSectionChange, sectionName }: SectionProps) {
+  const t = useT();
+
+  return (
+    <>
+      <NameRow />
+
+      <Row
+        title={t('greeting.settings.events.title')}
+        onClick={() => onSubSectionChange('events', sectionName)}
+      />
+    </>
+  );
+}
+
 export function GreetingOptions({
   currentSubSection,
   onSubSectionChange,
@@ -139,8 +165,6 @@ export function GreetingOptions({
     );
   }
 
-  const name = t('greeting.settings.name');
-
   return (
     <>
       <WidgetHeader />
@@ -151,9 +175,7 @@ export function GreetingOptions({
 
       <PreferencesWrapper setting="greeting.enabled">
         <Group>
-          <Row title={name} reset="greeting.name">
-            <Text label={name} name="greeting.name" />
-          </Row>
+          <NameRow />
 
           <SwitchRow
             name="greeting.defaultMessage"

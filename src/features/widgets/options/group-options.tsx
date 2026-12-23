@@ -10,25 +10,80 @@ import { WidgetHeader } from '@/features/widgets/options/widget-header';
 
 const SIDES = ['top', 'bottom', 'left', 'right'] as const;
 
-export function GroupOptions() {
+function DescriptionRow() {
+  const t = useT();
+  const description = t('group.settings.description');
+
+  return (
+    <Row title={description}>
+      <Text label={description} name="group.description" />
+    </Row>
+  );
+}
+
+function Look() {
   const t = useT();
   const background = useSetting('group.background');
-  const described = useSetting('group.description') !== '';
 
-  const description = t('group.settings.description');
-  const side = t('group.settings.description_side');
   const backgroundTitle = t('background.settings.title');
   const colour = t('group.settings.background.colour');
   const direction = t('group.settings.direction.title');
 
   return (
     <>
+      <Row title={backgroundTitle}>
+        <Segmented
+          label={backgroundTitle}
+          name="group.background"
+          options={[
+            { value: 'glass', label: t('group.settings.background.glass') },
+            { value: 'colour', label: colour },
+            { value: 'none', label: t('group.settings.background.none') },
+          ]}
+        />
+      </Row>
+
+      {background === 'colour' && (
+        <Row title={colour}>
+          <ColourPicker label={colour} name="group.colour" />
+        </Row>
+      )}
+
+      <Row title={direction}>
+        <Segmented
+          label={direction}
+          name="group.direction"
+          options={[
+            { value: 'column', label: t('group.settings.direction.column') },
+            { value: 'row', label: t('group.settings.direction.row') },
+          ]}
+        />
+      </Row>
+    </>
+  );
+}
+
+export function GroupQuick() {
+  return (
+    <>
+      <DescriptionRow />
+      <Look />
+    </>
+  );
+}
+
+export function GroupOptions() {
+  const t = useT();
+  const described = useSetting('group.description') !== '';
+
+  const side = t('group.settings.description_side');
+
+  return (
+    <>
       <WidgetHeader />
 
       <Group>
-        <Row title={description}>
-          <Text label={description} name="group.description" />
-        </Row>
+        <DescriptionRow />
 
         {described && (
           <Row title={side}>
@@ -43,34 +98,7 @@ export function GroupOptions() {
           </Row>
         )}
 
-        <Row title={backgroundTitle}>
-          <Segmented
-            label={backgroundTitle}
-            name="group.background"
-            options={[
-              { value: 'glass', label: t('group.settings.background.glass') },
-              { value: 'colour', label: colour },
-              { value: 'none', label: t('group.settings.background.none') },
-            ]}
-          />
-        </Row>
-
-        {background === 'colour' && (
-          <Row title={colour}>
-            <ColourPicker label={colour} name="group.colour" />
-          </Row>
-        )}
-
-        <Row title={direction}>
-          <Segmented
-            label={direction}
-            name="group.direction"
-            options={[
-              { value: 'column', label: t('group.settings.direction.column') },
-              { value: 'row', label: t('group.settings.direction.row') },
-            ]}
-          />
-        </Row>
+        <Look />
       </Group>
     </>
   );

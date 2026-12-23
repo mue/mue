@@ -1,78 +1,194 @@
 import { cn } from 'cn';
-import { ArrowLeftIcon, XIcon, type LucideIcon } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { ArrowLeftIcon, XIcon } from 'lucide-react';
+import {
+  useEffect,
+  useEffectEvent,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type FocusEvent,
+  type KeyboardEvent,
+  type ReactNode,
+} from 'react';
 import { navigate } from 'wouter/use-hash-location';
 
 import { closeButton } from '@/components/classes';
+import { HeaderSlot } from '@/components/settings/header';
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
 
-import { PANEL_HEIGHT, PANEL_WIDTH } from '@/features/widgets/editor/size-limits';
+import { panelTop, SCREEN_MARGIN, type PanelSpot } from '@/features/widgets/api/geometry';
+import { screenSize } from '@/features/widgets/editor/measure';
 import { UndoButtons } from '@/features/widgets/editor/undo-buttons';
+import { isTyping } from '@/features/widgets/editor/use-undo';
 
-type Action = { label: string; icon: LucideIcon; run: () => void };
-
-export type PanelProps = {
-  place: { x: number; y: number };
-  hidden: boolean;
-};
+export type PanelProps = { place: PanelSpot; hidden: boolean };
 
 type Props = PanelProps & {
   title: string;
-  actions?: Action[];
-  onBack?: (() => void) | false;
+  page?: string | null;
+  menu?: ReactNode;
+  footer?: ReactNode;
+  onBack?: () => void;
   children: ReactNode;
 };
 
-export function PanelFrame({ title, actions = [], place, hidden, onBack, children }: Props) {
+const panelArea = () => {
+  const { width, height } = screenSize();
+
+  return {
+    x: SCREEN_MARGIN,
+    y: SCREEN_MARGIN,
+    width: width - SCREEN_MARGIN * 2,
+    height: height - SCREEN_MARGIN * 2,
+  };
+};
+
+function usePanelHeight() {
+  const [content, setContent] = useState<HTMLElement | null>(null);
+  const [height, setHeight] = useState<number | null>(null);
+
+  useLayoutEffect(() => {
+    if (!content) {
+      return;
+    }
+
+    const measure = () => setHeight(content.offsetHeight);
+    const observer = new ResizeObserver(measure);
+
+    measure();
+    observer.observe(content);
+    return () => observer.disconnect();
+  }, [content]);
+
+  return { height, setContent };
+}
+
+const FOCUSABLE = 'a[href], button, input, textarea, [tabindex="0"]';
+
+function useMovingFocus(page: string | null) {
+  const body = useRef<HTMLDivElement>(null);
+  const previous = useRef(page);
+  const opener = useRef(-1);
+
+  const targets = () => [...(body.current?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? [])];
+
+  const remember = (event: FocusEvent<HTMLElement>) => {
+    if (!page) {
+      opener.current = targets().indexOf(event.target);
+    }
+  };
+
+  const move = useEffectEvent(() => {
+    if (page) {
+      body.current?.focus();
+    } else {
+      targets()[opener.current]?.focus();
+    }
+  });
+
+  useEffect(() => {
+    if (previous.current !== page) {
+      previous.current = page;
+      move();
+    }
+  }, [page]);
+
+  return { body, remember };
+}
+
+export function PanelFrame({
+  title,
+  page = null,
+  menu,
+  footer,
+  place,
+  hidden,
+  onBack,
+  children,
+}: Props) {
   const t = useT();
-  const close = { label: t('common.actions.close'), icon: XIcon, run: () => navigate('/') };
+  const { height, setContent } = usePanelHeight();
+  const { body, remember } = useMovingFocus(page);
+
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
+
+  const shown = Math.min(height ?? place.maxHeight, place.maxHeight);
+
+  const goBack = (event: KeyboardEvent) => {
+    if (event.key === 'Escape' && onBack && !isTyping(event.target) && !event.defaultPrevented) {
+      event.preventDefault();
+      onBack();
+    }
+  };
 
   return (
     <aside
+      data-compact
+      data-editor-panel
       aria-label={t('widgets.editor.title')}
       inert={hidden}
+      onKeyDown={goBack}
       style={{
-        width: PANEL_WIDTH,
-        maxHeight: `min(${PANEL_HEIGHT}px, calc(100vh - 32px))`,
-        left: `min(${place.x}px, calc(100vw - ${PANEL_WIDTH + 16}px))`,
-        top: place.y,
+        width: place.width,
+        height: height === null ? undefined : shown,
+        maxHeight: place.maxHeight,
+        left: place.x,
+        top: panelTop(place, shown, panelArea()),
       }}
       className={cn(
-        'settings fixed z-100 box-border flex max-w-[calc(100vw-32px)] flex-col overflow-hidden rounded-[14px] bg-background text-foreground shadow-[0_24px_60px_-20px_rgb(0_0_0/60%)] ring-1 ring-border transition-opacity duration-150 animate-in fade-in',
+        'settings fixed z-100 box-border overflow-hidden rounded-[14px] bg-background text-foreground shadow-[0_24px_60px_-20px_rgb(0_0_0/60%)] ring-1 ring-border transition-[opacity,height,top] duration-200 ease-out animate-in fade-in motion-reduce:transition-none',
         hidden && 'opacity-0',
       )}
     >
-      <header className="flex h-11 shrink-0 items-center gap-0.5 border-0 border-b border-solid border-border ps-3 pe-1.5">
-        {onBack && (
-          <button
-            type="button"
-            aria-label={t('common.navigation.back')}
-            onClick={onBack}
-            className={cn(closeButton, '-ms-2 me-1 rtl:-scale-x-100')}
-          >
-            <ArrowLeftIcon />
-          </button>
-        )}
+      <div ref={setContent} className="flex flex-col" style={{ maxHeight: place.maxHeight }}>
+        <header className="flex h-11 shrink-0 items-center gap-0.5 border-0 border-b border-solid border-border ps-3 pe-1.5">
+          {onBack && (
+            <Hint label={t('common.navigation.back')}>
+              <button
+                type="button"
+                aria-label={t('common.navigation.back')}
+                onClick={onBack}
+                className={cn(closeButton, '-ms-2 me-1 rtl:-scale-x-100')}
+              >
+                <ArrowLeftIcon />
+              </button>
+            </Hint>
+          )}
 
-        <h1 className="m-0 min-w-0 flex-1 truncate text-[14px] font-semibold">{title}</h1>
+          <div ref={setSlot} className={cn('min-w-0 flex-1', title && 'hidden')} />
+          {title && (
+            <h1 className="m-0 min-w-0 flex-1 truncate text-[14px] font-semibold">{title}</h1>
+          )}
 
-        <UndoButtons />
+          <UndoButtons />
+          {menu}
 
-        {[...actions, close].map(({ label, icon: Icon, run }) => (
-          <Hint key={label} label={label}>
-            <button type="button" aria-label={label} onClick={run} className={closeButton}>
-              <Icon />
+          <Hint label={t('common.actions.close')}>
+            <button
+              type="button"
+              aria-label={t('common.actions.close')}
+              onClick={() => navigate('/')}
+              className={closeButton}
+            >
+              <XIcon />
             </button>
           </Hint>
-        ))}
-      </header>
+        </header>
 
-      <div
-        data-compact
-        className="flex min-h-0 flex-1 flex-col gap-4 overflow-x-hidden overflow-y-auto p-3"
-      >
-        {children}
+        <HeaderSlot value={slot}>
+          <div
+            key={page}
+            ref={body}
+            tabIndex={-1}
+            onFocus={remember}
+            className="flex min-h-0 flex-col gap-3 overflow-x-hidden overflow-y-auto p-3 outline-none duration-200 animate-in fade-in motion-reduce:animate-none"
+          >
+            {children}
+          </div>
+        </HeaderSlot>
+
+        {footer}
       </div>
     </aside>
   );

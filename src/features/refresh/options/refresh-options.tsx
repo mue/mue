@@ -6,7 +6,7 @@ import { useT } from '@/lib/i18n';
 
 import { WidgetHeader } from '@/features/widgets/options/widget-header';
 
-export function RefreshOptions() {
+export function RefreshQuick() {
   const t = useT();
 
   const title = t('refresh.settings.title');
@@ -15,24 +15,37 @@ export function RefreshOptions() {
 
   return (
     <>
+      <Row
+        title={title}
+        description={
+          <span className="in-data-compact:hidden">{t('refresh.settings.description')}</span>
+        }
+      >
+        <Dropdown
+          label={title}
+          name="refresh.target"
+          items={[
+            { value: 'page', text: t('refresh.settings.options.page') },
+            { value: 'background', text: background },
+            { value: 'quote', text: quote },
+            { value: 'quotebackground', text: `${quote} + ${background}` },
+          ]}
+        />
+      </Row>
+
+      <SwitchRow name="refresh.hover" title={t('widgets.settings.hover')} />
+    </>
+  );
+}
+
+export function RefreshOptions() {
+  return (
+    <>
       <WidgetHeader />
 
       <PreferencesWrapper setting="refresh.enabled">
         <Group>
-          <Row title={title} description={t('refresh.settings.description')}>
-            <Dropdown
-              label={title}
-              name="refresh.target"
-              items={[
-                { value: 'page', text: t('refresh.settings.options.page') },
-                { value: 'background', text: background },
-                { value: 'quote', text: quote },
-                { value: 'quotebackground', text: `${quote} + ${background}` },
-              ]}
-            />
-          </Row>
-
-          <SwitchRow name="refresh.hover" title={t('widgets.settings.hover')} />
+          <RefreshQuick />
           <ZoomRow name="refresh.zoom" />
         </Group>
       </PreferencesWrapper>

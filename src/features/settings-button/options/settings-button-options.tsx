@@ -5,16 +5,20 @@ import { useT } from '@/lib/i18n';
 
 import { WidgetHeader } from '@/features/widgets/options/widget-header';
 
-export function SettingsButtonOptions() {
+export function SettingsButtonQuick() {
   const t = useT();
 
+  return <SwitchRow name="settingsButton.hover" title={t('widgets.settings.hover')} />;
+}
+
+export function SettingsButtonOptions() {
   return (
     <>
       <WidgetHeader />
 
       <PreferencesWrapper setting="settingsButton.enabled">
         <Group>
-          <SwitchRow name="settingsButton.hover" title={t('widgets.settings.hover')} />
+          <SettingsButtonQuick />
           <ZoomRow name="settingsButton.zoom" />
         </Group>
       </PreferencesWrapper>

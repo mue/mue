@@ -58,7 +58,7 @@ function CityRow({ city, onRename, onRemove }: RowProps) {
   );
 }
 
-export function CityOptions() {
+export function CityOptions({ titled = true }: { titled?: boolean }) {
   const t = useT();
   const cities = useSetting('time.cities');
   const { setSetting } = useSettingActions();
@@ -76,7 +76,7 @@ export function CityOptions() {
 
   return (
     <Group
-      title={t('time.settings.world.cities')}
+      title={titled && t('time.settings.world.cities')}
       description={t('time.settings.world.description')}
       action={
         <Combobox

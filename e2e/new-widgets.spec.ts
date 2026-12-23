@@ -42,6 +42,7 @@ test('shows cities around the world and renames them', async ({ page }) => {
 
   await card.getByText('World clock').click({ button: 'right' });
   await page.getByRole('menuitem', { name: 'Edit', exact: true }).click();
+  await page.getByRole('complementary').getByRole('button', { name: 'Cities' }).click();
   await page.getByRole('textbox', { name: 'Name for Tokyo' }).fill('Mum');
   await expect(card).toContainText('Mum');
 

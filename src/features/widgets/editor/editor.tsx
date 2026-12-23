@@ -1,5 +1,6 @@
 import {
   useEffect,
+  useEffectEvent,
   useLayoutEffect,
   useRef,
   useState,
@@ -15,13 +16,15 @@ import { useSetting } from '@/lib/settings';
 import {
   edgesOf,
   moveBy,
-  placeBeside,
+  overlaps,
+  placePanel,
   pinnedPoint,
   scaleRatio,
   SCREEN_MARGIN,
   snapEdges,
   snapLines,
   type Guide,
+  type PanelSpot,
 } from '@/features/widgets/api/geometry';
 import {
   anchorOf,
@@ -87,7 +90,8 @@ export default function Editor({ selected }: { selected: string | null }) {
 
   const [guides, setGuides] = useState<Guide[]>([]);
   const [resizing, setResizing] = useState(false);
-  const [place, setPlace] = useState<{ x: number; y: number } | null>(null);
+  const [place, setPlace] = useState<PanelSpot | null>(null);
+  const [held, setHeld] = useState(false);
   const pressed = useRef<{ x: number; y: number } | null>(null);
 
   const { drag, startMove } = useMove({
@@ -111,29 +115,63 @@ export default function Editor({ selected }: { selected: string | null }) {
 
   const moving = drag !== null || resizing;
 
-  useLayoutEffect(() => {
-    const rect = currentId && !moving && measureWidget(currentId);
+  const rect = currentId ? rects[currentId] : undefined;
+  const rectKey = rect && JSON.stringify(rect);
 
-    if (!rect) {
+  const placeAgain = useEffectEvent((keep: boolean) => {
+    const target = currentId && !moving && measureWidget(currentId);
+
+    if (!target) {
+      return;
+    }
+
+    const panel = document.querySelector('[data-editor-panel]')?.getBoundingClientRect();
+
+    if (keep && panel && !overlaps(panel, target)) {
       return;
     }
 
     const { width, height } = screenSize();
-    const areaHeight = height - SCREEN_MARGIN * 2;
 
     setPlace(
-      placeBeside(
-        rect,
-        { width: PANEL_WIDTH, height: Math.min(PANEL_HEIGHT, areaHeight) },
+      placePanel(
+        target,
+        { width: PANEL_WIDTH, height: PANEL_HEIGHT },
         {
           x: SCREEN_MARGIN,
           y: SCREEN_MARGIN,
           width: width - SCREEN_MARGIN * 2,
-          height: areaHeight,
+          height: height - SCREEN_MARGIN * 2,
         },
       ),
     );
-  }, [currentId, slot, moving]);
+  });
+
+  useLayoutEffect(() => placeAgain(false), [currentId, slot, moving]);
+
+  useEffect(() => {
+    if (!held) {
+      placeAgain(true);
+    }
+  }, [rectKey, held]);
+
+  useEffect(() => {
+    const hold = () => setHeld(true);
+    const release = () => setHeld(false);
+    const fit = () => placeAgain(false);
+
+    window.addEventListener('pointerdown', hold, true);
+    window.addEventListener('pointerup', release, true);
+    window.addEventListener('pointercancel', release, true);
+    window.addEventListener('resize', fit);
+
+    return () => {
+      window.removeEventListener('pointerdown', hold, true);
+      window.removeEventListener('pointerup', release, true);
+      window.removeEventListener('pointercancel', release, true);
+      window.removeEventListener('resize', fit);
+    };
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (event: globalThis.KeyboardEvent) => {

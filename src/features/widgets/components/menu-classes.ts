@@ -1,10 +1,12 @@
 import { menuItem, menuList, menuSurface } from '@mue/ui/menu-styles';
 import { cn } from 'cn';
 
-export const menuContent = cn(
-  menuSurface,
-  menuList,
-  'max-h-(--radix-context-menu-content-available-height) min-w-40',
+const surface = cn(menuSurface, menuList, 'min-w-40');
+
+export const menuContent = cn(surface, 'max-h-(--radix-context-menu-content-available-height)');
+export const dropdownContent = cn(
+  surface,
+  'max-h-(--radix-dropdown-menu-content-available-height)',
 );
 
 export const menuEntry = cn(menuItem, '[&_svg]:size-4 [&_svg]:shrink-0');

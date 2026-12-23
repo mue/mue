@@ -14,7 +14,8 @@ import {
   pillLift,
   type PinnedButton,
   pinTo,
-  placeBeside,
+  panelTop,
+  placePanel,
   pinnedPoint,
   positionOf,
   pushAway,
@@ -209,14 +210,39 @@ describe('placing the settings card', () => {
   const card = { width: 300, height: 400 };
   const area = box(16, 16, 1168, 868);
 
+  const boxOf = (rect: Rect, height: number, within = area) => {
+    const spot = placePanel(rect, card, within);
+    const shown = Math.min(height, spot.maxHeight);
+
+    return box(spot.x, panelTop(spot, shown, within), spot.width, shown);
+  };
+
   it('sits right of the widget, or left when there is no room', () => {
-    expect(placeBeside(box(550, 300), card, area)).toEqual({ x: 666, y: 300 });
-    expect(placeBeside(box(1000, 300), card, area)).toEqual({ x: 684, y: 300 });
+    expect(boxOf(box(550, 300), 400)).toEqual(box(666, 300, 300, 400));
+    expect(boxOf(box(1000, 300), 400)).toEqual(box(684, 300, 300, 400));
   });
 
-  it('stays on screen', () => {
-    expect(placeBeside(box(16, 850), card, area)).toEqual({ x: 132, y: 484 });
-    expect(placeBeside(box(200, 300, 900), card, area)).toEqual({ x: 16, y: 300 });
+  it('moves up only as far as its own height needs', () => {
+    expect(boxOf(box(16, 850), 400)).toMatchObject({ x: 132, y: 484 });
+    expect(boxOf(box(16, 850), 200)).toMatchObject({ x: 132, y: 684 });
+  });
+
+  it('goes below or above a widget that leaves no room beside it', () => {
+    expect(boxOf(box(200, 300, 900), 400)).toMatchObject({ y: 366, x: 500 });
+    expect(boxOf(box(200, 700, 900), 400)).toMatchObject({ y: 284 });
+  });
+
+  it.each([80, 300, 620])('fits a phone without covering a widget at %i', (y) => {
+    const phone = box(16, 16, 358, 768);
+    const rect = box(40, y, 310, 120);
+
+    for (const height of [150, 400]) {
+      const panel = boxOf(rect, height, phone);
+
+      expect(overlaps(panel, rect)).toBe(false);
+      expect(panel.y).toBeGreaterThanOrEqual(16);
+      expect(panel.y + panel.height).toBeLessThanOrEqual(784);
+    }
   });
 });
 

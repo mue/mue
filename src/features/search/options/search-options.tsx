@@ -13,6 +13,20 @@ const voiceSearchSupported = () => {
   return navigator.userAgent.includes('Chrome') && !('InstallTrigger' in window);
 };
 
+export function SearchQuick() {
+  const t = useT();
+
+  return (
+    <>
+      {voiceSearchSupported() && (
+        <SwitchRow name="search.voice" title={t('search.settings.voice_search')} />
+      )}
+
+      <SwitchRow name="search.focus" title={t('search.settings.focus')} />
+    </>
+  );
+}
+
 export function SearchOptions() {
   const t = useT();
 
@@ -26,11 +40,7 @@ export function SearchOptions() {
 
       <PreferencesWrapper setting="search.enabled">
         <Group>
-          {voiceSearchSupported() && (
-            <SwitchRow name="search.voice" title={t('search.settings.voice_search')} />
-          )}
-
-          <SwitchRow name="search.focus" title={t('search.settings.focus')} />
+          <SearchQuick />
           <ZoomRow name="search.zoom" />
         </Group>
 

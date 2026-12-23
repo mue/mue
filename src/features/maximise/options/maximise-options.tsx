@@ -5,16 +5,20 @@ import { useT } from '@/lib/i18n';
 
 import { WidgetHeader } from '@/features/widgets/options/widget-header';
 
-export function MaximiseOptions() {
+export function MaximiseQuick() {
   const t = useT();
 
+  return <SwitchRow name="maximise.hover" title={t('widgets.settings.hover')} />;
+}
+
+export function MaximiseOptions() {
   return (
     <>
       <WidgetHeader />
 
       <PreferencesWrapper setting="maximise.enabled">
         <Group>
-          <SwitchRow name="maximise.hover" title={t('widgets.settings.hover')} />
+          <MaximiseQuick />
           <ZoomRow name="maximise.zoom" />
         </Group>
       </PreferencesWrapper>
