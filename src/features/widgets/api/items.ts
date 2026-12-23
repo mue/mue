@@ -44,7 +44,7 @@ export const isCard = (type: WidgetType): type is (typeof CARDS)[number] => {
   return (CARDS as readonly WidgetType[]).includes(type);
 };
 
-const BUTTONS = ['refresh', 'maximise'] as const satisfies PrimaryType[];
+const BUTTONS = ['refresh', 'maximise', 'settingsButton'] as const satisfies PrimaryType[];
 
 export const isButton = (type: WidgetType): type is (typeof BUTTONS)[number] => {
   return (BUTTONS as readonly WidgetType[]).includes(type);
@@ -163,7 +163,9 @@ export function addWidget(type: WidgetType) {
   }
 
   const start =
-    isCard(type) || isButton(type) ? defaultItem(isButton(type) ? 'refresh' : type).position : null;
+    isCard(type) || isButton(type)
+      ? defaultItem(isButton(type) ? 'settingsButton' : type).position
+      : null;
 
   const copy = {
     ...createCopy(type, schema[type]),

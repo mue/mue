@@ -7,6 +7,7 @@ type UiState = {
   welcome: 'preview' | 'done' | null;
   maximised: boolean;
   renaming: string | null;
+  placing: string | null;
 };
 
 export const uiStore = createStore<UiState>()(() => ({
@@ -16,6 +17,7 @@ export const uiStore = createStore<UiState>()(() => ({
   welcome: null,
   maximised: false,
   renaming: null,
+  placing: null,
 }));
 
 export const requestNewBackground = () => {
@@ -31,5 +33,7 @@ export const setSharedQuote = (sharedQuote: string | null) => uiStore.setState({
 export const setWelcomeStatus = (welcome: UiState['welcome']) => uiStore.setState({ welcome });
 
 export const setRenaming = (renaming: string | null) => uiStore.setState({ renaming });
+
+export const setPlacing = (placing: string | null) => uiStore.setState({ placing });
 
 export const setMaximised = (maximised: boolean) => uiStore.setState({ maximised });

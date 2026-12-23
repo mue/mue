@@ -103,7 +103,7 @@ A second Zustand store, not persisted, for one-off requests between components: 
 
 ### Features (`src/features/`)
 
-Widgets: background, countdown, greeting, maximise, message, news, notes, quicklinks, quote, refresh, search, time, todo, weather. App features: main-modal (the modal shell and sidebar), settings (the settings view, its sections and import/export), marketplace (discover, library, pack install), stats, welcome, widgets (widget layout, copies, embeds and the layout editor).
+Widgets: background, countdown, greeting, maximise, message, news, notes, quicklinks, quote, refresh, search, settings-button, time, todo, weather. App features: main-modal (the modal shell and sidebar), settings (the settings view, its sections and import/export), marketplace (discover, library, pack install), stats, welcome, widgets (widget layout, copies, embeds and the layout editor).
 
 ```
 feature/
@@ -124,9 +124,9 @@ feature/
 - The editor shows a small bar with undo and redo in the bottom corner. Clicking a widget selects it and shows `panel.tsx` beside it instead, with undo and redo in its header. Dragging doesn't select, and shows the bar rather than the panel. Clicking away or Escape closes the editor. Right-clicking opens only the menu, which is also how widgets are added in the editor. `undo.ts` records changes to the widget settings, one step per gesture. It is shared with the right-click menu (`components/widget-menu.tsx`, and `page-menu.tsx` for the empty page, which adds widgets and is the way into settings) where Undo only shows until the next click elsewhere (`recent`), and forgets its steps when widgets change outside the editor
 - Everything that can be dragged also has a button in `layout-section.tsx`; `pinTo` in `api/geometry.ts` keeps pinned widgets clear of each other
 - `widgets.controls` holds the position of the photo information, which renders in a `ControlFrame` and can be moved in the editor like a widget
-- There is no navbar. Refresh and Maximise are button widgets (`isButton` in `api/items.ts`, `components/button-widget.tsx`), side by side at the top right by default. Layout ideas keep them there. On small screens `clearOfEdges` and `besideButtons` in `api/geometry.ts` keep other widgets clear of pinned buttons
+- There is no navbar. Settings (`settingsButton`), Refresh and Maximise are button widgets (`isButton` in `api/items.ts`, `components/button-widget.tsx`), side by side at the top right by default. Layout ideas keep them there. On small screens `clearOfEdges` and `besideButtons` in `api/geometry.ts` keep other widgets clear of pinned buttons
 - Maximise hides `#widgets` with `visibility`, so its own button stays visible wherever it is, including in a group. `useMaximised` ends it on Escape, when the last maximise button is removed, when the editor opens and when the background is off
-- `lib/settings/navbar.ts` converts the old navbar (7.x and earlier 8.0 versions), including its notes, todos and apps
+- `lib/settings/navbar.ts` converts the old navbar (7.x and earlier 8.0 versions), including its notes, todos and apps. It also adds the settings button once for people who had Mue before it existed; `uiStore.placing` then moves it off anything it covers
 - `editor/push.ts` moves other free widgets out of the way (`widgets.push`), live while dragging. Stacked widgets stay put. Call `settle(id)` after anything that moves or resizes a widget in the editor
 - A group sizes itself to its widgets and `components/use-fit.ts` scales it down with CSS `zoom` when it is too big for the screen or column. Divide on-screen distances by `zoomOf(element)` before writing them to a widget's styles
 - `widget-types.ts` lists the types. A new type also needs an entry in `widgets.tsx` and `options/widget-options.tsx`

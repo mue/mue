@@ -38,7 +38,7 @@ export const LAYOUTS: Record<LayoutName, Layout> = {
   },
 };
 
-const CORNER = schema.widgets.items.find(({ id }) => id === 'refresh')!.position!;
+const CORNER = schema.widgets.items.find(({ id }) => id === 'settingsButton')!.position!;
 const PRIMARY_TYPES = schema.widgets.items.map(({ type }) => type).filter(isPrimary);
 
 const placeIn = (item: WidgetItem, place: Column | Position): WidgetItem => {
@@ -78,7 +78,10 @@ function arrange(layout: Layout) {
   const state = settingsStore.getState();
   const added = items.filter(({ settings }) => settings !== null);
   const buttons = added.filter((item) => isPinnedButton(state, item)).map(({ id }) => id);
-  const places = placeInRow([...buttons.toReversed(), 'maximise', 'refresh'], [], CORNER);
+  const places = placeInRow(
+    [...buttons.toReversed(), 'maximise', 'refresh', 'settingsButton'],
+    CORNER,
+  );
 
   const rearranged = added.map((item) => {
     return { ...resetItem(item), position: (buttons.includes(item.id) && places[item.id]) || null };

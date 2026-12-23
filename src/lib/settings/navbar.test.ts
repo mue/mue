@@ -8,7 +8,7 @@ import type { StoredValues } from '@/lib/storage/backend';
 import type { WidgetItem } from '@/features/widgets/settings';
 
 const moving = schema.widgets.items.filter(({ id }) =>
-  ['notes', 'todo', 'refresh', 'maximise'].includes(id),
+  ['notes', 'todo', 'refresh', 'maximise', 'settingsButton'].includes(id),
 );
 const older = schema.widgets.items.filter((item) => !moving.includes(item));
 const todo = [{ value: 'Milk', done: false }];
@@ -25,8 +25,11 @@ it('moves notes and todos from the navbar into widgets', () => {
   expect(moved).toMatchObject({
     'settings:notes': { enabled: true, text: 'Remember' },
     'settings:todo': { enabled: false, items: todo },
-    'settings:widgets': { push: false, items: [...older, ...moving] },
   });
+
+  expect(moved['settings:widgets']).toMatchObject({ push: false });
+
+  expect(itemsOf(moved).map(({ id }) => id)).toEqual([...older, ...moving].map(({ id }) => id));
 });
 
 it('leaves widgets that have already moved alone', () => {
@@ -128,7 +131,6 @@ it('adds nothing for apps without links, and converts only once', () => {
   const { 'settings:navbar': _, ...converted } = { ...values, ...moveNavbar(values) };
 
   expect(moveNavbar(converted)).toEqual({});
-  expect(moveNavbar({ 'settings:time': { zoom: 120 } })).toEqual({});
 });
 
 it('converts apps from 7.x', () => {
@@ -186,7 +188,8 @@ it('keeps the size, hover rule, refresh choice and hidden buttons', () => {
   });
 
   expect(placeOf(moved, 'refresh')).toMatchObject({ x: 16 });
-  expect(placeOf(moved, 'maximise')).toMatchObject({ x: 77 });
+  expect(placeOf(moved, 'maximise')).toMatchObject({ x: 138 });
+  expect(placeOf(moved, 'settingsButton')).toMatchObject({ x: 77 });
 });
 
 it('puts a lone button exactly where the navbar was', () => {
@@ -276,4 +279,72 @@ it('leaves buttons that have been moved alone', () => {
   const moved = moveNavbar({ 'settings:widgets': { items } });
 
   expect(itemsOf(moved).slice(0, 2)).toEqual(items);
+});
+
+const cogOf = (values: StoredValues) => placeOf(values, 'settingsButton');
+
+it('adds the settings button beside the converted buttons, once', () => {
+  const values = { 'settings:widgets': { items: older } };
+  const moved = moveNavbar(values);
+
+  expect(cogOf(moved)).toEqual({ anchor: 'top-right', x: 118, y: 16 });
+  expect(moved['settings:settingsButton']).toMatchObject({ enabled: true, hover: false });
+
+  const { 'settings:navbar': _, ...later }: StoredValues = { ...values, ...moved };
+
+  expect(moveNavbar({ ...later, 'settings:settingsButton': { enabled: false } })).toEqual({});
+});
+
+it('adds the settings button without moving buttons that were already widgets', () => {
+  const placed = [
+    { id: 'maximise', type: 'maximise', position: { anchor: 'left', x: 71, y: 40 } },
+    { id: 'refresh', type: 'refresh', position: { anchor: 'left', x: 20, y: 40 } },
+  ];
+
+  const moved = moveNavbar({ 'settings:widgets': { items: [...older, ...placed] } });
+
+  expect(itemsOf(moved)).toEqual(expect.arrayContaining(placed));
+  expect(cogOf(moved)).toEqual({ anchor: 'left', x: 122, y: 40 });
+  expect(moved).not.toHaveProperty('settings:refresh');
+});
+
+it('keeps buttons where they were for people who never changed their widgets', () => {
+  const moved = moveNavbar({ 'settings:time': { zoom: 120 } });
+
+  expect(placeOf(moved, 'refresh')).toMatchObject({ x: 16 });
+  expect(placeOf(moved, 'maximise')).toMatchObject({ x: 67 });
+  expect(cogOf(moved)).toMatchObject({ x: 118 });
+});
+
+it('matches the hover rule and size of the other buttons', () => {
+  const navbarWith = (values: object) => {
+    return moveNavbar({ 'settings:navbar': values, 'settings:widgets': { items: older } });
+  };
+
+  const hover = navbarWith({ hover: true, zoom: 150 });
+
+  expect(hover['settings:settingsButton']).toEqual({ enabled: true, hover: true, zoom: 150 });
+
+  const none = navbarWith({ hover: true, refresh: false, maximise: false });
+  const positions = ['settingsButton', 'refresh', 'maximise'].map((id) => placeOf(none, id)?.x);
+
+  expect(none['settings:settingsButton']).toEqual({ enabled: true, hover: false, zoom: 100 });
+  expect(cogOf(none)).toEqual({ anchor: 'top-right', x: 16, y: 16 });
+  expect(new Set(positions).size).toBe(3);
+});
+
+it('goes past an apps button that is already there', () => {
+  const converted = moveNavbar({
+    'settings:navbar': { apps: { enabled: true, links } },
+    'settings:widgets': { items: older },
+  });
+
+  const values = {
+    'settings:widgets': {
+      items: itemsOf(converted).filter(({ id }) => id !== 'settingsButton'),
+    },
+  };
+
+  expect(cogOf(converted)).toMatchObject({ x: 169 });
+  expect(cogOf(moveNavbar(values))).toMatchObject({ x: 169 });
 });

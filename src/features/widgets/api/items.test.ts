@@ -153,7 +153,7 @@ describe('buttons', () => {
 
     setSetting('refresh.target', 'quote', copy);
 
-    expect(findWidget(copy)?.position).toEqual({ anchor: 'top-right', x: 118, y: 16 });
+    expect(findWidget(copy)?.position).toEqual({ anchor: 'top-right', x: 169, y: 16 });
     expect(getSetting('refresh.target')).toBe('page');
     expect(getSetting('refresh.target', copy)).toBe('quote');
   });

@@ -36,6 +36,7 @@ const WIDGET_SECTIONS = [
   'news',
   'refresh',
   'maximise',
+  'settingsButton',
 ];
 
 const SETTINGS_SECTIONS = ['widgets', 'background', 'appearance', 'general', 'stats', 'about'];

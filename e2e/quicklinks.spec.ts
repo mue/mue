@@ -83,7 +83,7 @@ test('turns apps from 7.x into a button that opens on hover', async ({ page }) =
   const popup = page.getByRole('dialog', { name: 'Quick links', exact: true });
   const refresh = page.locator('[data-widget="refresh"]');
 
-  await expect(page.locator('#widgets .navbarButton')).toHaveCount(2);
+  await expect(page.locator('#widgets .navbarButton')).toHaveCount(3);
   await expect(page.getByRole('button', { name: 'Apps' })).toHaveCount(0);
 
   const row = (await refresh.boundingBox())!;

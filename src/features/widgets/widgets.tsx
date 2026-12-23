@@ -5,7 +5,7 @@ import { useStore } from 'zustand';
 import { appState } from '@/lib/app-state';
 import { useSetting } from '@/lib/settings';
 import { resetStorage } from '@/lib/storage/persisted';
-import { uiStore } from '@/lib/ui';
+import { setPlacing, uiStore } from '@/lib/ui';
 
 import { Countdown } from '@/features/countdown/countdown';
 import { Greeting } from '@/features/greeting/greeting';
@@ -17,6 +17,7 @@ import { QuickLinks } from '@/features/quicklinks/quicklinks';
 import { Quote } from '@/features/quote/quote';
 import { Refresh } from '@/features/refresh/refresh';
 import { Search } from '@/features/search/search';
+import { SettingsButton } from '@/features/settings-button/settings-button';
 import { Clock } from '@/features/time/clock';
 import { DateWidget } from '@/features/time/date';
 import { inColumn, useShownWidgets } from '@/features/widgets/api/items';
@@ -24,6 +25,7 @@ import { Embed } from '@/features/widgets/components/embed';
 import { PageMenu } from '@/features/widgets/components/page-menu';
 import { WidgetFrame } from '@/features/widgets/components/widget-frame';
 import { WidgetGroup } from '@/features/widgets/components/widget-group';
+import { findSpace } from '@/features/widgets/editor/push';
 import { useEditorRoute } from '@/features/widgets/editor/route';
 import { widgetUndo } from '@/features/widgets/editor/undo';
 import type { WidgetItem, WidgetType } from '@/features/widgets/settings';
@@ -52,8 +54,12 @@ const components: Record<Exclude<WidgetType, 'group'>, ComponentType> = {
   news: News,
   refresh: Refresh,
   maximise: Maximise,
+  settingsButton: SettingsButton,
   embed: Embed,
 };
+
+const SMALL_SCREEN = 640;
+const SETTLE_DELAY = 600;
 
 const SIDES = {
   left: 'left-4 items-start text-left',
@@ -70,6 +76,8 @@ export function Widgets() {
   const status = useStore(uiStore, (state) => state.welcome);
 
   const maximised = useMaximised(editing || !shown.some(({ type }) => type === 'maximise'));
+
+  const placing = useStore(uiStore, (state) => state.placing);
 
   const [fadeIn, setFadeIn] = useState(false);
 
@@ -91,6 +99,22 @@ export function Widgets() {
       }
     });
   }, []);
+
+  useEffect(() => {
+    if (!placing) {
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      setPlacing(null);
+
+      if (window.innerWidth >= SMALL_SCREEN) {
+        findSpace(placing, true);
+      }
+    }, SETTLE_DELAY);
+
+    return () => clearTimeout(timer);
+  }, [placing]);
 
   const renderWidget = (item: WidgetItem) => {
     if (item.type === 'group') {

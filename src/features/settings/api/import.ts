@@ -4,7 +4,7 @@ import { t } from '@/lib/i18n';
 import { settingsStore } from '@/lib/settings';
 import { fromLegacy, isLegacyExport, stringify } from '@/lib/settings/legacy';
 import { withoutNavbar } from '@/lib/settings/navbar';
-import { requestNewBackground, requestNewQuote } from '@/lib/ui';
+import { requestNewBackground, requestNewQuote, setPlacing } from '@/lib/ui';
 
 import { libraryStore } from '@/features/marketplace/library';
 import { postEvent } from '@/features/stats/api/stats';
@@ -35,7 +35,13 @@ export function importSettings(json: string, initial = false) {
   const backup: Backup = isLegacyExport(content) ? fromLegacyExport(content) : content;
 
   if (backup.settings) {
-    settingsStore.replace(withoutNavbar(backup.settings));
+    const upgraded = withoutNavbar(backup.settings);
+
+    if ('settingsButton' in upgraded && !('settingsButton' in backup.settings)) {
+      setPlacing('settingsButton');
+    }
+
+    settingsStore.replace(upgraded);
   }
 
   if (backup.library) {

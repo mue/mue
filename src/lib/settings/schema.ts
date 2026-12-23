@@ -9,6 +9,7 @@ import { quicklinksSettings } from '@/features/quicklinks/settings';
 import { quoteSettings } from '@/features/quote/settings';
 import { refreshSettings } from '@/features/refresh/settings';
 import { searchSettings } from '@/features/search/settings';
+import { settingsButtonSettings } from '@/features/settings-button/settings';
 import { appSettings, experimentalSettings } from '@/features/settings/app-settings';
 import { statsSettings } from '@/features/stats/settings';
 import { dateSettings, timeSettings } from '@/features/time/settings';
@@ -33,6 +34,7 @@ export const schema = {
   quote: quoteSettings,
   refresh: refreshSettings,
   search: searchSettings,
+  settingsButton: settingsButtonSettings,
   stats: statsSettings,
   time: timeSettings,
   todo: todoSettings,

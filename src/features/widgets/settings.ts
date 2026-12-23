@@ -12,7 +12,8 @@ export type PrimaryType =
   | 'countdown'
   | 'news'
   | 'refresh'
-  | 'maximise';
+  | 'maximise'
+  | 'settingsButton';
 
 export type WidgetType = PrimaryType | 'embed' | 'group';
 
@@ -67,8 +68,9 @@ export const widgetSettings = {
     primary('todo', { anchor: 'top-left', x: 16, y: 80 }),
     primary('countdown', { anchor: 'left', x: 16, y: 0 }),
     primary('news', { anchor: 'right', x: 16, y: 0 }),
-    primary('maximise', { anchor: 'top-right', x: 67, y: 16 }),
-    primary('refresh', { anchor: 'top-right', x: 16, y: 16 }),
+    primary('maximise', { anchor: 'top-right', x: 118, y: 16 }),
+    primary('refresh', { anchor: 'top-right', x: 67, y: 16 }),
+    primary('settingsButton', { anchor: 'top-right', x: 16, y: 16 }),
   ],
   push: true,
   controls: {

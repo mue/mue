@@ -4,7 +4,7 @@ import type { StoredValues } from '@/lib/storage/backend';
 import type { QuickLink } from '@/features/quicklinks/api/types';
 import { upgradeLinks } from '@/features/quicklinks/api/upgrade-links';
 import { REFRESH_TARGETS } from '@/features/refresh/settings';
-import { placeInRow } from '@/features/widgets/api/geometry';
+import { buttonSize, freeSlot, placeInRow } from '@/features/widgets/api/geometry';
 import { widgetSettings, type Position, type WidgetItem } from '@/features/widgets/settings';
 
 export type Navbar = {
@@ -23,8 +23,13 @@ type Widgets = Partial<Omit<Settings['widgets'], 'controls'>> & {
 };
 
 const APPS_ID = 'quicklinks-apps';
-const MOVED_IDS = ['notes', 'todo', 'refresh', 'maximise'];
+const BUTTON_IDS = ['maximise', 'refresh', 'settingsButton'];
+const MOVED_IDS = ['notes', 'todo', ...BUTTON_IDS];
 const CORNER: Position = { anchor: 'top-right', x: 16, y: 16 };
+
+export const withoutButtons = (items: WidgetItem[]) => {
+  return items.filter(({ id }) => !BUTTON_IDS.includes(id));
+};
 
 const defined = (values: object) => {
   return Object.fromEntries(Object.entries(values).filter(([, value]) => value !== undefined));
@@ -40,6 +45,10 @@ export function buttonSettings({ zoom, hover, maximise, refresh, refreshOption }
   };
 }
 
+const sectionOf = (values: StoredValues, section: 'refresh' | 'maximise') => {
+  return values[`settings:${section}`] as { enabled?: boolean; zoom?: number } | undefined;
+};
+
 function savedLinks({ links }: NonNullable<Navbar['apps']>) {
   const saved = Array.isArray(links) ? links.filter((link) => link?.url) : [];
 
@@ -49,7 +58,7 @@ function savedLinks({ links }: NonNullable<Navbar['apps']>) {
 export function moveNavbar(values: StoredValues): StoredValues {
   const stored = values['settings:navbar'] as Navbar | undefined;
   const widgets = (values['settings:widgets'] ?? {}) as Widgets;
-  const items = widgets.items ?? widgetSettings.items;
+  const items = widgets.items ?? withoutButtons(widgetSettings.items);
 
   const missing = widgetSettings.items.filter(
     ({ id }) => MOVED_IDS.includes(id) && !items.some((item) => item.id === id),
@@ -71,13 +80,16 @@ export function moveNavbar(values: StoredValues): StoredValues {
   }
 
   const background = values['settings:background'] as Partial<Settings['background']> | undefined;
-  const newButtons = missing.some(({ id }) => id === 'refresh' || id === 'maximise');
+  const converted = buttonSettings(navbar);
 
-  const separate =
-    'settings:refresh' in values || 'settings:maximise' in values || (!stored && !newButtons);
+  const refresh = { ...schema.refresh, ...converted.refresh, ...sectionOf(values, 'refresh') };
+  const maximise = { ...schema.maximise, ...converted.maximise, ...sectionOf(values, 'maximise') };
+
+  const added = missing.map(({ id }) => id);
+  const fresh = added.includes('refresh') || added.includes('maximise');
 
   const links = apps ? savedLinks(apps) : [];
-  const zoom = navbar.zoom ?? 100;
+  const zoom = navbar.zoom ?? refresh.zoom;
 
   if (links.length && !apps?.enabled) {
     const quicklinks = (values['settings:quicklinks'] ?? {}) as Partial<Settings['quicklinks']>;
@@ -110,30 +122,29 @@ export function moveNavbar(values: StoredValues): StoredValues {
         }
       : null;
 
-  if (!separate) {
-    const buttons = buttonSettings(navbar);
-
-    moved['settings:refresh'] = buttons.refresh;
-    moved['settings:maximise'] = buttons.maximise;
+  if (fresh) {
+    moved['settings:refresh'] = values['settings:refresh'] ?? converted.refresh;
+    moved['settings:maximise'] = values['settings:maximise'] ?? converted.maximise;
   }
 
-  const appsButton = button ? [{ id: APPS_ID, shown: true }] : [];
+  const visible: Record<string, boolean> = {
+    maximise: maximise.enabled && (background?.enabled ?? true),
+    refresh: refresh.enabled,
+    [APPS_ID]: true,
+  };
 
-  const row = [
-    ...(separate ? appsButton : []),
-    { id: 'maximise', shown: (navbar.maximise ?? true) && (background?.enabled ?? true) },
-    ...(separate ? [] : appsButton),
-    { id: 'refresh', shown: navbar.refresh ?? true },
-  ];
+  const appsButton = button ? [APPS_ID] : [];
+  const order = fresh
+    ? ['maximise', ...appsButton, 'refresh']
+    : [...appsButton, 'maximise', 'refresh'];
 
   const places = placeInRow(
-    row.filter(({ shown }) => shown).map(({ id }) => id),
-    row.filter(({ shown }) => !shown).map(({ id }) => id),
+    order.filter((id) => visible[id]),
     widgets.controls?.navbar ?? CORNER,
     zoom,
   );
 
-  const placed = [...(button ? [APPS_ID] : []), ...(separate ? [] : ['maximise', 'refresh'])];
+  const placed = [...appsButton, ...(fresh ? ['maximise', 'refresh'] : [])];
 
   const next = [
     ...items.filter(({ id }) => !button || id !== APPS_ID),
@@ -144,6 +155,41 @@ export function moveNavbar(values: StoredValues): StoredValues {
 
     return position ? { ...item, position } : item;
   });
+
+  if (added.includes('settingsButton')) {
+    const pinned = next.filter(({ id, type, position, settings }) => {
+      const shown = type === 'quicklinks' ? settings?.show === 'button' : visible[id];
+
+      return position && shown;
+    });
+
+    const beside = pinned
+      .filter(({ id }) => id in visible)
+      .toSorted((a, b) => a.position!.x - b.position!.x)[0]?.position;
+
+    const size = buttonSize(zoom);
+    const taken = pinned.map(({ position }) => ({ position: position!, size }));
+    const hidden = next.filter(({ id }) => fresh && visible[id] === false);
+    const cog = next.find(({ id }) => id === 'settingsButton')!;
+
+    for (const item of [cog, ...hidden]) {
+      const position = freeSlot(beside ?? CORNER, size, taken);
+
+      next[next.indexOf(item)] = { ...item, position };
+      taken.push({ position, size });
+    }
+
+    const buttons = [
+      ...(visible.maximise ? [maximise] : []),
+      ...(visible.refresh ? [refresh] : []),
+    ];
+
+    moved['settings:settingsButton'] = values['settings:settingsButton'] ?? {
+      enabled: true,
+      zoom: beside ? zoom : 100,
+      hover: buttons.length > 0 && buttons.every(({ hover }) => hover),
+    };
+  }
 
   const { navbar: _, ...controls } = widgets.controls ?? {};
 

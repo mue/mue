@@ -1,6 +1,6 @@
 import { normalizeLanguage } from '@/lib/i18n';
 import { read, schema, type Settings } from '@/lib/settings';
-import { moveNavbar, type Navbar } from '@/lib/settings/navbar';
+import { moveNavbar, withoutButtons, type Navbar } from '@/lib/settings/navbar';
 import type { StoredValues } from '@/lib/storage/backend';
 
 import { importBackgrounds } from '@/features/background/api/custom-background-db';
@@ -242,7 +242,7 @@ function upgradeWidgets(flat: Flat): WidgetItem[] {
   };
 
   return [
-    ...widgetSettings.items.toSorted((a, b) => rank(a) - rank(b)),
+    ...withoutButtons(widgetSettings.items).toSorted((a, b) => rank(a) - rank(b)),
     ...embeds.map(upgradeEmbed),
   ];
 }

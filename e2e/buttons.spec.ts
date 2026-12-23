@@ -192,8 +192,83 @@ for (const width of [360, 640, 900]) {
         .map((b) => `${a.name} and ${b.name}`),
     );
 
-    expect(boxes.length).toBeGreaterThanOrEqual(6);
+    expect(boxes.length).toBeGreaterThanOrEqual(7);
     expect(boxes.every(({ left, right }) => left >= 0 && right <= width)).toBe(true);
     expect(clashes).toEqual([]);
   });
 }
+
+const settingsButton = (page: Page) =>
+  page.locator('#widgets [data-widget="settingsButton"] button');
+
+test('opens settings from its own button by click and keyboard', async ({ page }) => {
+  await openWith(page, ready);
+
+  await settingsButton(page).click();
+  await expect(page).toHaveURL(/#\/settings/);
+  await expect(page.locator('#modal')).toBeVisible();
+  await page.goto('/#/');
+  await expect(page.locator('#modal')).toHaveCount(0);
+
+  await settingsButton(page).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#modal')).toBeVisible();
+});
+
+test('puts settings, refresh and maximise in the corner of a new install', async ({ page }) => {
+  await openWith(page, {}, '?nointro=true');
+  await expect(settingsButton(page)).toBeVisible();
+
+  const [cog, refresh, other] = await Promise.all(
+    ['settingsButton', 'refresh', 'maximise'].map((id) => placeOf(page, id)),
+  );
+
+  expect(cog!.right).toBeCloseTo(1264, 0);
+  expect(cog!.x - refresh!.right).toBeCloseTo(8, 0);
+  expect(refresh!.x - other!.right).toBeCloseTo(8, 0);
+});
+
+test('adds settings once for an existing page and leaves it removed', async ({ page }) => {
+  await openWith(page, { ...ready, refresh: 'true' });
+
+  const refresh = await placeOf(page, 'refresh');
+
+  expect(refresh.right).toBeCloseTo(1264, 0);
+  await expect(settingsButton(page)).toHaveCount(1);
+  await page.reload();
+  await expect(settingsButton(page)).toHaveCount(1);
+
+  await settingsButton(page).click({ button: 'right' });
+  await page.getByRole('menuitem', { name: 'Delete' }).click();
+  await expect(settingsButton(page)).toHaveCount(0);
+
+  await page.reload();
+  await expect(clock(page)).toBeVisible();
+  await expect(settingsButton(page)).toHaveCount(0);
+});
+
+test('moves the new settings button off a widget that is already there', async ({ page }) => {
+  await openWith(page, { ...ready, order: '["time"]' });
+
+  await page.evaluate(() => {
+    const widgets = JSON.parse(localStorage.getItem('settings:widgets')!);
+    const time = widgets.items.find(({ id }: { id: string }) => id === 'time');
+
+    time.position = { anchor: 'top-right', x: 118, y: 16 };
+
+    widgets.items = widgets.items.filter(({ id }: { id: string }) => id !== 'settingsButton');
+    localStorage.removeItem('settings:settingsButton');
+    localStorage.setItem('settings:widgets', JSON.stringify(widgets));
+  });
+
+  await page.reload();
+
+  await expect
+    .poll(async () => {
+      const cog = await placeOf(page, 'settingsButton');
+      const time = await placeOf(page, 'time');
+
+      return cog.right <= time.x || cog.x >= time.right || cog.y >= time.bottom;
+    })
+    .toBe(true);
+});

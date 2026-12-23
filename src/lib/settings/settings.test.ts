@@ -31,6 +31,45 @@ describe('a fresh install', () => {
   });
 });
 
+describe('the settings button', () => {
+  const position = (items: { id: string; position: object | null }[], id: string) => {
+    return items.find((item) => item.id === id)?.position;
+  };
+
+  it('is nearest the corner on a new install and stays there', async () => {
+    await load();
+    const { getSetting, setSetting } = await load();
+
+    expect(position(getSetting('widgets.items'), 'settingsButton')).toMatchObject({ x: 16 });
+    expect(position(getSetting('widgets.items'), 'refresh')).toMatchObject({ x: 67 });
+
+    setSetting('settingsButton.enabled', false);
+    await settle();
+
+    const later = await load();
+
+    expect(later.getSetting('settingsButton.enabled')).toBe(false);
+    expect(position(later.getSetting('widgets.items'), 'refresh')).toMatchObject({ x: 67 });
+  });
+
+  it('is added once for someone who already used Mue, and stays gone', async () => {
+    await fakeBrowser.storage.local.set({ 'settings:time': { zoom: 120 } });
+
+    const { getSetting, setSetting } = await load();
+
+    expect(position(getSetting('widgets.items'), 'refresh')).toMatchObject({ x: 16 });
+    expect(position(getSetting('widgets.items'), 'settingsButton')).toMatchObject({ x: 118 });
+    expect(getSetting('settingsButton.enabled')).toBe(true);
+
+    setSetting('settingsButton.enabled', false);
+    await settle();
+
+    const later = await load();
+
+    expect(later.getSetting('settingsButton.enabled')).toBe(false);
+  });
+});
+
 describe('typed settings', () => {
   it('writes by path and saves each section under its own key', async () => {
     const { getSetting, setSetting, settingsStore } = await load();

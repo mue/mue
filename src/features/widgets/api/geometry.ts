@@ -213,15 +213,14 @@ export const BUTTON_GAP = 8;
 
 export const buttonSize = (zoom: number) => BUTTON_PADDING + BUTTON_ICON * (zoom / 100);
 
-export function placeInRow(shown: string[], hidden: string[], start: Position, zoom = 100) {
+export function placeInRow(ids: string[], start: Position, zoom = 100) {
   const [side] = ANCHORS[start.anchor];
   const step = buttonSize(zoom) + BUTTON_GAP;
-  const toRight = side === 'end' ? [...hidden, ...shown] : [...shown, ...hidden];
-  const middle = (shown.length - 1) / 2;
+  const last = ids.length - 1;
 
   return Object.fromEntries(
-    toRight.map((id, index) => {
-      const place = { start: index, middle: index - middle, end: toRight.length - 1 - index }[side];
+    ids.map((id, index) => {
+      const place = { start: index, middle: index - last / 2, end: last - index }[side];
 
       return [id, { ...start, x: Math.round(start.x + place * step) }];
     }),
@@ -229,6 +228,22 @@ export function placeInRow(shown: string[], hidden: string[], start: Position, z
 }
 
 export type PinnedButton = { position: Position; size: number };
+
+export function freeSlot(start: Position, size: number, taken: PinnedButton[]): Position {
+  const covered = taken.some(({ position, size: other }) => {
+    const reach = Math.max(size, other);
+
+    return (
+      position.anchor === start.anchor &&
+      Math.abs(position.x - start.x) < reach &&
+      Math.abs(position.y - start.y) < reach
+    );
+  });
+
+  return covered
+    ? freeSlot({ ...start, x: Math.round(start.x + size + BUTTON_GAP) }, size, taken)
+    : start;
+}
 
 const PHOTO_HEIGHT = 72;
 

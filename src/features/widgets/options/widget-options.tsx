@@ -41,6 +41,11 @@ const components = {
   maximise: lazyPage(() =>
     import('@/features/maximise/options/maximise-options').then((m) => m.MaximiseOptions),
   ),
+  settingsButton: lazyPage(() =>
+    import('@/features/settings-button/options/settings-button-options').then(
+      (m) => m.SettingsButtonOptions,
+    ),
+  ),
   group: lazyPage(() =>
     import('@/features/widgets/options/group-options').then((m) => m.GroupOptions),
   ),

@@ -15,6 +15,7 @@ import {
   QuoteIcon,
   RefreshCwIcon,
   SearchIcon,
+  SettingsIcon,
   StickyNoteIcon,
   type LucideIcon,
 } from 'lucide-react';
@@ -120,6 +121,12 @@ export const WIDGET_TYPES: Record<WidgetType, Definition> = {
   maximise: {
     icon: MaximizeIcon,
     title: 'maximise.settings.title',
+    category: 'custom',
+    resizableWidth: false,
+  },
+  settingsButton: {
+    icon: SettingsIcon,
+    title: 'app.tabs.settings',
     category: 'custom',
     resizableWidth: false,
   },

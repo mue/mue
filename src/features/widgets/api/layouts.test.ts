@@ -93,7 +93,15 @@ describe('ready-made layouts', () => {
     const undo = applyLayout(name);
 
     expect(shownIds().toSorted()).toEqual(
-      [...Object.keys(LAYOUTS[name]), 'refresh', 'maximise', group, clock, embed].toSorted(),
+      [
+        ...Object.keys(LAYOUTS[name]),
+        'settingsButton',
+        'refresh',
+        'maximise',
+        group,
+        clock,
+        embed,
+      ].toSorted(),
     );
 
     undo();
@@ -115,9 +123,11 @@ describe('buttons', () => {
     for (const name of LAYOUT_NAMES) {
       applyLayout(name);
 
-      expect(findWidget('refresh')?.position).toEqual({ anchor: 'top-right', x: 16, y: 16 });
-      expect(findWidget('maximise')?.position).toEqual({ anchor: 'top-right', x: 67, y: 16 });
-      expect(findWidget(copy)?.position).toEqual({ anchor: 'top-right', x: 118, y: 16 });
+      const placed = ['settingsButton', 'refresh', 'maximise', copy].map(
+        (id) => findWidget(id)?.position,
+      );
+
+      expect(placed).toEqual([16, 67, 118, 170].map((x) => ({ anchor: 'top-right', x, y: 16 })));
       expect(getSetting('refresh.enabled')).toBe(true);
       expect(getSetting('maximise.enabled')).toBe(false);
     }
