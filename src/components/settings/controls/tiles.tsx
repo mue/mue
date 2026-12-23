@@ -4,17 +4,26 @@ import type { ReactNode } from 'react';
 import { useChoice } from '@/components/settings/controls/choice';
 import type { ControlProps } from '@/components/settings/controls/control';
 
-type Option = { value: string; label: string; preview: ReactNode };
-type Props = Omit<ControlProps<string>, 'disabled'> & { label: string; options: Option[] };
+type Option = { value: string; label: string; hint?: string; preview: ReactNode };
+type Props = Omit<ControlProps<string>, 'disabled'> & {
+  label: string;
+  options: Option[];
+  large?: boolean;
+};
 
-export function Tiles({ label, options, ...control }: Props) {
+export function Tiles({ label, options, large, ...control }: Props) {
   const [value, select] = useChoice(control);
 
   return (
     <div
       role="radiogroup"
       aria-label={label}
-      className="grid grid-cols-[repeat(auto-fit,minmax(116px,1fr))] gap-3 pb-1.5"
+      className={cn(
+        'grid gap-3 pb-1.5',
+        large
+          ? 'grid-cols-[repeat(auto-fit,minmax(180px,1fr))] max-md:grid-cols-[repeat(auto-fit,minmax(100px,1fr))]'
+          : 'grid-cols-[repeat(auto-fit,minmax(116px,1fr))]',
+      )}
     >
       {options.map((option) => {
         const selected = value === option.value;
@@ -36,7 +45,8 @@ export function Tiles({ label, options, ...control }: Props) {
             <span
               aria-hidden
               className={cn(
-                'relative isolate grid h-24 place-items-center overflow-hidden rounded-[10px] bg-muted transition-shadow duration-150',
+                large ? 'h-32 max-md:h-24' : 'h-24',
+                'relative isolate grid place-items-center overflow-hidden rounded-[10px] bg-muted transition-shadow duration-150',
                 selected
                   ? 'ring-2 ring-brand'
                   : 'ring-1 ring-border group-hover:ring-2 group-hover:ring-input',
@@ -46,9 +56,18 @@ export function Tiles({ label, options, ...control }: Props) {
             </span>
 
             <span
-              className={cn('font-medium', selected ? 'text-foreground' : 'text-muted-foreground')}
+              className={cn(
+                large ? 'text-[16px] leading-tight font-semibold' : 'font-medium',
+                selected || large ? 'text-foreground' : 'text-muted-foreground',
+              )}
             >
               {option.label}
+
+              {option.hint && (
+                <span className="mt-1 block text-[13px] font-normal text-muted-foreground">
+                  {option.hint}
+                </span>
+              )}
             </span>
           </label>
         );

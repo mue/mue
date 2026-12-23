@@ -1,12 +1,12 @@
+import { IconButton } from '@mue/ui/button';
 import { Segmented } from '@mue/ui/segmented';
-import { PlusIcon, XIcon } from 'lucide-react';
-import { useState } from 'react';
+import { ArrowLeftRightIcon, Trash2Icon } from 'lucide-react';
+import { useRef, useState } from 'react';
 
-import { ColourField } from '@/components/settings/controls/colour-picker';
-import { Slider } from '@/components/settings/controls/slider';
+import { ColourPanel } from '@/components/settings/controls/colour/colour-panel';
+import { NumberField } from '@/components/settings/controls/number-field';
 import { Group } from '@/components/settings/group';
 import { Row } from '@/components/settings/row';
-import { Button } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
 import { setSetting, useSetting } from '@/lib/settings';
 
@@ -16,38 +16,82 @@ import {
   spread,
   type Fill,
   type FillType,
+  type Stop,
 } from '@/features/background/media/fill';
+import { AngleDial } from '@/features/background/options/angle-dial';
+import {
+  GradientBar,
+  inOrder,
+  MIN_STOPS,
+  type KeyedStop,
+} from '@/features/background/options/gradient-bar';
 
 const TYPES = ['solid', 'linear', 'radial'] as const;
-const MAX_COLOURS = 5;
 const SECOND_COLOUR = '#ff5c25';
+
+const withIds = (stops: Stop[], first = 0): KeyedStop[] => {
+  return stops.map((stop, index) => ({ ...stop, id: first + index }));
+};
+
+const plain = (stops: KeyedStop[]) => inOrder(stops).map(({ colour, at }) => ({ colour, at }));
 
 export function ColourSettings() {
   const t = useT();
-  const fill = parseFill(useSetting('background.colour'));
+  const stored = useSetting('background.colour');
+  const { type, angle, stops: saved } = parseFill(stored);
 
-  const [others, setOthers] = useState(() => fill.stops.slice(1));
+  const [edited, setEdited] = useState(() => withIds(saved));
+  const [selectedId, setSelectedId] = useState(0);
+  const [others, setOthers] = useState(() => saved.slice(1));
+  const nextId = useRef(saved.length);
 
-  const { type, angle, stops } = fill;
-  const colours = stops.map(({ colour }) => colour);
+  const fresh = formatFill({ type, angle, stops: plain(edited) }) === stored;
+  const stops = fresh ? edited : withIds(saved);
+  const selected = stops.find(({ id }) => id === selectedId) ?? stops[0]!;
+
   const typeTitle = t('background.settings.colour.type.title');
+  const angleTitle = t('background.settings.colour.angle');
+  const coloursTitle = t('background.settings.colour.colours');
+  const colourTitle = t('background.settings.colour.colour');
 
-  const change = (changes: Partial<Fill>) => {
-    setSetting('background.colour', formatFill({ ...fill, ...changes }));
+  const save = (next: KeyedStop[], changes: Partial<Fill> = {}) => {
+    setEdited(next);
+    setSetting('background.colour', formatFill({ type, angle, ...changes, stops: plain(next) }));
+  };
+
+  const update = (id: number, changes: Partial<Stop>) => {
+    save(stops.map((stop) => (stop.id === id ? { ...stop, ...changes } : stop)));
   };
 
   const changeType = (next: string) => {
+    const colours = plain(stops);
+
     if (next === 'solid') {
-      setOthers(stops.slice(1));
+      setOthers(colours.slice(1));
     }
 
-    const restored = others.length ? [...stops, ...others] : spread([...colours, SECOND_COLOUR]);
+    const restored = others.length
+      ? [colours[0]!, ...others]
+      : spread([colours[0]!.colour, SECOND_COLOUR]);
 
-    change({ type: next as FillType, stops: stops.length > 1 ? stops : restored });
+    save(withIds(colours.length > 1 ? colours : restored), { type: next as FillType });
+    setSelectedId(0);
   };
 
-  const recolour = (index: number, colour: string) => {
-    change({ stops: stops.map((stop, i) => (i === index ? { ...stop, colour } : stop)) });
+  const add = (stop: Stop) => {
+    const id = Math.max(nextId.current, ...stops.map((other) => other.id + 1));
+
+    nextId.current = id + 1;
+    save([...stops, { ...stop, id }]);
+    setSelectedId(id);
+  };
+
+  const remove = (id: number) => {
+    const left = inOrder(stops.filter((stop) => stop.id !== id));
+    const removed = stops.find((stop) => stop.id === id)!;
+
+    save(left);
+    setSelectedId((left.findLast(({ at }) => at <= removed.at) ?? left[0]!).id);
   };
 
   return (
@@ -65,57 +109,73 @@ export function ColourSettings() {
       </Row>
 
       {type === 'solid' ? (
-        <Row title={t('background.settings.colour.colour')}>
-          <ColourField
-            label={t('background.settings.colour.colour')}
-            value={colours[0]!}
-            onChange={(colour) => recolour(0, colour)}
+        <Row stacked title={colourTitle}>
+          <ColourPanel
+            label={colourTitle}
+            value={stops[0]!.colour}
+            onChange={(colour) => update(stops[0]!.id, { colour })}
           />
         </Row>
       ) : (
-        <Row stacked title={t('background.settings.colour.colours')}>
-          <div className="flex flex-wrap items-center gap-2">
-            {colours.map((colour, index) => (
-              <div key={index} className="flex items-center">
-                <ColourField
-                  label={t('background.settings.colour.number', { number: index + 1 })}
-                  value={colour}
-                  onChange={(next) => recolour(index, next)}
-                />
+        <Row stacked title={coloursTitle} description={t('background.settings.colour.add')}>
+          <GradientBar
+            label={coloursTitle}
+            stops={stops}
+            selected={selected.id}
+            onSelect={setSelectedId}
+            onAdd={add}
+            onMove={(id, at) => update(id, { at })}
+            onRemove={remove}
+          />
 
-                {colours.length > 2 && (
-                  <button
-                    type="button"
-                    aria-label={t('background.settings.colour.remove', { number: index + 1 })}
-                    onClick={() => change({ stops: spread(colours.filter((_, i) => i !== index)) })}
-                    className="grid size-8 cursor-pointer place-items-center rounded-[8px] border-0 bg-transparent p-0 text-[16px] text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    <XIcon />
-                  </button>
-                )}
-              </div>
-            ))}
+          <ColourPanel
+            key={selected.id}
+            label={t('background.settings.colour.number', {
+              number: inOrder(stops).indexOf(selected) + 1,
+              total: stops.length,
+            })}
+            value={selected.colour}
+            onChange={(colour) => update(selected.id, { colour })}
+          />
 
-            {colours.length < MAX_COLOURS && (
-              <Button
-                icon={<PlusIcon />}
-                label={t('background.settings.colour.add')}
-                onClick={() => change({ stops: spread([...colours, colours.at(-1)!]) })}
-              />
-            )}
+          <div className="flex flex-wrap items-center gap-2 pb-1">
+            <span className="me-1 text-[13px] text-muted-foreground">
+              {t('background.settings.colour.position')}
+            </span>
+
+            <NumberField
+              value={selected.at}
+              label={t('background.settings.colour.position')}
+              min={0}
+              max={100}
+              unit="%"
+              onChange={(at) => update(selected.id, { at })}
+            />
+
+            <IconButton
+              label={t('background.settings.colour.remove')}
+              disabled={stops.length <= MIN_STOPS}
+              onClick={() => remove(selected.id)}
+            >
+              <Trash2Icon />
+            </IconButton>
+
+            <IconButton
+              label={t('background.settings.colour.reverse')}
+              onClick={() => save(stops.map((stop) => ({ ...stop, at: 100 - stop.at })))}
+            >
+              <ArrowLeftRightIcon />
+            </IconButton>
           </div>
         </Row>
       )}
 
       {type === 'linear' && (
-        <Row title={t('background.settings.colour.angle')}>
-          <Slider
-            title={t('background.settings.colour.angle')}
+        <Row title={angleTitle}>
+          <AngleDial
+            label={angleTitle}
             value={angle}
-            onChange={(next) => change({ angle: next })}
-            min={0}
-            max={360}
-            unit="°"
+            onChange={(next) => save(stops, { angle: next })}
           />
         </Row>
       )}
