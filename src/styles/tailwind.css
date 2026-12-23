@@ -155,6 +155,115 @@
   }
 }
 
+@property --slider-fill {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@utility slider-range {
+  --slider-side: right;
+  --slider-fill: var(--foreground);
+  --slider-from: min(var(--progress), var(--hover, var(--progress)));
+  --slider-to: max(var(--progress), var(--hover, var(--progress)));
+  --slider-track: linear-gradient(
+    to var(--slider-side),
+    var(--slider-fill) var(--slider-from),
+    color-mix(in srgb, var(--slider-fill) 45%, var(--input)) var(--slider-from) var(--slider-to),
+    var(--input) var(--slider-to)
+  );
+
+  height: 20px;
+  margin: 0;
+  cursor: pointer;
+  appearance: none;
+  background: none;
+  transition: --slider-fill 150ms;
+
+  &:dir(rtl) {
+    --slider-side: left;
+  }
+
+  &:is(:hover, :active, :focus-visible):enabled {
+    --slider-fill: var(--brand);
+    --slider-thumb: 1;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  &::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--slider-track);
+  }
+
+  &::-moz-range-track {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--slider-track);
+  }
+
+  &::-webkit-slider-thumb {
+    box-sizing: border-box;
+    width: 14px;
+    height: 14px;
+    margin-top: -5px;
+    appearance: none;
+    border: 0;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 10%),
+      0 1px 4px rgb(0 0 0 / 40%);
+    opacity: var(--slider-thumb, 0);
+    scale: calc(0.4 + 0.6 * var(--slider-thumb, 0));
+    transition:
+      opacity 150ms,
+      scale 150ms;
+  }
+
+  &::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 14px;
+    height: 14px;
+    border: 0;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 10%),
+      0 1px 4px rgb(0 0 0 / 40%);
+    opacity: var(--slider-thumb, 0);
+    scale: calc(0.4 + 0.6 * var(--slider-thumb, 0));
+    transition:
+      opacity 150ms,
+      scale 150ms;
+  }
+
+  &:focus-visible::-webkit-slider-thumb {
+    box-shadow:
+      0 0 0 2px var(--card),
+      0 0 0 4px var(--ring);
+  }
+
+  &:focus-visible::-moz-range-thumb {
+    box-shadow:
+      0 0 0 2px var(--card),
+      0 0 0 4px var(--ring);
+  }
+
+  @media (hover: none) {
+    --slider-fill: var(--brand);
+    --slider-thumb: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
 @utility spinner {
   display: inline-block;
   width: 50px;

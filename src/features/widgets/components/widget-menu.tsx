@@ -1,12 +1,14 @@
 import { menuItem, menuList, menuSurface } from '@mue/ui/menu-styles';
 import { cn } from 'cn';
-import { PencilIcon, Trash2Icon, Undo2Icon } from 'lucide-react';
+import { CopyPlusIcon, PencilIcon, Trash2Icon, Undo2Icon } from 'lucide-react';
 import { ContextMenu } from 'radix-ui';
 import type { ReactElement } from 'react';
+import { navigate } from 'wouter/use-hash-location';
 import { useStore } from 'zustand';
 
 import { useT } from '@/lib/i18n';
 
+import { editorPath, isEditorPath } from '@/features/widgets/editor/route';
 import { widgetUndo } from '@/features/widgets/editor/undo';
 import { useWidgetActions } from '@/features/widgets/hooks';
 
@@ -16,8 +18,16 @@ type Props = { id: string; onEdit?: () => void; children: ReactElement };
 
 export function WidgetMenu({ id, onEdit, children }: Props) {
   const t = useT();
-  const { remove } = useWidgetActions();
+  const { duplicate, remove } = useWidgetActions();
   const canUndo = useStore(widgetUndo.steps, ({ past }) => past.length > 0);
+
+  const copy = () => {
+    const created = widgetUndo.run(() => duplicate(id));
+
+    if (created && isEditorPath(window.location.hash.slice(1))) {
+      navigate(editorPath(created), { replace: true });
+    }
+  };
 
   return (
     <ContextMenu.Root modal={false}>
@@ -31,6 +41,11 @@ export function WidgetMenu({ id, onEdit, children }: Props) {
               {t('common.actions.edit')}
             </ContextMenu.Item>
           )}
+
+          <ContextMenu.Item className={menuEntry} onSelect={copy}>
+            <CopyPlusIcon />
+            {t('widgets.settings.duplicate')}
+          </ContextMenu.Item>
 
           <ContextMenu.Item className={menuEntry} disabled={!canUndo} onSelect={widgetUndo.undo}>
             <Undo2Icon />

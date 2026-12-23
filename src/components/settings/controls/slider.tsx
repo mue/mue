@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type KeyboardEvent } from 'react';
+import { useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 
 import { useControl, type ControlProps } from '@/components/settings/controls/control';
 import { useT } from '@/lib/i18n';
@@ -13,10 +13,14 @@ type Props = Omit<ControlProps<number>, 'name'> & {
   unit?: string;
 };
 
-const thumb = [
-  '[&::-webkit-slider-thumb]:box-border [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-0 [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow-[0_0_0_1px_rgb(0_0_0/10%),0_1px_4px_rgb(0_0_0/40%)] [&::-webkit-slider-thumb]:transition-transform enabled:hover:[&::-webkit-slider-thumb]:scale-115',
-  '[&::-moz-range-thumb]:box-border [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-white [&::-moz-range-thumb]:shadow-[0_0_0_1px_rgb(0_0_0/10%),0_1px_4px_rgb(0_0_0/40%)] [&::-moz-range-thumb]:transition-transform enabled:hover:[&::-moz-range-thumb]:scale-115',
-].join(' ');
+const THUMB = 14;
+
+const hoverPosition = (event: PointerEvent<HTMLInputElement>) => {
+  const { left, width } = event.currentTarget.getBoundingClientRect();
+  const along = Math.min(1, Math.max(0, (event.clientX - left - THUMB / 2) / (width - THUMB)));
+
+  return getComputedStyle(event.currentTarget).direction === 'rtl' ? 1 - along : along;
+};
 
 export function Slider({
   name,
@@ -80,7 +84,11 @@ export function Slider({
         disabled={disabled}
         aria-label={title}
         style={{ '--progress': progress } as CSSProperties}
-        className={`m-0 h-1 min-w-0 flex-1 cursor-pointer appearance-none rounded-full bg-[linear-gradient(to_right,var(--brand)_var(--progress),var(--input)_var(--progress))] ring-offset-4 ring-offset-card focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 rtl:bg-[linear-gradient(to_left,var(--brand)_var(--progress),var(--input)_var(--progress))] ${thumb}`}
+        onPointerMove={(event) => {
+          event.currentTarget.style.setProperty('--hover', `${hoverPosition(event) * 100}%`);
+        }}
+        onPointerLeave={(event) => event.currentTarget.style.removeProperty('--hover')}
+        className="slider-range min-w-0 flex-1"
       />
 
       <label className="box-border flex h-9 w-[76px] shrink-0 cursor-text items-center rounded-[10px] bg-muted px-2.5 text-[14px]! text-muted-foreground tabular-nums ring-1 ring-transparent transition-shadow duration-150 focus-within:ring-2 focus-within:ring-ring hover:ring-border focus-within:hover:ring-ring">

@@ -3,7 +3,8 @@ import { toast } from 'sonner';
 import { useT } from '@/lib/i18n';
 
 import { postEvent } from '@/features/stats/api/stats';
-import { addWidget, findWidget, removeWidget } from '@/features/widgets/api/items';
+import { addWidget, duplicateWidget, findWidget, removeWidget } from '@/features/widgets/api/items';
+import { findSpace } from '@/features/widgets/editor/push';
 import type { WidgetType } from '@/features/widgets/settings';
 import { useWidgetNames } from '@/features/widgets/widget-types';
 
@@ -18,6 +19,17 @@ export function useWidgetActions() {
     return id;
   };
 
+  const duplicate = (id: string) => {
+    const copy = duplicateWidget(id);
+
+    if (copy) {
+      findSpace(copy);
+      postEvent('setting', `${findWidget(id)?.type} duplicated`);
+    }
+
+    return copy;
+  };
+
   const remove = (id: string) => {
     const type = findWidget(id)?.type;
     const name = nameOf(id);
@@ -30,5 +42,5 @@ export function useWidgetActions() {
     });
   };
 
-  return { add, remove };
+  return { add, duplicate, remove };
 }
