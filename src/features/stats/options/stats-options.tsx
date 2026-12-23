@@ -19,7 +19,7 @@ import {
   achievementText,
   type CheckedAchievement,
 } from '@/features/stats/api/achievements';
-import { clearEventLog } from '@/features/stats/api/event-log';
+import { clearEventLog } from '@/features/stats/api/history';
 import { initialProgress } from '@/features/stats/api/progress';
 import { useStore } from 'zustand';
 import { statsStore } from '@/features/stats/api/store';

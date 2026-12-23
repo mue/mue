@@ -1,6 +1,6 @@
 import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { clearEventLog, getEvents, getSessions, logEvent } from '@/features/stats/api/event-log';
+import { clearEventLog, getEvents, getSessions, logEvent } from '@/features/stats/api/history';
 
 beforeEach(() => clearEventLog());
 

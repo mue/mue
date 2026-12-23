@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowDownIcon, ArrowUpIcon } from 'lucide-react';
 import { useT } from '@/lib/i18n';
-import { getSessions, type Session } from '@/features/stats/api/event-log';
+import { getSessions, type Session } from '@/features/stats/api/history';
 
 const COLUMNS = [
   ['startTime', 'start'],

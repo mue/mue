@@ -3,7 +3,7 @@ import { t } from '@/lib/i18n';
 import { getAppState } from '@/lib/app-state';
 import { statsStore, type StatsData } from '@/features/stats/api/store';
 import { achievementText, newAchievements } from '@/features/stats/api/achievements';
-import { logEvent } from '@/features/stats/api/event-log';
+import { logEvent } from '@/features/stats/api/history';
 import {
   addXp,
   initialProgress,

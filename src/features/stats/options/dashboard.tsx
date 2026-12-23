@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { cn } from 'cn';
 import { useT } from '@/lib/i18n';
 import { formatNumber } from '@/utils/format-number';
-import { getEvents, type StatsEvent } from '@/features/stats/api/event-log';
+import { getEvents, type StatsEvent } from '@/features/stats/api/history';
 import type { StatsProgress } from '@/features/stats/api/progress';
 
 const RANGES = ['today', 'yesterday', 'week', 'month', 'year'] as const;
