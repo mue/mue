@@ -215,10 +215,6 @@
       "title": "Barra de búsqueda"
     },
     "widget": {
-      "apps": {
-        "empty": "No hay enlaces de aplicaciones encontrados",
-        "title": "Aplicaciones"
-      },
       "maximise": "Ver",
       "refresh": "Recargar"
     }

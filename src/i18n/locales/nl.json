@@ -137,20 +137,12 @@
   },
   "navbar": {
     "settings": {
-      "apps": {
-        "description": "Maak een snelkoppeling van je andere vaak gebruikte websites."
-      },
       "refresh": {
         "description": "Kies wat vernieuwd wordt als je op de vernieuw knop klikt"
       }
     },
     "widget": {
-      "apps": {
-        "empty": "Geen app-links gevonden",
-        "title": "Applicaties"
-      },
       "maximise": "Weergave",
-      "pin": "Vastzetten",
       "refresh": "Vernieuw"
     }
   },
@@ -183,6 +175,7 @@
       "edit": "Bewerk Koppeling",
       "name": "Naam",
       "new": "Nieuwe Koppeling",
+      "pin": "Vastzetten",
       "url_error": "URL moet worden opgegeven"
     }
   },

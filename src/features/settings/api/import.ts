@@ -3,7 +3,7 @@ import { toast } from 'sonner';
 import { t } from '@/lib/i18n';
 import { settingsStore } from '@/lib/settings';
 import { fromLegacy, isLegacyExport, stringify } from '@/lib/settings/legacy';
-import { moveNavbarLists } from '@/lib/settings/navbar-lists';
+import { withNavbarLists } from '@/lib/settings/navbar-lists';
 import { requestNewBackground, requestNewQuote } from '@/lib/ui';
 
 import { libraryStore } from '@/features/marketplace/library';
@@ -28,14 +28,6 @@ function fromLegacyExport(content: Record<string, unknown>): Backup {
     library: group(values, 'library'),
     stats: group(values, 'stats'),
   };
-}
-
-function withNavbarLists(settings: object) {
-  const values = Object.fromEntries(
-    Object.entries(settings).map(([section, value]) => [`settings:${section}`, value]),
-  );
-
-  return { ...settings, ...group(moveNavbarLists(values), 'settings') };
 }
 
 export function importSettings(json: string, initial = false) {

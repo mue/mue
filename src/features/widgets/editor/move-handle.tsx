@@ -5,9 +5,10 @@ import { createPortal } from 'react-dom';
 import { navigate } from 'wouter/use-hash-location';
 
 import { useT } from '@/lib/i18n';
+import { settingsStore } from '@/lib/settings';
 
 import type { Rect } from '@/features/widgets/api/geometry';
-import { useShownWidgets } from '@/features/widgets/api/items';
+import { isShownAsButton, useShownWidgets } from '@/features/widgets/api/items';
 import { measureWidget, widgetElement } from '@/features/widgets/editor/measure';
 import { MoveGuides } from '@/features/widgets/editor/move-guides';
 import { editorPath } from '@/features/widgets/editor/route';
@@ -70,7 +71,10 @@ export default function MoveHandle() {
   const rect = drag?.rect ?? target?.rect;
 
   const targetAt = (x: number, y: number): Target | null => {
-    const near = shown.flatMap((widget) => {
+    const state = settingsStore.getState();
+    const movable = shown.filter((widget) => !isShownAsButton(state, widget));
+
+    const near = movable.flatMap((widget) => {
       const { id } = widget;
       const box = measureWidget(id);
       const reach = !box ? 0 : isPlainText(widget) ? box.height : Math.min(INSIDE, box.height / 2);

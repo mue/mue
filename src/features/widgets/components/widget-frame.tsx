@@ -10,7 +10,7 @@ import { SearchMenu } from '@/features/search/search-menu';
 import { TodoMenu } from '@/features/todo/todo-menu';
 import { keepsBrowserMenu } from '@/features/widgets/api/browser-menu';
 import { besideNavbar, clearOfControls, placementStyle } from '@/features/widgets/api/geometry';
-import { columnOf, isSide } from '@/features/widgets/api/items';
+import { columnOf, isSide, useShownAsButton } from '@/features/widgets/api/items';
 import { CardMenu } from '@/features/widgets/components/card-menu';
 import { dragOffset } from '@/features/widgets/components/drag-offset';
 import { WidgetMenu } from '@/features/widgets/components/widget-menu';
@@ -35,8 +35,9 @@ const seen = new Set<string>();
 type Props = { item: WidgetItem; editing: boolean; children: ReactNode };
 
 export function WidgetFrame({ item, editing, children }: Props) {
-  const { id, type, position, width, height, settings } = item;
+  const { id, type, position, height, settings } = item;
   const controls = useSetting('widgets.controls');
+  const width = useShownAsButton(item) ? null : item.width;
 
   const [moved] = useState(() => seen.has(id));
 

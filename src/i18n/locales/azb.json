@@ -226,9 +226,6 @@
   },
   "navbar": {
     "settings": {
-      "apps": {
-        "description": "Tez-tez istifadə etdiyiniz digər veb saytların qısa yolunu yaradın."
-      },
       "hover": "Yalnız hover zamanı göstər",
       "refresh": {
         "description": "Yenilə düyməsini kliklədiyiniz zaman nəyin yenilənəcəyini seçin",
@@ -242,12 +239,7 @@
       "widgets": "Navigasiya Vidjetləri"
     },
     "widget": {
-      "apps": {
-        "empty": "Tətbiq linkləri tapılmadı",
-        "title": "Tətbiqlər"
-      },
       "maximise": "Maksimallaşdır",
-      "pin": "Sanca",
       "refresh": "Yenilə"
     }
   },
@@ -284,6 +276,7 @@
       "edit": "Linki redaktə et",
       "name": "Ad",
       "new": "Yeni Link",
+      "pin": "Sanca",
       "url_error": "URL göstərilməlidir"
     }
   },

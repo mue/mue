@@ -60,7 +60,6 @@ function RefreshActions() {
 
 const BUTTONS = {
   maximise: { setting: 'navbar.maximise', title: 'navbar.widget.maximise', actions: null },
-  apps: { setting: 'navbar.apps.enabled', title: 'navbar.widget.apps.title', actions: null },
   refresh: {
     setting: 'navbar.refresh',
     title: 'navbar.widget.refresh',

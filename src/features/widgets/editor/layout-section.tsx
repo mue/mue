@@ -15,6 +15,7 @@ import {
   isSide,
   moveToColumn,
   updateWidget,
+  useShownAsButton,
   useShownWidgets,
 } from '@/features/widgets/api/items';
 import { measureWidget, screenSize } from '@/features/widgets/editor/measure';
@@ -29,6 +30,7 @@ export function LayoutSection({ item }: { item: WidgetItem }) {
   const t = useT();
   const shown = useShownWidgets();
   const nameOf = useWidgetNames();
+  const button = useShownAsButton(item);
   const { id, type, position, width, height } = item;
 
   const side = columnOf(item);
@@ -103,7 +105,7 @@ export function LayoutSection({ item }: { item: WidgetItem }) {
 
       <PositionRows id={id} position={position} />
 
-      {WIDGET_TYPES[type].resizableWidth && (
+      {WIDGET_TYPES[type].resizableWidth && !button && (
         <div className="flex gap-2 px-3 py-2">
           <NumberField
             label={t('widgets.editor.width')}

@@ -1,5 +1,6 @@
 import { settingsStore } from '@/lib/settings';
 import { legacySettings, stringify } from '@/lib/settings/legacy';
+import { withNavbarLists } from '@/lib/settings/navbar-lists';
 import { requestNewBackground, requestNewQuote } from '@/lib/ui';
 
 import type { PackHandler } from '@/features/marketplace/api/types';
@@ -18,11 +19,13 @@ export const settingsHandler: PackHandler = {
     const preset = legacySettings(stringify(pack.settings ?? {}));
 
     settingsStore.replace(
-      Object.fromEntries(
-        Object.entries(current).map(([section, value]) => [
-          section,
-          { ...value, ...(preset[section as keyof typeof preset] ?? {}) },
-        ]),
+      withNavbarLists(
+        Object.fromEntries(
+          Object.entries(current).map(([section, value]) => [
+            section,
+            { ...value, ...(preset[section as keyof typeof preset] ?? {}) },
+          ]),
+        ),
       ),
     );
 
@@ -34,7 +37,7 @@ export const settingsHandler: PackHandler = {
     const { presetBackup } = getLibrary();
 
     if (presetBackup) {
-      settingsStore.replace(presetBackup);
+      settingsStore.replace(withNavbarLists(presetBackup));
     }
 
     updateLibrary({ presetBackup: null });

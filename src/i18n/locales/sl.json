@@ -226,9 +226,6 @@
   },
   "navbar": {
     "settings": {
-      "apps": {
-        "description": "Ustvarite bližnjico do drugih pogosto uporabljenih spletnih mest."
-      },
       "hover": "Prikaži samo ob prehodu miške",
       "refresh": {
         "description": "Izberite, kaj se osveži, ko kliknete gumb za osvežitev",
@@ -242,12 +239,7 @@
       "widgets": "Pripomočki navigacijske vrstice"
     },
     "widget": {
-      "apps": {
-        "empty": "Ni najdenih povezav do aplikacij",
-        "title": "Aplikacije"
-      },
       "maximise": "Povečaj",
-      "pin": "Pripni",
       "refresh": "Osveži"
     }
   },
@@ -284,6 +276,7 @@
       "edit": "Uredi povezavo",
       "name": "Ime",
       "new": "Nova povezava",
+      "pin": "Pripni",
       "url_error": "Vnesite URL"
     }
   },

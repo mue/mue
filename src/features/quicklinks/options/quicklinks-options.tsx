@@ -4,6 +4,7 @@ import { useState } from 'react';
 
 import { panelRows } from '@/components/classes';
 import { AddModal } from '@/components/modals/add-modal';
+import { Segmented } from '@/components/settings/controls/segmented';
 import { Group } from '@/components/settings/group';
 import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
 import { Row } from '@/components/settings/row';
@@ -19,7 +20,11 @@ import { getTitleFromUrl } from '@/utils/get-title-from-url';
 import { isValidUrl } from '@/utils/is-valid-url';
 import { withProtocol } from '@/utils/with-protocol';
 
+import { AppLinks } from '@/features/quicklinks/options/app-links';
+import { subPages } from '@/features/quicklinks/options/quicklinks-subpages';
+import type { SectionProps } from '@/features/settings/settings';
 import { postEvent } from '@/features/stats/api/stats';
+import { WidgetHeader } from '@/features/widgets/options/widget-header';
 
 type Link = {
   key: string;
@@ -28,9 +33,6 @@ type Link = {
   icon?: string;
   [field: string]: unknown;
 };
-import { subPages } from '@/features/quicklinks/options/quicklinks-subpages';
-import type { SectionProps } from '@/features/settings/settings';
-import { WidgetHeader } from '@/features/widgets/options/widget-header';
 
 export function QuickLinksOptions({
   currentSubSection,
@@ -44,6 +46,7 @@ export function QuickLinksOptions({
   const links = (Array.isArray(stored) ? stored : []) as Link[];
 
   const enabled = useSetting('quicklinks.enabled');
+  const showTitle = t('quicklinks.settings.show.title');
 
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<Link | null>(null);
@@ -81,7 +84,7 @@ export function QuickLinksOptions({
     }
 
     if (iconType === 'custom_url' && icon.length > 0 && !isValidUrl(icon)) {
-      setIconError(t('quicklinks.widget.url_error'));
+      setIconError(t('quicklinks.widget.icon_error'));
       return;
     }
 
@@ -201,7 +204,20 @@ export function QuickLinksOptions({
           </Sortable>
         )}
 
+        <AppLinks />
+
         <Group>
+          <Row title={showTitle}>
+            <Segmented
+              label={showTitle}
+              name="quicklinks.show"
+              options={(['page', 'button'] as const).map((value) => ({
+                value,
+                label: t(`quicklinks.settings.show.options.${value}`),
+              }))}
+            />
+          </Row>
+
           {(
             [
               ['appearance', 'appearance'],

@@ -217,9 +217,6 @@
   },
   "navbar": {
     "settings": {
-      "apps": {
-        "description": "Créez un raccourci de vos autres sites Web couramment utilisés."
-      },
       "hover": "Afficher uniquement au survol",
       "refresh": {
         "description": "Choisissez ce qui est actualisé lorsque vous cliquez sur le bouton d'actualisation",
@@ -232,12 +229,7 @@
       "widgets": "Widgets de la barre de navigation"
     },
     "widget": {
-      "apps": {
-        "empty": "Aucun lien d'application trouvé",
-        "title": "Applications"
-      },
       "maximise": "Agrandir",
-      "pin": "Épingler",
       "refresh": "Rafraîchir"
     }
   },
@@ -271,6 +263,7 @@
       "edit": "Modifier le lien",
       "name": "Nom",
       "new": "Nouveau lien",
+      "pin": "Épingler",
       "url_error": "L'URL est obligatoire"
     }
   },

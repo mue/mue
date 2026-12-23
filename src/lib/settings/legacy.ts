@@ -1,10 +1,12 @@
 import { normalizeLanguage } from '@/lib/i18n';
 import { read, schema, type Settings } from '@/lib/settings';
+import { moveNavbarApps } from '@/lib/settings/navbar-apps';
 import type { StoredValues } from '@/lib/storage/backend';
 
 import { importBackgrounds } from '@/features/background/api/custom-background-db';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import type { QuickLink } from '@/features/quicklinks/api/types';
+import { upgradeLinks } from '@/features/quicklinks/api/upgrade-links';
 import { embedSettings, widgetSettings, type WidgetItem } from '@/features/widgets/settings';
 
 type Flat = Record<string, string>;
@@ -193,26 +195,7 @@ function upgradeQuickLinks(flat: Flat): QuickLink[] {
     return links;
   }
 
-  const now = Date.now();
-
-  return links.map((item, index) => ({
-    ...item,
-    iconType: item.icon ? 'custom_url' : 'auto',
-    iconData: null,
-    iconFallbacks: [],
-    groupId: null,
-    order: index,
-    bookmarkId: null,
-    bookmarkSource: null,
-    lastSynced: null,
-    syncEnabled: true,
-    customColor: null,
-    hideLabel: false,
-    createdAt: now,
-    updatedAt: now,
-    accessCount: 0,
-    lastAccessed: null,
-  }));
+  return upgradeLinks(links);
 }
 
 type LegacyEmbed = {
@@ -442,7 +425,7 @@ export function fromLegacy(flat: Flat): StoredValues {
     'state:quote:favourite': favouriteQuote(flat.favouriteQuote),
   });
 
-  return values;
+  return { ...values, ...moveNavbarApps(values) };
 }
 
 export const stringify = (values: Record<string, unknown>): Flat => {

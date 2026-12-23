@@ -216,9 +216,6 @@
   },
   "navbar": {
     "settings": {
-      "apps": {
-        "description": "Crie um atalho de seus outros sites comumente usados."
-      },
       "hover": "Exibir apenas ao passar o mouse",
       "refresh": {
         "description": "Escolha o que é atualizado quando clica no botão de atualização",
@@ -231,12 +228,7 @@
       "title": "Barra de navegação"
     },
     "widget": {
-      "apps": {
-        "empty": "Nenhum link encontrado",
-        "title": "Aplicações"
-      },
       "maximise": "Maximizar",
-      "pin": "Fixar",
       "refresh": "Atualizar"
     }
   },
@@ -272,6 +264,7 @@
     "widget": {
       "name": "Nome",
       "new": "Nova ligação",
+      "pin": "Fixar",
       "url_error": "Forneça uma URL"
     }
   },

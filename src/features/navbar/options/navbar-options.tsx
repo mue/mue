@@ -1,4 +1,4 @@
-import { LayoutGridIcon, MaximizeIcon, MoveIcon, RefreshCwIcon } from 'lucide-react';
+import { MaximizeIcon, MoveIcon, RefreshCwIcon } from 'lucide-react';
 import { navigate } from 'wouter/use-hash-location';
 
 import { Dropdown } from '@/components/settings/controls/dropdown';
@@ -11,14 +11,12 @@ import { Button } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
-import { AppsOptions } from '@/features/navbar/options/apps-options';
 import { NavbarPreview } from '@/features/navbar/options/navbar-preview';
 import { editorPath } from '@/features/widgets/editor/route';
 
 export function NavbarOptions() {
   const t = useT();
   const maximise = useSetting('navbar.maximise');
-  const apps = useSetting('navbar.apps.enabled');
   const refresh = useSetting('navbar.refresh');
 
   const title = t('navbar.settings.title');
@@ -28,7 +26,6 @@ export function NavbarOptions() {
 
   const icons = [
     maximise && <MaximizeIcon key="maximise" />,
-    apps && <LayoutGridIcon key="apps" />,
     refresh && <RefreshCwIcon key="refresh" />,
   ].filter(Boolean);
 
@@ -53,13 +50,6 @@ export function NavbarOptions() {
           title={t('navbar.widget.maximise')}
         />
 
-        <SwitchRow
-          name="navbar.apps.enabled"
-          icon={<LayoutGridIcon />}
-          title={t('navbar.widget.apps.title')}
-          description={t('navbar.settings.apps.description')}
-        />
-
         <Row
           icon={<RefreshCwIcon />}
           title={refreshTitle}
@@ -81,8 +71,6 @@ export function NavbarOptions() {
           <Switch name="navbar.refresh" label={refreshTitle} />
         </Row>
       </Group>
-
-      {apps && <AppsOptions />}
 
       <Group>
         <SwitchRow name="navbar.hover" title={t('navbar.settings.hover')} />

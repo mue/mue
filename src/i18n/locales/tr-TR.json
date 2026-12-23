@@ -227,9 +227,6 @@
   },
   "navbar": {
     "settings": {
-      "apps": {
-        "description": "Sık kullandığınız diğer web sitelerinin kısayollarını oluşturun."
-      },
       "hover": "Yalnızca fareyle üzerine gelindiğinde göster.",
       "refresh": {
         "description": "Yenile düğmesine tıkladığınızda yenilenecek öğeleri seçin.",
@@ -243,12 +240,7 @@
       "widgets": "Gezinme Çubuğu Araçları"
     },
     "widget": {
-      "apps": {
-        "empty": "Uygulama bağlantısı bulunamadı",
-        "title": "Uygulamalar"
-      },
       "maximise": "Arka Planı Görüntüle",
-      "pin": "Tuttur",
       "refresh": "Yenile"
     }
   },
@@ -285,6 +277,7 @@
       "edit": "Bağlantıyı Düzenle",
       "name": "İsim",
       "new": "Yeni Bağlantı",
+      "pin": "Tuttur",
       "url_error": "URL sağlanmalıdır"
     }
   },

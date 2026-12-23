@@ -226,9 +226,6 @@
   },
   "navbar": {
     "settings": {
-      "apps": {
-        "description": "Digər tez-tez istifadə etdiyiniz veb saytların qısayolunu yaradın."
-      },
       "hover": "Yalnız üzərində dayandıqda göstər",
       "refresh": {
         "description": "Yenilə düyməsinə kliklədiyiniz zaman nəyi yeniləmək istədiyinizi seçin",
@@ -242,12 +239,7 @@
       "widgets": "Naviqasiya Vidjetləri"
     },
     "widget": {
-      "apps": {
-        "empty": "Tətbiq keçidləri tapılmadı",
-        "title": "Tətbiqlər"
-      },
       "maximise": "Maksimallaşdır",
-      "pin": "Sancaqla",
       "refresh": "Yenilə"
     }
   },
@@ -284,6 +276,7 @@
       "edit": "Keçidi Redaktə et",
       "name": "Ad",
       "new": "Yeni Keçid",
+      "pin": "Sancaqla",
       "url_error": "URL göstərilməlidir"
     }
   },

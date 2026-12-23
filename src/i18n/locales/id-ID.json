@@ -161,9 +161,6 @@
   },
   "navbar": {
     "settings": {
-      "apps": {
-        "description": "Buat sebuah pintasan untuk situs yang umum kamu gunakan lainnya."
-      },
       "hover": "Tampilkan ketika hover",
       "refresh": {
         "options": {
@@ -174,12 +171,7 @@
       }
     },
     "widget": {
-      "apps": {
-        "empty": "Link aplikasi tidak ditemukan",
-        "title": "Aplikasi"
-      },
       "maximise": "Layar Penuh",
-      "pin": "Sematkan",
       "refresh": "Muat Ulang"
     }
   },
@@ -204,6 +196,7 @@
     "widget": {
       "name": "Nama",
       "new": "Pranala Baru",
+      "pin": "Sematkan",
       "url_error": "Harap cantumkan URL"
     }
   },

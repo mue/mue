@@ -210,9 +210,6 @@
   },
   "navbar": {
     "settings": {
-      "apps": {
-        "description": "Erstellen Sie eine Verknüpfung Ihrer anderen häufig verwendeten Websites."
-      },
       "hover": "Nur beim Hovern anzeigen",
       "refresh": {
         "description": "Wählen Sie aus, was aktualisiert werden soll, wenn Sie auf die Schaltfläche \"Aktualisieren\" klicken",
@@ -225,11 +222,7 @@
       "title": "Navigationsleiste"
     },
     "widget": {
-      "apps": {
-        "empty": "Keine App Links gefunden"
-      },
       "maximise": "Vollbild",
-      "pin": "Pinn",
       "refresh": "Neuladen"
     }
   },
@@ -264,6 +257,7 @@
     },
     "widget": {
       "new": "Neuer Link",
+      "pin": "Pinn",
       "url_error": "Muss eine URL angeben"
     }
   },

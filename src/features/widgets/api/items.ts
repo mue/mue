@@ -60,6 +60,14 @@ export function useShownWidgets() {
   );
 }
 
+export const isShownAsButton = (state: Settings, { id, type }: WidgetItem) => {
+  return type === 'quicklinks' && readScoped(state, 'quicklinks.show', id) === 'button';
+};
+
+export const useShownAsButton = (item: WidgetItem | undefined) => {
+  return useStore(settingsStore, (state) => item !== undefined && isShownAsButton(state, item));
+};
+
 export const findWidget = (id: string | null | undefined) => {
   return items().find((item) => item.id === id);
 };

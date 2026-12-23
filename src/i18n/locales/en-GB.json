@@ -495,10 +495,7 @@
   },
   "navbar": {
     "settings": {
-      "apps": {
-        "description": "Create a shortcut of your other commonly used websites."
-      },
-      "description": "Apps, refresh and full page view",
+      "description": "Refresh and full page view",
       "hover": "Only display on hover",
       "refresh": {
         "description": "Choose what is refreshed when you click the refresh button",
@@ -512,10 +509,6 @@
       "widgets": "Navbar widgets"
     },
     "widget": {
-      "apps": {
-        "empty": "No app links found",
-        "title": "Apps"
-      },
       "maximise": "Maximise",
       "menu": {
         "new_background": "New background",
@@ -524,7 +517,6 @@
         "reload": "Reload page",
         "settings": "Navbar settings"
       },
-      "pin": "Pin",
       "refresh": "Refresh"
     }
   },
@@ -579,6 +571,11 @@
     },
     "settings": {
       "add_link": "Add link",
+      "app_links": {
+        "description_one": "Apps is now part of quick links. Add your {count} saved link to this widget.",
+        "description_other": "Apps is now part of quick links. Add your {count} saved links to this widget.",
+        "title": "Links from Apps"
+      },
       "appearance": {
         "description": "Customise style and layout of quick links",
         "title": "Appearance"
@@ -655,6 +652,13 @@
         "description": "Organise links into groups",
         "title": "Organisation"
       },
+      "show": {
+        "options": {
+          "button": "Behind a button",
+          "page": "On the page"
+        },
+        "title": "Show"
+      },
       "style": {
         "options": {
           "icon": "Icon",
@@ -678,6 +682,7 @@
       "name": "Name",
       "name_placeholder": "Enter link name (optional)",
       "new": "New link",
+      "pin": "Pin",
       "suggested": "Suggested: {name}",
       "url": "URL",
       "url_error": "Must provide URL",

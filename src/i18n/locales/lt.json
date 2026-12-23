@@ -226,9 +226,6 @@
   },
   "navbar": {
     "settings": {
-      "apps": {
-        "description": "Sukurkite nuorodas į kitas dažnai naudojamas svetaines."
-      },
       "hover": "Rodyti tik užvedus pelę",
       "refresh": {
         "description": "Pasirinkite, kas atnaujinama, kai spaudžiate atnaujinimo mygtuką",
@@ -242,12 +239,7 @@
       "widgets": "Naršymo juostos valdikliai"
     },
     "widget": {
-      "apps": {
-        "empty": "Nerasta programų nuorodų",
-        "title": "Programos"
-      },
       "maximise": "Padidinti",
-      "pin": "Prisegti",
       "refresh": "Atnaujinti"
     }
   },
@@ -284,6 +276,7 @@
       "edit": "Redaguoti nuorodą",
       "name": "Pavadinimas",
       "new": "Nauja nuoroda",
+      "pin": "Prisegti",
       "url_error": "Būtina įvesti URL"
     }
   },

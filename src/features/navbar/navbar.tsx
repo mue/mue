@@ -2,7 +2,6 @@ import { cn } from 'cn';
 
 import { useSetting } from '@/lib/settings';
 
-import { Apps } from '@/features/navbar/components/apps';
 import { Maximise } from '@/features/navbar/components/maximise';
 import { NavbarMenu } from '@/features/navbar/components/navbar-menu';
 import { Refresh } from '@/features/navbar/components/refresh';
@@ -13,7 +12,6 @@ export function Navbar() {
   const hover = useSetting('navbar.hover');
   const view = useSetting('navbar.maximise');
   const background = useSetting('background.enabled');
-  const apps = useSetting('navbar.apps.enabled');
   const refresh = useSetting('navbar.refresh');
 
   const { open: editing } = useEditorRoute();
@@ -34,12 +32,6 @@ export function Navbar() {
         {view && background && (
           <NavbarMenu button="maximise">
             <Maximise />
-          </NavbarMenu>
-        )}
-
-        {apps && (
-          <NavbarMenu button="apps">
-            <Apps />
           </NavbarMenu>
         )}
 

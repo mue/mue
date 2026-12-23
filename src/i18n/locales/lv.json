@@ -226,9 +226,6 @@
   },
   "navbar": {
     "settings": {
-      "apps": {
-        "description": "Izveidojiet saīsni uz citām bieži lietotajām vietnēm."
-      },
       "hover": "Rādīt tikai, kad kursors ir virs",
       "refresh": {
         "description": "Izvēlieties, kas tiek atsvaidzināts, kad noklikšķināt uz atsvaidzināšanas pogas",
@@ -242,12 +239,7 @@
       "widgets": "Navigācijas joslas logrīki"
     },
     "widget": {
-      "apps": {
-        "empty": "Nav atrasta neviena lietotnes saite",
-        "title": "Lietotnes"
-      },
       "maximise": "Maksimizēt",
-      "pin": "Piespraust",
       "refresh": "Atsvaidzināt"
     }
   },
@@ -284,6 +276,7 @@
       "edit": "Rediģēt saiti",
       "name": "Nosaukums",
       "new": "Jauna saite",
+      "pin": "Piespraust",
       "url_error": "Jānorāda URL"
     }
   },

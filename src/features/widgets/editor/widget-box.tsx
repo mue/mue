@@ -4,7 +4,7 @@ import type { KeyboardEvent, PointerEvent } from 'react';
 import { useT } from '@/lib/i18n';
 
 import { edgesOf, type Rect } from '@/features/widgets/api/geometry';
-import { anchorOf } from '@/features/widgets/api/items';
+import { anchorOf, useShownAsButton } from '@/features/widgets/api/items';
 import { WidgetMenu } from '@/features/widgets/components/widget-menu';
 import type { WidgetItem } from '@/features/widgets/settings';
 import { WIDGET_TYPES } from '@/features/widgets/widget-types';
@@ -26,7 +26,7 @@ type Props = {
 
 const SIDES = { start: [1], middle: [-1, 1], end: [-1] } as const;
 
-function handlesFor(item: WidgetItem): Handle[] {
+function handlesFor(item: WidgetItem, resizableWidth: boolean): Handle[] {
   const { type } = item;
 
   if (type === 'group') {
@@ -39,7 +39,7 @@ function handlesFor(item: WidgetItem): Handle[] {
 
   return [
     ...columns.flatMap((x) => rows.map((y) => ({ x, y }))),
-    ...(WIDGET_TYPES[type].resizableWidth ? columns.map((x) => ({ x, y: 0 as const })) : []),
+    ...(resizableWidth ? columns.map((x) => ({ x, y: 0 as const })) : []),
     ...(type === 'embed' ? rows.map((y) => ({ x: 0 as const, y })) : []),
   ];
 }
@@ -69,6 +69,9 @@ export function WidgetBox({
   onSelect,
 }: Props) {
   const t = useT();
+  const asButton = useShownAsButton(item);
+
+  const resizableWidth = item !== undefined && WIDGET_TYPES[item.type].resizableWidth && !asButton;
 
   const button = (
     <button
@@ -133,7 +136,7 @@ export function WidgetBox({
       {item &&
         selected &&
         !dragging &&
-        handlesFor(item).map((handle) => (
+        handlesFor(item, resizableWidth).map((handle) => (
           <button
             key={`${handle.x},${handle.y}`}
             type="button"

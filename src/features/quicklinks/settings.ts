@@ -4,7 +4,10 @@ import type { QuickLink } from '@/features/quicklinks/api/types';
 export const quicklinksSettings = {
   enabled: false,
   zoom: 100,
+  show: 'page' as 'page' | 'button',
+  pinned: false,
   links: [] as QuickLink[],
+  appLinks: [] as QuickLink[],
   groups: [] as QuickLinkGroup[],
   style: 'icon',
   tooltip: true,

@@ -226,9 +226,6 @@
   },
   "navbar": {
     "settings": {
-      "apps": {
-        "description": "Loo otsetee oma teistele sageli kasutatavatele veebisaitidele."
-      },
       "hover": "Kuva ainult hiirega üle liikudes",
       "refresh": {
         "description": "Vali, mida värskendatakse, kui klõpsad värskendamisnuppu",
@@ -242,12 +239,7 @@
       "widgets": "Navigatsiooniriba vidinad"
     },
     "widget": {
-      "apps": {
-        "empty": "Rakenduste linke ei leitud",
-        "title": "Rakendused"
-      },
       "maximise": "Suurenda",
-      "pin": "Kinnita",
       "refresh": "Värskenda"
     }
   },
@@ -284,6 +276,7 @@
       "edit": "Muuda linki",
       "name": "Nimi",
       "new": "Uus link",
+      "pin": "Kinnita",
       "url_error": "URL peab olema määratud"
     }
   },

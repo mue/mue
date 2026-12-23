@@ -1,3 +1,4 @@
+import { moveNavbarApps } from '@/lib/settings/navbar-apps';
 import type { StoredValues } from '@/lib/storage/backend';
 
 import { widgetSettings, type WidgetItem } from '@/features/widgets/settings';
@@ -7,7 +8,7 @@ type NavbarLists = {
   todo?: { enabled?: boolean; items?: unknown[] };
 };
 
-export function moveNavbarLists(values: StoredValues): StoredValues {
+function moveLists(values: StoredValues): StoredValues {
   const { notes, todo } = (values['settings:navbar'] ?? {}) as NavbarLists;
   const items = (values['settings:widgets'] as { items?: WidgetItem[] } | undefined)?.items;
   const moved: StoredValues = {};
@@ -32,4 +33,22 @@ export function moveNavbarLists(values: StoredValues): StoredValues {
   }
 
   return moved;
+}
+
+export function moveNavbarLists(values: StoredValues): StoredValues {
+  const lists = moveLists(values);
+
+  return { ...lists, ...moveNavbarApps({ ...values, ...lists }) };
+}
+
+export function withNavbarLists(settings: object) {
+  const values = Object.fromEntries(
+    Object.entries(settings).map(([section, value]) => [`settings:${section}`, value]),
+  );
+
+  const moved = Object.entries(moveNavbarLists(values)).map(([key, value]) => {
+    return [key.slice('settings:'.length), value];
+  });
+
+  return { ...settings, ...Object.fromEntries(moved) };
 }

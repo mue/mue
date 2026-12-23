@@ -4,15 +4,16 @@ import type { ComponentProps } from 'react';
 import { Hint } from '@/components/ui/hint';
 import { useSetting } from '@/lib/settings';
 
-export function useNavbarButton() {
+export function useGlassButton(zoom: number) {
   const plain = useSetting('app.widgetStyle') === 'legacy';
-  const zoom = useSetting('navbar.zoom');
 
   return {
     className: plain ? 'glass-button-plain' : 'glass-button',
     style: { fontSize: `${(zoom / 100) * 1.2}rem` },
   };
 }
+
+export const useNavbarButton = () => useGlassButton(useSetting('navbar.zoom'));
 
 export function NavbarButton({
   label,
