@@ -103,8 +103,7 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
   };
 
   const changeSection = (section: string, sectionName: string, chosen = false) => {
-    const sameSection = currentSectionName === '' || currentSectionName === sectionName;
-    const subSection = sameSection && !chosen ? currentSubSection : null;
+    const subSection = chosen ? null : currentSubSection;
 
     setCurrentSection(section);
     setCurrentSectionName(sectionName);

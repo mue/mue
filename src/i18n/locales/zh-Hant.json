@@ -127,10 +127,7 @@
     },
     "header": {
       "more_info": "更多資訊",
-      "report_issue": "報告問題",
-      "size": {
-        "description": "滑桿控制小部件的大小"
-      }
+      "report_issue": "報告問題"
     },
     "reminder": {
       "message": "為了使所有變更生效，必須重新整理頁面。",
@@ -150,7 +147,6 @@
         "title": "類比"
       },
       "digital": {
-        "description": "變更數位時鐘的外觀",
         "options": {
           "twelve_hour": "12 小時制",
           "twenty_four_hour": "24 小時制"
@@ -161,7 +157,6 @@
       "percentage_complete": "完成百分比",
       "title": "時間",
       "type": {
-        "description": "選擇是否以數位格式、類比格式或當天完成百分比顯示時間",
         "title": "類型"
       },
       "vertical_clock": {

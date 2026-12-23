@@ -4,6 +4,7 @@ import { Popover as PopoverPrimitive } from 'radix-ui';
 import { useState } from 'react';
 import { DayPicker } from 'react-day-picker';
 
+import { menuChevron, menuContent, menuField } from '@/components/settings/controls/menu-classes';
 import { useLanguage, useT } from '@/lib/i18n';
 
 type Props = {
@@ -21,7 +22,7 @@ const firstWeekday = (locale: string) => {
 };
 
 const navButton =
-  'flex cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-1 text-glass-muted transition-all duration-200 hover:bg-modal-active hover:text-glass-foreground [&_svg]:text-[1.25rem]';
+  'flex cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-1 text-muted-foreground transition-all duration-200 hover:bg-secondary hover:text-foreground [&_svg]:text-[18px]';
 
 export function DatePicker({ value, onChange, hideYear, className }: Props) {
   const t = useT();
@@ -42,10 +43,7 @@ export function DatePicker({ value, onChange, hideYear, className }: Props) {
     : t('settings.controls.select_date');
 
   return (
-    <div
-      className={cn('relative w-full max-w-[300px] min-w-[200px]', className)}
-      onClick={(event) => event.stopPropagation()}
-    >
+    <div className={cn('relative min-w-[130px]', className)}>
       <PopoverPrimitive.Root open={open} onOpenChange={setOpen}>
         <PopoverPrimitive.Trigger asChild>
           <div
@@ -59,15 +57,12 @@ export function DatePicker({ value, onChange, hideYear, className }: Props) {
                 setOpen(!open);
               }
             }}
-            className="flex h-14 cursor-pointer items-center justify-between gap-2 rounded-[12px] border border-modal-active bg-modal px-4 text-glass-foreground transition-all duration-200 outline-none hover:border-glass-foreground focus-visible:border-brand focus-visible:ring-3 focus-visible:ring-brand"
+            className={menuField}
           >
             <span className="flex-1 overflow-hidden text-ellipsis whitespace-nowrap">{label}</span>
 
             <ChevronDownIcon
-              className={cn(
-                '-m-1 shrink-0 rounded-full p-1 text-[1.5rem]! text-glass-muted transition-all duration-200 hover:bg-modal-active hover:text-glass-foreground',
-                open && 'rotate-180',
-              )}
+              className={cn(menuChevron, 'transition-transform duration-200', open && 'rotate-180')}
             />
           </div>
         </PopoverPrimitive.Trigger>
@@ -75,9 +70,9 @@ export function DatePicker({ value, onChange, hideYear, className }: Props) {
         <PopoverPrimitive.Portal>
           <PopoverPrimitive.Content
             sideOffset={4}
-            align="start"
+            align="end"
             onOpenAutoFocus={(event) => event.preventDefault()}
-            className="z-9999 box-border min-w-[280px] rounded-[12px] border border-modal-active bg-background p-4 shadow-[0_4px_12px_rgb(0_0_0/15%)] duration-200 ease-out data-[side=bottom]:slide-in-from-top-2.5 data-[side=top]:slide-in-from-bottom-2.5 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0"
+            className={cn(menuContent, 'min-w-[280px] p-4')}
           >
             <DayPicker
               mode="single"
@@ -107,17 +102,17 @@ export function DatePicker({ value, onChange, hideYear, className }: Props) {
               }}
               classNames={{
                 month: 'grid grid-cols-[auto_1fr_auto] items-center gap-2',
-                month_caption: 'text-center text-[0.875rem] font-semibold text-glass-foreground',
+                month_caption: 'text-center text-[14px] font-semibold text-foreground',
                 button_previous: navButton,
                 button_next: navButton,
                 month_grid: 'col-span-3 w-full border-separate border-spacing-1',
-                weekday: 'py-2 text-center text-[0.75rem] font-medium text-glass-muted',
+                weekday: 'py-2 text-center text-[12px] font-medium text-muted-foreground',
                 day: 'p-0',
                 day_button:
-                  'mx-auto box-border flex size-8 cursor-pointer items-center justify-center rounded-full border-2 border-solid border-transparent bg-transparent p-0 font-[inherit] text-[0.875rem] text-glass-foreground outline-none transition-all duration-150 hover:bg-modal-active focus-visible:ring-3 focus-visible:ring-brand',
+                  'mx-auto box-border flex size-8 cursor-pointer items-center justify-center rounded-full border-2 border-solid border-transparent bg-transparent p-0 font-[inherit] text-[14px] text-foreground outline-none transition-all duration-150 hover:bg-secondary focus-visible:ring-3 focus-visible:ring-brand',
                 today: '[&>button]:border-brand',
                 selected:
-                  '[&>button]:bg-brand [&>button]:font-semibold [&>button]:text-white [&>button:hover]:bg-brand [&>button:hover]:opacity-90',
+                  '[&>button]:bg-brand [&>button]:font-semibold [&>button]:text-primary-foreground [&>button:hover]:bg-brand [&>button:hover]:opacity-90',
               }}
             />
           </PopoverPrimitive.Content>

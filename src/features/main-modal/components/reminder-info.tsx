@@ -1,5 +1,7 @@
 import { RefreshCwIcon, XIcon } from 'lucide-react';
 
+import { closeButton } from '@/components/classes';
+import { Button } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
 
 export function ReminderInfo({ visible, onHide }: { visible: boolean; onHide: () => void }) {
@@ -10,29 +12,25 @@ export function ReminderInfo({ visible, onHide }: { visible: boolean; onHide: ()
   }
 
   return (
-    <div className="flex shrink-0 flex-row items-center gap-3 border-0 border-b border-solid border-modal-active bg-modal-secondary px-4 py-2.5">
-      <span className="text-[24px] font-semibold whitespace-nowrap text-glass-foreground">
-        {t('settings.reminder.title')}
-      </span>
-
-      <span className="flex-1 text-[16px] text-glass-muted opacity-70">
+    <div
+      role="status"
+      className="flex shrink-0 items-center gap-3 border-0 border-b border-solid border-border bg-card px-4 py-2"
+    >
+      <span className="min-w-0 flex-1 text-[14px] text-foreground">
         {t('settings.reminder.message')}
       </span>
 
-      <button
-        type="button"
+      <Button
         onClick={() => window.location.reload()}
-        className="flex shrink-0 cursor-pointer items-center gap-2 rounded-[12px] border border-solid border-modal-active bg-modal px-3.5 py-2 font-[inherit] text-[0.875rem] text-glass-foreground outline-none transition-all duration-500 hover:bg-modal-active focus:bg-modal-active focus:shadow-[0_0_0_1px_var(--glass-foreground)] active:bg-modal-active [&_svg]:text-[1rem]"
-      >
-        <RefreshCwIcon />
-        {t('app.tab_error.refresh')}
-      </button>
+        icon={<RefreshCwIcon />}
+        label={t('app.tab_error.refresh')}
+      />
 
       <button
         type="button"
         onClick={onHide}
-        aria-label={t('settings.reminder.title')}
-        className="flex shrink-0 cursor-pointer items-center border-0 bg-transparent p-2 text-[32px] text-glass-foreground opacity-60 hover:opacity-100"
+        aria-label={t('common.actions.close')}
+        className={closeButton}
       >
         <XIcon />
       </button>

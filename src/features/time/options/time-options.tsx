@@ -1,103 +1,41 @@
-import type { ReactNode } from 'react';
-
-import { Checkbox } from '@/components/settings/controls/checkbox';
 import { ColourPicker } from '@/components/settings/controls/colour-picker';
 import { Dropdown } from '@/components/settings/controls/dropdown';
-import { Radio } from '@/components/settings/controls/radio';
-import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
+import { Segmented } from '@/components/settings/controls/segmented';
+import { Group } from '@/components/settings/group';
+import { PreferencesWrapper, ZoomRow } from '@/components/settings/preferences-wrapper';
 import { WidgetPreview } from '@/components/settings/preview';
-import { Action, Content, Row } from '@/components/settings/settings-item';
-import { AppearanceSection, WidgetAppearance } from '@/components/settings/widget-appearance';
+import { Row, SwitchRow } from '@/components/settings/row';
+import { WidgetAppearance } from '@/components/settings/widget-appearance';
 import { useT } from '@/lib/i18n';
-import { useSetting, type PathOf } from '@/lib/settings';
+import { useSetting } from '@/lib/settings';
 
-import type { SectionProps } from '@/features/settings/settings';
 import { Clock } from '@/features/time/clock';
 import timezones from '@/features/time/timezones.json';
 import { WidgetHeader } from '@/features/widgets/options/widget-header';
 
-export function TimeOptions({ currentSubSection, onSubSectionChange, sectionName }: SectionProps) {
+const analogue = [
+  ['time.analogue.secondHand', 'second_hand'],
+  ['time.analogue.minuteHand', 'minute_hand'],
+  ['time.analogue.hourHand', 'hour_hand'],
+  ['time.analogue.hourMarks', 'hour_marks'],
+  ['time.analogue.minuteMarks', 'minute_marks'],
+  ['time.analogue.round', 'round_clock'],
+] as const;
+
+const verticalColours = [
+  ['time.verticalColours.hour', 'hour_colour'],
+  ['time.verticalColours.minute', 'minute_colour'],
+  ['time.verticalColours.second', 'second_colour'],
+] as const;
+
+export function TimeOptions() {
   const t = useT();
   const timeType = useSetting('time.type');
 
-  const colour = (name: PathOf<string>, label: string, final = false) => {
-    return (
-      <Row final={final}>
-        <Content title={label} />
-
-        <Action>
-          <ColourPicker name={name} label={label} defaultValue="#ffffff" />
-        </Action>
-      </Row>
-    );
-  };
-
-  const digital = (
-    <Row>
-      <Content
-        title={t('time.settings.digital.title')}
-        subtitle={t('time.settings.digital.description')}
-      />
-
-      <Action>
-        <Radio
-          name="time.format"
-          options={[
-            {
-              name: t('time.settings.digital.options.twenty_four_hour'),
-              value: 'twentyfourhour',
-            },
-            {
-              name: t('time.settings.digital.options.twelve_hour'),
-              value: 'twelvehour',
-            },
-          ]}
-        />
-
-        <Checkbox name="time.seconds" text={t('time.settings.digital.seconds')} />
-        <Checkbox name="time.zeroPadded" text={t('time.settings.digital.zero')} />
-      </Action>
-    </Row>
-  );
-
-  const typeSettings: Record<string, ReactNode> = {
-    digital,
-    analogue: (
-      <Row>
-        <Content
-          title={t('time.settings.analogue.title')}
-          subtitle={t('time.settings.analogue.description')}
-        />
-
-        <Action>
-          {(
-            [
-              ['time.analogue.secondHand', 'second_hand'],
-              ['time.analogue.minuteHand', 'minute_hand'],
-              ['time.analogue.hourHand', 'hour_hand'],
-              ['time.analogue.hourMarks', 'hour_marks'],
-              ['time.analogue.minuteMarks', 'minute_marks'],
-              ['time.analogue.round', 'round_clock'],
-            ] as const
-          ).map(([name, key]) => (
-            <Checkbox key={name} name={name} text={t(`time.settings.analogue.${key}`)} />
-          ))}
-        </Action>
-      </Row>
-    ),
-    verticalClock: (
-      <>
-        {colour('time.verticalColours.hour', t('time.settings.vertical_clock.hour_colour'))}
-        {colour('time.verticalColours.minute', t('time.settings.vertical_clock.minute_colour'))}
-        {colour('time.verticalColours.second', t('time.settings.vertical_clock.second_colour'))}
-        {digital}
-      </>
-    ),
-  };
-
-  if (currentSubSection === 'appearance') {
-    return <WidgetAppearance widget="time" />;
-  }
+  const type = t('time.settings.type.title');
+  const timezone = t('settings.advanced.timezone.title');
+  const vertical = timeType === 'verticalClock';
+  const digital = t('time.settings.digital.title');
 
   return (
     <>
@@ -107,47 +45,24 @@ export function TimeOptions({ currentSubSection, onSubSectionChange, sectionName
         <Clock preview />
       </WidgetPreview>
 
-      <PreferencesWrapper setting="time.enabled" zoomSetting="time.zoom" visibilityToggle>
-        <AppearanceSection
-          widget="time"
-          onOpen={() => onSubSectionChange('appearance', sectionName)}
-        />
-
-        <Row>
-          <Content
-            title={t('time.settings.type.title')}
-            subtitle={t('time.settings.type.description')}
-          />
-
-          <Action>
+      <PreferencesWrapper setting="time.enabled">
+        <Group>
+          <Row title={type}>
             <Dropdown
+              label={type}
               name="time.type"
               items={[
-                { value: 'digital', text: t('time.settings.digital.title') },
+                { value: 'digital', text: digital },
                 { value: 'analogue', text: t('time.settings.analogue.title') },
-                {
-                  value: 'percentageComplete',
-                  text: t('time.settings.percentage_complete'),
-                },
-                {
-                  value: 'verticalClock',
-                  text: t('time.settings.vertical_clock.title'),
-                },
+                { value: 'percentageComplete', text: t('time.settings.percentage_complete') },
+                { value: 'verticalClock', text: t('time.settings.vertical_clock.title') },
               ]}
             />
-          </Action>
-        </Row>
+          </Row>
 
-        {typeSettings[timeType] ?? null}
-
-        <Row final>
-          <Content
-            title={t('settings.advanced.timezone.title')}
-            subtitle={t('time.settings.timezone.description')}
-          />
-
-          <Action>
+          <Row title={timezone} description={t('time.settings.timezone.description')}>
             <Dropdown
+              label={timezone}
               name="time.timezone"
               searchable
               items={[
@@ -155,8 +70,58 @@ export function TimeOptions({ currentSubSection, onSubSectionChange, sectionName
                 ...timezones.map((zone) => ({ value: zone, text: zone })),
               ]}
             />
-          </Action>
-        </Row>
+          </Row>
+
+          <ZoomRow name="time.zoom" />
+        </Group>
+
+        {(timeType === 'digital' || vertical) && (
+          <Group title={digital}>
+            <Row title={t('time.settings.digital.format')}>
+              <Segmented
+                name="time.format"
+                label={t('time.settings.digital.format')}
+                options={[
+                  {
+                    value: 'twentyfourhour',
+                    label: t('time.settings.digital.options.twenty_four_hour'),
+                  },
+                  {
+                    value: 'twelvehour',
+                    label: t('time.settings.digital.options.twelve_hour'),
+                  },
+                ]}
+              />
+            </Row>
+
+            <SwitchRow name="time.seconds" title={t('time.settings.digital.seconds')} />
+            <SwitchRow name="time.zeroPadded" title={t('time.settings.digital.zero')} />
+          </Group>
+        )}
+
+        {timeType === 'analogue' && (
+          <Group title={t('time.settings.analogue.title')}>
+            {analogue.map(([name, key]) => (
+              <SwitchRow key={name} name={name} title={t(`time.settings.analogue.${key}`)} />
+            ))}
+          </Group>
+        )}
+
+        {vertical && (
+          <Group title={t('time.settings.vertical_clock.title')}>
+            {verticalColours.map(([name, key]) => {
+              const title = t(`time.settings.vertical_clock.${key}`);
+
+              return (
+                <Row key={name} title={title} reset={name}>
+                  <ColourPicker name={name} label={title} />
+                </Row>
+              );
+            })}
+          </Group>
+        )}
+
+        <WidgetAppearance widget="time" />
       </PreferencesWrapper>
     </>
   );

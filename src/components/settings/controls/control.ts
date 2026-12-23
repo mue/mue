@@ -40,5 +40,3 @@ export function announce(element?: string) {
     showReminder();
   }
 }
-
-export const fieldLabel = 'text-[0.75rem] font-medium tracking-[0.5px] text-glass-muted uppercase';

@@ -1,18 +1,15 @@
 import { cn } from 'cn';
-import { CalendarDaysIcon, CircleXIcon, PlusIcon, RefreshCwIcon } from 'lucide-react';
-import { toast } from 'sonner';
+import { CalendarDaysIcon, PlusIcon, Trash2Icon } from 'lucide-react';
 
-import { Checkbox } from '@/components/settings/controls/checkbox';
+import { field } from '@/components/classes';
 import { DatePicker } from '@/components/settings/controls/date-picker';
-import { Switch } from '@/components/settings/controls/switch';
 import { Text } from '@/components/settings/controls/text';
+import { Group } from '@/components/settings/group';
 import { Header } from '@/components/settings/header';
-import { ListCard } from '@/components/settings/list-card';
-import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
+import { PreferencesWrapper, ZoomRow } from '@/components/settings/preferences-wrapper';
 import { WidgetPreview } from '@/components/settings/preview';
-import { Section } from '@/components/settings/section';
-import { Action, Content, Row } from '@/components/settings/settings-item';
-import { AppearanceSection, WidgetAppearance } from '@/components/settings/widget-appearance';
+import { Row, SwitchRow } from '@/components/settings/row';
+import { WidgetAppearance } from '@/components/settings/widget-appearance';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { useT } from '@/lib/i18n';
@@ -53,140 +50,96 @@ export function GreetingOptions({
     );
   };
 
-  const addButton = (label: string) => {
-    return <Button type="settings" onClick={addEvent} icon={<PlusIcon />} label={label} />;
-  };
-
   if (currentSubSection === 'events') {
     return (
       <>
-        <Header
-          title={t('greeting.settings.title')}
-          secondaryTitle={t('greeting.settings.events.title')}
-          report={false}
-        />
+        <Header title={t('greeting.settings.events.title')} />
 
-        <Row>
-          <Content
+        <Group>
+          <SwitchRow
+            name="greeting.events"
             title={t('greeting.settings.events.title')}
-            subtitle={t('greeting.settings.events.enable')}
+            description={t('greeting.settings.events.enable')}
           />
+        </Group>
 
-          <Action>
-            <Checkbox name="greeting.events" text={t('greeting.settings.events.title')} />
-          </Action>
-        </Row>
-
-        <Row>
-          <Content
+        <Group title={t('greeting.settings.birthday.title')}>
+          <SwitchRow
+            name="greeting.birthday.enabled"
             title={t('greeting.settings.birthday.title')}
-            subtitle={t('greeting.settings.birthday.description')}
+            description={t('greeting.settings.birthday.description')}
           />
 
-          <Action>
-            <Switch name="greeting.birthday.enabled" text={t('settings.controls.enabled')} />
-
-            <div
-              className={cn(
-                'transition duration-400 ease-in-out',
-                !birthdayEnabled && 'pointer-events-none opacity-50',
-              )}
-            >
-              <Checkbox
-                name="greeting.birthday.showAge"
-                text={t('greeting.settings.birthday.age')}
-              />
-
-              <p className="me-auto">{t('greeting.settings.birthday.date')}</p>
-
-              <DatePicker
-                value={birthday}
-                onChange={(date) => setSetting('greeting.birthday.date', date.toString())}
-              />
-            </div>
-          </Action>
-        </Row>
-
-        <div
-          className={cn(
-            'transition duration-400 ease-in-out',
-            !eventsEnabled && 'pointer-events-none opacity-50',
-          )}
-        >
-          <Row final>
-            <Content title={t('greeting.settings.events.custom')} />
-
-            <Action>
-              <div className="flex flex-row items-center justify-center gap-5">
-                <Button
-                  type="settings"
-                  onClick={() => {
-                    saveEvents(defaultEvents);
-                    toast(t('toasts.reset'));
-                  }}
-                  icon={<RefreshCwIcon />}
-                  label={t('common.actions.reset')}
-                />
-
-                {addButton(t('common.actions.add'))}
-              </div>
-            </Action>
+          <Row title={t('greeting.settings.birthday.date')} inactive={!birthdayEnabled}>
+            <DatePicker
+              value={birthday}
+              onChange={(date) => setSetting('greeting.birthday.date', date.toString())}
+            />
           </Row>
 
-          <div className="flex flex-col gap-2 pb-[50px]">
-            {events.map((event, index) => (
-              <ListCard
-                key={index}
-                icon={<CalendarDaysIcon />}
-                label={t('greeting.settings.events.name')}
-                action={
-                  <>
-                    <DatePicker
-                      value={new Date(2000, event.month - 1, event.date)}
-                      hideYear
-                      className="flex [&>div]:gap-[25px]"
-                      onChange={(date) =>
-                        updateEvent(index, { month: date.getMonth() + 1, date: date.getDate() })
-                      }
-                    />
+          <SwitchRow
+            name="greeting.birthday.showAge"
+            title={t('greeting.settings.birthday.age')}
+            disabled={!birthdayEnabled}
+          />
+        </Group>
 
-                    <Button
-                      type="settings"
-                      onClick={() => saveEvents(events.filter((_, position) => position !== index))}
-                      icon={<CircleXIcon />}
-                      label={t('common.actions.remove')}
-                    />
-                  </>
-                }
-              >
-                <input
-                  type="text"
-                  value={event.name}
-                  placeholder={t('greeting.settings.events.name')}
-                  onChange={(change) => updateEvent(index, { name: change.target.value })}
-                  className="h-14 rounded-[12px] border border-solid border-modal-active bg-modal px-4 py-0 font-[inherit] text-[16px] text-glass-foreground outline-none transition duration-200 placeholder:text-glass-muted hover:border-glass-foreground focus:border-glass-foreground"
-                />
-              </ListCard>
-            ))}
-          </div>
+        <Group
+          title={t('greeting.settings.events.custom')}
+          inactive={!eventsEnabled}
+          action={
+            <div className="flex gap-2">
+              <Button onClick={() => saveEvents(defaultEvents)} label={t('common.actions.reset')} />
 
-          {events.length === 0 && (
+              <Button
+                onClick={addEvent}
+                icon={<PlusIcon />}
+                label={t('greeting.settings.events.add')}
+              />
+            </div>
+          }
+        >
+          {events.length === 0 ? (
             <EmptyState
               icon={<CalendarDaysIcon />}
               title={t('greeting.settings.events.empty.title')}
               description={t('greeting.settings.events.empty.description')}
-            >
-              {addButton(t('greeting.settings.events.add'))}
-            </EmptyState>
+            />
+          ) : (
+            events.map((event, index) => (
+              <div key={index} className="flex flex-wrap items-center gap-2 p-3">
+                <input
+                  type="text"
+                  value={event.name}
+                  aria-label={t('greeting.settings.events.name')}
+                  placeholder={t('greeting.settings.events.name')}
+                  onChange={(change) => updateEvent(index, { name: change.target.value })}
+                  className={cn(field, 'min-w-0 flex-1 basis-40')}
+                />
+
+                <DatePicker
+                  value={new Date(2000, event.month - 1, event.date)}
+                  hideYear
+                  onChange={(date) =>
+                    updateEvent(index, { month: date.getMonth() + 1, date: date.getDate() })
+                  }
+                />
+
+                <Button
+                  type="icon"
+                  onClick={() => saveEvents(events.filter((_, position) => position !== index))}
+                  icon={<Trash2Icon />}
+                  tooltipTitle={t('common.actions.remove')}
+                />
+              </div>
+            ))
           )}
-        </div>
+        </Group>
       </>
     );
   }
 
-  if (currentSubSection === 'appearance') {
-    return <WidgetAppearance widget="greeting" />;
-  }
+  const name = t('greeting.settings.name');
 
   return (
     <>
@@ -196,34 +149,27 @@ export function GreetingOptions({
         <Greeting preview />
       </WidgetPreview>
 
-      <PreferencesWrapper setting="greeting.enabled" zoomSetting="greeting.zoom" visibilityToggle>
-        <Row final>
-          <Content
-            title={t('settings.controls.additional_settings')}
-            subtitle={t('greeting.settings.description')}
+      <PreferencesWrapper setting="greeting.enabled">
+        <Group>
+          <Row title={name} reset="greeting.name">
+            <Text label={name} name="greeting.name" />
+          </Row>
+
+          <SwitchRow
+            name="greeting.defaultMessage"
+            title={t('greeting.settings.default_message')}
           />
 
-          <Action>
-            <Checkbox
-              name="greeting.defaultMessage"
-              text={t('greeting.settings.default_message')}
-            />
+          <Row
+            title={t('greeting.settings.events.title')}
+            description={t('greeting.settings.events.description')}
+            onClick={() => onSubSectionChange('events', sectionName)}
+          />
 
-            <Text title={t('greeting.settings.name')} name="greeting.name" />
-          </Action>
-        </Row>
+          <ZoomRow name="greeting.zoom" />
+        </Group>
 
-        <AppearanceSection
-          widget="greeting"
-          onOpen={() => onSubSectionChange('appearance', sectionName)}
-        />
-
-        <Section
-          title={t('greeting.settings.events.title')}
-          subtitle={t('greeting.settings.events.description')}
-          onClick={() => onSubSectionChange('events', sectionName)}
-          icon={<CalendarDaysIcon />}
-        />
+        <WidgetAppearance widget="greeting" />
       </PreferencesWrapper>
     </>
   );

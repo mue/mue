@@ -1,8 +1,10 @@
+import { cn } from 'cn';
 import { useState } from 'react';
 
-import { Checkbox } from '@/components/settings/controls/checkbox';
+import { field } from '@/components/classes';
 import { Text } from '@/components/settings/controls/text';
-import { Action, Content, Row } from '@/components/settings/settings-item';
+import { Group } from '@/components/settings/group';
+import { Row, SwitchRow } from '@/components/settings/row';
 import { useT } from '@/lib/i18n';
 import { useSetting, useSettingActions } from '@/lib/settings';
 import { isValidUrl } from '@/utils/is-valid-url';
@@ -30,7 +32,7 @@ function UrlField() {
   };
 
   return (
-    <div className="flex w-[300px] flex-col gap-2">
+    <div className="flex w-[300px] max-w-full flex-col gap-1.5">
       <input
         type="url"
         value={draft ?? url}
@@ -44,11 +46,11 @@ function UrlField() {
             commit();
           }
         }}
-        className="h-14 rounded-[12px] border border-solid border-modal-active bg-modal px-4 py-0 text-[1rem] text-glass-foreground transition duration-200 outline-none [font-family:inherit] placeholder:text-glass-muted hover:border-glass-foreground focus:border-glass-foreground aria-invalid:border-destructive"
+        className={cn(field, 'w-full')}
       />
 
       {invalid && (
-        <span role="alert" className="text-[14px] text-destructive">
+        <span role="alert" className="text-[13px] text-destructive">
           {t('quicklinks.widget.url_error')}
         </span>
       )}
@@ -58,27 +60,23 @@ function UrlField() {
 
 export function EmbedOptions() {
   const t = useT();
+  const name = t('embed.settings.name');
 
   return (
     <>
       <WidgetHeader />
 
-      <Row>
-        <Content title={t('embed.settings.url')} subtitle={t('embed.settings.description')} />
-
-        <Action>
+      <Group>
+        <Row title={t('embed.settings.url')} description={t('embed.settings.description')}>
           <UrlField />
-        </Action>
-      </Row>
+        </Row>
 
-      <Row final>
-        <Content title={t('settings.controls.additional_settings')} />
+        <Row title={name}>
+          <Text label={name} name="embed.name" />
+        </Row>
 
-        <Action>
-          <Text title={t('embed.settings.name')} name="embed.name" />
-          <Checkbox name="embed.renderAbove" text={t('embed.settings.render_above')} />
-        </Action>
-      </Row>
+        <SwitchRow name="embed.renderAbove" title={t('embed.settings.render_above')} />
+      </Group>
     </>
   );
 }

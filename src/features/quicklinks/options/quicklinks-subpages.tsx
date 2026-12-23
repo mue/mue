@@ -1,40 +1,30 @@
 import { RefreshCwIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 
-import { Checkbox } from '@/components/settings/controls/checkbox';
 import { Dropdown } from '@/components/settings/controls/dropdown';
+import { Segmented } from '@/components/settings/controls/segmented';
+import { Group } from '@/components/settings/group';
 import { Header } from '@/components/settings/header';
-import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
-import { Action, Content, Row } from '@/components/settings/settings-item';
+import { PreferencesWrapper, ZoomRow } from '@/components/settings/preferences-wrapper';
+import { Row, SwitchRow } from '@/components/settings/row';
 import { Button } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
-import { useSettingActions, useWidgetScope, type PathOf } from '@/lib/settings';
+import { useSettingActions, useWidgetScope } from '@/lib/settings';
 
 import { BookmarkService } from '@/features/quicklinks/api/bookmark-service';
 
 type SubPageProps = {
   section: 'appearance' | 'display' | 'organisation' | 'bookmark_sync';
-  zoomSetting?: PathOf<number>;
   children: ReactNode;
 };
 
-function SubPage({ section, zoomSetting, children }: SubPageProps) {
+function SubPage({ section, children }: SubPageProps) {
   const t = useT();
 
   return (
     <>
-      <Header
-        title={t('quicklinks.settings.title')}
-        secondaryTitle={t(`quicklinks.settings.${section}.title`)}
-      />
-
-      <PreferencesWrapper
-        setting="quicklinks.enabled"
-        visibilityToggle={false}
-        zoomSetting={zoomSetting}
-      >
-        {children}
-      </PreferencesWrapper>
+      <Header title={t(`quicklinks.settings.${section}.title`)} />
+      <PreferencesWrapper setting="quicklinks.enabled">{children}</PreferencesWrapper>
     </>
   );
 }
@@ -80,134 +70,87 @@ function SyncSection() {
   };
 
   return (
-    <>
-      <Row>
-        <Content
-          title={t('quicklinks.settings.bookmark_sync.automatic.title')}
-          subtitle={t('quicklinks.settings.bookmark_sync.automatic.description')}
+    <Group>
+      <SwitchRow
+        name="quicklinks.bookmarkSync.enabled"
+        title={t('quicklinks.settings.bookmark_sync.automatic.title')}
+        description={t('quicklinks.settings.bookmark_sync.automatic.description')}
+      />
+
+      <Row
+        title={t('quicklinks.settings.bookmark_sync.manual.title')}
+        description={
+          <span role="status">
+            {status || t('quicklinks.settings.bookmark_sync.manual.description')}
+          </span>
+        }
+      >
+        <Button
+          onClick={sync}
+          icon={<RefreshCwIcon />}
+          label={t('quicklinks.settings.bookmark_sync.button')}
+          disabled={syncing}
         />
-
-        <Action>
-          <Checkbox
-            name="quicklinks.bookmarkSync.enabled"
-            text={t('quicklinks.settings.bookmark_sync.enable')}
-          />
-        </Action>
       </Row>
-
-      <Row>
-        <Content
-          title={t('quicklinks.settings.bookmark_sync.manual.title')}
-          subtitle={t('quicklinks.settings.bookmark_sync.manual.description')}
-        />
-
-        <Action>
-          <Button
-            type="settings"
-            onClick={sync}
-            icon={<RefreshCwIcon />}
-            label={t('quicklinks.settings.bookmark_sync.button')}
-            disabled={syncing}
-          />
-
-          {status && <p className="mt-2 text-[14px]">{status}</p>}
-        </Action>
-      </Row>
-    </>
+    </Group>
   );
 }
 
 function AppearancePage() {
   const t = useT();
-  const numbers = (values: string[]) => values.map((value) => ({ value, text: value }));
+  const numbers = (values: string[]) => [
+    { value: 'auto', text: t('quicklinks.settings.grid.auto') },
+    ...values.map((value) => ({ value, text: value })),
+  ];
+
+  const style = t('quicklinks.settings.style.title');
+  const layout = t('quicklinks.settings.layout_mode.title');
+  const columns = t('quicklinks.settings.grid.columns');
+  const rows = t('quicklinks.settings.grid.rows');
 
   return (
-    <SubPage section="appearance" zoomSetting="quicklinks.zoom">
-      <>
-        <Row>
-          <Content
-            title={t('quicklinks.settings.styling.title')}
-            subtitle={t('quicklinks.settings.styling.description')}
+    <SubPage section="appearance">
+      <Group>
+        <Row title={style} description={t('quicklinks.settings.styling.description')}>
+          <Dropdown
+            label={style}
+            name="quicklinks.style"
+            items={[
+              { value: 'card', text: t('quicklinks.settings.layout_mode.options.card') },
+              { value: 'icon', text: t('quicklinks.settings.style.options.icon') },
+              { value: 'text_only', text: t('quicklinks.settings.style.options.text_only') },
+              { value: 'metro', text: t('quicklinks.settings.style.options.metro') },
+            ]}
           />
-
-          <Action>
-            <Dropdown
-              label={t('quicklinks.settings.style.title')}
-              name="quicklinks.style"
-              items={[
-                {
-                  value: 'card',
-                  text: t('quicklinks.settings.layout_mode.options.card'),
-                },
-                {
-                  value: 'icon',
-                  text: t('quicklinks.settings.style.options.icon'),
-                },
-                {
-                  value: 'text_only',
-                  text: t('quicklinks.settings.style.options.text_only'),
-                },
-                {
-                  value: 'metro',
-                  text: t('quicklinks.settings.style.options.metro'),
-                },
-              ]}
-            />
-          </Action>
         </Row>
 
-        <Row>
-          <Content
-            title={t('quicklinks.settings.layout.title')}
-            subtitle={t('quicklinks.settings.layout.description')}
+        <ZoomRow name="quicklinks.zoom" />
+      </Group>
+
+      <Group title={t('quicklinks.settings.layout.title')}>
+        <Row title={layout}>
+          <Segmented
+            label={layout}
+            name="quicklinks.layout"
+            options={(['flex', 'grid', 'compact'] as const).map((value) => ({
+              value,
+              label: t(`quicklinks.settings.layout_mode.options.${value}`),
+            }))}
           />
-
-          <Action>
-            <Dropdown
-              label={t('quicklinks.settings.layout_mode.title')}
-              name="quicklinks.layout"
-              items={[
-                {
-                  value: 'flex',
-                  text: t('quicklinks.settings.layout_mode.options.flex'),
-                },
-                {
-                  value: 'grid',
-                  text: t('quicklinks.settings.layout_mode.options.grid'),
-                },
-                {
-                  value: 'compact',
-                  text: t('quicklinks.settings.layout_mode.options.compact'),
-                },
-              ]}
-            />
-
-            <Dropdown
-              label={t('quicklinks.settings.grid.columns')}
-              name="quicklinks.gridColumns"
-              items={[
-                {
-                  value: 'auto',
-                  text: t('quicklinks.settings.grid.auto'),
-                },
-                ...numbers(['2', '3', '4', '5', '6']),
-              ]}
-            />
-
-            <Dropdown
-              label={t('quicklinks.settings.grid.rows')}
-              name="quicklinks.gridRows"
-              items={[
-                {
-                  value: 'auto',
-                  text: t('quicklinks.settings.grid.auto'),
-                },
-                ...numbers(['2', '3', '4']),
-              ]}
-            />
-          </Action>
         </Row>
-      </>
+
+        <Row title={columns}>
+          <Dropdown
+            label={columns}
+            name="quicklinks.gridColumns"
+            items={numbers(['2', '3', '4', '5', '6'])}
+          />
+        </Row>
+
+        <Row title={rows}>
+          <Dropdown label={rows} name="quicklinks.gridRows" items={numbers(['2', '3', '4'])} />
+        </Row>
+      </Group>
     </SubPage>
   );
 }
@@ -217,17 +160,10 @@ function DisplayPage() {
 
   return (
     <SubPage section="display">
-      <Row>
-        <Content
-          title={t('settings.controls.additional_settings')}
-          subtitle={t('quicklinks.settings.description')}
-        />
-
-        <Action>
-          <Checkbox name="quicklinks.newTab" text={t('quicklinks.settings.open_new')} />
-          <Checkbox name="quicklinks.tooltip" text={t('quicklinks.settings.tooltip')} />
-        </Action>
-      </Row>
+      <Group>
+        <SwitchRow name="quicklinks.newTab" title={t('quicklinks.settings.open_new')} />
+        <SwitchRow name="quicklinks.tooltip" title={t('quicklinks.settings.tooltip')} />
+      </Group>
     </SubPage>
   );
 }
@@ -238,20 +174,14 @@ function OrganisationPage() {
 
   return (
     <SubPage section="organisation">
-      <Row>
-        <Content
+      <Group>
+        <SwitchRow
+          name="quicklinks.grouping.enabled"
           title={t('quicklinks.settings.grouping.title')}
-          subtitle={t('quicklinks.settings.grouping.description')}
+          description={t('quicklinks.settings.grouping.description')}
+          onChange={(value: boolean) => setSetting('quicklinks.grouping.showHeaders', value)}
         />
-
-        <Action>
-          <Checkbox
-            name="quicklinks.grouping.enabled"
-            text={t('quicklinks.settings.grouping.enable')}
-            onChange={(value: boolean) => setSetting('quicklinks.grouping.showHeaders', value)}
-          />
-        </Action>
-      </Row>
+      </Group>
     </SubPage>
   );
 }

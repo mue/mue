@@ -1,4 +1,3 @@
-import { cn } from 'cn';
 import {
   CompassIcon,
   Grid3x3Icon,
@@ -15,10 +14,11 @@ import { useStore } from 'zustand';
 import { emptyItems } from '@/components/classes';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { FileUpload } from '@/components/settings/controls/file-upload';
-import { CustomActions, Header } from '@/components/settings/header';
+import { Header } from '@/components/settings/header';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Modal } from '@/components/ui/modal';
+import { Segmented } from '@/components/ui/segmented';
 import { appState, setAppState } from '@/lib/app-state';
 import { useT } from '@/lib/i18n';
 
@@ -59,9 +59,6 @@ const sorted = (installed: MarketplaceItem[], value: string) => {
 
   return items;
 };
-
-const viewButton =
-  'flex size-10 cursor-pointer items-center justify-center rounded-[8px] border-0 p-0 text-[20px] select-none transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/50';
 
 const problem = (input: Sideload) => {
   if (!input.name) {
@@ -186,9 +183,7 @@ export function Added() {
   if (installed.length === 0) {
     return (
       <>
-        <Header title={t('app.tabs.library')} report={false}>
-          <CustomActions>{sideloadButton}</CustomActions>
-        </Header>
+        <Header title={t('app.tabs.library')}>{sideloadButton}</Header>
 
         {sideloadElements}
 
@@ -199,7 +194,7 @@ export function Added() {
           description={t('marketplace.library.empty.description')}
         >
           <Button
-            type="collection"
+            type="primary"
             onClick={() => navigate('/discover/all')}
             icon={<CompassIcon />}
             label={t('marketplace.library.get_some')}
@@ -211,28 +206,26 @@ export function Added() {
 
   return (
     <>
-      <Header title={t('marketplace.library.added')} report={false}>
-        <CustomActions>
-          {sideloadButton}
-          {sideloadElements}
+      <Header title={t('marketplace.library.added')}>
+        {sideloadButton}
+        {sideloadElements}
 
-          <Button
-            type="settings"
-            onClick={checkUpdates}
-            icon={<RefreshCwIcon />}
-            label={t('marketplace.library.check_updates')}
-          />
+        <Button
+          type="settings"
+          onClick={checkUpdates}
+          icon={<RefreshCwIcon />}
+          label={t('marketplace.library.check_updates')}
+        />
 
-          <Button
-            type="settings"
-            onClick={removeAll}
-            icon={<PackageXIcon />}
-            label={t('marketplace.library.remove_all')}
-          />
-        </CustomActions>
+        <Button
+          type="settings"
+          onClick={removeAll}
+          icon={<PackageXIcon />}
+          label={t('marketplace.library.remove_all')}
+        />
       </Header>
 
-      <div className="mb-[15px] flex items-center justify-between gap-[15px]">
+      <div className="-mt-2 flex items-center justify-between gap-3">
         <Dropdown
           label={t('marketplace.library.sort.title')}
           value={sort}
@@ -250,30 +243,25 @@ export function Added() {
           ]}
         />
 
-        <div className="flex items-center gap-2">
-          {(
+        <Segmented
+          label={t('common.view_mode.title')}
+          value={view}
+          onChange={switchView}
+          options={(
             [
               ['grid', Grid3x3Icon],
               ['list', ListIcon],
             ] as const
-          ).map(([type, Icon]) => (
-            <button
-              key={type}
-              type="button"
-              onClick={() => switchView(type)}
-              aria-label={t(`common.view_mode.options.${type}`)}
-              aria-pressed={view === type}
-              className={cn(
-                viewButton,
-                view === type
-                  ? 'bg-white text-black hover:bg-[#f0f0f0]'
-                  : 'bg-modal-active text-glass-muted hover:bg-white/15 hover:text-glass-foreground',
-              )}
-            >
-              <Icon />
-            </button>
-          ))}
-        </div>
+          ).map(([type, Icon]) => ({
+            value: type,
+            label: (
+              <>
+                <Icon aria-hidden />
+                <span className="sr-only">{t(`common.view_mode.options.${type}`)}</span>
+              </>
+            ),
+          }))}
+        />
       </div>
 
       <Items

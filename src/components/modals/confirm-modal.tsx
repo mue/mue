@@ -1,7 +1,6 @@
-import { XIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 
-import { modalFooter, smallModal, subtitleStyle, titleStyle } from '@/components/classes';
+import { modalFooter, smallModal, subtitleStyle } from '@/components/classes';
 import { Button } from '@/components/ui/button';
 import { ModalHeader } from '@/components/ui/modal-header';
 import { useT } from '@/lib/i18n';
@@ -31,12 +30,15 @@ export function ConfirmModal({
   return (
     <div className={smallModal}>
       <ModalHeader title={title} onClose={modalClose} />
-      {question && <span className={titleStyle}>{question}</span>}
-      <span className={subtitleStyle}>{description}</span>
+
+      <div className="flex flex-col gap-1">
+        {question && <span className="text-[14px] font-medium text-foreground">{question}</span>}
+        <span className={subtitleStyle}>{description}</span>
+      </div>
 
       <div className={modalFooter}>
-        <Button type="secondary" onClick={modalClose} icon={<XIcon />} label={cancel} />
-        <Button type="settings" onClick={onConfirm} icon={icon} label={label} />
+        <Button onClick={modalClose} label={cancel} />
+        <Button type="destructive" onClick={onConfirm} icon={icon} label={label} />
       </div>
     </div>
   );

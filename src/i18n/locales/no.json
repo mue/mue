@@ -118,8 +118,7 @@
     },
     "appearance": {
       "accessibility": {
-        "animations": "Animasjoner",
-        "description": "Accessibility settings for Mue"
+        "animations": "Animasjoner"
       }
     },
     "experimental": {
@@ -138,17 +137,13 @@
         "seconds": "Sekunder",
         "zero": "Ekstra Null"
       },
-      "title": "Tid",
-      "type": {
-        "description": "Choose whether to display the time in digital or analogue format, or a percentage completion of the day"
-      }
+      "title": "Tid"
     }
   },
   "toasts": {
     "error": "Noe gikk galt",
     "installed": "Installert",
     "quote_copied": "Sitat kopiert",
-    "reset": "Tilbakestillte vellykket",
     "uninstalled": "Fjernet"
   }
 }

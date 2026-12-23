@@ -1,84 +1,48 @@
 import { cn } from 'cn';
 import type { ReactNode } from 'react';
 
-import {
-  announce,
-  fieldLabel,
-  useControlValue,
-  useWriteControl,
-  type ControlProps,
-} from '@/components/settings/controls/control';
+import { panelRows } from '@/components/classes';
+import { useChoice } from '@/components/settings/controls/choice';
+import type { ControlProps } from '@/components/settings/controls/control';
 
-import { postEvent } from '@/features/stats/api/stats';
+type Option = { name: ReactNode; value: string };
+type Props = Omit<ControlProps<string>, 'disabled'> & { label: string; options: Option[] };
 
-type Option = { name: ReactNode; value: string; disabled?: boolean };
-type Props = ControlProps<string> & { title?: ReactNode; options: Option[] };
-
-export function Radio({ name, title, options, element, onChange, disabled }: Props) {
-  const value = useControlValue<string>(name);
-  const writeControl = useWriteControl();
-
-  const select = (next: string) => {
-    if (next === 'loading') {
-      return;
-    }
-
-    writeControl(name, next);
-    onChange?.(next);
-    postEvent('setting', `${name} from ${value} to ${next}`);
-    announce(element);
-  };
+export function Radio({ label, options, ...control }: Props) {
+  const [value, select] = useChoice(control);
 
   return (
-    <div className="w-full">
-      {title && (
-        <div className="mb-[18px]">
-          <label className={fieldLabel}>{title}</label>
-        </div>
-      )}
+    <div className={panelRows} role="radiogroup" aria-label={label}>
+      {options.map((option) => {
+        const selected = value === option.value;
 
-      <div className="flex flex-col gap-2.5" role="radiogroup" aria-label={name}>
-        {options.map((option) => {
-          const selected = value === option.value;
-          const off = option.disabled || disabled;
+        return (
+          <label
+            key={option.value}
+            className="relative flex min-h-11 cursor-pointer items-center justify-between gap-4 px-4 text-[14px]! text-foreground first:rounded-t-[12px] last:rounded-b-[12px] hover:bg-secondary has-focus-visible:ring-2 has-focus-visible:ring-ring"
+          >
+            <span className="flex-1">{option.name}</span>
 
-          return (
-            <label
-              key={option.value}
+            <input
+              type="radio"
+              name={control.name}
+              value={option.value}
+              checked={selected}
+              onChange={() => select(option.value)}
+              className="absolute inset-0 m-0 size-full cursor-pointer opacity-0"
+            />
+
+            <span
               className={cn(
-                'relative flex cursor-pointer items-center justify-between rounded-[12px] bg-modal px-5 py-4 shadow-[0_0_0_1px_var(--modal-active)] transition-all duration-200 hover:-translate-y-px hover:bg-modal-secondary active:translate-y-0',
-                off && 'pointer-events-none cursor-not-allowed opacity-50',
+                'pointer-events-none box-border grid size-[18px] shrink-0 place-items-center rounded-full border-2 border-solid transition-colors duration-150',
+                selected ? 'border-brand' : 'border-input',
               )}
             >
-              <span className="pointer-events-none flex-1 text-[0.9375rem] text-glass-foreground">
-                {option.name}
-              </span>
-
-              <input
-                type="radio"
-                name={name}
-                value={option.value}
-                checked={selected}
-                onChange={() => select(option.value)}
-                disabled={off}
-                aria-label={typeof option.name === 'string' ? option.name : option.value}
-                className="peer absolute inset-0 m-0 size-full cursor-pointer opacity-0"
-              />
-
-              <span
-                className={cn(
-                  'pointer-events-none ml-5 flex size-[22px] shrink-0 items-center justify-center rounded-full border-2 bg-modal-secondary transition-all duration-200 peer-focus-visible:ring-3 peer-focus-visible:ring-brand',
-                  selected ? 'border-brand' : 'border-modal-active',
-                )}
-              >
-                {selected && (
-                  <span className="size-3 animate-in rounded-full bg-brand duration-300 ease-[cubic-bezier(0.68,-0.55,0.265,1.55)] zoom-in-0 fade-in-0" />
-                )}
-              </span>
-            </label>
-          );
-        })}
-      </div>
+              {selected && <span className="size-2 rounded-full bg-brand" />}
+            </span>
+          </label>
+        );
+      })}
     </div>
   );
 }

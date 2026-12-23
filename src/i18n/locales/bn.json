@@ -19,13 +19,11 @@
   "background": {
     "settings": {
       "display": {
-        "description": "পটভূমি এবং ছবির তথ্য কিভাবে লোড হয় তা পরিবর্তন করুন",
         "title": "প্রদর্শন"
       },
       "effects": {
         "blur": "অস্পষ্টতা পরিবর্তন করুন",
         "brightness": "উজ্জ্বলতা সমন্বয়",
-        "description": "পটভূমির ছবির প্রভাব যোগ করুন",
         "filters": {
           "amount": "ফিল্টারের পরিমাণ",
           "options": {
@@ -123,7 +121,6 @@
         "title": "জন্মদিন"
       },
       "default_message": "ডিফল্ট শুভেচ্ছা বার্তা",
-      "description": "অভিবাদন প্রদর্শনের জন্য সেটিংস",
       "events": {
         "title": "ঘটনা"
       },
@@ -219,11 +216,9 @@
       "author_link": "লেখকের লিঙ্ক",
       "buttons": {
         "copy": "কপি",
-        "description": "উদ্ধৃতিটিতে কোন বোতামগুলি দেখাতে হবে তা নির্বাচন করুন",
         "favourite": "প্রিয়",
         "title": "বোতাম"
-      },
-      "description": "উদ্ধৃতি উইজেটের শৈলী কাস্টমাইজ করার জন্য অন্যান্য সেটিংস"
+      }
     },
     "widget": {
       "copy": "কপি করুন",
@@ -268,11 +263,6 @@
       },
       "title": "উন্নত"
     },
-    "appearance": {
-      "accessibility": {
-        "description": "Accessibility settings for Mue"
-      }
-    },
     "controls": {
       "additional_settings": "অতিরিক্ত সেটিংস",
       "enabled": "সক্রিয়"
@@ -283,10 +273,7 @@
     },
     "header": {
       "more_info": "আরও তথ্য",
-      "report_issue": "সমস্যা দাখিল করুন",
-      "size": {
-        "description": "উইজেট কত বড় তা নিয়ন্ত্রণ করার স্লাইডার"
-      }
+      "report_issue": "সমস্যা দাখিল করুন"
     },
     "reminder": {
       "message": "সমস্ত পরিবর্তন ঘটানোর জন্য, পৃষ্ঠাটি অবশ্যই রিফ্রেশ করা উচিত।",
@@ -322,7 +309,6 @@
         "title": "অ্যানালগ"
       },
       "digital": {
-        "description": "ডিজিটাল ঘড়ি দেখতে কেমন তা পরিবর্তন করুন",
         "options": {
           "twelve_hour": "১২ ঘণ্টা",
           "twenty_four_hour": "২৪ ঘণ্টা"
@@ -334,7 +320,6 @@
       "percentage_complete": "শতাংশ সম্পূর্ণ",
       "title": "সময়",
       "type": {
-        "description": "ডিজিটাল বিন্যাসে, অ্যানালগ বিন্যাসে বা দিনের একটি শতাংশ সমাপ্তিতে সময় প্রদর্শন করবেন কিনা তা চয়ন করুন",
         "title": "টাইপ"
       },
       "vertical_clock": {

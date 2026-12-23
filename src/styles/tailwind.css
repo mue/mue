@@ -72,9 +72,9 @@
   --glass-blur: 15px;
   --glass-button: #ffffff;
   --glass-button-hover: rgb(247 250 252 / 90%);
-  --modal: #feffff;
-  --modal-active: #d4d4d4;
-  --modal-secondary: #fafafa;
+  --modal: #ffffff;
+  --modal-active: #e7e3e9;
+  --modal-secondary: #ffffff;
 
   --background: #ffffff;
   --foreground: #14110f;
@@ -95,11 +95,11 @@
   --border: #e7e3e9;
   --input: #dcd8de;
   --ring: #ff5c25;
-  --sidebar: #feffff;
+  --sidebar: #ffffff;
   --sidebar-foreground: #14110f;
-  --sidebar-accent: #d4d4d4;
+  --sidebar-accent: #f0f0f0;
   --sidebar-accent-foreground: #14110f;
-  --sidebar-border: rgb(0 0 0 / 10%);
+  --sidebar-border: #e7e3e9;
 }
 
 .dark {
@@ -113,7 +113,7 @@
   --glass-button-hover: #565656;
   --modal: #151515;
   --modal-active: #262626;
-  --modal-secondary: #111111;
+  --modal-secondary: #151515;
 
   --background: #0a0a0a;
   --foreground: #f5f3f1;
@@ -131,11 +131,11 @@
   --border: #2e2e2e;
   --input: #484848;
   --ring: #ff7a4d;
-  --sidebar: #151515;
+  --sidebar: #0a0a0a;
   --sidebar-foreground: #f5f3f1;
   --sidebar-accent: #262626;
   --sidebar-accent-foreground: #f5f3f1;
-  --sidebar-border: rgb(255 255 255 / 10%);
+  --sidebar-border: #2e2e2e;
 }
 
 @utility glass {

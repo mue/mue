@@ -2,11 +2,11 @@ import { cn } from 'cn';
 import { Link2Icon } from 'lucide-react';
 import { useState, type ChangeEvent, type KeyboardEvent } from 'react';
 
-import { addModal, addModalBody, addModalClose, addModalFooter } from '@/components/classes';
-import { fieldLabel } from '@/components/settings/controls/control';
+import { modalFooter, smallModal } from '@/components/classes';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Text } from '@/components/settings/controls/text';
 import { Button } from '@/components/ui/button';
+import { Field } from '@/components/ui/field';
 import { ModalHeader } from '@/components/ui/modal-header';
 import { useT } from '@/lib/i18n';
 
@@ -55,9 +55,6 @@ const suggest = (url: string) => {
   }
 };
 
-const label = cn(fieldLabel, 'flex items-center gap-1');
-const span2 = 'col-span-2 flex flex-col gap-2';
-
 export function AddModal<T extends Editable>({
   urlError,
   iconError,
@@ -83,6 +80,9 @@ export function AddModal<T extends Editable>({
   const [preview, setPreview] = useState<string | null>(null);
   const [uploadError, setUploadError] = useState('');
 
+  const urlLabel = t('quicklinks.widget.url');
+  const nameLabel = t('quicklinks.widget.name');
+  const typeLabel = t('quicklinks.icon_type.title');
   const suggested = !name && url ? suggest(url) : '';
 
   const upload = async (event: ChangeEvent<HTMLInputElement>) => {
@@ -121,108 +121,86 @@ export function AddModal<T extends Editable>({
   };
 
   return (
-    <div className={cn(addModal, 'w-[600px] max-w-[90vw]')} onKeyDown={keyDown}>
+    <div className={cn(smallModal, 'w-[480px]')} onKeyDown={keyDown}>
       <ModalHeader
         title={edit ? t('quicklinks.widget.edit') : t('quicklinks.widget.new')}
         onClose={closeModal}
-        buttonClassName={addModalClose}
       />
 
-      <div className={addModalBody}>
-        <div className="col-span-2 grid grid-cols-[1fr_1fr] gap-4">
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-between gap-3">
-              <label className={label}>{t('quicklinks.widget.name')}</label>
+      <Field label={urlLabel} error={urlError}>
+        <Text
+          label={urlLabel}
+          value={url}
+          fullWidth
+          onChange={(value) => setUrl(withProtocol(value))}
+          placeholder={t('quicklinks.widget.url_placeholder')}
+        />
+      </Field>
 
-              {suggested && (
-                <span className="text-[11px] whitespace-nowrap text-[#ff5c25] opacity-80">
-                  {t('quicklinks.widget.suggested', { name: suggested })}
-                </span>
-              )}
-            </div>
+      <Field
+        label={nameLabel}
+        hint={suggested && t('quicklinks.widget.suggested', { name: suggested })}
+      >
+        <Text
+          label={nameLabel}
+          value={name}
+          fullWidth
+          onChange={setName}
+          placeholder={suggested || t('quicklinks.widget.name_placeholder')}
+        />
+      </Field>
 
-            <Text
-              value={name}
-              fullWidth
-              onChange={setName}
-              placeholder={suggested || t('quicklinks.widget.name_placeholder')}
-            />
-          </div>
+      <Field label={typeLabel} error={iconError || uploadError}>
+        <Dropdown
+          label={typeLabel}
+          value={iconType}
+          fullWidth
+          onChange={setIconType}
+          items={[
+            { value: 'auto', text: t('quicklinks.icon_type.options.auto') },
+            { value: 'custom_url', text: t('quicklinks.icon_type.options.custom_url') },
+            { value: 'custom_upload', text: t('quicklinks.icon_type.options.upload') },
+            { value: 'emoji', text: t('quicklinks.icon_type.options.emoji') },
+            { value: 'letter', text: t('quicklinks.icon_type.options.letter') },
+          ]}
+        />
 
-          <div className="flex flex-col gap-2">
-            <label className={label}>
-              {t('quicklinks.widget.url')}
-              <span className="text-[#ff5c25]">*</span>
-            </label>
-
-            <Text
-              value={url}
-              fullWidth
-              onChange={(value) => setUrl(withProtocol(value))}
-              placeholder={t('quicklinks.widget.url_placeholder')}
-            />
-          </div>
-        </div>
-
-        <div className="col-span-2">
-          <Dropdown
-            label={t('quicklinks.icon_type.title')}
-            value={iconType}
+        {(iconType === 'custom_url' || iconType === 'emoji') && (
+          <Text
+            label={t(
+              iconType === 'emoji'
+                ? 'quicklinks.icon_type.options.emoji'
+                : 'quicklinks.icon_type.options.custom_url',
+            )}
+            value={icon}
             fullWidth
-            onChange={setIconType}
-            items={[
-              { value: 'auto', text: t('quicklinks.icon_type.options.auto') },
-              { value: 'custom_url', text: t('quicklinks.icon_type.options.custom_url') },
-              { value: 'custom_upload', text: t('quicklinks.icon_type.options.upload') },
-              { value: 'emoji', text: t('quicklinks.icon_type.options.emoji') },
-              { value: 'letter', text: t('quicklinks.icon_type.options.letter') },
-            ]}
+            onChange={setIcon}
+            placeholder={
+              iconType === 'emoji' ? undefined : t('quicklinks.widget.icon_url_placeholder')
+            }
           />
-        </div>
-
-        {iconType === 'custom_url' && (
-          <div className={span2}>
-            <Text
-              value={icon}
-              fullWidth
-              onChange={setIcon}
-              placeholder={t('quicklinks.widget.icon_url_placeholder')}
-            />
-          </div>
         )}
 
         {iconType === 'custom_upload' && (
-          <div className={span2}>
-            <input type="file" accept="image/*" onChange={upload} className="py-2.5" />
+          <div className="flex items-center gap-3 text-[14px]">
+            <input type="file" accept="image/*" onChange={upload} className="min-w-0 flex-1" />
 
             {preview && (
               <img
                 src={preview}
                 alt={t('common.alt_text.preview')}
-                className="mt-2 size-10 rounded-[4px]"
+                className="size-9 rounded-[8px] object-contain"
               />
             )}
-
-            {uploadError && (
-              <span className="mt-1 block pl-[5px] text-[30px] text-[#e74c3c]">{uploadError}</span>
-            )}
           </div>
         )}
+      </Field>
 
-        {iconType === 'emoji' && (
-          <div className={span2}>
-            <Text value={icon} fullWidth onChange={setIcon} placeholder="" />
-          </div>
-        )}
-      </div>
-
-      <div className={addModalFooter}>
-        <span className="pl-[5px] text-[16px] text-[#e74c3c]">
-          {iconError} {urlError}
-        </span>
+      <div className={modalFooter}>
+        <Button onClick={closeModal} label={t('common.actions.cancel')} />
 
         <Button
-          type="settings"
+          type="primary"
           onClick={submit}
           icon={<Link2Icon />}
           label={edit ? t('common.actions.edit') : t('common.actions.add')}

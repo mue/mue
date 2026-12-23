@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { fieldLabel } from '@/components/settings/controls/control';
+import { fieldLabel } from '@/components/classes';
 
 type Props = {
   label: string;

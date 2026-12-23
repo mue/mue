@@ -6,7 +6,7 @@ import { useT } from '@/lib/i18n';
 import { formatBytes } from '@/features/background/media/image-metadata';
 
 const link =
-  'ms-[5px] cursor-pointer border-0 bg-transparent p-0 underline transition-opacity duration-200 hover:opacity-80';
+  'ms-[5px] cursor-pointer border-0 bg-transparent p-0 text-[13px] [font-family:inherit] hover:underline';
 
 type Props = {
   count: number;
@@ -33,21 +33,17 @@ export function CustomSelectionBar({
   const percent = (used / quota) * 100;
 
   return (
-    <div className="flex items-center gap-2.5 text-[14px] text-glass-muted">
-      <span className="flex font-medium text-glass-foreground">
+    <div className="flex flex-wrap items-center gap-2 text-[13px] text-muted-foreground">
+      <span className="flex font-medium text-foreground">
         {t('background.settings.source.image_count', { count })}
 
-        <span className="font-normal text-glass-muted">
+        <span className="font-normal text-muted-foreground">
           {' '}
           · {formatBytes(used)} / {formatBytes(quota)}
           {percent > 80 && typeof navigator.storage?.persist === 'function' && (
             <Hint label={t('background.settings.source.persistent_storage.tooltip')}>
               <div className="relative grid">
-                <button
-                  type="button"
-                  onClick={onProtect}
-                  className={cn(link, 'text-[13px] text-[#ff5c25]')}
-                >
+                <button type="button" onClick={onProtect} className={cn(link, 'text-brand-ink')}>
                   {t('background.settings.source.protect_images')}
                 </button>
               </div>
@@ -66,18 +62,14 @@ export function CustomSelectionBar({
             })}
           </span>
 
-          <button
-            type="button"
-            onClick={onDelete}
-            className={cn(link, 'text-[14px] text-[rgb(255_71_87)]')}
-          >
+          <button type="button" onClick={onDelete} className={cn(link, 'text-destructive')}>
             {t('background.settings.source.delete')}
           </button>
 
           <button
             type="button"
             onClick={selected < count ? onSelectAll : onDeselectAll}
-            className={cn(link, 'text-[14px] text-glass-muted hover:text-glass-foreground')}
+            className={cn(link, 'text-muted-foreground hover:text-foreground')}
           >
             {selected < count
               ? t('background.settings.source.select_all')
@@ -89,7 +81,7 @@ export function CustomSelectionBar({
           <button
             type="button"
             onClick={onSelectAll}
-            className={cn(link, 'text-[14px] text-glass-muted hover:text-glass-foreground')}
+            className={cn(link, 'text-muted-foreground hover:text-foreground')}
           >
             {t('background.settings.source.select_all')}
           </button>

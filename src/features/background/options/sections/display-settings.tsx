@@ -1,70 +1,61 @@
-import { Checkbox } from '@/components/settings/controls/checkbox';
 import { Dropdown } from '@/components/settings/controls/dropdown';
-import { Action, Content, Row } from '@/components/settings/settings-item';
+import { Group } from '@/components/settings/group';
+import { Row, SwitchRow } from '@/components/settings/row';
 import { FREQUENCY_OPTIONS } from '@/lib/frequency-manager';
 import { useT } from '@/lib/i18n';
 
 import { backgroundState } from '@/features/background/state';
 
+export function FrequencyRow() {
+  const t = useT();
+  const title = t('background.settings.frequency.title');
+
+  return (
+    <Row title={title} description={t('background.settings.frequency.description')}>
+      <Dropdown
+        label={title}
+        name="background.frequency"
+        onChange={() => backgroundState.setState({ startTime: Date.now() })}
+        items={FREQUENCY_OPTIONS.map((option) => ({
+          value: option.value,
+          text: t(option.text),
+        }))}
+      />
+    </Row>
+  );
+}
+
 export function DisplaySettings({ usingImage }: { usingImage: boolean }) {
   const t = useT();
 
   return (
-    <>
-      <Row>
-        <Content
-          title={t('background.settings.frequency.title')}
-          subtitle={t('background.settings.frequency.description')}
-        />
+    <Group title={t('background.settings.display.title')}>
+      <SwitchRow
+        name="background.transition"
+        title={t('background.settings.transition')}
+        element=".other"
+        disabled={!usingImage}
+      />
 
-        <Action>
-          <Dropdown
-            name="background.frequency"
-            label={t('background.settings.frequency.title')}
-            onChange={() => backgroundState.setState({ startTime: Date.now() })}
-            items={FREQUENCY_OPTIONS.map((option) => ({
-              value: option.value,
-              text: t(option.text),
-            }))}
-          />
-        </Action>
-      </Row>
+      <SwitchRow
+        name="background.photoInformation"
+        title={t('background.settings.photo_information')}
+        element=".other"
+      />
 
-      <Row final>
-        <Content
-          title={t('background.settings.display.title')}
-          subtitle={t('background.settings.display.description')}
-        />
+      <SwitchRow
+        name="background.photoMap"
+        title={t('background.settings.show_map')}
+        element=".other"
+        disabled={!usingImage}
+      />
 
-        <Action>
-          <Checkbox
-            name="background.transition"
-            text={t('background.settings.transition')}
-            element=".other"
-            disabled={!usingImage}
-          />
-
-          <Checkbox
-            name="background.photoInformation"
-            text={t('background.settings.photo_information')}
-            element=".other"
-          />
-
-          <Checkbox
-            name="background.photoMap"
-            text={t('background.settings.show_map')}
-            element=".other"
-            disabled={!usingImage}
-          />
-
-          <Checkbox
-            name="background.mapCrosshair"
-            text={t('background.settings.map_crosshair')}
-            element=".other"
-            disabled={!usingImage}
-          />
-        </Action>
-      </Row>
-    </>
+      <SwitchRow
+        name="background.mapCrosshair"
+        title={t('background.settings.map_crosshair')}
+        element=".other"
+        disabled={!usingImage}
+      />
+    </Group>
   );
 }

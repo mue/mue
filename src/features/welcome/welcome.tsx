@@ -72,7 +72,7 @@ function Welcome({ modalClose, modalSkip }: Props) {
         </button>
 
         <Button
-          type="settings"
+          type="primary"
           label={t('welcome.buttons.continue')}
           onClick={modalClose}
           style={continueStyle}

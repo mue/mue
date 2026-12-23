@@ -2,13 +2,11 @@ import { cn } from 'cn';
 import { CheckIcon, ChevronDownIcon } from 'lucide-react';
 import { Select } from 'radix-ui';
 import { useState } from 'react';
-import { toast } from 'sonner';
 
 import { Combobox, ComboboxOption } from '@/components/settings/controls/combobox';
 import {
   announce,
   defaultOf,
-  fieldLabel,
   useControl,
   type ControlProps,
 } from '@/components/settings/controls/control';
@@ -17,9 +15,9 @@ import {
   menuChevron,
   menuContent,
   menuField,
+  menuList,
   menuOption,
 } from '@/components/settings/controls/menu-classes';
-import { ResetLink } from '@/components/settings/controls/reset-link';
 import { useT } from '@/lib/i18n';
 
 import { postEvent } from '@/features/stats/api/stats';
@@ -79,8 +77,8 @@ export function Dropdown({
         <span className="flex-1 truncate">
           {item.text}
 
-          {item.value === fallback && (
-            <span className="text-glass-muted opacity-70"> ({t('common.actions.default')})</span>
+          {item.value && item.value === fallback && (
+            <span className="text-muted-foreground"> ({t('common.actions.default')})</span>
           )}
         </span>
 
@@ -92,25 +90,11 @@ export function Dropdown({
   return (
     <div
       className={cn(
-        'relative flex flex-col gap-2 text-[1rem]',
-        fullWidth ? 'w-full' : 'w-[300px]',
-        disabled && 'pointer-events-none cursor-not-allowed opacity-50',
+        'max-w-full',
+        fullWidth ? 'w-full' : 'min-w-[112px]',
+        disabled && 'pointer-events-none opacity-50',
       )}
-      onClick={(event) => event.stopPropagation()}
     >
-      {label && (
-        <div className="mb-2 flex items-center justify-between">
-          <label className={fieldLabel}>{label}</label>
-
-          <ResetLink
-            onReset={() => {
-              choose(fallback);
-              toast(t('toasts.reset'));
-            }}
-          />
-        </div>
-      )}
-
       {searchable ? (
         <Combobox
           label={label || name}
@@ -120,6 +104,7 @@ export function Dropdown({
           onQueryChange={setQuery}
           selected={value}
           text={text}
+          className={fullWidth ? 'w-full' : 'w-full max-w-[220px]'}
         >
           {options
             .filter((item) => item.text.toLowerCase().includes(query.toLowerCase()))
@@ -140,7 +125,10 @@ export function Dropdown({
           disabled={disabled}
         >
           <Select.Trigger asChild aria-label={label || name}>
-            <div tabIndex={disabled ? -1 : 0} className={menuField}>
+            <div
+              tabIndex={disabled ? -1 : 0}
+              className={cn(menuField, !fullWidth && 'max-w-[240px]')}
+            >
               <span className="flex-1 truncate">{text}</span>
               <ChevronDownIcon className={menuChevron} />
             </div>
@@ -149,13 +137,14 @@ export function Dropdown({
           <Select.Portal>
             <Select.Content
               position="popper"
+              align="end"
               sideOffset={4}
               className={cn(
                 menuContent,
-                'max-h-[min(250px,var(--radix-select-content-available-height))] w-(--radix-select-trigger-width)',
+                'max-w-[min(360px,90vw)] min-w-(--radix-select-trigger-width)',
               )}
             >
-              <Select.Viewport>
+              <Select.Viewport className={menuList}>
                 {options.map((item, position) => (
                   <Select.Item
                     key={item.value}

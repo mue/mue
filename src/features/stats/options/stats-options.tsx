@@ -2,7 +2,6 @@ import {
   ChevronDownIcon,
   ChevronUpIcon,
   CircleAlertIcon,
-  ClockIcon,
   DownloadIcon,
   LockIcon,
   RotateCcwIcon,
@@ -14,6 +13,7 @@ import { useStore } from 'zustand';
 
 import { emptyItems } from '@/components/classes';
 import { ConfirmModal } from '@/components/modals/confirm-modal';
+import { Group } from '@/components/settings/group';
 import { Header } from '@/components/settings/header';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -34,9 +34,6 @@ import { Dashboard } from '@/features/stats/options/dashboard';
 import { Overview } from '@/features/stats/options/overview';
 import { Sessions } from '@/features/stats/options/sessions';
 
-const subtitle = 'text-glass-muted';
-const badge = 'rounded-full p-[15px] text-[20px]! shadow-[0_0_0_1px_var(--glass-ring)]';
-
 const pad = (value: number) => value.toString().padStart(2, '0');
 
 function Achievement({ id, achieved, timestamp }: CheckedAchievement) {
@@ -44,25 +41,26 @@ function Achievement({ id, achieved, timestamp }: CheckedAchievement) {
   const data = achievementText(id);
 
   return (
-    <div className="flex flex-row! items-center gap-2.5 rounded-[12px] border border-solid border-modal-active bg-modal-secondary px-2.5 py-5">
+    <div className="flex items-center gap-3 rounded-[12px] bg-card p-3.5 ring-1 ring-border">
       {achieved ? (
-        <TrophyIcon
-          className={`${badge} bg-[linear-gradient(#fff,#ddd)] dark:bg-[linear-gradient(#0e1013,#322a2a)]`}
-        />
+        <TrophyIcon className="shrink-0 text-[20px] text-brand-ink" />
       ) : (
-        <LockIcon className={badge} />
+        <LockIcon className="shrink-0 text-[20px] text-muted-foreground" />
       )}
 
-      <div className="flex flex-col gap-0.5">
-        {achieved && timestamp && (
-          <span className="flex flex-row items-center gap-[5px] text-[12px] text-glass-muted">
-            <ClockIcon /> {new Date(timestamp).toLocaleDateString()}
-          </span>
-        )}
+      <div className="flex min-w-0 flex-1 flex-col">
+        <span className="text-[14px] font-medium">{data.name}</span>
 
-        <span className="text-[18px] font-bold">{data.name}</span>
-        <span className={`${subtitle} text-[13px]!`}>{achieved ? data.description : '?????'}</span>
+        <span className="text-[13px] text-muted-foreground">
+          {achieved ? data.description : '?????'}
+        </span>
       </div>
+
+      {achieved && timestamp && (
+        <span className="self-start text-[12px] text-muted-foreground">
+          {new Date(timestamp).toLocaleDateString()}
+        </span>
+      )}
     </div>
   );
 }
@@ -105,7 +103,7 @@ export function Stats() {
   if (preview) {
     return (
       <>
-        <Header title={t('stats.settings.title')} report={false} />
+        <Header title={t('stats.settings.title')} />
 
         <EmptyState
           className={emptyItems}
@@ -119,7 +117,7 @@ export function Stats() {
 
   return (
     <>
-      <Header title={t('stats.settings.title')} report={false}>
+      <Header title={t('stats.settings.title')}>
         <Button
           type="settings"
           onClick={download}
@@ -147,54 +145,33 @@ export function Stats() {
         />
       </Modal>
 
-      <div className="modalInfoPage flex w-full flex-col gap-[30px]">
-        <Overview progress={progress} />
+      <Overview progress={progress} />
 
-        <div>
-          <span className="text-[24px] font-semibold">{t('stats.settings.achievements')}</span>
-          <br />
+      <section className="flex flex-col gap-2.5">
+        <Group
+          title={t('stats.settings.achievements')}
+          description={t('stats.settings.unlocked', {
+            count: `${unlocked.length}/${achievements.length}`,
+          })}
+          action={
+            <Button
+              onClick={() => setShowLocked(!showLocked)}
+              icon={showLocked ? <ChevronUpIcon /> : <ChevronDownIcon />}
+              iconPlacement="right"
+              label={t('stats.settings.locked')}
+            />
+          }
+        />
 
-          <span className={subtitle}>
-            {t('stats.settings.unlocked', {
-              count: `${unlocked.length}/${achievements.length}`,
-            })}
-          </span>
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-2.5">
+          {(showLocked ? [...unlocked, ...locked] : unlocked).map((achievement) => (
+            <Achievement key={achievement.id} {...achievement} />
+          ))}
         </div>
+      </section>
 
-        <div className="flex flex-col gap-[15px]">
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-2.5">
-            {unlocked.map((achievement) => (
-              <Achievement key={achievement.id} {...achievement} />
-            ))}
-          </div>
-
-          <button
-            type="button"
-            aria-expanded={showLocked}
-            onClick={() => setShowLocked(!showLocked)}
-            className="flex cursor-pointer items-center justify-between border-0 bg-transparent p-0 text-left text-inherit [font:inherit]"
-          >
-            <span className="text-[24px] font-semibold">{t('stats.settings.locked')}</span>
-
-            {showLocked ? (
-              <ChevronUpIcon className="text-[24px]" />
-            ) : (
-              <ChevronDownIcon className="text-[24px]" />
-            )}
-          </button>
-
-          {showLocked && (
-            <div className="pointer-events-none grid opacity-50 transition duration-400 ease-in-out grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-2.5">
-              {locked.map((achievement) => (
-                <Achievement key={achievement.id} {...achievement} />
-              ))}
-            </div>
-          )}
-        </div>
-
-        <Dashboard progress={progress} />
-        <Sessions refresh={progress.totalXp} />
-      </div>
+      <Dashboard progress={progress} />
+      <Sessions refresh={progress.totalXp} />
     </>
   );
 }

@@ -2,6 +2,7 @@ import { CopyPlusIcon, MoveIcon, Trash2Icon } from 'lucide-react';
 import { navigate } from 'wouter/use-hash-location';
 
 import { Header } from '@/components/settings/header';
+import { ReportButton } from '@/components/settings/report-button';
 import { Button } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
 import { useWidgetScope } from '@/lib/settings';
@@ -28,25 +29,26 @@ export function WidgetHeader() {
   return (
     <div className="in-data-compact:hidden">
       <Header title={nameOf(id)}>
+        <ReportButton title={nameOf(id)} />
+
         <Button
-          type="settings"
+          type="icon"
+          onClick={duplicate}
+          icon={<CopyPlusIcon />}
+          tooltipTitle={t('widgets.settings.duplicate')}
+        />
+
+        <Button
+          type="icon"
+          onClick={() => remove(id)}
+          icon={<Trash2Icon />}
+          tooltipTitle={t('common.actions.remove')}
+        />
+
+        <Button
           onClick={() => navigate(editorPath(id))}
           icon={<MoveIcon />}
           label={t('widgets.editor.title')}
-        />
-
-        <Button
-          type="settings"
-          onClick={duplicate}
-          icon={<CopyPlusIcon />}
-          label={t('widgets.settings.duplicate')}
-        />
-
-        <Button
-          type="settings"
-          onClick={() => remove(id)}
-          icon={<Trash2Icon />}
-          label={t('common.actions.remove')}
         />
       </Header>
     </div>

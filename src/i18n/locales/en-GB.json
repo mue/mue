@@ -33,13 +33,11 @@
   "background": {
     "settings": {
       "display": {
-        "description": "Change how background and photo information are loaded",
         "title": "Display"
       },
       "effects": {
-        "blur": "Adjust blur",
-        "brightness": "Adjust brightness",
-        "description": "Add effects to the background images",
+        "blur": "Blur",
+        "brightness": "Brightness",
         "filters": {
           "amount": "Filter amount",
           "options": {
@@ -215,7 +213,6 @@
         "title": "Text colour"
       },
       "font": {
-        "custom": "Custom font",
         "style": {
           "italic": "Italic",
           "normal": "Normal",
@@ -258,15 +255,14 @@
       "options": {
         "grid": "Grid view",
         "list": "List view"
-      }
+      },
+      "title": "View"
     }
   },
   "date": {
     "settings": {
       "day_of_week": "Day of week",
-      "display": {
-        "description": "Display settings and format for the selected date type"
-      },
+      "display": {},
       "long_format": "Long format",
       "ordinal": "Ordinal suffix (1st, 2nd)",
       "short_format": "Short format",
@@ -304,21 +300,6 @@
   },
   "greeting": {
     "settings": {
-      "appearance": {
-        "color": {
-          "description": "Change the colour of the greeting text"
-        },
-        "description": "Customise how the greeting looks",
-        "font": {
-          "description": "Change the font used for the greeting",
-          "style": {
-            "description": "Change the style of the greeting text"
-          },
-          "weight": {
-            "description": "Change the thickness of the greeting text"
-          }
-        }
-      },
       "birthday": {
         "age": "Birthday age",
         "date": "Birthday date",
@@ -326,7 +307,6 @@
         "title": "Birthday"
       },
       "default_message": "Default greeting message",
-      "description": "Settings for the greeting display",
       "events": {
         "add": "Add event",
         "custom": "Custom events",
@@ -418,7 +398,6 @@
       "apps": {
         "description": "Create a shortcut of your other commonly used websites."
       },
-      "description": "Modify navbar style and which buttons you want to display",
       "hover": "Only display on hover",
       "notes": "Notes",
       "refresh": {
@@ -573,28 +552,12 @@
   "quote": {
     "settings": {
       "add": "Add quote",
-      "appearance": {
-        "color": {
-          "description": "Change the colour of the quote text"
-        },
-        "description": "Customise how the quote looks",
-        "font": {
-          "description": "Change the font used for the quote",
-          "style": {
-            "description": "Change the style of the quote text"
-          },
-          "weight": {
-            "description": "Change the thickness of the quote text"
-          }
-        }
-      },
       "author": "Author",
       "author_details": "Author details",
       "author_img": "Show author image",
       "author_link": "Author link",
       "buttons": {
         "copy": "Copy",
-        "description": "Choose which buttons to show on the quote",
         "favourite": "Favourite",
         "title": "Buttons"
       },
@@ -602,7 +565,6 @@
         "description": "Set your own custom quotes",
         "title": "Custom quote"
       },
-      "description": "Other settings to customise the style of the quote widget",
       "empty": "No quotes",
       "explore_all": "Explore all",
       "frequency": {
@@ -662,7 +624,6 @@
         "description": "In version 7.2, the ability to choose your search engine within Mue was removed to comply with new Chrome Web Store guidelines. Mue now uses your browser's default search engine. You can change this in Chrome Settings.",
         "title": "Search engine selection removed"
       },
-      "description": "Additional options for search widget display and functionality",
       "focus": "Focus on tab open",
       "title": "Search",
       "voice_search": "Voice search"
@@ -722,7 +683,9 @@
       "customisation": "Customisation",
       "data": {
         "description": "Manage your data on Mue.",
-        "details": "Choose whether to export your Mue settings to your computer, import an existing settings file, or reset your settings to their default values",
+        "export": "Save a copy of your settings to your computer",
+        "import": "Load your settings from a file you exported",
+        "reset": "Set everything back to how Mue started",
         "title": "Data"
       },
       "experimental_warning": "Please note that the Mue team cannot provide support if you have experimental mode on. Please disable it first and see if the issue continues to occur before contacting support.",
@@ -761,7 +724,6 @@
     "appearance": {
       "accessibility": {
         "animations": "Animations",
-        "description": "Make Mue comfortable and accessible",
         "milliseconds": "milliseconds",
         "text_shadow": {
           "options": {
@@ -772,15 +734,15 @@
           "title": "Widget text shadow"
         },
         "title": "Accessibility",
-        "toast_duration": "Toast duration",
+        "toast_duration": "Notification time",
         "widget_zoom": "Widget zoom"
       },
+      "fonts": "Fonts",
       "settings_font": {
-        "description": "Change the font used for the settings modal",
         "title": "Settings font"
       },
       "style": {
-        "description": "Choose between the two styles, legacy (enabled for pre 7.0 users) and our slick modern styling.",
+        "description": "Choose between the modern look and the one from before 7.0",
         "options": {
           "legacy": "Legacy",
           "new": "New"
@@ -788,7 +750,7 @@
         "title": "Widget style"
       },
       "theme": {
-        "description": "Change the theme of the Mue widgets and modals",
+        "description": "Used for widgets and windows",
         "options": {
           "auto": "Auto",
           "dark": "Dark",
@@ -798,7 +760,6 @@
       },
       "title": "Appearance",
       "widget_font": {
-        "description": "Change the font used for widgets on the new tab page",
         "title": "Widget font"
       }
     },
@@ -830,15 +791,16 @@
       },
       "warning": "These settings have not been fully tested/implemented and may not work correctly!"
     },
+    "groups": {
+      "general": "General",
+      "tab": "Your tab"
+    },
     "header": {
       "hide": "Hide",
       "more_info": "More info",
       "preview": "Preview",
       "report_issue": "Report issue",
-      "show": "Show",
-      "size": {
-        "description": "Slider to control how large the widget is"
-      }
+      "show": "Show"
     },
     "language": {
       "add_translation": "Add translation",
@@ -852,6 +814,10 @@
     "reminder": {
       "message": "In order for all of the changes to take place, the page must be refreshed.",
       "title": "Notice"
+    },
+    "search": {
+      "empty": "No settings found",
+      "placeholder": "Search settings"
     }
   },
   "share": {
@@ -989,23 +955,8 @@
         "second_hand": "Seconds hand",
         "title": "Analogue"
       },
-      "appearance": {
-        "color": {
-          "description": "Change the colour of the time text"
-        },
-        "description": "Customise how the time looks",
-        "font": {
-          "description": "Change the font used for the time",
-          "style": {
-            "description": "Change the style of the time text"
-          },
-          "weight": {
-            "description": "Change the thickness of the time text"
-          }
-        }
-      },
       "digital": {
-        "description": "Change how the digital clock looks",
+        "format": "Time format",
         "options": {
           "twelve_hour": "12 hour",
           "twenty_four_hour": "24 hour"
@@ -1021,7 +972,6 @@
       },
       "title": "Time",
       "type": {
-        "description": "Choose whether to display the time in digital format, analogue format, or a percentage completion of the day",
         "title": "Type"
       },
       "vertical_clock": {
@@ -1046,7 +996,6 @@
     "pack_disabled": "Pack disabled",
     "pack_enabled": "Pack enabled",
     "quote_copied": "Quote copied",
-    "reset": "Reset successfully",
     "stats_reset": "Stats reset",
     "uninstalled": "Successfully removed",
     "uninstalled_all": "Removed all addons"

@@ -18,13 +18,11 @@
   "background": {
     "settings": {
       "display": {
-        "description": "Muuda tausta ja foto teabe laadimise viisi",
         "title": "Kuva"
       },
       "effects": {
         "blur": "Reguleeri hägusust",
         "brightness": "Reguleeri heledust",
-        "description": "Lisa taustapiltidele efekte",
         "filters": {
           "amount": "Filtri tugevus",
           "options": {
@@ -115,9 +113,6 @@
   "date": {
     "settings": {
       "day_of_week": "Nädalapäev",
-      "display": {
-        "description": "Valitud kuupäeva tüübi kuvaseaded ja formaat"
-      },
       "long_format": "Pikk formaat",
       "ordinal": "Kuupäev järgarvu vormis",
       "short_format": "Lühike formaat",
@@ -153,7 +148,6 @@
         "title": "Sünnipäev"
       },
       "default_message": "Vaikimisi tervitussõnum",
-      "description": "Seaded tervituse kuvamiseks",
       "events": {
         "add": "Lisa sündmus",
         "custom": "Kohandatud sündmused",
@@ -238,7 +232,6 @@
       "apps": {
         "description": "Loo otsetee oma teistele sageli kasutatavatele veebisaitidele."
       },
-      "description": "Muuda navigatsiooniriba stiili ja milliseid nuppe soovid kuvada",
       "hover": "Kuva ainult hiirega üle liikudes",
       "notes": "Märkmed",
       "refresh": {
@@ -307,7 +300,6 @@
       "author_link": "Autori link",
       "buttons": {
         "copy": "Kopeeri",
-        "description": "Vali, milliseid nuppe tsitaadi juures näidata",
         "favourite": "Lisa lemmikuks",
         "title": "Nupud"
       },
@@ -315,7 +307,6 @@
         "description": "Määra oma kohandatud tsitaadid",
         "title": "Kohandatud tsitaat"
       },
-      "description": "Muud seaded tsitaadi vidina stiili kohandamiseks",
       "empty": "Tsitaate pole",
       "source": {
         "description": "Vali, kust tsitaate võtta"
@@ -331,7 +322,6 @@
   },
   "search": {
     "settings": {
-      "description": "Lisavalikud otsingu vidina kuvamiseks ja funktsionaalsuseks",
       "focus": "Fookus vahekaardi avamisel",
       "title": "Otsing",
       "voice_search": "Häälega otsing"
@@ -381,7 +371,6 @@
       "customisation": "Kohandamine",
       "data": {
         "description": "Halda oma andmeid Mues.",
-        "details": "Vali, kas eksportida oma Mue seaded arvutisse, importida olemasolev seadete fail või lähtestada seaded vaikeväärtustele",
         "title": "Andmed"
       },
       "experimental_warning": "Palun pange tähele, et Mue meeskond ei saa pakkuda tuge, kui eksperimentaalrežiim on sisse lülitatud. Enne toe poole pöördumist lülitage see välja ja vaadake, kas probleem jätkub.",
@@ -412,7 +401,6 @@
     "appearance": {
       "accessibility": {
         "animations": "Animatsioonid",
-        "description": "Muuda Mue mugavaks ja ligipääsetavaks",
         "milliseconds": "millisekundit",
         "text_shadow": {
           "options": {
@@ -460,10 +448,7 @@
     },
     "header": {
       "more_info": "Lisateave",
-      "report_issue": "Teata probleemist",
-      "size": {
-        "description": "Liugur vidina suuruse muutmiseks"
-      }
+      "report_issue": "Teata probleemist"
     },
     "language": {
       "quote": "Tsitaadi keel",
@@ -512,7 +497,6 @@
         "title": "Analoog"
       },
       "digital": {
-        "description": "Muuda digitaalse kella välimust",
         "options": {
           "twelve_hour": "12-tunnine",
           "twenty_four_hour": "24-tunnine"
@@ -524,7 +508,6 @@
       "percentage_complete": "Protsent lõpetatud",
       "title": "Aeg",
       "type": {
-        "description": "Vali, kas kuvada aega digitaalsel kujul, analoogsel kujul või päeva kulgemise protsendina",
         "title": "Tüüp"
       },
       "vertical_clock": {
@@ -544,7 +527,6 @@
     "no_storage": "Pole piisavalt mäluruumi",
     "notes_copied": "Märkmed kopeeritud",
     "quote_copied": "Tsitaat kopeeritud",
-    "reset": "Lähtestamine õnnestus",
     "stats_reset": "Statistika lähtestatud",
     "uninstalled": "Edukalt eemaldatud"
   },

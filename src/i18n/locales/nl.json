@@ -18,12 +18,10 @@
   "background": {
     "settings": {
       "display": {
-        "description": "Verander hoe achtergrond- en foto informatie geladen wordt",
         "title": "Weergave"
       },
       "effects": {
-        "blur": "Vervaging instellen",
-        "description": "Voeg effecten aan de achtergrondfoto's toe"
+        "blur": "Vervaging instellen"
       },
       "source": {
         "add_colour": "Kleur toevoegen",
@@ -72,9 +70,6 @@
   },
   "date": {
     "settings": {
-      "display": {
-        "description": "Weergave-instellingen en formaat voor het geselecteerde datumtype"
-      },
       "long_format": "Lang formaat",
       "type": {
         "description": "Of de datum in lange of korte vorm weergegeven moet worden"
@@ -87,7 +82,6 @@
         "description": "Laat een felicitatie zien wanneer het je verjaardag is"
       },
       "default_message": "Standaard begroetingsnaam",
-      "description": "Instellingen voor de begroetingsweergave",
       "events": {
         "title": "Gebeurtenissen"
       },
@@ -149,7 +143,6 @@
       "apps": {
         "description": "Maak een snelkoppeling van je andere vaak gebruikte websites."
       },
-      "description": "Bewerk de navigatiebalk stijl en welke knoppen worden laten zien",
       "refresh": {
         "description": "Kies wat vernieuwd wordt als je op de vernieuw knop klikt"
       }
@@ -202,13 +195,11 @@
       "author_img": "Laat auteur van foto's zien",
       "buttons": {
         "copy": "Kopieerknop",
-        "description": "Kies welke knoppen je bij het citaat wilt weergeven",
         "favourite": "Knop 'Toevoegen aan favorieten'"
       },
       "custom": {
         "description": "Schrijf je eigen citaten"
       },
-      "description": "Andere instellingen om de stijl van het citaten widget te veranderen",
       "empty": "Geen citaten",
       "source": {
         "description": "Kies waar citaten vandaan gehaald moeten worden"
@@ -224,7 +215,6 @@
   },
   "search": {
     "settings": {
-      "description": "Extra instellingen voor zoek widget uiterlijk en functionaliteit",
       "focus": "Focus op tabblad openen",
       "title": "Zoekbalk",
       "voice_search": "Spraakgestuurd zoeken gebruiken"
@@ -262,9 +252,6 @@
       }
     },
     "appearance": {
-      "accessibility": {
-        "description": "Instellingen voor toegankelijkheid in Mue"
-      },
       "style": {
         "description": "Kies tussen de twee stijlen: legacy (ingeschakeld voor gebruikers vóór 7.0) en onze strakke moderne stijl.",
         "options": {
@@ -285,10 +272,7 @@
     },
     "header": {
       "more_info": "Meer informatie",
-      "report_issue": "Rapporteer Probleem",
-      "size": {
-        "description": "Schuifregelaar om te bepalen hoe groot de widget is"
-      }
+      "report_issue": "Rapporteer Probleem"
     },
     "language": {
       "title": "Taal"
@@ -314,7 +298,6 @@
         "round_clock": "Afgeronde achtergrond"
       },
       "digital": {
-        "description": "Verander het uiterlijk van de digitale klok",
         "options": {
           "twelve_hour": "12-uursklok gebruiken",
           "twenty_four_hour": "24-uursklok gebruiken"
@@ -337,7 +320,6 @@
     "link_copied": "Link gekopieerd",
     "no_storage": "Niet genoeg opslag",
     "quote_copied": "Het citaat is gekopieerd",
-    "reset": "Het herstellen is voltooid",
     "uninstalled": "Het verwijderen is voltooid"
   },
   "weather": {

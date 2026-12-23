@@ -1,8 +1,9 @@
-import { Checkbox } from '@/components/settings/controls/checkbox';
 import { Dropdown } from '@/components/settings/controls/dropdown';
-import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
+import { Segmented } from '@/components/settings/controls/segmented';
+import { Group } from '@/components/settings/group';
+import { PreferencesWrapper, ZoomRow } from '@/components/settings/preferences-wrapper';
 import { WidgetPreview } from '@/components/settings/preview';
-import { Action, Content, Row } from '@/components/settings/settings-item';
+import { Row, SwitchRow } from '@/components/settings/row';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
@@ -15,6 +16,11 @@ export function DateOptions() {
   const t = useT();
   const long = useSetting('date.type') === 'long';
 
+  const type = t('time.settings.type.title');
+  const longFormat = t('date.settings.long_format');
+  const shortFormat = t('date.settings.short_format');
+  const separator = t('date.settings.short_separator.title');
+
   return (
     <>
       <WidgetHeader />
@@ -23,67 +29,54 @@ export function DateOptions() {
         <DateWidget preview />
       </WidgetPreview>
 
-      <PreferencesWrapper setting="date.enabled" zoomSetting="date.zoom" visibilityToggle>
-        <Row>
-          <Content
-            title={t('time.settings.type.title')}
-            subtitle={t('date.settings.type.description')}
-          />
-
-          <Action>
-            <Dropdown
+      <PreferencesWrapper setting="date.enabled">
+        <Group>
+          <Row title={type} description={t('date.settings.type.description')}>
+            <Segmented
               name="date.type"
-              items={[
-                { value: 'long', text: t('date.settings.type.options.long') },
-                { value: 'short', text: t('date.settings.type.options.short') },
+              label={type}
+              options={[
+                { value: 'long', label: t('date.settings.type.options.long') },
+                { value: 'short', label: t('date.settings.type.options.short') },
               ]}
             />
-          </Action>
-        </Row>
+          </Row>
 
-        <Row final>
-          <Content
-            title={
-              long ? t('date.settings.type.options.long') : t('date.settings.type.options.short')
-            }
-            subtitle={t('date.settings.display.description')}
-          />
+          <ZoomRow name="date.zoom" />
+        </Group>
 
-          <Action>
-            {long ? (
-              <>
+        <Group title={t('background.settings.display.title')}>
+          {long ? (
+            <>
+              <Row title={longFormat}>
+                <Dropdown label={longFormat} name="date.longFormat" items={formats} />
+              </Row>
+
+              <SwitchRow name="date.dayOfWeek" title={t('date.settings.day_of_week')} />
+              <SwitchRow name="date.ordinal" title={t('date.settings.ordinal')} />
+            </>
+          ) : (
+            <>
+              <Row title={shortFormat}>
+                <Dropdown label={shortFormat} name="date.shortFormat" items={formats} />
+              </Row>
+
+              <Row title={separator}>
                 <Dropdown
-                  label={t('date.settings.long_format')}
-                  name="date.longFormat"
-                  items={formats}
-                />
-
-                <Checkbox name="date.dayOfWeek" text={t('date.settings.day_of_week')} />
-                <Checkbox name="date.ordinal" text={t('date.settings.ordinal')} />
-              </>
-            ) : (
-              <>
-                <Dropdown
-                  label={t('date.settings.short_format')}
-                  name="date.shortFormat"
-                  items={formats}
-                />
-
-                <Dropdown
-                  label={t('date.settings.short_separator.title')}
+                  label={separator}
                   name="date.shortSeparator"
                   items={(['dash', 'dots', 'gaps', 'slashes'] as const).map((value) => ({
                     value,
                     text: t(`date.settings.short_separator.options.${value}`),
                   }))}
                 />
-              </>
-            )}
+              </Row>
+            </>
+          )}
 
-            <Checkbox name="date.weekNumber" text={t('date.settings.week_number')} />
-            <Checkbox name="date.zeroPadded" text={t('time.settings.digital.zero')} />
-          </Action>
-        </Row>
+          <SwitchRow name="date.weekNumber" title={t('date.settings.week_number')} />
+          <SwitchRow name="date.zeroPadded" title={t('time.settings.digital.zero')} />
+        </Group>
       </PreferencesWrapper>
     </>
   );

@@ -308,7 +308,7 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
   }
 
   return (
-    <div className="relative -mx-8 -mt-4 -mb-8 min-h-0 flex-1">
+    <div className="relative -mx-8 -mt-6 -mb-8 min-h-0 flex-1">
       <Lightbox img={lightbox} onClose={() => setLightbox(null)} />
 
       {loading && (

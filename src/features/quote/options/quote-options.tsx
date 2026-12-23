@@ -1,11 +1,8 @@
-import { FolderOpenIcon } from 'lucide-react';
-
-import { Checkbox } from '@/components/settings/controls/checkbox';
 import { Dropdown } from '@/components/settings/controls/dropdown';
-import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
-import { Section } from '@/components/settings/section';
-import { Action, Content, Row } from '@/components/settings/settings-item';
-import { AppearanceSection, WidgetAppearance } from '@/components/settings/widget-appearance';
+import { Group } from '@/components/settings/group';
+import { PreferencesWrapper, ZoomRow } from '@/components/settings/preferences-wrapper';
+import { Row, SwitchRow } from '@/components/settings/row';
+import { WidgetAppearance } from '@/components/settings/widget-appearance';
 import { FREQUENCY_OPTIONS } from '@/lib/frequency-manager';
 import { useT } from '@/lib/i18n';
 import { useSetting, useWidgetScope } from '@/lib/settings';
@@ -25,89 +22,66 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
     return <QuoteSource />;
   }
 
-  if (currentSubSection === 'appearance') {
-    return <WidgetAppearance widget="quote" />;
-  }
+  const frequency = t('quote.settings.frequency.title');
 
   return (
     <>
       <WidgetHeader />
 
-      <PreferencesWrapper setting="quote.enabled" zoomSetting="quote.zoom" visibilityToggle>
-        <AppearanceSection
-          widget="quote"
-          onOpen={() => onSubSectionChange('appearance', sectionName)}
-        />
+      <PreferencesWrapper setting="quote.enabled">
+        <Group>
+          <Row
+            title={t('background.settings.source.title')}
+            description={t('quote.settings.source.description')}
+            onClick={() => onSubSectionChange('source', sectionName)}
+          >
+            <QuoteSourceDropdown />
+          </Row>
 
-        <Section
-          icon={<FolderOpenIcon />}
-          title={t('background.settings.source.title')}
-          subtitle={t('quote.settings.source.description')}
-          onClick={() => onSubSectionChange('source', sectionName)}
-        >
-          <QuoteSourceDropdown />
-        </Section>
-
-        <Row>
-          <Content
-            title={t('quote.settings.buttons.title')}
-            subtitle={t('quote.settings.buttons.description')}
-          />
-
-          <Action>
-            <Checkbox name="quote.buttons.copy" text={t('quote.settings.buttons.copy')} />
-            <Checkbox name="quote.buttons.share" text={t('quote.widget.share')} />
-            <Checkbox name="quote.buttons.favourite" text={t('quote.settings.buttons.favourite')} />
-          </Action>
-        </Row>
-
-        <Row>
-          <Content
-            title={t('quote.settings.frequency.title')}
-            subtitle={t('quote.settings.frequency.description')}
-          />
-
-          <Action>
+          <Row title={frequency} description={t('quote.settings.frequency.description')}>
             <Dropdown
+              label={frequency}
               name="quote.frequency"
-              label={t('quote.settings.frequency.title')}
               onChange={() => setQuoteSlot(scope, { startTime: Date.now() })}
               items={FREQUENCY_OPTIONS.map((option) => ({
                 value: option.value,
                 text: t(option.text),
               }))}
             />
-          </Action>
-        </Row>
+          </Row>
 
-        <Row final>
-          <Content
-            title={t('settings.controls.additional_settings')}
-            subtitle={t('quote.settings.description')}
+          <ZoomRow name="quote.zoom" />
+        </Group>
+
+        <WidgetAppearance widget="quote" />
+
+        <Group title={t('quote.settings.author')}>
+          <SwitchRow
+            name="quote.authorDetails"
+            title={t('quote.settings.author_details')}
+            element=".other"
           />
 
-          <Action>
-            <Checkbox
-              name="quote.authorDetails"
-              text={t('quote.settings.author_details')}
-              element=".other"
-            />
+          <SwitchRow
+            name="quote.authorLink"
+            title={t('quote.settings.author_link')}
+            element=".other"
+            disabled={!authorDetails}
+          />
 
-            <Checkbox
-              name="quote.authorLink"
-              text={t('quote.settings.author_link')}
-              element=".other"
-              disabled={!authorDetails}
-            />
+          <SwitchRow
+            name="quote.authorImage"
+            title={t('quote.settings.author_img')}
+            element=".other"
+            disabled={!authorDetails}
+          />
+        </Group>
 
-            <Checkbox
-              name="quote.authorImage"
-              text={t('quote.settings.author_img')}
-              element=".other"
-              disabled={!authorDetails}
-            />
-          </Action>
-        </Row>
+        <Group title={t('quote.settings.buttons.title')}>
+          <SwitchRow name="quote.buttons.copy" title={t('quote.settings.buttons.copy')} />
+          <SwitchRow name="quote.buttons.share" title={t('quote.widget.share')} />
+          <SwitchRow name="quote.buttons.favourite" title={t('quote.settings.buttons.favourite')} />
+        </Group>
       </PreferencesWrapper>
     </>
   );

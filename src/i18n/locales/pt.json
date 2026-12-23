@@ -18,13 +18,11 @@
   "background": {
     "settings": {
       "display": {
-        "description": "Alterar como as informações de plano de fundo e foto são carregadas",
         "title": "Ecrã"
       },
       "effects": {
         "blur": "Ajustar desfoque",
         "brightness": "Ajustar o brilho",
-        "description": "Adicione efeitos às imagens de fundo",
         "filters": {
           "amount": "Quantidade de filtro",
           "options": {
@@ -114,9 +112,6 @@
   "date": {
     "settings": {
       "day_of_week": "Dia da semana",
-      "display": {
-        "description": "Exibir configurações e formato para o tipo de data selecionado"
-      },
       "long_format": "formato longo",
       "ordinal": "Data nth",
       "short_format": "formato curto",
@@ -152,7 +147,6 @@
         "title": "Aniversário"
       },
       "default_message": "Mensagem de saudação padrão",
-      "description": "Configurações para a exibição de saudação",
       "events": {
         "title": "Eventos"
       },
@@ -228,7 +222,6 @@
       "apps": {
         "description": "Crie um atalho de seus outros sites comumente usados."
       },
-      "description": "Modifique o estilo da barra de navegação e quais botões você deseja exibir",
       "hover": "Exibir apenas ao passar o mouse",
       "notes": "Notas",
       "refresh": {
@@ -295,7 +288,6 @@
       "author_link": "Ligação do autor",
       "buttons": {
         "copy": "Copiar",
-        "description": "Escolha quais botões mostrar na citação",
         "favourite": "Favorito",
         "title": "Botões"
       },
@@ -303,7 +295,6 @@
         "description": "Define as suas próprias citações personalizadas",
         "title": "Citação personalizada"
       },
-      "description": "Outras configurações para personalizar o estilo do widget de citações",
       "empty": "sem aspas",
       "source": {
         "description": "Escolha de onde obter citações"
@@ -319,7 +310,6 @@
   },
   "search": {
     "settings": {
-      "description": "Opções adicionais para exibição e funcionalidade do widget de pesquisa",
       "focus": "Foco na guia aberta",
       "title": "Pesquisar",
       "voice_search": "Pesquisa por voz"
@@ -394,7 +384,6 @@
     "appearance": {
       "accessibility": {
         "animations": "Animações",
-        "description": "Configurações de acessibilidade para Mue",
         "milliseconds": "milissegundos",
         "text_shadow": {
           "options": {
@@ -440,10 +429,7 @@
     },
     "header": {
       "more_info": "Mais informações",
-      "report_issue": "Relatório De Problema",
-      "size": {
-        "description": "Controle deslizante para controlar o tamanho do widget"
-      }
+      "report_issue": "Relatório De Problema"
     },
     "language": {
       "quote": "Idioma das citações",
@@ -487,7 +473,6 @@
         "title": "Analógico"
       },
       "digital": {
-        "description": "Alterar a aparência do relógio digital",
         "options": {
           "twelve_hour": "12 horas",
           "twenty_four_hour": "24 Horas"
@@ -498,7 +483,6 @@
       "percentage_complete": "Percentagem concluída",
       "title": "Hora",
       "type": {
-        "description": "Escolha se deseja exibir a hora em formato digital, analógico ou uma conclusão percentual do dia",
         "title": "Modelo"
       },
       "vertical_clock": {
@@ -516,7 +500,6 @@
     "no_storage": "Espaço de armazenamento insuficiente",
     "notes_copied": "Notas copiadas",
     "quote_copied": "Citação copiada",
-    "reset": "Redefinido com sucesso",
     "uninstalled": "Removido com sucesso"
   },
   "weather": {

@@ -53,7 +53,7 @@ export function CustomBackgroundCard({
           onToggle();
         }
       }}
-      className="group relative cursor-pointer overflow-hidden rounded-[12px] bg-modal-secondary shadow-[0_0_0_1px_var(--glass-ring)] transition-all duration-300 hover:-translate-y-1"
+      className="group relative cursor-pointer overflow-hidden rounded-[12px] bg-card ring-1 ring-border transition-shadow duration-200 has-checked:ring-2 has-checked:ring-brand"
     >
       <div
         className={cn(
@@ -66,11 +66,11 @@ export function CustomBackgroundCard({
           aria-label={bg.name || t('background.settings.source.unnamed')}
           checked={selected}
           onChange={onToggle}
-          className="relative size-5 cursor-pointer appearance-none rounded-[4px] border-2 border-solid border-white bg-black/60 shadow-[0_2px_8px_rgb(0_0_0/30%)] backdrop-blur-[4px] transition-all duration-200 checked:border-[#ff5c25] checked:bg-[#ff5c25] checked:after:absolute checked:after:top-0.5 checked:after:left-[5px] checked:after:h-2.5 checked:after:w-[5px] checked:after:rotate-45 checked:after:border-0 checked:after:border-r-2 checked:after:border-b-2 checked:after:border-solid checked:after:border-white checked:after:content-[''] hover:scale-110 hover:border-[#ff5c25]"
+          className="relative size-5 cursor-pointer appearance-none rounded-[4px] border-2 border-solid border-white bg-black/60 shadow-[0_2px_8px_rgb(0_0_0/30%)] backdrop-blur-[4px] transition-all duration-200 checked:border-[var(--brand)] checked:bg-[var(--brand)] checked:after:absolute checked:after:top-0.5 checked:after:left-[5px] checked:after:h-2.5 checked:after:w-[5px] checked:after:rotate-45 checked:after:border-0 checked:after:border-r-2 checked:after:border-b-2 checked:after:border-solid checked:after:border-white checked:after:content-[''] hover:scale-110 hover:border-[var(--brand)]"
         />
       </div>
 
-      <div className="relative h-[200px] w-full overflow-hidden bg-modal">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-modal">
         {blur && (
           <div
             className="absolute inset-0 z-0 bg-cover bg-center blur-[20px]"
@@ -80,7 +80,7 @@ export function CustomBackgroundCard({
 
         {video && !bg.thumbnail ? (
           <div className="flex size-full items-center justify-center bg-modal">
-            <TvIcon className="text-[60px] text-glass-muted" />
+            <TvIcon className="text-[60px] text-muted-foreground" />
           </div>
         ) : (
           <>
@@ -119,12 +119,12 @@ export function CustomBackgroundCard({
         </div>
       </div>
 
-      <div className="flex flex-col gap-1.5 p-3">
-        <span className="truncate text-[14px] font-medium text-glass-foreground" title={bg.name}>
+      <div className="flex flex-col gap-1 px-3 py-2.5">
+        <span className="truncate text-[14px] font-medium text-foreground" title={bg.name}>
           {bg.name || t('background.settings.source.unnamed')}
         </span>
 
-        <div className="flex flex-wrap gap-2 text-[12px] text-glass-muted">
+        <div className="flex flex-wrap gap-2 text-[12px] text-muted-foreground">
           {bg.dimensions && (
             <span className="inline-block">
               {bg.dimensions.width} × {bg.dimensions.height}

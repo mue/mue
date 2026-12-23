@@ -10,15 +10,17 @@ export function AddWidgetGrid({ onAdd }: { onAdd: (id: string) => void }) {
   const { add } = useWidgetActions();
 
   return (
-    <div className="grid grid-cols-[repeat(auto-fill,minmax(96px,1fr))] gap-2.5">
+    <div className="grid grid-cols-[repeat(auto-fill,minmax(96px,1fr))] gap-2">
       {WIDGET_TYPE_NAMES.map((type) => (
         <button
           key={type}
           type="button"
           onClick={() => onAdd(add(type))}
-          className="flex cursor-pointer flex-col items-center gap-2 rounded-[12px] border-0 bg-modal px-2 py-4 text-[13px] text-glass-foreground shadow-[0_0_0_1px_var(--modal-active)] transition-colors duration-200 [font-family:inherit] hover:bg-modal-active focus-visible:ring-3 focus-visible:ring-brand"
+          className="flex cursor-pointer flex-col items-center gap-2 rounded-[12px] border-0 bg-card px-2 py-4 text-[13px] font-medium text-foreground ring-1 ring-border transition-colors duration-150 [font-family:inherit] hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring"
         >
-          {createElement(WIDGET_TYPES[type].icon, { className: 'text-[22px] text-glass-muted' })}
+          {createElement(WIDGET_TYPES[type].icon, {
+            className: 'text-[20px] text-muted-foreground',
+          })}
           {t(WIDGET_TYPES[type].title)}
         </button>
       ))}

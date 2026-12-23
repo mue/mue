@@ -1,10 +1,10 @@
+import { panel } from '@/components/classes';
 import { useT } from '@/lib/i18n';
 import { formatNumber } from '@/utils/format-number';
 
 import type { StatsProgress } from '@/features/stats/api/progress';
 
-const card =
-  'flex flex-row items-center gap-6 rounded-[12px] bg-modal-secondary px-8 py-6 shadow-[0_0_0_1px_var(--modal-active)]';
+const card = `${panel} flex items-center gap-4 p-4`;
 
 const RADIUS = 42;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
@@ -20,7 +20,7 @@ export function Overview({ progress }: { progress: StatsProgress }) {
   return (
     <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-2.5">
       <div className={card}>
-        <div className="relative grid size-24 shrink-0 place-items-center">
+        <div className="relative grid size-16 shrink-0 place-items-center">
           <svg className="absolute inset-0 -rotate-90" viewBox="0 0 100 100" aria-hidden="true">
             <circle
               cx="50"
@@ -28,7 +28,7 @@ export function Overview({ progress }: { progress: StatsProgress }) {
               r={RADIUS}
               fill="none"
               strokeWidth="8"
-              className="stroke-modal-active"
+              className="stroke-secondary"
             />
 
             <circle
@@ -37,22 +37,22 @@ export function Overview({ progress }: { progress: StatsProgress }) {
               r={RADIUS}
               fill="none"
               strokeWidth="8"
-              stroke="#d21a11"
+              stroke="var(--brand)"
               strokeLinecap="round"
               strokeDasharray={CIRCUMFERENCE}
               strokeDashoffset={CIRCUMFERENCE - (percentage / 100) * CIRCUMFERENCE}
             />
           </svg>
 
-          <span className="text-[18px] font-bold">{percentage}%</span>
+          <span className="text-[14px] font-semibold tabular-nums">{percentage}%</span>
         </div>
 
-        <div className="flex flex-col">
-          <span className="text-[24px] font-bold">
+        <div className="flex flex-col gap-0.5 text-[13px]">
+          <span className="text-[15px] font-semibold">
             {t('stats.settings.level', { level: progress.level })}
           </span>
 
-          <span className="text-glass-muted">
+          <span className="text-muted-foreground">
             {t('stats.settings.xp_to_next', {
               xp: formatNumber(Math.round(progress.nextLevelXp - progress.currentLevelXp)),
             })}
@@ -61,8 +61,8 @@ export function Overview({ progress }: { progress: StatsProgress }) {
       </div>
 
       <div className={card}>
-        <div className="flex flex-col">
-          <span className="text-[24px] font-bold">{t('stats.settings.streak.title')}</span>
+        <div className="flex flex-col gap-0.5 text-[13px]">
+          <span className="text-[15px] font-semibold">{t('stats.settings.streak.title')}</span>
 
           <span>
             {t('stats.settings.streak.days', {
@@ -70,7 +70,7 @@ export function Overview({ progress }: { progress: StatsProgress }) {
             })}
           </span>
 
-          <span className="text-glass-muted">
+          <span className="text-muted-foreground">
             {t('stats.settings.streak.best', {
               count: progress.streak.highest,
             })}

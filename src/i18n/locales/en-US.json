@@ -311,9 +311,6 @@
       }
     },
     "appearance": {
-      "accessibility": {
-        "description": "Accessibility settings for Mue"
-      },
       "settings_font": {
         "title": "Settings Font"
       },

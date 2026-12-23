@@ -18,13 +18,11 @@
   "background": {
     "settings": {
       "display": {
-        "description": "Fon və foto məlumatlarının necə yüklənəcəyini dəyişdirin",
         "title": "Ekran"
       },
       "effects": {
         "blur": "Bulanıqlığı tənzimləyin",
         "brightness": "Parlaqlığı tənzimləyin",
-        "description": "Fon şəkillərinə effektlər əlavə edin",
         "filters": {
           "amount": "Filtr miqdarı",
           "options": {
@@ -115,9 +113,6 @@
   "date": {
     "settings": {
       "day_of_week": "Həftənin günü",
-      "display": {
-        "description": "Seçilmiş tarix növü üçün ekran parametrləri və formatı"
-      },
       "long_format": "Uzun format",
       "ordinal": "Tarix nth",
       "short_format": "Qısa format",
@@ -153,7 +148,6 @@
         "title": "Ad günü"
       },
       "default_message": "Varsayılan salamlaşma mesajı",
-      "description": "Salamlaşma ekranı üçün parametrlər",
       "events": {
         "add": "Hadisə əlavə et",
         "custom": "Xüsusi hadisələr",
@@ -238,7 +232,6 @@
       "apps": {
         "description": "Digər tez-tez istifadə etdiyiniz veb saytların qısayolunu yaradın."
       },
-      "description": "Naviqasiya çubuğunun üslubunu və göstərmək istədiyiniz düymələri dəyişdirin",
       "hover": "Yalnız üzərində dayandıqda göstər",
       "notes": "Qeydlər",
       "refresh": {
@@ -307,7 +300,6 @@
       "author_link": "Müəllif linki",
       "buttons": {
         "copy": "Kopyala",
-        "description": "Sitatda hansı düymələri göstərmək istədiyinizi seçin",
         "favourite": "Sevimli",
         "title": "Düymələr"
       },
@@ -315,7 +307,6 @@
         "description": "Öz xüsusi sitatlarınızı təyin edin",
         "title": "Xüsusi sitat"
       },
-      "description": "Sitat vidjetinin üslubunu fərdiləşdirmək üçün digər parametrlər",
       "empty": "Sitat yoxdur",
       "source": {
         "description": "Sitatları haradan almaq istədiyinizi seçin"
@@ -331,7 +322,6 @@
   },
   "search": {
     "settings": {
-      "description": "Axtarış vidjeti ekranı və funksionallığı üçün əlavə seçimlər",
       "focus": "Vərəqi açarkən fokusla",
       "title": "Axtarış",
       "voice_search": "Səsli axtarış"
@@ -380,7 +370,6 @@
       "customisation": "Fərdiləşdirmə",
       "data": {
         "description": "Mue-da məlumatlarınızı idarə edin.",
-        "details": "Mue parametrlərinizi kompüterinizə ixrac etməyi, mövcud bir parametrlər faylını idxal etməyi və ya parametrlərinizi varsayılan dəyərlərinə sıfırlamağı seçin",
         "title": "Məlumat"
       },
       "experimental_warning": "Zəhmət olmasa qeyd edin ki, Mue komandası eksperimental rejim aktiv olduqda dəstək göstərə bilmir. Zəhmət olmasa, dəstək ilə əlaqə saxlamazdan əvvəl onu söndürün və problemin davam edib-etmədiyini yoxlayın.",
@@ -411,7 +400,6 @@
     "appearance": {
       "accessibility": {
         "animations": "Animasiyalar",
-        "description": "Mue-nu rahat və əlçatan edin",
         "milliseconds": "millisaniyə",
         "text_shadow": {
           "options": {
@@ -459,10 +447,7 @@
     },
     "header": {
       "more_info": "Daha çox məlumat",
-      "report_issue": "Problemi Bildir",
-      "size": {
-        "description": "Vidjetin ölçüsünü tənzimləmək üçün sürgü"
-      }
+      "report_issue": "Problemi Bildir"
     },
     "language": {
       "quote": "Sitat dili",
@@ -511,7 +496,6 @@
         "title": "Analoq"
       },
       "digital": {
-        "description": "Rəqəmsal saatın görünüşünü dəyişdirin",
         "options": {
           "twelve_hour": "12 Saat",
           "twenty_four_hour": "24 Saat"
@@ -523,7 +507,6 @@
       "percentage_complete": "Faiz tamamlandı",
       "title": "Vaxt",
       "type": {
-        "description": "Saatın rəqəmsal, analoq və ya günün faiz tamamlanma formatında göstərilməsi",
         "title": "Növ"
       },
       "vertical_clock": {
@@ -543,7 +526,6 @@
     "no_storage": "Kifayət qədər yaddaş yoxdur",
     "notes_copied": "Qeydlər kopyalandı",
     "quote_copied": "Sitat kopyalandı",
-    "reset": "Uğurla sıfırlandı",
     "stats_reset": "Statistikalar sıfırlandı",
     "uninstalled": "Uğurla silindi"
   },

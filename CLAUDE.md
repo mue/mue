@@ -47,7 +47,7 @@ src/
 ├── components/
 │   ├── ui/        # Generic UI: button, tooltip, hint, modal, smart icon, empty state, sortable
 │   ├── modals/    # Shared modals: add, reset, share
-│   ├── settings/  # Settings page layout (section, header, settings item, preview, list rows, widget appearance) and controls/
+│   ├── settings/  # Settings page layout (group, row, header, preview, sortable rows, widget appearance) and controls/
 │   └── classes.ts # Tailwind class strings reused across components
 ├── lib/           # Infrastructure: settings store, UI store, i18n, migrations, frequency manager
 ├── hooks/         # Shared React hooks
@@ -71,7 +71,7 @@ Files and folders are kebab-case (`settings-item.tsx`, `use-frequency-interval.t
 Each feature declares its settings and defaults in `features/<feature>/settings.ts` (`app` and `experimental` live in `features/settings/app-settings.ts`). `schema.ts` combines them into one object, one section per feature, and derives typed dot paths from it.
 
 - `useSetting('quote.font.weight')` in components, `getSetting` / `setSetting` / `updateSetting` / `resetSetting(path)` / `resetSection(section)` elsewhere. Paths and values are type checked
-- Controls take a path: `<Switch name="time.seconds" />`. Without `name` they hold local state from `value`
+- Controls take a path: `<Dropdown name="time.type" />`. Without `name` they hold local state from `value`
 - Components re-render when a setting they read changes, so there is nothing to broadcast after a write
 - `src/app/app.tsx` reapplies theme, fonts and custom CSS (`features/settings/api/load.ts`) when those settings change
 - `useSetting` and the controls follow the nearest `<WidgetScope value={id}>`: inside a copy of a widget, paths of its own section (`time.*`) read and write the copy's settings. In components inside a widget, write with `useSettingActions()`; elsewhere pass the widget id as the last argument of `getSetting` / `setSetting`
@@ -125,6 +125,18 @@ feature/
 Components are styled with Tailwind utilities in their markup (preflight is off, so native buttons need `border-0 bg-transparent text-inherit`). Theme colours are CSS variables in `src/styles/tailwind.css`, which also defines the shared `glass`, `glass-button` and `spinner` utilities. Class strings reused across components (settings titles and subtitles, empty states, small and add modals) are exported from `@/components/classes`. Plain CSS in `src/styles/` covers what markup can't: `base.css` (global elements, fonts, keyframes) and `vendor.css` (the colour picker). That CSS is unlayered, so it beats utilities; use `!` to override it.
 
 Class names such as `greeting`, `clock` and `quotediv` carry no styles but stay in the markup: users target them from the Custom CSS setting.
+
+### Settings pages
+
+Pages are built from `Header`, `Group` (a titled card) and `Row` (label on the left, control on the right) in `src/components/settings/`. Sizes and colours follow muetab.com.
+
+- `<SwitchRow name="time.seconds" title={...} />` for every on/off setting; the whole row is clickable
+- `<Row title reset="time.zoom">` shows Reset only once that setting differs from its default
+- `<Row title onClick>` opens a sub-page. Prefer more rows on one page over a sub-page
+- `Segmented` for two to five short options, `Dropdown` for more, `Radio` for long lists
+- Controls take a `label` for screen readers and show no label of their own; in dialogs wrap them in `Field`
+- `src/components/ui/` holds pieces with no settings logic (`Button`, `Switch`, `Segmented`, `Field`), so they can move to a shared package
+- In new markup use the website's tokens (`bg-card`, `bg-muted`, `text-muted-foreground`, `ring-border`), not `glass-*` or `modal-*`, which are for widgets on the photo
 
 ### Modal & Settings System
 

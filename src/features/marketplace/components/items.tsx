@@ -102,10 +102,10 @@ export function Items({
         data-view={viewType}
         style={style}
         className={cn(
-          'group/items mt-[15px] mb-[30px]',
+          'group/items',
           viewType === 'list'
             ? 'flex flex-col gap-3'
-            : 'grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-6',
+            : 'grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-3',
         )}
       >
         {items

@@ -4,9 +4,10 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { toast } from 'sonner';
 
-import { subtitleStyle, titleStyle } from '@/components/classes';
-import { Checkbox } from '@/components/settings/controls/checkbox';
+import { subtitleStyle } from '@/components/classes';
 import { Dropdown } from '@/components/settings/controls/dropdown';
+import { Group } from '@/components/settings/group';
+import { SwitchRow } from '@/components/settings/row';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Modal } from '@/components/ui/modal';
@@ -56,7 +57,7 @@ const compare: Record<string, (a: Background, b: Background) => number> = {
 
 const loader = (lines: ReactNode[]) => {
   return (
-    <div className="grid h-[400px] place-items-center [&_button]:px-5">
+    <div className="grid h-[300px] place-items-center">
       <div className="flex flex-col items-center gap-[15px]">
         <div className="spinner" />
 
@@ -273,45 +274,34 @@ export function CustomSettings() {
       <div
         {...getRootProps({
           className: cn(
-            'mb-[100px] bg-background',
-            isDragActive &&
-              'bg-[rgb(255_92_37/10%)] outline-2 -outline-offset-2 outline-[#ff5c25] outline-dashed transition-all duration-200',
+            'flex flex-col gap-4 rounded-[12px] transition-shadow duration-200',
+            isDragActive && 'bg-brand/10 ring-2 ring-brand',
           ),
         })}
       >
         <input {...getInputProps()} />
 
-        <div className="sticky top-[-20px] z-90 flex items-center justify-between bg-background pt-[25px] pb-[15px]">
-          <div className="flex items-center gap-5 [&>svg]:text-[30px] [&>svg]:text-glass-muted">
-            <ImagePlusIcon />
+        <Group
+          title={t('background.settings.source.custom.title')}
+          description={t('background.settings.source.custom.description')}
+          action={
+            <div className="flex gap-2">
+              <Button
+                onClick={() => setAdding(true)}
+                icon={<Link2Icon />}
+                label={t('background.settings.source.add_url')}
+              />
 
-            <div className="flex flex-col">
-              <span className={titleStyle}>{t('background.settings.source.custom.title')}</span>
-
-              <span className={subtitleStyle}>
-                {t('background.settings.source.custom.description')}
-              </span>
+              <Button
+                onClick={openPicker}
+                icon={<UploadIcon />}
+                label={t('background.settings.source.upload')}
+              />
             </div>
-          </div>
+          }
+        />
 
-          <div className="flex items-center gap-[15px]">
-            <Button
-              type="settings"
-              onClick={openPicker}
-              icon={<UploadIcon />}
-              label={t('background.settings.source.upload')}
-            />
-
-            <Button
-              type="settings"
-              onClick={() => setAdding(true)}
-              icon={<Link2Icon />}
-              label={t('background.settings.source.add_url')}
-            />
-          </div>
-        </div>
-
-        <div className="sticky top-[68px] z-89 mb-[15px] flex items-center justify-between border-0 border-b border-solid border-modal-active bg-background py-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <CustomSelectionBar
             count={backgrounds.length}
             selected={selected.size}
@@ -323,20 +313,19 @@ export function CustomSettings() {
             onDeselectAll={() => setSelected(new Set())}
           />
 
-          <div className="flex items-center">
-            <Dropdown
-              name="background.customSort"
-              items={sorts.map(([value, key]) => ({
-                value,
-                text: t(`background.settings.source.sort.options.${key}`),
-              }))}
-            />
-          </div>
+          <Dropdown
+            label={t('marketplace.library.sort.title')}
+            name="background.customSort"
+            items={sorts.map(([value, key]) => ({
+              value,
+              text: t(`background.settings.source.sort.options.${key}`),
+            }))}
+          />
         </div>
 
         <div className="min-h-[200px]">
           {sorted.length > 0 ? (
-            <div className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-5 p-px">
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-4">
               {sorted.map((bg, position) => (
                 <CustomBackgroundCard
                   key={bg.id}
@@ -359,7 +348,6 @@ export function CustomSettings() {
             </div>
           ) : (
             <EmptyState
-              className="px-5 py-[60px]"
               icon={<ImagePlusIcon />}
               title={t('background.settings.source.drop_to_upload')}
               description={t('background.settings.source.formats', {
@@ -378,10 +366,17 @@ export function CustomSettings() {
       </div>
 
       {hasVideo && (
-        <>
-          <Checkbox name="background.videoLoop" text={t('background.settings.source.loop_video')} />
-          <Checkbox name="background.videoMute" text={t('background.settings.source.mute_video')} />
-        </>
+        <Group>
+          <SwitchRow
+            name="background.videoLoop"
+            title={t('background.settings.source.loop_video')}
+          />
+
+          <SwitchRow
+            name="background.videoMute"
+            title={t('background.settings.source.mute_video')}
+          />
+        </Group>
       )}
 
       <Modal

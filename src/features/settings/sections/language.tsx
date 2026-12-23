@@ -1,11 +1,12 @@
-import { cn } from 'cn';
 import { ExternalLinkIcon, MonitorIcon } from 'lucide-react';
 import { useState } from 'react';
 
-import { linkStyle, mainTitleStyle } from '@/components/classes';
-import { Checkbox } from '@/components/settings/controls/checkbox';
 import { Radio } from '@/components/settings/controls/radio';
 import { SearchInput } from '@/components/settings/controls/search-input';
+import { Group } from '@/components/settings/group';
+import { Header } from '@/components/settings/header';
+import { Row, SwitchRow } from '@/components/settings/row';
+import { Button } from '@/components/ui/button';
 import languages from '@/i18n/languages.json';
 import percentages from '@/i18n/translation-percentages.json';
 import { changeLanguage, useLanguage, useT } from '@/lib/i18n';
@@ -45,9 +46,9 @@ export function LanguageOptions() {
           <>
             {lang.name}{' '}
             {local === lang.name ? (
-              <span className="text-[0.85em] text-[#999]">({percent}%)</span>
+              <span className="text-[13px] text-muted-foreground">({percent}%)</span>
             ) : (
-              <span className="text-[0.85em] text-[#999]">
+              <span className="text-[13px] text-muted-foreground">
                 ({local} • {percent}%)
               </span>
             )}
@@ -63,54 +64,46 @@ export function LanguageOptions() {
 
   return (
     <>
-      <div className="mb-[15px] flex items-center justify-between">
-        <span className={cn(mainTitleStyle, 'mb-0')}>{t('settings.language.title')}</span>
+      <Header title={t('settings.language.title')}>
+        <Button
+          type="linkButton"
+          href="https://hosted.weblate.org/new-lang/mue/mue-tab/"
+          icon={<ExternalLinkIcon />}
+          label={t('settings.language.add_translation')}
+        />
+      </Header>
 
-        <div className="flex flex-row items-center justify-center gap-5">
-          <a
-            className={cn(linkStyle, 'flex flex-row items-center gap-[15px]')}
-            href="https://hosted.weblate.org/new-lang/mue/mue-tab/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {t('settings.language.add_translation')}
-            <ExternalLinkIcon />
-          </a>
-        </div>
-      </div>
+      <Group>
+        {current && (
+          <Row title={t('settings.language.current')} description={current.native}>
+            {system && system.value !== language && (
+              <Button
+                onClick={() => changeLanguage(system.value)}
+                icon={<MonitorIcon />}
+                label={`${t('settings.language.use_system')} • ${system.name}`}
+              />
+            )}
+          </Row>
+        )}
 
-      <div className="mb-4">
-        <Checkbox name="app.localeFormatting" text={t('settings.language.locale_formatting')} />
-      </div>
+        <SwitchRow name="app.localeFormatting" title={t('settings.language.locale_formatting')} />
+      </Group>
 
-      <div className="mb-4 flex items-center justify-between">
+      <div className="flex flex-col gap-2.5">
         <SearchInput
           placeholder={t('settings.language.search_placeholder')}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
 
-        {current && (
-          <div className="whitespace-nowrap text-[#888]">
-            {t('settings.language.current')}: <strong>{current.native}</strong>
-          </div>
+        {shown.length > 0 && (
+          <Radio
+            name="app.language"
+            label={t('settings.language.title')}
+            options={shown}
+            element=".other"
+          />
         )}
-      </div>
-
-      {system && system.value !== language && (
-        <button
-          type="button"
-          onClick={() => changeLanguage(system.value)}
-          className="mb-4 flex cursor-pointer items-center gap-2 rounded-[8px] border border-solid border-black/10 bg-black/5 px-4 py-2.5 text-[14px] text-glass-foreground transition-all duration-200 hover:border-black/20 hover:bg-black/10 dark:border-white/10 dark:bg-white/8 dark:hover:border-white/20 dark:hover:bg-white/12"
-        >
-          <MonitorIcon className="text-[18px] opacity-80" />
-          {t('settings.language.use_system')}
-          <span className="opacity-60">• {system.name}</span>
-        </button>
-      )}
-
-      <div className="pb-[50px]">
-        <Radio name="app.language" options={shown} element=".other" />
       </div>
     </>
   );

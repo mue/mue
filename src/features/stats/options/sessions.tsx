@@ -1,6 +1,7 @@
 import { ArrowDownIcon, ArrowUpIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
+import { Group } from '@/components/settings/group';
 import { useT } from '@/lib/i18n';
 
 import { getSessions, type Session } from '@/features/stats/api/history';
@@ -68,17 +69,15 @@ export function Sessions({ refresh }: { refresh: unknown }) {
   };
 
   return (
-    <div className="flex flex-col gap-4">
-      <span className="text-[24px] font-semibold">{t('stats.settings.sessions.title')}</span>
-
-      <div className="max-h-[400px] w-full overflow-auto rounded-[12px] bg-modal-secondary shadow-[0_0_0_1px_var(--modal-active)]">
+    <Group title={t('stats.settings.sessions.title')}>
+      <div className="max-h-[400px] overflow-auto rounded-[12px]">
         <table className="w-full border-collapse text-left text-[14px]">
-          <thead className="sticky top-0 bg-modal-secondary">
-            <tr className="border-0 border-b border-solid border-modal-active">
+          <thead className="sticky top-0 bg-card">
+            <tr className="border-0 border-b border-solid border-border">
               {COLUMNS.map(([column, label]) => (
                 <th
                   key={column}
-                  className="p-4"
+                  className="px-4 py-3"
                   aria-sort={
                     sort.column === column ? (sort.ascending ? 'ascending' : 'descending') : 'none'
                   }
@@ -105,26 +104,23 @@ export function Sessions({ refresh }: { refresh: unknown }) {
           <tbody>
             {sorted.length === 0 ? (
               <tr>
-                <td colSpan={4} className="p-4 text-center text-glass-muted">
+                <td colSpan={4} className="px-4 py-3 text-center text-muted-foreground">
                   {t('stats.settings.sessions.empty')}
                 </td>
               </tr>
             ) : (
               sorted.map((session) => (
-                <tr
-                  key={session.tabId}
-                  className="border-0 border-t border-solid border-modal-active"
-                >
-                  <td className="p-4">{new Date(session.startTime).toLocaleString()}</td>
-                  <td className="p-4">{formatDuration(session.duration)}</td>
-                  <td className="p-4">{session.eventCount}</td>
-                  <td className="p-4">{session.totalXp}</td>
+                <tr key={session.tabId} className="border-0 border-t border-solid border-border">
+                  <td className="px-4 py-3">{new Date(session.startTime).toLocaleString()}</td>
+                  <td className="px-4 py-3">{formatDuration(session.duration)}</td>
+                  <td className="px-4 py-3">{session.eventCount}</td>
+                  <td className="px-4 py-3">{session.totalXp}</td>
                 </tr>
               ))
             )}
           </tbody>
         </table>
       </div>
-    </div>
+    </Group>
   );
 }

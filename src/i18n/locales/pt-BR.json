@@ -18,13 +18,11 @@
   "background": {
     "settings": {
       "display": {
-        "description": "Alterar como as informações de plano de fundo e foto são carregadas",
         "title": "Tela"
       },
       "effects": {
         "blur": "Ajustar desfoque",
         "brightness": "Ajustar o brilho",
-        "description": "Adicione efeitos às imagens de fundo",
         "filters": {
           "amount": "Quantidade de filtro",
           "options": {
@@ -114,9 +112,6 @@
   "date": {
     "settings": {
       "day_of_week": "Dia da semana",
-      "display": {
-        "description": "Exibir configurações e formato para o tipo de data selecionado"
-      },
       "long_format": "formato longo",
       "ordinal": "Data nth",
       "short_format": "formato curto",
@@ -152,7 +147,6 @@
         "title": "Aniversário"
       },
       "default_message": "Mensagem de saudação padrão",
-      "description": "Configurações para a exibição de saudação",
       "events": {
         "custom": "Eventos customizados",
         "description": "Controle eventos no Mue como aniversários.",
@@ -234,7 +228,6 @@
       "apps": {
         "description": "Crie um atalho de seus outros sites comumente usados."
       },
-      "description": "Modifique o estilo da barra de navegação e quais botões você deseja exibir",
       "hover": "Exibir apenas ao passar o mouse",
       "notes": "Notas",
       "refresh": {
@@ -303,7 +296,6 @@
       "author_link": "link do autor",
       "buttons": {
         "copy": "Copiar",
-        "description": "Escolha quais botões mostrar na citação",
         "favourite": "Favorito",
         "title": "Botões"
       },
@@ -311,7 +303,6 @@
         "description": "Defina suas próprias citações personalizadas",
         "title": "Citação personalizada"
       },
-      "description": "Outras configurações para personalizar o estilo do widget de citações",
       "empty": "sem aspas",
       "source": {
         "description": "Escolha de onde obter citações"
@@ -327,7 +318,6 @@
   },
   "search": {
     "settings": {
-      "description": "Opções adicionais para exibição e funcionalidade do widget de pesquisa",
       "focus": "Foco na guia aberta",
       "title": "Pesquisar",
       "voice_search": "Pesquisa por voz"
@@ -377,7 +367,6 @@
       "customisation": "Customização",
       "data": {
         "description": "Gerencie seus dados no Mue.",
-        "details": "Escolha se deseja exportar suas configurações do Mue para o computador, importar um arquivo de configurações existente ou redefinir suas configurações para os valores padrão",
         "title": "Dados"
       },
       "experimental_warning": "Observe que a equipe Mue não pode fornecer suporte se você tiver o modo experimental ativado. Desative-o primeiro e veja se o problema continua antes de entrar em contato com o suporte.",
@@ -408,7 +397,6 @@
     "appearance": {
       "accessibility": {
         "animations": "Animações",
-        "description": "Configurações de acessibilidade para Mue",
         "milliseconds": "milissegundos",
         "text_shadow": {
           "options": {
@@ -454,10 +442,7 @@
     },
     "header": {
       "more_info": "Mais informações",
-      "report_issue": "Relatório De Problema",
-      "size": {
-        "description": "Controle deslizante para controlar o tamanho do widget"
-      }
+      "report_issue": "Relatório De Problema"
     },
     "language": {
       "quote": "Idioma das citações",
@@ -506,7 +491,6 @@
         "title": "Analógico"
       },
       "digital": {
-        "description": "Alterar a aparência do relógio digital",
         "options": {
           "twelve_hour": "12 horas",
           "twenty_four_hour": "24 Horas"
@@ -517,7 +501,6 @@
       "percentage_complete": "Porcentagem concluída",
       "title": "Hora",
       "type": {
-        "description": "Escolha se deseja exibir a hora em formato digital, analógico ou em uma porcentagem de duração do dia",
         "title": "Modelo"
       },
       "vertical_clock": {
@@ -537,7 +520,6 @@
     "no_storage": "Espaço de armazenamento insuficiente",
     "notes_copied": "Notas copiadas",
     "quote_copied": "Citação copiada",
-    "reset": "Redefinido com sucesso",
     "uninstalled": "Removido com sucesso"
   },
   "weather": {

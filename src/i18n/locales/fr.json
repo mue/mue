@@ -18,13 +18,11 @@
   "background": {
     "settings": {
       "display": {
-        "description": "Modifier la façon dont le fond d'écran et les informations photo sont chargés",
         "title": "Afficher"
       },
       "effects": {
         "blur": "Ajuster le flou",
         "brightness": "Ajuster la luminosité",
-        "description": "Ajouter des effets aux images d'arrière-plan",
         "filters": {
           "amount": "Quantité de filtre",
           "options": {
@@ -111,9 +109,6 @@
   "date": {
     "settings": {
       "day_of_week": "Jour de la semaine",
-      "display": {
-        "description": "Paramètres d'affichage et format pour le type de date sélectionné"
-      },
       "long_format": "Format long",
       "ordinal": "Date avec ordinal",
       "short_format": "Format court",
@@ -147,7 +142,6 @@
         "title": "Anniversaire"
       },
       "default_message": "Message de salutation par défaut",
-      "description": "Paramètres de l'affichage du message d'accueil",
       "events": {
         "add": "Ajouter un événement",
         "custom": "Événements personnalisés",
@@ -229,7 +223,6 @@
       "apps": {
         "description": "Créez un raccourci de vos autres sites Web couramment utilisés."
       },
-      "description": "Modifier le style de la barre de navigation et les boutons que vous souhaitez afficher",
       "hover": "Afficher uniquement au survol",
       "refresh": {
         "description": "Choisissez ce qui est actualisé lorsque vous cliquez sur le bouton d'actualisation",
@@ -295,7 +288,6 @@
       "author_link": "Lien de l'auteur",
       "buttons": {
         "copy": "Copier",
-        "description": "Choisir les boutons à afficher sur la citation",
         "favourite": "Favori",
         "title": "Boutons"
       },
@@ -303,7 +295,6 @@
         "description": "Définir vos propres citations",
         "title": "Citation personnalisée"
       },
-      "description": "Autres paramètres pour personnaliser le style du widget de devis",
       "empty": "Pas de citations",
       "source": {
         "description": "Choisir la source des citations"
@@ -322,7 +313,6 @@
       "chrome_policy": {
         "description": "Dans la version 7.2, la possibilité de choisir votre moteur de recherche dans Mue a été supprimée afin de se conformer aux nouvelles directives du Chrome Web Store. Mue utilise désormais le moteur de recherche par défaut de votre navigateur. Vous pouvez modifier ce paramètre dans les paramètres de Chrome."
       },
-      "description": "Options supplémentaires pour l'affichage et la fonctionnalité du widget de recherche",
       "focus": "Focus sur l'onglet ouvert",
       "title": "Recherche",
       "voice_search": "Recherche vocale"
@@ -370,7 +360,6 @@
       "customisation": "Personnalisation",
       "data": {
         "description": "Gérez vos données sur Mue.",
-        "details": "Choisissez d'exporter vos paramètres Mue sur votre ordinateur, d'importer un fichier de paramètres existant ou de réinitialiser vos paramètres à leurs valeurs par défaut",
         "title": "Données"
       },
       "experimental_warning": "Veuillez noter que l'équipe Mue ne peut pas fournir de support si vous avez le mode expérimental activé. Veuillez le désactiver d'abord et voir si le problème continue de se produire avant de contacter le support.",
@@ -400,7 +389,6 @@
     },
     "appearance": {
       "accessibility": {
-        "description": "Paramètres d'accessibilité pour Mue",
         "milliseconds": "millisecondes",
         "text_shadow": {
           "options": {
@@ -447,10 +435,7 @@
     },
     "header": {
       "more_info": "Plus d'informations",
-      "report_issue": "Signaler un problème",
-      "size": {
-        "description": "Curseur pour contrôler la taille du widget"
-      }
+      "report_issue": "Signaler un problème"
     },
     "language": {
       "quote": "Langue des citations",
@@ -499,7 +484,6 @@
         "title": "Analogique"
       },
       "digital": {
-        "description": "Modifier l'apparence de l'horloge numérique",
         "options": {
           "twelve_hour": "12 heures",
           "twenty_four_hour": "24 heures"
@@ -510,9 +494,6 @@
       },
       "percentage_complete": "Pourcentage accompli",
       "title": "Heure",
-      "type": {
-        "description": "Choisissez d'afficher l'heure au format numérique ou analogique, ou un pourcentage d'achèvement de la journée"
-      },
       "vertical_clock": {
         "hour_colour": "Changer la couleur du texte de l'heure",
         "minute_colour": "Changer la couleur du texte des minutes",
@@ -530,7 +511,6 @@
     "no_storage": "Pas assez d'espace de stockage",
     "notes_copied": "Notes copiées",
     "quote_copied": "Citation copiée",
-    "reset": "Réinitialisé avec succès",
     "stats_reset": "Statistiques réinitialisées",
     "uninstalled": "Supprimé avec succès"
   },

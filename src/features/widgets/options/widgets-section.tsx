@@ -2,9 +2,10 @@ import { LayoutDashboardIcon, MoveIcon } from 'lucide-react';
 import { createElement, useEffect } from 'react';
 import { navigate } from 'wouter/use-hash-location';
 
-import { subtitleStyle, titleStyle } from '@/components/classes';
+import { panelRows } from '@/components/classes';
+import { Group } from '@/components/settings/group';
 import { Header } from '@/components/settings/header';
-import { SortableRow, sortableRows } from '@/components/settings/sortable-row';
+import { SortableRow } from '@/components/settings/sortable-row';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Sortable } from '@/components/ui/sortable';
@@ -61,16 +62,13 @@ export function WidgetsSection({
 
   return (
     <>
-      <Header title={t('widgets.settings.title')} report={false}>
+      <Header title={t('widgets.settings.title')} description={t('widgets.settings.description')}>
         <Button
-          type="settings"
           onClick={() => navigate(editorPath())}
           icon={<MoveIcon />}
           label={t('widgets.editor.title')}
         />
       </Header>
-
-      <span className={subtitleStyle}>{t('widgets.settings.description')}</span>
 
       {shown.length === 0 && (
         <EmptyState
@@ -88,14 +86,12 @@ export function WidgetsSection({
           postEvent('setting', 'Widget order');
         }}
       >
-        <ul className={sortableRows}>
+        <ul className={panelRows}>
           {shown.map((item) => (
             <SortableRow
               key={item.id}
               id={item.id}
-              icon={createElement(WIDGET_TYPES[item.type].icon, {
-                className: 'text-[22px] text-glass-muted',
-              })}
+              icon={createElement(WIDGET_TYPES[item.type].icon)}
               title={nameOf(item.id)}
               url={placement(item)}
               onEdit={() => onSubSectionChange(item.id, sectionName)}
@@ -105,10 +101,10 @@ export function WidgetsSection({
         </ul>
       </Sortable>
 
-      <div className="flex flex-col gap-4 pb-8">
-        <span className={titleStyle}>{t('widgets.settings.add')}</span>
+      <section className="flex flex-col gap-2.5">
+        <Group title={t('widgets.settings.add')} />
         <AddWidgetGrid onAdd={(added) => onSubSectionChange(added, sectionName)} />
-      </div>
+      </section>
     </>
   );
 }

@@ -1,6 +1,7 @@
-import { cn } from 'cn';
 import { useEffect, useState } from 'react';
 
+import { Group } from '@/components/settings/group';
+import { Segmented } from '@/components/ui/segmented';
 import { useT } from '@/lib/i18n';
 import { formatNumber } from '@/utils/format-number';
 
@@ -77,9 +78,9 @@ function HourChart({ events }: { events: StatsEvent[] }) {
       viewBox="-30 -30 560 560"
       role="img"
       aria-label={t('stats.settings.activity.chart')}
-      className="w-full max-w-[400px]"
+      className="w-full max-w-[340px]"
     >
-      <circle cx={CENTER} cy={CENTER} r={INNER} className="fill-modal-active" />
+      <circle cx={CENTER} cy={CENTER} r={INNER} className="fill-secondary" />
 
       {counts.map((count, hour) => {
         const angle = ((hour * 15 - 90) * Math.PI) / 180;
@@ -120,7 +121,7 @@ function HourChart({ events }: { events: StatsEvent[] }) {
             {count > 0 && (
               <path
                 d={`M ${x1} ${y1} L ${x2} ${y2} A ${outer} ${outer} 0 0 1 ${x3} ${y3} L ${x4} ${y4} A ${INNER} ${INNER} 0 0 0 ${x1} ${y1} Z`}
-                fill="#d21a11"
+                fill="var(--brand)"
               >
                 <title>{t('stats.settings.activity.hour', { hour, count })}</title>
               </path>
@@ -135,8 +136,8 @@ function HourChart({ events }: { events: StatsEvent[] }) {
 function Figure({ label, value }: { label: string; value: number }) {
   return (
     <div className="flex flex-col">
-      <span className="text-[28px]">{formatNumber(value)}</span>
-      <span className="text-[12px] leading-tight text-glass-muted lowercase">{label}</span>
+      <span className="text-[22px] font-semibold tabular-nums">{formatNumber(value)}</span>
+      <span className="text-[13px] leading-tight text-muted-foreground">{label}</span>
     </div>
   );
 }
@@ -162,36 +163,28 @@ export function Dashboard({ progress }: { progress: StatsProgress }) {
   const xp = events.reduce((total, event) => total + event.xp, 0);
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-row flex-wrap items-center justify-between gap-2.5">
-        <span className="text-[24px] font-semibold">{t('stats.settings.activity.title')}</span>
+    <section className="flex flex-col gap-2.5">
+      <Group
+        title={t('stats.settings.activity.title')}
+        action={
+          <Segmented
+            label={t('stats.settings.activity.title')}
+            value={range}
+            onChange={setRange}
+            options={RANGES.map((value) => ({
+              value,
+              label: t(`stats.settings.range.options.${value}`),
+            }))}
+          />
+        }
+      />
 
-        <div className="flex flex-row gap-1">
-          {RANGES.map((value) => (
-            <button
-              key={value}
-              type="button"
-              aria-pressed={range === value}
-              onClick={() => setRange(value)}
-              className={cn(
-                'cursor-pointer rounded-[8px] border-0 px-4 py-2 text-inherit transition-colors [font:inherit]',
-                range === value
-                  ? 'bg-glass-foreground text-modal!'
-                  : 'bg-modal-secondary hover:bg-modal-active',
-              )}
-            >
-              {t(`stats.settings.range.options.${value}`)}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] items-center gap-5">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] items-center gap-5 rounded-[12px] bg-card p-5 ring-1 ring-border">
         <div className="flex justify-center">
           <HourChart events={events} />
         </div>
 
-        <div className="grid grid-cols-2 gap-8 rounded-[12px] bg-modal-secondary p-8 shadow-[0_0_0_1px_var(--modal-active)]">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-5">
           <Figure label={t('stats.settings.xp_earned')} value={xp} />
 
           {FIGURES.map(([key, matches]) => (
@@ -205,6 +198,6 @@ export function Dashboard({ progress }: { progress: StatsProgress }) {
           <Figure label={t('stats.settings.total_xp')} value={progress.totalXp} />
         </div>
       </div>
-    </div>
+    </section>
   );
 }

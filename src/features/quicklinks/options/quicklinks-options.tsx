@@ -1,18 +1,13 @@
-import {
-  EyeIcon,
-  FolderOpenIcon,
-  Link2Icon,
-  RefreshCwIcon,
-  SwatchBookIcon,
-  UnlinkIcon,
-} from 'lucide-react';
-import { useState, type ReactNode } from 'react';
+import { cn } from 'cn';
+import { PlusIcon, UnlinkIcon } from 'lucide-react';
+import { useState } from 'react';
 
+import { panelRows } from '@/components/classes';
 import { AddModal } from '@/components/modals/add-modal';
+import { Group } from '@/components/settings/group';
 import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
-import { Section } from '@/components/settings/section';
-import { Action, Content, Row } from '@/components/settings/settings-item';
-import { SortableRow, sortableRows } from '@/components/settings/sortable-row';
+import { Row } from '@/components/settings/row';
+import { SortableRow } from '@/components/settings/sortable-row';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Modal } from '@/components/ui/modal';
@@ -154,83 +149,44 @@ export function QuickLinksOptions({
     close();
   };
 
-  const wrap = (children: ReactNode) => {
-    return (
-      <PreferencesWrapper setting="quicklinks.enabled" visibilityToggle={false}>
-        {children}
-      </PreferencesWrapper>
-    );
-  };
-
   if (currentSubSection && currentSubSection in subPages) {
     const SubPage = subPages[currentSubSection as keyof typeof subPages];
 
     return <SubPage />;
   }
 
-  const addButton = (disabled: boolean) => {
-    return (
-      <Button
-        type="settings"
-        onClick={() => setOpen(true)}
-        icon={<Link2Icon />}
-        label={t('quicklinks.settings.add_link')}
-        disabled={disabled}
-      />
-    );
-  };
-
   return (
     <>
       <WidgetHeader />
 
-      <PreferencesWrapper setting="quicklinks.enabled" visibilityToggle>
-        {(
-          [
-            ['appearance', 'appearance', <SwatchBookIcon key="icon" />],
-            ['display', 'display', <EyeIcon key="icon" />],
-            ['organisation', 'organisation', <FolderOpenIcon key="icon" />],
-            ['sync', 'bookmark_sync', <RefreshCwIcon key="icon" />],
-          ] as const
-        ).map(([page, key, icon]) => (
-          <Section
-            key={page}
-            title={t(`quicklinks.settings.${key}.title`)}
-            subtitle={t(`quicklinks.settings.${key}.description`)}
-            icon={icon}
-            onClick={() => onSubSectionChange(page, sectionName)}
-          />
-        ))}
-      </PreferencesWrapper>
-
-      {wrap(
-        <>
-          <Row final>
-            <Content title={t('quicklinks.settings.title')} />
-            <Action>{addButton(!enabled)}</Action>
-          </Row>
-
+      <PreferencesWrapper setting="quicklinks.enabled">
+        <Group
+          title={t('quicklinks.settings.title')}
+          action={
+            <Button
+              onClick={() => setOpen(true)}
+              icon={<PlusIcon />}
+              label={t('quicklinks.settings.add_link')}
+            />
+          }
+        >
           {links.length === 0 && (
             <EmptyState
               icon={<UnlinkIcon />}
               title={t('quicklinks.settings.empty')}
               description={t('message.settings.empty.description')}
-            >
-              {addButton(false)}
-            </EmptyState>
+            />
           )}
-        </>,
-      )}
+        </Group>
 
-      {wrap(
-        <div className="flex flex-col gap-2 pb-[50px]">
+        {links.length > 0 && (
           <Sortable items={links} getId={(link) => link.key} onChange={save}>
-            <ul className={sortableRows}>
+            <ul className={cn(panelRows, '-mt-3.5')}>
               {links.map((link) => (
                 <SortableRow
                   key={link.key}
                   id={link.key}
-                  icon={<SmartIcon item={link} size={32} />}
+                  icon={<SmartIcon item={link} size={24} />}
                   title={link.name}
                   url={link.url}
                   disabled={!enabled}
@@ -243,8 +199,26 @@ export function QuickLinksOptions({
               ))}
             </ul>
           </Sortable>
-        </div>,
-      )}
+        )}
+
+        <Group>
+          {(
+            [
+              ['appearance', 'appearance'],
+              ['display', 'display'],
+              ['organisation', 'organisation'],
+              ['sync', 'bookmark_sync'],
+            ] as const
+          ).map(([page, key]) => (
+            <Row
+              key={page}
+              title={t(`quicklinks.settings.${key}.title`)}
+              description={t(`quicklinks.settings.${key}.description`)}
+              onClick={() => onSubSectionChange(page, sectionName)}
+            />
+          ))}
+        </Group>
+      </PreferencesWrapper>
 
       <Modal open={open} onClose={close} title={t('quicklinks.settings.title')}>
         <AddModal

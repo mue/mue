@@ -11,11 +11,13 @@ import { useState } from 'react';
 import { useDebouncedCallback } from 'use-debounce';
 
 import placeholderIcon from '@/assets/icons/marketplace-placeholder.png';
+import { field as fieldStyle, titleStyle } from '@/components/classes';
 import { ChipSelect } from '@/components/settings/controls/chip-select';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Slider } from '@/components/settings/controls/slider';
 import { Switch } from '@/components/settings/controls/switch';
 import { Button } from '@/components/ui/button';
+import { Field } from '@/components/ui/field';
 import { Modal } from '@/components/ui/modal';
 import { API_URL } from '@/config/constants';
 import { useT } from '@/lib/i18n';
@@ -30,7 +32,7 @@ type Props = { pack: MarketplaceItem; isOpen: boolean; onClose: () => void; isEn
 type Category = { name: string; count?: number };
 
 const instant = ['dropdown', 'switch', 'slider', 'chipselect'];
-const divider = 'border-black/10 dark:border-white/10';
+const divider = 'border-border';
 
 export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
   const t = useT();
@@ -82,13 +84,13 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
   const render = (field: SettingsField) => {
     const stored = values[field.key];
     const value = field.secure && stored ? atob(stored) : (stored ?? field.default);
-    const name = `${id}_${field.key}`;
 
     switch (field.type) {
       case 'dropdown':
         return (
           <Dropdown
             label={field.label}
+            fullWidth
             value={String(value ?? '')}
             items={(field.options ?? []).map((option) => ({
               value: option.value,
@@ -108,35 +110,20 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
         );
       case 'text':
         return (
-          <div className="flex flex-col gap-2">
-            <label
-              htmlFor={name}
-              className="text-[0.75rem] font-semibold tracking-[0.5px] text-black/50 uppercase dark:text-white/50"
-            >
-              {field.label}
-            </label>
-
-            <input
-              id={name}
-              type={field.secure ? 'password' : 'text'}
-              value={String(value ?? '')}
-              onChange={(event) => change(field, event.target.value)}
-              placeholder={field.placeholder || ''}
-              className="h-14 rounded-[12px] border border-solid border-modal-active bg-modal px-4 py-0 text-[1rem] text-glass-foreground transition duration-200 placeholder:text-glass-muted hover:border-glass-foreground focus:border-glass-foreground"
-            />
-
-            {field.help_text && (
-              <p className="m-0 text-[0.7rem] leading-[1.4] text-black/50 dark:text-white/40">
-                {field.help_text}
-              </p>
-            )}
-          </div>
+          <input
+            type={field.secure ? 'password' : 'text'}
+            aria-label={field.label}
+            value={String(value ?? '')}
+            onChange={(event) => change(field, event.target.value)}
+            placeholder={field.placeholder || ''}
+            className={fieldStyle}
+          />
         );
       case 'switch':
         return (
           <Switch
             value={String(value) === 'true'}
-            text={field.label}
+            label={field.label}
             onChange={(next) => change(field, next)}
           />
         );
@@ -145,9 +132,9 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
           <Slider
             title={field.label}
             value={Number(value ?? field.min ?? 0)}
-            min={field.min || 0}
-            max={field.max || 100}
-            step={field.step || 1}
+            min={Number(field.min) || 0}
+            max={Number(field.max) || 100}
+            step={Number(field.step) || 1}
             onChange={(next) => change(field, next)}
           />
         );
@@ -163,12 +150,12 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
       open={isOpen}
       onClose={onClose}
       title={pack.display_name || pack.name}
-      className="max-h-[80vh] w-[90%] max-w-[600px] overflow-y-auto! rounded-[12px]! bg-white! p-0 text-black! dark:bg-[#1a1a1a]! dark:text-white!"
+      className="max-h-[80vh] w-[90%] max-w-[520px] overflow-y-auto! bg-background text-foreground"
       overlayClassName="bg-black/70!"
     >
       <div
         className={cn(
-          'flex items-center justify-between border-0 border-b border-solid p-6',
+          'flex items-center justify-between border-0 border-b border-solid p-5',
           divider,
         )}
       >
@@ -191,13 +178,13 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
           )}
 
           <div className="flex flex-col gap-1">
-            <h2 className="m-0 text-[20px] font-semibold">{title}</h2>
+            <h2 className={cn(titleStyle, 'm-0! text-[18px]!')}>{title}</h2>
 
-            <span className="flex flex-wrap items-center gap-2 text-[14px] text-black/60 dark:text-white/60">
+            <span className="flex flex-wrap items-center gap-2 text-[14px] text-muted-foreground">
               {pack.author && t('marketplace.by', { author: pack.author })}
 
               {pack.version && (
-                <span className="rounded-[4px] bg-black/5 px-2 py-0.5 text-[12px] font-medium dark:bg-white/10">
+                <span className="rounded-[4px] bg-muted px-2 py-0.5 text-[12px] font-medium">
                   v{pack.version}
                 </span>
               )}
@@ -230,7 +217,7 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
         </button>
       </div>
 
-      <div className="flex flex-col gap-5 p-6">
+      <div className="flex flex-col gap-5 p-5">
         {!ready && (
           <div className="flex items-center gap-2 rounded-[8px] border border-solid border-[rgb(244_67_54/30%)] bg-[rgb(244_67_54/10%)] px-4 py-3 text-[14px] text-[#f44336] [&_svg]:shrink-0 [&_svg]:text-[20px]">
             <TriangleAlertIcon />
@@ -251,9 +238,9 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
 
         <div className="flex flex-col gap-4">
           {fields.map((field) => (
-            <div key={field.key} className="w-full">
+            <Field key={field.key} label={field.label} hint={field.help_text}>
               {render(field)}
-            </div>
+            </Field>
           ))}
         </div>
 

@@ -4,8 +4,7 @@ import { useState } from 'react';
 import { useDebounce } from 'use-debounce';
 
 import { Combobox, ComboboxOption } from '@/components/settings/controls/combobox';
-import { fieldLabel } from '@/components/settings/controls/control';
-import { ActionLink } from '@/components/settings/controls/reset-link';
+import { Button } from '@/components/ui/button';
 import { API_URL } from '@/config/constants';
 import { useT } from '@/lib/i18n';
 import { fetchJSON } from '@/lib/query';
@@ -79,19 +78,10 @@ export function LocationSearch({ label, placeholder }: { label: string; placehol
   };
 
   return (
-    <div className="relative flex w-[300px] flex-col gap-2">
-      <div className="mb-2 flex items-center justify-between">
-        <label className={fieldLabel}>{label}</label>
-
-        <ActionLink
-          icon={<LocateFixedIcon />}
-          label={t('weather.settings.auto')}
-          onClick={locate}
-        />
-      </div>
-
+    <div className="flex max-w-full items-center gap-2">
       <Combobox
         label={label}
+        className="w-[200px]"
         open={open}
         onOpenChange={setOpen}
         query={query}
@@ -106,7 +96,7 @@ export function LocationSearch({ label, placeholder }: { label: string; placehol
               <span className="flex flex-1 flex-col gap-0.5 overflow-hidden">
                 <span className="truncate font-medium">{place.name}</span>
 
-                <span className="truncate text-[0.75rem] text-glass-muted">
+                <span className="truncate text-[0.75rem] text-muted-foreground">
                   {[place.state, place.country].filter(Boolean).join(', ')}
                 </span>
               </span>
@@ -115,11 +105,18 @@ export function LocationSearch({ label, placeholder }: { label: string; placehol
         })}
 
         {searching && places.length === 0 && (
-          <div className="p-4 text-center text-[0.875rem] text-glass-muted">
+          <div className="p-4 text-center text-[0.875rem] text-muted-foreground">
             {loading ? t('app.loading') : t('weather.widget.not_found')}
           </div>
         )}
       </Combobox>
+
+      <Button
+        type="icon"
+        icon={<LocateFixedIcon />}
+        tooltipTitle={t('weather.settings.auto')}
+        onClick={locate}
+      />
     </div>
   );
 }

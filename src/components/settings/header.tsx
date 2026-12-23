@@ -1,82 +1,19 @@
-import { cn } from 'cn';
-import { EyeIcon, EyeOffIcon, FlagIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 
-import { mainTitleStyle } from '@/components/classes';
-import { announce, useControlValue, useWriteControl } from '@/components/settings/controls/control';
-import { Button } from '@/components/ui/button';
-import { BUG_REPORT } from '@/config/constants';
-import { useT } from '@/lib/i18n';
-import type { PathOf } from '@/lib/settings';
+type Props = { title: ReactNode; description?: ReactNode; children?: ReactNode };
 
-import { postEvent } from '@/features/stats/api/stats';
-
-type Props = {
-  title: string;
-  secondaryTitle?: ReactNode;
-  setting?: PathOf<boolean>;
-  element?: string;
-  name?: string;
-  visibilityToggle?: boolean;
-  report?: boolean;
-  children?: ReactNode;
-};
-
-export function Header({
-  title,
-  secondaryTitle,
-  setting,
-  element,
-  name,
-  visibilityToggle,
-  report,
-  children,
-}: Props) {
-  const t = useT();
-  const shown = useControlValue<boolean>(setting);
-  const writeControl = useWriteControl();
-
-  const toggle = () => {
-    if (!setting) {
-      return;
-    }
-
-    const next = !shown;
-
-    writeControl(setting, next);
-    postEvent('setting', `${name ?? setting} ${next ? 'enabled' : 'disabled'}`);
-    announce(element);
-  };
-
+export function Header({ title, description, children }: Props) {
   return (
-    <div className="mb-[15px] flex items-center justify-between">
-      <span className={cn(mainTitleStyle, 'mb-0')}>{secondaryTitle || title}</span>
+    <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+      <div className="min-w-0">
+        <h1 className="m-0 text-[28px] leading-[1.2] font-bold tracking-[-0.03em] text-foreground">
+          {title}
+        </h1>
 
-      <div className="flex flex-row items-center justify-center gap-5">
-        {visibilityToggle && (
-          <Button
-            type="settings"
-            onClick={toggle}
-            icon={shown ? <EyeOffIcon /> : <EyeIcon />}
-            label={shown ? t('settings.header.hide') : t('settings.header.show')}
-          />
-        )}
-
-        {report !== false && (
-          <Button
-            type="settings"
-            onClick={() => window.open(BUG_REPORT + title.split(' ').join('+'), '_blank')}
-            icon={<FlagIcon />}
-            label={t('settings.header.report_issue')}
-          />
-        )}
-
-        {children}
+        {description && <div className="mt-1 text-[14px] text-muted-foreground">{description}</div>}
       </div>
-    </div>
-  );
-}
 
-export function CustomActions({ children }: { children?: ReactNode }) {
-  return children;
+      {children && <div className="flex flex-wrap items-center gap-2">{children}</div>}
+    </header>
+  );
 }

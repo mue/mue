@@ -300,7 +300,6 @@
     "appearance": {
       "accessibility": {
         "animations": "Animaciones",
-        "description": "Accessibility settings for Mue",
         "milliseconds": "milisegundos",
         "title": "Accesibilidad",
         "toast_duration": "Duración de la notificación",
@@ -382,7 +381,6 @@
     "installed": "Instalado correctamente",
     "notes_copied": "Notas copiadas",
     "quote_copied": "Citación copiada",
-    "reset": "Restablecido correctamente",
     "uninstalled": "Desinstalado correctamente"
   },
   "weather": {

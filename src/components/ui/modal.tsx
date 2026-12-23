@@ -28,13 +28,17 @@ export function Modal({
     <Dialog.Root open={open} onOpenChange={(next) => !next && onClose()}>
       <Dialog.Portal>
         <Dialog.Overlay
-          className={cn('fixed inset-0 z-100 grid place-items-center', motion, overlayClassName)}
+          className={cn(
+            'fixed inset-0 z-100 grid place-items-center bg-black/50',
+            motion,
+            overlayClassName,
+          )}
         >
           <Dialog.Content
             aria-describedby={undefined}
             onInteractOutside={(event) => !dismissible && event.preventDefault()}
             className={cn(
-              'overflow-hidden rounded-[12px] text-glass-foreground shadow-[0_0_20px_rgb(0_0_0/30%)] outline-none select-none data-[state=open]:zoom-in-95 data-[state=closed]:zoom-out-95',
+              'overflow-hidden rounded-[12px] text-foreground shadow-[0_24px_60px_-20px_rgb(0_0_0/60%)] ring-1 ring-border outline-none select-none data-[state=open]:zoom-in-95 data-[state=closed]:zoom-out-95',
               motion,
               className,
             )}

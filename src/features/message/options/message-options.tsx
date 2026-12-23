@@ -1,9 +1,8 @@
-import { CircleXIcon, MessageSquareTextIcon, PlusIcon } from 'lucide-react';
+import { MessageSquareTextIcon, PlusIcon, Trash2Icon } from 'lucide-react';
 
 import { Textarea } from '@/components/settings/controls/textarea';
-import { ListCard } from '@/components/settings/list-card';
-import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
-import { Action, Content, Row } from '@/components/settings/settings-item';
+import { Group } from '@/components/settings/group';
+import { PreferencesWrapper, ZoomRow } from '@/components/settings/preferences-wrapper';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { useT } from '@/lib/i18n';
@@ -17,72 +16,54 @@ export function MessageOptions() {
   const { setSetting } = useSettingActions();
   const messages = useSetting('message.messages');
 
-  const add = () => setSetting('message.messages', [...messages, '']);
-  const remove = (index: number) => {
-    return setSetting(
-      'message.messages',
-      messages.filter((_, position) => position !== index),
-    );
-  };
+  const save = (next: string[]) => setSetting('message.messages', next);
+  const add = () => save([...messages, '']);
 
   const edit = (index: number, text: string) => {
-    setSetting(
-      'message.messages',
-      messages.map((message, position) => (position === index ? text : message)),
-    );
-
+    save(messages.map((message, position) => (position === index ? text : message)));
     showReminder();
   };
-
-  const addButton = (
-    <Button type="settings" onClick={add} icon={<PlusIcon />} label={t('message.settings.add')} />
-  );
 
   return (
     <>
       <WidgetHeader />
 
-      <PreferencesWrapper setting="message.enabled" zoomSetting="message.zoom" visibilityToggle>
-        <Row final>
-          <Content title={t('message.settings.messages')} />
-          <Action>{addButton}</Action>
-        </Row>
+      <PreferencesWrapper setting="message.enabled">
+        <Group>
+          <ZoomRow name="message.zoom" />
+        </Group>
 
-        <div className="flex flex-col gap-2 pb-[50px]">
-          {messages.map((message, index) => (
-            <ListCard
-              key={index}
+        <Group
+          title={t('message.settings.messages')}
+          action={<Button onClick={add} icon={<PlusIcon />} label={t('message.settings.add')} />}
+        >
+          {messages.length === 0 ? (
+            <EmptyState
               icon={<MessageSquareTextIcon />}
-              label={t('message.settings.title')}
-              action={
-                <Button
-                  type="settings"
-                  onClick={() => remove(index)}
-                  icon={<CircleXIcon />}
-                  label={t('common.actions.remove')}
+              title={t('message.settings.empty.title')}
+              description={t('message.settings.empty.description')}
+            />
+          ) : (
+            messages.map((message, index) => (
+              <div key={index} className="flex items-start gap-2 p-3">
+                <Textarea
+                  value={message}
+                  aria-label={t('message.settings.content')}
+                  placeholder={t('message.settings.content')}
+                  onChange={(event) => edit(index, event.target.value)}
+                  className="min-w-0 flex-1"
                 />
-              }
-            >
-              <Textarea
-                value={message}
-                placeholder={t('message.settings.content')}
-                onChange={(event) => edit(index, event.target.value)}
-                minRows={2}
-                className="w-auto"
-              />
-            </ListCard>
-          ))}
-        </div>
 
-        {messages.length === 0 && (
-          <EmptyState
-            icon={<MessageSquareTextIcon />}
-            title={t('message.settings.empty.title')}
-            description={t('message.settings.empty.description')}
-          >
-            {addButton}
-          </EmptyState>
-        )}
+                <Button
+                  type="icon"
+                  onClick={() => save(messages.filter((_, position) => position !== index))}
+                  icon={<Trash2Icon />}
+                  tooltipTitle={t('common.actions.remove')}
+                />
+              </div>
+            ))
+          )}
+        </Group>
       </PreferencesWrapper>
     </>
   );

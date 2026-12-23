@@ -5,8 +5,9 @@ import type { ReactNode } from 'react';
 import { siDiscord, siX } from 'simple-icons';
 
 import logo from '@/assets/icons/mue_about.png';
-import { linkStyle, subtitleStyle, titleStyle } from '@/components/classes';
-import { rowClass } from '@/components/settings/settings-item';
+import { linkStyle, panel, subtitleStyle } from '@/components/classes';
+import { Group } from '@/components/settings/group';
+import { Row } from '@/components/settings/row';
 import { BrandIcon } from '@/components/ui/brand-icon';
 import { Button } from '@/components/ui/button';
 import { Hint } from '@/components/ui/hint';
@@ -31,12 +32,6 @@ import others from '@/features/settings/other-contributors.json';
 
 const repo = `${ORG_NAME}/${REPO_NAME}`;
 const year = new Date().getFullYear();
-const row = cn(rowClass, 'flex-col items-start');
-
-const avatars =
-  'flex flex-wrap gap-[15px] [&_img]:h-auto [&_img]:w-[75px] [&_img]:animate-[fadeIn_0.5s_ease-in-out_forwards] [&_img]:rounded-[12px] [&_img]:opacity-0';
-
-const person = 'text-[16px] text-glass-foreground';
 
 type Person = { login: string; avatar: string };
 type Credits = {
@@ -93,11 +88,15 @@ function Link({ href, children }: { href: string; children: ReactNode }) {
 function Avatars({ people }: { people: Person[] }) {
   return people.map(({ login, avatar }) => (
     <Hint label={login} key={login}>
-      <div className="relative grid">
-        <Link href={`https://github.com/${login}`}>
-          <img draggable={false} src={avatar} alt={login} />
-        </Link>
-      </div>
+      <a href={`https://github.com/${login}`} target="_blank" rel="noopener noreferrer">
+        <img
+          draggable={false}
+          src={avatar}
+          alt={login}
+          loading="lazy"
+          className="block size-11 rounded-[10px] bg-muted"
+        />
+      </a>
     </Hint>
   ));
 }
@@ -132,45 +131,45 @@ export function About() {
         : { update: t('settings.about.version.checking_update'), loading: t('app.loading') };
 
   return (
-    <div>
-      <div className={cn(rowClass, 'justify-center')}>
-        <div className="flex flex-col gap-[5px]">
-          <img
-            draggable={false}
-            className="mt-[calc(1rem-15px)] mb-4 h-[100px] w-auto self-center"
-            src={logo}
-            alt={t('common.alt_text.logo')}
-          />
+    <>
+      <div className={cn(panel, 'flex flex-wrap items-center gap-5 p-5')}>
+        <img
+          draggable={false}
+          className="size-16 shrink-0"
+          src={logo}
+          alt={t('common.alt_text.logo')}
+        />
 
-          <div className="flex flex-col text-center">
-            <span className={titleStyle}>{t('app.name')}</span>
+        <div className="flex min-w-0 flex-1 basis-60 flex-col gap-0.5">
+          <h1 className="m-0 text-[24px] leading-[1.2] font-bold tracking-[-0.03em] text-foreground">
+            {t('app.name')} {VERSION}
+          </h1>
 
-            <span className={subtitleStyle}>
-              {t('settings.about.version.title')} {VERSION}
-            </span>
+          <span className={subtitleStyle}>{update}</span>
 
-            <span className={subtitleStyle}>({update})</span>
-          </div>
-
-          <div>
-            <span className={subtitleStyle}>
-              {t('settings.about.copyright', { startYear: 2018, currentYear: year })}{' '}
-              <Link href={`https://github.com/${repo}/graphs/contributors`}>{t('app.author')}</Link>
-            </span>
-          </div>
-
-          <span className={subtitleStyle}>{t('settings.about.license')}</span>
-
-          <span className={subtitleStyle}>
+          <span className={cn(subtitleStyle, 'mt-1.5 text-[13px]')}>
+            {t('settings.about.copyright', { startYear: 2018, currentYear: year })}{' '}
+            <Link href={`https://github.com/${repo}/graphs/contributors`}>{t('app.author')}</Link>.{' '}
+            {t('settings.about.license')}.{' '}
             <Link href={PRIVACY_URL}>{t('welcome.privacy.policy_link')}</Link>
           </span>
         </div>
       </div>
 
-      <div className={row}>
-        <span className={cn(titleStyle, 'mb-[1em]')}>{t('settings.about.contact.title')}</span>
+      <Group>
+        <Row
+          title={t('settings.about.support.title')}
+          description={t('settings.about.support.description')}
+        >
+          <Button
+            type="linkButton"
+            href={`https://github.com/sponsors/${ORG_NAME}`}
+            icon={<HandHeartIcon />}
+            label={t('settings.about.support.donate')}
+          />
+        </Row>
 
-        <div className="flex gap-[15px] [&_a]:no-underline">
+        <Row title={t('settings.about.contact.title')}>
           <Button
             type="linkButton"
             href="https://muetab.com/contact"
@@ -198,32 +197,19 @@ export function About() {
             icon={<BrandIcon icon={siDiscord} />}
             tooltipTitle={t('settings.about.social.discord')}
           />
-        </div>
-      </div>
+        </Row>
 
-      <div className={row}>
-        <span className={titleStyle}>{t('settings.about.support.title')}</span>
-        <p>{t('settings.about.support.description')}</p>
-
-        <div className="flex gap-[15px] [&_a]:no-underline">
-          <Button
-            type="linkButton"
-            href={`https://github.com/sponsors/${ORG_NAME}`}
-            icon={<HandHeartIcon />}
-            label={t('settings.about.support.donate')}
-          />
-        </div>
-      </div>
-
-      <div className={`${row} min-h-[70px]`}>
-        <span className={titleStyle}>{t('settings.about.resources_used.title')}</span>
-
-        <span className={subtitleStyle}>
-          <Link href="https://www.pexels.com">Pexels</Link>,{' '}
-          <Link href="https://unsplash.com">Unsplash</Link> (
-          {t('settings.about.resources_used.bg_images')})
-        </span>
-      </div>
+        <Row
+          title={t('settings.about.resources_used.title')}
+          description={
+            <>
+              <Link href="https://www.pexels.com">Pexels</Link>,{' '}
+              <Link href="https://unsplash.com">Unsplash</Link> (
+              {t('settings.about.resources_used.bg_images')})
+            </>
+          }
+        />
+      </Group>
 
       {(
         [
@@ -231,47 +217,43 @@ export function About() {
           ['supporters', credits.sponsors],
         ] as const
       ).map(([key, people]) => (
-        <div key={key} className={row}>
-          <span className={titleStyle}>{t(`settings.about.${key}`)}</span>
-          <p>{loading}</p>
-
-          <div className={avatars}>
-            {people ? <Avatars people={people} /> : <p>{t('settings.about.no_supporters')}</p>}
-          </div>
-        </div>
+        <Group key={key} title={t(`settings.about.${key}`)} description={loading}>
+          {!loading && (
+            <div className="flex flex-wrap gap-2 p-4">
+              {people ? (
+                <Avatars people={people} />
+              ) : (
+                <span className={subtitleStyle}>{t('settings.about.no_supporters')}</span>
+              )}
+            </div>
+          )}
+        </Group>
       ))}
 
       {(
         [
           [
             'photographers',
-            credits.photographers.map(({ name, count }) => (
-              <li key={name} className={person}>
-                {name}
-
-                <span className="text-glass-muted">
-                  {' '}
-                  ({t('settings.about.image_count', { count })})
-                </span>
-              </li>
-            )),
+            credits.photographers.map(({ name, count }) => ({
+              name,
+              detail: t('settings.about.image_count', { count }),
+            })),
           ],
-          [
-            'curators',
-            credits.curators.map((name) => (
-              <li key={name} className={person}>
-                {name}
-              </li>
-            )),
-          ],
+          ['curators', credits.curators.map((name) => ({ name, detail: null }))],
         ] as const
       ).map(([key, items]) => (
-        <div key={key} className={`${row} min-h-2.5 last:border-b-0`}>
-          <span className={titleStyle}>{t(`settings.about.${key}`)}</span>
-          {loading && <p>{loading}</p>}
-          <ul>{items}</ul>
-        </div>
+        <Group key={key} title={t(`settings.about.${key}`)} description={loading}>
+          {!loading && (
+            <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-x-4 gap-y-2 p-4 text-[14px]">
+              {items.map(({ name, detail }) => (
+                <li key={name} className="truncate">
+                  {name} {detail && <span className="text-muted-foreground">{detail}</span>}
+                </li>
+              ))}
+            </ul>
+          )}
+        </Group>
       ))}
-    </div>
+    </>
   );
 }

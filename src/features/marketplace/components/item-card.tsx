@@ -1,5 +1,5 @@
 import { cn } from 'cn';
-import { CircleCheckIcon, FileUpIcon, PlusIcon, SettingsIcon, XIcon } from 'lucide-react';
+import { CircleCheckIcon, FileUpIcon, PlusIcon, SettingsIcon, Trash2Icon } from 'lucide-react';
 import { useState, type MouseEvent } from 'react';
 
 import placeholderIcon from '@/assets/icons/marketplace-placeholder.png';
@@ -46,7 +46,7 @@ const initials = (name?: string) => {
 };
 
 const chip =
-  'rounded-[150px] border border-solid px-[15px] py-0.5 text-[12px] [font-weight:bolder] text-glass-muted';
+  'rounded-[150px] border border-solid px-[15px] py-0.5 text-[12px] [font-weight:bolder] text-muted-foreground';
 
 const icon =
   'size-[60px]! rounded-[12px] bg-modal-active object-cover! transition-all duration-500';
@@ -96,22 +96,24 @@ export function ItemCard({
   return (
     <div
       className={cn(
-        'group/item relative flex w-auto translate-z-0 cursor-pointer flex-col items-start gap-[15px] rounded-[12px] bg-modal-secondary bg-cover bg-center bg-no-repeat p-6 shadow-[0_0_0_1px_var(--modal-active)] transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] will-change-transform hover:-translate-y-[5px] group-data-[view=list]/items:flex-row group-data-[view=list]/items:items-center group-data-[view=list]/items:gap-5 group-data-[view=list]/items:px-6 group-data-[view=list]/items:py-4 group-data-[view=list]/items:hover:translate-x-[5px] group-data-[view=list]/items:hover:translate-y-0',
-        sideloaded &&
-          'cursor-default hover:translate-0 group-data-[view=list]/items:hover:translate-x-0',
+        'group/item relative flex cursor-pointer flex-col items-start gap-3 rounded-[12px] bg-card bg-cover bg-center bg-no-repeat p-4 text-foreground ring-1 ring-border transition-colors duration-150 hover:bg-secondary group-data-[view=list]/items:flex-row group-data-[view=list]/items:items-center group-data-[view=list]/items:gap-4 group-data-[view=list]/items:py-3',
+        sideloaded && 'cursor-default',
         !enabled && isAdded && 'opacity-50',
       )}
       onClick={() => !sideloaded && !settingsOpen && toggleFunction(item)}
     >
       {isAdded && onTogglePack && (
-        <div className="absolute top-3 right-5 z-3" onClick={(event) => event.stopPropagation()}>
-          <Switch header text={name} value={enabled} onChange={toggle} />
+        <div
+          className="absolute top-4 right-4 z-3 group-data-[view=list]/items:top-1/2 group-data-[view=list]/items:-translate-y-1/2"
+          onClick={(event) => event.stopPropagation()}
+        >
+          <Switch label={name} value={enabled} onChange={toggle} />
         </div>
       )}
 
       {sideloaded && (
         <Hint label={t('marketplace.library.sideload.title')}>
-          <div className={cn('absolute top-3 z-2 grid', isAdded ? 'right-12' : 'right-3')}>
+          <div className={cn('absolute top-3 z-2 grid', isAdded ? 'right-16' : 'right-3')}>
             <div className="flex size-7 cursor-help items-center justify-center rounded-full bg-[rgb(100_100_100/90%)] text-[16px] text-white">
               <FileUpIcon />
             </div>
@@ -151,7 +153,7 @@ export function ItemCard({
         <div
           className={cn(
             icon,
-            'flex shrink-0 items-center justify-center text-[20px] font-semibold tracking-[1px] text-glass-foreground',
+            'flex shrink-0 items-center justify-center text-[20px] font-semibold tracking-[1px] text-foreground',
           )}
         >
           {initials(name)}
@@ -160,16 +162,13 @@ export function ItemCard({
 
       <div className="z-1 flex w-full flex-col items-start group-data-[view=list]/items:flex-1 group-data-[view=list]/items:flex-row group-data-[view=list]/items:items-center group-data-[view=list]/items:justify-between group-data-[view=list]/items:gap-[15px]">
         <span
-          className={cn(
-            'text-[18px] group-data-[view=list]/items:text-[16px]',
-            !enabled && isAdded && 'text-glass-muted',
-          )}
+          className={cn('text-[15px] font-medium', !enabled && isAdded && 'text-muted-foreground')}
         >
           {name}
         </span>
 
         {!isCurator && (
-          <span className="text-[14px] text-glass-muted group-data-[view=list]/items:text-[13px]">
+          <span className="text-[13px] text-muted-foreground">
             {t('marketplace.by', { author: item.author ?? '' })}
           </span>
         )}
@@ -193,21 +192,21 @@ export function ItemCard({
         )}
 
         {isAdded && onUninstall && (
-          <div className="mt-6 flex w-full gap-2">
+          <div className="mt-4 flex w-full justify-end gap-2 group-data-[view=list]/items:mt-0 group-data-[view=list]/items:w-auto group-data-[view=list]/items:pe-14">
             {hasSettings && (
               <Button
-                type="settings"
+                type="icon"
                 onClick={stop(() => setSettingsOpen(true))}
                 icon={<SettingsIcon />}
-                style={{ flex: 1 }}
+                tooltipTitle={t('app.tabs.settings')}
               />
             )}
 
             <Button
-              type="settings"
+              type="icon"
               onClick={stop(() => onUninstall(item.type, item.name))}
-              icon={<XIcon />}
-              style={{ flex: 1 }}
+              icon={<Trash2Icon />}
+              tooltipTitle={t('common.actions.remove')}
             />
           </div>
         )}

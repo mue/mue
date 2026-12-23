@@ -13,7 +13,9 @@ function Library({ currentTab, onSectionChange }: Props) {
   return (
     <Tabs currentTab={currentTab} onSectionChange={onSectionChange}>
       <TabPanel label={t('marketplace.library.added')} name="added">
-        <Added />
+        <div className="mx-auto box-border flex min-h-full w-full max-w-[1100px] flex-col gap-6">
+          <Added />
+        </div>
       </TabPanel>
 
       <TabPanel label={t('marketplace.library.create')} name="create" />

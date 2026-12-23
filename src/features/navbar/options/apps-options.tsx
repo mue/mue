@@ -1,8 +1,8 @@
-import { Link2Icon } from 'lucide-react';
-import { useState, type MouseEvent } from 'react';
+import { PlusIcon } from 'lucide-react';
+import { useState } from 'react';
 
 import { AddModal } from '@/components/modals/add-modal';
-import { Action, Content, Row } from '@/components/settings/settings-item';
+import { Group } from '@/components/settings/group';
 import { Button } from '@/components/ui/button';
 import { Modal } from '@/components/ui/modal';
 import { useT } from '@/lib/i18n';
@@ -74,40 +74,35 @@ export function AppsOptions({ appsEnabled }: { appsEnabled: boolean }) {
     close();
   };
 
-  const deleteLink = (key: string, event: MouseEvent) => {
-    event.preventDefault();
+  const deleteLink = (key: string) => {
     save(links.filter((link) => link.key !== key));
     postEvent('feature', 'App link delete');
   };
 
   return (
     <>
-      <Row final inactive={!appsEnabled}>
-        <Content
-          title={t('navbar.widget.apps.title')}
-          subtitle={t('navbar.settings.apps.description')}
-        />
-
-        <Action>
+      <Group
+        title={t('navbar.widget.apps.title')}
+        description={t('navbar.settings.apps.description')}
+        inactive={!appsEnabled}
+        action={
           <Button
-            type="settings"
             onClick={() => setAdding(true)}
-            icon={<Link2Icon />}
+            icon={<PlusIcon />}
             label={t('quicklinks.settings.add_link')}
           />
-        </Action>
-      </Row>
-
-      <div className="flex flex-col gap-[25px] pb-[50px]">
-        {links.map((link) => (
-          <QuickLink
-            key={link.key}
-            item={link}
-            startEditLink={() => setEditing(link)}
-            deleteLink={deleteLink}
-          />
-        ))}
-      </div>
+        }
+      >
+        {links.length > 0 &&
+          links.map((link) => (
+            <QuickLink
+              key={link.key}
+              item={link}
+              startEditLink={() => setEditing(link)}
+              deleteLink={deleteLink}
+            />
+          ))}
+      </Group>
 
       <Modal
         open={adding || editing !== null}

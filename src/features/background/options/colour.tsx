@@ -1,27 +1,20 @@
-import { RefreshCwIcon } from 'lucide-react';
 import ColorPicker from 'react-best-gradient-color-picker';
-import { toast } from 'sonner';
 
-import { Action, Content, Row } from '@/components/settings/settings-item';
+import { Group } from '@/components/settings/group';
+import { Row } from '@/components/settings/row';
 import { useT } from '@/lib/i18n';
-import { schema, setSetting, useSetting } from '@/lib/settings';
-
-const fallback = schema.background.colour;
+import { setSetting, useSetting } from '@/lib/settings';
 
 export function ColourSettings() {
   const t = useT();
   const colour = useSetting('background.colour');
 
-  const change = (value: string) => setSetting('background.colour', value);
-
   return (
-    <Row final>
-      <Content title={t('background.settings.source.custom_colour')} />
-
-      <Action>
+    <Group>
+      <Row stacked title={t('background.settings.source.custom_colour')} reset="background.colour">
         <ColorPicker
           value={colour}
-          onChange={change}
+          onChange={(value: string) => setSetting('background.colour', value)}
           hideEyeDrop
           hideColorGuide
           hidePresets
@@ -30,21 +23,7 @@ export function ColourSettings() {
           hideInputType={false}
           height={147}
         />
-
-        <div className="mt-3">
-          <button
-            type="button"
-            onClick={() => {
-              change(fallback);
-              toast(t('toasts.reset'));
-            }}
-            className="flex cursor-pointer items-center gap-[15px] rounded-[8px] border-0 bg-modal-secondary px-3 py-2 font-[inherit] text-[14px] text-[#ff5c25] transition-all duration-200 hover:-translate-y-px hover:bg-(--glass-button-hover) [&_svg]:text-[16px]"
-          >
-            <RefreshCwIcon />
-            {t('common.actions.reset')}
-          </button>
-        </div>
-      </Action>
-    </Row>
+      </Row>
+    </Group>
   );
 }

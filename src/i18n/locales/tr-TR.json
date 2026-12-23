@@ -19,13 +19,11 @@
   "background": {
     "settings": {
       "display": {
-        "description": "Arka plan ve fotoğraf bilgilerinin nasıl yükleneceğini değiştirin",
         "title": "Görüntüleme"
       },
       "effects": {
         "blur": "Bulanıklığı ayarla",
         "brightness": "Parlaklığı ayarla",
-        "description": "Arka plan görseli için efektler ekleyin.",
         "filters": {
           "amount": "Filtre miktarı",
           "options": {
@@ -116,9 +114,6 @@
   "date": {
     "settings": {
       "day_of_week": "Haftanın Günü",
-      "display": {
-        "description": "Seçilen tarih türü için ekran ayarlarını ve biçimi belirten özellikleri belirleyin."
-      },
       "long_format": "Uzun biçim",
       "ordinal": "Gün Vurgusu",
       "short_format": "Kısa biçim",
@@ -154,7 +149,6 @@
         "title": "Doğum Günü"
       },
       "default_message": "Karşılama mesajları görünsün.",
-      "description": "Karşılama ekranı için ek ayarlarınızı belirleyin.",
       "events": {
         "add": "Olay Ekle",
         "custom": "Özel olaylar",
@@ -239,7 +233,6 @@
       "apps": {
         "description": "Sık kullandığınız diğer web sitelerinin kısayollarını oluşturun."
       },
-      "description": "Gezinme çubuğu stilini ve hangi butonları görüntülemek istediğinizi değiştirin.",
       "hover": "Yalnızca fareyle üzerine gelindiğinde göster.",
       "notes": "Notlar",
       "refresh": {
@@ -308,7 +301,6 @@
       "author_link": "Yazara dair bilgilendirme bağlantısı göster.",
       "buttons": {
         "copy": "Kopyala",
-        "description": "Alıntı kısmında hangi butonların gösterileceğini seçin.",
         "favourite": "Favorilere Ekle",
         "title": "Butonlar"
       },
@@ -316,7 +308,6 @@
         "description": "Kendi özel alıntınızı belirleyin, ekleyin.",
         "title": "Özel Alıntı"
       },
-      "description": "Alıntı aracının stilini özelleştirmek için diğer ayarlar",
       "empty": "Alıntı yok",
       "source": {
         "description": "Alıntıyı nereden alacağınızı seçin."
@@ -332,7 +323,6 @@
   },
   "search": {
     "settings": {
-      "description": "Arama aracı için ekran ve işlevsellik seçeneklerini belirleyin.",
       "focus": "Açık Sekmeye Odaklan",
       "title": "Arama",
       "voice_search": "Sesli Arama"
@@ -381,7 +371,6 @@
       "customisation": "Özelleştirme",
       "data": {
         "description": "Mue'daki verilerinizi yönetin.",
-        "details": "Mue ayarlarınızı bilgisayarınıza aktarmayı, mevcut bir ayar dosyasını içe aktarmayı veya ayarlarınızı varsayılan değerlerine sıfırlamayı seçin.",
         "title": "Verileriniz"
       },
       "experimental_warning": "Deneysel modunuz açıksa Mue ekibinin destek sağlayamadığını lütfen unutmayın. Lütfen önce devre dışı bırakın ve desteğe başvurmadan önce sorunun devam edip etmediğini görün.",
@@ -412,7 +401,6 @@
     "appearance": {
       "accessibility": {
         "animations": "Animasyonlar",
-        "description": "Mue Erişebilirlik ayarlarını değiştirin",
         "milliseconds": "Milisaniye",
         "text_shadow": {
           "options": {
@@ -460,10 +448,7 @@
     },
     "header": {
       "more_info": "Daha fazla bilgi",
-      "report_issue": "Hata Bildir",
-      "size": {
-        "description": "Aracın büyüklüğünü kontrol etmek için kaydırın."
-      }
+      "report_issue": "Hata Bildir"
     },
     "language": {
       "quote": "Alıntı dili",
@@ -512,7 +497,6 @@
         "title": "Analog"
       },
       "digital": {
-        "description": "Dijital saatin görünümünü değiştirin",
         "options": {
           "twelve_hour": "12 Saat",
           "twenty_four_hour": "24 Saat"
@@ -524,7 +508,6 @@
       "percentage_complete": "Yüzdelik Gösterim",
       "title": "Saat",
       "type": {
-        "description": "Saatin dijital, analog veya günün tamamlanma yüzdesi olmak üzere nasıl görüntüleneceğini belirleyin",
         "title": "Tür"
       },
       "vertical_clock": {
@@ -544,7 +527,6 @@
     "no_storage": "Yeteri kadar yer yok",
     "notes_copied": "Not kopyalandı",
     "quote_copied": "Alıntı kopyalandı",
-    "reset": "Başarıyla resetlendi",
     "stats_reset": "İstatistikler sıfırlandı",
     "uninstalled": "Başarıyla kaldırıldı"
   },

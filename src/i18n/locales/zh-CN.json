@@ -24,7 +24,6 @@
       "effects": {
         "blur": "模糊程度",
         "brightness": "更改亮度",
-        "description": "为背景图片添加特效",
         "filters": {
           "amount": "数值",
           "options": {
@@ -114,9 +113,6 @@
   "date": {
     "settings": {
       "day_of_week": "星期n",
-      "display": {
-        "description": "所选日期类型的显示设置和格式"
-      },
       "long_format": "长格式",
       "ordinal": "添加th后缀",
       "short_format": "简写格式",
@@ -152,7 +148,6 @@
         "title": "生日"
       },
       "default_message": "常规问候",
-      "description": "设置显示的问候",
       "events": {
         "add": "添加事件",
         "custom": "自定义事件",
@@ -270,7 +265,6 @@
       "author_link": "出处链接",
       "buttons": {
         "copy": "显示复制按钮",
-        "description": "选择名言下显示的按钮",
         "favourite": "显示收藏按钮",
         "title": "下方按钮"
       },
@@ -278,7 +272,6 @@
         "description": "自定义名言",
         "title": "自定义名言"
       },
-      "description": "名言警句小部件的其他设置",
       "empty": "没有名言",
       "source": {
         "description": "选择名言来源"
@@ -359,7 +352,6 @@
     "appearance": {
       "accessibility": {
         "animations": "动画效果",
-        "description": "Accessibility settings for Mue",
         "milliseconds": "毫秒",
         "title": "无障碍设定",
         "toast_duration": "窗口弹出时间长度",
@@ -389,10 +381,7 @@
     },
     "header": {
       "more_info": "更多信息",
-      "report_issue": "报告 Issue",
-      "size": {
-        "description": "滑动以控制该小部件的大小"
-      }
+      "report_issue": "报告 Issue"
     },
     "language": {
       "quote": "名言语言",
@@ -430,7 +419,6 @@
         "title": "模拟时钟"
       },
       "digital": {
-        "description": "选择数字时钟的样式",
         "options": {
           "twelve_hour": "使用 12 小时制",
           "twenty_four_hour": "使用 24 小时制"
@@ -442,7 +430,6 @@
       "percentage_complete": "今天过去了%几",
       "title": "时间",
       "type": {
-        "description": "选择时间显示类型（数字、模拟或百分比）",
         "title": "类型"
       },
       "vertical_clock": {
@@ -459,7 +446,6 @@
     "installed": "安装成功",
     "notes_copied": "便签已复制",
     "quote_copied": "名言已复制",
-    "reset": "重置成功",
     "uninstalled": "卸载成功"
   },
   "weather": {

@@ -3,7 +3,6 @@ import { CheckIcon, XIcon } from 'lucide-react';
 import { useState } from 'react';
 
 import { Combobox, ComboboxOption } from '@/components/settings/controls/combobox';
-import { fieldLabel } from '@/components/settings/controls/control';
 import { menuField } from '@/components/settings/controls/menu-classes';
 import { useT } from '@/lib/i18n';
 
@@ -32,9 +31,7 @@ export function ChipSelect({ label, options, value, onChange }: Props) {
   };
 
   return (
-    <div className="relative mt-2.5 flex w-[300px] flex-col gap-2">
-      {label && <label className={fieldLabel}>{label}</label>}
-
+    <div className="relative w-full">
       <Combobox
         label={label}
         open={open}
@@ -43,21 +40,21 @@ export function ChipSelect({ label, options, value, onChange }: Props) {
         onQueryChange={setQuery}
         text={
           selected.length === 0 && (
-            <span className="text-glass-muted">{t('settings.controls.select_options')}</span>
+            <span className="text-muted-foreground">{t('settings.controls.select_options')}</span>
           )
         }
         field={(trigger) => (
-          <div className={cn(menuField, 'flex-wrap gap-1.5 py-2')}>
+          <div className={cn(menuField, 'h-auto min-h-9 flex-wrap gap-1.5 py-1')}>
             {selected.map((name) => (
               <button
                 key={name}
                 type="button"
                 aria-label={`${t('common.actions.remove')} ${name}`}
                 onClick={() => toggle(name)}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] border-0 bg-modal-active px-2.5 py-1.5 text-[0.8125rem] text-glass-foreground capitalize [font-family:inherit] hover:opacity-80"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] border-0 bg-background px-2 py-1 text-[13px] text-foreground capitalize ring-1 ring-border [font-family:inherit] hover:opacity-80"
               >
                 {name}
-                <XIcon className="text-[0.75rem]! text-glass-muted" />
+                <XIcon className="text-[0.75rem]! text-muted-foreground" />
               </button>
             ))}
 
@@ -80,7 +77,7 @@ export function ChipSelect({ label, options, value, onChange }: Props) {
                 <span
                   className={cn(
                     'flex size-5 shrink-0 items-center justify-center rounded-[4px] border-2 border-solid [&_svg]:text-[0.875rem]!',
-                    active ? 'border-brand bg-brand text-white' : 'border-modal-active',
+                    active ? 'border-brand bg-brand text-primary-foreground' : 'border-input',
                   )}
                 >
                   {active && <CheckIcon />}

@@ -1,96 +1,39 @@
-import { useRef } from 'react';
-import { toast } from 'sonner';
+import { cn } from 'cn';
 
+import { field } from '@/components/classes';
 import {
-  fieldLabel,
   useControlValue,
   useWriteControl,
   type ControlProps,
 } from '@/components/settings/controls/control';
-import { ResetLink } from '@/components/settings/controls/reset-link';
-import { useT } from '@/lib/i18n';
 
-type ColourEvent = { target: { value: string } };
+type Props = { name: ControlProps<string>['name']; label: string };
 
-type Props = {
-  name?: ControlProps<string>['name'];
-  label?: string;
-  defaultValue?: string;
-  value?: string;
-  onChange?: (event: ColourEvent) => void;
-};
-
-export function ColourPicker({
-  name,
-  label,
-  defaultValue = '#ffffff',
-  value: controlled,
-  onChange,
-}: Props) {
-  const t = useT();
-  const stored = useControlValue<string>(name);
+export function ColourPicker({ name, label }: Props) {
+  const value = useControlValue<string>(name) || '#ffffff';
   const writeControl = useWriteControl();
 
-  const input = useRef<HTMLInputElement>(null);
-
-  const value = controlled ?? (stored || defaultValue);
-
-  const change = (event: ColourEvent) => {
-    if (controlled === undefined && name) {
-      writeControl(name, event.target.value);
-    }
-
-    onChange?.(event);
-  };
-
   return (
-    <div className="flex w-[300px] flex-col gap-2">
-      {label && (
-        <div className="mb-2 flex items-center justify-between">
-          <label className={fieldLabel}>{label}</label>
-
-          <ResetLink
-            onReset={() => {
-              change({ target: { value: defaultValue } });
-              toast(t('toasts.reset'));
-            }}
-          />
-        </div>
+    <label
+      className={cn(
+        field,
+        'relative flex cursor-pointer items-center gap-2.5 text-[14px]! uppercase has-focus-visible:ring-2 has-focus-visible:ring-ring',
       )}
+    >
+      <span
+        className="size-5 shrink-0 rounded-full ring-1 ring-border"
+        style={{ backgroundColor: value }}
+      />
 
-      <div
-        role="button"
-        tabIndex={0}
-        aria-label={label || name}
-        onClick={(event) => {
-          event.stopPropagation();
-          input.current?.click();
-        }}
-        onKeyDown={(event) => {
-          if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault();
-            input.current?.click();
-          }
-        }}
-        className="relative flex h-14 cursor-pointer items-center gap-3 rounded-[12px] border border-modal-active bg-modal px-4 text-glass-foreground transition-all duration-200 outline-none hover:border-glass-foreground focus-visible:ring-3 focus-visible:ring-brand"
-      >
-        <div
-          className="size-7 shrink-0 rounded-full shadow-[0_0_0_1px_var(--modal-active)] transition-shadow duration-200"
-          style={{ backgroundColor: value }}
-        />
+      {value}
 
-        <span className="flex-1 font-[inherit] text-[1rem]">{value}</span>
-
-        <input
-          ref={input}
-          type="color"
-          name={name}
-          value={value}
-          onChange={change}
-          tabIndex={-1}
-          className="absolute inset-0 -z-1 size-full cursor-pointer opacity-0"
-        />
-      </div>
-    </div>
+      <input
+        type="color"
+        aria-label={label}
+        value={value}
+        onChange={(event) => writeControl(name, event.target.value)}
+        className="absolute inset-0 size-full cursor-pointer opacity-0"
+      />
+    </label>
   );
 }

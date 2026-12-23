@@ -1,18 +1,22 @@
-import { ImagesIcon, SparklesIcon } from 'lucide-react';
 import { useEffect } from 'react';
 import { toast } from 'sonner';
 import { navigate } from 'wouter/use-hash-location';
 import { useStore } from 'zustand';
 
 import { Dropdown } from '@/components/settings/controls/dropdown';
+import { Group } from '@/components/settings/group';
 import { Header } from '@/components/settings/header';
-import { Section } from '@/components/settings/section';
+import { ReportButton } from '@/components/settings/report-button';
+import { Row } from '@/components/settings/row';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
 import { ColourSettings } from '@/features/background/options/colour';
 import { CustomSettings } from '@/features/background/options/custom';
-import { DisplaySettings } from '@/features/background/options/sections/display-settings';
+import {
+  DisplaySettings,
+  FrequencyRow,
+} from '@/features/background/options/sections/display-settings';
 import { EffectsSettings } from '@/features/background/options/sections/effects-settings';
 import { sourceItems } from '@/features/background/options/sections/items';
 import {
@@ -80,10 +84,7 @@ export function BackgroundOptions({
   if (currentSubSection === 'source') {
     return (
       <>
-        <Header
-          title={t('background.settings.title')}
-          secondaryTitle={t('background.settings.source.title')}
-        />
+        <Header title={t('background.settings.source.title')} />
 
         <SourceSection
           backgroundType={backgroundType}
@@ -103,50 +104,33 @@ export function BackgroundOptions({
     );
   }
 
-  if (currentSubSection === 'effects') {
-    return (
-      <>
-        <Header
-          title={t('background.settings.title')}
-          secondaryTitle={t('background.settings.effects.title')}
-        />
-
-        {showEffects && <EffectsSettings />}
-      </>
-    );
-  }
+  const title = t('background.settings.title');
 
   return (
     <>
-      <Header
-        title={t('background.settings.title')}
-        setting="background.enabled"
-        element="#backgroundImage"
-      />
+      <Header title={title}>
+        <ReportButton title={title} />
+      </Header>
 
-      <Section
-        icon={<ImagesIcon />}
-        title={t('background.settings.source.title')}
-        subtitle={t('background.settings.source.description')}
-        onClick={() => onSubSectionChange('source', sectionName)}
-        action={
+      <Group>
+        <Row
+          title={t('background.settings.source.title')}
+          description={t('background.settings.source.description')}
+          onClick={() => onSubSectionChange('source', sectionName)}
+        >
           <Dropdown
             label={t('background.settings.type.title')}
             name="background.type"
-            items={sourceItems(t, marketplaceEnabled)}
+            items={sourceItems(t, marketplaceEnabled || backgroundType === 'photo_pack')}
           />
-        }
-      />
+        </Row>
+
+        {showEffects && <FrequencyRow />}
+      </Group>
 
       {showEffects && (
         <>
-          <Section
-            icon={<SparklesIcon />}
-            title={t('background.settings.effects.title')}
-            subtitle={t('background.settings.effects.description')}
-            onClick={() => onSubSectionChange('effects', sectionName)}
-          />
-
+          <EffectsSettings />
           <DisplaySettings usingImage={usingImage} />
         </>
       )}

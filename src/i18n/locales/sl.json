@@ -18,13 +18,11 @@
   "background": {
     "settings": {
       "display": {
-        "description": "Spremenite, kako se ozadje in informacije o fotografiji nalagajo",
         "title": "Prikaz"
       },
       "effects": {
         "blur": "Nastavi zamegljenost",
         "brightness": "Nastavi svetlost",
-        "description": "Dodajte učinke slikam ozadja",
         "filters": {
           "amount": "Količina filtra",
           "options": {
@@ -115,9 +113,6 @@
   "date": {
     "settings": {
       "day_of_week": "Dan v tednu",
-      "display": {
-        "description": "Prikazne nastavitve in oblika za izbrani tip datuma"
-      },
       "long_format": "Dolga oblika",
       "ordinal": "Datum nth",
       "short_format": "Kratka oblika",
@@ -153,7 +148,6 @@
         "title": "Rojstni dan"
       },
       "default_message": "Privzeto pozdravno sporočilo",
-      "description": "Nastavitve za prikaz pozdrava",
       "events": {
         "add": "Dodaj dogodek",
         "custom": "Lastni dogodki",
@@ -238,7 +232,6 @@
       "apps": {
         "description": "Ustvarite bližnjico do drugih pogosto uporabljenih spletnih mest."
       },
-      "description": "Spremenite slog navigacijske vrstice in katere gumbe želite prikazati",
       "hover": "Prikaži samo ob prehodu miške",
       "notes": "Opombe",
       "refresh": {
@@ -307,7 +300,6 @@
       "author_link": "Povezava avtorja",
       "buttons": {
         "copy": "Kopiraj",
-        "description": "Izberite, katere gumbe želite prikazati na citatu",
         "favourite": "Priljubljeno",
         "title": "Gumbi"
       },
@@ -315,7 +307,6 @@
         "description": "Nastavite svoje lastne citate",
         "title": "Lastni citat"
       },
-      "description": "Druge nastavitve za prilagoditev sloga pripomočka za citate",
       "empty": "Brez citatov",
       "source": {
         "description": "Izberite, od kod želite pridobiti citate"
@@ -331,7 +322,6 @@
   },
   "search": {
     "settings": {
-      "description": "Dodatne možnosti za prikaz in funkcionalnost pripomočka za iskanje",
       "focus": "Osredotoči se ob odprtju zavihka",
       "title": "Iskanje",
       "voice_search": "Glasovno iskanje"
@@ -381,7 +371,6 @@
       "customisation": "Prilagajanje",
       "data": {
         "description": "Upravljajte svoje podatke na Mue.",
-        "details": "Izberite, ali želite izvoziti nastavitve Mue na svoj računalnik, uvoziti obstoječo datoteko nastavitev ali ponastaviti nastavitve na privzete vrednosti",
         "title": "Podatki"
       },
       "experimental_warning": "Upoštevajte, da ekipa Mue ne more nuditi podpore, če imate vklopljen eksperimentalni način. Prosimo, najprej ga onemogočite in preverite, ali se težava še vedno pojavlja, preden stopite v stik s podporo.",
@@ -412,7 +401,6 @@
     "appearance": {
       "accessibility": {
         "animations": "Animacije",
-        "description": "Naredite Mue udoben in dostopen",
         "milliseconds": "milisekunde",
         "text_shadow": {
           "options": {
@@ -460,10 +448,7 @@
     },
     "header": {
       "more_info": "Več informacij",
-      "report_issue": "Prijavi težavo",
-      "size": {
-        "description": "Drsnik za nadzor velikosti pripomočka"
-      }
+      "report_issue": "Prijavi težavo"
     },
     "language": {
       "quote": "Jezik citata",
@@ -512,7 +497,6 @@
         "title": "Analogno"
       },
       "digital": {
-        "description": "Spremenite videz digitalne ure",
         "options": {
           "twelve_hour": "12-urna",
           "twenty_four_hour": "24-urna"
@@ -524,7 +508,6 @@
       "percentage_complete": "Odstotek dokončanega",
       "title": "Čas",
       "type": {
-        "description": "Izberite, ali želite prikazati čas v digitalni obliki, analogni obliki ali kot odstotek dneva",
         "title": "Tip"
       },
       "vertical_clock": {
@@ -544,7 +527,6 @@
     "no_storage": "Ni dovolj prostora za shranjevanje",
     "notes_copied": "Opombe kopirane",
     "quote_copied": "Citat kopiran",
-    "reset": "Uspešno ponastavljeno",
     "stats_reset": "Statistika ponastavljena",
     "uninstalled": "Uspešno odstranjeno"
   },

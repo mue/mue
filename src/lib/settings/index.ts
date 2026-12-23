@@ -110,6 +110,17 @@ export function useSettingActions() {
   );
 }
 
+export function useSettingsChanged(paths: SettingPath[]) {
+  const scope = useWidgetScope();
+
+  return useStore(settingsStore, (state) =>
+    paths.some(
+      (path) =>
+        JSON.stringify(readScoped(state, path, scope)) !== JSON.stringify(read(schema, path)),
+    ),
+  );
+}
+
 export const resetSection = (section: Section) => {
   return settingsStore.setState((state) => ({ ...state, [section]: schema[section] }), true);
 };

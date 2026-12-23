@@ -18,13 +18,11 @@
   "background": {
     "settings": {
       "display": {
-        "description": "Ändern Sie, wie Hintergrund- und Fotodaten geladen werden",
         "title": "Anzeige"
       },
       "effects": {
         "blur": "Unschärfe anpassen",
         "brightness": "Helligkeit anpassen",
-        "description": "Effekte zu den Hintergrundbildern hinzufügen",
         "filters": {
           "amount": "Filtermenge",
           "options": {
@@ -109,9 +107,6 @@
   "date": {
     "settings": {
       "day_of_week": "Wochentag",
-      "display": {
-        "description": "Anzeigeeinstellungen und Format für den ausgewählten Datumstyp"
-      },
       "long_format": "Langes Format",
       "ordinal": "Mit nullen füllen",
       "short_format": "Kurzes Format",
@@ -147,7 +142,6 @@
         "title": "Geburtstag"
       },
       "default_message": "Standard-Begrüßungsnachricht",
-      "description": "Einstellungen für die Begrüßungsanzeige",
       "events": {
         "title": "Veranstaltungen"
       },
@@ -222,7 +216,6 @@
       "apps": {
         "description": "Erstellen Sie eine Verknüpfung Ihrer anderen häufig verwendeten Websites."
       },
-      "description": "Ändern Sie den Stil der Navigationsleiste und der gewünschten Schaltflächen",
       "hover": "Nur beim Hovern anzeigen",
       "notes": "Notizen",
       "refresh": {
@@ -287,7 +280,6 @@
       "author_link": "Autor Link",
       "buttons": {
         "copy": "Kopieren",
-        "description": "Wählen Sie, welche Schaltflächen im Zitat angezeigt werden sollen",
         "favourite": "Favorit",
         "title": "Schaltflächen"
       },
@@ -295,7 +287,6 @@
         "description": "Legen Sie Ihre eigenen Zitate fest",
         "title": "Benutzerdefiniertes Zitat"
       },
-      "description": "Zusätzliche Einstellungen zum Anpassen des Zitate-Widgets",
       "empty": "Keine Zitate",
       "source": {
         "description": "Wählen Sie aus, woher die Zitate kommen sollen"
@@ -311,7 +302,6 @@
   },
   "search": {
     "settings": {
-      "description": "Zusätzliche Optionen für die Anzeige und Funktionalität des Such-Widgets",
       "focus": "Fokus auf geöffneten Tab",
       "title": "Suche",
       "voice_search": "Sprachsuche"
@@ -385,7 +375,6 @@
     "appearance": {
       "accessibility": {
         "animations": "Animationen",
-        "description": "Einstellungen zur Barrierefreiheit für Mue",
         "milliseconds": "ms",
         "text_shadow": {
           "options": {
@@ -432,10 +421,7 @@
     },
     "header": {
       "more_info": "Mehr Information",
-      "report_issue": "Fehler Melden",
-      "size": {
-        "description": "Slider zur Steuerung der Größe des Widgets"
-      }
+      "report_issue": "Fehler Melden"
     },
     "language": {
       "quote": "Zitat-Sprache",
@@ -479,7 +465,6 @@
         "title": "Analog"
       },
       "digital": {
-        "description": "Ändern Sie das Aussehen der Digitaluhr",
         "options": {
           "twelve_hour": "12 Stunden",
           "twenty_four_hour": "24 Stunden"
@@ -490,7 +475,6 @@
       "percentage_complete": "Denn Tages fotschritt in Prozent anzeigen",
       "title": "Uhrzeit",
       "type": {
-        "description": "Legen Sie fest, ob die Uhrzeit im digitalen oder analogen Format oder als Prozentsatz der Tageszeit angezeigt werden soll.",
         "title": "Typ"
       },
       "vertical_clock": {
@@ -508,7 +492,6 @@
     "no_storage": "Nicht genügend Speicherplatz",
     "notes_copied": "Kopierte notizen",
     "quote_copied": "Kopierte zitate",
-    "reset": "Erfolgreich zurücksetzen",
     "uninstalled": "Erfolgreich entfernt"
   },
   "weather": {

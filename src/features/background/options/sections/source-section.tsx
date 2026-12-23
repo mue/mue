@@ -1,7 +1,8 @@
 import { CompassIcon } from 'lucide-react';
 
 import { Dropdown } from '@/components/settings/controls/dropdown';
-import { Action, Content, Row } from '@/components/settings/settings-item';
+import { Group } from '@/components/settings/group';
+import { Row } from '@/components/settings/row';
 import { Button } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
 
@@ -37,46 +38,34 @@ export function SourceSection({
   onOpen,
 }: Props) {
   const t = useT();
+  const type = t('background.settings.type.title');
   const showPacks = backgroundType === 'photo_pack' && marketplaceEnabled && packs.length > 0;
 
   return (
     <>
-      <Row
-        final={
-          !showPacks && (backgroundType === 'random_colour' || backgroundType === 'random_gradient')
-        }
-      >
-        <Content
-          title={t('background.settings.source.title')}
-          subtitle={t('background.settings.source.description')}
-        />
-
-        <Action>
+      <Group>
+        <Row title={type} description={t('background.settings.source.description')}>
           <Dropdown
-            label={t('background.settings.type.title')}
+            label={type}
             name="background.type"
-            items={sourceItems(t, marketplaceEnabled)}
+            items={sourceItems(t, marketplaceEnabled || backgroundType === 'photo_pack')}
           />
-        </Action>
-      </Row>
+        </Row>
+      </Group>
 
       {showPacks && (
         <>
-          <Row final>
-            <Content
-              title={t('background.settings.installed_packs')}
-              subtitle={`${t('background.settings.source.pack_count', { count: packs.length })} • ${t('background.settings.source.photo_count', { count: photoCount })}`}
-            />
-
-            <Action>
+          <Group
+            title={t('background.settings.installed_packs')}
+            description={`${t('background.settings.source.pack_count', { count: packs.length })} • ${t('background.settings.source.photo_count', { count: photoCount })}`}
+            action={
               <Button
-                type="settings"
                 onClick={onGetMore}
                 icon={<CompassIcon />}
                 label={t('background.settings.source.get_more')}
               />
-            </Action>
-          </Row>
+            }
+          />
 
           <Items
             items={packs}

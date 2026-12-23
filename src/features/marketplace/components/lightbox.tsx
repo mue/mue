@@ -23,7 +23,7 @@ export function Lightbox({ img, onClose }: Props) {
       open={img !== null}
       onClose={onClose}
       title={t('common.alt_text.screenshot')}
-      className="m-auto max-w-[60%] bg-none! shadow-none!"
+      className="m-auto max-w-[60%] bg-none! shadow-none! ring-0!"
     >
       <button
         type="button"

@@ -18,13 +18,11 @@
   "background": {
     "settings": {
       "display": {
-        "description": "Keisti, kaip įkeliamas fonas ir nuotraukos informacija",
         "title": "Rodymas"
       },
       "effects": {
         "blur": "Reguliuoti suliejimą",
         "brightness": "Reguliuoti ryškumą",
-        "description": "Pridėti efektų fono paveikslėliams",
         "filters": {
           "amount": "Filtro kiekis",
           "options": {
@@ -115,9 +113,6 @@
   "date": {
     "settings": {
       "day_of_week": "Savaitės diena",
-      "display": {
-        "description": "Pasirinkto datos tipo rodymo nustatymai ir formatas"
-      },
       "long_format": "Ilgas formatas",
       "ordinal": "Data su galūne",
       "short_format": "Trumpas formatas",
@@ -153,7 +148,6 @@
         "title": "Gimtadienis"
       },
       "default_message": "Numatytasis pasisveikinimo pranešimas",
-      "description": "Pasisveikinimo rodymo nustatymai",
       "events": {
         "add": "Pridėti įvykį",
         "custom": "Pasirinktiniai įvykiai",
@@ -238,7 +232,6 @@
       "apps": {
         "description": "Sukurkite nuorodas į kitas dažnai naudojamas svetaines."
       },
-      "description": "Keiskite naršymo juostos stilių ir pasirinkite, kuriuos mygtukus norite rodyti",
       "hover": "Rodyti tik užvedus pelę",
       "notes": "Užrašai",
       "refresh": {
@@ -307,7 +300,6 @@
       "author_link": "Autoriaus nuoroda",
       "buttons": {
         "copy": "Kopijuoti",
-        "description": "Pasirinkite, kuriuos mygtukus rodyti prie citatos",
         "favourite": "Mėgstama",
         "title": "Mygtukai"
       },
@@ -315,7 +307,6 @@
         "description": "Nustatykite savo pasirinktines citatas",
         "title": "Pasirinktinė citata"
       },
-      "description": "Kiti nustatymai citatos valdiklio stiliui pritaikyti",
       "empty": "Nėra citatų",
       "source": {
         "description": "Pasirinkite, iš kur gauti citatas"
@@ -331,7 +322,6 @@
   },
   "search": {
     "settings": {
-      "description": "Papildomos paieškos valdiklio rodymo ir funkcionalumo parinktys",
       "focus": "Fokusuoti atidarius skirtuką",
       "title": "Paieška",
       "voice_search": "Paieška balsu"
@@ -381,7 +371,6 @@
       "customisation": "Pritaikymas",
       "data": {
         "description": "Tvarkykite savo duomenis Mue.",
-        "details": "Pasirinkite, ar eksportuoti Mue nustatymus į savo kompiuterį, importuoti esamą nustatymų failą, ar atstatyti nustatymus į numatytuosius",
         "title": "Duomenys"
       },
       "experimental_warning": "Atkreipkite dėmesį, kad Mue komanda negali suteikti pagalbos, jei įjungtas eksperimentinis režimas. Prieš kreipdamiesi pagalbos, pirmiausia jį išjunkite ir pažiūrėkite, ar problema išlieka.",
@@ -412,7 +401,6 @@
     "appearance": {
       "accessibility": {
         "animations": "Animacijos",
-        "description": "Padarykite Mue patogų ir prieinamą",
         "milliseconds": "milisekundžių",
         "text_shadow": {
           "options": {
@@ -460,10 +448,7 @@
     },
     "header": {
       "more_info": "Daugiau informacijos",
-      "report_issue": "Pranešti apie problemą",
-      "size": {
-        "description": "Slankiklis valdiklio dydžiui reguliuoti"
-      }
+      "report_issue": "Pranešti apie problemą"
     },
     "language": {
       "quote": "Citatų kalba",
@@ -512,7 +497,6 @@
         "title": "Analoginis"
       },
       "digital": {
-        "description": "Keisti skaitmeninio laikrodžio išvaizdą",
         "options": {
           "twelve_hour": "12 valandų",
           "twenty_four_hour": "24 valandų"
@@ -524,7 +508,6 @@
       "percentage_complete": "Užbaigimo procentas",
       "title": "Laikas",
       "type": {
-        "description": "Pasirinkite, ar rodyti laiką skaitmeniniu formatu, analoginiu formatu, ar kaip dienos užbaigimo procentą",
         "title": "Tipas"
       },
       "vertical_clock": {
@@ -544,7 +527,6 @@
     "no_storage": "Nepakanka saugyklos vietos",
     "notes_copied": "Užrašai nukopijuoti",
     "quote_copied": "Citata nukopijuota",
-    "reset": "Sėkmingai atstatyta",
     "stats_reset": "Statistika atstatyta",
     "uninstalled": "Sėkmingai pašalinta"
   },

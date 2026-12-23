@@ -3,11 +3,11 @@ import { ArrowLeftIcon, ArrowRightIcon, ChevronRightIcon, XIcon } from 'lucide-r
 import { navigate } from 'wouter/use-hash-location';
 
 import mueAboutIcon from '@/assets/icons/mue_about.png';
-import { Button } from '@/components/ui/button';
+import { closeButton } from '@/components/classes';
 import { Hint } from '@/components/ui/hint';
 import { useT, translationExists, type TranslationKey } from '@/lib/i18n';
 
-import { NAVBAR_BUTTONS, TAB_TYPES, settingsSectionKey } from '@/features/main-modal/tab-config';
+import { WINDOW_TABS, TAB_TYPES, settingsSectionKey } from '@/features/main-modal/tab-config';
 import { useLibrary } from '@/features/marketplace/library';
 import type { Breadcrumb } from '@/features/marketplace/views/discover';
 import { findWidget } from '@/features/widgets/api/items';
@@ -30,8 +30,7 @@ type Props = {
   canGoForward: boolean;
 };
 
-const iconButton =
-  'grid shrink-0 cursor-pointer place-items-center border-0 bg-transparent font-[inherit] text-glass-foreground transition-all hover:bg-modal-active';
+const titleKeys: Record<string, string> = { customcss: 'custom_css', sync: 'bookmark_sync' };
 
 export function ModalTopBar({
   currentTab,
@@ -52,14 +51,14 @@ export function ModalTopBar({
   const installed = useLibrary((library) => library.installed.length);
 
   const subSectionLabel = (subSection: string, sectionName: string) => {
-    const key = `${settingsSectionKey(sectionName)}.${subSection}.title`;
+    const key = `${settingsSectionKey(sectionName)}.${titleKeys[subSection] ?? subSection}.title`;
 
     return translationExists(key)
       ? t(key as TranslationKey)
       : subSection.charAt(0).toUpperCase() + subSection.slice(1);
   };
 
-  const tabButton = NAVBAR_BUTTONS.find(({ tab }) => tab === currentTab);
+  const tabButton = WINDOW_TABS.find(({ tab }) => tab === currentTab);
   const crumbs: Crumb[] = [];
 
   if (tabButton) {
@@ -99,9 +98,9 @@ export function ModalTopBar({
   }
 
   return (
-    <div className="modalTopBar relative z-100 flex shrink-0 items-center justify-between border-0 border-b border-solid border-modal-active bg-background p-6 backdrop-blur-[16px] backdrop-saturate-180">
-      <div className="flex shrink-0 items-center gap-4">
-        <div className="flex gap-1">
+    <div className="modalTopBar relative z-100 box-border flex h-14 shrink-0 items-center gap-4 border-0 border-b border-solid border-border ps-4 pe-3">
+      <div className="flex min-w-0 flex-1 items-center gap-3">
+        <div className="flex shrink-0">
           {(
             [
               [
@@ -127,34 +126,34 @@ export function ModalTopBar({
                 disabled={disabled}
                 aria-label={label}
                 className={cn(
-                  iconButton,
-                  'rounded-[8px] p-2 duration-300 disabled:cursor-not-allowed disabled:bg-transparent disabled:opacity-30',
+                  closeButton,
+                  'disabled:pointer-events-none disabled:opacity-30 rtl:-scale-x-100',
                 )}
               >
-                <Icon className="text-[1.2rem]" />
+                <Icon />
               </button>
             </Hint>
           ))}
         </div>
 
-        <img src={mueAboutIcon} alt="Mue" className="h-8 w-auto" draggable={false} />
+        <img src={mueAboutIcon} alt="Mue" className="size-7 shrink-0" draggable={false} />
 
         {crumbs.length > 0 && (
           <nav
-            className="flex items-center text-[0.95rem] font-medium"
+            className="flex min-w-0 items-center text-[14px]"
             aria-label={t('common.navigation.breadcrumb_navigation')}
           >
             {crumbs.map((crumb, index) => {
               const last = index === crumbs.length - 1;
 
               return (
-                <span key={index} className="flex items-center">
+                <span key={index} className={cn('flex min-w-0 items-center', !last && 'shrink-0')}>
                   {crumb.onClick ? (
                     <button
                       type="button"
                       onClick={crumb.onClick}
                       aria-label={t('common.navigation.navigate_to', { item: crumb.label })}
-                      className="cursor-pointer border-0 bg-transparent p-0 font-[inherit] text-[length:inherit] font-[number:inherit] whitespace-nowrap text-glass-muted transition-opacity duration-200 hover:underline hover:opacity-70"
+                      className="cursor-pointer rounded-[4px] border-0 bg-transparent p-0 text-[14px] whitespace-nowrap text-muted-foreground transition-colors duration-150 [font-family:inherit] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       {crumb.label}
                     </button>
@@ -162,8 +161,8 @@ export function ModalTopBar({
                     <span
                       aria-current={last ? 'page' : undefined}
                       className={cn(
-                        'whitespace-nowrap transition-opacity duration-200',
-                        last ? 'font-semibold text-glass-foreground' : 'text-glass-muted',
+                        'truncate',
+                        last ? 'font-semibold text-foreground' : 'text-muted-foreground',
                       )}
                     >
                       {crumb.label}
@@ -173,7 +172,7 @@ export function ModalTopBar({
                   {!last && (
                     <ChevronRightIcon
                       aria-hidden="true"
-                      className="mx-1 text-[1.2rem] text-glass-muted opacity-50"
+                      className="mx-1.5 shrink-0 text-[14px] text-muted-foreground rtl:rotate-180"
                     />
                   )}
                 </span>
@@ -183,19 +182,34 @@ export function ModalTopBar({
         )}
       </div>
 
-      <div className="flex shrink-0 items-center gap-3">
-        <div className="flex flex-row gap-2">
-          {NAVBAR_BUTTONS.map(({ tab, icon: Icon, messageKey }) => (
-            <Button
-              key={tab}
-              type="navigation"
-              onClick={() => onTabChange(tab)}
-              active={currentTab === tab}
-              icon={<Icon />}
-              label={t(messageKey)}
-              badge={tab === TAB_TYPES.LIBRARY && installed > 0 ? installed : undefined}
-            />
-          ))}
+      <div className="flex h-full shrink-0 items-center gap-2">
+        <div className="flex h-full">
+          {WINDOW_TABS.map(({ tab, messageKey }) => {
+            const active = currentTab === tab;
+
+            return (
+              <button
+                key={tab}
+                type="button"
+                aria-current={active ? 'page' : undefined}
+                onClick={() => onTabChange(tab)}
+                className={cn(
+                  'relative flex h-full cursor-pointer items-center gap-2 border-0 bg-transparent px-3 text-[14px] font-medium transition-colors duration-150 [font-family:inherit] after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full after:bg-brand after:transition-transform after:duration-300 after:ease-out-expo after:content-[""] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
+                  active
+                    ? 'text-foreground after:scale-x-100'
+                    : 'text-muted-foreground after:scale-x-0 hover:text-foreground',
+                )}
+              >
+                {t(messageKey)}
+
+                {tab === TAB_TYPES.LIBRARY && installed > 0 && (
+                  <span className="grid h-5 min-w-5 place-items-center rounded-full bg-secondary px-1.5 box-border text-[12px] font-semibold tabular-nums">
+                    {installed}
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </div>
 
         <Hint label={t('welcome.buttons.close')}>
@@ -203,9 +217,9 @@ export function ModalTopBar({
             type="button"
             onClick={onClose}
             aria-label={t('welcome.buttons.close')}
-            className={cn(iconButton, 'rounded-[12px] p-[0.4rem] duration-500')}
+            className={closeButton}
           >
-            <XIcon className="text-[24px]" />
+            <XIcon />
           </button>
         </Hint>
       </div>

@@ -1,6 +1,7 @@
 import { cn } from 'cn';
 import {
   Children,
+  Fragment,
   isValidElement,
   useEffect,
   useLayoutEffect,
@@ -44,9 +45,6 @@ type Props = {
   persistent?: boolean;
 };
 
-const divider =
-  'mx-3 my-2 h-px border-0 bg-modal-active opacity-50 transition-opacity duration-300 in-data-collapsed:mx-2 in-data-collapsed:my-1 in-data-collapsed:opacity-0';
-
 function TabButton({
   name,
   label,
@@ -60,55 +58,37 @@ function TabButton({
   collapsed: boolean;
   onClick: () => void;
 }) {
-  const { icon: Icon, divided } = SIDEBAR_ITEMS[name] ?? {};
-
-  const experimental = useSetting('experimental.enabled');
-
-  if (name === 'experimental' && !experimental) {
-    return <hr className={divider} />;
-  }
+  const Icon = SIDEBAR_ITEMS[name]?.icon;
 
   const button = (
     <button
       type="button"
       onClick={onClick}
+      aria-label={collapsed ? label : undefined}
+      aria-current={active ? 'page' : undefined}
       className={cn(
-        'group/tab relative mx-1 my-[0.15rem] flex w-[calc(100%-0.5rem)] cursor-pointer items-center gap-3 rounded-[10px] border-0 bg-transparent px-3 py-[0.65rem] text-start font-[inherit] text-[16px] font-medium text-glass-foreground outline-none transition-[background,transform] duration-200 last:mb-4 hover:bg-modal-active focus-visible:bg-modal-active focus-visible:shadow-[0_0_0_2px_var(--glass-foreground)] active:scale-[0.98] active:bg-modal-active',
-        collapsed && 'justify-center gap-0 p-[0.65rem]',
-        active && 'before:absolute before:bg-glass-foreground before:content-[""]',
-        active &&
-          (collapsed
-            ? 'before:start-1/2 before:bottom-0 before:h-[3px] before:w-[60%] before:-translate-x-1/2 before:rounded-t-[2px]'
-            : 'before:start-0 before:top-1/2 before:h-[60%] before:w-[3px] before:-translate-y-1/2 before:rounded-e-[2px]'),
+        'box-border flex h-9 w-full shrink-0 cursor-pointer items-center gap-3 rounded-[8px] border-0 px-2.5 text-start text-[14px] font-medium transition-colors duration-150 [font-family:inherit] focus-visible:ring-2 focus-visible:ring-ring',
+        collapsed && 'justify-center px-0',
+        active
+          ? 'bg-secondary text-foreground'
+          : 'bg-transparent text-muted-foreground hover:text-foreground',
       )}
     >
       {Icon &&
         createElement(Icon, {
-          className: cn(
-            'w-5 shrink-0 text-[20px] transition-colors duration-200 group-hover/tab:text-glass-foreground',
-            active ? 'text-glass-foreground' : 'text-glass-muted',
-          ),
+          className: cn('shrink-0 text-[17px]', active && 'text-brand-ink'),
         })}
 
-      {!collapsed && (
-        <span className="max-w-[200px] overflow-hidden whitespace-nowrap">{label}</span>
-      )}
+      {!collapsed && <span className="truncate">{label}</span>}
     </button>
   );
 
-  if (collapsed) {
-    return (
-      <Hint label={label} side="right">
-        {button}
-      </Hint>
-    );
-  }
-
-  return (
-    <>
+  return collapsed ? (
+    <Hint label={label} side="right">
       {button}
-      {divided && <hr className={divider} />}
-    </>
+    </Hint>
+  ) : (
+    button
   );
 }
 
@@ -141,6 +121,7 @@ export function Tabs({
   const reminder = useStore(uiStore, (state) => state.reminder);
   const collapsed = useStore(appState, (state) => state.sidebarCollapsed);
 
+  const experimental = useSetting('experimental.enabled');
   const [query, setQuery] = useState('');
   const content = useRef<HTMLDivElement>(null);
 
@@ -196,62 +177,79 @@ export function Tabs({
 
   const activePanel = panels.find((panel) => panel.props.label === currentLabel);
   const visible = panels.filter(
-    ({ props: { label, keywords = '' } }) =>
-      !query.trim() || `${label} ${keywords}`.toLowerCase().includes(query.toLowerCase()),
+    ({ props: { label, name, keywords = '' } }) =>
+      (name !== 'experimental' || experimental) &&
+      `${label} ${keywords}`.toLowerCase().includes(query.trim().toLowerCase()),
   );
+
+  const groupOf = (panel?: Panel) => panel && SIDEBAR_ITEMS[panel.props.name]?.group;
 
   return (
     <div className="flex size-full overflow-hidden">
       {sidebar && (
-        <div
-          data-collapsed={collapsed || undefined}
+        <nav
           className={cn(
-            'modalSidebar relative m-0 h-full shrink-0 overflow-x-hidden overflow-y-auto rounded-s-[12px] rounded-e-none bg-modal transition-[min-width] duration-400 ease-[cubic-bezier(0.4,0,0.2,1)]',
-            collapsed ? 'min-w-16 px-1 py-3' : 'min-w-[250px] px-2 py-3',
+            'modalSidebar box-border flex h-full shrink-0 flex-col gap-0.5 overflow-x-hidden overflow-y-auto border-0 border-e border-solid border-border p-3 transition-[width] duration-300 ease-out-expo',
+            collapsed ? 'w-16' : 'w-[230px]',
           )}
         >
           <div
             className={cn(
-              'mb-2 flex flex-row-reverse items-center gap-2',
-              collapsed ? 'justify-center' : 'justify-between',
+              'mb-2 flex items-center gap-1',
+              collapsed ? 'justify-center' : 'justify-end',
             )}
           >
-            <SidebarToggle collapsed={collapsed} onToggle={toggleSidebar} />
-
             {!collapsed && activeTab === TAB_TYPES.SETTINGS && (
               <SearchInput
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder={t('search.widget.label')}
-                compact
+                placeholder={t('settings.search.placeholder')}
               />
             )}
+
+            <SidebarToggle collapsed={collapsed} onToggle={toggleSidebar} />
           </div>
 
-          {visible.map((panel) => (
-            <TabButton
-              key={panel.props.name}
-              name={panel.props.name}
-              label={panel.props.label}
-              active={panel.props.label === currentLabel}
-              collapsed={collapsed}
-              onClick={() => select(panel.props.label, panel.props.name)}
-            />
-          ))}
+          {visible.map((panel, index) => {
+            const { name, label } = panel.props;
+            const group = groupOf(panel);
+            const starts = group && group !== groupOf(visible[index - 1]);
 
-          {query.trim() && visible.length === 0 && (
-            <div className="px-4 py-8 text-center text-[14px] text-glass-foreground opacity-60">
-              {t('weather.widget.not_found')}
+            return (
+              <Fragment key={name}>
+                {starts &&
+                  (collapsed ? (
+                    index > 0 && <hr className="my-1.5 h-px w-full shrink-0 border-0 bg-border" />
+                  ) : (
+                    <span className="px-2.5 pt-3 pb-1 text-[12px] font-medium text-muted-foreground">
+                      {t(group)}
+                    </span>
+                  ))}
+
+                <TabButton
+                  name={name}
+                  label={label}
+                  active={label === currentLabel}
+                  collapsed={collapsed}
+                  onClick={() => select(label, name)}
+                />
+              </Fragment>
+            );
+          })}
+
+          {visible.length === 0 && (
+            <div className="px-2.5 py-6 text-center text-[13px] text-muted-foreground">
+              {t('settings.search.empty')}
             </div>
           )}
-        </div>
+        </nav>
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
         <ReminderInfo visible={reminder} onHide={hideReminder} />
 
         <div
-          className="modalTabContent mb-0 flex min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto rounded-[12px] bg-background px-8 pt-4 pb-8 [&_hr]:w-full [&_hr]:bg-[rgb(196_196_196/74%)] [&_hr]:outline-none"
+          className="modalTabContent box-border flex min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto px-8 pt-6 pb-8 [scrollbar-gutter:stable]"
           ref={content}
         >
           {activePanel && (

@@ -1,5 +1,6 @@
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { useT } from '@/lib/i18n';
+import { useSetting } from '@/lib/settings';
 import { requestNewQuote } from '@/lib/ui';
 
 import { useInstalled } from '@/features/marketplace/library';
@@ -8,7 +9,8 @@ export const useQuotePacks = () => useInstalled().filter((item) => item.type ===
 
 export function QuoteSourceDropdown() {
   const t = useT();
-  const packsAvailable = useQuotePacks().length > 0;
+  const packsInstalled = useQuotePacks().length > 0;
+  const packsAvailable = useSetting('quote.type') === 'quote_pack' || packsInstalled;
 
   return (
     <Dropdown

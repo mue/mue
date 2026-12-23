@@ -82,9 +82,6 @@
   "date": {
     "settings": {
       "day_of_week": "Hari",
-      "display": {
-        "description": "Tampilkan setelan dan format untuk jenis tanggal yang dipilih"
-      },
       "long_format": "Format panjang",
       "ordinal": "Imbuhan nth",
       "short_format": "Format Ringkas",
@@ -229,7 +226,6 @@
         "description": "Tetapkan kutipan khusus Anda sendiri",
         "title": "Kutipan kustom"
       },
-      "description": "Pengaturan lain untuk menyesuaikan gaya widget kutipan",
       "empty": "Tidak ada kutipan",
       "title": "Kutipan"
     },
@@ -306,7 +302,6 @@
     "appearance": {
       "accessibility": {
         "animations": "Animasi",
-        "description": "Accessibility settings for Mue",
         "title": "Aksesibilitas",
         "toast_duration": "Durasi toast"
       },
@@ -327,10 +322,7 @@
     },
     "header": {
       "more_info": "Info lebih lanjut",
-      "report_issue": "Laporkan Masalah",
-      "size": {
-        "description": "Slider untuk mengontrol seberapa besar widget tersebut"
-      }
+      "report_issue": "Laporkan Masalah"
     },
     "language": {
       "quote": "Bahasa untuk kutipan",
@@ -369,7 +361,6 @@
         "title": "Analog"
       },
       "digital": {
-        "description": "Mengubah tampilan jam digital",
         "options": {
           "twelve_hour": "12 (AM/PM)",
           "twenty_four_hour": "24"
@@ -394,7 +385,6 @@
     "installed": "Berhasil menginstal",
     "notes_copied": "Berhasil menyalin catatan",
     "quote_copied": "Berhasil menyalin kutipan",
-    "reset": "Reset berhasil",
     "uninstalled": "Berhasil menghapus"
   },
   "weather": {

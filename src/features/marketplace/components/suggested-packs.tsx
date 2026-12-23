@@ -2,7 +2,7 @@ import { CompassIcon } from 'lucide-react';
 import { useState } from 'react';
 import { navigate } from 'wouter/use-hash-location';
 
-import { Action, Content, Row } from '@/components/settings/settings-item';
+import { Group } from '@/components/settings/group';
 import { Button } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
 
@@ -55,36 +55,31 @@ export function SuggestedPacks({ category, limit = 4, minToShow = 2 }: Props) {
 
   return (
     <>
-      <Row final={false}>
-        <Content
-          title={
-            quotes
-              ? t('quote.settings.suggested_packs.title')
-              : t('background.settings.suggested_packs.title')
-          }
-          subtitle={
-            quotes
-              ? t('quote.settings.suggested_packs.description')
-              : t('background.settings.suggested_packs.description')
-          }
-        />
-
-        <Action>
+      <Group
+        title={
+          quotes
+            ? t('quote.settings.suggested_packs.title')
+            : t('background.settings.suggested_packs.title')
+        }
+        description={
+          quotes
+            ? t('quote.settings.suggested_packs.description')
+            : t('background.settings.suggested_packs.description')
+        }
+        action={
           <Button
-            type="settings"
             onClick={() => navigate(`/discover/${category}`)}
             icon={<CompassIcon />}
             label={quotes ? t('quote.settings.explore_all') : t('background.settings.explore_all')}
           />
-        </Action>
-      </Row>
+        }
+      />
 
       <Items
         items={suggestions}
         toggleFunction={(item) => navigate(`/discover/item/${item.id || item.name}`)}
         onInstall={install}
         showChips={false}
-        style={{ paddingBottom: '3rem' }}
       />
     </>
   );

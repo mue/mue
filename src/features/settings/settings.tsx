@@ -1,16 +1,22 @@
 import { Suspense, lazy, type ComponentProps, type ComponentType } from 'react';
 
-import { useT, type TranslationKey } from '@/lib/i18n';
+import { searchText, useT, type TranslationKey } from '@/lib/i18n';
 
 import { TabPanel, Tabs } from '@/features/main-modal/components/tabs';
+import { settingsSectionKey } from '@/features/main-modal/tab-config';
 import { SettingsLoader } from '@/features/settings/settings-loader';
-import { WIDGET_TYPE_NAMES, WIDGET_TYPES } from '@/features/widgets/widget-types';
+import { WIDGET_TYPE_NAMES } from '@/features/widgets/widget-types';
 
 export type SectionProps = {
   currentSubSection?: string | null;
   onSubSectionChange: (subSection: string | null, sectionName: string) => void;
   sectionName: string;
 };
+
+const page =
+  'mx-auto box-border flex min-h-full w-full max-w-[860px] animate-[fadeIn_0.2s_ease-out_both] flex-col gap-6 pb-6';
+
+const fullPage = '-mx-8 -mt-6 -mb-8 h-[calc(100%+3.5rem)]';
 
 type Props = Omit<ComponentProps<typeof Tabs>, 'children'> & Omit<SectionProps, 'sectionName'>;
 
@@ -77,8 +83,10 @@ function Settings({ currentSubSection, onSubSectionChange, ...tabs }: Props) {
 
   const keywords = (name: string) => {
     return name === 'widgets'
-      ? WIDGET_TYPE_NAMES.map((type) => t(WIDGET_TYPES[type].title)).join(' ')
-      : undefined;
+      ? ['common.appearance', ...WIDGET_TYPE_NAMES.map(settingsSectionKey)]
+          .map(searchText)
+          .join(' ')
+      : searchText(settingsSectionKey(name));
   };
 
   return (
@@ -86,7 +94,7 @@ function Settings({ currentSubSection, onSubSectionChange, ...tabs }: Props) {
       {sections.map(({ label, name, component: Section }) => (
         <TabPanel key={name} label={t(label)} name={name} keywords={keywords(name)}>
           <Suspense fallback={<SettingsLoader />}>
-            <div className="h-full animate-[fadeIn_0.3s_ease-out_both]">
+            <div className={name === 'changelog' ? fullPage : page}>
               <Section
                 currentSubSection={currentSubSection}
                 onSubSectionChange={onSubSectionChange}

@@ -1,92 +1,59 @@
 import { cn } from 'cn';
 import type { ChangeEvent } from 'react';
-import { toast } from 'sonner';
 
-import {
-  announce,
-  defaultOf,
-  fieldLabel,
-  useControl,
-  type ControlProps,
-} from '@/components/settings/controls/control';
-import { ResetLink } from '@/components/settings/controls/reset-link';
-import { useT } from '@/lib/i18n';
+import { field } from '@/components/classes';
+import { announce, useControl, type ControlProps } from '@/components/settings/controls/control';
 
-type Props = Omit<ControlProps<string>, 'name'> & {
+type Props = Omit<ControlProps<string>, 'name' | 'disabled'> & {
   name?: ControlProps<string>['name'];
   value?: string;
-  title?: string;
+  label: string;
   placeholder?: string;
-  textarea?: boolean;
-  customcss?: boolean;
-  upperCaseFirst?: boolean;
+  code?: boolean;
   fullWidth?: boolean;
 };
 
-const field =
-  'rounded-[12px] border border-modal-active bg-modal text-[1rem] text-glass-foreground outline-none transition duration-200 placeholder:text-glass-muted hover:border-glass-foreground focus:border-glass-foreground';
-
 export function Text({
   name,
-  title,
+  label,
   placeholder,
-  textarea,
-  customcss,
-  upperCaseFirst,
+  code,
   fullWidth,
   element,
   onChange,
   value: initial,
 }: Props) {
-  const t = useT();
   const [value, setValue] = useControl<string>(name, initial ?? '');
 
-  const change = (next: string) => {
-    const text = upperCaseFirst ? next.charAt(0).toUpperCase() + next.slice(1) : next;
+  const change = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const text = event.target.value;
 
     setValue(text);
     onChange?.(text);
     announce(element);
   };
 
-  const update = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    return change(event.target.value);
-  };
+  if (code) {
+    return (
+      <textarea
+        value={value}
+        onChange={change}
+        aria-label={label}
+        spellCheck={false}
+        rows={14}
+        className={cn(field, 'h-auto w-full resize-y py-3 font-mono! text-[13px] leading-[1.6]')}
+      />
+    );
+  }
 
   return (
-    <div className={cn('mt-2.5 flex flex-col', fullWidth ? 'w-full' : 'w-[300px]')}>
-      <div className="flex flex-col gap-2">
-        {title && (
-          <div className="mb-2 flex items-center justify-between">
-            <label className={fieldLabel}>{title}</label>
-
-            <ResetLink
-              onReset={() => {
-                change(name ? defaultOf<string>(name) : '');
-                toast(t('toasts.reset'));
-              }}
-            />
-          </div>
-        )}
-
-        {textarea ? (
-          <textarea
-            value={value}
-            onChange={update}
-            spellCheck={false}
-            rows={4}
-            className={cn(field, 'min-h-[100px] resize-y p-4', customcss && 'font-mono')}
-          />
-        ) : (
-          <input
-            type="text"
-            value={value}
-            onChange={update}
-            placeholder={placeholder || ''}
-            className={cn(field, 'h-14 px-4 py-0')}
-          />
-        )}
-      </div>
-    </div>
+    <input
+      type="text"
+      value={value}
+      onChange={change}
+      aria-label={label}
+      placeholder={placeholder}
+      className={cn(field, fullWidth ? 'w-full' : 'w-[220px] max-w-full')}
+    />
   );
 }

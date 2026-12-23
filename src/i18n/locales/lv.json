@@ -18,13 +18,11 @@
   "background": {
     "settings": {
       "display": {
-        "description": "Mainīt, kā tiek ielādēts fons un fotogrāfijas informācija",
         "title": "Attēlošana"
       },
       "effects": {
         "blur": "Pielāgot izplūdumu",
         "brightness": "Pielāgot spilgtumu",
-        "description": "Pievienot efektus fona attēliem",
         "filters": {
           "amount": "Filtra daudzums",
           "options": {
@@ -115,9 +113,6 @@
   "date": {
     "settings": {
       "day_of_week": "Nedēļas diena",
-      "display": {
-        "description": "Rādīšanas iestatījumi un formāts izvēlētajam datuma veidam"
-      },
       "long_format": "Garais formāts",
       "ordinal": "Datums ar kārtas skaitli",
       "short_format": "Īsais formāts",
@@ -153,7 +148,6 @@
         "title": "Dzimšanas diena"
       },
       "default_message": "Noklusējuma sveiciena ziņojums",
-      "description": "Iestatījumi sveiciena attēlošanai",
       "events": {
         "add": "Pievienot notikumu",
         "custom": "Pielāgoti notikumi",
@@ -238,7 +232,6 @@
       "apps": {
         "description": "Izveidojiet saīsni uz citām bieži lietotajām vietnēm."
       },
-      "description": "Modificēt navigācijas joslas stilu un kuras pogas vēlaties rādīt",
       "hover": "Rādīt tikai, kad kursors ir virs",
       "notes": "Piezīmes",
       "refresh": {
@@ -307,7 +300,6 @@
       "author_link": "Autora saite",
       "buttons": {
         "copy": "Kopēt",
-        "description": "Izvēlieties, kuras pogas rādīt uz citāta",
         "favourite": "Pievienot izlasei",
         "title": "Pogas"
       },
@@ -315,7 +307,6 @@
         "description": "Iestatiet savus pielāgotos citātus",
         "title": "Pielāgots citāts"
       },
-      "description": "Citi iestatījumi citātu logrīka stila pielāgošanai",
       "empty": "Nav citātu",
       "source": {
         "description": "Izvēlieties, no kurienes iegūt citātus"
@@ -331,7 +322,6 @@
   },
   "search": {
     "settings": {
-      "description": "Papildu opcijas meklēšanas logrīka attēlošanai un funkcionalitātei",
       "focus": "Fokuss cilnes atvēršanā",
       "title": "Meklēšana",
       "voice_search": "Balss meklēšana"
@@ -381,7 +371,6 @@
       "customisation": "Pielāgošana",
       "data": {
         "description": "Pārvaldiet savus datus Mue.",
-        "details": "Izvēlieties, vai eksportēt savus Mue iestatījumus uz datoru, importēt esošo iestatījumu failu vai atiestatīt iestatījumus uz noklusējuma vērtībām",
         "title": "Dati"
       },
       "experimental_warning": "Lūdzu, ņemiet vērā, ka Mue komanda nevar nodrošināt atbalstu, ja jums ir ieslēgts eksperimentālais režīms. Lūdzu, vispirms atspējojiet to un pārbaudiet, vai problēma joprojām pastāv, pirms sazināties ar atbalsta dienestu.",
@@ -412,7 +401,6 @@
     "appearance": {
       "accessibility": {
         "animations": "Animācijas",
-        "description": "Padariet Mue ērtu un pieejamu",
         "milliseconds": "milisekundes",
         "text_shadow": {
           "options": {
@@ -460,10 +448,7 @@
     },
     "header": {
       "more_info": "Vairāk informācijas",
-      "report_issue": "Ziņot par problēmu",
-      "size": {
-        "description": "Slīdnis, lai kontrolētu logrīka izmēru"
-      }
+      "report_issue": "Ziņot par problēmu"
     },
     "language": {
       "quote": "Citātu valoda",
@@ -512,7 +497,6 @@
         "title": "Analogais"
       },
       "digital": {
-        "description": "Mainīt digitālā pulksteņa izskatu",
         "options": {
           "twelve_hour": "12 stundu",
           "twenty_four_hour": "24 stundu"
@@ -524,7 +508,6 @@
       "percentage_complete": "Pabeigšanas procents",
       "title": "Laiks",
       "type": {
-        "description": "Izvēlieties, vai rādīt laiku digitālā formātā, analogā formātā vai kā dienas pabeigšanas procentuālo daudzumu",
         "title": "Veids"
       },
       "vertical_clock": {
@@ -544,7 +527,6 @@
     "no_storage": "Nepietiek atmiņas",
     "notes_copied": "Piezīmes nokopētas",
     "quote_copied": "Citāts nokopēts",
-    "reset": "Veiksmīgi atiestatīts",
     "stats_reset": "Statistika atiestatīta",
     "uninstalled": "Veiksmīgi noņemts"
   },

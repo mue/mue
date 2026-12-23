@@ -1,10 +1,13 @@
-import { CircleXIcon, CompassIcon, PlusIcon, QuoteIcon } from 'lucide-react';
+import { cn } from 'cn';
+import { CompassIcon, PlusIcon, QuoteIcon, Trash2Icon } from 'lucide-react';
 import { toast } from 'sonner';
 import { navigate } from 'wouter/use-hash-location';
 
+import { field } from '@/components/classes';
 import { Textarea } from '@/components/settings/controls/textarea';
+import { Group } from '@/components/settings/group';
 import { Header } from '@/components/settings/header';
-import { Action, Content, Row } from '@/components/settings/settings-item';
+import { Row } from '@/components/settings/row';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { useT } from '@/lib/i18n';
@@ -19,16 +22,6 @@ import type { CustomQuote } from '@/features/quote/settings';
 import { postEvent } from '@/features/stats/api/stats';
 
 const defaultPack = '0c8a5bdebd13';
-const field =
-  'box-border w-full rounded-[8px] border border-solid border-black/10 bg-background text-glass-foreground outline-none transition-all duration-200 placeholder:text-glass-muted placeholder:opacity-50 focus:border-[#ff5c25] dark:border-white/10';
-
-function AddQuoteButton({ onClick }: { onClick: () => void }) {
-  const t = useT();
-
-  return (
-    <Button type="settings" onClick={onClick} icon={<PlusIcon />} label={t('quote.settings.add')} />
-  );
-}
 
 function CustomQuotes() {
   const t = useT();
@@ -55,81 +48,49 @@ function CustomQuotes() {
   const addQuote = () => resizeQuotes([...customQuotes, { quote: '', author: '' }]);
 
   return (
-    <>
-      <Row final>
-        <Content
-          title={t('quote.settings.custom.title')}
-          subtitle={t('quote.settings.custom.description')}
-        />
-
-        <Action>
-          <AddQuoteButton onClick={addQuote} />
-        </Action>
-      </Row>
-
-      {customQuotes.length !== 0 ? (
-        <div className="flex flex-col gap-4 pb-5">
-          {customQuotes.map((quote, index) => (
-            <div
-              key={index}
-              className="group relative rounded-[12px] border border-solid border-black/10 bg-modal-secondary p-5 transition-all duration-200 dark:border-white/10"
-            >
-              <div className="flex w-full flex-col gap-5 pe-[50px]">
-                <div className="flex items-center justify-between">
-                  <span className="flex items-center gap-2 text-[0.75rem] font-semibold tracking-[0.8px] text-glass-foreground uppercase opacity-70">
-                    <QuoteIcon className="text-[1rem] opacity-60" />
-                    {t('quote.settings.title')}
-                  </span>
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      resizeQuotes(customQuotes.filter((_, position) => position !== index))
-                    }
-                    aria-label={t('common.actions.remove')}
-                    className="flex cursor-pointer items-center justify-center rounded-[8px] border border-solid border-black/10 bg-modal-active p-2 text-[1.2rem] text-glass-foreground opacity-70 transition-all duration-200 group-hover:opacity-100 hover:scale-105 hover:border-[rgb(255_100_100/30%)] hover:bg-[rgb(255_100_100/15%)] hover:text-[rgb(255_100_100/90%)] active:scale-95 dark:border-white/10"
-                  >
-                    <CircleXIcon />
-                  </button>
-                </div>
-
-                <div className="flex w-full flex-col gap-2">
-                  <Textarea
-                    value={quote.quote}
-                    placeholder={t('quote.settings.title')}
-                    onChange={(event) => editQuote(index, { quote: event.target.value })}
-                    minRows={3}
-                    className={`${field} min-h-20 resize-y! rounded-[8px]! border-black/10! bg-background! px-3.5! py-3! text-[1rem]! leading-[1.6]! focus:border-[#ff5c25]! dark:border-white/10!`}
-                  />
-                </div>
-
-                <div className="flex w-full flex-col gap-2">
-                  <label className="block text-[16px] text-glass-foreground">
-                    {t('quote.settings.author')}
-                  </label>
-
-                  <input
-                    type="text"
-                    value={quote.author}
-                    placeholder={t('quote.settings.author')}
-                    onChange={(event) => editQuote(index, { author: event.target.value })}
-                    className={`${field} px-3.5 py-2.5 font-[inherit] text-[0.95rem]`}
-                  />
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      ) : (
+    <Group
+      title={t('quote.settings.custom.title')}
+      description={t('quote.settings.custom.description')}
+      action={<Button onClick={addQuote} icon={<PlusIcon />} label={t('quote.settings.add')} />}
+    >
+      {customQuotes.length === 0 ? (
         <EmptyState
           icon={<QuoteIcon />}
           title={t('quote.settings.empty')}
           description={t('message.settings.empty.description')}
-        >
-          <AddQuoteButton onClick={addQuote} />
-        </EmptyState>
+        />
+      ) : (
+        customQuotes.map((quote, index) => (
+          <div key={index} className="flex items-start gap-2 p-3">
+            <div className="flex min-w-0 flex-1 flex-col gap-2">
+              <Textarea
+                value={quote.quote}
+                aria-label={t('quote.settings.title')}
+                placeholder={t('quote.settings.title')}
+                onChange={(event) => editQuote(index, { quote: event.target.value })}
+                minRows={2}
+              />
+
+              <input
+                type="text"
+                value={quote.author}
+                aria-label={t('quote.settings.author')}
+                placeholder={t('quote.settings.author')}
+                onChange={(event) => editQuote(index, { author: event.target.value })}
+                className={cn(field, 'w-full')}
+              />
+            </div>
+
+            <Button
+              type="icon"
+              onClick={() => resizeQuotes(customQuotes.filter((_, position) => position !== index))}
+              icon={<Trash2Icon />}
+              tooltipTitle={t('common.actions.remove')}
+            />
+          </div>
+        ))
       )}
-    </>
+    </Group>
   );
 }
 
@@ -160,21 +121,17 @@ function QuotePacks() {
 
   return (
     <>
-      <Row final>
-        <Content
-          title={t('quote.settings.installed_packs')}
-          subtitle={`${t('background.settings.source.pack_count', { count: quotePacks.length })} • ${t('quote.settings.quote_count', { count: totalQuotes })}`}
-        />
-
-        <Action>
+      <Group
+        title={t('quote.settings.installed_packs')}
+        description={`${t('background.settings.source.pack_count', { count: quotePacks.length })} • ${t('quote.settings.quote_count', { count: totalQuotes })}`}
+        action={
           <Button
-            type="settings"
             onClick={() => navigate('/discover/quote_packs')}
             icon={<CompassIcon />}
             label={t('quote.settings.get_more')}
           />
-        </Action>
-      </Row>
+        }
+      />
 
       <Items
         items={quotePacks}
@@ -201,22 +158,16 @@ export function QuoteSource() {
 
   return (
     <>
-      <Header
-        title={t('quote.settings.title')}
-        secondaryTitle={t('background.settings.source.title')}
-        report={false}
-      />
+      <Header title={t('background.settings.source.title')} />
 
-      <Row final>
-        <Content
+      <Group>
+        <Row
           title={t('background.settings.source.title')}
-          subtitle={t('quote.settings.source.description')}
-        />
-
-        <Action>
+          description={t('quote.settings.source.description')}
+        >
           <QuoteSourceDropdown />
-        </Action>
-      </Row>
+        </Row>
+      </Group>
 
       {quoteType === 'custom' && <CustomQuotes />}
       {quoteType === 'quote_pack' && <QuotePacks />}

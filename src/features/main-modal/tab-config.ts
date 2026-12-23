@@ -3,7 +3,6 @@ import {
   BookmarkIcon,
   BugIcon,
   ChartColumnIcon,
-  CompassIcon,
   ImageIcon,
   InfoIcon,
   LanguagesIcon,
@@ -13,7 +12,6 @@ import {
   PaintRollerIcon,
   QuoteIcon,
   SettingsIcon,
-  SlidersHorizontalIcon,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -27,18 +25,20 @@ export const TAB_TYPES = {
 
 export type TabType = (typeof TAB_TYPES)[keyof typeof TAB_TYPES];
 
-export const SIDEBAR_ITEMS: Record<string, { icon: LucideIcon; divided?: boolean } | undefined> = {
-  widgets: { icon: LayoutDashboardIcon },
-  background: { icon: ImageIcon },
-  navbar: { icon: MenuIcon, divided: true },
-  appearance: { icon: PaintRollerIcon },
-  language: { icon: LanguagesIcon, divided: true },
-  advanced: { icon: SettingsIcon },
-  stats: { icon: ChartColumnIcon },
-  experimental: { icon: BugIcon, divided: true },
-  changelog: { icon: BadgeAlertIcon },
-  about: { icon: InfoIcon },
-  all: { icon: BookmarkIcon, divided: true },
+type SidebarItem = { icon: LucideIcon; group?: TranslationKey };
+
+export const SIDEBAR_ITEMS: Record<string, SidebarItem | undefined> = {
+  widgets: { icon: LayoutDashboardIcon, group: 'settings.groups.tab' },
+  background: { icon: ImageIcon, group: 'settings.groups.tab' },
+  navbar: { icon: MenuIcon, group: 'settings.groups.tab' },
+  appearance: { icon: PaintRollerIcon, group: 'settings.groups.general' },
+  language: { icon: LanguagesIcon, group: 'settings.groups.general' },
+  advanced: { icon: SettingsIcon, group: 'settings.groups.general' },
+  stats: { icon: ChartColumnIcon, group: 'settings.groups.general' },
+  experimental: { icon: BugIcon, group: 'settings.groups.general' },
+  changelog: { icon: BadgeAlertIcon, group: 'app.name' },
+  about: { icon: InfoIcon, group: 'app.name' },
+  all: { icon: BookmarkIcon },
   photo_packs: { icon: ImageIcon },
   quote_packs: { icon: QuoteIcon },
   preset_settings: { icon: SettingsIcon },
@@ -58,8 +58,8 @@ export const settingsSectionKey = (name: string) => {
   return SETTINGS_ONLY_SECTIONS.includes(name) ? `settings.${name}` : `${name}.settings`;
 };
 
-export const NAVBAR_BUTTONS: { tab: TabType; icon: LucideIcon; messageKey: TranslationKey }[] = [
-  { tab: TAB_TYPES.SETTINGS, icon: SlidersHorizontalIcon, messageKey: 'app.tabs.settings' },
-  { tab: TAB_TYPES.LIBRARY, icon: BookmarkIcon, messageKey: 'app.tabs.library' },
-  { tab: TAB_TYPES.DISCOVER, icon: CompassIcon, messageKey: 'app.tabs.discover' },
+export const WINDOW_TABS: { tab: TabType; messageKey: TranslationKey }[] = [
+  { tab: TAB_TYPES.SETTINGS, messageKey: 'app.tabs.settings' },
+  { tab: TAB_TYPES.LIBRARY, messageKey: 'app.tabs.library' },
+  { tab: TAB_TYPES.DISCOVER, messageKey: 'app.tabs.discover' },
 ];

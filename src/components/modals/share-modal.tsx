@@ -66,7 +66,7 @@ export function ShareModal({ data, modalClose }: Props) {
     <div className={smallModal}>
       <ModalHeader title={t('quote.widget.share')} onClose={modalClose} />
 
-      <div className="flex justify-between gap-[15px] [&_button]:w-10">
+      <div className="flex justify-between gap-2">
         {targets.map(([icon, social, url]) => (
           <Button
             key={social}
@@ -78,7 +78,7 @@ export function ShareModal({ data, modalClose }: Props) {
         ))}
       </div>
 
-      <div className="flex flex-row gap-[15px] [&_button]:w-10">
+      <div className="flex flex-row gap-2">
         <input type="text" value={data} className={modalInput} readOnly />
 
         <Button

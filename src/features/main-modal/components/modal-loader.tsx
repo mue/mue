@@ -2,17 +2,20 @@ import { emptyItems, emptyMessage, subtitleStyle } from '@/components/classes';
 import { useT } from '@/lib/i18n';
 
 import { SidebarSkeleton } from '@/features/main-modal/components/sidebar-skeleton';
+import { TAB_TYPES } from '@/features/main-modal/tab-config';
 
 export function ModalLoader({ currentTab }: { currentTab: string }) {
   const t = useT();
 
   return (
     <div className="flex min-h-full w-full">
-      <div className="modalSidebar relative m-0 h-full min-w-[250px] shrink-0 overflow-x-hidden overflow-y-auto rounded-s-[12px] bg-modal px-2 py-3">
-        <SidebarSkeleton currentTab={currentTab} />
-      </div>
+      {currentTab !== TAB_TYPES.LIBRARY && (
+        <div className="modalSidebar box-border h-full w-[230px] shrink-0 border-0 border-e border-solid border-border p-3">
+          <SidebarSkeleton currentTab={currentTab} />
+        </div>
+      )}
 
-      <div className="modalTabContent mb-0 flex min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto rounded-[12px] bg-background px-8 pt-4 pb-8 [&_hr]:w-full [&_hr]:bg-[rgb(196_196_196/74%)] [&_hr]:outline-none">
+      <div className="modalTabContent flex min-w-0 flex-1 flex-col px-8 pt-6 pb-8">
         <div className={emptyItems}>
           <div className={emptyMessage}>
             <div className="flex flex-col items-center gap-[15px]">

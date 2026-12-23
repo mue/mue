@@ -1,9 +1,9 @@
-import { Checkbox } from '@/components/settings/controls/checkbox';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { LocationSearch } from '@/components/settings/controls/location-search';
-import { Radio } from '@/components/settings/controls/radio';
-import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
-import { Action, Content, Row } from '@/components/settings/settings-item';
+import { Segmented } from '@/components/settings/controls/segmented';
+import { Group } from '@/components/settings/group';
+import { PreferencesWrapper, ZoomRow } from '@/components/settings/preferences-wrapper';
+import { Row, SwitchRow } from '@/components/settings/row';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
@@ -19,78 +19,78 @@ const extras = [
   ['weather.extraInfo.atmosphericPressure', 'atmospheric_pressure'],
 ] as const;
 
+const units = [
+  ['celsius', '°C'],
+  ['fahrenheit', '°F'],
+  ['kelvin', 'K'],
+] as const;
+
 export function WeatherOptions() {
   const t = useT();
 
   const custom = useSetting('weather.type') === 'custom';
   const windSpeedOff = !useSetting('weather.extraInfo.windSpeed');
 
+  const location = t('weather.settings.location.title');
+  const format = t('weather.settings.temp_format.title');
+  const type = t('weather.settings.widget_type.title');
+
   return (
     <>
       <WidgetHeader />
 
-      <PreferencesWrapper setting="weather.enabled" zoomSetting="weather.zoom" visibilityToggle>
-        <Row>
-          <Content title={t('weather.settings.widget_type.title')} />
+      <PreferencesWrapper setting="weather.enabled">
+        <Group>
+          <Row title={location}>
+            <LocationSearch
+              label={location}
+              placeholder={t('weather.settings.location.placeholder')}
+            />
+          </Row>
 
-          <Action>
+          <Row title={format}>
+            <Segmented
+              name="weather.tempFormat"
+              label={format}
+              options={units.map(([value, unit]) => ({
+                value,
+                label: (
+                  <>
+                    <span aria-hidden>{unit}</span>
+                    <span className="sr-only">
+                      {t(`weather.settings.temp_format.options.${value}`)}
+                    </span>
+                  </>
+                ),
+              }))}
+            />
+          </Row>
+
+          <Row title={type}>
             <Dropdown
-              label={t('time.settings.type.title')}
+              label={type}
               name="weather.type"
               items={(['basic', 'standard', 'expanded', 'custom'] as const).map((key) => ({
                 value: key,
                 text: t(`weather.settings.widget_type.options.${key}`),
               }))}
             />
-          </Action>
-        </Row>
+          </Row>
 
-        <Row>
-          <Content title={t('weather.settings.location.title')} />
-
-          <Action>
-            <LocationSearch
-              label={t('weather.settings.location.title')}
-              placeholder={t('weather.settings.location.placeholder')}
-            />
-          </Action>
-        </Row>
-
-        <Row final={!custom}>
-          <Content title={t('weather.settings.temp_format.title')} />
-
-          <Action>
-            <Radio
-              name="weather.tempFormat"
-              options={(
-                [
-                  ['celsius', '°C'],
-                  ['fahrenheit', '°F'],
-                  ['kelvin', 'K'],
-                ] as const
-              ).map(([value, unit]) => ({
-                name: `${t(`weather.settings.temp_format.options.${value}`)} (${unit})`,
-                value,
-              }))}
-            />
-          </Action>
-        </Row>
+          <ZoomRow name="weather.zoom" />
+        </Group>
 
         {custom && (
-          <Row final>
-            <Content title={t('weather.settings.custom_settings')} />
-
-            <Action>
-              {extras.map(([name, key]) => (
-                <Checkbox
-                  key={name}
-                  name={name}
-                  text={t(`weather.settings.extra_info.${key}`)}
-                  disabled={name === 'weather.extraInfo.windDirection' && windSpeedOff}
-                />
-              ))}
-            </Action>
-          </Row>
+          <Group title={t('weather.settings.custom_settings')}>
+            {extras.map(([name, key]) => (
+              <SwitchRow
+                key={name}
+                name={name}
+                title={t(`weather.settings.extra_info.${key}`)}
+                disabled={name === 'weather.extraInfo.windDirection' && windSpeedOff}
+              />
+            ))}
+          </Group>
         )}
       </PreferencesWrapper>
     </>

@@ -1,6 +1,6 @@
 import { cn } from 'cn';
 
-import { fieldLabel } from '@/components/settings/controls/control';
+import { fieldLabel } from '@/components/classes';
 import { useT } from '@/lib/i18n';
 
 import { ANCHOR_NAMES, positionOf } from '@/features/widgets/api/geometry';
