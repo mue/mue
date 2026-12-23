@@ -1,6 +1,7 @@
 import maplibregl, { type LngLatBoundsLike } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { useEffect, useRef, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { OPENSTREETMAP_URL } from '@/config/constants';
 import { useT } from '@/lib/i18n';
 import { mapContainer, mapSection } from '@/features/background/components/map-classes';
@@ -109,18 +110,13 @@ function useResolvedTheme() {
 }
 
 function useCountryBounds(compact: boolean, latitude: number, longitude: number) {
-  const [bounds, setBounds] = useState<LngLatBoundsLike | null>(null);
-
-  useEffect(() => {
-    if (!compact) return;
-    const controller = new AbortController();
-    fetchCountryBounds(latitude, longitude, controller.signal)
-      .then((result) => !controller.signal.aborted && setBounds(result))
-      .catch(() => !controller.signal.aborted && setBounds(null));
-    return () => controller.abort();
-  }, [compact, latitude, longitude]);
-
-  return compact ? bounds : null;
+  const { data } = useQuery({
+    queryKey: ['country-bounds', latitude, longitude],
+    queryFn: ({ signal }) => fetchCountryBounds(latitude, longitude, signal),
+    enabled: compact,
+    staleTime: Infinity,
+  });
+  return compact ? (data ?? null) : null;
 }
 
 export function LocationMap({ latitude, longitude, compact = false, crosshair = false }: Props) {

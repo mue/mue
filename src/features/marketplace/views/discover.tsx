@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { MdOutlineWifiOff } from 'react-icons/md';
 import { useNavigate } from 'react-router';
 import { TabPanel, Tabs } from '@/features/main-modal/components/tabs';
-import { API_URL, MARKETPLACE_URL } from '@/config/constants';
+import { MARKETPLACE_URL } from '@/config/constants';
+import { fetchMarketplaceItem } from '@/features/marketplace/api/item';
 import { useT } from '@/lib/i18n';
 import { useMarketplaceInstall } from '@/features/marketplace/hooks/use-marketplace-install';
 import { Lightbox } from '@/features/marketplace/components/lightbox';
@@ -102,9 +103,8 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
           const item: MarketplaceItem | undefined = payload?.item;
           if (!item) break;
           const id = item.id || item.name;
-          fetch(`${API_URL}/marketplace/item/${id}`)
-            .then((response) => response.json())
-            .then(({ data }) => installItem(data.type, data))
+          fetchMarketplaceItem(id)
+            .then((data) => installItem(data.type, data))
             .catch((error) => {
               console.error('Failed to fetch item from API, using iframe data:', error);
               installItem(item.type, item);

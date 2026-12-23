@@ -15,7 +15,6 @@ import { Button } from '@/components/ui/button';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { FileUpload } from '@/components/settings/controls/file-upload';
 import { CustomActions, Header } from '@/components/settings/header';
-import { API_URL } from '@/config/constants';
 import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
 import { install } from '@/features/marketplace/api/install';
@@ -26,6 +25,7 @@ import type { MarketplaceItem } from '@/features/marketplace/types';
 import { emptyItems, emptyNewMessage, subtitleStyle, titleStyle } from '@/components/classes';
 import { useStore } from 'zustand';
 import { useInstalled } from '@/features/marketplace/library';
+import { fetchMarketplaceItem } from '@/features/marketplace/api/item';
 import { appState, setAppState } from '@/lib/app-state';
 
 type Sideload = MarketplaceItem & {
@@ -96,9 +96,8 @@ export function Added() {
         .filter((item) => item.id)
         .map(async (item) => {
           try {
-            const response = await fetch(`${API_URL}/marketplace/item/${item.id}`);
-            const { data } = await response.json();
-            return data?.version !== item.version;
+            const latest = await fetchMarketplaceItem(item.id!);
+            return latest.version !== item.version;
           } catch {
             return false;
           }

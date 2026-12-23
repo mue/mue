@@ -3,7 +3,7 @@ import { MdExplore } from 'react-icons/md';
 import { useNavigate } from 'react-router';
 import { Button } from '@/components/ui/button';
 import { Action, Content, Row } from '@/components/settings/settings-item';
-import { API_URL } from '@/config/constants';
+import { fetchMarketplaceItem } from '@/features/marketplace/api/item';
 import { useT } from '@/lib/i18n';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { useMarketplaceInstall } from '@/features/marketplace/hooks/use-marketplace-install';
@@ -28,8 +28,7 @@ export function SuggestedPacks({ category, limit = 4, minToShow = 2 }: Props) {
     if (installing.has(id)) return;
     setInstalling((current) => new Set(current).add(id));
     try {
-      const response = await fetch(`${API_URL}/marketplace/item/${id}`);
-      const { data } = await response.json();
+      const data = await fetchMarketplaceItem(id);
       installItem(data.type, data);
     } catch (error) {
       console.error('Failed to fetch full item details, installing with trending data:', error);

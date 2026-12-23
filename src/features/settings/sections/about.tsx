@@ -1,4 +1,5 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { BiDonateHeart } from 'react-icons/bi';
 import { FaDiscord } from 'react-icons/fa';
 import { MdContactPage, MdEmail } from 'react-icons/md';
@@ -22,6 +23,7 @@ import {
 } from '@/config/constants';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
+import { fetchJSON } from '@/lib/query';
 import { isNewerVersion } from '@/utils/is-newer-version';
 import others from '@/features/settings/other-contributors.json';
 import { linkStyle, subtitleStyle, titleStyle } from '@/components/classes';
@@ -42,6 +44,37 @@ type Credits = {
 };
 
 const empty: Credits = { contributors: [], sponsors: [], photographers: [], curators: [] };
+
+async function fetchCredits(signal: AbortSignal) {
+  const get = <T,>(url: string) => fetchJSON<T>(url, { signal });
+  const [release, contributors, sponsors, photographers, curators] = await Promise.all([
+    get<{ tag_name: string }>(`${GITHUB_URL}/repos/${repo}/releases/latest`),
+    get<{ login: string; id: number }[]>(`${GITHUB_URL}/repos/${repo}/contributors`),
+    get<{ sponsors: { handle: string; avatar: string }[] }>(`${SPONSORS_URL}/list`),
+    get<Credits['photographers']>(`${API_URL}/images/photographers`),
+    get<{ data: string[] }>(`${API_URL}/marketplace/curators`),
+  ]);
+  const credits: Credits = {
+    contributors: [
+      ...contributors
+        .filter(({ login }) => !login.includes('bot'))
+        .map(({ login, id }) => ({
+          login,
+          avatar: `https://avatars.githubusercontent.com/u/${id}?s=128`,
+        })),
+      ...others.map(({ login, avatar_url }) => ({ login, avatar: `${avatar_url}&s=128` })),
+    ],
+    sponsors: sponsors.sponsors.length
+      ? sponsors.sponsors.map(({ handle, avatar }) => ({
+          login: handle,
+          avatar: `${avatar.split('?')[0]}?s=128`,
+        }))
+      : null,
+    photographers,
+    curators: curators.data,
+  };
+  return { latest: release.tag_name, credits };
+}
 
 function Link({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -66,69 +99,30 @@ function Avatars({ people }: { people: Person[] }) {
 export function About() {
   const t = useT();
   const offline = useSetting('app.offlineMode') || navigator.onLine === false;
-  const [credits, setCredits] = useState(empty);
-  const [status, setStatus] = useState<{ update: string; loading: string | null } | null>(null);
-
-  useEffect(() => {
-    if (offline) return;
-    const controller = new AbortController();
-    const get = async (url: string) => (await fetch(url, { signal: controller.signal })).json();
-
-    (async () => {
-      try {
-        const [release, contributors, sponsors, photographers, curators] = await Promise.all([
-          get(`${GITHUB_URL}/repos/${repo}/releases/latest`),
-          get(`${GITHUB_URL}/repos/${repo}/contributors`),
-          get(`${SPONSORS_URL}/list`),
-          get(`${API_URL}/images/photographers`),
-          get(`${API_URL}/marketplace/curators`),
-        ]);
-        const latest: string = release.tag_name;
-
-        setCredits({
-          contributors: [
-            ...contributors
-              .filter(({ login }: { login: string }) => !login.includes('bot'))
-              .map(({ login, id }: { login: string; id: number }) => ({
-                login,
-                avatar: `https://avatars.githubusercontent.com/u/${id}?s=128`,
-              })),
-            ...others.map(({ login, avatar_url }) => ({ login, avatar: `${avatar_url}&s=128` })),
-          ],
-          sponsors: sponsors.sponsors.length
-            ? sponsors.sponsors.map(({ handle, avatar }: { handle: string; avatar: string }) => ({
-                login: handle,
-                avatar: `${avatar.split('?')[0]}?s=128`,
-              }))
-            : null,
-          photographers,
-          curators: curators.data,
-        });
-        setStatus({
-          update: isNewerVersion(latest, VERSION)
-            ? `${t('settings.about.version.update_available')}: ${latest}`
-            : t('settings.about.version.no_update'),
-          loading: null,
-        });
-      } catch {
-        if (controller.signal.aborted) return;
-        setStatus({
-          update: t('settings.about.version.error.title'),
-          loading: t('settings.about.version.error.description'),
-        });
-      }
-    })();
-
-    return () => controller.abort();
-  }, [offline, t]);
+  const { data, isError } = useQuery({
+    queryKey: ['about'],
+    queryFn: ({ signal }) => fetchCredits(signal),
+    enabled: !offline,
+    staleTime: 60 * 60 * 1000,
+  });
+  const credits = data?.credits ?? empty;
 
   const offlineText = t('marketplace.offline.description');
   const { update, loading } = offline
     ? { update: offlineText, loading: offlineText }
-    : (status ?? {
-        update: t('settings.about.version.checking_update'),
-        loading: t('app.loading'),
-      });
+    : isError
+      ? {
+          update: t('settings.about.version.error.title'),
+          loading: t('settings.about.version.error.description'),
+        }
+      : data
+        ? {
+            update: isNewerVersion(data.latest, VERSION)
+              ? `${t('settings.about.version.update_available')}: ${data.latest}`
+              : t('settings.about.version.no_update'),
+            loading: null,
+          }
+        : { update: t('settings.about.version.checking_update'), loading: t('app.loading') };
 
   return (
     <div>
