@@ -143,7 +143,7 @@ export function LocationSearch({ label, name, placeholder, disabled }: Props) {
     places.length === 0 && query.length >= 2 && !loading
       ? t('weather.widget.not_found')
       : query.length > 0 && query.length < 2
-        ? `${t('weather.settings.location')}...`
+        ? `${t('weather.settings.location.title')}...`
         : null;
   const listbox = `location-search-${name}`;
 

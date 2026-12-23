@@ -4,7 +4,7 @@
     "tab_error": {
       "message": "Mue komponendi laadimine ebaõnnestus",
       "refresh": "Värskenda",
-      "report_error": "Saada veateade",
+      "report": "Saada veateade",
       "sent": "Saadetud!",
       "title": "Viga"
     },
@@ -20,9 +20,6 @@
       "api": {
         "description": "Valikud pildi saamiseks välisest teenusest (API)",
         "title": "API seaded"
-      },
-      "buttons": {
-        "view": "Suurenda"
       },
       "categories": "Kategooriad",
       "display": {
@@ -93,22 +90,21 @@
         "title": "Tüüp"
       },
       "unsplash": {
+        "collection_id": "Kollektsiooni ID(d)",
         "description": "Vali kollektsioon(id), mida soovid taustaks kasutada",
-        "id": {
-          "title": "Kollektsiooni ID(d)"
-        },
         "title": "Unsplash kollektsioon(id)"
       }
     },
     "widget": {
       "camera": "Kaamera",
       "category": "Kategooria",
-      "confirm": "Kinnita",
       "credit": "Foto autor",
       "download": "Lae alla",
       "downloads": "Allalaadimised",
-      "exclude": "Ära enam näita",
-      "exclude_confirm": "Kas oled kindel, et ei soovi seda pilti enam näha?\nMärkus: kui sulle ei meeldi \"{category}\" pildid, saad selle kategooria taustapildi allika seadetest eemaldada.",
+      "exclude": {
+        "question": "Kas oled kindel, et ei soovi seda pilti enam näha?\nMärkus: kui sulle ei meeldi \"{category}\" pildid, saad selle kategooria taustapildi allika seadetest eemaldada.",
+        "title": "Ära enam näita"
+      },
       "likes": "Meeldimised",
       "location": "Asukoht",
       "source": "Allikas",
@@ -117,6 +113,10 @@
   },
   "common": {
     "actions": {
+      "add": "Lisa",
+      "cancel": "Tühista",
+      "confirm": "Kinnita",
+      "edit": "Muuda",
       "export": "Ekspordi",
       "import": "Impordi",
       "reset": "Lähtesta"
@@ -125,6 +125,9 @@
   "date": {
     "settings": {
       "day_of_week": "Nädalapäev",
+      "display": {
+        "description": "Valitud kuupäeva tüübi kuvaseaded ja formaat"
+      },
       "long_format": "Pikk formaat",
       "ordinal": "Kuupäev järgarvu vormis",
       "short_format": "Lühike formaat",
@@ -145,7 +148,6 @@
           "short": "Lühike"
         }
       },
-      "type_settings": "Valitud kuupäeva tüübi kuvaseaded ja formaat",
       "week_number": "Nädala number"
     },
     "widget": {
@@ -154,27 +156,27 @@
   },
   "greeting": {
     "settings": {
-      "add_event": "Lisa sündmus",
-      "additional": "Seaded tervituse kuvamiseks",
       "birthday": {
+        "age": "Sünnipäeva vanus",
+        "date": "Sünnipäeva kuupäev",
         "description": "Näita sünnipäeva õnnitlust sinu sünnipäeval",
         "title": "Sünnipäev"
       },
-      "birthday_age": "Sünnipäeva vanus",
-      "birthday_date": "Sünnipäeva kuupäev",
-      "custom": "Kohandatud sündmused",
-      "default": "Vaikimisi tervitussõnum",
-      "enable_events": "Näita sõnumeid erilistel päevadel",
-      "event_name": "Sündmuse nimi",
+      "default_message": "Vaikimisi tervitussõnum",
+      "description": "Seaded tervituse kuvamiseks",
       "events": {
+        "add": "Lisa sündmus",
+        "custom": "Kohandatud sündmused",
         "description": "Halda Mue sündmusi, nagu sünnipäevad.",
+        "empty": {
+          "description": "Lisa mõned sündmused",
+          "title": "Sündmusi pole"
+        },
+        "enable": "Näita sõnumeid erilistel päevadel",
+        "name": "Sündmuse nimi",
         "title": "Sündmused"
       },
       "name": "Nimi tervituseks",
-      "no_events": {
-        "description": "Lisa mõned sündmused",
-        "title": "Sündmusi pole"
-      },
       "title": "Tervitus"
     },
     "widget": {
@@ -188,9 +190,14 @@
     }
   },
   "marketplace": {
-    "all": "Kõik",
     "by": "autor: {author}",
-    "collections": "Kollektsioonid",
+    "categories": {
+      "all": "Kõik",
+      "collections": "Kollektsioonid",
+      "photo_packs": "Fotokomplektid",
+      "preset_settings": "Eelseadistatud seaded",
+      "quote_packs": "Tsitaadikomplektid"
+    },
     "library": {
       "added": "Lisatud",
       "check_updates": "Kontrolli uuendusi",
@@ -212,7 +219,7 @@
       },
       "sort": {
         "options": {
-          "a_z": "Tähestikuline (A-Z)",
+          "name_asc": "Tähestikuline (A-Z)",
           "newest": "Installitud (uusimad)"
         },
         "title": "Sorteeri"
@@ -222,25 +229,26 @@
     "offline": {
       "description": "Palun loo internetiühendus",
       "title": "Tundub, et oled võrguühenduseta"
-    },
-    "photo_packs": "Fotokomplektid",
-    "preset_settings": "Eelseadistatud seaded",
-    "quote_packs": "Tsitaadikomplektid"
+    }
   },
   "message": {
     "settings": {
       "add": "Lisa sõnum",
-      "add_some": "Lisa mõned.",
       "content": "Sõnumi sisu",
+      "empty": {
+        "description": "Lisa mõned.",
+        "title": "Sõnumeid pole"
+      },
       "messages": "Sõnumid",
-      "no_messages": "Sõnumeid pole",
       "title": "Sõnum"
     }
   },
   "navbar": {
     "settings": {
-      "additional": "Muuda navigatsiooniriba stiili ja milliseid nuppe soovid kuvada",
-      "apps_description": "Loo otsetee oma teistele sageli kasutatavatele veebisaitidele.",
+      "apps": {
+        "description": "Loo otsetee oma teistele sageli kasutatavatele veebisaitidele."
+      },
+      "description": "Muuda navigatsiooniriba stiili ja milliseid nuppe soovid kuvada",
       "hover": "Kuva ainult hiirega üle liikudes",
       "notes": "Märkmed",
       "refresh": {
@@ -256,30 +264,27 @@
     },
     "widget": {
       "apps": {
-        "no_apps": "Rakenduste linke ei leitud",
+        "empty": "Rakenduste linke ei leitud",
         "title": "Rakendused"
       },
+      "maximise": "Suurenda",
       "notes": {
         "placeholder": "Kirjuta siia",
         "title": "Märkmed"
       },
+      "refresh": "Värskenda",
       "todo": {
-        "add": "Lisa",
-        "no_todos": "Ülesandeid pole",
+        "empty": "Ülesandeid pole",
         "pin": "Kinnita",
         "title": "Ülesanded"
-      },
-      "tooltips": {
-        "refresh": "Värskenda"
       }
     }
   },
   "quicklinks": {
     "settings": {
       "add_link": "Lisa link",
-      "additional": "Lisaseaded kiirlinkide kuvamiseks ja funktsioonideks",
-      "edit": "Muuda",
-      "no_quicklinks": "Kiirlinke pole",
+      "description": "Lisaseaded kiirlinkide kuvamiseks ja funktsioonideks",
+      "empty": "Kiirlinke pole",
       "open_new": "Ava uues vahekaardis",
       "style": {
         "options": {
@@ -297,7 +302,6 @@
       "tooltip": "Kohtspikker"
     },
     "widget": {
-      "add": "Lisa",
       "edit": "Muuda linki",
       "name": "Nimi",
       "new": "Uus link",
@@ -307,7 +311,6 @@
   "quote": {
     "settings": {
       "add": "Lisa tsitaat",
-      "additional": "Muud seaded tsitaadi vidina stiili kohandamiseks",
       "author": "Autor",
       "author_details": "Näita autori üksikasju",
       "author_img": "Näita autori pilti",
@@ -322,8 +325,11 @@
         "description": "Määra oma kohandatud tsitaadid",
         "title": "Kohandatud tsitaat"
       },
-      "no_quotes": "Tsitaate pole",
-      "source_description": "Vali, kust tsitaate võtta",
+      "description": "Muud seaded tsitaadi vidina stiili kohandamiseks",
+      "empty": "Tsitaate pole",
+      "source": {
+        "description": "Vali, kust tsitaate võtta"
+      },
       "title": "Tsitaat"
     },
     "widget": {
@@ -335,30 +341,34 @@
   },
   "search": {
     "settings": {
-      "additional": "Lisavalikud otsingu vidina kuvamiseks ja funktsionaalsuseks",
+      "description": "Lisavalikud otsingu vidina kuvamiseks ja funktsionaalsuseks",
       "focus": "Fookus vahekaardi avamisel",
       "title": "Otsing",
       "voice_search": "Häälega otsing"
     },
     "widget": {
-      "placeholder": "Otsi"
+      "label": "Otsi"
     }
   },
   "settings": {
     "about": {
-      "contact_us": "Võta meiega ühendust",
+      "contact": {
+        "form": "Vorm",
+        "title": "Võta meiega ühendust"
+      },
       "contributors": "Kaasaaitajad",
       "curators": "Lisade loojad",
-      "form_button": "Vorm",
       "no_supporters": "Hetkel pole Muel toetajaid",
       "photographers": "Fotograafid",
       "resources_used": {
         "bg_images": "Võrguühenduseta taustapildid",
         "title": "Kasutatud ressursid"
       },
-      "support_description": "Kuna Mue on täiesti tasuta, sõltume annetustest serveriarvetee tasumiseks ja arenduse rahastamiseks",
-      "support_donate": "Anneta",
-      "support_mue": "Toeta Mued",
+      "support": {
+        "description": "Kuna Mue on täiesti tasuta, sõltume annetustest serveriarvetee tasumiseks ja arenduse rahastamiseks",
+        "donate": "Anneta",
+        "title": "Toeta Mued"
+      },
       "supporters": "Toetajad",
       "title": "Teave",
       "version": {
@@ -378,7 +388,6 @@
         "description": "Kohanda Mue stiili kaskaadlaadistiku (CSS) abil.",
         "title": "Kohandatud CSS"
       },
-      "custom_js": "Kohandatud JS",
       "customisation": "Kohandamine",
       "data": {
         "description": "Halda oma andmeid Mues.",
@@ -394,8 +403,7 @@
         "description": "Andmete seaded on eelvaaterežiimis keelatud. Selle funktsiooni kasutamiseks väljuge palun eelvaaterežiimist.",
         "title": "Andmete seaded on keelatud"
       },
-      "reset_modal": {
-        "cancel": "Tühista",
+      "reset": {
         "information": "See kustutab kõik andmed. Kui soovid oma andmeid ja eelistusi säilitada, ekspordi need enne.",
         "question": "Kas soovid Mue lähtestada?",
         "title": "HOIATUS"
@@ -461,10 +469,11 @@
       "warning": "Neid seadeid pole täielikult testitud/rakendatud ja need ei pruugi korrektselt töötada!"
     },
     "header": {
-      "enabled": "Vali, kas näidata seda vidinat või mitte",
       "more_info": "Lisateave",
       "report_issue": "Teata probleemist",
-      "size": "Liugur vidina suuruse muutmiseks"
+      "size": {
+        "description": "Liugur vidina suuruse muutmiseks"
+      }
     },
     "language": {
       "quote": "Tsitaadi keel",
@@ -483,14 +492,12 @@
   },
   "stats": {
     "settings": {
-      "achievement_unlocked": "Saavutus avatud: {name}",
       "achievements": "Saavutused",
-      "clear_modal": {
+      "clear": {
         "information": "See kustutab kõik saavutused ja kasutusstatistika.",
         "question": "Kas soovid oma statistika kustutada?"
       },
-      "locked": "Lukus",
-      "sections": {
+      "counters": {
         "addons_installed": "Installitud lisad",
         "backgrounds_downloaded": "Allalaaditud taustad",
         "backgrounds_favourited": "Lemmikutesse lisatud taustad",
@@ -499,6 +506,7 @@
         "settings_changed": "Muudetud seaded",
         "tabs_opened": "Avatud vahekaardid"
       },
+      "locked": "Lukus",
       "title": "Statistika",
       "unlocked": "{count} avatud",
       "usage": "Kasutusstatistika"
@@ -533,21 +541,22 @@
         "title": "Tüüp"
       },
       "vertical_clock": {
-        "change_hour_colour": "Muuda tunni teksti värvi",
-        "change_minute_colour": "Muuda minuti teksti värvi",
-        "change_second_colour": "Muuda sekundi teksti värvi",
+        "hour_colour": "Muuda tunni teksti värvi",
+        "minute_colour": "Muuda minuti teksti värvi",
+        "second_colour": "Muuda sekundi teksti värvi",
         "title": "Vertikaalne kell"
       }
     }
   },
   "toasts": {
+    "achievement_unlocked": "Saavutus avatud: {name}",
     "error": "Midagi läks valesti",
     "imported": "Edukalt imporditud",
     "installed": "Edukalt paigaldatud",
     "link_copied": "Link kopeeritud",
     "no_storage": "Pole piisavalt mäluruumi",
-    "notes": "Märkmed kopeeritud",
-    "quote": "Tsitaat kopeeritud",
+    "notes_copied": "Märkmed kopeeritud",
+    "quote_copied": "Tsitaat kopeeritud",
     "reset": "Lähtestamine õnnestus",
     "stats_reset": "Statistika lähtestatud",
     "uninstalled": "Edukalt eemaldatud"
@@ -570,7 +579,9 @@
         "wind_direction": "Tuule suund",
         "wind_speed": "Tuule kiirus"
       },
-      "location": "Asukoht",
+      "location": {
+        "title": "Asukoht"
+      },
       "temp_format": {
         "title": "Temperatuuri formaat"
       },

@@ -28,7 +28,7 @@ export function PreferencesWrapper({ setting, zoomSetting, children }: Props) {
         <Row>
           <Content
             title={t('settings.appearance.accessibility.widget_zoom')}
-            subtitle={t('settings.header.size')}
+            subtitle={t('settings.header.size.description')}
           />
           <Action>
             <Slider

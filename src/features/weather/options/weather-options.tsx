@@ -41,12 +41,12 @@ export function WeatherOptions() {
           </Action>
         </Row>
         <Row>
-          <Content title={t('weather.settings.location')} />
+          <Content title={t('weather.settings.location.title')} />
           <Action>
             <LocationSearch
-              label={t('weather.settings.location')}
+              label={t('weather.settings.location.title')}
               name="location"
-              placeholder={t('weather.settings.location_placeholder')}
+              placeholder={t('weather.settings.location.placeholder')}
             />
           </Action>
         </Row>

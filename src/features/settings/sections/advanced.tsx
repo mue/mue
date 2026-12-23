@@ -217,8 +217,8 @@ function WidgetSection() {
         <div className="grid h-[400px] place-items-center [&_button]:px-5">
           <div className={emptyNewMessage}>
             <MdWidgets />
-            <span className={titleStyle}>{t('widgets.settings.no_widgets')}</span>
-            <span className={subtitleStyle}>{t('widgets.settings.add_some')}</span>
+            <span className={titleStyle}>{t('widgets.settings.empty.title')}</span>
+            <span className={subtitleStyle}>{t('widgets.settings.empty.description')}</span>
             {add}
           </div>
         </div>

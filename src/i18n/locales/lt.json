@@ -4,7 +4,7 @@
     "tab_error": {
       "message": "Nepavyko įkelti šio Mue komponento",
       "refresh": "Atnaujinti",
-      "report_error": "Siųsti klaidos ataskaitą",
+      "report": "Siųsti klaidos ataskaitą",
       "sent": "Išsiųsta!",
       "title": "Klaida"
     },
@@ -20,9 +20,6 @@
       "api": {
         "description": "Parinktys paveikslėlio gavimui iš išorinės paslaugos (API)",
         "title": "API nustatymai"
-      },
-      "buttons": {
-        "view": "Padidinti"
       },
       "categories": "Kategorijos",
       "display": {
@@ -93,22 +90,21 @@
         "title": "Tipas"
       },
       "unsplash": {
+        "collection_id": "Kolekcijos ID",
         "description": "Pasirinkite kolekciją(-as), kurią(-as) norite naudoti fonui",
-        "id": {
-          "title": "Kolekcijos ID"
-        },
         "title": "Unsplash kolekcija(-os)"
       }
     },
     "widget": {
       "camera": "Fotoaparatas",
       "category": "Kategorija",
-      "confirm": "Patvirtinti",
       "credit": "Nuotrauka",
       "download": "Atsisiųsti",
       "downloads": "Atsisiuntimai",
-      "exclude": "Daugiau nerodyti",
-      "exclude_confirm": "Ar tikrai nenorite matyti šio paveikslėlio?\nPastaba: jei nepatinka \"{category}\" paveikslėliai, galite atšaukti šios kategorijos pasirinkimą fono šaltinio nustatymuose.",
+      "exclude": {
+        "question": "Ar tikrai nenorite matyti šio paveikslėlio?\nPastaba: jei nepatinka \"{category}\" paveikslėliai, galite atšaukti šios kategorijos pasirinkimą fono šaltinio nustatymuose.",
+        "title": "Daugiau nerodyti"
+      },
       "likes": "Patinka",
       "location": "Vieta",
       "source": "Šaltinis",
@@ -117,6 +113,10 @@
   },
   "common": {
     "actions": {
+      "add": "Pridėti",
+      "cancel": "Atšaukti",
+      "confirm": "Patvirtinti",
+      "edit": "Redaguoti",
       "export": "Eksportuoti",
       "import": "Importuoti",
       "reset": "Atstatyti"
@@ -125,6 +125,9 @@
   "date": {
     "settings": {
       "day_of_week": "Savaitės diena",
+      "display": {
+        "description": "Pasirinkto datos tipo rodymo nustatymai ir formatas"
+      },
       "long_format": "Ilgas formatas",
       "ordinal": "Data su galūne",
       "short_format": "Trumpas formatas",
@@ -145,7 +148,6 @@
           "short": "Trumpa"
         }
       },
-      "type_settings": "Pasirinkto datos tipo rodymo nustatymai ir formatas",
       "week_number": "Savaitės numeris"
     },
     "widget": {
@@ -154,27 +156,27 @@
   },
   "greeting": {
     "settings": {
-      "add_event": "Pridėti įvykį",
-      "additional": "Pasisveikinimo rodymo nustatymai",
       "birthday": {
+        "age": "Gimtadienio amžius",
+        "date": "Gimtadienio data",
         "description": "Rodyti „Su gimtadieniu",
         "title": "Gimtadienis"
       },
-      "birthday_age": "Gimtadienio amžius",
-      "birthday_date": "Gimtadienio data",
-      "custom": "Pasirinktiniai įvykiai",
-      "default": "Numatytasis pasisveikinimo pranešimas",
-      "enable_events": "Rodyti pranešimus specialiomis dienomis",
-      "event_name": "Įvykio pavadinimas",
+      "default_message": "Numatytasis pasisveikinimo pranešimas",
+      "description": "Pasisveikinimo rodymo nustatymai",
       "events": {
+        "add": "Pridėti įvykį",
+        "custom": "Pasirinktiniai įvykiai",
         "description": "Valdykite Mue įvykius, pvz., gimtadienius.",
+        "empty": {
+          "description": "Pridėkite įvykių",
+          "title": "Nėra įvykių"
+        },
+        "enable": "Rodyti pranešimus specialiomis dienomis",
+        "name": "Įvykio pavadinimas",
         "title": "Įvykiai"
       },
       "name": "Vardas pasisveikinimui",
-      "no_events": {
-        "description": "Pridėkite įvykių",
-        "title": "Nėra įvykių"
-      },
       "title": "Pasisveikinimas"
     },
     "widget": {
@@ -188,9 +190,14 @@
     }
   },
   "marketplace": {
-    "all": "Visi",
     "by": "autorius {author}",
-    "collections": "Kolekcijos",
+    "categories": {
+      "all": "Visi",
+      "collections": "Kolekcijos",
+      "photo_packs": "Nuotraukų rinkiniai",
+      "preset_settings": "Iš anksto nustatyti nustatymai",
+      "quote_packs": "Citatų rinkiniai"
+    },
     "library": {
       "added": "Pridėta",
       "check_updates": "Tikrinti atnaujinimus",
@@ -212,7 +219,7 @@
       },
       "sort": {
         "options": {
-          "a_z": "Abėcėlės tvarka (A-Ž)",
+          "name_asc": "Abėcėlės tvarka (A-Ž)",
           "newest": "Įdiegta (Naujausi)"
         },
         "title": "Rūšiuoti"
@@ -222,25 +229,26 @@
     "offline": {
       "description": "Prisijunkite prie interneto",
       "title": "Atrodo, kad esate neprisijungę"
-    },
-    "photo_packs": "Nuotraukų rinkiniai",
-    "preset_settings": "Iš anksto nustatyti nustatymai",
-    "quote_packs": "Citatų rinkiniai"
+    }
   },
   "message": {
     "settings": {
       "add": "Pridėti pranešimą",
-      "add_some": "Eikite ir pridėkite keletą.",
       "content": "Pranešimo turinys",
+      "empty": {
+        "description": "Eikite ir pridėkite keletą.",
+        "title": "Nėra pranešimų"
+      },
       "messages": "Pranešimai",
-      "no_messages": "Nėra pranešimų",
       "title": "Pranešimas"
     }
   },
   "navbar": {
     "settings": {
-      "additional": "Keiskite naršymo juostos stilių ir pasirinkite, kuriuos mygtukus norite rodyti",
-      "apps_description": "Sukurkite nuorodas į kitas dažnai naudojamas svetaines.",
+      "apps": {
+        "description": "Sukurkite nuorodas į kitas dažnai naudojamas svetaines."
+      },
+      "description": "Keiskite naršymo juostos stilių ir pasirinkite, kuriuos mygtukus norite rodyti",
       "hover": "Rodyti tik užvedus pelę",
       "notes": "Užrašai",
       "refresh": {
@@ -256,30 +264,27 @@
     },
     "widget": {
       "apps": {
-        "no_apps": "Nerasta programų nuorodų",
+        "empty": "Nerasta programų nuorodų",
         "title": "Programos"
       },
+      "maximise": "Padidinti",
       "notes": {
         "placeholder": "Rašykite čia",
         "title": "Užrašai"
       },
+      "refresh": "Atnaujinti",
       "todo": {
-        "add": "Pridėti",
-        "no_todos": "Nėra užduočių",
+        "empty": "Nėra užduočių",
         "pin": "Prisegti",
         "title": "Užduotys"
-      },
-      "tooltips": {
-        "refresh": "Atnaujinti"
       }
     }
   },
   "quicklinks": {
     "settings": {
       "add_link": "Pridėti nuorodą",
-      "additional": "Papildomi greitųjų nuorodų rodymo ir funkcijų nustatymai",
-      "edit": "Redaguoti",
-      "no_quicklinks": "Nėra greitųjų nuorodų",
+      "description": "Papildomi greitųjų nuorodų rodymo ir funkcijų nustatymai",
+      "empty": "Nėra greitųjų nuorodų",
       "open_new": "Atidaryti naujame skirtuke",
       "style": {
         "options": {
@@ -297,7 +302,6 @@
       "tooltip": "Paaiškinimas"
     },
     "widget": {
-      "add": "Pridėti",
       "edit": "Redaguoti nuorodą",
       "name": "Pavadinimas",
       "new": "Nauja nuoroda",
@@ -307,7 +311,6 @@
   "quote": {
     "settings": {
       "add": "Pridėti citatą",
-      "additional": "Kiti nustatymai citatos valdiklio stiliui pritaikyti",
       "author": "Autorius",
       "author_details": "Rodyti autoriaus informaciją",
       "author_img": "Rodyti autoriaus nuotrauką",
@@ -322,8 +325,11 @@
         "description": "Nustatykite savo pasirinktines citatas",
         "title": "Pasirinktinė citata"
       },
-      "no_quotes": "Nėra citatų",
-      "source_description": "Pasirinkite, iš kur gauti citatas",
+      "description": "Kiti nustatymai citatos valdiklio stiliui pritaikyti",
+      "empty": "Nėra citatų",
+      "source": {
+        "description": "Pasirinkite, iš kur gauti citatas"
+      },
       "title": "Citata"
     },
     "widget": {
@@ -335,30 +341,34 @@
   },
   "search": {
     "settings": {
-      "additional": "Papildomos paieškos valdiklio rodymo ir funkcionalumo parinktys",
+      "description": "Papildomos paieškos valdiklio rodymo ir funkcionalumo parinktys",
       "focus": "Fokusuoti atidarius skirtuką",
       "title": "Paieška",
       "voice_search": "Paieška balsu"
     },
     "widget": {
-      "placeholder": "Ieškoti"
+      "label": "Ieškoti"
     }
   },
   "settings": {
     "about": {
-      "contact_us": "Susisiekite su mumis",
+      "contact": {
+        "form": "Forma",
+        "title": "Susisiekite su mumis"
+      },
       "contributors": "Prisidėjusieji",
       "curators": "Priedų kūrėjai",
-      "form_button": "Forma",
       "no_supporters": "Šiuo metu nėra Mue rėmėjų",
       "photographers": "Fotografai",
       "resources_used": {
         "bg_images": "Autonominiai fono paveikslėliai",
         "title": "Naudojami ištekliai"
       },
-      "support_description": "Kadangi Mue yra visiškai nemokamas, mes pasikliaujame aukomis, kad padengtume serverio sąskaitas ir finansuotume plėtrą",
-      "support_donate": "Paaukoti",
-      "support_mue": "Paremkite Mue",
+      "support": {
+        "description": "Kadangi Mue yra visiškai nemokamas, mes pasikliaujame aukomis, kad padengtume serverio sąskaitas ir finansuotume plėtrą",
+        "donate": "Paaukoti",
+        "title": "Paremkite Mue"
+      },
       "supporters": "Rėmėjai",
       "title": "Apie",
       "version": {
@@ -378,7 +388,6 @@
         "description": "Pritaikykite Mue stilių sau naudodami kaskadines stilių lenteles (CSS).",
         "title": "Pasirinktinis CSS"
       },
-      "custom_js": "Pasirinktinis JS",
       "customisation": "Pritaikymas",
       "data": {
         "description": "Tvarkykite savo duomenis Mue.",
@@ -394,8 +403,7 @@
         "description": "Duomenų nustatymai yra išjungti peržiūros režime. Norėdami naudoti šią funkciją, išeikite iš peržiūros režimo.",
         "title": "Duomenų nustatymai išjungti"
       },
-      "reset_modal": {
-        "cancel": "Atšaukti",
+      "reset": {
         "information": "Tai ištrins visus duomenis. Jei norite išsaugoti savo duomenis ir nuostatas, pirmiausia juos eksportuokite.",
         "question": "Ar norite atstatyti Mue?",
         "title": "ĮSPĖJIMAS"
@@ -461,10 +469,11 @@
       "warning": "Šie nustatymai nebuvo pilnai išbandyti/įgyvendinti ir gali veikti neteisingai!"
     },
     "header": {
-      "enabled": "Pasirinkite, ar rodyti šį valdiklį",
       "more_info": "Daugiau informacijos",
       "report_issue": "Pranešti apie problemą",
-      "size": "Slankiklis valdiklio dydžiui reguliuoti"
+      "size": {
+        "description": "Slankiklis valdiklio dydžiui reguliuoti"
+      }
     },
     "language": {
       "quote": "Citatų kalba",
@@ -483,14 +492,12 @@
   },
   "stats": {
     "settings": {
-      "achievement_unlocked": "Pasiekimas atrakinta: {name}",
       "achievements": "Pasiekimai",
-      "clear_modal": {
+      "clear": {
         "information": "Tai išvalys visus pasiekimus ir naudojimo statistiką.",
         "question": "Ar norite išvalyti savo statistiką?"
       },
-      "locked": "Užrakinta",
-      "sections": {
+      "counters": {
         "addons_installed": "Įdiegta priedų",
         "backgrounds_downloaded": "Atsisiųsta fonų",
         "backgrounds_favourited": "Pamėgta fonų",
@@ -499,6 +506,7 @@
         "settings_changed": "Pakeista nustatymų",
         "tabs_opened": "Atidaryta skirtukų"
       },
+      "locked": "Užrakinta",
       "title": "Statistika",
       "unlocked": "Atrakinta: {count}",
       "usage": "Naudojimo statistika"
@@ -533,21 +541,22 @@
         "title": "Tipas"
       },
       "vertical_clock": {
-        "change_hour_colour": "Keisti valandų teksto spalvą",
-        "change_minute_colour": "Keisti minučių teksto spalvą",
-        "change_second_colour": "Keisti sekundžių teksto spalvą",
+        "hour_colour": "Keisti valandų teksto spalvą",
+        "minute_colour": "Keisti minučių teksto spalvą",
+        "second_colour": "Keisti sekundžių teksto spalvą",
         "title": "Vertikalus laikrodis"
       }
     }
   },
   "toasts": {
+    "achievement_unlocked": "Pasiekimas atrakinta: {name}",
     "error": "Kažkas nepavyko",
     "imported": "Sėkmingai importuota",
     "installed": "Sėkmingai įdiegta",
     "link_copied": "Nuoroda nukopijuota",
     "no_storage": "Nepakanka saugyklos vietos",
-    "notes": "Užrašai nukopijuoti",
-    "quote": "Citata nukopijuota",
+    "notes_copied": "Užrašai nukopijuoti",
+    "quote_copied": "Citata nukopijuota",
     "reset": "Sėkmingai atstatyta",
     "stats_reset": "Statistika atstatyta",
     "uninstalled": "Sėkmingai pašalinta"
@@ -570,7 +579,9 @@
         "wind_direction": "Vėjo kryptis",
         "wind_speed": "Vėjo greitis"
       },
-      "location": "Vieta",
+      "location": {
+        "title": "Vieta"
+      },
       "temp_format": {
         "options": {
           "celsius": "Celsijus",

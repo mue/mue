@@ -53,7 +53,7 @@ export function Quote() {
     onCopy: () => {
       postEvent('feature', 'Quote copied');
       navigator.clipboard.writeText(text);
-      toast(t('toasts.quote'));
+      toast(t('toasts.quote_copied'));
     },
     onFavourite: () => {
       setSetting('favouriteQuote', favourite ? '' : text);

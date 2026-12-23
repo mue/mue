@@ -82,7 +82,7 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
         <Row>
           <Content
             title={t('greeting.settings.events.title')}
-            subtitle={t('greeting.settings.enable_events')}
+            subtitle={t('greeting.settings.events.enable')}
           />
           <Action>
             <Checkbox name="events" text={t('greeting.settings.events.title')} />
@@ -101,8 +101,8 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
                 !birthdayEnabled && 'pointer-events-none opacity-50',
               )}
             >
-              <Checkbox name="birthdayage" text={t('greeting.settings.birthday_age')} />
-              <p className="me-auto">{t('greeting.settings.birthday_date')}</p>
+              <Checkbox name="birthdayage" text={t('greeting.settings.birthday.age')} />
+              <p className="me-auto">{t('greeting.settings.birthday.date')}</p>
               <DatePicker
                 value={birthday}
                 onChange={(date) => setSetting('birthday', date.toString())}
@@ -117,7 +117,7 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
           )}
         >
           <Row final>
-            <Content title={t('greeting.settings.custom')} />
+            <Content title={t('greeting.settings.events.custom')} />
             <Action>
               <div className="flex flex-row items-center justify-center gap-5">
                 <Button
@@ -129,7 +129,7 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
                   icon={<MdRefresh />}
                   label={t('common.actions.reset')}
                 />
-                {addButton(t('quicklinks.widget.add'))}
+                {addButton(t('common.actions.add'))}
               </div>
             </Action>
           </Row>
@@ -145,12 +145,12 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
                   </div>
                   <div className="flex grow-3 flex-col">
                     <span className="text-[13px] text-glass-muted">
-                      {t('greeting.settings.event_name')}
+                      {t('greeting.settings.events.name')}
                     </span>
                     <input
                       type="text"
                       value={event.name}
-                      placeholder={t('greeting.settings.event_name')}
+                      placeholder={t('greeting.settings.events.name')}
                       onChange={(change) => updateEvent(index, { name: change.target.value })}
                       className="h-14 rounded-[12px] border border-solid border-modal-active bg-modal px-4 py-0 font-[inherit] text-[16px] text-glass-foreground outline-none transition duration-200 placeholder:text-glass-muted hover:border-glass-foreground focus:border-glass-foreground"
                     />
@@ -179,11 +179,11 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
             <div className="grid h-[400px] place-items-center [&_button]:px-5">
               <div className={emptyNewMessage}>
                 <MdEventNote />
-                <span className={titleStyle}>{t('greeting.settings.no_events.title')}</span>
+                <span className={titleStyle}>{t('greeting.settings.events.empty.title')}</span>
                 <span className={subtitleStyle}>
-                  {t('greeting.settings.no_events.description')}
+                  {t('greeting.settings.events.empty.description')}
                 </span>
-                {addButton(t('greeting.settings.add_event'))}
+                {addButton(t('greeting.settings.events.add'))}
               </div>
             </div>
           )}
@@ -291,10 +291,10 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
         <Row final>
           <Content
             title={t('settings.controls.additional_settings')}
-            subtitle={t('greeting.settings.additional')}
+            subtitle={t('greeting.settings.description')}
           />
           <Action>
-            <Checkbox name="defaultGreetingMessage" text={t('greeting.settings.default')} />
+            <Checkbox name="defaultGreetingMessage" text={t('greeting.settings.default_message')} />
             <Text title={t('greeting.settings.name')} name="greetingName" />
           </Action>
         </Row>

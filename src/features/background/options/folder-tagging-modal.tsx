@@ -22,7 +22,7 @@ export function FolderTaggingModal({ files, onConfirm, onCancel }: Props) {
   return (
     <div className={smallModal}>
       <div className={modalHeader}>
-        <span className={titleStyle}>{t('background.settings.source.tag_images')}</span>
+        <span className={titleStyle}>{t('background.settings.source.tag.title')}</span>
         <button
           type="button"
           className="grid cursor-pointer place-items-center rounded-[12px] border-none bg-transparent p-[0.5em] text-glass-foreground outline-none transition duration-500 hover:bg-modal-active [&_svg]:text-[2em]"
@@ -34,7 +34,7 @@ export function FolderTaggingModal({ files, onConfirm, onCancel }: Props) {
       </div>
       <div className="p-5">
         <p className={cn(subtitleStyle, 'mb-5')}>
-          {t('background.settings.source.tag_description', {
+          {t('background.settings.source.tag.description', {
             count: files.length,
           })}
         </p>
@@ -43,12 +43,12 @@ export function FolderTaggingModal({ files, onConfirm, onCancel }: Props) {
             htmlFor="folder-name"
             className="text-[12px] font-medium tracking-[0.5px] text-glass-muted uppercase"
           >
-            {t('background.settings.source.folder_name')}
+            {t('background.settings.source.tag.folder_name')}
           </label>
           <input
             id="folder-name"
             type="text"
-            placeholder={t('background.settings.source.folder_placeholder')}
+            placeholder={t('background.settings.source.tag.folder_placeholder')}
             value={folder}
             onChange={(event) => setFolder(event.target.value)}
             onKeyDown={(event) => {

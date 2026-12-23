@@ -4,7 +4,7 @@
     "tab_error": {
       "message": "Ni uspelo naložiti te komponente Mue",
       "refresh": "Osveži",
-      "report_error": "Pošlji poročilo o napaki",
+      "report": "Pošlji poročilo o napaki",
       "sent": "Poslano!",
       "title": "Napaka"
     },
@@ -20,9 +20,6 @@
       "api": {
         "description": "Možnosti za pridobivanje slike iz zunanje storitve (API)",
         "title": "API nastavitve"
-      },
-      "buttons": {
-        "view": "Povečaj"
       },
       "categories": "Kategorije",
       "display": {
@@ -93,22 +90,21 @@
         "title": "Tip"
       },
       "unsplash": {
+        "collection_id": "ID zbirke",
         "description": "Izberite zbirke, ki jih želite uporabiti za svoje ozadje",
-        "id": {
-          "title": "ID zbirke"
-        },
         "title": "Unsplash zbirke"
       }
     },
     "widget": {
       "camera": "Kamera",
       "category": "Kategorija",
-      "confirm": "Potrdi",
       "credit": "Fotografija od",
       "download": "Prenesi",
       "downloads": "Prenosi",
-      "exclude": "Ne prikaži več",
-      "exclude_confirm": "Ali ste prepričani, da ne želite več videti te slike?\nOpomba: če vam slike iz kategorije \"{category}\" niso všeč, lahko izklopite kategorijo v nastavitvah vira ozadja.",
+      "exclude": {
+        "question": "Ali ste prepričani, da ne želite več videti te slike?\nOpomba: če vam slike iz kategorije \"{category}\" niso všeč, lahko izklopite kategorijo v nastavitvah vira ozadja.",
+        "title": "Ne prikaži več"
+      },
       "likes": "Všečki",
       "location": "Lokacija",
       "source": "Vir",
@@ -117,6 +113,10 @@
   },
   "common": {
     "actions": {
+      "add": "Dodaj",
+      "cancel": "Prekliči",
+      "confirm": "Potrdi",
+      "edit": "Uredi",
       "export": "Izvozi",
       "import": "Uvozi",
       "reset": "Ponastavi"
@@ -125,6 +125,9 @@
   "date": {
     "settings": {
       "day_of_week": "Dan v tednu",
+      "display": {
+        "description": "Prikazne nastavitve in oblika za izbrani tip datuma"
+      },
       "long_format": "Dolga oblika",
       "ordinal": "Datum nth",
       "short_format": "Kratka oblika",
@@ -145,7 +148,6 @@
           "short": "Kratko"
         }
       },
-      "type_settings": "Prikazne nastavitve in oblika za izbrani tip datuma",
       "week_number": "Številka tedna"
     },
     "widget": {
@@ -154,27 +156,27 @@
   },
   "greeting": {
     "settings": {
-      "add_event": "Dodaj dogodek",
-      "additional": "Nastavitve za prikaz pozdrava",
       "birthday": {
+        "age": "Starost na rojstni dan",
+        "date": "Datum rojstnega dne",
         "description": "Prikaži sporočilo Vse najboljše, ko je tvoj rojstni dan",
         "title": "Rojstni dan"
       },
-      "birthday_age": "Starost na rojstni dan",
-      "birthday_date": "Datum rojstnega dne",
-      "custom": "Lastni dogodki",
-      "default": "Privzeto pozdravno sporočilo",
-      "enable_events": "Prikaži sporočila na posebne dneve",
-      "event_name": "Ime dogodka",
+      "default_message": "Privzeto pozdravno sporočilo",
+      "description": "Nastavitve za prikaz pozdrava",
       "events": {
+        "add": "Dodaj dogodek",
+        "custom": "Lastni dogodki",
         "description": "Nadzorujte dogodke na Mue, kot so rojstni dnevi.",
+        "empty": {
+          "description": "Dodajte nekaj dogodkov",
+          "title": "Ni dogodkov"
+        },
+        "enable": "Prikaži sporočila na posebne dneve",
+        "name": "Ime dogodka",
         "title": "Dogodki"
       },
       "name": "Ime za pozdrav",
-      "no_events": {
-        "description": "Dodajte nekaj dogodkov",
-        "title": "Ni dogodkov"
-      },
       "title": "Pozdrav"
     },
     "widget": {
@@ -188,9 +190,14 @@
     }
   },
   "marketplace": {
-    "all": "Vse",
     "by": "avtor {author}",
-    "collections": "Zbirke",
+    "categories": {
+      "all": "Vse",
+      "collections": "Zbirke",
+      "photo_packs": "Paketi fotografij",
+      "preset_settings": "Prednastavljene nastavitve",
+      "quote_packs": "Paketi citatov"
+    },
     "library": {
       "added": "Dodano",
       "check_updates": "Preveri posodobitve",
@@ -212,7 +219,7 @@
       },
       "sort": {
         "options": {
-          "a_z": "Abecedno (A-Ž)",
+          "name_asc": "Abecedno (A-Ž)",
           "newest": "Nameščeno (najnovejše)"
         },
         "title": "Razvrsti"
@@ -222,25 +229,26 @@
     "offline": {
       "description": "Prosimo, povežite se z internetom",
       "title": "Videti je, da ste brez povezave"
-    },
-    "photo_packs": "Paketi fotografij",
-    "preset_settings": "Prednastavljene nastavitve",
-    "quote_packs": "Paketi citatov"
+    }
   },
   "message": {
     "settings": {
       "add": "Dodaj sporočilo",
-      "add_some": "Dodajte jih.",
       "content": "Vsebina sporočila",
+      "empty": {
+        "description": "Dodajte jih.",
+        "title": "Ni sporočil"
+      },
       "messages": "Sporočila",
-      "no_messages": "Ni sporočil",
       "title": "Sporočilo"
     }
   },
   "navbar": {
     "settings": {
-      "additional": "Spremenite slog navigacijske vrstice in katere gumbe želite prikazati",
-      "apps_description": "Ustvarite bližnjico do drugih pogosto uporabljenih spletnih mest.",
+      "apps": {
+        "description": "Ustvarite bližnjico do drugih pogosto uporabljenih spletnih mest."
+      },
+      "description": "Spremenite slog navigacijske vrstice in katere gumbe želite prikazati",
       "hover": "Prikaži samo ob prehodu miške",
       "notes": "Opombe",
       "refresh": {
@@ -256,30 +264,27 @@
     },
     "widget": {
       "apps": {
-        "no_apps": "Ni najdenih povezav do aplikacij",
+        "empty": "Ni najdenih povezav do aplikacij",
         "title": "Aplikacije"
       },
+      "maximise": "Povečaj",
       "notes": {
         "placeholder": "Vnesite tukaj",
         "title": "Opombe"
       },
+      "refresh": "Osveži",
       "todo": {
-        "add": "Dodaj",
-        "no_todos": "Ni opravil",
+        "empty": "Ni opravil",
         "pin": "Pripni",
         "title": "Opravila"
-      },
-      "tooltips": {
-        "refresh": "Osveži"
       }
     }
   },
   "quicklinks": {
     "settings": {
       "add_link": "Dodaj povezavo",
-      "additional": "Dodatne nastavitve za prikaz in funkcije hitrih povezav",
-      "edit": "Uredi",
-      "no_quicklinks": "Ni hitrih povezav",
+      "description": "Dodatne nastavitve za prikaz in funkcije hitrih povezav",
+      "empty": "Ni hitrih povezav",
       "open_new": "Odpri v novem zavihku",
       "style": {
         "options": {
@@ -297,7 +302,6 @@
       "tooltip": "Orodna vrstica"
     },
     "widget": {
-      "add": "Dodaj",
       "edit": "Uredi povezavo",
       "name": "Ime",
       "new": "Nova povezava",
@@ -307,7 +311,6 @@
   "quote": {
     "settings": {
       "add": "Dodaj citat",
-      "additional": "Druge nastavitve za prilagoditev sloga pripomočka za citate",
       "author": "Avtor",
       "author_details": "Podrobnosti avtorja",
       "author_img": "Prikaži sliko avtorja",
@@ -322,8 +325,11 @@
         "description": "Nastavite svoje lastne citate",
         "title": "Lastni citat"
       },
-      "no_quotes": "Brez citatov",
-      "source_description": "Izberite, od kod želite pridobiti citate",
+      "description": "Druge nastavitve za prilagoditev sloga pripomočka za citate",
+      "empty": "Brez citatov",
+      "source": {
+        "description": "Izberite, od kod želite pridobiti citate"
+      },
       "title": "Citati"
     },
     "widget": {
@@ -335,30 +341,34 @@
   },
   "search": {
     "settings": {
-      "additional": "Dodatne možnosti za prikaz in funkcionalnost pripomočka za iskanje",
+      "description": "Dodatne možnosti za prikaz in funkcionalnost pripomočka za iskanje",
       "focus": "Osredotoči se ob odprtju zavihka",
       "title": "Iskanje",
       "voice_search": "Glasovno iskanje"
     },
     "widget": {
-      "placeholder": "Iskanje"
+      "label": "Iskanje"
     }
   },
   "settings": {
     "about": {
-      "contact_us": "Kontaktirajte nas",
+      "contact": {
+        "form": "Obrazec",
+        "title": "Kontaktirajte nas"
+      },
       "contributors": "Sodelavci",
       "curators": "Ustvarjalci dodatkov",
-      "form_button": "Obrazec",
       "no_supporters": "Trenutno ni podpornikov Mue",
       "photographers": "Fotografi",
       "resources_used": {
         "bg_images": "Ozadne slike brez povezave",
         "title": "Uporabljeni viri"
       },
-      "support_description": "Ker je Mue popolnoma brezplačen, se zanašamo na donacije za kritje stroškov strežnika in financiranje razvoja",
-      "support_donate": "Doniraj",
-      "support_mue": "Podprite Mue",
+      "support": {
+        "description": "Ker je Mue popolnoma brezplačen, se zanašamo na donacije za kritje stroškov strežnika in financiranje razvoja",
+        "donate": "Doniraj",
+        "title": "Podprite Mue"
+      },
       "supporters": "Podporniki",
       "title": "O nas",
       "version": {
@@ -378,7 +388,6 @@
         "description": "Naredite Mue stil prilagojen vam s kaskadnimi slogi (CSS).",
         "title": "Lastni CSS"
       },
-      "custom_js": "Lastni JS",
       "customisation": "Prilagajanje",
       "data": {
         "description": "Upravljajte svoje podatke na Mue.",
@@ -394,8 +403,7 @@
         "description": "Nastavitve podatkov so onemogočene v načinu predogleda. Prosimo, zapustite način predogleda za uporabo te funkcije.",
         "title": "Nastavitve podatkov onemogočene"
       },
-      "reset_modal": {
-        "cancel": "Prekliči",
+      "reset": {
         "information": "To bo izbrisalo vse podatke. Če želite obdržati svoje podatke in nastavitve, jih najprej izvozite.",
         "question": "Ali želite ponastaviti Mue?",
         "title": "OPOZORILO"
@@ -461,10 +469,11 @@
       "warning": "Te nastavitve niso bile popolnoma preizkušene/implementirane in morda ne bodo delovale pravilno!"
     },
     "header": {
-      "enabled": "Izberite, ali želite prikazati ta pripomoček",
       "more_info": "Več informacij",
       "report_issue": "Prijavi težavo",
-      "size": "Drsnik za nadzor velikosti pripomočka"
+      "size": {
+        "description": "Drsnik za nadzor velikosti pripomočka"
+      }
     },
     "language": {
       "quote": "Jezik citata",
@@ -483,14 +492,12 @@
   },
   "stats": {
     "settings": {
-      "achievement_unlocked": "Dosežek odklenjen: {name}",
       "achievements": "Dosežki",
-      "clear_modal": {
+      "clear": {
         "information": "To bo počistilo vse dosežke in statistiko uporabe.",
         "question": "Ali želite počistiti svojo statistiko?"
       },
-      "locked": "Zaklenjeno",
-      "sections": {
+      "counters": {
         "addons_installed": "Nameščeni dodatki",
         "backgrounds_downloaded": "Prenesena ozadja",
         "backgrounds_favourited": "Priljubljena ozadja",
@@ -499,6 +506,7 @@
         "settings_changed": "Spremenjene nastavitve",
         "tabs_opened": "Odprti zavihki"
       },
+      "locked": "Zaklenjeno",
       "title": "Statistika",
       "unlocked": "{count} odklenjenih",
       "usage": "Statistika uporabe"
@@ -533,21 +541,22 @@
         "title": "Tip"
       },
       "vertical_clock": {
-        "change_hour_colour": "Spremeni barvo besedila ure",
-        "change_minute_colour": "Spremeni barvo besedila minute",
-        "change_second_colour": "Spremeni barvo besedila sekunde",
+        "hour_colour": "Spremeni barvo besedila ure",
+        "minute_colour": "Spremeni barvo besedila minute",
+        "second_colour": "Spremeni barvo besedila sekunde",
         "title": "Navpična ura"
       }
     }
   },
   "toasts": {
+    "achievement_unlocked": "Dosežek odklenjen: {name}",
     "error": "Prišlo je do napake",
     "imported": "Uspešno uvoženo",
     "installed": "Uspešno nameščeno",
     "link_copied": "Povezava kopirana",
     "no_storage": "Ni dovolj prostora za shranjevanje",
-    "notes": "Opombe kopirane",
-    "quote": "Citat kopiran",
+    "notes_copied": "Opombe kopirane",
+    "quote_copied": "Citat kopiran",
     "reset": "Uspešno ponastavljeno",
     "stats_reset": "Statistika ponastavljena",
     "uninstalled": "Uspešno odstranjeno"
@@ -570,7 +579,9 @@
         "wind_direction": "Smer vetra",
         "wind_speed": "Hitrost vetra"
       },
-      "location": "Lokacija",
+      "location": {
+        "title": "Lokacija"
+      },
       "temp_format": {
         "options": {
           "celsius": "Celzija"

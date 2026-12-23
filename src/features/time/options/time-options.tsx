@@ -109,9 +109,9 @@ export function TimeOptions({ currentSubSection, onSubSectionChange, sectionName
     ),
     verticalClock: (
       <>
-        {colour('hourColour', t('time.settings.vertical_clock.change_hour_colour'))}
-        {colour('minuteColour', t('time.settings.vertical_clock.change_minute_colour'))}
-        {colour('secondColour', t('time.settings.vertical_clock.change_second_colour'))}
+        {colour('hourColour', t('time.settings.vertical_clock.hour_colour'))}
+        {colour('minuteColour', t('time.settings.vertical_clock.minute_colour'))}
+        {colour('secondColour', t('time.settings.vertical_clock.second_colour'))}
         {digital}
       </>
     ),

@@ -55,7 +55,7 @@ export function BackgroundImage({ ref, hidden, photoInfo, currentAPI, url }: Pro
             className="cursor-pointer rounded-[5px] border border-white/30 bg-white/20 px-5 py-2.5 text-[14px] font-medium text-white transition-all duration-200 hover:bg-white/30"
             onClick={() => navigate('/settings/background/source')}
           >
-            {t('background.widget.add_images_button')}
+            {t('background.widget.no_images.button')}
           </button>
         </div>
       )}

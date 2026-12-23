@@ -13,14 +13,14 @@ const RADIUS = 200;
 const INNER = 30;
 
 const FIGURES = [
-  ['sections.tabs_opened', (event) => event.type === 'tab-load'],
-  ['sections.backgrounds_favourited', (event) => event.name === 'background-favourite'],
-  ['sections.backgrounds_downloaded', (event) => event.name === 'background-download'],
-  ['sections.quotes_favourited', (event) => event.name === 'quote-favourite'],
-  ['sections.quicklinks_added', (event) => event.name === 'quicklink-add'],
-  ['sections.settings_changed', (event) => event.type === 'setting'],
+  ['counters.tabs_opened', (event) => event.type === 'tab-load'],
+  ['counters.backgrounds_favourited', (event) => event.name === 'background-favourite'],
+  ['counters.backgrounds_downloaded', (event) => event.name === 'background-download'],
+  ['counters.quotes_favourited', (event) => event.name === 'quote-favourite'],
+  ['counters.quicklinks_added', (event) => event.name === 'quicklink-add'],
+  ['counters.settings_changed', (event) => event.type === 'setting'],
   [
-    'sections.addons_installed',
+    'counters.addons_installed',
     (event) => event.type === 'marketplace' && event.name === 'install',
   ],
 ] as const satisfies readonly (readonly [string, (event: StatsEvent) => boolean])[];
@@ -64,7 +64,7 @@ function HourChart({ events }: { events: StatsEvent[] }) {
     <svg
       viewBox="-30 -30 560 560"
       role="img"
-      aria-label={t('stats.settings.activity_chart')}
+      aria-label={t('stats.settings.activity.chart')}
       className="w-full max-w-[400px]"
     >
       <circle cx={CENTER} cy={CENTER} r={INNER} className="fill-modal-active" />
@@ -104,7 +104,7 @@ function HourChart({ events }: { events: StatsEvent[] }) {
                 d={`M ${x1} ${y1} L ${x2} ${y2} A ${outer} ${outer} 0 0 1 ${x3} ${y3} L ${x4} ${y4} A ${INNER} ${INNER} 0 0 0 ${x1} ${y1} Z`}
                 fill="#d21a11"
               >
-                <title>{t('stats.settings.activity_hour', { hour, count })}</title>
+                <title>{t('stats.settings.activity.hour', { hour, count })}</title>
               </path>
             )}
           </g>
@@ -143,7 +143,7 @@ export function Dashboard({ progress }: { progress: StatsProgress }) {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-row flex-wrap items-center justify-between gap-2.5">
-        <span className="text-[24px] font-semibold">{t('stats.settings.activity')}</span>
+        <span className="text-[24px] font-semibold">{t('stats.settings.activity.title')}</span>
         <div className="flex flex-row gap-1">
           {RANGES.map((value) => (
             <button
@@ -158,7 +158,7 @@ export function Dashboard({ progress }: { progress: StatsProgress }) {
                   : 'bg-modal-secondary hover:bg-modal-active',
               )}
             >
-              {t(`stats.settings.ranges.${value}`)}
+              {t(`stats.settings.range.options.${value}`)}
             </button>
           ))}
         </div>

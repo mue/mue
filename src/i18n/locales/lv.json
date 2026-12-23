@@ -4,7 +4,7 @@
     "tab_error": {
       "message": "Neizdevās ielādēt šo Mue komponentu",
       "refresh": "Atsvaidzināt",
-      "report_error": "Nosūtīt kļūdas ziņojumu",
+      "report": "Nosūtīt kļūdas ziņojumu",
       "sent": "Nosūtīts!",
       "title": "Kļūda"
     },
@@ -20,9 +20,6 @@
       "api": {
         "description": "Opcijas attēla iegūšanai no ārēja pakalpojuma (API)",
         "title": "API iestatījumi"
-      },
-      "buttons": {
-        "view": "Maksimizēt"
       },
       "categories": "Kategorijas",
       "display": {
@@ -93,22 +90,21 @@
         "title": "Veids"
       },
       "unsplash": {
+        "collection_id": "Kolekcijas ID",
         "description": "Izvēlieties kolekciju(as), kuras vēlaties izmantot savam fonam",
-        "id": {
-          "title": "Kolekcijas ID"
-        },
         "title": "Unsplash kolekcija(s)"
       }
     },
     "widget": {
       "camera": "Kamera",
       "category": "Kategorija",
-      "confirm": "Apstiprināt",
       "credit": "Fotogrāfijas autors",
       "download": "Lejupielādēt",
       "downloads": "Lejupielādes",
-      "exclude": "Nerādīt vairs",
-      "exclude_confirm": "Vai tiešām nevēlaties vairs redzēt šo attēlu?\nPiezīme: ja jums nepatīk \"{category}\" attēli, varat atcelt šīs kategorijas izvēli fona avota iestatījumos.",
+      "exclude": {
+        "question": "Vai tiešām nevēlaties vairs redzēt šo attēlu?\nPiezīme: ja jums nepatīk \"{category}\" attēli, varat atcelt šīs kategorijas izvēli fona avota iestatījumos.",
+        "title": "Nerādīt vairs"
+      },
       "likes": "Patīk",
       "location": "Atrašanās vieta",
       "source": "Avots",
@@ -117,6 +113,10 @@
   },
   "common": {
     "actions": {
+      "add": "Pievienot",
+      "cancel": "Atcelt",
+      "confirm": "Apstiprināt",
+      "edit": "Rediģēt",
       "export": "Eksportēt",
       "import": "Importēt",
       "reset": "Atiestatīt"
@@ -125,6 +125,9 @@
   "date": {
     "settings": {
       "day_of_week": "Nedēļas diena",
+      "display": {
+        "description": "Rādīšanas iestatījumi un formāts izvēlētajam datuma veidam"
+      },
       "long_format": "Garais formāts",
       "ordinal": "Datums ar kārtas skaitli",
       "short_format": "Īsais formāts",
@@ -145,7 +148,6 @@
           "short": "Īss"
         }
       },
-      "type_settings": "Rādīšanas iestatījumi un formāts izvēlētajam datuma veidam",
       "week_number": "Nedēļas numurs"
     },
     "widget": {
@@ -154,27 +156,27 @@
   },
   "greeting": {
     "settings": {
-      "add_event": "Pievienot notikumu",
-      "additional": "Iestatījumi sveiciena attēlošanai",
       "birthday": {
+        "age": "Dzimšanas dienas vecums",
+        "date": "Dzimšanas dienas datums",
         "description": "Rādīt apsveikumu dzimšanas dienā, kad tā pienāk",
         "title": "Dzimšanas diena"
       },
-      "birthday_age": "Dzimšanas dienas vecums",
-      "birthday_date": "Dzimšanas dienas datums",
-      "custom": "Pielāgoti notikumi",
-      "default": "Noklusējuma sveiciena ziņojums",
-      "enable_events": "Rādīt ziņojumus īpašās dienās",
-      "event_name": "Notikuma nosaukums",
+      "default_message": "Noklusējuma sveiciena ziņojums",
+      "description": "Iestatījumi sveiciena attēlošanai",
       "events": {
+        "add": "Pievienot notikumu",
+        "custom": "Pielāgoti notikumi",
         "description": "Kontrolējiet notikumus Mue, piemēram, dzimšanas dienas.",
+        "empty": {
+          "description": "Pievienojiet dažus notikumus",
+          "title": "Nav notikumu"
+        },
+        "enable": "Rādīt ziņojumus īpašās dienās",
+        "name": "Notikuma nosaukums",
         "title": "Notikumi"
       },
       "name": "Vārds sveicienam",
-      "no_events": {
-        "description": "Pievienojiet dažus notikumus",
-        "title": "Nav notikumu"
-      },
       "title": "Sveiciens"
     },
     "widget": {
@@ -188,9 +190,14 @@
     }
   },
   "marketplace": {
-    "all": "Visi",
     "by": "autors {author}",
-    "collections": "Kolekcijas",
+    "categories": {
+      "all": "Visi",
+      "collections": "Kolekcijas",
+      "photo_packs": "Fotogrāfiju pakotnes",
+      "preset_settings": "Iepriekš iestatīti iestatījumi",
+      "quote_packs": "Citātu pakotnes"
+    },
     "library": {
       "added": "Pievienots",
       "check_updates": "Pārbaudīt atjauninājumus",
@@ -212,7 +219,7 @@
       },
       "sort": {
         "options": {
-          "a_z": "Alfabētiski (A-Z)",
+          "name_asc": "Alfabētiski (A-Z)",
           "newest": "Instalēts (Jaunākais)"
         },
         "title": "Kārtot"
@@ -222,25 +229,26 @@
     "offline": {
       "description": "Lūdzu, izveidojiet savienojumu ar internetu",
       "title": "Izskatās, ka esat bezsaistē"
-    },
-    "photo_packs": "Fotogrāfiju pakotnes",
-    "preset_settings": "Iepriekš iestatīti iestatījumi",
-    "quote_packs": "Citātu pakotnes"
+    }
   },
   "message": {
     "settings": {
       "add": "Pievienot ziņojumu",
-      "add_some": "Turpiniet un pievienojiet dažus.",
       "content": "Ziņojuma saturs",
+      "empty": {
+        "description": "Turpiniet un pievienojiet dažus.",
+        "title": "Nav ziņojumu"
+      },
       "messages": "Ziņojumi",
-      "no_messages": "Nav ziņojumu",
       "title": "Ziņojums"
     }
   },
   "navbar": {
     "settings": {
-      "additional": "Modificēt navigācijas joslas stilu un kuras pogas vēlaties rādīt",
-      "apps_description": "Izveidojiet saīsni uz citām bieži lietotajām vietnēm.",
+      "apps": {
+        "description": "Izveidojiet saīsni uz citām bieži lietotajām vietnēm."
+      },
+      "description": "Modificēt navigācijas joslas stilu un kuras pogas vēlaties rādīt",
       "hover": "Rādīt tikai, kad kursors ir virs",
       "notes": "Piezīmes",
       "refresh": {
@@ -256,30 +264,27 @@
     },
     "widget": {
       "apps": {
-        "no_apps": "Nav atrasta neviena lietotnes saite",
+        "empty": "Nav atrasta neviena lietotnes saite",
         "title": "Lietotnes"
       },
+      "maximise": "Maksimizēt",
       "notes": {
         "placeholder": "Rakstiet šeit",
         "title": "Piezīmes"
       },
+      "refresh": "Atsvaidzināt",
       "todo": {
-        "add": "Pievienot",
-        "no_todos": "Nav darāmo lietu",
+        "empty": "Nav darāmo lietu",
         "pin": "Piespraust",
         "title": "Darāmo lietu saraksts"
-      },
-      "tooltips": {
-        "refresh": "Atsvaidzināt"
       }
     }
   },
   "quicklinks": {
     "settings": {
       "add_link": "Pievienot saiti",
-      "additional": "Papildu iestatījumi ātro saišu attēlošanai un funkcijām",
-      "edit": "Rediģēt",
-      "no_quicklinks": "Nav ātro saišu",
+      "description": "Papildu iestatījumi ātro saišu attēlošanai un funkcijām",
+      "empty": "Nav ātro saišu",
       "open_new": "Atvērt jaunā cilnē",
       "style": {
         "options": {
@@ -297,7 +302,6 @@
       "tooltip": "Rīka padoms"
     },
     "widget": {
-      "add": "Pievienot",
       "edit": "Rediģēt saiti",
       "name": "Nosaukums",
       "new": "Jauna saite",
@@ -307,7 +311,6 @@
   "quote": {
     "settings": {
       "add": "Pievienot citātu",
-      "additional": "Citi iestatījumi citātu logrīka stila pielāgošanai",
       "author": "Autors",
       "author_details": "Rādīt autora detaļas",
       "author_img": "Rādīt autora attēlu",
@@ -322,8 +325,11 @@
         "description": "Iestatiet savus pielāgotos citātus",
         "title": "Pielāgots citāts"
       },
-      "no_quotes": "Nav citātu",
-      "source_description": "Izvēlieties, no kurienes iegūt citātus",
+      "description": "Citi iestatījumi citātu logrīka stila pielāgošanai",
+      "empty": "Nav citātu",
+      "source": {
+        "description": "Izvēlieties, no kurienes iegūt citātus"
+      },
       "title": "Citāts"
     },
     "widget": {
@@ -335,30 +341,34 @@
   },
   "search": {
     "settings": {
-      "additional": "Papildu opcijas meklēšanas logrīka attēlošanai un funkcionalitātei",
+      "description": "Papildu opcijas meklēšanas logrīka attēlošanai un funkcionalitātei",
       "focus": "Fokuss cilnes atvēršanā",
       "title": "Meklēšana",
       "voice_search": "Balss meklēšana"
     },
     "widget": {
-      "placeholder": "Meklēt"
+      "label": "Meklēt"
     }
   },
   "settings": {
     "about": {
-      "contact_us": "Sazināties ar mums",
+      "contact": {
+        "form": "Forma",
+        "title": "Sazināties ar mums"
+      },
       "contributors": "Atbalstītāji",
       "curators": "Paplašinājumu veidotāji",
-      "form_button": "Forma",
       "no_supporters": "Pašlaik nav Mue atbalstītāju",
       "photographers": "Fotogrāfi",
       "resources_used": {
         "bg_images": "Bezsaistes fona attēli",
         "title": "Izmantotie resursi"
       },
-      "support_description": "Tā kā Mue ir pilnīgi bezmaksas, mēs paļaujamies uz ziedojumiem, lai segtu serveru rēķinus un finansētu izstrādi",
-      "support_donate": "Ziedot",
-      "support_mue": "Atbalstīt Mue",
+      "support": {
+        "description": "Tā kā Mue ir pilnīgi bezmaksas, mēs paļaujamies uz ziedojumiem, lai segtu serveru rēķinus un finansētu izstrādi",
+        "donate": "Ziedot",
+        "title": "Atbalstīt Mue"
+      },
       "supporters": "Atbalstītāji",
       "title": "Par",
       "version": {
@@ -378,7 +388,6 @@
         "description": "Pielāgojiet Mue stilu sev ar kaskādes stila lapām (CSS).",
         "title": "Pielāgots CSS"
       },
-      "custom_js": "Pielāgots JS",
       "customisation": "Pielāgošana",
       "data": {
         "description": "Pārvaldiet savus datus Mue.",
@@ -394,8 +403,7 @@
         "description": "Datu iestatījumi ir atspējoti priekšskatījuma režīmā. Lūdzu, izejiet no priekšskatījuma režīma, lai izmantotu šo funkciju.",
         "title": "Datu iestatījumi atspējoti"
       },
-      "reset_modal": {
-        "cancel": "Atcelt",
+      "reset": {
         "information": "Tas izdzēsīs visus datus. Ja vēlaties saglabāt savus datus un preferences, lūdzu, vispirms eksportējiet tos.",
         "question": "Vai vēlaties atiestatīt Mue?",
         "title": "BRĪDINĀJUMS"
@@ -461,10 +469,11 @@
       "warning": "Šie iestatījumi nav pilnībā pārbaudīti/ieviesti un var nedarboties pareizi!"
     },
     "header": {
-      "enabled": "Izvēlieties, vai rādīt šo logrīku",
       "more_info": "Vairāk informācijas",
       "report_issue": "Ziņot par problēmu",
-      "size": "Slīdnis, lai kontrolētu logrīka izmēru"
+      "size": {
+        "description": "Slīdnis, lai kontrolētu logrīka izmēru"
+      }
     },
     "language": {
       "quote": "Citātu valoda",
@@ -483,14 +492,12 @@
   },
   "stats": {
     "settings": {
-      "achievement_unlocked": "Sasniegums atbloķēts: {name}",
       "achievements": "Sasniegumi",
-      "clear_modal": {
+      "clear": {
         "information": "Tas notīrīs visus sasniegumus un lietošanas statistiku.",
         "question": "Vai vēlaties notīrīt savu statistiku?"
       },
-      "locked": "Bloķēts",
-      "sections": {
+      "counters": {
         "addons_installed": "Paplašinājumi instalēti",
         "backgrounds_downloaded": "Foni lejupielādēti",
         "backgrounds_favourited": "Foni pievienoti izlasei",
@@ -499,6 +506,7 @@
         "settings_changed": "Iestatījumi mainīti",
         "tabs_opened": "Atvērtas cilnes"
       },
+      "locked": "Bloķēts",
       "title": "Statistika",
       "unlocked": "{count} Atbloķēts",
       "usage": "Lietošanas statistika"
@@ -533,21 +541,22 @@
         "title": "Veids"
       },
       "vertical_clock": {
-        "change_hour_colour": "Mainīt stundu teksta krāsu",
-        "change_minute_colour": "Mainīt minūšu teksta krāsu",
-        "change_second_colour": "Mainīt sekunžu teksta krāsu",
+        "hour_colour": "Mainīt stundu teksta krāsu",
+        "minute_colour": "Mainīt minūšu teksta krāsu",
+        "second_colour": "Mainīt sekunžu teksta krāsu",
         "title": "Vertikālais pulkstenis"
       }
     }
   },
   "toasts": {
+    "achievement_unlocked": "Sasniegums atbloķēts: {name}",
     "error": "Kaut kas nogāja greizi",
     "imported": "Veiksmīgi importēts",
     "installed": "Veiksmīgi instalēts",
     "link_copied": "Saite nokopēta",
     "no_storage": "Nepietiek atmiņas",
-    "notes": "Piezīmes nokopētas",
-    "quote": "Citāts nokopēts",
+    "notes_copied": "Piezīmes nokopētas",
+    "quote_copied": "Citāts nokopēts",
     "reset": "Veiksmīgi atiestatīts",
     "stats_reset": "Statistika atiestatīta",
     "uninstalled": "Veiksmīgi noņemts"
@@ -570,7 +579,9 @@
         "wind_direction": "Vēja virziens",
         "wind_speed": "Vēja ātrums"
       },
-      "location": "Atrašanās vieta",
+      "location": {
+        "title": "Atrašanās vieta"
+      },
       "temp_format": {
         "options": {
           "celsius": "Celsija",

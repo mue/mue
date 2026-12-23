@@ -21,7 +21,7 @@ export function Notes() {
   const copy = () => {
     postEvent('feature', 'Notes copied');
     navigator.clipboard.writeText(notes);
-    toast(t('toasts.notes'));
+    toast(t('toasts.notes_copied'));
   };
 
   const download = () => {

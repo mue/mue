@@ -4,8 +4,8 @@
     "critical_error": {
       "details": "Error details",
       "message": "The new tab page could not be loaded. Please uninstall the extension and try again.",
-      "report_button": "Report Issue",
-      "sent_successfully": "Sent Successfully",
+      "report": "Report issue",
+      "sent": "Sent successfully",
       "support_discord": "Support Discord",
       "title": "A critical error has occurred"
     },
@@ -18,11 +18,11 @@
     "tab_error": {
       "message": "Failed to load this component of Mue",
       "refresh": "Refresh",
-      "report_error": "Send Error Report",
+      "report": "Send error report",
       "sent": "Sent!",
       "title": "Error"
     },
-    "tab_name": "New Tab",
+    "tab_name": "New tab",
     "tabs": {
       "discover": "Discover",
       "library": "Library",
@@ -33,10 +33,7 @@
     "settings": {
       "api": {
         "description": "Options for getting an image from an external service (API)",
-        "title": "API Settings"
-      },
-      "buttons": {
-        "view": "Maximise"
+        "title": "API settings"
       },
       "categories": "Categories",
       "categories_unavailable": "Categories can't be loaded right now",
@@ -52,7 +49,7 @@
           "amount": "Filter amount",
           "options": {
             "contrast": "Contrast",
-            "grayscale": "Grayscale",
+            "grayscale": "Greyscale",
             "invert": "Invert",
             "saturate": "Saturate",
             "sepia": "Sepia"
@@ -61,19 +58,19 @@
         },
         "title": "Effects"
       },
-      "explore_all": "Explore All",
+      "explore_all": "Explore all",
       "frequency": {
         "description": "How often the background changes",
-        "title": "Update Frequency"
+        "title": "Update frequency"
       },
-      "installed_packs": "Installed Photo Packs",
+      "installed_packs": "Installed photo packs",
       "map_crosshair": "Use crosshair marker on location map",
       "photo_information": "Show photo information",
-      "photo_pack_settings": {
+      "photo_pack": {
         "disabled": "Disabled",
         "enabled": "Enabled",
         "incomplete": "Configuration incomplete: {fields}",
-        "refresh_photos": "Refresh Photos",
+        "refresh_photos": "Refresh photos",
         "required": "{field} is required"
       },
       "show_map": "Show location map on photo information if available",
@@ -92,63 +89,70 @@
         "collection_placeholder": "e.g. 123456, 654321",
         "custom": {
           "description": "Select images from your local computer",
-          "title": "Custom Images"
+          "title": "Custom images"
         },
         "custom_background": "Custom background",
         "custom_colour": "Custom background colour",
         "delete": "Delete",
-        "delete_selected": "Delete {count} Selected",
+        "delete_selected": "Delete {count} selected",
         "description": "Select where to get background images from",
         "deselect_all": "Deselect all",
         "disabled": "Disabled",
         "drop_to_upload": "Drop to upload",
-        "folder_name": "Folder Name",
-        "folder_placeholder": "Leave empty for no folder",
         "formats": "Available formats: {list}",
         "get_more": "Get more",
         "image_count_one": "{count} image",
         "image_count_other": "{count} images",
         "image_url": "Image URL",
-        "images": "images",
         "loop_video": "Loop video",
         "mute_video": "Mute video",
         "pack_count_one": "{count} pack",
         "pack_count_other": "{count} packs",
-        "persistent_storage_denied": "Persistent storage denied - images may be cleared if storage is low",
-        "persistent_storage_error": "Could not request persistent storage",
-        "persistent_storage_granted": "Persistent storage granted - your images are protected from eviction",
-        "persistent_storage_tooltip": "Request persistent storage to prevent browser from automatically clearing your images",
+        "persistent_storage": {
+          "denied": "Persistent storage denied - images may be cleared if storage is low",
+          "error": "Could not request persistent storage",
+          "granted": "Persistent storage granted - your images are protected from eviction",
+          "tooltip": "Request persistent storage to prevent browser from automatically clearing your images"
+        },
         "photo_count_one": "{count} photo",
         "photo_count_other": "{count} photos",
         "protect_images": "Protect images",
         "quality": {
           "options": {
-            "datasaver": "Data Saver",
-            "high": "High Quality",
-            "normal": "Normal Quality",
+            "datasaver": "Data saver",
+            "high": "High quality",
+            "normal": "Normal quality",
             "original": "Original"
           },
           "title": "Quality"
         },
-        "remove": "Remove Image",
-        "select": "Or Select",
+        "remove": "Remove image",
+        "select": "Or select",
         "select_all": "Select all",
         "selected": "{count} selected",
         "show_next": "Show the next image",
         "show_previous": "Show the previous image",
         "sort": {
-          "date_newest": "Date Added (Newest)",
-          "date_oldest": "Date Added (Oldest)",
-          "name_asc": "Name (A-Z)",
-          "name_desc": "Name (Z-A)",
-          "size_large": "File Size (Largest)",
-          "size_small": "File Size (Smallest)"
+          "options": {
+            "date_newest": "Date added (newest)",
+            "date_oldest": "Date added (oldest)",
+            "name_asc": "Name (A-Z)",
+            "name_desc": "Name (Z-A)",
+            "size_large": "File size (largest)",
+            "size_small": "File size (smallest)"
+          }
         },
-        "storage_current": "Current usage: {used} of {total} ({percent}%)",
-        "storage_description": "Mue uses browser storage to save your custom images. The current limit is approximately 4.85MB for all settings and images combined.",
-        "storage_info": "Storage Information",
-        "tag_description": "Add {count} images to a folder (optional)",
-        "tag_images": "Tag Images",
+        "storage": {
+          "current": "Current usage: {used} of {total} ({percent}%)",
+          "description": "Mue uses browser storage to save your custom images. The current limit is approximately 4.85MB for all settings and images combined.",
+          "title": "Storage information"
+        },
+        "tag": {
+          "description": "Add {count} images to a folder (optional)",
+          "folder_name": "Folder name",
+          "folder_placeholder": "Leave empty for no folder",
+          "title": "Tag images"
+        },
         "title": "Source",
         "unnamed": "Unnamed",
         "upload": "Upload",
@@ -156,7 +160,7 @@
       },
       "suggested_packs": {
         "description": "Trending packs you might like",
-        "title": "Suggested Photo Packs"
+        "title": "Suggested photo packs"
       },
       "title": "Background",
       "transition": "Fade-in transition",
@@ -170,26 +174,25 @@
         "title": "Type"
       },
       "unsplash": {
+        "collection_id": "Collection ID(s)",
         "description": "Select the collection(s) you want to use for your background",
-        "id": {
-          "title": "Collection ID(s)"
-        },
-        "title": "Unsplash Collection(s)"
+        "title": "Unsplash collection(s)"
       }
     },
     "widget": {
-      "add_images_button": "Add images",
       "camera": "Camera",
       "category": "Category",
-      "confirm": "Confirm",
       "credit": "Photo by",
       "download": "Download",
       "downloads": "Downloads",
-      "exclude": "Don't show again",
-      "exclude_confirm": "Are you sure you don't want to see this image again?\nNote: if you don't like \"{category}\" images, you can deselect the category in the background source settings.",
+      "exclude": {
+        "question": "Are you sure you don't want to see this image again?\nNote: if you don't like \"{category}\" images, you can deselect the category in the background source settings.",
+        "title": "Don't show again"
+      },
       "likes": "Likes",
       "location": "Location",
       "no_images": {
+        "button": "Add images",
         "description": "Add custom images in the background settings",
         "title": "No custom images"
       },
@@ -199,8 +202,10 @@
   },
   "common": {
     "actions": {
+      "add": "Add",
       "cancel": "Cancel",
       "close": "Close",
+      "confirm": "Confirm",
       "continue": "Continue",
       "default": "Default",
       "edit": "Edit",
@@ -217,7 +222,7 @@
     },
     "appearance": {
       "color": {
-        "title": "Text Colour"
+        "title": "Text colour"
       },
       "font": {
         "custom": "Custom font",
@@ -225,19 +230,19 @@
           "italic": "Italic",
           "normal": "Normal",
           "oblique": "Oblique",
-          "title": "Font Style"
+          "title": "Font style"
         },
         "title": "Font",
         "weight": {
           "bold": "Bold",
-          "extra_bold": "Extra-Bold",
-          "extra_light": "Extra Light",
+          "extra_bold": "Extra bold",
+          "extra_light": "Extra light",
           "light": "Light",
           "medium": "Medium",
           "normal": "Normal",
-          "semi_bold": "Semi-Bold",
+          "semi_bold": "Semi bold",
           "thin": "Thin",
-          "title": "Font Weight"
+          "title": "Font weight"
         }
       },
       "title": "Appearance"
@@ -260,15 +265,20 @@
       "navigate_to": "Navigate to {item}"
     },
     "view_mode": {
-      "grid": "Grid view",
-      "list": "List view"
+      "options": {
+        "grid": "Grid view",
+        "list": "List view"
+      }
     }
   },
   "date": {
     "settings": {
       "day_of_week": "Day of week",
+      "display": {
+        "description": "Display settings and format for the selected date type"
+      },
       "long_format": "Long format",
-      "ordinal": "Date nth",
+      "ordinal": "Ordinal suffix (1st, 2nd)",
       "short_format": "Short format",
       "short_separator": {
         "options": {
@@ -287,7 +297,6 @@
           "short": "Short"
         }
       },
-      "type_settings": "Display settings and format for the selected date type",
       "week_number": "Week number"
     },
     "widget": {
@@ -296,8 +305,6 @@
   },
   "greeting": {
     "settings": {
-      "add_event": "Add Event",
-      "additional": "Settings for the greeting display",
       "appearance": {
         "color": {
           "description": "Change the colour of the greeting text"
@@ -314,24 +321,26 @@
         }
       },
       "birthday": {
+        "age": "Birthday age",
+        "date": "Birthday date",
         "description": "Show a Happy Birthday message when it is your birthday",
         "title": "Birthday"
       },
-      "birthday_age": "Birthday age",
-      "birthday_date": "Birthday date",
-      "custom": "Custom events",
-      "default": "Default greeting message",
-      "enable_events": "Show messages on special days",
-      "event_name": "Event Name",
+      "default_message": "Default greeting message",
+      "description": "Settings for the greeting display",
       "events": {
+        "add": "Add event",
+        "custom": "Custom events",
         "description": "Control events on Mue such as birthdays.",
+        "empty": {
+          "description": "Add some events",
+          "title": "No events"
+        },
+        "enable": "Show messages on special days",
+        "name": "Event name",
         "title": "Events"
       },
       "name": "Name for greeting",
-      "no_events": {
-        "description": "Add Some Events",
-        "title": "No Events"
-      },
       "title": "Greeting"
     },
     "widget": {
@@ -345,22 +354,25 @@
     }
   },
   "marketplace": {
-    "all": "All",
     "by": "by {author}",
-    "collections": "Collections",
+    "categories": {
+      "all": "All",
+      "collections": "Collections",
+      "photo_packs": "Photo packs",
+      "preset_settings": "Preset settings",
+      "quote_packs": "Quote packs"
+    },
     "library": {
       "added": "Added",
       "check_updates": "Check for updates",
-      "create": {
-        "title": "Create"
-      },
+      "create": "Create",
       "empty": {
         "description": "No addons are installed",
         "title": "Empty"
       },
-      "get_some": "Get Some",
+      "get_some": "Get some",
       "no_updates": "No updates available",
-      "recently_updated": "Recently Updated",
+      "recently_updated": "Recently updated",
       "remove_all": "Remove all addons",
       "sideload": {
         "errors": {
@@ -376,9 +388,9 @@
       },
       "sort": {
         "options": {
-          "a_z": "Name (A-Z)",
-          "newest": "Recently Added",
-          "z_a": "Name (Z-A)"
+          "name_asc": "Name (A-Z)",
+          "name_desc": "Name (Z-A)",
+          "newest": "Recently added"
         },
         "title": "Sort"
       },
@@ -388,25 +400,26 @@
       "description": "Please connect to the internet",
       "title": "Looks like you're offline"
     },
-    "photo_packs": "Photo Packs",
-    "preset_settings": "Preset Settings",
-    "quote_packs": "Quote Packs",
     "title": "Marketplace"
   },
   "message": {
     "settings": {
       "add": "Add message",
-      "add_some": "Go ahead and add some.",
-      "content": "Message Content",
+      "content": "Message content",
+      "empty": {
+        "description": "Go ahead and add some.",
+        "title": "No messages"
+      },
       "messages": "Messages",
-      "no_messages": "No messages",
       "title": "Message"
     }
   },
   "navbar": {
     "settings": {
-      "additional": "Modify navbar style and which buttons you want to display",
-      "apps_description": "Create a shortcut of your other commonly used websites.",
+      "apps": {
+        "description": "Create a shortcut of your other commonly used websites."
+      },
+      "description": "Modify navbar style and which buttons you want to display",
       "hover": "Only display on hover",
       "notes": "Notes",
       "refresh": {
@@ -418,79 +431,101 @@
         "title": "Refresh"
       },
       "title": "Navbar",
-      "widgets": "Navbar Widgets"
+      "widgets": "Navbar widgets"
     },
     "widget": {
       "apps": {
-        "no_apps": "No app links found",
+        "empty": "No app links found",
         "title": "Apps"
       },
+      "maximise": "Maximise",
       "notes": {
         "export_filename": "mue-notes.txt",
         "placeholder": "Type here",
         "title": "Notes"
       },
+      "refresh": "Refresh",
       "todo": {
-        "add": "Add",
         "done": "Done",
-        "no_todos": "No Todos",
+        "empty": "No todos",
         "pin": "Pin",
         "title": "Todo"
-      },
-      "tooltips": {
-        "refresh": "Refresh"
       }
     }
   },
   "quicklinks": {
+    "icon_type": {
+      "options": {
+        "auto": "Auto-detect",
+        "custom_url": "Custom URL",
+        "emoji": "Emoji",
+        "letter": "Letter avatar",
+        "upload": "Upload image"
+      },
+      "title": "Icon type"
+    },
     "settings": {
-      "add_link": "Add Link",
-      "additional": "Additional settings for quick links display and functions",
+      "add_link": "Add link",
       "appearance": {
-        "description": "Customize style and layout of quick links",
+        "description": "Customise style and layout of quick links",
         "title": "Appearance"
       },
       "bookmark_sync": {
         "automatic": {
           "description": "Automatically sync browser bookmarks to quick links",
-          "title": "Bookmark Sync"
+          "title": "Automatic sync"
         },
+        "button": "Sync bookmarks",
         "description": "Import and sync browser bookmarks",
-        "title": "Bookmark Sync"
+        "direction": {
+          "options": {
+            "import_only": "Import only",
+            "two_way": "Two-way sync"
+          },
+          "title": "Sync direction"
+        },
+        "enable": "Enable bookmark sync",
+        "error": "Error: {message}",
+        "manual": {
+          "description": "Manually sync bookmarks now",
+          "title": "Manual sync"
+        },
+        "permission_denied": "Permission denied",
+        "success": "Synced: {imported} imported, {updated} updated, {removed} removed",
+        "sync_now": "Sync now",
+        "syncing": "Syncing...",
+        "title": "Bookmark sync"
       },
-      "collapsible_groups": "Collapsible Groups",
-      "custom_icons_enabled": "Allow Custom Icon Uploads",
+      "description": "Additional settings for quick links display and functions",
       "display": {
-        "description": "Configure tooltips and tab behavior",
+        "description": "Configure tooltips and tab behaviour",
         "title": "Display"
       },
-      "edit": "Edit",
-      "enable_bookmark_sync": "Enable Bookmark Sync",
-      "enable_grouping": "Enable Grouping",
-      "grid_columns": "Grid Columns",
-      "grid_columns_auto": "Auto",
-      "grid_rows": "Grid Rows",
-      "group": "Group",
+      "empty": "No quick links",
+      "grid": {
+        "auto": "Auto",
+        "columns": "Grid columns",
+        "rows": "Grid rows"
+      },
       "grouping": {
-        "description": "Organize quick links into groups",
+        "collapsible": "Collapsible groups",
+        "description": "Organise quick links into groups",
+        "enable": "Enable grouping",
+        "group": "Group",
+        "manage": "Manage groups",
+        "none": "No group",
+        "show_headers": "Show group headers",
         "title": "Groups"
       },
       "icon_settings": {
-        "description": "Configure icon behavior and fallbacks",
-        "title": "Icon Settings"
-      },
-      "icon_type": {
-        "options": {
-          "auto": "Auto-detect",
-          "custom_upload": "Upload Image",
-          "custom_url": "Custom URL",
-          "emoji": "Emoji",
-          "letter": "Letter Avatar"
-        },
-        "title": "Icon Type"
+        "allow_uploads": "Allow custom icon uploads",
+        "description": "Configure icon behaviour and fallbacks",
+        "primary_source": "Primary icon source",
+        "title": "Icon settings",
+        "upload": "Upload icon"
       },
       "layout": {
-        "description": "Configure grid layout and organization",
+        "description": "Configure grid layout and organisation",
         "title": "Layout"
       },
       "layout_mode": {
@@ -500,70 +535,36 @@
           "flex": "Flexible",
           "grid": "Grid"
         },
-        "title": "Layout Mode"
+        "title": "Layout mode"
       },
-      "manage_groups": "Manage Groups",
-      "manual_sync": {
-        "description": "Manually sync bookmarks now",
-        "title": "Manual Sync"
-      },
-      "no_group": "No Group",
-      "no_quicklinks": "No quick links",
       "open_new": "Open in new tab",
-      "organization": {
-        "description": "Organize links into groups",
-        "title": "Organization"
+      "organisation": {
+        "description": "Organise links into groups",
+        "title": "Organisation"
       },
-      "permission_denied": "Permission denied",
-      "primary_icon_source": "Primary Icon Source",
-      "show_group_headers": "Show Group Headers",
       "style": {
         "options": {
           "icon": "Icon",
           "metro": "Metro",
-          "text_only": "Text Only"
+          "text_only": "Text only"
         },
         "title": "Style"
       },
       "styling": {
-        "description": "Customise Quick Links appearance",
+        "description": "Customise how quick links look",
         "title": "Styling"
       },
-      "sync_bookmarks_button": "Sync Bookmarks",
-      "sync_direction": {
-        "options": {
-          "import_only": "Import Only",
-          "two_way": "Two-Way Sync"
-        },
-        "title": "Sync Direction"
-      },
-      "sync_error": "Error: {message}",
-      "sync_now": "Sync Now",
-      "sync_success": "Synced: {imported} imported, {updated} updated, {removed} removed",
-      "syncing": "Syncing...",
       "text_only": "Show text only",
-      "title": "Quick Links",
-      "tooltip": "Tooltip",
-      "upload_icon": "Upload Icon"
+      "title": "Quick links",
+      "tooltip": "Tooltip"
     },
     "widget": {
-      "add": "Add",
-      "edit": "Edit Link",
+      "edit": "Edit link",
       "icon_error": "Icon must be a valid URL",
-      "icon_type": {
-        "label": "Icon Type",
-        "options": {
-          "auto": "Auto-detect Icon",
-          "custom_url": "Custom Icon URL",
-          "emoji": "Emoji",
-          "letter": "Letter Avatar",
-          "upload": "Upload Icon"
-        }
-      },
       "icon_url_placeholder": "https://example.com/icon.png",
       "name": "Name",
       "name_placeholder": "Enter link name (optional)",
-      "new": "New Link",
+      "new": "New link",
       "suggested": "Suggested: {name}",
       "url": "URL",
       "url_error": "Must provide URL",
@@ -573,7 +574,6 @@
   "quote": {
     "settings": {
       "add": "Add quote",
-      "additional": "Other settings to customise the style of the quote widget",
       "appearance": {
         "color": {
           "description": "Change the colour of the quote text"
@@ -603,42 +603,53 @@
         "description": "Set your own custom quotes",
         "title": "Custom quote"
       },
-      "explore_all": "Explore All",
+      "description": "Other settings to customise the style of the quote widget",
+      "empty": "No quotes",
+      "explore_all": "Explore all",
       "frequency": {
         "description": "How often the quote changes",
-        "title": "Update Frequency"
+        "title": "Update frequency"
       },
-      "get_more": "Get More",
-      "installed_packs": "Installed Quote Packs",
-      "no_quotes": "No quotes",
+      "get_more": "Get more",
+      "installed_packs": "Installed quote packs",
       "quote_count_one": "{count} quote",
       "quote_count_other": "{count} quotes",
-      "source_description": "Choose where to get quotes from",
+      "source": {
+        "description": "Choose where to get quotes from"
+      },
       "suggested_packs": {
         "description": "Trending packs you might like",
-        "title": "Suggested Quote Packs"
+        "title": "Suggested quote packs"
       },
       "title": "Quote"
     },
     "widget": {
-      "author_info_aria": "Learn about the author of the quote.",
+      "author_info_label": "Learn about the author of the quote.",
       "copy": "Copy",
       "favourite": "Favourite",
       "info": {
         "occupation": "Occupation",
-        "original_author": "Original Author",
-        "source": "Source",
-        "source_custom": "Custom Quote",
-        "source_offline": "Offline Mode",
-        "source_pack": "Quote Pack",
-        "source_unknown": "Unknown",
-        "title": "Quote Information",
-        "type": "Type",
-        "type_custom": "Custom",
-        "type_offline": "Offline",
-        "type_pack": "Quote Pack",
-        "type_unknown": "Unknown",
-        "view_article": "View Article",
+        "original_author": "Original author",
+        "source": {
+          "options": {
+            "custom": "Custom quote",
+            "offline": "Offline mode",
+            "pack": "Quote pack",
+            "unknown": "Unknown"
+          },
+          "title": "Source"
+        },
+        "title": "Quote information",
+        "type": {
+          "options": {
+            "custom": "Custom",
+            "offline": "Offline",
+            "pack": "Quote pack",
+            "unknown": "Unknown"
+          },
+          "title": "Type"
+        },
+        "view_article": "View article",
         "warning": "The author's image, occupation and wikipedia page are automatically sourced from Wikipedia and Wikidata and may not always be accurate.",
         "wikipedia": "Wikipedia"
       },
@@ -648,28 +659,31 @@
   },
   "search": {
     "settings": {
-      "additional": "Additional options for search widget display and functionality",
-      "chrome_policy": "Search Engine Selection Removed",
-      "chrome_policy_warning": "In version 7.2, the ability to choose your search engine within Mue was removed to comply with new Chrome Web Store guidelines. Mue now uses your browser's default search engine. You can change this in Chrome Settings.",
+      "chrome_policy": {
+        "description": "In version 7.2, the ability to choose your search engine within Mue was removed to comply with new Chrome Web Store guidelines. Mue now uses your browser's default search engine. You can change this in Chrome Settings.",
+        "title": "Search engine selection removed"
+      },
+      "description": "Additional options for search widget display and functionality",
       "focus": "Focus on tab open",
       "title": "Search",
       "voice_search": "Voice search"
     },
     "widget": {
       "label": "Search",
-      "placeholder": "Search",
-      "voice": "Microphone Search"
+      "voice": "Voice search"
     }
   },
   "settings": {
     "about": {
-      "authors": "The Mue Authors",
-      "contact_us": "Contact Us",
+      "contact": {
+        "form": "Form",
+        "title": "Contact us"
+      },
       "contributors": "Contributors",
       "copyright": "Copyright {startYear}-{currentYear}",
       "curators": "Add-on creators",
-      "form_button": "Form",
-      "image_count": "{count} images",
+      "image_count_one": "{count} image",
+      "image_count_other": "{count} images",
       "license": "Licensed under the BSD-3-Clause License",
       "no_supporters": "There are currently no Mue supporters",
       "photographers": "Photographers",
@@ -682,15 +696,17 @@
         "email": "Email",
         "twitter": "X (Twitter)"
       },
-      "support_description": "As Mue is entirely free, we rely on donations to cover the server bills and fund development",
-      "support_donate": "Donate",
-      "support_mue": "Support Mue",
+      "support": {
+        "description": "As Mue is entirely free, we rely on donations to cover the server bills and fund development",
+        "donate": "Donate",
+        "title": "Support Mue"
+      },
       "supporters": "Supporters",
       "title": "About",
       "version": {
         "checking_update": "Checking for update",
         "error": {
-          "description": "An error occured",
+          "description": "An error occurred",
           "title": "Failed to get update information"
         },
         "no_update": "No update available",
@@ -704,7 +720,6 @@
         "description": "Make Mue's styling customised to you with Cascading Style Sheets (CSS).",
         "title": "Custom CSS"
       },
-      "custom_js": "Custom JS",
       "customisation": "Customisation",
       "data": {
         "description": "Manage your data on Mue.",
@@ -714,7 +729,7 @@
       "experimental_warning": "Please note that the Mue team cannot provide support if you have experimental mode on. Please disable it first and see if the issue continues to occur before contacting support.",
       "marketplace_img_proxy": {
         "description": "Proxy marketplace and photo pack images through DuckDuckGo for enhanced privacy. Useful if Imgur is blocked in your region.",
-        "title": "Use DuckDuckGo Image Proxy"
+        "title": "Use DuckDuckGo image proxy"
       },
       "offline_mode": {
         "description": "When enabled, all requests to online services will be disabled.",
@@ -722,13 +737,12 @@
       },
       "preview_data_disabled": {
         "description": "Data settings are disabled in preview mode. Please exit preview mode to use this feature.",
-        "title": "Data Settings Disabled"
+        "title": "Data settings disabled"
       },
-      "reset_modal": {
-        "cancel": "Cancel",
+      "reset": {
         "information": "This will delete all data. If you wish to keep your data and preferences, please export them first.",
         "question": "Do you want to reset Mue?",
-        "title": "WARNING"
+        "title": "Warning"
       },
       "sync": {
         "description": "Keep your preferences the same in every browser signed in to your account. If settings have already been synced from another device, they replace the ones here.",
@@ -741,7 +755,7 @@
       "timezone": {
         "automatic": "Automatic",
         "description": "Choose a timezone from the list instead of the automatic default from your computer",
-        "title": "Time Zone"
+        "title": "Time zone"
       },
       "title": "Advanced"
     },
@@ -759,20 +773,12 @@
           "title": "Widget text shadow"
         },
         "title": "Accessibility",
-        "toast_duration": "Toast Duration",
-        "widget_zoom": "Widget Zoom"
+        "toast_duration": "Toast duration",
+        "widget_zoom": "Widget zoom"
       },
       "settings_font": {
-        "custom": "Custom font",
         "description": "Change the font used for the settings modal",
-        "google": "Import from Google Fonts",
-        "style": {
-          "title": "Font style"
-        },
-        "title": "Settings Font",
-        "weight": {
-          "title": "Font weight"
-        }
+        "title": "Settings font"
       },
       "style": {
         "description": "Choose between the two styles, legacy (enabled for pre 7.0 users) and our slick modern styling.",
@@ -780,7 +786,7 @@
           "legacy": "Legacy",
           "new": "New"
         },
-        "title": "Widget Style"
+        "title": "Widget style"
       },
       "theme": {
         "description": "Change the theme of the Mue widgets and modals",
@@ -793,59 +799,54 @@
       },
       "title": "Appearance",
       "widget_font": {
-        "custom": "Custom font",
         "description": "Change the font used for widgets on the new tab page",
-        "google": "Import from Google Fonts",
-        "style": {
-          "title": "Font style"
-        },
-        "title": "Widget Font",
-        "weight": {
-          "title": "Font weight"
-        }
+        "title": "Widget font"
       }
     },
     "changelog": {
       "by": "By {author}",
-      "iframe": "Changelog",
-      "title": "Change Log"
+      "frame_title": "Changelog",
+      "title": "Changelog"
     },
     "controls": {
-      "additional_settings": "Additional Settings",
+      "additional_settings": "Additional settings",
       "edit_value": "Edit value for {title}",
       "enabled": "Enabled",
       "next_month": "Next month",
       "previous_month": "Previous month",
-      "select_date": "Select Date",
+      "select_date": "Select date",
       "select_options": "Select options..."
     },
     "experimental": {
-      "achievement_toast": "Achievement Unlocked Toast",
-      "clear_localstorage": "Clear LocalStorage",
-      "data_section": "Data",
+      "clear_storage": "Clear local storage",
+      "data": "Data",
       "debug_hotkey": "Debug hotkey (Ctrl + #)",
       "debug_timeout": "Debug timeout",
       "developer": "Developer",
-      "normal_toast": "Normal Toast",
       "title": "Experimental",
-      "toast_success": "Toasted successfully",
+      "toast": {
+        "achievement": "Achievement unlocked toast",
+        "normal": "Normal toast",
+        "success": "Toasted successfully"
+      },
       "warning": "These settings have not been fully tested/implemented and may not work correctly!"
     },
     "header": {
-      "enabled": "Choose whether or not to show this widget",
       "hide": "Hide",
       "more_info": "More info",
       "preview": "Preview",
-      "report_issue": "Report Issue",
+      "report_issue": "Report issue",
       "show": "Show",
-      "size": "Slider to control how large the widget is"
+      "size": {
+        "description": "Slider to control how large the widget is"
+      }
     },
     "language": {
       "add_translation": "Add translation",
       "current": "Current",
       "locale_formatting": "Format numbers for your language",
       "quote": "Quote language",
-      "search": "Search languages...",
+      "search_placeholder": "Search languages...",
       "title": "Language",
       "use_system": "Use system language"
     },
@@ -856,11 +857,11 @@
         "occupation": "English singer-songwriter",
         "quote": "Never gonna give you up"
       },
-      "title": "Widget Order"
+      "title": "Widget order"
     },
     "reminder": {
       "message": "In order for all of the changes to take place, the page must be refreshed.",
-      "title": "NOTICE"
+      "title": "Notice"
     }
   },
   "share": {
@@ -868,9 +869,11 @@
     "email_body": "{name} on Mue: {url}",
     "email_subject": "Check out this on Mue!",
     "item_type": {
-      "image": "this image",
-      "marketplace_item": "this marketplace item",
-      "quote": "this quote"
+      "options": {
+        "image": "this image",
+        "marketplace_item": "this marketplace item",
+        "quote": "this quote"
+      }
     },
     "social": {
       "email": "Email",
@@ -933,26 +936,17 @@
       }
     },
     "settings": {
-      "achievement_unlocked": "Achievement Unlocked: {name}",
       "achievements": "Achievements",
-      "activity": "Activity",
-      "activity_chart": "Tabs opened by hour of the day",
-      "activity_hour": "{hour}:00, {count} events",
-      "clear_modal": {
+      "activity": {
+        "chart": "Tabs opened by hour of the day",
+        "hour": "{hour}:00, {count} events",
+        "title": "Activity"
+      },
+      "clear": {
         "information": "This will clear all achievements and usage statistics.",
         "question": "Do you want to clear your stats?"
       },
-      "level": "Level {level}",
-      "level_up": "Level up! You are now level {level}",
-      "locked": "Locked",
-      "ranges": {
-        "month": "Month",
-        "today": "Today",
-        "week": "Week",
-        "year": "Year",
-        "yesterday": "Yesterday"
-      },
-      "sections": {
+      "counters": {
         "addons_installed": "Add-ons installed",
         "backgrounds_downloaded": "Backgrounds downloaded",
         "backgrounds_favourited": "Backgrounds favourited",
@@ -960,6 +954,17 @@
         "quotes_favourited": "Quotes favourited",
         "settings_changed": "Settings changed",
         "tabs_opened": "Tabs opened"
+      },
+      "level": "Level {level}",
+      "locked": "Locked",
+      "range": {
+        "options": {
+          "month": "Month",
+          "today": "Today",
+          "week": "Week",
+          "year": "Year",
+          "yesterday": "Yesterday"
+        }
       },
       "sessions": {
         "duration": "Duration",
@@ -969,13 +974,15 @@
         "title": "Sessions",
         "xp": "XP gained"
       },
-      "streak": "Streak",
-      "streak_best": "Best: {count} days",
-      "streak_days": "{count}-day streak",
+      "streak": {
+        "best": "Best: {count} days",
+        "days": "{count}-day streak",
+        "title": "Streak"
+      },
       "title": "Stats",
       "total_xp": "Total XP",
-      "unlocked": "{count} Unlocked",
-      "usage": "Usage Stats",
+      "unlocked": "{count} unlocked",
+      "usage": "Usage stats",
       "xp_earned": "XP earned",
       "xp_to_next": "{xp} XP until the next level"
     }
@@ -1011,7 +1018,7 @@
         "description": "Change how the digital clock looks",
         "options": {
           "twelve_hour": "12 hour",
-          "twenty_four_hour": "24 Hour"
+          "twenty_four_hour": "24 hour"
         },
         "seconds": "Seconds",
         "title": "Digital",
@@ -1024,25 +1031,27 @@
         "title": "Type"
       },
       "vertical_clock": {
-        "change_hour_colour": "Change hour text colour",
-        "change_minute_colour": "Change minute text colour",
-        "change_second_colour": "Change second text colour",
-        "title": "Vertical Clock"
+        "hour_colour": "Change hour text colour",
+        "minute_colour": "Change minute text colour",
+        "second_colour": "Change second text colour",
+        "title": "Vertical clock"
       }
     }
   },
   "toasts": {
+    "achievement_unlocked": "Achievement unlocked: {name}",
     "deleted": "Successfully deleted",
-    "disabled": "Pack disabled",
-    "enabled": "Pack enabled",
     "error": "Something went wrong",
     "imported": "Successfully imported",
     "installed": "Successfully installed",
+    "last_quote_pack": "Cannot remove the only remaining quote pack",
+    "level_up": "Level up! You are now level {level}",
     "link_copied": "Link copied",
     "no_storage": "Not enough storage",
-    "notes": "Notes copied",
-    "quote": "Quote copied",
-    "quote_pack_only_one": "Cannot remove the only remaining quote pack",
+    "notes_copied": "Notes copied",
+    "pack_disabled": "Pack disabled",
+    "pack_enabled": "Pack enabled",
+    "quote_copied": "Quote copied",
     "reset": "Reset successfully",
     "stats_reset": "Stats reset",
     "uninstalled": "Successfully removed",
@@ -1051,7 +1060,7 @@
   "weather": {
     "settings": {
       "auto": "Auto",
-      "custom_settings": "Custom Settings",
+      "custom_settings": "Custom settings",
       "extra_info": {
         "atmospheric_pressure": "Atmospheric pressure",
         "cloudiness": "Cloudiness",
@@ -1066,8 +1075,10 @@
         "wind_direction": "Wind direction",
         "wind_speed": "Wind speed"
       },
-      "location": "Location",
-      "location_placeholder": "London",
+      "location": {
+        "placeholder": "London",
+        "title": "Location"
+      },
       "temp_format": {
         "options": {
           "celsius": "Celsius",
@@ -1084,14 +1095,14 @@
           "expanded": "Expanded",
           "standard": "Standard"
         },
-        "title": "Widget Type"
+        "title": "Widget type"
       }
     },
     "widget": {
-      "extra_information": "Extra Information",
+      "extra_information": "Extra information",
       "feels_like": "Feels like {amount}",
       "fetch_error": "Weather unavailable",
-      "not_found": "Not Found"
+      "not_found": "Not found"
     }
   },
   "welcome": {
@@ -1110,30 +1121,32 @@
       "description": "You are currently in preview mode. Settings will be reset on closing this tab."
     },
     "privacy": {
-      "policy_link": "Privacy Policy"
+      "policy_link": "Privacy policy"
     }
   },
   "widgets": {
     "settings": {
       "above_widgets": "Above widgets",
-      "add": "Add Widget",
-      "add_some": "Add some",
+      "add": "Add widget",
       "description": "Embed your favourite sites or tools directly into Mue with iFrames.",
-      "edit": "Edit Widget",
-      "name": "Widget Name",
-      "new": "New Widget",
-      "no_widgets": "No custom widgets",
+      "edit": "Edit widget",
+      "empty": {
+        "description": "Add some",
+        "title": "No custom widgets"
+      },
+      "name": "Widget name",
+      "new": "New widget",
       "position": {
         "options": {
-          "bottom_left": "Bottom Left",
-          "bottom_right": "Bottom Right",
-          "center": "Center (with other widgets)",
-          "top_left": "Top Left",
-          "top_right": "Top Right"
+          "bottom_left": "Bottom left",
+          "bottom_right": "Bottom right",
+          "center": "Centre (with other widgets)",
+          "top_left": "Top left",
+          "top_right": "Top right"
         }
       },
       "render_above": "Render above other widgets",
-      "title": "Custom Widget",
+      "title": "Custom widget",
       "url": "Widget URL"
     }
   }

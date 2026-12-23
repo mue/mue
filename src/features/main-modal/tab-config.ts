@@ -85,12 +85,12 @@ export const MESSAGE_KEYS = {
   CHANGELOG: 'settings.changelog.title',
   ABOUT: 'settings.about.title',
   ADDED: 'marketplace.library.added',
-  CREATE: 'marketplace.library.create.title',
-  ALL_MARKETPLACE: 'marketplace.all',
-  PHOTO_PACKS: 'marketplace.photo_packs',
-  QUOTE_PACKS: 'marketplace.quote_packs',
-  PRESET_SETTINGS: 'marketplace.preset_settings',
-  COLLECTIONS: 'marketplace.collections',
+  CREATE: 'marketplace.library.create',
+  ALL_MARKETPLACE: 'marketplace.categories.all',
+  PHOTO_PACKS: 'marketplace.categories.photo_packs',
+  QUOTE_PACKS: 'marketplace.categories.quote_packs',
+  PRESET_SETTINGS: 'marketplace.categories.preset_settings',
+  COLLECTIONS: 'marketplace.categories.collections',
 } as const satisfies Record<string, TranslationKey>;
 
 const LABEL_ICONS: [TranslationKey, IconType][] = [
@@ -161,6 +161,6 @@ export const NAVBAR_BUTTONS: { tab: TabType; icon: IconType; messageKey: Transla
 export const DIVIDER_LABELS: TranslationKey[] = [
   'weather.settings.title',
   'settings.language.title',
-  'marketplace.all',
+  'marketplace.categories.all',
   'settings.experimental.title',
 ];

@@ -31,23 +31,23 @@ export function ExperimentalOptions() {
           />
           <Button
             type="settings"
-            onClick={() => toast(t('settings.experimental.toast_success'))}
-            label={t('settings.experimental.normal_toast')}
+            onClick={() => toast(t('settings.experimental.toast.success'))}
+            label={t('settings.experimental.toast.normal')}
           />
           <Button
             type="settings"
-            onClick={() => toast.success(t('settings.experimental.toast_success'))}
-            label={t('settings.experimental.achievement_toast')}
+            onClick={() => toast.success(t('settings.experimental.toast.success'))}
+            label={t('settings.experimental.toast.achievement')}
           />
         </Action>
       </Row>
       <Row final>
-        <Content title={t('settings.experimental.data_section')} />
+        <Content title={t('settings.experimental.data')} />
         <Action>
           <Button
             type="settings"
             onClick={() => clearSettings()}
-            label={t('settings.experimental.clear_localstorage')}
+            label={t('settings.experimental.clear_storage')}
           />
         </Action>
       </Row>

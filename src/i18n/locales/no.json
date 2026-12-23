@@ -36,7 +36,7 @@
   },
   "greeting": {
     "settings": {
-      "default": "Standard Hallo Melding",
+      "default_message": "Standard Hallo Melding",
       "events": {
         "title": "Planer"
       },
@@ -53,6 +53,11 @@
     }
   },
   "marketplace": {
+    "categories": {
+      "photo_packs": "Bilde pakker",
+      "preset_settings": "Preset instillinger",
+      "quote_packs": "Sitat pakker"
+    },
     "library": {
       "added": "Lagt til",
       "empty": {
@@ -61,7 +66,7 @@
       },
       "sort": {
         "options": {
-          "a_z": "Alphabetical (A-Z)",
+          "name_asc": "Alphabetical (A-Z)",
           "newest": "Installed (Newest)"
         }
       }
@@ -69,10 +74,7 @@
     "offline": {
       "description": "Vær så snill, koble til internettet",
       "title": "Ser ut som at du er offiline"
-    },
-    "photo_packs": "Bilde pakker",
-    "preset_settings": "Preset instillinger",
-    "quote_packs": "Sitat pakker"
+    }
   },
   "navbar": {
     "settings": {
@@ -83,7 +85,7 @@
   },
   "quicklinks": {
     "settings": {
-      "no_quicklinks": "No quicklinks",
+      "empty": "No quicklinks",
       "styling": {
         "title": "Quick Links Styling"
       }
@@ -102,7 +104,7 @@
       "title": "Søkebar"
     },
     "widget": {
-      "placeholder": "Søk"
+      "label": "Søk"
     }
   },
   "settings": {
@@ -117,9 +119,7 @@
     "appearance": {
       "accessibility": {
         "animations": "Animasjoner",
-        "description": "Accessibility settings for Mue",
-        "toast_duration": "Toast duration",
-        "widget_zoom": "Widget zoom"
+        "description": "Accessibility settings for Mue"
       }
     },
     "experimental": {
@@ -147,7 +147,7 @@
   "toasts": {
     "error": "Noe gikk galt",
     "installed": "Installert",
-    "quote": "Sitat kopiert",
+    "quote_copied": "Sitat kopiert",
     "reset": "Tilbakestillte vellykket",
     "uninstalled": "Fjernet"
   }

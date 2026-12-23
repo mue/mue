@@ -216,8 +216,8 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
               >
                 {isEnabled ? <MdCheckCircle /> : <MdCancel />}
                 {isEnabled
-                  ? t('background.settings.photo_pack_settings.enabled')
-                  : t('background.settings.photo_pack_settings.disabled')}
+                  ? t('background.settings.photo_pack.enabled')
+                  : t('background.settings.photo_pack.disabled')}
               </span>
             </span>
           </div>
@@ -236,10 +236,10 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
           <div className="flex items-center gap-2 rounded-[8px] border border-solid border-[rgb(244_67_54/30%)] bg-[rgb(244_67_54/10%)] px-4 py-3 text-[14px] text-[#f44336] [&_svg]:shrink-0 [&_svg]:text-[20px]">
             <MdWarning />
             <span>
-              {t('background.settings.photo_pack_settings.incomplete', {
+              {t('background.settings.photo_pack.incomplete', {
                 fields: missing
                   .map((field) =>
-                    t('background.settings.photo_pack_settings.required', {
+                    t('background.settings.photo_pack.required', {
                       field: field.label,
                     }),
                   )
@@ -259,7 +259,7 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
           <Button
             onClick={refresh}
             icon={<MdRefresh />}
-            label={t('background.settings.photo_pack_settings.refresh_photos')}
+            label={t('background.settings.photo_pack.refresh_photos')}
             disabled={refreshing || !ready}
           />
         </div>

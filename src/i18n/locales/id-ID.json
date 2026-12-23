@@ -4,7 +4,7 @@
     "tab_error": {
       "message": "Gagal memuat komponen Mue",
       "refresh": "Muat Ulang",
-      "report_error": "Kirim Laporan Galat",
+      "report": "Kirim Laporan Galat",
       "sent": "Terkirim!",
       "title": "Galat"
     },
@@ -17,9 +17,6 @@
   },
   "background": {
     "settings": {
-      "buttons": {
-        "view": "Layar Penuh"
-      },
       "effects": {
         "blur": "Sesuaikan blur",
         "brightness": "Sesuaikan kecerahan",
@@ -60,12 +57,13 @@
     "widget": {
       "camera": "Kamera",
       "category": "Kategori",
-      "confirm": "Konfirmasi",
       "credit": "Foto oleh",
       "download": "Unduh",
       "downloads": "Unduhan",
-      "exclude": "Jangan tampilkan lagi",
-      "exclude_confirm": "Apakah Anda yakin tidak ingin melihat gambar ini lagi?\nCatatan: jika Anda tidak menyukai gambar \"{category}\", Anda dapat membatalkan pilihan kategori di setelan sumber latar belakang.",
+      "exclude": {
+        "question": "Apakah Anda yakin tidak ingin melihat gambar ini lagi?\nCatatan: jika Anda tidak menyukai gambar \"{category}\", Anda dapat membatalkan pilihan kategori di setelan sumber latar belakang.",
+        "title": "Jangan tampilkan lagi"
+      },
       "likes": "Suka",
       "location": "Lokasi",
       "source": "Sumber",
@@ -74,6 +72,9 @@
   },
   "common": {
     "actions": {
+      "add": "Tambah",
+      "cancel": "Batal",
+      "confirm": "Konfirmasi",
       "export": "Ekspor",
       "import": "Impor"
     }
@@ -81,6 +82,9 @@
   "date": {
     "settings": {
       "day_of_week": "Hari",
+      "display": {
+        "description": "Tampilkan setelan dan format untuk jenis tanggal yang dipilih"
+      },
       "long_format": "Format panjang",
       "ordinal": "Imbuhan nth",
       "short_format": "Format Ringkas",
@@ -101,7 +105,6 @@
           "short": "Ringkas"
         }
       },
-      "type_settings": "Tampilkan setelan dan format untuk jenis tanggal yang dipilih",
       "week_number": "Nomor Urut Pekan"
     },
     "widget": {
@@ -111,11 +114,11 @@
   "greeting": {
     "settings": {
       "birthday": {
+        "age": "Usia",
+        "date": "Tanggal Ulang Tahun",
         "title": "Hari Ulang Tahun"
       },
-      "birthday_age": "Usia",
-      "birthday_date": "Tanggal Ulang Tahun",
-      "default": "Sapaan bawaan",
+      "default_message": "Sapaan bawaan",
       "events": {
         "title": "Hari Besar"
       },
@@ -143,7 +146,7 @@
       "no_updates": "Tidak ada pembaruan",
       "sort": {
         "options": {
-          "a_z": "Abjad (A-Z)",
+          "name_asc": "Abjad (A-Z)",
           "newest": "Terinstal (Terbaru)"
         },
         "title": "Urutkan"
@@ -163,7 +166,9 @@
   },
   "navbar": {
     "settings": {
-      "apps_description": "Buat sebuah pintasan untuk situs yang umum kamu gunakan lainnya.",
+      "apps": {
+        "description": "Buat sebuah pintasan untuk situs yang umum kamu gunakan lainnya."
+      },
       "hover": "Tampilkan ketika hover",
       "notes": "Catatan",
       "refresh": {
@@ -176,27 +181,25 @@
     },
     "widget": {
       "apps": {
-        "no_apps": "Link aplikasi tidak ditemukan",
+        "empty": "Link aplikasi tidak ditemukan",
         "title": "Aplikasi"
       },
+      "maximise": "Layar Penuh",
       "notes": {
         "placeholder": "Ketik di sini",
         "title": "Catatan"
       },
+      "refresh": "Muat Ulang",
       "todo": {
-        "add": "Tambah",
-        "no_todos": "Tidak ada Tugas",
+        "empty": "Tidak ada Tugas",
         "pin": "Sematkan",
         "title": "Tugas"
-      },
-      "tooltips": {
-        "refresh": "Muat Ulang"
       }
     }
   },
   "quicklinks": {
     "settings": {
-      "no_quicklinks": "No quicklinks",
+      "empty": "No quicklinks",
       "open_new": "Buka di tab baru",
       "styling": {
         "title": "Quick Links Styling"
@@ -205,7 +208,6 @@
       "title": "Pranala cepat"
     },
     "widget": {
-      "add": "Tambah",
       "name": "Nama",
       "new": "Pranala Baru",
       "url_error": "Harap cantumkan URL"
@@ -214,7 +216,6 @@
   "quote": {
     "settings": {
       "add": "Tambahkan kutipan",
-      "additional": "Pengaturan lain untuk menyesuaikan gaya widget kutipan",
       "author": "Kreator",
       "author_details": "Tampilkan detail penulis",
       "author_img": "Tampilkan pemilik gambar",
@@ -228,7 +229,8 @@
         "description": "Tetapkan kutipan khusus Anda sendiri",
         "title": "Kutipan kustom"
       },
-      "no_quotes": "Tidak ada kutipan",
+      "description": "Pengaturan lain untuk menyesuaikan gaya widget kutipan",
+      "empty": "Tidak ada kutipan",
       "title": "Kutipan"
     },
     "widget": {
@@ -244,19 +246,23 @@
       "voice_search": "Pencarian suara"
     },
     "widget": {
-      "placeholder": "Cari"
+      "label": "Cari"
     }
   },
   "settings": {
     "about": {
-      "contact_us": "Hubungi Kami",
+      "contact": {
+        "title": "Hubungi Kami"
+      },
       "contributors": "Kontributor",
       "no_supporters": "Mue belum punya suporter saat ini.",
       "photographers": "Fotografer",
       "resources_used": {
         "title": "Resources yang kami gunakan"
       },
-      "support_mue": "Dukung Mue",
+      "support": {
+        "title": "Dukung Mue"
+      },
       "supporters": "Suporter",
       "title": "Tentang Mue",
       "version": {
@@ -275,7 +281,6 @@
       "custom_css": {
         "title": "CSS Kustom"
       },
-      "custom_js": "JS Kustom",
       "customisation": "Kustomisasi",
       "data": {
         "description": "Choose whether to export your Mue settings to your computer, import an existing settings file, or reset your settings to their default values"
@@ -284,8 +289,7 @@
       "offline_mode": {
         "title": "Mode Luring"
       },
-      "reset_modal": {
-        "cancel": "Batal",
+      "reset": {
         "information": "Aksi ini akan menghapus semua data Anda. Harap ekspor pengaturan Anda sebelum melakukan reset.",
         "question": "Apakah Anda ingin me-reset Mue?",
         "title": "PERINGATAN"
@@ -304,8 +308,7 @@
         "animations": "Animasi",
         "description": "Accessibility settings for Mue",
         "title": "Aksesibilitas",
-        "toast_duration": "Durasi toast",
-        "widget_zoom": "Widget zoom"
+        "toast_duration": "Durasi toast"
       },
       "theme": {
         "options": {
@@ -316,18 +319,18 @@
       "title": "Antarmuka"
     },
     "changelog": {
-      "by": "Oleh {author}",
-      "title": "Changelog"
+      "by": "Oleh {author}"
     },
     "controls": {
       "additional_settings": "Pengaturan Tambahan",
       "enabled": "Aktif"
     },
     "header": {
-      "enabled": "Pilih apakah akan menampilkan widget ini atau tidak",
       "more_info": "Info lebih lanjut",
       "report_issue": "Laporkan Masalah",
-      "size": "Slider untuk mengontrol seberapa besar widget tersebut"
+      "size": {
+        "description": "Slider untuk mengontrol seberapa besar widget tersebut"
+      }
     },
     "language": {
       "quote": "Bahasa untuk kutipan",
@@ -343,7 +346,7 @@
   },
   "stats": {
     "settings": {
-      "sections": {
+      "counters": {
         "addons_installed": "Add-ons ditambahkan",
         "backgrounds_downloaded": "Backgrounds terunduh",
         "backgrounds_favourited": "Backgrounds favorit",
@@ -382,8 +385,8 @@
         "title": "Tipe"
       },
       "vertical_clock": {
-        "change_hour_colour": "Ubah warna teks jam",
-        "change_minute_colour": "Ubah warna teks menit",
+        "hour_colour": "Ubah warna teks jam",
+        "minute_colour": "Ubah warna teks menit",
         "title": "Jam Vertikal"
       }
     }
@@ -392,8 +395,8 @@
     "error": "Terdapat kesalahan",
     "imported": "Berhasil mengimpor",
     "installed": "Berhasil menginstal",
-    "notes": "Berhasil menyalin catatan",
-    "quote": "Berhasil menyalin kutipan",
+    "notes_copied": "Berhasil menyalin catatan",
+    "quote_copied": "Berhasil menyalin kutipan",
     "reset": "Reset berhasil",
     "uninstalled": "Berhasil menghapus"
   },
@@ -413,7 +416,9 @@
         "wind_direction": "Arah angin",
         "wind_speed": "Kecepatan angin"
       },
-      "location": "Lokasi",
+      "location": {
+        "title": "Lokasi"
+      },
       "temp_format": {
         "title": "Format suhu"
       },

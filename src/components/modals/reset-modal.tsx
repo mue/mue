@@ -16,7 +16,7 @@ import {
 
 export function ResetModal({ modalClose }: { modalClose: () => void }) {
   const t = useT();
-  const cancel = t('settings.advanced.reset_modal.cancel');
+  const cancel = t('common.actions.cancel');
 
   const reset = () => {
     postEvent('setting', 'Reset');
@@ -27,7 +27,7 @@ export function ResetModal({ modalClose }: { modalClose: () => void }) {
   return (
     <div className={smallModal}>
       <div className={modalHeader}>
-        <span className={titleStyle}>{t('settings.advanced.reset_modal.title')}</span>
+        <span className={titleStyle}>{t('settings.advanced.reset.title')}</span>
         <Hint label={cancel}>
           <button
             type="button"
@@ -39,8 +39,8 @@ export function ResetModal({ modalClose }: { modalClose: () => void }) {
           </button>
         </Hint>
       </div>
-      <span className={titleStyle}>{t('settings.advanced.reset_modal.question')}</span>
-      <span className={subtitleStyle}>{t('settings.advanced.reset_modal.information')}</span>
+      <span className={titleStyle}>{t('settings.advanced.reset.question')}</span>
+      <span className={subtitleStyle}>{t('settings.advanced.reset.information')}</span>
       <div className={modalFooter}>
         <Button type="secondary" onClick={modalClose} icon={<MdClose />} label={cancel} />
         <Button

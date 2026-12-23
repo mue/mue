@@ -25,10 +25,10 @@ export function CriticalError({ error, details }: Props) {
         )}
         <div className="criticalError-actions">
           {reported ? (
-            <p>{t('app.critical_error.sent_successfully')}</p>
+            <p>{t('app.critical_error.sent')}</p>
           ) : (
             <button type="button" onClick={report}>
-              {t('app.critical_error.report_button')}
+              {t('app.critical_error.report')}
             </button>
           )}
           <a href="https://discord.gg/zv8C9F8" target="_blank" rel="noreferrer">

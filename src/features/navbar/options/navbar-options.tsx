@@ -62,7 +62,7 @@ export function NavbarOptions() {
     {
       icon: <MdCropFree />,
       setting: 'view',
-      label: t('background.settings.buttons.view'),
+      label: t('navbar.widget.maximise'),
     },
     {
       icon: <MdAssignment />,
@@ -87,7 +87,7 @@ export function NavbarOptions() {
       <Row>
         <Content
           title={t('settings.controls.additional_settings')}
-          subtitle={t('navbar.settings.additional')}
+          subtitle={t('navbar.settings.description')}
         />
         <Action>
           <Checkbox name="navbarHover" text={t('navbar.settings.hover')} />

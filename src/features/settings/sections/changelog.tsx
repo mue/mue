@@ -50,7 +50,7 @@ export function Changelog() {
           );
         }}
         className={`size-full border-0 transition-opacity duration-200 ease-in-out ${loading ? 'opacity-0' : 'opacity-100'}`}
-        title={t('settings.changelog.iframe')}
+        title={t('settings.changelog.frame_title')}
       />
     </div>
   );

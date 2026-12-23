@@ -133,7 +133,7 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
       quotePacks.length === 1 &&
       (quotePacks[0]?.id === defaultPack || quotePacks[0]?.name === name)
     ) {
-      toast(t('toasts.quote_pack_only_one'));
+      toast(t('toasts.last_quote_pack'));
       return;
     }
 
@@ -157,7 +157,7 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
         <Row final>
           <Content
             title={t('background.settings.source.title')}
-            subtitle={t('quote.settings.source_description')}
+            subtitle={t('quote.settings.source.description')}
           />
           <Action>{sourceDropdown}</Action>
         </Row>
@@ -223,10 +223,10 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
               <div className="flex flex-col items-center justify-center gap-4 px-5 py-[60px] text-center">
                 <MdOutlineFormatQuote className="mb-2 text-[4rem] text-glass-muted opacity-30" />
                 <span className="text-[1.25rem] font-semibold text-glass-foreground">
-                  {t('quote.settings.no_quotes')}
+                  {t('quote.settings.empty')}
                 </span>
                 <span className="mb-2 max-w-[400px] text-[0.95rem] text-glass-muted">
-                  {t('message.settings.add_some')}
+                  {t('message.settings.empty.description')}
                 </span>
                 {addButton}
               </div>
@@ -373,7 +373,7 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
         <Section
           icon={<MdSource />}
           title={t('background.settings.source.title')}
-          subtitle={t('quote.settings.source_description')}
+          subtitle={t('quote.settings.source.description')}
           onClick={() => onSubSectionChange('source', sectionName)}
         >
           {sourceDropdown}
@@ -417,7 +417,7 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
         <Row final>
           <Content
             title={t('settings.controls.additional_settings')}
-            subtitle={t('quote.settings.additional')}
+            subtitle={t('quote.settings.description')}
           />
           <Action>
             <Checkbox

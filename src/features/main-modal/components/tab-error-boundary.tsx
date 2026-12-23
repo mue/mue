@@ -22,7 +22,7 @@ function Fallback({ error }: { error: unknown }) {
             <Button
               type="settings"
               icon={<MdErrorOutline />}
-              label={t('app.tab_error.report_error')}
+              label={t('app.tab_error.report')}
               onClick={() => {
                 captureException(error);
                 setReported(true);

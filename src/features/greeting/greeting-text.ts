@@ -1,7 +1,18 @@
 import type { Translate } from '@/lib/i18n';
 import { nth } from '@/utils/date';
 
-export type CustomEvent = { name: string; month: number; date: number };
+export type CustomEvent = { id?: string; name: string; month: number; date: number };
+
+const builtInEvents = {
+  'widgets.greeting.christmas': ['Merry Christmas', 'greeting.widget.christmas'],
+  'widgets.greeting.newyear': ['Happy New Year', 'greeting.widget.newyear'],
+  'widgets.greeting.halloween': ['Happy Halloween', 'greeting.widget.halloween'],
+} as const;
+
+function eventName(event: CustomEvent, t: Translate) {
+  const builtIn = builtInEvents[event.id as keyof typeof builtInEvents];
+  return builtIn && event.name === builtIn[0] ? t(builtIn[1]) : event.name;
+}
 
 export type GreetingSettings = {
   defaultGreetingMessage: boolean;
@@ -37,7 +48,7 @@ export function greetingText(
     const event = settings.customEvents.find(
       (e) => e.month - 1 === now.getMonth() && e.date === now.getDate(),
     );
-    if (event) message = event.name;
+    if (event) message = eventName(event, t);
   }
 
   const trimmed = settings.greetingName.trim();

@@ -18,7 +18,7 @@ export function SideloadFailedModal({
   reason: string;
 }) {
   const t = useT();
-  const cancel = t('settings.advanced.reset_modal.cancel');
+  const cancel = t('common.actions.cancel');
 
   return (
     <div className={smallModal}>

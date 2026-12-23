@@ -20,7 +20,7 @@ const kind = (data: string) => {
 
 export function ShareModal({ data, modalClose }: Props) {
   const t = useT();
-  const name = t(`share.item_type.${kind(data)}`);
+  const name = t(`share.item_type.options.${kind(data)}`);
   const close = t('welcome.buttons.close');
 
   const open = (url: string) => window.open(url, '_blank')?.focus();
@@ -47,7 +47,7 @@ export function ShareModal({ data, modalClose }: Props) {
 
   const copy = () => {
     navigator.clipboard.writeText(data);
-    toast(kind(data) === 'quote' ? t('toasts.quote') : t('toasts.link_copied'));
+    toast(kind(data) === 'quote' ? t('toasts.quote_copied') : t('toasts.link_copied'));
   };
 
   return (

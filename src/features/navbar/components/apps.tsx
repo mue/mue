@@ -41,7 +41,7 @@ export function Apps() {
         <div className="grid h-[200px] place-items-center">
           <div className={emptyNewMessage}>
             <MdPlaylistRemove />
-            <span className="title">{t('navbar.widget.apps.no_apps')}</span>
+            <span className="title">{t('navbar.widget.apps.empty')}</span>
           </div>
         </div>
       )}

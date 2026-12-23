@@ -14,9 +14,6 @@
   },
   "background": {
     "settings": {
-      "buttons": {
-        "view": "Ver"
-      },
       "effects": {
         "blur": "Ajustar difuminado",
         "brightness": "Ajustar brillo",
@@ -78,6 +75,8 @@
   },
   "common": {
     "actions": {
+      "add": "Añadir",
+      "cancel": "Cancelar",
       "export": "Exportar",
       "import": "Importar",
       "reset": "Reiniciar"
@@ -113,11 +112,11 @@
   "greeting": {
     "settings": {
       "birthday": {
+        "age": "Edad de cumpleaños",
+        "date": "Fecha de cumpleaños",
         "title": "Cumpleaños"
       },
-      "birthday_age": "Edad de cumpleaños",
-      "birthday_date": "Fecha de cumpleaños",
-      "default": "Mensaje del saludo por defecto",
+      "default_message": "Mensaje del saludo por defecto",
       "events": {
         "title": "Eventos"
       },
@@ -135,6 +134,11 @@
     }
   },
   "marketplace": {
+    "categories": {
+      "photo_packs": "Paquetes de fotos",
+      "preset_settings": "Ajustes preestablecidos",
+      "quote_packs": "Paquetes de citas"
+    },
     "library": {
       "added": "Añadidos",
       "check_updates": "Comprobar actualizaciones",
@@ -156,7 +160,7 @@
       },
       "sort": {
         "options": {
-          "a_z": "Alfabético (A-Z)",
+          "name_asc": "Alfabético (A-Z)",
           "newest": "Instalados (Nuevos)"
         },
         "title": "Ordenar"
@@ -166,10 +170,7 @@
     "offline": {
       "description": "Por favor conéctate a Internet",
       "title": "Parece que estás desconectado"
-    },
-    "photo_packs": "Paquetes de fotos",
-    "preset_settings": "Ajustes preestablecidos",
-    "quote_packs": "Paquetes de citas"
+    }
   },
   "message": {
     "settings": {
@@ -191,18 +192,17 @@
       "title": "Barra de búsqueda"
     },
     "widget": {
+      "maximise": "Ver",
       "notes": {
         "placeholder": "Escribe aquí",
         "title": "Notas"
       },
-      "tooltips": {
-        "refresh": "Recargar"
-      }
+      "refresh": "Recargar"
     }
   },
   "quicklinks": {
     "settings": {
-      "no_quicklinks": "No quicklinks",
+      "empty": "No quicklinks",
       "open_new": "Abrir en una nueva pestaña",
       "styling": {
         "title": "Quick Links Styling"
@@ -212,7 +212,6 @@
       "tooltip": "Descripción emergente"
     },
     "widget": {
-      "add": "Añadir",
       "name": "Nombre",
       "new": "Nuevo enlace",
       "url_error": "Debe indicar la URL"
@@ -240,12 +239,14 @@
       "voice_search": "Búsqueda por voz"
     },
     "widget": {
-      "placeholder": "Buscar"
+      "label": "Buscar"
     }
   },
   "settings": {
     "about": {
-      "contact_us": "Contáctanos",
+      "contact": {
+        "title": "Contáctanos"
+      },
       "contributors": "Contribuidores",
       "no_supporters": "Actualmente no hay partidarios de Mue",
       "photographers": "Fotógrafos",
@@ -253,7 +254,9 @@
         "bg_images": "Fondos sin conexión",
         "title": "Recursos usados"
       },
-      "support_mue": "Apoya Mue",
+      "support": {
+        "title": "Apoya Mue"
+      },
       "title": "Acerca de",
       "version": {
         "checking_update": "Comprobando actualizaciones",
@@ -271,7 +274,6 @@
       "custom_css": {
         "title": "CSS personalizado"
       },
-      "custom_js": "JS personalizado",
       "customisation": "Personalización",
       "data": {
         "description": "Choose whether to export your Mue settings to your computer, import an existing settings file, or reset your settings to their default values",
@@ -281,8 +283,7 @@
       "offline_mode": {
         "title": "Modo sin conexión"
       },
-      "reset_modal": {
-        "cancel": "Cancelar",
+      "reset": {
         "information": "Esto borrará todos los datos. Si desea mantener sus datos y preferencias, por favor, expórtelos primero.",
         "question": "¿Quieres reiniciar Mue?",
         "title": "ADVERTENCIA"
@@ -340,7 +341,7 @@
   },
   "stats": {
     "settings": {
-      "sections": {
+      "counters": {
         "addons_installed": "Complementos instalados",
         "backgrounds_downloaded": "Fondos descargados",
         "backgrounds_favourited": "Fondos en tus favoritos",
@@ -382,8 +383,8 @@
     "error": "Algo salió mal",
     "imported": "Importado correctamente",
     "installed": "Instalado correctamente",
-    "notes": "Notas copiadas",
-    "quote": "Citación copiada",
+    "notes_copied": "Notas copiadas",
+    "quote_copied": "Citación copiada",
     "reset": "Restablecido correctamente",
     "uninstalled": "Desinstalado correctamente"
   },
@@ -402,7 +403,9 @@
         "wind_direction": "Dirección del viento",
         "wind_speed": "Velocidad del viento"
       },
-      "location": "Ubicación",
+      "location": {
+        "title": "Ubicación"
+      },
       "temp_format": {
         "title": "Formato de la temperatura"
       },

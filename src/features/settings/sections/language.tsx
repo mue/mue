@@ -79,7 +79,7 @@ export function LanguageOptions() {
       </div>
       <div className="mb-4 flex items-center justify-between">
         <SearchInput
-          placeholder={t('settings.language.search')}
+          placeholder={t('settings.language.search_placeholder')}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />

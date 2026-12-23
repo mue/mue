@@ -54,14 +54,14 @@ export function Overview({ progress }: { progress: StatsProgress }) {
       </div>
       <div className={card}>
         <div className="flex flex-col">
-          <span className="text-[24px] font-bold">{t('stats.settings.streak')}</span>
+          <span className="text-[24px] font-bold">{t('stats.settings.streak.title')}</span>
           <span>
-            {t('stats.settings.streak_days', {
+            {t('stats.settings.streak.days', {
               count: progress.streak.current,
             })}
           </span>
           <span className="text-glass-muted">
-            {t('stats.settings.streak_best', {
+            {t('stats.settings.streak.best', {
               count: progress.streak.highest,
             })}
           </span>

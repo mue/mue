@@ -13,7 +13,7 @@ export function Library({ currentTab, onSectionChange }: Props) {
       <TabPanel label={t('marketplace.library.added')} name="added">
         <Added />
       </TabPanel>
-      <TabPanel label={t('marketplace.library.create.title')} name="create" />
+      <TabPanel label={t('marketplace.library.create')} name="create" />
     </Tabs>
   );
 }

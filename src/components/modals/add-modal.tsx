@@ -183,17 +183,17 @@ export function AddModal<T extends Editable>({
         </div>
         <div className="col-span-2">
           <Dropdown
-            label={t('quicklinks.widget.icon_type.label')}
+            label={t('quicklinks.icon_type.title')}
             name={keys.iconType}
             noSetting
             fullWidth
             onChange={setIconType}
             items={[
-              { value: 'auto', text: t('quicklinks.widget.icon_type.options.auto') },
-              { value: 'custom_url', text: t('quicklinks.widget.icon_type.options.custom_url') },
-              { value: 'custom_upload', text: t('quicklinks.widget.icon_type.options.upload') },
-              { value: 'emoji', text: t('quicklinks.widget.icon_type.options.emoji') },
-              { value: 'letter', text: t('quicklinks.widget.icon_type.options.letter') },
+              { value: 'auto', text: t('quicklinks.icon_type.options.auto') },
+              { value: 'custom_url', text: t('quicklinks.icon_type.options.custom_url') },
+              { value: 'custom_upload', text: t('quicklinks.icon_type.options.upload') },
+              { value: 'emoji', text: t('quicklinks.icon_type.options.emoji') },
+              { value: 'letter', text: t('quicklinks.icon_type.options.letter') },
             ]}
           />
         </div>
@@ -236,7 +236,7 @@ export function AddModal<T extends Editable>({
           type="settings"
           onClick={submit}
           icon={<MdAddLink />}
-          label={edit ? t('quicklinks.settings.edit') : t('quicklinks.widget.add')}
+          label={edit ? t('common.actions.edit') : t('common.actions.add')}
         />
       </div>
     </div>

@@ -84,7 +84,7 @@ export function Todo() {
               <MdPushPin />
             </button>
           </Hint>
-          <Hint label={t('navbar.widget.todo.add')}>
+          <Hint label={t('common.actions.add')}>
             <button
               className={popupButton}
               onClick={() => update([...todo, { value: '', done: false }])}
@@ -98,8 +98,8 @@ export function Todo() {
             <div className="grid h-[200px] place-items-center">
               <div className={emptyNewMessage}>
                 <MdPlaylistRemove />
-                <span className="title">{t('navbar.widget.todo.no_todos')}</span>
-                <span className="subtitle">{t('message.settings.add_some')}</span>
+                <span className="title">{t('navbar.widget.todo.empty')}</span>
+                <span className="subtitle">{t('message.settings.empty.description')}</span>
               </div>
             </div>
           ) : (

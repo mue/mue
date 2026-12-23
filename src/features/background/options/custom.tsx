@@ -296,12 +296,12 @@ export function CustomSettings() {
     try {
       toast(
         t(
-          `background.settings.source.persistent_storage_${(await navigator.storage.persist()) ? 'granted' : 'denied'}`,
+          `background.settings.source.persistent_storage.${(await navigator.storage.persist()) ? 'granted' : 'denied'}`,
         ),
       );
     } catch (error) {
       console.error('Storage request error:', error);
-      toast(t('background.settings.source.persistent_storage_error'));
+      toast(t('background.settings.source.persistent_storage.error'));
     }
   };
 
@@ -388,7 +388,7 @@ export function CustomSettings() {
                 {' '}
                 · {formatBytes(used)} / {formatBytes(quota)}
                 {percent > 80 && typeof navigator.storage?.persist === 'function' && (
-                  <Hint label={t('background.settings.source.persistent_storage_tooltip')}>
+                  <Hint label={t('background.settings.source.persistent_storage.tooltip')}>
                     <div className="relative grid">
                       <button
                         type="button"
@@ -444,7 +444,7 @@ export function CustomSettings() {
               name="customImageSort"
               items={sorts.map(([value, key]) => ({
                 value,
-                text: t(`background.settings.source.sort.${key}`),
+                text: t(`background.settings.source.sort.options.${key}`),
               }))}
             />
           </div>

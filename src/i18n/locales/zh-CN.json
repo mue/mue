@@ -5,7 +5,7 @@
     "tab_error": {
       "message": "无法载入该Mue组件",
       "refresh": "刷新",
-      "report_error": "发送错误报告",
+      "report": "发送错误报告",
       "sent": "已发送！",
       "title": "错误"
     },
@@ -18,9 +18,6 @@
   },
   "background": {
     "settings": {
-      "buttons": {
-        "view": "仅显示背景"
-      },
       "categories": "分类",
       "display": {
         "title": "显示"
@@ -89,22 +86,21 @@
         "title": "来源"
       },
       "unsplash": {
+        "collection_id": "分类 ID",
         "description": "选择背景的分类",
-        "id": {
-          "title": "分类 ID"
-        },
         "title": "Unsplash 分类(s)"
       }
     },
     "widget": {
       "camera": "摄影",
       "category": "分类",
-      "confirm": "确认",
       "credit": "图像作者：",
       "download": "下载",
       "downloads": "下载",
-      "exclude": "不再显示",
-      "exclude_confirm": "您确定不希望看到这张照片吗？\n值得注意的是，如果你不喜欢 \"{category}\" 图片, 你可以在背景的来源设置中取消选择。",
+      "exclude": {
+        "question": "您确定不希望看到这张照片吗？\n值得注意的是，如果你不喜欢 \"{category}\" 图片, 你可以在背景的来源设置中取消选择。",
+        "title": "不再显示"
+      },
       "likes": "喜爱",
       "location": "地点",
       "source": "来源",
@@ -113,6 +109,9 @@
   },
   "common": {
     "actions": {
+      "add": "添加",
+      "cancel": "取消",
+      "confirm": "确认",
       "export": "导出",
       "import": "导入",
       "reset": "重置"
@@ -121,6 +120,9 @@
   "date": {
     "settings": {
       "day_of_week": "星期n",
+      "display": {
+        "description": "所选日期类型的显示设置和格式"
+      },
       "long_format": "长格式",
       "ordinal": "添加th后缀",
       "short_format": "简写格式",
@@ -141,7 +143,6 @@
           "short": "短格式"
         }
       },
-      "type_settings": "所选日期类型的显示设置和格式",
       "week_number": "第n周"
     },
     "widget": {
@@ -150,27 +151,27 @@
   },
   "greeting": {
     "settings": {
-      "add_event": "添加事件",
-      "additional": "设置显示的问候",
       "birthday": {
+        "age": "显示年龄",
+        "date": "生日日期",
         "description": "在您的生日时祝您生日快了",
         "title": "生日"
       },
-      "birthday_age": "显示年龄",
-      "birthday_date": "生日日期",
-      "custom": "自定义事件",
-      "default": "常规问候",
-      "enable_events": "在特定的事件显示节日问候",
-      "event_name": "时间名",
+      "default_message": "常规问候",
+      "description": "设置显示的问候",
       "events": {
+        "add": "添加事件",
+        "custom": "自定义事件",
         "description": "设定 Mue 上的时间，如生日",
+        "empty": {
+          "description": "试着添加一些事件",
+          "title": "没有事件"
+        },
+        "enable": "在特定的事件显示节日问候",
+        "name": "时间名",
         "title": "节日问候"
       },
       "name": "您在问候中的名字",
-      "no_events": {
-        "description": "试着添加一些事件",
-        "title": "没有事件"
-      },
       "title": "问候"
     },
     "widget": {
@@ -184,6 +185,11 @@
     }
   },
   "marketplace": {
+    "categories": {
+      "photo_packs": "图片包",
+      "preset_settings": "预设设定",
+      "quote_packs": "名言包"
+    },
     "library": {
       "added": "已添加",
       "empty": {
@@ -195,7 +201,7 @@
       },
       "sort": {
         "options": {
-          "a_z": "首字母 (A-Z)",
+          "name_asc": "首字母 (A-Z)",
           "newest": "安装过 (从新到旧)"
         },
         "title": "排序"
@@ -204,10 +210,7 @@
     "offline": {
       "description": "请连接到互联网。",
       "title": "您目前似乎离线"
-    },
-    "photo_packs": "图片包",
-    "preset_settings": "预设设定",
-    "quote_packs": "名言包"
+    }
   },
   "message": {
     "settings": {
@@ -229,27 +232,25 @@
     },
     "widget": {
       "apps": {
-        "no_apps": "未找到应用链接",
+        "empty": "未找到应用链接",
         "title": "应用"
       },
+      "maximise": "仅显示背景",
       "notes": {
         "placeholder": "请键入内容",
         "title": "便签"
       },
+      "refresh": "刷新",
       "todo": {
-        "add": "添加",
-        "no_todos": "未找到任务",
+        "empty": "未找到任务",
         "pin": "固定",
         "title": "计划任务"
-      },
-      "tooltips": {
-        "refresh": "刷新"
       }
     }
   },
   "quicklinks": {
     "settings": {
-      "no_quicklinks": "No quicklinks",
+      "empty": "No quicklinks",
       "open_new": "在新标签页打开",
       "styling": {
         "title": "Quick Links Styling"
@@ -259,7 +260,6 @@
       "tooltip": "光标停留时下方显示标题"
     },
     "widget": {
-      "add": "添加",
       "edit": "编辑链接",
       "name": "名称",
       "new": "新快捷方式",
@@ -270,7 +270,6 @@
   "quote": {
     "settings": {
       "add": "继续添加名言",
-      "additional": "名言警句小部件的其他设置",
       "author": "作者",
       "author_details": "作者详情",
       "author_img": "显示作者图片",
@@ -285,8 +284,11 @@
         "description": "自定义名言",
         "title": "自定义名言"
       },
-      "no_quotes": "没有名言",
-      "source_description": "选择名言来源",
+      "description": "名言警句小部件的其他设置",
+      "empty": "没有名言",
+      "source": {
+        "description": "选择名言来源"
+      },
       "title": "名言警句"
     },
     "widget": {
@@ -302,19 +304,23 @@
       "voice_search": "语音搜索"
     },
     "widget": {
-      "placeholder": "搜索"
+      "label": "搜索"
     }
   },
   "settings": {
     "about": {
-      "contact_us": "联系我们",
+      "contact": {
+        "title": "联系我们"
+      },
       "contributors": "贡献者",
       "photographers": "背景摄影者",
       "resources_used": {
         "bg_images": "离线背景",
         "title": "使用资源"
       },
-      "support_mue": "支持 Mue",
+      "support": {
+        "title": "支持 Mue"
+      },
       "supporters": "支持者",
       "title": "关于",
       "version": {
@@ -333,7 +339,6 @@
       "custom_css": {
         "title": "自定义 CSS"
       },
-      "custom_js": "自定义 JS",
       "customisation": "自定义",
       "data": {
         "description": "Choose whether to export your Mue settings to your computer, import an existing settings file, or reset your settings to their default values",
@@ -343,8 +348,7 @@
       "offline_mode": {
         "title": "启用离线模式"
       },
-      "reset_modal": {
-        "cancel": "取消",
+      "reset": {
         "information": "本操作将删除所有数据。若您想保留数据及设置，请先将其导出。",
         "question": "您想要重置 Mue 的所有设置吗？",
         "title": "警告"
@@ -390,10 +394,11 @@
       "warning": "以下设置仍未完成编写或测试，可能无法正常运作！"
     },
     "header": {
-      "enabled": "选择是否显示此小部件",
       "more_info": "更多信息",
       "report_issue": "报告 Issue",
-      "size": "滑动以控制该小部件的大小"
+      "size": {
+        "description": "滑动以控制该小部件的大小"
+      }
     },
     "language": {
       "quote": "名言语言",
@@ -409,7 +414,7 @@
   },
   "stats": {
     "settings": {
-      "sections": {
+      "counters": {
         "addons_installed": "添加的插件",
         "backgrounds_downloaded": "下载过背景",
         "backgrounds_favourited": "收藏的背景",
@@ -450,9 +455,9 @@
         "title": "类型"
       },
       "vertical_clock": {
-        "change_hour_colour": "选择小时数颜色",
-        "change_minute_colour": "选择分钟数颜色",
-        "change_second_colour": "选择秒钟数颜色",
+        "hour_colour": "选择小时数颜色",
+        "minute_colour": "选择分钟数颜色",
+        "second_colour": "选择秒钟数颜色",
         "title": "垂直时钟"
       }
     }
@@ -461,8 +466,8 @@
     "error": "发生错误",
     "imported": "导入成功",
     "installed": "安装成功",
-    "notes": "便签已复制",
-    "quote": "名言已复制",
+    "notes_copied": "便签已复制",
+    "quote_copied": "名言已复制",
     "reset": "重置成功",
     "uninstalled": "卸载成功"
   },
@@ -482,7 +487,9 @@
         "wind_direction": "风向",
         "wind_speed": "风速"
       },
-      "location": "位置",
+      "location": {
+        "title": "位置"
+      },
       "temp_format": {
         "options": {
           "celsius": "摄氏度",

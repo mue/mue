@@ -57,7 +57,7 @@ export function AuthorInfoLegacy({ quote, onInfo: _onInfo, ...actions }: AuthorP
               className="quoteAuthorLink text-white no-underline select-none"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={t('quote.widget.author_info_aria')}
+              aria-label={t('quote.widget.author_info_label')}
             >
               {quote.author}
             </a>

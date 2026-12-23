@@ -59,7 +59,7 @@ export function APISettings({ backgroundAPI, categories }: Props) {
           />
           <Action>
             <Text
-              title={t('background.settings.unsplash.id.title')}
+              title={t('background.settings.unsplash.collection_id')}
               placeholder={t('background.settings.source.collection_placeholder')}
               name="unsplashCollections"
               element="#backgroundImage"

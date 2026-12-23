@@ -3,7 +3,7 @@
     "library": {
       "sort": {
         "options": {
-          "a_z": "Alphabetical (A-Z)",
+          "name_asc": "Alphabetical (A-Z)",
           "newest": "Installed (Newest)"
         }
       }

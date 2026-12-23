@@ -181,7 +181,9 @@ export function ItemCard({
           <div className="mt-5 flex flex-row flex-wrap gap-2 group-data-[view=list]/items:ms-auto group-data-[view=list]/items:mt-0">
             {item.type && (
               <span className={cn(chip, 'border-[rgb(209_213_219/30%)] bg-white/10')}>
-                {typeKeys[item.type] ? t(`marketplace.${typeKeys[item.type]!}`) : item.type}
+                {typeKeys[item.type]
+                  ? t(`marketplace.categories.${typeKeys[item.type]!}`)
+                  : item.type}
               </span>
             )}
             {collection && !onCollection && !isAdded && (

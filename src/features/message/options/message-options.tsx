@@ -82,8 +82,8 @@ export function MessageOptions() {
           <div className="grid h-[400px] place-items-center [&_button]:px-5">
             <div className={emptyNewMessage}>
               <MdOutlineTextsms />
-              <span className={titleStyle}>{t('message.settings.no_messages')}</span>
-              <span className={subtitleStyle}>{t('message.settings.add_some')}</span>
+              <span className={titleStyle}>{t('message.settings.empty.title')}</span>
+              <span className={subtitleStyle}>{t('message.settings.empty.description')}</span>
               {addButton}
             </div>
           </div>

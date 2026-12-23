@@ -34,7 +34,7 @@ const origin = new URL(MARKETPLACE_URL).origin;
 
 const sections = (
   ['all', 'photo_packs', 'quote_packs', 'preset_settings', 'collections'] as const
-).map((name) => ({ name, label: `marketplace.${name}` as const }));
+).map((name) => ({ name, label: `marketplace.categories.${name}` as const }));
 
 const resolvedTheme = (theme: string) =>
   theme === 'auto'

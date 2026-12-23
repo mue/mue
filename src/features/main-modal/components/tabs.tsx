@@ -210,7 +210,7 @@ export function Tabs({
               <SearchInput
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder={t('search.widget.placeholder')}
+                placeholder={t('search.widget.label')}
                 compact
               />
             )}

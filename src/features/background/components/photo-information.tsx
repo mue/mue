@@ -268,7 +268,7 @@ function Actions({
         </Hint>
       )}
       {info.pun && info.category && (
-        <Hint label={t('background.widget.exclude')} side="top">
+        <Hint label={t('background.widget.exclude.title')} side="top">
           <MdVisibilityOff className={actionIcon} onClick={onExclude} />
         </Hint>
       )}

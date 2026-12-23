@@ -46,7 +46,7 @@ export function QuickLink({ item, startEditLink, deleteLink }: Props) {
           type="settings"
           onClick={() => startEditLink(item)}
           icon={<MdEdit />}
-          label={t('quicklinks.settings.edit')}
+          label={t('common.actions.edit')}
         />
         <Button
           type="settings"

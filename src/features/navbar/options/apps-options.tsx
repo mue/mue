@@ -77,7 +77,7 @@ export function AppsOptions({ appsEnabled }: { appsEnabled: boolean }) {
       <Row final inactive={!appsEnabled}>
         <Content
           title={t('navbar.widget.apps.title')}
-          subtitle={t('navbar.settings.apps_description')}
+          subtitle={t('navbar.settings.apps.description')}
         />
         <Action>
           <Button

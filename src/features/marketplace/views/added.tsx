@@ -222,7 +222,7 @@ export function Added() {
           }}
           items={[
             { value: 'newest', text: t('marketplace.library.sort.options.newest') },
-            { value: 'a-z', text: t('marketplace.library.sort.options.a_z') },
+            { value: 'a-z', text: t('marketplace.library.sort.options.name_asc') },
             {
               value: 'recently-updated',
               text: t('marketplace.library.recently_updated'),
@@ -240,7 +240,7 @@ export function Added() {
               key={type}
               type="button"
               onClick={() => switchView(type)}
-              aria-label={t(`common.view_mode.${type}`)}
+              aria-label={t(`common.view_mode.options.${type}`)}
               aria-pressed={view === type}
               className={cn(
                 viewButton,
@@ -262,7 +262,9 @@ export function Added() {
           postEvent('marketplace', 'ItemPage viewed');
         }}
         onUninstall={remove}
-        onTogglePack={(_, enabled) => toast(enabled ? t('toasts.enabled') : t('toasts.disabled'))}
+        onTogglePack={(_, enabled) =>
+          toast(enabled ? t('toasts.pack_enabled') : t('toasts.pack_disabled'))
+        }
         viewType={view}
       />
     </>

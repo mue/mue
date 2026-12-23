@@ -52,7 +52,7 @@ export default function QuoteInfoModal({ modalClose, quoteData }: Props) {
   const source =
     kind === 'pack' && quoteData.packName
       ? quoteData.packName
-      : t(`quote.widget.info.source_${kind}`);
+      : t(`quote.widget.info.source.options.${kind}`);
 
   const openPack = (packId: string) => {
     modalClose();
@@ -90,15 +90,15 @@ export default function QuoteInfoModal({ modalClose, quoteData }: Props) {
           </div>
         )}
         <div className="grid grid-cols-2 gap-3">
-          <InfoRow icon={<MdCategory />} label={t('quote.widget.info.type')}>
-            {t(`quote.widget.info.type_${kind}`)}
+          <InfoRow icon={<MdCategory />} label={t('quote.widget.info.type.title')}>
+            {t(`quote.widget.info.type.options.${kind}`)}
           </InfoRow>
           {quoteData.realAuthor && quoteData.realAuthor !== quoteData.author && (
             <InfoRow icon={<MdPerson />} label={t('quote.widget.info.original_author')}>
               {quoteData.realAuthor}
             </InfoRow>
           )}
-          <InfoRow icon={<MdSource />} label={t('quote.widget.info.source')}>
+          <InfoRow icon={<MdSource />} label={t('quote.widget.info.source.title')}>
             {quoteData.packId ? (
               <button
                 type="button"

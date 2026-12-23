@@ -4,7 +4,7 @@
     "tab_error": {
       "message": "Kan dit onderdeel van Mue niet laden",
       "refresh": "Vernieuw",
-      "report_error": "Stuur foutrapport",
+      "report": "Stuur foutrapport",
       "sent": "Verstuurd!",
       "title": "Foutmelding"
     },
@@ -20,9 +20,6 @@
       "api": {
         "description": "Opties voor het verkrijgen van afbeeldingen van externe bronnen (API)",
         "title": "API Instellingen"
-      },
-      "buttons": {
-        "view": "Weergave"
       },
       "categories": "Categorieën",
       "display": {
@@ -56,11 +53,12 @@
     },
     "widget": {
       "category": "Categorie",
-      "confirm": "Bevestigen",
       "credit": "Foto van",
       "downloads": "Downloaden",
-      "exclude": "Niet meer laten zien",
-      "exclude_confirm": "Weet je zeker dat je deze afbeelding niet meer wilt zien?\nOpmerking: als u niet van \"{category}\"-afbeeldingen houdt, kunt u de categorie deselecteren in de achtergrondbroninstellingen.",
+      "exclude": {
+        "question": "Weet je zeker dat je deze afbeelding niet meer wilt zien?\nOpmerking: als u niet van \"{category}\"-afbeeldingen houdt, kunt u de categorie deselecteren in de achtergrondbroninstellingen.",
+        "title": "Niet meer laten zien"
+      },
       "likes": "Vind ik leuk",
       "location": "Locatie",
       "source": "Bron",
@@ -69,6 +67,9 @@
   },
   "common": {
     "actions": {
+      "add": "Toevoegen",
+      "confirm": "Bevestigen",
+      "edit": "Bewerk",
       "export": "Exporteren",
       "import": "Importeren",
       "reset": "Herstellen"
@@ -76,20 +77,22 @@
   },
   "date": {
     "settings": {
+      "display": {
+        "description": "Weergave-instellingen en formaat voor het geselecteerde datumtype"
+      },
       "long_format": "Lang formaat",
       "type": {
         "description": "Of de datum in lange of korte vorm weergegeven moet worden"
-      },
-      "type_settings": "Weergave-instellingen en formaat voor het geselecteerde datumtype"
+      }
     }
   },
   "greeting": {
     "settings": {
-      "additional": "Instellingen voor de begroetingsweergave",
       "birthday": {
         "description": "Laat een felicitatie zien wanneer het je verjaardag is"
       },
-      "default": "Standaard begroetingsnaam",
+      "default_message": "Standaard begroetingsnaam",
+      "description": "Instellingen voor de begroetingsweergave",
       "events": {
         "title": "Gebeurtenissen"
       },
@@ -107,9 +110,14 @@
     }
   },
   "marketplace": {
-    "all": "Alles",
     "by": "Door {author}",
-    "collections": "Collecties",
+    "categories": {
+      "all": "Alles",
+      "collections": "Collecties",
+      "photo_packs": "Fotoverzamelingen",
+      "preset_settings": "Voorinstellingen",
+      "quote_packs": "Citaatverzamelingen"
+    },
     "library": {
       "added": "Toegevoegd",
       "empty": {
@@ -121,7 +129,7 @@
       },
       "sort": {
         "options": {
-          "a_z": "Alphabetical (A-Z)",
+          "name_asc": "Alphabetical (A-Z)",
           "newest": "Installed (Newest)"
         }
       }
@@ -129,53 +137,51 @@
     "offline": {
       "description": "Maak verbinding met het internet",
       "title": "Het lijkt er op dat je niet verbonden bent het internet"
-    },
-    "photo_packs": "Fotoverzamelingen",
-    "preset_settings": "Voorinstellingen",
-    "quote_packs": "Citaatverzamelingen"
+    }
   },
   "message": {
     "settings": {
-      "add_some": "Ga je gang en voeg wat toe.",
       "content": "Berichtinhoud",
-      "messages": "Berichten",
-      "no_messages": "Geen berichten"
+      "empty": {
+        "description": "Ga je gang en voeg wat toe.",
+        "title": "Geen berichten"
+      },
+      "messages": "Berichten"
     }
   },
   "navbar": {
     "settings": {
-      "additional": "Bewerk de navigatiebalk stijl en welke knoppen worden laten zien",
-      "apps_description": "Maak een snelkoppeling van je andere vaak gebruikte websites.",
+      "apps": {
+        "description": "Maak een snelkoppeling van je andere vaak gebruikte websites."
+      },
+      "description": "Bewerk de navigatiebalk stijl en welke knoppen worden laten zien",
       "refresh": {
         "description": "Kies wat vernieuwd wordt als je op de vernieuw knop klikt"
       }
     },
     "widget": {
       "apps": {
-        "no_apps": "Geen app-links gevonden",
+        "empty": "Geen app-links gevonden",
         "title": "Applicaties"
       },
+      "maximise": "Weergave",
       "notes": {
         "placeholder": "Typ hier",
         "title": "Notities"
       },
+      "refresh": "Vernieuw",
       "todo": {
-        "add": "Toevoegen",
-        "no_todos": "Geen taken",
+        "empty": "Geen taken",
         "pin": "Vastzetten",
         "title": "Taken"
-      },
-      "tooltips": {
-        "refresh": "Vernieuw"
       }
     }
   },
   "quicklinks": {
     "settings": {
       "add_link": "Voeg Koppeling toe",
-      "additional": "Extra Instellingen voor snelkoppeling uiterlijk en functies",
-      "edit": "Bewerk",
-      "no_quicklinks": "Geen snelkoppelingen",
+      "description": "Extra Instellingen voor snelkoppeling uiterlijk en functies",
+      "empty": "Geen snelkoppelingen",
       "style": {
         "options": {
           "icon": "Icoon",
@@ -189,7 +195,6 @@
       }
     },
     "widget": {
-      "add": "Toevoegen",
       "edit": "Bewerk Koppeling",
       "name": "Naam",
       "new": "Nieuwe Koppeling",
@@ -198,7 +203,6 @@
   },
   "quote": {
     "settings": {
-      "additional": "Andere instellingen om de stijl van het citaten widget te veranderen",
       "author": "Auteur",
       "author_img": "Laat auteur van foto's zien",
       "buttons": {
@@ -209,8 +213,11 @@
       "custom": {
         "description": "Schrijf je eigen citaten"
       },
-      "no_quotes": "Geen citaten",
-      "source_description": "Kies waar citaten vandaan gehaald moeten worden",
+      "description": "Andere instellingen om de stijl van het citaten widget te veranderen",
+      "empty": "Geen citaten",
+      "source": {
+        "description": "Kies waar citaten vandaan gehaald moeten worden"
+      },
       "title": "Citaat"
     },
     "widget": {
@@ -222,20 +229,24 @@
   },
   "search": {
     "settings": {
-      "additional": "Extra instellingen voor zoek widget uiterlijk en functionaliteit",
+      "description": "Extra instellingen voor zoek widget uiterlijk en functionaliteit",
       "focus": "Focus op tabblad openen",
       "title": "Zoekbalk",
       "voice_search": "Spraakgestuurd zoeken gebruiken"
     },
     "widget": {
-      "placeholder": "Zoeken"
+      "label": "Zoeken"
     }
   },
   "settings": {
     "about": {
-      "form_button": "Forum",
-      "support_description": "Omdat Mue volledig gratis is, zijn we afhankelijk van donaties om de serverrekeningen te dekken en de ontwikkeling te financieren",
-      "support_donate": "Doneer"
+      "contact": {
+        "form": "Forum"
+      },
+      "support": {
+        "description": "Omdat Mue volledig gratis is, zijn we afhankelijk van donaties om de serverrekeningen te dekken en de ontwikkeling te financieren",
+        "donate": "Doneer"
+      }
     },
     "advanced": {
       "custom_css": {
@@ -278,10 +289,11 @@
       "title": "Experimenteel"
     },
     "header": {
-      "enabled": "Kies of je deze widget wel of niet wilt weergeven",
       "more_info": "Meer informatie",
       "report_issue": "Rapporteer Probleem",
-      "size": "Schuifregelaar om te bepalen hoe groot de widget is"
+      "size": {
+        "description": "Schuifregelaar om te bepalen hoe groot de widget is"
+      }
     },
     "language": {
       "title": "Taal"
@@ -317,8 +329,8 @@
       },
       "title": "Tijd",
       "vertical_clock": {
-        "change_hour_colour": "Wijzig de kleur van de uurtekst",
-        "change_minute_colour": "Wijzig de kleur van de minuuttekst",
+        "hour_colour": "Wijzig de kleur van de uurtekst",
+        "minute_colour": "Wijzig de kleur van de minuuttekst",
         "title": "Verticale Klok"
       }
     }
@@ -329,7 +341,7 @@
     "installed": "De installatie is voltooid",
     "link_copied": "Link gekopieerd",
     "no_storage": "Niet genoeg opslag",
-    "quote": "Het citaat is gekopieerd",
+    "quote_copied": "Het citaat is gekopieerd",
     "reset": "Het herstellen is voltooid",
     "uninstalled": "Het verwijderen is voltooid"
   },

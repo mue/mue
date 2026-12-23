@@ -155,9 +155,7 @@ export function About() {
                 startYear: 2018,
                 currentYear: year,
               })}{' '}
-              <Link href={`https://github.com/${repo}/graphs/contributors`}>
-                {t('settings.about.authors')}
-              </Link>
+              <Link href={`https://github.com/${repo}/graphs/contributors`}>{t('app.author')}</Link>
             </span>
           </div>
           <span className={subtitleStyle}>{t('settings.about.license')}</span>
@@ -168,13 +166,13 @@ export function About() {
       </div>
 
       <div className={row}>
-        <span className={cn(titleStyle, 'mb-[1em]')}>{t('settings.about.contact_us')}</span>
+        <span className={cn(titleStyle, 'mb-[1em]')}>{t('settings.about.contact.title')}</span>
         <div className="flex gap-[15px] [&_a]:no-underline">
           <Button
             type="linkButton"
             href="https://muetab.com/contact"
             icon={<MdContactPage />}
-            label={t('settings.about.form_button')}
+            label={t('settings.about.contact.form')}
           />
           <Button
             type="linkIconButton"
@@ -198,14 +196,14 @@ export function About() {
       </div>
 
       <div className={row}>
-        <span className={titleStyle}>{t('settings.about.support_mue')}</span>
-        <p>{t('settings.about.support_description')}</p>
+        <span className={titleStyle}>{t('settings.about.support.title')}</span>
+        <p>{t('settings.about.support.description')}</p>
         <div className="flex gap-[15px] [&_a]:no-underline">
           <Button
             type="linkButton"
             href={`https://github.com/sponsors/${ORG_NAME}`}
             icon={<BiDonateHeart />}
-            label={t('settings.about.support_donate')}
+            label={t('settings.about.support.donate')}
           />
         </div>
       </div>

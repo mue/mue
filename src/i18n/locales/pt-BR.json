@@ -4,7 +4,7 @@
     "tab_error": {
       "message": "Falha ao carregar este componente do Mue",
       "refresh": "Atualizar",
-      "report_error": "Enviar relatório de erro",
+      "report": "Enviar relatório de erro",
       "sent": "Enviei!",
       "title": "Erro"
     },
@@ -20,9 +20,6 @@
       "api": {
         "description": "Opções para obter uma imagem de um serviço externo (API)",
         "title": "Configurações da API"
-      },
-      "buttons": {
-        "view": "Maximizar"
       },
       "categories": "Categorias",
       "display": {
@@ -92,22 +89,21 @@
         "title": "Tipo"
       },
       "unsplash": {
+        "collection_id": "ID(s) da coleção",
         "description": "Selecione as coleções que deseja usar como plano de fundo",
-        "id": {
-          "title": "ID(s) da coleção"
-        },
         "title": "Coleções Unsplash"
       }
     },
     "widget": {
       "camera": "Câmera",
       "category": "Categoria",
-      "confirm": "Confirmar",
       "credit": "Foto por",
       "download": "Baixar",
       "downloads": "Baixados",
-      "exclude": "Não mostrar novamente",
-      "exclude_confirm": "Tem certeza de que não deseja ver esta imagem novamente?\nNota: se você não gosta de imagens \"{category}\", pode desmarcar a categoria nas configurações de origem do plano de fundo.",
+      "exclude": {
+        "question": "Tem certeza de que não deseja ver esta imagem novamente?\nNota: se você não gosta de imagens \"{category}\", pode desmarcar a categoria nas configurações de origem do plano de fundo.",
+        "title": "Não mostrar novamente"
+      },
       "likes": "Curtidas",
       "location": "Localização",
       "source": "Fonte",
@@ -116,6 +112,10 @@
   },
   "common": {
     "actions": {
+      "add": "Adicionar",
+      "cancel": "Cancelar",
+      "confirm": "Confirmar",
+      "edit": "Editar",
       "export": "Exportar",
       "import": "Importar",
       "reset": "Redefinir"
@@ -124,6 +124,9 @@
   "date": {
     "settings": {
       "day_of_week": "Dia da semana",
+      "display": {
+        "description": "Exibir configurações e formato para o tipo de data selecionado"
+      },
       "long_format": "formato longo",
       "ordinal": "Data nth",
       "short_format": "formato curto",
@@ -144,7 +147,6 @@
           "short": "Curto"
         }
       },
-      "type_settings": "Exibir configurações e formato para o tipo de data selecionado",
       "week_number": "Número da semana"
     },
     "widget": {
@@ -153,24 +155,24 @@
   },
   "greeting": {
     "settings": {
-      "additional": "Configurações para a exibição de saudação",
       "birthday": {
+        "age": "idade de aniversário",
+        "date": "Data de nascimento",
         "description": "Mostrar uma mensagem de feliz aniversário quando for seu aniversário",
         "title": "Aniversário"
       },
-      "birthday_age": "idade de aniversário",
-      "birthday_date": "Data de nascimento",
-      "custom": "Eventos customizados",
-      "default": "Mensagem de saudação padrão",
-      "enable_events": "Mostrar mensagens em dias especiais",
+      "default_message": "Mensagem de saudação padrão",
+      "description": "Configurações para a exibição de saudação",
       "events": {
+        "custom": "Eventos customizados",
         "description": "Controle eventos no Mue como aniversários.",
+        "empty": {
+          "description": "Adicionar Alguns Eventos"
+        },
+        "enable": "Mostrar mensagens em dias especiais",
         "title": "Eventos"
       },
       "name": "Nome para saudação",
-      "no_events": {
-        "description": "Adicionar Alguns Eventos"
-      },
       "title": "Saudações"
     },
     "widget": {
@@ -184,9 +186,14 @@
     }
   },
   "marketplace": {
-    "all": "Todos",
     "by": "Por {author}",
-    "collections": "Coleções",
+    "categories": {
+      "all": "Todos",
+      "collections": "Coleções",
+      "photo_packs": "Pacotes de fotos",
+      "preset_settings": "Configurações predefinidas",
+      "quote_packs": "Pacotes de citações"
+    },
     "library": {
       "added": "Adicionado",
       "check_updates": "Verifique se há atualizações",
@@ -208,7 +215,7 @@
       },
       "sort": {
         "options": {
-          "a_z": "Alfabética (A-Z)",
+          "name_asc": "Alfabética (A-Z)",
           "newest": "Instalado (mais recente)"
         },
         "title": "Organizar"
@@ -218,25 +225,26 @@
     "offline": {
       "description": "Conecte-se à Internet",
       "title": "Parece que você está offline"
-    },
-    "photo_packs": "Pacotes de fotos",
-    "preset_settings": "Configurações predefinidas",
-    "quote_packs": "Pacotes de citações"
+    }
   },
   "message": {
     "settings": {
       "add": "Adicionar mensagem",
-      "add_some": "Vá em frente e adicione alguns.",
       "content": "Conteúdo da mensagem",
+      "empty": {
+        "description": "Vá em frente e adicione alguns.",
+        "title": "Sem mensagens"
+      },
       "messages": "Mensagens",
-      "no_messages": "Sem mensagens",
       "title": "Mensagem"
     }
   },
   "navbar": {
     "settings": {
-      "additional": "Modifique o estilo da barra de navegação e quais botões você deseja exibir",
-      "apps_description": "Crie um atalho de seus outros sites comumente usados.",
+      "apps": {
+        "description": "Crie um atalho de seus outros sites comumente usados."
+      },
+      "description": "Modifique o estilo da barra de navegação e quais botões você deseja exibir",
       "hover": "Exibir apenas ao passar o mouse",
       "notes": "Notas",
       "refresh": {
@@ -252,30 +260,27 @@
     },
     "widget": {
       "apps": {
-        "no_apps": "Nenhum link encontrado",
+        "empty": "Nenhum link encontrado",
         "title": "Aplicações"
       },
+      "maximise": "Maximizar",
       "notes": {
         "placeholder": "Digite aqui",
         "title": "Notas"
       },
+      "refresh": "Atualizar",
       "todo": {
-        "add": "Adicionar",
-        "no_todos": "Sem afazeres",
+        "empty": "Sem afazeres",
         "pin": "Fixar",
         "title": "Tarefas"
-      },
-      "tooltips": {
-        "refresh": "Atualizar"
       }
     }
   },
   "quicklinks": {
     "settings": {
       "add_link": "Adicionar link",
-      "additional": "Configurações adicionais para exibição e funções de links rápidos",
-      "edit": "Editar",
-      "no_quicklinks": "Sem links rápidos",
+      "description": "Configurações adicionais para exibição e funções de links rápidos",
+      "empty": "Sem links rápidos",
       "open_new": "Abrir em nova guia",
       "style": {
         "options": {
@@ -293,7 +298,6 @@
       "tooltip": "Dica de ferramenta"
     },
     "widget": {
-      "add": "Adicionar",
       "edit": "Editar Link",
       "name": "Nome",
       "new": "Novo link",
@@ -303,7 +307,6 @@
   "quote": {
     "settings": {
       "add": "Adicionar citação",
-      "additional": "Outras configurações para personalizar o estilo do widget de citações",
       "author": "Autor",
       "author_details": "Detalhes do autor",
       "author_img": "Mostrar imagem do autor",
@@ -318,8 +321,11 @@
         "description": "Defina suas próprias citações personalizadas",
         "title": "Citação personalizada"
       },
-      "no_quotes": "sem aspas",
-      "source_description": "Escolha de onde obter citações",
+      "description": "Outras configurações para personalizar o estilo do widget de citações",
+      "empty": "sem aspas",
+      "source": {
+        "description": "Escolha de onde obter citações"
+      },
       "title": "Citações"
     },
     "widget": {
@@ -331,30 +337,34 @@
   },
   "search": {
     "settings": {
-      "additional": "Opções adicionais para exibição e funcionalidade do widget de pesquisa",
+      "description": "Opções adicionais para exibição e funcionalidade do widget de pesquisa",
       "focus": "Foco na guia aberta",
       "title": "Pesquisar",
       "voice_search": "Pesquisa por voz"
     },
     "widget": {
-      "placeholder": "Pesquisar"
+      "label": "Pesquisar"
     }
   },
   "settings": {
     "about": {
-      "contact_us": "Contate-nos",
+      "contact": {
+        "form": "Formulário",
+        "title": "Contate-nos"
+      },
       "contributors": "Contribuintes",
       "curators": "Criadores de complemento",
-      "form_button": "Formulário",
       "no_supporters": "Atualmente não há apoiadores do Mue",
       "photographers": "Fotógrafos",
       "resources_used": {
         "bg_images": "Imagens de plano de fundo offline",
         "title": "Recursos usados"
       },
-      "support_description": "Como o Mue é totalmente gratuito, contamos com doações para cobrir as contas do servidor e financiar o desenvolvimento",
-      "support_donate": "Doar",
-      "support_mue": "Apoie Mue",
+      "support": {
+        "description": "Como o Mue é totalmente gratuito, contamos com doações para cobrir as contas do servidor e financiar o desenvolvimento",
+        "donate": "Doar",
+        "title": "Apoie Mue"
+      },
       "supporters": "Apoiadores",
       "title": "Sobre",
       "version": {
@@ -374,7 +384,6 @@
         "description": "Faça o estilo de Mue personalizado para você com Cascading Style Sheets (CSS).",
         "title": "CSS customizado"
       },
-      "custom_js": "JS personalizado",
       "customisation": "Customização",
       "data": {
         "description": "Gerencie seus dados no Mue.",
@@ -390,8 +399,7 @@
         "description": "As configurações de dados estão desativadas no modo de visualização. Saia do modo de visualização para usar essa função.",
         "title": "Configurações de Dados Desativadas"
       },
-      "reset_modal": {
-        "cancel": "Cancelar",
+      "reset": {
         "information": "Isso excluirá todos os dados. Se você deseja manter seus dados e preferências, exporte-os primeiro.",
         "question": "Deseja redefinir o Mue?",
         "title": "AVISO"
@@ -455,10 +463,11 @@
       "warning": "Essas configurações não foram totalmente testadas/implementadas e podem não funcionar corretamente!"
     },
     "header": {
-      "enabled": "Escolha se deseja ou não mostrar este widget",
       "more_info": "Mais informações",
       "report_issue": "Relatório De Problema",
-      "size": "Controle deslizante para controlar o tamanho do widget"
+      "size": {
+        "description": "Controle deslizante para controlar o tamanho do widget"
+      }
     },
     "language": {
       "quote": "Idioma das citações",
@@ -477,14 +486,12 @@
   },
   "stats": {
     "settings": {
-      "achievement_unlocked": "Conquista Desbloqueada: {name}",
       "achievements": "Conquistas",
-      "clear_modal": {
+      "clear": {
         "information": "Isso limpará todas as conquistas e estatísticas em uso.",
         "question": "Deseja limpar suas estatísticas?"
       },
-      "locked": "Bloqueado",
-      "sections": {
+      "counters": {
         "addons_installed": "Complementos instalados",
         "backgrounds_downloaded": "Planos de fundo baixados",
         "backgrounds_favourited": "Planos de fundo favoritos",
@@ -493,6 +500,7 @@
         "settings_changed": "Configurações alteradas",
         "tabs_opened": "Abas abertas"
       },
+      "locked": "Bloqueado",
       "title": "Estatísticas",
       "unlocked": "{count} Desbloqueado",
       "usage": "Estatísticas de uso"
@@ -526,21 +534,22 @@
         "title": "Modelo"
       },
       "vertical_clock": {
-        "change_hour_colour": "Alterar a cor das horas",
-        "change_minute_colour": "Alterar a cor dos minutos",
-        "change_second_colour": "Mudar a cor do segundo texto",
+        "hour_colour": "Alterar a cor das horas",
+        "minute_colour": "Alterar a cor dos minutos",
+        "second_colour": "Mudar a cor do segundo texto",
         "title": "Relógio Vertical"
       }
     }
   },
   "toasts": {
+    "achievement_unlocked": "Conquista Desbloqueada: {name}",
     "error": "Algo deu errado",
     "imported": "Importado com sucesso",
     "installed": "Instalado com sucesso",
     "link_copied": "Link copiado",
     "no_storage": "Espaço de armazenamento insuficiente",
-    "notes": "Notas copiadas",
-    "quote": "Citação copiada",
+    "notes_copied": "Notas copiadas",
+    "quote_copied": "Citação copiada",
     "reset": "Redefinido com sucesso",
     "uninstalled": "Removido com sucesso"
   },
@@ -561,7 +570,9 @@
         "wind_direction": "Direção do vento",
         "wind_speed": "Velocidade do vento"
       },
-      "location": "Localização",
+      "location": {
+        "title": "Localização"
+      },
       "temp_format": {
         "title": "Unidade de temperatura"
       },

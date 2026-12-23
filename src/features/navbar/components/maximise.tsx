@@ -39,7 +39,7 @@ export function Maximise() {
   };
 
   return (
-    <NavbarButton label={t('background.settings.buttons.view')} onClick={toggle}>
+    <NavbarButton label={t('navbar.widget.maximise')} onClick={toggle}>
       <MdCropFree className="topicons" />
     </NavbarButton>
   );

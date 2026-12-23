@@ -10,17 +10,17 @@ import { NAVBAR_BUTTONS, TAB_TYPES, settingsSectionKey } from '@/features/main-m
 import { getRawSetting } from '@/lib/settings';
 
 const marketplaceKeys: Record<string, TranslationKey> = {
-  photo_packs: 'marketplace.photo_packs',
-  'photo packs': 'marketplace.photo_packs',
-  photos: 'marketplace.photo_packs',
-  quote_packs: 'marketplace.quote_packs',
-  'quote packs': 'marketplace.quote_packs',
-  quotes: 'marketplace.quote_packs',
-  preset_settings: 'marketplace.preset_settings',
-  'preset settings': 'marketplace.preset_settings',
-  settings: 'marketplace.preset_settings',
-  collections: 'marketplace.collections',
-  all: 'marketplace.all',
+  photo_packs: 'marketplace.categories.photo_packs',
+  'photo packs': 'marketplace.categories.photo_packs',
+  photos: 'marketplace.categories.photo_packs',
+  quote_packs: 'marketplace.categories.quote_packs',
+  'quote packs': 'marketplace.categories.quote_packs',
+  quotes: 'marketplace.categories.quote_packs',
+  preset_settings: 'marketplace.categories.preset_settings',
+  'preset settings': 'marketplace.categories.preset_settings',
+  settings: 'marketplace.categories.preset_settings',
+  collections: 'marketplace.categories.collections',
+  all: 'marketplace.categories.all',
 };
 
 const crumbCategories: Record<string, string> = {

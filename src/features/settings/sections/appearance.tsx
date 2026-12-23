@@ -37,9 +37,14 @@ function FontOptions({ type }: { type: 'widget' | 'settings' }) {
     <Row>
       <Content title={t(`${key}.title`)} subtitle={t(`${key}.description`)} />
       <Action>
-        <Dropdown label={t(`${key}.custom`)} name={`${type}Font`} searchable items={fonts} />
         <Dropdown
-          label={t(`${key}.weight.title`)}
+          label={t('common.appearance.font.custom')}
+          name={`${type}Font`}
+          searchable
+          items={fonts}
+        />
+        <Dropdown
+          label={t('common.appearance.font.weight.title')}
           name={`${type}FontWeight`}
           items={weights.map(([value, name]) => ({
             value,
@@ -47,7 +52,7 @@ function FontOptions({ type }: { type: 'widget' | 'settings' }) {
           }))}
         />
         <Dropdown
-          label={t(`${key}.style.title`)}
+          label={t('common.appearance.font.style.title')}
           name={`${type}FontStyle`}
           items={styles.map((value) => ({
             value,

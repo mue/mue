@@ -4,7 +4,7 @@
     "tab_error": {
       "message": "Diese Komponente von Mue konnte nicht geladen werden",
       "refresh": "Neuladen",
-      "report_error": "Fehlerbericht senden",
+      "report": "Fehlerbericht senden",
       "sent": "Gesendet!",
       "title": "Fehler"
     },
@@ -20,9 +20,6 @@
       "api": {
         "description": "Optionen für den Abruf eines Bildes von einem externen Anbieter (API)",
         "title": "API Einstellung"
-      },
-      "buttons": {
-        "view": "Vollbild"
       },
       "categories": "Kategorien",
       "display": {
@@ -93,10 +90,11 @@
     "widget": {
       "camera": "Kamera",
       "category": "Kategorie",
-      "confirm": "Bestätigen",
       "credit": "Foto von",
-      "exclude": "Nicht mehr anzeigen",
-      "exclude_confirm": "Sind Sie sicher, dass Sie dieses Bild nicht mehr sehen wollen?\nHinweis: Wenn Sie \"{category}\"-Bilder nicht mögen, können Sie die Kategorie in den Einstellungen für die Hintergrundquelle abwählen.",
+      "exclude": {
+        "question": "Sind Sie sicher, dass Sie dieses Bild nicht mehr sehen wollen?\nHinweis: Wenn Sie \"{category}\"-Bilder nicht mögen, können Sie die Kategorie in den Einstellungen für die Hintergrundquelle abwählen.",
+        "title": "Nicht mehr anzeigen"
+      },
       "location": "Standort",
       "source": "Quelle",
       "views": "Ansichten"
@@ -104,6 +102,10 @@
   },
   "common": {
     "actions": {
+      "add": "Hinzufügen",
+      "cancel": "Abbrechen",
+      "confirm": "Bestätigen",
+      "edit": "Bearbeiten",
       "export": "Exportieren",
       "import": "Importieren",
       "reset": "Zurücksetzen"
@@ -112,6 +114,9 @@
   "date": {
     "settings": {
       "day_of_week": "Wochentag",
+      "display": {
+        "description": "Anzeigeeinstellungen und Format für den ausgewählten Datumstyp"
+      },
       "long_format": "Langes Format",
       "ordinal": "Mit nullen füllen",
       "short_format": "Kurzes Format",
@@ -132,7 +137,6 @@
           "short": "Kurz"
         }
       },
-      "type_settings": "Anzeigeeinstellungen und Format für den ausgewählten Datumstyp",
       "week_number": "Kalenderwoche"
     },
     "widget": {
@@ -141,14 +145,14 @@
   },
   "greeting": {
     "settings": {
-      "additional": "Einstellungen für die Begrüßungsanzeige",
       "birthday": {
+        "age": "Alter",
+        "date": "Datum",
         "description": "Zeigen Sie eine Geburtstagsnachricht an, wenn Sie Geburtstag haben",
         "title": "Geburtstag"
       },
-      "birthday_age": "Alter",
-      "birthday_date": "Datum",
-      "default": "Standard-Begrüßungsnachricht",
+      "default_message": "Standard-Begrüßungsnachricht",
+      "description": "Einstellungen für die Begrüßungsanzeige",
       "events": {
         "title": "Veranstaltungen"
       },
@@ -165,9 +169,14 @@
     }
   },
   "marketplace": {
-    "all": "Alle",
     "by": "von {author}",
-    "collections": "Sammlungen",
+    "categories": {
+      "all": "Alle",
+      "collections": "Sammlungen",
+      "photo_packs": "Fotopakete",
+      "preset_settings": "Voreingestellte Einstellungen",
+      "quote_packs": "Zitat-Pakete"
+    },
     "library": {
       "added": "Hinzugefügt",
       "check_updates": "Nach Aktualisierungen suchen",
@@ -189,7 +198,7 @@
       },
       "sort": {
         "options": {
-          "a_z": "Alphabetisch (A-Z)",
+          "name_asc": "Alphabetisch (A-Z)",
           "newest": "Installiert (Neueste)"
         },
         "title": "Sortieren"
@@ -199,25 +208,26 @@
     "offline": {
       "description": "Bitte stellen Sie eine Verbindung zum Internet her",
       "title": "Sieht aus, als ob Sie offline sind"
-    },
-    "photo_packs": "Fotopakete",
-    "preset_settings": "Voreingestellte Einstellungen",
-    "quote_packs": "Zitat-Pakete"
+    }
   },
   "message": {
     "settings": {
       "add": "Mitteilung hinzufügen",
-      "add_some": "Fügen Sie ruhig etwas hinzu.",
       "content": "Mitteilungs Inhalt",
+      "empty": {
+        "description": "Fügen Sie ruhig etwas hinzu.",
+        "title": "Keine Mitteilungen"
+      },
       "messages": "Mitteilungen",
-      "no_messages": "Keine Mitteilungen",
       "title": "Mitteilung"
     }
   },
   "navbar": {
     "settings": {
-      "additional": "Ändern Sie den Stil der Navigationsleiste und der gewünschten Schaltflächen",
-      "apps_description": "Erstellen Sie eine Verknüpfung Ihrer anderen häufig verwendeten Websites.",
+      "apps": {
+        "description": "Erstellen Sie eine Verknüpfung Ihrer anderen häufig verwendeten Websites."
+      },
+      "description": "Ändern Sie den Stil der Navigationsleiste und der gewünschten Schaltflächen",
       "hover": "Nur beim Hovern anzeigen",
       "notes": "Notizen",
       "refresh": {
@@ -232,29 +242,26 @@
     },
     "widget": {
       "apps": {
-        "no_apps": "Keine App Links gefunden"
+        "empty": "Keine App Links gefunden"
       },
+      "maximise": "Vollbild",
       "notes": {
         "placeholder": "Hier eingeben",
         "title": "Notizen"
       },
+      "refresh": "Neuladen",
       "todo": {
-        "add": "Hinzufügen",
-        "no_todos": "Keine Todos",
+        "empty": "Keine Todos",
         "pin": "Pinn",
         "title": "Machen"
-      },
-      "tooltips": {
-        "refresh": "Neuladen"
       }
     }
   },
   "quicklinks": {
     "settings": {
       "add_link": "Link einfügen",
-      "additional": "Zusätzliche Einstellungen für die Anzeige von Schnellzugriffen und Funktionen",
-      "edit": "Bearbeiten",
-      "no_quicklinks": "Keine Schnellzugriffe",
+      "description": "Zusätzliche Einstellungen für die Anzeige von Schnellzugriffen und Funktionen",
+      "empty": "Keine Schnellzugriffe",
       "open_new": "In neuen Tab öffnen",
       "style": {
         "options": {
@@ -272,7 +279,6 @@
       "tooltip": "Kurzinfo"
     },
     "widget": {
-      "add": "Hinzufügen",
       "new": "Neuer Link",
       "url_error": "Muss eine URL angeben"
     }
@@ -280,7 +286,6 @@
   "quote": {
     "settings": {
       "add": "Zitat hinzufügen",
-      "additional": "Zusätzliche Einstellungen zum Anpassen des Zitate-Widgets",
       "author": "Autor",
       "author_details": "Autor Details",
       "author_img": "Bild des Autors anzeigen",
@@ -295,8 +300,11 @@
         "description": "Legen Sie Ihre eigenen Zitate fest",
         "title": "Benutzerdefiniertes Zitat"
       },
-      "no_quotes": "Keine Zitate",
-      "source_description": "Wählen Sie aus, woher die Zitate kommen sollen",
+      "description": "Zusätzliche Einstellungen zum Anpassen des Zitate-Widgets",
+      "empty": "Keine Zitate",
+      "source": {
+        "description": "Wählen Sie aus, woher die Zitate kommen sollen"
+      },
       "title": "Zitat"
     },
     "widget": {
@@ -308,29 +316,33 @@
   },
   "search": {
     "settings": {
-      "additional": "Zusätzliche Optionen für die Anzeige und Funktionalität des Such-Widgets",
+      "description": "Zusätzliche Optionen für die Anzeige und Funktionalität des Such-Widgets",
       "focus": "Fokus auf geöffneten Tab",
       "title": "Suche",
       "voice_search": "Sprachsuche"
     },
     "widget": {
-      "placeholder": "Suche"
+      "label": "Suche"
     }
   },
   "settings": {
     "about": {
-      "contact_us": "Kontaktieren Sie uns",
+      "contact": {
+        "form": "Formular",
+        "title": "Kontaktieren Sie uns"
+      },
       "contributors": "Mitwirkende",
-      "form_button": "Formular",
       "no_supporters": "Derzeit gibt es keine Mue-Unterstützer",
       "photographers": "Fotografen",
       "resources_used": {
         "bg_images": "Offline Hintergrundbilder",
         "title": "Verwendete Ressourcen"
       },
-      "support_description": "Da Mue völlig kostenlos ist, sind wir auf Spenden angewiesen, um die Serverkosten zu decken und die Entwicklung zu finanzieren.",
-      "support_donate": "Spenden",
-      "support_mue": "Mue unterstützen",
+      "support": {
+        "description": "Da Mue völlig kostenlos ist, sind wir auf Spenden angewiesen, um die Serverkosten zu decken und die Entwicklung zu finanzieren.",
+        "donate": "Spenden",
+        "title": "Mue unterstützen"
+      },
       "supporters": "Unterstützer",
       "title": "Über",
       "version": {
@@ -349,7 +361,6 @@
         "description": "Passen Sie das Styling von Mue mit Cascading Style Sheets (CSS) an Ihre Bedürfnisse an.",
         "title": "Benutzerdefiniertes CSS"
       },
-      "custom_js": "Benutzerdefiniertes JS",
       "customisation": "Anpassung",
       "data": {
         "description": "Wählen Sie, ob Sie Ihre Mue-Einstellungen auf Ihren Computer exportieren, eine vorhandene Einstellungsdatei importieren oder Ihre Einstellungen auf die Standardwerte zurücksetzen möchten",
@@ -360,8 +371,7 @@
         "description": "Wenn diese Option aktiviert ist, werden alle Anfragen an Online-Dienste deaktiviert.",
         "title": "Offline Modus"
       },
-      "reset_modal": {
-        "cancel": "Abbrechen",
+      "reset": {
         "information": "Dadurch werden alle Daten gelöscht. Wenn Sie Ihre Daten und Einstellungen behalten möchten, exportieren Sie sie bitte zuerst.",
         "question": "Möchten Sie Mue zurücksetzen?",
         "title": "ACHTUNG"
@@ -426,10 +436,11 @@
       "warning": "Diese Einstellungen sind nicht vollständig getestet/implementiert und funktionieren möglicherweise nicht korrekt!"
     },
     "header": {
-      "enabled": "Wählen Sie, ob dieses Widget angezeigt werden soll oder nicht",
       "more_info": "Mehr Information",
       "report_issue": "Fehler Melden",
-      "size": "Slider zur Steuerung der Größe des Widgets"
+      "size": {
+        "description": "Slider zur Steuerung der Größe des Widgets"
+      }
     },
     "language": {
       "quote": "Zitat-Sprache",
@@ -449,7 +460,7 @@
   "stats": {
     "settings": {
       "achievements": "Errungenschaften",
-      "sections": {
+      "counters": {
         "addons_installed": "Installierte Add-ons",
         "backgrounds_downloaded": "Hintergründe heruntergeladen",
         "backgrounds_favourited": "Bevorzugte Hintergründe",
@@ -491,8 +502,8 @@
         "title": "Typ"
       },
       "vertical_clock": {
-        "change_hour_colour": "Textfarbe der Stunde ändern",
-        "change_minute_colour": "Textfarbe der Minute ändern",
+        "hour_colour": "Textfarbe der Stunde ändern",
+        "minute_colour": "Textfarbe der Minute ändern",
         "title": "Vertikale Uhr"
       }
     }
@@ -503,8 +514,8 @@
     "installed": "Erfolgreich installiert",
     "link_copied": "Link kopiert",
     "no_storage": "Nicht genügend Speicherplatz",
-    "notes": "Kopierte notizen",
-    "quote": "Kopierte zitate",
+    "notes_copied": "Kopierte notizen",
+    "quote_copied": "Kopierte zitate",
     "reset": "Erfolgreich zurücksetzen",
     "uninstalled": "Erfolgreich entfernt"
   },
@@ -525,7 +536,9 @@
         "wind_direction": "Windrichtung",
         "wind_speed": "Windgeschwindigkeit"
       },
-      "location": "Standort",
+      "location": {
+        "title": "Standort"
+      },
       "temp_format": {
         "title": "Temperatur Format"
       },

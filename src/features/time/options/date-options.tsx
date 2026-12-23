@@ -41,7 +41,7 @@ export function DateOptions() {
             title={
               long ? t('date.settings.type.options.long') : t('date.settings.type.options.short')
             }
-            subtitle={t('date.settings.type_settings')}
+            subtitle={t('date.settings.display.description')}
           />
           <Action>
             {long ? (

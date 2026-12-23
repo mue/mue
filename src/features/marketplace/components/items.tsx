@@ -96,8 +96,8 @@ export function Items({
             name="sortMarketplace"
             onChange={(value) => onSortChange?.(value)}
             items={[
-              { value: 'a-z', text: t('marketplace.library.sort.options.a_z') },
-              { value: 'z-a', text: t('marketplace.library.sort.options.z_a') },
+              { value: 'a-z', text: t('marketplace.library.sort.options.name_asc') },
+              { value: 'z-a', text: t('marketplace.library.sort.options.name_desc') },
             ]}
           />
         </div>

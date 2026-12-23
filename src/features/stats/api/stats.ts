@@ -25,7 +25,7 @@ function announceAchievements(stats: StatsData) {
   if (getSetting('showWelcome')) return;
   for (const achievement of newAchievements(stats)) {
     const { name } = achievementText(achievement.id);
-    toast.info(`🏆 ${t('stats.settings.achievement_unlocked', { name })}`, quiet);
+    toast.info(`🏆 ${t('toasts.achievement_unlocked', { name })}`, quiet);
   }
 }
 
@@ -39,7 +39,7 @@ function record(type: string, name: string, stats: StatsData) {
   const { progress, levelled } = addXp(streaked, xp);
   setSetting('statsProgress', progress);
   if (levelled && !getSetting('showWelcome')) {
-    toast.info(`🎉 ${t('stats.settings.level_up', { level: progress.level })}`, quiet);
+    toast.info(`🎉 ${t('toasts.level_up', { level: progress.level })}`, quiet);
   }
 
   logEvent({ type, name, timestamp: now.getTime(), xp, tabId }).catch((error) =>

@@ -33,7 +33,7 @@ export function Refresh() {
 
   return (
     <NavbarButton
-      label={t('navbar.widget.tooltips.refresh')}
+      label={t('navbar.widget.refresh')}
       subtitle={subtitle}
       onClick={() => refresh(option)}
     >
