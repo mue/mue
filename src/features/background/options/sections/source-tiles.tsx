@@ -6,30 +6,26 @@ import { useSetting } from '@/lib/settings';
 import { requestNewBackground } from '@/lib/ui';
 
 import { backgroundState } from '@/features/background/state';
-import { useInstalled } from '@/features/marketplace/library';
+import { PackTile } from '@/features/marketplace/components/pack-icon';
+import { packId, useInstalled } from '@/features/marketplace/library';
 
 const icon = 'text-[24px] text-muted-foreground';
 
 const swatches = ['bg-[#e4572e]', 'bg-[#2e86ab]', 'bg-[#f3a712]', 'bg-[#669b7c]'];
 
 function PackIcons() {
-  const icons = useInstalled()
-    .filter((item) => item.type === 'photos' && item.icon_url)
+  const packs = useInstalled()
+    .filter((item) => item.type === 'photos')
     .slice(0, 3);
 
-  if (icons.length === 0) {
+  if (packs.length === 0) {
     return <ImagesIcon className={icon} />;
   }
 
   return (
-    <span className="flex -space-x-3">
-      {icons.map((item) => (
-        <img
-          key={item.id ?? item.name}
-          src={item.icon_url}
-          alt=""
-          className="size-11 rounded-[10px] bg-card object-cover ring-2 ring-muted"
-        />
+    <span className="flex -space-x-2">
+      {packs.map((item) => (
+        <PackTile key={packId(item)} item={item} className="size-10 ring-2 ring-muted" />
       ))}
     </span>
   );
