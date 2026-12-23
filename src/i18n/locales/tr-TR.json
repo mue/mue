@@ -460,12 +460,9 @@
         "backgrounds_favourited": "Arka plan favorilere eklendi",
         "quicklinks_added": "Hızlı bağlantılar eklendi",
         "quotes_favourited": "Alıntı favorilere eklendi",
-        "settings_changed": "Ayarlar değişti",
         "tabs_opened": "Sekme açıldı"
       },
-      "locked": "Kilitli",
-      "title": "İstatistikler",
-      "usage": "Kullanım İstatistikleri"
+      "title": "İstatistikler"
     }
   },
   "time": {

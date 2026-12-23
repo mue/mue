@@ -331,11 +331,9 @@
         "backgrounds_favourited": "Fondos en tus favoritos",
         "quicklinks_added": "Enlaces rápidos agregados",
         "quotes_favourited": "Citaciones en favoritos ",
-        "settings_changed": "Ajustes cambiados",
         "tabs_opened": "Pestañas abiertas"
       },
-      "title": "Estadísticas",
-      "usage": "Estadísticas de uso"
+      "title": "Estadísticas"
     }
   },
   "time": {

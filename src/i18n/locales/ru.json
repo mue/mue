@@ -408,10 +408,8 @@
         "backgrounds_favourited": "Избранные фоны",
         "quicklinks_added": "Добавлены быстрые ссылки",
         "quotes_favourited": "Избранные цитаты",
-        "settings_changed": "Изменены настройки",
         "tabs_opened": "Открытые вкладки"
-      },
-      "usage": "Статистика использования"
+      }
     }
   },
   "time": {

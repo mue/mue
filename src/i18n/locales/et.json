@@ -459,12 +459,9 @@
         "backgrounds_favourited": "Lemmikutesse lisatud taustad",
         "quicklinks_added": "Lisatud kiirlingid",
         "quotes_favourited": "Lemmikutesse lisatud tsitaadid",
-        "settings_changed": "Muudetud seaded",
         "tabs_opened": "Avatud vahekaardid"
       },
-      "locked": "Lukus",
-      "title": "Statistika",
-      "usage": "Kasutusstatistika"
+      "title": "Statistika"
     }
   },
   "time": {

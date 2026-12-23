@@ -373,6 +373,7 @@
       "preset_settings": "Preset settings",
       "quote_packs": "Quote packs"
     },
+    "create": "Create an addon",
     "library": {
       "added": "Added",
       "check_updates": "Check for updates",
@@ -771,7 +772,7 @@
             "none": "None",
             "old": "Old"
           },
-          "title": "Widget text shadow"
+          "title": "Text shadow"
         },
         "title": "Accessibility",
         "toast_duration": "Notification time",
@@ -779,7 +780,7 @@
       },
       "fonts": "Fonts",
       "settings_font": {
-        "title": "Settings font"
+        "title": "Settings"
       },
       "style": {
         "description": "Choose between the modern look and the one from before 7.0",
@@ -787,7 +788,7 @@
           "legacy": "Legacy",
           "new": "New"
         },
-        "title": "Widget style"
+        "title": "Style"
       },
       "theme": {
         "description": "Used for widgets and windows",
@@ -800,7 +801,7 @@
       },
       "title": "Appearance",
       "widget_font": {
-        "title": "Widget font"
+        "title": "Widgets"
       }
     },
     "changelog": {
@@ -887,62 +888,65 @@
   "stats": {
     "achievements": {
       "727": {
-        "description": "Opened 727 tabs",
+        "description": "Open 727 tabs",
         "name": "When You See It"
       },
       "1337": {
-        "description": "Opened 1337 tabs",
+        "description": "Open 1337 tabs",
         "name": "MU3T4B"
       },
       "21addons": {
-        "description": "Installed 21 add-ons",
+        "description": "Install 21 add-ons",
         "name": "They installed 21 add-ons? Whaaat?"
       },
       "808s": {
-        "description": "Opened 808 tabs",
+        "description": "Open 808 tabs",
         "name": "808s & Tab Breaks"
       },
       "averagelinuxuser": {
-        "description": "Installed an add-on",
+        "description": "Install an add-on",
         "name": "Average Linux User"
       },
       "fullyriced": {
-        "description": "Installed 5 add-ons",
+        "description": "Install 5 add-ons",
         "name": "Fully Riced"
       },
       "mrworldwide": {
-        "description": "Opened 305 tabs",
+        "description": "Open 305 tabs",
         "name": "Mr. Worldwide"
       },
       "overload": {
-        "description": "Installed 50 add-ons",
+        "description": "Install 50 add-ons",
         "name": "System Overload"
       },
       "seasoning": {
-        "description": "Opened 100 tabs",
+        "description": "Open 100 tabs",
         "name": "Seasoning"
       },
       "tabaholic": {
-        "description": "Opened 500 tabs",
+        "description": "Open 500 tabs",
         "name": "Tabaholic"
       },
       "tentabs": {
-        "description": "Opened 10 tabs",
+        "description": "Open 10 tabs",
         "name": "10/10 IGN"
       },
       "thankyou": {
-        "description": "Opened 39 tabs",
+        "description": "Open 39 tabs",
         "name": "Thank You"
       }
     },
     "settings": {
       "achieved": "Unlocked",
+      "achieved_on": "Unlocked {date}",
+      "achievement_progress": "{current} of {total}",
       "achievements": "Achievements",
+      "achievements_unlocked": "{unlocked} of {total} unlocked",
       "activity": {
-        "chart": "Activity by hour of the day",
+        "chart": "Tabs opened over time",
         "empty": "No activity in this time",
-        "hour_one": "{hour}:00, {count} event",
-        "hour_other": "{hour}:00, {count} events",
+        "period_one": "{period}: {count} tab opened",
+        "period_other": "{period}: {count} tabs opened",
         "title": "Activity"
       },
       "all_unlocked": "You've unlocked everything.",
@@ -956,39 +960,18 @@
         "backgrounds_favourited": "Backgrounds favourited",
         "quicklinks_added": "Quicklinks added",
         "quotes_favourited": "Quotes favourited",
-        "settings_changed": "Settings changed",
+        "searches": "Searches made",
         "tabs_opened": "Tabs opened"
       },
-      "level": "Level {level}",
-      "locked": "Locked",
-      "none_unlocked": "Nothing unlocked yet. Keep using Mue to earn achievements.",
       "range": {
         "options": {
           "month": "Month",
           "today": "Today",
           "week": "Week",
-          "year": "Year",
-          "yesterday": "Yesterday"
+          "year": "Year"
         }
       },
-      "sessions": {
-        "duration": "Duration",
-        "empty": "No sessions recorded yet",
-        "events": "Events",
-        "start": "Started",
-        "title": "Sessions",
-        "xp": "XP gained"
-      },
-      "streak": {
-        "best_one": "Best: {count} day",
-        "best_other": "Best: {count} days",
-        "days": "{count}-day streak"
-      },
-      "title": "Stats",
-      "total_xp": "Total XP",
-      "usage": "Usage stats",
-      "xp_earned": "XP earned",
-      "xp_to_next": "{xp} XP until the next level"
+      "title": "Stats"
     }
   },
   "time": {
@@ -1038,7 +1021,6 @@
     "installed": "Successfully installed",
     "installed_next_tab": "Installed. You'll see it the next time you open a tab.",
     "last_quote_pack": "Cannot remove the only remaining quote pack",
-    "level_up": "Level up! You are now level {level}",
     "link_copied": "Link copied",
     "no_storage": "Not enough storage",
     "notes_copied": "Notes copied",
@@ -1159,14 +1141,18 @@
     },
     "settings": {
       "add": "Add a widget",
-      "description": "Everything on your new tab page. Drag to change the order.",
+      "categories": {
+        "custom": "Custom",
+        "search_links": "Search and links",
+        "text": "Text",
+        "time_weather": "Time and weather"
+      },
+      "description": "Everything on your new tab page. Use Edit layout to move or reorder widgets.",
       "duplicate": "Duplicate",
       "empty": {
         "description": "Add one below to get started",
         "title": "No widgets on your page"
       },
-      "free": "Placed freely",
-      "reorder": "Reorder {name}",
       "title": "Widgets"
     }
   }

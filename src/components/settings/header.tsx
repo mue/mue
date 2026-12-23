@@ -21,10 +21,8 @@ export function Header({ title, description, children }: Props) {
           {title}
         </h1>
 
-        {description && (
-          <div className={cn('text-muted-foreground', slot ? 'text-[13px]' : 'mt-1 text-[14px]')}>
-            {description}
-          </div>
+        {!slot && description && (
+          <div className="mt-1 text-[14px] text-muted-foreground">{description}</div>
         )}
       </div>
 
@@ -32,5 +30,14 @@ export function Header({ title, description, children }: Props) {
     </header>
   );
 
-  return slot ? createPortal(header, slot) : header;
+  if (!slot) {
+    return header;
+  }
+
+  return (
+    <>
+      {createPortal(header, slot)}
+      {description && <div className="text-[14px] text-muted-foreground">{description}</div>}
+    </>
+  );
 }

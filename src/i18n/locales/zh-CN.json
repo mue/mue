@@ -386,11 +386,9 @@
         "backgrounds_favourited": "收藏的背景",
         "quicklinks_added": "添加的快捷方式",
         "quotes_favourited": "收藏的名言警句",
-        "settings_changed": "更改的设置",
         "tabs_opened": "页面打开次数"
       },
-      "title": "统计",
-      "usage": "启用统计"
+      "title": "统计"
     }
   },
   "time": {

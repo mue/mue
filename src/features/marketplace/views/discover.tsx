@@ -1,12 +1,13 @@
 import { tabStateStyles, tabStyles } from '@mue/ui/tabs';
 import { cn } from 'cn';
-import { WifiOffIcon } from 'lucide-react';
+import { PlusIcon, WifiOffIcon } from 'lucide-react';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { navigate, useHashLocation } from 'wouter/use-hash-location';
 import { useStore } from 'zustand';
 
 import { emptyItems, subtitleStyle } from '@/components/classes';
 import { Header } from '@/components/settings/header';
+import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { MARKETPLACE_URL } from '@/config/constants';
 import { useOffline } from '@/hooks/use-offline';
@@ -338,7 +339,16 @@ function Discover({ deepLinkData }: Pick<ContentProps, 'deepLinkData'>) {
 
   return (
     <>
-      <Header title={(nested && title) || t('app.tabs.discover')} />
+      <Header title={(nested && title) || t('app.tabs.discover')}>
+        {!nested && (
+          <Button
+            type="linkButton"
+            href={`${MARKETPLACE_URL}/create`}
+            icon={<PlusIcon />}
+            label={t('marketplace.create')}
+          />
+        )}
+      </Header>
 
       <nav
         aria-label={t('app.tabs.discover')}

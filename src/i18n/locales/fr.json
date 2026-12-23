@@ -447,12 +447,9 @@
         "backgrounds_favourited": "Fonds d'écran ajoutés aux favoris",
         "quicklinks_added": "Liens rapides ajoutés",
         "quotes_favourited": "Citations ajoutées aux favoris",
-        "settings_changed": "Paramètres modifiés",
         "tabs_opened": "Onglets ouverts"
       },
-      "locked": "Verrouillé",
-      "title": "Statistiques",
-      "usage": "Statistiques d'utilisation"
+      "title": "Statistiques"
     }
   },
   "time": {

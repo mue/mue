@@ -459,12 +459,9 @@
         "backgrounds_favourited": "Foni pievienoti izlasei",
         "quicklinks_added": "Ātrās saites pievienotas",
         "quotes_favourited": "Citāti pievienoti izlasei",
-        "settings_changed": "Iestatījumi mainīti",
         "tabs_opened": "Atvērtas cilnes"
       },
-      "locked": "Bloķēts",
-      "title": "Statistika",
-      "usage": "Lietošanas statistika"
+      "title": "Statistika"
     }
   },
   "time": {

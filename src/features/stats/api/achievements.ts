@@ -4,32 +4,39 @@ import data from '@/features/stats/achievements.json';
 import { statsStore, type StatsData } from '@/features/stats/api/store';
 
 type Achievement = { id: string; condition: { type: string; amount: number } };
-export type CheckedAchievement = Achievement & { achieved: boolean; timestamp?: number };
+export type CheckedAchievement = Achievement & {
+  achieved: boolean;
+  count: number;
+  timestamp?: number;
+};
 
 const achievements = data as Achievement[];
 
-function isMet({ condition }: Achievement, stats: StatsData) {
+function countFor({ condition }: Achievement, stats: StatsData) {
   if (condition.type === 'tabsOpened') {
-    return (stats['tabs-opened'] ?? 0) >= condition.amount;
+    return stats['tabs-opened'] ?? 0;
   }
 
-  if (condition.type === 'addonInstall') {
-    const marketplace = stats.marketplace;
-
-    return typeof marketplace === 'object' && (marketplace.install ?? 0) >= condition.amount;
+  if (condition.type === 'addonInstall' && typeof stats.marketplace === 'object') {
+    return stats.marketplace.install ?? 0;
   }
 
-  return false;
+  return 0;
 }
 
 export function checkAchievements(stats: StatsData): CheckedAchievement[] {
   const { achievements: unlocked, achievementTimestamps: timestamps } = statsStore.getState();
 
-  return achievements.map((achievement) => ({
-    ...achievement,
-    achieved: unlocked.includes(achievement.id) || isMet(achievement, stats),
-    timestamp: timestamps[achievement.id],
-  }));
+  return achievements.map((achievement) => {
+    const count = countFor(achievement, stats);
+
+    return {
+      ...achievement,
+      achieved: unlocked.includes(achievement.id) || count >= achievement.condition.amount,
+      count,
+      timestamp: timestamps[achievement.id],
+    };
+  });
 }
 
 export function newAchievements(stats: StatsData) {

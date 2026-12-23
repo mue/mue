@@ -12,7 +12,6 @@ import {
   moveToColumn,
   placeAll,
   removeWidget,
-  reorderWidgets,
   updateWidget,
 } from '@/features/widgets/api/items';
 
@@ -186,14 +185,5 @@ describe('ordering', () => {
     expect(ids('left')).toEqual(['time', 'quote']);
     expect(ids('center')).toEqual(['greeting']);
     expect(findWidget(duplicateWidget('time'))?.column).toBe('left');
-  });
-
-  it('reorders shown widgets around hidden ones', () => {
-    const shown = ['time', 'greeting'].map((id) => findWidget(id)!);
-
-    reorderWidgets(shown);
-
-    expect(column()).toEqual(['time', 'greeting', 'quote']);
-    expect(getSetting('widgets.items')).toHaveLength(8);
   });
 });

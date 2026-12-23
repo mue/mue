@@ -462,12 +462,9 @@
         "backgrounds_favourited": "الخلفيات المفضلة",
         "quicklinks_added": "الروابط السريعة المضافة",
         "quotes_favourited": "الاقتباسات المفضلة",
-        "settings_changed": "الإعدادات التي تم تغييرها",
         "tabs_opened": "علامات التبويب المفتوحة"
       },
-      "locked": "مغلق",
-      "title": "الإحصائيات",
-      "usage": "إحصائيات الاستخدام"
+      "title": "الإحصائيات"
     }
   },
   "time": {

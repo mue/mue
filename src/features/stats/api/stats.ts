@@ -5,26 +5,9 @@ import { t } from '@/lib/i18n';
 
 import { achievementText, newAchievements } from '@/features/stats/api/achievements';
 import { logEvent } from '@/features/stats/api/history';
-import {
-  addXp,
-  initialProgress,
-  updateStreak,
-  xpForEvent,
-  type StatsProgress,
-} from '@/features/stats/api/progress';
 import { statsStore, type StatsData } from '@/features/stats/api/store';
 
-const tabId = `tab_${Date.now()}_${Math.random().toString(36).slice(2, 11)}`;
 const quiet = { icon: false, closeButton: false } as const;
-
-export const currentTabId = () => tabId;
-
-export const getProgress = (): StatsProgress => {
-  return {
-    ...initialProgress(),
-    ...statsStore.getState().progress,
-  };
-};
 
 function announceAchievements(stats: StatsData) {
   if (getAppState().showWelcome) {
@@ -42,18 +25,7 @@ function record(type: string, name: string, stats: StatsData) {
   statsStore.setState({ data: stats });
   announceAchievements(stats);
 
-  const now = new Date();
-  const streaked = updateStreak(getProgress(), now);
-  const xp = xpForEvent(type, name, streaked.streak.current);
-  const { progress, levelled } = addXp(streaked, xp);
-
-  statsStore.setState({ progress });
-
-  if (levelled && !getAppState().showWelcome) {
-    toast.info(`🎉 ${t('toasts.level_up', { level: progress.level })}`, quiet);
-  }
-
-  logEvent({ type, name, timestamp: now.getTime(), xp, tabId }).catch((error) =>
+  logEvent({ type, name, timestamp: Date.now() }).catch((error) =>
     console.error('Failed to log stats event', error),
   );
 }

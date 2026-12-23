@@ -8,12 +8,10 @@ import { Header } from '@/components/settings/header';
 import { Row } from '@/components/settings/row';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
-import { Sortable } from '@/components/ui/sortable';
 import { useT } from '@/lib/i18n';
 
 import type { SectionProps } from '@/features/settings/settings';
-import { postEvent } from '@/features/stats/api/stats';
-import { COLUMNS, inColumn, reorderWidgets, useShownWidgets } from '@/features/widgets/api/items';
+import { columnOf, isSide, useShownWidgets } from '@/features/widgets/api/items';
 import { AddWidgetGrid } from '@/features/widgets/components/add-widget-grid';
 import { ANCHOR_KEYS } from '@/features/widgets/editor/anchor-keys';
 import { editorPath } from '@/features/widgets/editor/route';
@@ -21,7 +19,8 @@ import { useWidgetActions } from '@/features/widgets/hooks';
 import { WidgetMap } from '@/features/widgets/options/widget-map';
 import { WidgetOptions } from '@/features/widgets/options/widget-options';
 import { WidgetRow } from '@/features/widgets/options/widget-row';
-import { useWidgetNames } from '@/features/widgets/widget-types';
+import type { WidgetItem } from '@/features/widgets/settings';
+import { useWidgetNames, WIDGET_CATEGORIES, WIDGET_TYPES } from '@/features/widgets/widget-types';
 
 export function WidgetsSection({
   currentSubSection,
@@ -57,28 +56,22 @@ export function WidgetsSection({
     );
   }
 
-  const groups = shown.filter(({ type }) => type === 'group');
+  const sections = WIDGET_CATEGORIES.map((category) => ({
+    category,
+    items: shown.filter(({ type }) => WIDGET_TYPES[type].category === category),
+  })).filter(({ items }) => items.length > 0);
 
-  const sections = [
-    ...COLUMNS.map((side) => ({
-      key: side as string,
-      title: t(`widgets.editor.columns.${side}`),
-      items: inColumn(shown, side),
-      sortable: true,
-    })),
-    ...groups.map((group) => ({
-      key: group.id,
-      title: t('widgets.editor.in_group', { name: nameOf(group.id) }),
-      items: inColumn(shown, group.id),
-      sortable: true,
-    })),
-    {
-      key: 'free',
-      title: t('widgets.settings.free'),
-      items: shown.filter(({ position }) => position !== null),
-      sortable: false,
-    },
-  ].filter(({ items }) => items.length > 0);
+  const placementOf = (item: WidgetItem) => {
+    if (item.position) {
+      return t(`widgets.editor.anchors.${ANCHOR_KEYS[item.position.anchor]}`);
+    }
+
+    const column = columnOf(item);
+
+    return isSide(column)
+      ? t(`widgets.editor.columns.${column}`)
+      : t('widgets.editor.in_group', { name: nameOf(column) });
+  };
 
   const open = (widget: string) => onSubSectionChange(widget, sectionName);
 
@@ -102,37 +95,23 @@ export function WidgetsSection({
         />
       )}
 
-      {sections.map(({ key, title, items, sortable }) => (
-        <section key={key} className="flex flex-col gap-2.5">
-          <Group title={title} />
+      {sections.map(({ category, items }) => (
+        <section key={category} className="flex flex-col gap-2.5">
+          <Group title={t(`widgets.settings.categories.${category}`)} />
 
-          <Sortable
-            items={items}
-            getId={(item) => item.id}
-            onChange={(next) => {
-              reorderWidgets(next);
-              postEvent('setting', 'Widget order');
-            }}
-          >
-            <ul className={panelRows}>
-              {items.map((item) => (
-                <WidgetRow
-                  key={item.id}
-                  item={item}
-                  name={nameOf(item.id)}
-                  placement={
-                    item.position
-                      ? t(`widgets.editor.anchors.${ANCHOR_KEYS[item.position.anchor]}`)
-                      : undefined
-                  }
-                  sortable={sortable && items.length > 1}
-                  onOpen={() => open(item.id)}
-                  onRemove={() => remove(item.id)}
-                  onHighlight={setHighlighted}
-                />
-              ))}
-            </ul>
-          </Sortable>
+          <ul className={panelRows}>
+            {items.map((item) => (
+              <WidgetRow
+                key={item.id}
+                item={item}
+                name={nameOf(item.id)}
+                placement={placementOf(item)}
+                onOpen={() => open(item.id)}
+                onRemove={() => remove(item.id)}
+                onHighlight={setHighlighted}
+              />
+            ))}
+          </ul>
         </section>
       ))}
 

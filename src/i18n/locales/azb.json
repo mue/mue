@@ -459,12 +459,9 @@
         "backgrounds_favourited": "Sevimlilərə əlavə edilən arxa fondlar",
         "quicklinks_added": "Əlavə edilən sürətli linklər",
         "quotes_favourited": "Sevimlilərə əlavə edilən sitatlar",
-        "settings_changed": "Dəyişdirilən parametrlər",
         "tabs_opened": "Açılan tablar"
       },
-      "locked": "Kilidlənmiş",
-      "title": "Statistika",
-      "usage": "İstifadə Statistikası"
+      "title": "Statistika"
     }
   },
   "time": {

@@ -18,19 +18,76 @@ import { useSetting } from '@/lib/settings';
 import { useShownWidgets } from '@/features/widgets/api/items';
 import type { WidgetType } from '@/features/widgets/settings';
 
-type Definition = { icon: LucideIcon; title: TranslationKey; resizableWidth: boolean };
+export const WIDGET_CATEGORIES = ['time_weather', 'text', 'search_links', 'custom'] as const;
+
+type Definition = {
+  icon: LucideIcon;
+  title: TranslationKey;
+  category: (typeof WIDGET_CATEGORIES)[number];
+  resizableWidth: boolean;
+};
 
 export const WIDGET_TYPES: Record<WidgetType, Definition> = {
-  time: { icon: AlarmClockIcon, title: 'time.settings.title', resizableWidth: false },
-  date: { icon: CalendarDaysIcon, title: 'date.settings.title', resizableWidth: false },
-  greeting: { icon: HandIcon, title: 'greeting.settings.title', resizableWidth: true },
-  message: { icon: MessageSquareTextIcon, title: 'message.settings.title', resizableWidth: true },
-  quote: { icon: QuoteIcon, title: 'quote.settings.title', resizableWidth: true },
-  quicklinks: { icon: LinkIcon, title: 'quicklinks.settings.title', resizableWidth: true },
-  search: { icon: SearchIcon, title: 'search.settings.title', resizableWidth: true },
-  weather: { icon: CloudIcon, title: 'weather.settings.title', resizableWidth: false },
-  embed: { icon: AppWindowIcon, title: 'embed.settings.title', resizableWidth: true },
-  group: { icon: GroupIcon, title: 'group.settings.title', resizableWidth: false },
+  time: {
+    icon: AlarmClockIcon,
+    title: 'time.settings.title',
+    category: 'time_weather',
+    resizableWidth: false,
+  },
+  date: {
+    icon: CalendarDaysIcon,
+    title: 'date.settings.title',
+    category: 'time_weather',
+    resizableWidth: false,
+  },
+  greeting: {
+    icon: HandIcon,
+    title: 'greeting.settings.title',
+    category: 'text',
+    resizableWidth: true,
+  },
+  message: {
+    icon: MessageSquareTextIcon,
+    title: 'message.settings.title',
+    category: 'text',
+    resizableWidth: true,
+  },
+  quote: {
+    icon: QuoteIcon,
+    title: 'quote.settings.title',
+    category: 'text',
+    resizableWidth: true,
+  },
+  quicklinks: {
+    icon: LinkIcon,
+    title: 'quicklinks.settings.title',
+    category: 'search_links',
+    resizableWidth: true,
+  },
+  search: {
+    icon: SearchIcon,
+    title: 'search.settings.title',
+    category: 'search_links',
+    resizableWidth: true,
+  },
+  weather: {
+    icon: CloudIcon,
+    title: 'weather.settings.title',
+    category: 'time_weather',
+    resizableWidth: false,
+  },
+  embed: {
+    icon: AppWindowIcon,
+    title: 'embed.settings.title',
+    category: 'custom',
+    resizableWidth: true,
+  },
+  group: {
+    icon: GroupIcon,
+    title: 'group.settings.title',
+    category: 'custom',
+    resizableWidth: false,
+  },
 };
 
 export const WIDGET_TYPE_NAMES = Object.keys(WIDGET_TYPES) as WidgetType[];

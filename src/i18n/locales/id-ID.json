@@ -323,11 +323,9 @@
         "backgrounds_favourited": "Backgrounds favorit",
         "quicklinks_added": "Pranala cepat ditambahkan",
         "quotes_favourited": "Kutipan favorit",
-        "settings_changed": "Perubahan pengaturan",
         "tabs_opened": "Riwayat tab terbuka"
       },
-      "title": "Statistik",
-      "usage": "Statistik Penggunaan"
+      "title": "Statistik"
     }
   },
   "time": {

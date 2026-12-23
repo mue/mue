@@ -428,7 +428,6 @@ export function fromLegacy(flat: Flat): StoredValues {
     'library:packSettings': packSettings(flat),
     'library:presetBackup': presetBackup(flat),
     'stats:data': parse(flat.statsData, {}),
-    'stats:progress': parse(flat.statsProgress, {}),
     'stats:achievements': parse(flat.achievements, []),
     'stats:achievementTimestamps': parse(flat.achievementTimestamps, {}),
     'state:app': {

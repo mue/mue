@@ -118,19 +118,17 @@ test('puts focus back on the button that opened a dialog', async ({ page }) => {
 
 test('shows activity in stats and leaves room below the last section', async ({ page }) => {
   await openWith(page, { ...ready, stats: 'true' }, '#/settings/stats');
-  await expect(page.getByRole('progressbar', { name: 'Level 1' })).toBeVisible();
-  await expect(page.getByRole('figure', { name: 'Activity by hour of the day' })).toBeVisible();
-  await page.getByRole('radio', { name: /^Locked/ }).check();
-  await expect(page.getByRole('radio', { name: /^Unlocked/ })).not.toBeChecked();
+  await expect(page.getByRole('figure', { name: 'Tabs opened over time' })).toBeVisible();
+  await expect(page.getByRole('progressbar', { name: '10/10 IGN' })).toBeVisible();
 
   const content = page.locator('.modalTabContent');
 
   await content.evaluate((element) => element.scrollTo(0, element.scrollHeight));
 
   const edge = (await content.boundingBox())!;
-  const table = (await page.getByRole('table').boundingBox())!;
+  const last = (await content.getByRole('listitem').last().boundingBox())!;
 
-  expect(edge.y + edge.height - (table.y + table.height)).toBeGreaterThanOrEqual(32);
+  expect(edge.y + edge.height - (last.y + last.height)).toBeGreaterThanOrEqual(32);
 });
 
 test('keeps the background until the next tab after installing a pack', async ({ page }) => {

@@ -221,13 +221,6 @@ export function moveToColumn(id: string, index: number, column = 'center') {
   save(others.toSpliced(at, 0, { ...moved, position: null, column }));
 }
 
-export function reorderWidgets(shown: WidgetItem[]) {
-  const order = [...shown];
-  const ids = new Set(shown.map((item) => item.id));
-
-  return save(items().map((item) => (ids.has(item.id) ? order.shift()! : item)));
-}
-
 export const widgetZoom = (id: string, type: WidgetType) => {
   return isPrimary(type)
     ? (readScoped(settingsStore.getState(), `${type}.zoom`, id) as number)

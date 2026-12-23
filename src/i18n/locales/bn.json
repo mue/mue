@@ -283,10 +283,8 @@
         "backgrounds_favourited": "পটভূমি পছন্দসই",
         "quicklinks_added": "দ্রুত লিঙ্ক যোগ করা হয়েছে",
         "quotes_favourited": "উদ্ধৃতি পছন্দসই",
-        "settings_changed": "সেটিংস পরিবর্তন করা হয়েছে",
         "tabs_opened": "ট্যাব খোলা হয়েছে"
-      },
-      "usage": "ব্যবহারের পরিসংখ্যান"
+      }
     }
   },
   "time": {

@@ -451,12 +451,9 @@
         "backgrounds_favourited": "Улюблені фони",
         "quicklinks_added": "Додано швидкі посилання",
         "quotes_favourited": "Улюблені цитати",
-        "settings_changed": "Змінено налаштування",
         "tabs_opened": "Відкриті вкладки"
       },
-      "locked": "Закрито",
-      "title": "Статистика",
-      "usage": "Статистика використання"
+      "title": "Статистика"
     }
   },
   "time": {

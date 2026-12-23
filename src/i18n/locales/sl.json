@@ -459,12 +459,9 @@
         "backgrounds_favourited": "Priljubljena ozadja",
         "quicklinks_added": "Dodane hitre povezave",
         "quotes_favourited": "Priljubljeni citati",
-        "settings_changed": "Spremenjene nastavitve",
         "tabs_opened": "Odprti zavihki"
       },
-      "locked": "Zaklenjeno",
-      "title": "Statistika",
-      "usage": "Statistika uporabe"
+      "title": "Statistika"
     }
   },
   "time": {

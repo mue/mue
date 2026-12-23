@@ -459,12 +459,9 @@
         "backgrounds_favourited": "Pamėgta fonų",
         "quicklinks_added": "Pridėta greitųjų nuorodų",
         "quotes_favourited": "Pamėgta citatų",
-        "settings_changed": "Pakeista nustatymų",
         "tabs_opened": "Atidaryta skirtukų"
       },
-      "locked": "Užrakinta",
-      "title": "Statistika",
-      "usage": "Naudojimo statistika"
+      "title": "Statistika"
     }
   },
   "time": {
