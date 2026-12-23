@@ -793,12 +793,13 @@
       },
       "title": "About",
       "version": {
-        "checking_update": "Checking for update",
+        "checking_update": "Checking for updates",
         "error": {
-          "title": "Failed to get update information"
+          "title": "Couldn't check for updates",
+          "try_again": "Try again"
         },
-        "no_update": "No update available",
-        "offline_mode": "Cannot check for update in offline mode",
+        "no_update": "You're up to date",
+        "offline_mode": "Updates can't be checked while offline",
         "title": "Version",
         "update_available": "Update available"
       }

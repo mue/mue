@@ -1,10 +1,12 @@
+import { Skeleton } from '@mue/ui/skeleton';
 import { useQuery } from '@tanstack/react-query';
+import { cn } from 'cn';
 import { ContactIcon, HandHeartIcon, HistoryIcon, MailIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { siDiscord, siX } from 'simple-icons';
 
 import logo from '@/assets/icons/mue_about.png';
-import { subtitleStyle } from '@/components/classes';
+import { lateFade, subtitleStyle } from '@/components/classes';
 import { Header } from '@/components/settings/header';
 import { BrandIcon } from '@/components/ui/brand-icon';
 import { Button } from '@/components/ui/button';
@@ -28,6 +30,9 @@ import type { SectionProps } from '@/features/settings/settings';
 const repo = `${ORG_NAME}/${REPO_NAME}`;
 const year = new Date().getFullYear();
 
+const retry =
+  'cursor-pointer rounded-[4px] border-0 bg-transparent p-0 text-[14px] text-brand-ink [font-family:inherit] hover:underline focus-visible:ring-2 focus-visible:ring-ring';
+
 function Link({ href, children }: { href: string; children: ReactNode }) {
   return (
     <a
@@ -41,10 +46,16 @@ function Link({ href, children }: { href: string; children: ReactNode }) {
   );
 }
 
-export function About({ onSubSectionChange, sectionName }: SectionProps) {
+function UpdateStatus() {
   const t = useT();
   const offline = useOffline();
-  const { data: latest, isError } = useQuery({
+
+  const {
+    data: latest,
+    isFetching,
+    fetchStatus,
+    refetch,
+  } = useQuery({
     queryKey: ['latest-release'],
     queryFn: async ({ signal }) => {
       const url = `${GITHUB_URL}/repos/${repo}/releases/latest`;
@@ -56,21 +67,58 @@ export function About({ onSubSectionChange, sectionName }: SectionProps) {
     staleTime: 60 * 60 * 1000,
   });
 
-  const updateStatus = () => {
-    if (offline) {
-      return t('settings.about.version.offline_mode');
+  const checking = !offline && !latest && isFetching;
+
+  const result = () => {
+    if (checking) {
+      return null;
+    }
+
+    if (latest && isNewerVersion(latest, VERSION)) {
+      return (
+        <Link href={`https://github.com/${repo}/releases/latest`}>
+          {t('settings.about.version.update_available')}: {latest}
+        </Link>
+      );
     }
 
     if (latest) {
-      return isNewerVersion(latest, VERSION)
-        ? `${t('settings.about.version.update_available')}: ${latest}`
-        : t('settings.about.version.no_update');
+      return t('settings.about.version.no_update');
     }
 
-    return isError
-      ? t('settings.about.version.error.title')
-      : t('settings.about.version.checking_update');
+    if (offline || fetchStatus === 'paused') {
+      return t('settings.about.version.offline_mode');
+    }
+
+    return (
+      <>
+        {t('settings.about.version.error.title')}
+
+        <button type="button" onClick={() => refetch()} className={retry}>
+          {t('settings.about.version.error.try_again')}
+        </button>
+      </>
+    );
   };
+
+  return (
+    <div className={cn(subtitleStyle, 'relative grid min-h-5 place-items-center leading-5')}>
+      {checking && (
+        <div className={cn('absolute', lateFade)}>
+          <Skeleton className="h-3.5 w-36" />
+          <span className="sr-only">{t('settings.about.version.checking_update')}</span>
+        </div>
+      )}
+
+      <div role="status" className="flex flex-wrap justify-center gap-x-2">
+        {result()}
+      </div>
+    </div>
+  );
+}
+
+export function About({ onSubSectionChange, sectionName }: SectionProps) {
+  const t = useT();
 
   return (
     <div className="m-auto flex flex-col items-center gap-10 py-10 text-center">
@@ -83,7 +131,7 @@ export function About({ onSubSectionChange, sectionName }: SectionProps) {
           {t('app.name')} {VERSION}
         </h2>
 
-        <span className={subtitleStyle}>{updateStatus()}</span>
+        <UpdateStatus />
       </div>
 
       <Button

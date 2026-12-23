@@ -219,6 +219,41 @@ test('opens stats with the real numbers from the first frame', async ({ page }) 
   expect(await frames()).toEqual([week, year]);
 });
 
+for (const [tag, message] of [
+  ['v0.0.1', "You're up to date"],
+  ['v99.0.0', 'Update available: v99.0.0'],
+  [null, "Couldn't check for updates"],
+] as const) {
+  test(`says "${message}" without moving the about page`, async ({ page }) => {
+    let answer = () => {};
+
+    const waiting = new Promise<void>((resolve) => (answer = resolve));
+
+    await openWith(page, { ...ready, offlineMode: 'false' });
+
+    await page.route('https://api.github.com/**/releases/latest', async (route) => {
+      await waiting;
+      await route.fulfill(tag ? { json: { tag_name: tag } } : { status: 500, body: '' });
+    });
+
+    await page.evaluate(() => (location.hash = '#/settings/about'));
+
+    const status = page.locator('.modalTabContent').getByRole('status');
+    const changelog = page.getByRole('button', { name: 'Changelog' });
+
+    await expect(page.getByText('Checking for updates')).toBeVisible();
+    await expect(status).toBeEmpty();
+    await page.waitForTimeout(500);
+
+    const before = await changelog.boundingBox();
+
+    answer();
+    await expect(status).toContainText(message);
+    await expect(page.getByText('Checking for updates')).toHaveCount(0);
+    expect(await changelog.boundingBox()).toEqual(before);
+  });
+}
+
 test('keeps the background until the next tab after installing a pack', async ({ page }) => {
   const pack = (id: string, name: string, location: string) => ({
     id,
