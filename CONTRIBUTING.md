@@ -22,7 +22,7 @@ Please be respectful and constructive in your interactions with the community.
 ### Prerequisites
 
 - [Bun](https://bun.sh/) >= 1.3.0
-- Node.js >= 20.0.0 (for some tooling)
+- Node.js 22.22.2+, 24.15+ or 26+ (for some tooling)
 - Git
 
 ### Setup
