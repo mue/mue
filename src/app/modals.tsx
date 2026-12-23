@@ -114,12 +114,6 @@ export function Modals() {
     setWelcomeStatus('preview');
   };
 
-  const openMain = () => {
-    setMainModal(true);
-    postEvent('modal', 'Opened main');
-    navigate('/settings');
-  };
-
   const closeMain = () => {
     setMainModal(false);
     setClosing(true);
@@ -129,15 +123,7 @@ export function Modals() {
 
   return (
     <>
-      {!welcomeModal && (
-        <Navbar
-          openModal={(modal) => {
-            if (modal === 'mainModal') {
-              openMain();
-            }
-          }}
-        />
-      )}
+      {!welcomeModal && <Navbar />}
 
       <Dialog.Root open={mainModal} onOpenChange={(open) => !open && closeMain()} modal={false}>
         <Dialog.Portal>
@@ -145,7 +131,7 @@ export function Modals() {
             aria-hidden="true"
             data-state={mainModal ? 'open' : 'closed'}
             onClick={closeMain}
-            className="fixed inset-0 z-99 duration-400 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0"
+            className="fixed inset-0 z-99 duration-400 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] data-[state=closed]:pointer-events-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0"
           />
 
           <Dialog.Content
@@ -161,7 +147,7 @@ export function Modals() {
                 event.preventDefault();
               }
             }}
-            className="mainModal fixed top-1/2 flex items-start left-1/2 z-99 h-[min(80vh,860px)] w-[min(1120px,90vw)] -translate-1/2 overflow-hidden rounded-[12px] max-md:h-dvh max-md:w-screen max-md:rounded-none [@media(max-height:500px)]:h-dvh bg-background text-glass-foreground shadow-[0_0_20px_rgb(0_0_0/30%)] outline-none backdrop-blur-[16px] backdrop-saturate-180 select-none duration-400 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95"
+            className="mainModal fixed top-1/2 flex items-start left-1/2 z-99 h-[min(80vh,860px)] w-[min(1120px,90vw)] -translate-1/2 overflow-hidden rounded-[12px] max-md:h-dvh max-md:w-screen max-md:rounded-none [@media(max-height:500px)]:h-dvh bg-background text-glass-foreground shadow-[0_0_20px_rgb(0_0_0/30%)] outline-none backdrop-blur-[16px] backdrop-saturate-180 select-none duration-400 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] data-[state=closed]:pointer-events-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95"
           >
             <Dialog.Title className="sr-only">{t('app.tabs.settings')}</Dialog.Title>
 
