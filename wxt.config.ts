@@ -1,20 +1,21 @@
 import { defineConfig } from 'wxt';
 import fs from 'node:fs';
-import path from 'node:path';
 import { aliases } from './scripts/aliases';
 import { extensionLocales } from './scripts/extension-locales';
 import tailwindcss from '@tailwindcss/vite';
 
+const safariResources = 'safari/Mue Extension/Resources';
+
 const permissions: Record<string, string[]> = {
-  chrome: ['storage', 'search', 'bookmarks'],
-  firefox: ['storage', 'bookmarks'],
+  chrome: ['storage', 'search'],
+  firefox: ['storage'],
   safari: ['storage', 'search'],
 };
 
 export default defineConfig({
   srcDir: 'src',
   outDir: 'build',
-  modules: ['@wxt-dev/module-react'],
+  modules: ['@wxt-dev/module-react', '@wxt-dev/auto-icons'],
   react: { vite: { compiler: true, include: /\.tsx$/ } },
   manifestVersion: 3,
   manifest: ({ browser }) => ({
@@ -23,12 +24,8 @@ export default defineConfig({
     description: '__MSG_description__',
     homepage_url: 'https://muetab.com',
     permissions: permissions[browser] ?? permissions.chrome,
-    action: browser === 'safari' ? undefined : { default_icon: 'icons/128x128.png' },
-    icons: {
-      16: 'icons/16x16.png',
-      48: 'icons/48x48.png',
-      128: 'icons/128x128.png',
-    },
+    optional_permissions: browser === 'safari' ? undefined : ['bookmarks'],
+    action: browser === 'safari' ? undefined : { default_icon: 'icons/128.png' },
     ...(browser === 'firefox' && {
       chrome_settings_overrides: { homepage: 'newtab.html' },
       browser_specific_settings: { gecko: { id: '{ac143a20-4b61-4c81-abdd-4bff77032972}' } },
@@ -36,6 +33,16 @@ export default defineConfig({
   }),
   zip: {
     artifactTemplate: '{{browser}}-{{packageVersion}}.zip',
+    excludeSources: [
+      '_*',
+      'assets/**',
+      'dist/**',
+      'docs/**',
+      'e2e/**',
+      'playwright-report/**',
+      'safari/**',
+      'test-results/**',
+    ],
   },
   hooks: {
     'build:manifestGenerated': (wxt, manifest) => {
@@ -44,20 +51,12 @@ export default defineConfig({
       }
     },
     'build:publicAssets': (_, assets) => {
-      const add = (dir: string, dest: string) => {
-        for (const file of fs.readdirSync(dir, { recursive: true }) as string[]) {
-          const absoluteSrc = path.resolve(dir, file);
-          if (fs.statSync(absoluteSrc).isFile()) {
-            assets.push({
-              absoluteSrc,
-              relativeDest: path.posix.join(dest, file.replaceAll('\\', '/')),
-            });
-          }
-        }
-      };
-      add('src/assets', 'src/assets');
-      add('src/assets/icons', 'icons');
       assets.push(...extensionLocales());
+    },
+    'build:done': (wxt) => {
+      if (wxt.config.browser !== 'safari') return;
+      fs.rmSync(safariResources, { recursive: true, force: true });
+      fs.cpSync(wxt.config.outDir, safariResources, { recursive: true });
     },
   },
   alias: aliases,

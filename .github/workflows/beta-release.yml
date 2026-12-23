@@ -131,12 +131,14 @@ jobs:
             gh release upload "v${{ steps.version.outputs.version }}" \
               "build/chrome-${{ steps.version.outputs.version }}.zip" \
               "build/firefox-${{ steps.version.outputs.version }}.zip" \
+              "build/mue-${{ steps.version.outputs.version }}-sources.zip" \
               --clobber
           else
             echo "Creating new release..."
             gh release create "v${{ steps.version.outputs.version }}" \
               "build/chrome-${{ steps.version.outputs.version }}.zip" \
               "build/firefox-${{ steps.version.outputs.version }}.zip" \
+              "build/mue-${{ steps.version.outputs.version }}-sources.zip" \
               --title "v${{ steps.version.outputs.version }}" \
               --notes "$RELEASE_NOTES" \
               --prerelease

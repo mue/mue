@@ -260,11 +260,7 @@ When beta is stable:
 
 6. Release is created on GitHub
 
-7. Manually trigger store submission:
-   ```
-   Actions → Submit → Run workflow
-   - Enter version tag (e.g., 7.6.0)
-   ```
+7. Approve the submit job to send the release to the Chrome, Firefox and Edge stores
 
 #### 4. Emergency Hotfix
 

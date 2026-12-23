@@ -10,7 +10,7 @@ export function getOfflineImage(type: string) {
   const image = pick(images[photographer]?.photo ?? []);
 
   return {
-    url: `src/assets/offline-images/${image}.webp`,
+    url: `offline-images/${image}.webp`,
     type,
     photoInfo: { offline: true, credit: photographer },
   };

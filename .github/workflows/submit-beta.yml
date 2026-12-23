@@ -1,13 +1,16 @@
 name: Submit to Browser Stores (Beta)
 
 on:
-  release:
-    types: [prereleased]
   workflow_dispatch:
     inputs:
       tag:
-        description: "Pre-release tag to re-submit (e.g. v7.6.1-beta.3)"
+        description: 'Pre-release tag to submit (e.g. v7.6.1-beta.3)'
         required: true
+        type: string
+      dry_run:
+        description: 'Check credentials without uploading'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -16,42 +19,39 @@ jobs:
   submit-beta:
     runs-on: ubuntu-latest
     environment: beta
+    env:
+      TAG: ${{ inputs.tag }}
 
     steps:
-      - name: Resolve tag and version
-        id: tag
-        run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            TAG="${{ github.event.inputs.tag }}"
-          else
-            TAG="${{ github.event.release.tag_name }}"
-          fi
-          echo "tag=$TAG" >> $GITHUB_OUTPUT
-          echo "version=${TAG#v}" >> $GITHUB_OUTPUT
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-      - name: Download release ZIPs
-        run: |
-          mkdir -p dist
-          gh release download "${{ steps.tag.outputs.tag }}" \
-            --pattern "chrome-*.zip" \
-            --dir ./dist
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.1'
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Download release ZIP
+        run: gh release download "$TAG" --pattern "chrome-*.zip" --dir release
         env:
           GH_TOKEN: ${{ github.token }}
 
-      - name: Verify ZIP
-        run: |
-          ls -la dist/
-          test -n "$(ls dist/chrome-*.zip 2>/dev/null)" || \
-            { echo "chrome ZIP not found in dist/"; exit 1; }
-
       - name: Submit to Chrome Web Store (Trusted Testers)
-        uses: PlasmoHQ/bpp@v3
-        with:
-          keys: ${{ secrets.SUBMIT_KEYS_BETA }}
-          chrome-zip: dist/chrome-${{ steps.tag.outputs.version }}.zip
+        run: bunx wxt submit --chrome-zip "release/chrome-${TAG#v}.zip"
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          CHROME_API_VERSION: v1.1
+          CHROME_PUBLISH_TARGET: trustedTesters
+          CHROME_EXTENSION_ID: ${{ secrets.CHROME_EXTENSION_ID }}
+          CHROME_CLIENT_ID: ${{ secrets.CHROME_CLIENT_ID }}
+          CHROME_CLIENT_SECRET: ${{ secrets.CHROME_CLIENT_SECRET }}
+          CHROME_REFRESH_TOKEN: ${{ secrets.CHROME_REFRESH_TOKEN }}
 
       - name: Summary
-        if: always()
         run: |
-          echo "## Beta Store Submission: ${{ steps.tag.outputs.tag }}" >> $GITHUB_STEP_SUMMARY
+          echo "## Beta Store Submission: $TAG" >> $GITHUB_STEP_SUMMARY
           echo "- Chrome Web Store (trustedTesters)" >> $GITHUB_STEP_SUMMARY
+          echo "- Dry run: ${{ inputs.dry_run }}" >> $GITHUB_STEP_SUMMARY

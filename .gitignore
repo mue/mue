@@ -8,15 +8,7 @@ dist/
 .claude/worktrees/
 
 # Safari Extension Build Files
-safari/Mue Extension/Resources/*.html
-safari/Mue Extension/Resources/*.js
-safari/Mue Extension/Resources/*.css
-safari/Mue Extension/Resources/assets/
-safari/Mue Extension/Resources/chunks/
-safari/Mue Extension/Resources/icons/
-safari/Mue Extension/Resources/src/
-safari/Mue Extension/Resources/_locales/
-!safari/Mue Extension/Resources/manifest.json
+safari/Mue Extension/Resources/
 
 # Xcode User Data
 safari/Mue.xcodeproj/xcuserdata/

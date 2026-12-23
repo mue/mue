@@ -22,7 +22,7 @@ bun run format           # Format with oxfmt (format:check in CI)
 bun run translations     # Prune and sort locale files, update completion percentages, list unused keys
 ```
 
-Build outputs: `build/chrome-mv3/`, `build/firefox-mv3/`, `build/safari-mv3/` (copied into `safari/Mue Extension/Resources/`), the zips `build/chrome-<version>.zip` and `build/firefox-<version>.zip`, and `dist/` for the web build. `wxt.config.ts` generates each browser's manifest, taking the version from `package.json`. `vite.config.ts` is only the web build.
+Build outputs: `build/chrome-mv3/`, `build/firefox-mv3/`, `build/safari-mv3/` (copied into `safari/Mue Extension/Resources/`, which is not tracked, by a hook in `wxt.config.ts`), the zips `build/chrome-<version>.zip` and `build/firefox-<version>.zip`, and `dist/` for the web build. `wxt.config.ts` generates each browser's manifest, taking the version from `package.json`. `vite.config.ts` is only the web build. Extension icons are generated from `src/assets/icon.png`; files in `public/` are copied as they are into every build.
 
 E2E tests use Playwright against a preview of the web build (port 4173, started for you unless one is already running; set `E2E_PORT` to change it):
 
@@ -67,16 +67,33 @@ Files and folders are kebab-case (`settings-item.tsx`, `use-frequency-interval.t
 
 ### Settings (`src/lib/settings/`)
 
-Settings live in a Zustand store backed by `browser.storage.local` in the extension and `localStorage` on the web, with optional sync (`sync.ts`). The store mirrors every value into `localStorage`, but always read and write through it, never through `localStorage` directly. Every typed key and its default is declared in `schema.ts`.
+Each feature declares its settings and defaults in `features/<feature>/settings.ts` (`app` and `experimental` live in `features/settings/app-settings.ts`). `schema.ts` combines them into one object, one section per feature, and derives typed dot paths from it.
 
-- Typed: `useSetting('key')` in components, `getSetting('key')` / `setSetting('key', value)` / `resetSetting('key')` elsewhere
-- Raw strings (caches and keys outside the schema): `useRawSetting`, `getRawSetting`, `setRawSetting`, `removeRawSetting`, `rawSettingKeys`, `clearSettings`
+- `useSetting('quote.font.weight')` in components, `getSetting` / `setSetting` / `updateSetting` / `resetSetting(path)` / `resetSection(section)` elsewhere. Paths and values are type checked
+- Controls take a path: `<Switch name="time.seconds" />`. Without `name` they hold local state from `value`
 - Components re-render when a setting they read changes, so there is nothing to broadcast after a write
 - `src/app/app.tsx` reapplies theme, fonts and custom CSS (`features/settings/api/load.ts`) when those settings change
+- Sync (`sync.ts`) copies each `section.field` to `browser.storage.sync`, except `experimental` and `app.sync`
+
+### Storage (`src/lib/storage/`)
+
+Every persisted store is made with `createPersistedStore(name, defaults, { split })` from `persisted.ts`, saved to `browser.storage.local` in the extension and `localStorage` on the web. Stored values are checked against the defaults, and changes from other tabs arrive automatically. Never touch `localStorage` or `browser.storage` directly.
+
+- `settings:<section>`: the settings
+- `library:*` (`features/marketplace/library.ts`): installed packs, which are enabled, pack settings and the preset backup
+- `stats:*` (`features/stats/api/store.ts`)
+- `state:app` (`lib/app-state.ts`): welcome, default packs, sidebar and library view
+- `state:background:*` and `state:quote:*`: the current item, when it was shown, recently shown items, the favourite and the API pack cache
+
+`initSettings()` (`lib/settings/init.ts`) loads everything before the first render. A 7.x install (flat keys in `localStorage`) is converted once by `lib/settings/legacy.ts`, which also reads 7.x export files and preset packs. Only 7.x to 8.0 is supported.
+
+### Data fetching
+
+Use TanStack Query (`useQuery`, the client and `fetchJSON` are in `src/lib/query.ts`) for server data such as weather, geocoding and marketplace lists. Don't cache responses in storage by hand.
 
 ### UI requests (`src/lib/ui.ts`)
 
-A second Zustand store for one-off requests between components: `requestNewBackground()`, `requestNewQuote()` and `setWelcomeStatus()`. Listeners subscribe with `uiStore.subscribe`.
+A second Zustand store, not persisted, for one-off requests between components: `requestNewBackground()`, `requestNewQuote()`, `showReminder()` / `hideReminder()` and the welcome status. Listeners subscribe with `uiStore.subscribe`.
 
 ### Features (`src/features/`)
 
@@ -114,7 +131,7 @@ One i18next instance. English (`en-GB.json`) is bundled and is the fallback for 
 
 ### Hooks
 
-- `useFrequencyInterval()` - configurable update intervals with visibility-aware pause/resume
+- `useFrequencyInterval(frequency, due, update)` - checks `isDue` on an interval, pausing while the tab is hidden
 
 ## Code Rules
 

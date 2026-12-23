@@ -22,4 +22,4 @@ export const EMAIL = 'hello@muetab.com';
 export const TWITTER_HANDLE = 'getmue';
 export const DISCORD_SERVER = 'zv8C9F8';
 
-export const VERSION = '7.6.1';
+export { version as VERSION } from '../../package.json';

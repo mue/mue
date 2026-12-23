@@ -70,7 +70,7 @@ Before starting any release:
 
 4. Workflow will:
    - Calculate new version (e.g., `7.6.0-beta.1`)
-   - Update all 6 version files
+   - Update `package.json` and the Xcode project version
    - Create git tag
    - Push to `dev`
 
@@ -96,7 +96,7 @@ Before starting any release:
 2. **Beta Release Workflow** auto-triggers:
    - Builds extension for all browsers
    - Creates GitHub pre-release
-   - Uploads Chrome/Firefox ZIPs
+   - Uploads the Chrome, Firefox and Firefox sources ZIPs
    - Generates changelog
 
 3. **Verify release**:
@@ -193,25 +193,25 @@ Before starting any release:
 
 ### Step 5: Store Submission
 
-**Manual submission required** (for now):
+The **submit** job starts after the release is created and waits for approval in the
+`production` environment. It runs `wxt submit` for the Chrome Web Store, Firefox Add-ons
+(with the sources ZIP) and Edge Add-ons.
 
-1. Go to **Actions** → **Submit** → **Run workflow**
+1. **Approve the submit job** in the same workflow run
 
-2. Enter version tag: `7.6.0` (no 'v' prefix)
+2. If one store fails, fix the cause and submit to that store by hand. Re-running the
+   workflow uploads to all three again, and stores reject a version they already have
 
-3. Click **Run workflow**
+3. To submit a release manually, go to **Actions** → **Submit to Browser Stores** →
+   **Run workflow** and enter the tag with its `v`, such as `v7.6.0`. Tick **dry run** to
+   check the credentials without uploading
 
-4. Monitor submission workflow:
-   - Chrome Web Store submission
-   - Firefox Add-ons submission
-   - Edge Add-ons submission
-
-5. **Verify store listings**:
+4. **Verify store listings**:
    - Chrome: https://chromewebstore.google.com/detail/mue/bngmbednanpcfochchhgbkookpiaiaid
    - Edge: https://microsoftedge.microsoft.com/addons/detail/mue/aepnglgjfokepefimhbnibfjekidhmja
    - Firefox: https://addons.mozilla.org/en-GB/firefox/addon/mue/
 
-6. **Store review times**:
+5. **Store review times**:
    - Chrome: 1-3 days
    - Edge: 1-2 days
    - Firefox: hours to days
@@ -280,9 +280,7 @@ git push origin beta
    - Builds and releases
    - Back-merges to `beta` and `dev`
 
-7. **Submit to stores immediately**:
-   - Go to **Actions** → **Submit** → **Run workflow**
-   - Enter new version (e.g., `7.6.1`)
+7. **Approve the submit job** in the same workflow run to send the hotfix to the stores
 
 8. **Notify users**:
    - Post urgent update notice
@@ -323,29 +321,32 @@ After any production release:
 
 ### Required Credentials
 
-Stored in GitHub Secrets as `SUBMIT_KEYS`:
+Run `bunx wxt submit init` to create these, then add them as GitHub secrets.
 
-```json
-{
-  "chrome": {
-    "extId": "bngmbednanpcfochchhgbkookpiaiaid",
-    "clientId": "...",
-    "clientSecret": "...",
-    "refreshToken": "..."
-  },
-  "firefox": {
-    "extId": "{ac143a20-4b61-4c81-abdd-4bff77032972}",
-    "jwtIssuer": "...",
-    "jwtSecret": "..."
-  },
-  "edge": {
-    "productId": "...",
-    "clientId": "...",
-    "clientSecret": "...",
-    "accessTokenUrl": "..."
-  }
-}
-```
+`production` environment:
+
+| Secret | Store |
+|--------|-------|
+| `CHROME_PUBLISHER_ID` | Chrome (API v2) |
+| `CHROME_SERVICE_ACCOUNT_CLIENT_EMAIL` | Chrome (API v2) |
+| `CHROME_SERVICE_ACCOUNT_PRIVATE_KEY` | Chrome (API v2) |
+| `FIREFOX_JWT_ISSUER` | Firefox |
+| `FIREFOX_JWT_SECRET` | Firefox |
+| `EDGE_PRODUCT_ID` | Edge |
+| `EDGE_CLIENT_ID` | Edge |
+| `EDGE_API_KEY` | Edge |
+
+`beta` environment, for **Submit to Browser Stores (Beta)**:
+
+| Secret | Store |
+|--------|-------|
+| `CHROME_EXTENSION_ID` | Chrome (API v1.1) |
+| `CHROME_CLIENT_ID` | Chrome (API v1.1) |
+| `CHROME_CLIENT_SECRET` | Chrome (API v1.1) |
+| `CHROME_REFRESH_TOKEN` | Chrome (API v1.1) |
+
+Beta uses API v1.1 because `wxt submit` can only target trusted testers there. Google shuts
+v1.1 down on 30 June 2027.
 
 ### Beta Distribution
 
@@ -378,13 +379,9 @@ Stored in GitHub Secrets as `SUBMIT_KEYS`:
 
 **Solutions**:
 1. Re-run Version Bump workflow
-2. Manually verify all 6 files:
+2. Manually verify both files:
    - package.json
-   - manifest/chrome.json
-   - manifest/firefox.json
-   - safari/Mue Extension/Resources/manifest.json
    - safari/Mue.xcodeproj/project.pbxproj
-   - src/config/constants.js
 
 ### Tag Already Exists
 
@@ -400,11 +397,11 @@ Stored in GitHub Secrets as `SUBMIT_KEYS`:
 
 ### Store Submission Fails
 
-**Issue**: PlasmoHQ BPP submission fails
+**Issue**: The submit job fails
 
 **Solutions**:
 1. Check workflow logs for specific error
-2. Verify credentials in `SUBMIT_KEYS` secret
+2. Check the secrets listed under [Required Credentials](#required-credentials) with a dry run
 3. Check store developer console for issues
 4. Try manual submission as fallback
 

@@ -84,18 +84,12 @@ jobs:
       - name: Update package.json
         run: bun x json -I -f package.json -e "this.version='${{ steps.version.outputs.new_version }}'"
 
-      - name: Update Safari manifest
-        run: bun x json -I -f safari/Mue\ Extension/Resources/manifest.json -e "this.version='${{ steps.version.outputs.stable_version }}'"
-
       - name: Update Safari Xcode project
         run: sed -i "s/MARKETING_VERSION = [^;]*/MARKETING_VERSION = ${{ steps.version.outputs.stable_version }}/g" safari/Mue.xcodeproj/project.pbxproj
 
-      - name: Update constants.js
-        run: sed -i "s/export const VERSION = '[^']*'/export const VERSION = '${{ steps.version.outputs.new_version }}'/" src/config/constants.ts
-
       - name: Commit and tag
         run: |
-          git add package.json safari/Mue\ Extension/Resources/manifest.json safari/Mue.xcodeproj/project.pbxproj src/config/constants.ts
+          git add package.json safari/Mue.xcodeproj/project.pbxproj
           git commit -m "chore: bump version to ${{ steps.version.outputs.new_version }}"
           git tag -a "v${{ steps.version.outputs.new_version }}" -m "Release v${{ steps.version.outputs.new_version }}"
           git push origin ${{ github.ref_name }}
@@ -121,9 +115,7 @@ jobs:
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "### Files updated:" >> $GITHUB_STEP_SUMMARY
           echo "- package.json" >> $GITHUB_STEP_SUMMARY
-          echo "- safari/Mue Extension/Resources/manifest.json" >> $GITHUB_STEP_SUMMARY
           echo "- safari/Mue.xcodeproj/project.pbxproj" >> $GITHUB_STEP_SUMMARY
-          echo "- src/config/constants.ts" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           if [ "${{ github.ref_name }}" = "main" ]; then
             echo "### 🔄 Auto back-merge:" >> $GITHUB_STEP_SUMMARY

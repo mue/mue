@@ -36,17 +36,13 @@ function SyncSection() {
     setSyncing(true);
     setStatus(t('quicklinks.settings.bookmark_sync.syncing'));
     try {
-      setSetting('quicklinks.bookmarkSync.enabled', true);
-
-      if (
-        !(await BookmarkService.checkPermissions()) &&
-        !(await BookmarkService.requestPermissions())
-      ) {
+      if (!(await BookmarkService.requestPermissions())) {
         setStatus(t('quicklinks.settings.bookmark_sync.permission_denied'));
         setSyncing(false);
         return;
       }
 
+      setSetting('quicklinks.bookmarkSync.enabled', true);
       const result = await BookmarkService.syncBookmarks();
       setStatus(
         t('quicklinks.settings.bookmark_sync.success', {

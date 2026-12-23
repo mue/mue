@@ -320,7 +320,10 @@ export function fromLegacy(flat: Flat): StoredValues {
       librarySort: flat.sortAddons || 'newest',
       libraryView: flat.addonsViewType === 'list' ? 'list' : 'grid',
     },
-    'state:background:favourite': parse(flat.favourite, null),
+    'state:background:favourite': parse(
+      flat.favourite?.replace('src/assets/offline-images/', 'offline-images/'),
+      null,
+    ),
     'state:quote:favourite': favouriteQuote(flat.favouriteQuote),
   });
 

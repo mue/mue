@@ -63,8 +63,9 @@
 			explicitFolders = (
 				Resources/_locales,
 				Resources/assets,
+				Resources/chunks,
 				Resources/icons,
-				Resources/src,
+				"Resources/offline-images",
 			);
 			path = "Mue Extension";
 			sourceTree = "<group>";

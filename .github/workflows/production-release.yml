@@ -29,6 +29,8 @@ jobs:
     if: needs.check-merge.outputs.should_release == 'true'
     runs-on: ubuntu-latest
     environment: production  # Requires manual approval from maintainers
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -156,6 +158,7 @@ jobs:
           gh release create "v${{ steps.version.outputs.version }}" \
             "build/chrome-${{ steps.version.outputs.version }}.zip" \
             "build/firefox-${{ steps.version.outputs.version }}.zip" \
+            "build/mue-${{ steps.version.outputs.version }}-sources.zip" \
             --title "Mue v${{ steps.version.outputs.version }}" \
             --notes "$RELEASE_NOTES" \
             --latest
@@ -192,15 +195,19 @@ jobs:
           echo "- Chrome/Edge: \`chrome-${{ steps.version.outputs.version }}.zip\`" >> $GITHUB_STEP_SUMMARY
           echo "- Firefox: \`firefox-${{ steps.version.outputs.version }}.zip\`" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "### ⚠️ Manual Steps Required" >> $GITHUB_STEP_SUMMARY
-          echo "1. Go to [GitHub Actions](https://github.com/${{ github.repository }}/actions/workflows/submit.yml)" >> $GITHUB_STEP_SUMMARY
-          echo "2. Click 'Run workflow'" >> $GITHUB_STEP_SUMMARY
-          echo "3. Enter tag: \`${{ steps.version.outputs.version }}\`" >> $GITHUB_STEP_SUMMARY
-          echo "4. Click 'Run workflow' to submit to Chrome/Firefox/Edge stores" >> $GITHUB_STEP_SUMMARY
+          echo "### Store submission" >> $GITHUB_STEP_SUMMARY
+          echo "The submit job sends this release to Chrome, Firefox and Edge once approved." >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "### 📢 Post-Release Checklist" >> $GITHUB_STEP_SUMMARY
-          echo "- [ ] Submit to browser stores (see manual steps above)" >> $GITHUB_STEP_SUMMARY
+          echo "- [ ] Approve the submit job" >> $GITHUB_STEP_SUMMARY
           echo "- [ ] Update [muetab.com/blog/changelog](https://muetab.com/blog/changelog)" >> $GITHUB_STEP_SUMMARY
           echo "- [ ] Announce release on Discord/social media" >> $GITHUB_STEP_SUMMARY
           echo "- [ ] Monitor issue tracker for bug reports" >> $GITHUB_STEP_SUMMARY
           echo "- [x] Back-merged \`main\` to \`beta\` and \`dev\` (automated)" >> $GITHUB_STEP_SUMMARY
+
+  submit:
+    needs: build-and-release
+    uses: ./.github/workflows/submit.yml
+    with:
+      tag: v${{ needs.build-and-release.outputs.version }}
+    secrets: inherit

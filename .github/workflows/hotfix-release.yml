@@ -18,6 +18,8 @@ jobs:
   hotfix-release:
     runs-on: ubuntu-latest
     environment: production  # Requires maintainer approval
+    outputs:
+      version: ${{ steps.version.outputs.new_version }}
     steps:
       - name: Validate branch name
         run: |
@@ -83,14 +85,8 @@ jobs:
           # Update package.json
           bun x json -I -f package.json -e "this.version='${{ steps.version.outputs.new_version }}'"
           
-          # Update manifests
-          bun x json -I -f safari/Mue\ Extension/Resources/manifest.json -e "this.version='${{ steps.version.outputs.new_version }}'"
-          
           # Update Safari Xcode project
           sed -i "s/MARKETING_VERSION = [^;]*/MARKETING_VERSION = ${{ steps.version.outputs.new_version }}/g" safari/Mue.xcodeproj/project.pbxproj
-          
-          # Update constants.js
-          sed -i "s/export const VERSION = '[^']*'/export const VERSION = '${{ steps.version.outputs.new_version }}'/" src/config/constants.ts
 
       - name: Install dependencies
         run: bun install
@@ -102,7 +98,7 @@ jobs:
 
       - name: Commit version bump
         run: |
-          git add package.json safari/Mue\ Extension/Resources/manifest.json safari/Mue.xcodeproj/project.pbxproj src/config/constants.ts
+          git add package.json safari/Mue.xcodeproj/project.pbxproj
           git commit -m "chore: hotfix version bump to ${{ steps.version.outputs.new_version }}"
 
       - name: Merge hotfix to main
@@ -146,6 +142,7 @@ jobs:
           gh release create "v${{ steps.version.outputs.new_version }}" \
             "build/chrome-${{ steps.version.outputs.new_version }}.zip" \
             "build/firefox-${{ steps.version.outputs.new_version }}.zip" \
+            "build/mue-${{ steps.version.outputs.new_version }}-sources.zip" \
             --title "🚨 Hotfix v${{ steps.version.outputs.new_version }}" \
             --notes "$RELEASE_NOTES" \
             --latest
@@ -182,9 +179,14 @@ jobs:
           echo "- [x] Back-merged to \`dev\` branch" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "### 🚨 URGENT: Manual Steps Required" >> $GITHUB_STEP_SUMMARY
-          echo "1. **Submit to stores IMMEDIATELY**:" >> $GITHUB_STEP_SUMMARY
-          echo "   - Go to [Submit workflow](https://github.com/${{ github.repository }}/actions/workflows/submit.yml)" >> $GITHUB_STEP_SUMMARY
-          echo "   - Run with tag: \`${{ steps.version.outputs.new_version }}\`" >> $GITHUB_STEP_SUMMARY
+          echo "1. **Approve the submit job** to send this hotfix to the stores" >> $GITHUB_STEP_SUMMARY
           echo "2. Update [muetab.com/blog/changelog](https://muetab.com/blog/changelog)" >> $GITHUB_STEP_SUMMARY
           echo "3. Notify users via Discord/social media" >> $GITHUB_STEP_SUMMARY
           echo "4. Delete hotfix branch: \`${{ github.event.inputs.branch_name }}\`" >> $GITHUB_STEP_SUMMARY
+
+  submit:
+    needs: hotfix-release
+    uses: ./.github/workflows/submit.yml
+    with:
+      tag: v${{ needs.hotfix-release.outputs.version }}
+    secrets: inherit

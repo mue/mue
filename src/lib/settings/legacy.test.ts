@@ -38,12 +38,14 @@ describe('fromLegacy', () => {
       photopack_settings_abc: '{"quality":"high"}',
       statsData: '{"tabs-opened":3}',
       favouriteQuote: '"Hi" - Ada',
+      favourite: '{"type":"photo_pack","url":"src/assets/offline-images/3.webp"}',
     });
     expect(values['library:installed']).toEqual([{ name: 'Pack', type: 'quotes' }]);
     expect(values['library:enabled']).toEqual({ Pack: false });
     expect(values['library:packSettings']).toEqual({ abc: { quality: 'high' } });
     expect(values['stats:data']).toEqual({ 'tabs-opened': 3 });
     expect(values['state:quote:favourite']).toMatchObject({ quote: '"Hi"', author: 'Ada' });
+    expect(values['state:background:favourite']).toMatchObject({ url: 'offline-images/3.webp' });
   });
 });
 
