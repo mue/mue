@@ -131,6 +131,94 @@ test('shows activity in stats and leaves room below the last section', async ({ 
   expect(edge.y + edge.height - (last.y + last.height)).toBeGreaterThanOrEqual(32);
 });
 
+test('opens stats with the real numbers from the first frame', async ({ page }) => {
+  await openWith(page, { ...ready, stats: 'true' });
+
+  const logged = () => {
+    return page.evaluate(async () => {
+      const databases = await indexedDB.databases();
+
+      return databases.some(({ name }) => name === 'MueStats');
+    });
+  };
+
+  await expect.poll(logged).toBe(true);
+
+  await page.evaluate(
+    () =>
+      new Promise((resolve, reject) => {
+        const request = indexedDB.open('MueStats');
+
+        request.onerror = reject;
+
+        request.onsuccess = () => {
+          const change = request.result.transaction('events', 'readwrite');
+          const month = 30 * 24 * 60 * 60 * 1000;
+
+          for (let index = 0; index < 600; index++) {
+            const timestamp = Date.now() - (index % 2) * 2 * month;
+
+            change.objectStore('events').add({ type: 'tab-load', name: 'new-tab', timestamp });
+          }
+
+          change.oncomplete = () => {
+            request.result.close();
+            resolve(null);
+          };
+        };
+      }),
+  );
+
+  await page.addInitScript(() => {
+    const getAll = IDBIndex.prototype.getAll;
+
+    IDBIndex.prototype.getAll = function (...args) {
+      const request = getAll.apply(this, args);
+      const listen = request.addEventListener.bind(request);
+
+      request.addEventListener = (type: string, listener: (event: Event) => void) => {
+        listen(type, (event) => setTimeout(() => listener(event), 200));
+      };
+
+      return request;
+    };
+
+    const seen: string[] = [];
+
+    const sample = () => {
+      const activity = document.querySelector('.modalTabContent section');
+      const text = activity?.querySelector('div:has(> figure), div:has(> .grid)')?.textContent;
+
+      if (text && text !== seen.at(-1)) {
+        seen.push(text);
+      }
+
+      requestAnimationFrame(sample);
+    };
+
+    Object.assign(window, { seen });
+    sample();
+  });
+
+  const frames = () => page.evaluate(() => (window as unknown as { seen: string[] }).seen);
+
+  await page.goto('about:blank');
+  await page.goto('/#/settings/stats');
+  await expect(page.getByRole('figure', { name: 'Tabs opened over time' })).toBeVisible();
+  await page.waitForTimeout(500);
+
+  const week = expect.stringMatching(/^30\dTabs opened/);
+  const year = expect.stringMatching(/^60\dTabs opened/);
+
+  expect(await frames()).toEqual([week]);
+
+  await page.getByText('Year', { exact: true }).click();
+  await expect(page.getByText(/^60\d$/)).toBeVisible();
+  await page.waitForTimeout(500);
+
+  expect(await frames()).toEqual([week, year]);
+});
+
 test('keeps the background until the next tab after installing a pack', async ({ page }) => {
   const pack = (id: string, name: string, location: string) => ({
     id,

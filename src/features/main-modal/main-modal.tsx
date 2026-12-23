@@ -156,12 +156,14 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
           )}
         >
           <HeaderSlot value={slot}>
-            <ErrorBoundary
-              key={shownName}
-              fallbackRender={({ error }) => (isReloading() ? null : <TabError error={error} />)}
-            >
-              <Suspense fallback={<SettingsLoader />}>{view()}</Suspense>
-            </ErrorBoundary>
+            <Suspense fallback={<SettingsLoader />}>
+              <ErrorBoundary
+                key={shownName}
+                fallbackRender={({ error }) => (isReloading() ? null : <TabError error={error} />)}
+              >
+                {view()}
+              </ErrorBoundary>
+            </Suspense>
           </HeaderSlot>
         </div>
       </div>

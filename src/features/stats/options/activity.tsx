@@ -1,7 +1,8 @@
 import { Segmented } from '@mue/ui/segmented';
 import { Tooltip } from '@mue/ui/tooltip';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import { cn } from 'cn';
-import { useEffect, useState } from 'react';
+import { useDeferredValue, useState } from 'react';
 import { useStore } from 'zustand';
 
 import { Group } from '@/components/settings/group';
@@ -112,32 +113,35 @@ function Figure({ label, value }: { label: string; value: number }) {
   );
 }
 
-export function Activity() {
-  const t = useT();
+async function loadActivity(range: Range) {
+  const edges = periodEdges(range);
+  const events = await getEvents(edges[0], edges.at(-1)! - 1).catch((): StatsEvent[] => []);
+
+  return { range, edges, events };
+}
+
+function useActivity(range: Range) {
   const stats = useStore(statsStore, (state) => state.data);
 
+  const shownRange = useDeferredValue(range);
+  const shownStats = useDeferredValue(stats);
+
+  const { data } = useSuspenseQuery({
+    queryKey: ['stats-activity', shownRange, shownStats],
+    queryFn: () => loadActivity(shownRange),
+    networkMode: 'always',
+    gcTime: 0,
+  });
+
+  return data;
+}
+
+export function Activity() {
+  const t = useT();
   const [range, setRange] = useState<Range>('week');
-  const [events, setEvents] = useState<StatsEvent[]>([]);
+  const { events, ...shown } = useActivity(range);
 
-  const edges = periodEdges(range);
-  const from = edges[0]!;
-  const to = edges.at(-1)! - 1;
-
-  const tabs = events.filter(
-    ({ type, timestamp }) => type === 'tab-load' && timestamp >= from && timestamp <= to,
-  );
-
-  useEffect(() => {
-    let current = true;
-
-    getEvents(from, to)
-      .then((list) => current && setEvents(list))
-      .catch(() => current && setEvents([]));
-
-    return () => {
-      current = false;
-    };
-  }, [from, to, stats]);
+  const tabs = events.filter(({ type }) => type === 'tab-load');
 
   return (
     <Group
@@ -157,7 +161,7 @@ export function Activity() {
       <div className="flex flex-col gap-5 px-5 pt-5 pb-4">
         <Figure label={t('stats.settings.counters.tabs_opened')} value={tabs.length} />
 
-        <TabsChart range={range} edges={edges} timestamps={tabs.map((event) => event.timestamp)} />
+        <TabsChart key={shown.range} {...shown} timestamps={tabs.map((event) => event.timestamp)} />
       </div>
 
       <div className="grid grid-cols-3 gap-px overflow-hidden rounded-b-[12px] bg-border max-[1000px]:grid-cols-2">
