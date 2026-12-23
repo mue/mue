@@ -276,17 +276,9 @@ test('moves a widget by the handle on its top edge', async ({ page }) => {
   const start = (await clock.boundingBox())!;
   const middle = start.x + start.width / 2;
 
-  await page.mouse.move(middle, start.y + start.height - 10);
-  await page.waitForTimeout(400);
-  await expect(handle).toHaveCount(0);
-
-  await page.mouse.move(middle + 30, start.y + 4, { steps: 3 });
+  await page.mouse.move(middle + 30, start.y + start.height / 2, { steps: 3 });
   await expect(handle).toBeVisible();
-
-  const pill = (await handle.boundingBox())!;
-
-  expect(pill.y).toBeLessThan(start.y);
-  expect(pill.y + pill.height).toBeGreaterThan(start.y);
+  expect((await handle.boundingBox())!.y).toBeLessThan(start.y + start.height / 3);
 
   await handle.hover();
   await page.mouse.down();

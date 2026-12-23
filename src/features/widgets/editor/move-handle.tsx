@@ -11,8 +11,9 @@ import { useShownWidgets } from '@/features/widgets/api/items';
 import { measureWidget, widgetElement } from '@/features/widgets/editor/measure';
 import { MoveGuides } from '@/features/widgets/editor/move-guides';
 import { editorPath } from '@/features/widgets/editor/route';
+import { textTop } from '@/features/widgets/editor/text-top';
 import { useMove } from '@/features/widgets/editor/use-move';
-import type { WidgetType } from '@/features/widgets/settings';
+import type { WidgetItem, WidgetType } from '@/features/widgets/settings';
 import { useWidgetNames } from '@/features/widgets/widget-types';
 
 const SHOW_DELAY = 120;
@@ -21,9 +22,9 @@ const HIDE_DELAY = 250;
 const IFRAME_HIDE_DELAY = 1500;
 
 const ABOVE = 16;
-const INSIDE = 14;
+const INSIDE = 28;
 const HALF_HEIGHT = 11;
-const ABOVE_TEXT = 19;
+const ABOVE_TEXT = 28;
 
 const PLAIN_TEXT = new Set<WidgetType>([
   'countdown',
@@ -35,6 +36,21 @@ const PLAIN_TEXT = new Set<WidgetType>([
 ]);
 
 type Target = { id: string; rect: Rect };
+
+const isPlainText = ({ id, type }: WidgetItem) => {
+  return PLAIN_TEXT.has(type) && !widgetElement(id)?.firstElementChild?.matches('.glass');
+};
+
+function liftOf(item: WidgetItem, rect: Rect) {
+  if (!isPlainText(item)) {
+    return HALF_HEIGHT;
+  }
+
+  const element = widgetElement(item.id);
+  const top = (element && textTop(element)) ?? rect.y;
+
+  return ABOVE_TEXT - (top - rect.y);
+}
 
 export default function MoveHandle() {
   const t = useT();
@@ -54,15 +70,17 @@ export default function MoveHandle() {
   const rect = drag?.rect ?? target?.rect;
 
   const targetAt = (x: number, y: number): Target | null => {
-    const near = shown.flatMap(({ id }) => {
+    const near = shown.flatMap((widget) => {
+      const { id } = widget;
       const box = measureWidget(id);
+      const reach = !box ? 0 : isPlainText(widget) ? box.height : Math.min(INSIDE, box.height / 2);
 
       const inside =
         box?.width &&
         x >= box.x &&
         x <= box.x + box.width &&
         y >= box.y - ABOVE &&
-        y <= box.y + Math.min(INSIDE, box.height / 2);
+        y <= box.y + reach;
 
       return inside ? [{ id, rect: box }] : [];
     });
@@ -157,10 +175,7 @@ export default function MoveHandle() {
     return null;
   }
 
-  const lift =
-    PLAIN_TEXT.has(item.type) && !widgetElement(item.id)?.querySelector('.glass')
-      ? ABOVE_TEXT
-      : HALF_HEIGHT;
+  const lift = liftOf(item, target?.rect ?? rect);
 
   return createPortal(
     <div
