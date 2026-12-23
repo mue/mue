@@ -1,83 +1,74 @@
-import { Suspense, lazy, useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
+import { cn } from 'cn';
+import { ArrowLeftIcon, XIcon } from 'lucide-react';
+import { Suspense, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { ErrorBoundary } from 'react-error-boundary';
 import { navigate } from 'wouter/use-hash-location';
 
-import { useDeepLink, type DeepLink } from '@/app/router';
-import { ModalLoader } from '@/features/main-modal/components/modal-loader';
-import { ModalTopBar } from '@/features/main-modal/components/modal-top-bar';
+import { closeButton } from '@/components/classes';
+import { HeaderSlot } from '@/components/settings/header';
+import { Hint } from '@/components/ui/hint';
+import { useT } from '@/lib/i18n';
+import { lazyPage } from '@/lib/lazy-page';
+import { preloadPages } from '@/lib/preload-pages';
+
+import { parentPath, useDeepLink, type DeepLink } from '@/app/router';
+import { Sidebar } from '@/features/main-modal/components/sidebar';
+import { TabError } from '@/features/main-modal/components/tab-error';
 import { TAB_TYPES } from '@/features/main-modal/tab-config';
+import { WidgetsSection } from '@/features/settings/section-pages';
+import { SettingsLoader } from '@/features/settings/settings-loader';
 import { isEditorPath } from '@/features/widgets/editor/route';
 
-type HistoryEntry = { section: string; sectionName: string; subSection: string | null };
-type IframeCrumb = Parameters<typeof ModalTopBar>[0]['iframeBreadcrumbs'][number];
+const Settings = lazyPage(() => import('@/features/settings/settings').then((m) => m.default));
+const Library = lazyPage(() =>
+  import('@/features/marketplace/views/library').then((m) => m.default),
+);
+const Discover = lazyPage(() =>
+  import('@/features/marketplace/views/discover').then((m) => m.default),
+);
 
-const Settings = lazy(() => import('@/features/settings/settings'));
-const Library = lazy(() => import('@/features/marketplace/views/library'));
-const Discover = lazy(() => import('@/features/marketplace/views/discover'));
+export const preloadFirstPage = () => preloadPages([Settings, WidgetsSection]);
 
-const views = {
-  [TAB_TYPES.SETTINGS]: Settings,
-  [TAB_TYPES.LIBRARY]: Library,
-  [TAB_TYPES.DISCOVER]: Discover,
-} as unknown as Record<string, ComponentType<Record<string, unknown>>>;
+const pageName = (link: DeepLink) => {
+  return link && link.tab !== TAB_TYPES.SETTINGS ? link.tab : (link?.section ?? 'widgets');
+};
 
 export default function MainModal({ modalClose }: { modalClose: () => void }) {
+  const t = useT();
   const linkKey = JSON.stringify(useDeepLink());
   const link = useMemo(() => JSON.parse(linkKey) as DeepLink, [linkKey]);
 
-  const [lastTab, setLastTab] = useState(link?.tab || TAB_TYPES.SETTINGS);
+  const [lastLink, setLastLink] = useState(link);
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
+  const visited = useRef<string[]>([]);
 
-  if (link?.tab && link.tab !== lastTab) {
-    setLastTab(link.tab);
+  if (link && link !== lastLink) {
+    setLastLink(link);
   }
 
-  const currentTab = link?.tab || lastTab;
+  const current = link ?? lastLink;
+  const settled = useDeferredValue(current);
 
-  const [currentSection, setCurrentSection] = useState('');
-  const [currentSectionName, setCurrentSectionName] = useState('');
+  const discovering = current?.tab === TAB_TYPES.DISCOVER && settled?.tab === TAB_TYPES.DISCOVER;
+  const shown = discovering ? current : settled;
+  const shownName = pageName(shown);
+  const parent = parentPath(current);
 
-  const currentSubSection = (currentTab === TAB_TYPES.SETTINGS && link?.subSection) || null;
+  useEffect(() => preloadPages([Settings, Library, Discover]), []);
 
-  const [iframeBreadcrumbs, setIframeBreadcrumbs] = useState<IframeCrumb[]>([]);
+  useEffect(() => {
+    const trail = visited.current;
 
-  const [canGoBack, setCanGoBack] = useState(false);
-  const [canGoForward, setCanGoForward] = useState(false);
-  const history = useRef<HistoryEntry[]>([]);
-  const historyIndex = useRef(-1);
-
-  const updateNavButtons = () => {
-    setCanGoBack(historyIndex.current > 0);
-    setCanGoForward(historyIndex.current < history.current.length - 1);
-  };
-
-  const settingsPath = (sectionName: string, subSection: string | null) => {
-    return `${currentTab}/${sectionName}${subSection ? `/${subSection}` : ''}`;
-  };
-
-  const pushHistory = (entry: HistoryEntry) => {
-    const current = history.current[historyIndex.current];
-
-    if (current?.sectionName === entry.sectionName && current.subSection === entry.subSection) {
+    if (!link || trail.at(-1) === linkKey) {
       return;
     }
 
-    history.current = history.current.slice(0, historyIndex.current + 1).concat(entry);
-    historyIndex.current = history.current.length - 1;
-    updateNavButtons();
-  };
-
-  useEffect(() => {
-    if (
-      link?.tab === TAB_TYPES.SETTINGS &&
-      link.section &&
-      link.subSection &&
-      historyIndex.current >= 0
-    ) {
-      history.current[historyIndex.current] = {
-        ...history.current[historyIndex.current]!,
-        subSection: link.subSection,
-      };
+    if (trail.at(-2) === linkKey) {
+      trail.pop();
+    } else {
+      trail.push(linkKey);
     }
-  }, [link]);
+  }, [link, linkKey]);
 
   useEffect(
     () => () => {
@@ -88,104 +79,80 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
     [],
   );
 
-  const changeTab = (tab: string) => {
-    history.current = [];
-    historyIndex.current = -1;
-    updateNavButtons();
-
-    if (tab === TAB_TYPES.DISCOVER) {
-      navigate(`/${tab}/all`);
-    } else if (tab === TAB_TYPES.LIBRARY) {
-      navigate(`/${tab}/added`);
-    } else {
-      navigate(`/${tab}`);
-    }
-  };
-
-  const changeSection = (section: string, sectionName: string, chosen = false) => {
-    const subSection = chosen ? null : currentSubSection;
-
-    setCurrentSection(section);
-    setCurrentSectionName(sectionName);
-    pushHistory({ section, sectionName, subSection });
-
-    if (currentTab === TAB_TYPES.DISCOVER) {
-      const leaving =
-        sectionName !== link?.category || link?.itemId || link?.collection || link?.page;
-
-      if (sectionName && (chosen || !link?.category)) {
-        navigate(`/${currentTab}/${sectionName}`, { replace: !chosen || !leaving });
-      }
-    } else if (currentTab === TAB_TYPES.SETTINGS && sectionName) {
-      navigate(`/${settingsPath(sectionName, subSection)}`, {
-        replace: true,
-      });
-    }
-  };
-
-  const changeSubSection = (subSection: string | null, sectionName?: string) => {
-    pushHistory({
-      section: currentSection,
-      sectionName: sectionName || currentSectionName,
-      subSection,
-    });
-
-    if (currentTab === TAB_TYPES.SETTINGS && sectionName) {
-      navigate(`/${settingsPath(sectionName, subSection)}`);
-    }
-  };
-
-  const restore = (entry: HistoryEntry) => {
-    setCurrentSection(entry.section);
-    setCurrentSectionName(entry.sectionName);
-    navigate(`/${settingsPath(entry.sectionName, entry.subSection)}`, { replace: true });
-  };
-
-  const step = (by: number) => {
-    const next = historyIndex.current + by;
-
-    if (next < 0 || next >= history.current.length) {
+  const back = () => {
+    if (!parent) {
       return;
     }
 
-    historyIndex.current = next;
-    updateNavButtons();
-    restore(history.current[next]!);
+    if (current?.tab !== TAB_TYPES.DISCOVER) {
+      navigate(parent);
+    } else if (visited.current.length > 1) {
+      window.history.back();
+    } else {
+      visited.current = [];
+      navigate(parent, { replace: true });
+    }
   };
 
-  const discovering = currentTab === TAB_TYPES.DISCOVER;
-  const View = views[currentTab] ?? views[TAB_TYPES.SETTINGS]!;
+  const view = () => {
+    if (shown?.tab === TAB_TYPES.DISCOVER) {
+      return <Discover deepLinkData={shown} />;
+    }
+
+    if (shown?.tab === TAB_TYPES.LIBRARY) {
+      return <Library />;
+    }
+
+    return <Settings section={shownName} subSection={shown?.subSection ?? null} />;
+  };
 
   return (
-    <div className="flex size-full flex-col overflow-hidden">
-      <ModalTopBar
-        currentTab={currentTab}
-        currentSection={currentSection}
-        currentSectionName={currentSectionName}
-        currentSubSection={currentSubSection}
-        iframeBreadcrumbs={iframeBreadcrumbs}
-        onTabChange={changeTab}
-        onSubSectionChange={changeSubSection}
-        onClose={modalClose}
-        onBack={() => (discovering ? window.history.back() : step(-1))}
-        onForward={() => (discovering ? window.history.forward() : step(1))}
-        canGoBack={discovering || canGoBack}
-        canGoForward={discovering || canGoForward}
-      />
+    <div className="flex size-full overflow-hidden">
+      <Sidebar current={pageName(current)} />
 
-      <div className="flex min-h-0 flex-1 overflow-hidden">
-        <Suspense fallback={<ModalLoader currentTab={currentTab} />}>
-          <View
-            key={currentTab}
-            changeTab={changeTab}
-            deepLinkData={link}
-            currentTab={currentTab}
-            onSectionChange={changeSection}
-            onSubSectionChange={changeSubSection}
-            currentSubSection={currentSubSection}
-            onBreadcrumbsChange={setIframeBreadcrumbs}
-          />
-        </Suspense>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <div className="modalTopBar box-border flex min-h-16 shrink-0 items-center gap-2 border-0 border-b border-solid border-border py-3 ps-8 pe-3">
+          {parent && (
+            <Hint label={t('common.navigation.back')}>
+              <button
+                type="button"
+                onClick={back}
+                aria-label={t('common.navigation.navigate_back')}
+                className={cn(closeButton, '-ms-2 rtl:-scale-x-100')}
+              >
+                <ArrowLeftIcon />
+              </button>
+            </Hint>
+          )}
+
+          <div ref={setSlot} className="min-w-0 flex-1" />
+
+          <Hint label={t('welcome.buttons.close')}>
+            <button
+              type="button"
+              onClick={modalClose}
+              aria-label={t('welcome.buttons.close')}
+              className={closeButton}
+            >
+              <XIcon />
+            </button>
+          </Hint>
+        </div>
+
+        <div
+          className={cn(
+            'modalTabContent box-border flex min-h-0 min-w-0 flex-1 flex-col overflow-x-hidden',
+            shown?.tab === TAB_TYPES.DISCOVER
+              ? 'overflow-y-hidden'
+              : 'overflow-y-auto px-8 pt-6 pb-8 [scrollbar-gutter:stable]',
+          )}
+        >
+          <HeaderSlot value={slot}>
+            <ErrorBoundary key={shownName} FallbackComponent={TabError}>
+              <Suspense fallback={<SettingsLoader />}>{view()}</Suspense>
+            </ErrorBoundary>
+          </HeaderSlot>
+        </div>
       </div>
     </div>
   );

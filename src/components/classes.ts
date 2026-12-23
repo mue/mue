@@ -12,6 +12,11 @@ export const field = inputStyles;
 export const panel = panelStyles;
 export const panelRows = `${panelStyles} ${panelRowsStyles}`;
 
+export const card = `${panelStyles} group/card relative overflow-hidden transition-[box-shadow,translate] duration-300 ease-out-expo hover:-translate-y-0.5 hover:shadow-[0_14px_32px_-18px_rgb(0_0_0/45%)] hover:ring-foreground/25 motion-reduce:transition-none motion-reduce:hover:translate-y-0`;
+export const cardGrid = 'grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-4';
+
+export const lateFade = '[animation:fadeIn_0.2s_ease-out_0.3s_backwards]';
+
 export const emptyItems = 'grid size-full place-items-center';
 export const emptyMessage =
   'grid place-items-center gap-[5px] p-[50px] [&_button]:flex [&_button]:flex-row [&_svg]:m-[10px] [&_svg]:text-[70px]';
@@ -24,3 +29,6 @@ export const modalHeader = 'flex flex-row items-center justify-between gap-3';
 export const closeButton = iconButtonStyles({ variant: 'ghost', size: 'sm' });
 
 export const modalFooter = 'flex flex-row justify-end gap-2';
+
+export const glassIconButton =
+  'grid size-8 shrink-0 cursor-pointer place-items-center rounded-(--radius-control) border-0 bg-transparent p-0 text-[16px] text-glass-muted transition-colors duration-150 hover:bg-glass-foreground/10 hover:text-glass-foreground focus-visible:ring-2 focus-visible:ring-glass-foreground disabled:pointer-events-none disabled:opacity-40';

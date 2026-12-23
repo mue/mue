@@ -32,6 +32,18 @@ const WIDGET_SECTIONS = [
   'weather',
 ];
 
+const SETTINGS_SECTIONS = ['widgets', 'background', 'appearance', 'general', 'stats', 'about'];
+
+const MOVED_SECTIONS: Record<string, string> = {
+  order: 'widgets',
+  navbar: 'widgets/navbar',
+  advanced: 'general',
+  language: 'general/language',
+  experimental: 'general/experimental',
+  changelog: 'about/changelog',
+  ...Object.fromEntries(WIDGET_SECTIONS.map((widget) => [widget, `widgets/${widget}`])),
+};
+
 const TABS: string[] = Object.values(TAB_TYPES);
 
 export function parseLocation(pathname: string): DeepLink {
@@ -43,9 +55,13 @@ export function parseLocation(pathname: string): DeepLink {
   }
 
   if (tab === TAB_TYPES.SETTINGS) {
-    const path = pathname.split('/').filter(Boolean).slice(1);
-    const old = path[0] === 'order' || WIDGET_SECTIONS.includes(path[0] ?? '');
-    const [name, ...rest] = old ? ['widgets', ...path.filter((part) => part !== 'order')] : path;
+    const [first = '', ...others] = pathname.split('/').filter(Boolean).slice(1);
+    const moved = MOVED_SECTIONS[first] ?? first;
+    const [name, ...rest] = [...moved.split('/'), ...others];
+
+    if (name && !SETTINGS_SECTIONS.includes(name)) {
+      return { tab, section: 'widgets', subSection: null, itemId: null };
+    }
 
     return { tab, section: name || null, subSection: rest.join('/') || null, itemId: null };
   }
@@ -122,6 +138,20 @@ export function discoverPath(href: string, category = 'all', collection?: string
   }
 
   return null;
+}
+
+export function parentPath(link: DeepLink) {
+  if (link?.tab === TAB_TYPES.SETTINGS && link.subSection) {
+    return ['/settings', link.section, ...link.subSection.split('/').slice(0, -1)].join('/');
+  }
+
+  if (link?.tab !== TAB_TYPES.DISCOVER || !(link.itemId || link.collection || link.page)) {
+    return null;
+  }
+
+  return link.fromCollection
+    ? `/discover/collection/${link.collection}`
+    : `/discover/${link.category ?? 'all'}`;
 }
 
 export function useDeepLink() {

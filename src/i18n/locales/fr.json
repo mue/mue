@@ -51,7 +51,6 @@
         },
         "custom_background": "Fond d'écran personnalisé",
         "custom_colour": "Couleur de fond personnalisée",
-        "description": "Sélectionnez d'où obtenir les images d'arrière-plan",
         "disabled": "Désactivé",
         "drop_to_upload": "Déposez pour télécharger",
         "formats": "Formats disponibles : {list}",
@@ -87,7 +86,6 @@
       "download": "Télécharger",
       "downloads": "Téléchargements",
       "exclude": {
-        "question": "Êtes-vous sûr de ne plus vouloir revoir cette image ?\nRemarque : si vous n'aimez pas les images \"{category}\", vous pouvez désélectionner la catégorie dans les paramètres de source d'arrière-plan.",
         "title": "Ne plus afficher"
       },
       "likes": "Aime",
@@ -324,27 +322,18 @@
   "settings": {
     "about": {
       "contact": {
-        "form": "Formulaire",
         "title": "Contactez-nous"
       },
-      "contributors": "Contributeurs",
-      "curators": "Créateurs d'add-ons",
-      "no_supporters": "Il n'y a actuellement aucun supporter de Mue",
-      "photographers": "Photographes",
       "resources_used": {
-        "bg_images": "Images de fond hors ligne",
-        "title": "Ressources utilisées"
+        "bg_images": "Images de fond hors ligne"
       },
       "support": {
-        "description": "Comme Mue est entièrement gratuit, nous comptons sur les dons pour couvrir les factures du serveur et financer le développement",
-        "donate": "Faire un don",
-        "title": "Soutenez Mue"
+        "donate": "Faire un don"
       },
       "title": "À propos",
       "version": {
         "checking_update": "Vérification des mises à jour",
         "error": {
-          "description": "Une erreur est survenue",
           "title": "Échec de l'obtention des informations de mise à jour"
         },
         "no_update": "Aucune mise à jour disponible",
@@ -359,7 +348,6 @@
       },
       "customisation": "Personnalisation",
       "data": {
-        "description": "Gérez vos données sur Mue.",
         "title": "Données"
       },
       "experimental_warning": "Veuillez noter que l'équipe Mue ne peut pas fournir de support si vous avez le mode expérimental activé. Veuillez le désactiver d'abord et voir si le problème continue de se produire avant de contacter le support.",
@@ -384,8 +372,7 @@
         "automatic": "Automatique",
         "description": "Choisissez un fuseau horaire dans la liste au lieu de la valeur par défaut automatique de votre ordinateur",
         "title": "Fuseau horaire"
-      },
-      "title": "Avancé"
+      }
     },
     "appearance": {
       "accessibility": {
@@ -442,7 +429,6 @@
       "title": "Langue"
     },
     "reminder": {
-      "message": "Pour que tous les changements prennent effet, la page doit être rafraîchie.",
       "title": "AVIS"
     }
   },

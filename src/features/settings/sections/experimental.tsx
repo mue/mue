@@ -25,11 +25,7 @@ export function ExperimentalOptions() {
       />
 
       <Group title={t('settings.experimental.developer')}>
-        <SwitchRow
-          name="experimental.debug"
-          title={t('settings.experimental.debug_hotkey')}
-          element=".other"
-        />
+        <SwitchRow name="experimental.debug" title={t('settings.experimental.debug_hotkey')} />
 
         <Row title={timeout} reset="experimental.debugTimeout">
           <Slider
@@ -39,7 +35,6 @@ export function ExperimentalOptions() {
             max={5000}
             step={100}
             unit="ms"
-            element=".other"
           />
         </Row>
 

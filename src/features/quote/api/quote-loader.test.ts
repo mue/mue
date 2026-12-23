@@ -5,6 +5,7 @@ import { resetStorage } from '@/lib/storage/persisted';
 
 import { updateLibrary } from '@/features/marketplace/library';
 import {
+  editShownQuote,
   getAuthorData,
   loadQuote,
   selectQuote,
@@ -155,5 +156,45 @@ describe('loadQuote', () => {
 
     expect(quoteState.getState().current).toEqual(quote);
     expect(quoteState.getState().startTime).toBeGreaterThan(0);
+  });
+});
+
+describe('editShownQuote', () => {
+  const previous = { quote: 'Be kind', author: '' };
+
+  beforeEach(() => {
+    setSetting('quote.type', 'custom');
+    setSetting('quote.custom', [previous]);
+    loadQuote();
+  });
+
+  it('updates the quote on screen as it is edited', () => {
+    editShownQuote(null, previous, { quote: 'Be kinder', author: 'Ada' });
+    expect(quoteState.getState().current).toMatchObject({ quote: '"Be kinder"', author: 'Ada' });
+  });
+
+  it('leaves the screen alone when another quote is edited', () => {
+    editShownQuote(null, { quote: 'Other', author: '' }, { quote: 'Changed', author: '' });
+    expect(quoteState.getState().current).toMatchObject({ quote: '"Be kind"' });
+  });
+
+  it('hides a cleared quote and shows it again once it has text', () => {
+    const empty = { quote: '', author: '' };
+
+    setSetting('quote.custom', [empty]);
+    editShownQuote(null, previous, empty);
+    expect(quoteState.getState().current).toEqual({ noQuote: true });
+
+    setSetting('quote.custom', [{ quote: 'B', author: '' }]);
+    editShownQuote(null, empty, { quote: 'B', author: '' });
+    expect(quoteState.getState().current).toMatchObject({ quote: '"B"' });
+  });
+
+  it('keeps a favourite quote as it was', () => {
+    const favourite = quoteState.getState().current;
+
+    quoteState.setState({ favourite });
+    editShownQuote(null, previous, { quote: 'Changed', author: '' });
+    expect(quoteState.getState().current).toEqual(favourite);
   });
 });

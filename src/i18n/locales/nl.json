@@ -34,7 +34,6 @@
         },
         "custom_background": "Aangepaste achtergrond",
         "custom_colour": "Aangepaste achtergrondkleur",
-        "description": "Selecteer waar achtergrondfoto's vandaan worden gehaald",
         "disabled": "Uitgeschakeld",
         "drop_to_upload": "Sleep om up te loaden",
         "formats": "Beschikbare formaten: {list}",
@@ -49,7 +48,6 @@
       "credit": "Foto van",
       "downloads": "Downloaden",
       "exclude": {
-        "question": "Weet je zeker dat je deze afbeelding niet meer wilt zien?\nOpmerking: als u niet van \"{category}\"-afbeeldingen houdt, kunt u de categorie deselecteren in de achtergrondbroninstellingen.",
         "title": "Niet meer laten zien"
       },
       "likes": "Vind ik leuk",
@@ -225,20 +223,13 @@
   },
   "settings": {
     "about": {
-      "contact": {
-        "form": "Forum"
-      },
       "support": {
-        "description": "Omdat Mue volledig gratis is, zijn we afhankelijk van donaties om de serverrekeningen te dekken en de ontwikkeling te financieren",
         "donate": "Doneer"
       }
     },
     "advanced": {
       "custom_css": {
         "description": "Maak Mue je eigen door middel van Cascading Style Sheets (CSS)."
-      },
-      "data": {
-        "description": "Kies of je jou Mue-instellingen naar je computer wilt exporteren, een bestaand instellingenbestand wilt importeren of je instellingen wilt terugzetten naar hun standaardwaarden"
       },
       "offline_mode": {
         "description": "Indien ingeschakeld worden alle verzoeken naar online diensten uitgeschakeld.",
@@ -278,7 +269,6 @@
       "title": "Taal"
     },
     "reminder": {
-      "message": "De pagina moet ververst worden om alle wijzigingen toe te passen.",
       "title": "AANKONDIGING"
     }
   },

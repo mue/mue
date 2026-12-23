@@ -30,7 +30,7 @@ export function SearchOptions() {
             <SwitchRow name="search.voice" title={t('search.settings.voice_search')} />
           )}
 
-          <SwitchRow name="search.focus" title={t('search.settings.focus')} element=".other" />
+          <SwitchRow name="search.focus" title={t('search.settings.focus')} />
           <ZoomRow name="search.zoom" />
         </Group>
 

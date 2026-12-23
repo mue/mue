@@ -63,6 +63,7 @@ describe('photo packs', () => {
 describe('preset settings', () => {
   it('applies a 7.x preset and restores the backup on uninstall', () => {
     setSetting('app.theme', 'light');
+    const before = uiStore.getState();
 
     install('settings', {
       name: 'Dark',
@@ -72,7 +73,8 @@ describe('preset settings', () => {
 
     expect(getSetting('app.theme')).toBe('dark');
     expect(getSetting('time.zoom')).toBe(150);
-    expect(uiStore.getState().reminder).toBe(true);
+    expect(uiStore.getState().backgroundRequest).toBe(before.backgroundRequest + 1);
+    expect(uiStore.getState().quoteRequest).toBe(before.quoteRequest + 1);
 
     uninstall('settings', 'Dark');
     expect(getSetting('app.theme')).toBe('light');

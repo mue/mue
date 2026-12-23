@@ -7,5 +7,12 @@
     "resolveJsonModule": true,
     "types": ["node"]
   },
-  "include": [".wxt/wxt.d.ts", "src", "scripts", "wxt.config.ts", "vite.config.ts", "vitest.config.ts"]
+  "include": [
+    ".wxt/wxt.d.ts",
+    "src",
+    "scripts",
+    "wxt.config.ts",
+    "vite.config.ts",
+    "vitest.config.ts"
+  ]
 }

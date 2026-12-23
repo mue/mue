@@ -1,9 +1,9 @@
+import { TooltipProvider } from '@mue/ui/tooltip';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { LucideProvider } from 'lucide-react';
 import { createRoot } from 'react-dom/client';
 import { ErrorBoundary } from 'react-error-boundary';
 
-import { TooltipProvider } from '@/components/ui/tooltip';
 import { initI18n } from '@/lib/i18n';
 import { queryClient } from '@/lib/query';
 import { initSettings } from '@/lib/settings/init';
@@ -28,7 +28,7 @@ const root = createRoot(document.getElementById('root')!);
       <ErrorBoundary FallbackComponent={CriticalError}>
         <QueryClientProvider client={queryClient}>
           <LucideProvider size="1em">
-            <TooltipProvider delayDuration={0}>
+            <TooltipProvider delayDuration={300}>
               <App />
             </TooltipProvider>
           </LucideProvider>

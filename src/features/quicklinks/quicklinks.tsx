@@ -1,8 +1,8 @@
 import { cn } from 'cn';
 import type { CSSProperties } from 'react';
 
+import { Hint } from '@/components/ui/hint';
 import { SmartIcon } from '@/components/ui/smart-icon';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useSetting } from '@/lib/settings';
 
 type Link = { key: string; name: string; url: string; groupId?: string };
@@ -95,13 +95,9 @@ function QuickLink({
   );
 
   return tooltip ? (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <div className="relative grid">{link}</div>
-      </TooltipTrigger>
-
-      <TooltipContent>{item.name}</TooltipContent>
-    </Tooltip>
+    <Hint label={item.name}>
+      <div className="relative grid">{link}</div>
+    </Hint>
   ) : (
     link
   );

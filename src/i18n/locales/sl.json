@@ -51,7 +51,6 @@
         },
         "custom_background": "Lastno ozadje",
         "custom_colour": "Lastna barva ozadja",
-        "description": "Izberite, od kod želite pridobiti slike ozadja",
         "disabled": "Onemogočeno",
         "drop_to_upload": "Spustite za nalaganje",
         "formats": "Razpoložljivi formati: {list}",
@@ -90,7 +89,6 @@
       "download": "Prenesi",
       "downloads": "Prenosi",
       "exclude": {
-        "question": "Ali ste prepričani, da ne želite več videti te slike?\nOpomba: če vam slike iz kategorije \"{category}\" niso všeč, lahko izklopite kategorijo v nastavitvah vira ozadja.",
         "title": "Ne prikaži več"
       },
       "likes": "Všečki",
@@ -333,28 +331,18 @@
   "settings": {
     "about": {
       "contact": {
-        "form": "Obrazec",
         "title": "Kontaktirajte nas"
       },
-      "contributors": "Sodelavci",
-      "curators": "Ustvarjalci dodatkov",
-      "no_supporters": "Trenutno ni podpornikov Mue",
-      "photographers": "Fotografi",
       "resources_used": {
-        "bg_images": "Ozadne slike brez povezave",
-        "title": "Uporabljeni viri"
+        "bg_images": "Ozadne slike brez povezave"
       },
       "support": {
-        "description": "Ker je Mue popolnoma brezplačen, se zanašamo na donacije za kritje stroškov strežnika in financiranje razvoja",
-        "donate": "Doniraj",
-        "title": "Podprite Mue"
+        "donate": "Doniraj"
       },
-      "supporters": "Podporniki",
       "title": "O nas",
       "version": {
         "checking_update": "Preverjanje posodobitve",
         "error": {
-          "description": "Prišlo je do napake",
           "title": "Ni uspelo pridobiti informacij o posodobitvi"
         },
         "no_update": "Ni na voljo posodobitev",
@@ -370,7 +358,6 @@
       },
       "customisation": "Prilagajanje",
       "data": {
-        "description": "Upravljajte svoje podatke na Mue.",
         "title": "Podatki"
       },
       "experimental_warning": "Upoštevajte, da ekipa Mue ne more nuditi podpore, če imate vklopljen eksperimentalni način. Prosimo, najprej ga onemogočite in preverite, ali se težava še vedno pojavlja, preden stopite v stik s podporo.",
@@ -395,8 +382,7 @@
         "automatic": "Samodejno",
         "description": "Izberite časovni pas s seznama namesto samodejnega privzetega iz vašega računalnika",
         "title": "Časovni pas"
-      },
-      "title": "Napredno"
+      }
     },
     "appearance": {
       "accessibility": {
@@ -455,7 +441,6 @@
       "title": "Jezik"
     },
     "reminder": {
-      "message": "Za uveljavitev vseh sprememb je potrebno osvežiti stran.",
       "title": "OPOMNIK"
     }
   },

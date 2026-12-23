@@ -1,9 +1,12 @@
+import { tabStateStyles, tabStyles } from '@mue/ui/tabs';
+import { cn } from 'cn';
 import { WifiOffIcon } from 'lucide-react';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { navigate, useHashLocation } from 'wouter/use-hash-location';
 import { useStore } from 'zustand';
 
 import { emptyItems, subtitleStyle } from '@/components/classes';
+import { Header } from '@/components/settings/header';
 import { EmptyState } from '@/components/ui/empty-state';
 import { MARKETPLACE_URL } from '@/config/constants';
 import { useOffline } from '@/hooks/use-offline';
@@ -12,20 +15,18 @@ import { useT, type TranslationKey } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
 import { discoverPath, parseLocation, type DeepLink } from '@/app/router';
-import { TabPanel, Tabs } from '@/features/main-modal/components/tabs';
 import { fetchMarketplaceItem } from '@/features/marketplace/api/item';
 import { Lightbox } from '@/features/marketplace/components/lightbox';
 import { useMarketplaceInstall } from '@/features/marketplace/hooks/use-marketplace-install';
 import { getLibrary } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 
-type FrameCrumb = { label: string; href?: string; clickable?: boolean };
-export type Breadcrumb = { label: string; route?: string };
+type FrameCrumb = { label: string };
 
 type ContentProps = {
   category: string;
   deepLinkData?: DeepLink;
-  onBreadcrumbsChange?: (crumbs: Breadcrumb[]) => void;
+  onTitleChange: (title: string) => void;
 };
 
 const categoryPaths: Record<string, string> = {
@@ -36,6 +37,7 @@ const categoryPaths: Record<string, string> = {
 
 const typePaths: Record<string, string> = { photos: 'packs', quotes: 'packs', settings: 'presets' };
 const origin = new URL(MARKETPLACE_URL).origin;
+const readyTimeout = 3000;
 
 const crumbKeys: Record<string, TranslationKey> = {
   photo_packs: 'marketplace.categories.photo_packs',
@@ -49,14 +51,6 @@ const crumbKeys: Record<string, TranslationKey> = {
   settings: 'marketplace.categories.preset_settings',
   collections: 'marketplace.categories.collections',
   all: 'marketplace.categories.all',
-};
-
-const crumbCategories: Record<string, string> = {
-  'photo packs': 'photo_packs',
-  'quote packs': 'quote_packs',
-  'preset settings': 'preset_settings',
-  collections: 'collections',
-  marketplace: 'all',
 };
 
 const sections = (
@@ -105,7 +99,7 @@ const frameUrl = (category: string, deep: DeepLink | undefined, query: string) =
   return `${MARKETPLACE_URL}?embed=true&type=${category}${query}`;
 };
 
-function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: ContentProps) {
+function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps) {
   const t = useT();
   const { installItem, uninstallItem } = useMarketplaceInstall();
   const offline = useOffline();
@@ -121,6 +115,7 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
   const [path] = useHashLocation();
 
   const [src] = useState(() => frameUrl(category, deepLinkData, query));
+  const [loaded, setLoaded] = useState(false);
   const [loading, setLoading] = useState(true);
 
   const claimEntry = (link: DeepLink | undefined) => {
@@ -137,13 +132,14 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
     }
 
     if (!link.itemId && !link.page && !link.collection) {
-      onBreadcrumbsChange?.([]);
+      onTitleChange('');
     }
 
     if (event.oldURL !== event.newURL && window.history.state?.framed) {
       return;
     }
 
+    setLoaded(false);
     setLoading(true);
     frame.current?.contentWindow?.location.replace(frameUrl(link.category || 'all', link, query));
     claimEntry(link);
@@ -156,7 +152,7 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
     const next = discoverPath(href, section, deepLinkData?.collection);
 
     if (listing) {
-      onBreadcrumbsChange?.([]);
+      onTitleChange('');
     }
 
     if (next && next !== path) {
@@ -181,7 +177,15 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
     );
   }, [theme]);
 
-  useEffect(() => () => onBreadcrumbsChange?.([]), [onBreadcrumbsChange]);
+  useEffect(() => {
+    if (!loaded) {
+      return;
+    }
+
+    const timer = setTimeout(() => setLoading(false), readyTimeout);
+
+    return () => clearTimeout(timer);
+  }, [loaded]);
 
   useEffect(() => {
     const post = (type: string, payload: unknown) => {
@@ -200,6 +204,12 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
       const { type, payload } = event.data ?? {};
 
       switch (type) {
+        case 'marketplace:ready':
+          if (event.source === frame.current?.contentWindow) {
+            setLoading(false);
+          }
+
+          break;
         case 'marketplace:item:install': {
           const item: MarketplaceItem | undefined = payload?.item;
 
@@ -240,23 +250,12 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
 
           break;
         case 'marketplace:breadcrumbs':
-          if (payload?.breadcrumbs && onBreadcrumbsChange) {
+          if (payload?.breadcrumbs) {
             const crumbs: FrameCrumb[] = payload.breadcrumbs;
+            const label = crumbs.at(-1)?.label ?? '';
+            const key = crumbKeys[label.toLowerCase()];
 
-            onBreadcrumbsChange(
-              crumbs.map(({ label, href, clickable }, index) => {
-                const lower = label.toLowerCase();
-                const key = crumbKeys[lower];
-
-                return {
-                  label: key ? t(key) : label,
-                  route:
-                    clickable && href && index < crumbs.length - 1
-                      ? (discoverPath(href, crumbCategories[lower]) ?? undefined)
-                      : undefined,
-                };
-              }),
-            );
+            onTitleChange(key ? t(key) : label);
           }
 
           break;
@@ -285,10 +284,10 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
 
     window.addEventListener('message', receive);
     return () => window.removeEventListener('message', receive);
-  }, [installItem, uninstallItem, onBreadcrumbsChange, t]);
+  }, [installItem, uninstallItem, onTitleChange, t]);
 
   const load = () => {
-    setLoading(false);
+    setLoaded(true);
 
     frame.current?.contentWindow?.postMessage(
       { type: 'marketplace:theme', payload: { theme } },
@@ -308,7 +307,7 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
   }
 
   return (
-    <div className="relative -mx-8 -mt-6 -mb-8 min-h-0 flex-1">
+    <div className="relative min-h-0 flex-1">
       <Lightbox img={lightbox} onClose={() => setLightbox(null)} />
 
       {loading && (
@@ -330,31 +329,41 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
   );
 }
 
-type Props = Pick<ContentProps, 'deepLinkData' | 'onBreadcrumbsChange'> & {
-  currentTab: string;
-  onSectionChange?: (label: string, name: string, chosen?: boolean) => void;
-};
-
-function Discover({ currentTab, onSectionChange, deepLinkData, onBreadcrumbsChange }: Props) {
+function Discover({ deepLinkData }: Pick<ContentProps, 'deepLinkData'>) {
   const t = useT();
+  const [title, setTitle] = useState('');
+
+  const category = sections.find(({ name }) => name === deepLinkData?.category)?.name ?? 'all';
+  const nested = Boolean(deepLinkData?.itemId || deepLinkData?.collection || deepLinkData?.page);
 
   return (
-    <Tabs
-      currentTab={currentTab}
-      onSectionChange={onSectionChange}
-      persistent
-      deepLinkData={deepLinkData}
-    >
-      {sections.map(({ name, label }) => (
-        <TabPanel key={name} label={t(label)} name={name}>
-          <DiscoverContent
-            category={name}
-            onBreadcrumbsChange={onBreadcrumbsChange}
-            deepLinkData={deepLinkData}
-          />
-        </TabPanel>
-      ))}
-    </Tabs>
+    <>
+      <Header title={(nested && title) || t('app.tabs.discover')} />
+
+      <nav
+        aria-label={t('app.tabs.discover')}
+        className="flex shrink-0 overflow-x-auto border-0 border-b border-solid border-border px-5 [scrollbar-width:none]"
+      >
+        {sections.map(({ name, label }) => {
+          const active = category === name;
+          const path = `/discover/${name}`;
+
+          return (
+            <button
+              key={name}
+              type="button"
+              aria-current={active ? 'page' : undefined}
+              onClick={() => navigate(path, { replace: window.location.hash === `#${path}` })}
+              className={cn(tabStyles, tabStateStyles(active))}
+            >
+              {t(label)}
+            </button>
+          );
+        })}
+      </nav>
+
+      <DiscoverContent category={category} onTitleChange={setTitle} deepLinkData={deepLinkData} />
+    </>
   );
 }
 

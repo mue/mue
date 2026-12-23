@@ -11,9 +11,13 @@ export type QuoteActions = {
   favourited: boolean;
 };
 
-const button = 'glass-button p-[11px]! text-[1.3rem]!';
-
-export function QuoteButtons({ onCopy, onFavourite, onShare, favourited }: QuoteActions) {
+export function QuoteButtons({
+  onCopy,
+  onFavourite,
+  onShare,
+  favourited,
+  buttonClass,
+}: QuoteActions & { buttonClass: string }) {
   const t = useT();
   const copy = useSetting('quote.buttons.copy');
   const share = useSetting('quote.buttons.share');
@@ -26,10 +30,15 @@ export function QuoteButtons({ onCopy, onFavourite, onShare, favourited }: Quote
   const favouriteLabel = favourited ? t('quote.widget.unfavourite') : t('quote.widget.favourite');
 
   return (
-    <div className="quote-buttons flex items-center gap-2.5 p-5">
+    <div className="quote-buttons flex items-center gap-0.5">
       {copy && (
         <Hint label={t('quote.widget.copy')}>
-          <button className={button} onClick={onCopy} aria-label={t('quote.widget.copy')}>
+          <button
+            type="button"
+            className={buttonClass}
+            onClick={onCopy}
+            aria-label={t('quote.widget.copy')}
+          >
             <CopyIcon className="copyButton" />
           </button>
         </Hint>
@@ -37,7 +46,12 @@ export function QuoteButtons({ onCopy, onFavourite, onShare, favourited }: Quote
 
       {share && (
         <Hint label={t('quote.widget.share')}>
-          <button className={button} onClick={onShare} aria-label={t('quote.widget.share')}>
+          <button
+            type="button"
+            className={buttonClass}
+            onClick={onShare}
+            aria-label={t('quote.widget.share')}
+          >
             <ShareIcon className="copyButton" />
           </button>
         </Hint>
@@ -45,7 +59,12 @@ export function QuoteButtons({ onCopy, onFavourite, onShare, favourited }: Quote
 
       {favourite && (
         <Hint label={favouriteLabel}>
-          <button className={button} onClick={onFavourite} aria-label={favouriteLabel}>
+          <button
+            type="button"
+            className={buttonClass}
+            onClick={onFavourite}
+            aria-label={favouriteLabel}
+          >
             {favourited ? (
               <StarIcon fill="currentColor" className="copyButton" />
             ) : (

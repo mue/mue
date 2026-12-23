@@ -1,5 +1,6 @@
 import { UserIcon } from 'lucide-react';
 
+import { glassIconButton } from '@/components/classes';
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
@@ -12,8 +13,8 @@ type AuthorProps = QuoteActions & { quote: QuoteData; onInfo: () => void };
 function AuthorImage({ quote }: { quote: QuoteData }) {
   const image = (
     <div
-      className="author-img glass flex h-full w-[70px] items-center justify-center rounded-[12px_0_0_12px]! bg-cover! bg-no-repeat!"
-      style={{ backgroundImage: `url(${quote.authorimg})` }}
+      className="author-img grid size-11 shrink-0 place-items-center rounded-[8px] bg-glass-foreground/10 bg-cover bg-center bg-no-repeat text-[20px] text-glass-muted"
+      style={{ backgroundImage: quote.authorimg ? `url(${quote.authorimg})` : undefined }}
     >
       {!quote.authorimg && quote.authorimg !== undefined && <UserIcon />}
     </div>
@@ -30,22 +31,27 @@ export function AuthorInfo({ quote, onInfo, ...actions }: AuthorProps) {
   const showImage = useSetting('quote.authorImage');
 
   return (
-    <div className="author-holder flex flex-col items-center justify-center animate-in fade-in duration-1000">
-      <div className="author glass m-2.5 flex h-[70px] in-data-column:mx-0 flex-row font-light">
+    <div className="author-holder flex max-w-full flex-col items-center justify-center animate-in fade-in duration-1000">
+      <div className="author glass m-2.5 box-border flex max-w-[calc(100%-1.25rem)] items-center gap-1 p-1.5 [text-shadow:none] in-data-column:mx-0">
         {showImage && <AuthorImage quote={quote} />}
 
-        <div
-          className="author-content flex cursor-pointer flex-col items-start justify-center p-5 text-left capitalize transition-opacity duration-200 hover:opacity-80"
+        <button
+          type="button"
+          className="author-content flex min-h-11 max-w-[320px] min-w-0 cursor-pointer flex-col items-start justify-center gap-0.5 rounded-[8px] border-0 bg-transparent px-2.5 py-0 text-start text-inherit capitalize transition-colors duration-150 hover:bg-glass-foreground/10 focus-visible:ring-2 focus-visible:ring-glass-foreground"
           onClick={onInfo}
         >
-          <span className="title text-[18px] text-glass-foreground">{quote.author}</span>
+          <span className="title max-w-full truncate text-[15px] leading-tight font-medium text-glass-foreground">
+            {quote.author}
+          </span>
 
           {quote.authorOccupation && quote.authorOccupation !== 'Unknown' && (
-            <span className="subtitle text-[14px] text-glass-muted">{quote.authorOccupation}</span>
+            <span className="subtitle max-w-full truncate text-[13px] leading-tight text-glass-muted">
+              {quote.authorOccupation}
+            </span>
           )}
-        </div>
+        </button>
 
-        <QuoteButtons {...actions} />
+        <QuoteButtons {...actions} buttonClass={glassIconButton} />
       </div>
     </div>
   );
@@ -75,7 +81,7 @@ export function AuthorInfoLegacy({ quote, onInfo: _onInfo, ...actions }: AuthorP
       </div>
 
       <div className="flex justify-center gap-5">
-        <QuoteButtons {...actions} />
+        <QuoteButtons {...actions} buttonClass="glass-button-plain" />
       </div>
     </>
   );

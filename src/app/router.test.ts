@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { discoverPath, parseLocation } from '@/app/router';
+import { discoverPath, parentPath, parseLocation } from '@/app/router';
 
 describe('parseLocation', () => {
   it('returns null on the home page', () => {
@@ -43,6 +43,17 @@ describe('parseLocation', () => {
     expect(parseLocation('/settings/order')).toEqual(parseLocation('/settings/widgets'));
   });
 
+  it.each([
+    ['/settings/navbar', '/settings/widgets/navbar'],
+    ['/settings/advanced', '/settings/general'],
+    ['/settings/language', '/settings/general/language'],
+    ['/settings/experimental', '/settings/general/experimental'],
+    ['/settings/changelog', '/settings/about/changelog'],
+    ['/settings/nope', '/settings/widgets'],
+  ])('sends %s to %s', (old, current) => {
+    expect(parseLocation(old)).toEqual(parseLocation(current));
+  });
+
   it('keeps the modal closed in the layout editor', () => {
     expect(parseLocation('/edit/time')).toBeNull();
   });
@@ -74,6 +85,23 @@ describe('parseLocation', () => {
       fromCollection: true,
       itemId: 'abc',
     });
+  });
+});
+
+describe('parentPath', () => {
+  it.each([
+    ['/settings/widgets', null],
+    ['/settings/widgets/time', '/settings/widgets'],
+    ['/settings/widgets/greeting/events', '/settings/widgets/greeting'],
+    ['/settings/language', '/settings/general'],
+    ['/library/added', null],
+    ['/discover/quote_packs', null],
+    ['/discover/quote_packs/abc', '/discover/quote_packs'],
+    ['/discover/item/abc', '/discover/all'],
+    ['/discover/collection/red', '/discover/collections'],
+    ['/discover/collection/red/abc', '/discover/collection/red'],
+  ])('goes up from %s to %s', (path, parent) => {
+    expect(parentPath(parseLocation(path))).toBe(parent);
   });
 });
 

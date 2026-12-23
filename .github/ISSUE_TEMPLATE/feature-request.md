@@ -1,10 +1,9 @@
 ---
 name: Request a feature
 about: Request something to be implemented in the extension.
-title: "[Feature Request]"
+title: '[Feature Request]'
 labels: enhancement
 assignees: ''
-
 ---
 
 **Description**

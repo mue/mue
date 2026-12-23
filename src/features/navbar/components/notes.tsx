@@ -1,24 +1,19 @@
-import { ClipboardListIcon, CopyIcon, DownloadIcon, PinIcon } from 'lucide-react';
+import { ClipboardListIcon, CopyIcon, DownloadIcon } from 'lucide-react';
+import TextareaAutosize from 'react-textarea-autosize';
 import { toast } from 'sonner';
 
-import { Textarea } from '@/components/settings/controls/textarea';
-import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
 import { setSetting, useSetting } from '@/lib/settings';
 import { saveFile } from '@/utils/save-file';
 
-import { NavbarPopup, PopupTitle, popupButton } from '@/features/navbar/components/navbar-popup';
+import { NavbarPopup, PopupAction } from '@/features/navbar/components/navbar-popup';
 import { postEvent } from '@/features/stats/api/stats';
 
 export function Notes() {
   const t = useT();
   const notes = useSetting('navbar.notes.text');
-  const pinned = useSetting('navbar.notes.pinned');
 
-  const pin = () => {
-    postEvent('feature', 'Notes pin');
-    setSetting('navbar.notes.pinned', !pinned);
-  };
+  const title = t('navbar.widget.notes.title');
 
   const copy = () => {
     postEvent('feature', 'Notes copied');
@@ -27,47 +22,35 @@ export function Notes() {
   };
 
   const download = () => {
-    if (!notes) {
-      return;
-    }
-
     postEvent('feature', 'Notes download');
     saveFile(notes, t('navbar.widget.notes.export_filename'), 'text/plain');
   };
 
   return (
-    <NavbarPopup icon={ClipboardListIcon} label={t('navbar.widget.notes.title')} pinned={pinned}>
-      <div className="flex flex-col gap-[15px]">
-        <PopupTitle icon={ClipboardListIcon}>{t('navbar.widget.notes.title')}</PopupTitle>
+    <NavbarPopup
+      name="notes"
+      icon={ClipboardListIcon}
+      label={title}
+      actions={
+        <>
+          <PopupAction label={t('quote.widget.copy')} onClick={copy} disabled={!notes}>
+            <CopyIcon />
+          </PopupAction>
 
-        <div className="flex gap-2.5">
-          <Hint label={t('navbar.widget.todo.pin')}>
-            <button className={popupButton} onClick={pin}>
-              <PinIcon />
-            </button>
-          </Hint>
-
-          <Hint label={t('quote.widget.copy')}>
-            <button className={popupButton} onClick={copy} disabled={!notes}>
-              <CopyIcon />
-            </button>
-          </Hint>
-
-          <Hint label={t('background.widget.download')}>
-            <button className={popupButton} onClick={download} disabled={!notes}>
-              <DownloadIcon />
-            </button>
-          </Hint>
-        </div>
-
-        <Textarea
-          className="glass! max-h-[65vh]! w-[200px]! rounded-[12px]! border-none! p-[15px]! placeholder:text-[#636e72]!"
-          placeholder={t('navbar.widget.notes.placeholder')}
-          value={notes}
-          onChange={(event) => setSetting('navbar.notes.text', event.target.value)}
-          minRows={5}
-        />
-      </div>
+          <PopupAction label={t('background.widget.download')} onClick={download} disabled={!notes}>
+            <DownloadIcon />
+          </PopupAction>
+        </>
+      }
+    >
+      <TextareaAutosize
+        aria-label={title}
+        className="box-border block max-h-[65vh] w-full resize-none border-0 bg-transparent px-4 pt-1 pb-4 text-[14px] leading-relaxed text-glass-foreground placeholder:text-glass-muted"
+        placeholder={t('navbar.widget.notes.placeholder')}
+        value={notes}
+        onChange={(event) => setSetting('navbar.notes.text', event.target.value)}
+        minRows={7}
+      />
     </NavbarPopup>
   );
 }

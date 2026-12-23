@@ -2,7 +2,7 @@ import { cn } from 'cn';
 import { ChevronRightIcon } from 'lucide-react';
 import { useId, type ReactNode } from 'react';
 
-import { announce, useControl, type ControlProps } from '@/components/settings/controls/control';
+import { useControl, type ControlProps } from '@/components/settings/controls/control';
 import { Switch } from '@/components/ui/switch';
 import { useT } from '@/lib/i18n';
 import { useSettingActions, useSettingsChanged, type SettingPath } from '@/lib/settings';
@@ -111,8 +111,8 @@ export function Row({
       {children && (
         <div
           className={cn(
-            'relative z-1 flex max-w-full flex-wrap items-center gap-2',
-            stacked && 'flex-col items-stretch',
+            'relative z-1 flex max-w-full gap-2',
+            stacked ? 'flex-col items-stretch' : 'flex-wrap items-center',
           )}
         >
           {children}
@@ -126,27 +126,25 @@ export function Row({
   );
 }
 
-type SwitchRowProps = ControlProps<boolean> & { title: ReactNode; description?: ReactNode };
+type SwitchRowProps = ControlProps<boolean> & {
+  title: ReactNode;
+  description?: ReactNode;
+  icon?: ReactNode;
+};
 
-export function SwitchRow({
-  name,
-  title,
-  description,
-  element,
-  onChange,
-  disabled,
-}: SwitchRowProps) {
+export function SwitchRow({ name, title, description, icon, onChange, disabled }: SwitchRowProps) {
   const [checked, setChecked] = useControl<boolean>(name, false);
 
   const toggle = (next: boolean) => {
     setChecked(next);
     onChange?.(next);
     postEvent('setting', `${name} ${next ? 'enabled' : 'disabled'}`);
-    announce(element);
   };
 
   return (
     <label className={cn(row, disabled ? 'opacity-50' : 'cursor-pointer hover:bg-secondary')}>
+      {icon && <span className={rowIcon}>{icon}</span>}
+
       <span className="min-w-0 flex-1">
         <span className={cn(rowTitle, 'block')}>{title}</span>
         {description && <span className={cn(rowDescription, 'block')}>{description}</span>}

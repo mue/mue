@@ -1,53 +1,43 @@
-import { LayoutGridIcon, ListXIcon } from 'lucide-react';
+import { LayoutGridIcon, PlusIcon } from 'lucide-react';
+import { navigate } from 'wouter/use-hash-location';
 
-import { emptyNewMessage } from '@/components/classes';
+import { Button } from '@/components/ui/button';
 import { Hint } from '@/components/ui/hint';
 import { SmartIcon } from '@/components/ui/smart-icon';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
-import { NavbarPopup, PopupTitle } from '@/features/navbar/components/navbar-popup';
-
-type AppLink = { name: string; url: string };
+import { NavbarPopup, popupEmpty } from '@/features/navbar/components/navbar-popup';
 
 export function Apps() {
   const t = useT();
-  const apps = useSetting('navbar.apps.links') as AppLink[];
-  const pinned = useSetting('navbar.apps.pinned');
+  const apps = useSetting('navbar.apps.links');
 
   return (
-    <NavbarPopup icon={LayoutGridIcon} label={t('navbar.widget.apps.title')} pinned={pinned}>
-      <div className="flex w-[223px] flex-col gap-[15px]">
-        <PopupTitle icon={LayoutGridIcon}>{t('navbar.widget.apps.title')}</PopupTitle>
-      </div>
-
+    <NavbarPopup name="apps" icon={LayoutGridIcon} label={t('navbar.widget.apps.title')}>
       {apps.length > 0 ? (
-        <div className="grid max-h-[35rem] auto-rows-[100px] grid-cols-[repeat(3,auto)] place-items-center gap-2.5 overflow-y-auto rounded-[0.8em] bg-modal-secondary p-[1.2em]">
-          {apps.map((app, index) => {
-            const [first, ...rest] = app.name.split(' ');
-
-            return (
-              <Hint key={index} label={first ?? ''} subtitle={rest.join(' ')}>
-                <a
-                  href={app.url}
-                  className="group inline-flex h-[4.7rem] w-20 cursor-pointer flex-col items-center justify-center rounded-[0.8em] p-2.5 text-glass-foreground no-underline transition-all duration-500 hover:h-max hover:bg-modal-active [&_img]:rounded-[0.6rem]"
-                >
-                  <SmartIcon item={app} size={40} />
-
-                  <span className="mt-2.5 inline-block w-full overflow-hidden text-center text-ellipsis whitespace-nowrap group-hover:whitespace-normal">
-                    {app.name}
-                  </span>
-                </a>
-              </Hint>
-            );
-          })}
+        <div className="grid max-h-[65vh] grid-cols-4 gap-1 overflow-y-auto px-2 pt-1 pb-2">
+          {apps.map((app) => (
+            <Hint key={app.key} label={app.name}>
+              <a
+                href={app.url}
+                className="flex min-w-0 flex-col items-center gap-2 rounded-(--radius-control) px-1 py-2.5 text-glass-foreground no-underline transition-colors duration-150 hover:bg-glass-foreground/10 focus-visible:ring-2 focus-visible:ring-glass-foreground focus-visible:ring-inset [&_img]:rounded-[8px]"
+              >
+                <SmartIcon item={app} size={32} />
+                <span className="w-full truncate text-center text-[12px]">{app.name}</span>
+              </a>
+            </Hint>
+          ))}
         </div>
       ) : (
-        <div className="grid h-[200px] place-items-center">
-          <div className={emptyNewMessage}>
-            <ListXIcon />
-            <span className="title">{t('navbar.widget.apps.empty')}</span>
-          </div>
+        <div className="flex flex-col items-center pb-6">
+          <p className={popupEmpty}>{t('navbar.widget.apps.empty')}</p>
+
+          <Button
+            onClick={() => navigate('/settings/widgets/navbar')}
+            icon={<PlusIcon />}
+            label={t('quicklinks.settings.add_link')}
+          />
         </div>
       )}
     </NavbarPopup>

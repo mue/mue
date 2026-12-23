@@ -1,6 +1,6 @@
 import { useState, type CSSProperties, type KeyboardEvent } from 'react';
 
-import { announce, useControl, type ControlProps } from '@/components/settings/controls/control';
+import { useControl, type ControlProps } from '@/components/settings/controls/control';
 import { useT } from '@/lib/i18n';
 
 type Props = Omit<ControlProps<number>, 'name'> & {
@@ -22,7 +22,6 @@ export function Slider({
   name,
   value: initial,
   title,
-  element,
   onChange,
   disabled,
   min,
@@ -40,7 +39,6 @@ export function Slider({
 
     setValue(clamped);
     onChange?.(clamped);
-    announce(element);
   };
 
   const commit = () => {

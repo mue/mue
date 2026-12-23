@@ -77,9 +77,8 @@ export function SuggestedPacks({ category, limit = 4, minToShow = 2 }: Props) {
 
       <Items
         items={suggestions}
-        toggleFunction={(item) => navigate(`/discover/item/${item.id || item.name}`)}
+        onOpen={(item) => navigate(`/discover/item/${item.id || item.name}`)}
         onInstall={install}
-        showChips={false}
       />
     </>
   );

@@ -285,18 +285,10 @@
       },
       "social": {
         "twitter": "X (Twitter)"
-      },
-      "version": {
-        "error": {
-          "description": "An error occured"
-        }
       }
     },
     "advanced": {
       "customisation": "Customization",
-      "data": {
-        "description": "Choose whether to export your Mue settings to your computer, import an existing settings file, or reset your settings to their default values"
-      },
       "marketplace_img_proxy": {
         "title": "Use DuckDuckGo Image Proxy"
       },

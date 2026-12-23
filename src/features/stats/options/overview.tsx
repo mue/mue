@@ -1,6 +1,7 @@
 import { FlameIcon } from 'lucide-react';
 
 import { panel } from '@/components/classes';
+import { useNumberLocale } from '@/hooks/use-number-locale';
 import { useT } from '@/lib/i18n';
 import { formatNumber } from '@/utils/format-number';
 
@@ -8,6 +9,7 @@ import type { StatsProgress } from '@/features/stats/api/progress';
 
 export function Overview({ progress }: { progress: StatsProgress }) {
   const t = useT();
+  const locale = useNumberLocale();
   const { level, currentLevelXp, nextLevelXp, totalXp, streak } = progress;
 
   const title = t('stats.settings.level', { level });
@@ -22,7 +24,7 @@ export function Overview({ progress }: { progress: StatsProgress }) {
           <span className="text-[22px] leading-none font-bold tracking-[-0.02em]">{title}</span>
 
           <span className="text-[13px] text-muted-foreground">
-            {t('stats.settings.total_xp')}: {formatNumber(totalXp)}
+            {t('stats.settings.total_xp')}: {formatNumber(totalXp, locale)}
           </span>
         </div>
 
@@ -39,7 +41,7 @@ export function Overview({ progress }: { progress: StatsProgress }) {
 
         <span className="text-[13px] text-muted-foreground">
           {t('stats.settings.xp_to_next', {
-            xp: formatNumber(Math.round(nextLevelXp - currentLevelXp)),
+            xp: formatNumber(Math.round(nextLevelXp - currentLevelXp), locale),
           })}
         </span>
       </div>

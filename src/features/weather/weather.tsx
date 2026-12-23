@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 
+import { useNumberLocale } from '@/hooks/use-number-locale';
 import { useLanguage, useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import { formatNumber } from '@/utils/format-number';
@@ -19,6 +20,7 @@ import { WeatherSkeleton } from '@/features/weather/components/weather-skeleton'
 function WeatherWidget() {
   const t = useT();
   const language = useLanguage();
+  const locale = useNumberLocale();
 
   const location = resolveLocation(useSetting('weather.location'));
 
@@ -41,7 +43,7 @@ function WeatherWidget() {
   }
 
   const temperature = (kelvin: number) => {
-    return `${formatNumber(convertTemperature(kelvin, format))}${temperatureSymbol(format, language)}`;
+    return `${formatNumber(convertTemperature(kelvin, format), locale)}${temperatureSymbol(format, language)}`;
   };
 
   const shell =

@@ -1,50 +1,104 @@
 import { cn } from 'cn';
-import { type LucideIcon } from 'lucide-react';
+import { PinIcon, type LucideIcon } from 'lucide-react';
 import { Popover } from 'radix-ui';
-import { useState, type ReactNode } from 'react';
+import {
+  useState,
+  type ComponentProps,
+  type FocusEvent,
+  type MouseEvent,
+  type ReactNode,
+} from 'react';
+
+import { glassIconButton } from '@/components/classes';
+import { Hint } from '@/components/ui/hint';
+import { useT } from '@/lib/i18n';
+import { setSetting, useSetting } from '@/lib/settings';
 
 import { useNavbarButton } from '@/features/navbar/components/navbar-button';
+import { postEvent } from '@/features/stats/api/stats';
 
-export const popupButton =
-  'glass-button grow p-[11px]! text-[1.3rem]! disabled:cursor-not-allowed disabled:bg-modal!';
+const PIN_EVENTS = { notes: 'Notes pin', todo: 'Todo pin', apps: 'Apps pin' };
 
-export function PopupTitle({ icon: Icon, children }: { icon: LucideIcon; children: ReactNode }) {
+export const popupEmpty = 'm-0 px-4 py-8 text-center text-[14px] text-glass-muted select-none';
+
+export function PopupAction({
+  label,
+  className,
+  ...props
+}: { label: string } & ComponentProps<'button'>) {
   return (
-    <div className="glass flex h-[50px] flex-row items-center justify-center gap-[5px] rounded-[12px] select-none [&>svg]:text-[1.5rem]">
-      <Icon />
-      <span>{children}</span>
-    </div>
+    <Hint label={label}>
+      <button
+        type="button"
+        aria-label={label}
+        className={cn(glassIconButton, className)}
+        {...props}
+      />
+    </Hint>
   );
 }
 
+function isTyping(container: HTMLElement) {
+  const active = document.activeElement;
+
+  return container.contains(active) && Boolean(active?.matches('input, textarea'));
+}
+
 export function NavbarPopup({
+  name,
   icon: Icon,
   label,
-  pinned,
+  subtitle,
+  actions,
   children,
 }: {
+  name: keyof typeof PIN_EVENTS;
   icon: LucideIcon;
   label: string;
-  pinned: boolean;
+  subtitle?: string;
+  actions?: ReactNode;
   children: ReactNode;
 }) {
+  const t = useT();
+  const pinned = useSetting(`navbar.${name}.pinned`);
   const button = useNavbarButton();
-  const [hovered, setHovered] = useState(false);
+
+  const [open, setOpen] = useState(false);
+
+  const pin = () => {
+    postEvent('feature', PIN_EVENTS[name]);
+    setSetting(`navbar.${name}.pinned`, !pinned);
+  };
+
+  const onMouseLeave = (event: MouseEvent<HTMLDivElement>) => {
+    if (!isTyping(event.currentTarget)) {
+      setOpen(false);
+    }
+  };
+
+  const onBlur = (event: FocusEvent<HTMLDivElement>) => {
+    const { currentTarget, relatedTarget } = event;
+
+    if (!currentTarget.contains(relatedTarget) && !currentTarget.matches(':hover')) {
+      setOpen(false);
+    }
+  };
 
   return (
     <div
-      className="notes relative"
-      onMouseLeave={() => setHovered(false)}
-      onFocus={() => setHovered(true)}
+      className="notes relative focus-within:z-10 hover:z-10"
+      onMouseLeave={onMouseLeave}
+      onFocus={() => setOpen(true)}
+      onBlur={onBlur}
     >
-      <Popover.Root open={hovered || pinned} onOpenChange={setHovered}>
+      <Popover.Root open={open || pinned} onOpenChange={setOpen}>
         <Popover.Anchor asChild>
           <button
             aria-label={label}
+            aria-expanded={open || pinned}
             className={cn('navbarButton', button.className)}
             style={button.style}
-            onMouseEnter={() => setHovered(true)}
-            onBlur={() => setHovered(false)}
+            onMouseEnter={() => setOpen(true)}
           >
             <Icon className="topicons" />
           </button>
@@ -52,12 +106,36 @@ export function NavbarPopup({
 
         <Popover.Content
           aria-label={label}
+          collisionPadding={8}
           onOpenAutoFocus={(event) => event.preventDefault()}
           onCloseAutoFocus={(event) => event.preventDefault()}
           onInteractOutside={(event) => event.preventDefault()}
-          className="notesContainer glass rounded-[12px]! p-[15px] text-center text-[1rem]!"
+          className="data-[side=bottom]:pt-2 data-[side=top]:pb-2"
         >
-          {children}
+          <div className="notesContainer glass flex w-[300px] flex-col overflow-hidden text-start text-[14px]">
+            <div className="flex items-center gap-0.5 py-2 ps-4 pe-2">
+              <div className="me-auto flex min-w-0 items-baseline gap-2 select-none">
+                <span className="title truncate text-[15px] font-medium">{label}</span>
+
+                {subtitle && (
+                  <span className="subtitle shrink-0 text-[13px] text-glass-muted">{subtitle}</span>
+                )}
+              </div>
+
+              {actions}
+
+              <PopupAction
+                label={t('navbar.widget.todo.pin')}
+                aria-pressed={pinned}
+                className={cn(pinned && 'text-brand-ink hover:text-brand-ink [&_svg]:fill-current')}
+                onClick={pin}
+              >
+                <PinIcon />
+              </PopupAction>
+            </div>
+
+            {children}
+          </div>
         </Popover.Content>
       </Popover.Root>
     </div>

@@ -170,6 +170,26 @@ export function placeBeside(rect: Rect, size: Size, area: Rect) {
   };
 }
 
+export function roomFor(position: Position | null, columns: number, screen: Size): Size {
+  if (!position) {
+    return {
+      width: screen.width / columns - SCREEN_MARGIN * 2,
+      height: screen.height - SCREEN_MARGIN * 2,
+    };
+  }
+
+  const [horizontal, vertical] = ANCHORS[position.anchor];
+
+  const room = (edge: Edge, value: number, total: number) => {
+    return Math.max(total / 2, total - (edge === 'middle' ? Math.abs(value) * 2 : value));
+  };
+
+  return {
+    width: room(horizontal, position.x, screen.width),
+    height: room(vertical, position.y, screen.height),
+  };
+}
+
 export function placementStyle({ anchor, x, y }: Position) {
   const [horizontal, vertical] = ANCHORS[anchor];
 

@@ -49,7 +49,6 @@
         },
         "custom_background": "Fondo personalizado",
         "custom_colour": "Color del fondo personalizado",
-        "description": "Seleccione de dónde obtener las imágenes de fondo",
         "disabled": "Desactivado",
         "drop_to_upload": "Soltar para subir",
         "formats": "Formatos disponibles: {list}",
@@ -87,7 +86,6 @@
       "download": "Descargar",
       "downloads": "Descargas",
       "exclude": {
-        "question": "¿Estás seguro de que no quieres volver a ver esta imagen?\nNota: si no te gustan las imágenes de \"{category}\", puedes anular la selección de la categoría en la configuración de la fuente de fondo.",
         "title": "No mostrar de nuevo"
       },
       "likes": "Me gustas",
@@ -308,27 +306,18 @@
   "settings": {
     "about": {
       "contact": {
-        "form": "Formulario",
         "title": "Contacto"
       },
-      "contributors": "Contribuyentes",
-      "no_supporters": "Actualmente no hay partidarios de Mue",
-      "photographers": "Fotógrafos",
       "resources_used": {
-        "bg_images": "Imágenes de fondo sin conexión",
-        "title": "Recursos usados"
+        "bg_images": "Imágenes de fondo sin conexión"
       },
       "support": {
-        "description": "Como Mue es totalmente gratuito, dependemos de las donaciones para cubrir las facturas del servidor y financiar el desarrollo",
-        "donate": "Donar",
-        "title": "Apoya Mue"
+        "donate": "Donar"
       },
-      "supporters": "Partidarios",
       "title": "Acerca de",
       "version": {
         "checking_update": "Comprobando actualizaciones",
         "error": {
-          "description": "Ha ocurrido un error",
           "title": "Fallo al obtener la información de la actualización"
         },
         "no_update": "Actualizaciones no disponibles",
@@ -344,7 +333,6 @@
       },
       "customisation": "Personalización",
       "data": {
-        "description": "Administra tus datos en Mue.",
         "title": "Datos"
       },
       "experimental_warning": "Por favor, ten en cuenta que el equipo de Mue no puede dar soporte si tienes el modo experimental activado. Por favor, desactívalo primero y comprueba si el problema sigue ocurriendo antes de contactar con el equipo de soporte.",
@@ -365,8 +353,7 @@
         "automatic": "Automático",
         "description": "Elija una zona horaria de la lista en lugar de la predeterminada automáticamente de su ordenador",
         "title": "Zona horaria"
-      },
-      "title": "Avanzado"
+      }
     },
     "appearance": {
       "accessibility": {
@@ -415,7 +402,6 @@
       "title": "Idioma"
     },
     "reminder": {
-      "message": "Para que se produzcan todos los cambios hay que recargar la página.",
       "title": "AVISO"
     }
   },

@@ -1,11 +1,9 @@
 import { useState } from 'react';
 
 import { read, schema, useSetting, useSettingActions, type PathOf } from '@/lib/settings';
-import { showReminder } from '@/lib/ui';
 
 export type ControlProps<T> = {
   name: PathOf<T>;
-  element?: string;
   onChange?: (value: T) => void;
   disabled?: boolean;
 };
@@ -34,9 +32,3 @@ export function useControl<T>(name: PathOf<T> | undefined, value: T) {
 }
 
 export const defaultOf = <T>(name: PathOf<T>) => read(schema, name) as T;
-
-export function announce(element?: string) {
-  if (element && !document.querySelector(element)) {
-    showReminder();
-  }
-}

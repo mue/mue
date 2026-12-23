@@ -51,7 +51,6 @@
         },
         "custom_background": "Xüsusi arxa fon",
         "custom_colour": "Xüsusi arxa fon rəngi",
-        "description": "Arxa fon şəkillərini haradan əldə etməyi seçin",
         "disabled": "Deaktivdir",
         "drop_to_upload": "Yükləmək üçün buraxın",
         "formats": "Mövcud formatlar: {list}",
@@ -90,7 +89,6 @@
       "download": "Yüklə",
       "downloads": "Yükləmələr",
       "exclude": {
-        "question": "Bu şəkili bir daha görmək istəmədiyinizə əminsiniz?\nQeyd: Əgər \"{category}\" şəkillərini bəyənmirsinizsə, arxa fon mənbə parametrlərində kateqoriyanı seçə bilərsiniz.",
         "title": "Bir daha göstərmə"
       },
       "likes": "Bəyənmələr",
@@ -335,25 +333,16 @@
       "contact": {
         "title": "Bizimlə Əlaqə"
       },
-      "contributors": "Töhfə verənlər",
-      "curators": "Əlavə yaradıcıları",
-      "no_supporters": "Hazırda Mue dəstəkçisi yoxdur",
-      "photographers": "Fotoqraflar",
       "resources_used": {
-        "bg_images": "Offline arxa fon şəkilləri",
-        "title": "İstifadə edilən resurslar"
+        "bg_images": "Offline arxa fon şəkilləri"
       },
       "support": {
-        "description": "Mue tamamilə pulsuz olduğundan, biz server xərclərini ödəmək və inkişafı maliyyələşdirmək üçün ianələrə güvənirik",
-        "donate": "İanə et",
-        "title": "Mue-ni Dəstəkləyin"
+        "donate": "İanə et"
       },
-      "supporters": "Dəstəkçilər",
       "title": "Haqqında",
       "version": {
         "checking_update": "Yeniləmə yoxlanılır",
         "error": {
-          "description": "Bir xəta baş verdi",
           "title": "Yeniləmə məlumatını əldə etmək alınmadı"
         },
         "no_update": "Yeniləmə mövcud deyil",
@@ -369,7 +358,6 @@
       },
       "customisation": "Fərdiləşdirmə",
       "data": {
-        "description": "Mue-də məlumatlarınızı idarə edin.",
         "title": "Məlumat"
       },
       "experimental_warning": "Zəhmət olmasa qeyd edin ki, Mue komandası eksperimental rejim aktiv olduqda sizə dəstək verə bilməz. Zəhmət olmasa, problemi bildirmədən əvvəl onu deaktiv edin və problemin davam edib-etmədiyini görün.",
@@ -394,8 +382,7 @@
         "automatic": "Avtomatik",
         "description": "Avtomatik olaraq kompüterinizdən alınan defolt dəyər yerinə siyahıdan bir saat qurşağı seçin",
         "title": "Saat Qurşağı"
-      },
-      "title": "Qabaqcıl"
+      }
     },
     "appearance": {
       "accessibility": {
@@ -454,7 +441,6 @@
       "title": "Dil"
     },
     "reminder": {
-      "message": "Bütün dəyişikliklərin qüvvəyə minməsi üçün səhifə yenilənməlidir.",
       "title": "XƏBƏRDARLIQ"
     }
   },

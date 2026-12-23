@@ -51,7 +51,6 @@
         },
         "custom_background": "Kohandatud taust",
         "custom_colour": "Kohandatud taustavärv",
-        "description": "Vali, kust taustapilte võtta",
         "disabled": "Keelatud",
         "drop_to_upload": "Lohista üleslaadimiseks",
         "formats": "Saadaolevad formaadid: {list}",
@@ -90,7 +89,6 @@
       "download": "Lae alla",
       "downloads": "Allalaadimised",
       "exclude": {
-        "question": "Kas oled kindel, et ei soovi seda pilti enam näha?\nMärkus: kui sulle ei meeldi \"{category}\" pildid, saad selle kategooria taustapildi allika seadetest eemaldada.",
         "title": "Ära enam näita"
       },
       "likes": "Meeldimised",
@@ -333,28 +331,18 @@
   "settings": {
     "about": {
       "contact": {
-        "form": "Vorm",
         "title": "Võta meiega ühendust"
       },
-      "contributors": "Kaasaaitajad",
-      "curators": "Lisade loojad",
-      "no_supporters": "Hetkel pole Muel toetajaid",
-      "photographers": "Fotograafid",
       "resources_used": {
-        "bg_images": "Võrguühenduseta taustapildid",
-        "title": "Kasutatud ressursid"
+        "bg_images": "Võrguühenduseta taustapildid"
       },
       "support": {
-        "description": "Kuna Mue on täiesti tasuta, sõltume annetustest serveriarvetee tasumiseks ja arenduse rahastamiseks",
-        "donate": "Anneta",
-        "title": "Toeta Mued"
+        "donate": "Anneta"
       },
-      "supporters": "Toetajad",
       "title": "Teave",
       "version": {
         "checking_update": "Uuenduse kontrollimine",
         "error": {
-          "description": "Ilmnes viga",
           "title": "Uuenduse teabe hankimine ebaõnnestus"
         },
         "no_update": "Uuendusi pole saadaval",
@@ -370,7 +358,6 @@
       },
       "customisation": "Kohandamine",
       "data": {
-        "description": "Halda oma andmeid Mues.",
         "title": "Andmed"
       },
       "experimental_warning": "Palun pange tähele, et Mue meeskond ei saa pakkuda tuge, kui eksperimentaalrežiim on sisse lülitatud. Enne toe poole pöördumist lülitage see välja ja vaadake, kas probleem jätkub.",
@@ -395,8 +382,7 @@
         "automatic": "Automaatne",
         "description": "Vali loendist ajavöönd arvuti automaatse vaikeväärtuse asemel",
         "title": "Ajavöönd"
-      },
-      "title": "Täpsemad seaded"
+      }
     },
     "appearance": {
       "accessibility": {
@@ -455,7 +441,6 @@
       "title": "Keel"
     },
     "reminder": {
-      "message": "Kõigi muudatuste rakendamiseks tuleb leht värskendada.",
       "title": "MÄRKUS"
     }
   },

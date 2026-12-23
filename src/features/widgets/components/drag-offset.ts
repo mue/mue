@@ -1,2 +1,2 @@
 export const dragOffset =
-  'translate-x-[calc(var(--shift-x,0px)+var(--drag-x,0px))] translate-y-[calc(var(--shift-y,0px)+var(--drag-y,0px))]';
+  '[--shift-x:0px] [--shift-y:0px] [--drag-x:0px] [--drag-y:0px] translate-x-[calc(var(--shift-x)+var(--drag-x))] translate-y-[calc(var(--shift-y)+var(--drag-y))]';

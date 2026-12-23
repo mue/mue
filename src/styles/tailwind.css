@@ -93,19 +93,22 @@
   border: none;
   outline: none;
   border-radius: var(--radius);
-  background: var(--glass-button);
+  backdrop-filter: blur(var(--glass-blur));
+  background: var(--glass);
   color: var(--glass-foreground);
   box-shadow: 0 0 0 1px var(--glass-ring);
-  transition: 0.5s;
+  transition:
+    background-color 0.15s,
+    box-shadow 0.15s;
 
-  &:hover {
-    background: var(--glass-button-hover);
+  &:hover,
+  &:active,
+  &[aria-expanded='true'] {
+    background: color-mix(in srgb, var(--glass-foreground) 16%, var(--glass));
   }
 
-  &:focus,
-  &:active {
-    background: var(--glass-button-hover);
-    box-shadow: 0 0 0 1px var(--glass-foreground);
+  &:focus-visible {
+    box-shadow: 0 0 0 2px var(--glass-foreground);
   }
 }
 
@@ -118,19 +121,29 @@
   border: none;
   outline: none;
   border-radius: var(--radius);
-  transition: 0.5s;
+  transition:
+    background-color 0.15s,
+    box-shadow 0.15s;
   background: none;
   color: #ffffff;
   box-shadow: none;
 
-  &:hover {
-    background: rgb(66 66 66 / 23%);
+  &:hover,
+  &:active,
+  &[aria-expanded='true'] {
+    background: rgb(66 66 66 / 40%);
   }
 
-  &:focus,
-  &:active {
-    background: rgb(66 66 66 / 23%);
-    box-shadow: 0 0 0 1px var(--glass-foreground);
+  &:focus-visible {
+    box-shadow: 0 0 0 2px #ffffff;
+  }
+}
+
+@utility page-fade {
+  animation: fadeIn 0.6s ease-out backwards;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
   }
 }
 

@@ -77,7 +77,8 @@ test('removes widgets from settings and puts them back', async ({ page }) => {
 });
 
 test('adds a second clock, drags it out of the column and undoes it', async ({ page }) => {
-  await page.getByRole('button', { name: 'Edit layout' }).click();
+  await page.locator('[data-page]').click({ button: 'right', position: { x: 300, y: 200 } });
+  await page.getByRole('menuitem', { name: 'Edit layout' }).click();
 
   const toolbar = page.getByRole('toolbar', { name: 'Edit layout' });
   const panel = page.getByRole('complementary', { name: 'Edit layout' });

@@ -9,7 +9,7 @@ import { PanelFrame, type PanelProps } from '@/features/widgets/editor/panel-fra
 import { PositionRows } from '@/features/widgets/editor/position-rows';
 import type { ControlId } from '@/features/widgets/settings';
 
-const SETTINGS = { navbar: '/settings/navbar', photo: '/settings/background', edit: null };
+const SETTINGS = { navbar: '/settings/widgets/navbar', photo: '/settings/background' };
 
 export function ControlPanel({
   id,
@@ -24,7 +24,7 @@ export function ControlPanel({
     <PanelFrame {...panel} title={title}>
       <Group>
         <PositionRows id={id} position={position} />
-        {settings && <Row title={t('app.tabs.settings')} onClick={() => navigate(settings)} />}
+        <Row title={t('app.tabs.settings')} onClick={() => navigate(settings)} />
       </Group>
     </PanelFrame>
   );

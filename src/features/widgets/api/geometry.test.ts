@@ -14,6 +14,7 @@ import {
   pinnedPoint,
   positionOf,
   pushAway,
+  roomFor,
   scaleRatio,
   snapLines,
   snapRect,
@@ -178,6 +179,25 @@ describe('pushing', () => {
 
   it('goes around stacked widgets instead of pushing them', () => {
     expect(pushAway(box(500, 390), [box(500, 400, 200)], [], screen).rect).toEqual(box(500, 342));
+  });
+});
+
+describe('room for a group', () => {
+  it('leaves margins, and a third of the width in a side column', () => {
+    expect(roomFor(null, 1, screen)).toEqual({ width: 1168, height: 868 });
+    expect(roomFor(null, 3, screen)).toEqual({ width: 368, height: 868 });
+  });
+
+  it('takes the offset from the pinned edge into account', () => {
+    expect(roomFor({ anchor: 'bottom-right', x: 16, y: 76 }, 1, screen)).toEqual({
+      width: 1184,
+      height: 824,
+    });
+
+    expect(roomFor({ anchor: 'top', x: -100, y: 800 }, 1, screen)).toEqual({
+      width: 1000,
+      height: 450,
+    });
   });
 });
 

@@ -1,8 +1,4 @@
-import { getSetting } from '@/lib/settings';
-
-function getLocaleCode() {
-  const language = getSetting('app.language');
-
+export function numberLocale(language: string) {
   const numberingSystems: Record<string, string> = {
     ar: 'arab',
     fa: 'arabext',
@@ -22,25 +18,25 @@ function getLocaleCode() {
   return language;
 }
 
-export function formatNumber(value: number, options: Intl.NumberFormatOptions = {}) {
-  if (!getSetting('app.localeFormatting')) {
+export function formatNumber(value: number, locale: string | null) {
+  if (!locale) {
     return String(value);
   }
 
   try {
-    return new Intl.NumberFormat(getLocaleCode(), options).format(value);
+    return new Intl.NumberFormat(locale).format(value);
   } catch {
     return String(value);
   }
 }
 
-export function formatPercentage(value: number) {
-  if (!getSetting('app.localeFormatting')) {
+export function formatPercentage(value: number, locale: string | null) {
+  if (!locale) {
     return Math.round(value * 100) + '%';
   }
 
   try {
-    return new Intl.NumberFormat(getLocaleCode(), {
+    return new Intl.NumberFormat(locale, {
       style: 'percent',
       maximumFractionDigits: 0,
     }).format(value);
@@ -49,8 +45,8 @@ export function formatPercentage(value: number) {
   }
 }
 
-export function formatDigits(value: string | number) {
-  if (!getSetting('app.localeFormatting')) {
+export function formatDigits(value: string | number, locale: string | null) {
+  if (!locale) {
     return String(value);
   }
 
@@ -61,7 +57,7 @@ export function formatDigits(value: string | number) {
       return String(value);
     }
 
-    return new Intl.NumberFormat(getLocaleCode(), {
+    return new Intl.NumberFormat(locale, {
       useGrouping: false,
     }).format(numValue);
   } catch {

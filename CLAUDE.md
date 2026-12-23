@@ -72,7 +72,7 @@ Each feature declares its settings and defaults in `features/<feature>/settings.
 
 - `useSetting('quote.font.weight')` in components, `getSetting` / `setSetting` / `updateSetting` / `resetSetting(path)` / `resetSection(section)` elsewhere. Paths and values are type checked
 - Controls take a path: `<Dropdown name="time.type" />`. Without `name` they hold local state from `value`
-- Components re-render when a setting they read changes, so there is nothing to broadcast after a write
+- Components re-render when a setting they read changes, so there is nothing to broadcast after a write. Every setting must apply without a page refresh
 - `src/app/app.tsx` reapplies theme, fonts and custom CSS (`features/settings/api/load.ts`) when those settings change
 - `useSetting` and the controls follow the nearest `<WidgetScope value={id}>`: inside a copy of a widget, paths of its own section (`time.*`) read and write the copy's settings. In components inside a widget, write with `useSettingActions()`; elsewhere pass the widget id as the last argument of `getSetting` / `setSetting`
 - Sync (`sync.ts`) copies each `section.field` to `browser.storage.sync`, except `experimental` and `app.sync`
@@ -95,11 +95,11 @@ Use TanStack Query (`useQuery`, the client and `fetchJSON` are in `src/lib/query
 
 ### UI requests (`src/lib/ui.ts`)
 
-A second Zustand store, not persisted, for one-off requests between components: `requestNewBackground()`, `requestNewQuote()`, `showReminder()` / `hideReminder()` and the welcome status. Listeners subscribe with `uiStore.subscribe`.
+A second Zustand store, not persisted, for one-off requests between components: `requestNewBackground()`, `requestNewQuote()` and the welcome status. Listeners subscribe with `uiStore.subscribe`.
 
 ### Features (`src/features/`)
 
-Widgets: background, greeting, message, navbar, quicklinks, quote, search, time, weather. App features: main-modal (the modal shell, tabs, sidebar and top bar), settings (the settings view, its sections and import/export), marketplace (discover, library, pack install), stats, welcome, widgets (widget layout, copies, embeds and the layout editor).
+Widgets: background, greeting, message, navbar, quicklinks, quote, search, time, weather. App features: main-modal (the modal shell and sidebar), settings (the settings view, its sections and import/export), marketplace (discover, library, pack install), stats, welcome, widgets (widget layout, copies, embeds and the layout editor).
 
 ```
 feature/
@@ -116,10 +116,11 @@ feature/
 
 - `api/items.ts` adds, duplicates, removes and moves widgets; `api/geometry.ts` holds the pure anchor, snapping and scaling maths
 - `editor/` is the on-page layout editor at `#/edit/<id>`, loaded on demand. It draws boxes over the live widgets rather than wrapping them
-- The editor shows only `toolbar.tsx` until a widget is selected, then `panel.tsx` beside it; both hide while dragging. Right-clicking opens only the menu. `undo.ts` records changes to the widget settings, one step per gesture. It is shared with the right-click menu (`components/widget-menu.tsx`) and forgets its steps when widgets change outside the editor
+- The editor shows only `toolbar.tsx` until a widget is selected, then `panel.tsx` beside it; both hide while dragging. Right-clicking opens only the menu. `undo.ts` records changes to the widget settings, one step per gesture. It is shared with the right-click menu (`components/widget-menu.tsx`, and `page-menu.tsx` for the empty page) and forgets its steps when widgets change outside the editor
 - Everything that can be dragged also has a button in `layout-section.tsx`; `pinTo` in `api/geometry.ts` keeps pinned widgets clear of the navbar and each other
-- `widgets.controls` holds the positions of the navbar, photo information and edit button. They render in a `ControlFrame` and can be moved in the editor like widgets
+- `widgets.controls` holds the positions of the navbar and photo information. They render in a `ControlFrame` and can be moved in the editor like widgets
 - `editor/push.ts` moves other free widgets out of the way (`widgets.push`), live while dragging. Stacked widgets stay put. Call `settle(id)` after anything that moves or resizes a widget in the editor
+- A group sizes itself to its widgets and `components/use-fit.ts` scales it down with CSS `zoom` when it is too big for the screen or column. Divide on-screen distances by `zoomOf(element)` before writing them to a widget's styles
 - `widget-types.ts` lists the types. A new type also needs an entry in `widgets.tsx` and `options/widget-options.tsx`
 - Option pages render both in settings (`#/settings/widgets/<id>/<page>`) and in the editor panel, where `in-data-compact:` classes apply
 - Widgets must not position themselves. `in-data-sized:` applies when the user has set a width
@@ -137,6 +138,8 @@ Pages are built from `Header`, `Group` (a titled card) and `Row` (label on the l
 - `<SwitchRow name="time.seconds" title={...} />` for every on/off setting; the whole row is clickable
 - `<Row title reset="time.zoom">` shows Reset only once that setting differs from its default
 - `<Row title onClick>` opens a sub-page. Prefer more rows on one page over a sub-page
+- `Tiles` for choices people judge by eye (theme, filters): each option has a `preview`, usually drawn on `<Photo />`, the current background
+- `PhotoStage` shows the current background with the user's effects at the top of a page. Put a live preview of what the page changes on it
 - `Segmented` for two to five short options, `Dropdown` for more, `Radio` for long lists
 - Controls take a `label` for screen readers and show no label of their own; in dialogs wrap them in `Field`
 - Tokens and shared components come from [`@mue/ui`](https://github.com/mue/ui), pinned to a tag in `package.json`. Read `node_modules/@mue/ui/llms.txt` and a component's page before using it. Change shared parts there, not here, and record design decisions in its `docs/patterns/`; `src/components/ui/` is for pieces only the extension needs
@@ -144,7 +147,7 @@ Pages are built from `Header`, `Group` (a titled card) and `Row` (label on the l
 
 ### Modal & Settings System
 
-`src/app/modals.tsx` orchestrates the main modal, welcome and preview. Dialogs use `Modal` from `@/components/ui/modal` (Radix Dialog), which needs a `title` for screen readers. The main modal (`features/main-modal`) has three tabs: Settings, Discover (marketplace), Library. Deep-linking via URL hash: `#settings/appearance/fonts`, `#discover/quote_packs`.
+`src/app/modals.tsx` orchestrates the main modal, welcome and preview. Dialogs use `Modal` from `@/components/ui/modal` (Radix Dialog), which needs a `title` for screen readers. The main modal (`features/main-modal`) has one sidebar (`SIDEBAR_GROUPS` in `tab-config.ts`) for the settings sections, Library and Discover (marketplace). Smaller pages are sub-pages of a section (`subPages` in `settings.tsx`, such as `general/language` and `widgets/navbar`), and `MOVED_SECTIONS` in `router.ts` keeps old links working. `Header` renders into the bar at the top of the modal, where sub-pages get a back arrow (`parentPath`). Deep-linking via URL hash: `#/settings/general/language`, `#/discover/quote_packs`.
 
 ### i18n (`src/lib/i18n/`)
 

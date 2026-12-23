@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useCallback, useEffect, useState } from 'react';
 import { toast } from 'sonner';
+import { useDebounce } from 'use-debounce';
 import { useStore } from 'zustand';
 
 import { ShareModal } from '@/components/modals/share-modal';
@@ -25,18 +26,21 @@ export function Quote() {
 
   const favourite = useStore(quoteState, (state) => quoteSlot(state, scope).favourite);
   const authorImage = useSetting('quote.authorImage');
+  const authorLink = useSetting('quote.authorLink');
   const frequency = useSetting('quote.frequency');
 
   const authorName = current.realAuthor || current.author || '';
+  const [lookupName] = useDebounce(authorName, 500);
 
   const { data: author } = useQuery({
-    queryKey: ['quote', 'author', authorName],
-    queryFn: () => getAuthorData(authorName),
-    enabled: Boolean(current.needsAuthorData && authorImage && authorName),
+    queryKey: ['quote', 'author', lookupName],
+    queryFn: () => getAuthorData(lookupName),
+    enabled: Boolean(current.needsAuthorData && authorImage && lookupName),
     staleTime: Infinity,
   });
 
-  const quote = withAuthor(current, author);
+  const details = withAuthor(current, lookupName === authorName ? author : undefined);
+  const quote = authorLink ? details : { ...details, authorlink: null };
 
   const enabled = useSetting('quote.enabled');
   const zoom = useSetting('quote.zoom');

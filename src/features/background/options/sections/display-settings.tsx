@@ -3,6 +3,7 @@ import { Group } from '@/components/settings/group';
 import { Row, SwitchRow } from '@/components/settings/row';
 import { FREQUENCY_OPTIONS } from '@/lib/frequency-manager';
 import { useT } from '@/lib/i18n';
+import { useSetting } from '@/lib/settings';
 
 import { backgroundState } from '@/features/background/state';
 
@@ -25,36 +26,30 @@ export function FrequencyRow() {
   );
 }
 
-export function DisplaySettings({ usingImage }: { usingImage: boolean }) {
+export function DisplaySettings() {
   const t = useT();
+  const information = useSetting('background.photoInformation');
+  const map = useSetting('background.photoMap');
 
   return (
     <Group title={t('background.settings.display.title')}>
-      <SwitchRow
-        name="background.transition"
-        title={t('background.settings.transition')}
-        element=".other"
-        disabled={!usingImage}
-      />
+      <SwitchRow name="background.transition" title={t('background.settings.transition')} />
 
       <SwitchRow
         name="background.photoInformation"
         title={t('background.settings.photo_information')}
-        element=".other"
       />
 
       <SwitchRow
         name="background.photoMap"
         title={t('background.settings.show_map')}
-        element=".other"
-        disabled={!usingImage}
+        disabled={!information}
       />
 
       <SwitchRow
         name="background.mapCrosshair"
         title={t('background.settings.map_crosshair')}
-        element=".other"
-        disabled={!usingImage}
+        disabled={!information || !map}
       />
     </Group>
   );

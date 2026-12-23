@@ -51,7 +51,6 @@
         },
         "custom_background": "Pasirinktinis fonas",
         "custom_colour": "Pasirinktinė fono spalva",
-        "description": "Pasirinkite, iš kur gauti fono paveikslėlius",
         "disabled": "Išjungta",
         "drop_to_upload": "Nutempkite, kad įkeltumėte",
         "formats": "Galimi formatai: {list}",
@@ -90,7 +89,6 @@
       "download": "Atsisiųsti",
       "downloads": "Atsisiuntimai",
       "exclude": {
-        "question": "Ar tikrai nenorite matyti šio paveikslėlio?\nPastaba: jei nepatinka \"{category}\" paveikslėliai, galite atšaukti šios kategorijos pasirinkimą fono šaltinio nustatymuose.",
         "title": "Daugiau nerodyti"
       },
       "likes": "Patinka",
@@ -333,28 +331,18 @@
   "settings": {
     "about": {
       "contact": {
-        "form": "Forma",
         "title": "Susisiekite su mumis"
       },
-      "contributors": "Prisidėjusieji",
-      "curators": "Priedų kūrėjai",
-      "no_supporters": "Šiuo metu nėra Mue rėmėjų",
-      "photographers": "Fotografai",
       "resources_used": {
-        "bg_images": "Autonominiai fono paveikslėliai",
-        "title": "Naudojami ištekliai"
+        "bg_images": "Autonominiai fono paveikslėliai"
       },
       "support": {
-        "description": "Kadangi Mue yra visiškai nemokamas, mes pasikliaujame aukomis, kad padengtume serverio sąskaitas ir finansuotume plėtrą",
-        "donate": "Paaukoti",
-        "title": "Paremkite Mue"
+        "donate": "Paaukoti"
       },
-      "supporters": "Rėmėjai",
       "title": "Apie",
       "version": {
         "checking_update": "Tikrinama, ar yra atnaujinimų",
         "error": {
-          "description": "Įvyko klaida",
           "title": "Nepavyko gauti atnaujinimo informacijos"
         },
         "no_update": "Nėra atnaujinimų",
@@ -370,7 +358,6 @@
       },
       "customisation": "Pritaikymas",
       "data": {
-        "description": "Tvarkykite savo duomenis Mue.",
         "title": "Duomenys"
       },
       "experimental_warning": "Atkreipkite dėmesį, kad Mue komanda negali suteikti pagalbos, jei įjungtas eksperimentinis režimas. Prieš kreipdamiesi pagalbos, pirmiausia jį išjunkite ir pažiūrėkite, ar problema išlieka.",
@@ -395,8 +382,7 @@
         "automatic": "Automatiškai",
         "description": "Pasirinkite laiko juostą iš sąrašo vietoj automatinio nustatymo iš jūsų kompiuterio",
         "title": "Laiko juosta"
-      },
-      "title": "Išplėstiniai"
+      }
     },
     "appearance": {
       "accessibility": {
@@ -455,7 +441,6 @@
       "title": "Kalba"
     },
     "reminder": {
-      "message": "Kad visi pakeitimai įsigaliotų, puslapį reikia atnaujinti.",
       "title": "PASTABA"
     }
   },

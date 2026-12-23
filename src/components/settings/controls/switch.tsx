@@ -1,4 +1,4 @@
-import { announce, useControl, type ControlProps } from '@/components/settings/controls/control';
+import { useControl, type ControlProps } from '@/components/settings/controls/control';
 import { Switch as SwitchButton } from '@/components/ui/switch';
 
 import { postEvent } from '@/features/stats/api/stats';
@@ -9,7 +9,7 @@ type Props = Omit<ControlProps<boolean>, 'name'> & {
   label: string;
 };
 
-export function Switch({ name, value, label, element, onChange, disabled }: Props) {
+export function Switch({ name, value, label, onChange, disabled }: Props) {
   const [checked, setChecked] = useControl<boolean>(name, value ?? false);
 
   const toggle = (next: boolean) => {
@@ -19,8 +19,6 @@ export function Switch({ name, value, label, element, onChange, disabled }: Prop
     if (name) {
       postEvent('setting', `${name} ${next ? 'enabled' : 'disabled'}`);
     }
-
-    announce(element);
   };
 
   return (

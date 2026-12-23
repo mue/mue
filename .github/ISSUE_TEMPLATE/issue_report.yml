@@ -1,14 +1,14 @@
 name: Report a bug
 description: Report an issue with the extension.
-title: "[Bug] Insert issue name here"
-labels: ["bug"]
+title: '[Bug] Insert issue name here'
+labels: ['bug']
 body:
   - type: markdown
     attributes:
       value: |
         Thanks for taking the time to report a Mue issue!
   - type: textarea
-    id: description 
+    id: description
     attributes:
       label: Description
       description: Describe the issue you are having with the extension

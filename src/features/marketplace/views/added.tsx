@@ -1,11 +1,15 @@
+import { IconButton } from '@mue/ui/button';
 import { Segmented } from '@mue/ui/segmented';
+import { TabPanel, Tabs } from '@mue/ui/tabs';
 import {
   CompassIcon,
   Grid3x3Icon,
   ListIcon,
+  PackageOpenIcon,
   PackagePlusIcon,
-  PackageXIcon,
   RefreshCwIcon,
+  SearchIcon,
+  Trash2Icon,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
@@ -13,11 +17,14 @@ import { navigate } from 'wouter/use-hash-location';
 import { useStore } from 'zustand';
 
 import { emptyItems } from '@/components/classes';
+import { ConfirmModal } from '@/components/modals/confirm-modal';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { FileUpload } from '@/components/settings/controls/file-upload';
+import { SearchInput } from '@/components/settings/controls/search-input';
 import { Header } from '@/components/settings/header';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
+import { Hint } from '@/components/ui/hint';
 import { Modal } from '@/components/ui/modal';
 import { appState, setAppState } from '@/lib/app-state';
 import { useT } from '@/lib/i18n';
@@ -28,7 +35,7 @@ import { uninstall } from '@/features/marketplace/api/uninstall';
 import { Items } from '@/features/marketplace/components/items';
 import { SideloadFailedModal } from '@/features/marketplace/components/sideload-failed-modal';
 import { useInstalled } from '@/features/marketplace/library';
-import type { MarketplaceItem } from '@/features/marketplace/types';
+import { typeKeys, type MarketplaceItem } from '@/features/marketplace/types';
 import { postEvent } from '@/features/stats/api/stats';
 
 type Sideload = MarketplaceItem & {
@@ -92,6 +99,18 @@ const problem = (input: Sideload) => {
   return null;
 };
 
+const types = ['photo_packs', 'quote_packs', 'preset_settings'] as const;
+
+type Filter = 'all' | (typeof types)[number];
+
+const matches = (item: MarketplaceItem, query: string) => {
+  const needle = query.trim().toLowerCase();
+
+  return [item.display_name, item.name, item.author].some((text) =>
+    text?.toLowerCase().includes(needle),
+  );
+};
+
 export function Added() {
   const t = useT();
   const library = useInstalled();
@@ -100,6 +119,22 @@ export function Added() {
   const installed = useMemo(() => sorted(library, sort), [library, sort]);
 
   const [failure, setFailure] = useState<string | null>(null);
+  const [removing, setRemoving] = useState(false);
+  const [query, setQuery] = useState('');
+  const [filter, setFilter] = useState<Filter>('all');
+
+  const found = query.trim() ? installed.filter((item) => matches(item, query)) : installed;
+
+  const countOf = (items: MarketplaceItem[], type: Filter) => {
+    return type === 'all'
+      ? items.length
+      : items.filter((item) => typeKeys[item.type] === type).length;
+  };
+
+  const present = types.filter((type) => countOf(installed, type) > 0);
+  const current = filter !== 'all' && present.includes(filter) ? filter : 'all';
+
+  const shown = current === 'all' ? found : found.filter((item) => typeKeys[item.type] === current);
 
   const sideload = (input: Sideload) => {
     const error = problem(input);
@@ -143,6 +178,7 @@ export function Added() {
       uninstall(item.type, item.name);
     }
 
+    setRemoving(false);
     toast(t('toasts.uninstalled_all'));
   };
 
@@ -153,17 +189,46 @@ export function Added() {
 
   const switchView = (type: 'grid' | 'list') => setAppState({ libraryView: type });
 
-  const sideloadButton = (
-    <Button
-      type="settings"
-      onClick={() => document.getElementById('file-input')?.click()}
-      icon={<PackagePlusIcon />}
-      label={t('marketplace.library.sideload.title')}
-    />
-  );
+  const removeAllTitle = t('marketplace.library.remove_all');
 
-  const sideloadElements = (
+  const header = (
     <>
+      <Header
+        title={t('app.tabs.library')}
+        description={
+          installed.length > 0 &&
+          t('background.settings.source.pack_count', { count: installed.length })
+        }
+      >
+        {installed.length > 0 && (
+          <Button
+            onClick={checkUpdates}
+            icon={<RefreshCwIcon />}
+            label={t('marketplace.library.check_updates')}
+          />
+        )}
+
+        <Button
+          onClick={() => document.getElementById('file-input')?.click()}
+          icon={<PackagePlusIcon />}
+          label={t('marketplace.library.sideload.title')}
+        />
+
+        {installed.length > 0 && (
+          <Hint label={removeAllTitle}>
+            <IconButton label={removeAllTitle} onClick={() => setRemoving(true)}>
+              <Trash2Icon />
+            </IconButton>
+          </Hint>
+        )}
+      </Header>
+
+      <FileUpload
+        id="file-input"
+        accept="application/json"
+        onLoad={(file) => sideload(JSON.parse(file))}
+      />
+
       <Modal
         open={failure !== null}
         onClose={() => setFailure(null)}
@@ -172,24 +237,27 @@ export function Added() {
         <SideloadFailedModal modalClose={() => setFailure(null)} reason={failure ?? ''} />
       </Modal>
 
-      <FileUpload
-        id="file-input"
-        accept="application/json"
-        onLoad={(file) => sideload(JSON.parse(file))}
-      />
+      <Modal open={removing} onClose={() => setRemoving(false)} title={removeAllTitle}>
+        <ConfirmModal
+          title={removeAllTitle}
+          description={t('marketplace.library.remove_all_confirm')}
+          icon={<Trash2Icon />}
+          label={t('common.actions.remove')}
+          onConfirm={removeAll}
+          modalClose={() => setRemoving(false)}
+        />
+      </Modal>
     </>
   );
 
   if (installed.length === 0) {
     return (
       <>
-        <Header title={t('app.tabs.library')}>{sideloadButton}</Header>
-
-        {sideloadElements}
+        {header}
 
         <EmptyState
           className={emptyItems}
-          icon={<PackageXIcon />}
+          icon={<PackageOpenIcon />}
           title={t('marketplace.library.empty.title')}
           description={t('marketplace.library.empty.description')}
         >
@@ -204,28 +272,41 @@ export function Added() {
     );
   }
 
+  const results =
+    shown.length > 0 ? (
+      <Items
+        items={shown}
+        view={view}
+        onOpen={(item) => {
+          navigate(`/discover/item/${item.id || item.name}`);
+          postEvent('marketplace', 'ItemPage viewed');
+        }}
+        onUninstall={remove}
+        onTogglePack={(enabled) =>
+          toast(enabled ? t('toasts.pack_enabled') : t('toasts.pack_disabled'))
+        }
+      />
+    ) : (
+      <EmptyState
+        icon={<SearchIcon />}
+        title={t('marketplace.library.no_results.title')}
+        description={t('marketplace.library.no_results.description')}
+      />
+    );
+
   return (
     <>
-      <Header title={t('marketplace.library.added')}>
-        {sideloadButton}
-        {sideloadElements}
+      {header}
 
-        <Button
-          type="settings"
-          onClick={checkUpdates}
-          icon={<RefreshCwIcon />}
-          label={t('marketplace.library.check_updates')}
-        />
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="flex min-w-0 flex-1 basis-60">
+          <SearchInput
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder={t('marketplace.library.search')}
+          />
+        </div>
 
-        <Button
-          type="settings"
-          onClick={removeAll}
-          icon={<PackageXIcon />}
-          label={t('marketplace.library.remove_all')}
-        />
-      </Header>
-
-      <div className="-mt-2 flex items-center justify-between gap-3">
         <Dropdown
           label={t('marketplace.library.sort.title')}
           value={sort}
@@ -236,10 +317,7 @@ export function Added() {
           items={[
             { value: 'newest', text: t('marketplace.library.sort.options.newest') },
             { value: 'a-z', text: t('marketplace.library.sort.options.name_asc') },
-            {
-              value: 'recently-updated',
-              text: t('marketplace.library.recently_updated'),
-            },
+            { value: 'recently-updated', text: t('marketplace.library.recently_updated') },
           ]}
         />
 
@@ -254,29 +332,31 @@ export function Added() {
             ] as const
           ).map(([type, Icon]) => ({
             value: type,
-            label: (
-              <>
-                <Icon aria-hidden />
-                <span className="sr-only">{t(`common.view_mode.options.${type}`)}</span>
-              </>
-            ),
+            icon: <Icon aria-hidden />,
+            label: <span className="sr-only">{t(`common.view_mode.options.${type}`)}</span>,
           }))}
         />
       </div>
 
-      <Items
-        items={installed}
-        isAdded
-        toggleFunction={(item) => {
-          navigate(`/discover/item/${item.id || item.name}`);
-          postEvent('marketplace', 'ItemPage viewed');
-        }}
-        onUninstall={remove}
-        onTogglePack={(_, enabled) =>
-          toast(enabled ? t('toasts.pack_enabled') : t('toasts.pack_disabled'))
-        }
-        viewType={view}
-      />
+      {present.length > 1 ? (
+        <Tabs
+          label={t('marketplace.library.added')}
+          value={current}
+          onChange={setFilter}
+          className="-mt-3"
+          tabs={(['all', ...present] as const).map((type) => ({
+            value: type,
+            label: t(`marketplace.categories.${type}`),
+            count: countOf(found, type),
+          }))}
+        >
+          <TabPanel value={current} className="pt-5">
+            {results}
+          </TabPanel>
+        </Tabs>
+      ) : (
+        results
+      )}
     </>
   );
 }

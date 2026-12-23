@@ -1,23 +1,22 @@
 import { Dialog } from 'radix-ui';
-import { Suspense, lazy, useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { navigate } from 'wouter/use-hash-location';
 
 import { Modal } from '@/components/ui/modal';
 import { getAppState, setAppState } from '@/lib/app-state';
 import { shouldAutoOpenModal } from '@/lib/deep-linking';
 import { useT } from '@/lib/i18n';
-import { hideReminder, requestNewBackground, setWelcomeStatus } from '@/lib/ui';
+import { lazyPage } from '@/lib/lazy-page';
+import { requestNewBackground, setWelcomeStatus } from '@/lib/ui';
+import { whenIdle } from '@/utils/when-idle';
 
 import { useDeepLink } from '@/app/router';
 import { Navbar } from '@/features/navbar/navbar';
 import { postEvent } from '@/features/stats/api/stats';
 import { Preview } from '@/features/welcome/preview';
-import { EditButton } from '@/features/widgets/components/edit-button';
 
-const loadMainModal = () => import('@/features/main-modal/main-modal');
-
-const Welcome = lazy(() => import('@/features/welcome/welcome'));
-const MainModal = lazy(() => loadMainModal().then((module) => ({ default: module.default })));
+const Welcome = lazyPage(() => import('@/features/welcome/welcome').then((m) => m.default));
+const MainModal = lazyPage(() => import('@/features/main-modal/main-modal').then((m) => m.default));
 
 const closeDuration = 400;
 
@@ -49,9 +48,12 @@ export function Modals() {
   const [mainModal, setMainModal] = useState(false);
 
   useEffect(() => {
-    const idle = window.requestIdleCallback ?? ((callback: () => void) => setTimeout(callback, 1));
-
-    idle(() => void loadMainModal());
+    whenIdle(() => {
+      MainModal.preload()
+        .then(() => import('@/features/main-modal/main-modal'))
+        .then(({ preloadFirstPage }) => preloadFirstPage())
+        .catch(() => {});
+    });
   }, []);
 
   const [welcomeModal, setWelcomeModal] = useState(startsWithWelcome);
@@ -98,10 +100,6 @@ export function Modals() {
       setAppState({ showWelcome: false });
       requestNewBackground();
     }
-
-    if (!shouldAutoOpenModal() && !skipIntro) {
-      hideReminder();
-    }
   }, []);
 
   const closeWelcome = () => {
@@ -131,8 +129,6 @@ export function Modals() {
 
   return (
     <>
-      {!welcomeModal && <EditButton />}
-
       {!welcomeModal && (
         <Navbar
           openModal={(modal) => {
@@ -165,7 +161,7 @@ export function Modals() {
                 event.preventDefault();
               }
             }}
-            className="mainModal fixed top-1/2 flex items-start left-1/2 z-99 h-[80vh] w-[clamp(60vw,1400px,90vw)] -translate-1/2 overflow-hidden rounded-[12px] bg-background text-glass-foreground shadow-[0_0_20px_rgb(0_0_0/30%)] outline-none backdrop-blur-[16px] backdrop-saturate-180 select-none duration-400 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95"
+            className="mainModal fixed top-1/2 flex items-start left-1/2 z-99 h-[min(80vh,860px)] w-[min(1120px,90vw)] -translate-1/2 overflow-hidden rounded-[12px] bg-background text-glass-foreground shadow-[0_0_20px_rgb(0_0_0/30%)] outline-none backdrop-blur-[16px] backdrop-saturate-180 select-none duration-400 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95"
           >
             <Dialog.Title className="sr-only">{t('app.tabs.settings')}</Dialog.Title>
 

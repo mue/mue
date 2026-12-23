@@ -2,16 +2,15 @@ import { useState } from 'react';
 
 import { useSetting } from '@/lib/settings';
 
-function pickRandom(messages: string[]) {
-  return messages.length ? messages[Math.floor(Math.random() * messages.length)]! : '';
-}
-
 export function Message() {
   const enabled = useSetting('message.enabled');
   const zoom = useSetting('message.zoom');
   const messages = useSetting('message.messages');
 
-  const [text] = useState(() => pickRandom(messages));
+  const [position] = useState(Math.random);
+
+  const filled = messages.filter((message) => message.trim());
+  const text = filled[Math.floor(position * filled.length)];
 
   if (!enabled || !text) {
     return null;

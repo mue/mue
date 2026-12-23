@@ -52,16 +52,6 @@ export const t = ((...args: unknown[]) =>
 
 export const getLanguage = () => i18n.language;
 
-const flatten = (value: unknown): string[] => {
-  return typeof value === 'string' ? [value] : Object.values(value ?? {}).flatMap(flatten);
-};
-
-export const searchText = (key: string) => {
-  return [i18n.language, DEFAULT_LANGUAGE]
-    .flatMap((language) => flatten(i18n.getResource(language, 'translation', key)))
-    .join(' ');
-};
-
 export function translationExists(key: string) {
   return i18n.exists(key);
 }

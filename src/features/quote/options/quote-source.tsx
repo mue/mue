@@ -11,12 +11,13 @@ import { Row } from '@/components/settings/row';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { useT } from '@/lib/i18n';
-import { useSetting, useSettingActions } from '@/lib/settings';
-import { requestNewQuote, showReminder } from '@/lib/ui';
+import { useSetting, useSettingActions, useWidgetScope } from '@/lib/settings';
+import { requestNewQuote } from '@/lib/ui';
 
 import { uninstall } from '@/features/marketplace/api/uninstall';
 import { Items } from '@/features/marketplace/components/items';
 import { SuggestedPacks } from '@/features/marketplace/components/suggested-packs';
+import { editShownQuote } from '@/features/quote/api/quote-loader';
 import { QuoteSourceDropdown, useQuotePacks } from '@/features/quote/options/quote-controls';
 import type { CustomQuote } from '@/features/quote/settings';
 import { postEvent } from '@/features/stats/api/stats';
@@ -25,19 +26,17 @@ const defaultPack = '0c8a5bdebd13';
 
 function CustomQuotes() {
   const t = useT();
+  const scope = useWidgetScope();
   const { setSetting } = useSettingActions();
   const customQuotes = useSetting('quote.custom');
 
   const saveQuotes = (quotes: CustomQuote[]) => setSetting('quote.custom', quotes);
 
-  const editQuote = (index: number, changes: Partial<CustomQuote>) => {
-    saveQuotes(
-      customQuotes.map((quote, position) =>
-        position === index ? { ...quote, ...changes } : quote,
-      ),
-    );
+  const editQuote = (index: number, previous: CustomQuote, changes: Partial<CustomQuote>) => {
+    const next = { ...previous, ...changes };
 
-    showReminder();
+    saveQuotes(customQuotes.map((quote, position) => (position === index ? next : quote)));
+    editShownQuote(scope, previous, next);
   };
 
   const resizeQuotes = (quotes: CustomQuote[]) => {
@@ -67,7 +66,7 @@ function CustomQuotes() {
                 value={quote.quote}
                 aria-label={t('quote.settings.title')}
                 placeholder={t('quote.settings.title')}
-                onChange={(event) => editQuote(index, { quote: event.target.value })}
+                onChange={(event) => editQuote(index, quote, { quote: event.target.value })}
                 minRows={2}
               />
 
@@ -76,7 +75,7 @@ function CustomQuotes() {
                 value={quote.author}
                 aria-label={t('quote.settings.author')}
                 placeholder={t('quote.settings.author')}
-                onChange={(event) => editQuote(index, { author: event.target.value })}
+                onChange={(event) => editQuote(index, quote, { author: event.target.value })}
                 className={cn(field, 'w-full')}
               />
             </div>
@@ -135,16 +134,11 @@ function QuotePacks() {
 
       <Items
         items={quotePacks}
-        isAdded
-        filter=""
-        toggleFunction={(pack) => {
+        onOpen={(pack) => {
           navigate(`/discover/item/${pack.id || pack.name}`);
           postEvent('marketplace', 'ItemPage viewed');
         }}
         onUninstall={removePack}
-        onTogglePack={() => {}}
-        viewType="grid"
-        showChips={false}
       />
 
       <SuggestedPacks category="quote_packs" />

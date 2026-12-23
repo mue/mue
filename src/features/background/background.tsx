@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { useFrequencyInterval } from '@/hooks/use-frequency-interval';
 import { isDue } from '@/lib/frequency-manager';
@@ -20,6 +20,7 @@ const due = () => isDue(getSetting('background.frequency'), backgroundState.getS
 export default function Background() {
   const enabled = useSetting('background.enabled');
   const type = useSetting('background.type');
+  const colour = useSetting('background.colour');
   const frequency = useSetting('background.frequency');
   const exclude = useSetting('background.exclude');
   const transition = useSetting('background.transition');
@@ -27,9 +28,14 @@ export default function Background() {
   const loop = useSetting('background.videoLoop');
 
   const [data, setData] = useState<BackgroundData>({ photoInfo: { hidden: false } });
+  const [ready, setReady] = useState(false);
   const loading = useRef(false);
   const image = useRef<HTMLDivElement>(null);
   const overlay = useRef<HTMLDivElement>(null);
+
+  if (!ready && (data.url || data.style)) {
+    setReady(true);
+  }
 
   const filters = {
     blur: useSetting('background.blur'),
@@ -111,10 +117,12 @@ export default function Background() {
 
     if (excluded || (type !== current.type && current.type !== 'api')) {
       refresh();
+    } else if (type === 'colour' && current.style !== `background: ${colour}`) {
+      load();
     }
-  }, [enabled, type, exclude, refresh]);
+  }, [enabled, type, colour, exclude, refresh, load]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (data.video || !image.current || !overlay.current) {
       return;
     }
@@ -167,12 +175,12 @@ export default function Background() {
         </video>
       ) : (
         <>
-          <BackgroundImage ref={image} hidden={!enabled} photoInfo={data.photoInfo} />
+          <BackgroundImage ref={image} hidden={!enabled} ready={ready} photoInfo={data.photoInfo} />
 
           <div
             id="backgroundOverlay"
             ref={overlay}
-            className="pointer-events-none fixed top-0 left-0 -z-1 h-screen w-full bg-cover! bg-fixed! bg-center! bg-no-repeat! transition-opacity duration-1200 ease-in-out"
+            className="pointer-events-none fixed top-0 left-0 -z-1 h-screen w-full bg-cover! bg-fixed! bg-center! bg-no-repeat! transition-opacity duration-700 ease-out"
           />
         </>
       )}

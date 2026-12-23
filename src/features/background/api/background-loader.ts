@@ -39,7 +39,7 @@ const remember = (key: string) => {
 const mueSlug = (name: string) => name.toLowerCase().replace(/\s+/g, '-');
 
 async function apiImage(): Promise<BackgroundData | null> {
-  const exclude = getSetting('background.exclude');
+  const exclude = getSetting('background.exclude').filter((key) => /^\d+$/.test(key));
 
   try {
     const accept = `application/json, ${(await supportsAVIF()) ? 'image/avif' : 'image/webp'}`;
@@ -72,7 +72,7 @@ async function apiImage(): Promise<BackgroundData | null> {
         colour: data.colour,
         blur_hash: data.blur_hash,
         id: data.id,
-        pun: data.pun,
+        pun: data.pun == null ? undefined : String(data.pun),
         source: 'mue',
       },
     };
@@ -104,6 +104,7 @@ function toPackImage(photo: PoolPhoto): BackgroundData {
       colour: photo.colour ?? undefined,
       camera: photo.camera,
       category: photo.category,
+      pun: photo.pun,
       latitude: photo.latitude,
       longitude: photo.longitude,
       photographerURL: photo.photographer_page,
@@ -115,7 +116,9 @@ function toPackImage(photo: PoolPhoto): BackgroundData {
 
 async function photoPackImage() {
   const exclude = getSetting('background.exclude');
-  const pool = buildPhotoPool().filter((photo) => !exclude.includes(photoUrl(photo)));
+  const pool = buildPhotoPool().filter((photo) => {
+    return ![photo.pun, photoUrl(photo)].some((key) => key && exclude.includes(key));
+  });
 
   refreshStaleAPIPacks();
 

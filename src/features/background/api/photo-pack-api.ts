@@ -18,6 +18,7 @@ export type Photo = {
   downloads?: number;
   likes?: number;
   description?: string;
+  pun?: string;
 };
 
 export type PoolPhoto = Photo & {
@@ -152,6 +153,7 @@ const responseParser: Record<string, Parser> = {
       ...(data.downloads !== undefined && { downloads: data.downloads }),
       ...(data.likes !== undefined && { likes: data.likes }),
       ...(data.description && { description: data.description }),
+      ...(data.pun != null && { pun: String(data.pun) }),
     };
   },
 };

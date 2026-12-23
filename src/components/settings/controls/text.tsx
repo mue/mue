@@ -3,7 +3,7 @@ import { cn } from 'cn';
 import type { ChangeEvent } from 'react';
 
 import { field } from '@/components/classes';
-import { announce, useControl, type ControlProps } from '@/components/settings/controls/control';
+import { useControl, type ControlProps } from '@/components/settings/controls/control';
 
 type Props = Omit<ControlProps<string>, 'name' | 'disabled'> & {
   name?: ControlProps<string>['name'];
@@ -20,7 +20,6 @@ export function Text({
   placeholder,
   code,
   fullWidth,
-  element,
   onChange,
   value: initial,
 }: Props) {
@@ -32,7 +31,6 @@ export function Text({
 
     setValue(text);
     onChange?.(text);
-    announce(element);
   };
 
   if (code) {
@@ -42,7 +40,7 @@ export function Text({
         onChange={change}
         aria-label={label}
         spellCheck={false}
-        rows={14}
+        rows={10}
         className={cn(field, 'h-auto w-full resize-y py-3 font-mono! text-[13px] leading-[1.6]')}
       />
     );

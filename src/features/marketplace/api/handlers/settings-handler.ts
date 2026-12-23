@@ -1,9 +1,14 @@
 import { settingsStore } from '@/lib/settings';
 import { legacySettings, stringify } from '@/lib/settings/legacy';
-import { showReminder } from '@/lib/ui';
+import { requestNewBackground, requestNewQuote } from '@/lib/ui';
 
 import type { PackHandler } from '@/features/marketplace/api/types';
 import { getLibrary, updateLibrary } from '@/features/marketplace/library';
+
+const refresh = () => {
+  requestNewBackground();
+  requestNewQuote();
+};
 
 export const settingsHandler: PackHandler = {
   install: (pack) => {
@@ -21,8 +26,7 @@ export const settingsHandler: PackHandler = {
       ),
     );
 
-    showReminder();
-    return {};
+    return { refresh };
   },
 
   uninstall: () => {
@@ -33,7 +37,6 @@ export const settingsHandler: PackHandler = {
     }
 
     updateLibrary({ presetBackup: null });
-    showReminder();
-    return {};
+    return { refresh };
   },
 };

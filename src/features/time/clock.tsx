@@ -1,5 +1,6 @@
 import { Suspense, lazy } from 'react';
 
+import { useNumberLocale } from '@/hooks/use-number-locale';
 import { useZonedNow } from '@/hooks/use-zoned-now';
 import { useSetting } from '@/lib/settings';
 
@@ -11,11 +12,13 @@ export function Clock({ preview = false }: { preview?: boolean }) {
   const enabled = useSetting('time.enabled');
   const type = useSetting('time.type');
   const zoom = useSetting('time.zoom');
+  const locale = useNumberLocale();
 
   const settings = {
     timeformat: useSetting('time.format'),
     zero: useSetting('time.zeroPadded'),
     seconds: useSetting('time.seconds'),
+    locale,
   };
 
   const colours = {
@@ -76,7 +79,7 @@ export function Clock({ preview = false }: { preview?: boolean }) {
       className="clock clock-container m-0 cursor-[initial] font-bold select-none animate-in fade-in duration-1000"
       style={{ fontSize: `${4 * (zoom / 100)}em`, ['--shadow-shift' as string]: '0.4rem' }}
     >
-      {percentage ? dayPercentage(now) : clockText(parts)}
+      {percentage ? dayPercentage(now, locale) : clockText(parts)}
       <span className="ampm text-[0.5em]">{percentage ? '' : parts.ampm}</span>
     </span>
   );

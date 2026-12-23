@@ -8,6 +8,7 @@ import {
   TvIcon,
 } from 'lucide-react';
 
+import { card } from '@/components/classes';
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
 
@@ -17,7 +18,7 @@ import { formatBytes } from '@/features/background/media/image-metadata';
 import videoCheck from '@/features/background/media/video-check';
 
 const corner =
-  'absolute top-2 right-2 z-2 flex items-center justify-center rounded-[4px] bg-black/60 p-1 [&_svg]:text-[20px] [&_svg]:text-white transition-opacity duration-200 group-hover:opacity-0 group-has-checked:opacity-0';
+  'absolute top-2 right-2 z-2 flex items-center justify-center rounded-[4px] bg-black/60 p-1 [&_svg]:text-[20px] [&_svg]:text-white transition-opacity duration-200 group-hover/card:opacity-0 group-has-checked/card:opacity-0';
 
 type Props = {
   bg: Background;
@@ -53,11 +54,11 @@ export function CustomBackgroundCard({
           onToggle();
         }
       }}
-      className="group relative cursor-pointer overflow-hidden rounded-[12px] bg-card ring-1 ring-border transition-shadow duration-200 has-checked:ring-2 has-checked:ring-brand"
+      className={cn(card, 'cursor-pointer has-checked:ring-2 has-checked:ring-brand!')}
     >
       <div
         className={cn(
-          'absolute top-2 left-2 z-12 opacity-0 transition-opacity duration-200 group-hover:opacity-100 has-checked:opacity-100',
+          'absolute top-2 left-2 z-12 opacity-0 transition-opacity duration-200 group-hover/card:opacity-100 has-checked:opacity-100',
           selecting && 'opacity-100',
         )}
       >
@@ -66,11 +67,11 @@ export function CustomBackgroundCard({
           aria-label={bg.name || t('background.settings.source.unnamed')}
           checked={selected}
           onChange={onToggle}
-          className="relative size-5 cursor-pointer appearance-none rounded-[4px] border-2 border-solid border-white bg-black/60 shadow-[0_2px_8px_rgb(0_0_0/30%)] backdrop-blur-[4px] transition-all duration-200 checked:border-[var(--brand)] checked:bg-[var(--brand)] checked:after:absolute checked:after:top-0.5 checked:after:left-[5px] checked:after:h-2.5 checked:after:w-[5px] checked:after:rotate-45 checked:after:border-0 checked:after:border-r-2 checked:after:border-b-2 checked:after:border-solid checked:after:border-white checked:after:content-[''] hover:scale-110 hover:border-[var(--brand)]"
+          className="relative size-5 cursor-pointer appearance-none rounded-[4px] border-2 border-solid border-white bg-black/60 shadow-[0_2px_8px_rgb(0_0_0/30%)] backdrop-blur-[4px] transition-all duration-200 checked:border-brand checked:bg-brand checked:after:absolute checked:after:top-0.5 checked:after:left-[5px] checked:after:h-2.5 checked:after:w-[5px] checked:after:rotate-45 checked:after:border-0 checked:after:border-r-2 checked:after:border-b-2 checked:after:border-solid checked:after:border-primary-foreground checked:after:content-[''] hover:scale-110 hover:border-brand"
         />
       </div>
 
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-modal">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
         {blur && (
           <div
             className="absolute inset-0 z-0 bg-cover bg-center blur-[20px]"
@@ -79,7 +80,7 @@ export function CustomBackgroundCard({
         )}
 
         {video && !bg.thumbnail ? (
-          <div className="flex size-full items-center justify-center bg-modal">
+          <div className="flex size-full items-center justify-center bg-muted">
             <TvIcon className="text-[60px] text-muted-foreground" />
           </div>
         ) : (
@@ -97,7 +98,7 @@ export function CustomBackgroundCard({
 
         <div
           data-nav
-          className="pointer-events-none absolute top-1/2 right-0 left-0 z-2 flex -translate-y-1/2 justify-between px-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          className="pointer-events-none absolute top-1/2 right-0 left-0 z-2 flex -translate-y-1/2 justify-between px-2 opacity-0 transition-opacity duration-300 group-hover/card:opacity-100"
         >
           {(
             [
@@ -134,7 +135,7 @@ export function CustomBackgroundCard({
           {bg.fileSize ? <span className="inline-block">{formatBytes(bg.fileSize)}</span> : null}
 
           {bg.folder && (
-            <span className="inline-block rounded-[4px] bg-modal-active px-2 py-0.5 text-[11px]">
+            <span className="inline-block rounded-[4px] bg-muted px-2 py-0.5 text-[11px]">
               {bg.folder}
             </span>
           )}
@@ -149,7 +150,7 @@ export function CustomBackgroundCard({
             event.stopPropagation();
             onRemove();
           }}
-          className="absolute top-2 right-2 z-11 flex size-8 cursor-pointer items-center justify-center rounded-full border-0 bg-[rgb(255_71_87/90%)] text-white opacity-0 shadow-[0_2px_8px_rgb(0_0_0/30%)] transition-all duration-200 group-hover:opacity-100 group-has-checked:opacity-100 hover:scale-110 hover:bg-[rgb(255_71_87)] [&_svg]:text-[20px]"
+          className="absolute top-2 right-2 z-11 flex size-8 cursor-pointer items-center justify-center rounded-full border-0 bg-destructive text-destructive-foreground opacity-0 shadow-[0_2px_8px_rgb(0_0_0/30%)] transition-all duration-200 group-hover/card:opacity-100 group-has-checked/card:opacity-100 hover:scale-110 hover:brightness-90 [&_svg]:text-[20px]"
         >
           <CircleXIcon />
         </button>

@@ -7,7 +7,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
@@ -76,27 +76,23 @@ export function Expanded({ weather, type }: { weather: WeatherData; type: number
 
       <div className="grid grid-cols-2 gap-2.5 text-[18px] capitalize [&_svg]:text-glass-muted">
         {shown.map(({ setting, key, title, icon: Icon, unit }) => (
-          <Tooltip key={setting}>
-            <TooltipTrigger asChild>
-              <span className="flex w-full items-center gap-2.5">
-                {Icon ? (
-                  <Icon className="grid items-center text-[21px]" />
-                ) : (
-                  <WeatherIcon name={weather.icon} className="grid items-center text-[21px]" />
-                )}
+          <Hint key={setting} label={t(`weather.settings.extra_info.${title}`)} side="left">
+            <span className="flex w-full items-center gap-2.5">
+              {Icon ? (
+                <Icon className="grid items-center text-[21px]" />
+              ) : (
+                <WeatherIcon name={weather.icon} className="grid items-center text-[21px]" />
+              )}
 
-                {`${weather[key]} ${unit ?? ''}`}
+              {`${weather[key]} ${unit ?? ''}`}
 
-                {setting === 'windSpeed' && (
-                  <div className="grid text-[25px]">
-                    <WindDirectionIcon degrees={weather.wind_degrees} />
-                  </div>
-                )}
-              </span>
-            </TooltipTrigger>
-
-            <TooltipContent side="left">{t(`weather.settings.extra_info.${title}`)}</TooltipContent>
-          </Tooltip>
+              {setting === 'windSpeed' && (
+                <div className="grid text-[25px]">
+                  <WindDirectionIcon degrees={weather.wind_degrees} />
+                </div>
+              )}
+            </span>
+          </Hint>
         ))}
       </div>
     </div>

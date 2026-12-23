@@ -5,6 +5,8 @@ import { useControlValue } from '@/components/settings/controls/control';
 import { useT } from '@/lib/i18n';
 import { useWidgetScope, type PathOf } from '@/lib/settings';
 
+import { Photo } from '@/features/background/components/photo';
+
 export function WidgetPreview({
   setting,
   children,
@@ -22,11 +24,12 @@ export function WidgetPreview({
         inert
         data-widget={scope ?? undefined}
         className={cn(
-          'relative grid h-[180px] place-items-center overflow-hidden rounded-[12px] bg-[linear-gradient(135deg,#1c1c1c,#2e2e2e)] p-5 text-center text-white ring-1 ring-border transition-opacity [text-shadow:0_0_20px_rgb(0_0_0/0.3)]',
+          'relative isolate grid h-[180px] place-items-center overflow-hidden rounded-[12px] p-5 text-center text-white ring-1 ring-border transition-opacity [text-shadow:0_0_20px_rgb(0_0_0/0.3)]',
           !enabled && 'opacity-40',
         )}
       >
-        {children}
+        <Photo />
+        <div className="relative">{children}</div>
       </div>
     </figure>
   );

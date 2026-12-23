@@ -3,7 +3,6 @@ import { createPersistedStore } from '@/lib/storage/persisted';
 export const appState = createPersistedStore('state:app', {
   showWelcome: true,
   defaultPacksPending: false,
-  sidebarCollapsed: false,
   librarySort: 'newest',
   libraryView: 'grid',
 });

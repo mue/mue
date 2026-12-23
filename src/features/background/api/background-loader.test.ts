@@ -16,7 +16,7 @@ const apiImage = (id: string) => {
     file: `https://img/${id}`,
     photographer: 'Jane Doe',
     id,
-    pun: `pun-${id}`,
+    pun: 116,
     location: { name: 'Somewhere', latitude: 1, longitude: 2 },
   };
 };
@@ -72,6 +72,33 @@ describe('loadBackground', () => {
     expect(first?.photoInfo?.url).not.toBe(second?.photoInfo?.url);
   });
 
+  it('skips excluded pack photos by url or by Mue id', async () => {
+    const photos = [
+      { url: 'https://a/excluded.jpg' },
+      { url: 'https://a/low.webp?v=1', pun: '116' },
+      { url: 'https://a/kept.jpg' },
+    ];
+
+    updateLibrary({ installed: [{ ...pack([]), photos }] });
+    setSetting('background.exclude', ['https://a/excluded.jpg', '116']);
+
+    for (let i = 0; i < 10; i++) {
+      expect((await loadBackground())?.url).toBe('https://a/kept.jpg');
+    }
+  });
+
+  it('only sends Mue ids to the API when excluding photos', async () => {
+    const fetch = vi.fn((_url: string) =>
+      Promise.resolve(new Response(JSON.stringify(apiImage('i0')))),
+    );
+
+    vi.stubGlobal('fetch', fetch);
+    setSetting('background.exclude', ['https://a/1.jpg?x=1&y=2', '116']);
+    await loadBackground();
+
+    expect(fetch.mock.calls[0]?.[0]).toMatch(/&exclude=116$/);
+  });
+
   it('falls back to a Mue image when no photo pack is installed', async () => {
     const fetch = vi.fn(() => Promise.resolve(new Response(JSON.stringify(apiImage('i0')))));
 
@@ -82,5 +109,6 @@ describe('loadBackground', () => {
     expect(data?.url).toBe('https://img/i0');
     expect(data?.photoInfo?.photographerURL).toBe('https://mue.photos/jane-doe');
     expect(data?.photoInfo?.photoURL).toBe('https://mue.photos/p/i0');
+    expect(data?.photoInfo?.pun).toBe('116');
   });
 });

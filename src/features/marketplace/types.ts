@@ -37,6 +37,7 @@ export type MarketplaceItem = {
   updated_at?: string;
   settings_schema?: SettingsField[];
   in_collections?: { name: string; display_name?: string }[];
+  item_count?: number;
   photos?: unknown[];
   quotes?: unknown[];
   noAuthorImg?: boolean;
@@ -46,4 +47,7 @@ export const typeKeys: Record<string, 'photo_packs' | 'quote_packs' | 'preset_se
   photos: 'photo_packs',
   quotes: 'quote_packs',
   settings: 'preset_settings',
+  photo_packs: 'photo_packs',
+  quote_packs: 'quote_packs',
+  preset_settings: 'preset_settings',
 };

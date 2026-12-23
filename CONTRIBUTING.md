@@ -29,12 +29,14 @@ Please be respectful and constructive in your interactions with the community.
 
 1. Fork the repository
 2. Clone your fork:
+
    ```bash
    git clone https://github.com/YOUR_USERNAME/mue.git
    cd mue
    ```
 
 3. Install dependencies:
+
    ```bash
    bun install
    ```
@@ -72,6 +74,7 @@ Please be respectful and constructive in your interactions with the community.
 ## Making Changes
 
 1. Create a branch from `main`:
+
    ```bash
    git checkout main
    git pull origin main
@@ -85,6 +88,7 @@ Please be respectful and constructive in your interactions with the community.
 4. Commit your changes (see [Commit Messages](#commit-messages))
 
 5. Push to your fork:
+
    ```bash
    git push origin feature/your-feature-name
    ```

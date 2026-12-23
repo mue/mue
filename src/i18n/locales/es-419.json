@@ -247,21 +247,13 @@
       "contact": {
         "title": "Contáctanos"
       },
-      "contributors": "Contribuidores",
-      "no_supporters": "Actualmente no hay partidarios de Mue",
-      "photographers": "Fotógrafos",
       "resources_used": {
-        "bg_images": "Fondos sin conexión",
-        "title": "Recursos usados"
-      },
-      "support": {
-        "title": "Apoya Mue"
+        "bg_images": "Fondos sin conexión"
       },
       "title": "Acerca de",
       "version": {
         "checking_update": "Comprobando actualizaciones",
         "error": {
-          "description": "Ha ocurrido un error",
           "title": "Error al obtener la información de la actualización"
         },
         "no_update": "No hay actualizaciones disponibles",
@@ -276,7 +268,6 @@
       },
       "customisation": "Personalización",
       "data": {
-        "description": "Choose whether to export your Mue settings to your computer, import an existing settings file, or reset your settings to their default values",
         "title": "Datos"
       },
       "experimental_warning": "Por favor, ten en cuenta que el equipo de Mue no puede dar soporte si tienes el modo experimental activado. Por favor, desactívalo primero y comprueba si el problema sigue ocurriendo antes de contactar al equipo de soporte.",
@@ -294,8 +285,7 @@
       "timezone": {
         "automatic": "Automático",
         "title": "Zona horaria"
-      },
-      "title": "Avanzado"
+      }
     },
     "appearance": {
       "accessibility": {
@@ -331,7 +321,6 @@
       "title": "Idioma"
     },
     "reminder": {
-      "message": "Para que todos los cambios surjan efecto, recarga la pestaña.",
       "title": "AVISO"
     }
   },

@@ -83,7 +83,7 @@ export function Actions({
         </Hint>
       )}
 
-      {info.pun && info.category && (
+      {!info.offline && !favourite.favourited && (
         <Hint label={t('background.widget.exclude.title')} side="top">
           <button
             type="button"

@@ -50,7 +50,6 @@
         },
         "custom_background": "Benutzerdefinierter Hintergrund",
         "custom_colour": "Benutzerdefinierter Hintergrundfarbe",
-        "description": "Wählen Sie aus, woher die Hintergrundbilder kommen sollen",
         "disabled": "Deaktiviert",
         "drop_to_upload": "Zum Hochladen ablegen",
         "formats": "Verfügbare Formate: {list}",
@@ -85,7 +84,6 @@
       "category": "Kategorie",
       "credit": "Foto von",
       "exclude": {
-        "question": "Sind Sie sicher, dass Sie dieses Bild nicht mehr sehen wollen?\nHinweis: Wenn Sie \"{category}\"-Bilder nicht mögen, können Sie die Kategorie in den Einstellungen für die Hintergrundquelle abwählen.",
         "title": "Nicht mehr anzeigen"
       },
       "location": "Standort",
@@ -313,27 +311,18 @@
   "settings": {
     "about": {
       "contact": {
-        "form": "Formular",
         "title": "Kontaktieren Sie uns"
       },
-      "contributors": "Mitwirkende",
-      "no_supporters": "Derzeit gibt es keine Mue-Unterstützer",
-      "photographers": "Fotografen",
       "resources_used": {
-        "bg_images": "Offline Hintergrundbilder",
-        "title": "Verwendete Ressourcen"
+        "bg_images": "Offline Hintergrundbilder"
       },
       "support": {
-        "description": "Da Mue völlig kostenlos ist, sind wir auf Spenden angewiesen, um die Serverkosten zu decken und die Entwicklung zu finanzieren.",
-        "donate": "Spenden",
-        "title": "Mue unterstützen"
+        "donate": "Spenden"
       },
-      "supporters": "Unterstützer",
       "title": "Über",
       "version": {
         "checking_update": "Auf Update prüfen",
         "error": {
-          "description": "Es ist ein Fehler aufgetreten",
           "title": "Update-Informationen konnten nicht abgerufen werden"
         },
         "no_update": "Kein Update verfügbar",
@@ -348,7 +337,6 @@
       },
       "customisation": "Anpassung",
       "data": {
-        "description": "Wählen Sie, ob Sie Ihre Mue-Einstellungen auf Ihren Computer exportieren, eine vorhandene Einstellungsdatei importieren oder Ihre Einstellungen auf die Standardwerte zurücksetzen möchten",
         "title": "Daten"
       },
       "experimental_warning": "Bitte beachten Sie, dass das Mue Team keinen Support leisten kann, wenn Sie den experimentellen Modus aktiviert haben. Bitte deaktivieren Sie ihn zuerst und schauen Sie, ob das Problem weiterhin auftritt, bevor Sie den Support kontaktieren.",
@@ -369,8 +357,7 @@
         "automatic": "Automatisch",
         "description": "Wählen Sie eine Zeitzone aus der Liste anstelle der automatischen Vorgabe Ihres Computers",
         "title": "Zeitzone"
-      },
-      "title": "Erweitert"
+      }
     },
     "appearance": {
       "accessibility": {
@@ -428,7 +415,6 @@
       "title": "Sprache"
     },
     "reminder": {
-      "message": "Damit alle Änderungen vorgenommen werden können, muss die Seite aktualisiert werden.",
       "title": "HINWEIS"
     }
   },

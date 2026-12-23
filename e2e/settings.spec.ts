@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test';
 import { openWith, ready, stored } from './helpers';
 
 test('exports settings as JSON', async ({ page }) => {
-  await openWith(page, { ...ready, greetingName: 'Export Me' }, '#/settings/advanced/data');
+  await openWith(page, { ...ready, greetingName: 'Export Me' }, '#/settings/advanced');
 
   const download = page.waitForEvent('download');
 
@@ -20,7 +20,7 @@ test('exports settings as JSON', async ({ page }) => {
 });
 
 test('imports a 7.x settings file', async ({ page }) => {
-  await openWith(page, { ...ready, greeting: 'true', theme: 'dark' }, '#/settings/advanced/data');
+  await openWith(page, { ...ready, greeting: 'true', theme: 'dark' }, '#/settings/advanced');
   await expect(page.locator('body')).toHaveClass(/\bdark\b/);
 
   await page.locator('#file-input').setInputFiles({
@@ -38,7 +38,7 @@ test('imports a 7.x settings file', async ({ page }) => {
 });
 
 test('resets settings to their defaults without showing the welcome again', async ({ page }) => {
-  await openWith(page, { ...ready, greetingName: 'Gone soon' }, '#/settings/advanced/data');
+  await openWith(page, { ...ready, greetingName: 'Gone soon' }, '#/settings/advanced');
   await page.getByRole('button', { name: 'Reset' }).click();
   await page.getByRole('dialog').last().getByRole('button', { name: 'Reset' }).click();
 
@@ -90,14 +90,12 @@ test('applies the theme and text shadow straight away', async ({ page }) => {
   await expect(page.locator('#center')).toHaveClass(/\btextBorder\b/);
 });
 
-test('finds a section by the settings inside it', async ({ page }) => {
-  await openWith(page, ready, '#/settings/appearance');
-
-  const sections = page.locator('.modalSidebar').getByRole('button');
-
-  await page.getByPlaceholder('Search settings').fill('blur');
-  await expect(sections.filter({ hasText: 'Background' })).toBeVisible();
-  await expect(sections.filter({ hasText: 'Language' })).toHaveCount(0);
+test('opens links to sections that have moved', async ({ page }) => {
+  await openWith(page, ready, '#/settings/language');
+  await expect(page.getByRole('heading', { name: 'Language', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Navigate back' }).click();
+  await expect(page).toHaveURL(/#\/settings\/general$/);
+  await expect(page.getByRole('heading', { name: 'General', exact: true })).toBeVisible();
 });
 
 test('follows a link to a page inside another section', async ({ page }) => {
@@ -109,7 +107,7 @@ test('follows a link to a page inside another section', async ({ page }) => {
 });
 
 test('puts focus back on the button that opened a dialog', async ({ page }) => {
-  await openWith(page, ready, '#/settings/advanced/data');
+  await openWith(page, ready, '#/settings/advanced');
 
   const reset = page.getByRole('button', { name: 'Reset' });
 

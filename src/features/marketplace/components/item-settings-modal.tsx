@@ -11,8 +11,7 @@ import {
 import { useState } from 'react';
 import { useDebouncedCallback } from 'use-debounce';
 
-import placeholderIcon from '@/assets/icons/marketplace-placeholder.png';
-import { field as fieldStyle, titleStyle } from '@/components/classes';
+import { closeButton, field as fieldStyle, titleStyle } from '@/components/classes';
 import { ChipSelect } from '@/components/settings/controls/chip-select';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Slider } from '@/components/settings/controls/slider';
@@ -24,7 +23,7 @@ import { useT } from '@/lib/i18n';
 import { fetchJSON } from '@/lib/query';
 
 import { forgetAPIPack, refreshAPIPackCache } from '@/features/background/api/photo-pack-api';
-import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
+import { PackIcon } from '@/features/marketplace/components/pack-icon';
 import { getLibrary, updateLibrary, type PackSettings } from '@/features/marketplace/library';
 import type { MarketplaceItem, SettingsField } from '@/features/marketplace/types';
 
@@ -160,22 +159,15 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
         )}
       >
         <div className="flex items-center gap-4">
-          {pack.icon_url ? (
-            <img
-              className="size-14 rounded-[12px] object-cover"
-              alt={t('common.alt_text.logo')}
-              draggable={false}
-              src={getProxiedImageUrl(pack.icon_url)}
-              onError={(event) => {
-                event.currentTarget.onerror = null;
-                event.currentTarget.src = placeholderIcon;
-              }}
-            />
-          ) : (
-            <div className="flex size-14 items-center justify-center rounded-[12px] bg-[linear-gradient(135deg,#ff5c25_0%,#ff8a25_100%)] text-[20px] font-semibold text-white">
-              {title.substring(0, 2).toUpperCase()}
-            </div>
-          )}
+          <div
+            className={cn(
+              'grid size-14 shrink-0 place-items-center rounded-(--radius-panel)',
+              !pack.colour && 'bg-muted',
+            )}
+            style={pack.colour ? { backgroundColor: pack.colour } : undefined}
+          >
+            <PackIcon item={pack} className="size-9 rounded-[8px] text-[13px]" />
+          </div>
 
           <div className="flex flex-col gap-1">
             <h2 className={cn(titleStyle, 'm-0! text-[18px]!')}>{title}</h2>
@@ -193,8 +185,8 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
                 className={cn(
                   'flex items-center gap-1 rounded-[4px] px-2 py-0.5 text-[12px] font-medium [&_svg]:text-[14px]',
                   isEnabled
-                    ? 'bg-[rgb(76_175_80/20%)] text-[#4caf50]'
-                    : 'bg-[rgb(158_158_158/20%)] text-[#9e9e9e]',
+                    ? 'bg-success/15 text-foreground [&_svg]:text-success'
+                    : 'bg-muted text-muted-foreground',
                 )}
               >
                 {isEnabled ? <CircleCheckIcon /> : <CircleXIcon />}
@@ -211,7 +203,7 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
           type="button"
           onClick={onClose}
           aria-label={t('common.actions.close')}
-          className="flex cursor-pointer items-center justify-center rounded-[8px] border-0 bg-transparent p-2 text-[24px] text-inherit transition-[background] duration-200 hover:bg-black/5 dark:hover:bg-white/10"
+          className={closeButton}
         >
           <XIcon />
         </button>
@@ -219,7 +211,7 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
 
       <div className="flex flex-col gap-5 p-5">
         {!ready && (
-          <div className="flex items-center gap-2 rounded-[8px] border border-solid border-[rgb(244_67_54/30%)] bg-[rgb(244_67_54/10%)] px-4 py-3 text-[14px] text-[#f44336] [&_svg]:shrink-0 [&_svg]:text-[20px]">
+          <div className="flex items-center gap-2 rounded-(--radius-control) bg-destructive/10 px-4 py-3 text-[14px] text-destructive ring-1 ring-destructive/30 [&_svg]:shrink-0 [&_svg]:text-[20px]">
             <TriangleAlertIcon />
 
             <span>

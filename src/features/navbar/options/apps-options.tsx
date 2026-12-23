@@ -1,9 +1,10 @@
-import { PlusIcon } from 'lucide-react';
+import { LayoutGridIcon, PlusIcon } from 'lucide-react';
 import { useState } from 'react';
 
 import { AddModal } from '@/components/modals/add-modal';
 import { Group } from '@/components/settings/group';
 import { Button } from '@/components/ui/button';
+import { EmptyState } from '@/components/ui/empty-state';
 import { Modal } from '@/components/ui/modal';
 import { useT } from '@/lib/i18n';
 import { setSetting, useSetting } from '@/lib/settings';
@@ -15,7 +16,7 @@ import type { AppLink } from '@/features/navbar/settings';
 import { QuickLink } from '@/features/quicklinks/options/quicklink';
 import { postEvent } from '@/features/stats/api/stats';
 
-export function AppsOptions({ appsEnabled }: { appsEnabled: boolean }) {
+export function AppsOptions() {
   const t = useT();
   const links = useSetting('navbar.apps.links');
 
@@ -83,8 +84,6 @@ export function AppsOptions({ appsEnabled }: { appsEnabled: boolean }) {
     <>
       <Group
         title={t('navbar.widget.apps.title')}
-        description={t('navbar.settings.apps.description')}
-        inactive={!appsEnabled}
         action={
           <Button
             onClick={() => setAdding(true)}
@@ -93,15 +92,22 @@ export function AppsOptions({ appsEnabled }: { appsEnabled: boolean }) {
           />
         }
       >
-        {links.length > 0 &&
-          links.map((link) => (
-            <QuickLink
-              key={link.key}
-              item={link}
-              startEditLink={() => setEditing(link)}
-              deleteLink={deleteLink}
-            />
-          ))}
+        {links.length === 0 && (
+          <EmptyState
+            icon={<LayoutGridIcon />}
+            title={t('navbar.widget.apps.empty')}
+            description={t('message.settings.empty.description')}
+          />
+        )}
+
+        {links.map((link) => (
+          <QuickLink
+            key={link.key}
+            item={link}
+            startEditLink={() => setEditing(link)}
+            deleteLink={deleteLink}
+          />
+        ))}
       </Group>
 
       <Modal

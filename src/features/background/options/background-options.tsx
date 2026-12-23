@@ -3,7 +3,6 @@ import { toast } from 'sonner';
 import { navigate } from 'wouter/use-hash-location';
 import { useStore } from 'zustand';
 
-import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Group } from '@/components/settings/group';
 import { Header } from '@/components/settings/header';
 import { ReportButton } from '@/components/settings/report-button';
@@ -13,16 +12,17 @@ import { useSetting } from '@/lib/settings';
 
 import { ColourSettings } from '@/features/background/options/colour';
 import { CustomSettings } from '@/features/background/options/custom';
+import { BackgroundPreview } from '@/features/background/options/sections/background-preview';
 import {
   DisplaySettings,
   FrequencyRow,
 } from '@/features/background/options/sections/display-settings';
 import { EffectsSettings } from '@/features/background/options/sections/effects-settings';
-import { sourceItems } from '@/features/background/options/sections/items';
 import {
   SourceSection,
   type PhotoPack,
 } from '@/features/background/options/sections/source-section';
+import { SourceTiles } from '@/features/background/options/sections/source-tiles';
 import { backgroundState } from '@/features/background/state';
 import { uninstall } from '@/features/marketplace/api/uninstall';
 import { useInstalled } from '@/features/marketplace/library';
@@ -41,13 +41,14 @@ export function BackgroundOptions({
   const packCache = useStore(backgroundState, (state) => state.packCache);
 
   const packs = useInstalled().filter((item) => item.type === 'photos') as PhotoPack[];
-  const marketplaceEnabled = packs.length > 0;
+  const usingImage = !generated.includes(backgroundType);
+  const managing = currentSubSection === 'source';
 
   useEffect(() => {
-    if (generated.includes(backgroundType) && currentSubSection !== 'source') {
-      onSubSectionChange('source', sectionName);
+    if (managing && !usingImage) {
+      onSubSectionChange(null, sectionName);
     }
-  }, [backgroundType, currentSubSection, onSubSectionChange, sectionName]);
+  }, [managing, usingImage, onSubSectionChange, sectionName]);
 
   const removePack = (type: string, name: string) => {
     uninstall(type, name);
@@ -66,45 +67,31 @@ export function BackgroundOptions({
     );
   };
 
-  const sourceSettings = () => {
-    if (backgroundType === 'custom') {
-      return <CustomSettings />;
-    }
-
-    if (backgroundType === 'colour') {
-      return <ColourSettings />;
-    }
-
-    return null;
-  };
-
-  const usingImage = !generated.includes(backgroundType);
-  const showEffects = backgroundType === 'custom' || marketplaceEnabled;
-
-  if (currentSubSection === 'source') {
+  if (managing && usingImage) {
     return (
       <>
         <Header title={t('background.settings.source.title')} />
 
-        <SourceSection
-          backgroundType={backgroundType}
-          marketplaceEnabled={marketplaceEnabled}
-          packs={packs}
-          photoCount={photoCount()}
-          onUninstall={removePack}
-          onGetMore={() => navigate('/discover/photo_packs')}
-          onOpen={(pack) => {
-            navigate(`/discover/item/${pack.id || pack.name}`);
-            postEvent('marketplace', 'ItemPage viewed');
-          }}
-        />
-
-        {sourceSettings()}
+        {backgroundType === 'custom' ? (
+          <CustomSettings />
+        ) : (
+          <SourceSection
+            packs={packs}
+            photoCount={photoCount()}
+            onUninstall={removePack}
+            onGetMore={() => navigate('/discover/photo_packs')}
+            onOpen={(pack) => {
+              navigate(`/discover/item/${pack.id || pack.name}`);
+              postEvent('marketplace', 'ItemPage viewed');
+            }}
+          />
+        )}
       </>
     );
   }
 
   const title = t('background.settings.title');
+  const manage = () => onSubSectionChange('source', sectionName);
 
   return (
     <>
@@ -112,26 +99,38 @@ export function BackgroundOptions({
         <ReportButton title={title} />
       </Header>
 
+      <BackgroundPreview />
+
       <Group>
-        <Row
-          title={t('background.settings.source.title')}
-          description={t('background.settings.source.description')}
-          onClick={() => onSubSectionChange('source', sectionName)}
-        >
-          <Dropdown
-            label={t('background.settings.type.title')}
-            name="background.type"
-            items={sourceItems(t, marketplaceEnabled || backgroundType === 'photo_pack')}
-          />
+        <Row stacked title={t('background.settings.source.title')}>
+          <SourceTiles hasPacks={packs.length > 0 || backgroundType === 'photo_pack'} />
         </Row>
 
-        {showEffects && <FrequencyRow />}
+        {backgroundType === 'photo_pack' && (
+          <Row
+            title={t('background.settings.installed_packs')}
+            description={`${t('background.settings.source.pack_count', { count: packs.length })}, ${t('background.settings.source.photo_count', { count: photoCount() })}`}
+            onClick={manage}
+          />
+        )}
+
+        {backgroundType === 'custom' && (
+          <Row
+            title={t('background.settings.source.custom.title')}
+            description={t('background.settings.source.custom.manage')}
+            onClick={manage}
+          />
+        )}
+
+        {backgroundType !== 'colour' && <FrequencyRow />}
       </Group>
 
-      {showEffects && (
+      {backgroundType === 'colour' && <ColourSettings />}
+
+      {usingImage && (
         <>
           <EffectsSettings />
-          <DisplaySettings usingImage={usingImage} />
+          <DisplaySettings />
         </>
       )}
     </>

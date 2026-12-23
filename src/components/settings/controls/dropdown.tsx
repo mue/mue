@@ -5,12 +5,7 @@ import { Select } from 'radix-ui';
 import { useState } from 'react';
 
 import { Combobox, ComboboxOption } from '@/components/settings/controls/combobox';
-import {
-  announce,
-  defaultOf,
-  useControl,
-  type ControlProps,
-} from '@/components/settings/controls/control';
+import { defaultOf, useControl, type ControlProps } from '@/components/settings/controls/control';
 import {
   menuCheck,
   menuChevron,
@@ -39,7 +34,6 @@ export function Dropdown({
   name,
   label,
   items,
-  element,
   onChange,
   disabled,
   searchable,
@@ -70,7 +64,6 @@ export function Dropdown({
     setOpen(false);
     setCurrent(next);
     onChange?.(next);
-    announce(element);
   };
 
   const content = (item: Item) => {

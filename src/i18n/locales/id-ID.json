@@ -61,7 +61,6 @@
       "download": "Unduh",
       "downloads": "Unduhan",
       "exclude": {
-        "question": "Apakah Anda yakin tidak ingin melihat gambar ini lagi?\nCatatan: jika Anda tidak menyukai gambar \"{category}\", Anda dapat membatalkan pilihan kategori di setelan sumber latar belakang.",
         "title": "Jangan tampilkan lagi"
       },
       "likes": "Suka",
@@ -250,21 +249,10 @@
       "contact": {
         "title": "Hubungi Kami"
       },
-      "contributors": "Kontributor",
-      "no_supporters": "Mue belum punya suporter saat ini.",
-      "photographers": "Fotografer",
-      "resources_used": {
-        "title": "Resources yang kami gunakan"
-      },
-      "support": {
-        "title": "Dukung Mue"
-      },
-      "supporters": "Suporter",
       "title": "Tentang Mue",
       "version": {
         "checking_update": "Periksa pembaruan",
         "error": {
-          "description": "Muncul galat saat mencoba mendapatkan informasi pembaruan. Harap coba lagi nanti.",
           "title": "Gagal mendapatkan informasi pembaruan"
         },
         "no_update": "Tidak ada pembaruan",
@@ -278,9 +266,6 @@
         "title": "CSS Kustom"
       },
       "customisation": "Kustomisasi",
-      "data": {
-        "description": "Choose whether to export your Mue settings to your computer, import an existing settings file, or reset your settings to their default values"
-      },
       "experimental_warning": "Harap diperhatikan bahwa tim Mue tidak menyediakan dukungan jika Anda mengaktifkan mode experimental. Harap nonaktifkan terlebih dahulu dan lihat apabila kendala Anda masih terjadi sebelum menghubungi kami.",
       "offline_mode": {
         "title": "Mode Luring"
@@ -296,8 +281,7 @@
       "timezone": {
         "automatic": "Otomatis",
         "title": "Zona Waktu"
-      },
-      "title": "Lanjutan"
+      }
     },
     "appearance": {
       "accessibility": {
@@ -329,7 +313,6 @@
       "title": "Bahasa"
     },
     "reminder": {
-      "message": "Agar semua perubahan dapat diterapkan, harap muat ulang halaman ini",
       "title": "PERHATIAN"
     }
   },

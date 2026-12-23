@@ -1,14 +1,25 @@
 import { nth } from '@/utils/date';
 import { formatDigits, formatPercentage } from '@/utils/format-number';
 
-export type ClockSettings = { timeformat: string; zero: boolean; seconds: boolean };
+export type ClockSettings = {
+  timeformat: string;
+  zero: boolean;
+  seconds: boolean;
+  locale?: string | null;
+};
 
 export type ClockParts = { hour: string; minute: string; second: string; ampm: string };
 
 const pad = (value: number) => String(value).padStart(2, '0');
-const digits = (value: string) => [...value].map((digit) => formatDigits(digit)).join('');
 
-export function clockParts(now: Date, { timeformat, zero, seconds }: ClockSettings): ClockParts {
+export function clockParts(
+  now: Date,
+  { timeformat, zero, seconds, locale = null }: ClockSettings,
+): ClockParts {
+  const digits = (value: string) => {
+    return [...value].map((digit) => formatDigits(digit, locale)).join('');
+  };
+
   const twelveHour = timeformat !== 'twentyfourhour';
   let hours = now.getHours();
 
@@ -17,7 +28,7 @@ export function clockParts(now: Date, { timeformat, zero, seconds }: ClockSettin
   }
 
   return {
-    hour: zero ? digits(pad(hours)) : formatDigits(hours),
+    hour: zero ? digits(pad(hours)) : formatDigits(hours, locale),
     minute: digits(pad(now.getMinutes())),
     second: seconds ? digits(pad(now.getSeconds())) : '',
     ampm: twelveHour ? (now.getHours() > 11 ? 'PM' : 'AM') : '',
@@ -28,8 +39,8 @@ export function clockText({ hour, minute, second }: ClockParts) {
   return `${hour}:${minute}${second ? `:${second}` : ''}`;
 }
 
-export function dayPercentage(now: Date) {
-  return formatPercentage(now.getHours() / 24);
+export function dayPercentage(now: Date, locale: string | null) {
+  return formatPercentage(now.getHours() / 24, locale);
 }
 
 export type DateSettings = {

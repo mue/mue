@@ -36,27 +36,33 @@ const openDiscover = async (page: Page) => {
   );
 
   await page.getByRole('button', { name: 'Settings' }).click();
-  await page.locator('.modalTopBar').getByRole('button', { name: 'Discover' }).last().click();
+  await sidebar(page, 'Discover').click();
 };
 
 const sidebar = (page: Page, name: string) => {
   return page.locator('.modalSidebar').getByRole('button', { name, exact: true });
 };
 
-test('switches settings sections from the sidebar and the back arrow', async ({ page }) => {
+const category = (page: Page, name: string) => {
+  return page.locator('.modalTabContent').getByRole('button', { name, exact: true });
+};
+
+test('switches settings sections from the sidebar and leaves a page with the back arrow', async ({
+  page,
+}) => {
   await openWith(page, ready);
   await page.getByRole('button', { name: 'Settings' }).click();
-  const content = page.locator('.modalTabContent');
 
-  for (const name of ['Background', 'Navbar', 'Language']) {
+  for (const name of ['Background', 'Appearance', 'Widgets']) {
     await sidebar(page, name).click();
     await expect(page).toHaveURL(new RegExp(`#/settings/${name.toLowerCase()}$`));
-    await expect(content).toContainText(name);
+    await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
   }
 
+  await page.locator('.modalTabContent').getByRole('button', { name: 'Navbar' }).last().click();
+  await expect(page.getByRole('heading', { name: 'Navbar', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Navigate back' }).click();
-  await expect(page).toHaveURL(/#\/settings\/navbar$/);
-  await expect(content).toContainText('Navbar');
+  await expect(page).toHaveURL(/#\/settings\/widgets$/);
 });
 
 test('goes back through the marketplace one page at a time', async ({ page }) => {
@@ -65,7 +71,7 @@ test('goes back through the marketplace one page at a time', async ({ page }) =>
 
   await expect(heading).toContainText('type=all');
 
-  await sidebar(page, 'Quote packs').click();
+  await category(page, 'Quote packs').click();
   await expect(heading).toContainText('type=quote_packs');
 
   await page.frameLocator('iframe').getByRole('link', { name: 'Open pack' }).click();
@@ -81,7 +87,7 @@ test('goes back through the marketplace one page at a time', async ({ page }) =>
   await expect(heading).toContainText('type=all');
 });
 
-test('leaves an open marketplace item from the sidebar', async ({ page }) => {
+test('leaves an open marketplace item from the categories', async ({ page }) => {
   await openDiscover(page);
 
   const heading = page.frameLocator('iframe').locator('h1');
@@ -90,7 +96,7 @@ test('leaves an open marketplace item from the sidebar', async ({ page }) => {
   await expect(heading).toContainText('/marketplace/packs/abc');
   await expect(page).toHaveURL(/#\/discover\/item\/abc$/);
 
-  await sidebar(page, 'All').click();
+  await category(page, 'All').click();
   await expect(page).toHaveURL(/#\/discover\/all$/);
   await expect(heading).toContainText('type=all');
 });

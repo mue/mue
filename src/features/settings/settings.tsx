@@ -1,11 +1,23 @@
-import { Suspense, lazy, type ComponentProps, type ComponentType } from 'react';
+import { useEffect } from 'react';
+import { navigate } from 'wouter/use-hash-location';
 
-import { searchText, useT, type TranslationKey } from '@/lib/i18n';
+import type { LazyPage } from '@/lib/lazy-page';
+import { preloadPages } from '@/lib/preload-pages';
 
-import { TabPanel, Tabs } from '@/features/main-modal/components/tabs';
-import { settingsSectionKey } from '@/features/main-modal/tab-config';
-import { SettingsLoader } from '@/features/settings/settings-loader';
-import { WIDGET_TYPE_NAMES } from '@/features/widgets/widget-types';
+import { Page } from '@/features/main-modal/components/page';
+import {
+  About,
+  AppearanceOptions,
+  BackgroundOptions,
+  Changelog,
+  ExperimentalOptions,
+  GeneralOptions,
+  LanguageOptions,
+  NavbarOptions,
+  Stats,
+  WidgetsSection,
+} from '@/features/settings/section-pages';
+import { widgetPages } from '@/features/widgets/options/widget-options';
 
 export type SectionProps = {
   currentSubSection?: string | null;
@@ -13,98 +25,48 @@ export type SectionProps = {
   sectionName: string;
 };
 
-const page =
-  'mx-auto box-border flex min-h-full w-full shrink-0 max-w-[860px] animate-[fadeIn_0.2s_ease-out_both] flex-col gap-6 pb-6';
+const page = 'mx-auto box-border flex min-h-full w-full shrink-0 max-w-[860px] flex-col gap-6 pb-6';
 
 const fullPage = '-mx-8 -mt-6 -mb-8 h-[calc(100%+3.5rem)]';
 
-type Props = Omit<ComponentProps<typeof Tabs>, 'children'> & Omit<SectionProps, 'sectionName'>;
+const sections: Record<string, LazyPage<SectionProps>> = {
+  widgets: WidgetsSection,
+  background: BackgroundOptions,
+  appearance: AppearanceOptions,
+  general: GeneralOptions,
+  stats: Stats,
+  about: About,
+};
 
-const NavbarOptions = lazy(() =>
-  import('@/features/navbar/options/navbar-options').then((m) => ({ default: m.NavbarOptions })),
-);
+const subPages: Record<string, LazyPage<SectionProps>> = {
+  'widgets/navbar': NavbarOptions,
+  'general/language': LanguageOptions,
+  'general/experimental': ExperimentalOptions,
+  'about/changelog': Changelog,
+};
 
-const BackgroundOptions = lazy(() =>
-  import('@/features/background/options/background-options').then((m) => ({
-    default: m.BackgroundOptions,
-  })),
-);
+const openSubSection = (subSection: string | null, sectionName: string) => {
+  navigate(`/settings/${sectionName}${subSection ? `/${subSection}` : ''}`);
+};
 
-const Stats = lazy(() =>
-  import('@/features/stats/options/stats-options').then((m) => ({ default: m.Stats })),
-);
+type Props = { section: string; subSection: string | null };
 
-const About = lazy(() =>
-  import('@/features/settings/sections/about').then((m) => ({ default: m.About })),
-);
+function Settings({ section, subSection }: Props) {
+  useEffect(() => {
+    preloadPages([...Object.values(sections), ...Object.values(subPages), ...widgetPages]);
+  }, []);
 
-const AdvancedOptions = lazy(() =>
-  import('@/features/settings/sections/advanced').then((m) => ({ default: m.AdvancedOptions })),
-);
-
-const AppearanceOptions = lazy(() =>
-  import('@/features/settings/sections/appearance').then((m) => ({ default: m.AppearanceOptions })),
-);
-
-const Changelog = lazy(() =>
-  import('@/features/settings/sections/changelog').then((m) => ({ default: m.Changelog })),
-);
-
-const ExperimentalOptions = lazy(() =>
-  import('@/features/settings/sections/experimental').then((m) => ({
-    default: m.ExperimentalOptions,
-  })),
-);
-
-const LanguageOptions = lazy(() =>
-  import('@/features/settings/sections/language').then((m) => ({ default: m.LanguageOptions })),
-);
-
-const WidgetsSection = lazy(() =>
-  import('@/features/widgets/options/widgets-section').then((m) => ({ default: m.WidgetsSection })),
-);
-
-const sections: { label: TranslationKey; name: string; component: ComponentType<SectionProps> }[] =
-  [
-    { label: 'widgets.settings.title', name: 'widgets', component: WidgetsSection },
-    { label: 'background.settings.title', name: 'background', component: BackgroundOptions },
-    { label: 'navbar.settings.title', name: 'navbar', component: NavbarOptions },
-    { label: 'settings.appearance.title', name: 'appearance', component: AppearanceOptions },
-    { label: 'settings.language.title', name: 'language', component: LanguageOptions },
-    { label: 'settings.advanced.title', name: 'advanced', component: AdvancedOptions },
-    { label: 'stats.settings.title', name: 'stats', component: Stats },
-    { label: 'settings.experimental.title', name: 'experimental', component: ExperimentalOptions },
-    { label: 'settings.changelog.title', name: 'changelog', component: Changelog },
-    { label: 'settings.about.title', name: 'about', component: About },
-  ];
-
-function Settings({ currentSubSection, onSubSectionChange, ...tabs }: Props) {
-  const t = useT();
-
-  const keywords = (name: string) => {
-    return name === 'widgets'
-      ? ['common.appearance', ...WIDGET_TYPE_NAMES.map(settingsSectionKey)]
-          .map(searchText)
-          .join(' ')
-      : searchText(settingsSectionKey(name));
-  };
+  const path = `${section}/${subSection}`;
+  const Section = subPages[path] ?? sections[section] ?? WidgetsSection;
 
   return (
-    <Tabs {...tabs}>
-      {sections.map(({ label, name, component: Section }) => (
-        <TabPanel key={name} label={t(label)} name={name} keywords={keywords(name)}>
-          <Suspense fallback={<SettingsLoader />}>
-            <div className={name === 'changelog' ? fullPage : page}>
-              <Section
-                currentSubSection={currentSubSection}
-                onSubSectionChange={onSubSectionChange}
-                sectionName={name}
-              />
-            </div>
-          </Suspense>
-        </TabPanel>
-      ))}
-    </Tabs>
+    <Page key={section} path={subSection} className={path === 'about/changelog' ? fullPage : page}>
+      <Section
+        currentSubSection={subSection}
+        onSubSectionChange={openSubSection}
+        sectionName={section}
+      />
+    </Page>
   );
 }
 

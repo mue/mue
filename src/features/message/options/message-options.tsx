@@ -7,7 +7,6 @@ import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { useT } from '@/lib/i18n';
 import { useSetting, useSettingActions } from '@/lib/settings';
-import { showReminder } from '@/lib/ui';
 
 import { WidgetHeader } from '@/features/widgets/options/widget-header';
 
@@ -21,7 +20,6 @@ export function MessageOptions() {
 
   const edit = (index: number, text: string) => {
     save(messages.map((message, position) => (position === index ? text : message)));
-    showReminder();
   };
 
   return (

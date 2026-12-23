@@ -4,6 +4,7 @@ import { cn } from 'cn';
 import { useEffect, useState } from 'react';
 
 import { Group } from '@/components/settings/group';
+import { useNumberLocale } from '@/hooks/use-number-locale';
 import { useT } from '@/lib/i18n';
 import { formatNumber } from '@/utils/format-number';
 
@@ -114,9 +115,11 @@ function HourChart({ events }: { events: StatsEvent[] }) {
 }
 
 function Figure({ label, value }: { label: string; value: number }) {
+  const locale = useNumberLocale();
+
   return (
     <div className="flex flex-col gap-1 bg-card px-5 py-4">
-      <span className="text-[20px] leading-none font-semibold">{formatNumber(value)}</span>
+      <span className="text-[20px] leading-none font-semibold">{formatNumber(value, locale)}</span>
       <span className="text-[13px] leading-tight text-muted-foreground">{label}</span>
     </div>
   );

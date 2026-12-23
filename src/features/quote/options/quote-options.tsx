@@ -56,23 +56,17 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
         <WidgetAppearance widget="quote" />
 
         <Group title={t('quote.settings.author')}>
-          <SwitchRow
-            name="quote.authorDetails"
-            title={t('quote.settings.author_details')}
-            element=".other"
-          />
+          <SwitchRow name="quote.authorDetails" title={t('quote.settings.author_details')} />
 
           <SwitchRow
             name="quote.authorLink"
             title={t('quote.settings.author_link')}
-            element=".other"
             disabled={!authorDetails}
           />
 
           <SwitchRow
             name="quote.authorImage"
             title={t('quote.settings.author_img')}
-            element=".other"
             disabled={!authorDetails}
           />
         </Group>

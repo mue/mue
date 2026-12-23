@@ -51,7 +51,6 @@
         },
         "custom_background": "Pielāgots fons",
         "custom_colour": "Pielāgota fona krāsa",
-        "description": "Izvēlieties, no kurienes iegūt fona attēlus",
         "disabled": "Atspējots",
         "drop_to_upload": "Nometiet, lai augšupielādētu",
         "formats": "Pieejamie formāti: {list}",
@@ -90,7 +89,6 @@
       "download": "Lejupielādēt",
       "downloads": "Lejupielādes",
       "exclude": {
-        "question": "Vai tiešām nevēlaties vairs redzēt šo attēlu?\nPiezīme: ja jums nepatīk \"{category}\" attēli, varat atcelt šīs kategorijas izvēli fona avota iestatījumos.",
         "title": "Nerādīt vairs"
       },
       "likes": "Patīk",
@@ -333,28 +331,18 @@
   "settings": {
     "about": {
       "contact": {
-        "form": "Forma",
         "title": "Sazināties ar mums"
       },
-      "contributors": "Atbalstītāji",
-      "curators": "Paplašinājumu veidotāji",
-      "no_supporters": "Pašlaik nav Mue atbalstītāju",
-      "photographers": "Fotogrāfi",
       "resources_used": {
-        "bg_images": "Bezsaistes fona attēli",
-        "title": "Izmantotie resursi"
+        "bg_images": "Bezsaistes fona attēli"
       },
       "support": {
-        "description": "Tā kā Mue ir pilnīgi bezmaksas, mēs paļaujamies uz ziedojumiem, lai segtu serveru rēķinus un finansētu izstrādi",
-        "donate": "Ziedot",
-        "title": "Atbalstīt Mue"
+        "donate": "Ziedot"
       },
-      "supporters": "Atbalstītāji",
       "title": "Par",
       "version": {
         "checking_update": "Pārbauda atjauninājumus",
         "error": {
-          "description": "Radās kļūda",
           "title": "Neizdevās iegūt atjauninājuma informāciju"
         },
         "no_update": "Nav pieejamu atjauninājumu",
@@ -370,7 +358,6 @@
       },
       "customisation": "Pielāgošana",
       "data": {
-        "description": "Pārvaldiet savus datus Mue.",
         "title": "Dati"
       },
       "experimental_warning": "Lūdzu, ņemiet vērā, ka Mue komanda nevar nodrošināt atbalstu, ja jums ir ieslēgts eksperimentālais režīms. Lūdzu, vispirms atspējojiet to un pārbaudiet, vai problēma joprojām pastāv, pirms sazināties ar atbalsta dienestu.",
@@ -395,8 +382,7 @@
         "automatic": "Automātiski",
         "description": "Izvēlieties laika joslu no saraksta, nevis automātisko noklusējumu no jūsu datora",
         "title": "Laika josla"
-      },
-      "title": "Papildu"
+      }
     },
     "appearance": {
       "accessibility": {
@@ -455,7 +441,6 @@
       "title": "Valoda"
     },
     "reminder": {
-      "message": "Lai visas izmaiņas stātos spēkā, lapa ir jāatsvaidzina.",
       "title": "PAZIŅOJUMS"
     }
   },

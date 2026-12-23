@@ -139,10 +139,7 @@ export function applySettings(state: Settings = settingsStore.getState()) {
 
 export function loadSettings() {
   applySettings();
-
-  if (settingsStore.getState().experimental.enabled) {
-    ExperimentalInit();
-  }
+  ExperimentalInit();
 
   console.log(`
   █████████████████████████████████████████████████████████████

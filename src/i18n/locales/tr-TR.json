@@ -52,7 +52,6 @@
         },
         "custom_background": "Özel arka plan görseli",
         "custom_colour": "Özel Arka Plan Rengi",
-        "description": "Arka plan görüntülerinin nereden alınacağını seçin.",
         "disabled": "Kullanılamaz",
         "drop_to_upload": "Yüklemek için bırakın",
         "formats": "Kullanılabilir formatlar: {list}",
@@ -91,7 +90,6 @@
       "download": "İndir",
       "downloads": "İndirilenler",
       "exclude": {
-        "question": "Bu görseli tekrar görmek istemediğinize emin misiniz?\nNot: \"{category}\" kategorisine ait görselleri beğenmediyseniz, arka plan kaynağı ayarlarından kategorinin seçimini kaldırabilirsiniz.",
         "title": "Tekrar Gösterme"
       },
       "likes": "Beğeni",
@@ -336,25 +334,16 @@
       "contact": {
         "title": "Bize Ulaşın"
       },
-      "contributors": "Katkıda Bulunanlar",
-      "curators": "Eklenti Oluşturucular",
-      "no_supporters": "Şu anda Mue destekçisi yok",
-      "photographers": "Fotoğrafçılar",
       "resources_used": {
-        "bg_images": "Çevrimdışı Arka Plan Resim İçerikleri",
-        "title": "Kullanılan Kaynaklar"
+        "bg_images": "Çevrimdışı Arka Plan Resim İçerikleri"
       },
       "support": {
-        "description": "Mue tamamen ücretsiz olduğu için, sunucu faturalarını karşılamak ve geliştirme masraflarını finanse etmek için bağışları kullanıyoruz.",
-        "donate": "Bağış Yap",
-        "title": "Mue Destek"
+        "donate": "Bağış Yap"
       },
-      "supporters": "Destekleyenler",
       "title": "Hakkında",
       "version": {
         "checking_update": "Güncellemeleri Kontrol Et",
         "error": {
-          "description": "Bir hata oluştu",
           "title": "Güncelleme bilgisi alınamadı"
         },
         "no_update": "En Güncel Sürümdesiniz",
@@ -370,7 +359,6 @@
       },
       "customisation": "Özelleştirme",
       "data": {
-        "description": "Mue'daki verilerinizi yönetin.",
         "title": "Verileriniz"
       },
       "experimental_warning": "Deneysel modunuz açıksa Mue ekibinin destek sağlayamadığını lütfen unutmayın. Lütfen önce devre dışı bırakın ve desteğe başvurmadan önce sorunun devam edip etmediğini görün.",
@@ -395,8 +383,7 @@
         "automatic": "Otomatik",
         "description": "Bilgisayarınızdan otomatik varsayılan yerine listeden bir saat dilimi seçin.",
         "title": "Saat Dilimi"
-      },
-      "title": "Gelişmiş"
+      }
     },
     "appearance": {
       "accessibility": {
@@ -455,7 +442,6 @@
       "title": "Dil"
     },
     "reminder": {
-      "message": "Tüm değişikliklerin gerçekleşmesi için sayfanın yenilenmesi gerekir.",
       "title": "BİLDİRİM"
     }
   },

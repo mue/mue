@@ -24,7 +24,6 @@
       "download": "下載",
       "downloads": "下載",
       "exclude": {
-        "question": "你確定你不想再次看到此影像嗎？\n注意：如果你不喜歡「{category}」影像，你可以在背景來源設定中取消選擇該類別。",
         "title": "不要再顯示"
       },
       "likes": "喜歡",
@@ -130,7 +129,6 @@
       "report_issue": "報告問題"
     },
     "reminder": {
-      "message": "為了使所有變更生效，必須重新整理頁面。",
       "title": "注意"
     }
   },

@@ -4,7 +4,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { toast } from 'sonner';
 
-import { subtitleStyle } from '@/components/classes';
+import { cardGrid, subtitleStyle } from '@/components/classes';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Group } from '@/components/settings/group';
 import { SwitchRow } from '@/components/settings/row';
@@ -325,7 +325,7 @@ export function CustomSettings() {
 
         <div className="min-h-[200px]">
           {sorted.length > 0 ? (
-            <div className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-4">
+            <div className={cardGrid}>
               {sorted.map((bg, position) => (
                 <CustomBackgroundCard
                   key={bg.id}

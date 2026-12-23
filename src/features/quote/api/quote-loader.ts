@@ -4,6 +4,7 @@ import { getSetting } from '@/lib/settings';
 import { getLibrary, isPackEnabled } from '@/features/marketplace/library';
 import { fetchAuthorFromWikidata } from '@/features/quote/api/wikidata-author-fetcher';
 import offlineQuotes from '@/features/quote/offline-quotes.json';
+import type { CustomQuote } from '@/features/quote/settings';
 import { quoteSlot, quoteState, setQuoteSlot } from '@/features/quote/state';
 
 export type AuthorData = {
@@ -89,6 +90,12 @@ export function withAuthor(quote: QuoteData, author: AuthorData | undefined): Qu
   return { ...quote, ...author, authorimg: quote.fallbackauthorimg, authorimglicense: null };
 }
 
+const toCustomQuote = ({ quote, author }: CustomQuote): QuoteData => ({
+  quote: `"${quote}"`,
+  author: author || 'Unknown',
+  needsAuthorData: true,
+});
+
 export function selectQuote(scope: string | null = null): QuoteData {
   if (getSetting('quote.type', scope) === 'custom') {
     const valid = getSetting('quote.custom', scope).filter((quote) => quote.quote.trim() !== '');
@@ -97,13 +104,7 @@ export function selectQuote(scope: string | null = null): QuoteData {
       return { noQuote: true };
     }
 
-    const selected = pickFresh(valid);
-
-    return {
-      quote: `"${selected.quote}"`,
-      author: selected.author || 'Unknown',
-      needsAuthorData: true,
-    };
+    return toCustomQuote(pickFresh(valid));
   }
 
   if (getSetting('app.offlineMode')) {
@@ -145,4 +146,28 @@ export function loadQuote(scope: string | null = null) {
 
   setQuoteSlot(scope, { current: quote, startTime: Date.now() });
   return quote;
+}
+
+export function editShownQuote(scope: string | null, previous: CustomQuote, next: CustomQuote) {
+  const { current, favourite } = quoteSlot(quoteState.getState(), scope);
+
+  if (favourite) {
+    return;
+  }
+
+  const shown = toCustomQuote(previous);
+
+  if (current?.quote !== shown.quote || current?.author !== shown.author) {
+    if (current?.noQuote) {
+      loadQuote(scope);
+    }
+
+    return;
+  }
+
+  if (next.quote.trim()) {
+    setQuoteSlot(scope, { current: toCustomQuote(next) });
+  } else {
+    loadQuote(scope);
+  }
 }

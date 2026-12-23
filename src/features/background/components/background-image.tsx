@@ -12,10 +12,11 @@ import type { PhotoInfo } from '@/features/background/media/transition';
 type Props = {
   ref: Ref<HTMLDivElement>;
   hidden: boolean;
+  ready: boolean;
   photoInfo?: PhotoInfo;
 };
 
-export function BackgroundImage({ ref, hidden, photoInfo }: Props) {
+export function BackgroundImage({ ref, hidden, ready, photoInfo }: Props) {
   const t = useT();
 
   const custom = useSetting('background.type') === 'custom';
@@ -51,6 +52,7 @@ export function BackgroundImage({ ref, hidden, photoInfo }: Props) {
         ref={ref}
         className={cn(
           'relative -z-2 h-screen bg-cover! bg-fixed! bg-center! bg-no-repeat! [zoom:100%]!',
+          ready ? 'page-fade' : 'opacity-0',
           hidden && 'hidden!',
         )}
       />

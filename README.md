@@ -68,7 +68,7 @@ Hot reload is available while coding.
   -v $(pwd):/app \
   -v dev-bun-app:/app/node_modules \
   mue-app
-` - run the container
+  ` - run the container
 
 Navigate to http://localhost:5173
 

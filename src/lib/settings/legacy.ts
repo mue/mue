@@ -434,7 +434,6 @@ export function fromLegacy(flat: Flat): StoredValues {
     'state:app': {
       showWelcome: flat.showWelcome !== 'false',
       defaultPacksPending: true,
-      sidebarCollapsed: flat.sidebarCollapsed === 'true',
       librarySort: flat.sortAddons || 'newest',
       libraryView: flat.addonsViewType === 'list' ? 'list' : 'grid',
     },

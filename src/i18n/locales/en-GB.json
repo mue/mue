@@ -12,10 +12,6 @@
     "extension_description": "Fast, open and free-to-use new tab page for modern browsers.",
     "loading": "Loading...",
     "name": "Mue",
-    "sidebar": {
-      "collapse": "Collapse sidebar",
-      "expand": "Expand sidebar"
-    },
     "tab_error": {
       "message": "Failed to load this component of Mue",
       "refresh": "Refresh",
@@ -66,6 +62,7 @@
         "refresh_photos": "Refresh photos",
         "required": "{field} is required"
       },
+      "show_another": "Show another background",
       "show_map": "Show location map on photo information if available",
       "source": {
         "add_background": "Add background",
@@ -82,13 +79,13 @@
         "collection_placeholder": "e.g. 123456, 654321",
         "custom": {
           "description": "Select images from your local computer",
+          "manage": "Add, sort and remove your images",
           "title": "Custom images"
         },
         "custom_background": "Custom background",
         "custom_colour": "Custom background colour",
         "delete": "Delete",
         "delete_selected": "Delete {count} selected",
-        "description": "Select where to get background images from",
         "deselect_all": "Deselect all",
         "disabled": "Disabled",
         "drop_to_upload": "Drop to upload",
@@ -161,6 +158,7 @@
         "options": {
           "custom_colour": "Custom colour/gradient",
           "custom_image": "Custom image",
+          "photo_pack": "Photo packs",
           "random_colour": "Random colour",
           "random_gradient": "Random gradient"
         },
@@ -174,7 +172,9 @@
       "download": "Download",
       "downloads": "Downloads",
       "exclude": {
-        "question": "Are you sure you don't want to see this image again?\nNote: if you don't like \"{category}\" images, you can deselect the category in the background source settings.",
+        "category": "Not keen on this kind of photo? You can turn off the \"{category}\" category.",
+        "choose_categories": "Choose categories",
+        "description": "Mue will skip this photo from now on and show you another one.",
         "title": "Don't show again"
       },
       "likes": "Likes",
@@ -246,11 +246,7 @@
     },
     "navigation": {
       "back": "Back",
-      "breadcrumb_navigation": "Breadcrumb navigation",
-      "forward": "Forward",
-      "navigate_back": "Navigate back",
-      "navigate_forward": "Navigate forward",
-      "navigate_to": "Navigate to {item}"
+      "navigate_back": "Navigate back"
     },
     "view_mode": {
       "options": {
@@ -365,15 +361,20 @@
     "library": {
       "added": "Added",
       "check_updates": "Check for updates",
-      "create": "Create",
       "empty": {
-        "description": "No addons are installed",
-        "title": "Empty"
+        "description": "Add photos, quotes and presets from the marketplace.",
+        "title": "No packs yet"
       },
-      "get_some": "Get some",
+      "get_some": "Browse the marketplace",
+      "no_results": {
+        "description": "Try a pack name or an author.",
+        "title": "No packs found"
+      },
       "no_updates": "No updates available",
       "recently_updated": "Recently updated",
       "remove_all": "Remove all addons",
+      "remove_all_confirm": "Every pack you have added will be removed, including sideloaded ones.",
+      "search": "Search packs or authors",
       "sideload": {
         "errors": {
           "invalid_photos": "Invalid photos object",
@@ -389,18 +390,25 @@
       "sort": {
         "options": {
           "name_asc": "Name (A-Z)",
-          "name_desc": "Name (Z-A)",
           "newest": "Recently added"
         },
         "title": "Sort"
       },
       "updates_available": "Updates available {amount}"
     },
+    "live": "Live feed",
     "offline": {
       "description": "Please connect to the internet",
       "title": "Looks like you're offline"
     },
-    "title": "Marketplace"
+    "setting_count_one": "{count} setting",
+    "setting_count_other": "{count} settings",
+    "title": "Marketplace",
+    "types": {
+      "photo_packs": "Photo pack",
+      "preset_settings": "Preset",
+      "quote_packs": "Quote pack"
+    }
   },
   "message": {
     "settings": {
@@ -661,20 +669,12 @@
   "settings": {
     "about": {
       "contact": {
-        "form": "Form",
         "title": "Contact us"
       },
-      "contributors": "Contributors",
       "copyright": "Copyright {startYear}-{currentYear}",
-      "curators": "Add-on creators",
-      "image_count_one": "{count} image",
-      "image_count_other": "{count} images",
       "license": "Licensed under the BSD-3-Clause License",
-      "no_supporters": "There are currently no Mue supporters",
-      "photographers": "Photographers",
       "resources_used": {
-        "bg_images": "Offline background images",
-        "title": "Resources used"
+        "bg_images": "Offline background images"
       },
       "social": {
         "discord": "Discord",
@@ -682,16 +682,12 @@
         "twitter": "X"
       },
       "support": {
-        "description": "As Mue is entirely free, we rely on donations to cover the server bills and fund development",
-        "donate": "Donate",
-        "title": "Support Mue"
+        "donate": "Donate"
       },
-      "supporters": "Supporters",
       "title": "About",
       "version": {
         "checking_update": "Checking for update",
         "error": {
-          "description": "An error occurred",
           "title": "Failed to get update information"
         },
         "no_update": "No update available",
@@ -702,30 +698,35 @@
     },
     "advanced": {
       "custom_css": {
-        "description": "Make Mue's styling customised to you with Cascading Style Sheets (CSS).",
+        "description": "Style Mue with your own CSS.",
         "title": "Custom CSS"
       },
       "customisation": "Customisation",
       "data": {
-        "description": "Manage your data on Mue.",
-        "export": "Save a copy of your settings to your computer",
-        "import": "Load your settings from a file you exported",
-        "reset": "Set everything back to how Mue started",
+        "backup": {
+          "description": "Save your settings, packs and stats to a file, or load them from one. Importing replaces what's here.",
+          "title": "Backup"
+        },
+        "reset": {
+          "description": "Set everything back to how Mue started.",
+          "title": "Reset Mue"
+        },
         "title": "Data"
       },
-      "experimental_warning": "Please note that the Mue team cannot provide support if you have experimental mode on. Please disable it first and see if the issue continues to occur before contacting support.",
+      "experimental_warning": "Adds a page of unfinished features. Turn this off and check if a problem still happens before contacting support.",
       "marketplace_img_proxy": {
-        "description": "Proxy marketplace and photo pack images through DuckDuckGo for enhanced privacy. Useful if Imgur is blocked in your region.",
+        "description": "Loads marketplace and photo pack images through DuckDuckGo for more privacy. Useful if Imgur is blocked in your region.",
         "title": "Use DuckDuckGo image proxy"
       },
       "offline_mode": {
-        "description": "When enabled, all requests to online services will be disabled.",
+        "description": "Stops all requests to online services.",
         "title": "Offline mode"
       },
       "preview_data_disabled": {
-        "description": "Data settings are disabled in preview mode. Please exit preview mode to use this feature.",
+        "description": "Exit preview mode to back up or reset your data.",
         "title": "Data settings disabled"
       },
+      "privacy": "Privacy",
       "reset": {
         "information": "This will delete all data. If you wish to keep your data and preferences, please export them first.",
         "question": "Do you want to reset Mue?",
@@ -736,15 +737,14 @@
         "title": "Sync settings"
       },
       "tab_name": {
-        "description": "Change the name of the tab that appears in your browser",
+        "description": "The name shown on the browser tab.",
         "title": "Tab name"
       },
       "timezone": {
         "automatic": "Automatic",
-        "description": "Choose a timezone from the list instead of the automatic default from your computer",
+        "description": "Set a time zone instead of using your computer's.",
         "title": "Time zone"
-      },
-      "title": "Advanced"
+      }
     },
     "appearance": {
       "accessibility": {
@@ -808,6 +808,7 @@
       "debug_hotkey": "Debug hotkey (Ctrl + #)",
       "debug_timeout": "Debug timeout",
       "developer": "Developer",
+      "open": "Experimental settings",
       "title": "Experimental",
       "toast": {
         "achievement": "Achievement unlocked toast",
@@ -817,8 +818,7 @@
       "warning": "These settings have not been fully tested/implemented and may not work correctly!"
     },
     "groups": {
-      "general": "General",
-      "tab": "Your tab"
+      "general": "General"
     },
     "header": {
       "hide": "Hide",
@@ -829,20 +829,25 @@
     },
     "language": {
       "add_translation": "Add translation",
-      "current": "Current",
+      "all": "All languages",
+      "complete": "Fully translated",
+      "example": "Example: {number}",
+      "improve": "Improve translation",
       "locale_formatting": "Format numbers for your language",
+      "missing": "Can't find your language?",
+      "missing_description": "Anyone can start a translation on Weblate.",
+      "no_results": "No languages found",
+      "no_results_description": "Check the spelling, or add a translation for it.",
+      "partial": "{percent} translated. The rest shows in English.",
       "quote": "Quote language",
       "search_placeholder": "Search languages...",
-      "title": "Language",
-      "use_system": "Use system language"
+      "starting": "Just getting started",
+      "starting_description": "Most of Mue will still show in English.",
+      "suggested": "From your browser",
+      "title": "Language"
     },
     "reminder": {
-      "message": "In order for all of the changes to take place, the page must be refreshed.",
       "title": "Notice"
-    },
-    "search": {
-      "empty": "No settings found",
-      "placeholder": "Search settings"
     }
   },
   "share": {
@@ -1116,7 +1121,6 @@
       },
       "deselect": "Deselect widget",
       "done": "Done",
-      "edit_button": "Edit button",
       "free": "Free",
       "height": "Height",
       "hint": "Drag a widget to move it, or click one to edit it. Hold Alt to move freely, without snapping or pushing.",
@@ -1144,6 +1148,8 @@
         "description": "Add one below to get started",
         "title": "No widgets on your page"
       },
+      "free": "Placed freely",
+      "reorder": "Reorder {name}",
       "title": "Widgets"
     }
   }

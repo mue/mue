@@ -1,11 +1,11 @@
-import { LayoutDashboardIcon, MoveIcon } from 'lucide-react';
-import { createElement, useEffect } from 'react';
+import { LayoutDashboardIcon, MenuIcon, MoveIcon } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { navigate } from 'wouter/use-hash-location';
 
 import { panelRows } from '@/components/classes';
 import { Group } from '@/components/settings/group';
 import { Header } from '@/components/settings/header';
-import { SortableRow } from '@/components/settings/sortable-row';
+import { Row } from '@/components/settings/row';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Sortable } from '@/components/ui/sortable';
@@ -13,14 +13,15 @@ import { useT } from '@/lib/i18n';
 
 import type { SectionProps } from '@/features/settings/settings';
 import { postEvent } from '@/features/stats/api/stats';
-import { columnOf, isSide, reorderWidgets, useShownWidgets } from '@/features/widgets/api/items';
+import { COLUMNS, inColumn, reorderWidgets, useShownWidgets } from '@/features/widgets/api/items';
 import { AddWidgetGrid } from '@/features/widgets/components/add-widget-grid';
 import { ANCHOR_KEYS } from '@/features/widgets/editor/anchor-keys';
 import { editorPath } from '@/features/widgets/editor/route';
 import { useWidgetActions } from '@/features/widgets/hooks';
+import { WidgetMap } from '@/features/widgets/options/widget-map';
 import { WidgetOptions } from '@/features/widgets/options/widget-options';
-import type { WidgetItem } from '@/features/widgets/settings';
-import { WIDGET_TYPES, useWidgetNames } from '@/features/widgets/widget-types';
+import { WidgetRow } from '@/features/widgets/options/widget-row';
+import { useWidgetNames } from '@/features/widgets/widget-types';
 
 export function WidgetsSection({
   currentSubSection,
@@ -31,6 +32,8 @@ export function WidgetsSection({
   const shown = useShownWidgets();
   const nameOf = useWidgetNames();
   const { remove } = useWidgetActions();
+
+  const [highlighted, setHighlighted] = useState<string | null>(null);
 
   const [id, subSection = null] = currentSubSection?.split('/') ?? [];
   const current = shown.find((item) => item.id === id);
@@ -54,18 +57,30 @@ export function WidgetsSection({
     );
   }
 
-  const placement = (item: WidgetItem) => {
-    const { position } = item;
-    const column = columnOf(item);
+  const groups = shown.filter(({ type }) => type === 'group');
 
-    if (!position && !isSide(column)) {
-      return t('widgets.editor.in_group', { name: nameOf(column) });
-    }
+  const sections = [
+    ...COLUMNS.map((side) => ({
+      key: side as string,
+      title: t(`widgets.editor.columns.${side}`),
+      items: inColumn(shown, side),
+      sortable: true,
+    })),
+    ...groups.map((group) => ({
+      key: group.id,
+      title: t('widgets.editor.in_group', { name: nameOf(group.id) }),
+      items: inColumn(shown, group.id),
+      sortable: true,
+    })),
+    {
+      key: 'free',
+      title: t('widgets.settings.free'),
+      items: shown.filter(({ position }) => position !== null),
+      sortable: false,
+    },
+  ].filter(({ items }) => items.length > 0);
 
-    return position
-      ? `${t(`widgets.editor.anchors.${ANCHOR_KEYS[position.anchor]}`)} • ${position.x}, ${position.y}`
-      : t(`widgets.editor.columns.${isSide(column) ? column : 'center'}`);
-  };
+  const open = (widget: string) => onSubSectionChange(widget, sectionName);
 
   return (
     <>
@@ -77,6 +92,8 @@ export function WidgetsSection({
         />
       </Header>
 
+      <WidgetMap highlighted={highlighted} onOpen={open} />
+
       {shown.length === 0 && (
         <EmptyState
           icon={<LayoutDashboardIcon />}
@@ -85,32 +102,51 @@ export function WidgetsSection({
         />
       )}
 
-      <Sortable
-        items={shown}
-        getId={(item) => item.id}
-        onChange={(next) => {
-          reorderWidgets(next);
-          postEvent('setting', 'Widget order');
-        }}
-      >
-        <ul className={panelRows}>
-          {shown.map((item) => (
-            <SortableRow
-              key={item.id}
-              id={item.id}
-              icon={createElement(WIDGET_TYPES[item.type].icon)}
-              title={nameOf(item.id)}
-              url={placement(item)}
-              onEdit={() => onSubSectionChange(item.id, sectionName)}
-              onRemove={() => remove(item.id)}
-            />
-          ))}
-        </ul>
-      </Sortable>
+      {sections.map(({ key, title, items, sortable }) => (
+        <section key={key} className="flex flex-col gap-2.5">
+          <Group title={title} />
+
+          <Sortable
+            items={items}
+            getId={(item) => item.id}
+            onChange={(next) => {
+              reorderWidgets(next);
+              postEvent('setting', 'Widget order');
+            }}
+          >
+            <ul className={panelRows}>
+              {items.map((item) => (
+                <WidgetRow
+                  key={item.id}
+                  item={item}
+                  name={nameOf(item.id)}
+                  placement={
+                    item.position
+                      ? t(`widgets.editor.anchors.${ANCHOR_KEYS[item.position.anchor]}`)
+                      : undefined
+                  }
+                  sortable={sortable && items.length > 1}
+                  onOpen={() => open(item.id)}
+                  onRemove={() => remove(item.id)}
+                  onHighlight={setHighlighted}
+                />
+              ))}
+            </ul>
+          </Sortable>
+        </section>
+      ))}
+
+      <Group>
+        <Row
+          icon={<MenuIcon />}
+          title={t('navbar.settings.title')}
+          onClick={() => open('navbar')}
+        />
+      </Group>
 
       <section className="flex flex-col gap-2.5">
         <Group title={t('widgets.settings.add')} />
-        <AddWidgetGrid onAdd={(added) => onSubSectionChange(added, sectionName)} />
+        <AddWidgetGrid onAdd={open} />
       </section>
     </>
   );

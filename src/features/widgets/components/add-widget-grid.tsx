@@ -1,5 +1,7 @@
+import { cn } from 'cn';
 import { createElement } from 'react';
 
+import { card } from '@/components/classes';
 import { useT } from '@/lib/i18n';
 
 import { useWidgetActions } from '@/features/widgets/hooks';
@@ -16,10 +18,14 @@ export function AddWidgetGrid({ onAdd }: { onAdd: (id: string) => void }) {
           key={type}
           type="button"
           onClick={() => onAdd(add(type))}
-          className="flex cursor-pointer flex-col items-center gap-2 rounded-[12px] border-0 bg-card px-2 py-4 text-[13px] font-medium text-foreground ring-1 ring-border transition-colors duration-150 [font-family:inherit] in-data-compact:gap-1.5 in-data-compact:px-1 in-data-compact:py-2.5 in-data-compact:text-[12px] hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring"
+          className={cn(
+            card,
+            'flex cursor-pointer flex-col items-center gap-2 border-0 px-2 py-4 text-[13px] font-medium [font-family:inherit] in-data-compact:gap-1.5 in-data-compact:px-1 in-data-compact:py-2.5 in-data-compact:text-[12px] focus-visible:ring-2 focus-visible:ring-ring',
+          )}
         >
           {createElement(WIDGET_TYPES[type].icon, {
-            className: 'text-[20px] text-muted-foreground',
+            className:
+              'text-[20px] text-muted-foreground transition-colors duration-150 group-hover/card:text-brand-ink',
           })}
           {t(WIDGET_TYPES[type].title)}
         </button>

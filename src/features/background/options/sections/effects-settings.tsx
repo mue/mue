@@ -1,11 +1,24 @@
-import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Slider } from '@/components/settings/controls/slider';
+import { Tiles } from '@/components/settings/controls/tiles';
 import { Group } from '@/components/settings/group';
 import { Row } from '@/components/settings/row';
 import { useT } from '@/lib/i18n';
-import { useSetting } from '@/lib/settings';
+import { setSetting, useSetting } from '@/lib/settings';
 
-import { filterItems } from '@/features/background/options/sections/items';
+import { Photo } from '@/features/background/components/photo';
+
+const FILTERS = {
+  none: 0,
+  grayscale: 100,
+  sepia: 100,
+  invert: 100,
+  saturate: 30,
+  contrast: 50,
+} as const;
+
+type Filter = keyof typeof FILTERS;
+
+const filterNames = Object.keys(FILTERS) as Filter[];
 
 function EffectRow({
   name,
@@ -15,8 +28,8 @@ function EffectRow({
   title: string;
 }) {
   return (
-    <Row title={title} reset={name}>
-      <Slider title={title} name={name} min={0} max={100} unit="%" element="#backgroundImage" />
+    <Row title={title} reset={name === 'background.filterAmount' ? undefined : name}>
+      <Slider title={title} name={name} min={0} max={100} unit="%" />
     </Row>
   );
 }
@@ -31,12 +44,23 @@ export function EffectsSettings() {
       <EffectRow name="background.blur" title={t('background.settings.effects.blur')} />
       <EffectRow name="background.brightness" title={t('background.settings.effects.brightness')} />
 
-      <Row title={filterTitle}>
-        <Dropdown
-          label={filterTitle}
+      <Row stacked title={filterTitle}>
+        <Tiles
           name="background.filter"
-          element="#backgroundImage"
-          items={filterItems(t)}
+          label={filterTitle}
+          onChange={(value) => setSetting('background.filterAmount', FILTERS[value as Filter])}
+          options={filterNames.map((value) => ({
+            value,
+            label:
+              value === 'none'
+                ? t('navbar.settings.refresh.options.none')
+                : t(`background.settings.effects.filters.options.${value}`),
+            preview: (
+              <Photo
+                filters={{ blur: 0, brightness: 100, filter: value, amount: FILTERS[value] }}
+              />
+            ),
+          }))}
         />
       </Row>
 

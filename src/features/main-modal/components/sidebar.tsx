@@ -1,0 +1,69 @@
+import { TabCount } from '@mue/ui/tabs';
+import { cn } from 'cn';
+import { navigate } from 'wouter/use-hash-location';
+
+import { useT } from '@/lib/i18n';
+
+import { SIDEBAR_GROUPS } from '@/features/main-modal/tab-config';
+import { useLibrary } from '@/features/marketplace/library';
+import { postEvent } from '@/features/stats/api/stats';
+
+export function Sidebar({ current }: { current: string }) {
+  const t = useT();
+  const installed = useLibrary((library) => library.installed.length);
+
+  const open = (name: string, path: string) => {
+    if (name !== current) {
+      postEvent('tab', `Opened ${name}`);
+    }
+
+    navigate(path, { replace: window.location.hash === `#${path}` });
+  };
+
+  return (
+    <nav
+      aria-label={t('app.tabs.settings')}
+      className="modalSidebar box-border flex h-full w-[200px] shrink-0 flex-col gap-3 overflow-x-hidden overflow-y-auto border-0 border-e border-solid border-border p-3 max-md:w-15"
+    >
+      {SIDEBAR_GROUPS.map((items, index) => (
+        <div
+          key={items[0]!.name}
+          className={cn(
+            'flex shrink-0 flex-col gap-0.5',
+            index === 1 && 'border-0 border-t border-solid border-border pt-3',
+            index === SIDEBAR_GROUPS.length - 1 && 'mt-auto',
+          )}
+        >
+          {items.map(({ name, path, label, icon: Icon }) => {
+            const active = name === current;
+
+            return (
+              <button
+                key={name}
+                type="button"
+                title={t(label)}
+                aria-current={active ? 'page' : undefined}
+                onClick={() => open(name, path)}
+                className={cn(
+                  'box-border flex h-9 w-full shrink-0 cursor-pointer items-center gap-3 rounded-[8px] border-0 px-2.5 text-start text-[14px] font-medium transition-colors duration-150 [font-family:inherit] focus-visible:ring-2 focus-visible:ring-ring',
+                  active
+                    ? 'bg-secondary text-foreground'
+                    : 'bg-transparent text-muted-foreground hover:text-foreground',
+                )}
+              >
+                <Icon className={cn('shrink-0 text-[17px]', active && 'text-brand-ink')} />
+                <span className="min-w-0 flex-1 truncate max-md:sr-only">{t(label)}</span>
+
+                {name === 'library' && installed > 0 && (
+                  <span aria-hidden className="max-md:hidden">
+                    <TabCount>{installed}</TabCount>
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      ))}
+    </nav>
+  );
+}

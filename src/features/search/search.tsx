@@ -1,8 +1,9 @@
 import { MicIcon, SearchIcon } from 'lucide-react';
-import { useEffect, useRef, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useRef, type FormEvent } from 'react';
 import { browser } from 'wxt/browser';
 
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { glassIconButton } from '@/components/classes';
+import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
 import { useSetting, useWidgetScope } from '@/lib/settings';
 
@@ -30,32 +31,12 @@ function search(text: string) {
   });
 }
 
-function IconButton({
-  label,
-  children,
-  ...props
-}: { label: string; children: ReactNode } & React.ComponentProps<'button'>) {
-  return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <button aria-label={label} {...props}>
-          {children}
-        </button>
-      </TooltipTrigger>
-
-      <TooltipContent>{label}</TooltipContent>
-    </Tooltip>
-  );
-}
-
 export function Search({ preview = false }: { preview?: boolean }) {
   const t = useT();
   const scope = useWidgetScope();
   const zoom = useSetting('search.zoom');
   const voiceSearch = useSetting('search.voice');
   const searchFocus = useSetting('search.focus');
-
-  const plain = useSetting('app.widgetStyle') === 'legacy';
 
   const input = useRef<HTMLInputElement>(null);
 
@@ -64,8 +45,6 @@ export function Search({ preview = false }: { preview?: boolean }) {
       input.current?.focus();
     }
   }, [searchFocus, preview]);
-
-  const buttonClass = plain ? 'glass-button-plain' : 'glass-button';
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -102,46 +81,42 @@ export function Search({ preview = false }: { preview?: boolean }) {
     recognition.start();
   };
 
+  const label = t('search.widget.label');
+
   return (
     <div className="searchComponents flex flex-col" style={{ zoom: zoom / 100 }}>
-      <div className="flex animate-in fade-in duration-[2s]">
-        <div className="mt-px mr-2.5 flex gap-2.5">
-          {voiceSearch && (
-            <IconButton
-              label={t('search.settings.voice_search')}
+      <form
+        onSubmit={submit}
+        className="glass page-fade box-border flex h-11 w-[300px] max-w-full items-center gap-1 px-1.5 transition-shadow duration-150 in-data-sized:w-full focus-within:shadow-[0_0_0_2px_var(--glass-foreground)]"
+      >
+        <Hint label={label}>
+          <button type="submit" aria-label={label} className={glassIconButton}>
+            <SearchIcon />
+          </button>
+        </Hint>
+
+        <input
+          ref={input}
+          type="text"
+          id={!preview && scope === 'search' ? 'searchtext' : undefined}
+          aria-label={label}
+          placeholder={label}
+          className="h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-start text-[16px] text-glass-foreground placeholder:text-glass-muted"
+        />
+
+        {voiceSearch && (
+          <Hint label={t('search.settings.voice_search')}>
+            <button
+              type="button"
               aria-label={t('search.widget.voice')}
-              className={buttonClass}
+              className={glassIconButton}
               onClick={startVoiceSearch}
             >
               <MicIcon />
-            </IconButton>
-          )}
-        </div>
-
-        <form
-          onSubmit={submit}
-          className="flex flex-row justify-start rounded-xl in-data-sized:min-w-0 in-data-sized:flex-1"
-        >
-          <div className="mt-px mr-2.5 flex gap-2.5">
-            <IconButton
-              label={t('search.widget.label')}
-              aria-label={t('search.widget.label')}
-              className={buttonClass}
-              type="submit"
-            >
-              <SearchIcon />
-            </IconButton>
-          </div>
-
-          <input
-            ref={input}
-            type="text"
-            id={!preview && scope === 'search' ? 'searchtext' : undefined}
-            placeholder={t('search.widget.label')}
-            className="glass border-none in-data-sized:min-w-0 in-data-sized:flex-1 py-2.5 pr-0 pl-5 text-[1.2rem] outline-none placeholder:text-glass-foreground"
-          />
-        </form>
-      </div>
+            </button>
+          </Hint>
+        )}
+      </form>
     </div>
   );
 }

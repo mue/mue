@@ -1,25 +1,20 @@
 import { useQuery } from '@tanstack/react-query';
-import { cn } from 'cn';
-import { ContactIcon, HandHeartIcon, MailIcon } from 'lucide-react';
+import { ContactIcon, HandHeartIcon, HistoryIcon, MailIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { siDiscord, siX } from 'simple-icons';
 
 import logo from '@/assets/icons/mue_about.png';
-import { linkStyle, panel, subtitleStyle } from '@/components/classes';
-import { Group } from '@/components/settings/group';
-import { Row } from '@/components/settings/row';
+import { subtitleStyle } from '@/components/classes';
+import { Header } from '@/components/settings/header';
 import { BrandIcon } from '@/components/ui/brand-icon';
 import { Button } from '@/components/ui/button';
-import { Hint } from '@/components/ui/hint';
 import {
-  API_URL,
   DISCORD_SERVER,
   EMAIL,
   GITHUB_URL,
   ORG_NAME,
   PRIVACY_URL,
   REPO_NAME,
-  SPONSORS_URL,
   TWITTER_HANDLE,
   VERSION,
 } from '@/config/constants';
@@ -28,232 +23,128 @@ import { useT } from '@/lib/i18n';
 import { fetchJSON } from '@/lib/query';
 import { isNewerVersion } from '@/utils/is-newer-version';
 
-import others from '@/features/settings/other-contributors.json';
+import type { SectionProps } from '@/features/settings/settings';
 
 const repo = `${ORG_NAME}/${REPO_NAME}`;
 const year = new Date().getFullYear();
 
-type Person = { login: string; avatar: string };
-type Credits = {
-  contributors: Person[];
-  sponsors: Person[] | null;
-  photographers: { name: string; count: number }[];
-  curators: string[];
-};
-
-const empty: Credits = { contributors: [], sponsors: [], photographers: [], curators: [] };
-
-async function fetchCredits(signal: AbortSignal) {
-  const get = <T,>(url: string) => fetchJSON<T>(url, { signal });
-
-  const [release, contributors, sponsors, photographers, curators] = await Promise.all([
-    get<{ tag_name: string }>(`${GITHUB_URL}/repos/${repo}/releases/latest`),
-    get<{ login: string; id: number }[]>(`${GITHUB_URL}/repos/${repo}/contributors`),
-    get<{ sponsors: { handle: string; avatar: string }[] }>(`${SPONSORS_URL}/list`),
-    get<Credits['photographers']>(`${API_URL}/images/photographers`),
-    get<{ data: string[] }>(`${API_URL}/marketplace/curators`),
-  ]);
-
-  const credits: Credits = {
-    contributors: [
-      ...contributors
-        .filter(({ login }) => !login.includes('bot'))
-        .map(({ login, id }) => ({
-          login,
-          avatar: `https://avatars.githubusercontent.com/u/${id}?s=128`,
-        })),
-      ...others.map(({ login, avatar_url }) => ({ login, avatar: `${avatar_url}&s=128` })),
-    ],
-    sponsors: sponsors.sponsors.length
-      ? sponsors.sponsors.map(({ handle, avatar }) => ({
-          login: handle,
-          avatar: `${avatar.split('?')[0]}?s=128`,
-        }))
-      : null,
-    photographers,
-    curators: curators.data,
-  };
-
-  return { latest: release.tag_name, credits };
-}
-
 function Link({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <a className={linkStyle} href={href} target="_blank" rel="noopener noreferrer">
+    <a
+      className="text-brand-ink no-underline hover:underline"
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
       {children}
     </a>
   );
 }
 
-function Avatars({ people }: { people: Person[] }) {
-  return people.map(({ login, avatar }) => (
-    <Hint label={login} key={login}>
-      <a href={`https://github.com/${login}`} target="_blank" rel="noopener noreferrer">
-        <img
-          draggable={false}
-          src={avatar}
-          alt={login}
-          loading="lazy"
-          className="block size-11 rounded-[10px] bg-muted"
-        />
-      </a>
-    </Hint>
-  ));
-}
-
-export function About() {
+export function About({ onSubSectionChange, sectionName }: SectionProps) {
   const t = useT();
   const offline = useOffline();
-  const { data, isError } = useQuery({
-    queryKey: ['about'],
-    queryFn: ({ signal }) => fetchCredits(signal),
+  const { data: latest, isError } = useQuery({
+    queryKey: ['latest-release'],
+    queryFn: async ({ signal }) => {
+      const url = `${GITHUB_URL}/repos/${repo}/releases/latest`;
+      const release = await fetchJSON<{ tag_name: string }>(url, { signal });
+
+      return release.tag_name;
+    },
     enabled: !offline,
     staleTime: 60 * 60 * 1000,
   });
 
-  const credits = data?.credits ?? empty;
+  const updateStatus = () => {
+    if (offline) {
+      return t('settings.about.version.offline_mode');
+    }
 
-  const offlineText = t('marketplace.offline.description');
-  const { update, loading } = offline
-    ? { update: offlineText, loading: offlineText }
-    : isError
-      ? {
-          update: t('settings.about.version.error.title'),
-          loading: t('settings.about.version.error.description'),
-        }
-      : data
-        ? {
-            update: isNewerVersion(data.latest, VERSION)
-              ? `${t('settings.about.version.update_available')}: ${data.latest}`
-              : t('settings.about.version.no_update'),
-            loading: null,
-          }
-        : { update: t('settings.about.version.checking_update'), loading: t('app.loading') };
+    if (latest) {
+      return isNewerVersion(latest, VERSION)
+        ? `${t('settings.about.version.update_available')}: ${latest}`
+        : t('settings.about.version.no_update');
+    }
+
+    return isError
+      ? t('settings.about.version.error.title')
+      : t('settings.about.version.checking_update');
+  };
 
   return (
-    <>
-      <div className={cn(panel, 'flex flex-wrap items-center gap-5 p-5')}>
-        <img
-          draggable={false}
-          className="size-16 shrink-0"
-          src={logo}
-          alt={t('common.alt_text.logo')}
-        />
+    <div className="m-auto flex flex-col items-center gap-10 py-10 text-center">
+      <Header title={t('settings.about.title')} />
 
-        <div className="flex min-w-0 flex-1 basis-60 flex-col gap-0.5">
-          <h1 className="m-0 text-[24px] leading-[1.2] font-bold tracking-[-0.03em] text-foreground">
-            {t('app.name')} {VERSION}
-          </h1>
+      <img draggable={false} className="size-20" src={logo} alt={t('common.alt_text.logo')} />
 
-          <span className={subtitleStyle}>{update}</span>
+      <div className="flex flex-col gap-2">
+        <h2 className="m-0 text-[28px] leading-[1.2] font-bold tracking-[-0.03em] text-foreground">
+          {t('app.name')} {VERSION}
+        </h2>
 
-          <span className={cn(subtitleStyle, 'mt-1.5 text-[13px]')}>
-            {t('settings.about.copyright', { startYear: 2018, currentYear: year })}{' '}
-            <Link href={`https://github.com/${repo}/graphs/contributors`}>{t('app.author')}</Link>.{' '}
-            {t('settings.about.license')}.{' '}
-            <Link href={PRIVACY_URL}>{t('welcome.privacy.policy_link')}</Link>
-          </span>
-        </div>
+        <span className={subtitleStyle}>{updateStatus()}</span>
       </div>
 
-      <Group>
-        <Row
-          title={t('settings.about.support.title')}
-          description={t('settings.about.support.description')}
-        >
-          <Button
-            type="linkButton"
-            href={`https://github.com/sponsors/${ORG_NAME}`}
-            icon={<HandHeartIcon />}
-            label={t('settings.about.support.donate')}
-          />
-        </Row>
+      <Button
+        onClick={() => onSubSectionChange('changelog', sectionName)}
+        icon={<HistoryIcon />}
+        label={t('settings.changelog.title')}
+      />
 
-        <Row title={t('settings.about.contact.title')}>
-          <Button
-            type="linkButton"
-            href="https://muetab.com/contact"
-            icon={<ContactIcon />}
-            label={t('settings.about.contact.form')}
-          />
-
-          <Button
-            type="linkIconButton"
-            href={`mailto:${EMAIL}`}
-            icon={<MailIcon />}
-            tooltipTitle={t('settings.about.social.email')}
-          />
-
-          <Button
-            type="linkIconButton"
-            href={`https://x.com/${TWITTER_HANDLE}`}
-            icon={<BrandIcon icon={siX} />}
-            tooltipTitle={t('settings.about.social.twitter')}
-          />
-
-          <Button
-            type="linkIconButton"
-            href={`https://discord.gg/${DISCORD_SERVER}`}
-            icon={<BrandIcon icon={siDiscord} />}
-            tooltipTitle={t('settings.about.social.discord')}
-          />
-        </Row>
-
-        <Row
-          title={t('settings.about.resources_used.title')}
-          description={
-            <>
-              <Link href="https://www.pexels.com">Pexels</Link>,{' '}
-              <Link href="https://unsplash.com">Unsplash</Link> (
-              {t('settings.about.resources_used.bg_images')})
-            </>
-          }
+      <div className="flex flex-wrap justify-center gap-3">
+        <Button
+          type="linkButton"
+          href={`https://github.com/sponsors/${ORG_NAME}`}
+          icon={<HandHeartIcon />}
+          label={t('settings.about.support.donate')}
         />
-      </Group>
 
-      {(
-        [
-          ['contributors', credits.contributors],
-          ['supporters', credits.sponsors],
-        ] as const
-      ).map(([key, people]) => (
-        <Group key={key} title={t(`settings.about.${key}`)} description={loading}>
-          {!loading && (
-            <div className="flex flex-wrap gap-2 p-4">
-              {people ? (
-                <Avatars people={people} />
-              ) : (
-                <span className={subtitleStyle}>{t('settings.about.no_supporters')}</span>
-              )}
-            </div>
-          )}
-        </Group>
-      ))}
+        <Button
+          type="linkIconButton"
+          href="https://muetab.com/contact"
+          icon={<ContactIcon />}
+          tooltipTitle={t('settings.about.contact.title')}
+        />
 
-      {(
-        [
-          [
-            'photographers',
-            credits.photographers.map(({ name, count }) => ({
-              name,
-              detail: t('settings.about.image_count', { count }),
-            })),
-          ],
-          ['curators', credits.curators.map((name) => ({ name, detail: null }))],
-        ] as const
-      ).map(([key, items]) => (
-        <Group key={key} title={t(`settings.about.${key}`)} description={loading}>
-          {!loading && (
-            <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-x-4 gap-y-2 p-4 text-[14px]">
-              {items.map(({ name, detail }) => (
-                <li key={name} className="truncate">
-                  {name} {detail && <span className="text-muted-foreground">{detail}</span>}
-                </li>
-              ))}
-            </ul>
-          )}
-        </Group>
-      ))}
-    </>
+        <Button
+          type="linkIconButton"
+          href={`mailto:${EMAIL}`}
+          icon={<MailIcon />}
+          tooltipTitle={t('settings.about.social.email')}
+        />
+
+        <Button
+          type="linkIconButton"
+          href={`https://x.com/${TWITTER_HANDLE}`}
+          icon={<BrandIcon icon={siX} />}
+          tooltipTitle={t('settings.about.social.twitter')}
+        />
+
+        <Button
+          type="linkIconButton"
+          href={`https://discord.gg/${DISCORD_SERVER}`}
+          icon={<BrandIcon icon={siDiscord} />}
+          tooltipTitle={t('settings.about.social.discord')}
+        />
+      </div>
+
+      <div className="flex flex-col gap-2.5 text-[13px] text-muted-foreground">
+        <span>
+          {t('settings.about.copyright', { startYear: 2018, currentYear: year })}{' '}
+          <Link href={`https://github.com/${repo}/graphs/contributors`}>{t('app.author')}</Link>
+        </span>
+
+        <span>{t('settings.about.license')}</span>
+
+        <span>
+          {t('settings.about.resources_used.bg_images')}:{' '}
+          <Link href="https://www.pexels.com">Pexels</Link>,{' '}
+          <Link href="https://unsplash.com">Unsplash</Link>
+        </span>
+
+        <Link href={PRIVACY_URL}>{t('welcome.privacy.policy_link')}</Link>
+      </div>
+    </div>
   );
 }

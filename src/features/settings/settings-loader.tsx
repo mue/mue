@@ -1,12 +1,12 @@
 import { cn } from 'cn';
 
-import { panelRows } from '@/components/classes';
+import { lateFade, panelRows } from '@/components/classes';
 
 const bar = 'animate-pulse rounded-[6px] bg-muted';
 
 export function SettingsLoader() {
   return (
-    <div className="mx-auto flex w-full max-w-[860px] flex-col gap-6">
+    <div className={cn('mx-auto flex w-full max-w-[860px] flex-col gap-6', lateFade)}>
       <div className={cn(bar, 'h-8 w-44')} />
 
       <div className={panelRows}>

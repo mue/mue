@@ -52,7 +52,6 @@
         },
         "custom_background": "自定义背景 (支持图片/视频)",
         "custom_colour": "自定义背景颜色",
-        "description": "选择背景图片来与那",
         "disabled": "已禁用",
         "drop_to_upload": "拖拽到此处上传",
         "formats": "支持的格式: {list}",
@@ -91,7 +90,6 @@
       "download": "下载",
       "downloads": "下载",
       "exclude": {
-        "question": "您确定不希望看到这张照片吗？\n值得注意的是，如果你不喜欢 \"{category}\" 图片, 你可以在背景的来源设置中取消选择。",
         "title": "不再显示"
       },
       "likes": "喜爱",
@@ -299,21 +297,13 @@
       "contact": {
         "title": "联系我们"
       },
-      "contributors": "贡献者",
-      "photographers": "背景摄影者",
       "resources_used": {
-        "bg_images": "离线背景",
-        "title": "使用资源"
+        "bg_images": "离线背景"
       },
-      "support": {
-        "title": "支持 Mue"
-      },
-      "supporters": "支持者",
       "title": "关于",
       "version": {
         "checking_update": "正在检查更新……",
         "error": {
-          "description": "错误",
           "title": "获取更新信息失败"
         },
         "no_update": "无可下载更新",
@@ -328,7 +318,6 @@
       },
       "customisation": "自定义",
       "data": {
-        "description": "Choose whether to export your Mue settings to your computer, import an existing settings file, or reset your settings to their default values",
         "title": "数据和设置"
       },
       "experimental_warning": "请注意 Mue 团队无法提供实验性功能的支持。若您遇到问题，请先关闭实验性功能，再寻求帮助。",
@@ -346,8 +335,7 @@
       "timezone": {
         "automatic": "自动",
         "title": "时区"
-      },
-      "title": "高级"
+      }
     },
     "appearance": {
       "accessibility": {
@@ -388,7 +376,6 @@
       "title": "语言"
     },
     "reminder": {
-      "message": "刷新页面后设置才会生效",
       "title": "注意"
     }
   },
