@@ -22,6 +22,7 @@ import {
 } from '@/config/constants';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
+import { isNewerVersion } from '@/utils/is-newer-version';
 import others from '@/features/settings/other-contributors.json';
 import { linkStyle, subtitleStyle, titleStyle } from '@/components/classes';
 
@@ -41,9 +42,6 @@ type Credits = {
 };
 
 const empty: Credits = { contributors: [], sponsors: [], photographers: [], curators: [] };
-
-const newer = (latest: string) =>
-  Number(VERSION.replaceAll('.', '')) < Number(latest.replaceAll('.', ''));
 
 function Link({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -78,14 +76,14 @@ export function About() {
 
     (async () => {
       try {
-        const [releases, contributors, sponsors, photographers, curators] = await Promise.all([
-          get(`${GITHUB_URL}/repos/${repo}/releases`),
+        const [release, contributors, sponsors, photographers, curators] = await Promise.all([
+          get(`${GITHUB_URL}/repos/${repo}/releases/latest`),
           get(`${GITHUB_URL}/repos/${repo}/contributors`),
           get(`${SPONSORS_URL}/list`),
           get(`${API_URL}/images/photographers`),
           get(`${API_URL}/marketplace/curators`),
         ]);
-        const latest: string = releases[0].tag_name;
+        const latest: string = release.tag_name;
 
         setCredits({
           contributors: [
@@ -107,7 +105,7 @@ export function About() {
           curators: curators.data,
         });
         setStatus({
-          update: newer(latest)
+          update: isNewerVersion(latest, VERSION)
             ? `${t('settings.about.version.update_available')}: ${latest}`
             : t('settings.about.version.no_update'),
           loading: null,
