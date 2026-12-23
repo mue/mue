@@ -34,7 +34,7 @@ export function WidgetGroup({ position, empty, children }: Props) {
         className={cn('widget-group flex w-max items-center gap-3', DESCRIPTION_SIDES[side])}
       >
         {description && (
-          <p className="widget-group-description m-0 max-w-[40ch] text-center text-[16px]! whitespace-pre-line text-white">
+          <p className="widget-group-description m-0 max-w-[40ch] rounded-[8px] bg-popover px-2.5 py-1.5 text-center text-[14px]! font-medium whitespace-pre-line text-popover-foreground ring-1 ring-border [text-shadow:none]">
             {description}
           </p>
         )}

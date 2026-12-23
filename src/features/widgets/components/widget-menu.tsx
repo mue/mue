@@ -10,7 +10,7 @@ import { useT } from '@/lib/i18n';
 import { widgetUndo } from '@/features/widgets/editor/undo';
 import { useWidgetActions } from '@/features/widgets/hooks';
 
-const item = cn(menuItem, '[&_svg]:size-4 [&_svg]:shrink-0');
+export const menuEntry = cn(menuItem, '[&_svg]:size-4 [&_svg]:shrink-0');
 
 type Props = { id: string; onEdit?: () => void; children: ReactElement };
 
@@ -26,13 +26,13 @@ export function WidgetMenu({ id, onEdit, children }: Props) {
       <ContextMenu.Portal>
         <ContextMenu.Content className={cn(menuSurface, menuList, 'min-w-40')}>
           {onEdit && (
-            <ContextMenu.Item className={item} onSelect={onEdit}>
+            <ContextMenu.Item className={menuEntry} onSelect={onEdit}>
               <PencilIcon />
               {t('common.actions.edit')}
             </ContextMenu.Item>
           )}
 
-          <ContextMenu.Item className={item} disabled={!canUndo} onSelect={widgetUndo.undo}>
+          <ContextMenu.Item className={menuEntry} disabled={!canUndo} onSelect={widgetUndo.undo}>
             <Undo2Icon />
             {t('widgets.editor.undo')}
           </ContextMenu.Item>
@@ -40,7 +40,7 @@ export function WidgetMenu({ id, onEdit, children }: Props) {
           <ContextMenu.Separator className="mx-1.5 my-1 h-px bg-border" />
 
           <ContextMenu.Item
-            className={cn(item, 'text-destructive')}
+            className={cn(menuEntry, 'text-destructive')}
             onSelect={() => widgetUndo.run(() => remove(id))}
           >
             <Trash2Icon />

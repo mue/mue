@@ -12,7 +12,6 @@ import { useDeepLink } from '@/app/router';
 import { Navbar } from '@/features/navbar/navbar';
 import { postEvent } from '@/features/stats/api/stats';
 import { Preview } from '@/features/welcome/preview';
-import { EditButton } from '@/features/widgets/components/edit-button';
 
 const loadMainModal = () => import('@/features/main-modal/main-modal');
 
@@ -131,8 +130,6 @@ export function Modals() {
 
   return (
     <>
-      {!welcomeModal && <EditButton />}
-
       {!welcomeModal && (
         <Navbar
           openModal={(modal) => {

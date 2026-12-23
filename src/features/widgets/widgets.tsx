@@ -16,6 +16,7 @@ import { Clock } from '@/features/time/clock';
 import { DateWidget } from '@/features/time/date';
 import { inColumn, useShownWidgets } from '@/features/widgets/api/items';
 import { Embed } from '@/features/widgets/components/embed';
+import { PageMenu } from '@/features/widgets/components/page-menu';
 import { WidgetFrame } from '@/features/widgets/components/widget-frame';
 import { WidgetGroup } from '@/features/widgets/components/widget-group';
 import { useEditorRoute } from '@/features/widgets/editor/route';
@@ -108,12 +109,15 @@ export function Widgets() {
 
   return (
     <>
+      <PageMenu />
+
       <div
         id="widgets"
         inert={editing}
-        className={
-          showWelcome && status === null ? 'behind-welcome' : fadeIn ? 'fade-in-widgets' : undefined
-        }
+        className={cn(
+          'pointer-events-none',
+          showWelcome && status === null ? 'behind-welcome' : fadeIn && 'fade-in-widgets',
+        )}
       >
         {shown.filter((item) => !stacked.has(item)).map(renderWidget)}
 
@@ -124,7 +128,7 @@ export function Widgets() {
                 key={side}
                 data-column={side}
                 className={cn(
-                  'pointer-events-none absolute inset-y-0 flex max-w-1/3 flex-col [--group-room:33.33vw] justify-center gap-5 *:pointer-events-auto',
+                  'pointer-events-none absolute inset-y-0 flex max-w-1/3 flex-col [--group-room:33.33vw] justify-center gap-5',
                   SIDES[side],
                 )}
               >

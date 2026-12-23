@@ -10,7 +10,7 @@ export type PrimaryType =
 
 export type WidgetType = PrimaryType | 'embed' | 'group';
 
-export const CONTROL_IDS = ['navbar', 'photo', 'edit'] as const;
+export const CONTROL_IDS = ['navbar', 'photo'] as const;
 
 export type ControlId = (typeof CONTROL_IDS)[number];
 
@@ -56,13 +56,12 @@ export const widgetSettings = {
     primary('quote'),
     primary('date'),
     primary('message'),
-    primary('weather', { anchor: 'bottom-right', x: 16, y: 76 }),
+    primary('weather', { anchor: 'bottom-right', x: 16, y: 16 }),
   ],
   push: true,
   controls: {
     navbar: { anchor: 'top-right', x: 16, y: 16 },
     photo: { anchor: 'bottom-left', x: 16, y: 16 },
-    edit: { anchor: 'bottom-right', x: 16, y: 16 },
   } as Record<ControlId, Position>,
 };
 
