@@ -15,10 +15,14 @@ export type PersistedStore<T> = StoreApi<T> & {
   replace: (values: unknown) => void;
 };
 
+const WRITE_GAP = 250;
+
 const entries: Entry[] = [];
 const ownWrites = new Map<string, string[]>();
 let pending: StoredValues = {};
 let flushQueued = false;
+let flushTimer: ReturnType<typeof setTimeout> | undefined;
+let lastFlush = -Infinity;
 let listening = false;
 const known: StoredValues = {};
 
@@ -77,6 +81,7 @@ function isOwnEcho(key: string, value: unknown) {
 let lastWrite: Promise<void> = Promise.resolve();
 
 function flush() {
+  clearTimeout(flushTimer);
   flushQueued = false;
 
   const batch = pending;
@@ -104,6 +109,7 @@ function flush() {
     return lastWrite;
   }
 
+  lastFlush = performance.now();
   lastWrite = backend.write(set, removed).catch((error) => console.error('Failed to save', error));
   return lastWrite;
 }
@@ -116,7 +122,14 @@ function write(changes: StoredValues) {
   }
 
   flushQueued = true;
-  queueMicrotask(flush);
+
+  const wait = lastFlush + WRITE_GAP - performance.now();
+
+  if (wait > 0) {
+    flushTimer = setTimeout(flush, wait);
+  } else {
+    queueMicrotask(() => flushQueued && flush());
+  }
 }
 
 export const flushStorage = () => flush();
@@ -241,6 +254,7 @@ export async function initStorage(upgrade?: (values: StoredValues) => Promise<St
   }
 
   listening = true;
+  window.addEventListener('pagehide', flush);
 
   backend.subscribe((changes) => {
     const external = Object.fromEntries(

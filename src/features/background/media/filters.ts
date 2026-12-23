@@ -1,3 +1,5 @@
+import { useSetting } from '@/lib/settings';
+
 export type FilterSettings = { blur: number; brightness: number; filter: string; amount: number };
 
 const NO_EFFECT = { grayscale: 0, sepia: 0, invert: 0, saturate: 100, contrast: 100 };
@@ -21,3 +23,10 @@ export function overlayStyle(settings: FilterSettings) {
     backgroundColor: `rgba(0, 0, 0, ${(100 - settings.brightness) / 100})`,
   };
 }
+
+export const useFilters = (): FilterSettings => ({
+  blur: useSetting('background.blur'),
+  brightness: useSetting('background.brightness'),
+  filter: useSetting('background.filter'),
+  amount: useSetting('background.filterAmount'),
+});

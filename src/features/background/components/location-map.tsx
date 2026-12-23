@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { OPENSTREETMAP_URL } from '@/config/constants';
 import { useT } from '@/lib/i18n';
 import { fetchJSON } from '@/lib/query';
-import { getSetting } from '@/lib/settings';
+import { getSetting, useSetting } from '@/lib/settings';
 
 import { mapContainer, mapSection } from '@/features/background/components/map-classes';
 
@@ -13,7 +13,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 
 type Theme = 'light' | 'dark';
 type NominatimResult = { address?: { country_code?: string }; boundingbox?: unknown };
-type Props = { latitude: number; longitude: number; compact?: boolean; crosshair?: boolean };
+type Props = { latitude: number; longitude: number; compact?: boolean };
 
 const MAP_STYLES: Record<Theme, string> = {
   light: 'https://tiles.openfreemap.org/styles/liberty',
@@ -151,8 +151,9 @@ function useCountryBounds(compact: boolean, latitude: number, longitude: number)
   return compact ? (data ?? null) : null;
 }
 
-function LocationMap({ latitude, longitude, compact = false, crosshair = false }: Props) {
+function LocationMap({ latitude, longitude, compact = false }: Props) {
   const t = useT();
+  const crosshair = useSetting('background.mapCrosshair');
   const theme = useResolvedTheme();
   const bounds = useCountryBounds(compact, latitude, longitude);
 
@@ -187,14 +188,12 @@ function LocationMap({ latitude, longitude, compact = false, crosshair = false }
       map.jumpTo({ center, zoom: typeof camera?.zoom === 'number' ? camera.zoom : zoom });
     });
 
-    if (!crosshair) {
-      new maplibregl.Marker({ element: createMarker(theme, compact), anchor: 'center' })
-        .setLngLat(center)
-        .addTo(map);
-    }
+    new maplibregl.Marker({ element: createMarker(theme, compact), anchor: 'center' })
+      .setLngLat(center)
+      .addTo(map);
 
     return () => map.remove();
-  }, [compact, bounds, crosshair, latitude, longitude, theme]);
+  }, [compact, bounds, latitude, longitude, theme]);
 
   return (
     <div className={mapSection(compact)}>

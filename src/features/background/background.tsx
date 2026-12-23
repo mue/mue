@@ -14,16 +14,15 @@ import {
 } from '@/features/background/api/background-loader';
 import { isHidden } from '@/features/background/api/hidden-photos';
 import { BackgroundLayer, type Layer } from '@/features/background/components/background-layer';
+import { FilterOverlay } from '@/features/background/components/filter-overlay';
 import { NoImages } from '@/features/background/components/no-images';
 import PhotoInformation from '@/features/background/components/photo-information';
 import { generateBlurHashDataUrl } from '@/features/background/media/blur-hash';
-import { overlayStyle } from '@/features/background/media/filters';
 import { paintOf } from '@/features/background/media/paint';
 import { prepareImage, type PhotoInfo } from '@/features/background/media/transition';
 import { backgroundState, shownBackground } from '@/features/background/state';
 
 const PLACEHOLDER_DELAY = 400;
-const UNFILTERED = { blur: 0, brightness: 100, filter: 'none', amount: 0 };
 
 type Paint = Omit<Layer, 'key' | 'fade'>;
 
@@ -42,15 +41,7 @@ function placeholderOf(info?: PhotoInfo): Pick<Paint, 'image' | 'paint'> | null 
 export default function Background() {
   const type = useSetting('background.type');
   const frequency = useSetting('background.frequency');
-  const maximised = useStore(uiStore, (state) => state.maximised);
   const data = useStore(shownBackground, (state) => state.data);
-
-  const filters = {
-    blur: useSetting('background.blur'),
-    brightness: useSetting('background.brightness'),
-    filter: useSetting('background.filter'),
-    amount: useSetting('background.filterAmount'),
-  };
 
   const [layers, setLayers] = useState<Layer[]>([]);
   const request = useRef<AbortController>(null);
@@ -221,11 +212,7 @@ export default function Background() {
       {type === 'custom' && data === null && <NoImages />}
       {data?.photoInfo?.credit && <PhotoInformation info={data.photoInfo} />}
 
-      <div
-        id="backgroundFilterOverlay"
-        className="pointer-events-none fixed top-0 left-0 z-0 h-screen w-full transition-[backdrop-filter,background-color] duration-400 ease-in-out motion-reduce:transition-none"
-        style={overlayStyle(maximised ? UNFILTERED : filters)}
-      />
+      <FilterOverlay />
     </>
   );
 }

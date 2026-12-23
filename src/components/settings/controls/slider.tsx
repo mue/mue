@@ -15,6 +15,10 @@ type Props = Omit<ControlProps<number>, 'name'> & {
 
 const THUMB = 14;
 
+const setSliding = (sliding: boolean) => {
+  document.documentElement.toggleAttribute('data-sliding', sliding);
+};
+
 const hoverPosition = (event: PointerEvent<HTMLInputElement>) => {
   const { left, width } = event.currentTarget.getBoundingClientRect();
   const along = Math.min(1, Math.max(0, (event.clientX - left - THUMB / 2) / (width - THUMB)));
@@ -84,6 +88,12 @@ export function Slider({
         disabled={disabled}
         aria-label={title}
         style={{ '--progress': progress } as CSSProperties}
+        onPointerDown={() => setSliding(true)}
+        onPointerUp={() => setSliding(false)}
+        onPointerCancel={() => setSliding(false)}
+        onKeyDown={() => setSliding(true)}
+        onKeyUp={() => setSliding(false)}
+        onBlur={() => setSliding(false)}
         onPointerMove={(event) => {
           event.currentTarget.style.setProperty('--hover', `${hoverPosition(event) * 100}%`);
         }}

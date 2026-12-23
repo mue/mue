@@ -47,6 +47,32 @@ const thumbnail = cn(
   timing,
 );
 
+type MapProps = { latitude: number; longitude: number; compact?: boolean; ready?: boolean };
+
+function PhotoMap({ latitude, longitude, compact = false, ready = true }: MapProps) {
+  const shown = useSetting('background.photoMap');
+
+  if (!shown) {
+    return null;
+  }
+
+  const placeholder = (
+    <div className={mapSection(compact)}>
+      <div className={mapContainer(compact)} />
+    </div>
+  );
+
+  const map = ready ? (
+    <Suspense fallback={placeholder}>
+      <LocationMap latitude={latitude} longitude={longitude} compact={compact} />
+    </Suspense>
+  ) : (
+    placeholder
+  );
+
+  return compact ? <div className={thumbnail}>{map}</div> : map;
+}
+
 function PhotoInformation({ info }: { info: Info }) {
   const t = useT();
   const enabled = useSetting('background.photoInformation');
@@ -60,9 +86,6 @@ function PhotoInformation({ info }: { info: Info }) {
   const legacy = useSetting('app.widgetStyle') === 'legacy';
 
   const opensDown = useSetting('widgets.controls.photo').anchor.startsWith('top');
-
-  const map = useSetting('background.photoMap');
-  const crosshair = useSetting('background.mapCrosshair');
 
   useEffect(() => {
     if (!open) {
@@ -90,8 +113,6 @@ function PhotoInformation({ info }: { info: Info }) {
     info.longitude != null &&
     Number.isFinite(latitude) &&
     Number.isFinite(longitude);
-
-  const showMap = map && located;
 
   const text = primaryText(info);
 
@@ -146,13 +167,7 @@ function PhotoInformation({ info }: { info: Info }) {
           >
             <div className={panel}>
               <div className="min-h-0 overflow-hidden">
-                {showMap && mapReady && (
-                  <Suspense fallback={<div className={mapContainer()} />}>
-                    <LocationMap latitude={latitude} longitude={longitude} crosshair={crosshair} />
-                  </Suspense>
-                )}
-
-                {showMap && !mapReady && <div className={mapContainer()} />}
+                {located && <PhotoMap latitude={latitude} longitude={longitude} ready={mapReady} />}
 
                 <div className="flex flex-col gap-3 p-4">
                   {info.description && info.description.length > 40 && (
@@ -176,24 +191,7 @@ function PhotoInformation({ info }: { info: Info }) {
                 opensDown ? 'border-b' : 'border-t',
               )}
             >
-              {showMap && (
-                <div className={thumbnail}>
-                  <Suspense
-                    fallback={
-                      <div className={mapSection(true)}>
-                        <div className={mapContainer(true)} />
-                      </div>
-                    }
-                  >
-                    <LocationMap
-                      latitude={latitude}
-                      longitude={longitude}
-                      compact
-                      crosshair={crosshair}
-                    />
-                  </Suspense>
-                </div>
-              )}
+              {located && <PhotoMap latitude={latitude} longitude={longitude} compact />}
 
               <div className="flex min-w-0 flex-1 flex-col gap-1">
                 {text && (
