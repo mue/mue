@@ -59,7 +59,6 @@ export function SourceSection({
             label={t(`${background}.type.title`)}
             name="backgroundType"
             onChange={onTypeChange}
-            category="background"
             items={sourceItems(t, marketplaceEnabled)}
           />
         </Action>

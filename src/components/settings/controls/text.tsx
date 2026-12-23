@@ -27,7 +27,6 @@ export function Text({
   customcss,
   upperCaseFirst,
   fullWidth,
-  category,
   element,
   onChange,
   ...props
@@ -39,7 +38,7 @@ export function Text({
     const text = upperCaseFirst ? next.charAt(0).toUpperCase() + next.slice(1) : next;
     setRawSetting(name, text);
     onChange?.(text);
-    announce({ category, element });
+    announce(element);
   };
 
   const update = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>

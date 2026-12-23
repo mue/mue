@@ -27,16 +27,7 @@ const thumb = [
   '[&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:cursor-pointer [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-solid [&::-moz-range-thumb]:border-brand [&::-moz-range-thumb]:bg-glass-foreground [&::-moz-range-thumb]:shadow-[0_2px_6px_rgb(0_0_0/20%)] [&::-moz-range-thumb]:transition-all [&::-moz-range-thumb]:duration-300 hover:[&::-moz-range-thumb]:scale-110 focus-visible:[&::-moz-range-thumb]:scale-115 focus-visible:[&::-moz-range-thumb]:ring-3 focus-visible:[&::-moz-range-thumb]:ring-brand enabled:active:[&::-moz-range-thumb]:scale-120 disabled:[&::-moz-range-thumb]:cursor-not-allowed',
 ].join(' ');
 
-export function Slider({
-  name,
-  title,
-  category,
-  element,
-  onChange,
-  disabled,
-  marks,
-  ...props
-}: Props) {
+export function Slider({ name, title, element, onChange, disabled, marks, ...props }: Props) {
   const t = useT();
   const min = Number(props.min);
   const max = Number(props.max);
@@ -53,7 +44,7 @@ export function Slider({
     const clamped = Math.min(max, Math.max(min, next));
     setRawSetting(name, String(clamped));
     onChange?.(clamped);
-    announce({ category, element });
+    announce(element);
   };
 
   const commit = () => {

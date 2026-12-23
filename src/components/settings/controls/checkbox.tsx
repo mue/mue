@@ -7,7 +7,7 @@ import { announce, type ControlProps } from '@/components/settings/controls/cont
 
 type Props = ControlProps<boolean> & { text?: ReactNode };
 
-export function Checkbox({ name, text, category, element, onChange, disabled }: Props) {
+export function Checkbox({ name, text, element, onChange, disabled }: Props) {
   const checked = useRawSetting(name) === 'true';
 
   const toggle = () => {
@@ -15,7 +15,7 @@ export function Checkbox({ name, text, category, element, onChange, disabled }: 
     setRawSetting(name, String(value));
     onChange?.(value);
     variables.stats.postEvent('setting', `${name} ${value ? 'enabled' : 'disabled'}`);
-    announce({ category, element });
+    announce(element);
   };
 
   return (

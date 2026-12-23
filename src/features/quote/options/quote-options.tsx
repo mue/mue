@@ -25,7 +25,6 @@ import { useT } from '@/lib/i18n/translation-context';
 import { Items } from '@/features/marketplace/components/items';
 import { SuggestedPacks } from '@/features/marketplace/components/suggested-packs';
 import { setRawSetting, useRawSetting, useSetting } from '@/lib/settings';
-import EventBus from '@/lib/eventbus';
 import { FREQUENCY_OPTIONS } from '@/lib/frequency-manager';
 import { uninstall } from '@/features/marketplace/api/uninstall';
 
@@ -79,7 +78,6 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
       ),
     );
     setRawSetting('showReminder', 'true');
-    EventBus.emit('showReminder');
   };
 
   const resizeQuotes = (quotes: CustomQuote[]) => {
@@ -95,7 +93,6 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
     localStorage.removeItem('quoteFontStyle');
     setRawSetting('quoteFontWeight', '700');
     setRawSetting('quoteColor', '#ffffff');
-    EventBus.emit('refresh', 'quote');
     toast(t('toasts.reset'));
   };
 
@@ -119,7 +116,6 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
     <Dropdown
       name="quoteType"
       label={t('modals.main.settings.sections.background.type.title')}
-      category="quote"
       items={[
         ...(quotePacksAvailable
           ? [{ value: 'quote_pack', text: t('modals.main.marketplace.title') }]
@@ -292,7 +288,6 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
             <Dropdown
               label={t(`${section}.appearance.font.custom`)}
               name="quoteFont"
-              category="quote"
               searchable
               items={googleFonts.map((font: string) => ({ value: font, text: font }))}
             />
@@ -304,7 +299,6 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
             <Dropdown
               label={t(`${weight}.title`)}
               name="quoteFontWeight"
-              category="quote"
               items={(
                 [
                   ['700', 'bold'],
@@ -326,7 +320,6 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
             <Dropdown
               label={t(`${style}.title`)}
               name="quoteFontStyle"
-              category="quote"
               items={(['normal', 'italic', 'oblique'] as const).map((value) => ({
                 value,
                 text: t(`${style}.${value}`),
@@ -343,7 +336,6 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
             <ColourPicker
               name="quoteColor"
               label={t(`${section}.appearance.color.title`)}
-              category="quote"
               defaultValue="#ffffff"
             />
           </Action>
@@ -354,14 +346,8 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
 
   return (
     <>
-      <Header
-        title={t(`${section}.title`)}
-        setting="quote"
-        category="quote"
-        element=".quotediv"
-        visibilityToggle
-      />
-      <PreferencesWrapper setting="quote" zoomSetting="zoomQuote" category="quote" visibilityToggle>
+      <Header title={t(`${section}.title`)} setting="quote" element=".quotediv" visibilityToggle />
+      <PreferencesWrapper setting="quote" zoomSetting="zoomQuote" visibilityToggle>
         <Section
           icon={<MdPalette />}
           title={t(`${section}.appearance.title`)}
@@ -384,13 +370,9 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
             subtitle={t(`${section}.buttons.subtitle`)}
           />
           <Action>
-            <Checkbox name="copyButton" text={t(`${section}.buttons.copy`)} category="quote" />
-            <Checkbox name="quoteShareButton" text={t('widgets.quote.share')} category="quote" />
-            <Checkbox
-              name="favouriteQuoteEnabled"
-              text={t(`${section}.buttons.favourite`)}
-              category="quote"
-            />
+            <Checkbox name="copyButton" text={t(`${section}.buttons.copy`)} />
+            <Checkbox name="quoteShareButton" text={t('widgets.quote.share')} />
+            <Checkbox name="favouriteQuoteEnabled" text={t(`${section}.buttons.favourite`)} />
           </Action>
         </Row>
         <Row>

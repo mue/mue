@@ -2,7 +2,6 @@ import { MdClose, MdDone } from 'react-icons/md';
 import { Button } from '@/components/ui/button';
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n/translation-context';
-import EventBus from '@/lib/eventbus';
 import { cn } from 'cn';
 import {
   closeButton,
@@ -22,7 +21,6 @@ export function ExcludeModal({ modalClose, info }: Props) {
   const exclude = () => {
     const excluded: unknown[] = JSON.parse(localStorage.getItem('backgroundExclude') || '[]');
     localStorage.setItem('backgroundExclude', JSON.stringify([...excluded, info.pun].slice(-50)));
-    EventBus.emit('refresh', 'background');
     modalClose();
   };
 

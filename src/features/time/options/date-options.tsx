@@ -17,17 +17,11 @@ export function DateOptions() {
 
   return (
     <>
-      <Header
-        title={t(`${section}.title`)}
-        setting="date"
-        category="date"
-        element=".date"
-        visibilityToggle
-      />
+      <Header title={t(`${section}.title`)} setting="date" element=".date" visibilityToggle />
       <WidgetPreview setting="date">
         <DateWidget preview />
       </WidgetPreview>
-      <PreferencesWrapper setting="date" category="date" zoomSetting="zoomDate" visibilityToggle>
+      <PreferencesWrapper setting="date" zoomSetting="zoomDate" visibilityToggle>
         <Row>
           <Content
             title={t('modals.main.settings.sections.time.type')}
@@ -36,7 +30,6 @@ export function DateOptions() {
           <Action>
             <Dropdown
               name="dateType"
-              category="date"
               items={[
                 { value: 'long', text: t(`${section}.type.long`) },
                 { value: 'short', text: t(`${section}.type.short`) },
@@ -52,27 +45,16 @@ export function DateOptions() {
           <Action>
             {long ? (
               <>
-                <Dropdown
-                  label={t(`${section}.long_format`)}
-                  name="longFormat"
-                  category="date"
-                  items={formats}
-                />
-                <Checkbox name="dayofweek" text={t(`${section}.day_of_week`)} category="date" />
-                <Checkbox name="datenth" text={t(`${section}.datenth`)} category="date" />
+                <Dropdown label={t(`${section}.long_format`)} name="longFormat" items={formats} />
+                <Checkbox name="dayofweek" text={t(`${section}.day_of_week`)} />
+                <Checkbox name="datenth" text={t(`${section}.datenth`)} />
               </>
             ) : (
               <>
-                <Dropdown
-                  label={t(`${section}.short_format`)}
-                  name="dateFormat"
-                  category="date"
-                  items={formats}
-                />
+                <Dropdown label={t(`${section}.short_format`)} name="dateFormat" items={formats} />
                 <Dropdown
                   label={t(`${section}.short_separator.title`)}
                   name="shortFormat"
-                  category="date"
                   items={(['dash', 'dots', 'gaps', 'slashes'] as const).map((value) => ({
                     value,
                     text: t(`${section}.short_separator.${value}`),
@@ -80,12 +62,8 @@ export function DateOptions() {
                 />
               </>
             )}
-            <Checkbox name="weeknumber" text={t(`${section}.week_number`)} category="date" />
-            <Checkbox
-              name="datezero"
-              text={t('modals.main.settings.sections.time.digital.zero')}
-              category="date"
-            />
+            <Checkbox name="weeknumber" text={t(`${section}.week_number`)} />
+            <Checkbox name="datezero" text={t('modals.main.settings.sections.time.digital.zero')} />
           </Action>
         </Row>
       </PreferencesWrapper>

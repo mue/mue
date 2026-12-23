@@ -1,6 +1,7 @@
 import { refreshAPIPackCache } from '@/features/background/api/photo-pack-api';
 import { readJSON, writeJSON, type Pack, type PackHandler } from '@/features/marketplace/api/types';
 import { clearQueuesOnSettingChange } from '@/features/background/api/queue-operations';
+import { requestNewBackground } from '@/lib/ui';
 
 type PackPhoto = { url?: { default?: string } };
 type ApiCache = Record<
@@ -39,7 +40,7 @@ export const photoPackHandler: PackHandler = {
     clearQueuesOnSettingChange('packInstall');
 
     const background = document.getElementById('backgroundImage');
-    return { refreshEvent: background?.style.backgroundImage ? null : 'backgroundrefresh' };
+    return { refresh: background?.style.backgroundImage ? undefined : requestNewBackground };
   },
 
   uninstall: (pack, { name, installed }) => {
@@ -69,6 +70,6 @@ export const photoPackHandler: PackHandler = {
 
     localStorage.removeItem('backgroundchange');
     clearQueuesOnSettingChange('packUninstall');
-    return { refreshEvent: null };
+    return {};
   },
 };

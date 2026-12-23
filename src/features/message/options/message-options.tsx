@@ -6,7 +6,6 @@ import { Header } from '@/components/settings/header';
 import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
 import { useT } from '@/lib/i18n/translation-context';
 import { setSetting, useSetting } from '@/lib/settings';
-import EventBus from '@/lib/eventbus';
 import { emptyNewMessage, subtitleStyle, titleStyle } from '@/components/classes';
 
 const section = 'modals.main.settings.sections.message';
@@ -30,7 +29,6 @@ export function MessageOptions() {
       messages.map((message, position) => (position === index ? text : message)),
     );
     localStorage.setItem('showReminder', 'true');
-    EventBus.emit('showReminder');
   };
 
   const addButton = (
@@ -39,19 +37,8 @@ export function MessageOptions() {
 
   return (
     <>
-      <Header
-        title={t(`${section}.title`)}
-        setting="message"
-        category="message"
-        element=".message"
-        visibilityToggle
-      />
-      <PreferencesWrapper
-        setting="message"
-        category="message"
-        zoomSetting="zoomMessage"
-        visibilityToggle
-      >
+      <Header title={t(`${section}.title`)} setting="message" element=".message" visibilityToggle />
+      <PreferencesWrapper setting="message" zoomSetting="zoomMessage" visibilityToggle>
         <Row final>
           <Content title={t(`${section}.messages`)} />
           <Action>{addButton}</Action>

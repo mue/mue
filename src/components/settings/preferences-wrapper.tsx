@@ -8,20 +8,12 @@ import { Action, Content, Row } from '@/components/settings/settings-item';
 
 type Props = {
   setting: string;
-  category?: string;
   zoomSetting?: string;
-  zoomCategory?: string;
   visibilityToggle?: boolean;
   children?: ReactNode;
 };
 
-export function PreferencesWrapper({
-  setting,
-  category,
-  zoomSetting,
-  zoomCategory,
-  children,
-}: Props) {
+export function PreferencesWrapper({ setting, zoomSetting, children }: Props) {
   const t = useT();
   const shown = useRawSetting(setting) === 'true';
 
@@ -46,7 +38,6 @@ export function PreferencesWrapper({
               max={400}
               default={100}
               marks={values.zoom}
-              category={zoomCategory || category}
             />
           </Action>
         </Row>

@@ -6,7 +6,6 @@ import { Button } from '@/components/ui/button';
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n/translation-context';
 import { refreshAPIPackCache } from '@/features/background/api/photo-pack-api';
-import EventBus from '@/lib/eventbus';
 import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
 import { ItemSettingsModal } from '@/features/marketplace/components/item-settings-modal';
 import { typeKeys, type MarketplaceItem } from '@/features/marketplace/types';
@@ -74,13 +73,10 @@ export function ItemCard({
     if (item.type === 'quotes') {
       localStorage.removeItem('quoteQueue');
       localStorage.removeItem('currentQuote');
-      EventBus.emit('refresh', 'quote');
     } else if (item.type === 'photos') {
       localStorage.removeItem('photoPackQueue');
       localStorage.removeItem('currentPhoto');
       if (next && item.api_enabled) await refreshAPIPackCache(packId);
-      const background = document.getElementById('backgroundImage');
-      if (!background?.style.backgroundImage) EventBus.emit('refresh', 'background');
     }
   };
 

@@ -8,7 +8,6 @@ import { Section } from '@/components/settings/section';
 import variables from '@/config/variables';
 import { useT } from '@/lib/i18n/translation-context';
 import { useRawSetting, useSetting } from '@/lib/settings';
-import EventBus from '@/lib/eventbus';
 import { uninstall } from '@/features/marketplace/api/uninstall';
 import { clearQueuesOnSettingChange } from '@/features/background/api/queue-operations';
 import { ColourSettings } from '@/features/background/options/colour';
@@ -75,12 +74,7 @@ export function BackgroundOptions({ currentSubSection, onSubSectionChange, secti
     return () => controller.abort();
   }, [backgroundAPI]);
 
-  const changeType = (value: string) => {
-    clearQueuesOnSettingChange('backgroundType');
-    if (value === 'custom') {
-      EventBus.emit('refresh', 'background');
-    }
-  };
+  const changeType = () => clearQueuesOnSettingChange('backgroundType');
 
   const removePack = (type: string, name: string) => {
     uninstall(type, name);
@@ -148,12 +142,7 @@ export function BackgroundOptions({ currentSubSection, onSubSectionChange, secti
 
   return (
     <>
-      <Header
-        title={t(`${background}.title`)}
-        setting="background"
-        category="background"
-        element="#backgroundImage"
-      />
+      <Header title={t(`${background}.title`)} setting="background" element="#backgroundImage" />
       <Section
         icon={<MdPhotoLibrary />}
         title={t(`${background}.source.title`)}
@@ -164,7 +153,6 @@ export function BackgroundOptions({ currentSubSection, onSubSectionChange, secti
             label={t(`${background}.type.title`)}
             name="backgroundType"
             onChange={changeType}
-            category="background"
             items={sourceItems(t, marketplaceEnabled)}
           />
         }

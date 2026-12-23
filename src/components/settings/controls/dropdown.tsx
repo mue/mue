@@ -27,7 +27,6 @@ export function Dropdown({
   name,
   label,
   items,
-  category,
   element,
   onChange,
   disabled,
@@ -61,7 +60,7 @@ export function Dropdown({
     if (noSetting) setLocal(next);
     else setRawSetting(name, next);
     onChange?.(next);
-    announce({ category, element });
+    announce(element);
   };
 
   const focusOption = (index: number) => {

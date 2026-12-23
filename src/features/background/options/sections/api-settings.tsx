@@ -61,7 +61,6 @@ export function APISettings({ backgroundAPI, categories }: Props) {
               title={t(`${background}.unsplash.id`)}
               placeholder={t(`${background}.source.collection_placeholder`)}
               name="unsplashCollections"
-              category="background"
               element="#backgroundImage"
               onChange={() => clearQueuesOnSettingChange('unsplashCollections')}
             />

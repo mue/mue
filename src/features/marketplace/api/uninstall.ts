@@ -1,13 +1,10 @@
-import EventBus from '@/lib/eventbus';
 import { getHandler } from '@/features/marketplace/api/handler-registry';
 import { readJSON, writeJSON, type Pack } from '@/features/marketplace/api/types';
 
 export function uninstall(type: string, name: string) {
   const before = readJSON<Pack[]>('installed', []);
   const pack = before.find((item) => item.name === name);
-  const refreshEvent = pack
-    ? (getHandler(type)?.uninstall(pack, { name, installed: before }).refreshEvent ?? null)
-    : null;
+  const result = pack ? getHandler(type)?.uninstall(pack, { name, installed: before }) : undefined;
 
   const installed = readJSON<Pack[]>('installed', []);
   const enabledPacks = readJSON<Record<string, boolean>>('enabledPacks', {});
@@ -29,5 +26,5 @@ export function uninstall(type: string, name: string) {
   writeJSON('installed', installed);
   writeJSON('enabledPacks', enabledPacks);
 
-  if (refreshEvent) EventBus.emit('refresh', refreshEvent);
+  result?.refresh?.();
 }

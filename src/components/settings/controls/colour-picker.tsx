@@ -1,8 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { toast } from 'react-toastify';
 import { useT } from '@/lib/i18n/translation-context';
 import { setRawSetting, useRawSetting } from '@/lib/settings';
-import EventBus from '@/lib/eventbus';
 import { fieldLabel } from '@/components/settings/controls/control';
 import { ResetLink } from '@/components/settings/controls/reset-link';
 
@@ -11,7 +10,6 @@ type ColourEvent = { target: { value: string } };
 type Props = {
   name: string;
   label?: string;
-  category?: string;
   defaultValue?: string;
   value?: string;
   onChange?: (event: ColourEvent) => void;
@@ -20,7 +18,6 @@ type Props = {
 export function ColourPicker({
   name,
   label,
-  category,
   defaultValue = '#ffffff',
   value: controlled,
   onChange,
@@ -28,16 +25,11 @@ export function ColourPicker({
   const t = useT();
   const stored = useRawSetting(name);
   const input = useRef<HTMLInputElement>(null);
-  const refresh = useRef<ReturnType<typeof setTimeout>>(undefined);
   const value = controlled ?? (stored || defaultValue);
-
-  useEffect(() => () => clearTimeout(refresh.current), []);
 
   const change = (event: ColourEvent) => {
     if (controlled === undefined) {
       setRawSetting(name, event.target.value);
-      clearTimeout(refresh.current);
-      refresh.current = setTimeout(() => EventBus.emit('refresh', category), 500);
     }
     onChange?.(event);
   };

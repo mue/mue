@@ -19,7 +19,6 @@ export function EffectsSettings() {
       max="100"
       default={fallback}
       marks={values.background}
-      category="backgroundeffect"
       element="#backgroundImage"
     />
   );
@@ -36,7 +35,6 @@ export function EffectsSettings() {
         <Dropdown
           label={t(`${background}.effects.filters.title`)}
           name="backgroundFilter"
-          category="backgroundeffect"
           element="#backgroundImage"
           items={filterItems(t)}
         />

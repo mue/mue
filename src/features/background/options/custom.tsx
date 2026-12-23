@@ -32,7 +32,6 @@ import {
   updateBackgroundMetadata,
 } from '@/features/background/api/custom-background-db';
 import { QueueManager } from '@/lib/background-queue';
-import EventBus from '@/lib/eventbus';
 import {
   extractVideoThumbnail,
   formatBytes,
@@ -46,6 +45,7 @@ import videoCheck from '@/features/background/api/video-check';
 import { CustomURLModal } from '@/features/background/options/custom-url-modal';
 import { FolderTaggingModal } from '@/features/background/options/folder-tagging-modal';
 import { emptyNewMessage, subtitleStyle, titleStyle } from '@/components/classes';
+import { requestNewBackground } from '@/lib/ui';
 
 type Upload = { dataUrl: string; metadata: Omit<Background, 'url' | 'uploadDate'> };
 
@@ -221,7 +221,6 @@ export function CustomSettings() {
       toast(`${t('toasts.error')}: ${failed.join(', ')}`);
     }
 
-    EventBus.emit('refresh', 'background');
     setProgress(null);
   };
 
@@ -260,7 +259,7 @@ export function CustomSettings() {
       const queue = new QueueManager<number | undefined>('customQueue', 3);
       queue.setQueue([bg.id, ...queue.getQueue().filter((id) => id !== bg.id)]);
     }
-    EventBus.emit('refresh', 'backgroundrefresh');
+    requestNewBackground();
   };
 
   const closeTagging = () => {
@@ -272,7 +271,6 @@ export function CustomSettings() {
     try {
       await action();
       publish(await getAllBackgroundsWithMetadata());
-      EventBus.emit('refresh', 'background');
       if (message) toast(message);
     } catch (error) {
       console.error('Error changing backgrounds:', error);
@@ -436,7 +434,6 @@ export function CustomSettings() {
           <div className="flex items-center">
             <Dropdown
               name="customImageSort"
-              category="customImageSort"
               items={sorts.map(([value, key]) => ({ value, text: t(`${source}.sort.${key}`) }))}
             />
           </div>

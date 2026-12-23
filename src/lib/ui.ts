@@ -1,0 +1,21 @@
+import { createStore } from 'zustand/vanilla';
+
+type UiState = {
+  backgroundRequest: number;
+  quoteRequest: number;
+  welcome: 'preview' | 'done' | null;
+};
+
+export const uiStore = createStore<UiState>()(() => ({
+  backgroundRequest: 0,
+  quoteRequest: 0,
+  welcome: null,
+}));
+
+export const requestNewBackground = () =>
+  uiStore.setState((state) => ({ backgroundRequest: state.backgroundRequest + 1 }));
+
+export const requestNewQuote = () =>
+  uiStore.setState((state) => ({ quoteRequest: state.quoteRequest + 1 }));
+
+export const setWelcomeStatus = (welcome: UiState['welcome']) => uiStore.setState({ welcome });

@@ -7,8 +7,8 @@ import Search from '@/features/search/search';
 import Clock from '@/features/time/clock';
 import DateWidget from '@/features/time/date';
 import { settingsStore, useRawSetting, useSetting } from '@/lib/settings';
-import EventBus from '@/lib/eventbus';
 import { CustomWidgets } from '@/features/widgets/custom-widgets';
+import { uiStore } from '@/lib/ui';
 
 const Weather = lazy(() => import('@/features/weather/weather'));
 
@@ -40,12 +40,13 @@ export function Widgets() {
   };
 
   useEffect(() => {
-    const refresh = (data: string) => {
-      if (data === 'widgetsWelcome') {
+    return uiStore.subscribe(({ welcome }, previous) => {
+      if (welcome === previous.welcome) return;
+      if (welcome === 'preview') {
         setWelcome(showWelcome());
         localStorage.setItem('showWelcome', 'true');
         window.onbeforeunload = () => localStorage.clear();
-      } else if (data === 'widgetsWelcomeDone') {
+      } else if (welcome === 'done') {
         setWelcome(showWelcome());
         window.onbeforeunload = null;
         if (localStorage.getItem('justCompletedWelcome') === 'true') {
@@ -53,10 +54,7 @@ export function Widgets() {
           setTimeout(() => localStorage.removeItem('justCompletedWelcome'), 2000);
         }
       }
-    };
-
-    EventBus.on('refresh', refresh);
-    return () => EventBus.off('refresh', refresh);
+    });
   }, []);
 
   return (

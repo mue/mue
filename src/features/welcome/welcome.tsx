@@ -4,7 +4,6 @@ import logo from '@/assets/icons/mue_about.png';
 import { Button } from '@/components/ui/button';
 import variables from '@/config/variables';
 import { useT } from '@/lib/i18n/translation-context';
-import EventBus from '@/lib/eventbus';
 
 const continueStyle = {
   minWidth: 120,
@@ -31,7 +30,6 @@ export function Welcome({ modalClose, modalSkip }: Props) {
     setName(value);
     if (value.trim()) localStorage.setItem('greetingName', value.trim());
     else localStorage.removeItem('greetingName');
-    EventBus.emit('refresh', 'greeting');
   };
 
   return (

@@ -1,6 +1,6 @@
 import { toast } from 'react-toastify';
 import variables from '@/config/variables';
-import EventBus from '@/lib/eventbus';
+import { requestNewQuote } from '@/lib/ui';
 
 const legacyTypes = [
   ['backgroundType', 'photo_pack'],
@@ -19,7 +19,7 @@ export function importSettings(json: string, initial = false) {
     }
   }
 
-  EventBus.emit('refresh', 'other');
+  requestNewQuote();
   toast(variables.getMessage('toasts.imported'));
   if (!initial) variables.stats.postEvent('tab', 'Settings imported');
 }

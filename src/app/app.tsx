@@ -9,12 +9,18 @@ import Modals from '@/app/modals';
 import { Widgets } from '@/features/widgets/widgets';
 import { getLoadedTranslations } from '@/lib/i18n/translations';
 import { useSetting } from '@/lib/settings';
-import EventBus from '@/lib/eventbus';
 import { installDefaultPacks } from '@/features/marketplace/api/install-default-packs';
 import { loadSettings } from '@/features/settings/api/load';
 import { moveSettings } from '@/features/settings/api/move';
+import { settingsStore } from '@/lib/settings';
 
-const reloadsSettings = ['other', 'greeting', 'clock', 'quote'];
+const DOM_SETTING =
+  /^(theme|tabName|animations|textBorder|customcss|font|fontweight|fontstyle|(widget|settings|greeting|clock|quote)(Font|FontWeight|FontStyle|Color))$/;
+
+const domSettingsChanged = (raw: Record<string, string>, previous: Record<string, string>) =>
+  Object.keys({ ...raw, ...previous }).some(
+    (key) => raw[key] !== previous[key] && DOM_SETTING.test(key),
+  );
 
 function useAppSetup() {
   useEffect(() => {
@@ -26,14 +32,12 @@ function useAppSetup() {
     loadSettings();
     installDefaultPacks();
 
-    const refresh = (data: string) => {
-      if (reloadsSettings.includes(data)) loadSettings(true);
-    };
-
-    EventBus.on('refresh', refresh);
+    const unsubscribe = settingsStore.subscribe(({ raw }, { raw: previous }) => {
+      if (domSettingsChanged(raw, previous)) loadSettings(true);
+    });
     variables.stats.tabLoad();
 
-    return () => EventBus.off('refresh', refresh);
+    return unsubscribe;
   }, []);
 }
 

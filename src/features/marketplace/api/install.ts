@@ -1,5 +1,4 @@
 import variables from '@/config/variables';
-import EventBus from '@/lib/eventbus';
 import { getHandler } from '@/features/marketplace/api/handler-registry';
 import { readJSON, writeJSON, type Pack } from '@/features/marketplace/api/types';
 
@@ -20,8 +19,7 @@ export function install(type: string, input: Pack, sideload?: boolean, _collecti
     (input.id !== undefined && item.id === input.id) || item.name === input.name;
   if (installed.some(duplicate)) return;
 
-  const refreshEvent =
-    getHandler(type)?.install(input, { isNewInstall: true, installed }).refreshEvent ?? null;
+  const result = getHandler(type)?.install(input, { isNewInstall: true, installed });
 
   if (sideload) input.sideload = true;
   writeJSON('installed', [...installed, input]);
@@ -32,5 +30,5 @@ export function install(type: string, input: Pack, sideload?: boolean, _collecti
   });
 
   if (input.id) trackDownload(input.id);
-  if (refreshEvent) EventBus.emit('refresh', refreshEvent);
+  result?.refresh?.();
 }

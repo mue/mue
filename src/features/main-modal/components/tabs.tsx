@@ -14,7 +14,6 @@ import { Hint } from '@/components/ui/hint';
 import variables from '@/config/variables';
 import { useT } from '@/lib/i18n/translation-context';
 import { setRawSetting, useRawSetting } from '@/lib/settings';
-import EventBus from '@/lib/eventbus';
 import ErrorBoundary from '@/features/main-modal/components/tab-error-boundary';
 import { ReminderInfo } from '@/features/main-modal/components/reminder-info';
 import { SidebarToggle } from '@/features/main-modal/components/sidebar-toggle';
@@ -173,12 +172,6 @@ export function Tabs({
     show(first.name);
     onSectionChange?.(first.label, first.name);
   }, [resetToFirst]);
-
-  useEffect(() => {
-    const showReminder = () => setRawSetting('showReminder', 'true');
-    EventBus.on('showReminder', showReminder);
-    return () => EventBus.off('showReminder', showReminder);
-  }, []);
 
   const sidebar = activeTab === TAB_TYPES.SETTINGS || activeTab === TAB_TYPES.DISCOVER;
   const toggleSidebar = () =>

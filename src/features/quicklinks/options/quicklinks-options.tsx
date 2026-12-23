@@ -21,7 +21,6 @@ import { Section } from '@/components/settings/section';
 import variables from '@/config/variables';
 import { useT } from '@/lib/i18n/translation-context';
 import { getSetting, setSetting, useSetting } from '@/lib/settings';
-import EventBus from '@/lib/eventbus';
 import { getTitleFromUrl } from '@/utils/get-title-from-url';
 import { isValidUrl } from '@/utils/is-valid-url';
 import { BookmarkService } from '@/features/quicklinks/api/bookmark-service';
@@ -32,7 +31,6 @@ const section = 'modals.main.settings.sections.quicklinks';
 
 const updateConfig = (changes: Record<string, unknown>) => {
   setSetting('quicklinks_config', { ...getSetting('quicklinks_config'), ...changes });
-  EventBus.emit('refresh', 'quicklinks');
 };
 
 function SyncSection() {
@@ -68,7 +66,6 @@ function SyncSection() {
           removed: result.removed,
         }),
       );
-      EventBus.emit('refresh', 'quicklinks');
     } catch (error) {
       setStatus(t(`${section}.sync_error`, { message: (error as Error).message }));
     }
@@ -86,7 +83,6 @@ function SyncSection() {
           <Checkbox
             name="quicklinks_bookmarkSyncEnabled"
             text={t(`${section}.enable_bookmark_sync`)}
-            category="quicklinks"
             onChange={(value: boolean) =>
               setSetting('quicklinks_config', {
                 ...getSetting('quicklinks_config'),
@@ -134,7 +130,6 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
 
   const save = (next: Link[]) => {
     setSetting('quicklinks', next);
-    EventBus.emit('refresh', 'quicklinks');
   };
 
   const close = () => {
@@ -244,7 +239,6 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
   const wrap = (children: ReactNode, zoomSetting?: string) => (
     <PreferencesWrapper
       setting="quicklinksenabled"
-      category="quicklinks"
       visibilityToggle={false}
       zoomSetting={zoomSetting}
     >
@@ -269,7 +263,6 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
                 <Dropdown
                   label={t(`${section}.style`)}
                   name="quickLinksStyle"
-                  category="quicklinks"
                   items={[
                     { value: 'card', text: t(`${section}.layout_card`) },
                     { value: 'icon', text: t(`${section}.options.icon`) },
@@ -288,7 +281,6 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
                 <Dropdown
                   label={t(`${section}.layout_mode`)}
                   name="quicklinks_layoutMode"
-                  category="quicklinks"
                   onChange={(value: string) => updateConfig({ layoutMode: value })}
                   items={[
                     { value: 'flex', text: t(`${section}.layout_flex`) },
@@ -299,7 +291,6 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
                 <Dropdown
                   label={t(`${section}.grid_columns`)}
                   name="quicklinks_gridColumns"
-                  category="quicklinks"
                   onChange={(value: string) => updateConfig({ gridColumns: value })}
                   items={[
                     { value: 'auto', text: t(`${section}.grid_columns_auto`) },
@@ -309,7 +300,6 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
                 <Dropdown
                   label={t(`${section}.grid_rows`)}
                   name="quicklinks_gridRows"
-                  category="quicklinks"
                   onChange={(value: string) => updateConfig({ gridRows: value })}
                   items={[
                     { value: 'auto', text: t(`${section}.grid_columns_auto`) },
@@ -336,16 +326,8 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
               subtitle={t(`${section}.additional`)}
             />
             <Action>
-              <Checkbox
-                name="quicklinksnewtab"
-                text={t(`${section}.open_new`)}
-                category="quicklinks"
-              />
-              <Checkbox
-                name="quicklinkstooltip"
-                text={t(`${section}.tooltip`)}
-                category="quicklinks"
-              />
+              <Checkbox name="quicklinksnewtab" text={t(`${section}.open_new`)} />
+              <Checkbox name="quicklinkstooltip" text={t(`${section}.tooltip`)} />
             </Action>
           </Row>,
         )}
@@ -367,7 +349,6 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
               <Checkbox
                 name="quicklinks_groupingEnabled"
                 text={t(`${section}.enable_grouping`)}
-                category="quicklinks"
                 onChange={(value: boolean) =>
                   updateConfig({ groupingEnabled: value, showGroupHeaders: value })
                 }
@@ -403,11 +384,10 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
       <Header
         title={t(`${section}.title`)}
         setting="quicklinksenabled"
-        category="quicklinks"
         element=".quicklinks-container"
         visibilityToggle
       />
-      <PreferencesWrapper setting="quicklinksenabled" category="quicklinks" visibilityToggle>
+      <PreferencesWrapper setting="quicklinksenabled" visibilityToggle>
         {(
           [
             ['appearance', 'appearance', <MdOutlineStyle key="icon" />],

@@ -27,25 +27,14 @@ export function WeatherOptions() {
 
   return (
     <>
-      <Header
-        title={t(`${section}.title`)}
-        setting="weatherEnabled"
-        category="widgets"
-        visibilityToggle
-      />
-      <PreferencesWrapper
-        setting="weatherEnabled"
-        zoomSetting="zoomWeather"
-        zoomCategory="weather"
-        visibilityToggle
-      >
+      <Header title={t(`${section}.title`)} setting="weatherEnabled" visibilityToggle />
+      <PreferencesWrapper setting="weatherEnabled" zoomSetting="zoomWeather" visibilityToggle>
         <Row>
           <Content title={t(`${section}.widget_type`)} />
           <Action>
             <Dropdown
               label={t('modals.main.settings.sections.time.type')}
               name="weatherType"
-              category="weather"
               items={(['basic', 'standard', 'expanded', 'custom'] as const).map((key, index) => ({
                 value: String(index + 1),
                 text: t(`${section}.options.${key}`),
@@ -59,7 +48,6 @@ export function WeatherOptions() {
             <LocationSearch
               label={t(`${section}.location`)}
               name="location"
-              category="weather"
               placeholder={t(`${section}.location_placeholder`)}
             />
           </Action>
@@ -79,7 +67,6 @@ export function WeatherOptions() {
                 name: `${t(`${section}.temp_format.${value}`)} (${unit})`,
                 value,
               }))}
-              category="weather"
             />
           </Action>
         </Row>
@@ -92,7 +79,6 @@ export function WeatherOptions() {
                   key={name}
                   name={name}
                   text={t(`${section}.extra_info.${key}`)}
-                  category="weather"
                   disabled={name === 'windDirection' && windSpeedOff}
                 />
               ))}

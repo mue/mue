@@ -11,7 +11,6 @@ import { Switch } from '@/components/settings/controls/switch';
 import { API_URL } from '@/config/constants';
 import { useT } from '@/lib/i18n/translation-context';
 import { refreshAPIPackCache } from '@/features/background/api/photo-pack-api';
-import EventBus from '@/lib/eventbus';
 import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
 import type { MarketplaceItem, SettingsField } from '@/features/marketplace/types';
 
@@ -73,7 +72,6 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
     setRefreshing(true);
     await refreshAPIPackCache(pack.id ?? pack.name);
     setRefreshing(false);
-    EventBus.emit('refresh', 'background');
   };
 
   const change = (field: SettingsField, value: unknown) => {

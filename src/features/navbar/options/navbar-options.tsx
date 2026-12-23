@@ -8,7 +8,6 @@ import { Action, Content, Row } from '@/components/settings/settings-item';
 import variables from '@/config/variables';
 import { useT } from '@/lib/i18n/translation-context';
 import { setRawSetting, useRawSetting } from '@/lib/settings';
-import EventBus from '@/lib/eventbus';
 import { AppsOptions } from '@/features/navbar/options/apps-options';
 
 const section = 'modals.main.settings.sections.appearance.navbar';
@@ -27,7 +26,6 @@ function NavbarButton({
   const toggle = () => {
     setRawSetting(setting, String(!enabled));
     variables.stats.postEvent('setting', `${setting} ${enabled ? 'disabled' : 'enabled'}`);
-    EventBus.emit('refresh', 'navbar');
   };
 
   return (
@@ -79,14 +77,14 @@ export function NavbarOptions() {
 
   return (
     <>
-      <Header title={t(`${section}.title`)} setting="navbar" category="widgets" />
+      <Header title={t(`${section}.title`)} setting="navbar" />
       <Row>
         <Content
           title={t('modals.main.settings.additional_settings')}
           subtitle={t(`${section}.additional`)}
         />
         <Action>
-          <Checkbox name="navbarHover" text={t(`${section}.hover`)} category="navbar" />
+          <Checkbox name="navbarHover" text={t(`${section}.hover`)} />
         </Action>
       </Row>
       <Row>
@@ -104,7 +102,6 @@ export function NavbarOptions() {
         <Action>
           <Dropdown
             name="refreshOption"
-            category="navbar"
             items={[
               { value: 'page', text: t(`${section}.refresh_options.page`) },
               { value: 'background', text: background },

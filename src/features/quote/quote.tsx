@@ -6,12 +6,10 @@ import variables from '@/config/variables';
 import { useT } from '@/lib/i18n/translation-context';
 import { useFrequencyInterval } from '@/hooks/use-frequency-interval';
 import { setSetting, useSetting } from '@/lib/settings';
-import EventBus from '@/lib/eventbus';
 import { loadQuote, type QuoteData } from '@/features/quote/api/quote-loader';
 import { AuthorInfo, AuthorInfoLegacy } from '@/features/quote/components/author-info';
 import QuoteInfoModal from '@/features/quote/components/quote-info-modal';
-
-const RELOAD_EVENTS = ['marketplacequoteuninstall', 'quoterefresh', 'language', 'other'];
+import { uiStore } from '@/lib/ui';
 
 export function Quote() {
   const t = useT();
@@ -34,14 +32,12 @@ export function Quote() {
       localStorage.setItem('quoteStartTime', String(Date.now()));
     }
 
-    const reload = (event: string) => {
-      if (!RELOAD_EVENTS.includes(event)) return;
+    return uiStore.subscribe(({ quoteRequest }, previous) => {
+      if (quoteRequest === previous.quoteRequest) return;
       localStorage.removeItem('quoteQueue');
       localStorage.removeItem('currentQuote');
       getQuote();
-    };
-    EventBus.on('refresh', reload);
-    return () => EventBus.off('refresh', reload);
+    });
   }, [getQuote]);
 
   if (quote.noQuote) return null;

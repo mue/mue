@@ -16,7 +16,6 @@ import { WidgetPreview } from '@/components/settings/preview';
 import googleFonts from '@/config/google-fonts.json';
 import { useT } from '@/lib/i18n/translation-context';
 import { setRawSetting, setSetting, useSetting } from '@/lib/settings';
-import EventBus from '@/lib/eventbus';
 import defaultEvents from '@/features/greeting/events.json';
 import { Greeting } from '@/features/greeting/greeting';
 import { emptyNewMessage, subtitleStyle, titleStyle } from '@/components/classes';
@@ -54,7 +53,6 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
     localStorage.removeItem('greetingFontStyle');
     setRawSetting('greetingFontWeight', '700');
     setRawSetting('greetingColor', '#ffffff');
-    EventBus.emit('refresh', 'greeting');
     toast(t('toasts.reset'));
   };
 
@@ -85,28 +83,20 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
         <Row>
           <Content title={t(`${section}.events`)} subtitle={t(`${section}.enable_events`)} />
           <Action>
-            <Checkbox name="events" text={t(`${section}.events`)} category="greeting" />
+            <Checkbox name="events" text={t(`${section}.events`)} />
           </Action>
         </Row>
         <Row>
           <Content title={t(`${section}.birthday`)} subtitle={t(`${section}.birthday_subtitle`)} />
           <Action>
-            <Switch
-              name="birthdayenabled"
-              text={t('modals.main.settings.enabled')}
-              category="greeting"
-            />
+            <Switch name="birthdayenabled" text={t('modals.main.settings.enabled')} />
             <div
               className={cn(
                 'transition duration-400 ease-in-out',
                 !birthdayEnabled && 'pointer-events-none opacity-50',
               )}
             >
-              <Checkbox
-                name="birthdayage"
-                text={t(`${section}.birthday_age`)}
-                category="greeting"
-              />
+              <Checkbox name="birthdayage" text={t(`${section}.birthday_age`)} />
               <p className="me-auto">{t(`${section}.birthday_date`)}</p>
               <DatePicker
                 value={birthday}
@@ -217,7 +207,6 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
             <Dropdown
               label={t(`${section}.appearance.font.custom`)}
               name="greetingFont"
-              category="greeting"
               searchable
               items={googleFonts.map((font: string) => ({ value: font, text: font }))}
             />
@@ -229,7 +218,6 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
             <Dropdown
               label={t(`${weight}.title`)}
               name="greetingFontWeight"
-              category="greeting"
               items={(
                 [
                   ['700', 'bold'],
@@ -251,7 +239,6 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
             <Dropdown
               label={t(`${style}.title`)}
               name="greetingFontStyle"
-              category="greeting"
               items={(['normal', 'italic', 'oblique'] as const).map((value) => ({
                 value,
                 text: t(`${style}.${value}`),
@@ -268,7 +255,6 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
             <ColourPicker
               name="greetingColor"
               label={t(`${section}.appearance.color.title`)}
-              category="greeting"
               defaultValue="#ffffff"
             />
           </Action>
@@ -282,31 +268,21 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
       <Header
         title={t(`${section}.title`)}
         setting="greeting"
-        category="greeting"
         element=".greeting"
         visibilityToggle
       />
       <WidgetPreview setting="greeting">
         <Greeting preview />
       </WidgetPreview>
-      <PreferencesWrapper
-        setting="greeting"
-        zoomSetting="zoomGreeting"
-        category="greeting"
-        visibilityToggle
-      >
+      <PreferencesWrapper setting="greeting" zoomSetting="zoomGreeting" visibilityToggle>
         <Row final>
           <Content
             title={t('modals.main.settings.additional_settings')}
             subtitle={t(`${section}.additional`)}
           />
           <Action>
-            <Checkbox
-              name="defaultGreetingMessage"
-              text={t(`${section}.default`)}
-              category="greeting"
-            />
-            <Text title={t(`${section}.name`)} name="greetingName" category="greeting" />
+            <Checkbox name="defaultGreetingMessage" text={t(`${section}.default`)} />
+            <Text title={t(`${section}.name`)} name="greetingName" />
           </Action>
         </Row>
         <Section

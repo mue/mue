@@ -25,7 +25,6 @@ import { AddWidgetModal, type WidgetFields } from '@/features/widgets/add-widget
 import { CustomWidgetList, type CustomWidget } from '@/features/widgets/custom-widget-list';
 import timezones from '@/features/time/timezones.json';
 import { isExtension, setRawSetting, SYNC_TOGGLE, useRawSetting } from '@/lib/settings';
-import EventBus from '@/lib/eventbus';
 import { isValidUrl } from '@/utils/is-valid-url';
 import { clearBackgroundQueues } from '@/features/background/api/queue-operations';
 import { exportSettings } from '@/features/settings/api/export';
@@ -136,7 +135,6 @@ function WidgetSection() {
 
   const save = (next: CustomWidget[]) => {
     setRawSetting('customWidgets', JSON.stringify(next));
-    EventBus.emit('refresh-widgets');
   };
 
   const close = () => {
@@ -261,7 +259,7 @@ export function AdvancedOptions({ currentSubSection, onSubSectionChange, section
             subtitle={t(`${section}.custom_css_subtitle`)}
           />
           <Action>
-            <Text name="customcss" textarea category="other" customcss />
+            <Text name="customcss" textarea customcss />
           </Action>
         </Row>
       ),
@@ -336,7 +334,6 @@ export function AdvancedOptions({ currentSubSection, onSubSectionChange, section
         <Action>
           <Dropdown
             name="timezone"
-            category="timezone"
             searchable
             items={[
               { value: 'auto', text: t(`${section}.timezone.automatic`) },
@@ -348,7 +345,7 @@ export function AdvancedOptions({ currentSubSection, onSubSectionChange, section
       <Row>
         <Content title={t(`${section}.tab_name`)} subtitle={t(`${section}.tab_name_subtitle`)} />
         <Action>
-          <Text name="tabName" default={t('tabname')} category="other" />
+          <Text name="tabName" default={t('tabname')} />
         </Action>
       </Row>
       <Row final>

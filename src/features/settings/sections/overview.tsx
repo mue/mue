@@ -19,7 +19,6 @@ import { MdOutlineDragIndicator } from 'react-icons/md';
 import variables from '@/config/variables';
 import { useT } from '@/lib/i18n/translation-context';
 import { setSetting, useRawSetting, useSetting } from '@/lib/settings';
-import EventBus from '@/lib/eventbus';
 import { WidgetPreview } from '@/features/settings/sections/overview-preview';
 import { mainTitleStyle, titleStyle } from '@/components/classes';
 
@@ -63,7 +62,6 @@ export function Overview() {
   const save = (next: string[]) => {
     setSetting('order', next);
     variables.stats.postEvent('setting', 'Widget order');
-    EventBus.emit('refresh', 'widgets');
   };
 
   const move = ({ active, over }: DragEndEvent) => {

@@ -6,7 +6,6 @@ import { cn } from 'cn';
 import variables from '@/config/variables';
 import { useT } from '@/lib/i18n/translation-context';
 import { setRawSetting, useRawSetting } from '@/lib/settings';
-import EventBus from '@/lib/eventbus';
 import { fieldLabel } from '@/components/settings/controls/control';
 
 type Place = {
@@ -20,7 +19,6 @@ type Place = {
 type Props = {
   label?: string;
   name: string;
-  category?: string;
   placeholder?: string;
   disabled?: boolean;
 };
@@ -40,7 +38,7 @@ function storedName(raw: string | undefined) {
 const roundIcon =
   'shrink-0 cursor-pointer rounded-full p-1 text-glass-muted transition-all duration-200 hover:bg-modal-active hover:text-glass-foreground';
 
-export function LocationSearch({ label, name, category, placeholder, disabled }: Props) {
+export function LocationSearch({ label, name, placeholder, disabled }: Props) {
   const t = useT();
   const current = storedName(useRawSetting(name));
   const [open, setOpen] = useState(false);
@@ -60,7 +58,6 @@ export function LocationSearch({ label, name, category, placeholder, disabled }:
     setPlaces([]);
     setOpen(false);
     setFocused(-1);
-    EventBus.emit('refresh', category);
   };
 
   const search = useDebouncedCallback(async (text: string) => {

@@ -3,13 +3,13 @@ import { cn } from 'cn';
 import variables from '@/config/variables';
 import { useTranslation } from '@/lib/i18n/translation-context';
 import { setRawSetting, useRawSetting } from '@/lib/settings';
-import EventBus from '@/lib/eventbus';
 import { announce, fieldLabel, type ControlProps } from '@/components/settings/controls/control';
+import { requestNewQuote } from '@/lib/ui';
 
 type Option = { name: ReactNode; value: string; disabled?: boolean };
 type Props = ControlProps<string> & { title?: ReactNode; options: Option[] };
 
-export function Radio({ name, title, options, category, element, onChange, disabled }: Props) {
+export function Radio({ name, title, options, element, onChange, disabled }: Props) {
   const { changeLanguage, language } = useTranslation();
   const stored = useRawSetting(name);
   const value = name === 'language' ? language : stored;
@@ -20,8 +20,8 @@ export function Radio({ name, title, options, category, element, onChange, disab
     else setRawSetting(name, next);
     onChange?.(next);
     variables.stats.postEvent('setting', `${name} from ${value} to ${next}`);
-    if (name === 'language') EventBus.emit('refresh', category);
-    else announce({ category, element });
+    if (name === 'language') requestNewQuote();
+    else announce(element);
   };
 
   return (

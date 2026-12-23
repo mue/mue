@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useFrequencyInterval } from '@/hooks/use-frequency-interval';
 import { useSetting } from '@/lib/settings';
-import EventBus from '@/lib/eventbus';
 import { resetStartTime, shouldUpdateByFrequency } from '@/lib/frequency-manager';
 import {
   getBackgroundData,
@@ -10,8 +9,7 @@ import {
 import { overlayStyle, videoFilter } from '@/features/background/api/filters';
 import { showImage } from '@/features/background/api/transition';
 import { BackgroundImage } from '@/features/background/components/background-image';
-
-const REFRESH_EVENTS = ['marketplacebackgrounduninstall', 'backgroundwelcome', 'backgroundrefresh'];
+import { uiStore } from '@/lib/ui';
 
 function readCache(key: string): BackgroundData | null {
   try {
@@ -76,11 +74,9 @@ export default function Background() {
   });
 
   useEffect(() => {
-    const handle = (event: string) => {
-      if (REFRESH_EVENTS.includes(event)) refresh();
-    };
-    EventBus.on('refresh', handle);
-    return () => EventBus.off('refresh', handle);
+    return uiStore.subscribe(({ backgroundRequest }, previous) => {
+      if (backgroundRequest !== previous.backgroundRequest) refresh();
+    });
   }, [refresh]);
 
   const settingsSeen = useRef(false);

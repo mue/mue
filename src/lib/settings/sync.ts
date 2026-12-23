@@ -1,8 +1,8 @@
 import { browser } from 'wxt/browser';
-import EventBus from '@/lib/eventbus';
 import { isExtension, type RawChanges } from '@/lib/settings/backend';
 import { schema } from '@/lib/settings/schema';
 import { setRaw, settingsStore } from '@/lib/settings/store';
+import { requestNewQuote } from '@/lib/ui';
 
 export const SYNC_TOGGLE = 'syncSettings';
 
@@ -89,8 +89,7 @@ export function createSync(area: Area) {
     );
     if (!Object.keys(different).length) return;
     setRaw(different);
-    EventBus.emit('refresh', 'other');
-    EventBus.emit('refresh', 'widgets');
+    requestNewQuote();
   }
 
   async function enable() {

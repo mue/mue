@@ -4,12 +4,12 @@ import Modal from 'react-modal';
 import { Dialog } from 'radix-ui';
 import variables from '@/config/variables';
 import { useT } from '@/lib/i18n/translation-context';
-import EventBus from '@/lib/eventbus';
 import { shouldAutoOpenModal } from '@/lib/deep-linking';
 import { install } from '@/features/marketplace/api/install';
 import { Preview } from '@/features/welcome/preview';
 import { Navbar } from '@/features/navbar/navbar';
 import { useRouterBridge } from '@/app/router/router-bridge';
+import { requestNewBackground, setWelcomeStatus } from '@/lib/ui';
 
 const Welcome = lazy(() => import('@/features/welcome/welcome'));
 const loadMainModal = () => import('@/features/main-modal/main-modal');
@@ -115,8 +115,7 @@ export function Modals() {
 
     if (noIntro && welcomePending) {
       localStorage.setItem('showWelcome', 'false');
-      EventBus.emit('refresh', 'widgets');
-      EventBus.emit('refresh', 'backgroundwelcome');
+      requestNewBackground();
     }
 
     if (!shouldAutoOpenModal() && !noIntro) {
@@ -124,19 +123,8 @@ export function Modals() {
     }
 
     if (localStorage.getItem('showWelcome') !== 'true') {
-      installDefaultPack().then((installed) => {
-        if (installed) EventBus.emit('refresh', 'quote');
-      });
+      void installDefaultPack();
     }
-
-    const openMain = (data: string) => {
-      if (data !== 'openMainModal') return;
-      navigate('/settings');
-      setMainModal(true);
-    };
-
-    EventBus.on('modal', openMain);
-    return () => EventBus.off('modal', openMain);
   }, [navigate]);
 
   const closeWelcome = async () => {
@@ -144,8 +132,7 @@ export function Modals() {
     localStorage.setItem('justCompletedWelcome', 'true');
     setWelcomeModal(false);
     await installDefaultPack();
-    EventBus.emit('refresh', 'widgetsWelcomeDone');
-    EventBus.emit('refresh', 'widgets');
+    setWelcomeStatus('done');
   };
 
   const previewWelcome = () => {
@@ -154,7 +141,7 @@ export function Modals() {
     localStorage.setItem('justCompletedWelcome', 'true');
     setWelcomeModal(false);
     setPreview(true);
-    EventBus.emit('refresh', 'widgetsWelcome');
+    setWelcomeStatus('preview');
   };
 
   const openMain = () => {

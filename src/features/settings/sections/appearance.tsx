@@ -38,23 +38,15 @@ function FontOptions({ type }: { type: 'widget' | 'settings' }) {
     <Row>
       <Content title={t(`${key}.title`)} subtitle={t(`${key}.description`)} />
       <Action>
-        <Dropdown
-          label={t(`${key}.custom`)}
-          name={`${type}Font`}
-          category="other"
-          searchable
-          items={fonts}
-        />
+        <Dropdown label={t(`${key}.custom`)} name={`${type}Font`} searchable items={fonts} />
         <Dropdown
           label={t(`${key}.weight.title`)}
           name={`${type}FontWeight`}
-          category="other"
           items={weights.map(([value, name]) => ({ value, text: t(`${key}.weight.${name}`) }))}
         />
         <Dropdown
           label={t(`${key}.style.title`)}
           name={`${type}FontStyle`}
-          category="other"
           items={styles.map((value) => ({ value, text: t(`${key}.style.${value}`) }))}
         />
       </Action>
@@ -83,14 +75,13 @@ export function AppearanceOptions({ currentSubSection, onSubSectionChange, secti
             <Dropdown
               label={t(`${accessibility}.text_shadow.title`)}
               name="textBorder"
-              category="other"
               items={[
                 { value: 'new', text: t(`${accessibility}.text_shadow.new`) },
                 { value: 'true', text: t(`${accessibility}.text_shadow.old`) },
                 { value: 'none', text: t(`${accessibility}.text_shadow.none`) },
               ]}
             />
-            <Checkbox text={t(`${accessibility}.animations`)} name="animations" category="other" />
+            <Checkbox text={t(`${accessibility}.animations`)} name="animations" />
             <Slider
               title={t(`${accessibility}.toast_duration`)}
               name="toastDisplayTime"
@@ -124,7 +115,6 @@ export function AppearanceOptions({ currentSubSection, onSubSectionChange, secti
               name: t(`${section}.theme.${value}`),
               value,
             }))}
-            category="other"
           />
         </Action>
       </Row>
@@ -140,7 +130,6 @@ export function AppearanceOptions({ currentSubSection, onSubSectionChange, secti
               { name: t(`${section}.style.legacy`), value: 'legacy' },
               { name: t(`${section}.style.new`), value: 'new' },
             ]}
-            category="widgets"
           />
         </Action>
       </Row>

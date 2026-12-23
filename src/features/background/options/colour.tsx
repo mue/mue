@@ -4,7 +4,6 @@ import { toast } from 'react-toastify';
 import { Action, Content, Row } from '@/components/settings/settings-item';
 import { useT } from '@/lib/i18n/translation-context';
 import { setRawSetting, useRawSetting } from '@/lib/settings';
-import EventBus from '@/lib/eventbus';
 
 const fallback = 'rgba(0, 0, 0, 100)';
 
@@ -14,7 +13,6 @@ export function ColourSettings() {
 
   const change = (value: string) => {
     setRawSetting('customBackgroundColour', value);
-    EventBus.emit('refresh', 'background');
   };
 
   return (

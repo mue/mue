@@ -15,7 +15,7 @@ export const settingsHandler: PackHandler = {
     for (const [key, value] of Object.entries(pack.settings ?? {}))
       localStorage.setItem(key, value);
     showReminder();
-    return { refreshEvent: null };
+    return {};
   },
 
   uninstall: () => {
@@ -23,6 +23,6 @@ export const settingsHandler: PackHandler = {
     localStorage.clear();
     for (const { name, value } of backup) localStorage.setItem(name, value ?? '');
     showReminder();
-    return { refreshEvent: null };
+    return {};
   },
 };

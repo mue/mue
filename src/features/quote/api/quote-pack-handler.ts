@@ -1,4 +1,5 @@
 import { readJSON, writeJSON, type PackHandler } from '@/features/marketplace/api/types';
+import { requestNewQuote } from '@/lib/ui';
 
 type PackQuote = { quote: string; author: string };
 
@@ -18,7 +19,7 @@ export const quotePackHandler: PackHandler = {
     }
     localStorage.setItem('quoteType', 'quote_pack');
     clearQuoteState();
-    return { refreshEvent: 'quote' };
+    return {};
   },
 
   uninstall: (pack) => {
@@ -35,6 +36,6 @@ export const quotePackHandler: PackHandler = {
       localStorage.removeItem('quote_packs');
     }
     clearQuoteState();
-    return { refreshEvent: 'marketplacequoteuninstall' };
+    return { refresh: requestNewQuote };
   },
 };

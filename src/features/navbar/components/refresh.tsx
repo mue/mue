@@ -1,15 +1,15 @@
 import { MdRefresh } from 'react-icons/md';
 import { useT } from '@/lib/i18n/translation-context';
 import { useSetting } from '@/lib/settings';
-import EventBus from '@/lib/eventbus';
 import { NavbarButton } from '@/features/navbar/components/navbar-button';
+import { requestNewBackground, requestNewQuote } from '@/lib/ui';
 
 function refresh(option: string) {
   if (option === 'background' || option === 'quotebackground') {
-    if (option === 'quotebackground') EventBus.emit('refresh', 'quoterefresh');
-    return EventBus.emit('refresh', 'backgroundrefresh');
+    if (option === 'quotebackground') requestNewQuote();
+    return requestNewBackground();
   }
-  if (option === 'quote') return EventBus.emit('refresh', 'quoterefresh');
+  if (option === 'quote') return requestNewQuote();
   window.location.reload();
 }
 

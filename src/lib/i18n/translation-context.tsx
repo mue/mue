@@ -15,7 +15,6 @@ import {
   initTranslations,
   loadTranslationWithFallback,
 } from '@/lib/i18n/translations';
-import EventBus from '@/lib/eventbus';
 
 type Values = Record<string, string | number>;
 export type Translate = (key: string, values?: Values) => string;
@@ -102,14 +101,6 @@ export function TranslationProvider({ children, initialLanguage, initialTranslat
     },
     [language],
   );
-
-  useEffect(() => {
-    const onLanguageChange = (data: { language?: string } | undefined) => {
-      if (data?.language) changeLanguage(data.language);
-    };
-    EventBus.on('languageChange', onLanguageChange);
-    return () => EventBus.off('languageChange', onLanguageChange);
-  }, [changeLanguage]);
 
   useEffect(() => {
     variables.getMessage = t;

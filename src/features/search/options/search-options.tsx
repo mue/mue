@@ -17,16 +17,11 @@ export function SearchOptions() {
 
   return (
     <>
-      <Header
-        title={t(`${section}.title`)}
-        setting="searchBar"
-        category="widgets"
-        visibilityToggle
-      />
+      <Header title={t(`${section}.title`)} setting="searchBar" visibilityToggle />
       <WidgetPreview setting="searchBar">
         <Search preview />
       </WidgetPreview>
-      <PreferencesWrapper setting="searchBar" category="widgets" visibilityToggle>
+      <PreferencesWrapper setting="searchBar" visibilityToggle>
         <div className="mb-5 flex flex-row items-center gap-[15px] rounded-[12px] bg-modal px-5 py-2.5 shadow-[0_0_0_1px_var(--modal-active)]">
           <MdOutlineWarning className="min-w-6 rounded-full bg-[linear-gradient(#fff,#ddd)] p-[7px] text-[24px] shadow-[0_0_0_1px_var(--glass-ring)] dark:bg-[linear-gradient(#0e1013,#322a2a)]" />
           <div className="flex flex-col">
@@ -41,14 +36,9 @@ export function SearchOptions() {
           />
           <Action>
             {voiceSearchSupported() && (
-              <Checkbox name="voiceSearch" text={t(`${section}.voice_search`)} category="search" />
+              <Checkbox name="voiceSearch" text={t(`${section}.voice_search`)} />
             )}
-            <Checkbox
-              name="searchFocus"
-              text={t(`${section}.focus`)}
-              category="search"
-              element=".other"
-            />
+            <Checkbox name="searchFocus" text={t(`${section}.focus`)} element=".other" />
           </Action>
         </Row>
       </PreferencesWrapper>

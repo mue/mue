@@ -4,15 +4,14 @@ import { Button } from '@/components/ui/button';
 import variables from '@/config/variables';
 import { useT } from '@/lib/i18n/translation-context';
 import { setRawSetting, useRawSetting } from '@/lib/settings';
-import EventBus from '@/lib/eventbus';
 import { mainTitleStyle } from '@/components/classes';
 import { cn } from 'cn';
+import { announce } from '@/components/settings/controls/control';
 
 type Props = {
   title: string;
   secondaryTitle?: ReactNode;
   setting?: string;
-  category?: string;
   element?: string;
   name?: string;
   visibilityToggle?: boolean;
@@ -24,7 +23,6 @@ export function Header({
   title,
   secondaryTitle,
   setting,
-  category,
   element,
   name,
   visibilityToggle,
@@ -39,15 +37,7 @@ export function Header({
     const next = localStorage.getItem(setting) !== 'true';
     setRawSetting(setting, String(next));
     variables.stats.postEvent('setting', `${name ?? setting} ${next ? 'enabled' : 'disabled'}`);
-    EventBus.emit('toggle', setting);
-
-    if (element && !document.querySelector(element)) {
-      localStorage.setItem('showReminder', 'true');
-      EventBus.emit('showReminder');
-      return;
-    }
-
-    EventBus.emit('refresh', category);
+    announce(element);
   };
 
   return (

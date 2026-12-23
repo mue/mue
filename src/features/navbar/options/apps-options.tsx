@@ -8,7 +8,6 @@ import variables from '@/config/variables';
 import { useT } from '@/lib/i18n/translation-context';
 import { QuickLink } from '@/features/quicklinks/options/quicklink';
 import { setRawSetting, useRawSetting } from '@/lib/settings';
-import EventBus from '@/lib/eventbus';
 import { getTitleFromUrl } from '@/utils/get-title-from-url';
 import { isValidUrl } from '@/utils/is-valid-url';
 
@@ -24,7 +23,6 @@ export function AppsOptions({ appsEnabled }: { appsEnabled: boolean }) {
 
   const save = (next: AppLink[]) => {
     setRawSetting('applinks', JSON.stringify(next));
-    EventBus.emit('refresh', 'navbar');
   };
 
   const close = () => {
