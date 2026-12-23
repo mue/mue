@@ -9,6 +9,7 @@ import { HeaderSlot } from '@/components/settings/header';
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
 import { lazyPage } from '@/lib/lazy-page';
+import { isReloading } from '@/lib/outdated';
 import { preloadPages } from '@/lib/preload-pages';
 
 import { parentPath, useDeepLink, type DeepLink } from '@/app/router';
@@ -155,7 +156,10 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
           )}
         >
           <HeaderSlot value={slot}>
-            <ErrorBoundary key={shownName} FallbackComponent={TabError}>
+            <ErrorBoundary
+              key={shownName}
+              fallbackRender={({ error }) => (isReloading() ? null : <TabError error={error} />)}
+            >
               <Suspense fallback={<SettingsLoader />}>{view()}</Suspense>
             </ErrorBoundary>
           </HeaderSlot>

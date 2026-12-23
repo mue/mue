@@ -5,6 +5,7 @@ import { createRoot } from 'react-dom/client';
 import { ErrorBoundary } from 'react-error-boundary';
 
 import { initI18n } from '@/lib/i18n';
+import { isReloading, reloadWhenOutdated } from '@/lib/outdated';
 import { queryClient } from '@/lib/query';
 import { initSettings } from '@/lib/settings/init';
 import { startSync } from '@/lib/settings/sync';
@@ -15,6 +16,8 @@ import { CriticalError } from '@/app/critical-error';
 import '@/styles/tailwind.css';
 import '@/styles/base.css';
 
+reloadWhenOutdated();
+
 const root = createRoot(document.getElementById('root')!);
 
 (async () => {
@@ -24,7 +27,9 @@ const root = createRoot(document.getElementById('root')!);
     await initI18n();
 
     root.render(
-      <ErrorBoundary FallbackComponent={CriticalError}>
+      <ErrorBoundary
+        fallbackRender={({ error }) => (isReloading() ? null : <CriticalError error={error} />)}
+      >
         <QueryClientProvider client={queryClient}>
           <LucideProvider size="1em">
             <TooltipProvider delayDuration={300}>
