@@ -684,7 +684,7 @@
       "social": {
         "discord": "Discord",
         "email": "Email",
-        "twitter": "X (Twitter)"
+        "twitter": "X"
       },
       "support": {
         "description": "As Mue is entirely free, we rely on donations to cover the server bills and fund development",
@@ -869,7 +869,7 @@
       "email": "Email",
       "facebook": "Facebook",
       "qq": "Tencent QQ",
-      "twitter": "X (Twitter)",
+      "twitter": "X",
       "wechat": "WeChat"
     },
     "twitter_message": "Check out {name} on @getmue"

@@ -19,7 +19,7 @@ type Props = { modalClose: () => void; modalSkip: () => void };
 const links = [
   [`https://discord.gg/${DISCORD_SERVER}`, siDiscord, 'Discord'],
   [`https://github.com/${ORG_NAME}`, siGithub, 'GitHub'],
-  [`https://twitter.com/${TWITTER_HANDLE}`, siX, 'X'],
+  [`https://x.com/${TWITTER_HANDLE}`, siX, 'X'],
 ] as const;
 
 function Welcome({ modalClose, modalSkip }: Props) {
