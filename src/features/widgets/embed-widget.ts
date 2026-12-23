@@ -1,0 +1,30 @@
+import { AppWindowIcon } from 'lucide-react';
+
+import { defineWidget } from '@/features/widgets/define';
+
+export const embedSettings = {
+  name: '',
+  url: '',
+  refusedUrl: '',
+  renderAbove: false,
+  elementId: '',
+};
+
+export const embedWidget = defineWidget({
+  icon: AppWindowIcon,
+  title: 'embed.settings.title',
+  category: 'custom',
+  size: { width: 400, height: 300 },
+  resizableWidth: true,
+  resizableHeight: true,
+  defaults: embedSettings,
+  sharing: {
+    name: 'content',
+    url: 'content',
+    refusedUrl: 'private',
+    renderAbove: 'look',
+    elementId: 'private',
+  },
+  nameOf: ({ name }) => name,
+  startsEmpty: () => true,
+});

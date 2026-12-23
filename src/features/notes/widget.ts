@@ -1,0 +1,16 @@
+import { StickyNoteIcon } from 'lucide-react';
+
+import { notesSettings } from '@/features/notes/settings';
+import { defineWidget } from '@/features/widgets/define';
+
+export const notesWidget = defineWidget({
+  icon: StickyNoteIcon,
+  title: 'notes.settings.title',
+  category: 'text',
+  kind: 'card',
+  place: { anchor: 'top-right', x: 16, y: 80 },
+  resizableWidth: true,
+  defaults: notesSettings,
+  sharing: { zoom: 'look', name: 'content', text: 'private' },
+  nameOf: ({ name }) => name,
+});

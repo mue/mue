@@ -13,15 +13,20 @@ import {
 
 import { BUTTON_GAP, buttonSize, type PinnedButton } from '@/features/widgets/api/geometry';
 import {
+  isButton,
+  isCard,
+  isPrimary,
+  WIDGETS,
+  type PrimaryType,
+  type WidgetType,
+} from '@/features/widgets/definitions';
+import {
   isControl,
   type Column,
   type Position,
-  type PrimaryType,
   type WidgetItem,
-  type WidgetType,
 } from '@/features/widgets/settings';
 
-export const EMBED_SIZE = { width: 400, height: 300 };
 export const COLUMNS: Column[] = ['left', 'center', 'right'];
 
 export const columnOf = (item: WidgetItem) => item.column ?? 'center';
@@ -35,21 +40,6 @@ export const anchorOf = (item: WidgetItem) => {
   return item.position?.anchor ?? (isSide(column) ? column : 'center');
 };
 
-export const isPrimary = (type: WidgetType): type is PrimaryType =>
-  type !== 'embed' && type !== 'group';
-
-const CARDS = ['notes', 'todo', 'countdown', 'pomodoro', 'news'] as const satisfies PrimaryType[];
-
-export const isCard = (type: WidgetType): type is (typeof CARDS)[number] => {
-  return (CARDS as readonly WidgetType[]).includes(type);
-};
-
-const BUTTONS = ['refresh', 'maximise', 'settingsButton'] as const satisfies PrimaryType[];
-
-export const isButton = (type: WidgetType): type is (typeof BUTTONS)[number] => {
-  return (BUTTONS as readonly WidgetType[]).includes(type);
-};
-
 export const inColumn = (items: WidgetItem[], column: string) => {
   return items.filter((item) => item.position === null && columnOf(item) === column);
 };
@@ -57,8 +47,8 @@ export const inColumn = (items: WidgetItem[], column: string) => {
 const items = () => getSetting('widgets.items');
 const save = (next: WidgetItem[]) => setSetting('widgets.items', next);
 
-export const isShown = (state: Settings, { type, settings }: WidgetItem) => {
-  return settings !== null || (isPrimary(type) && state[type].enabled);
+export const isShown = (state: Settings, { type, settings, hidden }: WidgetItem) => {
+  return settings !== null ? !hidden : isPrimary(type) && state[type].enabled;
 };
 
 export function useShownWidgets() {
@@ -106,13 +96,13 @@ const setEnabled = (type: PrimaryType, enabled: boolean) => {
 
 const createId = (type: WidgetType) => `${type}-${Math.random().toString(36).slice(2, 10)}`;
 
-function createCopy(type: WidgetType, settings: object): WidgetItem {
+export function createCopy(type: WidgetType, settings: object): WidgetItem {
   return {
     id: createId(type),
     type,
     position: null,
-    width: type === 'embed' ? EMBED_SIZE.width : null,
-    height: type === 'embed' ? EMBED_SIZE.height : null,
+    width: WIDGETS[type].size?.width ?? null,
+    height: WIDGETS[type].size?.height ?? null,
     settings: structuredClone(
       isPrimary(type) ? { ...settings, enabled: true } : settings,
     ) as Record<string, unknown>,
@@ -138,14 +128,30 @@ function stagger(start: Position, step = DOWN): Position {
   return taken ? stagger({ ...start, x: start.x + step.x, y: start.y + step.y }, step) : start;
 }
 
-export function addWorldClock() {
+export function addVariant(type: WidgetType, variant: string) {
+  const { place, settings } = WIDGETS[type].variants![variant]!;
+
   const copy = {
-    ...createCopy('time', { ...schema.time, type: 'world' }),
-    position: stagger({ anchor: 'left', x: 16, y: 0 }),
+    ...createCopy(type, { ...schema[type], ...settings }),
+    position: stagger(place),
   };
 
   save([...items(), copy]);
   return copy.id;
+}
+
+function showAgain({ id, type }: WidgetItem) {
+  const { place } = WIDGETS[type];
+
+  save(
+    items().map((item) => {
+      return item.id === id
+        ? { ...item, hidden: undefined, position: place ? stagger(place) : null, column: undefined }
+        : item;
+    }),
+  );
+
+  return id;
 }
 
 export function addWidget(type: WidgetType) {
@@ -160,6 +166,12 @@ export function addWidget(type: WidgetType) {
   if (primary && isPrimary(type) && !isShown(settingsStore.getState(), primary)) {
     setEnabled(type, true);
     return primary.id;
+  }
+
+  const kept = items().find((item) => item.hidden && item.type === type && type !== 'group');
+
+  if (kept) {
+    return showAgain(kept);
   }
 
   const start =

@@ -19,18 +19,18 @@ export function AddWidgetGrid({ onAdd }: { onAdd: (id: string) => void }) {
             {t(`widgets.settings.categories.${category}`)}
           </h3>
 
-          {choices.map(({ id, icon, title }) => (
+          {choices.map((choice) => (
             <button
-              key={id}
+              key={choice.id}
               type="button"
-              onClick={() => onAdd(add(id))}
+              onClick={() => onAdd(add(choice))}
               className="group/add flex cursor-pointer items-center gap-2.5 rounded-[8px] border-0 bg-transparent px-2.5 py-2 text-start text-[14px] font-medium text-foreground transition-colors duration-150 [font-family:inherit] hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring"
             >
-              {createElement(icon, {
+              {createElement(choice.icon, {
                 className:
                   'shrink-0 text-[16px] text-muted-foreground transition-colors duration-150 group-hover/add:text-brand-ink',
               })}
-              {t(title)}
+              {t(choice.title)}
             </button>
           ))}
         </section>

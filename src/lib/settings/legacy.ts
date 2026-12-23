@@ -7,7 +7,8 @@ import { importBackgrounds } from '@/features/background/api/custom-background-d
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import type { QuickLink } from '@/features/quicklinks/api/types';
 import { upgradeLinks } from '@/features/quicklinks/api/upgrade-links';
-import { embedSettings, widgetSettings, type WidgetItem } from '@/features/widgets/settings';
+import { embedSettings } from '@/features/widgets/embed-widget';
+import { widgetSettings, type WidgetItem } from '@/features/widgets/settings';
 
 type Flat = Record<string, string>;
 

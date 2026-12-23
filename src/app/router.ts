@@ -1,6 +1,7 @@
 import { useHashLocation } from 'wouter/use-hash-location';
 
 import { TAB_TYPES } from '@/features/main-modal/tab-config';
+import { PRIMARY_TYPES } from '@/features/widgets/definitions';
 
 export type DeepLink = {
   tab: string;
@@ -22,25 +23,6 @@ const CATEGORY_ALIASES: Record<string, string> = {
   settings: 'preset_settings',
 };
 
-const WIDGET_SECTIONS = [
-  'greeting',
-  'time',
-  'quicklinks',
-  'quote',
-  'date',
-  'message',
-  'search',
-  'weather',
-  'notes',
-  'todo',
-  'countdown',
-  'pomodoro',
-  'news',
-  'refresh',
-  'maximise',
-  'settingsButton',
-];
-
 const SETTINGS_SECTIONS = ['widgets', 'background', 'appearance', 'general', 'stats', 'about'];
 
 const MOVED_SECTIONS: Record<string, string> = {
@@ -51,7 +33,7 @@ const MOVED_SECTIONS: Record<string, string> = {
   keybinds: 'general/keybinds',
   experimental: 'general/experimental',
   changelog: 'about/changelog',
-  ...Object.fromEntries(WIDGET_SECTIONS.map((widget) => [widget, `widgets/${widget}`])),
+  ...Object.fromEntries(PRIMARY_TYPES.map((widget) => [widget, `widgets/${widget}`])),
 };
 
 const PACK_SETTINGS = 'settings';

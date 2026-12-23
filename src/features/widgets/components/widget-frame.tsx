@@ -4,37 +4,15 @@ import { navigate } from 'wouter/use-hash-location';
 
 import { useSetting, WidgetScope } from '@/lib/settings';
 
-import { NotesMenu } from '@/features/notes/notes-menu';
-import { QuoteMenu } from '@/features/quote/components/quote-menu';
-import { RefreshMenu } from '@/features/refresh/refresh-menu';
-import { SearchMenu } from '@/features/search/search-menu';
-import { TodoMenu } from '@/features/todo/todo-menu';
 import { keepsBrowserMenu } from '@/features/widgets/api/browser-menu';
 import { besideButtons, clearOfEdges, placementStyle } from '@/features/widgets/api/geometry';
-import {
-  columnOf,
-  isButton,
-  isSide,
-  usePinnedButtons,
-  useShownAsButton,
-} from '@/features/widgets/api/items';
-import { CardMenu } from '@/features/widgets/components/card-menu';
+import { columnOf, isSide, usePinnedButtons, useShownAsButton } from '@/features/widgets/api/items';
 import { dragOffset } from '@/features/widgets/components/drag-offset';
 import { WidgetMenu } from '@/features/widgets/components/widget-menu';
+import { isButton } from '@/features/widgets/definitions';
 import { editorPath } from '@/features/widgets/editor/route';
-import type { WidgetItem, WidgetType } from '@/features/widgets/settings';
-
-const MENUS: Partial<Record<WidgetType, ReactNode>> = {
-  countdown: <CardMenu />,
-  news: <CardMenu />,
-  notes: <NotesMenu />,
-  pomodoro: <CardMenu />,
-  quote: <QuoteMenu />,
-  refresh: <RefreshMenu />,
-  search: <SearchMenu />,
-  time: <CardMenu />,
-  todo: <TodoMenu />,
-};
+import type { WidgetItem } from '@/features/widgets/settings';
+import { VIEWS } from '@/features/widgets/views';
 
 const HAS_OWN_CLICK =
   'a, button, input, textarea, select, label, [role="button"], [contenteditable]';
@@ -79,7 +57,7 @@ export function WidgetFrame({ item, editing, children }: Props) {
 
   return (
     <WidgetScope value={id}>
-      <WidgetMenu id={id} onEdit={edit} actions={MENUS[type]}>
+      <WidgetMenu id={id} onEdit={edit} actions={VIEWS[type].menu}>
         <div
           data-widget={id}
           data-sized={width === null ? undefined : true}

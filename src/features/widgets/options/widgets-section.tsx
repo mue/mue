@@ -12,6 +12,8 @@ import { useT } from '@/lib/i18n';
 import type { SectionProps } from '@/features/settings/settings';
 import { columnOf, isSide, useShownWidgets } from '@/features/widgets/api/items';
 import { AddWidgetGrid } from '@/features/widgets/components/add-widget-grid';
+import { WIDGET_CATEGORIES } from '@/features/widgets/define';
+import { WIDGETS } from '@/features/widgets/definitions';
 import { ANCHOR_KEYS } from '@/features/widgets/editor/anchor-keys';
 import { editorPath } from '@/features/widgets/editor/route';
 import { useWidgetActions } from '@/features/widgets/hooks';
@@ -19,7 +21,7 @@ import { LayoutIdeas } from '@/features/widgets/options/layout-ideas';
 import { WidgetOptions } from '@/features/widgets/options/widget-options';
 import { WidgetRow } from '@/features/widgets/options/widget-row';
 import type { WidgetItem } from '@/features/widgets/settings';
-import { useWidgetNames, WIDGET_CATEGORIES, WIDGET_TYPES } from '@/features/widgets/widget-types';
+import { useWidgetNames } from '@/features/widgets/widget-types';
 
 export function WidgetsSection({
   currentSubSection,
@@ -54,7 +56,7 @@ export function WidgetsSection({
   }
 
   const items = WIDGET_CATEGORIES.flatMap((category) => {
-    return shown.filter(({ type }) => WIDGET_TYPES[type].category === category);
+    return shown.filter(({ type }) => WIDGETS[type].category === category);
   });
 
   const placementOf = (item: WidgetItem) => {

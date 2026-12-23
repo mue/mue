@@ -1,196 +1,58 @@
-import {
-  AlarmClockIcon,
-  AppWindowIcon,
-  CalendarDaysIcon,
-  CloudIcon,
-  GlobeIcon,
-  GroupIcon,
-  HandIcon,
-  LinkIcon,
-  ListChecksIcon,
-  HourglassIcon,
-  MaximizeIcon,
-  MessageSquareTextIcon,
-  NewspaperIcon,
-  QuoteIcon,
-  RefreshCwIcon,
-  SearchIcon,
-  SettingsIcon,
-  StickyNoteIcon,
-  TimerIcon,
-  type LucideIcon,
-} from 'lucide-react';
 import { useStore } from 'zustand';
 import { useShallow } from 'zustand/react/shallow';
 
 import { useT, type TranslationKey } from '@/lib/i18n';
 import { settingsStore, useSetting, type Settings } from '@/lib/settings';
 
-import { REFRESH_LABELS } from '@/features/refresh/labels';
-import type { RefreshTarget } from '@/features/refresh/settings';
 import { useShownWidgets } from '@/features/widgets/api/items';
-import type { WidgetItem, WidgetType } from '@/features/widgets/settings';
+import { WIDGET_CATEGORIES } from '@/features/widgets/define';
+import { WIDGET_TYPES, WIDGETS, type WidgetType } from '@/features/widgets/definitions';
+import type { WidgetItem } from '@/features/widgets/settings';
 
-export const WIDGET_CATEGORIES = ['time_weather', 'text', 'search_links', 'custom'] as const;
+const CHOICES = WIDGET_TYPES.flatMap((type) => {
+  const { icon, title, category, variants = {} } = WIDGETS[type];
 
-type Definition = {
-  icon: LucideIcon;
-  title: TranslationKey;
-  category: (typeof WIDGET_CATEGORIES)[number];
-  resizableWidth: boolean;
-};
-
-export const WIDGET_TYPES: Record<WidgetType, Definition> = {
-  time: {
-    icon: AlarmClockIcon,
-    title: 'time.settings.title',
-    category: 'time_weather',
-    resizableWidth: false,
-  },
-  date: {
-    icon: CalendarDaysIcon,
-    title: 'date.settings.title',
-    category: 'time_weather',
-    resizableWidth: false,
-  },
-  greeting: {
-    icon: HandIcon,
-    title: 'greeting.settings.title',
-    category: 'text',
-    resizableWidth: true,
-  },
-  message: {
-    icon: MessageSquareTextIcon,
-    title: 'message.settings.title',
-    category: 'text',
-    resizableWidth: true,
-  },
-  quote: {
-    icon: QuoteIcon,
-    title: 'quote.settings.title',
-    category: 'text',
-    resizableWidth: true,
-  },
-  countdown: {
-    icon: HourglassIcon,
-    title: 'countdown.settings.title',
-    category: 'time_weather',
-    resizableWidth: true,
-  },
-  pomodoro: {
-    icon: TimerIcon,
-    title: 'pomodoro.settings.title',
-    category: 'time_weather',
-    resizableWidth: true,
-  },
-  news: {
-    icon: NewspaperIcon,
-    title: 'news.settings.title',
-    category: 'text',
-    resizableWidth: true,
-  },
-  notes: {
-    icon: StickyNoteIcon,
-    title: 'notes.settings.title',
-    category: 'text',
-    resizableWidth: true,
-  },
-  todo: {
-    icon: ListChecksIcon,
-    title: 'todo.settings.title',
-    category: 'text',
-    resizableWidth: true,
-  },
-  quicklinks: {
-    icon: LinkIcon,
-    title: 'quicklinks.settings.title',
-    category: 'search_links',
-    resizableWidth: true,
-  },
-  search: {
-    icon: SearchIcon,
-    title: 'search.settings.title',
-    category: 'search_links',
-    resizableWidth: true,
-  },
-  weather: {
-    icon: CloudIcon,
-    title: 'weather.settings.title',
-    category: 'time_weather',
-    resizableWidth: false,
-  },
-  refresh: {
-    icon: RefreshCwIcon,
-    title: 'refresh.settings.title',
-    category: 'custom',
-    resizableWidth: false,
-  },
-  maximise: {
-    icon: MaximizeIcon,
-    title: 'maximise.settings.title',
-    category: 'custom',
-    resizableWidth: false,
-  },
-  settingsButton: {
-    icon: SettingsIcon,
-    title: 'app.tabs.settings',
-    category: 'custom',
-    resizableWidth: false,
-  },
-  embed: {
-    icon: AppWindowIcon,
-    title: 'embed.settings.title',
-    category: 'custom',
-    resizableWidth: true,
-  },
-  group: {
-    icon: GroupIcon,
-    title: 'group.settings.title',
-    category: 'custom',
-    resizableWidth: false,
-  },
-};
-
-export const WIDGET_TYPE_NAMES = Object.keys(WIDGET_TYPES) as WidgetType[];
-
-export type WidgetChoice = WidgetType | 'world_clock';
-
-const WORLD_CLOCK = {
-  icon: GlobeIcon,
-  title: 'time.settings.world.title',
-  category: 'time_weather',
-} as const;
-
-const CHOICES = WIDGET_TYPE_NAMES.flatMap((type) => {
-  const choice = { id: type as WidgetChoice, ...WIDGET_TYPES[type] };
-
-  return type === 'time' ? [choice, { id: 'world_clock' as const, ...WORLD_CLOCK }] : [choice];
+  return [
+    { id: type as string, type, variant: null, icon, title, category },
+    ...Object.entries(variants).map(([id, variant]) => ({
+      id,
+      type,
+      variant: id,
+      icon: variant.icon,
+      title: variant.title,
+      category: variant.category,
+    })),
+  ];
 });
+
+export type WidgetChoice = { id: string; type: WidgetType; variant: string | null };
 
 export const WIDGET_CHOICES = WIDGET_CATEGORIES.map((category) => ({
   category,
   choices: CHOICES.filter((choice) => choice.category === category),
 }));
 
-const namesOf = ({ notes, todo, countdown, pomodoro, news, time }: Settings) => ({
-  notes: notes.name,
-  todo: todo.name,
-  countdown: countdown.name,
-  pomodoro: pomodoro.name,
-  news: news.name,
-  time: time.name,
-});
+const settingsOf = (state: Settings, { type, settings }: WidgetItem) => settings ?? state[type];
 
-type Named = keyof ReturnType<typeof namesOf>;
+const describe = (state: Settings, item: WidgetItem) => {
+  const { title, nameOf, titleOf } = WIDGETS[item.type];
+  const settings = settingsOf(state, item);
+
+  return [String(nameOf?.(settings) || ''), titleOf?.(settings) ?? title] as const;
+};
 
 export function useWidgetNames() {
   const t = useT();
   const all = useSetting('widgets.items');
   const shown = useShownWidgets();
 
-  const names = useStore(settingsStore, useShallow(namesOf));
-  const mainClock = useStore(settingsStore, (state) => state.time.type);
-  const mainRefresh = useStore(settingsStore, (state) => state.refresh.target);
+  const described = useStore(
+    settingsStore,
+    useShallow((state) => state.widgets.items.flatMap((item) => describe(state, item))),
+  );
+
+  const nameOf = (item: WidgetItem) => described[all.indexOf(item) * 2];
+  const titleOf = (item: WidgetItem) => described[all.indexOf(item) * 2 + 1] as TranslationKey;
 
   return (id: string) => {
     const item = all.find((other) => other.id === id);
@@ -199,33 +61,11 @@ export function useWidgetNames() {
       return '';
     }
 
-    if (item.type === 'embed' && item.settings?.name) {
-      return String(item.settings.name);
+    const name = nameOf(item);
+
+    if (name) {
+      return name;
     }
-
-    if (item.type in names) {
-      const name = item.settings ? item.settings.name : names[item.type as Named];
-
-      if (name) {
-        return String(name);
-      }
-    }
-
-    if (item.type === 'group' && item.settings?.description) {
-      return String(item.settings.description);
-    }
-
-    const titleOf = ({ type, settings }: WidgetItem): TranslationKey => {
-      if (type === 'time' && (settings?.type ?? mainClock) === 'world') {
-        return WORLD_CLOCK.title;
-      }
-
-      const target = type === 'refresh' && (settings?.target ?? mainRefresh);
-
-      return target && target !== 'page'
-        ? REFRESH_LABELS[target as RefreshTarget]
-        : WIDGET_TYPES[type].title;
-    };
 
     const key = titleOf(item);
     const title = t(key);

@@ -13,30 +13,23 @@ import { navigate } from 'wouter/use-hash-location';
 import { useStore } from 'zustand';
 
 import { useT } from '@/lib/i18n';
-import { getSetting, useSetting } from '@/lib/settings';
+import { settingsStore, useSetting } from '@/lib/settings';
 import { setKeybindHelp } from '@/lib/ui';
 
 import { KeyHint } from '@/features/keybinds/key-hint';
+import { findWidget } from '@/features/widgets/api/items';
 import { menuContent, menuEntry, menuSeparator } from '@/features/widgets/components/menu-classes';
+import { WIDGETS, type WidgetType } from '@/features/widgets/definitions';
 import { findSpace } from '@/features/widgets/editor/push';
 import { editorPath } from '@/features/widgets/editor/route';
 import { widgetUndo } from '@/features/widgets/editor/undo';
 import { useWidgetActions } from '@/features/widgets/hooks';
 import { WIDGET_CHOICES, type WidgetChoice } from '@/features/widgets/widget-types';
 
-const startsEmpty = (id: string, type: WidgetChoice) => {
-  switch (type) {
-    case 'countdown':
-    case 'embed':
-    case 'group':
-      return true;
-    case 'message':
-      return !getSetting('message.messages', id).some((message) => message.trim());
-    case 'quicklinks':
-      return getSetting('quicklinks.links', id).length === 0;
-    default:
-      return false;
-  }
+const startsEmpty = (id: string, type: WidgetType) => {
+  const settings = findWidget(id)?.settings ?? settingsStore.getState()[type];
+
+  return WIDGETS[type].startsEmpty?.(settings) ?? false;
 };
 
 type Props = { onAdd?: (id: string) => void; children?: ReactElement };
@@ -47,12 +40,12 @@ export function PageMenu({ onAdd, children }: Props) {
   const keybinds = useSetting('keybinds.enabled');
   const canUndo = useStore(widgetUndo.steps, ({ recent }) => recent > 0);
 
-  const addToPage = (type: WidgetChoice) => {
-    const id = widgetUndo.run(() => add(type));
+  const addToPage = (choice: WidgetChoice) => {
+    const id = widgetUndo.run(() => add(choice));
 
     if (onAdd) {
       onAdd(id);
-    } else if (startsEmpty(id, type)) {
+    } else if (startsEmpty(id, choice.type)) {
       navigate(editorPath(id));
     } else {
       findSpace(id);
@@ -84,14 +77,14 @@ export function PageMenu({ onAdd, children }: Props) {
                   <Fragment key={category}>
                     {index > 0 && <ContextMenu.Separator className={menuSeparator} />}
 
-                    {choices.map(({ id, icon, title }) => (
+                    {choices.map((choice) => (
                       <ContextMenu.Item
-                        key={id}
+                        key={choice.id}
                         className={menuEntry}
-                        onSelect={() => addToPage(id)}
+                        onSelect={() => addToPage(choice)}
                       >
-                        {createElement(icon)}
-                        {t(title)}
+                        {createElement(choice.icon)}
+                        {t(choice.title)}
                       </ContextMenu.Item>
                     ))}
                   </Fragment>

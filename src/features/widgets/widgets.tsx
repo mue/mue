@@ -1,5 +1,5 @@
 import { cn } from 'cn';
-import { Suspense, lazy, useEffect, useState, type ComponentType } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { useStore } from 'zustand';
 
 import { appState } from '@/lib/app-state';
@@ -7,58 +7,20 @@ import { useSetting } from '@/lib/settings';
 import { resetStorage } from '@/lib/storage/persisted';
 import { setPlacing, uiStore } from '@/lib/ui';
 
-import { Countdown } from '@/features/countdown/countdown';
-import { Greeting } from '@/features/greeting/greeting';
-import { Maximise } from '@/features/maximise/maximise';
 import { useMaximised } from '@/features/maximise/use-maximised';
-import { Message } from '@/features/message/message';
-import { Notes } from '@/features/notes/notes';
-import { Pomodoro } from '@/features/pomodoro/pomodoro';
-import { QuickLinks } from '@/features/quicklinks/quicklinks';
-import { Quote } from '@/features/quote/quote';
-import { Refresh } from '@/features/refresh/refresh';
-import { Search } from '@/features/search/search';
-import { SettingsButton } from '@/features/settings-button/settings-button';
-import { Clock } from '@/features/time/clock';
-import { DateWidget } from '@/features/time/date';
 import { inColumn, useShownWidgets } from '@/features/widgets/api/items';
-import { Embed } from '@/features/widgets/components/embed';
 import { PageMenu } from '@/features/widgets/components/page-menu';
 import { WidgetFrame } from '@/features/widgets/components/widget-frame';
 import { WidgetGroup } from '@/features/widgets/components/widget-group';
+import { WIDGETS } from '@/features/widgets/definitions';
 import { findSpace } from '@/features/widgets/editor/push';
 import { useEditorRoute } from '@/features/widgets/editor/route';
 import { widgetUndo } from '@/features/widgets/editor/undo';
-import type { WidgetItem, WidgetType } from '@/features/widgets/settings';
-import '@/features/news/state';
+import type { WidgetItem } from '@/features/widgets/settings';
+import { VIEWS } from '@/features/widgets/views';
 
-const Weather = lazy(() => import('@/features/weather/weather'));
-const News = lazy(() => import('@/features/news/news'));
-const Todo = lazy(() =>
-  import('@/features/todo/todo').then((module) => ({ default: module.Todo })),
-);
 const MoveHandle = lazy(() => import('@/features/widgets/editor/move-handle'));
 const Editor = lazy(() => import('@/features/widgets/editor/editor'));
-
-const components: Record<Exclude<WidgetType, 'group'>, ComponentType> = {
-  search: Search,
-  greeting: Greeting,
-  time: Clock,
-  quicklinks: QuickLinks,
-  quote: Quote,
-  date: DateWidget,
-  message: Message,
-  weather: Weather,
-  notes: Notes,
-  todo: Todo,
-  countdown: Countdown,
-  pomodoro: Pomodoro,
-  news: News,
-  refresh: Refresh,
-  maximise: Maximise,
-  settingsButton: SettingsButton,
-  embed: Embed,
-};
 
 const SMALL_SCREEN = 640;
 const SETTLE_DELAY = 600;
@@ -136,12 +98,12 @@ export function Widgets() {
       );
     }
 
-    const Component = components[item.type];
+    const { component: Component } = VIEWS[item.type];
 
     return (
       <WidgetFrame key={item.id} item={item} editing={editing}>
         <Suspense fallback={null}>
-          {!(item.type === 'weather' && offline) && <Component />}
+          {Component && !(WIDGETS[item.type].needsInternet && offline) && <Component />}
         </Suspense>
       </WidgetFrame>
     );

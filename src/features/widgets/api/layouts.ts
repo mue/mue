@@ -1,13 +1,8 @@
 import { getSetting, resetSetting, schema, setSetting, settingsStore } from '@/lib/settings';
 
 import { placeInRow } from '@/features/widgets/api/geometry';
-import {
-  columnOf,
-  isButton,
-  isPinnedButton,
-  isPrimary,
-  isSide,
-} from '@/features/widgets/api/items';
+import { columnOf, isPinnedButton, isSide } from '@/features/widgets/api/items';
+import { isButton, isPrimary, PRIMARY_TYPES, WIDGETS } from '@/features/widgets/definitions';
 import type { Column, Position, PrimaryType, WidgetItem } from '@/features/widgets/settings';
 
 type Layout = Partial<Record<PrimaryType, Column | Position>>;
@@ -39,7 +34,6 @@ export const LAYOUTS: Record<LayoutName, Layout> = {
 };
 
 const CORNER = schema.widgets.items.find(({ id }) => id === 'settingsButton')!.position!;
-const PRIMARY_TYPES = schema.widgets.items.map(({ type }) => type).filter(isPrimary);
 
 const placeIn = (item: WidgetItem, place: Column | Position): WidgetItem => {
   return typeof place === 'string'
@@ -55,8 +49,8 @@ const resetItem = (item: WidgetItem): WidgetItem => {
     ...item,
     position: null,
     column: isSide(column) ? 'center' : column,
-    width: type === 'embed' ? width : null,
-    height: type === 'embed' ? height : null,
+    width: WIDGETS[type].size ? width : null,
+    height: WIDGETS[type].size ? height : null,
     settings: isPrimary(type) ? { ...settings, zoom: schema[type].zoom } : settings,
   };
 };

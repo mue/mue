@@ -1,22 +1,11 @@
-export type PrimaryType =
-  | 'search'
-  | 'greeting'
-  | 'time'
-  | 'quicklinks'
-  | 'quote'
-  | 'date'
-  | 'message'
-  | 'weather'
-  | 'notes'
-  | 'todo'
-  | 'countdown'
-  | 'pomodoro'
-  | 'news'
-  | 'refresh'
-  | 'maximise'
-  | 'settingsButton';
+import {
+  PRIMARY_TYPES,
+  WIDGETS,
+  type PrimaryType,
+  type WidgetType,
+} from '@/features/widgets/definitions';
 
-export type WidgetType = PrimaryType | 'embed' | 'group';
+export type { PrimaryType, WidgetType } from '@/features/widgets/definitions';
 
 export const CONTROL_IDS = ['photo'] as const;
 
@@ -48,50 +37,42 @@ export type WidgetItem = {
   column?: string;
   width: number | null;
   height: number | null;
+  hidden?: boolean;
   settings: Record<string, unknown> | null;
 };
 
-const primary = (type: PrimaryType, position: Position | null = null): WidgetItem => {
-  return { id: type, type, position, width: null, height: null, settings: null };
-};
+const FIRST_ITEMS: PrimaryType[] = [
+  'search',
+  'greeting',
+  'time',
+  'quicklinks',
+  'quote',
+  'date',
+  'message',
+  'weather',
+  'notes',
+  'todo',
+  'countdown',
+  'pomodoro',
+  'news',
+  'maximise',
+  'refresh',
+  'settingsButton',
+];
+
+const primary = (type: PrimaryType): WidgetItem => ({
+  id: type,
+  type,
+  position: WIDGETS[type].place ?? null,
+  width: null,
+  height: null,
+  settings: null,
+});
 
 export const widgetSettings = {
-  items: [
-    primary('search', { anchor: 'top-left', x: 16, y: 16 }),
-    primary('greeting'),
-    primary('time'),
-    primary('quicklinks'),
-    primary('quote'),
-    primary('date'),
-    primary('message'),
-    primary('weather', { anchor: 'bottom-right', x: 16, y: 16 }),
-    primary('notes', { anchor: 'top-right', x: 16, y: 80 }),
-    primary('todo', { anchor: 'top-left', x: 16, y: 80 }),
-    primary('countdown', { anchor: 'left', x: 16, y: 0 }),
-    primary('pomodoro', { anchor: 'bottom', x: 0, y: 16 }),
-    primary('news', { anchor: 'right', x: 16, y: 0 }),
-    primary('maximise', { anchor: 'top-right', x: 118, y: 16 }),
-    primary('refresh', { anchor: 'top-right', x: 67, y: 16 }),
-    primary('settingsButton', { anchor: 'top-right', x: 16, y: 16 }),
-  ],
+  items: [...new Set([...FIRST_ITEMS, ...PRIMARY_TYPES])].map(primary),
   push: true,
   controls: {
     photo: { anchor: 'bottom-left', x: 16, y: 16 },
   } as Record<ControlId, Position>,
-};
-
-export const groupSettings = {
-  description: '',
-  descriptionSide: 'top' as 'top' | 'bottom' | 'left' | 'right',
-  background: 'glass' as 'glass' | 'colour' | 'none',
-  colour: '#1f2937',
-  direction: 'column' as 'column' | 'row',
-};
-
-export const embedSettings = {
-  name: '',
-  url: '',
-  refusedUrl: '',
-  renderAbove: false,
-  elementId: '',
 };

@@ -8,7 +8,8 @@ import { useT } from '@/lib/i18n';
 import { settingsStore } from '@/lib/settings';
 
 import { pillLift, type Rect } from '@/features/widgets/api/geometry';
-import { isButton, isShownAsButton, useShownWidgets } from '@/features/widgets/api/items';
+import { isShownAsButton, useShownWidgets } from '@/features/widgets/api/items';
+import { isButton } from '@/features/widgets/definitions';
 import { measureWidget, screenSize, widgetElement } from '@/features/widgets/editor/measure';
 import { MoveGuides } from '@/features/widgets/editor/move-guides';
 import { editorPath } from '@/features/widgets/editor/route';

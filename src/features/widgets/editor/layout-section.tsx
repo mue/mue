@@ -18,13 +18,14 @@ import {
   useShownAsButton,
   useShownWidgets,
 } from '@/features/widgets/api/items';
+import { WIDGETS } from '@/features/widgets/definitions';
 import { measureWidget, screenSize } from '@/features/widgets/editor/measure';
 import { NumberField } from '@/features/widgets/editor/number-field';
 import { PositionRows } from '@/features/widgets/editor/position-rows';
 import { settle } from '@/features/widgets/editor/push';
 import { MIN_HEIGHT, MIN_WIDTH } from '@/features/widgets/editor/size-limits';
 import type { WidgetItem } from '@/features/widgets/settings';
-import { WIDGET_TYPES, useWidgetNames } from '@/features/widgets/widget-types';
+import { useWidgetNames } from '@/features/widgets/widget-types';
 
 export function LayoutSection({ item }: { item: WidgetItem }) {
   const t = useT();
@@ -105,17 +106,17 @@ export function LayoutSection({ item }: { item: WidgetItem }) {
 
       <PositionRows id={id} position={position} />
 
-      {WIDGET_TYPES[type].resizableWidth && !button && (
+      {WIDGETS[type].resizableWidth && !button && (
         <div className="flex gap-2 px-3 py-2">
           <NumberField
             label={t('widgets.editor.width')}
             value={width}
             min={MIN_WIDTH}
-            placeholder={type === 'embed' ? undefined : t('widgets.editor.automatic')}
+            placeholder={WIDGETS[type].size ? undefined : t('widgets.editor.automatic')}
             onChange={(next) => updateWidget(id, { width: next })}
           />
 
-          {type === 'embed' && (
+          {WIDGETS[type].resizableHeight && (
             <NumberField
               label={t('widgets.editor.height')}
               value={height}

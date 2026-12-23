@@ -6,8 +6,8 @@ import { useT } from '@/lib/i18n';
 import { edgesOf, type Rect } from '@/features/widgets/api/geometry';
 import { anchorOf, useShownAsButton } from '@/features/widgets/api/items';
 import { WidgetMenu } from '@/features/widgets/components/widget-menu';
+import { WIDGETS } from '@/features/widgets/definitions';
 import type { WidgetItem } from '@/features/widgets/settings';
-import { WIDGET_TYPES } from '@/features/widgets/widget-types';
 
 export type Handle = { x: -1 | 0 | 1; y: -1 | 0 | 1 };
 
@@ -40,7 +40,7 @@ function handlesFor(item: WidgetItem, resizableWidth: boolean): Handle[] {
   return [
     ...columns.flatMap((x) => rows.map((y) => ({ x, y }))),
     ...(resizableWidth ? columns.map((x) => ({ x, y: 0 as const })) : []),
-    ...(type === 'embed' ? rows.map((y) => ({ x: 0 as const, y })) : []),
+    ...(WIDGETS[type].resizableHeight ? rows.map((y) => ({ x: 0 as const, y })) : []),
   ];
 }
 
@@ -71,7 +71,8 @@ export function WidgetBox({
   const t = useT();
   const asButton = useShownAsButton(item);
 
-  const resizableWidth = item !== undefined && WIDGET_TYPES[item.type].resizableWidth && !asButton;
+  const resizableWidth =
+    item !== undefined && WIDGETS[item.type].resizableWidth === true && !asButton;
 
   const button = (
     <button

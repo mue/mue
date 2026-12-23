@@ -2,25 +2,9 @@ import { createStore } from 'zustand/vanilla';
 
 import { settingsStore, type Settings } from '@/lib/settings';
 
-const SECTIONS = [
-  'widgets',
-  'search',
-  'greeting',
-  'time',
-  'date',
-  'quicklinks',
-  'quote',
-  'message',
-  'weather',
-  'notes',
-  'todo',
-  'countdown',
-  'pomodoro',
-  'news',
-  'refresh',
-  'maximise',
-  'settingsButton',
-] as const satisfies (keyof Settings)[];
+import { PRIMARY_TYPES } from '@/features/widgets/definitions';
+
+const SECTIONS = ['widgets', ...PRIMARY_TYPES] as const;
 
 type Snapshot = Pick<Settings, (typeof SECTIONS)[number]>;
 

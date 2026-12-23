@@ -4,6 +4,14 @@ export type City = { id: string; zone: string; name: string };
 
 const DAY = 86_400_000;
 
+export function isTimeZone(zone: string | undefined): zone is string {
+  try {
+    return Boolean(zone && (zone === 'auto' || new Intl.DateTimeFormat('en', { timeZone: zone })));
+  } catch {
+    return false;
+  }
+}
+
 export const cityName = ({ zone, name }: Pick<City, 'zone' | 'name'>) => {
   return name || zone.split('/').at(-1)!.replaceAll('_', ' ');
 };

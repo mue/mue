@@ -1,0 +1,69 @@
+import { countdownWidget } from '@/features/countdown/widget';
+import { greetingWidget } from '@/features/greeting/widget';
+import { maximiseWidget } from '@/features/maximise/widget';
+import { messageWidget } from '@/features/message/widget';
+import { newsWidget } from '@/features/news/widget';
+import { notesWidget } from '@/features/notes/widget';
+import { pomodoroWidget } from '@/features/pomodoro/widget';
+import { quicklinksWidget } from '@/features/quicklinks/widget';
+import { quoteWidget } from '@/features/quote/widget';
+import { refreshWidget } from '@/features/refresh/widget';
+import { searchWidget } from '@/features/search/widget';
+import { settingsButtonWidget } from '@/features/settings-button/widget';
+import { dateWidget, timeWidget } from '@/features/time/widget';
+import { todoWidget } from '@/features/todo/widget';
+import { weatherWidget } from '@/features/weather/widget';
+import type { Definition } from '@/features/widgets/define';
+import { embedWidget } from '@/features/widgets/embed-widget';
+import { groupWidget } from '@/features/widgets/group-widget';
+
+const widgets = {
+  time: timeWidget,
+  date: dateWidget,
+  greeting: greetingWidget,
+  message: messageWidget,
+  quote: quoteWidget,
+  countdown: countdownWidget,
+  pomodoro: pomodoroWidget,
+  news: newsWidget,
+  notes: notesWidget,
+  todo: todoWidget,
+  quicklinks: quicklinksWidget,
+  search: searchWidget,
+  weather: weatherWidget,
+  refresh: refreshWidget,
+  maximise: maximiseWidget,
+  settingsButton: settingsButtonWidget,
+  embed: embedWidget,
+  group: groupWidget,
+};
+
+type Widgets = typeof widgets;
+
+type TypesWith<Shape> = {
+  [Type in keyof Widgets]: Widgets[Type] extends Shape ? Type : never;
+}[keyof Widgets];
+
+export type WidgetType = keyof Widgets;
+export type PrimaryType = TypesWith<{ defaults: { enabled: boolean } }>;
+export type ButtonType = TypesWith<{ kind: 'button' }>;
+export type CardType = TypesWith<{ kind: 'card' }>;
+
+export type WidgetSections = { [Type in WidgetType]: Widgets[Type]['defaults'] };
+
+export const WIDGETS: Record<WidgetType, Definition> = widgets;
+
+export const WIDGET_TYPES = Object.keys(widgets) as WidgetType[];
+
+export const isPrimary = (type: WidgetType): type is PrimaryType => {
+  return 'enabled' in WIDGETS[type].defaults;
+};
+
+export const isButton = (type: WidgetType): type is ButtonType => WIDGETS[type].kind === 'button';
+export const isCard = (type: WidgetType): type is CardType => WIDGETS[type].kind === 'card';
+
+export const PRIMARY_TYPES = WIDGET_TYPES.filter(isPrimary);
+
+export const widgetSections = Object.fromEntries(
+  WIDGET_TYPES.map((type) => [type, WIDGETS[type].defaults]),
+) as WidgetSections;
