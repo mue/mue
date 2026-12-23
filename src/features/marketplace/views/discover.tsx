@@ -5,22 +5,25 @@ import { discoverPath, parseLocation, type DeepLink } from '@/app/router';
 import { TabPanel, Tabs } from '@/features/main-modal/components/tabs';
 import { MARKETPLACE_URL } from '@/config/constants';
 import { fetchMarketplaceItem } from '@/features/marketplace/api/item';
-import { useT } from '@/lib/i18n';
+import { useT, type TranslationKey } from '@/lib/i18n';
 import { useMarketplaceInstall } from '@/features/marketplace/hooks/use-marketplace-install';
 import { Lightbox } from '@/features/marketplace/components/lightbox';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { useStore } from 'zustand';
 import { useSetting } from '@/lib/settings';
+import { useOffline } from '@/hooks/use-offline';
 import { appState } from '@/lib/app-state';
 import { getLibrary } from '@/features/marketplace/library';
 import { emptyItems, subtitleStyle } from '@/components/classes';
 import { EmptyState } from '@/components/ui/empty-state';
 
-type Crumb = { label: string; href?: string; clickable?: boolean };
+type FrameCrumb = { label: string; href?: string; clickable?: boolean };
+export type Breadcrumb = { label: string; route?: string };
+
 type ContentProps = {
   category: string;
   deepLinkData?: DeepLink;
-  onBreadcrumbsChange?: (crumbs: Crumb[]) => void;
+  onBreadcrumbsChange?: (crumbs: Breadcrumb[]) => void;
 };
 
 const categoryPaths: Record<string, string> = {
@@ -30,6 +33,28 @@ const categoryPaths: Record<string, string> = {
 };
 const typePaths: Record<string, string> = { photos: 'packs', quotes: 'packs', settings: 'presets' };
 const origin = new URL(MARKETPLACE_URL).origin;
+
+const crumbKeys: Record<string, TranslationKey> = {
+  photo_packs: 'marketplace.categories.photo_packs',
+  'photo packs': 'marketplace.categories.photo_packs',
+  photos: 'marketplace.categories.photo_packs',
+  quote_packs: 'marketplace.categories.quote_packs',
+  'quote packs': 'marketplace.categories.quote_packs',
+  quotes: 'marketplace.categories.quote_packs',
+  preset_settings: 'marketplace.categories.preset_settings',
+  'preset settings': 'marketplace.categories.preset_settings',
+  settings: 'marketplace.categories.preset_settings',
+  collections: 'marketplace.categories.collections',
+  all: 'marketplace.categories.all',
+};
+
+const crumbCategories: Record<string, string> = {
+  'photo packs': 'photo_packs',
+  'quote packs': 'quote_packs',
+  'preset settings': 'preset_settings',
+  collections: 'collections',
+  marketplace: 'all',
+};
 
 const sections = (
   ['all', 'photo_packs', 'quote_packs', 'preset_settings', 'collections'] as const
@@ -67,7 +92,7 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
   const frame = useRef<HTMLIFrameElement>(null);
   const [lightbox, setLightbox] = useState<string | null>(null);
   const { installItem, uninstallItem } = useMarketplaceInstall();
-  const offlineMode = useSetting('app.offlineMode');
+  const offline = useOffline();
   const preview = useStore(appState, (state) => state.showWelcome);
   const theme = resolvedTheme(useSetting('app.theme'));
 
@@ -159,7 +184,20 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
           break;
         case 'marketplace:breadcrumbs':
           if (payload?.breadcrumbs && onBreadcrumbsChange) {
-            onBreadcrumbsChange(payload.breadcrumbs);
+            const crumbs: FrameCrumb[] = payload.breadcrumbs;
+            onBreadcrumbsChange(
+              crumbs.map(({ label, href, clickable }, index) => {
+                const lower = label.toLowerCase();
+                const key = crumbKeys[lower];
+                return {
+                  label: key ? t(key) : label,
+                  route:
+                    clickable && href && index < crumbs.length - 1
+                      ? (discoverPath(href, crumbCategories[lower]) ?? undefined)
+                      : undefined,
+                };
+              }),
+            );
           }
           break;
         case 'marketplace:lightbox':
@@ -177,7 +215,7 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
 
     window.addEventListener('message', receive);
     return () => window.removeEventListener('message', receive);
-  }, [installItem, uninstallItem, onBreadcrumbsChange]);
+  }, [installItem, uninstallItem, onBreadcrumbsChange, t]);
 
   const load = () => {
     setLoading(false);
@@ -187,7 +225,7 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
     );
   };
 
-  if (!navigator.onLine || offlineMode) {
+  if (offline) {
     return (
       <EmptyState
         className={emptyItems}
@@ -231,7 +269,6 @@ function Discover({ currentTab, onSectionChange, deepLinkData, onBreadcrumbsChan
     <Tabs
       currentTab={currentTab}
       onSectionChange={onSectionChange}
-      sections={sections}
       persistent
       deepLinkData={deepLinkData}
     >

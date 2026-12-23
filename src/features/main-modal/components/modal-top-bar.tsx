@@ -1,54 +1,22 @@
 import { navigate } from 'wouter/use-hash-location';
-import { discoverPath } from '@/app/router';
 import { ArrowLeftIcon, ArrowRightIcon, ChevronRightIcon, XIcon } from 'lucide-react';
 import { cn } from 'cn';
 import mueAboutIcon from '@/assets/icons/mue_about.png';
 import { Button } from '@/components/ui/button';
 import { Hint } from '@/components/ui/hint';
 import { useT, translationExists, type TranslationKey } from '@/lib/i18n';
+import type { Breadcrumb } from '@/features/marketplace/views/discover';
 import { NAVBAR_BUTTONS, TAB_TYPES, settingsSectionKey } from '@/features/main-modal/tab-config';
 import { useLibrary } from '@/features/marketplace/library';
 
-const marketplaceKeys: Record<string, TranslationKey> = {
-  photo_packs: 'marketplace.categories.photo_packs',
-  'photo packs': 'marketplace.categories.photo_packs',
-  photos: 'marketplace.categories.photo_packs',
-  quote_packs: 'marketplace.categories.quote_packs',
-  'quote packs': 'marketplace.categories.quote_packs',
-  quotes: 'marketplace.categories.quote_packs',
-  preset_settings: 'marketplace.categories.preset_settings',
-  'preset settings': 'marketplace.categories.preset_settings',
-  settings: 'marketplace.categories.preset_settings',
-  collections: 'marketplace.categories.collections',
-  all: 'marketplace.categories.all',
-};
-
-const crumbCategories: Record<string, string> = {
-  'photo packs': 'photo_packs',
-  'quote packs': 'quote_packs',
-  'preset settings': 'preset_settings',
-  collections: 'collections',
-  marketplace: 'all',
-};
-
-type Crumb = { label: string; onClick: (() => void) | null };
-type IframeCrumb = { label: string; href?: string; clickable?: boolean };
-type ProductView = {
-  name: string;
-  type?: string;
-  isCollection?: boolean;
-  collectionTitle?: string;
-  fromCollection?: boolean;
-  onBack?: () => void;
-} | null;
+type Crumb = { label: string; onClick?: () => void };
 
 type Props = {
   currentTab: string;
   currentSection: string;
   currentSectionName: string;
   currentSubSection: string | null;
-  productView: ProductView;
-  iframeBreadcrumbs: IframeCrumb[];
+  iframeBreadcrumbs: Breadcrumb[];
   onTabChange: (tab: string) => void;
   onSubSectionChange: (subSection: string | null, sectionName: string) => void;
   onClose: () => void;
@@ -66,7 +34,6 @@ export function ModalTopBar({
   currentSection,
   currentSectionName,
   currentSubSection,
-  productView,
   iframeBreadcrumbs,
   onTabChange,
   onSubSectionChange,
@@ -86,57 +53,27 @@ export function ModalTopBar({
       : subSection.charAt(0).toUpperCase() + subSection.slice(1);
   };
 
-  const followCrumb = (href: string, category?: string) => {
-    const path = discoverPath(href, category);
-    if (path) navigate(path);
-  };
-
   const tabButton = NAVBAR_BUTTONS.find(({ tab }) => tab === currentTab);
   const crumbs: Crumb[] = [];
 
   if (tabButton) {
-    const nested = iframeBreadcrumbs?.length > 0;
+    const nested = iframeBreadcrumbs.length > 0;
     crumbs.push({
       label: t(tabButton.messageKey),
-      onClick: nested || productView ? () => navigate('/discover/all') : null,
+      onClick: nested ? () => navigate('/discover/all') : undefined,
     });
 
     if (nested) {
-      const relevant = iframeBreadcrumbs.slice(1);
-      relevant.forEach((crumb, index) => {
-        const lower = crumb.label.toLowerCase();
-        const key = marketplaceKeys[lower];
-        const href = crumb.href;
-        crumbs.push({
-          label: key ? t(key) : crumb.label,
-          onClick:
-            crumb.clickable && index < relevant.length - 1 && href
-              ? () => followCrumb(href, crumbCategories[lower])
-              : null,
-        });
-      });
-    } else if (productView) {
-      if (productView.isCollection) {
-        crumbs.push({ label: productView.collectionTitle || productView.name, onClick: null });
-      } else {
-        if (productView.fromCollection && productView.collectionTitle) {
-          crumbs.push({ label: productView.collectionTitle, onClick: productView.onBack ?? null });
-        } else {
-          const key = productView.type ? marketplaceKeys[productView.type] : undefined;
-          if (key) crumbs.push({ label: t(key), onClick: productView.onBack ?? null });
-        }
-        crumbs.push({ label: productView.name, onClick: null });
+      for (const { label, route } of iframeBreadcrumbs.slice(1)) {
+        crumbs.push({ label, onClick: route ? () => navigate(route) : undefined });
       }
     } else if (currentSection) {
       crumbs.push({
         label: currentSection,
-        onClick: currentSubSection ? () => onSubSectionChange(null, currentSectionName) : null,
+        onClick: currentSubSection ? () => onSubSectionChange(null, currentSectionName) : undefined,
       });
       if (currentSubSection) {
-        crumbs.push({
-          label: subSectionLabel(currentSubSection, currentSectionName),
-          onClick: null,
-        });
+        crumbs.push({ label: subSectionLabel(currentSubSection, currentSectionName) });
       }
     }
   }

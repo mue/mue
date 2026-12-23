@@ -3,6 +3,7 @@ import { WifiOffIcon } from 'lucide-react';
 import { CHANGELOG_URL } from '@/config/constants';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
+import { useOffline } from '@/hooks/use-offline';
 import { emptyItems, subtitleStyle } from '@/components/classes';
 import { EmptyState } from '@/components/ui/empty-state';
 
@@ -18,7 +19,7 @@ export function Changelog() {
   const [loading, setLoading] = useState(true);
   const frame = useRef<HTMLIFrameElement>(null);
   const theme = resolve(useSetting('app.theme'));
-  const offline = useSetting('app.offlineMode') || navigator.onLine === false;
+  const offline = useOffline();
 
   if (offline) {
     return (

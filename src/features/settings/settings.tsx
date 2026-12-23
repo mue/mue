@@ -9,8 +9,7 @@ export type SectionProps = {
   sectionName: string;
 };
 
-type Props = Omit<ComponentProps<typeof Tabs>, 'children' | 'sections'> &
-  Omit<SectionProps, 'sectionName'>;
+type Props = Omit<ComponentProps<typeof Tabs>, 'children'> & Omit<SectionProps, 'sectionName'>;
 
 const NavbarOptions = lazy(() =>
   import('@/features/navbar/options/navbar-options').then((m) => ({ default: m.NavbarOptions })),
@@ -149,7 +148,7 @@ function Settings({ currentSubSection, onSubSectionChange, ...tabs }: Props) {
   const t = useT();
 
   return (
-    <Tabs {...tabs} sections={sections}>
+    <Tabs {...tabs}>
       {sections.map(({ label, name, component: Section }) => (
         <TabPanel key={name} label={t(label)} name={name}>
           <Suspense fallback={<SettingsLoader />}>

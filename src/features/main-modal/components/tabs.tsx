@@ -14,7 +14,7 @@ import { cn } from 'cn';
 import { SearchInput } from '@/components/settings/controls/search-input';
 import { Hint } from '@/components/ui/hint';
 import { postEvent } from '@/features/stats/api/stats';
-import { useT, type TranslationKey } from '@/lib/i18n';
+import { useT } from '@/lib/i18n';
 import { useStore } from 'zustand';
 import { useSetting } from '@/lib/settings';
 import { appState, getAppState, setAppState } from '@/lib/app-state';
@@ -31,18 +31,13 @@ type Panel = ReactElement<PanelProps>;
 export function TabPanel({ children }: PanelProps) {
   return <>{children}</>;
 }
-type Section = { name: string; label: TranslationKey };
-type Trigger = { type: string; data: unknown; id: number } | null;
 type DeepLink = { section?: string | null; category?: string | null } | null | undefined;
 
 type Props = {
   children: ReactNode;
   currentTab: string;
   onSectionChange?: (label: string, name: string, chosen?: boolean) => void;
-  resetToFirst?: boolean;
   deepLinkData?: DeepLink;
-  navigationTrigger?: Trigger;
-  sections?: Section[];
   persistent?: boolean;
 };
 
@@ -91,24 +86,22 @@ function TabButton({
           ),
         })}
       {!collapsed && (
-        <>
-          {' '}
-          <span className="max-w-[200px] overflow-hidden whitespace-nowrap">{label}</span>
-        </>
+        <span className="max-w-[200px] overflow-hidden whitespace-nowrap">{label}</span>
       )}
     </button>
   );
 
+  if (collapsed) {
+    return (
+      <Hint label={label} side="right">
+        {button}
+      </Hint>
+    );
+  }
   return (
     <>
-      {collapsed ? (
-        <Hint label={label} side="right">
-          {button}
-        </Hint>
-      ) : (
-        button
-      )}
-      {!collapsed && divided && <hr className={divider} />}
+      {button}
+      {divided && <hr className={divider} />}
     </>
   );
 }
@@ -117,50 +110,29 @@ export function Tabs({
   children,
   currentTab: activeTab,
   onSectionChange,
-  resetToFirst,
   deepLinkData,
-  navigationTrigger,
-  sections,
   persistent,
 }: Props) {
   const t = useT();
   const panels = Children.toArray(children).filter(isValidElement) as Panel[];
   const first = panels[0]?.props;
 
-  const sectionByName = (name?: string | null) =>
-    name ? sections?.find((section) => section.name === name) : undefined;
+  const panelByName = (name?: string | null) =>
+    name ? panels.find((panel) => panel.props.name === name)?.props : undefined;
 
-  const linkTarget = sectionByName(deepLinkData?.section) ?? sectionByName(deepLinkData?.category);
+  const linkTarget = panelByName(deepLinkData?.section) ?? panelByName(deepLinkData?.category);
   const [chosenName, setChosenName] = useState(() => {
-    const linked = sectionByName(deepLinkData?.section) ?? sectionByName(deepLinkData?.category);
+    const linked = panelByName(deepLinkData?.section) ?? panelByName(deepLinkData?.category);
     return linked?.name ?? first?.name;
   });
   const currentName = linkTarget?.name ?? chosenName;
 
-  const [seenTrigger, setSeenTrigger] = useState(navigationTrigger);
-  if (navigationTrigger !== seenTrigger) {
-    setSeenTrigger(navigationTrigger);
-    const target =
-      navigationTrigger?.type === 'settings-section'
-        ? sectionByName(navigationTrigger.data as string)
-        : undefined;
-    if (target) setChosenName(target.name);
-  }
-
-  const [seenReset, setSeenReset] = useState(resetToFirst);
-  if (resetToFirst !== seenReset) {
-    setSeenReset(resetToFirst);
-    if (resetToFirst && first) setChosenName(first.name);
-  }
   const reminder = useStore(uiStore, (state) => state.reminder);
   const collapsed = useStore(appState, (state) => state.sidebarCollapsed);
   const [query, setQuery] = useState('');
   const content = useRef<HTMLDivElement>(null);
 
-  const linkedSection = sectionByName(currentName);
-  const currentLabel = linkedSection
-    ? t(linkedSection.label)
-    : (panels.find((panel) => panel.props.name === currentName)?.props.label ?? first?.label);
+  const currentLabel = panelByName(currentName)?.label ?? first?.label;
 
   const select = (label: string, name: string) => {
     if (name !== currentName) postEvent('tab', `Opened ${name}`);
@@ -173,16 +145,11 @@ export function Tabs({
   });
 
   const announceLink = useEffectEvent(() => {
-    if (linkTarget) onSectionChange?.(t(linkTarget.label), linkTarget.name);
-  });
-
-  const announceFirst = useEffectEvent(() => {
-    if (resetToFirst && first) onSectionChange?.(first.label, first.name);
+    if (linkTarget) onSectionChange?.(linkTarget.label, linkTarget.name);
   });
 
   useEffect(() => announceInitial(), []);
   useEffect(() => announceLink(), [linkTarget?.name]);
-  useLayoutEffect(() => announceFirst(), [resetToFirst]);
   useLayoutEffect(() => {
     if (content.current) content.current.scrollTop = 0;
   }, [currentName]);
@@ -201,6 +168,7 @@ export function Tabs({
     return () => window.removeEventListener('keydown', shortcut);
   }, [sidebar]);
 
+  const activePanel = panels.find((panel) => panel.props.label === currentLabel);
   const visible = panels.filter(
     (panel) => !query.trim() || panel.props.label.toLowerCase().includes(query.toLowerCase()),
   );
@@ -254,15 +222,13 @@ export function Tabs({
           className="modalTabContent mb-0 flex min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto rounded-[12px] bg-background px-8 pt-4 pb-8 [&_hr]:w-full [&_hr]:bg-[rgb(196_196_196/74%)] [&_hr]:outline-none"
           ref={content}
         >
-          {panels.map((panel, index) =>
-            panel.props.label === currentLabel ? (
-              <ErrorBoundary
-                key={persistent ? 'panel' : `error-boundary-${index}`}
-                FallbackComponent={TabError}
-              >
-                {panel.props.children}
-              </ErrorBoundary>
-            ) : null,
+          {activePanel && (
+            <ErrorBoundary
+              key={persistent ? 'panel' : activePanel.props.name}
+              FallbackComponent={TabError}
+            >
+              {activePanel.props.children}
+            </ErrorBoundary>
           )}
         </div>
       </div>

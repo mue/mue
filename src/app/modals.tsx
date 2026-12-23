@@ -143,7 +143,7 @@ export function Modals() {
           >
             <Dialog.Title className="sr-only">{t('app.tabs.settings')}</Dialog.Title>
             <Suspense fallback={null}>
-              <MainModal modalClose={closeMain} deepLinkData={deepLinkData} />
+              <MainModal modalClose={closeMain} />
             </Suspense>
           </Dialog.Content>
         </Dialog.Portal>

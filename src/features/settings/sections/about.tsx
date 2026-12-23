@@ -21,7 +21,7 @@ import {
   VERSION,
 } from '@/config/constants';
 import { useT } from '@/lib/i18n';
-import { useSetting } from '@/lib/settings';
+import { useOffline } from '@/hooks/use-offline';
 import { fetchJSON } from '@/lib/query';
 import { isNewerVersion } from '@/utils/is-newer-version';
 import others from '@/features/settings/other-contributors.json';
@@ -97,7 +97,7 @@ function Avatars({ people }: { people: Person[] }) {
 
 export function About() {
   const t = useT();
-  const offline = useSetting('app.offlineMode') || navigator.onLine === false;
+  const offline = useOffline();
   const { data, isError } = useQuery({
     queryKey: ['about'],
     queryFn: ({ signal }) => fetchCredits(signal),
@@ -142,10 +142,7 @@ export function About() {
           </div>
           <div>
             <span className={subtitleStyle}>
-              {t('settings.about.copyright', {
-                startYear: 2018,
-                currentYear: year,
-              })}{' '}
+              {t('settings.about.copyright', { startYear: 2018, currentYear: year })}{' '}
               <Link href={`https://github.com/${repo}/graphs/contributors`}>{t('app.author')}</Link>
             </span>
           </div>
@@ -208,53 +205,51 @@ export function About() {
         </span>
       </div>
 
-      <div className={row}>
-        <span className={titleStyle}>{t('settings.about.contributors')}</span>
-        <p>{loading}</p>
-        <div className={avatars}>
-          <Avatars people={credits.contributors} />
+      {(
+        [
+          ['contributors', credits.contributors],
+          ['supporters', credits.sponsors],
+        ] as const
+      ).map(([key, people]) => (
+        <div key={key} className={row}>
+          <span className={titleStyle}>{t(`settings.about.${key}`)}</span>
+          <p>{loading}</p>
+          <div className={avatars}>
+            {people ? <Avatars people={people} /> : <p>{t('settings.about.no_supporters')}</p>}
+          </div>
         </div>
-      </div>
+      ))}
 
-      <div className={row}>
-        <span className={titleStyle}>{t('settings.about.supporters')}</span>
-        <p>{loading}</p>
-        <div className={avatars}>
-          {credits.sponsors ? (
-            <Avatars people={credits.sponsors} />
-          ) : (
-            <p>{t('settings.about.no_supporters')}</p>
-          )}
+      {(
+        [
+          [
+            'photographers',
+            credits.photographers.map(({ name, count }) => (
+              <li key={name} className={person}>
+                {name}
+                <span className="text-glass-muted">
+                  {' '}
+                  ({t('settings.about.image_count', { count })})
+                </span>
+              </li>
+            )),
+          ],
+          [
+            'curators',
+            credits.curators.map((name) => (
+              <li key={name} className={person}>
+                {name}
+              </li>
+            )),
+          ],
+        ] as const
+      ).map(([key, items]) => (
+        <div key={key} className={`${row} min-h-2.5 last:border-b-0`}>
+          <span className={titleStyle}>{t(`settings.about.${key}`)}</span>
+          {loading && <p>{loading}</p>}
+          <ul>{items}</ul>
         </div>
-      </div>
-
-      <div className={`${row} min-h-2.5`}>
-        <span className={titleStyle}>{t('settings.about.photographers')}</span>
-        {loading && <p>{loading}</p>}
-        <ul>
-          {credits.photographers.map(({ name, count }) => (
-            <li key={name} className={person}>
-              {name}
-              <span className="text-glass-muted">
-                {' '}
-                ({t('settings.about.image_count', { count })})
-              </span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div className={`${row} min-h-2.5 border-b-0`}>
-        <span className={titleStyle}>{t('settings.about.curators')}</span>
-        {loading && <p>{loading}</p>}
-        <ul>
-          {credits.curators.map((name) => (
-            <li key={name} className={person}>
-              {name}
-            </li>
-          ))}
-        </ul>
-      </div>
+      ))}
     </div>
   );
 }
