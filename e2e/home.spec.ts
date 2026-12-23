@@ -302,3 +302,25 @@ test('moves a widget by the handle on its top edge', async ({ page }) => {
   await page.mouse.move(700, 700);
   await expect(handle).toHaveCount(0);
 });
+
+test('double-clicking a widget edits it, but not its text or buttons', async ({ page }) => {
+  await page.locator('#widgets .clock').dblclick();
+  await expect(page).toHaveURL(/#\/edit\/time$/);
+  await expect(page.getByRole('complementary', { name: 'Edit layout' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page).not.toHaveURL(/#\/edit/);
+
+  await page.locator('[data-page]').click({ button: 'right', position: { x: 300, y: 200 } });
+  await page.getByRole('menuitem', { name: 'Add a widget' }).click();
+  await page.getByRole('menuitem', { name: 'Notes', exact: true }).click();
+
+  const card = page.locator('#widgets .notesContainer');
+  const text = card.getByRole('textbox', { name: 'Notes' });
+
+  await text.fill('Remember');
+  await text.dblclick({ position: { x: 40, y: 12 } });
+  await expect(page).not.toHaveURL(/#\/edit/);
+
+  await card.dblclick({ position: { x: 150, y: 20 } });
+  await expect(page).toHaveURL(/#\/edit\/notes$/);
+});

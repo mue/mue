@@ -1,5 +1,5 @@
 import { cn } from 'cn';
-import type { CSSProperties, ReactNode } from 'react';
+import type { CSSProperties, MouseEvent, ReactNode } from 'react';
 import { navigate } from 'wouter/use-hash-location';
 
 import { useSetting, WidgetScope } from '@/lib/settings';
@@ -27,6 +27,9 @@ const MENUS: Partial<Record<WidgetType, ReactNode>> = {
   todo: <TodoMenu />,
 };
 
+const HAS_OWN_CLICK =
+  'a, button, input, textarea, select, label, [role="button"], [contenteditable]';
+
 type Props = { item: WidgetItem; editing: boolean; children: ReactNode };
 
 export function WidgetFrame({ item, editing, children }: Props) {
@@ -36,9 +39,26 @@ export function WidgetFrame({ item, editing, children }: Props) {
   const grouped = !position && !isSide(columnOf(item));
   const layer = type !== 'embed' ? 'z-1' : settings?.renderAbove ? 'z-2' : 'z-0';
 
+  const edit = () => navigate(editorPath(id));
+
+  const editOnDoubleClick = (event: MouseEvent<HTMLElement>) => {
+    const { target, currentTarget } = event;
+
+    if (!(target instanceof Element) || !currentTarget.contains(target)) {
+      return;
+    }
+
+    event.stopPropagation();
+
+    if (!target.closest(HAS_OWN_CLICK)) {
+      getSelection()?.removeAllRanges();
+      edit();
+    }
+  };
+
   return (
     <WidgetScope value={id}>
-      <WidgetMenu id={id} onEdit={() => navigate(editorPath(id))} actions={MENUS[type]}>
+      <WidgetMenu id={id} onEdit={edit} actions={MENUS[type]}>
         <div
           data-widget={id}
           data-sized={width === null ? undefined : true}
@@ -56,6 +76,7 @@ export function WidgetFrame({ item, editing, children }: Props) {
             position && width === null && 'w-max',
             editing ? 'empty:h-12 empty:w-40' : 'empty:hidden',
           )}
+          onDoubleClick={editOnDoubleClick}
           onContextMenuCapture={(event) => {
             if (keepsBrowserMenu(event.target)) {
               event.stopPropagation();
