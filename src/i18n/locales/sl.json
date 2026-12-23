@@ -351,8 +351,6 @@
         "title": "Nastavitve podatkov onemogočene"
       },
       "reset": {
-        "information": "To bo izbrisalo vse podatke. Če želite obdržati svoje podatke in nastavitve, jih najprej izvozite.",
-        "question": "Ali želite ponastaviti Mue?",
         "title": "OPOZORILO"
       },
       "tab_name": {

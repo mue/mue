@@ -328,8 +328,6 @@
         "title": "Offline Modus"
       },
       "reset": {
-        "information": "Dadurch werden alle Daten gelöscht. Wenn Sie Ihre Daten und Einstellungen behalten möchten, exportieren Sie sie bitte zuerst.",
-        "question": "Möchten Sie Mue zurücksetzen?",
         "title": "ACHTUNG"
       },
       "tab_name": {

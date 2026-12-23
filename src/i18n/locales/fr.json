@@ -335,8 +335,6 @@
         "title": "Paramètres des données désactivés"
       },
       "reset": {
-        "information": "Cela supprimera toutes les données. Si vous souhaitez conserver vos données et préférences, veuillez les exporter d'abord.",
-        "question": "Voulez-vous réinitialiser Mue ?",
         "title": "AVERTISSEMENT"
       },
       "tab_name": {

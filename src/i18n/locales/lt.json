@@ -351,8 +351,6 @@
         "title": "Duomenų nustatymai išjungti"
       },
       "reset": {
-        "information": "Tai ištrins visus duomenis. Jei norite išsaugoti savo duomenis ir nuostatas, pirmiausia juos eksportuokite.",
-        "question": "Ar norite atstatyti Mue?",
         "title": "ĮSPĖJIMAS"
       },
       "tab_name": {

@@ -351,8 +351,6 @@
         "title": "Andmete seaded on keelatud"
       },
       "reset": {
-        "information": "See kustutab kõik andmed. Kui soovid oma andmeid ja eelistusi säilitada, ekspordi need enne.",
-        "question": "Kas soovid Mue lähtestada?",
         "title": "HOIATUS"
       },
       "tab_name": {

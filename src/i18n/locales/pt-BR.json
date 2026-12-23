@@ -347,8 +347,6 @@
         "title": "Configurações de Dados Desativadas"
       },
       "reset": {
-        "information": "Isso excluirá todos os dados. Se você deseja manter seus dados e preferências, exporte-os primeiro.",
-        "question": "Deseja redefinir o Mue?",
         "title": "AVISO"
       },
       "tab_name": {

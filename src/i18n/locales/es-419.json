@@ -268,8 +268,6 @@
         "title": "Modo sin conexión"
       },
       "reset": {
-        "information": "Esto borrará todos los datos. Si desea mantener sus datos y preferencias, por favor, expórtelos primero.",
-        "question": "¿Quieres reiniciar Mue?",
         "title": "ADVERTENCIA"
       },
       "tab_name": {

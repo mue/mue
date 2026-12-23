@@ -12,6 +12,7 @@ import { startSync } from '@/lib/settings/sync';
 
 import { App } from '@/app/app';
 import { CriticalError } from '@/app/critical-error';
+import { applySettings } from '@/features/settings/api/load';
 
 import '@/styles/tailwind.css';
 import '@/styles/base.css';
@@ -41,6 +42,7 @@ const root = createRoot(document.getElementById('root')!);
     );
   } catch (error) {
     console.error('Failed to start Mue:', error);
-    root.render(<div>Failed to load application. Please refresh.</div>);
+    applySettings();
+    root.render(<CriticalError error={error} />);
   }
 })();

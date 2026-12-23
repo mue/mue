@@ -352,8 +352,6 @@
         "title": "Veri Ayarları Devre Dışı"
       },
       "reset": {
-        "information": "Bu işlem tüm verileri silecektir. Verilerinizi ve tercihlerinizi saklamak istiyorsanız, lütfen önce bunları dışa aktarın.",
-        "question": "Mue'yu sıfırlamak istiyor musunuz?",
         "title": "UYARI"
       },
       "tab_name": {

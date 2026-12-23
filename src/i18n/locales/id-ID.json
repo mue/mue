@@ -256,8 +256,6 @@
         "title": "Mode Luring"
       },
       "reset": {
-        "information": "Aksi ini akan menghapus semua data Anda. Harap ekspor pengaturan Anda sebelum melakukan reset.",
-        "question": "Apakah Anda ingin me-reset Mue?",
         "title": "PERINGATAN"
       },
       "tab_name": {

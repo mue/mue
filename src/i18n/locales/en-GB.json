@@ -2,12 +2,17 @@
   "app": {
     "author": "The Mue Authors",
     "critical_error": {
+      "copied": "Copied",
+      "copy": "Copy details",
       "details": "Error details",
-      "message": "The new tab page could not be loaded. Please uninstall the extension and try again.",
-      "report": "Report issue",
-      "sent": "Sent successfully",
-      "support_discord": "Support Discord",
-      "title": "A critical error has occurred"
+      "message": "Your settings and notes are still saved. Reloading usually fixes this.",
+      "reload": "Reload",
+      "report": "Send report",
+      "report_failed": "Couldn't send the report. Check your connection, or copy the details and share them with us.",
+      "reset": "If it keeps happening, you can save a backup and start again.",
+      "sent": "Report sent",
+      "support_discord": "Get help",
+      "title": "Mue ran into a problem"
     },
     "extension_description": "Fast, open and free-to-use new tab page for modern browsers.",
     "loading": "Loading...",
@@ -29,12 +34,14 @@
   "background": {
     "settings": {
       "colour": {
-        "add": "Add colour",
+        "add": "Click the bar to add a colour. Drag one off it, or press Delete, to remove it.",
         "angle": "Angle",
         "colour": "Colour",
         "colours": "Colours",
-        "number": "Colour {number}",
-        "remove": "Remove colour {number}",
+        "number": "Colour {number} of {total}",
+        "position": "Position",
+        "remove": "Remove colour",
+        "reverse": "Reverse",
         "type": {
           "options": {
             "linear": "Linear gradient",
@@ -944,9 +951,22 @@
       },
       "privacy": "Privacy",
       "reset": {
-        "information": "This will delete all data. If you wish to keep your data and preferences, please export them first.",
-        "question": "Do you want to reset Mue?",
-        "title": "Warning"
+        "kept": {
+          "sync": "The copy of your settings synced to your browser account",
+          "title": "This stays",
+          "uploads": "Photos you uploaded"
+        },
+        "lost": {
+          "packs": "Installed packs and favourites",
+          "settings": "All your settings",
+          "stats": "Stats and achievements",
+          "title": "This removes",
+          "widgets": "Your widgets and layout, with their notes, to-dos and links"
+        },
+        "save": "Save backup",
+        "save_first": "A backup lets you bring it all back later.",
+        "saved": "Backup saved to your downloads.",
+        "title": "Reset Mue?"
       },
       "sync": {
         "description": "Keep your preferences the same in every browser signed in to your account. If settings have already been synced from another device, they replace the ones here.",
@@ -992,6 +1012,7 @@
       },
       "theme": {
         "description": "Used for widgets and windows",
+        "match_device": "Follows your device",
         "options": {
           "auto": "Auto",
           "dark": "Dark",
@@ -1011,10 +1032,19 @@
     },
     "controls": {
       "additional_settings": "Additional settings",
+      "colour": {
+        "code": "{label}: colour code",
+        "eyedropper": "Pick a colour from the screen",
+        "hue": "{label}: hue",
+        "shade": "{label}: shade",
+        "shade_value": "Saturation {saturation}%, brightness {brightness}%",
+        "suggested": "Suggested colours"
+      },
       "edit_value": "Edit value for {title}",
       "enabled": "Enabled",
       "next_month": "Next month",
       "previous_month": "Previous month",
+      "reset": "Reset {setting}",
       "select_date": "Select date",
       "select_options": "Select options..."
     },
@@ -1342,6 +1372,7 @@
     "quote_favourited": "Quote favourited. It stays until you unfavourite it.",
     "quote_pinned": "Unfavourite this quote to see a new one",
     "quote_unfavourited": "Quote unfavourited",
+    "region": "Notifications",
     "show_now": "Show now",
     "stats_reset": "Stats reset",
     "todo_cleared": "Completed todos cleared",

@@ -336,8 +336,6 @@
         "title": "Modo offline"
       },
       "reset": {
-        "information": "Isso excluirá todos os dados. Se deseja manter os seus dados e preferências, exporte-os primeiro.",
-        "question": "Deseja redefinir o Mue?",
         "title": "AVISO"
       },
       "tab_name": {

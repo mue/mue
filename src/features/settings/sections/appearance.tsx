@@ -27,11 +27,13 @@ export function AppearanceOptions() {
       <Group>
         <Row stacked title={theme} description={t('settings.appearance.theme.description')}>
           <Tiles
+            large
             name="app.theme"
             label={theme}
             options={(['auto', 'light', 'dark'] as const).map((value) => ({
               value,
               label: t(`settings.appearance.theme.options.${value}`),
+              hint: value === 'auto' ? t('settings.appearance.theme.match_device') : undefined,
               preview: <ThemePreview theme={value} />,
             }))}
           />

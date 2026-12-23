@@ -1,44 +1,138 @@
+import {
+  CheckIcon,
+  CopyIcon,
+  LifeBuoyIcon,
+  RefreshCwIcon,
+  RotateCcwIcon,
+  SendIcon,
+} from 'lucide-react';
 import { useState } from 'react';
 
-import { t } from '@/lib/i18n';
+import logo from '@/assets/icons/mue_about.png';
+import { ResetModal } from '@/components/modals/reset-modal';
+import { Button } from '@/components/ui/button';
+import { Modal } from '@/components/ui/modal';
+import { DISCORD_SERVER, VERSION } from '@/config/constants';
+import { useT } from '@/lib/i18n';
 import { reportError } from '@/lib/report-error';
 
-export function CriticalError({ error }: { error: unknown }) {
-  const [reported, setReported] = useState(false);
-  const details = error instanceof Error ? error.message : undefined;
+const describe = (error: unknown) => {
+  const message = String(error);
+  const stack = error instanceof Error ? (error.stack ?? '') : '';
+  const trace = stack.includes(message) ? stack : `${message}\n${stack}`;
 
-  const report = async () => {
-    await reportError(error);
-    setReported(true);
+  return `Mue ${VERSION}\n${navigator.userAgent}\n\n${trace}`.trim();
+};
+
+export function CriticalError({ error }: { error: unknown }) {
+  const t = useT();
+
+  const [copied, setCopied] = useState(false);
+  const [report, setReport] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
+  const [resetting, setResetting] = useState(false);
+
+  const details = describe(error);
+
+  const copy = async () => {
+    await navigator.clipboard.writeText(details).catch(() => {});
+    setCopied(true);
   };
 
-  return (
-    <div className="criticalError">
-      <div className="criticalError-message">
-        <h1>{t('app.critical_error.title')}</h1>
-        <p>{t('app.critical_error.message')}</p>
+  const send = async () => {
+    setReport('sending');
 
-        {details && (
-          <details style={{ marginTop: '1rem', opacity: 0.7 }}>
-            <summary>{t('app.critical_error.details')}</summary>
-            <pre style={{ marginTop: '0.5rem', fontSize: '0.9em' }}>{details}</pre>
-          </details>
+    try {
+      await reportError(error);
+      setReport('sent');
+    } catch {
+      setReport('failed');
+    }
+  };
+
+  const reported = report === 'sent';
+
+  return (
+    <main className="criticalError fixed inset-0 z-50 box-border grid place-items-center overflow-y-auto bg-background p-6 text-foreground">
+      <div className="flex w-full max-w-[520px] flex-col gap-6">
+        <img src={logo} alt="" draggable={false} className="size-14" />
+
+        <div className="flex flex-col gap-2">
+          <h1 className="m-0 text-[28px] leading-[1.2] font-bold tracking-[-0.03em]">
+            {t('app.critical_error.title')}
+          </h1>
+
+          <p className="m-0 text-[15px] leading-normal text-pretty text-muted-foreground">
+            {t('app.critical_error.message')}
+          </p>
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          <Button
+            type="primary"
+            icon={<RefreshCwIcon />}
+            label={t('app.critical_error.reload')}
+            onClick={() => window.location.reload()}
+          />
+
+          <Button
+            icon={reported ? <CheckIcon /> : <SendIcon />}
+            label={t(`app.critical_error.${reported ? 'sent' : 'report'}`)}
+            disabled={report === 'sending' || reported}
+            onClick={send}
+          />
+
+          <Button
+            type="linkButton"
+            icon={<LifeBuoyIcon />}
+            label={t('app.critical_error.support_discord')}
+            href={`https://discord.gg/${DISCORD_SERVER}`}
+          />
+        </div>
+
+        {report === 'failed' && (
+          <p role="alert" className="m-0 text-[14px] text-destructive">
+            {t('app.critical_error.report_failed')}
+          </p>
         )}
 
-        <div className="criticalError-actions">
-          {reported ? (
-            <p>{t('app.critical_error.sent')}</p>
-          ) : (
-            <button type="button" onClick={report}>
-              {t('app.critical_error.report')}
-            </button>
-          )}
+        <details className="rounded-(--radius-panel) bg-card text-[14px] ring-1 ring-border">
+          <summary className="cursor-pointer rounded-[inherit] px-4 py-3 font-medium focus-visible:ring-2 focus-visible:ring-ring">
+            {t('app.critical_error.details')}
+          </summary>
 
-          <a href="https://discord.gg/zv8C9F8" target="_blank" rel="noreferrer">
-            {t('app.critical_error.support_discord')}
-          </a>
+          <div className="flex flex-col items-start gap-3 px-4 pb-4">
+            <pre className="m-0 box-border max-h-[200px] w-full overflow-auto rounded-[8px] bg-muted p-3 font-mono! text-[12px] leading-normal wrap-anywhere whitespace-pre-wrap select-text">
+              {details}
+            </pre>
+
+            <Button
+              icon={copied ? <CheckIcon /> : <CopyIcon />}
+              label={t(`app.critical_error.${copied ? 'copied' : 'copy'}`)}
+              onClick={copy}
+            />
+          </div>
+        </details>
+
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="m-0 min-w-0 flex-1 basis-60 text-[14px] text-pretty text-muted-foreground">
+            {t('app.critical_error.reset')}
+          </p>
+
+          <Button
+            icon={<RotateCcwIcon />}
+            label={t('settings.advanced.data.reset.title')}
+            onClick={() => setResetting(true)}
+          />
         </div>
       </div>
-    </div>
+
+      <Modal
+        open={resetting}
+        onClose={() => setResetting(false)}
+        title={t('settings.advanced.reset.title')}
+      >
+        <ResetModal modalClose={() => setResetting(false)} />
+      </Modal>
+    </main>
   );
 }

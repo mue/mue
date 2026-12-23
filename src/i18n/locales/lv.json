@@ -351,8 +351,6 @@
         "title": "Datu iestatījumi atspējoti"
       },
       "reset": {
-        "information": "Tas izdzēsīs visus datus. Ja vēlaties saglabāt savus datus un preferences, lūdzu, vispirms eksportējiet tos.",
-        "question": "Vai vēlaties atiestatīt Mue?",
         "title": "BRĪDINĀJUMS"
       },
       "tab_name": {
