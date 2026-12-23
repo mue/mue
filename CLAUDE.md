@@ -38,23 +38,46 @@ Tests live in `e2e/`. `e2e/extension.spec.ts` loads `build/chrome-mv3`, so run `
 
 ## Architecture
 
+### Project Layout
+
+```
+src/
+├── app/           # App shell: app.tsx, router/, modals.tsx, error boundary and critical error screen
+├── entrypoints/   # WXT entrypoints (newtab page, background worker)
+├── features/      # One folder per feature (see below)
+├── components/
+│   ├── ui/        # Generic UI: button, tooltip, hint, smart icon
+│   ├── modals/    # Shared modals: add, reset, share
+│   ├── settings/  # Settings page layout (section, header, settings item, preview) and controls/
+│   └── classes.ts # Tailwind class strings reused across components
+├── lib/           # Infrastructure: settings store, i18n, eventbus, migrations, frequency manager
+├── hooks/         # Shared React hooks
+├── utils/         # Small pure helpers (dates, numbers, links, file saving)
+├── config/        # Constants, global variables and shared JSON data
+├── i18n/          # Locale files (locales/), language list, translation percentages
+├── assets/        # Images and icons
+└── styles/        # tailwind.css, base.css, vendor.css
+```
+
+Files and folders are kebab-case (`settings-item.tsx`, `use-frequency-interval.ts`). Import by path with the `@/` alias (`@/features/quote/quote`, `@/lib/settings`); there are no barrel `index.ts` files apart from modules with their own code (`lib/settings`, `app/router`). Tests sit next to the code they cover as `*.test.ts`.
+
 ### Bootstrap Flow
 
-1. `src/entrypoints/newtab/main.jsx` - Initializes i18n from localStorage language, sets up Sentry, runs data migrations, exposes global `window.t()`, renders `<RouterProvider router={router} />`
-2. `src/router/` - Hash-based router (`createHashRouter`) required for extension compatibility (no physical file routing). `RouterBridge.ts` handles modal deep-linking.
-3. `src/App.jsx` - `useAppSetup()` checks first-run state, calls `loadSettings()` (which applies theme, fonts, custom CSS to the DOM), listens for EventBus `'refresh'` events. Renders: `<TranslationProvider>` → `<Background>` + `<CustomWidgets>` + `<Widgets>` + `<Modals>`
+1. `src/entrypoints/newtab/main.tsx` - Initializes i18n, sets up Sentry, runs data migrations, exposes global `window.t()`, renders `<RouterProvider router={router} />`
+2. `src/app/router/` - Hash-based router (`createHashRouter`) required for extension compatibility. `router-bridge.ts` handles modal deep-linking.
+3. `src/app/app.tsx` - Checks first-run state, calls `loadSettings()` (which applies theme, fonts and custom CSS to the DOM), listens for EventBus `'refresh'` events. Renders `<TranslationProvider>` → `<Background>` + `<CustomWidgets>` + `<Widgets>` + `<Modals>`
 
-### State Management (no Redux/Zustand)
+### Settings (`src/lib/settings/`)
 
-All persistent state lives in **localStorage**. Components read from localStorage on mount and re-read when they receive EventBus refresh events. The only React Context is `TranslationContext` for i18n.
+Settings live in a Zustand store backed by `browser.storage.local` in the extension and `localStorage` on the web, with optional sync (`sync.ts`). Every key and its default is declared in `schema.ts`.
 
-- `localStorage.getItem('key') === 'true'` is the standard boolean check pattern
-- Settings changes write to localStorage, then emit `EventBus.emit('refresh', 'category')` to notify widgets
-- `src/utils/settings/load.js` applies localStorage settings to the DOM (theme classes, injected style elements for custom fonts/CSS)
+- Read in components with `useSetting('key')`, outside React with `getSetting('key')`
+- Write with `setSetting('key', value)`, reset with `resetSetting('key')`
+- `src/features/settings/api/load.ts` applies settings to the DOM (theme classes, custom fonts and CSS)
 
-### EventBus (`src/utils/eventbus.js`)
+### EventBus (`src/lib/eventbus.ts`)
 
-Static class wrapping DOM CustomEvents. Primary communication mechanism between settings UI and widgets.
+Static class wrapping DOM CustomEvents, used between the settings UI and widgets.
 
 Key events:
 
@@ -64,41 +87,37 @@ Key events:
 
 Pattern: register in `useEffect`, clean up with `EventBus.off()` on unmount.
 
-### Feature Organization (`src/features/`)
+### Features (`src/features/`)
 
-Each feature (background, time, quote, greeting, weather, search, quicklinks, message, navbar, stats, marketplace, welcome, helpers, modals) follows this structure:
+Widgets: background, greeting, message, navbar, quicklinks, quote, search, time, weather. App features: main-modal (the modal shell, tabs, sidebar and top bar), settings (the settings view, its sections and import/export), marketplace (discover, library, pack install), stats, welcome, widgets (widget layout and custom widgets).
 
 ```
 feature/
-├── index.jsx           # Main component
-├── options/index.jsx   # Settings panel UI
-├── hooks/              # Feature-specific hooks (useQuoteState, useQuoteLoader, etc.)
-├── components/         # Subcomponents
-└── api/                # Data fetching/processing
+├── feature.tsx   # Main component (widgets)
+├── options/      # Settings panel UI
+├── components/   # Subcomponents
+├── hooks/        # Feature-specific hooks
+└── api/          # Data fetching and logic
 ```
 
 ### Styling
 
-Components are styled with Tailwind utilities in their markup (preflight is off, so native buttons need `border-0 bg-transparent text-inherit`). Theme colours are CSS variables in `src/styles/tailwind.css`, which also defines the shared `glass`, `glass-button` and `spinner` utilities. Class strings reused across components (settings titles and subtitles, empty states, small and add modals) are exported from `components/classes`. Plain CSS in `src/styles/` covers what markup can't: `base.css` (global elements, fonts, keyframes) and `vendor.css` (react-modal, react-toastify and the colour picker). That CSS is unlayered, so it beats utilities; use `!` to override it.
+Components are styled with Tailwind utilities in their markup (preflight is off, so native buttons need `border-0 bg-transparent text-inherit`). Theme colours are CSS variables in `src/styles/tailwind.css`, which also defines the shared `glass`, `glass-button` and `spinner` utilities. Class strings reused across components (settings titles and subtitles, empty states, small and add modals) are exported from `@/components/classes`. Plain CSS in `src/styles/` covers what markup can't: `base.css` (global elements, fonts, keyframes) and `vendor.css` (react-modal, react-toastify and the colour picker). That CSS is unlayered, so it beats utilities; use `!` to override it.
 
-The `misc` feature is special - it contains the modal system (`modals/Modals.jsx`), widget layout (`CustomWidgets.jsx`, `views/Widgets.jsx`), and the settings view (`views/Settings.jsx`).
+Class names such as `greeting`, `clock` and `quotediv` carry no styles but stay in the markup: users target them from the Custom CSS setting.
 
 ### Modal & Settings System
 
-`Modals.jsx` orchestrates four modals (main, welcome, update, apps). The main modal has three tabs: Settings, Discover (marketplace), Library. Deep-linking via URL hash: `#settings/appearance/fonts`, `#discover/quote_packs`.
+`src/app/modals.tsx` orchestrates the main modal, welcome and preview. The main modal (`features/main-modal`) has three tabs: Settings, Discover (marketplace), Library. Deep-linking via URL hash: `#settings/appearance/fonts`, `#discover/quote_packs`.
 
-### Global Variables (`src/config/variables.js`)
+### Global Variables (`src/config/variables.ts`)
 
-Singleton object holding `language` (i18n instance), `languagecode`, `stats`, and `constants`. Mutated during initialization. `variables.getMessage()` is dynamically set by TranslationContext.
+Singleton object holding `language` (i18n instance), `languagecode`, `stats`, and `constants`. Mutated during initialization. `variables.getMessage()` is dynamically set by the translation context.
 
 ### Hooks
 
 - `useFrequencyInterval()` - configurable update intervals with visibility-aware pause/resume
-- `useT()` / `useTranslation()` - access translation function from context
-
-### Path Aliases (defined in `scripts/aliases.ts`)
-
-Use these instead of relative imports: `@/`, `components/`, `contexts/`, `hooks/`, `assets/`, `config/`, `features/`, `lib/`, `translations/`, `utils/`, `i18n/`
+- `useT()` / `useTranslation()` (`@/lib/i18n/translation-context`) - access the translation function
 
 ## Code Rules
 

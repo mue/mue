@@ -1,0 +1,275 @@
+import { useState } from 'react';
+import {
+  MdExplore,
+  MdOutlineExtensionOff,
+  MdSendTimeExtension,
+  MdUpdate,
+  MdViewList,
+  MdViewModule,
+} from 'react-icons/md';
+import Modal from 'react-modal';
+import { useNavigate } from 'react-router';
+import { toast } from 'react-toastify';
+import { cn } from 'cn';
+import { Button } from '@/components/ui/button';
+import { Dropdown } from '@/components/settings/controls/dropdown';
+import { FileUpload } from '@/components/settings/controls/file-upload';
+import { CustomActions, Header } from '@/components/settings/header';
+import variables from '@/config/variables';
+import { useT } from '@/lib/i18n/translation-context';
+import { install } from '@/features/marketplace/api/install';
+import { uninstall } from '@/features/marketplace/api/uninstall';
+import { SideloadFailedModal } from '@/features/marketplace/components/sideload-failed-modal';
+import { Items } from '@/features/marketplace/components/items';
+import type { MarketplaceItem } from '@/features/marketplace/types';
+import { emptyItems, emptyNewMessage, subtitleStyle, titleStyle } from '@/components/classes';
+
+type Sideload = MarketplaceItem & {
+  photos?: { url?: { default?: string }; photographer?: string; location?: string }[];
+  quotes?: { quote?: string; author?: string }[];
+};
+
+const readInstalled = (): MarketplaceItem[] =>
+  JSON.parse(localStorage.getItem('installed') || '[]');
+
+const sorted = (value: string | null) => {
+  const items = readInstalled();
+  if (value === 'newest') return items.reverse();
+  if (value === 'a-z') {
+    return items.sort((a, b) =>
+      (a.display_name || a.name || '')
+        .toLowerCase()
+        .localeCompare((b.display_name || b.name || '').toLowerCase()),
+    );
+  }
+  if (value === 'recently-updated') {
+    return items.sort(
+      (a, b) => new Date(b.updated_at ?? 0).getTime() - new Date(a.updated_at ?? 0).getTime(),
+    );
+  }
+  return items;
+};
+
+const changed = () => window.dispatchEvent(new Event('installedAddonsChanged'));
+
+const viewButton =
+  'flex size-10 cursor-pointer items-center justify-center rounded-[8px] border-0 p-0 text-[20px] select-none transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/50';
+
+const errors = 'modals.main.addons.sideload.errors';
+
+const problem = (input: Sideload) => {
+  if (!input.name) return `${errors}.no_name`;
+  if (!input.author) return `${errors}.no_author`;
+  if (!input.type) return `${errors}.no_type`;
+  if (!input.version) return `${errors}.no_version`;
+  const photo = input.photos?.[0];
+  if (input.type === 'photos' && (!photo?.url?.default || !photo.photographer || !photo.location)) {
+    return `${errors}.invalid_photos`;
+  }
+  const quote = input.quotes?.[0];
+  if (input.type === 'quotes' && (!quote?.quote || !quote.author)) {
+    return `${errors}.invalid_quotes`;
+  }
+  return null;
+};
+
+export function Added() {
+  const t = useT();
+  const navigate = useNavigate();
+  const [installed, setInstalled] = useState(() => sorted(localStorage.getItem('sortAddons')));
+  const [failure, setFailure] = useState<string | null>(null);
+  const [view, setView] = useState<'grid' | 'list'>(
+    localStorage.getItem('addonsViewType') === 'list' ? 'list' : 'grid',
+  );
+
+  const sideload = (input: Sideload) => {
+    const error = problem(input);
+    if (error) {
+      setFailure(t(error));
+      return;
+    }
+    install(input.type, input, true, false);
+    toast(t('toasts.installed'));
+    variables.stats.postEvent('marketplace', 'Sideload');
+    setInstalled(readInstalled());
+    changed();
+  };
+
+  const checkUpdates = async () => {
+    const results = await Promise.all(
+      installed
+        .filter((item) => item.id)
+        .map(async (item) => {
+          try {
+            const response = await fetch(
+              `${variables.constants.API_URL}/marketplace/item/${item.id}`,
+            );
+            const { data } = await response.json();
+            return data?.version !== item.version;
+          } catch {
+            return false;
+          }
+        }),
+    );
+    const updates = results.filter(Boolean).length;
+    toast(
+      updates > 0
+        ? t('modals.main.addons.updates_available', { amount: updates })
+        : t('modals.main.addons.no_updates'),
+    );
+  };
+
+  const removeAll = () => {
+    try {
+      installed.forEach((item) => uninstall(item.type, item.name));
+    } catch {}
+    localStorage.setItem('installed', JSON.stringify([]));
+    toast(t('toasts.uninstalled_all'));
+    setInstalled([]);
+    changed();
+  };
+
+  const remove = (type: string, name: string) => {
+    uninstall(type, name);
+    toast(t('toasts.uninstalled'));
+    setInstalled(readInstalled());
+    changed();
+  };
+
+  const switchView = (type: 'grid' | 'list') => {
+    setView(type);
+    localStorage.setItem('addonsViewType', type);
+  };
+
+  const sideloadButton = (
+    <Button
+      type="settings"
+      onClick={() => document.getElementById('file-input')?.click()}
+      icon={<MdSendTimeExtension />}
+      label={t('modals.main.addons.sideload.title')}
+    />
+  );
+
+  const sideloadElements = (
+    <>
+      <Modal
+        closeTimeoutMS={100}
+        onRequestClose={() => setFailure(null)}
+        isOpen={failure !== null}
+        className="Modal resetmodal mainModal resetmodal"
+        overlayClassName="Overlay resetoverlay"
+        ariaHideApp={false}
+      >
+        <SideloadFailedModal modalClose={() => setFailure(null)} reason={failure ?? ''} />
+      </Modal>
+      <FileUpload
+        id="file-input"
+        type="settings"
+        accept="application/json"
+        loadFunction={(file: string) => sideload(JSON.parse(file))}
+      />
+    </>
+  );
+
+  if (installed.length === 0) {
+    return (
+      <>
+        <Header title={t('modals.main.navbar.addons')} report={false}>
+          <CustomActions>{sideloadButton}</CustomActions>
+        </Header>
+        {sideloadElements}
+        <div className={emptyItems}>
+          <div className={emptyNewMessage}>
+            <MdOutlineExtensionOff />
+            <span className={titleStyle}>{t('modals.main.addons.empty.title')}</span>
+            <span className={subtitleStyle}>{t('modals.main.addons.empty.description')}</span>
+            <Button
+              type="collection"
+              onClick={() => navigate('/discover/all')}
+              icon={<MdExplore />}
+              label={t('modals.main.marketplace.addons.get_some')}
+            />
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <Header title={t('modals.main.addons.added')} report={false}>
+        <CustomActions>
+          {sideloadButton}
+          {sideloadElements}
+          <Button
+            type="settings"
+            onClick={checkUpdates}
+            icon={<MdUpdate />}
+            label={t('modals.main.addons.check_updates')}
+          />
+          <Button
+            type="settings"
+            onClick={removeAll}
+            icon={<MdOutlineExtensionOff />}
+            label={t('modals.main.addons.remove_all')}
+          />
+        </CustomActions>
+      </Header>
+      <div className="mb-[15px] flex items-center justify-between gap-[15px]">
+        <Dropdown
+          label={t('modals.main.addons.sort.title')}
+          name="sortAddons"
+          onChange={(value) => {
+            setInstalled(sorted(value));
+            variables.stats.postEvent('marketplace', 'Sort');
+          }}
+          items={[
+            { value: 'newest', text: t('modals.main.addons.sort.newest') },
+            { value: 'a-z', text: t('modals.main.addons.sort.a_z') },
+            {
+              value: 'recently-updated',
+              text: t('modals.main.marketplace.addons.recently_updated'),
+            },
+          ]}
+        />
+        <div className="flex items-center gap-2">
+          {(
+            [
+              ['grid', MdViewModule],
+              ['list', MdViewList],
+            ] as const
+          ).map(([type, Icon]) => (
+            <button
+              key={type}
+              type="button"
+              onClick={() => switchView(type)}
+              aria-label={t(`common.view_mode.${type}`)}
+              aria-pressed={view === type}
+              className={cn(
+                viewButton,
+                view === type
+                  ? 'bg-white text-black hover:bg-[#f0f0f0]'
+                  : 'bg-modal-active text-glass-muted hover:bg-white/15 hover:text-glass-foreground',
+              )}
+            >
+              <Icon />
+            </button>
+          ))}
+        </div>
+      </div>
+      <Items
+        items={installed}
+        isAdded
+        toggleFunction={(item) => {
+          navigate(`/discover/item/${item.id || item.name}`);
+          variables.stats.postEvent('marketplace', 'ItemPage viewed');
+        }}
+        onUninstall={remove}
+        onTogglePack={(_, enabled) => toast(enabled ? t('toasts.enabled') : t('toasts.disabled'))}
+        viewType={view}
+      />
+    </>
+  );
+}
+
+export default Added;

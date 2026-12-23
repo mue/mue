@@ -90,7 +90,7 @@ jobs:
           sed -i "s/MARKETING_VERSION = [^;]*/MARKETING_VERSION = ${{ steps.version.outputs.new_version }}/g" safari/Mue.xcodeproj/project.pbxproj
           
           # Update constants.js
-          sed -i "s/export const VERSION = '[^']*'/export const VERSION = '${{ steps.version.outputs.new_version }}'/" src/config/constants.js
+          sed -i "s/export const VERSION = '[^']*'/export const VERSION = '${{ steps.version.outputs.new_version }}'/" src/config/constants.ts
 
       - name: Install dependencies
         run: bun install
@@ -102,7 +102,7 @@ jobs:
 
       - name: Commit version bump
         run: |
-          git add package.json safari/Mue\ Extension/Resources/manifest.json safari/Mue.xcodeproj/project.pbxproj src/config/constants.js
+          git add package.json safari/Mue\ Extension/Resources/manifest.json safari/Mue.xcodeproj/project.pbxproj src/config/constants.ts
           git commit -m "chore: hotfix version bump to ${{ steps.version.outputs.new_version }}"
 
       - name: Merge hotfix to main

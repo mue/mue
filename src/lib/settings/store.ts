@@ -1,5 +1,5 @@
 import { createStore } from 'zustand/vanilla';
-import { backend, isExtension, type RawChanges, type RawSettings } from './backend';
+import { backend, isExtension, type RawChanges, type RawSettings } from '@/lib/settings/backend';
 
 type SettingsState = { raw: RawSettings };
 

@@ -1,8 +1,8 @@
 import { browser } from 'wxt/browser';
-import EventBus from 'utils/eventbus';
-import { isExtension, type RawChanges } from './backend';
-import { schema } from './schema';
-import { setRaw, settingsStore } from './store';
+import EventBus from '@/lib/eventbus';
+import { isExtension, type RawChanges } from '@/lib/settings/backend';
+import { schema } from '@/lib/settings/schema';
+import { setRaw, settingsStore } from '@/lib/settings/store';
 
 export const SYNC_TOGGLE = 'syncSettings';
 

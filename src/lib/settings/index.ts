@@ -1,12 +1,12 @@
 import { useMemo } from 'react';
 import { useStore } from 'zustand';
-import { decode, encode, type SettingKey, type SettingValue } from './schema';
-import { setRaw, settingsStore } from './store';
+import { decode, encode, type SettingKey, type SettingValue } from '@/lib/settings/schema';
+import { setRaw, settingsStore } from '@/lib/settings/store';
 
-export { initSettings, settingsStore } from './store';
-export { isExtension } from './backend';
-export { startSync, SYNC_TOGGLE } from './sync';
-export { schema, type SettingKey, type SettingValue, type StatsData } from './schema';
+export { initSettings, settingsStore } from '@/lib/settings/store';
+export { isExtension } from '@/lib/settings/backend';
+export { startSync, SYNC_TOGGLE } from '@/lib/settings/sync';
+export { schema, type SettingKey, type SettingValue, type StatsData } from '@/lib/settings/schema';
 
 export function getSetting<K extends SettingKey>(key: K): SettingValue<K> {
   return decode(key, settingsStore.getState().raw[key]);

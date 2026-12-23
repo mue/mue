@@ -1,4 +1,4 @@
-import variables from 'config/variables';
+import variables from '@/config/variables';
 
 export type WeatherLocation =
   | string

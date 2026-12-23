@@ -64,7 +64,7 @@ async function updateTranslationPercentages() {
       };
     });
 
-    const outputPath = path.join(__dirname, '../src/i18n/translationPercentages.json');
+    const outputPath = path.join(__dirname, '../src/i18n/translation-percentages.json');
     fs.writeFileSync(outputPath, JSON.stringify(percentages, null, 2));
     fs.appendFileSync(outputPath, '\n');
 

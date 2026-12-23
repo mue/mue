@@ -1,6 +1,6 @@
-import variables from 'config/variables';
-import { getSetting, setSetting, type StatsData } from 'lib/settings';
-import data from 'utils/data/achievements.json';
+import variables from '@/config/variables';
+import { getSetting, setSetting, type StatsData } from '@/lib/settings';
+import data from '@/features/stats/achievements.json';
 
 export type Achievement = { id: string; condition: { type: string; amount: number } };
 export type CheckedAchievement = Achievement & { achieved: boolean; timestamp?: number };

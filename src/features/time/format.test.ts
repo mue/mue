@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { clockParts, clockText, dateText, isoWeek, weekText, type DateSettings } from './format';
+import {
+  clockParts,
+  clockText,
+  dateText,
+  isoWeek,
+  weekText,
+  type DateSettings,
+} from '@/features/time/format';
 
 const at = (iso: string) => new Date(iso);
 const clock = (iso: string, timeformat: string, zero = true, seconds = false) =>

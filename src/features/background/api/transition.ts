@@ -1,4 +1,4 @@
-import { generateBlurHashDataUrl } from './blurHash';
+import { generateBlurHashDataUrl } from '@/features/background/api/blur-hash';
 
 const TRANSITION = 1200;
 

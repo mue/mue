@@ -12,7 +12,7 @@ const stored = () => fakeBrowser.storage.local.get(null);
 
 async function load() {
   vi.resetModules();
-  const settings = await import('./index');
+  const settings = await import('@/lib/settings');
   await settings.initSettings();
   return settings;
 }

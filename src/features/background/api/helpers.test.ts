@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { isValidUrl } from 'utils/links';
-import { randomColourStyleBuilder } from './randomColour';
-import videoCheck from './videoCheck';
+import { isValidUrl } from '@/utils/is-valid-url';
+import { randomColourStyleBuilder } from '@/features/background/api/random-colour';
+import videoCheck from '@/features/background/api/video-check';
 
 describe('videoCheck', () => {
   it('recognises video urls and mime types', () => {

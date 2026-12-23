@@ -1,5 +1,5 @@
-import { nth } from 'utils/date';
-import { formatDigits, formatPercentage } from 'utils/formatNumber';
+import { nth } from '@/utils/date';
+import { formatDigits, formatPercentage } from '@/utils/format-number';
 
 export type ClockSettings = { timeformat: string; zero: boolean; seconds: boolean };
 

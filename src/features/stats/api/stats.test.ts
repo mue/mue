@@ -17,9 +17,9 @@ async function load(values: Record<string, string> = {}) {
   fakeBrowser.reset();
   localStorage.clear();
   for (const [key, value] of Object.entries(values)) localStorage.setItem(key, value);
-  const settings = await import('lib/settings');
+  const settings = await import('@/lib/settings');
   await settings.initSettings();
-  const stats = await import('./stats');
+  const stats = await import('@/features/stats/api/stats');
   return { ...settings, ...stats };
 }
 

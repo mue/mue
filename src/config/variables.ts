@@ -1,6 +1,6 @@
 import type I18n from '@eartharoid/i18n';
-import * as constants from 'config/constants';
-import Stats from 'features/stats/api/stats';
+import * as constants from '@/config/constants';
+import Stats from '@/features/stats/api/stats';
 
 type Values = Record<string, string | number>;
 

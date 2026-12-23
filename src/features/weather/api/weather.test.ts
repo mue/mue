@@ -5,7 +5,7 @@ import {
   locationName,
   parseLocation,
   temperatureSymbol,
-} from './weather';
+} from '@/features/weather/api/weather';
 
 const body = {
   weather: [{ icon: '10d', description: 'light rain' }],

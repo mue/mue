@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { addXp, initialProgress, updateStreak, xpForEvent, xpForLevel } from './progress';
+import {
+  addXp,
+  initialProgress,
+  updateStreak,
+  xpForEvent,
+  xpForLevel,
+} from '@/features/stats/api/progress';
 
 describe('levels and xp', () => {
   it('scales the xp needed for each level', () => {

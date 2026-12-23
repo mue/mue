@@ -1,9 +1,15 @@
 import { toast } from 'react-toastify';
-import variables from 'config/variables';
-import { getSetting, setSetting, type StatsData } from 'lib/settings';
-import { getLocalisedAchievementData, newAchievements } from './achievements';
-import { logEvent } from './eventLog';
-import { addXp, initialProgress, updateStreak, xpForEvent, type StatsProgress } from './progress';
+import variables from '@/config/variables';
+import { getSetting, setSetting, type StatsData } from '@/lib/settings';
+import { getLocalisedAchievementData, newAchievements } from '@/features/stats/api/achievements';
+import { logEvent } from '@/features/stats/api/event-log';
+import {
+  addXp,
+  initialProgress,
+  updateStreak,
+  xpForEvent,
+  type StatsProgress,
+} from '@/features/stats/api/progress';
 
 const section = 'modals.main.settings.sections.stats';
 const tabId = `tab_${Date.now()}_${Math.random().toString(36).slice(2, 11)}`;

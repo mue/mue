@@ -17,7 +17,7 @@ async function start(local: Record<string, string>, synced: Record<string, strin
   for (const [key, value] of Object.entries(local)) native.setItem.call(localStorage, key, value);
   await fakeBrowser.storage.sync.set(synced);
   vi.resetModules();
-  const settings = await import('./index');
+  const settings = await import('@/lib/settings');
   await settings.initSettings();
   await settings.startSync();
   return settings;

@@ -2,12 +2,12 @@ import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router';
 import * as Sentry from '@sentry/react';
 import { TooltipProvider } from '@/components/ui/tooltip';
-import variables from 'config/variables';
-import { initSettings, startSync } from 'lib/settings';
-import { initTranslations, loadTranslationWithFallback } from 'lib/translations';
-import { migrateAPIUsersToPhotoPacks } from 'utils/migrations';
-import { ErrorBoundary } from '../../ErrorBoundary';
-import { router } from '../../router';
+import variables from '@/config/variables';
+import { initSettings, startSync } from '@/lib/settings';
+import { initTranslations, loadTranslationWithFallback } from '@/lib/i18n/translations';
+import { migrateAPIUsersToPhotoPacks } from '@/lib/migrations';
+import { ErrorBoundary } from '@/app/error-boundary';
+import { router } from '@/app/router';
 
 import '@/styles/tailwind.css';
 import '@/styles/base.css';

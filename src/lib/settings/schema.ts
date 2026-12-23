@@ -1,4 +1,4 @@
-import type { StatsProgress } from 'features/stats/api/progress';
+import type { StatsProgress } from '@/features/stats/api/progress';
 
 type Codec<T> = { kind: 'boolean' | 'number' | 'string' | 'json'; fallback: T };
 
