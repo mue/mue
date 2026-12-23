@@ -1,7 +1,16 @@
 import { cn } from 'cn';
 import { LayoutGridIcon, PinIcon, PlusIcon } from 'lucide-react';
 import { Popover } from 'radix-ui';
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import {
+  useEffect,
+  useEffectEvent,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+  type PointerEvent,
+} from 'react';
 import { navigate } from 'wouter/use-hash-location';
 import { useStore } from 'zustand';
 
@@ -14,12 +23,16 @@ import { uiStore } from '@/lib/ui';
 import { nextLink } from '@/features/quicklinks/api/next-link';
 import { LinkList } from '@/features/quicklinks/components/link-list';
 import { postEvent } from '@/features/stats/api/stats';
+import { PILL_ROOM } from '@/features/widgets/api/geometry';
 import { useGlassButton } from '@/features/widgets/components/button-widget';
+import { Reveal } from '@/features/widgets/components/reveal';
+import { usePillRoom } from '@/features/widgets/components/use-pill-room';
 import { useEditorRoute } from '@/features/widgets/editor/route';
 import { useWidgetNames } from '@/features/widgets/widget-types';
 
 const OPEN_DELAY = 100;
 const CLOSE_DELAY = 200;
+const POPUP_GAP = 8;
 
 const isRtl = () => document.documentElement.dir === 'rtl';
 
@@ -35,6 +48,8 @@ export function LinksPopup() {
   const layout = useSetting('quicklinks.layout');
   const columns = useSetting('quicklinks.gridColumns');
   const pinned = useSetting('quicklinks.pinned');
+  const hidden = useSetting('quicklinks.hover');
+  const widgets = useSetting('widgets.items');
   const button = useGlassButton(useSetting('quicklinks.zoom'));
 
   const [opened, setOpened] = useState<'hover' | 'click' | null>(null);
@@ -47,7 +62,18 @@ export function LinksPopup() {
   const fixedColumns = layout === 'grid' && columns !== 'auto';
   const name = nameOf(id);
 
+  const { room, measure } = usePillRoom();
+
+  const gaps = {
+    '--gap-below': `${room.above ? POPUP_GAP : PILL_ROOM}px`,
+    '--gap-above': `${room.below ? POPUP_GAP : PILL_ROOM}px`,
+  } as CSSProperties;
+
+  const place = useEffectEvent(() => measure(trigger.current));
+
   useEffect(() => () => clearTimeout(timer.current), []);
+
+  useLayoutEffect(() => place(), [open, widgets]);
 
   const show = (how: typeof opened) => {
     clearTimeout(timer.current);
@@ -145,7 +171,9 @@ export function LinksPopup() {
   };
 
   return (
-    <div
+    <Reveal
+      hover={hidden}
+      shown={open}
       className="quicklinks-button"
       onPointerEnter={(event) => hover(event, 'hover')}
       onPointerLeave={(event) => hover(event, null)}
@@ -180,6 +208,8 @@ export function LinksPopup() {
             ref={content}
             aria-label={name}
             collisionPadding={8}
+            data-links-popup={id}
+            style={gaps}
             onKeyDown={onContentKey}
             onEscapeKeyDown={dismiss}
             onInteractOutside={(event) => {
@@ -195,11 +225,11 @@ export function LinksPopup() {
               }
             }}
             onCloseAutoFocus={(event) => event.preventDefault()}
-            className="z-20 outline-hidden data-[side=bottom]:pt-2 data-[side=top]:pb-2"
+            className="z-20 outline-hidden data-[side=bottom]:pt-(--gap-below) data-[side=top]:pb-(--gap-above)"
           >
             <div
               className={cn(
-                'glass box-border flex max-h-[min(65vh,calc(var(--radix-popover-content-available-height)-8px))] max-w-[calc(100vw-16px)] flex-col overflow-hidden text-[14px]',
+                'glass box-border flex max-h-[min(65vh,calc(var(--radix-popover-content-available-height)-30px))] max-w-[calc(100vw-16px)] flex-col overflow-hidden text-[14px]',
                 fixedColumns ? 'w-max min-w-[220px]' : 'w-[320px]',
               )}
             >
@@ -241,6 +271,6 @@ export function LinksPopup() {
           </Popover.Content>
         </Popover.Portal>
       </Popover.Root>
-    </div>
+    </Reveal>
   );
 }

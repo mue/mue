@@ -6,6 +6,7 @@ export const quicklinksSettings = {
   zoom: 100,
   show: 'page' as 'page' | 'button',
   pinned: false,
+  hover: false,
   links: [] as QuickLink[],
   appLinks: [] as QuickLink[],
   groups: [] as QuickLinkGroup[],

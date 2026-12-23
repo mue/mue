@@ -7,9 +7,9 @@ import { navigate } from 'wouter/use-hash-location';
 import { useT } from '@/lib/i18n';
 import { settingsStore } from '@/lib/settings';
 
-import type { Rect } from '@/features/widgets/api/geometry';
+import { pillLift, type Rect } from '@/features/widgets/api/geometry';
 import { isButton, isShownAsButton, useShownWidgets } from '@/features/widgets/api/items';
-import { measureWidget, widgetElement } from '@/features/widgets/editor/measure';
+import { measureWidget, screenSize, widgetElement } from '@/features/widgets/editor/measure';
 import { MoveGuides } from '@/features/widgets/editor/move-guides';
 import { editorPath } from '@/features/widgets/editor/route';
 import { textTop } from '@/features/widgets/editor/text-top';
@@ -18,6 +18,7 @@ import type { WidgetItem, WidgetType } from '@/features/widgets/settings';
 import { useWidgetNames } from '@/features/widgets/widget-types';
 
 const SHOW_DELAY = 120;
+const BUTTON_SHOW_DELAY = 450;
 const FADE = 200;
 const HIDE_DELAY = 250;
 const IFRAME_HIDE_DELAY = 1500;
@@ -26,7 +27,6 @@ const ABOVE = 16;
 const INSIDE = 28;
 const HALF_HEIGHT = 11;
 const ABOVE_TEXT = 28;
-const ABOVE_BUTTON = 18;
 
 const PLAIN_TEXT = new Set<WidgetType>([
   'countdown',
@@ -37,7 +37,7 @@ const PLAIN_TEXT = new Set<WidgetType>([
   'time',
 ]);
 
-type Target = { id: string; rect: Rect; lift: number };
+type Target = { id: string; rect: Rect; lift: number; button: boolean };
 
 const isSmallButton = (item: WidgetItem) => {
   return isButton(item.type) || isShownAsButton(settingsStore.getState(), item);
@@ -49,7 +49,11 @@ const isPlainText = ({ id, type }: WidgetItem) => {
 
 function liftOf(item: WidgetItem, rect: Rect) {
   if (isSmallButton(item)) {
-    return ABOVE_BUTTON;
+    const popup = document.querySelector<HTMLElement>(
+      `[data-links-popup='${CSS.escape(item.id)}']`,
+    );
+
+    return pillLift(rect, screenSize(), popup && (popup.dataset.side === 'top' ? 'top' : 'bottom'));
   }
 
   if (!isPlainText(item)) {
@@ -83,7 +87,8 @@ export default function MoveHandle() {
     const near = shown.flatMap((widget) => {
       const { id } = widget;
       const box = measureWidget(id);
-      const reach = !box ? 0 : isPlainText(widget) ? box.height : Math.min(INSIDE, box.height / 2);
+      const whole = isPlainText(widget) || isSmallButton(widget);
+      const reach = !box ? 0 : whole ? box.height : Math.min(INSIDE, box.height / 2);
 
       const inside =
         box?.width &&
@@ -103,7 +108,7 @@ export default function MoveHandle() {
 
     const { widget, rect: box } = closest;
 
-    return { id: widget.id, rect: box, lift: liftOf(widget, box) };
+    return { id: widget.id, rect: box, lift: liftOf(widget, box), button: isSmallButton(widget) };
   };
 
   const schedule = (next: Target | null, delay: number) => {
@@ -156,12 +161,19 @@ export default function MoveHandle() {
     } else if (next && next.id === target?.id) {
       stay();
     } else if (next) {
-      schedule(next, SHOW_DELAY);
+      schedule(next, next.button ? BUTTON_SHOW_DELAY : SHOW_DELAY);
     } else if (target) {
       if (!leaving || waitingFor.current) {
         schedule(null, leaving ? 0 : HIDE_DELAY);
       }
     } else {
+      clearTimeout(timer.current);
+      waitingFor.current = null;
+    }
+  });
+
+  const press = useEffectEvent(({ target: element }: PointerEvent) => {
+    if (!drag && !target && !handle.current?.contains(element as Node)) {
       clearTimeout(timer.current);
       waitingFor.current = null;
     }
@@ -177,10 +189,12 @@ export default function MoveHandle() {
     const listeners = new AbortController();
     const options = { signal: listeners.signal, passive: true };
     const onMove = (event: PointerEvent) => track(event);
+    const onPress = (event: PointerEvent) => press(event);
     const onLeave = () => hide();
 
     document.addEventListener('pointermove', onMove, options);
     document.addEventListener('pointerover', onMove, options);
+    document.addEventListener('pointerdown', onPress, options);
     document.documentElement.addEventListener('pointerleave', onLeave, options);
 
     return () => {
@@ -221,7 +235,7 @@ export default function MoveHandle() {
           onLostPointerCapture={() => schedule(null, 0)}
           className={cn(
             'pointer-events-auto relative grid h-[22px] w-11 touch-none place-items-center rounded-full border-0 bg-white p-0 text-[13px] text-neutral-900 shadow-[0_2px_8px_rgb(0_0_0/30%),0_0_0_1px_rgb(0_0_0/8%)] transition-[opacity,scale,translate] duration-250 ease-out starting:translate-y-1 starting:scale-75 starting:opacity-0 before:absolute before:-inset-2 before:content-[""] motion-reduce:transition-none',
-            isSmallButton(item) && 'before:bottom-0',
+            isSmallButton(item) && 'before:-inset-y-1',
             drag ? 'cursor-grabbing' : 'cursor-grab',
             leaving && !drag && 'pointer-events-none translate-y-1 scale-75 opacity-0 duration-200',
           )}

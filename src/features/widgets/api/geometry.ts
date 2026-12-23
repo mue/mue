@@ -227,6 +227,23 @@ export function placeInRow(ids: string[], start: Position, zoom = 100) {
   ) as Record<string, Position>;
 }
 
+const PILL_HEIGHT = 22;
+const PILL_GAP = 4;
+
+export const PILL_ROOM = PILL_HEIGHT + PILL_GAP * 2;
+
+export const roomForPill = ({ y, height }: Pick<Rect, 'y' | 'height'>, screen: Size) => ({
+  above: y >= PILL_ROOM,
+  below: y + height + PILL_ROOM <= screen.height,
+});
+
+export function pillLift(rect: Rect, screen: Size, popup: 'top' | 'bottom' | null) {
+  const room = roomForPill(rect, screen);
+  const above = popup === 'top' ? !room.below : room.above;
+
+  return above ? PILL_HEIGHT + PILL_GAP : -(rect.height + PILL_GAP);
+}
+
 export type PinnedButton = { position: Position; size: number };
 
 export function freeSlot(start: Position, size: number, taken: PinnedButton[]): Position {

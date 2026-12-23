@@ -113,6 +113,7 @@ export function moveNavbar(values: StoredValues): StoredValues {
             enabled: true,
             show: 'button',
             pinned: apps.pinned ?? false,
+            hover: navbar.hover ?? false,
             links,
             style: 'card',
             layout: 'grid',
@@ -152,6 +153,14 @@ export function moveNavbar(values: StoredValues): StoredValues {
     ...(button ? [button] : []),
   ].map((item) => {
     const position = placed.includes(item.id) ? places[item.id] : undefined;
+
+    if (item.id === APPS_ID && navbar.hover && item.settings) {
+      return {
+        ...item,
+        position: position ?? item.position,
+        settings: { hover: true, ...item.settings },
+      };
+    }
 
     return position ? { ...item, position } : item;
   });

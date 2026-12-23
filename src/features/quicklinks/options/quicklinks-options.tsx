@@ -7,7 +7,7 @@ import { AddModal } from '@/components/modals/add-modal';
 import { Segmented } from '@/components/settings/controls/segmented';
 import { Group } from '@/components/settings/group';
 import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
-import { Row } from '@/components/settings/row';
+import { Row, SwitchRow } from '@/components/settings/row';
 import { SortableRow } from '@/components/settings/sortable-row';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -46,6 +46,7 @@ export function QuickLinksOptions({
   const links = (Array.isArray(stored) ? stored : []) as Link[];
 
   const enabled = useSetting('quicklinks.enabled');
+  const show = useSetting('quicklinks.show');
   const showTitle = t('quicklinks.settings.show.title');
 
   const [open, setOpen] = useState(false);
@@ -217,6 +218,10 @@ export function QuickLinksOptions({
               }))}
             />
           </Row>
+
+          {show === 'button' && (
+            <SwitchRow name="quicklinks.hover" title={t('widgets.settings.hover')} />
+          )}
 
           {(
             [

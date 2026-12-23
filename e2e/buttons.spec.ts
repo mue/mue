@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 import { openWith, ready, stored } from './helpers';
 
@@ -95,7 +95,7 @@ test('only shows on hover when asked, and always for the keyboard and editor', a
   await openWith(page, { ...ready, navbarHover: 'true' });
 
   const button = page.getByRole('button', { name: 'Reload page' });
-  const fade = button.locator('..');
+  const fade = button.locator('../..');
 
   await page.mouse.move(400, 500);
   await expect(fade).toHaveCSS('opacity', '0');
@@ -271,4 +271,111 @@ test('moves the new settings button off a widget that is already there', async (
       return cog.right <= time.x || cog.x >= time.right || cog.y >= time.bottom;
     })
     .toBe(true);
+});
+
+type Box = { x: number; y: number; width: number; height: number };
+
+const boxOf = async (locator: Locator) => (await locator.boundingBox())!;
+
+const apart = (a: Box, b: Box) => {
+  return (
+    a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y
+  );
+};
+
+const withApps = {
+  ...ready,
+  appsEnabled: 'true',
+  applinks: '[{"name":"Mail","url":"https://mail.test","key":"1"}]',
+};
+
+const place = async (page: Page, id: string, position: object) => {
+  await page.evaluate(
+    ([name, next]) => {
+      const widgets = JSON.parse(localStorage.getItem('settings:widgets')!);
+
+      widgets.items.find((item: { id: string }) => item.id === name).position = next;
+      localStorage.setItem('settings:widgets', JSON.stringify(widgets));
+    },
+    [id, position] as const,
+  );
+
+  await page.reload();
+  await page.waitForTimeout(500);
+};
+
+const EDGES = [
+  { anchor: 'top-right', x: 320, y: 16 },
+  { anchor: 'left', x: 300, y: 0 },
+  { anchor: 'bottom-right', x: 320, y: 16 },
+];
+
+for (const id of ['refresh', 'maximise', 'settingsButton', 'quicklinks-apps']) {
+  test(`shows the move pill clear of ${id} and its popup`, async ({ page }) => {
+    await openWith(page, withApps);
+
+    const button = page.locator(`[data-widget="${id}"] button`);
+    const pill = page.getByRole('button', { name: /^Move / });
+    const popup = page.getByRole('dialog');
+
+    for (const position of EDGES) {
+      await place(page, id, position);
+      await button.hover();
+
+      if (id === 'quicklinks-apps') {
+        await expect(popup).toBeVisible();
+      }
+
+      await expect(pill).toBeVisible();
+      await page.waitForTimeout(300);
+
+      const shownAt = await boxOf(pill);
+
+      expect(apart(shownAt, await boxOf(button))).toBe(true);
+
+      if (id === 'quicklinks-apps') {
+        expect(apart(shownAt, await boxOf(popup.locator('.glass').first()))).toBe(true);
+      }
+
+      await page.mouse.move(700, 660);
+      await expect(pill).toHaveCount(0);
+    }
+
+    await place(page, id, EDGES[1]!);
+    await button.hover();
+    await pill.hover();
+    await expect(popup).toHaveCount(0);
+
+    const before = { pill: await boxOf(pill), button: await boxOf(button) };
+
+    await page.mouse.down();
+    await page.mouse.move(700, 300, { steps: 6 });
+
+    const during = { pill: await boxOf(pill), button: await boxOf(button) };
+
+    expect(during.button.x).not.toBeCloseTo(before.button.x, 0);
+    expect(during.pill.x - during.button.x).toBeCloseTo(before.pill.x - before.button.x, 0);
+    expect(during.pill.y - during.button.y).toBeCloseTo(before.pill.y - before.button.y, 0);
+    await page.mouse.up();
+    await expect(page).not.toHaveURL(/#\/edit/);
+  });
+}
+
+test('hides a converted quick links button along with the others', async ({ page }) => {
+  await openWith(page, { ...withApps, navbarHover: 'true' });
+
+  const fade = page.locator('.quicklinks-button');
+  const button = fade.getByRole('button');
+
+  await page.mouse.move(400, 500);
+  await expect(fade).toHaveCSS('opacity', '0');
+  await button.hover();
+  await expect(fade).toHaveCSS('opacity', '1');
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.mouse.move(400, 500);
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(fade).toHaveCSS('opacity', '0');
+
+  await page.goto('/#/settings/widgets/quicklinks-apps');
+  await expect(page.getByRole('switch', { name: 'Only display on hover' })).toBeChecked();
 });

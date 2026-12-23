@@ -11,6 +11,7 @@ import {
   nearestAnchor,
   nearestClear,
   overlaps,
+  pillLift,
   type PinnedButton,
   pinTo,
   placeBeside,
@@ -248,6 +249,22 @@ describe('pinning to an anchor', () => {
   it('only counts rectangles that share space as overlapping', () => {
     expect(overlaps(box(0, 0), box(99, 49))).toBe(true);
     expect(overlaps(box(0, 0), box(100, 0))).toBe(false);
+  });
+});
+
+describe('pillLift', () => {
+  const rect = (y: number) => box(500, y, 43, 43);
+
+  it('puts the pill above a button when there is room and below it otherwise', () => {
+    expect(pillLift(rect(200), screen, null)).toBe(26);
+    expect(pillLift(rect(16), screen, null)).toBe(-47);
+  });
+
+  it('takes the other side from a popup, or the gap when that does not fit', () => {
+    expect(pillLift(rect(200), screen, 'bottom')).toBe(26);
+    expect(pillLift(rect(16), screen, 'bottom')).toBe(-47);
+    expect(pillLift(rect(500), screen, 'top')).toBe(-47);
+    expect(pillLift(rect(screen.height - 59), screen, 'top')).toBe(26);
   });
 });
 

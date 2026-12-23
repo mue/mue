@@ -348,3 +348,17 @@ it('goes past an apps button that is already there', () => {
   expect(cogOf(converted)).toMatchObject({ x: 169 });
   expect(cogOf(moveNavbar(values))).toMatchObject({ x: 169 });
 });
+
+it('carries the hover rule to the quick links button, even one converted earlier', () => {
+  const now = moveNavbar(navbar({ enabled: true, links }, { hover: true }));
+  const { hover: _, ...settings } = buttonOf(now)!.settings!;
+
+  const earlier = moveNavbar({
+    'settings:navbar': { hover: true },
+    'settings:widgets': { items: [...older, { ...buttonOf(now)!, settings }] },
+  });
+
+  expect(buttonOf(now)?.settings?.hover).toBe(true);
+  expect(buttonOf(earlier)?.settings?.hover).toBe(true);
+  expect(buttonOf(moveNavbar(navbar({ enabled: true, links })))?.settings?.hover).toBe(false);
+});
