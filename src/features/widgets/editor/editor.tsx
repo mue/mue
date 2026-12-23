@@ -1,4 +1,4 @@
-import { useEffect, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { useEffect, useLayoutEffect, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { navigate } from 'wouter/use-hash-location';
 
@@ -10,9 +10,11 @@ import {
   keepOnScreen,
   moveBy,
   overlaps,
+  placeBeside,
   pinnedPoint,
   positionOf,
   scaleRatio,
+  SCREEN_MARGIN,
   snapEdges,
   snapLines,
   snapRect,
@@ -68,17 +70,6 @@ const clamp = (value: number, min: number, max: number) => {
 
 const TOOLBAR = { width: 360, height: 72 };
 
-const panelZone = (side: 'left' | 'right'): Rect => {
-  const width = PANEL_WIDTH + 32;
-
-  return {
-    x: side === 'left' ? 0 : window.innerWidth - width,
-    y: 0,
-    width,
-    height: PANEL_HEIGHT + 32,
-  };
-};
-
 const toolbarZone = (top: boolean, { width, height }: Size): Rect => ({
   x: (width - TOOLBAR.width) / 2,
   y: top ? 0 : height - TOOLBAR.height,
@@ -97,27 +88,43 @@ export default function Editor({ selected }: { selected: string | null }) {
   const [drag, setDrag] = useState<Drag | null>(null);
   const [guides, setGuides] = useState<Guide[]>([]);
   const [resizing, setResizing] = useState(false);
-  const [side, setSide] = useState<'left' | 'right'>('right');
+  const [place, setPlace] = useState<{ x: number; y: number } | null>(null);
   const undo = useUndo();
 
   const current = shown.find((item) => item.id === selected);
-  const currentRect = current && rects[current.id];
+  const currentId = current?.id;
+  const slot = current && `${anchorOf(current)} ${current.position === null}`;
   const moving = drag !== null || resizing;
-
-  if (currentRect && !moving) {
-    const underRight = overlaps(currentRect, panelZone('right'));
-    const underLeft = overlaps(currentRect, panelZone('left'));
-
-    if (side === 'right' ? underRight && !underLeft : underLeft && !underRight) {
-      setSide(side === 'right' ? 'left' : 'right');
-    }
-  }
 
   const taken = (top: boolean) => {
     return shown.some(({ id }) => rects[id] && overlaps(rects[id], toolbarZone(top, screenSize())));
   };
 
   const toolbarOnTop = taken(false) && !taken(true);
+
+  useLayoutEffect(() => {
+    const rect = currentId && !moving && measureWidget(currentId);
+
+    if (!rect) {
+      return;
+    }
+
+    const { width, height } = screenSize();
+    const areaHeight = height - SCREEN_MARGIN - TOOLBAR.height;
+
+    setPlace(
+      placeBeside(
+        rect,
+        { width: PANEL_WIDTH, height: Math.min(PANEL_HEIGHT, areaHeight) },
+        {
+          x: SCREEN_MARGIN,
+          y: toolbarOnTop ? TOOLBAR.height : SCREEN_MARGIN,
+          width: width - SCREEN_MARGIN * 2,
+          height: areaHeight,
+        },
+      ),
+    );
+  }, [currentId, slot, moving, toolbarOnTop]);
 
   useEffect(() => {
     const onKeyDown = (event: globalThis.KeyboardEvent) => {
@@ -381,11 +388,11 @@ export default function Editor({ selected }: { selected: string | null }) {
         )}
       </div>
 
-      {current && (
+      {current && place && (
         <EditorPanel
           key={current.id}
           item={current}
-          side={side}
+          place={place}
           hidden={moving}
           onSelect={select}
         />
@@ -394,7 +401,6 @@ export default function Editor({ selected }: { selected: string | null }) {
       <EditorToolbar
         undo={undo}
         top={toolbarOnTop}
-        inset={current ? side : null}
         hidden={moving}
         showHint={!current}
         onAdd={select}

@@ -102,6 +102,19 @@ export function pinTo(anchor: Anchor, size: Size, screen: Size, obstacles: Rect[
   return { anchor, x, y: y + height > screen.height - SCREEN_MARGIN ? SCREEN_MARGIN : y };
 }
 
+export function placeBeside(rect: Rect, size: Size, area: Rect) {
+  const right = rect.x + rect.width + SCREEN_MARGIN;
+  const left = rect.x - SCREEN_MARGIN - size.width;
+  const lastX = area.x + area.width - size.width;
+  const roomier = lastX - right >= left - area.x ? right : left;
+  const x = right <= lastX ? right : left >= area.x ? left : roomier;
+
+  return {
+    x: Math.round(clamp(x, area.x, Math.max(area.x, lastX))),
+    y: Math.round(clamp(rect.y, area.y, Math.max(area.y, area.y + area.height - size.height))),
+  };
+}
+
 export function placementStyle({ anchor, x, y }: Position) {
   const [horizontal, vertical] = ANCHORS[anchor];
 

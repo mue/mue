@@ -12,7 +12,7 @@ import { useWidgetActions } from '@/features/widgets/hooks';
 
 const item = cn(menuItem, '[&_svg]:size-4 [&_svg]:shrink-0');
 
-type Props = { id: string; onEdit: () => void; children: ReactElement };
+type Props = { id: string; onEdit?: () => void; children: ReactElement };
 
 export function WidgetMenu({ id, onEdit, children }: Props) {
   const t = useT();
@@ -25,10 +25,12 @@ export function WidgetMenu({ id, onEdit, children }: Props) {
 
       <ContextMenu.Portal>
         <ContextMenu.Content className={cn(menuSurface, menuList, 'min-w-40')}>
-          <ContextMenu.Item className={item} onSelect={onEdit}>
-            <PencilIcon />
-            {t('common.actions.edit')}
-          </ContextMenu.Item>
+          {onEdit && (
+            <ContextMenu.Item className={item} onSelect={onEdit}>
+              <PencilIcon />
+              {t('common.actions.edit')}
+            </ContextMenu.Item>
+          )}
 
           <ContextMenu.Item className={item} disabled={!canUndo} onSelect={widgetUndo.undo}>
             <Undo2Icon />

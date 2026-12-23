@@ -16,12 +16,12 @@ import { useWidgetNames } from '@/features/widgets/widget-types';
 
 type Props = {
   item: WidgetItem;
-  side: 'left' | 'right';
+  place: { x: number; y: number };
   hidden: boolean;
   onSelect: (id: string | null) => void;
 };
 
-export function EditorPanel({ item, side, hidden, onSelect }: Props) {
+export function EditorPanel({ item, place, hidden, onSelect }: Props) {
   const t = useT();
   const nameOf = useWidgetNames();
   const { remove } = useWidgetActions();
@@ -42,10 +42,14 @@ export function EditorPanel({ item, side, hidden, onSelect }: Props) {
     <aside
       aria-label={t('widgets.editor.title')}
       inert={hidden}
-      style={{ width: PANEL_WIDTH, maxHeight: `min(${PANEL_HEIGHT}px, calc(100vh - 32px))` }}
+      style={{
+        width: PANEL_WIDTH,
+        maxHeight: `min(${PANEL_HEIGHT}px, calc(100vh - 88px))`,
+        left: `min(${place.x}px, calc(100vw - ${PANEL_WIDTH + 16}px))`,
+        top: place.y,
+      }}
       className={cn(
-        'settings fixed top-4 z-100 box-border flex max-w-[calc(100vw-32px)] flex-col overflow-hidden rounded-[14px] bg-background text-foreground shadow-[0_24px_60px_-20px_rgb(0_0_0/60%)] ring-1 ring-border transition-opacity duration-150 animate-in fade-in',
-        side === 'right' ? 'right-4' : 'left-4',
+        'settings fixed z-100 box-border flex max-w-[calc(100vw-32px)] flex-col overflow-hidden rounded-[14px] bg-background text-foreground shadow-[0_24px_60px_-20px_rgb(0_0_0/60%)] ring-1 ring-border transition-opacity duration-150 animate-in fade-in',
         hidden && 'opacity-0',
       )}
     >

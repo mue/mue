@@ -9,6 +9,7 @@ import {
   nearestAnchor,
   overlaps,
   pinTo,
+  placeBeside,
   pinnedPoint,
   positionOf,
   scaleRatio,
@@ -143,6 +144,21 @@ describe('scaling', () => {
     expect(pinned).toEqual({ x: 100, y: 100 });
     expect(scaleRatio(pinned, { x: 200, y: 150 }, { x: 300, y: 200 })).toBe(2);
     expect(scaleRatio(pinned, { x: 200, y: 150 }, { x: 0, y: 0 })).toBe(0);
+  });
+});
+
+describe('placing the settings card', () => {
+  const card = { width: 300, height: 400 };
+  const area = box(16, 16, 1168, 868);
+
+  it('sits right of the widget, or left when there is no room', () => {
+    expect(placeBeside(box(550, 300), card, area)).toEqual({ x: 666, y: 300 });
+    expect(placeBeside(box(1000, 300), card, area)).toEqual({ x: 684, y: 300 });
+  });
+
+  it('stays on screen', () => {
+    expect(placeBeside(box(16, 850), card, area)).toEqual({ x: 132, y: 484 });
+    expect(placeBeside(box(200, 300, 900), card, area)).toEqual({ x: 16, y: 300 });
   });
 });
 

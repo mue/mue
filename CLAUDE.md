@@ -116,7 +116,7 @@ feature/
 
 - `api/items.ts` adds, duplicates, removes and moves widgets; `api/geometry.ts` holds the pure anchor, snapping and scaling maths
 - `editor/` is the on-page layout editor at `#/edit/<id>`, loaded on demand. It draws boxes over the live widgets rather than wrapping them
-- The editor shows only `toolbar.tsx` until a widget is selected, then `panel.tsx`; both hide while dragging. `undo.ts` records changes to the widget settings, one step per gesture. It is shared with the right-click menu (`components/widget-menu.tsx`) and forgets its steps when widgets change outside the editor
+- The editor shows only `toolbar.tsx` until a widget is selected, then `panel.tsx` beside it; both hide while dragging. Right-clicking opens only the menu. `undo.ts` records changes to the widget settings, one step per gesture. It is shared with the right-click menu (`components/widget-menu.tsx`) and forgets its steps when widgets change outside the editor
 - Everything that can be dragged also has a button in `layout-section.tsx`; `pinTo` in `api/geometry.ts` keeps pinned widgets clear of the navbar and each other
 - `widget-types.ts` lists the types. A new type also needs an entry in `widgets.tsx` and `options/widget-options.tsx`
 - Option pages render both in settings (`#/settings/widgets/<id>/<page>`) and in the editor panel, where `in-data-compact:` classes apply

@@ -74,12 +74,17 @@ export function WidgetBox({
         translate: `${rect.x}px ${rect.y}px`,
       }}
     >
-      <WidgetMenu id={item.id} onEdit={onSelect}>
+      <WidgetMenu id={item.id} onEdit={selected ? undefined : onSelect}>
         <button
           type="button"
           aria-label={name}
           aria-pressed={selected}
           onPointerDown={onMoveStart}
+          onMouseDown={(event) => {
+            if (event.button === 2) {
+              event.preventDefault();
+            }
+          }}
           onKeyDown={onKeyDown}
           onFocus={onSelect}
           className={cn(

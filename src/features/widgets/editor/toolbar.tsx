@@ -18,13 +18,12 @@ const surface = 'bg-background text-foreground ring-1 ring-border';
 type Props = {
   undo: Undo;
   top: boolean;
-  inset: 'left' | 'right' | null;
   hidden: boolean;
   showHint: boolean;
   onAdd: (id: string) => void;
 };
 
-export function EditorToolbar({ undo, top, inset, hidden, showHint, onAdd }: Props) {
+export function EditorToolbar({ undo, top, hidden, showHint, onAdd }: Props) {
   const t = useT();
   const { past, future } = useStore(undo.steps);
   const [adding, setAdding] = useState(false);
@@ -38,10 +37,8 @@ export function EditorToolbar({ undo, top, inset, hidden, showHint, onAdd }: Pro
     <div
       inert={hidden}
       className={cn(
-        'settings pointer-events-none fixed inset-x-0 z-100 flex items-center gap-2.5 px-4 transition-[opacity,padding] duration-200',
+        'settings pointer-events-none fixed inset-x-0 z-100 flex items-center gap-2.5 px-4 transition-opacity duration-200',
         top ? 'top-4 flex-col' : 'bottom-4 flex-col-reverse',
-        inset === 'left' && 'max-[1000px]:pl-[320px]',
-        inset === 'right' && 'max-[1000px]:pr-[320px]',
         hidden && 'opacity-0',
       )}
     >
