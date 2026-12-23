@@ -244,7 +244,7 @@ export function Tabs({
       <div className="flex min-w-0 flex-1 flex-col">
         <ReminderInfo visible={reminder} onHide={() => setRawSetting('showReminder', 'false')} />
         <div
-          className="modalTabContent mb-0 flex min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto rounded-[12px] bg-background px-8 pt-4 pb-8"
+          className="modalTabContent mb-0 flex min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto rounded-[12px] bg-background px-8 pt-4 pb-8 [&_hr]:w-full [&_hr]:bg-[rgb(196_196_196/74%)] [&_hr]:outline-none"
           ref={content}
         >
           {panels.map((panel, index) =>

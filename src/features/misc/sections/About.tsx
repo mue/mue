@@ -23,6 +23,7 @@ import {
 import { useT } from 'contexts';
 import { useSetting } from 'lib/settings';
 import others from 'utils/data/other_contributors.json';
+import { linkStyle, subtitleStyle, titleStyle } from 'components/classes';
 
 const section = 'modals.main.settings.sections.about';
 const repo = `${ORG_NAME}/${REPO_NAME}`;
@@ -47,7 +48,7 @@ const newer = (latest: string) =>
 
 function Link({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <a className="link" href={href} target="_blank" rel="noopener noreferrer">
+    <a className={linkStyle} href={href} target="_blank" rel="noopener noreferrer">
       {children}
     </a>
   );
@@ -143,14 +144,14 @@ export function About() {
             alt={t('common.alt_text.logo')}
           />
           <div className="flex flex-col text-center">
-            <span className="title">{t('branding.name')}</span>
-            <span className="subtitle">
+            <span className={titleStyle}>{t('branding.name')}</span>
+            <span className={subtitleStyle}>
               {t(`${section}.version.title`)} {VERSION}
             </span>
-            <span className="subtitle">({update})</span>
+            <span className={subtitleStyle}>({update})</span>
           </div>
           <div>
-            <span className="subtitle">
+            <span className={subtitleStyle}>
               {t(`${section}.copyright`, {
                 startYear: 2018,
                 currentYear: year,
@@ -160,8 +161,8 @@ export function About() {
               </Link>
             </span>
           </div>
-          <span className="subtitle">{t(`${section}.license`)}</span>
-          <span className="subtitle">
+          <span className={subtitleStyle}>{t(`${section}.license`)}</span>
+          <span className={subtitleStyle}>
             <Link href={PRIVACY_URL}>
               {t('modals.welcome.sections.privacy.links.privacy_policy')}
             </Link>
@@ -170,7 +171,7 @@ export function About() {
       </div>
 
       <div className={row}>
-        <span className="title mb-[1em]">{t(`${section}.contact_us`)}</span>
+        <span className={cn(titleStyle, 'mb-[1em]')}>{t(`${section}.contact_us`)}</span>
         <div className="flex gap-[15px] [&_a]:no-underline">
           <Button
             type="linkButton"
@@ -200,7 +201,7 @@ export function About() {
       </div>
 
       <div className={row}>
-        <span className="title">{t(`${section}.support_mue`)}</span>
+        <span className={titleStyle}>{t(`${section}.support_mue`)}</span>
         <p>{t(`${section}.support_subtitle`)}</p>
         <div className="flex gap-[15px] [&_a]:no-underline">
           <Button
@@ -213,8 +214,8 @@ export function About() {
       </div>
 
       <div className={`${row} min-h-[70px]`}>
-        <span className="title">{t(`${section}.resources_used.title`)}</span>
-        <span className="subtitle">
+        <span className={titleStyle}>{t(`${section}.resources_used.title`)}</span>
+        <span className={subtitleStyle}>
           <Link href="https://www.pexels.com">Pexels</Link>,{' '}
           <Link href="https://unsplash.com">Unsplash</Link> (
           {t(`${section}.resources_used.bg_images`)})
@@ -222,7 +223,7 @@ export function About() {
       </div>
 
       <div className={row}>
-        <span className="title">{t(`${section}.contributors`)}</span>
+        <span className={titleStyle}>{t(`${section}.contributors`)}</span>
         <p>{loading}</p>
         <div className={avatars}>
           <Avatars people={credits.contributors} />
@@ -230,7 +231,7 @@ export function About() {
       </div>
 
       <div className={row}>
-        <span className="title">{t(`${section}.supporters`)}</span>
+        <span className={titleStyle}>{t(`${section}.supporters`)}</span>
         <p>{loading}</p>
         <div className={avatars}>
           {credits.sponsors ? (
@@ -242,7 +243,7 @@ export function About() {
       </div>
 
       <div className={`${row} min-h-2.5`}>
-        <span className="title">{t(`${section}.photographers`)}</span>
+        <span className={titleStyle}>{t(`${section}.photographers`)}</span>
         {loading && <p>{loading}</p>}
         <ul>
           {credits.photographers.map(({ name, count }) => (
@@ -255,7 +256,7 @@ export function About() {
       </div>
 
       <div className={`${row} min-h-2.5 border-b-0`}>
-        <span className="title">{t(`${section}.curators`)}</span>
+        <span className={titleStyle}>{t(`${section}.curators`)}</span>
         {loading && <p>{loading}</p>}
         <ul>
           {credits.curators.map((name) => (

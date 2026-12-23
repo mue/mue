@@ -28,6 +28,7 @@ import EventBus from 'utils/eventbus';
 import { getTitleFromUrl, isValidUrl } from 'utils/links';
 import { BookmarkService } from 'utils/quicklinks';
 import { SortableList, type Link } from './components/SortableList';
+import { emptyNewMessage, subtitleStyle, titleStyle } from 'components/classes';
 
 const section = 'modals.main.settings.sections.quicklinks';
 
@@ -434,10 +435,10 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
           </Row>
           {links.length === 0 && (
             <div className="grid h-[400px] place-items-center [&_button]:px-5">
-              <div className="emptyNewMessage">
+              <div className={emptyNewMessage}>
                 <MdLinkOff />
-                <span className="title">{t(`${section}.no_quicklinks`)}</span>
-                <span className="subtitle">
+                <span className={titleStyle}>{t(`${section}.no_quicklinks`)}</span>
+                <span className={subtitleStyle}>
                   {t('modals.main.settings.sections.message.add_some')}
                 </span>
                 {addButton(false)}

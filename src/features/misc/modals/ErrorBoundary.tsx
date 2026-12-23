@@ -3,6 +3,7 @@ import { Component, useState, type ReactNode } from 'react';
 import { MdErrorOutline, MdRefresh } from 'react-icons/md';
 import { Button } from 'components/Elements/Button';
 import { useT } from 'contexts';
+import { emptyItems, emptyNewMessage, subtitleStyle, titleStyle } from 'components/classes';
 
 const section = 'modals.main.error_boundary';
 
@@ -11,14 +12,14 @@ function Fallback({ error }: { error: unknown }) {
   const [reported, setReported] = useState(false);
 
   return (
-    <div className="emptyItems">
-      <div className="emptyNewMessage">
+    <div className={emptyItems}>
+      <div className={emptyNewMessage}>
         <MdErrorOutline />
-        <span className="title">{t(`${section}.title`)}</span>
-        <span className="subtitle">{t(`${section}.message`)}</span>
+        <span className={titleStyle}>{t(`${section}.title`)}</span>
+        <span className={subtitleStyle}>{t(`${section}.message`)}</span>
         <div className="flex flex-row items-center gap-[30px]">
           {reported ? (
-            <span className="subtitle">{t(`${section}.sent`)}</span>
+            <span className={subtitleStyle}>{t(`${section}.sent`)}</span>
           ) : (
             <Button
               type="settings"

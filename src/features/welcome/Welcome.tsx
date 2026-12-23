@@ -35,7 +35,7 @@ export function Welcome({ modalClose, modalSkip }: Props) {
   };
 
   return (
-    <div className="welcomeContent relative flex h-[80vh] w-[clamp(60vw,1200px,90vw)] flex-col items-center justify-center bg-background text-glass-foreground">
+    <div className="relative flex h-[80vh] w-[clamp(60vw,1200px,90vw)] flex-col items-center justify-center bg-background text-glass-foreground">
       <div className="mb-12">
         <img
           src={logo}

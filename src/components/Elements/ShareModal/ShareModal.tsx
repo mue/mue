@@ -7,6 +7,7 @@ import { toast } from 'react-toastify';
 import { Button } from 'components/Elements/Button';
 import { Hint } from 'components/Hint';
 import { useT } from 'contexts';
+import { titleStyle } from 'components/classes';
 
 type Props = { data: string; modalClose: () => void };
 
@@ -51,7 +52,7 @@ export function ShareModal({ data, modalClose }: Props) {
   return (
     <div className="smallModal">
       <div className="shareHeader">
-        <span className="title">{t('widgets.quote.share')}</span>
+        <span className={titleStyle}>{t('widgets.quote.share')}</span>
         <Hint label={close}>
           <button
             type="button"

@@ -4,6 +4,8 @@ import { Checkbox, Radio, SearchInput } from 'components/Form/Settings';
 import { useT, useTranslation } from 'contexts/TranslationContext';
 import languages from '@/i18n/languages.json';
 import percentages from '@/i18n/translationPercentages.json';
+import { linkStyle, mainTitleStyle } from 'components/classes';
+import { cn } from 'cn';
 
 const section = 'modals.main.settings.sections.language';
 const completion = percentages as Record<string, { percent?: number }>;
@@ -57,11 +59,11 @@ export function LanguageOptions() {
 
   return (
     <>
-      <div className="mb-[15px] flex items-center justify-between [&_.mainTitle]:mb-0!">
-        <span className="mainTitle">{t(`${section}.title`)}</span>
-        <div className="flex flex-row items-center justify-center gap-5 [&_.link]:flex [&_.link]:flex-row [&_.link]:items-center [&_.link]:gap-[15px]">
+      <div className="mb-[15px] flex items-center justify-between">
+        <span className={cn(mainTitleStyle, 'mb-0')}>{t(`${section}.title`)}</span>
+        <div className="flex flex-row items-center justify-center gap-5">
           <a
-            className="link"
+            className={cn(linkStyle, 'flex flex-row items-center gap-[15px]')}
             href="https://hosted.weblate.org/new-lang/mue/mue-tab/"
             target="_blank"
             rel="noopener noreferrer"

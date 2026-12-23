@@ -5,6 +5,7 @@ import { Button } from 'components/Elements/Button';
 import { Hint } from 'components/Hint';
 import { useT } from 'contexts';
 import type { CustomWidget } from './CustomWidgetList';
+import { titleStyle } from 'components/classes';
 
 const section = 'modals.main.settings.sections.advanced.custom_widget';
 const places = ['center', 'top-left', 'top-right', 'bottom-left', 'bottom-right'];
@@ -32,7 +33,7 @@ export function AddWidgetModal({ error, editing, onSave, onClose }: Props) {
   return (
     <div className="addLinkModal w-[600px] max-w-[90vw]">
       <div className="shareHeader">
-        <span className="title">{t(`${section}.${editing ? 'edit' : 'new'}`)}</span>
+        <span className={titleStyle}>{t(`${section}.${editing ? 'edit' : 'new'}`)}</span>
         <Hint label={t('modals.main.settings.buttons.close')}>
           <div className="relative grid">
             <button

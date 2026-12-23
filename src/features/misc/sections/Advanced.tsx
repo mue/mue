@@ -24,6 +24,14 @@ import EventBus from 'utils/eventbus';
 import { isValidUrl } from 'utils/links';
 import { clearBackgroundQueues } from 'utils/queueOperations';
 import { exportSettings, importSettings } from 'utils/settings';
+import {
+  emptyItems,
+  emptyMessage,
+  emptyNewMessage,
+  subtitleStyle,
+  titleStyle,
+} from 'components/classes';
+import { cn } from 'cn';
 
 const section = 'modals.main.settings.sections.advanced';
 const widgetSection = `${section}.custom_widget`;
@@ -62,12 +70,16 @@ function DataSection() {
 
   if (useRawSetting('welcomePreview') === 'true') {
     return (
-      <div className="emptyItems">
-        <div className="emptyMessage">
+      <div className={emptyItems}>
+        <div className={emptyMessage}>
           <div className="flex flex-col items-center gap-[15px]">
             <MdError />
-            <span className="title">{t(`${section}.preview_data_disabled.title`)}</span>
-            <span className="subtitle">{t(`${section}.preview_data_disabled.description`)}</span>
+            <span className={cn(titleStyle, 'm-[10px]')}>
+              {t(`${section}.preview_data_disabled.title`)}
+            </span>
+            <span className={subtitleStyle}>
+              {t(`${section}.preview_data_disabled.description`)}
+            </span>
           </div>
         </div>
       </div>
@@ -197,10 +209,10 @@ function WidgetSection() {
       </Row>
       {widgets.length === 0 ? (
         <div className="grid h-[400px] place-items-center [&_button]:px-5">
-          <div className="emptyNewMessage">
+          <div className={emptyNewMessage}>
             <MdWidgets />
-            <span className="title">{t(`${widgetSection}.no_widgets`)}</span>
-            <span className="subtitle">{t(`${widgetSection}.add_some`)}</span>
+            <span className={titleStyle}>{t(`${widgetSection}.no_widgets`)}</span>
+            <span className={subtitleStyle}>{t(`${widgetSection}.add_some`)}</span>
             {add}
           </div>
         </div>

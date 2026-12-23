@@ -32,6 +32,7 @@ import { useT } from 'contexts';
 import { setSetting, useSetting } from 'lib/settings';
 import { Hint } from 'components/Hint';
 import { NavbarPopup, PopupTitle, popupButton } from './NavbarPopup';
+import { emptyNewMessage } from 'components/classes';
 
 type SortableHandle = ReturnType<typeof useSortable>;
 
@@ -95,7 +96,7 @@ export function Todo() {
         <div className="flex max-h-[65vh] flex-col gap-[15px] overflow-x-hidden overflow-y-visible">
           {todo.length === 0 ? (
             <div className="grid h-[200px] place-items-center">
-              <div className="emptyNewMessage">
+              <div className={emptyNewMessage}>
                 <MdPlaylistRemove />
                 <span className="title">{t('widgets.navbar.todo.no_todos')}</span>
                 <span className="subtitle">

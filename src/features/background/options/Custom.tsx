@@ -43,6 +43,7 @@ import { generateBlurHashDataUrl } from '../api/blurHash';
 import videoCheck from '../api/videoCheck';
 import { CustomURLModal } from './CustomURLModal';
 import { FolderTaggingModal } from './FolderTaggingModal';
+import { emptyNewMessage, subtitleStyle, titleStyle } from 'components/classes';
 
 type Upload = { dataUrl: string; metadata: Omit<Background, 'url' | 'uploadDate'> };
 
@@ -82,7 +83,7 @@ const loader = (lines: ReactNode[]) => (
     <div className="flex flex-col items-center gap-[15px]">
       <div className="spinner" />
       {lines.map((line, index) => (
-        <span key={index} className="subtitle">
+        <span key={index} className={subtitleStyle}>
           {line}
         </span>
       ))}
@@ -355,8 +356,8 @@ export function CustomSettings() {
           <div className="flex items-center gap-5 [&>svg]:text-[30px] [&>svg]:text-glass-muted">
             <MdAddPhotoAlternate />
             <div className="flex flex-col">
-              <span className="title">{t(`${source}.custom_title`)}</span>
-              <span className="subtitle">{t(`${source}.custom_description`)}</span>
+              <span className={titleStyle}>{t(`${source}.custom_title`)}</span>
+              <span className={subtitleStyle}>{t(`${source}.custom_description`)}</span>
             </div>
           </div>
           <div className="flex items-center gap-[15px]">
@@ -567,10 +568,12 @@ export function CustomSettings() {
             </div>
           ) : (
             <div className="flex h-[400px] items-center justify-center px-5 py-[60px] [&_button]:px-5">
-              <div className="emptyNewMessage flex flex-col items-center gap-[15px] text-center [&_.subtitle]:text-[14px]! [&_.title]:text-[18px]! [&_.title]:font-medium!">
+              <div className={emptyNewMessage}>
                 <MdAddPhotoAlternate />
-                <span className="title">{t(`${source}.drop_to_upload`)}</span>
-                <span className="subtitle">
+                <span className="text-[18px] font-medium text-glass-foreground">
+                  {t(`${source}.drop_to_upload`)}
+                </span>
+                <span className="text-[14px] text-glass-muted">
                   {t(`${source}.formats`, { list: 'jpeg, png, webp, webm, gif, mp4, webm, ogg' })}
                 </span>
                 <Button

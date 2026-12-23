@@ -7,6 +7,7 @@ import { Action, Content, Row } from 'components/Layout/Settings';
 import { useT } from 'contexts';
 import values from 'utils/data/slider_values.json';
 import EventBus from 'utils/eventbus';
+import { mainTitleStyle, subtitleStyle } from 'components/classes';
 
 const section = 'modals.main.settings.sections.experimental';
 const input =
@@ -42,8 +43,8 @@ export function ExperimentalOptions() {
 
   return (
     <>
-      <span className="mainTitle">{t(`${section}.title`)}</span>
-      <span className="subtitle">{t(`${section}.warning`)}</span>
+      <span className={mainTitleStyle}>{t(`${section}.title`)}</span>
+      <span className={subtitleStyle}>{t(`${section}.warning`)}</span>
       <Row>
         <Content title={t(`${section}.developer`)} />
         <Action>

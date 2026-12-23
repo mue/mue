@@ -5,6 +5,7 @@ import { SiGithubsponsors, SiX } from 'react-icons/si';
 import { useT } from 'contexts';
 import { useSetting } from 'lib/settings';
 import 'features/time/components/analogClock.css';
+import { subtitleStyle } from 'components/classes';
 
 const Analog = lazy(() => import('react-clock'));
 
@@ -64,14 +65,16 @@ function Quote() {
 
   return (
     <div className="mt-[5px] flex flex-col items-center gap-[5px]">
-      <span className="subtitle">&ldquo;{t(`${preview}.quote`)}&rdquo;</span>
+      <span className={subtitleStyle}>&ldquo;{t(`${preview}.quote`)}&rdquo;</span>
       <div className="flex items-center gap-[25px] rounded-[12px] bg-modal-active py-0 ps-[5px] pe-5 text-[smaller]">
         <div className="flex">
           <MdPerson className="rounded-[12px] bg-modal p-2.5" />
         </div>
         <div className="flex flex-col p-[5px]">
-          <span className="title text-[length:medium]!">{t(`${preview}.author`)}</span>
-          <span className="subtitle text-[smaller]!">{t(`${preview}.occupation`)}</span>
+          <span className="font-semibold text-glass-foreground text-[length:medium]">
+            {t(`${preview}.author`)}
+          </span>
+          <span className="text-glass-muted text-[smaller]">{t(`${preview}.occupation`)}</span>
         </div>
       </div>
     </div>

@@ -4,6 +4,7 @@ import { Hint } from 'components/Hint';
 import variables from 'config/variables';
 import { useT } from 'contexts';
 import { setDefaultSettings } from 'utils/settings';
+import { subtitleStyle, titleStyle } from 'components/classes';
 
 const section = 'modals.main.settings.sections.advanced.reset_modal';
 
@@ -20,7 +21,7 @@ export function ResetModal({ modalClose }: { modalClose: () => void }) {
   return (
     <div className="smallModal">
       <div className="shareHeader">
-        <span className="title">{t(`${section}.title`)}</span>
+        <span className={titleStyle}>{t(`${section}.title`)}</span>
         <Hint label={cancel}>
           <button
             type="button"
@@ -32,8 +33,8 @@ export function ResetModal({ modalClose }: { modalClose: () => void }) {
           </button>
         </Hint>
       </div>
-      <span className="title">{t(`${section}.question`)}</span>
-      <span className="subtitle">{t(`${section}.information`)}</span>
+      <span className={titleStyle}>{t(`${section}.question`)}</span>
+      <span className={subtitleStyle}>{t(`${section}.information`)}</span>
       <div className="resetFooter">
         <Button type="secondary" onClick={modalClose} icon={<MdClose />} label={cancel} />
         <Button

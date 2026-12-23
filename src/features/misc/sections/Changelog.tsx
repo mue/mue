@@ -3,6 +3,7 @@ import { MdOutlineWifiOff } from 'react-icons/md';
 import { CHANGELOG_URL } from 'config/constants';
 import { useT } from 'contexts';
 import { useSetting } from 'lib/settings';
+import { emptyItems, emptyMessage, subtitleStyle } from 'components/classes';
 
 const resolve = (theme: string) =>
   theme === 'auto'
@@ -20,8 +21,8 @@ export function Changelog() {
 
   if (offline) {
     return (
-      <div className="emptyItems">
-        <div className="emptyMessage">
+      <div className={emptyItems}>
+        <div className={emptyMessage}>
           <MdOutlineWifiOff />
           <h1>{t('modals.main.marketplace.offline.title')}</h1>
           <p className="description">{t('modals.main.marketplace.offline.description')}</p>
@@ -35,7 +36,7 @@ export function Changelog() {
       {loading && (
         <div className="flex flex-col items-center gap-[15px] absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2">
           <div className="spinner" />
-          <span className="subtitle">{t('modals.main.loading')}</span>
+          <span className={subtitleStyle}>{t('modals.main.loading')}</span>
         </div>
       )}
       <iframe

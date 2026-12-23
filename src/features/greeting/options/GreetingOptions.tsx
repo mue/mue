@@ -19,6 +19,7 @@ import { setRawSetting, setSetting, useSetting } from 'lib/settings';
 import EventBus from 'utils/eventbus';
 import defaultEvents from '../events.json';
 import { Greeting } from '../Greeting';
+import { emptyNewMessage, subtitleStyle, titleStyle } from 'components/classes';
 
 type GreetingEvent = { id: string; name: string; month: number; date: number };
 
@@ -181,10 +182,10 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
           </div>
           {events.length === 0 && (
             <div className="grid h-[400px] place-items-center [&_button]:px-5">
-              <div className="emptyNewMessage">
+              <div className={emptyNewMessage}>
                 <MdEventNote />
-                <span className="title">{t(`${section}.no_events`)}</span>
-                <span className="subtitle">{t(`${section}.no_events_description`)}</span>
+                <span className={titleStyle}>{t(`${section}.no_events`)}</span>
+                <span className={subtitleStyle}>{t(`${section}.no_events_description`)}</span>
                 {addButton(t(`${section}.add_event`))}
               </div>
             </div>

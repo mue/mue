@@ -21,6 +21,7 @@ import { install, uninstall } from 'utils/marketplace';
 import { SideloadFailedModal } from '../components/Elements/SideloadFailedModal/SideloadFailedModal';
 import { Items } from '../components/Items/Items';
 import type { MarketplaceItem } from '../types';
+import { emptyItems, emptyNewMessage, subtitleStyle, titleStyle } from 'components/classes';
 
 type Sideload = MarketplaceItem & {
   photos?: { url?: { default?: string }; photographer?: string; location?: string }[];
@@ -176,11 +177,11 @@ export function Added() {
           <CustomActions>{sideloadButton}</CustomActions>
         </Header>
         {sideloadElements}
-        <div className="emptyItems">
-          <div className="emptyNewMessage">
+        <div className={emptyItems}>
+          <div className={emptyNewMessage}>
             <MdOutlineExtensionOff />
-            <span className="title">{t('modals.main.addons.empty.title')}</span>
-            <span className="subtitle">{t('modals.main.addons.empty.description')}</span>
+            <span className={titleStyle}>{t('modals.main.addons.empty.title')}</span>
+            <span className={subtitleStyle}>{t('modals.main.addons.empty.description')}</span>
             <Button
               type="collection"
               onClick={() => navigate('/discover/all')}

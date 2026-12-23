@@ -5,6 +5,7 @@ import { Action, Content, Header, PreferencesWrapper, Row } from 'components/Lay
 import { useT } from 'contexts';
 import { setSetting, useSetting } from 'lib/settings';
 import EventBus from 'utils/eventbus';
+import { emptyNewMessage, subtitleStyle, titleStyle } from 'components/classes';
 
 const section = 'modals.main.settings.sections.message';
 
@@ -85,10 +86,10 @@ export function MessageOptions() {
         </div>
         {messages.length === 0 && (
           <div className="grid h-[400px] place-items-center [&_button]:px-5">
-            <div className="emptyNewMessage">
+            <div className={emptyNewMessage}>
               <MdOutlineTextsms />
-              <span className="title">{t(`${section}.no_messages`)}</span>
-              <span className="subtitle">{t(`${section}.add_some`)}</span>
+              <span className={titleStyle}>{t(`${section}.no_messages`)}</span>
+              <span className={subtitleStyle}>{t(`${section}.add_some`)}</span>
               {addButton}
             </div>
           </div>

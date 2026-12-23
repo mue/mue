@@ -1,5 +1,6 @@
 import { useT } from 'contexts';
 import { SidebarSkeleton } from './SidebarSkeleton';
+import { emptyItems, emptyMessage, subtitleStyle } from 'components/classes';
 
 export function ModalLoader({ currentTab }: { currentTab: string }) {
   const t = useT();
@@ -9,12 +10,12 @@ export function ModalLoader({ currentTab }: { currentTab: string }) {
       <div className="modalSidebar relative m-0 h-full min-w-[250px] shrink-0 overflow-x-hidden overflow-y-auto rounded-s-[12px] bg-modal px-2 py-3">
         <SidebarSkeleton currentTab={currentTab} />
       </div>
-      <div className="modalTabContent mb-0 flex min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto rounded-[12px] bg-background px-8 pt-4 pb-8">
-        <div className="emptyItems">
-          <div className="emptyMessage">
+      <div className="modalTabContent mb-0 flex min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto rounded-[12px] bg-background px-8 pt-4 pb-8 [&_hr]:w-full [&_hr]:bg-[rgb(196_196_196/74%)] [&_hr]:outline-none">
+        <div className={emptyItems}>
+          <div className={emptyMessage}>
             <div className="flex flex-col items-center gap-[15px]">
               <div className="spinner" />
-              <span className="subtitle">{t('modals.main.loading')}</span>
+              <span className={subtitleStyle}>{t('modals.main.loading')}</span>
             </div>
           </div>
         </div>

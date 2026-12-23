@@ -2,6 +2,7 @@ import { MdClose, MdRestartAlt } from 'react-icons/md';
 import { Button } from 'components/Elements/Button';
 import { Hint } from 'components/Hint';
 import { useT } from 'contexts';
+import { subtitleStyle, titleStyle } from 'components/classes';
 
 export function ClearModal({
   modalClose,
@@ -16,7 +17,7 @@ export function ClearModal({
   return (
     <div className="smallModal">
       <div className="shareHeader">
-        <span className="title">
+        <span className={titleStyle}>
           {t('modals.main.settings.sections.advanced.reset_modal.title')}
         </span>
         <Hint label={cancel}>
@@ -30,8 +31,10 @@ export function ClearModal({
           </button>
         </Hint>
       </div>
-      <span className="title">{t('modals.main.settings.sections.stats.clear_modal.question')}</span>
-      <span className="subtitle">
+      <span className={titleStyle}>
+        {t('modals.main.settings.sections.stats.clear_modal.question')}
+      </span>
+      <span className={subtitleStyle}>
         {t('modals.main.settings.sections.stats.clear_modal.information')}
       </span>
       <div className="resetFooter">

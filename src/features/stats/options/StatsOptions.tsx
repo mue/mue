@@ -27,6 +27,8 @@ import { ClearModal } from './ClearModal';
 import { Dashboard } from './Dashboard';
 import { Overview } from './Overview';
 import { Sessions } from './Sessions';
+import { emptyItems, emptyMessage, subtitleStyle, titleStyle } from 'components/classes';
+import { cn } from 'cn';
 
 const section = 'modals.main.settings.sections.stats';
 const subtitle = 'text-glass-muted';
@@ -94,14 +96,14 @@ export function Stats() {
     return (
       <>
         <Header title={t(`${section}.title`)} report={false} />
-        <div className="emptyItems">
-          <div className="emptyMessage">
+        <div className={emptyItems}>
+          <div className={emptyMessage}>
             <div className="flex flex-col items-center gap-[15px]">
               <MdError />
-              <span className="title">
+              <span className={cn(titleStyle, 'm-[10px]')}>
                 {t('modals.main.settings.sections.advanced.preview_data_disabled.title')}
               </span>
-              <span className="subtitle">
+              <span className={subtitleStyle}>
                 {t('modals.main.settings.sections.advanced.preview_data_disabled.description')}
               </span>
             </div>

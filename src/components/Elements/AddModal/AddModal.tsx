@@ -7,6 +7,7 @@ import { Hint } from 'components/Hint';
 import { useT } from 'contexts';
 import { setRawSetting } from 'lib/settings';
 import { IconService } from 'utils/quicklinks';
+import { titleStyle } from 'components/classes';
 
 type Editable = {
   name: string;
@@ -124,7 +125,7 @@ export function AddModal<T extends Editable>({
   return (
     <div className="addLinkModal w-[600px] max-w-[90vw]" onKeyDown={keyDown}>
       <div className="shareHeader">
-        <span className="title">
+        <span className={titleStyle}>
           {edit ? t('widgets.quicklinks.edit') : t('widgets.quicklinks.new')}
         </span>
         <Hint label={close}>

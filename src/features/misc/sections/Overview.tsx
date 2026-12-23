@@ -21,6 +21,7 @@ import { useT } from 'contexts';
 import { setSetting, useRawSetting, useSetting } from 'lib/settings';
 import EventBus from 'utils/eventbus';
 import { WidgetPreview } from './OverviewPreview';
+import { mainTitleStyle, titleStyle } from 'components/classes';
 
 const sections = 'modals.main.settings.sections';
 
@@ -73,10 +74,10 @@ export function Overview() {
 
   return (
     <>
-      <span className="mainTitle">{t(`${sections}.order.title`)}</span>
+      <span className={mainTitleStyle}>{t(`${sections}.order.title`)}</span>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-[30px]">
         <div>
-          <span className="title">{t('modals.welcome.buttons.preview')}</span>
+          <span className={titleStyle}>{t('modals.welcome.buttons.preview')}</span>
           <div className="mt-4 flex aspect-2/1 w-full items-center justify-center rounded-[12px] bg-modal-secondary shadow-[0_0_0_1px_var(--glass-ring)]">
             <div className="flex max-w-1/2 flex-col items-center">
               {visible.map((id) => (
@@ -88,7 +89,7 @@ export function Overview() {
           </div>
         </div>
         <div>
-          <span className="title">{t(`${sections}.order.title`)}</span>
+          <span className={titleStyle}>{t(`${sections}.order.title`)}</span>
           <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={move}>
             <SortableContext items={order} strategy={verticalListSortingStrategy}>
               <ul>

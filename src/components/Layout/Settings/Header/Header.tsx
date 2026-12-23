@@ -5,6 +5,8 @@ import variables from 'config/variables';
 import { useT } from 'contexts';
 import { setRawSetting, useRawSetting } from 'lib/settings';
 import EventBus from 'utils/eventbus';
+import { mainTitleStyle } from 'components/classes';
+import { cn } from 'cn';
 
 type Props = {
   title: string;
@@ -49,8 +51,8 @@ export function Header({
   };
 
   return (
-    <div className="mb-[15px] flex items-center justify-between [&_.mainTitle]:mb-0!">
-      <span className="mainTitle">{secondaryTitle || title}</span>
+    <div className="mb-[15px] flex items-center justify-between">
+      <span className={cn(mainTitleStyle, 'mb-0')}>{secondaryTitle || title}</span>
       <div className="flex flex-row items-center justify-center gap-5">
         {visibilityToggle && (
           <Button

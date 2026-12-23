@@ -1,6 +1,7 @@
 import { MdClose } from 'react-icons/md';
 import { Hint } from 'components/Hint';
 import { useT } from 'contexts';
+import { subtitleStyle, titleStyle } from 'components/classes';
 
 export function SideloadFailedModal({
   modalClose,
@@ -15,7 +16,7 @@ export function SideloadFailedModal({
   return (
     <div className="smallModal">
       <div className="shareHeader">
-        <span className="title">{t('modals.main.error_boundary.title')}</span>
+        <span className={titleStyle}>{t('modals.main.error_boundary.title')}</span>
         <Hint label={cancel}>
           <button
             type="button"
@@ -28,7 +29,7 @@ export function SideloadFailedModal({
         </Hint>
       </div>
       <span>{t('modals.main.addons.sideload.failed')}</span>
-      <span className="subtitle">{reason}</span>
+      <span className={subtitleStyle}>{reason}</span>
     </div>
   );
 }

@@ -4,6 +4,7 @@ import { useT } from 'contexts';
 import { useSetting } from 'lib/settings';
 import { Hint } from 'components/Hint';
 import { NavbarPopup, PopupTitle } from './NavbarPopup';
+import { emptyNewMessage } from 'components/classes';
 
 type AppLink = { name: string; url: string };
 
@@ -38,7 +39,7 @@ export function Apps() {
         </div>
       ) : (
         <div className="grid h-[200px] place-items-center">
-          <div className="emptyNewMessage">
+          <div className={emptyNewMessage}>
             <MdPlaylistRemove />
             <span className="title">{t('widgets.navbar.apps.no_apps')}</span>
           </div>

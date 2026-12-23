@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { MdClose } from 'react-icons/md';
 import { Button } from 'components/Elements/Button';
 import { useT } from 'contexts';
+import { subtitleStyle, titleStyle } from 'components/classes';
+import { cn } from 'cn';
 
 const source = 'modals.main.settings.sections.background.source';
 
@@ -15,7 +17,7 @@ export function FolderTaggingModal({ files, onConfirm, onCancel }: Props) {
   return (
     <div className="smallModal">
       <div className="shareHeader">
-        <span className="title">{t(`${source}.tag_images`)}</span>
+        <span className={titleStyle}>{t(`${source}.tag_images`)}</span>
         <button
           type="button"
           className="grid cursor-pointer place-items-center rounded-[12px] border-none bg-transparent p-[0.5em] text-glass-foreground outline-none transition duration-500 hover:bg-modal-active [&_svg]:text-[2em]"
@@ -26,7 +28,9 @@ export function FolderTaggingModal({ files, onConfirm, onCancel }: Props) {
         </button>
       </div>
       <div className="p-5">
-        <p className="subtitle mb-5!">{t(`${source}.tag_description`, { count: files.length })}</p>
+        <p className={cn(subtitleStyle, 'mb-5')}>
+          {t(`${source}.tag_description`, { count: files.length })}
+        </p>
         <div className="flex flex-col gap-2">
           <label
             htmlFor="folder-name"

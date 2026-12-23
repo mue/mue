@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
+import { subtitleStyle, titleStyle } from 'components/classes';
 
 type Props = {
   title: ReactNode;
@@ -23,8 +24,8 @@ export function Section({ title, subtitle, icon, onClick, action, children }: Pr
       >
         {icon}
         <span className="flex flex-col">
-          <span className="title">{title}</span>
-          <span className="subtitle">{subtitle}</span>
+          <span className={titleStyle}>{title}</span>
+          <span className={subtitleStyle}>{subtitle}</span>
         </span>
       </button>
       <div className="flex flex-row items-center gap-5">

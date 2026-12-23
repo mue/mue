@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { MdClose, MdOutlineAddLink } from 'react-icons/md';
 import { Button } from 'components/Elements/Button';
 import { useT } from 'contexts';
+import { titleStyle } from 'components/classes';
 
 const source = 'modals.main.settings.sections.background.source';
 
@@ -30,7 +31,7 @@ export function CustomURLModal({ onAdd, onCancel }: Props) {
   return (
     <form className="smallModal" onSubmit={submit} noValidate>
       <div className="shareHeader">
-        <span className="title">{t(`${source}.add_url`)}</span>
+        <span className={titleStyle}>{t(`${source}.add_url`)}</span>
         <button
           type="button"
           className="grid cursor-pointer place-items-center rounded-[12px] border-none bg-transparent p-[0.5em] text-glass-foreground outline-none transition duration-500 hover:bg-modal-active [&_svg]:text-[2em]"
