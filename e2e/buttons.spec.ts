@@ -139,15 +139,28 @@ test('lets two refresh buttons do different things', async ({ page }) => {
   await page.getByRole('complementary').getByRole('button', { name: 'Close' }).click();
   await expect(newQuote).toHaveCount(1);
 
+  const reload = page.getByRole('button', { name: 'Reload page' });
+
+  await expect(newQuote.locator('.lucide-quote')).toBeVisible();
+  await expect(newQuote.locator('.lucide-refresh-cw')).toBeVisible();
+  await expect(reload.locator('.lucide-refresh-cw')).toBeVisible();
+  await expect(reload.locator('.lucide-quote')).toHaveCount(0);
+
+  await page.goto('/#/settings/widgets');
+
+  const row = (name: string) => page.locator('#modal li').filter({ hasText: name });
+
+  await expect(row('New quote').locator('.lucide-quote')).toBeVisible();
+  await expect(row('Refresh').locator('.lucide-quote')).toHaveCount(0);
+  await page.goto('/#/');
+  await expect(page.locator('#modal')).toHaveCount(0);
+
   const before = await quote.textContent();
 
   await newQuote.click();
   await expect.poll(() => quote.textContent()).not.toBe(before);
 
-  await Promise.all([
-    page.waitForEvent('load'),
-    page.getByRole('button', { name: 'Reload page' }).click(),
-  ]);
+  await Promise.all([page.waitForEvent('load'), reload.click()]);
 });
 
 test('puts the 7.x navbar settings on both widgets', async ({ page }) => {

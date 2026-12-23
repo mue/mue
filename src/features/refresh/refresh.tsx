@@ -1,10 +1,9 @@
-import { RefreshCwIcon } from 'lucide-react';
-
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import { requestNewBackground, requestNewQuote } from '@/lib/ui';
 
 import { REFRESH_LABELS } from '@/features/refresh/labels';
+import { RefreshIcon } from '@/features/refresh/refresh-icon';
 import type { RefreshTarget } from '@/features/refresh/settings';
 import { ButtonWidget } from '@/features/widgets/components/button-widget';
 
@@ -36,7 +35,7 @@ export function Refresh() {
       hover={hover}
       onClick={() => refresh(target)}
     >
-      <RefreshCwIcon className="refreshicon topicons" />
+      <RefreshIcon target={target} className="refreshicon topicons" />
     </ButtonWidget>
   );
 }

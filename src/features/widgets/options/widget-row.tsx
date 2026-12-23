@@ -1,11 +1,10 @@
 import { ChevronRightIcon, Trash2Icon } from 'lucide-react';
-import { createElement } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
 
+import { WidgetIcon } from '@/features/widgets/components/widget-icon';
 import type { WidgetItem } from '@/features/widgets/settings';
-import { WIDGET_TYPES } from '@/features/widgets/widget-types';
 
 type Props = {
   item: WidgetItem;
@@ -20,9 +19,7 @@ export function WidgetRow({ item, name, placement, onOpen, onRemove }: Props) {
 
   return (
     <li className="relative flex min-h-13 items-center gap-3 bg-card px-4 py-2 first:rounded-t-[12px] last:rounded-b-[12px] hover:bg-secondary">
-      {createElement(WIDGET_TYPES[item.type].icon, {
-        className: 'shrink-0 text-[18px] text-muted-foreground',
-      })}
+      <WidgetIcon item={item} className="shrink-0 text-[18px] text-muted-foreground" />
 
       <button
         type="button"
