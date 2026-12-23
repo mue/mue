@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator } from '@playwright/test';
 
 import { openWith, ready } from './helpers';
 
@@ -128,4 +128,34 @@ test('moves a widget without dragging', async ({ page }) => {
   await expect.poll(() => top(time)).toBeGreaterThanOrEqual(navbar.y + navbar.height);
   await panel.getByRole('button', { name: 'Close' }).click();
   await expect(panel).toHaveCount(0);
+});
+
+test('duplicates a widget from its right-click menu and undoes it', async ({ page }) => {
+  const searches = page.locator('#widgets').getByRole('textbox', { name: 'Search' });
+  const quotes = page.locator('#widgets .quotediv');
+
+  const choose = async (target: Locator, name: string) => {
+    await target.click({ button: 'right' });
+    await page.getByRole('menuitem', { name, exact: true }).click();
+    await expect(page.getByRole('menu')).toHaveCount(0);
+  };
+
+  await choose(quotes, 'Duplicate');
+  await expect(quotes).toHaveCount(2);
+  await expect(quotes.last()).toContainText('Test Quote');
+  await choose(quotes.last(), 'Undo');
+  await expect(quotes).toHaveCount(1);
+
+  const search = page.locator('[data-widget="search"]');
+
+  await choose(search.locator('button').first(), 'Duplicate');
+  await expect(searches).toHaveCount(2);
+
+  const [first, second] = await Promise.all(
+    [searches.first(), searches.last()].map((field) => field.boundingBox()),
+  );
+
+  expect(second!.y >= first!.y + first!.height || second!.x >= first!.x + first!.width).toBe(true);
+  await choose(quotes, 'Undo');
+  await expect(searches).toHaveCount(1);
 });

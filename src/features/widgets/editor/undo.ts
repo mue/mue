@@ -47,13 +47,23 @@ export function createUndo() {
       recording = on;
       startStep();
     },
-    run(action: () => void) {
+    run<T>(action: () => T): T {
       const before = recording;
 
       recording = true;
       startStep();
-      action();
+      const result = action();
+
       recording = before;
+      return result;
+    },
+    amend(action: () => void) {
+      const before = { recording, recorded };
+
+      recording = true;
+      recorded = true;
+      action();
+      ({ recording, recorded } = before);
     },
     watch() {
       return settingsStore.subscribe((state, previous) => {

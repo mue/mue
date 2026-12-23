@@ -9,6 +9,7 @@ import {
 } from '@/features/widgets/api/geometry';
 import { findWidget, isShown, placeAll } from '@/features/widgets/api/items';
 import { measureWidget, screenSize, widgetElement } from '@/features/widgets/editor/measure';
+import { widgetUndo } from '@/features/widgets/editor/undo';
 import { CONTROL_IDS, isControl, type Position } from '@/features/widgets/settings';
 
 type Body = Pushed & { fixed: boolean; group: boolean };
@@ -75,7 +76,7 @@ export function findSpace(id: string) {
     const rect = nearestClear(body.rect, others, screenSize());
 
     if (rect !== body.rect) {
-      save([{ id, rect }]);
+      widgetUndo.amend(() => save([{ id, rect }]));
     }
   });
 }
