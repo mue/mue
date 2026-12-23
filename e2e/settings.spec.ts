@@ -86,7 +86,10 @@ test('applies the theme and text shadow straight away', async ({ page }) => {
   await openWith(page, ready, '#/settings/appearance');
   await page.getByRole('radio', { name: 'Light' }).check();
   await expect(page.locator('body')).not.toHaveClass(/\bdark\b/);
-  await page.getByRole('radio', { name: 'Old' }).check();
+  await page
+    .getByRole('radiogroup', { name: 'Text shadow' })
+    .getByRole('radio', { name: 'Legacy' })
+    .check();
   await expect(page.locator('#center')).toHaveClass(/\btextBorder\b/);
 });
 
