@@ -314,6 +314,33 @@ test('moves a widget by the handle on its top edge', async ({ page }) => {
   await expect(handle).toHaveCount(0);
 });
 
+test('shows the move handle at rest but not while passing through', async ({ page }) => {
+  const time = page.locator('#widgets [data-widget="time"]');
+  const handle = page.getByRole('button', { name: /^Move / });
+
+  await page.clock.install();
+  await page.reload();
+  await expect(time).toBeVisible();
+  await page.clock.runFor(1000);
+  await page.waitForLoadState('networkidle');
+  await page.clock.pauseAt(Date.now() + 60_000);
+
+  const clock = (await time.boundingBox())!;
+  const middle = clock.y + clock.height / 2;
+
+  for (let step = 0; step <= 45; step += 1) {
+    await page.mouse.move(clock.x - 60 + (step * (clock.width + 120)) / 45, middle);
+    await page.clock.runFor(16);
+    await expect(handle).toHaveCount(0);
+  }
+
+  await page.mouse.move(clock.x + clock.width / 2, middle, { steps: 8 });
+  await page.clock.runFor(250);
+  await expect(handle).toHaveCount(0);
+  await page.clock.runFor(150);
+  await expect(handle).toBeVisible();
+});
+
 test('double-clicking a widget edits it, but not its text or buttons', async ({ page }) => {
   await page.locator('#widgets .clock').dblclick();
   await expect(page).toHaveURL(/#\/edit\/time$/);

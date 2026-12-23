@@ -17,7 +17,9 @@ import { useMove } from '@/features/widgets/editor/use-move';
 import type { WidgetItem, WidgetType } from '@/features/widgets/settings';
 import { useWidgetNames } from '@/features/widgets/widget-types';
 
-const SHOW_DELAY = 120;
+const SHOW_DELAY = 350;
+const SWITCH_DELAY = 120;
+const REST_RADIUS = 12;
 const BUTTON_SHOW_DELAY = 450;
 const FADE = 200;
 const HIDE_DELAY = 250;
@@ -77,6 +79,7 @@ export default function MoveHandle() {
   const handle = useRef<HTMLButtonElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const waitingFor = useRef<string | null>(null);
+  const restingAt = useRef({ x: 0, y: 0 });
 
   const { drag, startMove } = useMove({ onClick: (id) => navigate(editorPath(id)) });
 
@@ -161,7 +164,14 @@ export default function MoveHandle() {
     } else if (next && next.id === target?.id) {
       stay();
     } else if (next) {
-      schedule(next, next.button ? BUTTON_SHOW_DELAY : SHOW_DELAY);
+      const { x, y } = restingAt.current;
+
+      if (!target && Math.hypot(clientX - x, clientY - y) > REST_RADIUS) {
+        restingAt.current = { x: clientX, y: clientY };
+        waitingFor.current = null;
+      }
+
+      schedule(next, target ? SWITCH_DELAY : next.button ? BUTTON_SHOW_DELAY : SHOW_DELAY);
     } else if (target) {
       if (!leaving || waitingFor.current) {
         schedule(null, leaving ? 0 : HIDE_DELAY);
