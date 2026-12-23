@@ -10,7 +10,7 @@ import {
   MdUpload,
   MdWidgets,
 } from 'react-icons/md';
-import Modal from 'react-modal';
+import { Modal } from '@/components/ui/modal';
 import { Button } from '@/components/ui/button';
 import { ResetModal } from '@/components/modals/reset-modal';
 import { Dropdown } from '@/components/settings/controls/dropdown';
@@ -41,13 +41,6 @@ import {
 import { cn } from 'cn';
 
 const widgetSection = 'widgets.settings';
-const modal = {
-  className: 'Modal resetmodal mainModal',
-  overlayClassName: 'Overlay resetoverlay',
-  closeTimeoutMS: 100,
-  ariaHideApp: false,
-};
-
 type Props = {
   currentSubSection?: string | null;
   onSubSectionChange: (subSection: string | null, sectionName: string) => void;
@@ -115,7 +108,11 @@ function DataSection() {
           loadFunction={(file: string) => importSettings(file)}
         />
       </Row>
-      <Modal {...modal} onRequestClose={() => setResetting(false)} isOpen={resetting}>
+      <Modal
+        open={resetting}
+        onClose={() => setResetting(false)}
+        title={t('settings.advanced.reset.title')}
+      >
         <ResetModal modalClose={() => setResetting(false)} />
       </Modal>
     </>
@@ -227,7 +224,11 @@ function WidgetSection() {
           />
         </div>
       )}
-      <Modal {...modal} onRequestClose={close} isOpen={open}>
+      <Modal
+        open={open}
+        onClose={close}
+        title={editing ? t('widgets.settings.edit') : t('widgets.settings.new')}
+      >
         <AddWidgetModal
           key={editing?.key ?? 'new'}
           error={error}

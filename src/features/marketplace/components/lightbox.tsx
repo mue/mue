@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { MdClose } from 'react-icons/md';
-import Modal from 'react-modal';
+import { Modal } from '@/components/ui/modal';
 import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
 import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
@@ -16,12 +16,10 @@ export function Lightbox({ img, onClose }: Props) {
 
   return (
     <Modal
-      closeTimeoutMS={300}
-      onRequestClose={onClose}
-      isOpen={img !== null}
-      className="Modal m-auto max-w-[60%] bg-none! shadow-none!"
-      overlayClassName="Overlay"
-      ariaHideApp={false}
+      open={img !== null}
+      onClose={onClose}
+      title={t('common.alt_text.screenshot')}
+      className="m-auto max-w-[60%] bg-none! shadow-none!"
     >
       <button
         type="button"

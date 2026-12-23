@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { MdCancel, MdCheckCircle, MdClose, MdRefresh, MdWarning } from 'react-icons/md';
-import Modal from 'react-modal';
+import { Modal } from '@/components/ui/modal';
 import { useDebouncedCallback } from 'use-debounce';
 import placeholderIcon from '@/assets/icons/marketplace-placeholder.png';
 import { cn } from 'cn';
@@ -140,12 +140,11 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
 
   return (
     <Modal
-      closeTimeoutMS={300}
-      onRequestClose={onClose}
-      isOpen={isOpen}
-      className="Modal max-h-[80vh] w-[90%] max-w-[600px] overflow-y-auto! rounded-[12px]! bg-white! p-0 text-black! dark:bg-[#1a1a1a]! dark:text-white!"
-      overlayClassName="Overlay bg-black/70!"
-      ariaHideApp={false}
+      open={isOpen}
+      onClose={onClose}
+      title={pack.display_name || pack.name}
+      className="max-h-[80vh] w-[90%] max-w-[600px] overflow-y-auto! rounded-[12px]! bg-white! p-0 text-black! dark:bg-[#1a1a1a]! dark:text-white!"
+      overlayClassName="bg-black/70!"
     >
       <div
         className={cn(

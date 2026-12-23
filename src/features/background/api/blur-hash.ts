@@ -1,4 +1,4 @@
-import { decodeBlurHash } from 'fast-blurhash';
+import { decode } from 'blurhash';
 
 export function generateBlurHashDataUrl(blurHash: string, width = 32, height = 32) {
   try {
@@ -7,7 +7,7 @@ export function generateBlurHashDataUrl(blurHash: string, width = 32, height = 3
     canvas.height = height;
     const context = canvas.getContext('2d')!;
     const imageData = context.createImageData(width, height);
-    imageData.data.set(decodeBlurHash(blurHash, width, height));
+    imageData.data.set(decode(blurHash, width, height));
     context.putImageData(imageData, 0, 0);
     return canvas.toDataURL();
   } catch (error) {

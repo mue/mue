@@ -9,7 +9,7 @@ import {
   MdOutlineVisibility,
   MdSync,
 } from 'react-icons/md';
-import Modal from 'react-modal';
+import { Modal } from '@/components/ui/modal';
 import { Button } from '@/components/ui/button';
 import { AddModal } from '@/components/modals/add-modal';
 import { Checkbox } from '@/components/settings/controls/checkbox';
@@ -445,14 +445,7 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
           />
         </div>,
       )}
-      <Modal
-        closeTimeoutMS={100}
-        onRequestClose={close}
-        isOpen={open}
-        className="Modal resetmodal mainModal"
-        overlayClassName="Overlay resetoverlay"
-        ariaHideApp={false}
-      >
+      <Modal open={open} onClose={close} title={t('quicklinks.settings.title')}>
         <AddModal
           urlError={urlError}
           iconError={iconError}

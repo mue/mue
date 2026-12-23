@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useStore } from 'zustand';
-import Modal from 'react-modal';
+import { Modal } from '@/components/ui/modal';
 import { toast } from 'react-toastify';
 import { ShareModal } from '@/components/modals/share-modal';
 import { postEvent } from '@/features/stats/api/stats';
@@ -77,24 +77,10 @@ export function Quote() {
       data-hidden={!enabled}
       style={{ fontSize: `${1.2 * (zoom / 100)}em` }}
     >
-      <Modal
-        closeTimeoutMS={300}
-        isOpen={modal === 'share'}
-        className="Modal mainModal"
-        overlayClassName="Overlay"
-        ariaHideApp={false}
-        onRequestClose={close}
-      >
+      <Modal open={modal === 'share'} onClose={close} title={t('quote.widget.share')}>
         <ShareModal data={text} modalClose={close} />
       </Modal>
-      <Modal
-        closeTimeoutMS={300}
-        isOpen={modal === 'info'}
-        className="Modal mainModal"
-        overlayClassName="Overlay"
-        ariaHideApp={false}
-        onRequestClose={close}
-      >
+      <Modal open={modal === 'info'} onClose={close} title={t('quote.widget.info.title')}>
         <QuoteInfoModal quoteData={quote} modalClose={close} />
       </Modal>
 

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import Modal from 'react-modal';
+import { Modal } from '@/components/ui/modal';
 import { FaTrophy } from 'react-icons/fa';
 import {
   MdAccessTime,
@@ -129,14 +129,7 @@ export function Stats() {
           label={t('common.actions.reset')}
         />
       </Header>
-      <Modal
-        closeTimeoutMS={100}
-        onRequestClose={() => setClearing(false)}
-        isOpen={clearing}
-        className="Modal ClearModal mainModal"
-        overlayClassName="Overlay resetoverlay"
-        ariaHideApp={false}
-      >
+      <Modal open={clearing} onClose={() => setClearing(false)} title={t('stats.settings.title')}>
         <ClearModal modalClose={() => setClearing(false)} resetStats={reset} />
       </Modal>
       <div className="modalInfoPage flex w-full flex-col gap-[30px]">

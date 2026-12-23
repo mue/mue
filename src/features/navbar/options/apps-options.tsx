@@ -1,5 +1,5 @@
 import { useState, type MouseEvent } from 'react';
-import Modal from 'react-modal';
+import { Modal } from '@/components/ui/modal';
 import { MdAddLink } from 'react-icons/md';
 import { Button } from '@/components/ui/button';
 import { AddModal } from '@/components/modals/add-modal';
@@ -96,12 +96,9 @@ export function AppsOptions({ appsEnabled }: { appsEnabled: boolean }) {
         ))}
       </div>
       <Modal
-        closeTimeoutMS={100}
-        onRequestClose={close}
-        isOpen={adding || editing !== null}
-        className="Modal resetmodal mainModal"
-        overlayClassName="Overlay resetoverlay"
-        ariaHideApp={false}
+        open={adding || editing !== null}
+        onClose={close}
+        title={t('navbar.widget.apps.title')}
       >
         <AddModal
           urlError={urlError}

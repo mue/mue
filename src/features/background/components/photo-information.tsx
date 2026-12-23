@@ -13,7 +13,7 @@ import {
   MdVisibility,
   MdVisibilityOff,
 } from 'react-icons/md';
-import Modal from 'react-modal';
+import { Modal } from '@/components/ui/modal';
 import { useNavigate } from 'react-router';
 import { cn } from 'cn';
 import { ShareModal } from '@/components/modals/share-modal';
@@ -279,6 +279,7 @@ const reveal =
   'opacity-0 [transform:translateY(-5px)] group-hover/photo:animate-[fadeInUp_0.4s_ease_forwards] motion-reduce:animate-none!';
 
 function PhotoInformation({ info }: { info: Info }) {
+  const t = useT();
   const [modal, setModal] = useState<'share' | 'exclude' | null>(null);
   const enabled = useSetting('background.photoInformation');
   const legacy = useSetting('app.widgetStyle') === 'legacy';
@@ -303,23 +304,13 @@ function PhotoInformation({ info }: { info: Info }) {
 
   return (
     <div className="photoInformationHolder group/photo absolute bottom-4 left-4 flex flex-col-reverse">
-      <Modal
-        closeTimeoutMS={300}
-        isOpen={modal === 'share'}
-        className="Modal mainModal"
-        overlayClassName="Overlay"
-        ariaHideApp={false}
-        onRequestClose={close}
-      >
+      <Modal open={modal === 'share'} onClose={close} title={t('quote.widget.share')}>
         <ShareModal data={info.photoURL || info.url || ''} modalClose={close} />
       </Modal>
       <Modal
-        closeTimeoutMS={300}
-        isOpen={modal === 'exclude'}
-        className="Modal mainModal"
-        overlayClassName="Overlay"
-        ariaHideApp={false}
-        onRequestClose={close}
+        open={modal === 'exclude'}
+        onClose={close}
+        title={t('background.widget.exclude.title')}
       >
         <ExcludeModal info={info} modalClose={close} />
       </Modal>

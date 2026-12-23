@@ -7,7 +7,7 @@ import {
   MdViewList,
   MdViewModule,
 } from 'react-icons/md';
-import Modal from 'react-modal';
+import { Modal } from '@/components/ui/modal';
 import { useNavigate } from 'react-router';
 import { toast } from 'react-toastify';
 import { cn } from 'cn';
@@ -135,12 +135,9 @@ export function Added() {
   const sideloadElements = (
     <>
       <Modal
-        closeTimeoutMS={100}
-        onRequestClose={() => setFailure(null)}
-        isOpen={failure !== null}
-        className="Modal resetmodal mainModal resetmodal"
-        overlayClassName="Overlay resetoverlay"
-        ariaHideApp={false}
+        open={failure !== null}
+        onClose={() => setFailure(null)}
+        title={t('marketplace.library.sideload.failed')}
       >
         <SideloadFailedModal modalClose={() => setFailure(null)} reason={failure ?? ''} />
       </Modal>

@@ -12,7 +12,7 @@ import {
   MdOutlineFileUpload,
   MdPersonalVideo,
 } from 'react-icons/md';
-import Modal from 'react-modal';
+import { Modal } from '@/components/ui/modal';
 import { toast } from 'react-toastify';
 import { cn } from 'cn';
 import { Button } from '@/components/ui/button';
@@ -601,12 +601,9 @@ export function CustomSettings() {
       )}
 
       <Modal
-        closeTimeoutMS={100}
-        onRequestClose={closeTagging}
-        isOpen={tagging}
-        className="Modal resetmodal mainModal"
-        overlayClassName="Overlay resetoverlay"
-        ariaHideApp={false}
+        open={tagging}
+        onClose={closeTagging}
+        title={t('background.settings.source.tag.title')}
       >
         <FolderTaggingModal
           files={pending}
@@ -619,12 +616,9 @@ export function CustomSettings() {
         />
       </Modal>
       <Modal
-        closeTimeoutMS={100}
-        onRequestClose={() => setAdding(false)}
-        isOpen={adding}
-        className="Modal resetmodal mainModal"
-        overlayClassName="Overlay resetoverlay"
-        ariaHideApp={false}
+        open={adding}
+        onClose={() => setAdding(false)}
+        title={t('background.settings.source.add_url')}
       >
         <CustomURLModal onAdd={addURL} onCancel={() => setAdding(false)} />
       </Modal>

@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
-import Modal from 'react-modal';
+import { Modal } from '@/components/ui/modal';
 import { Dialog } from 'radix-ui';
 import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
@@ -16,9 +16,6 @@ const loadMainModal = () => import('@/features/main-modal/main-modal');
 const MainModal = lazy(() => loadMainModal().then((module) => ({ default: module.default })));
 
 const closeDuration = 400;
-
-const insideLegacyModal = (target: EventTarget | null) =>
-  target instanceof Element && target.closest('.ReactModalPortal') !== null;
 
 const NON_TEXT_INPUTS = new Set([
   'checkbox',
@@ -146,8 +143,7 @@ export function Modals() {
             }}
             onInteractOutside={(event) => event.preventDefault()}
             onEscapeKeyDown={(event) => {
-              if (insideLegacyModal(event.target) || editingText(event.target))
-                event.preventDefault();
+              if (editingText(event.target)) event.preventDefault();
             }}
             className="mainModal fixed top-1/2 flex items-start left-1/2 z-99 h-[80vh] w-[clamp(60vw,1400px,90vw)] -translate-1/2 overflow-hidden rounded-[12px] bg-background text-glass-foreground shadow-[0_0_20px_rgb(0_0_0/30%)] outline-none backdrop-blur-[16px] backdrop-saturate-180 select-none duration-400 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95"
           >
@@ -159,13 +155,12 @@ export function Modals() {
         </Dialog.Portal>
       </Dialog.Root>
       <Modal
-        closeTimeoutMS={300}
-        onRequestClose={() => closeWelcome()}
-        isOpen={welcomeModal}
-        className="Modal welcomemodal mainModal bg-background"
-        overlayClassName="Overlay welcomeOverlay"
-        shouldCloseOnOverlayClick={false}
-        ariaHideApp={false}
+        open={welcomeModal}
+        onClose={() => closeWelcome()}
+        title={t('app.name')}
+        className="welcomemodal bg-background data-[state=open]:zoom-in-100"
+        overlayClassName="bg-black/90 duration-300"
+        dismissible={false}
       >
         <Suspense fallback={<div />}>
           <Welcome modalClose={() => closeWelcome()} modalSkip={() => previewWelcome()} />
