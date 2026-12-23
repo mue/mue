@@ -225,15 +225,13 @@
         "title": "Приложения"
       },
       "maximise": "Просмотр",
-      "notes": {
-        "placeholder": "Напишите здесь"
-      },
-      "refresh": "Перезагрузить",
-      "todo": {
-        "empty": "Нет задач",
-        "pin": "Прикрепить",
-        "title": "Задачи"
-      }
+      "pin": "Прикрепить",
+      "refresh": "Перезагрузить"
+    }
+  },
+  "notes": {
+    "widget": {
+      "placeholder": "Напишите здесь"
     }
   },
   "quicklinks": {
@@ -445,6 +443,14 @@
     "no_storage": "Недостаточно места",
     "quote_copied": "Цитата скопирована",
     "uninstalled": "Успешно удалено"
+  },
+  "todo": {
+    "settings": {
+      "title": "Задачи"
+    },
+    "widget": {
+      "empty": "Нет задач"
+    }
   },
   "weather": {
     "settings": {

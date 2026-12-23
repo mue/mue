@@ -230,7 +230,6 @@
         "description": "Ustvarite bližnjico do drugih pogosto uporabljenih spletnih mest."
       },
       "hover": "Prikaži samo ob prehodu miške",
-      "notes": "Opombe",
       "refresh": {
         "description": "Izberite, kaj se osveži, ko kliknete gumb za osvežitev",
         "options": {
@@ -248,16 +247,16 @@
         "title": "Aplikacije"
       },
       "maximise": "Povečaj",
-      "notes": {
-        "placeholder": "Vnesite tukaj",
-        "title": "Opombe"
-      },
-      "refresh": "Osveži",
-      "todo": {
-        "empty": "Ni opravil",
-        "pin": "Pripni",
-        "title": "Opravila"
-      }
+      "pin": "Pripni",
+      "refresh": "Osveži"
+    }
+  },
+  "notes": {
+    "settings": {
+      "title": "Opombe"
+    },
+    "widget": {
+      "placeholder": "Vnesite tukaj"
     }
   },
   "quicklinks": {
@@ -504,6 +503,14 @@
     "quote_copied": "Citat kopiran",
     "stats_reset": "Statistika ponastavljena",
     "uninstalled": "Uspešno odstranjeno"
+  },
+  "todo": {
+    "settings": {
+      "title": "Opravila"
+    },
+    "widget": {
+      "empty": "Ni opravil"
+    }
   },
   "weather": {
     "settings": {

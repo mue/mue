@@ -9,6 +9,7 @@ import { uiStore } from '@/lib/ui';
 
 import { Greeting } from '@/features/greeting/greeting';
 import { Message } from '@/features/message/message';
+import { Notes } from '@/features/notes/notes';
 import { QuickLinks } from '@/features/quicklinks/quicklinks';
 import { Quote } from '@/features/quote/quote';
 import { Search } from '@/features/search/search';
@@ -24,6 +25,9 @@ import { widgetUndo } from '@/features/widgets/editor/undo';
 import type { WidgetItem, WidgetType } from '@/features/widgets/settings';
 
 const Weather = lazy(() => import('@/features/weather/weather'));
+const Todo = lazy(() =>
+  import('@/features/todo/todo').then((module) => ({ default: module.Todo })),
+);
 const Editor = lazy(() => import('@/features/widgets/editor/editor'));
 
 const components: Record<Exclude<WidgetType, 'group'>, ComponentType> = {
@@ -35,6 +39,8 @@ const components: Record<Exclude<WidgetType, 'group'>, ComponentType> = {
   date: DateWidget,
   message: Message,
   weather: Weather,
+  notes: Notes,
+  todo: Todo,
   embed: Embed,
 };
 

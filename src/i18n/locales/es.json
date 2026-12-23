@@ -204,7 +204,6 @@
   "navbar": {
     "settings": {
       "hover": "Solo mostrar al pasar el cursor",
-      "notes": "Notas",
       "refresh": {
         "description": "Elija qué se actualiza al pulsar el botón de actualización",
         "options": {
@@ -221,15 +220,15 @@
         "title": "Aplicaciones"
       },
       "maximise": "Ver",
-      "notes": {
-        "placeholder": "Escribe aquí",
-        "title": "Notas"
-      },
-      "refresh": "Recargar",
-      "todo": {
-        "empty": "Sin tareas",
-        "title": "Tareas"
-      }
+      "refresh": "Recargar"
+    }
+  },
+  "notes": {
+    "settings": {
+      "title": "Notas"
+    },
+    "widget": {
+      "placeholder": "Escribe aquí"
     }
   },
   "quicklinks": {
@@ -457,6 +456,14 @@
     "notes_copied": "Notas copiadas",
     "quote_copied": "Cita copiada",
     "uninstalled": "Desinstalado correctamente"
+  },
+  "todo": {
+    "settings": {
+      "title": "Tareas"
+    },
+    "widget": {
+      "empty": "Sin tareas"
+    }
   },
   "weather": {
     "settings": {

@@ -164,16 +164,16 @@
     },
     "widget": {
       "maximise": "বড় করুন",
-      "notes": {
-        "placeholder": "এখানে লিখুন",
-        "title": "মন্তব্য"
-      },
-      "refresh": "রিফ্রেশ",
-      "todo": {
-        "empty": "সব নেই",
-        "pin": "পিন",
-        "title": "সব"
-      }
+      "pin": "পিন",
+      "refresh": "রিফ্রেশ"
+    }
+  },
+  "notes": {
+    "settings": {
+      "title": "মন্তব্য"
+    },
+    "widget": {
+      "placeholder": "এখানে লিখুন"
     }
   },
   "quicklinks": {
@@ -313,6 +313,14 @@
         "minute_colour": "মিনিটের পাঠ্যের রঙ পরিবর্তন করুন",
         "title": "উল্লম্ব ঘড়ি"
       }
+    }
+  },
+  "todo": {
+    "settings": {
+      "title": "সব"
+    },
+    "widget": {
+      "empty": "সব নেই"
     }
   },
   "weather": {

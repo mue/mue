@@ -220,7 +220,6 @@
         "description": "Crie um atalho de seus outros sites comumente usados."
       },
       "hover": "Exibir apenas ao passar o mouse",
-      "notes": "Notas",
       "refresh": {
         "description": "Escolha o que é atualizado quando clica no botão de atualização",
         "options": {
@@ -237,16 +236,16 @@
         "title": "Aplicações"
       },
       "maximise": "Maximizar",
-      "notes": {
-        "placeholder": "Digite aqui",
-        "title": "Notas"
-      },
-      "refresh": "Atualizar",
-      "todo": {
-        "empty": "Sem Tarefas",
-        "pin": "Fixar",
-        "title": "Tarefas"
-      }
+      "pin": "Fixar",
+      "refresh": "Atualizar"
+    }
+  },
+  "notes": {
+    "settings": {
+      "title": "Notas"
+    },
+    "widget": {
+      "placeholder": "Digite aqui"
     }
   },
   "quicklinks": {
@@ -478,6 +477,14 @@
     "notes_copied": "Notas copiadas",
     "quote_copied": "Citação copiada",
     "uninstalled": "Removido com sucesso"
+  },
+  "todo": {
+    "settings": {
+      "title": "Tarefas"
+    },
+    "widget": {
+      "empty": "Sem Tarefas"
+    }
   },
   "weather": {
     "settings": {

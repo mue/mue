@@ -150,16 +150,16 @@
         "title": "Applicaties"
       },
       "maximise": "Weergave",
-      "notes": {
-        "placeholder": "Typ hier",
-        "title": "Notities"
-      },
-      "refresh": "Vernieuw",
-      "todo": {
-        "empty": "Geen taken",
-        "pin": "Vastzetten",
-        "title": "Taken"
-      }
+      "pin": "Vastzetten",
+      "refresh": "Vernieuw"
+    }
+  },
+  "notes": {
+    "settings": {
+      "title": "Notities"
+    },
+    "widget": {
+      "placeholder": "Typ hier"
     }
   },
   "quicklinks": {
@@ -305,6 +305,14 @@
     "no_storage": "Niet genoeg opslag",
     "quote_copied": "Het citaat is gekopieerd",
     "uninstalled": "Het verwijderen is voltooid"
+  },
+  "todo": {
+    "settings": {
+      "title": "Taken"
+    },
+    "widget": {
+      "empty": "Geen taken"
+    }
   },
   "weather": {
     "settings": {

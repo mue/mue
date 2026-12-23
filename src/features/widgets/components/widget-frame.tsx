@@ -4,15 +4,24 @@ import { navigate } from 'wouter/use-hash-location';
 
 import { useSetting, WidgetScope } from '@/lib/settings';
 
+import { NotesMenu } from '@/features/notes/notes-menu';
 import { QuoteMenu } from '@/features/quote/components/quote-menu';
 import { SearchMenu } from '@/features/search/search-menu';
+import { TodoMenu } from '@/features/todo/todo-menu';
 import { keepsBrowserMenu } from '@/features/widgets/api/browser-menu';
 import { besideNavbar, clearOfControls, placementStyle } from '@/features/widgets/api/geometry';
 import { columnOf, isSide } from '@/features/widgets/api/items';
 import { dragOffset } from '@/features/widgets/components/drag-offset';
 import { WidgetMenu } from '@/features/widgets/components/widget-menu';
 import { editorPath } from '@/features/widgets/editor/route';
-import type { WidgetItem } from '@/features/widgets/settings';
+import type { WidgetItem, WidgetType } from '@/features/widgets/settings';
+
+const MENUS: Partial<Record<WidgetType, ReactNode>> = {
+  notes: <NotesMenu />,
+  quote: <QuoteMenu />,
+  search: <SearchMenu />,
+  todo: <TodoMenu />,
+};
 
 type Props = { item: WidgetItem; editing: boolean; children: ReactNode };
 
@@ -25,11 +34,7 @@ export function WidgetFrame({ item, editing, children }: Props) {
 
   return (
     <WidgetScope value={id}>
-      <WidgetMenu
-        id={id}
-        onEdit={() => navigate(editorPath(id))}
-        actions={type === 'quote' ? <QuoteMenu /> : type === 'search' && <SearchMenu />}
-      >
+      <WidgetMenu id={id} onEdit={() => navigate(editorPath(id))} actions={MENUS[type]}>
         <div
           data-widget={id}
           data-sized={width === null ? undefined : true}

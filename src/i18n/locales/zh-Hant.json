@@ -82,16 +82,16 @@
         "empty": "找不到應用程式連結",
         "title": "應用程式"
       },
-      "notes": {
-        "placeholder": "在此輸入",
-        "title": "筆記"
-      },
-      "refresh": "重新整理",
-      "todo": {
-        "empty": "無待辦事項",
-        "pin": "釘選",
-        "title": "待辦事項"
-      }
+      "pin": "釘選",
+      "refresh": "重新整理"
+    }
+  },
+  "notes": {
+    "settings": {
+      "title": "筆記"
+    },
+    "widget": {
+      "placeholder": "在此輸入"
     }
   },
   "quicklinks": {
@@ -163,6 +163,14 @@
         "second_colour": "變更秒文字顏色",
         "title": "垂直時鐘"
       }
+    }
+  },
+  "todo": {
+    "settings": {
+      "title": "待辦事項"
+    },
+    "widget": {
+      "empty": "無待辦事項"
     }
   },
   "weather": {

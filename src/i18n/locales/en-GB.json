@@ -459,9 +459,8 @@
       "apps": {
         "description": "Create a shortcut of your other commonly used websites."
       },
-      "description": "Notes, todo, apps, refresh and full page view",
+      "description": "Apps, refresh and full page view",
       "hover": "Only display on hover",
-      "notes": "Notes",
       "refresh": {
         "description": "Choose what is refreshed when you click the refresh button",
         "options": {
@@ -480,31 +479,25 @@
       },
       "maximise": "Maximise",
       "menu": {
-        "clear_completed": "Clear completed",
-        "clear_notes": "Clear notes",
-        "copy_notes": "Copy notes",
         "new_background": "New background",
         "new_both": "New quote and background",
         "new_quote": "New quote",
         "reload": "Reload page",
         "settings": "Navbar settings"
       },
-      "notes": {
-        "export_filename": "mue-notes.txt",
-        "placeholder": "Type here",
-        "title": "Notes"
-      },
-      "refresh": "Refresh",
-      "todo": {
-        "add": "Add a todo",
-        "done": "Done",
-        "empty": "No todos",
-        "pin": "Pin",
-        "remaining_one": "{count} left",
-        "remaining_other": "{count} left",
-        "reorder": "Reorder",
-        "title": "Todo"
-      }
+      "pin": "Pin",
+      "refresh": "Refresh"
+    }
+  },
+  "notes": {
+    "settings": {
+      "title": "Notes"
+    },
+    "widget": {
+      "clear": "Clear notes",
+      "copy": "Copy notes",
+      "export_filename": "mue-notes.txt",
+      "placeholder": "Type here"
     }
   },
   "quicklinks": {
@@ -1059,6 +1052,20 @@
     "todo_cleared": "Completed todos cleared",
     "uninstalled": "Successfully removed",
     "uninstalled_all": "Removed all addons"
+  },
+  "todo": {
+    "settings": {
+      "title": "Todo"
+    },
+    "widget": {
+      "add": "Add a todo",
+      "clear_completed": "Clear completed",
+      "done": "Done",
+      "empty": "No todos",
+      "remaining_one": "{count} left",
+      "remaining_other": "{count} left",
+      "reorder": "Reorder"
+    }
   },
   "weather": {
     "settings": {

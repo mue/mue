@@ -36,6 +36,9 @@ export const anchorOf = (item: WidgetItem) => {
 export const isPrimary = (type: WidgetType): type is PrimaryType =>
   type !== 'embed' && type !== 'group';
 
+export const isCard = (type: WidgetType): type is 'notes' | 'todo' =>
+  type === 'notes' || type === 'todo';
+
 export const inColumn = (items: WidgetItem[], column: string) => {
   return items.filter((item) => item.position === null && columnOf(item) === column);
 };
@@ -59,6 +62,8 @@ export function useShownWidgets() {
     date: useSetting('date.enabled'),
     message: useSetting('message.enabled'),
     weather: useSetting('weather.enabled'),
+    notes: useSetting('notes.enabled'),
+    todo: useSetting('todo.enabled'),
   };
 
   const shown = JSON.stringify(enabled);
@@ -95,15 +100,29 @@ function createCopy(type: WidgetType, settings: object): WidgetItem {
   };
 }
 
+const defaultItem = (type: PrimaryType) => schema.widgets.items.find(({ id }) => id === type)!;
+
 export function addWidget(type: WidgetType) {
   const primary = items().find((item) => item.id === type);
+
+  if (!primary && isPrimary(type)) {
+    save([...items(), defaultItem(type)]);
+    setEnabled(type, true);
+    return type;
+  }
 
   if (primary && isPrimary(type) && !isShown(settingsStore.getState(), primary)) {
     setEnabled(type, true);
     return primary.id;
   }
 
-  const copy = createCopy(type, schema[type]);
+  const others = items().filter((item) => item.type === type).length;
+  const start = isCard(type) ? defaultItem(type).position : null;
+
+  const copy = {
+    ...createCopy(type, schema[type]),
+    position: start && { ...start, y: start.y + 48 * others },
+  };
 
   save([...items(), copy]);
   return copy.id;

@@ -6,7 +6,9 @@ export type PrimaryType =
   | 'quote'
   | 'date'
   | 'message'
-  | 'weather';
+  | 'weather'
+  | 'notes'
+  | 'todo';
 
 export type WidgetType = PrimaryType | 'embed' | 'group';
 
@@ -57,6 +59,8 @@ export const widgetSettings = {
     primary('date'),
     primary('message'),
     primary('weather', { anchor: 'bottom-right', x: 16, y: 16 }),
+    primary('notes', { anchor: 'top-right', x: 16, y: 80 }),
+    primary('todo', { anchor: 'top-left', x: 16, y: 80 }),
   ],
   push: true,
   controls: {

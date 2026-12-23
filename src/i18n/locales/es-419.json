@@ -180,7 +180,6 @@
   "navbar": {
     "settings": {
       "hover": "Solo mostrar al pasar el cursor",
-      "notes": "Notas",
       "refresh": {
         "options": {
           "none": "Ninguno",
@@ -192,11 +191,15 @@
     },
     "widget": {
       "maximise": "Ver",
-      "notes": {
-        "placeholder": "Escribe aquí",
-        "title": "Notas"
-      },
       "refresh": "Recargar"
+    }
+  },
+  "notes": {
+    "settings": {
+      "title": "Notas"
+    },
+    "widget": {
+      "placeholder": "Escribe aquí"
     }
   },
   "quicklinks": {

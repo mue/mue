@@ -1,14 +1,15 @@
 import { cn } from 'cn';
-import { CheckIcon, GripVerticalIcon, ListChecksIcon, PlusIcon, Trash2Icon } from 'lucide-react';
+import { CheckIcon, GripVerticalIcon, PlusIcon, Trash2Icon } from 'lucide-react';
 import { useRef, useState, type FormEvent } from 'react';
-import TextareaAutosize from 'react-textarea-autosize';
 
+import { GlassAction } from '@/components/ui/glass-action';
+import { GrowingTextarea } from '@/components/ui/growing-textarea';
 import { Sortable, useSortableItem } from '@/components/ui/sortable';
 import { useT } from '@/lib/i18n';
-import { setSetting, useSetting } from '@/lib/settings';
+import { useSetting, useSettingActions } from '@/lib/settings';
 
-import { NavbarPopup, PopupAction, popupEmpty } from '@/features/navbar/components/navbar-popup';
-import type { Todo as TodoItem } from '@/features/navbar/settings';
+import type { TodoItem } from '@/features/todo/settings';
+import { WidgetCard } from '@/features/widgets/components/widget-card';
 
 const rowAction =
   'opacity-0 transition-[color,background-color,opacity] group-focus-within/todo:opacity-100 group-hover/todo:opacity-100 pointer-coarse:opacity-100';
@@ -33,7 +34,7 @@ function TodoRow({ id, todo, onChange, onRemove }: RowProps) {
         type="button"
         role="checkbox"
         aria-checked={todo.done}
-        aria-label={todo.value || t('navbar.widget.todo.done')}
+        aria-label={todo.value || t('todo.widget.done')}
         className="grid size-8 shrink-0 cursor-pointer place-items-center rounded-(--radius-control) border-0 bg-transparent p-0 focus-visible:ring-2 focus-visible:ring-glass-foreground"
         onClick={() => onChange({ done: !todo.done })}
       >
@@ -49,8 +50,8 @@ function TodoRow({ id, todo, onChange, onRemove }: RowProps) {
         </span>
       </button>
 
-      <TextareaAutosize
-        aria-label={t('navbar.widget.todo.title')}
+      <GrowingTextarea
+        aria-label={t('todo.settings.title')}
         className={cn(
           'min-w-0 flex-1 resize-none border-0 bg-transparent px-1 py-1.5 text-[14px] leading-5 text-glass-foreground',
           todo.done && 'text-glass-muted line-through',
@@ -61,14 +62,14 @@ function TodoRow({ id, todo, onChange, onRemove }: RowProps) {
         minRows={1}
       />
 
-      <PopupAction label={t('common.actions.remove')} className={rowAction} onClick={onRemove}>
+      <GlassAction label={t('common.actions.remove')} className={rowAction} onClick={onRemove}>
         <Trash2Icon />
-      </PopupAction>
+      </GlassAction>
 
       <button
         type="button"
         {...handle}
-        aria-label={t('navbar.widget.todo.reorder')}
+        aria-label={t('todo.widget.reorder')}
         className={cn(
           'todo-drag-handle grid h-8 w-6 shrink-0 cursor-grab touch-none place-items-center rounded-(--radius-control) border-0 bg-transparent p-0 text-[16px] text-glass-muted focus-visible:ring-2 focus-visible:ring-glass-foreground',
           rowAction,
@@ -82,15 +83,18 @@ function TodoRow({ id, todo, onChange, onRemove }: RowProps) {
 
 export function Todo() {
   const t = useT();
-  const todo = useSetting('navbar.todo.items');
+  const todo = useSetting('todo.items');
+  const name = useSetting('todo.name');
+  const zoom = useSetting('todo.zoom');
+  const { setSetting } = useSettingActions();
 
   const [draft, setDraft] = useState('');
   const list = useRef<HTMLDivElement>(null);
 
   const remaining = todo.filter((item) => !item.done).length;
-  const addLabel = t('navbar.widget.todo.add');
+  const addLabel = t('todo.widget.add');
 
-  const update = (next: TodoItem[]) => setSetting('navbar.todo.items', next);
+  const update = (next: TodoItem[]) => setSetting('todo.items', next);
 
   const change = (index: number, value: Partial<TodoItem>) => {
     update(todo.map((item, i) => (i === index ? { ...item, ...value } : item)));
@@ -112,18 +116,18 @@ export function Todo() {
   };
 
   return (
-    <NavbarPopup
-      name="todo"
-      icon={ListChecksIcon}
-      label={t('navbar.widget.todo.title')}
-      subtitle={
-        todo.length > 0 ? t('navbar.widget.todo.remaining', { count: remaining }) : undefined
-      }
+    <WidgetCard
+      title={name || t('todo.settings.title')}
+      zoom={zoom}
+      className="notesContainer todoContainer"
+      subtitle={todo.length > 0 ? t('todo.widget.remaining', { count: remaining }) : undefined}
     >
       {todo.length === 0 ? (
-        <p className={popupEmpty}>{t('navbar.widget.todo.empty')}</p>
+        <p className="m-0 px-4 py-6 text-center text-[14px] text-glass-muted select-none">
+          {t('todo.widget.empty')}
+        </p>
       ) : (
-        <div ref={list} className="max-h-[55vh] overflow-x-hidden overflow-y-auto px-2 pb-2">
+        <div ref={list} className="max-h-[45vh] overflow-x-hidden overflow-y-auto px-2 pb-2">
           <Sortable items={todo} getId={(_, index) => index} onChange={update}>
             {todo.map((item, index) => (
               <TodoRow
@@ -151,10 +155,10 @@ export function Todo() {
           onChange={(event) => setDraft(event.target.value)}
         />
 
-        <PopupAction type="submit" label={t('common.actions.add')} disabled={!draft.trim()}>
+        <GlassAction type="submit" label={t('common.actions.add')} disabled={!draft.trim()}>
           <PlusIcon />
-        </PopupAction>
+        </GlassAction>
       </form>
-    </NavbarPopup>
+    </WidgetCard>
   );
 }

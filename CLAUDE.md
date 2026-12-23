@@ -103,7 +103,7 @@ A second Zustand store, not persisted, for one-off requests between components: 
 
 ### Features (`src/features/`)
 
-Widgets: background, greeting, message, navbar, quicklinks, quote, search, time, weather. App features: main-modal (the modal shell and sidebar), settings (the settings view, its sections and import/export), marketplace (discover, library, pack install), stats, welcome, widgets (widget layout, copies, embeds and the layout editor).
+Widgets: background, greeting, message, navbar, notes, quicklinks, quote, search, time, todo, weather. App features: main-modal (the modal shell and sidebar), settings (the settings view, its sections and import/export), marketplace (discover, library, pack install), stats, welcome, widgets (widget layout, copies, embeds and the layout editor).
 
 ```
 feature/

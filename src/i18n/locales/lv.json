@@ -230,7 +230,6 @@
         "description": "Izveidojiet saīsni uz citām bieži lietotajām vietnēm."
       },
       "hover": "Rādīt tikai, kad kursors ir virs",
-      "notes": "Piezīmes",
       "refresh": {
         "description": "Izvēlieties, kas tiek atsvaidzināts, kad noklikšķināt uz atsvaidzināšanas pogas",
         "options": {
@@ -248,16 +247,16 @@
         "title": "Lietotnes"
       },
       "maximise": "Maksimizēt",
-      "notes": {
-        "placeholder": "Rakstiet šeit",
-        "title": "Piezīmes"
-      },
-      "refresh": "Atsvaidzināt",
-      "todo": {
-        "empty": "Nav darāmo lietu",
-        "pin": "Piespraust",
-        "title": "Darāmo lietu saraksts"
-      }
+      "pin": "Piespraust",
+      "refresh": "Atsvaidzināt"
+    }
+  },
+  "notes": {
+    "settings": {
+      "title": "Piezīmes"
+    },
+    "widget": {
+      "placeholder": "Rakstiet šeit"
     }
   },
   "quicklinks": {
@@ -504,6 +503,14 @@
     "quote_copied": "Citāts nokopēts",
     "stats_reset": "Statistika atiestatīta",
     "uninstalled": "Veiksmīgi noņemts"
+  },
+  "todo": {
+    "settings": {
+      "title": "Darāmo lietu saraksts"
+    },
+    "widget": {
+      "empty": "Nav darāmo lietu"
+    }
   },
   "weather": {
     "settings": {

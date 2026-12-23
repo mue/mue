@@ -230,7 +230,6 @@
         "description": "Digər tez-tez istifadə etdiyiniz veb saytların qısayolunu yaradın."
       },
       "hover": "Yalnız üzərində dayandıqda göstər",
-      "notes": "Qeydlər",
       "refresh": {
         "description": "Yenilə düyməsinə kliklədiyiniz zaman nəyi yeniləmək istədiyinizi seçin",
         "options": {
@@ -248,16 +247,16 @@
         "title": "Tətbiqlər"
       },
       "maximise": "Maksimallaşdır",
-      "notes": {
-        "placeholder": "Buraya yazın",
-        "title": "Qeydlər"
-      },
-      "refresh": "Yenilə",
-      "todo": {
-        "empty": "Ediləcək tapşırıq yoxdur",
-        "pin": "Sancaqla",
-        "title": "Ediləcək"
-      }
+      "pin": "Sancaqla",
+      "refresh": "Yenilə"
+    }
+  },
+  "notes": {
+    "settings": {
+      "title": "Qeydlər"
+    },
+    "widget": {
+      "placeholder": "Buraya yazın"
     }
   },
   "quicklinks": {
@@ -504,6 +503,14 @@
     "quote_copied": "Sitat kopyalandı",
     "stats_reset": "Statistikalar sıfırlandı",
     "uninstalled": "Uğurla silindi"
+  },
+  "todo": {
+    "settings": {
+      "title": "Ediləcək"
+    },
+    "widget": {
+      "empty": "Ediləcək tapşırıq yoxdur"
+    }
   },
   "weather": {
     "settings": {

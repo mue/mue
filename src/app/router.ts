@@ -30,6 +30,8 @@ const WIDGET_SECTIONS = [
   'message',
   'search',
   'weather',
+  'notes',
+  'todo',
 ];
 
 const SETTINGS_SECTIONS = ['widgets', 'background', 'appearance', 'general', 'stats', 'about'];

@@ -230,7 +230,6 @@
         "description": "Loo otsetee oma teistele sageli kasutatavatele veebisaitidele."
       },
       "hover": "Kuva ainult hiirega üle liikudes",
-      "notes": "Märkmed",
       "refresh": {
         "description": "Vali, mida värskendatakse, kui klõpsad värskendamisnuppu",
         "options": {
@@ -248,16 +247,16 @@
         "title": "Rakendused"
       },
       "maximise": "Suurenda",
-      "notes": {
-        "placeholder": "Kirjuta siia",
-        "title": "Märkmed"
-      },
-      "refresh": "Värskenda",
-      "todo": {
-        "empty": "Ülesandeid pole",
-        "pin": "Kinnita",
-        "title": "Ülesanded"
-      }
+      "pin": "Kinnita",
+      "refresh": "Värskenda"
+    }
+  },
+  "notes": {
+    "settings": {
+      "title": "Märkmed"
+    },
+    "widget": {
+      "placeholder": "Kirjuta siia"
     }
   },
   "quicklinks": {
@@ -504,6 +503,14 @@
     "quote_copied": "Tsitaat kopeeritud",
     "stats_reset": "Statistika lähtestatud",
     "uninstalled": "Edukalt eemaldatud"
+  },
+  "todo": {
+    "settings": {
+      "title": "Ülesanded"
+    },
+    "widget": {
+      "empty": "Ülesandeid pole"
+    }
   },
   "weather": {
     "settings": {

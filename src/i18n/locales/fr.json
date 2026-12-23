@@ -237,15 +237,13 @@
         "title": "Applications"
       },
       "maximise": "Agrandir",
-      "notes": {
-        "placeholder": "Tapez ici"
-      },
-      "refresh": "Rafraîchir",
-      "todo": {
-        "empty": "Aucune tâche",
-        "pin": "Épingler",
-        "title": "À faire"
-      }
+      "pin": "Épingler",
+      "refresh": "Rafraîchir"
+    }
+  },
+  "notes": {
+    "widget": {
+      "placeholder": "Tapez ici"
     }
   },
   "quicklinks": {
@@ -489,6 +487,14 @@
     "quote_copied": "Citation copiée",
     "stats_reset": "Statistiques réinitialisées",
     "uninstalled": "Supprimé avec succès"
+  },
+  "todo": {
+    "settings": {
+      "title": "À faire"
+    },
+    "widget": {
+      "empty": "Aucune tâche"
+    }
   },
   "weather": {
     "settings": {

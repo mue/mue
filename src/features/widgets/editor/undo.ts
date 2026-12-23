@@ -12,6 +12,8 @@ const SECTIONS = [
   'quote',
   'message',
   'weather',
+  'notes',
+  'todo',
 ] as const satisfies (keyof Settings)[];
 
 type Snapshot = Pick<Settings, (typeof SECTIONS)[number]>;

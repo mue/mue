@@ -165,7 +165,6 @@
         "description": "Buat sebuah pintasan untuk situs yang umum kamu gunakan lainnya."
       },
       "hover": "Tampilkan ketika hover",
-      "notes": "Catatan",
       "refresh": {
         "options": {
           "none": "Nonaktif",
@@ -180,16 +179,16 @@
         "title": "Aplikasi"
       },
       "maximise": "Layar Penuh",
-      "notes": {
-        "placeholder": "Ketik di sini",
-        "title": "Catatan"
-      },
-      "refresh": "Muat Ulang",
-      "todo": {
-        "empty": "Tidak ada Tugas",
-        "pin": "Sematkan",
-        "title": "Tugas"
-      }
+      "pin": "Sematkan",
+      "refresh": "Muat Ulang"
+    }
+  },
+  "notes": {
+    "settings": {
+      "title": "Catatan"
+    },
+    "widget": {
+      "placeholder": "Ketik di sini"
     }
   },
   "quicklinks": {
@@ -361,6 +360,14 @@
     "notes_copied": "Berhasil menyalin catatan",
     "quote_copied": "Berhasil menyalin kutipan",
     "uninstalled": "Berhasil menghapus"
+  },
+  "todo": {
+    "settings": {
+      "title": "Tugas"
+    },
+    "widget": {
+      "empty": "Tidak ada Tugas"
+    }
   },
   "weather": {
     "settings": {

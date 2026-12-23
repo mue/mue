@@ -3,7 +3,13 @@ import { toast } from 'sonner';
 import { useT } from '@/lib/i18n';
 
 import { postEvent } from '@/features/stats/api/stats';
-import { addWidget, duplicateWidget, findWidget, removeWidget } from '@/features/widgets/api/items';
+import {
+  addWidget,
+  duplicateWidget,
+  findWidget,
+  isCard,
+  removeWidget,
+} from '@/features/widgets/api/items';
 import { findSpace } from '@/features/widgets/editor/push';
 import type { WidgetType } from '@/features/widgets/settings';
 import { useWidgetNames } from '@/features/widgets/widget-types';
@@ -14,6 +20,10 @@ export function useWidgetActions() {
 
   const add = (type: WidgetType) => {
     const id = addWidget(type);
+
+    if (isCard(type)) {
+      findSpace(id);
+    }
 
     postEvent('setting', `${type}.enabled enabled`);
     return id;

@@ -230,7 +230,6 @@
         "description": "Tez-tez istifadə etdiyiniz digər veb saytların qısa yolunu yaradın."
       },
       "hover": "Yalnız hover zamanı göstər",
-      "notes": "Qeydlər",
       "refresh": {
         "description": "Yenilə düyməsini kliklədiyiniz zaman nəyin yenilənəcəyini seçin",
         "options": {
@@ -248,16 +247,16 @@
         "title": "Tətbiqlər"
       },
       "maximise": "Maksimallaşdır",
-      "notes": {
-        "placeholder": "Buraya yazın",
-        "title": "Qeydlər"
-      },
-      "refresh": "Yenilə",
-      "todo": {
-        "empty": "Görüləcək iş yoxdur",
-        "pin": "Sanca",
-        "title": "Görüləcək İşlər"
-      }
+      "pin": "Sanca",
+      "refresh": "Yenilə"
+    }
+  },
+  "notes": {
+    "settings": {
+      "title": "Qeydlər"
+    },
+    "widget": {
+      "placeholder": "Buraya yazın"
     }
   },
   "quicklinks": {
@@ -504,6 +503,14 @@
     "quote_copied": "Sitat kopyalandı",
     "stats_reset": "Statistikalar sıfırlandı",
     "uninstalled": "Uğurla silindi"
+  },
+  "todo": {
+    "settings": {
+      "title": "Görüləcək İşlər"
+    },
+    "widget": {
+      "empty": "Görüləcək iş yoxdur"
+    }
   },
   "weather": {
     "settings": {

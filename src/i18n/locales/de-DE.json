@@ -214,7 +214,6 @@
         "description": "Erstellen Sie eine Verknüpfung Ihrer anderen häufig verwendeten Websites."
       },
       "hover": "Nur beim Hovern anzeigen",
-      "notes": "Notizen",
       "refresh": {
         "description": "Wählen Sie aus, was aktualisiert werden soll, wenn Sie auf die Schaltfläche \"Aktualisieren\" klicken",
         "options": {
@@ -230,16 +229,16 @@
         "empty": "Keine App Links gefunden"
       },
       "maximise": "Vollbild",
-      "notes": {
-        "placeholder": "Hier eingeben",
-        "title": "Notizen"
-      },
-      "refresh": "Neuladen",
-      "todo": {
-        "empty": "Keine Todos",
-        "pin": "Pinn",
-        "title": "Machen"
-      }
+      "pin": "Pinn",
+      "refresh": "Neuladen"
+    }
+  },
+  "notes": {
+    "settings": {
+      "title": "Notizen"
+    },
+    "widget": {
+      "placeholder": "Hier eingeben"
     }
   },
   "quicklinks": {
@@ -470,6 +469,14 @@
     "notes_copied": "Kopierte notizen",
     "quote_copied": "Kopierte zitate",
     "uninstalled": "Erfolgreich entfernt"
+  },
+  "todo": {
+    "settings": {
+      "title": "Machen"
+    },
+    "widget": {
+      "empty": "Keine Todos"
+    }
   },
   "weather": {
     "settings": {

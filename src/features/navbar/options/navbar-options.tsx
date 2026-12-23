@@ -1,11 +1,4 @@
-import {
-  ClipboardListIcon,
-  LayoutGridIcon,
-  ListChecksIcon,
-  MaximizeIcon,
-  MoveIcon,
-  RefreshCwIcon,
-} from 'lucide-react';
+import { LayoutGridIcon, MaximizeIcon, MoveIcon, RefreshCwIcon } from 'lucide-react';
 import { navigate } from 'wouter/use-hash-location';
 
 import { Dropdown } from '@/components/settings/controls/dropdown';
@@ -25,8 +18,6 @@ import { editorPath } from '@/features/widgets/editor/route';
 export function NavbarOptions() {
   const t = useT();
   const maximise = useSetting('navbar.maximise');
-  const notes = useSetting('navbar.notes.enabled');
-  const todo = useSetting('navbar.todo.enabled');
   const apps = useSetting('navbar.apps.enabled');
   const refresh = useSetting('navbar.refresh');
 
@@ -37,8 +28,6 @@ export function NavbarOptions() {
 
   const icons = [
     maximise && <MaximizeIcon key="maximise" />,
-    notes && <ClipboardListIcon key="notes" />,
-    todo && <ListChecksIcon key="todo" />,
     apps && <LayoutGridIcon key="apps" />,
     refresh && <RefreshCwIcon key="refresh" />,
   ].filter(Boolean);
@@ -62,18 +51,6 @@ export function NavbarOptions() {
           name="navbar.maximise"
           icon={<MaximizeIcon />}
           title={t('navbar.widget.maximise')}
-        />
-
-        <SwitchRow
-          name="navbar.notes.enabled"
-          icon={<ClipboardListIcon />}
-          title={t('navbar.settings.notes')}
-        />
-
-        <SwitchRow
-          name="navbar.todo.enabled"
-          icon={<ListChecksIcon />}
-          title={t('navbar.widget.todo.title')}
         />
 
         <SwitchRow

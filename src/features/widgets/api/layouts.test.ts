@@ -49,7 +49,9 @@ describe('resetting the layout', () => {
 
     resetLayout();
 
-    expect(getSetting('widgets.items').slice(0, 8)).toEqual(schema.widgets.items);
+    expect(getSetting('widgets.items').slice(0, schema.widgets.items.length)).toEqual(
+      schema.widgets.items,
+    );
     expect(getSetting('widgets.controls')).toEqual(schema.widgets.controls);
     expect(getSetting('time.zoom')).toBe(100);
     expect(getSetting('time.zoom', clock)).toBe(100);

@@ -4,41 +4,22 @@ import { Popover } from 'radix-ui';
 import {
   useRef,
   useState,
-  type ComponentProps,
   type FocusEvent,
   type KeyboardEvent,
   type MouseEvent,
   type ReactNode,
 } from 'react';
 
-import { glassIconButton } from '@/components/classes';
-import { Hint } from '@/components/ui/hint';
+import { GlassAction } from '@/components/ui/glass-action';
 import { useT } from '@/lib/i18n';
 import { setSetting, useSetting } from '@/lib/settings';
 
 import { useNavbarButton } from '@/features/navbar/components/navbar-button';
 import { postEvent } from '@/features/stats/api/stats';
 
-const PIN_EVENTS = { notes: 'Notes pin', todo: 'Todo pin', apps: 'Apps pin' };
+const PIN_EVENTS = { apps: 'Apps pin' };
 
 export const popupEmpty = 'm-0 px-4 py-8 text-center text-[14px] text-glass-muted select-none';
-
-export function PopupAction({
-  label,
-  className,
-  ...props
-}: { label: string } & ComponentProps<'button'>) {
-  return (
-    <Hint label={label}>
-      <button
-        type="button"
-        aria-label={label}
-        className={cn(glassIconButton, className)}
-        {...props}
-      />
-    </Hint>
-  );
-}
 
 function isTyping(container: HTMLElement) {
   const active = document.activeElement;
@@ -154,14 +135,14 @@ export function NavbarPopup({
 
               {actions}
 
-              <PopupAction
-                label={t('navbar.widget.todo.pin')}
+              <GlassAction
+                label={t('navbar.widget.pin')}
                 aria-pressed={pinned}
                 className={cn(pinned && 'text-brand-ink hover:text-brand-ink [&_svg]:fill-current')}
                 onClick={pin}
               >
                 <PinIcon />
-              </PopupAction>
+              </GlassAction>
             </div>
 
             {children}

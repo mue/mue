@@ -27,6 +27,10 @@ const components = {
   weather: lazyPage(() =>
     import('@/features/weather/options/weather-options').then((m) => m.WeatherOptions),
   ),
+  notes: lazyPage(() =>
+    import('@/features/notes/options/notes-options').then((m) => m.NotesOptions),
+  ),
+  todo: lazyPage(() => import('@/features/todo/options/todo-options').then((m) => m.TodoOptions)),
   group: lazyPage(() =>
     import('@/features/widgets/options/group-options').then((m) => m.GroupOptions),
   ),

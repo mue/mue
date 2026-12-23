@@ -231,7 +231,6 @@
         "description": "إنشاء اختصارات لمواقعك الأخرى المستخدمة بشكل متكرر."
       },
       "hover": "العرض عند التمرير",
-      "notes": "الملاحظات",
       "refresh": {
         "description": "اختر ما يتم تحديثه عند النقر على زر التحديث",
         "options": {
@@ -249,16 +248,16 @@
         "title": "التطبيقات"
       },
       "maximise": "التكبير",
-      "notes": {
-        "placeholder": "اكتب هنا",
-        "title": "الملاحظات"
-      },
-      "refresh": "تحديث",
-      "todo": {
-        "empty": "لا توجد مهام",
-        "pin": "تثبيت",
-        "title": "المهام"
-      }
+      "pin": "تثبيت",
+      "refresh": "تحديث"
+    }
+  },
+  "notes": {
+    "settings": {
+      "title": "الملاحظات"
+    },
+    "widget": {
+      "placeholder": "اكتب هنا"
     }
   },
   "quicklinks": {
@@ -507,6 +506,14 @@
     "quote_copied": "تم نسخ الاقتباس",
     "stats_reset": "تم إعادة تعيين الإحصائيات",
     "uninstalled": "تم الإزالة بنجاح"
+  },
+  "todo": {
+    "settings": {
+      "title": "المهام"
+    },
+    "widget": {
+      "empty": "لا توجد مهام"
+    }
   },
   "weather": {
     "settings": {

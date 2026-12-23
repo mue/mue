@@ -206,7 +206,6 @@
   },
   "navbar": {
     "settings": {
-      "notes": "便签",
       "refresh": {
         "options": {
           "none": "不显示",
@@ -222,16 +221,16 @@
         "title": "应用"
       },
       "maximise": "仅显示背景",
-      "notes": {
-        "placeholder": "请键入内容",
-        "title": "便签"
-      },
-      "refresh": "刷新",
-      "todo": {
-        "empty": "未找到任务",
-        "pin": "固定",
-        "title": "计划任务"
-      }
+      "pin": "固定",
+      "refresh": "刷新"
+    }
+  },
+  "notes": {
+    "settings": {
+      "title": "便签"
+    },
+    "widget": {
+      "placeholder": "请键入内容"
     }
   },
   "quicklinks": {
@@ -426,6 +425,14 @@
     "notes_copied": "便签已复制",
     "quote_copied": "名言已复制",
     "uninstalled": "卸载成功"
+  },
+  "todo": {
+    "settings": {
+      "title": "计划任务"
+    },
+    "widget": {
+      "empty": "未找到任务"
+    }
   },
   "weather": {
     "settings": {

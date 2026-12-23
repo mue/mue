@@ -7,7 +7,7 @@ test('says when a site refuses to be embedded', async ({ page }) => {
     return route.fulfill({ contentType: 'text/html', body: '<h1>The site</h1>' });
   });
 
-  await openWith(page, { ...ready, offlineMode: 'false' }, '#/edit');
+  await openWith(page, { ...ready, offlineMode: 'false' }, '');
 
   await page.route('**/embed-check', (route) => {
     return route.fulfill({
@@ -16,8 +16,9 @@ test('says when a site refuses to be embedded', async ({ page }) => {
     });
   });
 
-  await page.getByRole('button', { name: 'Add a widget' }).click();
-  await page.getByRole('button', { name: 'Embed', exact: true }).click();
+  await page.locator('[data-page]').click({ button: 'right', position: { x: 300, y: 200 } });
+  await page.getByRole('menuitem', { name: 'Add a widget' }).click();
+  await page.getByRole('menuitem', { name: 'Embed', exact: true }).click();
 
   const address = page.getByRole('textbox', { name: 'Website address' });
 

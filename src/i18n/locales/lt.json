@@ -230,7 +230,6 @@
         "description": "Sukurkite nuorodas į kitas dažnai naudojamas svetaines."
       },
       "hover": "Rodyti tik užvedus pelę",
-      "notes": "Užrašai",
       "refresh": {
         "description": "Pasirinkite, kas atnaujinama, kai spaudžiate atnaujinimo mygtuką",
         "options": {
@@ -248,16 +247,16 @@
         "title": "Programos"
       },
       "maximise": "Padidinti",
-      "notes": {
-        "placeholder": "Rašykite čia",
-        "title": "Užrašai"
-      },
-      "refresh": "Atnaujinti",
-      "todo": {
-        "empty": "Nėra užduočių",
-        "pin": "Prisegti",
-        "title": "Užduotys"
-      }
+      "pin": "Prisegti",
+      "refresh": "Atnaujinti"
+    }
+  },
+  "notes": {
+    "settings": {
+      "title": "Užrašai"
+    },
+    "widget": {
+      "placeholder": "Rašykite čia"
     }
   },
   "quicklinks": {
@@ -504,6 +503,14 @@
     "quote_copied": "Citata nukopijuota",
     "stats_reset": "Statistika atstatyta",
     "uninstalled": "Sėkmingai pašalinta"
+  },
+  "todo": {
+    "settings": {
+      "title": "Užduotys"
+    },
+    "widget": {
+      "empty": "Nėra užduočių"
+    }
   },
   "weather": {
     "settings": {

@@ -4,7 +4,6 @@ import { openWith, ready } from './helpers';
 
 const home = {
   ...ready,
-  notesEnabled: 'true',
   navbarHover: 'false',
   searchBar: 'true',
   view: 'true',
@@ -41,12 +40,46 @@ test('types into the search bar', async ({ page }) => {
   await expect(page.locator('#searchtext')).toHaveValue('Playwright search');
 });
 
-test('keeps notes across reloads', async ({ page }) => {
-  await page.getByRole('button', { name: 'Notes' }).click();
-  await page.locator('.notesContainer textarea').fill('A note');
+test('keeps separate notes across reloads', async ({ page }) => {
+  const notes = page.locator('#widgets').getByRole('textbox', { name: 'Notes' });
+
+  const add = async (name: string) => {
+    await page.locator('[data-page]').click({ button: 'right', position: { x: 300, y: 200 } });
+    await page.getByRole('menuitem', { name: 'Add a widget' }).click();
+    await page.getByRole('menuitem', { name, exact: true }).click();
+  };
+
+  await add('Notes');
+  await notes.fill('First note');
+  await add('Notes');
+  await expect(notes).toHaveCount(2);
+  await notes.last().fill('Second note');
   await page.reload();
-  await page.getByRole('button', { name: 'Notes' }).click();
-  await expect(page.locator('.notesContainer textarea')).toHaveValue('A note');
+  await expect(notes.first()).toHaveValue('First note');
+  await expect(notes.last()).toHaveValue('Second note');
+});
+
+test('ticks off todos and clears the finished ones', async ({ page }) => {
+  await page.locator('[data-page]').click({ button: 'right', position: { x: 300, y: 200 } });
+  await page.getByRole('menuitem', { name: 'Add a widget' }).click();
+  await page.getByRole('menuitem', { name: 'Todo', exact: true }).click();
+
+  const todo = page.getByRole('region', { name: 'Todo' });
+  const draft = todo.getByRole('textbox', { name: 'Add a todo' });
+
+  for (const item of ['Milk', 'Bread']) {
+    await draft.fill(item);
+    await draft.press('Enter');
+  }
+
+  await todo.getByRole('checkbox', { name: 'Milk' }).click();
+  await expect(todo).toContainText('1 left');
+  await page.reload();
+  await expect(todo.getByRole('checkbox', { name: 'Milk' })).toBeChecked();
+
+  await todo.getByText('1 left').click({ button: 'right' });
+  await page.getByRole('menuitem', { name: 'Clear completed' }).click();
+  await expect(todo.getByRole('checkbox')).toHaveCount(1);
 });
 
 test('maximises and restores the background', async ({ page }) => {

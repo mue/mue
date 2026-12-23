@@ -231,7 +231,6 @@
         "description": "Sık kullandığınız diğer web sitelerinin kısayollarını oluşturun."
       },
       "hover": "Yalnızca fareyle üzerine gelindiğinde göster.",
-      "notes": "Notlar",
       "refresh": {
         "description": "Yenile düğmesine tıkladığınızda yenilenecek öğeleri seçin.",
         "options": {
@@ -249,16 +248,16 @@
         "title": "Uygulamalar"
       },
       "maximise": "Arka Planı Görüntüle",
-      "notes": {
-        "placeholder": "Buraya yaz",
-        "title": "Notlar"
-      },
-      "refresh": "Yenile",
-      "todo": {
-        "empty": "Yapılacaklar listesi şu an boş",
-        "pin": "Tuttur",
-        "title": "Yapılacaklar"
-      }
+      "pin": "Tuttur",
+      "refresh": "Yenile"
+    }
+  },
+  "notes": {
+    "settings": {
+      "title": "Notlar"
+    },
+    "widget": {
+      "placeholder": "Buraya yaz"
     }
   },
   "quicklinks": {
@@ -505,6 +504,14 @@
     "quote_copied": "Alıntı kopyalandı",
     "stats_reset": "İstatistikler sıfırlandı",
     "uninstalled": "Başarıyla kaldırıldı"
+  },
+  "todo": {
+    "settings": {
+      "title": "Yapılacaklar"
+    },
+    "widget": {
+      "empty": "Yapılacaklar listesi şu an boş"
+    }
   },
   "weather": {
     "settings": {

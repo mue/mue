@@ -14,7 +14,7 @@ import {
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 
 type Id = string | number;
 type Props<T> = {
@@ -55,11 +55,22 @@ export function useSortableItem(id: Id, disabled = false) {
     disabled,
   });
 
+  const [element, setElement] = useState<HTMLElement | null>(null);
+
+  const zoom = element?.currentCSSZoom ?? 1;
+
+  const shift = transform && { ...transform, x: transform.x / zoom, y: transform.y / zoom };
+
+  const ref = (node: HTMLElement | null) => {
+    setNodeRef(node);
+    setElement(node);
+  };
+
   return {
     item: {
-      ref: setNodeRef,
+      ref,
       style: {
-        transform: CSS.Transform.toString(transform),
+        transform: CSS.Transform.toString(shift),
         transition,
         opacity: isDragging ? 0.5 : 1,
       },

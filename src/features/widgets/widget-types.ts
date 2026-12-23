@@ -6,9 +6,11 @@ import {
   GroupIcon,
   HandIcon,
   LinkIcon,
+  ListChecksIcon,
   MessageSquareTextIcon,
   QuoteIcon,
   SearchIcon,
+  StickyNoteIcon,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -58,6 +60,18 @@ export const WIDGET_TYPES: Record<WidgetType, Definition> = {
     category: 'text',
     resizableWidth: true,
   },
+  notes: {
+    icon: StickyNoteIcon,
+    title: 'notes.settings.title',
+    category: 'text',
+    resizableWidth: true,
+  },
+  todo: {
+    icon: ListChecksIcon,
+    title: 'todo.settings.title',
+    category: 'text',
+    resizableWidth: true,
+  },
   quicklinks: {
     icon: LinkIcon,
     title: 'quicklinks.settings.title',
@@ -97,6 +111,11 @@ export function useWidgetNames() {
   const all = useSetting('widgets.items');
   const shown = useShownWidgets();
 
+  const names = {
+    notes: useSetting('notes.name'),
+    todo: useSetting('todo.name'),
+  };
+
   return (id: string) => {
     const item = all.find((other) => other.id === id);
 
@@ -106,6 +125,14 @@ export function useWidgetNames() {
 
     if (item.type === 'embed' && item.settings?.name) {
       return String(item.settings.name);
+    }
+
+    if (item.type === 'notes' || item.type === 'todo') {
+      const name = item.settings ? item.settings.name : names[item.type];
+
+      if (name) {
+        return String(name);
+      }
     }
 
     if (item.type === 'group' && item.settings?.description) {

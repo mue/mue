@@ -42,7 +42,7 @@ const SETTING_KEYS: Record<string, string> = {
   backgroundVideoLoop: 'background.videoLoop',
   backgroundVideoMute: 'background.videoMute',
   quicklinkstooltip: 'quicklinks.tooltip',
-  notesEnabled: 'navbar.notes.enabled',
+  notesEnabled: 'notes.enabled',
   showlocation: 'weather.extraInfo.showLocation',
   minuteHand: 'time.analogue.minuteHand',
   hourHand: 'time.analogue.hourHand',
@@ -99,11 +99,9 @@ const SETTING_KEYS: Record<string, string> = {
   humidity: 'weather.extraInfo.humidity',
   zoomNavbar: 'navbar.zoom',
   navbarHover: 'navbar.hover',
-  todoEnabled: 'navbar.todo.enabled',
-  notes: 'navbar.notes.text',
-  notesPinned: 'navbar.notes.pinned',
-  todo: 'navbar.todo.items',
-  todoPinned: 'navbar.todo.pinned',
+  todoEnabled: 'todo.enabled',
+  notes: 'notes.text',
+  todo: 'todo.items',
   appsPinned: 'navbar.apps.pinned',
   quicklinksnewtab: 'quicklinks.newTab',
   quickLinksStyle: 'quicklinks.style',
@@ -347,6 +345,10 @@ export function legacySettings(flat: Flat): Settings {
 
   if (flat.refreshOption) {
     assign(settings, 'navbar.refreshOption', flat.refreshOption);
+  }
+
+  if (flat.notes !== undefined || flat.notesEnabled !== undefined) {
+    assign(settings, 'notes.enabled', flat.notesEnabled !== 'false' && Boolean(flat.notes?.trim()));
   }
 
   if (flat.backgroundType) {

@@ -144,11 +144,7 @@
       "widgets": "Navbar Widgets"
     },
     "widget": {
-      "maximise": "Maximize",
-      "todo": {
-        "empty": "No To-dos",
-        "title": "To-do"
-      }
+      "maximise": "Maximize"
     }
   },
   "quicklinks": {
@@ -354,6 +350,14 @@
   },
   "toasts": {
     "achievement_unlocked": "Achievement Unlocked: {name}"
+  },
+  "todo": {
+    "settings": {
+      "title": "To-do"
+    },
+    "widget": {
+      "empty": "No To-dos"
+    }
   },
   "weather": {
     "settings": {
