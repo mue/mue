@@ -1,0 +1,23 @@
+import type { PhotoInfo } from '@/features/background/api/transition';
+
+export type Info = PhotoInfo & {
+  url?: string;
+  id?: string;
+  source?: string;
+  description?: string;
+  location?: string | { name?: string };
+  camera?: string;
+  category?: string;
+  latitude?: number | string;
+  longitude?: number | string;
+  photographerURL?: string;
+  photoURL?: string;
+  pack_id?: string;
+  pack_name?: string;
+  views?: number;
+  downloads?: number;
+  likes?: number;
+};
+
+export const locationName = (location: Info['location']) =>
+  typeof location === 'string' ? location : location?.name || '';
