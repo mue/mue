@@ -70,10 +70,6 @@ export async function getAllBackgroundsWithMetadata(): Promise<CustomBackground[
   }
 }
 
-export async function getAllBackgrounds() {
-  return (await getAllBackgroundsWithMetadata()).map((bg) => bg.url || bg);
-}
-
 export async function addBackground(background: CustomBackground | string) {
   const data =
     typeof background === 'string'

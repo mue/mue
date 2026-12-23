@@ -50,7 +50,6 @@
           "title": "Pasirinktiniai paveikslėliai"
         },
         "custom_background": "Pasirinktinis fonas",
-        "custom_colour": "Pasirinktinė fono spalva",
         "disabled": "Išjungta",
         "drop_to_upload": "Nutempkite, kad įkeltumėte",
         "formats": "Galimi formatai: {list}",

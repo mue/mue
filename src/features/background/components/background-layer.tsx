@@ -1,0 +1,89 @@
+import { cn } from 'cn';
+import { useEffect, useRef, useState } from 'react';
+
+import { useSetting } from '@/lib/settings';
+
+const FADE = 700;
+
+export type Layer = {
+  key: number;
+  fade: boolean;
+  image?: string;
+  paint?: string;
+  video?: string;
+  placeholder?: boolean;
+};
+
+type Props = {
+  layer: Layer;
+  top: boolean;
+  onSettled: (key: number) => void;
+};
+
+export function BackgroundLayer({ layer, top, onSettled }: Props) {
+  const muted = useSetting('background.videoMute');
+  const loop = useSetting('background.videoLoop');
+
+  const [ready, setReady] = useState(!layer.video);
+  const [settled, setSettled] = useState(false);
+  const video = useRef<HTMLVideoElement>(null);
+
+  const { key, fade } = layer;
+
+  const className = cn(
+    'absolute inset-0 size-full',
+    !ready && 'opacity-0',
+    ready && fade && !settled && 'page-fade',
+  );
+
+  useEffect(() => {
+    if (!ready) {
+      return;
+    }
+
+    const timer = setTimeout(
+      () => {
+        setSettled(true);
+        onSettled(key);
+      },
+      fade ? FADE : 0,
+    );
+
+    return () => clearTimeout(timer);
+  }, [ready, key, fade, onSettled]);
+
+  useEffect(() => {
+    if (loop && video.current?.ended) {
+      video.current.play().catch(() => {});
+    }
+  }, [loop]);
+
+  if (layer.video) {
+    return (
+      <video
+        id={top ? 'backgroundVideo' : undefined}
+        ref={video}
+        src={layer.video}
+        className={cn(className, 'object-cover')}
+        autoPlay
+        playsInline
+        muted={muted}
+        loop={loop}
+        onLoadedData={() => setReady(true)}
+        onError={() => setReady(true)}
+      />
+    );
+  }
+
+  return (
+    <div
+      id={top && !layer.placeholder ? 'backgroundImage' : undefined}
+      className={cn(className, 'bg-black bg-cover bg-center bg-no-repeat')}
+      style={
+        layer.image
+          ? { backgroundImage: `url(${JSON.stringify(layer.image)})` }
+          : { background: layer.paint }
+      }
+    />
+  );
+}

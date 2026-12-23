@@ -51,7 +51,6 @@
           "title": "Özel Arka Plan"
         },
         "custom_background": "Özel arka plan görseli",
-        "custom_colour": "Özel Arka Plan Rengi",
         "disabled": "Kullanılamaz",
         "drop_to_upload": "Yüklemek için bırakın",
         "formats": "Kullanılabilir formatlar: {list}",

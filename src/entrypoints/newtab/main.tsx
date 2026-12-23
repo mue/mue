@@ -14,7 +14,6 @@ import { CriticalError } from '@/app/critical-error';
 
 import '@/styles/tailwind.css';
 import '@/styles/base.css';
-import '@/styles/vendor.css';
 
 const root = createRoot(document.getElementById('root')!);
 

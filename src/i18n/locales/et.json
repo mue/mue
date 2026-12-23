@@ -50,7 +50,6 @@
           "title": "Kohandatud pildid"
         },
         "custom_background": "Kohandatud taust",
-        "custom_colour": "Kohandatud taustavärv",
         "disabled": "Keelatud",
         "drop_to_upload": "Lohista üleslaadimiseks",
         "formats": "Saadaolevad formaadid: {list}",

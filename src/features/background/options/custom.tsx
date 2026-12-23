@@ -29,7 +29,7 @@ import { CustomBackgroundCard } from '@/features/background/options/custom-backg
 import { CustomSelectionBar } from '@/features/background/options/custom-selection-bar';
 import { CustomURLModal } from '@/features/background/options/custom-url-modal';
 import { FolderTaggingModal } from '@/features/background/options/folder-tagging-modal';
-import { backgroundState } from '@/features/background/state';
+import { backgroundState, shownBackground } from '@/features/background/state';
 
 const accept = {
   'image/*': ['.jpg', '.jpeg', '.png', '.webp', '.gif'],
@@ -131,12 +131,19 @@ export function CustomSettings() {
   const upload = async (files: File[], folder = '') => {
     setProgress({ current: 0, total: files.length });
     const failed: string[] = [];
+    let added: number | null = null;
 
     for (const [index, file] of files.entries()) {
       try {
         const { dataUrl, metadata } = await prepareUpload(file, folder, backgrounds, quota);
 
-        await addBackground({ url: dataUrl, uploadDate: Date.now(), thumbnail: null, ...metadata });
+        added = await addBackground({
+          url: dataUrl,
+          uploadDate: Date.now(),
+          thumbnail: null,
+          ...metadata,
+        });
+
         setBackgrounds(await getAllBackgroundsWithMetadata());
         setProgress({ current: index + 1, total: files.length });
       } catch (error) {
@@ -154,6 +161,10 @@ export function CustomSettings() {
     }
 
     setProgress(null);
+
+    if (added !== null) {
+      showBackground(added);
+    }
   };
 
   const receive = async (files: File[]) => {
@@ -174,8 +185,8 @@ export function CustomSettings() {
 
     const name = decodeURIComponent(new URL(url).pathname.split('/').pop() || '') || url;
 
-    await change(() =>
-      addBackground({
+    await change(async () => {
+      const id = await addBackground({
         url,
         name,
         uploadDate: Date.now(),
@@ -184,13 +195,25 @@ export function CustomSettings() {
         fileSize: null,
         folder: '',
         thumbnail: null,
-      }),
-    );
+      });
+
+      showBackground(id);
+    });
   };
 
-  const showBackground = (bg: Background) => {
-    backgroundState.setState({ next: bg.id ?? null });
+  const showBackground = (id: number) => {
+    backgroundState.setState({ next: id });
     requestNewBackground();
+  };
+
+  const remove = async (ids: number[]) => {
+    const shown = shownBackground.getState().data?.id;
+
+    await deleteBackgrounds(ids);
+
+    if (shown !== undefined && ids.includes(shown)) {
+      requestNewBackground();
+    }
   };
 
   const change = async (action: () => Promise<unknown>, message?: string) => {
@@ -209,7 +232,7 @@ export function CustomSettings() {
 
   const removeSelected = () => {
     return change(async () => {
-      await deleteBackgrounds([...selected]);
+      await remove([...selected]);
       setSelected(new Set());
     }, t('toasts.deleted'));
   };
@@ -301,27 +324,29 @@ export function CustomSettings() {
           }
         />
 
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <CustomSelectionBar
-            count={backgrounds.length}
-            selected={selected.size}
-            used={used}
-            quota={quota}
-            onProtect={protect}
-            onDelete={removeSelected}
-            onSelectAll={selectAll}
-            onDeselectAll={() => setSelected(new Set())}
-          />
+        {backgrounds.length > 0 && (
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <CustomSelectionBar
+              count={backgrounds.length}
+              selected={selected.size}
+              used={used}
+              quota={quota}
+              onProtect={protect}
+              onDelete={removeSelected}
+              onSelectAll={selectAll}
+              onDeselectAll={() => setSelected(new Set())}
+            />
 
-          <Dropdown
-            label={t('marketplace.library.sort.title')}
-            name="background.customSort"
-            items={sorts.map(([value, key]) => ({
-              value,
-              text: t(`background.settings.source.sort.options.${key}`),
-            }))}
-          />
-        </div>
+            <Dropdown
+              label={t('marketplace.library.sort.title')}
+              name="background.customSort"
+              items={sorts.map(([value, key]) => ({
+                value,
+                text: t(`background.settings.source.sort.options.${key}`),
+              }))}
+            />
+          </div>
+        )}
 
         <div className="min-h-[200px]">
           {sorted.length > 0 ? (
@@ -339,10 +364,10 @@ export function CustomSettings() {
                     const target = sorted[position + offset];
 
                     if (target) {
-                      showBackground(target);
+                      showBackground(target.id as number);
                     }
                   }}
-                  onRemove={() => void change(() => deleteBackgrounds([bg.id as number]))}
+                  onRemove={() => void change(() => remove([bg.id as number]))}
                 />
               ))}
             </div>

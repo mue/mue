@@ -50,7 +50,6 @@
           "title": "Pielāgoti attēli"
         },
         "custom_background": "Pielāgots fons",
-        "custom_colour": "Pielāgota fona krāsa",
         "disabled": "Atspējots",
         "drop_to_upload": "Nometiet, lai augšupielādētu",
         "formats": "Pieejamie formāti: {list}",

@@ -51,7 +51,6 @@
           "title": "الصور المخصصة"
         },
         "custom_background": "خلفية مخصصة",
-        "custom_colour": "لون خلفية مخصص",
         "disabled": "معطل",
         "drop_to_upload": "اسحب للرفع",
         "formats": "الصيغ المتاحة: {list}",

@@ -1,3 +1,5 @@
+import { createStore } from 'zustand/vanilla';
+
 import type { getSetting } from '@/lib/settings';
 import { createPersistedStore } from '@/lib/storage/persisted';
 
@@ -9,9 +11,12 @@ export type BackgroundData = {
   url?: string;
   style?: string;
   type?: string;
+  source?: string;
   video?: boolean;
   photoInfo?: PhotoInfo;
 };
+
+export const shownBackground = createStore<{ data?: BackgroundData | null }>()(() => ({}));
 
 export type Favourite = { type: string; url: string } & PhotoInfo;
 

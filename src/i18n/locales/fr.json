@@ -50,7 +50,6 @@
           "title": "Images personnalisées"
         },
         "custom_background": "Fond d'écran personnalisé",
-        "custom_colour": "Couleur de fond personnalisée",
         "disabled": "Désactivé",
         "drop_to_upload": "Déposez pour télécharger",
         "formats": "Formats disponibles : {list}",

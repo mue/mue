@@ -51,7 +51,6 @@
           "title": "自定义图片"
         },
         "custom_background": "自定义背景 (支持图片/视频)",
-        "custom_colour": "自定义背景颜色",
         "disabled": "已禁用",
         "drop_to_upload": "拖拽到此处上传",
         "formats": "支持的格式: {list}",

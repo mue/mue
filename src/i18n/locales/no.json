@@ -17,8 +17,7 @@
         "api": {
           "title": "Bakgrunn API"
         },
-        "custom_background": "Personlig bakgrunn",
-        "custom_colour": "Personlig Bakgrunn Farge"
+        "custom_background": "Personlig bakgrunn"
       },
       "title": "Bakgrunn"
     },

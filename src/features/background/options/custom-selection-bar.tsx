@@ -6,7 +6,7 @@ import { useT } from '@/lib/i18n';
 import { formatBytes } from '@/features/background/media/image-metadata';
 
 const link =
-  'ms-[5px] cursor-pointer border-0 bg-transparent p-0 text-[13px] [font-family:inherit] hover:underline';
+  'cursor-pointer border-0 bg-transparent p-0 text-[13px] [font-family:inherit] hover:underline';
 
 type Props = {
   count: number;
@@ -33,26 +33,22 @@ export function CustomSelectionBar({
   const percent = (used / quota) * 100;
 
   return (
-    <div className="flex flex-wrap items-center gap-2 text-[13px] text-muted-foreground">
-      <span className="flex font-medium text-foreground">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-muted-foreground">
+      <span className="font-medium text-foreground">
         {t('background.settings.source.image_count', { count })}
-
-        <span className="font-normal text-muted-foreground">
-          {' '}
-          · {formatBytes(used)} / {formatBytes(quota)}
-          {percent > 80 && typeof navigator.storage?.persist === 'function' && (
-            <Hint label={t('background.settings.source.persistent_storage.tooltip')}>
-              <div className="relative grid">
-                <button type="button" onClick={onProtect} className={cn(link, 'text-brand-ink')}>
-                  {t('background.settings.source.protect_images')}
-                </button>
-              </div>
-            </Hint>
-          )}
-        </span>
       </span>
 
-      {count > 0 && <span className="opacity-50">·</span>}
+      <span>
+        {formatBytes(used)} / {formatBytes(quota)}
+      </span>
+
+      {percent > 80 && typeof navigator.storage?.persist === 'function' && (
+        <Hint label={t('background.settings.source.persistent_storage.tooltip')}>
+          <button type="button" onClick={onProtect} className={cn(link, 'text-brand-ink')}>
+            {t('background.settings.source.protect_images')}
+          </button>
+        </Hint>
+      )}
 
       {selected > 0 ? (
         <>
@@ -77,15 +73,13 @@ export function CustomSelectionBar({
           </button>
         </>
       ) : (
-        count > 0 && (
-          <button
-            type="button"
-            onClick={onSelectAll}
-            className={cn(link, 'text-muted-foreground hover:text-foreground')}
-          >
-            {t('background.settings.source.select_all')}
-          </button>
-        )
+        <button
+          type="button"
+          onClick={onSelectAll}
+          className={cn(link, 'text-muted-foreground hover:text-foreground')}
+        >
+          {t('background.settings.source.select_all')}
+        </button>
       )}
     </div>
   );

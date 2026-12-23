@@ -28,6 +28,22 @@
   },
   "background": {
     "settings": {
+      "colour": {
+        "add": "Add colour",
+        "angle": "Angle",
+        "colour": "Colour",
+        "colours": "Colours",
+        "number": "Colour {number}",
+        "remove": "Remove colour {number}",
+        "type": {
+          "options": {
+            "linear": "Linear gradient",
+            "radial": "Radial gradient",
+            "solid": "Solid"
+          },
+          "title": "Style"
+        }
+      },
       "display": {
         "title": "Display"
       },
@@ -83,7 +99,6 @@
           "title": "Custom images"
         },
         "custom_background": "Custom background",
-        "custom_colour": "Custom background colour",
         "delete": "Delete",
         "delete_selected": "Delete {count} selected",
         "deselect_all": "Deselect all",

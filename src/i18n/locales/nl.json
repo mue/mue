@@ -33,7 +33,6 @@
           "title": "Aangepaste Afbeeldingen"
         },
         "custom_background": "Aangepaste achtergrond",
-        "custom_colour": "Aangepaste achtergrondkleur",
         "disabled": "Uitgeschakeld",
         "drop_to_upload": "Sleep om up te loaden",
         "formats": "Beschikbare formaten: {list}",

@@ -7,12 +7,9 @@ import {
   type ControlProps,
 } from '@/components/settings/controls/control';
 
-type Props = { name: ControlProps<string>['name']; label: string };
+type FieldProps = { value: string; label: string; onChange: (value: string) => void };
 
-export function ColourPicker({ name, label }: Props) {
-  const value = useControlValue<string>(name) || '#ffffff';
-  const writeControl = useWriteControl();
-
+export function ColourField({ value, label, onChange }: FieldProps) {
   return (
     <label
       className={cn(
@@ -31,9 +28,18 @@ export function ColourPicker({ name, label }: Props) {
         type="color"
         aria-label={label}
         value={value}
-        onChange={(event) => writeControl(name, event.target.value)}
+        onChange={(event) => onChange(event.target.value)}
         className="absolute inset-0 size-full cursor-pointer opacity-0"
       />
     </label>
   );
+}
+
+type Props = { name: ControlProps<string>['name']; label: string };
+
+export function ColourPicker({ name, label }: Props) {
+  const value = useControlValue<string>(name) || '#ffffff';
+  const writeControl = useWriteControl();
+
+  return <ColourField value={value} label={label} onChange={(next) => writeControl(name, next)} />;
 }

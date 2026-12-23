@@ -39,7 +39,6 @@
           "title": "API de fondos"
         },
         "custom_background": "Fondo personalizado",
-        "custom_colour": "Color del fondo personalizado",
         "disabled": "Desactivado",
         "loop_video": "Vídeo en bucle",
         "mute_video": "Silenciar video",

@@ -1,7 +1,3 @@
-import { generateBlurHashDataUrl } from '@/features/background/media/blur-hash';
-
-const TRANSITION = 700;
-
 export type PhotoInfo = {
   hidden?: boolean;
   offline?: boolean;
@@ -12,9 +8,9 @@ export type PhotoInfo = {
   [key: string]: unknown;
 };
 
-async function blobUrl(url: string) {
+async function blobUrl(url: string, signal: AbortSignal) {
   try {
-    const response = await fetch(url, { mode: 'cors', credentials: 'omit' });
+    const response = await fetch(url, { mode: 'cors', credentials: 'omit', signal });
 
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
@@ -26,60 +22,36 @@ async function blobUrl(url: string) {
   }
 }
 
-const reflow = (element: HTMLElement) => void element.offsetHeight;
+function decodeImage(url: string) {
+  return new Promise<void>((resolve, reject) => {
+    const image = new Image();
 
-export async function showImage(
-  element: HTMLElement,
-  overlay: HTMLElement,
-  url: string,
-  info: PhotoInfo | undefined,
-  animate: boolean,
-  isCurrent: () => boolean,
-) {
-  if (!animate) {
-    element.style.background = `url(${url})`;
-    return null;
-  }
+    image.onload = () => {
+      image
+        .decode()
+        .catch(() => {})
+        .then(resolve);
+    };
 
-  if (info?.colour) {
-    element.style.backgroundColor = info.colour;
-  }
+    image.onerror = () => reject(new Error('Failed to load image'));
+    image.src = url;
+  });
+}
 
-  if (info?.blur_hash) {
-    const placeholder = generateBlurHashDataUrl(info.blur_hash, 64, 64);
+export async function prepareImage(url: string, signal: AbortSignal) {
+  const blob = await blobUrl(url, signal);
 
-    if (placeholder) {
-      element.style.backgroundImage = `url(${placeholder})`;
+  try {
+    signal.throwIfAborted();
+    await decodeImage(blob ?? url);
+    signal.throwIfAborted();
+  } catch (error) {
+    if (blob) {
+      URL.revokeObjectURL(blob);
     }
+
+    throw error;
   }
 
-  const blob = await blobUrl(url);
-  const finalUrl = blob || url;
-
-  const image = new Image();
-
-  image.src = finalUrl;
-  await image.decode().catch(() => {});
-
-  if (!isCurrent()) {
-    return blob;
-  }
-
-  overlay.style.transition = 'none';
-  overlay.style.opacity = '0';
-  overlay.style.backgroundImage = '';
-  reflow(overlay);
-  overlay.style.backgroundImage = `url(${finalUrl})`;
-  reflow(overlay);
-  overlay.style.transition = `opacity ${TRANSITION / 1000}s ease-out`;
-  reflow(overlay);
-  overlay.style.opacity = '1';
-
-  setTimeout(() => {
-    element.style.backgroundImage = `url(${finalUrl})`;
-    overlay.style.opacity = '0';
-    overlay.style.backgroundImage = '';
-  }, TRANSITION + 100);
-
-  return blob;
+  return blob ?? url;
 }

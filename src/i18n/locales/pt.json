@@ -50,7 +50,6 @@
           "title": "Imagens personalizadas"
         },
         "custom_background": "Plano de fundo personalizado",
-        "custom_colour": "Cor de fundo personalizada",
         "disabled": "Desativado",
         "drop_to_upload": "Solte para carregar",
         "formats": "Formatos disponíveis: {lista}",

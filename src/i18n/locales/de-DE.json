@@ -49,7 +49,6 @@
           "title": "Eigene Bilder"
         },
         "custom_background": "Benutzerdefinierter Hintergrund",
-        "custom_colour": "Benutzerdefinierter Hintergrundfarbe",
         "disabled": "Deaktiviert",
         "drop_to_upload": "Zum Hochladen ablegen",
         "formats": "Verfügbare Formate: {list}",

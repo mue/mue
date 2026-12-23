@@ -5,12 +5,13 @@ import {
   addBackground,
   clearAllBackgrounds,
   deleteBackgrounds,
-  getAllBackgrounds,
   getAllBackgroundsWithMetadata,
   getBackgroundCount,
   updateBackground,
   updateBackgroundMetadata,
 } from '@/features/background/api/custom-background-db';
+
+const urls = async () => (await getAllBackgroundsWithMetadata()).map(({ url }) => url);
 
 beforeEach(() => clearAllBackgrounds());
 
@@ -23,11 +24,11 @@ describe('custom background database', () => {
 
     await updateBackground(1, 'b2');
     await updateBackgroundMetadata(id, { folder: 'trees' });
-    expect(await getAllBackgrounds()).toEqual(['a', 'b2', 'c']);
+    expect(await urls()).toEqual(['a', 'b2', 'c']);
     expect((await getAllBackgroundsWithMetadata())[0]).toMatchObject({ id, folder: 'trees' });
 
     await deleteBackgrounds([id, last]);
-    expect(await getAllBackgrounds()).toEqual(['b2']);
+    expect(await urls()).toEqual(['b2']);
     expect(await getBackgroundCount()).toBe(1);
   });
 

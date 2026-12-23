@@ -50,7 +50,6 @@
           "title": "কাস্টম ছবি"
         },
         "custom_background": "মনের মতো পটভূমি",
-        "custom_colour": "মনের মতো পটভূমির রঙ",
         "disabled": "অক্ষম",
         "drop_to_upload": "আপলোড করতে ড্রপ করুন",
         "formats": "উপলব্ধ ফরম্যাট: {list}",

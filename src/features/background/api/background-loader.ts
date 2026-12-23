@@ -150,8 +150,6 @@ async function customImage(): Promise<BackgroundData | null> {
 
   const { next } = backgroundState.getState();
 
-  backgroundState.setState({ next: null });
-
   const selected =
     backgrounds.find((background) => background.id === next) ??
     pickFresh(backgrounds, (background) => String(background.id));
@@ -213,13 +211,17 @@ const storable = (data: BackgroundData): BackgroundData => {
   return data.type === 'custom' ? { ...data, url: undefined } : data;
 };
 
-export async function loadBackground() {
+type Show = (data: BackgroundData | null) => Promise<boolean>;
+
+export async function loadBackground(show: Show = () => Promise.resolve(true)) {
+  const source = getSetting('background.type');
   const data = await nextBackground();
 
-  if (data) {
+  if (await show(data)) {
     backgroundState.setState({
-      current: storable(data),
+      current: data && { ...storable(data), source },
       startTime: Date.now(),
+      next: null,
       waitingPack: null,
     });
   }
@@ -229,12 +231,16 @@ export async function loadBackground() {
 
 export function shouldReplaceOnOpen() {
   const { current, startTime, waitingPack } = backgroundState.getState();
-  const id = current?.type === 'photo_pack' && current.photoInfo?.pack_id;
+  const type = getSetting('background.type');
+  const pack = current?.photoInfo?.pack_id;
 
   return (
+    !current ||
+    type === 'colour' ||
+    current.source !== type ||
     isDue(getSetting('background.frequency'), startTime) ||
-    waitingPack !== null ||
-    (typeof id === 'string' && !isPackActive(id))
+    (waitingPack !== null && type === 'photo_pack') ||
+    (typeof pack === 'string' && !isPackActive(pack))
   );
 }
 

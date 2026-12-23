@@ -34,7 +34,6 @@
     "maplibre-gl": "^5.24.0",
     "radix-ui": "^1.9.1",
     "react": "^19.2.3",
-    "react-best-gradient-color-picker": "^3.0.14",
     "react-clock": "6.0.0",
     "react-day-picker": "^10.0.3",
     "react-dom": "^19.2.3",

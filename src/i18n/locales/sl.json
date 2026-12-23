@@ -50,7 +50,6 @@
           "title": "Lastne slike"
         },
         "custom_background": "Lastno ozadje",
-        "custom_colour": "Lastna barva ozadja",
         "disabled": "Onemogočeno",
         "drop_to_upload": "Spustite za nalaganje",
         "formats": "Razpoložljivi formati: {list}",

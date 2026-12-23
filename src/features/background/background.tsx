@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useStore } from 'zustand';
 
 import { useFrequencyInterval } from '@/hooks/use-frequency-interval';
 import { isDue } from '@/lib/frequency-manager';
-import { getSetting, useSetting } from '@/lib/settings';
+import { getSetting, settingsStore, useSetting } from '@/lib/settings';
 import { uiStore } from '@/lib/ui';
 
 import {
@@ -11,32 +12,37 @@ import {
   shouldReplaceOnOpen,
   type BackgroundData,
 } from '@/features/background/api/background-loader';
-import { BackgroundImage } from '@/features/background/components/background-image';
-import { overlayStyle, videoFilter } from '@/features/background/media/filters';
-import { showImage } from '@/features/background/media/transition';
-import { backgroundState } from '@/features/background/state';
+import { BackgroundLayer, type Layer } from '@/features/background/components/background-layer';
+import { NoImages } from '@/features/background/components/no-images';
+import PhotoInformation from '@/features/background/components/photo-information';
+import { generateBlurHashDataUrl } from '@/features/background/media/blur-hash';
+import { overlayStyle } from '@/features/background/media/filters';
+import { paintOf } from '@/features/background/media/paint';
+import { prepareImage, type PhotoInfo } from '@/features/background/media/transition';
+import { backgroundState, shownBackground } from '@/features/background/state';
+
+const PLACEHOLDER_DELAY = 400;
+const UNFILTERED = { blur: 0, brightness: 100, filter: 'none', amount: 0 };
+
+type Paint = Omit<Layer, 'key' | 'fade'>;
 
 const due = () => isDue(getSetting('background.frequency'), backgroundState.getState().startTime);
 
-export default function Background() {
-  const enabled = useSetting('background.enabled');
-  const type = useSetting('background.type');
-  const colour = useSetting('background.colour');
-  const frequency = useSetting('background.frequency');
-  const exclude = useSetting('background.exclude');
-  const transition = useSetting('background.transition');
-  const muted = useSetting('background.videoMute');
-  const loop = useSetting('background.videoLoop');
+function placeholderOf(info?: PhotoInfo): Pick<Paint, 'image' | 'paint'> | null {
+  const image = info?.blur_hash ? generateBlurHashDataUrl(info.blur_hash, 64, 64) : null;
 
-  const [data, setData] = useState<BackgroundData>({ photoInfo: { hidden: false } });
-  const [ready, setReady] = useState(false);
-  const loading = useRef(false);
-  const image = useRef<HTMLDivElement>(null);
-  const overlay = useRef<HTMLDivElement>(null);
-
-  if (!ready && (data.url || data.style)) {
-    setReady(true);
+  if (image) {
+    return { image };
   }
+
+  return info?.colour ? { paint: info.colour } : null;
+}
+
+export default function Background() {
+  const type = useSetting('background.type');
+  const frequency = useSetting('background.frequency');
+  const maximised = useStore(uiStore, (state) => state.maximised);
+  const data = useStore(shownBackground, (state) => state.data);
 
   const filters = {
     blur: useSetting('background.blur'),
@@ -45,153 +51,182 @@ export default function Background() {
     amount: useSetting('background.filterAmount'),
   };
 
-  const load = useCallback(async () => {
-    if (loading.current) {
-      return;
-    }
+  const [layers, setLayers] = useState<Layer[]>([]);
+  const request = useRef<AbortController>(null);
+  const layerCount = useRef(0);
+  const blobs = useRef<string[]>([]);
 
-    loading.current = true;
+  const push = useCallback((paint: Paint, replace = false) => {
+    layerCount.current += 1;
 
-    try {
-      const next = await loadBackground();
+    const layer = { ...paint, key: layerCount.current, fade: getSetting('background.transition') };
 
-      if (next) {
-        setData(next);
-      }
-    } catch (error) {
-      console.error('Failed to load background:', error);
-    } finally {
-      loading.current = false;
-    }
+    setLayers((current) => {
+      const top = current.at(-1);
+
+      return replace && top?.paint
+        ? [...current.slice(0, -1), { ...top, ...paint }]
+        : [...current, layer];
+    });
   }, []);
 
-  const refresh = useCallback(() => {
-    setData({ photoInfo: { hidden: true } });
-    load();
-  }, [load]);
+  const settle = useCallback((key: number) => {
+    setLayers((current) => {
+      const index = current.findIndex((layer) => layer.key === key);
+
+      return index > 0 ? current.slice(index) : current;
+    });
+  }, []);
+
+  const show = useCallback(
+    async (data: BackgroundData | null, signal: AbortSignal, replace = false) => {
+      if (signal.aborted) {
+        return false;
+      }
+
+      if (data?.url && !data.video) {
+        const showPlaceholder = () => {
+          const placeholder = placeholderOf(data.photoInfo);
+
+          if (placeholder && !signal.aborted) {
+            push({ ...placeholder, placeholder: true });
+            shownBackground.setState({
+              data: { url: placeholder.image, style: placeholder.paint },
+            });
+          }
+        };
+
+        const timer = setTimeout(showPlaceholder, layerCount.current ? PLACEHOLDER_DELAY : 0);
+        const image = await prepareImage(data.url, signal).finally(() => clearTimeout(timer));
+
+        if (signal.aborted) {
+          return false;
+        }
+
+        push({ image });
+      } else if (data?.url) {
+        push({ video: data.url });
+      } else {
+        push({ paint: paintOf(data?.style) ?? '#000' }, replace);
+      }
+
+      shownBackground.setState({ data });
+      return true;
+    },
+    [push],
+  );
+
+  const run = useCallback(
+    async ({ restore = false, replace = false } = {}) => {
+      request.current?.abort();
+
+      const controller = new AbortController();
+      const { signal } = controller;
+
+      request.current = controller;
+
+      try {
+        const cached = restore && !shouldReplaceOnOpen() ? await restoreBackground() : null;
+
+        if (cached) {
+          await show(cached, signal);
+        } else {
+          await loadBackground((data) => show(data, signal, replace));
+        }
+      } catch (error) {
+        if (!signal.aborted) {
+          console.error('Failed to load background:', error);
+        }
+      }
+    },
+    [show],
+  );
+
+  const load = useCallback(() => void run(), [run]);
 
   useFrequencyInterval(frequency, due, load);
 
   useEffect(() => {
-    void (async () => {
-      const cached = shouldReplaceOnOpen() ? null : await restoreBackground();
+    void run({ restore: true });
 
-      if (cached) {
-        setData(cached);
-      } else {
-        await load();
-      }
-    })();
-  }, [load]);
-
-  const latest = useRef(data);
-
-  useEffect(() => {
-    latest.current = data;
-  });
+    return () => request.current?.abort();
+  }, [run]);
 
   useEffect(() => {
     return uiStore.subscribe(({ backgroundRequest }, previous) => {
       if (backgroundRequest !== previous.backgroundRequest) {
-        refresh();
+        load();
       }
     });
-  }, [refresh]);
-
-  const settingsSeen = useRef(false);
+  }, [load]);
 
   useEffect(() => {
-    if (!settingsSeen.current) {
-      settingsSeen.current = true;
-      return;
-    }
+    return settingsStore.subscribe(({ background }, { background: previous }) => {
+      const { current, favourite, waitingPack } = backgroundState.getState();
 
-    const current = latest.current;
-
-    if (!enabled) {
-      return;
-    }
-
-    const excluded = [current.photoInfo?.pun, current.photoInfo?.url].some(
-      (key) => typeof key === 'string' && exclude.includes(key),
-    );
-
-    const waiting = type === 'photo_pack' && backgroundState.getState().waitingPack !== null;
-
-    if (excluded || (type !== current.type && current.type !== 'api' && !waiting)) {
-      refresh();
-    } else if (type === 'colour' && current.style !== `background: ${colour}`) {
-      load();
-    }
-  }, [enabled, type, colour, exclude, refresh, load]);
-
-  useLayoutEffect(() => {
-    if (data.video || !image.current || !overlay.current) {
-      return;
-    }
-
-    if (data.style && !data.url) {
-      image.current.setAttribute('style', data.style);
-      return;
-    }
-
-    if (!data.url) {
-      return;
-    }
-
-    let current = true;
-    let blob: string | null = null;
-    const animate = transition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    showImage(
-      image.current,
-      overlay.current,
-      data.url,
-      data.photoInfo,
-      animate,
-      () => current,
-    ).then((url) => {
-      blob = url;
-    });
-
-    return () => {
-      current = false;
-
-      if (blob) {
-        URL.revokeObjectURL(blob);
+      if (background === previous || favourite) {
+        return;
       }
-    };
-  }, [data.url, data.style, data.video, data.photoInfo, transition]);
+
+      if (waitingPack && background.type !== previous.type) {
+        if (background.type === 'photo_pack') {
+          return;
+        }
+
+        backgroundState.setState({ waitingPack: null });
+
+        if (background.type === current?.source) {
+          return;
+        }
+      }
+
+      const info = shownBackground.getState().data?.photoInfo;
+
+      const excluded = [info?.pun, info?.url].some(
+        (key) => typeof key === 'string' && background.exclude.includes(key),
+      );
+
+      if (background.type !== previous.type) {
+        load();
+      } else if (background.type === 'colour' && background.colour !== previous.colour) {
+        void run({ replace: true });
+      } else if (background.exclude !== previous.exclude && excluded) {
+        load();
+      }
+    });
+  }, [load, run]);
+
+  useEffect(() => {
+    const used = layers.flatMap(({ image }) => (image?.startsWith('blob:') ? [image] : []));
+
+    blobs.current.filter((url) => !used.includes(url)).forEach((url) => URL.revokeObjectURL(url));
+    blobs.current = used;
+  }, [layers]);
+
+  useEffect(() => {
+    return () => blobs.current.forEach((url) => URL.revokeObjectURL(url));
+  }, []);
 
   return (
     <>
-      {data.video ? (
-        <video
-          id="backgroundVideo"
-          className="fixed right-0 bottom-0 min-h-full min-w-full"
-          autoPlay
-          muted={muted}
-          loop={loop}
-          style={{ WebkitFilter: videoFilter(filters), display: enabled ? undefined : 'none' }}
-        >
-          <source src={data.url} />
-        </video>
-      ) : (
-        <>
-          <BackgroundImage ref={image} hidden={!enabled} ready={ready} photoInfo={data.photoInfo} />
-
-          <div
-            id="backgroundOverlay"
-            ref={overlay}
-            className="pointer-events-none fixed top-0 left-0 -z-1 h-screen w-full bg-cover! bg-fixed! bg-center! bg-no-repeat! transition-opacity duration-700 ease-out"
+      <div className="fixed inset-0 -z-2 overflow-hidden">
+        {layers.map((layer, index) => (
+          <BackgroundLayer
+            key={layer.key}
+            layer={layer}
+            top={index === layers.length - 1}
+            onSettled={settle}
           />
-        </>
-      )}
+        ))}
+      </div>
+
+      {type === 'custom' && data === null && <NoImages />}
+      {data?.photoInfo?.credit && <PhotoInformation info={data.photoInfo} />}
 
       <div
         id="backgroundFilterOverlay"
         className="pointer-events-none fixed top-0 left-0 z-0 h-screen w-full transition-[backdrop-filter,background-color] duration-300 ease-in-out"
-        style={overlayStyle(filters)}
+        style={overlayStyle(maximised ? UNFILTERED : filters)}
       />
     </>
   );

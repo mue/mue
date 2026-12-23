@@ -48,7 +48,6 @@
           "title": "Imágenes personalizadas"
         },
         "custom_background": "Fondo personalizado",
-        "custom_colour": "Color del fondo personalizado",
         "disabled": "Desactivado",
         "drop_to_upload": "Soltar para subir",
         "formats": "Formatos disponibles: {list}",

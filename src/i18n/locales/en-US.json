@@ -34,7 +34,6 @@
         "custom": {
           "title": "Custom Images"
         },
-        "custom_colour": "Custom background color",
         "delete_selected": "Delete {count} Selected",
         "get_more": "Get More",
         "quality": {
