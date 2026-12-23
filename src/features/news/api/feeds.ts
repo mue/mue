@@ -59,7 +59,7 @@ const combine = (results: UseQueryResult<StoredFeed>[]) => ({
 export function useFeeds(feeds: NewsFeed[]) {
   const offline = useOffline();
 
-  return useQueries({
+  const results = useQueries({
     queries: feeds.map(({ url }) => {
       const stored = newsState.getState().feeds[url];
 
@@ -77,6 +77,8 @@ export function useFeeds(feeds: NewsFeed[]) {
     }),
     combine,
   });
+
+  return { ...results, offline };
 }
 
 export function pickHeadlines(feeds: { source: string; stories: Story[] }[], count: number) {

@@ -103,7 +103,7 @@ A second Zustand store, not persisted, for one-off requests between components: 
 
 ### Features (`src/features/`)
 
-Widgets: background, greeting, message, navbar, notes, quicklinks, quote, search, time, todo, weather. App features: main-modal (the modal shell and sidebar), settings (the settings view, its sections and import/export), marketplace (discover, library, pack install), stats, welcome, widgets (widget layout, copies, embeds and the layout editor).
+Widgets: background, countdown, greeting, message, navbar, news, notes, quicklinks, quote, search, time, todo, weather. App features: main-modal (the modal shell and sidebar), settings (the settings view, its sections and import/export), marketplace (discover, library, pack install), stats, welcome, widgets (widget layout, copies, embeds and the layout editor).
 
 ```
 feature/
@@ -130,6 +130,8 @@ feature/
 - Option pages render both in settings (`#/settings/widgets/<id>/<page>`) and in the editor panel, where `in-data-compact:` classes apply
 - Browsers hide whether an embed was refused, so `api/embed-check.ts` asks muetab.com/embed-check when an address is saved and keeps the answer in `embed.refusedUrl`. Local addresses are never sent
 - `editor/move-handle.tsx` is the pill that appears when the pointer is near a widget's top edge outside the editor. It and the editor share the dragging in `editor/use-move.ts`
+- The world clock is a `time` widget with `type: 'world'`, offered as its own choice in `WIDGET_CHOICES`
+- News feeds are read through muetab.com/news-feed (most can't be read by a page) and kept in `state:news` for 30 minutes, so new tabs don't fetch again
 - Widgets must not position themselves. `in-data-sized:` applies when the user has set a width
 
 ### Styling

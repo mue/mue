@@ -24,6 +24,7 @@ import { WidgetGroup } from '@/features/widgets/components/widget-group';
 import { useEditorRoute } from '@/features/widgets/editor/route';
 import { widgetUndo } from '@/features/widgets/editor/undo';
 import type { WidgetItem, WidgetType } from '@/features/widgets/settings';
+import '@/features/news/state';
 
 const Weather = lazy(() => import('@/features/weather/weather'));
 const News = lazy(() => import('@/features/news/news'));

@@ -12,11 +12,13 @@ export type Remaining = {
 
 const DAY = 86_400_000;
 
-const startOfDay = (date: Date) => new Date(date.getFullYear(), date.getMonth(), date.getDate());
+const dayOf = (date: Date) => Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
 
-const daysBetween = (from: Date, to: Date) => {
-  return Math.round((startOfDay(to).getTime() - startOfDay(from).getTime()) / DAY);
+const clockOf = (date: Date) => {
+  return dayOf(date) + ((date.getHours() * 60 + date.getMinutes()) * 60 + date.getSeconds()) * 1000;
 };
+
+const daysBetween = (from: Date, to: Date) => Math.round((dayOf(to) - dayOf(from)) / DAY);
 
 export function parseDate(date: string) {
   const [year, month, day] = date.split('-').map(Number);
@@ -52,12 +54,11 @@ export function remaining(now: Date, { date, time, yearly }: Settings): Remainin
 
   const target = new Date(day.getFullYear(), day.getMonth(), day.getDate(), hour, minute);
   const calendarDays = daysBetween(now, target);
-  const reached = now >= target;
-
-  const seconds = Math.floor(Math.abs(target.getTime() - now.getTime()) / 1000);
+  const difference = clockOf(target) - clockOf(now);
+  const seconds = Math.floor(Math.abs(difference) / 1000);
 
   return {
-    phase: !reached ? 'before' : calendarDays === 0 ? 'today' : 'after',
+    phase: difference > 0 ? 'before' : calendarDays === 0 ? 'today' : 'after',
     target,
     calendarDays: Math.abs(calendarDays),
     days: Math.floor(seconds / 86_400),

@@ -12,8 +12,10 @@ export type ClockParts = { hour: string; minute: string; second: string; ampm: s
 
 const pad = (value: number) => String(value).padStart(2, '0');
 
+type WallTime = Pick<Date, 'getHours' | 'getMinutes' | 'getSeconds'>;
+
 export function clockParts(
-  now: Date,
+  now: WallTime,
   { timeformat, zero, seconds, locale = null }: ClockSettings,
 ): ClockParts {
   const digits = (value: string) => {

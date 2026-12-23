@@ -12,9 +12,10 @@ import { pickHeadlines, useFeeds, type Headline } from '@/features/news/api/feed
 import { WidgetCard } from '@/features/widgets/components/widget-card';
 import { editorPath } from '@/features/widgets/editor/route';
 
-function HeadlineRow({ story, now }: { story: Headline; now: number }) {
+type RowProps = { story: Headline; now: number; images: boolean };
+
+function HeadlineRow({ story, now, images }: RowProps) {
   const language = useLanguage();
-  const images = useSetting('news.images');
 
   return (
     <li>
@@ -61,9 +62,10 @@ export function News() {
   const zoom = useSetting('news.zoom');
   const sources = useSetting('news.feeds');
   const count = useSetting('news.count');
+  const images = useSetting('news.images');
   const now = useAlignedNow(60_000).getTime();
 
-  const { feeds, loading, fetching, refresh } = useFeeds(sources);
+  const { feeds, loading, fetching, refresh, offline } = useFeeds(sources);
 
   const headlines = pickHeadlines(
     sources.map(({ title }, index) => ({ source: title, stories: feeds[index] ?? [] })),
@@ -82,18 +84,20 @@ export function News() {
       className="news"
       subtitle={sources.length === 1 ? sources[0]!.title : undefined}
       actions={
-        <GlassAction label={t('navbar.widget.refresh')} onClick={refresh} disabled={fetching}>
-          <RefreshCwIcon className={cn(fetching && 'animate-spin motion-reduce:animate-none')} />
-        </GlassAction>
+        !offline && (
+          <GlassAction label={t('navbar.widget.refresh')} onClick={refresh} disabled={fetching}>
+            <RefreshCwIcon className={cn(fetching && 'animate-spin motion-reduce:animate-none')} />
+          </GlassAction>
+        )
       }
     >
       {headlines.length > 0 ? (
         <ul className="m-0 max-h-[60vh] list-none divide-y divide-glass-foreground/10 overflow-y-auto p-0 pb-1">
           {headlines.map((story) => (
-            <HeadlineRow key={story.link} story={story} now={now} />
+            <HeadlineRow key={story.link} story={story} now={now} images={images && !offline} />
           ))}
         </ul>
-      ) : loading ? (
+      ) : loading && !offline ? (
         <div
           role="status"
           aria-label={t('app.loading')}
@@ -115,10 +119,13 @@ export function News() {
         </div>
       ) : (
         <div className={message}>
-          {t('news.widget.failed')}
-          <button type="button" className={button} onClick={refresh}>
-            {t('news.widget.try_again')}
-          </button>
+          {offline ? t('marketplace.offline.description') : t('news.widget.failed')}
+
+          {!offline && (
+            <button type="button" className={button} onClick={refresh}>
+              {t('news.widget.try_again')}
+            </button>
+          )}
         </div>
       )}
     </WidgetCard>

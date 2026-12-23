@@ -65,12 +65,17 @@ export function settle(id: string) {
   });
 }
 
-export function findSpace(id: string) {
+export function findSpace(id: string, tries = 60) {
   requestAnimationFrame(() => {
     const bodies = measureBodies();
-    const body = bodies.find((other) => other.id === id && !other.fixed);
+    const body = bodies.find((other) => other.id === id);
 
-    if (!body || !getSetting('widgets.push')) {
+    if (!body && tries > 0) {
+      findSpace(id, tries - 1);
+      return;
+    }
+
+    if (!body || body.fixed || !getSetting('widgets.push')) {
       return;
     }
 

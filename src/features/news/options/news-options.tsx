@@ -11,6 +11,7 @@ import { PreferencesWrapper, ZoomRow } from '@/components/settings/preferences-w
 import { Row, SwitchRow } from '@/components/settings/row';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
+import { useOffline } from '@/hooks/use-offline';
 import { useT } from '@/lib/i18n';
 import { getSetting, useSetting, useSettingActions, useWidgetScope } from '@/lib/settings';
 import { withProtocol } from '@/utils/with-protocol';
@@ -26,7 +27,10 @@ function AddFeed({ onAdd }: { onAdd: (feed: NewsFeed) => void }) {
   const t = useT();
   const [address, setAddress] = useState('');
 
+  const offline = useOffline();
+
   const check = useMutation({
+    networkMode: 'always',
     mutationFn: () => fetchFeed(withProtocol(address.trim())),
     onSuccess: ({ url, title, stories }) => {
       storeFeed(url, stories);
@@ -45,10 +49,11 @@ function AddFeed({ onAdd }: { onAdd: (feed: NewsFeed) => void }) {
 
   const label = t('news.settings.add.title');
 
-  const found = !(check.error instanceof FeedError && check.error.reason === 'unreachable');
+  const missing =
+    check.error instanceof FeedError && ['not_a_feed', 'address'].includes(check.error.reason);
 
   return (
-    <Row stacked title={label} description={t('news.settings.add.description')}>
+    <Row stacked title={label} description={t('news.settings.add.description')} inactive={offline}>
       <form onSubmit={submit} className="flex gap-2">
         <input
           type="text"
@@ -73,7 +78,7 @@ function AddFeed({ onAdd }: { onAdd: (feed: NewsFeed) => void }) {
 
       {check.isError && (
         <span role="alert" className="text-[13px] text-destructive">
-          {found ? t('news.settings.add.not_found') : t('news.settings.add.unreachable')}
+          {missing ? t('news.settings.add.not_found') : t('news.settings.add.unreachable')}
         </span>
       )}
     </Row>

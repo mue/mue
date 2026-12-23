@@ -16,9 +16,11 @@ import {
   StickyNoteIcon,
   type LucideIcon,
 } from 'lucide-react';
+import { useStore } from 'zustand';
+import { useShallow } from 'zustand/react/shallow';
 
 import { useT, type TranslationKey } from '@/lib/i18n';
-import { useSetting } from '@/lib/settings';
+import { settingsStore, useSetting, type Settings } from '@/lib/settings';
 
 import { useShownWidgets } from '@/features/widgets/api/items';
 import type { WidgetItem, WidgetType } from '@/features/widgets/settings';
@@ -140,25 +142,23 @@ export const WIDGET_CHOICES = WIDGET_CATEGORIES.map((category) => ({
   choices: CHOICES.filter((choice) => choice.category === category),
 }));
 
-type Named = keyof ReturnType<typeof useNames>;
+const namesOf = ({ notes, todo, countdown, news, time }: Settings) => ({
+  notes: notes.name,
+  todo: todo.name,
+  countdown: countdown.name,
+  news: news.name,
+  time: time.name,
+});
 
-function useNames() {
-  return {
-    notes: useSetting('notes.name'),
-    todo: useSetting('todo.name'),
-    countdown: useSetting('countdown.name'),
-    news: useSetting('news.name'),
-    time: useSetting('time.name'),
-  };
-}
+type Named = keyof ReturnType<typeof namesOf>;
 
 export function useWidgetNames() {
   const t = useT();
   const all = useSetting('widgets.items');
   const shown = useShownWidgets();
 
-  const names = useNames();
-  const mainClock = useSetting('time.type');
+  const names = useStore(settingsStore, useShallow(namesOf));
+  const mainClock = useStore(settingsStore, (state) => state.time.type);
 
   return (id: string) => {
     const item = all.find((other) => other.id === id);

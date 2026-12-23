@@ -107,10 +107,24 @@ function createCopy(type: WidgetType, settings: object): WidgetItem {
 
 const defaultItem = (type: PrimaryType) => schema.widgets.items.find(({ id }) => id === type)!;
 
+function stagger(start: Position): Position {
+  const state = settingsStore.getState();
+
+  const taken = items().some(
+    (item) =>
+      isShown(state, item) &&
+      item.position?.anchor === start.anchor &&
+      item.position.x === start.x &&
+      item.position.y === start.y,
+  );
+
+  return taken ? stagger({ ...start, y: start.y + 48 }) : start;
+}
+
 export function addWorldClock() {
   const copy = {
     ...createCopy('time', { ...schema.time, type: 'world' }),
-    position: { anchor: 'left', x: 16, y: 0 } as Position,
+    position: stagger({ anchor: 'left', x: 16, y: 0 }),
   };
 
   save([...items(), copy]);
@@ -131,12 +145,11 @@ export function addWidget(type: WidgetType) {
     return primary.id;
   }
 
-  const others = items().filter((item) => item.type === type).length;
   const start = isCard(type) ? defaultItem(type).position : null;
 
   const copy = {
     ...createCopy(type, schema[type]),
-    position: start && { ...start, y: start.y + 48 * others },
+    position: start && stagger(start),
   };
 
   save([...items(), copy]);

@@ -54,6 +54,18 @@ describe('countdown', () => {
     expect(formatDate(remaining(new Date(2028, 0, 5), leap).target)).toBe('2028-02-29');
   });
 
+  it('counts whole days across a clock change', () => {
+    expect(remaining(new Date(2026, 6, 1), { ...once, date: '2026-12-25' })).toMatchObject({
+      days: 177,
+      hours: 0,
+    });
+
+    expect(remaining(new Date(2026, 2, 1), { ...once, date: '2026-04-01' })).toMatchObject({
+      days: 31,
+      hours: 0,
+    });
+  });
+
   it('ignores a date it cannot read', () => {
     expect(parseDate('nonsense')).toBeNull();
   });
