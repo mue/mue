@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { cn } from 'cn';
 import {
   ClipboardListIcon,
   LayoutGridIcon,
@@ -6,16 +6,18 @@ import {
   MaximizeIcon,
   RefreshCwIcon,
 } from 'lucide-react';
-import { cn } from 'cn';
+import type { ReactNode } from 'react';
+
 import { Checkbox } from '@/components/settings/controls/checkbox';
+import { useControlValue, writeControl } from '@/components/settings/controls/control';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Header } from '@/components/settings/header';
 import { Action, Content, Row } from '@/components/settings/settings-item';
-import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
 import { useSetting, type PathOf } from '@/lib/settings';
-import { useControlValue, writeControl } from '@/components/settings/controls/control';
+
 import { AppsOptions } from '@/features/navbar/options/apps-options';
+import { postEvent } from '@/features/stats/api/stats';
 
 function NavbarButton({
   icon,
@@ -55,6 +57,7 @@ function NavbarButton({
       >
         {icon}
       </span>
+
       <span className="text-[12px] text-glass-muted">{label}</span>
     </button>
   );
@@ -99,17 +102,21 @@ export function NavbarOptions() {
   return (
     <>
       <Header title={t('navbar.settings.title')} />
+
       <Row>
         <Content
           title={t('settings.controls.additional_settings')}
           subtitle={t('navbar.settings.description')}
         />
+
         <Action>
           <Checkbox name="navbar.hover" text={t('navbar.settings.hover')} />
         </Action>
       </Row>
+
       <Row>
         <Content title={t('navbar.settings.widgets')} />
+
         <Action>
           <div className="flex flex-row gap-2.5">
             {buttons.map((button) => (
@@ -118,11 +125,13 @@ export function NavbarOptions() {
           </div>
         </Action>
       </Row>
+
       <Row inactive={!refresh}>
         <Content
           title={t('navbar.settings.refresh.title')}
           subtitle={t('navbar.settings.refresh.description')}
         />
+
         <Action>
           <Dropdown
             name="navbar.refreshOption"
@@ -138,6 +147,7 @@ export function NavbarOptions() {
           />
         </Action>
       </Row>
+
       <AppsOptions appsEnabled={apps} />
     </>
   );

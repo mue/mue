@@ -1,5 +1,6 @@
-import { useState } from 'react';
 import { cn } from 'cn';
+import { useState } from 'react';
+
 import { IconService } from '@/features/quicklinks/api/icon-service';
 
 type IconItem = {
@@ -16,7 +17,9 @@ const base = 'inline-flex shrink-0 items-center justify-center select-none';
 
 export function SmartIcon({ item, size = 32, fallbackChain, className }: Props) {
   const identity = `${item.url}|${item.icon}|${item.iconType}|${String(item.iconData ?? '')}`;
+
   const [failed, setFailed] = useState({ identity, count: 0 });
+
   const index = failed.identity === identity ? failed.count : 0;
 
   if (item.iconType === 'emoji' && item.icon) {
@@ -33,6 +36,7 @@ export function SmartIcon({ item, size = 32, fallbackChain, className }: Props) 
 
   if (!url) {
     const avatar = IconService.generateLetterAvatar(item.name);
+
     return (
       <div
         className={cn(

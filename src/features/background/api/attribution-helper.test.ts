@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { addUTMParams, getAttributionConfig } from '@/features/background/api/attribution-helper';
 
 describe('getAttributionConfig', () => {
@@ -7,6 +8,7 @@ describe('getAttributionConfig', () => {
       source_name: 'Unsplash',
       utm_enabled: true,
     });
+
     expect(getAttributionConfig({ source: 'static' }).photographer_link).toBe(false);
   });
 
@@ -37,9 +39,11 @@ describe('getAttributionConfig', () => {
 describe('addUTMParams', () => {
   it('appends UTM parameters only when enabled', () => {
     const config = getAttributionConfig({ source: 'unsplash' });
+
     expect(addUTMParams('https://u.test/a?b=1', config)).toBe(
       'https://u.test/a?b=1&utm_source=mue&utm_medium=referral',
     );
+
     expect(addUTMParams('https://p.test/', getAttributionConfig({ source: 'pexels' }))).toBe(
       'https://p.test/',
     );

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+
 import { openWith, ready } from './helpers';
 
 const london = {
@@ -24,10 +25,12 @@ test('shows the weather and turns it off and on from settings', async ({ page })
     location: 'London',
     tempformat: 'celsius',
   });
+
   await page.route('**/weather?**', (route) => route.fulfill({ json: london }));
   await page.reload();
 
   const weather = page.locator('#widgets .weather');
+
   await expect(weather).toContainText('20°C');
 
   await page.evaluate(() => (location.hash = '#/settings/weather'));
@@ -44,6 +47,7 @@ test('says when the weather cannot be loaded', async ({ page }) => {
     weatherEnabled: 'true',
     location: 'London',
   });
+
   await page.route('**/weather?**', (route) => route.fulfill({ status: 500, body: '' }));
   await page.reload();
   await expect(page.locator('#widgets .weather')).toContainText('Weather unavailable');

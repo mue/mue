@@ -1,13 +1,15 @@
-import type { ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { ContactIcon, HandHeartIcon, MailIcon } from 'lucide-react';
-import { siDiscord, siX } from 'simple-icons';
-import { BrandIcon } from '@/components/ui/brand-icon';
-import logo from '@/assets/icons/mue_about.png';
 import { cn } from 'cn';
+import { ContactIcon, HandHeartIcon, MailIcon } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { siDiscord, siX } from 'simple-icons';
+
+import logo from '@/assets/icons/mue_about.png';
+import { linkStyle, subtitleStyle, titleStyle } from '@/components/classes';
+import { rowClass } from '@/components/settings/settings-item';
+import { BrandIcon } from '@/components/ui/brand-icon';
 import { Button } from '@/components/ui/button';
 import { Hint } from '@/components/ui/hint';
-import { rowClass } from '@/components/settings/settings-item';
 import {
   API_URL,
   DISCORD_SERVER,
@@ -20,18 +22,20 @@ import {
   TWITTER_HANDLE,
   VERSION,
 } from '@/config/constants';
-import { useT } from '@/lib/i18n';
 import { useOffline } from '@/hooks/use-offline';
+import { useT } from '@/lib/i18n';
 import { fetchJSON } from '@/lib/query';
 import { isNewerVersion } from '@/utils/is-newer-version';
+
 import others from '@/features/settings/other-contributors.json';
-import { linkStyle, subtitleStyle, titleStyle } from '@/components/classes';
 
 const repo = `${ORG_NAME}/${REPO_NAME}`;
 const year = new Date().getFullYear();
 const row = cn(rowClass, 'flex-col items-start');
+
 const avatars =
   'flex flex-wrap gap-[15px] [&_img]:h-auto [&_img]:w-[75px] [&_img]:animate-[fadeIn_0.5s_ease-in-out_forwards] [&_img]:rounded-[12px] [&_img]:opacity-0';
+
 const person = 'text-[16px] text-glass-foreground';
 
 type Person = { login: string; avatar: string };
@@ -46,6 +50,7 @@ const empty: Credits = { contributors: [], sponsors: [], photographers: [], cura
 
 async function fetchCredits(signal: AbortSignal) {
   const get = <T,>(url: string) => fetchJSON<T>(url, { signal });
+
   const [release, contributors, sponsors, photographers, curators] = await Promise.all([
     get<{ tag_name: string }>(`${GITHUB_URL}/repos/${repo}/releases/latest`),
     get<{ login: string; id: number }[]>(`${GITHUB_URL}/repos/${repo}/contributors`),
@@ -53,6 +58,7 @@ async function fetchCredits(signal: AbortSignal) {
     get<Credits['photographers']>(`${API_URL}/images/photographers`),
     get<{ data: string[] }>(`${API_URL}/marketplace/curators`),
   ]);
+
   const credits: Credits = {
     contributors: [
       ...contributors
@@ -72,6 +78,7 @@ async function fetchCredits(signal: AbortSignal) {
     photographers,
     curators: curators.data,
   };
+
   return { latest: release.tag_name, credits };
 }
 
@@ -104,6 +111,7 @@ export function About() {
     enabled: !offline,
     staleTime: 60 * 60 * 1000,
   });
+
   const credits = data?.credits ?? empty;
 
   const offlineText = t('marketplace.offline.description');
@@ -133,20 +141,26 @@ export function About() {
             src={logo}
             alt={t('common.alt_text.logo')}
           />
+
           <div className="flex flex-col text-center">
             <span className={titleStyle}>{t('app.name')}</span>
+
             <span className={subtitleStyle}>
               {t('settings.about.version.title')} {VERSION}
             </span>
+
             <span className={subtitleStyle}>({update})</span>
           </div>
+
           <div>
             <span className={subtitleStyle}>
               {t('settings.about.copyright', { startYear: 2018, currentYear: year })}{' '}
               <Link href={`https://github.com/${repo}/graphs/contributors`}>{t('app.author')}</Link>
             </span>
           </div>
+
           <span className={subtitleStyle}>{t('settings.about.license')}</span>
+
           <span className={subtitleStyle}>
             <Link href={PRIVACY_URL}>{t('welcome.privacy.policy_link')}</Link>
           </span>
@@ -155,6 +169,7 @@ export function About() {
 
       <div className={row}>
         <span className={cn(titleStyle, 'mb-[1em]')}>{t('settings.about.contact.title')}</span>
+
         <div className="flex gap-[15px] [&_a]:no-underline">
           <Button
             type="linkButton"
@@ -162,18 +177,21 @@ export function About() {
             icon={<ContactIcon />}
             label={t('settings.about.contact.form')}
           />
+
           <Button
             type="linkIconButton"
             href={`mailto:${EMAIL}`}
             icon={<MailIcon />}
             tooltipTitle={t('settings.about.social.email')}
           />
+
           <Button
             type="linkIconButton"
             href={`https://x.com/${TWITTER_HANDLE}`}
             icon={<BrandIcon icon={siX} />}
             tooltipTitle={t('settings.about.social.twitter')}
           />
+
           <Button
             type="linkIconButton"
             href={`https://discord.gg/${DISCORD_SERVER}`}
@@ -186,6 +204,7 @@ export function About() {
       <div className={row}>
         <span className={titleStyle}>{t('settings.about.support.title')}</span>
         <p>{t('settings.about.support.description')}</p>
+
         <div className="flex gap-[15px] [&_a]:no-underline">
           <Button
             type="linkButton"
@@ -198,6 +217,7 @@ export function About() {
 
       <div className={`${row} min-h-[70px]`}>
         <span className={titleStyle}>{t('settings.about.resources_used.title')}</span>
+
         <span className={subtitleStyle}>
           <Link href="https://www.pexels.com">Pexels</Link>,{' '}
           <Link href="https://unsplash.com">Unsplash</Link> (
@@ -214,6 +234,7 @@ export function About() {
         <div key={key} className={row}>
           <span className={titleStyle}>{t(`settings.about.${key}`)}</span>
           <p>{loading}</p>
+
           <div className={avatars}>
             {people ? <Avatars people={people} /> : <p>{t('settings.about.no_supporters')}</p>}
           </div>
@@ -227,6 +248,7 @@ export function About() {
             credits.photographers.map(({ name, count }) => (
               <li key={name} className={person}>
                 {name}
+
                 <span className="text-glass-muted">
                   {' '}
                   ({t('settings.about.image_count', { count })})

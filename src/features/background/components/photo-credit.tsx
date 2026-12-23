@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
+
 import { useT } from '@/lib/i18n';
+
 import { addUTMParams, getAttributionConfig } from '@/features/background/api/attribution-helper';
 import type { Info } from '@/features/background/components/photo-info';
 
@@ -7,6 +9,7 @@ const linkClass = 'text-brand no-underline hover:underline';
 
 export function Credit({ info }: { info: Info }) {
   const t = useT();
+
   const config = getAttributionConfig(info);
   const external = { target: '_blank', rel: 'noopener noreferrer', className: linkClass };
 
@@ -16,6 +19,7 @@ export function Credit({ info }: { info: Info }) {
     (info.source === 'mue' && info.credit
       ? `https://mue.photos/${info.credit.toLowerCase().replace(/\s+/g, '-')}`
       : null);
+
   if (config.photographer_link && photographer) {
     credit = (
       <a href={addUTMParams(photographer, config)} {...external}>
@@ -23,11 +27,13 @@ export function Credit({ info }: { info: Info }) {
       </a>
     );
   }
+
   if (config.source_link && config.source_name) {
     credit = (
       <>
         {credit}
         {' on '}
+
         {config.source_url ? (
           <a href={addUTMParams(config.source_url, config)} {...external}>
             {config.source_name}

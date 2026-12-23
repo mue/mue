@@ -1,4 +1,5 @@
 import { CheckIcon } from 'lucide-react';
+
 import { ConfirmModal } from '@/components/modals/confirm-modal';
 import { useT } from '@/lib/i18n';
 import { updateSetting } from '@/lib/settings';
@@ -13,9 +14,11 @@ export function ExcludeModal({ modalClose, info }: Props) {
 
   const exclude = () => {
     const key = info.pun ?? info.url;
+
     if (typeof key === 'string') {
       updateSetting('background.exclude', (excluded) => [...excluded, key].slice(-50));
     }
+
     modalClose();
   };
 

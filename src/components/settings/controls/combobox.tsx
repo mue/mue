@@ -1,15 +1,16 @@
-import type { ComponentProps, ReactNode } from 'react';
 import { Command } from 'cmdk';
+import { cn } from 'cn';
 import { ChevronDownIcon } from 'lucide-react';
 import { Popover } from 'radix-ui';
-import { cn } from 'cn';
-import { useT } from '@/lib/i18n';
+import type { ComponentProps, ReactNode } from 'react';
+
 import {
   menuChevron,
   menuContent,
   menuField,
   menuOption,
 } from '@/components/settings/controls/menu-classes';
+import { useT } from '@/lib/i18n';
 
 type Props = {
   label?: string;
@@ -55,11 +56,15 @@ export function Combobox({
     <Popover.Root
       open={open}
       onOpenChange={(next) => {
-        if (next) onQueryChange('');
+        if (next) {
+          onQueryChange('');
+        }
+
         onOpenChange(next);
       }}
     >
       {field ? <Popover.Anchor asChild>{field(trigger)}</Popover.Anchor> : trigger}
+
       <Popover.Portal>
         <Popover.Content
           sideOffset={4}
@@ -73,6 +78,7 @@ export function Combobox({
               placeholder={search}
               className="box-border h-12 w-full border-0 border-b border-solid border-modal-active bg-transparent px-4 text-[0.875rem] text-glass-foreground outline-none [font-family:inherit] placeholder:text-glass-muted"
             />
+
             <Command.List className="max-h-[min(250px,calc(var(--radix-popover-content-available-height)-3rem))] overflow-x-hidden overflow-y-auto [scrollbar-width:thin]">
               {children}
             </Command.List>

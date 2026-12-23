@@ -1,13 +1,15 @@
-import type { ReactNode } from 'react';
 import { RefreshCwIcon } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import type { ReactNode } from 'react';
+
 import { Checkbox } from '@/components/settings/controls/checkbox';
 import { Dropdown } from '@/components/settings/controls/dropdown';
-import { Action, Content, Row } from '@/components/settings/settings-item';
 import { Header } from '@/components/settings/header';
 import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
+import { Action, Content, Row } from '@/components/settings/settings-item';
+import { Button } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
 import { setSetting, type PathOf } from '@/lib/settings';
+
 import { BookmarkService } from '@/features/quicklinks/api/bookmark-service';
 
 type SubPageProps = {
@@ -18,12 +20,14 @@ type SubPageProps = {
 
 function SubPage({ section, zoomSetting, children }: SubPageProps) {
   const t = useT();
+
   return (
     <>
       <Header
         title={t('quicklinks.settings.title')}
         secondaryTitle={t(`quicklinks.settings.${section}.title`)}
       />
+
       <PreferencesWrapper
         setting="quicklinks.enabled"
         visibilityToggle={false}
@@ -37,12 +41,14 @@ function SubPage({ section, zoomSetting, children }: SubPageProps) {
 
 function SyncSection() {
   const t = useT();
+
   const [status, setStatus] = useState('');
   const [syncing, setSyncing] = useState(false);
 
   const sync = async () => {
     setSyncing(true);
     setStatus(t('quicklinks.settings.bookmark_sync.syncing'));
+
     try {
       if (!(await BookmarkService.requestPermissions())) {
         setStatus(t('quicklinks.settings.bookmark_sync.permission_denied'));
@@ -52,6 +58,7 @@ function SyncSection() {
 
       setSetting('quicklinks.bookmarkSync.enabled', true);
       const result = await BookmarkService.syncBookmarks();
+
       setStatus(
         t('quicklinks.settings.bookmark_sync.success', {
           imported: result.imported,
@@ -66,6 +73,7 @@ function SyncSection() {
         }),
       );
     }
+
     setSyncing(false);
   };
 
@@ -76,6 +84,7 @@ function SyncSection() {
           title={t('quicklinks.settings.bookmark_sync.automatic.title')}
           subtitle={t('quicklinks.settings.bookmark_sync.automatic.description')}
         />
+
         <Action>
           <Checkbox
             name="quicklinks.bookmarkSync.enabled"
@@ -83,11 +92,13 @@ function SyncSection() {
           />
         </Action>
       </Row>
+
       <Row>
         <Content
           title={t('quicklinks.settings.bookmark_sync.manual.title')}
           subtitle={t('quicklinks.settings.bookmark_sync.manual.description')}
         />
+
         <Action>
           <Button
             type="settings"
@@ -96,6 +107,7 @@ function SyncSection() {
             label={t('quicklinks.settings.bookmark_sync.button')}
             disabled={syncing}
           />
+
           {status && <p className="mt-2 text-[14px]">{status}</p>}
         </Action>
       </Row>
@@ -106,6 +118,7 @@ function SyncSection() {
 function AppearancePage() {
   const t = useT();
   const numbers = (values: string[]) => values.map((value) => ({ value, text: value }));
+
   return (
     <SubPage section="appearance" zoomSetting="quicklinks.zoom">
       <>
@@ -114,6 +127,7 @@ function AppearancePage() {
             title={t('quicklinks.settings.styling.title')}
             subtitle={t('quicklinks.settings.styling.description')}
           />
+
           <Action>
             <Dropdown
               label={t('quicklinks.settings.style.title')}
@@ -139,11 +153,13 @@ function AppearancePage() {
             />
           </Action>
         </Row>
+
         <Row>
           <Content
             title={t('quicklinks.settings.layout.title')}
             subtitle={t('quicklinks.settings.layout.description')}
           />
+
           <Action>
             <Dropdown
               label={t('quicklinks.settings.layout_mode.title')}
@@ -163,6 +179,7 @@ function AppearancePage() {
                 },
               ]}
             />
+
             <Dropdown
               label={t('quicklinks.settings.grid.columns')}
               name="quicklinks.gridColumns"
@@ -174,6 +191,7 @@ function AppearancePage() {
                 ...numbers(['2', '3', '4', '5', '6']),
               ]}
             />
+
             <Dropdown
               label={t('quicklinks.settings.grid.rows')}
               name="quicklinks.gridRows"
@@ -194,6 +212,7 @@ function AppearancePage() {
 
 function DisplayPage() {
   const t = useT();
+
   return (
     <SubPage section="display">
       <Row>
@@ -201,6 +220,7 @@ function DisplayPage() {
           title={t('settings.controls.additional_settings')}
           subtitle={t('quicklinks.settings.description')}
         />
+
         <Action>
           <Checkbox name="quicklinks.newTab" text={t('quicklinks.settings.open_new')} />
           <Checkbox name="quicklinks.tooltip" text={t('quicklinks.settings.tooltip')} />
@@ -212,6 +232,7 @@ function DisplayPage() {
 
 function OrganisationPage() {
   const t = useT();
+
   return (
     <SubPage section="organisation">
       <Row>
@@ -219,6 +240,7 @@ function OrganisationPage() {
           title={t('quicklinks.settings.grouping.title')}
           subtitle={t('quicklinks.settings.grouping.description')}
         />
+
         <Action>
           <Checkbox
             name="quicklinks.grouping.enabled"

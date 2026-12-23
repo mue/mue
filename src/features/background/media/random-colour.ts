@@ -9,8 +9,9 @@ const DIRECTIONS = [
   'to top left',
 ];
 
-const randomColour = () =>
-  '#000000'.replace(/0/g, () => Math.floor(Math.random() * 16).toString(16));
+const randomColour = () => {
+  return '#000000'.replace(/0/g, () => Math.floor(Math.random() * 16).toString(16));
+};
 
 export function randomColourStyleBuilder(type: string) {
   const direction = DIRECTIONS[Math.floor(Math.random() * DIRECTIONS.length)];

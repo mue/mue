@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
-import { Dialog } from 'radix-ui';
 import { cn } from 'cn';
+import { Dialog } from 'radix-ui';
+import type { ReactNode } from 'react';
 
 type Props = {
   open: boolean;

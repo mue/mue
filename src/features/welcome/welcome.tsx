@@ -1,7 +1,8 @@
 import { useState, type ChangeEvent } from 'react';
 import { siDiscord, siGithub, siX } from 'simple-icons';
-import { BrandIcon } from '@/components/ui/brand-icon';
+
 import logo from '@/assets/icons/mue_about.png';
+import { BrandIcon } from '@/components/ui/brand-icon';
 import { Button } from '@/components/ui/button';
 import { DISCORD_SERVER, ORG_NAME, TWITTER_HANDLE } from '@/config/constants';
 import { useT } from '@/lib/i18n';
@@ -28,6 +29,7 @@ function Welcome({ modalClose, modalSkip }: Props) {
 
   const changeName = (event: ChangeEvent<HTMLInputElement>) => {
     const value = event.target.value;
+
     setName(value);
     setSetting('greeting.name', value.trim());
   };
@@ -42,10 +44,12 @@ function Welcome({ modalClose, modalSkip }: Props) {
           draggable={false}
         />
       </div>
+
       <div className="mb-12 flex w-full max-w-[400px] flex-col items-center gap-4">
         <label htmlFor="welcome-name" className="text-[1rem] font-normal opacity-70">
           {t('welcome.intro.name_label')}
         </label>
+
         <input
           id="welcome-name"
           type="text"
@@ -57,6 +61,7 @@ function Welcome({ modalClose, modalSkip }: Props) {
           className="w-full rounded-[12px] border border-solid border-white/10 bg-white/3 px-6 py-4 text-center text-[1.1rem] text-inherit transition-all duration-200 [font-family:inherit] placeholder:opacity-40 focus:border-[rgba(210,26,17,0.5)] focus:bg-white/5 focus:shadow-[0_0_0_3px_rgba(210,26,17,0.1)] focus:outline-none"
         />
       </div>
+
       <div className="flex items-center gap-8">
         <button
           type="button"
@@ -65,6 +70,7 @@ function Welcome({ modalClose, modalSkip }: Props) {
         >
           {t('welcome.buttons.skip')}
         </button>
+
         <Button
           type="settings"
           label={t('welcome.buttons.continue')}
@@ -72,6 +78,7 @@ function Welcome({ modalClose, modalSkip }: Props) {
           style={continueStyle}
         />
       </div>
+
       <div className="absolute bottom-8 flex flex-col items-center gap-1 text-[1rem] font-light opacity-40">
         <div className="flex gap-2">
           {links.map(([href, icon, label]) => (
@@ -87,6 +94,7 @@ function Welcome({ modalClose, modalSkip }: Props) {
             </a>
           ))}
         </div>
+
         <span>© {t('app.author')}</span>
       </div>
     </div>

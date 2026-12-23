@@ -1,24 +1,28 @@
 import { AccessibilityIcon } from 'lucide-react';
+
 import { Checkbox } from '@/components/settings/controls/checkbox';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Radio } from '@/components/settings/controls/radio';
 import { Slider } from '@/components/settings/controls/slider';
-import { Action, Content, Row } from '@/components/settings/settings-item';
 import { Header } from '@/components/settings/header';
 import { Section } from '@/components/settings/section';
+import { Action, Content, Row } from '@/components/settings/settings-item';
 import { FontFamily, FontStyle, FontWeight } from '@/components/settings/widget-appearance';
-import { useT } from '@/lib/i18n';
 import values from '@/config/slider-values.json';
+import { useT } from '@/lib/i18n';
+
 import type { SectionProps } from '@/features/settings/settings';
 
 function FontOptions({ type }: { type: 'widget' | 'settings' }) {
   const t = useT();
+
   const key = `settings.appearance.${type}_font` as const;
   const font = `app.${type}Font` as const;
 
   return (
     <Row>
       <Content title={t(`${key}.title`)} subtitle={t(`${key}.description`)} />
+
       <Action>
         <FontFamily font={font} />
         <FontWeight font={font} />
@@ -43,11 +47,13 @@ export function AppearanceOptions({
           secondaryTitle={t('settings.appearance.accessibility.title')}
           report={false}
         />
+
         <Row final>
           <Content
             title={t('settings.appearance.accessibility.title')}
             subtitle={t('settings.appearance.accessibility.description')}
           />
+
           <Action>
             <Dropdown
               label={t('settings.appearance.accessibility.text_shadow.title')}
@@ -67,10 +73,12 @@ export function AppearanceOptions({
                 },
               ]}
             />
+
             <Checkbox
               text={t('settings.appearance.accessibility.animations')}
               name="app.animations"
             />
+
             <Slider
               title={t('settings.appearance.accessibility.toast_duration')}
               name="app.toastDuration"
@@ -88,17 +96,20 @@ export function AppearanceOptions({
   return (
     <>
       <Header title={t('settings.appearance.title')} report={false} />
+
       <Section
         title={t('settings.appearance.accessibility.title')}
         subtitle={t('settings.appearance.accessibility.description')}
         icon={<AccessibilityIcon />}
         onClick={() => onSubSectionChange('accessibility', sectionName)}
       />
+
       <Row>
         <Content
           title={t('settings.appearance.theme.title')}
           subtitle={t('settings.appearance.theme.description')}
         />
+
         <Action>
           <Radio
             name="app.theme"
@@ -109,13 +120,16 @@ export function AppearanceOptions({
           />
         </Action>
       </Row>
+
       <FontOptions type="widget" />
       <FontOptions type="settings" />
+
       <Row final>
         <Content
           title={t('settings.appearance.style.title')}
           subtitle={t('settings.appearance.style.description')}
         />
+
         <Action>
           <Radio
             name="app.widgetStyle"

@@ -37,5 +37,6 @@ const icons: Record<string, LucideIcon> = {
 
 export function WeatherIcon({ name, className }: { name: string; className?: string }) {
   const Icon = icons[name];
+
   return Icon ? <Icon className={className} /> : null;
 }

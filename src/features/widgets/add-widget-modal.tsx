@@ -1,11 +1,13 @@
-import { useState } from 'react';
-import { BlocksIcon, CheckIcon } from 'lucide-react';
 import { cn } from 'cn';
+import { BlocksIcon, CheckIcon } from 'lucide-react';
+import { useState } from 'react';
+
+import { addModal, addModalBody, addModalClose, addModalFooter } from '@/components/classes';
 import { Button } from '@/components/ui/button';
 import { ModalHeader } from '@/components/ui/modal-header';
 import { useT } from '@/lib/i18n';
+
 import type { CustomWidget } from '@/features/widgets/custom-widget-list';
-import { addModal, addModalBody, addModalClose, addModalFooter } from '@/components/classes';
 
 export const POSITION_KEYS = {
   center: 'center',
@@ -14,6 +16,7 @@ export const POSITION_KEYS = {
   'bottom-left': 'bottom_left',
   'bottom-right': 'bottom_right',
 } as const;
+
 const places = Object.keys(POSITION_KEYS) as (keyof typeof POSITION_KEYS)[];
 const singleLine = (value: string) => value.replace(/(\r\n|\n|\r)/gm, '');
 
@@ -31,6 +34,7 @@ const field =
 
 export function AddWidgetModal({ error, editing, onSave, onClose }: Props) {
   const t = useT();
+
   const [name, setName] = useState(editing?.name ?? '');
   const [url, setUrl] = useState(editing?.url ?? '');
   const [position, setPosition] = useState(editing?.position ?? 'center');
@@ -43,6 +47,7 @@ export function AddWidgetModal({ error, editing, onSave, onClose }: Props) {
         onClose={onClose}
         buttonClassName={addModalClose}
       />
+
       <div className={addModalBody}>
         <div className="col-span-2 flex flex-col gap-2">
           <input
@@ -54,6 +59,7 @@ export function AddWidgetModal({ error, editing, onSave, onClose }: Props) {
             onChange={(event) => setName(singleLine(event.target.value))}
           />
         </div>
+
         <div className="col-span-2 flex flex-col gap-2">
           <input
             type="text"
@@ -64,6 +70,7 @@ export function AddWidgetModal({ error, editing, onSave, onClose }: Props) {
             onChange={(event) => setUrl(singleLine(event.target.value))}
           />
         </div>
+
         <div className="col-span-2 flex flex-col gap-2">
           <select
             className={field}
@@ -77,17 +84,20 @@ export function AddWidgetModal({ error, editing, onSave, onClose }: Props) {
             ))}
           </select>
         </div>
+
         <div className="col-span-2 flex flex-col gap-2">
           <label className="group relative flex w-full cursor-pointer items-center justify-between py-2">
             <span className="pointer-events-none flex-1 text-[1rem] text-glass-foreground transition-colors duration-200 group-hover:text-[#ff5c25]">
               {t('widgets.settings.render_above')}
             </span>
+
             <input
               type="checkbox"
               checked={renderAbove}
               onChange={(event) => setRenderAbove(event.target.checked)}
               className="peer absolute inset-0 m-0 size-full cursor-pointer opacity-0"
             />
+
             <span
               className={cn(
                 'pointer-events-none flex size-6 shrink-0 items-center justify-center rounded-[6px] border-2 border-solid border-modal-active bg-modal text-glass-foreground transition-all duration-200 peer-focus-visible:shadow-[0_0_0_3px_#ff5c25] [&_svg]:text-[1.125rem] [&_svg]:text-white',
@@ -99,8 +109,10 @@ export function AddWidgetModal({ error, editing, onSave, onClose }: Props) {
           </label>
         </div>
       </div>
+
       <div className={addModalFooter}>
         <span className="pl-[5px] text-[16px] text-[#e74c3c]">{error}</span>
+
         <Button
           type="settings"
           onClick={() => onSave({ name, url, position, renderAbove })}

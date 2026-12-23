@@ -1,4 +1,5 @@
 import { CopyIcon, ShareIcon, StarIcon } from 'lucide-react';
+
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
@@ -18,7 +19,9 @@ export function QuoteButtons({ onCopy, onFavourite, onShare, favourited }: Quote
   const share = useSetting('quote.buttons.share');
   const favourite = useSetting('quote.buttons.favourite');
 
-  if (!copy && !share && !favourite) return null;
+  if (!copy && !share && !favourite) {
+    return null;
+  }
 
   const favouriteLabel = favourited ? t('quote.widget.unfavourite') : t('quote.widget.favourite');
 
@@ -31,6 +34,7 @@ export function QuoteButtons({ onCopy, onFavourite, onShare, favourited }: Quote
           </button>
         </Hint>
       )}
+
       {share && (
         <Hint label={t('quote.widget.share')}>
           <button className={button} onClick={onShare} aria-label={t('quote.widget.share')}>
@@ -38,6 +42,7 @@ export function QuoteButtons({ onCopy, onFavourite, onShare, favourited }: Quote
           </button>
         </Hint>
       )}
+
       {favourite && (
         <Hint label={favouriteLabel}>
           <button className={button} onClick={onFavourite} aria-label={favouriteLabel}>

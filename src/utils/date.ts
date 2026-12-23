@@ -1,6 +1,11 @@
 export function nth(d: number, lang?: string) {
-  if (lang && !lang.startsWith('en')) return d;
-  if (d > 3 && d < 21) return `${d}th`;
+  if (lang && !lang.startsWith('en')) {
+    return d;
+  }
+
+  if (d > 3 && d < 21) {
+    return `${d}th`;
+  }
 
   switch (d % 10) {
     case 1:

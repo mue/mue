@@ -1,8 +1,9 @@
-import { postEvent } from '@/features/stats/api/stats';
-import { statsStore } from '@/features/stats/api/store';
-import { libraryStore } from '@/features/marketplace/library';
 import { settingsStore } from '@/lib/settings';
 import { saveFile } from '@/utils/save-file';
+
+import { libraryStore } from '@/features/marketplace/library';
+import { postEvent } from '@/features/stats/api/stats';
+import { statsStore } from '@/features/stats/api/store';
 
 const pad = (value: number) => value.toString().padStart(2, '0');
 
@@ -20,5 +21,6 @@ export function exportSettings() {
     },
     `mue_settings_backup_${day}_${time}.json`,
   );
+
   postEvent('tab', 'Settings exported');
 }

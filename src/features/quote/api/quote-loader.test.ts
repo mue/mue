@@ -1,4 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { setSetting } from '@/lib/settings';
+import { resetStorage } from '@/lib/storage/persisted';
+
+import { updateLibrary } from '@/features/marketplace/library';
 import {
   getAuthorData,
   loadQuote,
@@ -6,15 +11,13 @@ import {
   withAuthor,
 } from '@/features/quote/api/quote-loader';
 import { quoteState } from '@/features/quote/state';
-import { updateLibrary } from '@/features/marketplace/library';
-import { setSetting } from '@/lib/settings';
-import { resetStorage } from '@/lib/storage/persisted';
 
 const wikidata = vi.hoisted(() => ({ fetchAuthorFromWikidata: vi.fn() }));
+
 vi.mock('@/features/quote/api/wikidata-author-fetcher', () => wikidata);
 
-const pack = (quotes: { quote: string; author?: string }[]) =>
-  updateLibrary({
+const pack = (quotes: { quote: string; author?: string }[]) => {
+  return updateLibrary({
     installed: [
       {
         type: 'quotes',
@@ -26,6 +29,7 @@ const pack = (quotes: { quote: string; author?: string }[]) =>
       },
     ],
   });
+};
 
 beforeEach(() => resetStorage());
 
@@ -36,10 +40,12 @@ afterEach(() => {
 describe('selectQuote', () => {
   it('picks a valid custom quote and reports none when empty', () => {
     setSetting('quote.type', 'custom');
+
     setSetting('quote.custom', [
       { quote: '  ', author: '' },
       { quote: 'Be kind', author: '' },
     ]);
+
     expect(selectQuote()).toMatchObject({
       quote: '"Be kind"',
       author: 'Unknown',
@@ -52,6 +58,7 @@ describe('selectQuote', () => {
 
   it('uses enabled quote packs and falls back to offline quotes', () => {
     pack([{ quote: 'Packed', author: 'Ada' }]);
+
     expect(selectQuote()).toMatchObject({
       quote: '"Packed"',
       author: 'Ada',
@@ -68,6 +75,7 @@ describe('selectQuote', () => {
 
   it('shows the pack name when a quote has no author', () => {
     pack([{ quote: 'Anon' }]);
+
     expect(selectQuote()).toMatchObject({
       author: 'Pack',
       realAuthor: null,
@@ -78,6 +86,7 @@ describe('selectQuote', () => {
   it('avoids quotes it showed recently', () => {
     pack([{ quote: 'One' }, { quote: 'Two' }]);
     const first = selectQuote().quote;
+
     expect(selectQuote().quote).not.toBe(first);
   });
 });
@@ -90,7 +99,9 @@ describe('author details', () => {
       occupation: 'mathematician',
       wikipediaLink: 'https://wiki/Ada',
     });
+
     const author = await getAuthorData('Ada');
+
     expect(withAuthor({ quote: '"q"', author: 'Ada' }, author)).toMatchObject({
       authorimg: 'ada.jpg',
       authorimglicense: 'CC BY',
@@ -102,6 +113,7 @@ describe('author details', () => {
   it('falls back to the pack icon without an author photo', async () => {
     wikidata.fetchAuthorFromWikidata.mockResolvedValue({ occupation: 'poet' });
     const author = await getAuthorData('Ada');
+
     expect(withAuthor({ author: 'Ada', fallbackauthorimg: 'icon.png' }, author)).toMatchObject({
       authorimg: 'icon.png',
       authorimglicense: null,
@@ -124,6 +136,7 @@ describe('loadQuote', () => {
   it('saves the shown quote as current', () => {
     setSetting('app.offlineMode', true);
     const quote = loadQuote();
+
     expect(quoteState.getState().current).toEqual(quote);
     expect(quoteState.getState().startTime).toBeGreaterThan(0);
   });

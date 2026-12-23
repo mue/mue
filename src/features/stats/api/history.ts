@@ -7,6 +7,7 @@ export type StatsEvent = {
   xp: number;
   tabId: string;
 };
+
 export type Session = {
   tabId: string;
   startTime: number;
@@ -36,6 +37,7 @@ function open() {
     connection = undefined;
     throw error;
   });
+
   return connection;
 }
 
@@ -44,6 +46,7 @@ export async function logEvent(event: StatsEvent) {
   const { store, done } = db.transaction('sessions', 'readwrite');
   const existing = await store.get(event.tabId);
   const startTime = existing?.startTime ?? event.timestamp;
+
   await store.put({
     tabId: event.tabId,
     startTime,
@@ -52,6 +55,7 @@ export async function logEvent(event: StatsEvent) {
     eventCount: (existing?.eventCount ?? 0) + 1,
     totalXp: (existing?.totalXp ?? 0) + event.xp,
   });
+
   await done;
   await db.add('events', event);
 }
@@ -66,5 +70,6 @@ export async function getSessions() {
 
 export async function clearEventLog() {
   const db = await open();
+
   await Promise.all([db.clear('events'), db.clear('sessions')]);
 }

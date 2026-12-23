@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
 import { cn } from 'cn';
-import { postEvent } from '@/features/stats/api/stats';
+import type { ReactNode } from 'react';
+
 import {
   announce,
   fieldLabel,
@@ -9,6 +9,8 @@ import {
   type ControlProps,
 } from '@/components/settings/controls/control';
 
+import { postEvent } from '@/features/stats/api/stats';
+
 type Option = { name: ReactNode; value: string; disabled?: boolean };
 type Props = ControlProps<string> & { title?: ReactNode; options: Option[] };
 
@@ -16,7 +18,10 @@ export function Radio({ name, title, options, element, onChange, disabled }: Pro
   const value = useControlValue<string>(name);
 
   const select = (next: string) => {
-    if (next === 'loading') return;
+    if (next === 'loading') {
+      return;
+    }
+
     writeControl(name, next);
     onChange?.(next);
     postEvent('setting', `${name} from ${value} to ${next}`);
@@ -30,10 +35,12 @@ export function Radio({ name, title, options, element, onChange, disabled }: Pro
           <label className={fieldLabel}>{title}</label>
         </div>
       )}
+
       <div className="flex flex-col gap-2.5" role="radiogroup" aria-label={name}>
         {options.map((option) => {
           const selected = value === option.value;
           const off = option.disabled || disabled;
+
           return (
             <label
               key={option.value}
@@ -45,6 +52,7 @@ export function Radio({ name, title, options, element, onChange, disabled }: Pro
               <span className="pointer-events-none flex-1 text-[0.9375rem] text-glass-foreground">
                 {option.name}
               </span>
+
               <input
                 type="radio"
                 name={name}
@@ -55,6 +63,7 @@ export function Radio({ name, title, options, element, onChange, disabled }: Pro
                 aria-label={typeof option.name === 'string' ? option.name : option.value}
                 className="peer absolute inset-0 m-0 size-full cursor-pointer opacity-0"
               />
+
               <span
                 className={cn(
                   'pointer-events-none ml-5 flex size-[22px] shrink-0 items-center justify-center rounded-full border-2 bg-modal-secondary transition-all duration-200 peer-focus-visible:ring-3 peer-focus-visible:ring-brand',

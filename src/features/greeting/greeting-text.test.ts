@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { greetingText, type GreetingSettings } from '@/features/greeting/greeting-text';
+
 import { t } from '@/lib/i18n';
+
+import { greetingText, type GreetingSettings } from '@/features/greeting/greeting-text';
 
 const defaults: GreetingSettings = {
   defaultGreetingMessage: true,
@@ -13,8 +15,9 @@ const defaults: GreetingSettings = {
 };
 
 const at = (iso: string) => new Date(iso);
-const text = (now: Date, settings: Partial<GreetingSettings> = {}, language = 'en-GB') =>
-  greetingText(now, { ...defaults, ...settings }, t, language);
+const text = (now: Date, settings: Partial<GreetingSettings> = {}, language = 'en-GB') => {
+  return greetingText(now, { ...defaults, ...settings }, t, language);
+};
 
 describe('greetingText', () => {
   it('greets by time of day', () => {
@@ -41,15 +44,19 @@ describe('greetingText', () => {
 
   it('wishes a happy birthday, with the age when asked', () => {
     const birthday = new Date('1990-03-10T00:00').toString();
+
     expect(text(at('2026-03-10T08:00'), { birthdayenabled: true, birthday })).toBe(
       'Happy Birthday',
     );
+
     expect(
       text(at('2026-03-10T08:00'), { birthdayenabled: true, birthday, birthdayage: true }),
     ).toBe('Happy 36th Birthday');
+
     expect(
       text(at('2026-03-10T08:00'), { birthdayenabled: true, birthday, birthdayage: true }, 'de_DE'),
     ).toBe('Happy 36 Birthday');
+
     expect(text(at('2026-03-11T08:00'), { birthdayenabled: true, birthday })).toBe('Good Morning');
   });
 });

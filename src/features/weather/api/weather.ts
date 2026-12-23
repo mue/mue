@@ -1,5 +1,6 @@
 import { API_URL } from '@/config/constants';
 import { fetchJSON } from '@/lib/query';
+
 import type { WeatherLocation, WeatherType } from '@/features/weather/settings';
 
 export const WEATHER_LEVELS: Record<WeatherType, number> = {
@@ -46,13 +47,15 @@ const DEFAULT_LOCATION: WeatherLocation = { name: 'London' };
 
 export const resolveLocation = (location: WeatherLocation | null) => location ?? DEFAULT_LOCATION;
 
-export const locationName = (location: WeatherLocation) =>
-  (location.displayName || location.name).split(',')[0];
+export const locationName = (location: WeatherLocation) => {
+  return (location.displayName || location.name).split(',')[0];
+};
 
 function weatherUrl(location: WeatherLocation) {
   if (location.lat && location.lon) {
     return `${API_URL}/weather?lat=${location.lat}&lon=${location.lon}`;
   }
+
   return `${API_URL}/weather?city=${encodeURIComponent(location.displayName || location.name)}`;
 }
 
@@ -62,7 +65,10 @@ export async function fetchWeather(
 ): Promise<WeatherResult> {
   try {
     const body = await fetchJSON<ApiResponse>(weatherUrl(location), { signal });
-    if (body.status === 404) return { status: 'not_found' };
+
+    if (body.status === 404) {
+      return { status: 'not_found' };
+    }
 
     const data: WeatherData = {
       icon: body.weather[0]!.icon,
@@ -78,6 +84,7 @@ export async function fetchWeather(
       visibility: body.visibility,
       pressure: body.main.pressure,
     };
+
     return { status: 'ok', data };
   } catch (error) {
     console.error('Fetch Error: ', error);
@@ -86,8 +93,14 @@ export async function fetchWeather(
 }
 
 export function convertTemperature(kelvin: number, format: string) {
-  if (format === 'celsius') return Math.round(kelvin - 273.15);
-  if (format === 'fahrenheit') return Math.round((kelvin - 273.15) * 1.8 + 32);
+  if (format === 'celsius') {
+    return Math.round(kelvin - 273.15);
+  }
+
+  if (format === 'fahrenheit') {
+    return Math.round((kelvin - 273.15) * 1.8 + 32);
+  }
+
   return Math.round(kelvin);
 }
 
@@ -99,5 +112,6 @@ const symbols: Record<string, Record<string, string>> = {
 
 export function temperatureSymbol(format: string, language: string) {
   const lang = language.split('-')[0]!;
+
   return symbols[lang]?.[format] || symbols.default![format] || 'K';
 }

@@ -1,25 +1,23 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+
 import { useFrequencyInterval } from '@/hooks/use-frequency-interval';
-import { getSetting, useSetting } from '@/lib/settings';
 import { isDue } from '@/lib/frequency-manager';
+import { getSetting, useSetting } from '@/lib/settings';
+import { uiStore } from '@/lib/ui';
+
 import {
   loadBackground,
   restoreBackground,
   type BackgroundData,
 } from '@/features/background/api/background-loader';
-import { backgroundState } from '@/features/background/state';
+import { BackgroundImage } from '@/features/background/components/background-image';
 import { overlayStyle, videoFilter } from '@/features/background/media/filters';
 import { showImage } from '@/features/background/media/transition';
-import { BackgroundImage } from '@/features/background/components/background-image';
-import { uiStore } from '@/lib/ui';
+import { backgroundState } from '@/features/background/state';
 
 const due = () => isDue(getSetting('background.frequency'), backgroundState.getState().startTime);
 
 export default function Background() {
-  const [data, setData] = useState<BackgroundData>({ photoInfo: { hidden: false } });
-  const loading = useRef(false);
-  const image = useRef<HTMLDivElement>(null);
-  const overlay = useRef<HTMLDivElement>(null);
   const enabled = useSetting('background.enabled');
   const type = useSetting('background.type');
   const frequency = useSetting('background.frequency');
@@ -27,6 +25,12 @@ export default function Background() {
   const transition = useSetting('background.transition');
   const muted = useSetting('background.videoMute');
   const loop = useSetting('background.videoLoop');
+
+  const [data, setData] = useState<BackgroundData>({ photoInfo: { hidden: false } });
+  const loading = useRef(false);
+  const image = useRef<HTMLDivElement>(null);
+  const overlay = useRef<HTMLDivElement>(null);
+
   const filters = {
     blur: useSetting('background.blur'),
     brightness: useSetting('background.brightness'),
@@ -35,11 +39,18 @@ export default function Background() {
   };
 
   const load = useCallback(async () => {
-    if (loading.current) return;
+    if (loading.current) {
+      return;
+    }
+
     loading.current = true;
+
     try {
       const next = await loadBackground();
-      if (next) setData(next);
+
+      if (next) {
+        setData(next);
+      }
     } catch (error) {
       console.error('Failed to load background:', error);
     } finally {
@@ -57,47 +68,70 @@ export default function Background() {
   useEffect(() => {
     void (async () => {
       const cached = due() ? null : await restoreBackground();
-      if (cached) setData(cached);
-      else await load();
+
+      if (cached) {
+        setData(cached);
+      } else {
+        await load();
+      }
     })();
   }, [load]);
 
   const latest = useRef(data);
+
   useEffect(() => {
     latest.current = data;
   });
 
   useEffect(() => {
     return uiStore.subscribe(({ backgroundRequest }, previous) => {
-      if (backgroundRequest !== previous.backgroundRequest) refresh();
+      if (backgroundRequest !== previous.backgroundRequest) {
+        refresh();
+      }
     });
   }, [refresh]);
 
   const settingsSeen = useRef(false);
+
   useEffect(() => {
     if (!settingsSeen.current) {
       settingsSeen.current = true;
       return;
     }
+
     const current = latest.current;
-    if (!enabled) return;
+
+    if (!enabled) {
+      return;
+    }
+
     const excluded = [current.photoInfo?.pun, current.photoInfo?.url].some(
       (key) => typeof key === 'string' && exclude.includes(key),
     );
-    if (excluded || (type !== current.type && current.type !== 'api')) refresh();
+
+    if (excluded || (type !== current.type && current.type !== 'api')) {
+      refresh();
+    }
   }, [enabled, type, exclude, refresh]);
 
   useEffect(() => {
-    if (data.video || !image.current || !overlay.current) return;
+    if (data.video || !image.current || !overlay.current) {
+      return;
+    }
+
     if (data.style && !data.url) {
       image.current.setAttribute('style', data.style);
       return;
     }
-    if (!data.url) return;
+
+    if (!data.url) {
+      return;
+    }
 
     let current = true;
     let blob: string | null = null;
     const animate = transition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     showImage(
       image.current,
       overlay.current,
@@ -108,9 +142,13 @@ export default function Background() {
     ).then((url) => {
       blob = url;
     });
+
     return () => {
       current = false;
-      if (blob) URL.revokeObjectURL(blob);
+
+      if (blob) {
+        URL.revokeObjectURL(blob);
+      }
     };
   }, [data.url, data.style, data.video, data.photoInfo, transition]);
 
@@ -130,6 +168,7 @@ export default function Background() {
       ) : (
         <>
           <BackgroundImage ref={image} hidden={!enabled} photoInfo={data.photoInfo} />
+
           <div
             id="backgroundOverlay"
             ref={overlay}
@@ -137,6 +176,7 @@ export default function Background() {
           />
         </>
       )}
+
       <div
         id="backgroundFilterOverlay"
         className="pointer-events-none fixed top-0 left-0 z-0 h-screen w-full transition-[backdrop-filter,background-color] duration-300 ease-in-out"

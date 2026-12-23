@@ -2,9 +2,9 @@ import { Checkbox } from '@/components/settings/controls/checkbox';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { LocationSearch } from '@/components/settings/controls/location-search';
 import { Radio } from '@/components/settings/controls/radio';
-import { Action, Content, Row } from '@/components/settings/settings-item';
 import { Header } from '@/components/settings/header';
 import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
+import { Action, Content, Row } from '@/components/settings/settings-item';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
@@ -20,15 +20,18 @@ const extras = [
 
 export function WeatherOptions() {
   const t = useT();
+
   const custom = useSetting('weather.type') === 'custom';
   const windSpeedOff = !useSetting('weather.extraInfo.windSpeed');
 
   return (
     <>
       <Header title={t('weather.settings.title')} setting="weather.enabled" visibilityToggle />
+
       <PreferencesWrapper setting="weather.enabled" zoomSetting="weather.zoom" visibilityToggle>
         <Row>
           <Content title={t('weather.settings.widget_type.title')} />
+
           <Action>
             <Dropdown
               label={t('time.settings.type.title')}
@@ -40,8 +43,10 @@ export function WeatherOptions() {
             />
           </Action>
         </Row>
+
         <Row>
           <Content title={t('weather.settings.location.title')} />
+
           <Action>
             <LocationSearch
               label={t('weather.settings.location.title')}
@@ -49,8 +54,10 @@ export function WeatherOptions() {
             />
           </Action>
         </Row>
+
         <Row final={!custom}>
           <Content title={t('weather.settings.temp_format.title')} />
+
           <Action>
             <Radio
               name="weather.tempFormat"
@@ -67,9 +74,11 @@ export function WeatherOptions() {
             />
           </Action>
         </Row>
+
         {custom && (
           <Row final>
             <Content title={t('weather.settings.custom_settings')} />
+
             <Action>
               {extras.map(([name, key]) => (
                 <Checkbox

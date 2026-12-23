@@ -1,5 +1,6 @@
-import { unsetFont } from '@/features/settings/app-settings';
 import type { Frequency } from '@/lib/frequency-manager';
+
+import { unsetFont } from '@/features/settings/app-settings';
 
 export type CustomQuote = { quote: string; author: string };
 

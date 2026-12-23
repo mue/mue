@@ -1,10 +1,11 @@
-import { useState } from 'react';
 import { CircleAlertIcon, RefreshCwIcon } from 'lucide-react';
+import { useState } from 'react';
+
+import { emptyItems, subtitleStyle } from '@/components/classes';
 import { Button } from '@/components/ui/button';
+import { EmptyState } from '@/components/ui/empty-state';
 import { useT } from '@/lib/i18n';
 import { reportError } from '@/lib/report-error';
-import { emptyItems, subtitleStyle } from '@/components/classes';
-import { EmptyState } from '@/components/ui/empty-state';
 
 export function TabError({ error }: { error: unknown }) {
   const t = useT();
@@ -31,6 +32,7 @@ export function TabError({ error }: { error: unknown }) {
             }}
           />
         )}
+
         <Button
           type="settings"
           icon={<RefreshCwIcon />}

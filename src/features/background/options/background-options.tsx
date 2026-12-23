@@ -1,17 +1,15 @@
-import { useEffect } from 'react';
-import { useStore } from 'zustand';
 import { ImagesIcon, SparklesIcon } from 'lucide-react';
-import { navigate } from 'wouter/use-hash-location';
+import { useEffect } from 'react';
 import { toast } from 'sonner';
+import { navigate } from 'wouter/use-hash-location';
+import { useStore } from 'zustand';
+
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Header } from '@/components/settings/header';
 import { Section } from '@/components/settings/section';
-import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
-import { useInstalled } from '@/features/marketplace/library';
-import { backgroundState } from '@/features/background/state';
-import { uninstall } from '@/features/marketplace/api/uninstall';
+
 import { ColourSettings } from '@/features/background/options/colour';
 import { CustomSettings } from '@/features/background/options/custom';
 import { DisplaySettings } from '@/features/background/options/sections/display-settings';
@@ -21,7 +19,11 @@ import {
   SourceSection,
   type PhotoPack,
 } from '@/features/background/options/sections/source-section';
+import { backgroundState } from '@/features/background/state';
+import { uninstall } from '@/features/marketplace/api/uninstall';
+import { useInstalled } from '@/features/marketplace/library';
 import type { SectionProps } from '@/features/settings/settings';
+import { postEvent } from '@/features/stats/api/stats';
 
 const generated = ['colour', 'random_colour', 'random_gradient'];
 
@@ -33,6 +35,7 @@ export function BackgroundOptions({
   const t = useT();
   const backgroundType = useSetting('background.type');
   const packCache = useStore(backgroundState, (state) => state.packCache);
+
   const packs = useInstalled().filter((item) => item.type === 'photos') as PhotoPack[];
   const marketplaceEnabled = packs.length > 0;
 
@@ -48,8 +51,8 @@ export function BackgroundOptions({
     postEvent('marketplace-item', `${name} uninstalled`);
   };
 
-  const photoCount = () =>
-    packs.reduce(
+  const photoCount = () => {
+    return packs.reduce(
       (total, pack) =>
         total +
         (pack.api_enabled
@@ -57,10 +60,17 @@ export function BackgroundOptions({
           : pack.photos?.length || 0),
       0,
     );
+  };
 
   const sourceSettings = () => {
-    if (backgroundType === 'custom') return <CustomSettings />;
-    if (backgroundType === 'colour') return <ColourSettings />;
+    if (backgroundType === 'custom') {
+      return <CustomSettings />;
+    }
+
+    if (backgroundType === 'colour') {
+      return <ColourSettings />;
+    }
+
     return null;
   };
 
@@ -74,6 +84,7 @@ export function BackgroundOptions({
           title={t('background.settings.title')}
           secondaryTitle={t('background.settings.source.title')}
         />
+
         <SourceSection
           backgroundType={backgroundType}
           marketplaceEnabled={marketplaceEnabled}
@@ -86,6 +97,7 @@ export function BackgroundOptions({
             postEvent('marketplace', 'ItemPage viewed');
           }}
         />
+
         {sourceSettings()}
       </>
     );
@@ -98,6 +110,7 @@ export function BackgroundOptions({
           title={t('background.settings.title')}
           secondaryTitle={t('background.settings.effects.title')}
         />
+
         {showEffects && <EffectsSettings />}
       </>
     );
@@ -110,6 +123,7 @@ export function BackgroundOptions({
         setting="background.enabled"
         element="#backgroundImage"
       />
+
       <Section
         icon={<ImagesIcon />}
         title={t('background.settings.source.title')}
@@ -123,6 +137,7 @@ export function BackgroundOptions({
           />
         }
       />
+
       {showEffects && (
         <>
           <Section
@@ -131,6 +146,7 @@ export function BackgroundOptions({
             subtitle={t('background.settings.effects.description')}
             onClick={() => onSubSectionChange('effects', sectionName)}
           />
+
           <DisplaySettings usingImage={usingImage} />
         </>
       )}

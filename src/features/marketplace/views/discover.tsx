@@ -1,21 +1,23 @@
-import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { WifiOffIcon } from 'lucide-react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { navigate, useHashLocation } from 'wouter/use-hash-location';
-import { discoverPath, parseLocation, type DeepLink } from '@/app/router';
-import { TabPanel, Tabs } from '@/features/main-modal/components/tabs';
-import { MARKETPLACE_URL } from '@/config/constants';
-import { fetchMarketplaceItem } from '@/features/marketplace/api/item';
-import { useT, type TranslationKey } from '@/lib/i18n';
-import { useMarketplaceInstall } from '@/features/marketplace/hooks/use-marketplace-install';
-import { Lightbox } from '@/features/marketplace/components/lightbox';
-import type { MarketplaceItem } from '@/features/marketplace/types';
 import { useStore } from 'zustand';
-import { useSetting } from '@/lib/settings';
-import { useOffline } from '@/hooks/use-offline';
-import { appState } from '@/lib/app-state';
-import { getLibrary } from '@/features/marketplace/library';
+
 import { emptyItems, subtitleStyle } from '@/components/classes';
 import { EmptyState } from '@/components/ui/empty-state';
+import { MARKETPLACE_URL } from '@/config/constants';
+import { useOffline } from '@/hooks/use-offline';
+import { appState } from '@/lib/app-state';
+import { useT, type TranslationKey } from '@/lib/i18n';
+import { useSetting } from '@/lib/settings';
+
+import { discoverPath, parseLocation, type DeepLink } from '@/app/router';
+import { TabPanel, Tabs } from '@/features/main-modal/components/tabs';
+import { fetchMarketplaceItem } from '@/features/marketplace/api/item';
+import { Lightbox } from '@/features/marketplace/components/lightbox';
+import { useMarketplaceInstall } from '@/features/marketplace/hooks/use-marketplace-install';
+import { getLibrary } from '@/features/marketplace/library';
+import type { MarketplaceItem } from '@/features/marketplace/types';
 
 type FrameCrumb = { label: string; href?: string; clickable?: boolean };
 export type Breadcrumb = { label: string; route?: string };
@@ -31,6 +33,7 @@ const categoryPaths: Record<string, string> = {
   quote_packs: 'packs',
   preset_settings: 'presets',
 };
+
 const typePaths: Record<string, string> = { photos: 'packs', quotes: 'packs', settings: 'presets' };
 const origin = new URL(MARKETPLACE_URL).origin;
 
@@ -60,57 +63,87 @@ const sections = (
   ['all', 'photo_packs', 'quote_packs', 'preset_settings', 'collections'] as const
 ).map((name) => ({ name, label: `marketplace.categories.${name}` as const }));
 
-const resolvedTheme = (theme: string) =>
-  theme === 'auto'
+const resolvedTheme = (theme: string) => {
+  return theme === 'auto'
     ? matchMedia('(prefers-color-scheme: dark)').matches
       ? 'dark'
       : 'light'
     : theme;
+};
 
 const readInstalled = (): MarketplaceItem[] => getLibrary().installed;
 
 const itemPath = (deep: NonNullable<DeepLink>) => {
-  if (deep.category && deep.category !== 'all') return categoryPaths[deep.category] || 'packs';
+  if (deep.category && deep.category !== 'all') {
+    return categoryPaths[deep.category] || 'packs';
+  }
+
   const item = readInstalled().find(
     (entry) => entry.name === deep.itemId || entry.id === deep.itemId,
   );
+
   return (item && typePaths[item.type]) || 'packs';
 };
 
 const frameUrl = (category: string, deep: DeepLink | undefined, query: string) => {
-  if (deep?.page) return `${MARKETPLACE_URL}/${deep.page}?embed=true${query}`;
+  if (deep?.page) {
+    return `${MARKETPLACE_URL}/${deep.page}?embed=true${query}`;
+  }
+
   if (deep?.collection && !deep.itemId) {
     return `${MARKETPLACE_URL}/collection/${encodeURIComponent(deep.collection)}?embed=true${query}`;
   }
-  if (deep?.itemId) return `${MARKETPLACE_URL}/${itemPath(deep)}/${deep.itemId}?embed=true${query}`;
-  if (category === 'collections') return `${MARKETPLACE_URL}/collections?embed=true${query}`;
+
+  if (deep?.itemId) {
+    return `${MARKETPLACE_URL}/${itemPath(deep)}/${deep.itemId}?embed=true${query}`;
+  }
+
+  if (category === 'collections') {
+    return `${MARKETPLACE_URL}/collections?embed=true${query}`;
+  }
+
   return `${MARKETPLACE_URL}?embed=true&type=${category}${query}`;
 };
 
 function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: ContentProps) {
   const t = useT();
-  const frame = useRef<HTMLIFrameElement>(null);
-  const [lightbox, setLightbox] = useState<string | null>(null);
   const { installItem, uninstallItem } = useMarketplaceInstall();
   const offline = useOffline();
   const preview = useStore(appState, (state) => state.showWelcome);
+
+  const [lightbox, setLightbox] = useState<string | null>(null);
+  const frame = useRef<HTMLIFrameElement>(null);
+
   const theme = resolvedTheme(useSetting('app.theme'));
 
   const query = `${preview ? '&preview=true' : ''}&theme=${theme}`;
+
   const [path] = useHashLocation();
+
   const [src] = useState(() => frameUrl(category, deepLinkData, query));
   const [loading, setLoading] = useState(true);
 
   const claimEntry = (link: DeepLink | undefined) => {
     const listed = link?.category && !link.page && link.category !== 'collections';
+
     window.history.replaceState({ framed: true, list: listed ? link.category : 'all' }, '');
   };
 
   const visit = useEffectEvent((event: HashChangeEvent) => {
     const link = parseLocation(new URL(event.newURL).hash.slice(1));
-    if (link?.tab !== 'discover') return;
-    if (!link.itemId && !link.page && !link.collection) onBreadcrumbsChange?.([]);
-    if (event.oldURL !== event.newURL && window.history.state?.framed) return;
+
+    if (link?.tab !== 'discover') {
+      return;
+    }
+
+    if (!link.itemId && !link.page && !link.collection) {
+      onBreadcrumbsChange?.([]);
+    }
+
+    if (event.oldURL !== event.newURL && window.history.state?.framed) {
+      return;
+    }
+
     setLoading(true);
     frame.current?.contentWindow?.location.replace(frameUrl(link.category || 'all', link, query));
     claimEntry(link);
@@ -121,8 +154,14 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
     const listing = href === '/marketplace';
     const section = listing ? state?.list : deepLinkData?.page ? 'all' : category;
     const next = discoverPath(href, section, deepLinkData?.collection);
-    if (listing) onBreadcrumbsChange?.([]);
-    if (next && next !== path) navigate(next, { replace: true, state });
+
+    if (listing) {
+      onBreadcrumbsChange?.([]);
+    }
+
+    if (next && next !== path) {
+      navigate(next, { replace: true, state });
+    }
   });
 
   const claimInitial = useEffectEvent(() => claimEntry(deepLinkData));
@@ -130,6 +169,7 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
   useEffect(() => {
     claimInitial();
     const change = (event: HashChangeEvent) => visit(event);
+
     window.addEventListener('hashchange', change);
     return () => window.removeEventListener('hashchange', change);
   }, []);
@@ -144,20 +184,31 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
   useEffect(() => () => onBreadcrumbsChange?.([]), [onBreadcrumbsChange]);
 
   useEffect(() => {
-    const post = (type: string, payload: unknown) =>
-      frame.current?.contentWindow?.postMessage({ type, payload }, MARKETPLACE_URL);
-    const announce = (id: string | undefined, installed: boolean) =>
-      post('marketplace:item:installed', { id, installed });
+    const post = (type: string, payload: unknown) => {
+      return frame.current?.contentWindow?.postMessage({ type, payload }, MARKETPLACE_URL);
+    };
+
+    const announce = (id: string | undefined, installed: boolean) => {
+      return post('marketplace:item:installed', { id, installed });
+    };
 
     const receive = (event: MessageEvent) => {
-      if (event.origin !== origin) return;
+      if (event.origin !== origin) {
+        return;
+      }
+
       const { type, payload } = event.data ?? {};
 
       switch (type) {
         case 'marketplace:item:install': {
           const item: MarketplaceItem | undefined = payload?.item;
-          if (!item) break;
+
+          if (!item) {
+            break;
+          }
+
           const id = item.id || item.name;
+
           fetchMarketplaceItem(id)
             .then((data) => installItem(data.type, data))
             .catch((error) => {
@@ -165,11 +216,16 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
               installItem(item.type, item);
             })
             .finally(() => announce(id, true));
+
           break;
         }
         case 'marketplace:item:uninstall': {
           const item: MarketplaceItem | undefined = payload?.item;
-          if (!item) break;
+
+          if (!item) {
+            break;
+          }
+
           uninstallItem(item.type, item.name || item.display_name || '');
           announce(item.id || item.name, false);
           break;
@@ -181,14 +237,17 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
               readInstalled().some((item) => item.id === payload.id),
             );
           }
+
           break;
         case 'marketplace:breadcrumbs':
           if (payload?.breadcrumbs && onBreadcrumbsChange) {
             const crumbs: FrameCrumb[] = payload.breadcrumbs;
+
             onBreadcrumbsChange(
               crumbs.map(({ label, href, clickable }, index) => {
                 const lower = label.toLowerCase();
                 const key = crumbKeys[lower];
+
                 return {
                   label: key ? t(key) : label,
                   route:
@@ -199,16 +258,27 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
               }),
             );
           }
+
           break;
         case 'marketplace:lightbox':
-          if (payload?.photo) setLightbox(payload.photo.url);
+          if (payload?.photo) {
+            setLightbox(payload.photo.url);
+          }
+
           break;
         case 'marketplace:navigate':
-          if (payload?.itemId) navigate(`/discover/item/${payload.itemId}`);
-          else if (payload?.category) navigate(`/discover/${payload.category}`);
+          if (payload?.itemId) {
+            navigate(`/discover/item/${payload.itemId}`);
+          } else if (payload?.category) {
+            navigate(`/discover/${payload.category}`);
+          }
+
           break;
         case 'marketplace:navigation':
-          if (payload?.path) follow(payload.path);
+          if (payload?.path) {
+            follow(payload.path);
+          }
+
           break;
       }
     };
@@ -219,6 +289,7 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
 
   const load = () => {
     setLoading(false);
+
     frame.current?.contentWindow?.postMessage(
       { type: 'marketplace:theme', payload: { theme } },
       MARKETPLACE_URL,
@@ -239,12 +310,14 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
   return (
     <div className="relative -mx-8 -mt-4 -mb-8 min-h-0 flex-1">
       <Lightbox img={lightbox} onClose={() => setLightbox(null)} />
+
       {loading && (
         <div className="flex flex-col items-center gap-[15px] absolute top-[20%] left-1/2 z-10 -translate-1/2">
           <div className="spinner" />
           <span className={subtitleStyle}>{t('app.loading')}</span>
         </div>
       )}
+
       <iframe
         ref={frame}
         src={src}

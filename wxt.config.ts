@@ -1,8 +1,10 @@
-import { defineConfig } from 'wxt';
 import fs from 'node:fs';
+
+import tailwindcss from '@tailwindcss/vite';
+import { defineConfig } from 'wxt';
+
 import { aliases } from './scripts/aliases';
 import { extensionLocales } from './scripts/extension-locales';
-import tailwindcss from '@tailwindcss/vite';
 
 const safariResources = 'safari/Mue Extension/Resources';
 const safariProject = 'safari/Mue.xcodeproj/project.pbxproj';
@@ -54,11 +56,15 @@ export default defineConfig({
       assets.push(...extensionLocales());
     },
     'build:done': (wxt) => {
-      if (wxt.config.browser !== 'safari') return;
+      if (wxt.config.browser !== 'safari') {
+        return;
+      }
+
       fs.rmSync(safariResources, { recursive: true, force: true });
       fs.cpSync(wxt.config.outDir, safariResources, { recursive: true });
       const { version } = JSON.parse(fs.readFileSync(`${safariResources}/manifest.json`, 'utf8'));
       const project = fs.readFileSync(safariProject, 'utf8');
+
       fs.writeFileSync(
         safariProject,
         project.replace(/MARKETING_VERSION = [^;]+/g, `MARKETING_VERSION = ${version}`),

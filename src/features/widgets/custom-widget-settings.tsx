@@ -1,27 +1,34 @@
-import { useState } from 'react';
 import { BlocksIcon } from 'lucide-react';
-import { Modal } from '@/components/ui/modal';
+import { useState } from 'react';
+
+import { Action, Content, Row } from '@/components/settings/settings-item';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
-import { Action, Content, Row } from '@/components/settings/settings-item';
+import { Modal } from '@/components/ui/modal';
 import { useT } from '@/lib/i18n';
-import { AddWidgetModal, type WidgetFields } from '@/features/widgets/add-widget-modal';
-import { CustomWidgetList, type CustomWidget } from '@/features/widgets/custom-widget-list';
 import { setSetting, useSetting } from '@/lib/settings';
 import { isValidUrl } from '@/utils/is-valid-url';
 import { withProtocol } from '@/utils/with-protocol';
+
+import { AddWidgetModal, type WidgetFields } from '@/features/widgets/add-widget-modal';
+import { CustomWidgetList, type CustomWidget } from '@/features/widgets/custom-widget-list';
 
 const uniqueId = (name: string, widgets: CustomWidget[], self?: string) => {
   const base = (name || 'widget').toLowerCase().replace(/[^a-z0-9]/g, '-');
   const taken = widgets.filter((widget) => widget.key !== self).map((widget) => widget.id || '');
   let id = base;
-  for (let counter = 1; taken.includes(id); counter++) id = `${base}-${counter}`;
+
+  for (let counter = 1; taken.includes(id); counter++) {
+    id = `${base}-${counter}`;
+  }
+
   return id;
 };
 
 export function CustomWidgetSettings() {
   const t = useT();
   const widgets = useSetting('widgets.custom');
+
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<CustomWidget | null>(null);
   const [error, setError] = useState('');
@@ -58,11 +65,13 @@ export function CustomWidgetSettings() {
             : widget,
         ),
       );
+
       close();
       return;
     }
 
     const full = withProtocol(url);
+
     if (!isValidUrl(full)) {
       setError(t('quicklinks.widget.url_error'));
       return;
@@ -77,6 +86,7 @@ export function CustomWidgetSettings() {
         key: Date.now().toString() + Math.random().toString(36).substring(2),
       },
     ]);
+
     close();
   };
 
@@ -95,6 +105,7 @@ export function CustomWidgetSettings() {
         <Content title={t('widgets.settings.title')} subtitle={t('widgets.settings.description')} />
         <Action>{add}</Action>
       </Row>
+
       {widgets.length === 0 ? (
         <EmptyState
           icon={<BlocksIcon />}
@@ -116,6 +127,7 @@ export function CustomWidgetSettings() {
           />
         </div>
       )}
+
       <Modal
         open={open}
         onClose={close}

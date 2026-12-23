@@ -1,5 +1,5 @@
-import TextareaAutosize, { type TextareaAutosizeProps } from 'react-textarea-autosize';
 import { cn } from 'cn';
+import TextareaAutosize, { type TextareaAutosizeProps } from 'react-textarea-autosize';
 
 export function Textarea({ className, ...props }: TextareaAutosizeProps) {
   return (

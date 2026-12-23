@@ -1,6 +1,8 @@
 import { Suspense, lazy } from 'react';
+
 import { useZonedNow } from '@/hooks/use-zoned-now';
 import { useSetting } from '@/lib/settings';
+
 import { clockParts, clockText, dayPercentage } from '@/features/time/format';
 
 const AnalogClock = lazy(() => import('@/features/time/components/analog-clock'));
@@ -9,19 +11,24 @@ export function Clock({ preview = false }: { preview?: boolean }) {
   const enabled = useSetting('time.enabled');
   const type = useSetting('time.type');
   const zoom = useSetting('time.zoom');
+
   const settings = {
     timeformat: useSetting('time.format'),
     zero: useSetting('time.zeroPadded'),
     seconds: useSetting('time.seconds'),
   };
+
   const colours = {
     hour: useSetting('time.verticalColours.hour'),
     minute: useSetting('time.verticalColours.minute'),
     second: useSetting('time.verticalColours.second'),
   };
+
   const now = useZonedNow(settings.seconds || type === 'analogue' ? 1000 : 60_000);
 
-  if (!enabled && !preview) return null;
+  if (!enabled && !preview) {
+    return null;
+  }
 
   if (type === 'analogue') {
     return (
@@ -39,9 +46,11 @@ export function Clock({ preview = false }: { preview?: boolean }) {
         <div className="hour" style={{ color: colours.hour }}>
           {parts.hour}
         </div>
+
         <div className="minute" style={{ color: colours.minute }}>
           {parts.minute}
         </div>
+
         <div className="seconds m-[50px] text-[7rem] leading-0" style={{ color: colours.second }}>
           {parts.second}
         </div>

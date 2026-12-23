@@ -1,15 +1,19 @@
+import { cn } from 'cn';
+import { FolderIcon, ImagePlusIcon, Link2Icon, UploadIcon } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { useDropzone } from 'react-dropzone';
-import { FolderIcon, ImagePlusIcon, Link2Icon, UploadIcon } from 'lucide-react';
-import { Modal } from '@/components/ui/modal';
 import { toast } from 'sonner';
-import { cn } from 'cn';
-import { Button } from '@/components/ui/button';
-import { EmptyState } from '@/components/ui/empty-state';
+
+import { subtitleStyle, titleStyle } from '@/components/classes';
 import { Checkbox } from '@/components/settings/controls/checkbox';
 import { Dropdown } from '@/components/settings/controls/dropdown';
+import { Button } from '@/components/ui/button';
+import { EmptyState } from '@/components/ui/empty-state';
+import { Modal } from '@/components/ui/modal';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
+import { requestNewBackground } from '@/lib/ui';
+
 import {
   addBackground,
   type CustomBackground as Background,
@@ -17,21 +21,20 @@ import {
   getAllBackgroundsWithMetadata,
   updateBackgroundMetadata,
 } from '@/features/background/api/custom-background-db';
-import { backgroundState } from '@/features/background/state';
 import { generateBlurHash, getImageDimensions } from '@/features/background/media/image-metadata';
-import videoCheck from '@/features/background/media/video-check';
 import { prepareUpload, sizeOf } from '@/features/background/media/prepare-upload';
+import videoCheck from '@/features/background/media/video-check';
 import { CustomBackgroundCard } from '@/features/background/options/custom-background-card';
 import { CustomSelectionBar } from '@/features/background/options/custom-selection-bar';
 import { CustomURLModal } from '@/features/background/options/custom-url-modal';
 import { FolderTaggingModal } from '@/features/background/options/folder-tagging-modal';
-import { subtitleStyle, titleStyle } from '@/components/classes';
-import { requestNewBackground } from '@/lib/ui';
+import { backgroundState } from '@/features/background/state';
 
 const accept = {
   'image/*': ['.jpg', '.jpeg', '.png', '.webp', '.gif'],
   'video/*': ['.mp4', '.webm', '.ogg'],
 };
+
 const fallbackLimit = 50000000;
 const sorts = [
   ['date_desc', 'date_newest'],
@@ -51,22 +54,26 @@ const compare: Record<string, (a: Background, b: Background) => number> = {
   size_desc: (a, b) => (b.fileSize || 0) - (a.fileSize || 0),
 };
 
-const loader = (lines: ReactNode[]) => (
-  <div className="grid h-[400px] place-items-center [&_button]:px-5">
-    <div className="flex flex-col items-center gap-[15px]">
-      <div className="spinner" />
-      {lines.map((line, index) => (
-        <span key={index} className={subtitleStyle}>
-          {line}
-        </span>
-      ))}
+const loader = (lines: ReactNode[]) => {
+  return (
+    <div className="grid h-[400px] place-items-center [&_button]:px-5">
+      <div className="flex flex-col items-center gap-[15px]">
+        <div className="spinner" />
+
+        {lines.map((line, index) => (
+          <span key={index} className={subtitleStyle}>
+            {line}
+          </span>
+        ))}
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 export function CustomSettings() {
   const t = useT();
   const sort = useSetting('background.customSort');
+
   const [backgrounds, setBackgrounds] = useState<Background[]>([]);
   const [pending, setPending] = useState<File[]>([]);
   const [adding, setAdding] = useState(false);
@@ -86,21 +93,27 @@ export function CustomSettings() {
     const load = async () => {
       try {
         const list = await getAllBackgroundsWithMetadata();
+
         setBackgrounds(list);
 
         const missing = list.filter((bg) => !bg.dimensions && bg.url && !videoCheck(bg.url));
+
         for (const bg of missing) {
           try {
             const [dimensions, blurHash] = await Promise.all([
               getImageDimensions(bg.url),
               generateBlurHash(bg.url),
             ]);
+
             await updateBackgroundMetadata(bg.id as number, { dimensions, blurHash });
           } catch (error) {
             console.warn('Could not extract metadata for existing image:', error);
           }
         }
-        if (missing.length) setBackgrounds(await getAllBackgroundsWithMetadata());
+
+        if (missing.length) {
+          setBackgrounds(await getAllBackgroundsWithMetadata());
+        }
       } catch (error) {
         console.error('Error loading backgrounds:', error);
         toast(t('toasts.error'));
@@ -121,6 +134,7 @@ export function CustomSettings() {
     for (const [index, file] of files.entries()) {
       try {
         const { dataUrl, metadata } = await prepareUpload(file, folder, backgrounds, quota);
+
         await addBackground({ url: dataUrl, uploadDate: Date.now(), thumbnail: null, ...metadata });
         setBackgrounds(await getAllBackgroundsWithMetadata());
         setProgress({ current: index + 1, total: files.length });
@@ -129,6 +143,7 @@ export function CustomSettings() {
           toast(t('toasts.no_storage'));
           break;
         }
+
         failed.push(file.name);
       }
     }
@@ -141,17 +156,23 @@ export function CustomSettings() {
   };
 
   const receive = async (files: File[]) => {
-    if (files.length > 1) setPending(files);
-    else await upload(files);
+    if (files.length > 1) {
+      setPending(files);
+    } else {
+      await upload(files);
+    }
   };
 
   const addURL = async (url: string) => {
     setAdding(false);
+
     const [dimensions, blurHash] = await Promise.all([
       getImageDimensions(url).catch(() => null),
       generateBlurHash(url).catch(() => null),
     ]);
+
     const name = decodeURIComponent(new URL(url).pathname.split('/').pop() || '') || url;
+
     await change(() =>
       addBackground({
         url,
@@ -175,23 +196,32 @@ export function CustomSettings() {
     try {
       await action();
       setBackgrounds(await getAllBackgroundsWithMetadata());
-      if (message) toast(message);
+
+      if (message) {
+        toast(message);
+      }
     } catch (error) {
       console.error('Error changing backgrounds:', error);
       toast(t('toasts.error'));
     }
   };
 
-  const removeSelected = () =>
-    change(async () => {
+  const removeSelected = () => {
+    return change(async () => {
       await deleteBackgrounds([...selected]);
       setSelected(new Set());
     }, t('toasts.deleted'));
+  };
 
   const toggle = (id: number) => {
     const next = new Set(selected);
-    if (next.has(id)) next.delete(id);
-    else next.add(id);
+
+    if (next.has(id)) {
+      next.delete(id);
+    } else {
+      next.add(id);
+    }
+
     setSelected(next);
   };
 
@@ -224,7 +254,10 @@ export function CustomSettings() {
       toast(`${t('toasts.error')}: ${rejected.map(({ file }) => file.name).join(', ')}`),
   });
 
-  if (loading) return loader([t('app.loading')]);
+  if (loading) {
+    return loader([t('app.loading')]);
+  }
+
   if (progress) {
     return loader([
       t('background.settings.source.uploading', progress),
@@ -247,16 +280,20 @@ export function CustomSettings() {
         })}
       >
         <input {...getInputProps()} />
+
         <div className="sticky top-[-20px] z-90 flex items-center justify-between bg-background pt-[25px] pb-[15px]">
           <div className="flex items-center gap-5 [&>svg]:text-[30px] [&>svg]:text-glass-muted">
             <ImagePlusIcon />
+
             <div className="flex flex-col">
               <span className={titleStyle}>{t('background.settings.source.custom.title')}</span>
+
               <span className={subtitleStyle}>
                 {t('background.settings.source.custom.description')}
               </span>
             </div>
           </div>
+
           <div className="flex items-center gap-[15px]">
             <Button
               type="settings"
@@ -264,6 +301,7 @@ export function CustomSettings() {
               icon={<UploadIcon />}
               label={t('background.settings.source.upload')}
             />
+
             <Button
               type="settings"
               onClick={() => setAdding(true)}
@@ -284,6 +322,7 @@ export function CustomSettings() {
             onSelectAll={selectAll}
             onDeselectAll={() => setSelected(new Set())}
           />
+
           <div className="flex items-center">
             <Dropdown
               name="background.customSort"
@@ -309,7 +348,10 @@ export function CustomSettings() {
                   onToggle={() => toggle(bg.id as number)}
                   onNeighbour={(offset) => {
                     const target = sorted[position + offset];
-                    if (target) showBackground(target);
+
+                    if (target) {
+                      showBackground(target);
+                    }
                   }}
                   onRemove={() => void change(() => deleteBackgrounds([bg.id as number]))}
                 />
@@ -351,12 +393,14 @@ export function CustomSettings() {
           files={pending}
           onConfirm={async (folder) => {
             const files = pending;
+
             setPending([]);
             await upload(files, folder);
           }}
           onCancel={() => setPending([])}
         />
       </Modal>
+
       <Modal
         open={adding}
         onClose={() => setAdding(false)}

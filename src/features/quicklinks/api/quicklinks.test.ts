@@ -1,7 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest';
+
+import { resetStorage } from '@/lib/storage/persisted';
+
 import { IconService } from '@/features/quicklinks/api/icon-service';
 import { readQuicklinks, writeQuicklinks } from '@/features/quicklinks/api/quicklinks-utils';
-import { resetStorage } from '@/lib/storage/persisted';
 
 beforeEach(() => resetStorage());
 
@@ -18,9 +20,11 @@ describe('IconService', () => {
     expect(IconService.getIconUrl({ iconType: 'custom_upload', iconData: 'data:x' })).toBe(
       'data:x',
     );
+
     expect(IconService.getIconUrl({ iconType: 'custom_url', icon: ' https://a.png ' })).toBe(
       'https://a.png',
     );
+
     expect(IconService.getIconUrl({ iconType: 'emoji', icon: 'x' })).toBeNull();
     expect(IconService.getIconUrl({ iconType: 'letter', url: 'a.com' })).toBeNull();
   });

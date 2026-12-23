@@ -1,7 +1,10 @@
-import Clock from 'react-clock';
 import { cn } from 'cn';
+import Clock from 'react-clock';
+
 import { useSetting } from '@/lib/settings';
+
 import 'react-clock/dist/Clock.css';
+
 import '@/features/time/components/analog-clock.css';
 
 export default function AnalogClock({ now }: { now: Date }) {

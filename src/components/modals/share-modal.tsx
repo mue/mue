@@ -1,18 +1,25 @@
-import type { ReactNode } from 'react';
 import { CopyIcon, MailIcon } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { siFacebook, siQq, siWechat, siX } from 'simple-icons';
-import { BrandIcon } from '@/components/ui/brand-icon';
 import { toast } from 'sonner';
+
+import { modalInput, smallModal } from '@/components/classes';
+import { BrandIcon } from '@/components/ui/brand-icon';
 import { Button } from '@/components/ui/button';
 import { ModalHeader } from '@/components/ui/modal-header';
 import { useT } from '@/lib/i18n';
-import { modalInput, smallModal } from '@/components/classes';
 
 type Props = { data: string; modalClose: () => void };
 
 const kind = (data: string) => {
-  if (data.startsWith('https://cdn.')) return 'image';
-  if (data.startsWith('"')) return 'quote';
+  if (data.startsWith('https://cdn.')) {
+    return 'image';
+  }
+
+  if (data.startsWith('"')) {
+    return 'quote';
+  }
+
   return 'marketplace_item';
 };
 
@@ -58,6 +65,7 @@ export function ShareModal({ data, modalClose }: Props) {
   return (
     <div className={smallModal}>
       <ModalHeader title={t('quote.widget.share')} onClose={modalClose} />
+
       <div className="flex justify-between gap-[15px] [&_button]:w-10">
         {targets.map(([icon, social, url]) => (
           <Button
@@ -69,8 +77,10 @@ export function ShareModal({ data, modalClose }: Props) {
           />
         ))}
       </div>
+
       <div className="flex flex-row gap-[15px] [&_button]:w-10">
         <input type="text" value={data} className={modalInput} readOnly />
+
         <Button
           type="icon"
           icon={<CopyIcon />}

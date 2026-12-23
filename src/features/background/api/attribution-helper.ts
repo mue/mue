@@ -22,20 +22,25 @@ type AttributedPhoto = {
 };
 
 const capitalize = (text: string) => (text ? text.charAt(0).toUpperCase() + text.slice(1) : '');
-const providerOf = (photo: AttributedPhoto) =>
-  String(photo.source || '')
-    .split(':')
-    .pop() ?? '';
+const providerOf = (photo: AttributedPhoto) => {
+  return (
+    String(photo.source || '')
+      .split(':')
+      .pop() ?? ''
+  );
+};
 
-const linked = (source_name: string, source_url: string): AttributionConfig => ({
-  enabled: true,
-  photographer_link: true,
-  source_link: true,
-  source_name,
-  source_url,
-  utm_enabled: false,
-  photo_page_link: true,
-});
+const linked = (source_name: string, source_url: string): AttributionConfig => {
+  return {
+    enabled: true,
+    photographer_link: true,
+    source_link: true,
+    source_name,
+    source_url,
+    utm_enabled: false,
+    photo_page_link: true,
+  };
+};
 
 const PROVIDER_DEFAULTS: Record<string, AttributionConfig> = {
   unsplash: {
@@ -76,9 +81,11 @@ function applyDefaults(config: AttributionConfig, provider: string): Attribution
 
 export function getAttributionConfig(photo: AttributedPhoto): AttributionConfig {
   const provider = providerOf(photo);
+
   if (photo.attribution_config) {
     return applyDefaults(photo.attribution_config as AttributionConfig, provider);
   }
+
   return (
     PROVIDER_DEFAULTS[provider] ?? {
       enabled: photo.hidden !== true,
@@ -92,7 +99,9 @@ export function getAttributionConfig(photo: AttributedPhoto): AttributionConfig 
 }
 
 export function addUTMParams(url: string, config: AttributionConfig) {
-  if (!config.utm_enabled || !url) return url;
+  if (!config.utm_enabled || !url) {
+    return url;
+  }
 
   const params = [
     config.utm_source && `utm_source=${encodeURIComponent(config.utm_source)}`,

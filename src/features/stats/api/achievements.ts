@@ -1,6 +1,7 @@
 import { t, type TranslationKey } from '@/lib/i18n';
-import { statsStore, type StatsData } from '@/features/stats/api/store';
+
 import data from '@/features/stats/achievements.json';
+import { statsStore, type StatsData } from '@/features/stats/api/store';
 
 type Achievement = { id: string; condition: { type: string; amount: number } };
 export type CheckedAchievement = Achievement & { achieved: boolean; timestamp?: number };
@@ -8,16 +9,22 @@ export type CheckedAchievement = Achievement & { achieved: boolean; timestamp?: 
 const achievements = data as Achievement[];
 
 function isMet({ condition }: Achievement, stats: StatsData) {
-  if (condition.type === 'tabsOpened') return (stats['tabs-opened'] ?? 0) >= condition.amount;
+  if (condition.type === 'tabsOpened') {
+    return (stats['tabs-opened'] ?? 0) >= condition.amount;
+  }
+
   if (condition.type === 'addonInstall') {
     const marketplace = stats.marketplace;
+
     return typeof marketplace === 'object' && (marketplace.install ?? 0) >= condition.amount;
   }
+
   return false;
 }
 
 export function checkAchievements(stats: StatsData): CheckedAchievement[] {
   const { achievements: unlocked, achievementTimestamps: timestamps } = statsStore.getState();
+
   return achievements.map((achievement) => ({
     ...achievement,
     achieved: unlocked.includes(achievement.id) || isMet(achievement, stats),
@@ -41,10 +48,13 @@ export function newAchievements(stats: StatsData) {
       },
     });
   }
+
   return fresh;
 }
 
-export const achievementText = (id: string) => ({
-  name: t(`stats.achievements.${id}.name` as TranslationKey),
-  description: t(`stats.achievements.${id}.description` as TranslationKey),
-});
+export const achievementText = (id: string) => {
+  return {
+    name: t(`stats.achievements.${id}.name` as TranslationKey),
+    description: t(`stats.achievements.${id}.description` as TranslationKey),
+  };
+};

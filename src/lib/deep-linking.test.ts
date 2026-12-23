@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { parseDeepLink } from '@/lib/deep-linking';
 
 describe('parseDeepLink', () => {
@@ -15,6 +16,7 @@ describe('parseDeepLink', () => {
       subSection: 'source',
       itemId: null,
     });
+
     expect(parseDeepLink('#settings/appearance')).toMatchObject({
       section: 'appearance',
       subSection: null,
@@ -27,15 +29,18 @@ describe('parseDeepLink', () => {
       itemId: '74ef53ceed0b',
       section: null,
     });
+
     expect(parseDeepLink('#discover/quote_packs/abc')).toMatchObject({
       category: 'quote_packs',
       itemId: 'abc',
       subSection: null,
     });
+
     expect(parseDeepLink('#discover/collection/featured')).toMatchObject({
       collection: 'featured',
       itemId: null,
     });
+
     expect(parseDeepLink('#discover/collection/featured/abc')).toMatchObject({
       collection: 'featured',
       itemId: 'abc',

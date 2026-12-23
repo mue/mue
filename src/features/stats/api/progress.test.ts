@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import {
   addXp,
   initialProgress,
@@ -23,7 +24,9 @@ describe('levels and xp', () => {
 
   it('carries leftover xp into the next level', () => {
     const { progress, levelled } = addXp(initialProgress(), 230);
+
     expect(levelled).toBe(true);
+
     expect(progress).toMatchObject({
       level: 3,
       currentLevelXp: 10,
@@ -36,6 +39,7 @@ describe('levels and xp', () => {
 describe('streaks', () => {
   it('counts consecutive days and resets after a gap', () => {
     let progress = updateStreak(initialProgress(), new Date(2026, 0, 1, 9));
+
     progress = updateStreak(progress, new Date(2026, 0, 1, 20));
     expect(progress.streak).toEqual({ current: 1, highest: 1 });
     progress = updateStreak(progress, new Date(2026, 0, 2));

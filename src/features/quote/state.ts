@@ -1,4 +1,5 @@
 import { createPersistedStore } from '@/lib/storage/persisted';
+
 import type { QuoteData } from '@/features/quote/api/quote-loader';
 
 export const quoteState = createPersistedStore(

@@ -1,9 +1,11 @@
 import { toast } from 'sonner';
-import { postEvent } from '@/features/stats/api/stats';
+
 import { useT } from '@/lib/i18n';
+
 import { install } from '@/features/marketplace/api/install';
 import { uninstall } from '@/features/marketplace/api/uninstall';
 import type { MarketplaceItem } from '@/features/marketplace/types';
+import { postEvent } from '@/features/stats/api/stats';
 
 export function useMarketplaceInstall() {
   const t = useT();

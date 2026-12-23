@@ -22,5 +22,6 @@ const directions = [
 
 export function WindDirectionIcon({ degrees }: { degrees: number }) {
   const Icon = directions[Math.round((((degrees % 360) + 360) % 360) / 45) % 8]!;
+
   return <Icon />;
 }

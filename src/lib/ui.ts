@@ -14,11 +14,13 @@ export const uiStore = createStore<UiState>()(() => ({
   reminder: false,
 }));
 
-export const requestNewBackground = () =>
-  uiStore.setState((state) => ({ backgroundRequest: state.backgroundRequest + 1 }));
+export const requestNewBackground = () => {
+  return uiStore.setState((state) => ({ backgroundRequest: state.backgroundRequest + 1 }));
+};
 
-export const requestNewQuote = () =>
-  uiStore.setState((state) => ({ quoteRequest: state.quoteRequest + 1 }));
+export const requestNewQuote = () => {
+  return uiStore.setState((state) => ({ quoteRequest: state.quoteRequest + 1 }));
+};
 
 export const showReminder = () => uiStore.setState({ reminder: true });
 

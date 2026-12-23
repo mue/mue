@@ -1,5 +1,6 @@
-import type { CSSProperties, MouseEvent, ReactNode, Ref } from 'react';
 import { cn } from 'cn';
+import type { CSSProperties, MouseEvent, ReactNode, Ref } from 'react';
+
 import { Hint } from '@/components/ui/hint';
 
 const modalButton =
@@ -25,13 +26,14 @@ const classes: Record<string, string> = {
 
 const navigationActive = 'bg-black/6 hover:bg-black/6 dark:bg-white/10 dark:hover:bg-white/10';
 
-const badgeClass = (active?: boolean) =>
-  cn(
+const badgeClass = (active?: boolean) => {
+  return cn(
     'ms-[3px] inline-flex min-w-[18px] items-center justify-center rounded-[6px] px-[7px] py-[5px] text-[0.75em]! leading-none font-bold',
     active
       ? 'bg-black/10 text-black/85 dark:bg-white/15 dark:text-white'
       : 'bg-black/8 text-black/80 dark:bg-white/12 dark:text-white/90',
   );
+};
 
 export type ButtonProps = {
   type?: string;
@@ -67,6 +69,7 @@ export function Button({
     iconPlacement === 'right' && 'flex-row-reverse',
     active && type === 'navigation' && navigationActive,
   );
+
   const link = type === 'linkButton' || type === 'linkIconButton';
 
   const element = link ? (

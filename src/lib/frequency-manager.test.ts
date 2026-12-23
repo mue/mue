@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { isDue, timeUntilDue } from '@/lib/frequency-manager';
 
 const NOW = 1_700_000_000_000;

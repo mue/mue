@@ -1,5 +1,5 @@
-import type { QuickLink } from '@/features/quicklinks/api/types';
 import type { QuickLinkGroup } from '@/features/quicklinks/api/groups-utils';
+import type { QuickLink } from '@/features/quicklinks/api/types';
 
 export const quicklinksSettings = {
   enabled: false,

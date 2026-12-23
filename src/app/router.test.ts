@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { discoverPath, parseLocation } from '@/app/router';
 
 describe('parseLocation', () => {
@@ -12,6 +13,7 @@ describe('parseLocation', () => {
 
   it('treats old marketplace links as discover', () => {
     expect(parseLocation('/marketplace')).toEqual(parseLocation('/discover'));
+
     expect(parseLocation('/marketplace/quote_packs')).toEqual(
       parseLocation('/discover/quote_packs'),
     );
@@ -47,6 +49,7 @@ describe('parseLocation', () => {
       fromCollection: false,
       itemId: null,
     });
+
     expect(parseLocation('/discover/collection/red/abc')).toMatchObject({
       collection: 'red',
       fromCollection: true,
@@ -62,9 +65,11 @@ describe('discoverPath', () => {
     expect(discoverPath('/marketplace?type=quotes')).toBe('/discover/quote_packs');
     expect(discoverPath('/marketplace/packs/abc')).toBe('/discover/item/abc');
     expect(discoverPath('/marketplace/packs/abc', 'quote_packs')).toBe('/discover/quote_packs/abc');
+
     expect(discoverPath('/marketplace/packs/abc', 'all', 'red')).toBe(
       '/discover/collection/red/abc',
     );
+
     expect(discoverPath('/marketplace/authors')).toBe('/discover/authors');
     expect(discoverPath('/marketplace/author/ada')).toBe('/discover/author/ada');
     expect(discoverPath('/blog')).toBeNull();
@@ -72,6 +77,7 @@ describe('discoverPath', () => {
 
   it('reads short category names and items inside a category', () => {
     expect(parseLocation('/discover/quotes')).toEqual(parseLocation('/discover/quote_packs'));
+
     expect(parseLocation('/discover/quote_packs/abc')).toMatchObject({
       category: 'quote_packs',
       itemId: 'abc',

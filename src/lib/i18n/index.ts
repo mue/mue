@@ -1,5 +1,6 @@
 import i18next, { type ParseKeys, type TFunction } from 'i18next';
 import { useSyncExternalStore } from 'react';
+
 import english from '@/i18n/locales/en-GB.json';
 import { getSetting, setSetting, settingsStore } from '@/lib/settings';
 
@@ -22,12 +23,14 @@ const languageCodes = [
 
 export function normalizeLanguage(code: string | null | undefined) {
   const normalized = (code ?? '').replace(/_/g, '-');
+
   return languageCodes.includes(normalized) ? normalized : DEFAULT_LANGUAGE;
 }
 
 const RTL_LANGUAGES = ['ar', 'arz', 'azb', 'fa', 'peo'];
 
 const i18n = i18next.createInstance();
+
 void i18n.init({
   lng: DEFAULT_LANGUAGE,
   fallbackLng: DEFAULT_LANGUAGE,
@@ -39,6 +42,7 @@ void i18n.init({
 });
 
 let bound: Translate = i18n.t.bind(i18n);
+
 i18n.on('languageChanged', () => {
   bound = i18n.t.bind(i18n);
 });
@@ -55,10 +59,15 @@ export function translationExists(key: string) {
 async function apply(language: string) {
   if (!i18n.hasResourceBundle(language, 'translation')) {
     const loader = loaders[fileFor(language)];
-    if (loader) i18n.addResourceBundle(language, 'translation', (await loader()).default);
+
+    if (loader) {
+      i18n.addResourceBundle(language, 'translation', (await loader()).default);
+    }
   }
+
   await i18n.changeLanguage(language);
   document.documentElement.lang = language;
+
   document.documentElement.dir = RTL_LANGUAGES.includes(language.split('-')[0] ?? '')
     ? 'rtl'
     : 'ltr';
@@ -67,12 +76,19 @@ async function apply(language: string) {
 export async function initI18n() {
   const stored = getSetting('app.language');
   const language = normalizeLanguage(stored);
-  if (stored !== language) setSetting('app.language', language);
+
+  if (stored !== language) {
+    setSetting('app.language', language);
+  }
+
   await apply(language);
 
   settingsStore.subscribe((state) => {
     const next = normalizeLanguage(state.app.language);
-    if (next !== i18n.language) void apply(next);
+
+    if (next !== i18n.language) {
+      void apply(next);
+    }
   });
 }
 

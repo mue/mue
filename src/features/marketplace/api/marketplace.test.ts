@@ -1,15 +1,18 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { getSetting, setSetting } from '@/lib/settings';
+import { resetStorage } from '@/lib/storage/persisted';
+import { uiStore } from '@/lib/ui';
+
 import { install } from '@/features/marketplace/api/install';
 import { uninstall } from '@/features/marketplace/api/uninstall';
 import { getLibrary } from '@/features/marketplace/library';
-import { getSetting, setSetting } from '@/lib/settings';
-import { uiStore } from '@/lib/ui';
-import { resetStorage } from '@/lib/storage/persisted';
 
 const names = () => getLibrary().installed.map((pack) => pack.name);
 
 beforeEach(() => {
   resetStorage();
+
   vi.stubGlobal(
     'fetch',
     vi.fn(() => Promise.resolve(new Response('{}'))),
@@ -35,6 +38,7 @@ describe('quote packs', () => {
 describe('sideloading', () => {
   it('installs packs without an id alongside each other', () => {
     const quotes = [{ quote: 'Hi', author: 'A' }];
+
     install('quotes', { name: 'First', type: 'quotes', quotes }, { sideload: true });
     install('quotes', { name: 'Second', type: 'quotes', quotes }, { sideload: true });
     install('quotes', { name: 'Second', type: 'quotes', quotes }, { sideload: true });
@@ -59,11 +63,13 @@ describe('photo packs', () => {
 describe('preset settings', () => {
   it('applies a 7.x preset and restores the backup on uninstall', () => {
     setSetting('app.theme', 'light');
+
     install('settings', {
       name: 'Dark',
       type: 'settings',
       settings: { theme: 'dark', zoomClock: '150' },
     });
+
     expect(getSetting('app.theme')).toBe('dark');
     expect(getSetting('time.zoom')).toBe(150);
     expect(uiStore.getState().reminder).toBe(true);

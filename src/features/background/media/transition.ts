@@ -15,7 +15,11 @@ export type PhotoInfo = {
 async function blobUrl(url: string) {
   try {
     const response = await fetch(url, { mode: 'cors', credentials: 'omit' });
-    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
     return URL.createObjectURL(await response.blob());
   } catch {
     return null;
@@ -37,21 +41,32 @@ export async function showImage(
     return null;
   }
 
-  if (info?.colour) element.style.backgroundColor = info.colour;
+  if (info?.colour) {
+    element.style.backgroundColor = info.colour;
+  }
+
   if (info?.blur_hash) {
     const placeholder = generateBlurHashDataUrl(info.blur_hash, 64, 64);
-    if (placeholder) element.style.backgroundImage = `url(${placeholder})`;
+
+    if (placeholder) {
+      element.style.backgroundImage = `url(${placeholder})`;
+    }
   }
 
   const blob = await blobUrl(url);
   const finalUrl = blob || url;
+
   await new Promise((resolve) => {
     const image = new Image();
+
     image.onload = resolve;
     image.onerror = resolve;
     image.src = finalUrl;
   });
-  if (!isCurrent()) return blob;
+
+  if (!isCurrent()) {
+    return blob;
+  }
 
   overlay.style.transition = 'none';
   overlay.style.opacity = '0';

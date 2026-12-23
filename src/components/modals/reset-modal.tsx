@@ -1,11 +1,13 @@
 import { RotateCcwIcon } from 'lucide-react';
+
 import { ConfirmModal } from '@/components/modals/confirm-modal';
-import { postEvent } from '@/features/stats/api/stats';
-import { useT } from '@/lib/i18n';
 import { setAppState } from '@/lib/app-state';
+import { useT } from '@/lib/i18n';
 import { setSetting } from '@/lib/settings';
 import { browserLanguage } from '@/lib/settings/init';
 import { flushStorage, resetStorage } from '@/lib/storage/persisted';
+
+import { postEvent } from '@/features/stats/api/stats';
 
 export function ResetModal({ modalClose }: { modalClose: () => void }) {
   const t = useT();

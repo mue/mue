@@ -1,22 +1,31 @@
-import { postEvent } from '@/features/stats/api/stats';
-import { useT } from '@/lib/i18n';
 import { useStore } from 'zustand';
+
+import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import { readDataUrl } from '@/utils/read-data-url';
-import { backgroundState, type Favourite } from '@/features/background/state';
+
 import type { PhotoInfo } from '@/features/background/media/transition';
+import { backgroundState, type Favourite } from '@/features/background/state';
+import { postEvent } from '@/features/stats/api/stats';
 
 const setFavourite = (favourite: Favourite | null) => backgroundState.setState({ favourite });
 
 async function currentImage() {
   const element = document.getElementById('backgroundImage');
   const url = element?.style.backgroundImage.replace('url("', '').replace('")', '') ?? '';
-  if (!url.startsWith('blob:')) return url;
+
+  if (!url.startsWith('blob:')) {
+    return url;
+  }
+
   return readDataUrl(await (await fetch(url)).blob());
 }
 
 function locationText(location: unknown) {
-  if (typeof location === 'string') return location;
+  if (typeof location === 'string') {
+    return location;
+  }
+
   return (location as { name?: string } | undefined)?.name;
 }
 
@@ -24,6 +33,7 @@ export function useFavourite(info: PhotoInfo) {
   const t = useT();
   const type = useSetting('background.type');
   const favourite = useStore(backgroundState, (state) => state.favourite);
+
   const favourited = Boolean(favourite);
 
   const toggle = async () => {
@@ -32,7 +42,11 @@ export function useFavourite(info: PhotoInfo) {
       postEvent('feature', 'Background favourite');
       return;
     }
-    if (type === 'colour') return;
+
+    if (type === 'colour') {
+      return;
+    }
+
     if (type === 'random_colour' || type === 'random_gradient') {
       setFavourite({
         type,
@@ -40,7 +54,11 @@ export function useFavourite(info: PhotoInfo) {
       });
     } else {
       const url = await currentImage();
-      if (!url) return;
+
+      if (!url) {
+        return;
+      }
+
       setFavourite(
         type === 'custom'
           ? { type, url }
@@ -56,6 +74,7 @@ export function useFavourite(info: PhotoInfo) {
             },
       );
     }
+
     postEvent('feature', 'Background unfavourite');
   };
 

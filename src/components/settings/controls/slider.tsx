@@ -1,3 +1,4 @@
+import { PencilIcon } from 'lucide-react';
 import {
   useRef,
   useState,
@@ -6,16 +7,16 @@ import {
   type MouseEvent,
   type ReactNode,
 } from 'react';
-import { PencilIcon } from 'lucide-react';
 import { toast } from 'sonner';
-import { useT } from '@/lib/i18n';
-import { ResetLink } from '@/components/settings/controls/reset-link';
+
 import {
   announce,
   defaultOf,
   useControl,
   type ControlProps,
 } from '@/components/settings/controls/control';
+import { ResetLink } from '@/components/settings/controls/reset-link';
+import { useT } from '@/lib/i18n';
 
 type Props = Omit<ControlProps<number>, 'name'> & {
   name?: ControlProps<number>['name'];
@@ -43,34 +44,50 @@ export function Slider({
   ...props
 }: Props) {
   const t = useT();
+
   const min = Number(props.min);
   const max = Number(props.max);
   const step = Number(props.step) || 1;
   const fallback = name ? defaultOf<number>(name) : (initial ?? min);
+
   const [value, setValue] = useControl<number>(name, initial ?? min);
+
   const [hover, setHover] = useState<{ value: number; position: number } | null>(null);
   const [draft, setDraft] = useState<string | null>(null);
   const animation = useRef(0);
   const input = useRef<HTMLInputElement>(null);
+
   const percent = (position: number) => ((position - min) / (max - min)) * 100;
 
   const change = (next: number) => {
     const clamped = Math.min(max, Math.max(min, next));
+
     setValue(clamped);
     onChange?.(clamped);
     announce(element);
   };
 
   const commit = () => {
-    if (draft === null) return;
+    if (draft === null) {
+      return;
+    }
+
     const typed = Number(draft);
+
     setDraft(null);
-    if (draft.trim() === '' || Number.isNaN(typed)) return;
+
+    if (draft.trim() === '' || Number.isNaN(typed)) {
+      return;
+    }
+
     change(Math.round(typed / step) * step);
   };
 
   const editKey = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === 'Enter') event.currentTarget.blur();
+    if (event.key === 'Enter') {
+      event.currentTarget.blur();
+    }
+
     if (event.key === 'Escape' && draft !== null) {
       event.stopPropagation();
       setDraft(null);
@@ -81,9 +98,11 @@ export function Slider({
     cancelAnimationFrame(animation.current);
     const start = value;
     const startTime = performance.now();
+
     const frame = (now: number) => {
       const progress = Math.min((now - startTime) / 300, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
+
       if (progress < 1) {
         setValue(Math.round((start + (fallback - start) * eased) / step) * step);
         animation.current = requestAnimationFrame(frame);
@@ -91,15 +110,20 @@ export function Slider({
         change(fallback);
       }
     };
+
     animation.current = requestAnimationFrame(frame);
     toast(t('toasts.reset'));
   };
 
   const track = (event: MouseEvent) => {
-    if (!input.current || disabled) return;
+    if (!input.current || disabled) {
+      return;
+    }
+
     const rect = input.current.getBoundingClientRect();
     const position = Math.max(0, Math.min(100, ((event.clientX - rect.left) / rect.width) * 100));
     const snapped = Math.round(((position / 100) * (max - min) + min) / step) * step;
+
     setHover({ position, value: Math.max(min, Math.min(max, snapped)) });
   };
 
@@ -120,8 +144,9 @@ export function Slider({
             onBlur={commit}
             onKeyDown={editKey}
             style={{ width: `${Math.max(String(draft ?? value).length, 2) + 1}ch` }}
-            className="appearance-none border-0 bg-transparent p-0 text-[1rem] font-semibold text-glass-foreground outline-none [appearance:textfield] [font-family:inherit] disabled:cursor-not-allowed [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+            className="border-0 bg-transparent p-0 text-[1rem] font-semibold text-glass-foreground outline-none [appearance:textfield] [font-family:inherit] disabled:cursor-not-allowed [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
           />
+
           {!disabled && (
             <PencilIcon
               aria-hidden
@@ -129,11 +154,13 @@ export function Slider({
             />
           )}
         </label>
+
         <ResetLink
           onReset={reset}
           className="transition-all duration-200 hover:scale-105 [&_svg]:transition-transform [&_svg]:duration-200 hover:[&_svg]:rotate-180"
         />
       </div>
+
       <div className="relative w-full" onMouseMove={track} onMouseLeave={() => setHover(null)}>
         <input
           ref={input}
@@ -148,12 +175,14 @@ export function Slider({
           style={{ '--slider-percentage': `${percent(value)}%` } as CSSProperties}
           className={`h-1.5 w-full cursor-pointer appearance-none rounded-[3px] bg-[linear-gradient(to_right,var(--brand)_0%,var(--brand)_var(--slider-percentage),var(--modal-active)_var(--slider-percentage),var(--modal-active)_100%)] outline-none transition-all duration-200 enabled:hover:h-2 enabled:hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50 ${thumb}`}
         />
+
         {hover && !disabled && (
           <>
             <div
               className="pointer-events-none absolute top-1/2 z-1 size-3 -translate-1/2 rounded-full bg-brand opacity-60 shadow-[0_0_8px_rgb(255_92_37/50%)]"
               style={{ left: `${hover.position}%` }}
             />
+
             <div
               className="pointer-events-none absolute -top-[35px] z-2 -translate-x-1/2 rounded-sm bg-brand px-2 py-1 text-[0.75rem] font-semibold whitespace-nowrap text-glass shadow-[0_2px_8px_rgb(0_0_0/15%)] after:absolute after:top-full after:left-1/2 after:-translate-x-1/2 after:border-[5px] after:border-transparent after:border-t-brand after:content-['']"
               style={{ left: `${hover.position}%` }}
@@ -162,6 +191,7 @@ export function Slider({
             </div>
           </>
         )}
+
         {marks && marks.length > 0 && (
           <div className="relative mt-2 h-5 w-full">
             {marks.map((mark) => (

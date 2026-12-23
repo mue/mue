@@ -4,6 +4,7 @@
   "env": { "browser": true, "es2024": true },
   "ignorePatterns": ["build/**", "dist/**", ".wxt/**", "safari/**", "node_modules/**"],
   "rules": {
+    "curly": ["error", "all"],
     "prefer-const": "error",
     "no-var": "error",
     "no-unused-vars": "warn",

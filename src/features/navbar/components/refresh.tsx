@@ -1,15 +1,24 @@
 import { RefreshCwIcon } from 'lucide-react';
+
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
-import { NavbarButton } from '@/features/navbar/components/navbar-button';
 import { requestNewBackground, requestNewQuote } from '@/lib/ui';
+
+import { NavbarButton } from '@/features/navbar/components/navbar-button';
 
 function refresh(option: string) {
   if (option === 'background' || option === 'quotebackground') {
-    if (option === 'quotebackground') requestNewQuote();
+    if (option === 'quotebackground') {
+      requestNewQuote();
+    }
+
     return requestNewBackground();
   }
-  if (option === 'quote') return requestNewQuote();
+
+  if (option === 'quote') {
+    return requestNewQuote();
+  }
+
   window.location.reload();
 }
 
@@ -17,8 +26,10 @@ export function Refresh() {
   const t = useT();
   const option = useSetting('navbar.refreshOption');
   const language = useSetting('app.language');
+
   const quote = t('quote.settings.title');
   const background = t('background.settings.title');
+
   const subtitle =
     option === 'background'
       ? background

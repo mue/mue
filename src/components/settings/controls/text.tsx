@@ -1,8 +1,7 @@
+import { cn } from 'cn';
 import type { ChangeEvent } from 'react';
 import { toast } from 'sonner';
-import { cn } from 'cn';
-import { useT } from '@/lib/i18n';
-import { ResetLink } from '@/components/settings/controls/reset-link';
+
 import {
   announce,
   defaultOf,
@@ -10,6 +9,8 @@ import {
   useControl,
   type ControlProps,
 } from '@/components/settings/controls/control';
+import { ResetLink } from '@/components/settings/controls/reset-link';
+import { useT } from '@/lib/i18n';
 
 type Props = Omit<ControlProps<string>, 'name'> & {
   name?: ControlProps<string>['name'];
@@ -42,13 +43,15 @@ export function Text({
 
   const change = (next: string) => {
     const text = upperCaseFirst ? next.charAt(0).toUpperCase() + next.slice(1) : next;
+
     setValue(text);
     onChange?.(text);
     announce(element);
   };
 
-  const update = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-    change(event.target.value);
+  const update = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    return change(event.target.value);
+  };
 
   return (
     <div className={cn('mt-2.5 flex flex-col', fullWidth ? 'w-full' : 'w-[300px]')}>
@@ -56,6 +59,7 @@ export function Text({
         {title && (
           <div className="mb-2 flex items-center justify-between">
             <label className={fieldLabel}>{title}</label>
+
             <ResetLink
               onReset={() => {
                 change(name ? defaultOf<string>(name) : '');
@@ -64,6 +68,7 @@ export function Text({
             />
           </div>
         )}
+
         {textarea ? (
           <textarea
             value={value}

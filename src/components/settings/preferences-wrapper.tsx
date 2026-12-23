@@ -1,11 +1,12 @@
-import type { ReactNode } from 'react';
 import { cn } from 'cn';
+import type { ReactNode } from 'react';
+
+import { useControlValue } from '@/components/settings/controls/control';
 import { Slider } from '@/components/settings/controls/slider';
+import { Action, Content, Row } from '@/components/settings/settings-item';
+import values from '@/config/slider-values.json';
 import { useT } from '@/lib/i18n';
 import type { PathOf } from '@/lib/settings';
-import { useControlValue } from '@/components/settings/controls/control';
-import values from '@/config/slider-values.json';
-import { Action, Content, Row } from '@/components/settings/settings-item';
 
 type Props = {
   setting: PathOf<boolean>;
@@ -31,6 +32,7 @@ export function PreferencesWrapper({ setting, zoomSetting, children }: Props) {
             title={t('settings.appearance.accessibility.widget_zoom')}
             subtitle={t('settings.header.size.description')}
           />
+
           <Action>
             <Slider
               name={zoomSetting}
@@ -42,6 +44,7 @@ export function PreferencesWrapper({ setting, zoomSetting, children }: Props) {
           </Action>
         </Row>
       )}
+
       {children}
     </div>
   );

@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
 
 const toast = vi.hoisted(() => ({ info: vi.fn() }));
+
 vi.mock('sonner', () => ({ toast }));
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
@@ -10,11 +11,18 @@ async function load(values: Record<string, string> = {}) {
   vi.resetModules();
   fakeBrowser.reset();
   localStorage.clear();
-  for (const [key, value] of Object.entries(values)) localStorage.setItem(key, value);
+
+  for (const [key, value] of Object.entries(values)) {
+    localStorage.setItem(key, value);
+  }
+
   const { initSettings } = await import('@/lib/settings/init');
   const { statsStore } = await import('@/features/stats/api/store');
+
   await initSettings();
+
   const stats = await import('@/features/stats/api/stats');
+
   return { ...stats, statsStore };
 }
 
@@ -23,9 +31,11 @@ beforeEach(() => toast.info.mockClear());
 describe('stats', () => {
   it('counts events by type and slug', async () => {
     const { postEvent, statsStore } = await load();
+
     postEvent('feature', 'Voice search');
     postEvent('feature', 'Voice search');
     postEvent('marketplace', 'Install');
+
     expect(statsStore.getState().data).toEqual({
       feature: { 'voice-search': 2 },
       marketplace: { install: 1 },
@@ -37,6 +47,7 @@ describe('stats', () => {
       showWelcome: 'false',
       statsData: '{"tabs-opened":9,"feature":{"search":3}}',
     });
+
     tabLoad();
     await settle();
     expect(statsStore.getState().data).toEqual({ 'tabs-opened': 10, feature: { search: 3 } });
@@ -51,6 +62,7 @@ describe('stats', () => {
       statsData: '{"tabs-opened":20}',
       achievements: '["tentabs"]',
     });
+
     tabLoad();
     await settle();
     expect(statsStore.getState().achievements).toEqual(['tentabs']);
@@ -59,6 +71,7 @@ describe('stats', () => {
 
   it('announces nothing during the welcome flow', async () => {
     const { tabLoad, statsStore } = await load({ statsData: '{"tabs-opened":9}' });
+
     tabLoad();
     await settle();
     expect(statsStore.getState().achievements).toEqual([]);

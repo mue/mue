@@ -1,6 +1,6 @@
-import type { MarketplaceItem } from '@/features/marketplace/types';
-import { getLibrary, isPackEnabled } from '@/features/marketplace/library';
 import { backgroundState } from '@/features/background/state';
+import { getLibrary, isPackEnabled } from '@/features/marketplace/library';
+import type { MarketplaceItem } from '@/features/marketplace/types';
 
 export type Photo = {
   photographer?: string;
@@ -49,16 +49,25 @@ const randomItem = <T>(items: T[]) => items[Math.floor(Math.random() * items.len
 const randomPage = (pages: number) => String(Math.floor(Math.random() * pages) + 1);
 
 const toNumericCoordinate = (value: unknown) => {
-  if (value === null || value === undefined || value === '') return null;
+  if (value === null || value === undefined || value === '') {
+    return null;
+  }
+
   const parsed = Number(value);
+
   return Number.isFinite(parsed) ? parsed : null;
 };
 
 const responseParser: Record<string, Parser> = {
   pexels: (data, query) => {
     const photos: Json[] = data.photos || [];
-    if (photos.length === 0) return null;
+
+    if (photos.length === 0) {
+      return null;
+    }
+
     const photo = randomItem(photos);
+
     return {
       photographer: photo.photographer,
       location: photo.alt || query.get('query') || 'Unknown',
@@ -72,8 +81,13 @@ const responseParser: Record<string, Parser> = {
 
   pixabay: (data, query) => {
     const hits: Json[] = data.hits || [];
-    if (hits.length === 0) return null;
+
+    if (hits.length === 0) {
+      return null;
+    }
+
     const photo = randomItem(hits);
+
     return {
       photographer: photo.user,
       location: photo.tags || query.get('q') || 'Unknown',
@@ -87,7 +101,11 @@ const responseParser: Record<string, Parser> = {
 
   flickr: async (data, _query, apiKey) => {
     const photos: Json[] = data.photos?.photo || [];
-    if (photos.length === 0) return null;
+
+    if (photos.length === 0) {
+      return null;
+    }
+
     const photo = randomItem(photos);
 
     const infoParams = new URLSearchParams({
@@ -97,6 +115,7 @@ const responseParser: Record<string, Parser> = {
       format: 'json',
       nojsoncallback: '1',
     });
+
     const info: Json = await (
       await fetch(`https://api.flickr.com/services/rest/?${infoParams}`)
     ).json();
@@ -147,32 +166,49 @@ function directParams(
 
   switch (pack.api_provider) {
     case 'pexels':
-      if (apiKey) headers.Authorization = `Bearer ${atob(apiKey)}`;
+      if (apiKey) {
+        headers.Authorization = `Bearer ${atob(apiKey)}`;
+      }
+
       params.append('query', settings.query || 'nature');
       params.append('orientation', settings.orientation || 'landscape');
       params.append('per_page', '80');
       params.append('page', randomPage(5));
+
       break;
 
     case 'pixabay':
-      if (apiKey) params.append('key', atob(apiKey));
+      if (apiKey) {
+        params.append('key', atob(apiKey));
+      }
+
       params.append('q', settings.query || 'nature');
-      if (settings.category) params.append('category', settings.category);
+
+      if (settings.category) {
+        params.append('category', settings.category);
+      }
+
       params.append('image_type', 'photo');
       params.append('orientation', 'horizontal');
       params.append('safesearch', 'true');
       params.append('per_page', '200');
       params.append('page', randomPage(3));
+
       break;
 
     case 'flickr':
-      if (apiKey) params.append('api_key', atob(apiKey));
+      if (apiKey) {
+        params.append('api_key', atob(apiKey));
+      }
+
       params.append('method', 'flickr.photos.search');
       params.append('tags', settings.tags || 'landscape');
+
       params.append(
         'license',
         FLICKR_LICENSES[settings.license || 'all'] || (FLICKR_LICENSES.all as string),
       );
+
       params.append('sort', 'interestingness-desc');
       params.append('content_type', '1');
       params.append('media', 'photos');
@@ -180,6 +216,7 @@ function directParams(
       params.append('page', randomPage(3));
       params.append('format', 'json');
       params.append('nojsoncallback', '1');
+
       break;
 
     default:
@@ -192,9 +229,18 @@ function directParams(
 function schemaParams(pack: MarketplaceItem, settings: Settings, params: URLSearchParams) {
   for (const setting of pack.settings_schema ?? []) {
     let value = settings[setting.key];
-    if (setting.secure && value) value = atob(value);
-    if (setting.key === 'quality' && value === 'low') value = 'datasaver';
-    if (value !== undefined && value !== null && value !== '') params.append(setting.key, value);
+
+    if (setting.secure && value) {
+      value = atob(value);
+    }
+
+    if (setting.key === 'quality' && value === 'low') {
+      value = 'datasaver';
+    }
+
+    if (value !== undefined && value !== null && value !== '') {
+      params.append(setting.key, value);
+    }
   }
 }
 
@@ -209,18 +255,25 @@ async function fetchFromProvider(packId: string, pack: MarketplaceItem, settings
     const headers: Record<string, string> = {};
     let apiKey: string | null = null;
 
-    if (pack.direct_api) apiKey = directParams(pack, settings, params, headers);
-    else schemaParams(pack, settings, params);
+    if (pack.direct_api) {
+      apiKey = directParams(pack, settings, params, headers);
+    } else {
+      schemaParams(pack, settings, params);
+    }
 
     const response = await fetch(`${pack.api_endpoint}?${params}`, { headers });
 
     if (!response.ok) {
-      if (response.status === 429) console.warn(`${pack.api_provider} rate limit hit`);
+      if (response.status === 429) {
+        console.warn(`${pack.api_provider} rate limit hit`);
+      }
+
       throw new Error(`API error: ${response.status}`);
     }
 
     const data: Json = await response.json();
     const parser = responseParser[pack.api_provider ?? ''] || (responseParser.default as Parser);
+
     return await parser(data, params, apiKey ? atob(apiKey) : null);
   } catch (error) {
     console.error(`Fetch from ${pack.api_provider} failed:`, error);
@@ -228,14 +281,19 @@ async function fetchFromProvider(packId: string, pack: MarketplaceItem, settings
   }
 }
 
-const photoUrl = (photo: Photo) =>
-  typeof photo.url === 'string' ? photo.url : (photo.url?.default ?? '');
+const photoUrl = (photo: Photo) => {
+  return typeof photo.url === 'string' ? photo.url : (photo.url?.default ?? '');
+};
 
 const refreshing = new Set<string>();
 
 export async function refreshAPIPackCache(id: string) {
   const pack = getLibrary().installed.find((item) => item.id === id);
-  if (!pack?.api_enabled || refreshing.has(id)) return false;
+
+  if (!pack?.api_enabled || refreshing.has(id)) {
+    return false;
+  }
+
   refreshing.add(id);
 
   try {
@@ -243,16 +301,25 @@ export async function refreshAPIPackCache(id: string) {
     const results = await Promise.all(
       Array.from({ length: 5 }, () => fetchFromProvider(id, pack, settings)),
     );
+
     const seen = new Set<string>();
     const photos = results.filter((photo): photo is Photo => {
-      if (!photo || seen.has(photoUrl(photo))) return false;
+      if (!photo || seen.has(photoUrl(photo))) {
+        return false;
+      }
+
       seen.add(photoUrl(photo));
       return true;
     });
-    if (!photos.length) console.warn(`No photos fetched for pack ${id}`);
+
+    if (!photos.length) {
+      console.warn(`No photos fetched for pack ${id}`);
+    }
+
     backgroundState.setState((state) => ({
       packCache: { ...state.packCache, [id]: { photos, fetchedAt: Date.now() } },
     }));
+
     return photos.length > 0;
   } finally {
     refreshing.delete(id);
@@ -262,6 +329,7 @@ export async function refreshAPIPackCache(id: string) {
 export function forgetAPIPack(id: string) {
   backgroundState.setState((state) => {
     const { [id]: _removed, ...packCache } = state.packCache;
+
     return { packCache };
   });
 }
@@ -271,10 +339,17 @@ export function refreshStaleAPIPacks() {
   const { packCache } = backgroundState.getState();
 
   for (const pack of library.installed) {
-    if (!pack.id || !pack.api_enabled || !isPackEnabled(pack, library)) continue;
-    if (pack.requires_api_key && !library.packSettings[pack.id]?.api_key) continue;
+    if (!pack.id || !pack.api_enabled || !isPackEnabled(pack, library)) {
+      continue;
+    }
+
+    if (pack.requires_api_key && !library.packSettings[pack.id]?.api_key) {
+      continue;
+    }
+
     const cached = packCache[pack.id];
     const interval = (pack.cache_refresh_interval ?? 0) * 1000 || DEFAULT_CACHE_REFRESH_INTERVAL;
+
     if (!cached || Date.now() - cached.fetchedAt > interval || cached.photos.length < 5) {
       refreshAPIPackCache(pack.id).catch((error) =>
         console.error(`Failed to refresh ${pack.id}:`, error),
@@ -289,19 +364,25 @@ export function buildPhotoPool() {
   const pool: PoolPhoto[] = [];
 
   for (const pack of library.installed) {
-    if (pack.type !== 'photos' || !isPackEnabled(pack, library)) continue;
+    if (pack.type !== 'photos' || !isPackEnabled(pack, library)) {
+      continue;
+    }
 
     const origin = {
       pack_id: pack.id,
       pack_name: pack.display_name || pack.name,
       attribution_config: pack.attribution || null,
     };
+
     const photos = pack.api_enabled
       ? (packCache[pack.id ?? '']?.photos ?? [])
       : ((pack.photos ?? []) as Photo[]);
+
     const source = pack.api_enabled ? `api:${pack.api_provider}` : 'static';
 
-    for (const photo of photos) pool.push({ ...photo, source, ...origin });
+    for (const photo of photos) {
+      pool.push({ ...photo, source, ...origin });
+    }
   }
 
   return pool;

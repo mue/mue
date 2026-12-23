@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { cn } from 'cn';
 import {
   CheckIcon,
   GripVerticalIcon,
@@ -8,15 +8,17 @@ import {
   PinIcon,
   Trash2Icon,
 } from 'lucide-react';
-import { Sortable, useSortableItem } from '@/components/ui/sortable';
-import { cn } from 'cn';
+import type { ReactNode } from 'react';
+
+import { emptyNewMessage } from '@/components/classes';
 import { Textarea } from '@/components/settings/controls/textarea';
-import { postEvent } from '@/features/stats/api/stats';
+import { Hint } from '@/components/ui/hint';
+import { Sortable, useSortableItem } from '@/components/ui/sortable';
 import { useT } from '@/lib/i18n';
 import { setSetting, useSetting } from '@/lib/settings';
-import { Hint } from '@/components/ui/hint';
+
 import { NavbarPopup, PopupTitle, popupButton } from '@/features/navbar/components/navbar-popup';
-import { emptyNewMessage } from '@/components/classes';
+import { postEvent } from '@/features/stats/api/stats';
 
 function SortableItem({
   id,
@@ -26,6 +28,7 @@ function SortableItem({
   children: (handle: ReturnType<typeof useSortableItem>['handle']) => ReactNode;
 }) {
   const { item, handle } = useSortableItem(id);
+
   return <div {...item}>{children(handle)}</div>;
 }
 
@@ -48,12 +51,14 @@ export function Todo() {
     <NavbarPopup icon={ListChecksIcon} label={t('navbar.widget.todo.title')} pinned={pinned}>
       <div className="flex w-[223px] flex-col gap-[15px]">
         <PopupTitle icon={ListChecksIcon}>{t('navbar.widget.todo.title')}</PopupTitle>
+
         <div className="flex gap-2.5">
           <Hint label={t('navbar.widget.todo.pin')}>
             <button className={popupButton} onClick={pin}>
               <PinIcon />
             </button>
           </Hint>
+
           <Hint label={t('common.actions.add')}>
             <button
               className={popupButton}
@@ -63,6 +68,7 @@ export function Todo() {
             </button>
           </Hint>
         </div>
+
         <div className="flex max-h-[65vh] flex-col gap-[15px] overflow-x-hidden overflow-y-visible">
           {todo.length === 0 ? (
             <div className="grid h-[200px] place-items-center">
@@ -103,6 +109,7 @@ export function Todo() {
                         >
                           {item.done && <CheckIcon className="text-[14px]" />}
                         </button>
+
                         <Textarea
                           className={cn(
                             'w-[120px]! text-glass-foreground!',
@@ -120,6 +127,7 @@ export function Todo() {
                           readOnly={item.done}
                           minRows={1}
                         />
+
                         <Hint label={t('common.actions.remove')}>
                           <span>
                             <Trash2Icon
@@ -128,6 +136,7 @@ export function Todo() {
                             />
                           </span>
                         </Hint>
+
                         <div className="todo-drag-handle" {...handle}>
                           <GripVerticalIcon className={rowIcon} />
                         </div>

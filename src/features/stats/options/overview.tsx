@@ -1,14 +1,17 @@
 import { useT } from '@/lib/i18n';
 import { formatNumber } from '@/utils/format-number';
+
 import type { StatsProgress } from '@/features/stats/api/progress';
 
 const card =
   'flex flex-row items-center gap-6 rounded-[12px] bg-modal-secondary px-8 py-6 shadow-[0_0_0_1px_var(--modal-active)]';
+
 const RADIUS = 42;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
 export function Overview({ progress }: { progress: StatsProgress }) {
   const t = useT();
+
   const percentage = Math.min(
     100,
     Math.floor((progress.currentLevelXp / progress.nextLevelXp) * 100),
@@ -27,6 +30,7 @@ export function Overview({ progress }: { progress: StatsProgress }) {
               strokeWidth="8"
               className="stroke-modal-active"
             />
+
             <circle
               cx="50"
               cy="50"
@@ -39,12 +43,15 @@ export function Overview({ progress }: { progress: StatsProgress }) {
               strokeDashoffset={CIRCUMFERENCE - (percentage / 100) * CIRCUMFERENCE}
             />
           </svg>
+
           <span className="text-[18px] font-bold">{percentage}%</span>
         </div>
+
         <div className="flex flex-col">
           <span className="text-[24px] font-bold">
             {t('stats.settings.level', { level: progress.level })}
           </span>
+
           <span className="text-glass-muted">
             {t('stats.settings.xp_to_next', {
               xp: formatNumber(Math.round(progress.nextLevelXp - progress.currentLevelXp)),
@@ -52,14 +59,17 @@ export function Overview({ progress }: { progress: StatsProgress }) {
           </span>
         </div>
       </div>
+
       <div className={card}>
         <div className="flex flex-col">
           <span className="text-[24px] font-bold">{t('stats.settings.streak.title')}</span>
+
           <span>
             {t('stats.settings.streak.days', {
               count: progress.streak.current,
             })}
           </span>
+
           <span className="text-glass-muted">
             {t('stats.settings.streak.best', {
               count: progress.streak.highest,

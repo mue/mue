@@ -1,19 +1,10 @@
-import { useState } from 'react';
+import { cn } from 'cn';
 import { CheckIcon, ChevronDownIcon } from 'lucide-react';
 import { Select } from 'radix-ui';
+import { useState } from 'react';
 import { toast } from 'sonner';
-import { cn } from 'cn';
-import { postEvent } from '@/features/stats/api/stats';
-import { useT } from '@/lib/i18n';
+
 import { Combobox, ComboboxOption } from '@/components/settings/controls/combobox';
-import { ResetLink } from '@/components/settings/controls/reset-link';
-import {
-  menuCheck,
-  menuChevron,
-  menuContent,
-  menuField,
-  menuOption,
-} from '@/components/settings/controls/menu-classes';
 import {
   announce,
   defaultOf,
@@ -21,6 +12,17 @@ import {
   useControl,
   type ControlProps,
 } from '@/components/settings/controls/control';
+import {
+  menuCheck,
+  menuChevron,
+  menuContent,
+  menuField,
+  menuOption,
+} from '@/components/settings/controls/menu-classes';
+import { ResetLink } from '@/components/settings/controls/reset-link';
+import { useT } from '@/lib/i18n';
+
+import { postEvent } from '@/features/stats/api/stats';
 
 type Item = { value: string; text: string };
 
@@ -46,17 +48,24 @@ export function Dropdown({
   ...props
 }: Props) {
   const t = useT();
+
   const options = items.filter((item) => item !== null);
+
   const [current, setCurrent] = useControl<string>(name, props.value ?? '');
+
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
+
   const fallback = props.default || (name ? defaultOf<string>(name) : options[0]?.value);
   const value = current || options[0]?.value;
   const index = options.findIndex((item) => item.value === value);
   const text = options[index]?.text ?? value;
 
   const choose = (next: string | undefined) => {
-    if (next === undefined || next === t('app.loading')) return;
+    if (next === undefined || next === t('app.loading')) {
+      return;
+    }
+
     postEvent('setting', `${name} from ${value} to ${next}`);
     setOpen(false);
     setCurrent(next);
@@ -64,17 +73,21 @@ export function Dropdown({
     announce(element);
   };
 
-  const content = (item: Item) => (
-    <>
-      <span className="flex-1 truncate">
-        {item.text}
-        {item.value === fallback && (
-          <span className="text-glass-muted opacity-70"> ({t('common.actions.default')})</span>
-        )}
-      </span>
-      {item.value === value && <CheckIcon className={menuCheck} />}
-    </>
-  );
+  const content = (item: Item) => {
+    return (
+      <>
+        <span className="flex-1 truncate">
+          {item.text}
+
+          {item.value === fallback && (
+            <span className="text-glass-muted opacity-70"> ({t('common.actions.default')})</span>
+          )}
+        </span>
+
+        {item.value === value && <CheckIcon className={menuCheck} />}
+      </>
+    );
+  };
 
   return (
     <div
@@ -88,6 +101,7 @@ export function Dropdown({
       {label && (
         <div className="mb-2 flex items-center justify-between">
           <label className={fieldLabel}>{label}</label>
+
           <ResetLink
             onReset={() => {
               choose(fallback);
@@ -96,6 +110,7 @@ export function Dropdown({
           />
         </div>
       )}
+
       {searchable ? (
         <Combobox
           label={label || name}
@@ -130,6 +145,7 @@ export function Dropdown({
               <ChevronDownIcon className={menuChevron} />
             </div>
           </Select.Trigger>
+
           <Select.Portal>
             <Select.Content
               position="popper"

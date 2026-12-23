@@ -1,14 +1,16 @@
-import { createRoot } from 'react-dom/client';
-import { LucideProvider } from 'lucide-react';
 import { QueryClientProvider } from '@tanstack/react-query';
+import { LucideProvider } from 'lucide-react';
+import { createRoot } from 'react-dom/client';
+import { ErrorBoundary } from 'react-error-boundary';
+
 import { TooltipProvider } from '@/components/ui/tooltip';
-import { initSettings } from '@/lib/settings/init';
-import { startSync } from '@/lib/settings/sync';
 import { initI18n } from '@/lib/i18n';
 import { queryClient } from '@/lib/query';
-import { ErrorBoundary } from 'react-error-boundary';
-import { CriticalError } from '@/app/critical-error';
+import { initSettings } from '@/lib/settings/init';
+import { startSync } from '@/lib/settings/sync';
+
 import { App } from '@/app/app';
+import { CriticalError } from '@/app/critical-error';
 
 import '@/styles/tailwind.css';
 import '@/styles/base.css';

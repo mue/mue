@@ -1,5 +1,6 @@
 import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it } from 'vitest';
+
 import {
   addBackground,
   clearAllBackgrounds,
@@ -16,6 +17,7 @@ beforeEach(() => clearAllBackgrounds());
 describe('custom background database', () => {
   it('adds, updates and deletes backgrounds', async () => {
     const id = await addBackground('a');
+
     await addBackground({ url: 'b', name: 'B' });
     const last = await addBackground('c');
 

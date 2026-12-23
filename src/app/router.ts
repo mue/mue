@@ -1,4 +1,5 @@
 import { useHashLocation } from 'wouter/use-hash-location';
+
 import { TAB_TYPES } from '@/features/main-modal/tab-config';
 
 export type DeepLink = {
@@ -19,12 +20,16 @@ const CATEGORY_ALIASES: Record<string, string> = {
   quotes: 'quote_packs',
   settings: 'preset_settings',
 };
+
 const TABS: string[] = Object.values(TAB_TYPES);
 
 export function parseLocation(pathname: string): DeepLink {
   const [root, section, subSection, collectionItem] = pathname.split('/').filter(Boolean);
   const tab = root === 'marketplace' ? TAB_TYPES.DISCOVER : root;
-  if (!tab || !TABS.includes(tab)) return null;
+
+  if (!tab || !TABS.includes(tab)) {
+    return null;
+  }
 
   const link: NonNullable<DeepLink> = {
     tab,
@@ -33,7 +38,9 @@ export function parseLocation(pathname: string): DeepLink {
     itemId: null,
   };
 
-  if (tab !== 'discover') return link;
+  if (tab !== 'discover') {
+    return link;
+  }
 
   if (section === 'collection') {
     return {
@@ -45,7 +52,9 @@ export function parseLocation(pathname: string): DeepLink {
     };
   }
 
-  if (section === 'item') return { ...link, category: 'all', itemId: subSection || null };
+  if (section === 'item') {
+    return { ...link, category: 'all', itemId: subSection || null };
+  }
 
   if (section && MARKETPLACE_PAGES.includes(section)) {
     return { ...link, category: 'all', page: subSection ? `${section}/${subSection}` : section };
@@ -53,29 +62,51 @@ export function parseLocation(pathname: string): DeepLink {
 
   const category = section ? (CATEGORY_ALIASES[section] ?? section) : null;
   const itemId = category && PACK_CATEGORIES.includes(category) && subSection ? subSection : null;
+
   return { ...link, section: category, category, itemId };
 }
 
 export function discoverPath(href: string, category = 'all', collection?: string | null) {
   const { pathname, searchParams } = new URL(href, 'https://muetab.com');
   const [root, kind, id] = pathname.split('/').filter(Boolean);
-  if (root !== 'marketplace') return null;
+
+  if (root !== 'marketplace') {
+    return null;
+  }
+
   if (!kind) {
     const type = searchParams.get('type') || category;
+
     return `/discover/${CATEGORY_ALIASES[type] ?? type}`;
   }
-  if (kind === 'collections') return '/discover/collections';
-  if (kind === 'collection' && id) return `/discover/collection/${id}`;
+
+  if (kind === 'collections') {
+    return '/discover/collections';
+  }
+
+  if (kind === 'collection' && id) {
+    return `/discover/collection/${id}`;
+  }
+
   if ((kind === 'packs' || kind === 'presets') && id) {
-    if (collection) return `/discover/collection/${collection}/${id}`;
+    if (collection) {
+      return `/discover/collection/${collection}/${id}`;
+    }
+
     const section = PACK_CATEGORIES.includes(category) && category !== 'all' ? category : 'item';
+
     return `/discover/${section}/${id}`;
   }
-  if (MARKETPLACE_PAGES.includes(kind)) return `/discover/${id ? `${kind}/${id}` : kind}`;
+
+  if (MARKETPLACE_PAGES.includes(kind)) {
+    return `/discover/${id ? `${kind}/${id}` : kind}`;
+  }
+
   return null;
 }
 
 export function useDeepLink() {
   const [pathname] = useHashLocation();
+
   return parseLocation(pathname);
 }

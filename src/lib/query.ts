@@ -8,6 +8,10 @@ export const queryClient = new QueryClient({
 
 export async function fetchJSON<T>(url: string, init?: RequestInit): Promise<T> {
   const response = await fetch(url, init);
-  if (!response.ok) throw new Error(`Request to ${url} failed with status ${response.status}`);
+
+  if (!response.ok) {
+    throw new Error(`Request to ${url} failed with status ${response.status}`);
+  }
+
   return response.json() as Promise<T>;
 }

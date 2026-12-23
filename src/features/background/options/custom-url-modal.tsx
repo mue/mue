@@ -1,14 +1,16 @@
-import { useState } from 'react';
 import { Link2Icon } from 'lucide-react';
+import { useState } from 'react';
+
+import { modalFooter, smallModal } from '@/components/classes';
+import { fieldLabel } from '@/components/settings/controls/control';
 import { Button } from '@/components/ui/button';
 import { ModalHeader } from '@/components/ui/modal-header';
-import { fieldLabel } from '@/components/settings/controls/control';
 import { useT } from '@/lib/i18n';
-import { modalFooter, smallModal } from '@/components/classes';
 
 function isImageURL(value: string) {
   try {
     const url = new URL(value.trim());
+
     return url.protocol === 'https:' || url.protocol === 'http:';
   } catch {
     return false;
@@ -19,22 +21,29 @@ type Props = { onAdd: (url: string) => void; onCancel: () => void };
 
 export function CustomURLModal({ onAdd, onCancel }: Props) {
   const t = useT();
+
   const [url, setURL] = useState('');
   const [error, setError] = useState(false);
 
   const submit = (event: { preventDefault(): void }) => {
     event.preventDefault();
-    if (!isImageURL(url)) return setError(true);
+
+    if (!isImageURL(url)) {
+      return setError(true);
+    }
+
     onAdd(url.trim());
   };
 
   return (
     <form className={smallModal} onSubmit={submit} noValidate>
       <ModalHeader title={t('background.settings.source.add_url')} onClose={onCancel} />
+
       <div className="flex flex-col gap-2 p-5">
         <label htmlFor="background-url" className={fieldLabel}>
           {t('background.settings.source.image_url')}
         </label>
+
         <input
           id="background-url"
           type="url"
@@ -50,14 +59,17 @@ export function CustomURLModal({ onAdd, onCancel }: Props) {
           autoFocus
           className="rounded-[8px] border border-solid border-modal-active bg-background px-4 py-3 text-[14px] text-glass-foreground transition-all duration-200 focus:border-[#ff5c25] focus:shadow-[0_0_0_3px_rgb(255_92_37/10%)] aria-invalid:border-[#ff4757]"
         />
+
         {error && (
           <span id="background-url-error" role="alert" className="text-[13px] text-[#ff4757]">
             {t('quicklinks.widget.url_error')}
           </span>
         )}
       </div>
+
       <div className={modalFooter}>
         <Button type="settings" onClick={onCancel} label={t('common.actions.cancel')} />
+
         <Button
           type="settings"
           onClick={submit}

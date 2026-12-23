@@ -1,13 +1,15 @@
-import { navigate } from 'wouter/use-hash-location';
-import { ArrowLeftIcon, ArrowRightIcon, ChevronRightIcon, XIcon } from 'lucide-react';
 import { cn } from 'cn';
+import { ArrowLeftIcon, ArrowRightIcon, ChevronRightIcon, XIcon } from 'lucide-react';
+import { navigate } from 'wouter/use-hash-location';
+
 import mueAboutIcon from '@/assets/icons/mue_about.png';
 import { Button } from '@/components/ui/button';
 import { Hint } from '@/components/ui/hint';
 import { useT, translationExists, type TranslationKey } from '@/lib/i18n';
-import type { Breadcrumb } from '@/features/marketplace/views/discover';
+
 import { NAVBAR_BUTTONS, TAB_TYPES, settingsSectionKey } from '@/features/main-modal/tab-config';
 import { useLibrary } from '@/features/marketplace/library';
+import type { Breadcrumb } from '@/features/marketplace/views/discover';
 
 type Crumb = { label: string; onClick?: () => void };
 
@@ -48,6 +50,7 @@ export function ModalTopBar({
 
   const subSectionLabel = (subSection: string, sectionName: string) => {
     const key = `${settingsSectionKey(sectionName)}.${subSection}.title`;
+
     return translationExists(key)
       ? t(key as TranslationKey)
       : subSection.charAt(0).toUpperCase() + subSection.slice(1);
@@ -58,6 +61,7 @@ export function ModalTopBar({
 
   if (tabButton) {
     const nested = iframeBreadcrumbs.length > 0;
+
     crumbs.push({
       label: t(tabButton.messageKey),
       onClick: nested ? () => navigate('/discover/all') : undefined,
@@ -72,6 +76,7 @@ export function ModalTopBar({
         label: currentSection,
         onClick: currentSubSection ? () => onSubSectionChange(null, currentSectionName) : undefined,
       });
+
       if (currentSubSection) {
         crumbs.push({ label: subSectionLabel(currentSubSection, currentSectionName) });
       }
@@ -116,7 +121,9 @@ export function ModalTopBar({
             </Hint>
           ))}
         </div>
+
         <img src={mueAboutIcon} alt="Mue" className="h-8 w-auto" draggable={false} />
+
         {crumbs.length > 0 && (
           <nav
             className="flex items-center text-[0.95rem] font-medium"
@@ -124,6 +131,7 @@ export function ModalTopBar({
           >
             {crumbs.map((crumb, index) => {
               const last = index === crumbs.length - 1;
+
               return (
                 <span key={index} className="flex items-center">
                   {crumb.onClick ? (
@@ -146,6 +154,7 @@ export function ModalTopBar({
                       {crumb.label}
                     </span>
                   )}
+
                   {!last && (
                     <ChevronRightIcon
                       aria-hidden="true"
@@ -158,6 +167,7 @@ export function ModalTopBar({
           </nav>
         )}
       </div>
+
       <div className="flex shrink-0 items-center gap-3">
         <div className="flex flex-row gap-2">
           {NAVBAR_BUTTONS.map(({ tab, icon: Icon, messageKey }) => (
@@ -172,6 +182,7 @@ export function ModalTopBar({
             />
           ))}
         </div>
+
         <Hint label={t('welcome.buttons.close')}>
           <button
             type="button"

@@ -1,25 +1,32 @@
 import { FolderOpenIcon } from 'lucide-react';
+
 import { Checkbox } from '@/components/settings/controls/checkbox';
 import { Dropdown } from '@/components/settings/controls/dropdown';
-import { Action, Content, Row } from '@/components/settings/settings-item';
 import { Header } from '@/components/settings/header';
 import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
 import { Section } from '@/components/settings/section';
+import { Action, Content, Row } from '@/components/settings/settings-item';
+import { AppearanceSection, WidgetAppearance } from '@/components/settings/widget-appearance';
+import { FREQUENCY_OPTIONS } from '@/lib/frequency-manager';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
-import { quoteState } from '@/features/quote/state';
-import { FREQUENCY_OPTIONS } from '@/lib/frequency-manager';
+
 import { QuoteSourceDropdown } from '@/features/quote/options/quote-controls';
 import { QuoteSource } from '@/features/quote/options/quote-source';
-import { AppearanceSection, WidgetAppearance } from '@/components/settings/widget-appearance';
+import { quoteState } from '@/features/quote/state';
 import type { SectionProps } from '@/features/settings/settings';
 
 export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionName }: SectionProps) {
   const t = useT();
   const authorDetails = useSetting('quote.authorDetails');
 
-  if (currentSubSection === 'source') return <QuoteSource />;
-  if (currentSubSection === 'appearance') return <WidgetAppearance widget="quote" />;
+  if (currentSubSection === 'source') {
+    return <QuoteSource />;
+  }
+
+  if (currentSubSection === 'appearance') {
+    return <WidgetAppearance widget="quote" />;
+  }
 
   return (
     <>
@@ -29,11 +36,13 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
         element=".quotediv"
         visibilityToggle
       />
+
       <PreferencesWrapper setting="quote.enabled" zoomSetting="quote.zoom" visibilityToggle>
         <AppearanceSection
           widget="quote"
           onOpen={() => onSubSectionChange('appearance', sectionName)}
         />
+
         <Section
           icon={<FolderOpenIcon />}
           title={t('background.settings.source.title')}
@@ -42,22 +51,26 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
         >
           <QuoteSourceDropdown />
         </Section>
+
         <Row>
           <Content
             title={t('quote.settings.buttons.title')}
             subtitle={t('quote.settings.buttons.description')}
           />
+
           <Action>
             <Checkbox name="quote.buttons.copy" text={t('quote.settings.buttons.copy')} />
             <Checkbox name="quote.buttons.share" text={t('quote.widget.share')} />
             <Checkbox name="quote.buttons.favourite" text={t('quote.settings.buttons.favourite')} />
           </Action>
         </Row>
+
         <Row>
           <Content
             title={t('quote.settings.frequency.title')}
             subtitle={t('quote.settings.frequency.description')}
           />
+
           <Action>
             <Dropdown
               name="quote.frequency"
@@ -70,23 +83,27 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
             />
           </Action>
         </Row>
+
         <Row final>
           <Content
             title={t('settings.controls.additional_settings')}
             subtitle={t('quote.settings.description')}
           />
+
           <Action>
             <Checkbox
               name="quote.authorDetails"
               text={t('quote.settings.author_details')}
               element=".other"
             />
+
             <Checkbox
               name="quote.authorLink"
               text={t('quote.settings.author_link')}
               element=".other"
               disabled={!authorDetails}
             />
+
             <Checkbox
               name="quote.authorImage"
               text={t('quote.settings.author_img')}

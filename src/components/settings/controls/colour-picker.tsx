@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { toast } from 'sonner';
-import { useT } from '@/lib/i18n';
+
 import {
   fieldLabel,
   useControlValue,
@@ -8,6 +8,7 @@ import {
   type ControlProps,
 } from '@/components/settings/controls/control';
 import { ResetLink } from '@/components/settings/controls/reset-link';
+import { useT } from '@/lib/i18n';
 
 type ColourEvent = { target: { value: string } };
 
@@ -28,11 +29,16 @@ export function ColourPicker({
 }: Props) {
   const t = useT();
   const stored = useControlValue<string>(name);
+
   const input = useRef<HTMLInputElement>(null);
+
   const value = controlled ?? (stored || defaultValue);
 
   const change = (event: ColourEvent) => {
-    if (controlled === undefined && name) writeControl(name, event.target.value);
+    if (controlled === undefined && name) {
+      writeControl(name, event.target.value);
+    }
+
     onChange?.(event);
   };
 
@@ -41,6 +47,7 @@ export function ColourPicker({
       {label && (
         <div className="mb-2 flex items-center justify-between">
           <label className={fieldLabel}>{label}</label>
+
           <ResetLink
             onReset={() => {
               change({ target: { value: defaultValue } });
@@ -49,6 +56,7 @@ export function ColourPicker({
           />
         </div>
       )}
+
       <div
         role="button"
         tabIndex={0}
@@ -69,7 +77,9 @@ export function ColourPicker({
           className="size-7 shrink-0 rounded-full shadow-[0_0_0_1px_var(--modal-active)] transition-shadow duration-200"
           style={{ backgroundColor: value }}
         />
+
         <span className="flex-1 font-[inherit] text-[1rem]">{value}</span>
+
         <input
           ref={input}
           type="color"

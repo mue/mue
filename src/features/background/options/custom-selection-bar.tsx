@@ -1,6 +1,8 @@
 import { cn } from 'cn';
+
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
+
 import { formatBytes } from '@/features/background/media/image-metadata';
 
 const link =
@@ -34,6 +36,7 @@ export function CustomSelectionBar({
     <div className="flex items-center gap-2.5 text-[14px] text-glass-muted">
       <span className="flex font-medium text-glass-foreground">
         {t('background.settings.source.image_count', { count })}
+
         <span className="font-normal text-glass-muted">
           {' '}
           · {formatBytes(used)} / {formatBytes(quota)}
@@ -52,7 +55,9 @@ export function CustomSelectionBar({
           )}
         </span>
       </span>
+
       {count > 0 && <span className="opacity-50">·</span>}
+
       {selected > 0 ? (
         <>
           <span className="font-medium">
@@ -60,6 +65,7 @@ export function CustomSelectionBar({
               count: selected,
             })}
           </span>
+
           <button
             type="button"
             onClick={onDelete}
@@ -67,6 +73,7 @@ export function CustomSelectionBar({
           >
             {t('background.settings.source.delete')}
           </button>
+
           <button
             type="button"
             onClick={selected < count ? onSelectAll : onDeselectAll}

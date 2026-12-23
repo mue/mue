@@ -1,6 +1,6 @@
+import { smallModal, subtitleStyle } from '@/components/classes';
 import { ModalHeader } from '@/components/ui/modal-header';
 import { useT } from '@/lib/i18n';
-import { smallModal, subtitleStyle } from '@/components/classes';
 
 export function SideloadFailedModal({
   modalClose,

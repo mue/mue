@@ -1,6 +1,7 @@
 import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+
 import { chromium, expect, test, type BrowserContext } from '@playwright/test';
 
 const extension = resolve('build/chrome-mv3');
@@ -13,11 +14,14 @@ let url: string;
 
 test.beforeEach(async () => {
   profile = mkdtempSync(join(tmpdir(), 'mue-e2e-'));
+
   context = await chromium.launchPersistentContext(profile, {
     channel: 'chromium',
     args: [`--disable-extensions-except=${extension}`, `--load-extension=${extension}`],
   });
+
   const worker = context.serviceWorkers()[0] ?? (await context.waitForEvent('serviceworker'));
+
   url = `chrome-extension://${worker.url().split('/')[2]}/newtab.html`;
 });
 
@@ -28,13 +32,18 @@ test.afterEach(async () => {
 
 test('keeps settings in extension storage and syncs them when asked', async () => {
   const page = await context.newPage();
+
   await page.goto(url);
   await expect(page.getByLabel('So, what should we call you?')).toBeVisible();
   await page.getByLabel('So, what should we call you?').fill('Ext');
   await page.getByRole('button', { name: 'Continue' }).click();
 
-  const local = () =>
-    page.evaluate(() => chrome.storage.local.get(['setting:greetingName', 'setting:showWelcome']));
+  const local = () => {
+    return page.evaluate(() =>
+      chrome.storage.local.get(['setting:greetingName', 'setting:showWelcome']),
+    );
+  };
+
   await expect
     .poll(local)
     .toEqual({ 'setting:greetingName': 'Ext', 'setting:showWelcome': 'false' });
@@ -45,6 +54,7 @@ test('keeps settings in extension storage and syncs them when asked', async () =
 
   await page.goto(`${url}#/settings/advanced`);
   await page.getByRole('switch', { name: 'syncSettings' }).click();
+
   await expect
     .poll(() =>
       page.evaluate(

@@ -1,24 +1,29 @@
-import { useRef, useState } from 'react';
 import { WifiOffIcon } from 'lucide-react';
-import { CHANGELOG_URL } from '@/config/constants';
-import { useT } from '@/lib/i18n';
-import { useSetting } from '@/lib/settings';
-import { useOffline } from '@/hooks/use-offline';
+import { useRef, useState } from 'react';
+
 import { emptyItems, subtitleStyle } from '@/components/classes';
 import { EmptyState } from '@/components/ui/empty-state';
+import { CHANGELOG_URL } from '@/config/constants';
+import { useOffline } from '@/hooks/use-offline';
+import { useT } from '@/lib/i18n';
+import { useSetting } from '@/lib/settings';
 
-const resolve = (theme: string) =>
-  theme === 'auto'
+const resolve = (theme: string) => {
+  return theme === 'auto'
     ? window.matchMedia?.('(prefers-color-scheme: dark)').matches
       ? 'dark'
       : 'light'
     : theme;
+};
 
 export function Changelog() {
   const t = useT();
+
   const [loading, setLoading] = useState(true);
   const frame = useRef<HTMLIFrameElement>(null);
+
   const theme = resolve(useSetting('app.theme'));
+
   const offline = useOffline();
 
   if (offline) {
@@ -40,11 +45,13 @@ export function Changelog() {
           <span className={subtitleStyle}>{t('app.loading')}</span>
         </div>
       )}
+
       <iframe
         ref={frame}
         src={`${CHANGELOG_URL}?embed=true&theme=${theme}`}
         onLoad={() => {
           setLoading(false);
+
           frame.current?.contentWindow?.postMessage(
             { type: 'mue:theme', payload: { theme } },
             new URL(CHANGELOG_URL).origin,

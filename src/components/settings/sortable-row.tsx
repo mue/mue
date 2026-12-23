@@ -1,6 +1,7 @@
-import type { ReactNode } from 'react';
-import { GripVerticalIcon, PencilIcon, Trash2Icon } from 'lucide-react';
 import { cn } from 'cn';
+import { GripVerticalIcon, PencilIcon, Trash2Icon } from 'lucide-react';
+import type { ReactNode } from 'react';
+
 import { useSortableItem } from '@/components/ui/sortable';
 import { useT } from '@/lib/i18n';
 
@@ -38,16 +39,20 @@ export function SortableRow({ id, icon, title, url, detail, disabled, onEdit, on
         aria-hidden
         className="shrink-0 text-[20px] text-black/40 opacity-30 transition-[opacity,color] duration-200 group-hover:text-black/70 group-hover:opacity-100 dark:text-white/40 dark:group-hover:text-white/70"
       />
+
       <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-solid border-black/10 bg-black/8 dark:border-white/10 dark:bg-white/8 [&_img]:pointer-events-none [&_img]:size-8 [&_img]:object-contain [&_img]:select-none">
         {icon}
       </div>
+
       <div className="flex min-w-0 flex-1 flex-col gap-1 leading-[1.3]">
         <div className="truncate text-[16px] font-semibold text-black dark:text-white">{title}</div>
         <div className="truncate text-[13px] text-black/50 dark:text-white/50">{url}</div>
+
         {detail && (
           <div className="text-[11px] text-black/40 italic dark:text-white/40">{detail}</div>
         )}
       </div>
+
       <div className="flex shrink-0 gap-2">
         <button
           type="button"
@@ -61,6 +66,7 @@ export function SortableRow({ id, icon, title, url, detail, disabled, onEdit, on
           <PencilIcon />
           <span>{t('common.actions.edit')}</span>
         </button>
+
         <button
           type="button"
           onClick={onRemove}

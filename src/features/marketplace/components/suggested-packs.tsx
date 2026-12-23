@@ -1,14 +1,16 @@
-import { useState } from 'react';
 import { CompassIcon } from 'lucide-react';
+import { useState } from 'react';
 import { navigate } from 'wouter/use-hash-location';
-import { Button } from '@/components/ui/button';
+
 import { Action, Content, Row } from '@/components/settings/settings-item';
-import { fetchMarketplaceItem } from '@/features/marketplace/api/item';
+import { Button } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
-import type { MarketplaceItem } from '@/features/marketplace/types';
-import { useMarketplaceInstall } from '@/features/marketplace/hooks/use-marketplace-install';
+
+import { fetchMarketplaceItem } from '@/features/marketplace/api/item';
 import { Items } from '@/features/marketplace/components/items';
+import { useMarketplaceInstall } from '@/features/marketplace/hooks/use-marketplace-install';
 import { useSuggestedPacks } from '@/features/marketplace/hooks/use-suggested-packs';
+import type { MarketplaceItem } from '@/features/marketplace/types';
 
 type Props = { category: 'quote_packs' | 'photo_packs'; limit?: number; minToShow?: number };
 
@@ -16,18 +18,27 @@ export function SuggestedPacks({ category, limit = 4, minToShow = 2 }: Props) {
   const t = useT();
   const suggestions = useSuggestedPacks(category, limit, minToShow);
   const { installItem } = useMarketplaceInstall();
+
   const [installing, setInstalling] = useState<Set<string>>(new Set());
 
-  if (!suggestions?.length) return null;
+  if (!suggestions?.length) {
+    return null;
+  }
 
   const quotes = category === 'quote_packs';
 
   const install = async (item: MarketplaceItem) => {
     const id = item.id || item.name;
-    if (installing.has(id)) return;
+
+    if (installing.has(id)) {
+      return;
+    }
+
     setInstalling((current) => new Set(current).add(id));
+
     try {
       const data = await fetchMarketplaceItem(id);
+
       installItem(data.type, data);
     } catch (error) {
       console.error('Failed to fetch full item details, installing with trending data:', error);
@@ -35,6 +46,7 @@ export function SuggestedPacks({ category, limit = 4, minToShow = 2 }: Props) {
     } finally {
       setInstalling((current) => {
         const next = new Set(current);
+
         next.delete(id);
         return next;
       });
@@ -56,6 +68,7 @@ export function SuggestedPacks({ category, limit = 4, minToShow = 2 }: Props) {
               : t('background.settings.suggested_packs.description')
           }
         />
+
         <Action>
           <Button
             type="settings"
@@ -65,6 +78,7 @@ export function SuggestedPacks({ category, limit = 4, minToShow = 2 }: Props) {
           />
         </Action>
       </Row>
+
       <Items
         items={suggestions}
         toggleFunction={(item) => navigate(`/discover/item/${item.id || item.name}`)}

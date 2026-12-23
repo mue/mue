@@ -1,4 +1,5 @@
 import { cn } from 'cn';
+
 import { useSetting } from '@/lib/settings';
 
 const corners: Record<string, string> = {

@@ -1,13 +1,14 @@
-import { useState } from 'react';
+import { cn } from 'cn';
 import { ExternalLinkIcon, MonitorIcon } from 'lucide-react';
+import { useState } from 'react';
+
+import { linkStyle, mainTitleStyle } from '@/components/classes';
 import { Checkbox } from '@/components/settings/controls/checkbox';
 import { Radio } from '@/components/settings/controls/radio';
 import { SearchInput } from '@/components/settings/controls/search-input';
-import { changeLanguage, useLanguage, useT } from '@/lib/i18n';
 import languages from '@/i18n/languages.json';
 import percentages from '@/i18n/translation-percentages.json';
-import { linkStyle, mainTitleStyle } from '@/components/classes';
-import { cn } from 'cn';
+import { changeLanguage, useLanguage, useT } from '@/lib/i18n';
 
 const completion = percentages as Record<string, number>;
 
@@ -27,6 +28,7 @@ const localName = (names: Intl.DisplayNames, code: string) => {
 export function LanguageOptions() {
   const t = useT();
   const language = useLanguage();
+
   const [query, setQuery] = useState('');
 
   const names = new Intl.DisplayNames([language], { type: 'language' });
@@ -34,6 +36,7 @@ export function LanguageOptions() {
     .map((lang) => {
       const percent = completion[lang.value] ?? 0;
       const local = localName(names, lang.value) || lang.name;
+
       return {
         value: lang.value,
         native: lang.name,
@@ -62,6 +65,7 @@ export function LanguageOptions() {
     <>
       <div className="mb-[15px] flex items-center justify-between">
         <span className={cn(mainTitleStyle, 'mb-0')}>{t('settings.language.title')}</span>
+
         <div className="flex flex-row items-center justify-center gap-5">
           <a
             className={cn(linkStyle, 'flex flex-row items-center gap-[15px]')}
@@ -74,21 +78,25 @@ export function LanguageOptions() {
           </a>
         </div>
       </div>
+
       <div className="mb-4">
         <Checkbox name="app.localeFormatting" text={t('settings.language.locale_formatting')} />
       </div>
+
       <div className="mb-4 flex items-center justify-between">
         <SearchInput
           placeholder={t('settings.language.search_placeholder')}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
+
         {current && (
           <div className="whitespace-nowrap text-[#888]">
             {t('settings.language.current')}: <strong>{current.native}</strong>
           </div>
         )}
       </div>
+
       {system && system.value !== language && (
         <button
           type="button"
@@ -100,6 +108,7 @@ export function LanguageOptions() {
           <span className="opacity-60">• {system.name}</span>
         </button>
       )}
+
       <div className="pb-[50px]">
         <Radio name="app.language" options={shown} element=".other" />
       </div>

@@ -1,7 +1,9 @@
 import { UserIcon } from 'lucide-react';
+
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
+
 import type { QuoteData } from '@/features/quote/api/quote-loader';
 import { QuoteButtons, type QuoteActions } from '@/features/quote/components/quote-buttons';
 
@@ -16,6 +18,7 @@ function AuthorImage({ quote }: { quote: QuoteData }) {
       {!quote.authorimg && quote.authorimg !== undefined && <UserIcon />}
     </div>
   );
+
   return quote.authorimglicense && quote.authorimg ? (
     <Hint label={quote.authorimglicense}>{image}</Hint>
   ) : (
@@ -30,15 +33,18 @@ export function AuthorInfo({ quote, onInfo, ...actions }: AuthorProps) {
     <div className="author-holder flex flex-col items-center justify-center animate-in fade-in duration-1000">
       <div className="author glass m-2.5 flex h-[70px] flex-row font-light">
         {showImage && <AuthorImage quote={quote} />}
+
         <div
           className="author-content flex cursor-pointer flex-col items-start justify-center p-5 text-left capitalize transition-opacity duration-200 hover:opacity-80"
           onClick={onInfo}
         >
           <span className="title text-[18px] text-glass-foreground">{quote.author}</span>
+
           {quote.authorOccupation && quote.authorOccupation !== 'Unknown' && (
             <span className="subtitle text-[14px] text-glass-muted">{quote.authorOccupation}</span>
           )}
         </div>
+
         <QuoteButtons {...actions} />
       </div>
     </div>
@@ -47,6 +53,7 @@ export function AuthorInfo({ quote, onInfo, ...actions }: AuthorProps) {
 
 export function AuthorInfoLegacy({ quote, onInfo: _onInfo, ...actions }: AuthorProps) {
   const t = useT();
+
   return (
     <>
       <div>
@@ -66,6 +73,7 @@ export function AuthorInfoLegacy({ quote, onInfo: _onInfo, ...actions }: AuthorP
           )}
         </h1>
       </div>
+
       <div className="flex justify-center gap-5">
         <QuoteButtons {...actions} />
       </div>

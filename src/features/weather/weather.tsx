@@ -1,7 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
+
 import { useLanguage, useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import { formatNumber } from '@/utils/format-number';
+
 import {
   convertTemperature,
   fetchWeather,
@@ -17,10 +19,15 @@ import { WeatherSkeleton } from '@/features/weather/components/weather-skeleton'
 function WeatherWidget() {
   const t = useT();
   const language = useLanguage();
+
   const location = resolveLocation(useSetting('weather.location'));
+
   const format = useSetting('weather.tempFormat');
+
   const type = WEATHER_LEVELS[useSetting('weather.type')];
+
   const zoom = useSetting('weather.zoom');
+
   const { data: value } = useQuery({
     queryKey: ['weather', location],
     queryFn: ({ signal }) => fetchWeather(location, signal),
@@ -28,10 +35,14 @@ function WeatherWidget() {
     refetchInterval: 15 * 60 * 1000,
   });
 
-  if (!value) return <WeatherSkeleton type={type} />;
+  if (!value) {
+    return <WeatherSkeleton type={type} />;
+  }
 
-  const temperature = (kelvin: number) =>
-    `${formatNumber(convertTemperature(kelvin, format))}${temperatureSymbol(format, language)}`;
+  const temperature = (kelvin: number) => {
+    return `${formatNumber(convertTemperature(kelvin, format))}${temperatureSymbol(format, language)}`;
+  };
+
   const style = { fontSize: `${zoom / 100}em` };
   const shell =
     'weather glass absolute right-4 bottom-4 flex cursor-[initial] flex-col select-none animate-in fade-in duration-1000';
@@ -58,26 +69,31 @@ function WeatherWidget() {
             <WeatherIcon name={weather.icon} className="grid items-center" />
             <span className="text-[34px]">{temperature(weather.temp)}</span>
           </div>
+
           {type >= 2 && (
             <span className="flex flex-col justify-evenly">
               <span className="subtitle text-[14px] text-glass-muted">
                 {temperature(weather.temp_min)}
               </span>
+
               <span className="subtitle text-[14px] text-glass-muted">
                 {temperature(weather.temp_max)}
               </span>
             </span>
           )}
         </div>
+
         {type >= 2 && (
           <div className="flex w-full flex-row items-center justify-between gap-[25px] text-[18px] text-[#333] dark:text-[#e7e7e7] [&>span]:flex [&>span]:items-center">
             <span>
               {t('weather.widget.feels_like', { amount: temperature(weather.feels_like) })}
             </span>
+
             <span className="loc">{locationName(location)}</span>
           </div>
         )}
       </div>
+
       {type >= 3 && <Expanded weather={weather} type={type} />}
     </div>
   );

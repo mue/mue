@@ -1,13 +1,15 @@
-import type { ReactNode } from 'react';
-import { CheckIcon } from 'lucide-react';
 import { cn } from 'cn';
-import { postEvent } from '@/features/stats/api/stats';
+import { CheckIcon } from 'lucide-react';
+import type { ReactNode } from 'react';
+
 import {
   announce,
   useControlValue,
   writeControl,
   type ControlProps,
 } from '@/components/settings/controls/control';
+
+import { postEvent } from '@/features/stats/api/stats';
 
 type Props = ControlProps<boolean> & { text?: ReactNode };
 
@@ -16,6 +18,7 @@ export function Checkbox({ name, text, element, onChange, disabled }: Props) {
 
   const toggle = () => {
     const value = !checked;
+
     writeControl(name, value);
     onChange?.(value);
     postEvent('setting', `${name} ${value ? 'enabled' : 'disabled'}`);
@@ -37,6 +40,7 @@ export function Checkbox({ name, text, element, onChange, disabled }: Props) {
       >
         {text}
       </span>
+
       <input
         type="checkbox"
         name={name}
@@ -45,6 +49,7 @@ export function Checkbox({ name, text, element, onChange, disabled }: Props) {
         disabled={disabled}
         className="peer absolute inset-0 m-0 size-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
       />
+
       <span
         className={cn(
           'pointer-events-none flex size-6 shrink-0 items-center justify-center rounded-[6px] border-2 transition-all duration-200 peer-focus-visible:ring-3 peer-focus-visible:ring-brand',

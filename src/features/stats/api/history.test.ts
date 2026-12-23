@@ -1,5 +1,6 @@
 import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it } from 'vitest';
+
 import { clearEventLog, getEvents, getSessions, logEvent } from '@/features/stats/api/history';
 
 beforeEach(() => clearEventLog());
@@ -21,6 +22,7 @@ describe('event log', () => {
     expect(await getSessions()).toEqual([
       { tabId: 'a', startTime: 1000, endTime: 4000, duration: 3000, eventCount: 2, totalXp: 6 },
     ]);
+
     await clearEventLog();
     expect(await getSessions()).toEqual([]);
   });

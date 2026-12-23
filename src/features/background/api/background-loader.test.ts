@@ -1,28 +1,34 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { setSetting } from '@/lib/settings';
+import { resetStorage } from '@/lib/storage/persisted';
+
 import { loadBackground } from '@/features/background/api/background-loader';
 import { backgroundState } from '@/features/background/state';
 import { updateLibrary } from '@/features/marketplace/library';
-import { setSetting } from '@/lib/settings';
-import { resetStorage } from '@/lib/storage/persisted';
 
 vi.mock('@/features/background/media/avif-support', () => ({
   supportsAVIF: () => Promise.resolve(false),
 }));
 
-const apiImage = (id: string) => ({
-  file: `https://img/${id}`,
-  photographer: 'Jane Doe',
-  id,
-  pun: `pun-${id}`,
-  location: { name: 'Somewhere', latitude: 1, longitude: 2 },
-});
+const apiImage = (id: string) => {
+  return {
+    file: `https://img/${id}`,
+    photographer: 'Jane Doe',
+    id,
+    pun: `pun-${id}`,
+    location: { name: 'Somewhere', latitude: 1, longitude: 2 },
+  };
+};
 
-const pack = (urls: string[]) => ({
-  id: 'p',
-  name: 'Pack',
-  type: 'photos',
-  photos: urls.map((url) => ({ photographer: 'P', location: 'L', url: { default: url } })),
-});
+const pack = (urls: string[]) => {
+  return {
+    id: 'p',
+    name: 'Pack',
+    type: 'photos',
+    photos: urls.map((url) => ({ photographer: 'P', location: 'L', url: { default: url } })),
+  };
+};
 
 beforeEach(() => {
   resetStorage();
@@ -47,7 +53,9 @@ describe('loadBackground', () => {
   it('serves a photo pack image from the pool', async () => {
     updateLibrary({ installed: [pack(['https://a/1.jpg'])] });
     const data = await loadBackground();
+
     expect(data?.type).toBe('photo_pack');
+
     expect(data?.photoInfo).toMatchObject({
       credit: 'P',
       location: 'L',
@@ -60,14 +68,17 @@ describe('loadBackground', () => {
     updateLibrary({ installed: [pack(['https://a/1.jpg', 'https://a/2.jpg'])] });
     const first = await loadBackground();
     const second = await loadBackground();
+
     expect(first?.photoInfo?.url).not.toBe(second?.photoInfo?.url);
   });
 
   it('falls back to a Mue image when no photo pack is installed', async () => {
     const fetch = vi.fn(() => Promise.resolve(new Response(JSON.stringify(apiImage('i0')))));
+
     vi.stubGlobal('fetch', fetch);
 
     const data = await loadBackground();
+
     expect(data?.url).toBe('https://img/i0');
     expect(data?.photoInfo?.photographerURL).toBe('https://mue.photos/jane-doe');
     expect(data?.photoInfo?.photoURL).toBe('https://mue.photos/p/i0');

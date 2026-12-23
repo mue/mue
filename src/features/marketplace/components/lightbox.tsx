@@ -1,9 +1,11 @@
-import { useEffect } from 'react';
 import { XIcon } from 'lucide-react';
+import { useEffect } from 'react';
+
 import { Modal } from '@/components/ui/modal';
-import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
+
 import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
+import { postEvent } from '@/features/stats/api/stats';
 
 type Props = { img: string | null; onClose: () => void };
 
@@ -11,7 +13,9 @@ export function Lightbox({ img, onClose }: Props) {
   const t = useT();
 
   useEffect(() => {
-    if (img) postEvent('modal', 'Opened lightbox');
+    if (img) {
+      postEvent('modal', 'Opened lightbox');
+    }
   }, [img]);
 
   return (
@@ -29,6 +33,7 @@ export function Lightbox({ img, onClose }: Props) {
       >
         <XIcon />
       </button>
+
       {img && (
         <img
           src={getProxiedImageUrl(img)}

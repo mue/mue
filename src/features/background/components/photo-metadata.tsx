@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import {
   ArrowUpRightIcon,
   CameraIcon,
@@ -10,16 +9,29 @@ import {
   ShapesIcon,
   type LucideIcon,
 } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { navigate } from 'wouter/use-hash-location';
+
 import { useT } from '@/lib/i18n';
-import { getLibrary } from '@/features/marketplace/library';
+
 import { locationName, type Info } from '@/features/background/components/photo-info';
+import { getLibrary } from '@/features/marketplace/library';
 
 function packDisplayName(packId?: string, packName?: string) {
-  if (packName) return packName;
-  if (!packId) return null;
+  if (packName) {
+    return packName;
+  }
+
+  if (!packId) {
+    return null;
+  }
+
   const pack = getLibrary().installed.find((item) => item.id === packId);
-  if (pack) return pack.display_name || pack.name;
+
+  if (pack) {
+    return pack.display_name || pack.name;
+  }
+
   return packId
     .split('_')
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
@@ -38,10 +50,12 @@ function MetadataItem({
   return (
     <div className="flex items-start gap-2.5 last:odd:col-span-full" title={label}>
       <Icon className="mt-0.5 shrink-0 text-[18px] text-glass-muted" />
+
       <div className="flex min-w-0 flex-col gap-0.5">
         <span className="text-[11px] tracking-[0.5px] text-glass-muted uppercase opacity-70">
           {label}
         </span>
+
         <span className="overflow-hidden text-[13px] text-ellipsis text-glass-foreground">
           {value}
         </span>
@@ -52,8 +66,10 @@ function MetadataItem({
 
 export function Metadata({ info }: { info: Info }) {
   const t = useT();
+
   const location = locationName(info.location);
   const pack = packDisplayName(info.pack_id, info.pack_name);
+
   const count = (value?: number) => (value != null ? value.toLocaleString() : null);
 
   const items = [

@@ -1,8 +1,10 @@
-import { Suspense, lazy } from 'react';
-import { SettingsIcon } from 'lucide-react';
 import { cn } from 'cn';
+import { SettingsIcon } from 'lucide-react';
+import { Suspense, lazy } from 'react';
+
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
+
 import { Apps } from '@/features/navbar/components/apps';
 import { Maximise } from '@/features/navbar/components/maximise';
 import { NavbarButton } from '@/features/navbar/components/navbar-button';
@@ -22,6 +24,7 @@ export function Navbar({ openModal }: { openModal: (modal: string) => void }) {
   const todo = useSetting('navbar.todo.enabled');
   const apps = useSetting('navbar.apps.enabled');
   const refresh = useSetting('navbar.refresh');
+
   const settingsLabel = t('app.tabs.settings');
 
   const navbar = (
@@ -35,13 +38,16 @@ export function Navbar({ openModal }: { openModal: (modal: string) => void }) {
       >
         {view && background && <Maximise />}
         {notes && <Notes />}
+
         {todo && (
           <Suspense fallback={null}>
             <Todo />
           </Suspense>
         )}
+
         {apps && <Apps />}
         {refresh && <Refresh />}
+
         <NavbarButton label={settingsLabel} onClick={() => openModal('mainModal')}>
           <SettingsIcon className="settings-icon topicons" />
         </NavbarButton>

@@ -6,9 +6,11 @@ const stored = () => fakeBrowser.storage.local.get(null);
 
 async function load() {
   vi.resetModules();
+
   const settings = await import('@/lib/settings');
   const { initSettings } = await import('@/lib/settings/init');
   const { appState } = await import('@/lib/app-state');
+
   await initSettings();
   return { ...settings, appState };
 }
@@ -21,6 +23,7 @@ beforeEach(() => {
 describe('a fresh install', () => {
   it('starts from the defaults and asks for the default packs', async () => {
     const { getSetting, appState } = await load();
+
     expect(getSetting('background.brightness')).toBe(90);
     expect(getSetting('time.enabled')).toBe(true);
     expect(appState.getState().defaultPacksPending).toBe(true);
@@ -43,6 +46,7 @@ describe('typed settings', () => {
 
   it('resets a value or a whole section to its default', async () => {
     const { getSetting, setSetting, resetSetting, resetSection } = await load();
+
     setSetting('background.blur', 20);
     setSetting('background.brightness', 50);
 
@@ -58,7 +62,9 @@ describe('typed settings', () => {
     await fakeBrowser.storage.local.set({
       'settings:background': { blur: 'lots', brightness: 70, exclude: 'none' },
     });
+
     const { getSetting } = await load();
+
     expect(getSetting('background.blur')).toBe(0);
     expect(getSetting('background.brightness')).toBe(70);
     expect(getSetting('background.exclude')).toEqual([]);
@@ -66,6 +72,7 @@ describe('typed settings', () => {
 
   it('follows changes made in another tab', async () => {
     const { getSetting } = await load();
+
     await fakeBrowser.storage.local.set({ 'settings:greeting': { name: 'Ada' } });
     await settle();
     expect(getSetting('greeting.name')).toBe('Ada');
@@ -97,6 +104,7 @@ describe('upgrading from 7.x', () => {
     await fakeBrowser.storage.local.set({ 'settings:background': { blur: 9 } });
     localStorage.setItem('blur', '1');
     const { getSetting } = await load();
+
     expect(getSetting('background.blur')).toBe(9);
   });
 });

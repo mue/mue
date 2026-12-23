@@ -1,5 +1,6 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
 import { navigate } from 'wouter/use-hash-location';
+
 import { useDeepLink, type DeepLink } from '@/app/router';
 import { ModalLoader } from '@/features/main-modal/components/modal-loader';
 import { ModalTopBar } from '@/features/main-modal/components/modal-top-bar';
@@ -23,32 +24,41 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
   const link = useMemo(() => JSON.parse(linkKey) as DeepLink, [linkKey]);
 
   const [lastTab, setLastTab] = useState(link?.tab || TAB_TYPES.SETTINGS);
-  if (link?.tab && link.tab !== lastTab) setLastTab(link.tab);
+
+  if (link?.tab && link.tab !== lastTab) {
+    setLastTab(link.tab);
+  }
+
   const currentTab = link?.tab || lastTab;
 
   const [currentSection, setCurrentSection] = useState('');
   const [currentSectionName, setCurrentSectionName] = useState('');
+
   const currentSubSection = (currentTab === TAB_TYPES.SETTINGS && link?.subSection) || null;
+
   const [iframeBreadcrumbs, setIframeBreadcrumbs] = useState<IframeCrumb[]>([]);
 
-  const history = useRef<HistoryEntry[]>([]);
-  const historyIndex = useRef(-1);
   const [canGoBack, setCanGoBack] = useState(false);
   const [canGoForward, setCanGoForward] = useState(false);
+  const history = useRef<HistoryEntry[]>([]);
+  const historyIndex = useRef(-1);
 
   const updateNavButtons = () => {
     setCanGoBack(historyIndex.current > 0);
     setCanGoForward(historyIndex.current < history.current.length - 1);
   };
 
-  const settingsPath = (sectionName: string, subSection: string | null) =>
-    `${currentTab}/${sectionName}${subSection ? `/${subSection}` : ''}`;
+  const settingsPath = (sectionName: string, subSection: string | null) => {
+    return `${currentTab}/${sectionName}${subSection ? `/${subSection}` : ''}`;
+  };
 
   const pushHistory = (entry: HistoryEntry) => {
     const current = history.current[historyIndex.current];
+
     if (current?.sectionName === entry.sectionName && current.subSection === entry.subSection) {
       return;
     }
+
     history.current = history.current.slice(0, historyIndex.current + 1).concat(entry);
     historyIndex.current = history.current.length - 1;
     updateNavButtons();
@@ -70,7 +80,9 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
 
   useEffect(
     () => () => {
-      if (window.location.hash) window.history.replaceState(null, '', window.location.pathname);
+      if (window.location.hash) {
+        window.history.replaceState(null, '', window.location.pathname);
+      }
     },
     [],
   );
@@ -79,6 +91,7 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
     history.current = [];
     historyIndex.current = -1;
     updateNavButtons();
+
     if (tab === TAB_TYPES.DISCOVER) {
       navigate(`/${tab}/all`);
     } else if (tab === TAB_TYPES.LIBRARY) {
@@ -90,6 +103,7 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
 
   const changeSection = (section: string, sectionName: string, chosen = false) => {
     const sameSection = currentSectionName === '' || currentSectionName === sectionName;
+
     setCurrentSection(section);
     setCurrentSectionName(sectionName);
     pushHistory({ section, sectionName, subSection: sameSection ? currentSubSection : null });
@@ -97,6 +111,7 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
     if (currentTab === TAB_TYPES.DISCOVER) {
       const leaving =
         sectionName !== link?.category || link?.itemId || link?.collection || link?.page;
+
       if (sectionName && (chosen || !link?.category)) {
         navigate(`/${currentTab}/${sectionName}`, { replace: !chosen || !leaving });
       }
@@ -113,6 +128,7 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
       sectionName: sectionName || currentSectionName,
       subSection,
     });
+
     if (currentTab === TAB_TYPES.SETTINGS && sectionName) {
       navigate(`/${settingsPath(sectionName, subSection)}`);
     }
@@ -126,7 +142,11 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
 
   const step = (by: number) => {
     const next = historyIndex.current + by;
-    if (next < 0 || next >= history.current.length) return;
+
+    if (next < 0 || next >= history.current.length) {
+      return;
+    }
+
     historyIndex.current = next;
     updateNavButtons();
     restore(history.current[next]!);
@@ -151,6 +171,7 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
         canGoBack={discovering || canGoBack}
         canGoForward={discovering || canGoForward}
       />
+
       <div className="flex min-h-0 flex-1 overflow-hidden">
         <Suspense fallback={<ModalLoader currentTab={currentTab} />}>
           <View

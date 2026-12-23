@@ -1,18 +1,21 @@
+import { Dialog } from 'radix-ui';
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { navigate } from 'wouter/use-hash-location';
+
 import { Modal } from '@/components/ui/modal';
-import { Dialog } from 'radix-ui';
-import { postEvent } from '@/features/stats/api/stats';
-import { useT } from '@/lib/i18n';
-import { shouldAutoOpenModal } from '@/lib/deep-linking';
-import { Preview } from '@/features/welcome/preview';
-import { Navbar } from '@/features/navbar/navbar';
-import { useDeepLink } from '@/app/router';
-import { hideReminder, requestNewBackground, setWelcomeStatus } from '@/lib/ui';
 import { getAppState, setAppState } from '@/lib/app-state';
+import { shouldAutoOpenModal } from '@/lib/deep-linking';
+import { useT } from '@/lib/i18n';
+import { hideReminder, requestNewBackground, setWelcomeStatus } from '@/lib/ui';
+
+import { useDeepLink } from '@/app/router';
+import { Navbar } from '@/features/navbar/navbar';
+import { postEvent } from '@/features/stats/api/stats';
+import { Preview } from '@/features/welcome/preview';
+
+const loadMainModal = () => import('@/features/main-modal/main-modal');
 
 const Welcome = lazy(() => import('@/features/welcome/welcome'));
-const loadMainModal = () => import('@/features/main-modal/main-modal');
 const MainModal = lazy(() => loadMainModal().then((module) => ({ default: module.default })));
 
 const closeDuration = 400;
@@ -30,10 +33,13 @@ const NON_TEXT_INPUTS = new Set([
   'color',
 ]);
 
-const editingText = (target: EventTarget | null) =>
-  (target instanceof HTMLInputElement && !NON_TEXT_INPUTS.has(target.type)) ||
-  target instanceof HTMLTextAreaElement ||
-  (target instanceof HTMLElement && target.isContentEditable);
+const editingText = (target: EventTarget | null) => {
+  return (
+    (target instanceof HTMLInputElement && !NON_TEXT_INPUTS.has(target.type)) ||
+    target instanceof HTMLTextAreaElement ||
+    (target instanceof HTMLElement && target.isContentEditable)
+  );
+};
 
 export function Modals() {
   const t = useT();
@@ -43,8 +49,10 @@ export function Modals() {
 
   useEffect(() => {
     const idle = window.requestIdleCallback ?? ((callback: () => void) => setTimeout(callback, 1));
+
     idle(() => void loadMainModal());
   }, []);
+
   const [welcomeModal, setWelcomeModal] = useState(startsWithWelcome);
   const [preview, setPreview] = useState(false);
   const [closing, setClosing] = useState(false);
@@ -53,12 +61,17 @@ export function Modals() {
   const linkedTab = deepLinkData?.tab;
 
   useEffect(() => {
-    if (closing || welcomeModal) return;
+    if (closing || welcomeModal) {
+      return;
+    }
 
     const timer = setTimeout(() => {
       if (routed && !mainModal) {
         setMainModal(true);
-        if (linkedTab) postEvent('modal', `Opened via deep link: ${linkedTab}`);
+
+        if (linkedTab) {
+          postEvent('modal', `Opened via deep link: ${linkedTab}`);
+        }
       } else if (!routed && mainModal) {
         setMainModal(false);
       }
@@ -76,14 +89,18 @@ export function Modals() {
       return;
     }
 
-    if (welcomePending && !skipIntro) postEvent('modal', 'Opened welcome');
+    if (welcomePending && !skipIntro) {
+      postEvent('modal', 'Opened welcome');
+    }
 
     if (skipIntro && welcomePending) {
       setAppState({ showWelcome: false });
       requestNewBackground();
     }
 
-    if (!shouldAutoOpenModal() && !skipIntro) hideReminder();
+    if (!shouldAutoOpenModal() && !skipIntro) {
+      hideReminder();
+    }
   }, []);
 
   const closeWelcome = () => {
@@ -116,10 +133,13 @@ export function Modals() {
       {!welcomeModal && (
         <Navbar
           openModal={(modal) => {
-            if (modal === 'mainModal') openMain();
+            if (modal === 'mainModal') {
+              openMain();
+            }
           }}
         />
       )}
+
       <Dialog.Root open={mainModal} onOpenChange={(open) => !open && closeMain()} modal={false}>
         <Dialog.Portal>
           <div
@@ -128,6 +148,7 @@ export function Modals() {
             onClick={closeMain}
             className="fixed inset-0 z-99 duration-400 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0"
           />
+
           <Dialog.Content
             id="modal"
             aria-describedby={undefined}
@@ -137,17 +158,21 @@ export function Modals() {
             }}
             onInteractOutside={(event) => event.preventDefault()}
             onEscapeKeyDown={(event) => {
-              if (editingText(event.target)) event.preventDefault();
+              if (editingText(event.target)) {
+                event.preventDefault();
+              }
             }}
             className="mainModal fixed top-1/2 flex items-start left-1/2 z-99 h-[80vh] w-[clamp(60vw,1400px,90vw)] -translate-1/2 overflow-hidden rounded-[12px] bg-background text-glass-foreground shadow-[0_0_20px_rgb(0_0_0/30%)] outline-none backdrop-blur-[16px] backdrop-saturate-180 select-none duration-400 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95"
           >
             <Dialog.Title className="sr-only">{t('app.tabs.settings')}</Dialog.Title>
+
             <Suspense fallback={null}>
               <MainModal modalClose={closeMain} />
             </Suspense>
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>
+
       <Modal
         open={welcomeModal}
         onClose={() => closeWelcome()}
@@ -160,6 +185,7 @@ export function Modals() {
           <Welcome modalClose={() => closeWelcome()} modalSkip={() => previewWelcome()} />
         </Suspense>
       </Modal>
+
       {preview && <Preview setup={() => window.location.reload()} />}
     </>
   );

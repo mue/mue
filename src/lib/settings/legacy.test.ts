@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { fromLegacy, isLegacyExport, legacySettings } from '@/lib/settings/legacy';
 
 describe('legacySettings', () => {
@@ -11,7 +12,9 @@ describe('legacySettings', () => {
       textBorder: 'true',
       language: 'zh_Hant',
     });
+
     expect(settings.time).toEqual({ zoom: 120, seconds: true, font: { family: 'Inter' } });
+
     expect(settings.app).toMatchObject({
       widgetOrder: ['time', 'greeting'],
       textShadow: 'old',
@@ -21,11 +24,13 @@ describe('legacySettings', () => {
 
   it('keeps old single custom quotes', () => {
     const settings = legacySettings({ customQuote: 'Hello', customQuoteAuthor: 'Ada' });
+
     expect(settings.quote.custom).toEqual([{ quote: 'Hello', author: 'Ada' }]);
   });
 
   it('upgrades version 1 quick links', () => {
     const settings = legacySettings({ quicklinks: '[{"name":"A","url":"a.com","key":"1"}]' });
+
     expect(settings.quicklinks.links[0]).toMatchObject({ name: 'A', iconType: 'auto', order: 0 });
   });
 });
@@ -40,6 +45,7 @@ describe('fromLegacy', () => {
       favouriteQuote: '"Hi" - Ada',
       favourite: '{"type":"photo_pack","url":"src/assets/offline-images/3.webp"}',
     });
+
     expect(values['library:installed']).toEqual([{ name: 'Pack', type: 'quotes' }]);
     expect(values['library:enabled']).toEqual({ Pack: false });
     expect(values['library:packSettings']).toEqual({ abc: { quality: 'high' } });

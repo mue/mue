@@ -1,9 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { resetStorage } from '@/lib/storage/persisted';
+
 import {
   clearWikidataCache,
   fetchAuthorFromWikidata,
 } from '@/features/quote/api/wikidata-author-fetcher';
-import { resetStorage } from '@/lib/storage/persisted';
 
 const responses: Record<string, unknown> = {
   wbsearchentities: { search: [{ id: 'Q1' }] },
@@ -28,12 +30,14 @@ const responses: Record<string, unknown> = {
 
 beforeEach(() => {
   resetStorage();
+
   vi.stubGlobal(
     'fetch',
     vi.fn((url: string) => {
       const params = new URL(url).searchParams;
       const action = params.get('action') ?? '';
       const key = action === 'wbgetentities' ? `${action}:${params.get('ids')}` : action;
+
       return Promise.resolve(new Response(JSON.stringify(responses[key] ?? {})));
     }),
   );
@@ -49,6 +53,7 @@ describe('fetchAuthorFromWikidata', () => {
       description: 'A writer',
       imageLicense: 'Wikimedia Commons',
     };
+
     expect(await fetchAuthorFromWikidata('Ada', 'fr')).toEqual(expected);
     expect(await fetchAuthorFromWikidata('ADA', 'fr')).toEqual(expected);
     expect(fetch).toHaveBeenCalledTimes(4);

@@ -1,20 +1,21 @@
 import { API_URL } from '@/config/constants';
 import { getSetting } from '@/lib/settings';
-import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
-import { supportsAVIF } from '@/features/background/media/avif-support';
-import { getOfflineImage } from '@/features/background/api/offline-image';
+
 import {
   getAllBackgroundsWithMetadata,
   getBackground,
 } from '@/features/background/api/custom-background-db';
+import { getOfflineImage } from '@/features/background/api/offline-image';
 import {
   buildPhotoPool,
   refreshStaleAPIPacks,
   type PoolPhoto,
 } from '@/features/background/api/photo-pack-api';
+import { supportsAVIF } from '@/features/background/media/avif-support';
 import { randomColourStyleBuilder } from '@/features/background/media/random-colour';
 import videoCheck from '@/features/background/media/video-check';
 import { backgroundState, type BackgroundData } from '@/features/background/state';
+import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
 
 export type { BackgroundData } from '@/features/background/state';
 
@@ -25,24 +26,29 @@ const pick = <T>(items: T[]) => items[Math.floor(Math.random() * items.length)]!
 function pickFresh<T>(items: T[], key: (item: T) => string) {
   const { recent } = backgroundState.getState();
   const fresh = items.filter((item) => !recent.includes(key(item)));
+
   return pick(fresh.length ? fresh : items);
 }
 
-const remember = (key: string) =>
-  backgroundState.setState((state) => ({
+const remember = (key: string) => {
+  return backgroundState.setState((state) => ({
     recent: [key, ...state.recent.filter((item) => item !== key)].slice(0, RECENT_LIMIT),
   }));
+};
 
 const mueSlug = (name: string) => name.toLowerCase().replace(/\s+/g, '-');
 
 async function apiImage(): Promise<BackgroundData | null> {
   const exclude = getSetting('background.exclude');
+
   try {
     const accept = `application/json, ${(await supportsAVIF()) ? 'image/avif' : 'image/webp'}`;
     const response = await fetch(`${API_URL}/images/random?quality=high&exclude=${exclude}`, {
       headers: { accept },
     });
+
     const data = await response.json();
+
     return {
       url: data.file,
       type: 'api',
@@ -76,11 +82,13 @@ async function apiImage(): Promise<BackgroundData | null> {
   }
 }
 
-const photoUrl = (photo: PoolPhoto) =>
-  typeof photo.url === 'string' ? photo.url : (photo.url.default ?? '');
+const photoUrl = (photo: PoolPhoto) => {
+  return typeof photo.url === 'string' ? photo.url : (photo.url.default ?? '');
+};
 
 function toPackImage(photo: PoolPhoto): BackgroundData {
   const url = photoUrl(photo);
+
   return {
     url: getProxiedImageUrl(url),
     type: 'photo_pack',
@@ -108,22 +116,36 @@ function toPackImage(photo: PoolPhoto): BackgroundData {
 async function photoPackImage() {
   const exclude = getSetting('background.exclude');
   const pool = buildPhotoPool().filter((photo) => !exclude.includes(photoUrl(photo)));
+
   refreshStaleAPIPacks();
-  if (!pool.length) return (await apiImage()) ?? getOfflineImage('photo_pack');
+
+  if (!pool.length) {
+    return (await apiImage()) ?? getOfflineImage('photo_pack');
+  }
+
   const photo = pickFresh(pool, photoUrl);
+
   remember(photoUrl(photo));
   return toPackImage(photo);
 }
 
 async function customImage(): Promise<BackgroundData | null> {
   const backgrounds = await getAllBackgroundsWithMetadata();
-  if (!backgrounds.length) return null;
+
+  if (!backgrounds.length) {
+    return null;
+  }
+
   const { next } = backgroundState.getState();
+
   backgroundState.setState({ next: null });
+
   const selected =
     backgrounds.find((background) => background.id === next) ??
     pickFresh(backgrounds, (background) => String(background.id));
+
   remember(String(selected.id));
+
   return {
     id: selected.id,
     url: selected.url,
@@ -135,16 +157,24 @@ async function customImage(): Promise<BackgroundData | null> {
 
 function favouriteImage(): BackgroundData | null {
   const favourite = backgroundState.getState().favourite;
-  if (!favourite) return null;
+
+  if (!favourite) {
+    return null;
+  }
+
   if (favourite.type === 'random_colour' || favourite.type === 'random_gradient') {
     return { type: 'colour', style: `background:${favourite.url}` };
   }
+
   return { url: favourite.url, photoInfo: { ...favourite, url: favourite.url } };
 }
 
 async function nextBackground(): Promise<BackgroundData | null> {
   const favourite = favouriteImage();
-  if (favourite) return favourite;
+
+  if (favourite) {
+    return favourite;
+  }
 
   const type = getSetting('background.type');
   const offline = getSetting('app.offlineMode');
@@ -157,6 +187,7 @@ async function nextBackground(): Promise<BackgroundData | null> {
       return randomColourStyleBuilder(type);
     case 'custom': {
       const image = await customImage();
+
       return offline && image && !image.url?.startsWith('data:')
         ? getOfflineImage('custom')
         : image;
@@ -166,18 +197,28 @@ async function nextBackground(): Promise<BackgroundData | null> {
   }
 }
 
-const storable = (data: BackgroundData): BackgroundData =>
-  data.type === 'custom' ? { ...data, url: undefined } : data;
+const storable = (data: BackgroundData): BackgroundData => {
+  return data.type === 'custom' ? { ...data, url: undefined } : data;
+};
 
 export async function loadBackground() {
   const data = await nextBackground();
-  if (data) backgroundState.setState({ current: storable(data), startTime: Date.now() });
+
+  if (data) {
+    backgroundState.setState({ current: storable(data), startTime: Date.now() });
+  }
+
   return data;
 }
 
 export async function restoreBackground(): Promise<BackgroundData | null> {
   const { current } = backgroundState.getState();
-  if (!current || current.type !== 'custom' || current.id === undefined) return current;
+
+  if (!current || current.type !== 'custom' || current.id === undefined) {
+    return current;
+  }
+
   const stored = await getBackground(current.id);
+
   return stored ? { ...current, url: stored.url } : null;
 }

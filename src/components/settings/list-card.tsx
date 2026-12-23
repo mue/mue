@@ -9,11 +9,13 @@ export function ListCard({ icon, label, action, children }: Props) {
         <div className="flex rounded-full bg-[linear-gradient(#fff,#ddd)] p-[15px] text-[25px] shadow-[0_0_0_1px_var(--glass-ring)] dark:bg-[linear-gradient(#0e1013,#322a2a)]">
           {icon}
         </div>
+
         <div className="flex grow-3 flex-col">
           <span className="text-[13px] text-glass-muted">{label}</span>
           {children}
         </div>
       </div>
+
       <div className="flex flex-row items-center gap-[25px]">{action}</div>
     </div>
   );

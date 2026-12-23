@@ -1,5 +1,6 @@
-import type { MouseEvent } from 'react';
 import { CircleXIcon, GripHorizontalIcon, PencilIcon } from 'lucide-react';
+import type { MouseEvent } from 'react';
+
 import { Button } from '@/components/ui/button';
 import { SmartIcon } from '@/components/ui/smart-icon';
 import { useT } from '@/lib/i18n';
@@ -23,13 +24,16 @@ export function QuickLink({ item, startEditLink, deleteLink }: Props) {
       >
         <GripHorizontalIcon />
       </div>
+
       <div className="rounded-full bg-[linear-gradient(#fff,#ddd)] p-[15px] text-[25px] shadow-[0_0_0_1px_var(--glass-ring)] dark:bg-[linear-gradient(#0e1013,#322a2a)]">
         <SmartIcon item={item} size={30} />
       </div>
+
       <div className="flex min-w-0 flex-auto flex-col">
         <div className="flex items-center gap-[25px] overflow-hidden text-[0.95rem] font-semibold text-ellipsis whitespace-nowrap">
           {item.name}
         </div>
+
         <div className="overflow-hidden text-[13px] text-ellipsis whitespace-nowrap text-glass-muted">
           <a
             className="cursor-pointer text-[14px] text-glass-muted no-underline"
@@ -41,6 +45,7 @@ export function QuickLink({ item, startEditLink, deleteLink }: Props) {
           </a>
         </div>
       </div>
+
       <div className="flex items-center gap-[25px]">
         <Button
           type="settings"
@@ -48,6 +53,7 @@ export function QuickLink({ item, startEditLink, deleteLink }: Props) {
           icon={<PencilIcon />}
           label={t('common.actions.edit')}
         />
+
         <Button
           type="settings"
           onClick={(event) => deleteLink(item.key, event)}

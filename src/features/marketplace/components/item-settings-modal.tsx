@@ -1,5 +1,5 @@
-import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { cn } from 'cn';
 import {
   CircleCheckIcon,
   CircleXIcon,
@@ -7,21 +7,23 @@ import {
   TriangleAlertIcon,
   XIcon,
 } from 'lucide-react';
-import { Modal } from '@/components/ui/modal';
+import { useState } from 'react';
 import { useDebouncedCallback } from 'use-debounce';
+
 import placeholderIcon from '@/assets/icons/marketplace-placeholder.png';
-import { cn } from 'cn';
-import { Button } from '@/components/ui/button';
 import { ChipSelect } from '@/components/settings/controls/chip-select';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Slider } from '@/components/settings/controls/slider';
 import { Switch } from '@/components/settings/controls/switch';
+import { Button } from '@/components/ui/button';
+import { Modal } from '@/components/ui/modal';
 import { API_URL } from '@/config/constants';
 import { useT } from '@/lib/i18n';
-import { forgetAPIPack, refreshAPIPackCache } from '@/features/background/api/photo-pack-api';
-import { getLibrary, updateLibrary, type PackSettings } from '@/features/marketplace/library';
 import { fetchJSON } from '@/lib/query';
+
+import { forgetAPIPack, refreshAPIPackCache } from '@/features/background/api/photo-pack-api';
 import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
+import { getLibrary, updateLibrary, type PackSettings } from '@/features/marketplace/library';
 import type { MarketplaceItem, SettingsField } from '@/features/marketplace/types';
 
 type Props = { pack: MarketplaceItem; isOpen: boolean; onClose: () => void; isEnabled: boolean };
@@ -32,13 +34,17 @@ const divider = 'border-black/10 dark:border-white/10';
 
 export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
   const t = useT();
+
   const fields = pack.settings_schema ?? [];
   const id = pack.id ?? pack.name;
+
   const [values, setValues] = useState<PackSettings>(() => getLibrary().packSettings[id] ?? {});
   const [refreshing, setRefreshing] = useState(false);
+
   const needsCategories = fields.some(
     (field) => field.dynamic && field.options_source === 'api:categories',
   );
+
   const { data: categories = [] } = useQuery({
     queryKey: ['images', 'categories'],
     queryFn: ({ signal }) => fetchJSON<Category[]>(`${API_URL}/images/categories`, { signal }),
@@ -54,17 +60,23 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
     await refreshAPIPackCache(id);
     setRefreshing(false);
   };
+
   const refreshLater = useDebouncedCallback(refresh, 500);
 
   const change = (field: SettingsField, value: unknown) => {
     const next = { ...values, [field.key]: field.secure ? btoa(String(value)) : String(value) };
+
     setValues(next);
     updateLibrary({ packSettings: { ...getLibrary().packSettings, [id]: next } });
     forgetAPIPack(id);
 
     refreshLater.cancel();
-    if (instant.includes(field.type)) refresh();
-    else refreshLater();
+
+    if (instant.includes(field.type)) {
+      refresh();
+    } else {
+      refreshLater();
+    }
   };
 
   const render = (field: SettingsField) => {
@@ -103,6 +115,7 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
             >
               {field.label}
             </label>
+
             <input
               id={name}
               type={field.secure ? 'password' : 'text'}
@@ -111,6 +124,7 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
               placeholder={field.placeholder || ''}
               className="h-14 rounded-[12px] border border-solid border-modal-active bg-modal px-4 py-0 text-[1rem] text-glass-foreground transition duration-200 placeholder:text-glass-muted hover:border-glass-foreground focus:border-glass-foreground"
             />
+
             {field.help_text && (
               <p className="m-0 text-[0.7rem] leading-[1.4] text-black/50 dark:text-white/40">
                 {field.help_text}
@@ -175,15 +189,19 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
               {title.substring(0, 2).toUpperCase()}
             </div>
           )}
+
           <div className="flex flex-col gap-1">
             <h2 className="m-0 text-[20px] font-semibold">{title}</h2>
+
             <span className="flex flex-wrap items-center gap-2 text-[14px] text-black/60 dark:text-white/60">
               {pack.author && t('marketplace.by', { author: pack.author })}
+
               {pack.version && (
                 <span className="rounded-[4px] bg-black/5 px-2 py-0.5 text-[12px] font-medium dark:bg-white/10">
                   v{pack.version}
                 </span>
               )}
+
               <span
                 className={cn(
                   'flex items-center gap-1 rounded-[4px] px-2 py-0.5 text-[12px] font-medium [&_svg]:text-[14px]',
@@ -193,6 +211,7 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
                 )}
               >
                 {isEnabled ? <CircleCheckIcon /> : <CircleXIcon />}
+
                 {isEnabled
                   ? t('background.settings.photo_pack.enabled')
                   : t('background.settings.photo_pack.disabled')}
@@ -200,6 +219,7 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
             </span>
           </div>
         </div>
+
         <button
           type="button"
           onClick={onClose}
@@ -209,10 +229,12 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
           <XIcon />
         </button>
       </div>
+
       <div className="flex flex-col gap-5 p-6">
         {!ready && (
           <div className="flex items-center gap-2 rounded-[8px] border border-solid border-[rgb(244_67_54/30%)] bg-[rgb(244_67_54/10%)] px-4 py-3 text-[14px] text-[#f44336] [&_svg]:shrink-0 [&_svg]:text-[20px]">
             <TriangleAlertIcon />
+
             <span>
               {t('background.settings.photo_pack.incomplete', {
                 fields: missing
@@ -226,6 +248,7 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
             </span>
           </div>
         )}
+
         <div className="flex flex-col gap-4">
           {fields.map((field) => (
             <div key={field.key} className="w-full">
@@ -233,6 +256,7 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
             </div>
           ))}
         </div>
+
         <div className={cn('flex justify-end border-0 border-t border-solid pt-4', divider)}>
           <Button
             onClick={refresh}

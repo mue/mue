@@ -1,4 +1,3 @@
-import { useState, type ReactNode } from 'react';
 import {
   EyeIcon,
   FolderOpenIcon,
@@ -7,23 +6,26 @@ import {
   SwatchBookIcon,
   UnlinkIcon,
 } from 'lucide-react';
-import { Modal } from '@/components/ui/modal';
-import { Button } from '@/components/ui/button';
+import { useState, type ReactNode } from 'react';
+
 import { AddModal } from '@/components/modals/add-modal';
-import { Action, Content, Row } from '@/components/settings/settings-item';
 import { Header } from '@/components/settings/header';
 import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
 import { Section } from '@/components/settings/section';
-import { postEvent } from '@/features/stats/api/stats';
+import { Action, Content, Row } from '@/components/settings/settings-item';
+import { SortableRow, sortableRows } from '@/components/settings/sortable-row';
+import { Button } from '@/components/ui/button';
+import { EmptyState } from '@/components/ui/empty-state';
+import { Modal } from '@/components/ui/modal';
+import { SmartIcon } from '@/components/ui/smart-icon';
+import { Sortable } from '@/components/ui/sortable';
 import { useT } from '@/lib/i18n';
 import { setSetting, useSetting } from '@/lib/settings';
 import { getTitleFromUrl } from '@/utils/get-title-from-url';
 import { isValidUrl } from '@/utils/is-valid-url';
-import { SortableRow, sortableRows } from '@/components/settings/sortable-row';
-import { EmptyState } from '@/components/ui/empty-state';
-import { SmartIcon } from '@/components/ui/smart-icon';
-import { Sortable } from '@/components/ui/sortable';
 import { withProtocol } from '@/utils/with-protocol';
+
+import { postEvent } from '@/features/stats/api/stats';
 
 type Link = {
   key: string;
@@ -42,8 +44,11 @@ export function QuickLinksOptions({
 }: SectionProps) {
   const t = useT();
   const stored = useSetting('quicklinks.links');
+
   const links = (Array.isArray(stored) ? stored : []) as Link[];
+
   const enabled = useSetting('quicklinks.enabled');
+
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<Link | null>(null);
   const [urlError, setUrlError] = useState('');
@@ -85,6 +90,7 @@ export function QuickLinksOptions({
     }
 
     const now = Date.now();
+
     save([
       ...links,
       {
@@ -109,6 +115,7 @@ export function QuickLinksOptions({
         lastAccessed: null,
       },
     ]);
+
     close();
     postEvent('feature', 'Quicklink add');
   };
@@ -121,9 +128,12 @@ export function QuickLinksOptions({
     iconType = 'auto',
     iconData: unknown = null,
   ) => {
-    if (!links.some((link) => link.key === original.key)) return;
+    if (!links.some((link) => link.key === original.key)) {
+      return;
+    }
 
     const title = name || (await getTitleFromUrl(url));
+
     save(
       links.map((link) =>
         link.key === original.key
@@ -139,29 +149,35 @@ export function QuickLinksOptions({
           : link,
       ),
     );
+
     close();
   };
 
-  const wrap = (children: ReactNode) => (
-    <PreferencesWrapper setting="quicklinks.enabled" visibilityToggle={false}>
-      {children}
-    </PreferencesWrapper>
-  );
+  const wrap = (children: ReactNode) => {
+    return (
+      <PreferencesWrapper setting="quicklinks.enabled" visibilityToggle={false}>
+        {children}
+      </PreferencesWrapper>
+    );
+  };
 
   if (currentSubSection && currentSubSection in subPages) {
     const SubPage = subPages[currentSubSection as keyof typeof subPages];
+
     return <SubPage />;
   }
 
-  const addButton = (disabled: boolean) => (
-    <Button
-      type="settings"
-      onClick={() => setOpen(true)}
-      icon={<Link2Icon />}
-      label={t('quicklinks.settings.add_link')}
-      disabled={disabled}
-    />
-  );
+  const addButton = (disabled: boolean) => {
+    return (
+      <Button
+        type="settings"
+        onClick={() => setOpen(true)}
+        icon={<Link2Icon />}
+        label={t('quicklinks.settings.add_link')}
+        disabled={disabled}
+      />
+    );
+  };
 
   return (
     <>
@@ -171,6 +187,7 @@ export function QuickLinksOptions({
         element=".quicklinks-container"
         visibilityToggle
       />
+
       <PreferencesWrapper setting="quicklinks.enabled" visibilityToggle>
         {(
           [
@@ -189,12 +206,14 @@ export function QuickLinksOptions({
           />
         ))}
       </PreferencesWrapper>
+
       {wrap(
         <>
           <Row final>
             <Content title={t('quicklinks.settings.title')} />
             <Action>{addButton(!enabled)}</Action>
           </Row>
+
           {links.length === 0 && (
             <EmptyState
               icon={<UnlinkIcon />}
@@ -206,6 +225,7 @@ export function QuickLinksOptions({
           )}
         </>,
       )}
+
       {wrap(
         <div className="flex flex-col gap-2 pb-[50px]">
           <Sortable items={links} getId={(link) => link.key} onChange={save}>
@@ -229,6 +249,7 @@ export function QuickLinksOptions({
           </Sortable>
         </div>,
       )}
+
       <Modal open={open} onClose={close} title={t('quicklinks.settings.title')}>
         <AddModal
           urlError={urlError}

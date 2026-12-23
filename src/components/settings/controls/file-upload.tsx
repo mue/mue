@@ -9,8 +9,12 @@ export function FileUpload({ id, accept, onLoad }: Props) {
       accept={accept}
       onChange={async (event) => {
         const file = event.target.files?.[0];
+
         event.target.value = '';
-        if (file) onLoad(await file.text());
+
+        if (file) {
+          onLoad(await file.text());
+        }
       }}
     />
   );

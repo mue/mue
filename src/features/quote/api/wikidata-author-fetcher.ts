@@ -18,6 +18,7 @@ const WIKIDATA_API = 'https://www.wikidata.org/w/api.php';
 const COMMONS_API = 'https://commons.wikimedia.org/w/api.php';
 const CACHE_EXPIRY = 7 * 24 * 60 * 60 * 1000;
 const MAX_CACHE_ENTRIES = 50;
+
 const wikidataCache = createPersistedStore('cache:wikidata', {
   entries: {} as Record<string, Cached>,
 });
@@ -26,17 +27,23 @@ const RANK_ORDER: Record<string, number> = { preferred: 0, normal: 1, deprecated
 
 async function query(api: string, params: Record<string, string>) {
   const search = new URLSearchParams({ ...params, format: 'json', origin: '*' });
+
   return fetchJSON<any>(`${api}?${search}`);
 }
 
-const label = (labels: Labels | undefined, language: string) =>
-  labels?.[language]?.value || labels?.en?.value;
+const label = (labels: Labels | undefined, language: string) => {
+  return labels?.[language]?.value || labels?.en?.value;
+};
 
 const cacheKey = (author: string, language: string) => `${author.toLowerCase()}_${language}`;
 
 function getCached(author: string, language: string) {
   const cached = wikidataCache.getState().entries[cacheKey(author, language)];
-  if (!cached || Date.now() - cached.timestamp > CACHE_EXPIRY) return undefined;
+
+  if (!cached || Date.now() - cached.timestamp > CACHE_EXPIRY) {
+    return undefined;
+  }
+
   return cached.data;
 }
 
@@ -48,6 +55,7 @@ function cache(author: string, language: string, data: WikidataAuthor | null) {
     })
       .sort(([, a], [, b]) => b.timestamp - a.timestamp)
       .slice(0, MAX_CACHE_ENTRIES);
+
     return { entries: Object.fromEntries(entries) };
   });
 }
@@ -61,6 +69,7 @@ async function searchAuthorEntity(author: string, language: string) {
       limit: '1',
       type: 'item',
     });
+
     return (data.search?.[0]?.id as string | undefined) ?? null;
   } catch (error) {
     console.error('Error searching Wikidata author:', error);
@@ -76,8 +85,12 @@ async function topOccupation(claims: Record<string, Claim[]> | undefined, langua
       rank: claim.rank || 'normal',
     }))
     .sort((a, b) => (RANK_ORDER[a.rank] ?? 1) - (RANK_ORDER[b.rank] ?? 1));
+
   const top = occupations[0];
-  if (!top) return null;
+
+  if (!top) {
+    return null;
+  }
 
   try {
     const data = await query(WIKIDATA_API, {
@@ -86,6 +99,7 @@ async function topOccupation(claims: Record<string, Claim[]> | undefined, langua
       props: 'labels',
       languages: `${language}|en`,
     });
+
     return label(data.entities?.[top.id]?.labels, language) || null;
   } catch (error) {
     console.error('Error extracting occupations:', error);
@@ -102,9 +116,15 @@ async function commonsImageUrl(filename: string) {
       iiprop: 'url',
       iiurlwidth: '300',
     });
+
     const pages = data.query?.pages;
-    if (!pages) return null;
+
+    if (!pages) {
+      return null;
+    }
+
     const info = pages[Object.keys(pages)[0] as string]?.imageinfo?.[0];
+
     return (info?.thumburl || info?.url || null) as string | null;
   } catch (error) {
     console.error('Error fetching Commons image URL:', error);
@@ -117,13 +137,19 @@ function wikipediaLink(sitelinks: Record<string, { url?: string }> | undefined, 
 }
 
 export async function fetchAuthorFromWikidata(author: string, language = 'en') {
-  if (!author || author === 'Unknown') return null;
+  if (!author || author === 'Unknown') {
+    return null;
+  }
 
   const cached = getCached(author, language);
-  if (cached !== undefined) return cached;
+
+  if (cached !== undefined) {
+    return cached;
+  }
 
   try {
     const entityId = await searchAuthorEntity(author, language);
+
     if (!entityId) {
       cache(author, language, null);
       return null;
@@ -135,7 +161,9 @@ export async function fetchAuthorFromWikidata(author: string, language = 'en') {
       props: 'claims|sitelinks|descriptions',
       languages: `${language}|en`,
     });
+
     const entity = data.entities?.[entityId];
+
     if (!entity) {
       cache(author, language, null);
       return null;
@@ -153,6 +181,7 @@ export async function fetchAuthorFromWikidata(author: string, language = 'en') {
       description: label(entity.descriptions, language),
       imageLicense: imageUrl ? 'Wikimedia Commons' : null,
     };
+
     cache(author, language, result);
     return result;
   } catch (error) {

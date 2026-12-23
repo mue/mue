@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react';
 import { cn } from 'cn';
+import type { ReactNode } from 'react';
+
 import { subtitleStyle, titleStyle } from '@/components/classes';
 
 export const rowClass =

@@ -1,10 +1,11 @@
-import { useState } from 'react';
-import { CheckIcon, XIcon } from 'lucide-react';
 import { cn } from 'cn';
-import { useT } from '@/lib/i18n';
+import { CheckIcon, XIcon } from 'lucide-react';
+import { useState } from 'react';
+
 import { Combobox, ComboboxOption } from '@/components/settings/controls/combobox';
-import { menuField } from '@/components/settings/controls/menu-classes';
 import { fieldLabel } from '@/components/settings/controls/control';
+import { menuField } from '@/components/settings/controls/menu-classes';
+import { useT } from '@/lib/i18n';
 
 type Option = { name: string; count?: number };
 type Props = {
@@ -16,6 +17,7 @@ type Props = {
 
 export function ChipSelect({ label, options, value, onChange }: Props) {
   const t = useT();
+
   const [selected, setSelected] = useState(value);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -24,6 +26,7 @@ export function ChipSelect({ label, options, value, onChange }: Props) {
     const next = selected.includes(option)
       ? selected.filter((item) => item !== option)
       : [...selected, option];
+
     setSelected(next);
     onChange?.(next);
   };
@@ -31,6 +34,7 @@ export function ChipSelect({ label, options, value, onChange }: Props) {
   return (
     <div className="relative mt-2.5 flex w-[300px] flex-col gap-2">
       {label && <label className={fieldLabel}>{label}</label>}
+
       <Combobox
         label={label}
         open={open}
@@ -56,6 +60,7 @@ export function ChipSelect({ label, options, value, onChange }: Props) {
                 <XIcon className="text-[0.75rem]! text-glass-muted" />
               </button>
             ))}
+
             {trigger}
           </div>
         )}
@@ -64,6 +69,7 @@ export function ChipSelect({ label, options, value, onChange }: Props) {
           .filter(({ name }) => name.toLowerCase().includes(query.toLowerCase()))
           .map(({ name, count }) => {
             const active = selected.includes(name);
+
             return (
               <ComboboxOption
                 key={name}
@@ -79,6 +85,7 @@ export function ChipSelect({ label, options, value, onChange }: Props) {
                 >
                   {active && <CheckIcon />}
                 </span>
+
                 <span className="flex-1 first-letter:uppercase">
                   {name}
                   {count ? ` (${count})` : ''}

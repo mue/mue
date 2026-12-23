@@ -23,6 +23,7 @@ import {
   SlidersHorizontalIcon,
   type LucideIcon,
 } from 'lucide-react';
+
 import type { TranslationKey } from '@/lib/i18n';
 
 export const TAB_TYPES = {
@@ -69,8 +70,9 @@ const SETTINGS_ONLY_SECTIONS = [
   'about',
 ];
 
-export const settingsSectionKey = (name: string) =>
-  SETTINGS_ONLY_SECTIONS.includes(name) ? `settings.${name}` : `${name}.settings`;
+export const settingsSectionKey = (name: string) => {
+  return SETTINGS_ONLY_SECTIONS.includes(name) ? `settings.${name}` : `${name}.settings`;
+};
 
 export const NAVBAR_BUTTONS: { tab: TabType; icon: LucideIcon; messageKey: TranslationKey }[] = [
   { tab: TAB_TYPES.SETTINGS, icon: SlidersHorizontalIcon, messageKey: 'app.tabs.settings' },

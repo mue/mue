@@ -1,12 +1,13 @@
-import type { ReactNode } from 'react';
 import { PaletteIcon, RefreshCwIcon } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { toast } from 'sonner';
-import { Button } from '@/components/ui/button';
+
 import { ColourPicker } from '@/components/settings/controls/colour-picker';
 import { Dropdown } from '@/components/settings/controls/dropdown';
-import { Action, Content, Row } from '@/components/settings/settings-item';
 import { Header } from '@/components/settings/header';
 import { Section } from '@/components/settings/section';
+import { Action, Content, Row } from '@/components/settings/settings-item';
+import { Button } from '@/components/ui/button';
 import googleFonts from '@/config/google-fonts.json';
 import { useT } from '@/lib/i18n';
 import { resetSetting } from '@/lib/settings';
@@ -25,10 +26,12 @@ const weights = [
   ['700', 'bold'],
   ['800', 'extra_bold'],
 ] as const;
+
 const styles = ['normal', 'italic', 'oblique'] as const;
 
 export function FontFamily({ font }: { font: Font }) {
   const t = useT();
+
   return (
     <Dropdown
       label={t('common.appearance.font.custom')}
@@ -41,6 +44,7 @@ export function FontFamily({ font }: { font: Font }) {
 
 export function FontWeight({ font }: { font: Font }) {
   const t = useT();
+
   return (
     <Dropdown
       label={t('common.appearance.font.weight.title')}
@@ -55,6 +59,7 @@ export function FontWeight({ font }: { font: Font }) {
 
 export function FontStyle({ font }: { font: Font }) {
   const t = useT();
+
   return (
     <Dropdown
       label={t('common.appearance.font.style.title')}
@@ -66,6 +71,7 @@ export function FontStyle({ font }: { font: Font }) {
 
 function ResetAppearance({ widget }: { widget: Widget }) {
   const t = useT();
+
   return (
     <Button
       type="settings"
@@ -73,7 +79,11 @@ function ResetAppearance({ widget }: { widget: Widget }) {
         event.stopPropagation();
         resetSetting(`${widget}.font`);
         resetSetting(`${widget}.colour`);
-        if (widget === 'time') resetSetting('time.verticalColours');
+
+        if (widget === 'time') {
+          resetSetting('time.verticalColours');
+        }
+
         toast(t('toasts.reset'));
       }}
       icon={<RefreshCwIcon />}
@@ -84,6 +94,7 @@ function ResetAppearance({ widget }: { widget: Widget }) {
 
 export function AppearanceSection({ widget, onOpen }: { widget: Widget; onOpen: () => void }) {
   const t = useT();
+
   return (
     <Section
       icon={<PaletteIcon />}
@@ -99,12 +110,15 @@ export function AppearanceSection({ widget, onOpen }: { widget: Widget; onOpen: 
 export function WidgetAppearance({ widget }: { widget: Widget }) {
   const t = useT();
   const font = `${widget}.font` as const;
-  const row = (title: string, subtitle: string, control: ReactNode, final = false) => (
-    <Row final={final}>
-      <Content title={title} subtitle={subtitle} />
-      <Action>{control}</Action>
-    </Row>
-  );
+
+  const row = (title: string, subtitle: string, control: ReactNode, final = false) => {
+    return (
+      <Row final={final}>
+        <Content title={title} subtitle={subtitle} />
+        <Action>{control}</Action>
+      </Row>
+    );
+  };
 
   return (
     <>
@@ -115,21 +129,25 @@ export function WidgetAppearance({ widget }: { widget: Widget }) {
       >
         <ResetAppearance widget={widget} />
       </Header>
+
       {row(
         t('common.appearance.font.title'),
         t(`${widget}.settings.appearance.font.description`),
         <FontFamily font={font} />,
       )}
+
       {row(
         t('common.appearance.font.weight.title'),
         t(`${widget}.settings.appearance.font.weight.description`),
         <FontWeight font={font} />,
       )}
+
       {row(
         t('common.appearance.font.style.title'),
         t(`${widget}.settings.appearance.font.style.description`),
         <FontStyle font={font} />,
       )}
+
       {row(
         t('common.appearance.color.title'),
         t(`${widget}.settings.appearance.color.description`),

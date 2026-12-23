@@ -1,16 +1,19 @@
-import { useMemo, useState, type CSSProperties } from 'react';
-import { Dropdown } from '@/components/settings/controls/dropdown';
 import { cn } from 'cn';
+import { useMemo, useState, type CSSProperties } from 'react';
+
+import { Dropdown } from '@/components/settings/controls/dropdown';
 import { useT } from '@/lib/i18n';
-import type { MarketplaceItem } from '@/features/marketplace/types';
+
 import { ItemCard, type CardProps } from '@/features/marketplace/components/item-card';
 import { useInstalled } from '@/features/marketplace/library';
+import type { MarketplaceItem } from '@/features/marketplace/types';
 
 const categories = {
   quotes: 'quote_packs',
   photos: 'photo_packs',
   presets: 'preset_settings',
 } as const;
+
 type Category = 'all' | keyof typeof categories;
 
 const matches = (item: MarketplaceItem, filter: string, category: Category) => {
@@ -20,6 +23,7 @@ const matches = (item: MarketplaceItem, filter: string, category: Category) => {
     item.name?.toLowerCase().includes(needle) ||
     item.author?.toLowerCase().includes(needle) ||
     item.type?.toLowerCase().includes(needle);
+
   return category === 'all' ? text : text && item.type === categories[category];
 };
 
@@ -56,9 +60,10 @@ export function Items({
   ...card
 }: Props) {
   const t = useT();
-  const [category, setCategory] = useState<Category>('all');
   const installedList = useInstalled();
   const installed = useMemo(() => new Set(installedList.map((item) => item.name)), [installedList]);
+
+  const [category, setCategory] = useState<Category>('all');
 
   return (
     <>
@@ -81,6 +86,7 @@ export function Items({
               </button>
             ))}
           </div>
+
           <Dropdown
             label={t('marketplace.library.sort.title')}
             onChange={(value) => onSortChange?.(value)}
@@ -91,6 +97,7 @@ export function Items({
           />
         </div>
       )}
+
       <div
         data-view={viewType}
         style={style}

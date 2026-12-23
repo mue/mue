@@ -1,13 +1,15 @@
 import { useEffect } from 'react';
 import { Toaster } from 'sonner';
-import { tabLoad } from '@/features/stats/api/stats';
-import Background from '@/features/background/background';
-import { CustomWidgets } from '@/features/widgets/custom-widgets';
-import { Modals } from '@/app/modals';
-import { Widgets } from '@/features/widgets/widgets';
+
 import { settingsStore, useSetting } from '@/lib/settings';
+
+import { Modals } from '@/app/modals';
+import Background from '@/features/background/background';
 import { installDefaultPacks } from '@/features/marketplace/api/install-default-packs';
 import { applySettings, loadSettings } from '@/features/settings/api/load';
+import { tabLoad } from '@/features/stats/api/stats';
+import { CustomWidgets } from '@/features/widgets/custom-widgets';
+import { Widgets } from '@/features/widgets/widgets';
 
 function useAppSetup() {
   useEffect(() => {
@@ -27,6 +29,7 @@ function useAppSetup() {
         applySettings(state);
       }
     });
+
     tabLoad();
 
     return unsubscribe;
@@ -43,6 +46,7 @@ export function App() {
     <>
       {showBackground && <Background />}
       <CustomWidgets />
+
       <Toaster
         position="top-center"
         closeButton
@@ -58,6 +62,7 @@ export function App() {
           },
         }}
       />
+
       <div id="center">
         <Widgets />
         <Modals />

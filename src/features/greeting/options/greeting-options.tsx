@@ -1,23 +1,25 @@
+import { cn } from 'cn';
 import { CalendarDaysIcon, CircleXIcon, PlusIcon, RefreshCwIcon } from 'lucide-react';
 import { toast } from 'sonner';
-import { cn } from 'cn';
-import { Button } from '@/components/ui/button';
+
 import { Checkbox } from '@/components/settings/controls/checkbox';
+import { DatePicker } from '@/components/settings/controls/date-picker';
 import { Switch } from '@/components/settings/controls/switch';
 import { Text } from '@/components/settings/controls/text';
-import { DatePicker } from '@/components/settings/controls/date-picker';
-import { Action, Content, Row } from '@/components/settings/settings-item';
 import { Header } from '@/components/settings/header';
+import { ListCard } from '@/components/settings/list-card';
 import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
-import { Section } from '@/components/settings/section';
 import { WidgetPreview } from '@/components/settings/preview';
+import { Section } from '@/components/settings/section';
+import { Action, Content, Row } from '@/components/settings/settings-item';
+import { AppearanceSection, WidgetAppearance } from '@/components/settings/widget-appearance';
+import { Button } from '@/components/ui/button';
+import { EmptyState } from '@/components/ui/empty-state';
 import { useT } from '@/lib/i18n';
 import { setSetting, useSetting } from '@/lib/settings';
+
 import defaultEvents from '@/features/greeting/events.json';
 import { Greeting } from '@/features/greeting/greeting';
-import { EmptyState } from '@/components/ui/empty-state';
-import { ListCard } from '@/components/settings/list-card';
-import { AppearanceSection, WidgetAppearance } from '@/components/settings/widget-appearance';
 import type { SectionProps } from '@/features/settings/settings';
 
 type GreetingEvent = { id: string; name: string; month: number; date: number };
@@ -32,19 +34,26 @@ export function GreetingOptions({
   const eventsEnabled = useSetting('greeting.events');
   const birthdayEnabled = useSetting('greeting.birthday.enabled');
   const storedBirthday = useSetting('greeting.birthday.date');
+
   const birthday = storedBirthday ? new Date(storedBirthday) : undefined;
 
   const saveEvents = (next: GreetingEvent[]) => setSetting('greeting.customEvents', next);
-  const addEvent = () =>
-    saveEvents([...events, { id: 'widgets.greeting.halloween', name: '', month: 1, date: 1 }]);
-  const updateEvent = (index: number, changes: Partial<GreetingEvent>) =>
-    saveEvents(
+  const addEvent = () => {
+    return saveEvents([
+      ...events,
+      { id: 'widgets.greeting.halloween', name: '', month: 1, date: 1 },
+    ]);
+  };
+
+  const updateEvent = (index: number, changes: Partial<GreetingEvent>) => {
+    return saveEvents(
       events.map((event, position) => (position === index ? { ...event, ...changes } : event)),
     );
+  };
 
-  const addButton = (label: string) => (
-    <Button type="settings" onClick={addEvent} icon={<PlusIcon />} label={label} />
-  );
+  const addButton = (label: string) => {
+    return <Button type="settings" onClick={addEvent} icon={<PlusIcon />} label={label} />;
+  };
 
   if (currentSubSection === 'events') {
     return (
@@ -54,22 +63,27 @@ export function GreetingOptions({
           secondaryTitle={t('greeting.settings.events.title')}
           report={false}
         />
+
         <Row>
           <Content
             title={t('greeting.settings.events.title')}
             subtitle={t('greeting.settings.events.enable')}
           />
+
           <Action>
             <Checkbox name="greeting.events" text={t('greeting.settings.events.title')} />
           </Action>
         </Row>
+
         <Row>
           <Content
             title={t('greeting.settings.birthday.title')}
             subtitle={t('greeting.settings.birthday.description')}
           />
+
           <Action>
             <Switch name="greeting.birthday.enabled" text={t('settings.controls.enabled')} />
+
             <div
               className={cn(
                 'transition duration-400 ease-in-out',
@@ -80,7 +94,9 @@ export function GreetingOptions({
                 name="greeting.birthday.showAge"
                 text={t('greeting.settings.birthday.age')}
               />
+
               <p className="me-auto">{t('greeting.settings.birthday.date')}</p>
+
               <DatePicker
                 value={birthday}
                 onChange={(date) => setSetting('greeting.birthday.date', date.toString())}
@@ -88,6 +104,7 @@ export function GreetingOptions({
             </div>
           </Action>
         </Row>
+
         <div
           className={cn(
             'transition duration-400 ease-in-out',
@@ -96,6 +113,7 @@ export function GreetingOptions({
         >
           <Row final>
             <Content title={t('greeting.settings.events.custom')} />
+
             <Action>
               <div className="flex flex-row items-center justify-center gap-5">
                 <Button
@@ -107,10 +125,12 @@ export function GreetingOptions({
                   icon={<RefreshCwIcon />}
                   label={t('common.actions.reset')}
                 />
+
                 {addButton(t('common.actions.add'))}
               </div>
             </Action>
           </Row>
+
           <div className="flex flex-col gap-2 pb-[50px]">
             {events.map((event, index) => (
               <ListCard
@@ -127,6 +147,7 @@ export function GreetingOptions({
                         updateEvent(index, { month: date.getMonth() + 1, date: date.getDate() })
                       }
                     />
+
                     <Button
                       type="settings"
                       onClick={() => saveEvents(events.filter((_, position) => position !== index))}
@@ -146,6 +167,7 @@ export function GreetingOptions({
               </ListCard>
             ))}
           </div>
+
           {events.length === 0 && (
             <EmptyState
               icon={<CalendarDaysIcon />}
@@ -160,7 +182,9 @@ export function GreetingOptions({
     );
   }
 
-  if (currentSubSection === 'appearance') return <WidgetAppearance widget="greeting" />;
+  if (currentSubSection === 'appearance') {
+    return <WidgetAppearance widget="greeting" />;
+  }
 
   return (
     <>
@@ -170,27 +194,33 @@ export function GreetingOptions({
         element=".greeting"
         visibilityToggle
       />
+
       <WidgetPreview setting="greeting.enabled">
         <Greeting preview />
       </WidgetPreview>
+
       <PreferencesWrapper setting="greeting.enabled" zoomSetting="greeting.zoom" visibilityToggle>
         <Row final>
           <Content
             title={t('settings.controls.additional_settings')}
             subtitle={t('greeting.settings.description')}
           />
+
           <Action>
             <Checkbox
               name="greeting.defaultMessage"
               text={t('greeting.settings.default_message')}
             />
+
             <Text title={t('greeting.settings.name')} name="greeting.name" />
           </Action>
         </Row>
+
         <AppearanceSection
           widget="greeting"
           onOpen={() => onSubSectionChange('appearance', sectionName)}
         />
+
         <Section
           title={t('greeting.settings.events.title')}
           subtitle={t('greeting.settings.events.description')}

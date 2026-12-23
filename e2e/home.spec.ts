@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+
 import { openWith, ready } from './helpers';
 
 const home = {

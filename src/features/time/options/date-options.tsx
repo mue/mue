@@ -1,11 +1,12 @@
 import { Checkbox } from '@/components/settings/controls/checkbox';
 import { Dropdown } from '@/components/settings/controls/dropdown';
-import { Action, Content, Row } from '@/components/settings/settings-item';
 import { Header } from '@/components/settings/header';
 import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
 import { WidgetPreview } from '@/components/settings/preview';
+import { Action, Content, Row } from '@/components/settings/settings-item';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
+
 import { DateWidget } from '@/features/time/date';
 
 const formats = ['DMY', 'MDY', 'YMD'].map((format) => ({ value: format, text: format }));
@@ -22,15 +23,18 @@ export function DateOptions() {
         element=".date"
         visibilityToggle
       />
+
       <WidgetPreview setting="date.enabled">
         <DateWidget preview />
       </WidgetPreview>
+
       <PreferencesWrapper setting="date.enabled" zoomSetting="date.zoom" visibilityToggle>
         <Row>
           <Content
             title={t('time.settings.type.title')}
             subtitle={t('date.settings.type.description')}
           />
+
           <Action>
             <Dropdown
               name="date.type"
@@ -41,6 +45,7 @@ export function DateOptions() {
             />
           </Action>
         </Row>
+
         <Row final>
           <Content
             title={
@@ -48,6 +53,7 @@ export function DateOptions() {
             }
             subtitle={t('date.settings.display.description')}
           />
+
           <Action>
             {long ? (
               <>
@@ -56,6 +62,7 @@ export function DateOptions() {
                   name="date.longFormat"
                   items={formats}
                 />
+
                 <Checkbox name="date.dayOfWeek" text={t('date.settings.day_of_week')} />
                 <Checkbox name="date.ordinal" text={t('date.settings.ordinal')} />
               </>
@@ -66,6 +73,7 @@ export function DateOptions() {
                   name="date.shortFormat"
                   items={formats}
                 />
+
                 <Dropdown
                   label={t('date.settings.short_separator.title')}
                   name="date.shortSeparator"
@@ -76,6 +84,7 @@ export function DateOptions() {
                 />
               </>
             )}
+
             <Checkbox name="date.weekNumber" text={t('date.settings.week_number')} />
             <Checkbox name="date.zeroPadded" text={t('time.settings.digital.zero')} />
           </Action>

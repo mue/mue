@@ -31,6 +31,7 @@ bun run test:e2e          # Run headlessly
 bun run test:e2e:ui       # Open the Playwright UI
 bun run test              # Unit tests (Vitest)
 ```
+
 Tests live in `e2e/` and run in Chromium, Firefox and WebKit (`bunx playwright install firefox webkit` once; `--project=chromium` for one browser). `e2e/extension.spec.ts` is Chromium only and loads `build/chrome-mv3`, so run `bun run build` first or it is skipped.
 Tests live in `e2e/`. `e2e/extension.spec.ts` loads `build/chrome-mv3`, so run `bun run build` first or it is skipped.
 
@@ -139,6 +140,49 @@ One i18next instance. English (`en-GB.json`) is bundled and is the fallback for 
 
 Keep code self-explanatory. Use descriptive names instead of comments.
 
+### Space code out
+
+Split code into small groups with blank lines. Never leave a dense block.
+
+- Always use `{}` with `if`, `else`, `for` and `while`, even for a single statement (oxlint `curly`)
+- A `const` arrow function that doesn't fit on one line uses `{}` and `return`
+- Always leave a blank line after a group of `const`s, before the code that uses them
+- Group `const`s by kind, with a blank line between groups: hooks that read data (`useT`, `useSetting`), then `useState` and `useRef`, then derived values, then functions. Dependencies between them come first. Split a long group by what it is about
+- Leave a blank line before and after every multi-line statement, and between groups of related single-line statements
+
+```ts
+const [root, section] = pathname.split('/').filter(Boolean);
+const tab = root === 'marketplace' ? TAB_TYPES.DISCOVER : root;
+
+if (!tab || !TABS.includes(tab)) {
+  return null;
+}
+
+const category = section ? (CATEGORY_ALIASES[section] ?? section) : null;
+
+return { tab, section: category };
+```
+
+JSX follows the same rule: leave a blank line before and after every multi-line element or `{...}` block (conditions, `.map()`) that has siblings. Single-line siblings stay together.
+
+```tsx
+<div className={smallModal}>
+  <h1>{title}</h1>
+  <p>{description}</p>
+
+  {items.map((item) => (
+    <Item key={item.id} item={item} />
+  ))}
+
+  {error && <p role="alert">{error}</p>}
+  <Button onClick={save}>{t('common.save')}</Button>
+</div>
+```
+
+### Organise imports
+
+Imports are sorted into groups with a blank line between them: Node built-ins, packages, shared code (`@/components`, `@/hooks`, `@/lib`, `@/utils`, `@/config`...), then `@/app` and `@/features`, then relative imports. `bun run format` does this. It doesn't move side-effect imports such as CSS, so put those last in their own group, unless they have to run first.
+
 ### Do not use emojis in code strings
 
 No emojis in console logs, placeholders, or code strings. Exception: user-facing toast notifications may include emojis.
@@ -148,13 +192,17 @@ No emojis in console logs, placeholders, or code strings. Exception: user-facing
 Never hardcode user-facing text. Use `const t = useT(); t('greeting.widget.morning')` in components, or `t()` from `@/lib/i18n` elsewhere. Console logs don't need i18n.
 
 ### Translation workflow
+
 Add or change strings in `src/i18n/locales/en-GB.json` (the base file) only; other locales come from Weblate. Locale files hold only real translations, never copied English. Run `bun run translations` after adding, removing or renaming keys: it keeps every file sorted alphabetically and reports keys nothing uses.
 
 ### Naming conventions
+
 Concise names without redundant prefixes. `const [open, setOpen] = useState(false)` not `const [isOpen, setIsOpen]`. Exception: `is` prefix is fine for boolean-returning functions (`isValid()`), `has` prefix for boolean properties.
 
 ### Branch strategy
+
 `main` is the only long-lived branch and all PRs target it. Betas and releases are `v*` tags that match `version` in `package.json`; pushing one runs `.github/workflows/release.yml`, and stable versions go to the stores.
 
 ### Conventional commits
+
 Use `feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `test:`, `style:`, `perf:`. Scopes encouraged: `feat(weather): add hourly forecast`.

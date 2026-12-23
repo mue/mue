@@ -1,7 +1,8 @@
-import { useState, type ReactNode } from 'react';
+import { cn } from 'cn';
 import { type LucideIcon } from 'lucide-react';
 import { Popover } from 'radix-ui';
-import { cn } from 'cn';
+import { useState, type ReactNode } from 'react';
+
 import { useNavbarButton } from '@/features/navbar/components/navbar-button';
 
 export const popupButton =
@@ -27,8 +28,8 @@ export function NavbarPopup({
   pinned: boolean;
   children: ReactNode;
 }) {
-  const [hovered, setHovered] = useState(false);
   const button = useNavbarButton();
+  const [hovered, setHovered] = useState(false);
 
   return (
     <div
@@ -48,6 +49,7 @@ export function NavbarPopup({
             <Icon className="topicons" />
           </button>
         </Popover.Anchor>
+
         <Popover.Content
           aria-label={label}
           onOpenAutoFocus={(event) => event.preventDefault()}

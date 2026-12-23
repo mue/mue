@@ -1,7 +1,9 @@
 import { BlocksIcon } from 'lucide-react';
+
 import { SortableRow, sortableRows } from '@/components/settings/sortable-row';
 import { Sortable } from '@/components/ui/sortable';
 import { useT } from '@/lib/i18n';
+
 import { POSITION_KEYS } from '@/features/widgets/add-widget-modal';
 
 export type CustomWidget = {
@@ -30,6 +32,7 @@ export function CustomWidgetList({ widgets, onChange, onEdit, onRemove }: Props)
           const position = t(
             `widgets.settings.position.options.${POSITION_KEYS[widget.position as keyof typeof POSITION_KEYS] ?? 'top_right'}`,
           );
+
           return (
             <SortableRow
               key={widget.key}

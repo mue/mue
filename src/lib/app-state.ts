@@ -10,5 +10,6 @@ export const appState = createPersistedStore('state:app', {
 
 export const getAppState = () => appState.getState();
 
-export const setAppState = (changes: Partial<ReturnType<typeof getAppState>>) =>
-  appState.setState(changes);
+export const setAppState = (changes: Partial<ReturnType<typeof getAppState>>) => {
+  return appState.setState(changes);
+};

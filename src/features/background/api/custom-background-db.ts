@@ -38,6 +38,7 @@ function open() {
     connection = undefined;
     throw error;
   });
+
   return connection;
 }
 
@@ -48,6 +49,7 @@ async function writableStore() {
 export async function getAllBackgroundsWithMetadata(): Promise<CustomBackground[]> {
   try {
     const items = await (await open()).getAll(STORE_NAME);
+
     return items.map((item) =>
       typeof item.url === 'string' && !item.name
         ? {
@@ -77,24 +79,32 @@ export async function addBackground(background: CustomBackground | string) {
     typeof background === 'string'
       ? { url: background, name: 'Image', uploadDate: Date.now(), folder: '' }
       : { ...background, uploadDate: background.uploadDate || Date.now() };
+
   return (await open()).add(STORE_NAME, data);
 }
 
 export async function updateBackground(index: number, background: CustomBackground | string) {
   const store = await writableStore();
   const item = (await store.getAll())[index];
+
   if (!item) {
     await addBackground(background);
     return;
   }
-  if (typeof background === 'string') item.url = background;
-  else Object.assign(item, background);
+
+  if (typeof background === 'string') {
+    item.url = background;
+  } else {
+    Object.assign(item, background);
+  }
+
   item.updatedAt = Date.now();
   await store.put(item);
 }
 
 export async function deleteBackgrounds(ids: number[]) {
   const store = await writableStore();
+
   await Promise.all(ids.map((id) => store.delete(id)));
 }
 
@@ -109,7 +119,11 @@ export async function getBackgroundCount() {
 export async function updateBackgroundMetadata(id: number, metadata: Partial<CustomBackground>) {
   const store = await writableStore();
   const item = await store.get(id);
-  if (!item) throw new Error('Background not found');
+
+  if (!item) {
+    throw new Error('Background not found');
+  }
+
   Object.assign(item, metadata);
   item.updatedAt = Date.now();
   await store.put(item);
@@ -125,6 +139,11 @@ export async function getBackground(id: number) {
 }
 
 export async function importBackgrounds(urls: string[]) {
-  if (!urls.length || (await getBackgroundCount()) > 0) return;
-  for (const url of urls) await addBackground(url);
+  if (!urls.length || (await getBackgroundCount()) > 0) {
+    return;
+  }
+
+  for (const url of urls) {
+    await addBackground(url);
+  }
 }

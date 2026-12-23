@@ -1,9 +1,10 @@
-import type { ReactNode } from 'react';
+import { cn } from 'cn';
 import { XIcon } from 'lucide-react';
+import type { ReactNode } from 'react';
+
+import { closeButton, modalHeader, titleStyle } from '@/components/classes';
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
-import { cn } from 'cn';
-import { closeButton, modalHeader, titleStyle } from '@/components/classes';
 
 type Props = {
   title: ReactNode;
@@ -18,6 +19,7 @@ export function ModalHeader({ title, onClose, buttonClassName }: Props) {
   return (
     <div className={modalHeader}>
       <span className={titleStyle}>{title}</span>
+
       <Hint label={close}>
         <button
           type="button"

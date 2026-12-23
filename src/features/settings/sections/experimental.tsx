@@ -1,11 +1,12 @@
 import { toast } from 'sonner';
-import { Button } from '@/components/ui/button';
+
+import { mainTitleStyle, subtitleStyle } from '@/components/classes';
 import { Checkbox } from '@/components/settings/controls/checkbox';
 import { Slider } from '@/components/settings/controls/slider';
 import { Action, Content, Row } from '@/components/settings/settings-item';
-import { useT } from '@/lib/i18n';
+import { Button } from '@/components/ui/button';
 import values from '@/config/slider-values.json';
-import { mainTitleStyle, subtitleStyle } from '@/components/classes';
+import { useT } from '@/lib/i18n';
 import { flushStorage, resetStorage } from '@/lib/storage/persisted';
 
 export function ExperimentalOptions() {
@@ -15,14 +16,17 @@ export function ExperimentalOptions() {
     <>
       <span className={mainTitleStyle}>{t('settings.experimental.title')}</span>
       <span className={subtitleStyle}>{t('settings.experimental.warning')}</span>
+
       <Row>
         <Content title={t('settings.experimental.developer')} />
+
         <Action>
           <Checkbox
             name="experimental.debug"
             text={t('settings.experimental.debug_hotkey')}
             element=".other"
           />
+
           <Slider
             title={t('settings.experimental.debug_timeout')}
             name="experimental.debugTimeout"
@@ -32,11 +36,13 @@ export function ExperimentalOptions() {
             marks={values.experimental}
             element=".other"
           />
+
           <Button
             type="settings"
             onClick={() => toast(t('settings.experimental.toast.success'))}
             label={t('settings.experimental.toast.normal')}
           />
+
           <Button
             type="settings"
             onClick={() => toast.success(t('settings.experimental.toast.success'))}
@@ -44,8 +50,10 @@ export function ExperimentalOptions() {
           />
         </Action>
       </Row>
+
       <Row final>
         <Content title={t('settings.experimental.data')} />
+
         <Action>
           <Button
             type="settings"

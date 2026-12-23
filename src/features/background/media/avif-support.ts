@@ -4,6 +4,7 @@ const TEST_IMAGE =
 export function supportsAVIF() {
   return new Promise<boolean>((resolve) => {
     const image = new Image();
+
     image.src = `data:image/avif;base64,${TEST_IMAGE}`;
     image.onload = () => resolve(true);
     image.onerror = () => resolve(false);

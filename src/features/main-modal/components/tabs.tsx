@@ -1,3 +1,4 @@
+import { cn } from 'cn';
 import {
   Children,
   isValidElement,
@@ -10,20 +11,21 @@ import {
   createElement,
   useEffectEvent,
 } from 'react';
-import { cn } from 'cn';
+import { ErrorBoundary } from 'react-error-boundary';
+import { useStore } from 'zustand';
+
 import { SearchInput } from '@/components/settings/controls/search-input';
 import { Hint } from '@/components/ui/hint';
-import { postEvent } from '@/features/stats/api/stats';
-import { useT } from '@/lib/i18n';
-import { useStore } from 'zustand';
-import { useSetting } from '@/lib/settings';
 import { appState, getAppState, setAppState } from '@/lib/app-state';
+import { useT } from '@/lib/i18n';
+import { useSetting } from '@/lib/settings';
 import { hideReminder, uiStore } from '@/lib/ui';
-import { ErrorBoundary } from 'react-error-boundary';
-import { TabError } from '@/features/main-modal/components/tab-error';
+
 import { ReminderInfo } from '@/features/main-modal/components/reminder-info';
 import { SidebarToggle } from '@/features/main-modal/components/sidebar-toggle';
+import { TabError } from '@/features/main-modal/components/tab-error';
 import { SIDEBAR_ITEMS, TAB_TYPES } from '@/features/main-modal/tab-config';
+import { postEvent } from '@/features/stats/api/stats';
 
 type PanelProps = { label: string; name: string; children?: ReactNode };
 type Panel = ReactElement<PanelProps>;
@@ -31,6 +33,7 @@ type Panel = ReactElement<PanelProps>;
 export function TabPanel({ children }: PanelProps) {
   return <>{children}</>;
 }
+
 type DeepLink = { section?: string | null; category?: string | null } | null | undefined;
 
 type Props = {
@@ -60,6 +63,7 @@ function TabButton({
   const { icon: Icon, divided } = SIDEBAR_ITEMS[name] ?? {};
 
   const experimental = useSetting('experimental.enabled');
+
   if (name === 'experimental' && !experimental) {
     return <hr className={divider} />;
   }
@@ -85,6 +89,7 @@ function TabButton({
             active ? 'text-glass-foreground' : 'text-glass-muted',
           ),
         })}
+
       {!collapsed && (
         <span className="max-w-[200px] overflow-hidden whitespace-nowrap">{label}</span>
       )}
@@ -98,6 +103,7 @@ function TabButton({
       </Hint>
     );
   }
+
   return (
     <>
       {button}
@@ -114,44 +120,60 @@ export function Tabs({
   persistent,
 }: Props) {
   const t = useT();
+
   const panels = Children.toArray(children).filter(isValidElement) as Panel[];
   const first = panels[0]?.props;
 
-  const panelByName = (name?: string | null) =>
-    name ? panels.find((panel) => panel.props.name === name)?.props : undefined;
+  const panelByName = (name?: string | null) => {
+    return name ? panels.find((panel) => panel.props.name === name)?.props : undefined;
+  };
 
   const linkTarget = panelByName(deepLinkData?.section) ?? panelByName(deepLinkData?.category);
+
   const [chosenName, setChosenName] = useState(() => {
     const linked = panelByName(deepLinkData?.section) ?? panelByName(deepLinkData?.category);
+
     return linked?.name ?? first?.name;
   });
+
   const currentName = linkTarget?.name ?? chosenName;
 
   const reminder = useStore(uiStore, (state) => state.reminder);
   const collapsed = useStore(appState, (state) => state.sidebarCollapsed);
+
   const [query, setQuery] = useState('');
   const content = useRef<HTMLDivElement>(null);
 
   const currentLabel = panelByName(currentName)?.label ?? first?.label;
 
   const select = (label: string, name: string) => {
-    if (name !== currentName) postEvent('tab', `Opened ${name}`);
+    if (name !== currentName) {
+      postEvent('tab', `Opened ${name}`);
+    }
+
     setChosenName(name);
     onSectionChange?.(label, name, true);
   };
 
   const announceInitial = useEffectEvent(() => {
-    if (currentLabel && currentName) onSectionChange?.(currentLabel, currentName);
+    if (currentLabel && currentName) {
+      onSectionChange?.(currentLabel, currentName);
+    }
   });
 
   const announceLink = useEffectEvent(() => {
-    if (linkTarget) onSectionChange?.(linkTarget.label, linkTarget.name);
+    if (linkTarget) {
+      onSectionChange?.(linkTarget.label, linkTarget.name);
+    }
   });
 
   useEffect(() => announceInitial(), []);
   useEffect(() => announceLink(), [linkTarget?.name]);
+
   useLayoutEffect(() => {
-    if (content.current) content.current.scrollTop = 0;
+    if (content.current) {
+      content.current.scrollTop = 0;
+    }
   }, [currentName]);
 
   const sidebar = activeTab === TAB_TYPES.SETTINGS || activeTab === TAB_TYPES.DISCOVER;
@@ -161,9 +183,13 @@ export function Tabs({
     const shortcut = (event: KeyboardEvent) => {
       if ((event.ctrlKey || event.metaKey) && event.key === 'b') {
         event.preventDefault();
-        if (sidebar) toggleSidebar();
+
+        if (sidebar) {
+          toggleSidebar();
+        }
       }
     };
+
     window.addEventListener('keydown', shortcut);
     return () => window.removeEventListener('keydown', shortcut);
   }, [sidebar]);
@@ -190,6 +216,7 @@ export function Tabs({
             )}
           >
             <SidebarToggle collapsed={collapsed} onToggle={toggleSidebar} />
+
             {!collapsed && activeTab === TAB_TYPES.SETTINGS && (
               <SearchInput
                 value={query}
@@ -199,6 +226,7 @@ export function Tabs({
               />
             )}
           </div>
+
           {visible.map((panel) => (
             <TabButton
               key={panel.props.name}
@@ -209,6 +237,7 @@ export function Tabs({
               onClick={() => select(panel.props.label, panel.props.name)}
             />
           ))}
+
           {query.trim() && visible.length === 0 && (
             <div className="px-4 py-8 text-center text-[14px] text-glass-foreground opacity-60">
               {t('weather.widget.not_found')}
@@ -216,8 +245,10 @@ export function Tabs({
           )}
         </div>
       )}
+
       <div className="flex min-w-0 flex-1 flex-col">
         <ReminderInfo visible={reminder} onHide={hideReminder} />
+
         <div
           className="modalTabContent mb-0 flex min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto rounded-[12px] bg-background px-8 pt-4 pb-8 [&_hr]:w-full [&_hr]:bg-[rgb(196_196_196/74%)] [&_hr]:outline-none"
           ref={content}

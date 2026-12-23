@@ -1,4 +1,5 @@
 import { getSetting } from '@/lib/settings';
+
 function getLocaleCode() {
   const language = getSetting('app.language');
 
@@ -25,6 +26,7 @@ export function formatNumber(value: number, options: Intl.NumberFormatOptions = 
   if (!getSetting('app.localeFormatting')) {
     return String(value);
   }
+
   try {
     return new Intl.NumberFormat(getLocaleCode(), options).format(value);
   } catch {
@@ -36,6 +38,7 @@ export function formatPercentage(value: number) {
   if (!getSetting('app.localeFormatting')) {
     return Math.round(value * 100) + '%';
   }
+
   try {
     return new Intl.NumberFormat(getLocaleCode(), {
       style: 'percent',
@@ -50,11 +53,14 @@ export function formatDigits(value: string | number) {
   if (!getSetting('app.localeFormatting')) {
     return String(value);
   }
+
   try {
     const numValue = typeof value === 'string' ? parseInt(value, 10) : value;
+
     if (isNaN(numValue)) {
       return String(value);
     }
+
     return new Intl.NumberFormat(getLocaleCode(), {
       useGrouping: false,
     }).format(numValue);

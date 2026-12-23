@@ -1,5 +1,7 @@
 import { browser, type Browser } from 'wxt/browser';
+
 import { getSetting, setSetting } from '@/lib/settings';
+
 import { readQuicklinks, writeQuicklinks } from '@/features/quicklinks/api/quicklinks-utils';
 import type { QuickLink } from '@/features/quicklinks/api/types';
 
@@ -28,7 +30,9 @@ export class BookmarkService {
   }
 
   private static async requirePermission() {
-    if (!(await this.checkPermissions())) throw new Error('Bookmark permission not granted');
+    if (!(await this.checkPermissions())) {
+      throw new Error('Bookmark permission not granted');
+    }
   }
 
   static async getBookmarks(folderId: string | null = null): Promise<Bookmark[] | null> {
@@ -36,8 +40,15 @@ export class BookmarkService {
 
     try {
       const [root] = await browser.bookmarks.getTree();
-      if (!root) return [];
-      if (folderId) return this.findFolder(root, folderId);
+
+      if (!root) {
+        return [];
+      }
+
+      if (folderId) {
+        return this.findFolder(root, folderId);
+      }
+
       return root.children?.[0] ? this.flattenBookmarks(root.children[0]) : [];
     } catch (e) {
       console.error('Error fetching bookmarks:', e);
@@ -49,21 +60,33 @@ export class BookmarkService {
     if (node.url) {
       results.push({ id: node.id, title: node.title, url: node.url, dateAdded: node.dateAdded });
     }
-    for (const child of node.children ?? []) this.flattenBookmarks(child, results);
+
+    for (const child of node.children ?? []) {
+      this.flattenBookmarks(child, results);
+    }
+
     return results;
   }
 
   static findFolder(node: BookmarkNode, folderId: string): Bookmark[] | null {
-    if (node.id === folderId) return this.flattenBookmarks(node);
+    if (node.id === folderId) {
+      return this.flattenBookmarks(node);
+    }
+
     for (const child of node.children ?? []) {
       const found = this.findFolder(child, folderId);
-      if (found) return found;
+
+      if (found) {
+        return found;
+      }
     }
+
     return null;
   }
 
   private static toLink(bookmark: Bookmark, order: number, key: string): QuickLink {
     const now = Date.now();
+
     return {
       name: bookmark.title || bookmark.url,
       url: bookmark.url,
@@ -111,7 +134,10 @@ export class BookmarkService {
 
   static async syncBookmarks() {
     const config = getSetting('quicklinks.bookmarkSync');
-    if (!config.enabled) return { imported: 0, updated: 0, removed: 0 };
+
+    if (!config.enabled) {
+      return { imported: 0, updated: 0, removed: 0 };
+    }
 
     await this.requirePermission();
 
@@ -121,11 +147,16 @@ export class BookmarkService {
     let removed = 0;
 
     const kept = readQuicklinks().flatMap((link) => {
-      if (!link.bookmarkId || !link.syncEnabled) return [link];
+      if (!link.bookmarkId || !link.syncEnabled) {
+        return [link];
+      }
+
       const bookmark = byId.get(link.bookmarkId);
+
       if (bookmark) {
         updated++;
         const now = Date.now();
+
         return [
           {
             ...link,
@@ -136,10 +167,12 @@ export class BookmarkService {
           },
         ];
       }
+
       if (config.direction === 'two_way') {
         removed++;
         return [];
       }
+
       return [link];
     });
 
@@ -157,9 +190,19 @@ export class BookmarkService {
 
   static detectBrowser() {
     const userAgent = navigator.userAgent.toLowerCase();
-    if (userAgent.includes('firefox')) return 'firefox';
-    if (userAgent.includes('edg')) return 'edge';
-    if (userAgent.includes('chrome')) return 'chrome';
+
+    if (userAgent.includes('firefox')) {
+      return 'firefox';
+    }
+
+    if (userAgent.includes('edg')) {
+      return 'edge';
+    }
+
+    if (userAgent.includes('chrome')) {
+      return 'chrome';
+    }
+
     return 'unknown';
   }
 }

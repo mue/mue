@@ -1,6 +1,7 @@
 import { RefreshCwIcon } from 'lucide-react';
 import ColorPicker from 'react-best-gradient-color-picker';
 import { toast } from 'sonner';
+
 import { Action, Content, Row } from '@/components/settings/settings-item';
 import { useT } from '@/lib/i18n';
 import { schema, setSetting, useSetting } from '@/lib/settings';
@@ -10,11 +11,13 @@ const fallback = schema.background.colour;
 export function ColourSettings() {
   const t = useT();
   const colour = useSetting('background.colour');
+
   const change = (value: string) => setSetting('background.colour', value);
 
   return (
     <Row final>
       <Content title={t('background.settings.source.custom_colour')} />
+
       <Action>
         <ColorPicker
           value={colour}
@@ -27,6 +30,7 @@ export function ColourSettings() {
           hideInputType={false}
           height={147}
         />
+
         <div className="mt-3">
           <button
             type="button"

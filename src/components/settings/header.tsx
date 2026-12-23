@@ -1,18 +1,20 @@
-import type { ReactNode } from 'react';
-import { EyeIcon, EyeOffIcon, FlagIcon } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { BUG_REPORT } from '@/config/constants';
-import { postEvent } from '@/features/stats/api/stats';
-import { useT } from '@/lib/i18n';
-import type { PathOf } from '@/lib/settings';
-import { mainTitleStyle } from '@/components/classes';
 import { cn } from 'cn';
+import { EyeIcon, EyeOffIcon, FlagIcon } from 'lucide-react';
+import type { ReactNode } from 'react';
+
+import { mainTitleStyle } from '@/components/classes';
 import {
   announce,
   readControl,
   useControlValue,
   writeControl,
 } from '@/components/settings/controls/control';
+import { Button } from '@/components/ui/button';
+import { BUG_REPORT } from '@/config/constants';
+import { useT } from '@/lib/i18n';
+import type { PathOf } from '@/lib/settings';
+
+import { postEvent } from '@/features/stats/api/stats';
 
 type Props = {
   title: string;
@@ -39,8 +41,12 @@ export function Header({
   const shown = useControlValue<boolean>(setting);
 
   const toggle = () => {
-    if (!setting) return;
+    if (!setting) {
+      return;
+    }
+
     const next = !readControl<boolean>(setting);
+
     writeControl(setting, next);
     postEvent('setting', `${name ?? setting} ${next ? 'enabled' : 'disabled'}`);
     announce(element);
@@ -49,6 +55,7 @@ export function Header({
   return (
     <div className="mb-[15px] flex items-center justify-between">
       <span className={cn(mainTitleStyle, 'mb-0')}>{secondaryTitle || title}</span>
+
       <div className="flex flex-row items-center justify-center gap-5">
         {visibilityToggle && (
           <Button
@@ -58,6 +65,7 @@ export function Header({
             label={shown ? t('settings.header.hide') : t('settings.header.show')}
           />
         )}
+
         {report !== false && (
           <Button
             type="settings"
@@ -66,6 +74,7 @@ export function Header({
             label={t('settings.header.report_issue')}
           />
         )}
+
         {children}
       </div>
     </div>

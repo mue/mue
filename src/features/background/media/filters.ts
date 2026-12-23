@@ -10,6 +10,7 @@ export function videoFilter(settings: FilterSettings) {
 
 export function overlayStyle(settings: FilterSettings) {
   const backdrop = `blur(${settings.blur}px)${extraFilter(settings)}`;
+
   return {
     backdropFilter: backdrop,
     WebkitBackdropFilter: backdrop,

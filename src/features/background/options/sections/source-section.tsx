@@ -1,11 +1,13 @@
 import { CompassIcon } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Action, Content, Row } from '@/components/settings/settings-item';
+import { Button } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
+
+import { sourceItems } from '@/features/background/options/sections/items';
 import { Items } from '@/features/marketplace/components/items';
 import { SuggestedPacks } from '@/features/marketplace/components/suggested-packs';
-import { sourceItems } from '@/features/background/options/sections/items';
 
 export type PhotoPack = {
   id?: string;
@@ -48,6 +50,7 @@ export function SourceSection({
           title={t('background.settings.source.title')}
           subtitle={t('background.settings.source.description')}
         />
+
         <Action>
           <Dropdown
             label={t('background.settings.type.title')}
@@ -56,6 +59,7 @@ export function SourceSection({
           />
         </Action>
       </Row>
+
       {showPacks && (
         <>
           <Row final>
@@ -63,6 +67,7 @@ export function SourceSection({
               title={t('background.settings.installed_packs')}
               subtitle={`${t('background.settings.source.pack_count', { count: packs.length })} • ${t('background.settings.source.photo_count', { count: photoCount })}`}
             />
+
             <Action>
               <Button
                 type="settings"
@@ -72,6 +77,7 @@ export function SourceSection({
               />
             </Action>
           </Row>
+
           <Items
             items={packs}
             isAdded
@@ -82,6 +88,7 @@ export function SourceSection({
             viewType="grid"
             showChips={false}
           />
+
           <SuggestedPacks category="photo_packs" />
         </>
       )}

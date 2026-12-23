@@ -19,5 +19,6 @@ export type Info = PhotoInfo & {
   likes?: number;
 };
 
-export const locationName = (location: Info['location']) =>
-  typeof location === 'string' ? location : location?.name || '';
+export const locationName = (location: Info['location']) => {
+  return typeof location === 'string' ? location : location?.name || '';
+};

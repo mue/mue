@@ -1,16 +1,18 @@
-import { lazy, Suspense, useState } from 'react';
-import { InfoIcon } from 'lucide-react';
-import { Modal } from '@/components/ui/modal';
 import { cn } from 'cn';
+import { InfoIcon } from 'lucide-react';
+import { lazy, Suspense, useState } from 'react';
+
 import { ShareModal } from '@/components/modals/share-modal';
+import { Modal } from '@/components/ui/modal';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
-import { mapContainer, mapSection } from '@/features/background/components/map-classes';
+
 import { ExcludeModal } from '@/features/background/components/exclude-modal';
-import type { Info } from '@/features/background/components/photo-info';
-import { Credit } from '@/features/background/components/photo-credit';
-import { Metadata } from '@/features/background/components/photo-metadata';
+import { mapContainer, mapSection } from '@/features/background/components/map-classes';
 import { Actions } from '@/features/background/components/photo-actions';
+import { Credit } from '@/features/background/components/photo-credit';
+import type { Info } from '@/features/background/components/photo-info';
+import { Metadata } from '@/features/background/components/photo-metadata';
 
 const LocationMap = lazy(() => import('@/features/background/components/location-map'));
 
@@ -20,8 +22,11 @@ function primaryText(info: Info) {
       ? `${info.description.substring(0, 50)}...`
       : info.description;
   }
-  if (typeof info.location === 'string')
+
+  if (typeof info.location === 'string') {
     return info.location.split(',').slice(-2).join(', ').trim();
+  }
+
   return info.location?.name || null;
 }
 
@@ -30,13 +35,18 @@ const reveal =
 
 function PhotoInformation({ info }: { info: Info }) {
   const t = useT();
-  const [modal, setModal] = useState<'share' | 'exclude' | null>(null);
   const enabled = useSetting('background.photoInformation');
+
+  const [modal, setModal] = useState<'share' | 'exclude' | null>(null);
+
   const legacy = useSetting('app.widgetStyle') === 'legacy';
+
   const map = useSetting('background.photoMap');
   const crosshair = useSetting('background.mapCrosshair');
 
-  if (info.hidden === true || !info.credit || !enabled) return null;
+  if (info.hidden === true || !info.credit || !enabled) {
+    return null;
+  }
 
   const latitude = Number(info.latitude);
   const longitude = Number(info.longitude);
@@ -46,10 +56,14 @@ function PhotoInformation({ info }: { info: Info }) {
     info.longitude != null &&
     Number.isFinite(latitude) &&
     Number.isFinite(longitude);
+
   const text = primaryText(info);
+
   const close = () => setModal(null);
+
   const delays = ['[animation-delay:0.05s]', '[animation-delay:0.1s]', '[animation-delay:0.15s]'];
   const offset = showMap ? 1 : 0;
+
   const revealAt = (index: number) => cn(reveal, delays[index]);
 
   return (
@@ -57,6 +71,7 @@ function PhotoInformation({ info }: { info: Info }) {
       <Modal open={modal === 'share'} onClose={close} title={t('quote.widget.share')}>
         <ShareModal data={info.photoURL || info.url || ''} modalClose={close} />
       </Modal>
+
       <Modal
         open={modal === 'exclude'}
         onClose={close}
@@ -68,6 +83,7 @@ function PhotoInformation({ info }: { info: Info }) {
       {legacy ? (
         <div className="photoInformation-legacy z-99 flex cursor-[initial] items-center gap-[15px] text-[1.36em] [font-weight:bolder] text-white select-none [text-shadow:0_0_10px_rgb(0_0_0/30%)] [&_a]:text-white [&_a]:no-underline [&_a:hover]:underline [&_svg]:text-[1.36em]">
           <InfoIcon />
+
           <span className="title">
             <span id="credit">
               <Credit info={info} />
@@ -94,6 +110,7 @@ function PhotoInformation({ info }: { info: Info }) {
                   />
                 </Suspense>
               )}
+
               <div className="flex min-w-0 flex-1 flex-col gap-[3px]">
                 {text && (
                   <span
@@ -103,6 +120,7 @@ function PhotoInformation({ info }: { info: Info }) {
                     {text}
                   </span>
                 )}
+
                 <span className="subtitle attribution text-[14px] text-glass-muted" id="credit">
                   <Credit info={info} />
                 </span>
@@ -118,9 +136,11 @@ function PhotoInformation({ info }: { info: Info }) {
                 </Suspense>
               </div>
             )}
+
             <div className={revealAt(offset)}>
               <Metadata info={info} />
             </div>
+
             <div className={cn(revealAt(offset + 1), 'col-span-full pt-4')}>
               <Actions
                 info={info}

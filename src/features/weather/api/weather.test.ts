@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+
 import {
   convertTemperature,
   fetchWeather,
@@ -22,8 +23,9 @@ const body = {
   visibility: 10000,
 };
 
-const respond = (value: unknown, ok = true) =>
-  vi.fn().mockResolvedValue({ ok, status: ok ? 200 : 500, json: async () => value });
+const respond = (value: unknown, ok = true) => {
+  return vi.fn().mockResolvedValue({ ok, status: ok ? 200 : 500, json: async () => value });
+};
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -51,9 +53,11 @@ describe('locations', () => {
 describe('fetchWeather', () => {
   it('queries by coordinates, or by name without them', async () => {
     const fetch = respond(body);
+
     vi.stubGlobal('fetch', fetch);
 
     const result = await fetchWeather({ name: 'Leeds', lat: 53.8, lon: -1.5 });
+
     await fetchWeather({ name: 'Rome' });
 
     expect(fetch.mock.calls[0]![0]).toMatch(/\/weather\?lat=53.8&lon=-1.5$/);

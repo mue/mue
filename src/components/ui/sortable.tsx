@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import {
   closestCenter,
   DndContext,
@@ -15,6 +14,7 @@ import {
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
+import type { ReactNode } from 'react';
 
 type Id = string | number;
 type Props<T> = {
@@ -26,6 +26,7 @@ type Props<T> = {
 
 export function Sortable<T>({ items, getId, onChange, children }: Props<T>) {
   const ids = items.map(getId);
+
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
@@ -36,8 +37,9 @@ export function Sortable<T>({ items, getId, onChange, children }: Props<T>) {
       sensors={sensors}
       collisionDetection={closestCenter}
       onDragEnd={({ active, over }) => {
-        if (over && active.id !== over.id)
+        if (over && active.id !== over.id) {
           onChange(arrayMove(items, ids.indexOf(active.id), ids.indexOf(over.id)));
+        }
       }}
     >
       <SortableContext items={ids} strategy={verticalListSortingStrategy}>
@@ -52,6 +54,7 @@ export function useSortableItem(id: Id, disabled = false) {
     id,
     disabled,
   });
+
   return {
     item: {
       ref: setNodeRef,

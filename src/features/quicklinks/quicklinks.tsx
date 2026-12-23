@@ -1,8 +1,9 @@
-import type { CSSProperties } from 'react';
 import { cn } from 'cn';
+import type { CSSProperties } from 'react';
+
 import { SmartIcon } from '@/components/ui/smart-icon';
-import { useSetting } from '@/lib/settings';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { useSetting } from '@/lib/settings';
 
 type Link = { key: string; name: string; url: string; groupId?: string };
 
@@ -79,6 +80,7 @@ function QuickLink({
         <div className="flex size-[50px] items-center justify-center rounded-[14px] bg-modal transition-all duration-200 group-hover:scale-110 group-hover:bg-modal-active [&_img]:w-8 [&_img]:object-contain">
           <SmartIcon item={item} size={size} />
         </div>
+
         <span className="line-clamp-2 max-w-[76px] overflow-hidden text-center leading-[1.2] text-ellipsis break-words text-glass-foreground [text-shadow:0_0_10px_rgb(0_0_0/30%)]">
           {item.name}
         </span>
@@ -97,6 +99,7 @@ function QuickLink({
       <TooltipTrigger asChild>
         <div className="relative grid">{link}</div>
       </TooltipTrigger>
+
       <TooltipContent>{item.name}</TooltipContent>
     </Tooltip>
   ) : (
@@ -117,18 +120,33 @@ export function QuickLinks() {
   const tooltip = useSetting('quicklinks.tooltip');
 
   const size = 30 * (zoom / 100);
-  const link = (item: Link, key: string) => (
-    <QuickLink key={key} item={item} style={style} size={size} newTab={newTab} tooltip={tooltip} />
-  );
+
+  const link = (item: Link, key: string) => {
+    return (
+      <QuickLink
+        key={key}
+        item={item}
+        style={style}
+        size={size}
+        newTab={newTab}
+        tooltip={tooltip}
+      />
+    );
+  };
 
   const grouped = grouping.enabled ? (
     <>
       {items
         .filter((item) => !item.groupId)
         .map((item, index) => link(item, `quicklink-${item.key}-${index}`))}
+
       {groups.map((group) => {
         const members = items.filter((item) => item.groupId === group.id);
-        if (!members.length) return null;
+
+        if (!members.length) {
+          return null;
+        }
+
         return (
           <div key={group.id} className="col-span-full mt-4 first:mt-0">
             {grouping.showHeaders && (
@@ -136,10 +154,12 @@ export function QuickLinks() {
                 {typeof group.icon === 'string' && (
                   <span className="text-[20px]">{group.icon}</span>
                 )}
+
                 <span className="flex-1 text-[16px] font-semibold text-white/90">{group.name}</span>
                 <span className="text-[14px] text-white/50">{members.length}</span>
               </div>
             )}
+
             <div className="contents">
               {members.map((item, index) =>
                 link(item, `quicklink-${item.key}-${group.id}-${index}`),

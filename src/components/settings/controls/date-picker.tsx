@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { cn } from 'cn';
 import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
 import { Popover as PopoverPrimitive } from 'radix-ui';
+import { useState } from 'react';
 import { DayPicker } from 'react-day-picker';
-import { cn } from 'cn';
+
 import { useLanguage, useT } from '@/lib/i18n';
 
 type Props = {
@@ -15,8 +16,9 @@ type Props = {
 type WeekLocale = Intl.Locale & { getWeekInfo?: () => { firstDay: number } };
 type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 
-const firstWeekday = (locale: string) =>
-  (((new Intl.Locale(locale) as WeekLocale).getWeekInfo?.().firstDay ?? 0) % 7) as Weekday;
+const firstWeekday = (locale: string) => {
+  return (((new Intl.Locale(locale) as WeekLocale).getWeekInfo?.().firstDay ?? 0) % 7) as Weekday;
+};
 
 const navButton =
   'flex cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-1 text-glass-muted transition-all duration-200 hover:bg-modal-active hover:text-glass-foreground [&_svg]:text-[1.25rem]';
@@ -24,12 +26,15 @@ const navButton =
 export function DatePicker({ value, onChange, hideYear, className }: Props) {
   const t = useT();
   const locale = useLanguage();
+
   const [open, setOpen] = useState(false);
 
   const format = (options: Intl.DateTimeFormatOptions) => {
     const formatter = new Intl.DateTimeFormat(locale, options);
+
     return (date: Date) => formatter.format(date);
   };
+
   const year = hideYear ? undefined : 'numeric';
   const month = format({ month: 'long', year });
   const label = value
@@ -57,6 +62,7 @@ export function DatePicker({ value, onChange, hideYear, className }: Props) {
             className="flex h-14 cursor-pointer items-center justify-between gap-2 rounded-[12px] border border-modal-active bg-modal px-4 text-glass-foreground transition-all duration-200 outline-none hover:border-glass-foreground focus-visible:border-brand focus-visible:ring-3 focus-visible:ring-brand"
           >
             <span className="flex-1 overflow-hidden text-ellipsis whitespace-nowrap">{label}</span>
+
             <ChevronDownIcon
               className={cn(
                 '-m-1 shrink-0 rounded-full p-1 text-[1.5rem]! text-glass-muted transition-all duration-200 hover:bg-modal-active hover:text-glass-foreground',
@@ -65,6 +71,7 @@ export function DatePicker({ value, onChange, hideYear, className }: Props) {
             />
           </div>
         </PopoverPrimitive.Trigger>
+
         <PopoverPrimitive.Portal>
           <PopoverPrimitive.Content
             sideOffset={4}

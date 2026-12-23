@@ -1,9 +1,10 @@
 import { normalizeLanguage } from '@/lib/i18n';
 import { read, schema, type Settings } from '@/lib/settings';
 import type { StoredValues } from '@/lib/storage/backend';
+
+import { importBackgrounds } from '@/features/background/api/custom-background-db';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import type { QuickLink } from '@/features/quicklinks/api/types';
-import { importBackgrounds } from '@/features/background/api/custom-background-db';
 
 type Flat = Record<string, string>;
 
@@ -147,7 +148,10 @@ const WEATHER_TYPES = ['basic', 'standard', 'expanded', 'custom'] as const;
 const TEXT_SHADOWS: Record<string, string> = { true: 'old', false: 'none' };
 
 const parse = <T>(raw: string | undefined, fallback: T): T => {
-  if (raw === undefined) return fallback;
+  if (raw === undefined) {
+    return fallback;
+  }
+
   try {
     return (JSON.parse(raw) as T) ?? fallback;
   } catch {
@@ -156,12 +160,20 @@ const parse = <T>(raw: string | undefined, fallback: T): T => {
 };
 
 function decode(fallback: unknown, raw: string): unknown {
-  if (typeof fallback === 'boolean') return raw === 'true';
+  if (typeof fallback === 'boolean') {
+    return raw === 'true';
+  }
+
   if (typeof fallback === 'number') {
     const value = Number(raw);
+
     return Number.isNaN(value) ? fallback : value;
   }
-  if (typeof fallback === 'string') return raw;
+
+  if (typeof fallback === 'string') {
+    return raw;
+  }
+
   return parse(raw, fallback);
 }
 
@@ -169,7 +181,11 @@ function assign(target: Record<string, unknown>, path: string, value: unknown) {
   const keys = path.split('.');
   const last = keys.pop()!;
   let node = target;
-  for (const key of keys) node = (node[key] ??= {}) as Record<string, unknown>;
+
+  for (const key of keys) {
+    node = (node[key] ??= {}) as Record<string, unknown>;
+  }
+
   node[last] = value;
 }
 
@@ -178,8 +194,13 @@ const MARKERS = new Set(['firstRun', 'showWelcome', 'installed', 'statsData']);
 
 function upgradeQuickLinks(flat: Flat): QuickLink[] {
   const links = parse<QuickLink[]>(flat.quicklinks, []);
-  if (flat.quicklinks_version === '2.0') return links;
+
+  if (flat.quicklinks_version === '2.0') {
+    return links;
+  }
+
   const now = Date.now();
+
   return links.map((item, index) => ({
     ...item,
     iconType: item.icon ? 'custom_url' : 'auto',
@@ -202,9 +223,17 @@ function upgradeQuickLinks(flat: Flat): QuickLink[] {
 
 function customQuotes(flat: Flat) {
   const raw = flat.customQuote;
-  if (!raw) return [];
+
+  if (!raw) {
+    return [];
+  }
+
   const parsed = parse<unknown>(raw, null);
-  if (Array.isArray(parsed)) return parsed;
+
+  if (Array.isArray(parsed)) {
+    return parsed;
+  }
+
   return [{ quote: raw, author: flat.customQuoteAuthor ?? '' }];
 }
 
@@ -213,7 +242,10 @@ export function legacySettings(flat: Flat): Settings {
 
   for (const [key, path] of Object.entries(SETTING_KEYS)) {
     const raw = flat[key];
-    if (raw !== undefined) assign(settings, path, decode(read(schema, path), raw));
+
+    if (raw !== undefined) {
+      assign(settings, path, decode(read(schema, path), raw));
+    }
   }
 
   const config = parse<Record<string, unknown>>(flat.quicklinks_config, {});
@@ -229,26 +261,45 @@ export function legacySettings(flat: Flat): Settings {
     syncDirection: 'quicklinks.bookmarkSync.direction',
     lastSyncTimestamp: 'quicklinks.bookmarkSync.lastSync',
   };
+
   for (const [key, path] of Object.entries(fromConfig)) {
     const value = config[key];
-    if (value === undefined) continue;
+
+    if (value === undefined) {
+      continue;
+    }
+
     assign(
       settings,
       path,
       typeof value === 'number' && path.includes('grid') ? String(value) : value,
     );
   }
-  if (flat.quicklinks !== undefined) assign(settings, 'quicklinks.links', upgradeQuickLinks(flat));
+
+  if (flat.quicklinks !== undefined) {
+    assign(settings, 'quicklinks.links', upgradeQuickLinks(flat));
+  }
+
   if (flat.quicklinks_groups !== undefined) {
     assign(settings, 'quicklinks.groups', parse(flat.quicklinks_groups, []));
   }
 
-  if (flat.customQuote !== undefined) assign(settings, 'quote.custom', customQuotes(flat));
-  if (flat.language) assign(settings, 'app.language', normalizeLanguage(flat.language));
+  if (flat.customQuote !== undefined) {
+    assign(settings, 'quote.custom', customQuotes(flat));
+  }
+
+  if (flat.language) {
+    assign(settings, 'app.language', normalizeLanguage(flat.language));
+  }
+
   if (flat.textBorder) {
     assign(settings, 'app.textShadow', TEXT_SHADOWS[flat.textBorder] ?? flat.textBorder);
   }
-  if (flat.refreshOption) assign(settings, 'navbar.refreshOption', flat.refreshOption);
+
+  if (flat.refreshOption) {
+    assign(settings, 'navbar.refreshOption', flat.refreshOption);
+  }
+
   if (flat.backgroundType) {
     assign(
       settings,
@@ -256,14 +307,20 @@ export function legacySettings(flat: Flat): Settings {
       flat.backgroundType === 'api' ? 'photo_pack' : flat.backgroundType,
     );
   }
+
   if (flat.quoteType) {
     assign(settings, 'quote.type', flat.quoteType === 'custom' ? 'custom' : 'quote_pack');
   }
 
   const weatherType = WEATHER_TYPES[Number(flat.weatherType) - 1];
-  if (weatherType) assign(settings, 'weather.type', weatherType);
+
+  if (weatherType) {
+    assign(settings, 'weather.type', weatherType);
+  }
+
   if (flat.location) {
     const location = parse<unknown>(flat.location, flat.location);
+
     assign(
       settings,
       'weather.location',
@@ -274,16 +331,21 @@ export function legacySettings(flat: Flat): Settings {
   return settings as Settings;
 }
 
-const packSettings = (flat: Flat) =>
-  Object.fromEntries(
+const packSettings = (flat: Flat) => {
+  return Object.fromEntries(
     Object.keys(flat)
       .filter((key) => key.startsWith('photopack_settings_'))
       .map((key) => [key.slice('photopack_settings_'.length), parse(flat[key], {})]),
   );
+};
 
 function presetBackup(flat: Flat) {
   const backup = parse<{ name: string; value: string | null }[] | null>(flat.backup_settings, null);
-  if (!Array.isArray(backup)) return null;
+
+  if (!Array.isArray(backup)) {
+    return null;
+  }
+
   return legacySettings(
     Object.fromEntries(
       backup.filter((entry) => entry.value !== null).map((entry) => [entry.name, entry.value!]),
@@ -292,8 +354,12 @@ function presetBackup(flat: Flat) {
 }
 
 function favouriteQuote(raw: string | undefined) {
-  if (!raw) return null;
+  if (!raw) {
+    return null;
+  }
+
   const [quote, author = ''] = raw.split(' - ');
+
   return { quote, author, realAuthor: author || null, needsAuthorData: Boolean(author) };
 }
 
@@ -330,34 +396,54 @@ export function fromLegacy(flat: Flat): StoredValues {
   return values;
 }
 
-export const stringify = (values: Record<string, unknown>): Flat =>
-  Object.fromEntries(
+export const stringify = (values: Record<string, unknown>): Flat => {
+  return Object.fromEntries(
     Object.entries(values)
       .filter(([, value]) => value !== null && value !== undefined)
       .map(([key, value]) => [key, typeof value === 'string' ? value : JSON.stringify(value)]),
   );
+};
 
-export const isLegacyExport = (data: Record<string, unknown>) =>
-  !('version' in data) && Object.keys(data).some((key) => key in SETTING_KEYS);
+export const isLegacyExport = (data: Record<string, unknown>) => {
+  return !('version' in data) && Object.keys(data).some((key) => key in SETTING_KEYS);
+};
 
 function readLegacyStorage(): Flat | null {
-  if (typeof localStorage === 'undefined') return null;
+  if (typeof localStorage === 'undefined') {
+    return null;
+  }
+
   const keys = Object.keys(localStorage).filter(isLegacyKey);
-  if (!keys.some((key) => key in SETTING_KEYS || MARKERS.has(key))) return null;
+
+  if (!keys.some((key) => key in SETTING_KEYS || MARKERS.has(key))) {
+    return null;
+  }
+
   return Object.fromEntries(keys.map((key) => [key, localStorage.getItem(key) ?? '']));
 }
 
 export async function upgradeLegacy(values: StoredValues): Promise<StoredValues> {
-  if (Object.keys(values).some((key) => key.startsWith('settings:'))) return {};
+  if (Object.keys(values).some((key) => key.startsWith('settings:'))) {
+    return {};
+  }
+
   const flat = readLegacyStorage();
-  if (!flat) return {};
+
+  if (!flat) {
+    return {};
+  }
 
   const upgraded = fromLegacy(flat);
+
   try {
     await importBackgrounds(parse<string[]>(flat.customBackground, []).filter(Boolean));
   } catch (error) {
     console.error('Failed to move custom backgrounds to IndexedDB:', error);
   }
-  for (const key of Object.keys(flat)) localStorage.removeItem(key);
+
+  for (const key of Object.keys(flat)) {
+    localStorage.removeItem(key);
+  }
+
   return upgraded;
 }

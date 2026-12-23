@@ -1,3 +1,4 @@
+import { cn } from 'cn';
 import {
   ChevronLeftIcon,
   ChevronRightIcon,
@@ -6,12 +7,13 @@ import {
   ImageIcon,
   TvIcon,
 } from 'lucide-react';
-import { cn } from 'cn';
+
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
+
 import type { CustomBackground as Background } from '@/features/background/api/custom-background-db';
-import { formatBytes } from '@/features/background/media/image-metadata';
 import { generateBlurHashDataUrl } from '@/features/background/media/blur-hash';
+import { formatBytes } from '@/features/background/media/image-metadata';
 import videoCheck from '@/features/background/media/video-check';
 
 const corner =
@@ -39,6 +41,7 @@ export function CustomBackgroundCard({
   onRemove,
 }: Props) {
   const t = useT();
+
   const video = videoCheck(bg.url);
   const blur = bg.blurHash && !video ? generateBlurHashDataUrl(bg.blurHash, 32, 32) : null;
 
@@ -46,7 +49,9 @@ export function CustomBackgroundCard({
     <div
       role="presentation"
       onClick={(event) => {
-        if (!(event.target as HTMLElement).closest('[data-nav]')) onToggle();
+        if (!(event.target as HTMLElement).closest('[data-nav]')) {
+          onToggle();
+        }
       }}
       className="group relative cursor-pointer overflow-hidden rounded-[12px] bg-modal-secondary shadow-[0_0_0_1px_var(--glass-ring)] transition-all duration-300 hover:-translate-y-1"
     >
@@ -64,6 +69,7 @@ export function CustomBackgroundCard({
           className="relative size-5 cursor-pointer appearance-none rounded-[4px] border-2 border-solid border-white bg-black/60 shadow-[0_2px_8px_rgb(0_0_0/30%)] backdrop-blur-[4px] transition-all duration-200 checked:border-[#ff5c25] checked:bg-[#ff5c25] checked:after:absolute checked:after:top-0.5 checked:after:left-[5px] checked:after:h-2.5 checked:after:w-[5px] checked:after:rotate-45 checked:after:border-0 checked:after:border-r-2 checked:after:border-b-2 checked:after:border-solid checked:after:border-white checked:after:content-[''] hover:scale-110 hover:border-[#ff5c25]"
         />
       </div>
+
       <div className="relative h-[200px] w-full overflow-hidden bg-modal">
         {blur && (
           <div
@@ -71,6 +77,7 @@ export function CustomBackgroundCard({
             style={{ backgroundImage: `url(${blur})` }}
           />
         )}
+
         {video && !bg.thumbnail ? (
           <div className="flex size-full items-center justify-center bg-modal">
             <TvIcon className="text-[60px] text-glass-muted" />
@@ -83,9 +90,11 @@ export function CustomBackgroundCard({
               loading="lazy"
               className="relative z-1 size-full object-cover"
             />
+
             <div className={corner}>{video ? <FilmIcon /> : <ImageIcon />}</div>
           </>
         )}
+
         <div
           data-nav
           className="pointer-events-none absolute top-1/2 right-0 left-0 z-2 flex -translate-y-1/2 justify-between px-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
@@ -109,17 +118,21 @@ export function CustomBackgroundCard({
           ))}
         </div>
       </div>
+
       <div className="flex flex-col gap-1.5 p-3">
         <span className="truncate text-[14px] font-medium text-glass-foreground" title={bg.name}>
           {bg.name || t('background.settings.source.unnamed')}
         </span>
+
         <div className="flex flex-wrap gap-2 text-[12px] text-glass-muted">
           {bg.dimensions && (
             <span className="inline-block">
               {bg.dimensions.width} × {bg.dimensions.height}
             </span>
           )}
+
           {bg.fileSize ? <span className="inline-block">{formatBytes(bg.fileSize)}</span> : null}
+
           {bg.folder && (
             <span className="inline-block rounded-[4px] bg-modal-active px-2 py-0.5 text-[11px]">
               {bg.folder}
@@ -127,6 +140,7 @@ export function CustomBackgroundCard({
           )}
         </div>
       </div>
+
       <Hint label={t('background.settings.source.remove')}>
         <button
           type="button"

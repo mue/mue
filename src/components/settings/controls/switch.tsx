@@ -1,7 +1,9 @@
-import type { ReactNode } from 'react';
 import { cn } from 'cn';
-import { postEvent } from '@/features/stats/api/stats';
+import type { ReactNode } from 'react';
+
 import { announce, useControl, type ControlProps } from '@/components/settings/controls/control';
+
+import { postEvent } from '@/features/stats/api/stats';
 
 type Props = Omit<ControlProps<boolean>, 'name'> & {
   name?: ControlProps<boolean>['name'];
@@ -15,15 +17,21 @@ export function Switch({ name, value, text, header, element, onChange, disabled 
 
   const toggle = () => {
     const next = !checked;
+
     setChecked(next);
     onChange?.(next);
-    if (name) postEvent('setting', `${name} ${next ? 'enabled' : 'disabled'}`);
+
+    if (name) {
+      postEvent('setting', `${name} ${next ? 'enabled' : 'disabled'}`);
+    }
+
     announce(element);
   };
 
   return (
     <div className="flex w-full items-center justify-between py-2">
       {!header && <span className="flex-1 text-glass-foreground">{text}</span>}
+
       <button
         type="button"
         role="switch"

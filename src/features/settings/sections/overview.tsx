@@ -1,11 +1,13 @@
-import { Sortable, useSortableItem } from '@/components/ui/sortable';
 import { GripVerticalIcon } from 'lucide-react';
-import { postEvent } from '@/features/stats/api/stats';
+
+import { mainTitleStyle, titleStyle } from '@/components/classes';
+import { Sortable, useSortableItem } from '@/components/ui/sortable';
 import { useT, type TranslationKey } from '@/lib/i18n';
 import { setSetting, useSetting } from '@/lib/settings';
-import { WidgetPreview } from '@/features/settings/sections/overview-preview';
-import { mainTitleStyle, titleStyle } from '@/components/classes';
+
 import { settingsSectionKey } from '@/features/main-modal/tab-config';
+import { WidgetPreview } from '@/features/settings/sections/overview-preview';
+import { postEvent } from '@/features/stats/api/stats';
 
 function Item({ id }: { id: string }) {
   const t = useT();
@@ -26,6 +28,7 @@ function Item({ id }: { id: string }) {
 export function Overview() {
   const t = useT();
   const order = useSetting('app.widgetOrder');
+
   const enabled: Record<string, boolean> = {
     greeting: useSetting('greeting.enabled'),
     time: useSetting('time.enabled'),
@@ -34,6 +37,7 @@ export function Overview() {
     date: useSetting('date.enabled'),
     message: useSetting('message.enabled'),
   };
+
   const visible = order.filter((id) => enabled[id]);
 
   const save = (next: string[]) => {
@@ -44,9 +48,11 @@ export function Overview() {
   return (
     <>
       <span className={mainTitleStyle}>{t('settings.order.title')}</span>
+
       <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-[30px]">
         <div>
           <span className={titleStyle}>{t('welcome.buttons.preview')}</span>
+
           <div className="mt-4 flex aspect-2/1 w-full items-center justify-center rounded-[12px] bg-modal-secondary shadow-[0_0_0_1px_var(--glass-ring)]">
             <div className="flex max-w-1/2 flex-col items-center">
               {visible.map((id) => (
@@ -57,8 +63,10 @@ export function Overview() {
             </div>
           </div>
         </div>
+
         <div>
           <span className={titleStyle}>{t('settings.order.title')}</span>
+
           <Sortable items={order} getId={(id) => id} onChange={save}>
             <ul>
               {visible.map((id) => (

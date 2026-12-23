@@ -1,5 +1,3 @@
-import { useState } from 'react';
-import { Modal } from '@/components/ui/modal';
 import {
   ChevronDownIcon,
   ChevronUpIcon,
@@ -10,10 +8,20 @@ import {
   RotateCcwIcon,
   TrophyIcon,
 } from 'lucide-react';
+import { useState } from 'react';
 import { toast } from 'sonner';
-import { Button } from '@/components/ui/button';
+import { useStore } from 'zustand';
+
+import { emptyItems } from '@/components/classes';
+import { ConfirmModal } from '@/components/modals/confirm-modal';
 import { Header } from '@/components/settings/header';
+import { Button } from '@/components/ui/button';
+import { EmptyState } from '@/components/ui/empty-state';
+import { Modal } from '@/components/ui/modal';
 import { useT } from '@/lib/i18n';
+import { uiStore } from '@/lib/ui';
+import { saveFile } from '@/utils/save-file';
+
 import {
   checkAchievements,
   achievementText,
@@ -21,16 +29,10 @@ import {
 } from '@/features/stats/api/achievements';
 import { clearEventLog } from '@/features/stats/api/history';
 import { initialProgress } from '@/features/stats/api/progress';
-import { useStore } from 'zustand';
 import { statsStore } from '@/features/stats/api/store';
-import { uiStore } from '@/lib/ui';
-import { saveFile } from '@/utils/save-file';
-import { ConfirmModal } from '@/components/modals/confirm-modal';
 import { Dashboard } from '@/features/stats/options/dashboard';
 import { Overview } from '@/features/stats/options/overview';
 import { Sessions } from '@/features/stats/options/sessions';
-import { emptyItems } from '@/components/classes';
-import { EmptyState } from '@/components/ui/empty-state';
 
 const subtitle = 'text-glass-muted';
 const badge = 'rounded-full p-[15px] text-[20px]! shadow-[0_0_0_1px_var(--glass-ring)]';
@@ -50,12 +52,14 @@ function Achievement({ id, achieved, timestamp }: CheckedAchievement) {
       ) : (
         <LockIcon className={badge} />
       )}
+
       <div className="flex flex-col gap-0.5">
         {achieved && timestamp && (
           <span className="flex flex-row items-center gap-[5px] text-[12px] text-glass-muted">
             <ClockIcon /> {new Date(timestamp).toLocaleDateString()}
           </span>
         )}
+
         <span className="text-[18px] font-bold">{data.name}</span>
         <span className={`${subtitle} text-[13px]!`}>{achieved ? data.description : '?????'}</span>
       </div>
@@ -66,10 +70,14 @@ function Achievement({ id, achieved, timestamp }: CheckedAchievement) {
 export function Stats() {
   const t = useT();
   const stats = useStore(statsStore, (state) => state.data);
+
   const progress = { ...initialProgress(), ...useStore(statsStore, (state) => state.progress) };
-  const [showLocked, setShowLocked] = useState(false);
+
   const preview = useStore(uiStore, (state) => state.welcome === 'preview');
+
+  const [showLocked, setShowLocked] = useState(false);
   const [clearing, setClearing] = useState(false);
+
   const achievements = checkAchievements(stats);
   const unlocked = achievements.filter((achievement) => achievement.achieved);
   const locked = achievements.filter((achievement) => !achievement.achieved);
@@ -81,6 +89,7 @@ export function Stats() {
       achievementTimestamps: {},
       progress: initialProgress(),
     });
+
     clearEventLog().catch((error) => console.error('Failed to clear the stats log', error));
     setClearing(false);
     toast(t('toasts.stats_reset'));
@@ -89,6 +98,7 @@ export function Stats() {
   const download = () => {
     const date = new Date();
     const stamp = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}_${pad(date.getHours())}-${pad(date.getMinutes())}-${pad(date.getSeconds())}`;
+
     saveFile(JSON.stringify({ ...stats, progress }, null, 2), `mue_stats_${stamp}.json`);
   };
 
@@ -96,6 +106,7 @@ export function Stats() {
     return (
       <>
         <Header title={t('stats.settings.title')} report={false} />
+
         <EmptyState
           className={emptyItems}
           icon={<CircleAlertIcon />}
@@ -115,6 +126,7 @@ export function Stats() {
           icon={<DownloadIcon />}
           label={t('background.widget.download')}
         />
+
         <Button
           type="settings"
           onClick={() => setClearing(true)}
@@ -122,6 +134,7 @@ export function Stats() {
           label={t('common.actions.reset')}
         />
       </Header>
+
       <Modal open={clearing} onClose={() => setClearing(false)} title={t('stats.settings.title')}>
         <ConfirmModal
           title={t('settings.advanced.reset.title')}
@@ -133,23 +146,28 @@ export function Stats() {
           modalClose={() => setClearing(false)}
         />
       </Modal>
+
       <div className="modalInfoPage flex w-full flex-col gap-[30px]">
         <Overview progress={progress} />
+
         <div>
           <span className="text-[24px] font-semibold">{t('stats.settings.achievements')}</span>
           <br />
+
           <span className={subtitle}>
             {t('stats.settings.unlocked', {
               count: `${unlocked.length}/${achievements.length}`,
             })}
           </span>
         </div>
+
         <div className="flex flex-col gap-[15px]">
           <div className="grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-2.5">
             {unlocked.map((achievement) => (
               <Achievement key={achievement.id} {...achievement} />
             ))}
           </div>
+
           <button
             type="button"
             aria-expanded={showLocked}
@@ -157,12 +175,14 @@ export function Stats() {
             className="flex cursor-pointer items-center justify-between border-0 bg-transparent p-0 text-left text-inherit [font:inherit]"
           >
             <span className="text-[24px] font-semibold">{t('stats.settings.locked')}</span>
+
             {showLocked ? (
               <ChevronUpIcon className="text-[24px]" />
             ) : (
               <ChevronDownIcon className="text-[24px]" />
             )}
           </button>
+
           {showLocked && (
             <div className="pointer-events-none grid opacity-50 transition duration-400 ease-in-out grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-2.5">
               {locked.map((achievement) => (
@@ -171,6 +191,7 @@ export function Stats() {
             </div>
           )}
         </div>
+
         <Dashboard progress={progress} />
         <Sessions refresh={progress.totalXp} />
       </div>

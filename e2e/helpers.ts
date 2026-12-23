@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+
 import background from './fixtures/background.json' with { type: 'json' };
 
 export const ready = {
@@ -13,9 +14,14 @@ export const ready = {
 export async function mockNetwork(page: Page) {
   await page.route('**/api.muetab.com/**', (route) => {
     const url = route.request().url();
-    if (url.includes('/images/')) return route.fulfill({ json: background });
+
+    if (url.includes('/images/')) {
+      return route.fulfill({ json: background });
+    }
+
     return route.fulfill({ status: 404, json: {} });
   });
+
   await page.route(
     /images\.unsplash\.com|wikidata\.org|wikimedia\.org|openfreemap|nominatim|cartocdn/,
     (route) => route.fulfill({ status: 404, body: '' }),
@@ -24,11 +30,19 @@ export async function mockNetwork(page: Page) {
 
 export async function openWith(page: Page, settings: Record<string, string>, hash = '') {
   await mockNetwork(page);
+
   await page.addInitScript((seed) => {
-    if (sessionStorage.getItem('seeded')) return;
+    if (sessionStorage.getItem('seeded')) {
+      return;
+    }
+
     sessionStorage.setItem('seeded', 'true');
     localStorage.clear();
-    for (const [key, value] of Object.entries(seed)) localStorage.setItem(key, value);
+
+    for (const [key, value] of Object.entries(seed)) {
+      localStorage.setItem(key, value);
+    }
   }, settings);
+
   await page.goto(`/${hash}`);
 }

@@ -1,6 +1,7 @@
-import type { ReactNode } from 'react';
-import { RefreshCwIcon } from 'lucide-react';
 import { cn } from 'cn';
+import { RefreshCwIcon } from 'lucide-react';
+import type { ReactNode } from 'react';
+
 import { useT } from '@/lib/i18n';
 
 type LinkProps = { icon: ReactNode; label: string; onClick: () => void; className?: string };
@@ -30,6 +31,7 @@ export function ActionLink({ icon, label, onClick, className }: LinkProps) {
 
 export function ResetLink({ onReset, className }: { onReset: () => void; className?: string }) {
   const t = useT();
+
   return (
     <ActionLink
       icon={<RefreshCwIcon />}

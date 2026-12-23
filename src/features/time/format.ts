@@ -11,7 +11,10 @@ const digits = (value: string) => [...value].map((digit) => formatDigits(digit))
 export function clockParts(now: Date, { timeformat, zero, seconds }: ClockSettings): ClockParts {
   const twelveHour = timeformat !== 'twentyfourhour';
   let hours = now.getHours();
-  if (twelveHour) hours = hours % 12 || 12;
+
+  if (twelveHour) {
+    hours = hours % 12 || 12;
+  }
 
   return {
     hour: zero ? digits(pad(hours)) : formatDigits(hours),
@@ -49,17 +52,24 @@ const separators: Record<string, string> = {
 export function dateText(now: Date, settings: DateSettings, language: string) {
   if (settings.dateType === 'short') {
     const separator = separators[settings.shortFormat];
-    if (separator === undefined) return undefined;
+
+    if (separator === undefined) {
+      return undefined;
+    }
+
     const part = (value: number) => (settings.datezero ? pad(value) : String(value));
+
     const day = part(now.getDate());
     const month = part(now.getMonth() + 1);
     const year = String(now.getFullYear());
+
     const order =
       settings.dateFormat === 'MDY'
         ? [month, day, year]
         : settings.dateFormat === 'YMD'
           ? [year, month, day]
           : [day, month, year];
+
     return order.join(separator);
   }
 
@@ -68,20 +78,33 @@ export function dateText(now: Date, settings: DateSettings, language: string) {
   const weekday = settings.dayofweek
     ? `, ${now.toLocaleDateString(lang, { weekday: 'long' })}`
     : '';
+
   const month = now.toLocaleDateString(lang, { month: 'long' });
   const year = now.getFullYear();
 
-  if (settings.longFormat === 'MDY') return `${month} ${day}, ${year}${weekday}`;
-  if (settings.longFormat === 'YMD') return `${year} ${month} ${day}${weekday}`;
+  if (settings.longFormat === 'MDY') {
+    return `${month} ${day}, ${year}${weekday}`;
+  }
+
+  if (settings.longFormat === 'YMD') {
+    return `${year} ${month} ${day}${weekday}`;
+  }
+
   return `${day} ${month} ${year}${weekday}`;
 }
 
 export function isoWeek(now: Date) {
   const date = new Date(now.valueOf());
+
   date.setDate(date.getDate() - ((date.getDay() + 6) % 7) + 3);
   const firstThursday = date.valueOf();
+
   date.setMonth(0, 1);
-  if (date.getDay() !== 4) date.setMonth(0, 1 + ((4 - date.getDay() + 7) % 7));
+
+  if (date.getDay() !== 4) {
+    date.setMonth(0, 1 + ((4 - date.getDay() + 7) % 7));
+  }
+
   return 1 + Math.ceil((firstThursday - date.valueOf()) / 604800000);
 }
 

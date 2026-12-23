@@ -1,20 +1,22 @@
 import { CircleXIcon, CompassIcon, PlusIcon, QuoteIcon } from 'lucide-react';
-import { navigate } from 'wouter/use-hash-location';
 import { toast } from 'sonner';
+import { navigate } from 'wouter/use-hash-location';
+
+import { Textarea } from '@/components/settings/controls/textarea';
+import { Header } from '@/components/settings/header';
+import { Action, Content, Row } from '@/components/settings/settings-item';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
-import { Textarea } from '@/components/settings/controls/textarea';
-import { Action, Content, Row } from '@/components/settings/settings-item';
-import { Header } from '@/components/settings/header';
-import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
+import { setSetting, useSetting } from '@/lib/settings';
+import { requestNewQuote, showReminder } from '@/lib/ui';
+
+import { uninstall } from '@/features/marketplace/api/uninstall';
 import { Items } from '@/features/marketplace/components/items';
 import { SuggestedPacks } from '@/features/marketplace/components/suggested-packs';
-import { setSetting, useSetting } from '@/lib/settings';
-import type { CustomQuote } from '@/features/quote/settings';
-import { requestNewQuote, showReminder } from '@/lib/ui';
-import { uninstall } from '@/features/marketplace/api/uninstall';
 import { QuoteSourceDropdown, useQuotePacks } from '@/features/quote/options/quote-controls';
+import type { CustomQuote } from '@/features/quote/settings';
+import { postEvent } from '@/features/stats/api/stats';
 
 const defaultPack = '0c8a5bdebd13';
 const field =
@@ -22,6 +24,7 @@ const field =
 
 function AddQuoteButton({ onClick }: { onClick: () => void }) {
   const t = useT();
+
   return (
     <Button type="settings" onClick={onClick} icon={<PlusIcon />} label={t('quote.settings.add')} />
   );
@@ -39,6 +42,7 @@ function CustomQuotes() {
         position === index ? { ...quote, ...changes } : quote,
       ),
     );
+
     showReminder();
   };
 
@@ -56,10 +60,12 @@ function CustomQuotes() {
           title={t('quote.settings.custom.title')}
           subtitle={t('quote.settings.custom.description')}
         />
+
         <Action>
           <AddQuoteButton onClick={addQuote} />
         </Action>
       </Row>
+
       {customQuotes.length !== 0 ? (
         <div className="flex flex-col gap-4 pb-5">
           {customQuotes.map((quote, index) => (
@@ -73,6 +79,7 @@ function CustomQuotes() {
                     <QuoteIcon className="text-[1rem] opacity-60" />
                     {t('quote.settings.title')}
                   </span>
+
                   <button
                     type="button"
                     onClick={() =>
@@ -84,6 +91,7 @@ function CustomQuotes() {
                     <CircleXIcon />
                   </button>
                 </div>
+
                 <div className="flex w-full flex-col gap-2">
                   <Textarea
                     value={quote.quote}
@@ -93,10 +101,12 @@ function CustomQuotes() {
                     className={`${field} min-h-20 resize-y! rounded-[8px]! border-black/10! bg-background! px-3.5! py-3! text-[1rem]! leading-[1.6]! focus:border-[#ff5c25]! dark:border-white/10!`}
                   />
                 </div>
+
                 <div className="flex w-full flex-col gap-2">
                   <label className="block text-[16px] text-glass-foreground">
                     {t('quote.settings.author')}
                   </label>
+
                   <input
                     type="text"
                     value={quote.author}
@@ -125,6 +135,7 @@ function CustomQuotes() {
 function QuotePacks() {
   const t = useT();
   const quotePacks = useQuotePacks();
+
   const totalQuotes = quotePacks.reduce((total, pack) => total + (pack.quotes?.length || 0), 0);
 
   const removePack = (type: string, name: string) => {
@@ -142,7 +153,9 @@ function QuotePacks() {
     postEvent('marketplace', 'Uninstall');
   };
 
-  if (quotePacks.length === 0) return null;
+  if (quotePacks.length === 0) {
+    return null;
+  }
 
   return (
     <>
@@ -151,6 +164,7 @@ function QuotePacks() {
           title={t('quote.settings.installed_packs')}
           subtitle={`${t('background.settings.source.pack_count', { count: quotePacks.length })} • ${t('quote.settings.quote_count', { count: totalQuotes })}`}
         />
+
         <Action>
           <Button
             type="settings"
@@ -160,6 +174,7 @@ function QuotePacks() {
           />
         </Action>
       </Row>
+
       <Items
         items={quotePacks}
         isAdded
@@ -173,6 +188,7 @@ function QuotePacks() {
         viewType="grid"
         showChips={false}
       />
+
       <SuggestedPacks category="quote_packs" />
     </>
   );
@@ -189,15 +205,18 @@ export function QuoteSource() {
         secondaryTitle={t('background.settings.source.title')}
         report={false}
       />
+
       <Row final>
         <Content
           title={t('background.settings.source.title')}
           subtitle={t('quote.settings.source.description')}
         />
+
         <Action>
           <QuoteSourceDropdown />
         </Action>
       </Row>
+
       {quoteType === 'custom' && <CustomQuotes />}
       {quoteType === 'quote_pack' && <QuotePacks />}
     </>

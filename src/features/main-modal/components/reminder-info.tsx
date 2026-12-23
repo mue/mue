@@ -1,18 +1,24 @@
 import { RefreshCwIcon, XIcon } from 'lucide-react';
+
 import { useT } from '@/lib/i18n';
 
 export function ReminderInfo({ visible, onHide }: { visible: boolean; onHide: () => void }) {
   const t = useT();
-  if (!visible) return null;
+
+  if (!visible) {
+    return null;
+  }
 
   return (
     <div className="flex shrink-0 flex-row items-center gap-3 border-0 border-b border-solid border-modal-active bg-modal-secondary px-4 py-2.5">
       <span className="text-[24px] font-semibold whitespace-nowrap text-glass-foreground">
         {t('settings.reminder.title')}
       </span>
+
       <span className="flex-1 text-[16px] text-glass-muted opacity-70">
         {t('settings.reminder.message')}
       </span>
+
       <button
         type="button"
         onClick={() => window.location.reload()}
@@ -21,6 +27,7 @@ export function ReminderInfo({ visible, onHide }: { visible: boolean; onHide: ()
         <RefreshCwIcon />
         {t('app.tab_error.refresh')}
       </button>
+
       <button
         type="button"
         onClick={onHide}

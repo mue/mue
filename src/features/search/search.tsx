@@ -1,11 +1,12 @@
-import { useEffect, useRef, type FormEvent, type ReactNode } from 'react';
 import { MicIcon, SearchIcon } from 'lucide-react';
+import { useEffect, useRef, type FormEvent, type ReactNode } from 'react';
 import { browser } from 'wxt/browser';
 
-import { postEvent } from '@/features/stats/api/stats';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+
+import { postEvent } from '@/features/stats/api/stats';
 
 type SpeechRecognitionResultEvent = { results: { 0: { 0: { transcript: string } } } };
 type SpeechRecognition = {
@@ -18,7 +19,11 @@ function search(text: string) {
   const fallback = () => {
     window.location.href = `https://www.google.com/search?q=${encodeURIComponent(text)}`;
   };
-  if (!browser?.search?.query) return fallback();
+
+  if (!browser?.search?.query) {
+    return fallback();
+  }
+
   browser.search.query({ text, disposition: 'CURRENT_TAB' }).catch((error) => {
     console.error('Search API error:', error);
     fallback();
@@ -37,6 +42,7 @@ function IconButton({
           {children}
         </button>
       </TooltipTrigger>
+
       <TooltipContent>{label}</TooltipContent>
     </Tooltip>
   );
@@ -46,11 +52,15 @@ export function Search({ preview = false }: { preview?: boolean }) {
   const t = useT();
   const voiceSearch = useSetting('search.voice');
   const searchFocus = useSetting('search.focus');
+
   const plain = useSetting('app.widgetStyle') === 'legacy';
+
   const input = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (searchFocus && !preview) input.current?.focus();
+    if (searchFocus && !preview) {
+      input.current?.focus();
+    }
   }, [searchFocus, preview]);
 
   const buttonClass = plain ? 'glass-button-plain' : 'glass-button';
@@ -65,18 +75,28 @@ export function Search({ preview = false }: { preview?: boolean }) {
     const Recognition = (
       window as unknown as { webkitSpeechRecognition: new () => SpeechRecognition }
     ).webkitSpeechRecognition;
+
     const recognition = new Recognition();
+
     recognition.onresult = (event) => {
-      if (input.current) input.current.value = event.results[0][0].transcript;
+      if (input.current) {
+        input.current.value = event.results[0][0].transcript;
+      }
     };
+
     recognition.onend = () => {
       const text = input.current?.value;
-      if (!text) return;
+
+      if (!text) {
+        return;
+      }
+
       setTimeout(() => {
         postEvent('feature', 'Voice search');
         search(text);
       }, 1000);
     };
+
     recognition.start();
   };
 
@@ -95,6 +115,7 @@ export function Search({ preview = false }: { preview?: boolean }) {
             </IconButton>
           )}
         </div>
+
         <form onSubmit={submit} className="flex flex-row justify-start rounded-xl">
           <div className="mt-px mr-2.5 flex gap-2.5">
             <IconButton
@@ -106,6 +127,7 @@ export function Search({ preview = false }: { preview?: boolean }) {
               <SearchIcon />
             </IconButton>
           </div>
+
           <input
             ref={input}
             type="text"

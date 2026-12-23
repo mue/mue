@@ -1,6 +1,6 @@
-import type { ChangeEvent } from 'react';
-import { SearchIcon } from 'lucide-react';
 import { cn } from 'cn';
+import { SearchIcon } from 'lucide-react';
+import type { ChangeEvent } from 'react';
 
 type Props = {
   value: string;
@@ -24,6 +24,7 @@ export function SearchInput({ value, onChange, placeholder, fullWidth, compact }
           compact ? 'w-5 text-[18px]!' : 'text-[1.25rem]!',
         )}
       />
+
       <input
         type="text"
         value={value}

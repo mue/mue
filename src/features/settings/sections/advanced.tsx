@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import {
   BlocksIcon,
   ChartPieIcon,
@@ -8,27 +7,30 @@ import {
   RotateCcwIcon,
   UploadIcon,
 } from 'lucide-react';
-import { Modal } from '@/components/ui/modal';
-import { Button } from '@/components/ui/button';
+import { useState } from 'react';
+import { useStore } from 'zustand';
+
+import { emptyItems } from '@/components/classes';
 import { ResetModal } from '@/components/modals/reset-modal';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { FileUpload } from '@/components/settings/controls/file-upload';
 import { Switch } from '@/components/settings/controls/switch';
 import { Text } from '@/components/settings/controls/text';
-import { Action, Content, Row } from '@/components/settings/settings-item';
 import { Header } from '@/components/settings/header';
 import { Section } from '@/components/settings/section';
+import { Action, Content, Row } from '@/components/settings/settings-item';
+import { Button } from '@/components/ui/button';
+import { EmptyState } from '@/components/ui/empty-state';
+import { Modal } from '@/components/ui/modal';
 import { useT } from '@/lib/i18n';
-import { CustomWidgetSettings } from '@/features/widgets/custom-widget-settings';
-import timezones from '@/features/time/timezones.json';
-import { useStore } from 'zustand';
 import { isExtension } from '@/lib/storage/backend';
 import { uiStore } from '@/lib/ui';
+
 import { exportSettings } from '@/features/settings/api/export';
 import { importSettings } from '@/features/settings/api/import';
-import { emptyItems } from '@/components/classes';
-import { EmptyState } from '@/components/ui/empty-state';
 import type { SectionProps } from '@/features/settings/settings';
+import timezones from '@/features/time/timezones.json';
+import { CustomWidgetSettings } from '@/features/widgets/custom-widget-settings';
 
 const widgetSection = 'widgets.settings';
 
@@ -54,25 +56,30 @@ function DataSection() {
           title={t('settings.advanced.data.title')}
           subtitle={t('settings.advanced.data.details')}
         />
+
         <div className="grid grid-cols-2 gap-5 [&_button]:px-2.5 [&_button]:py-[5px] [&>:first-child]:col-span-2">
           <Button
             onClick={() => setResetting(true)}
             icon={<RotateCcwIcon />}
             label={t('common.actions.reset')}
           />
+
           <Button
             onClick={() => exportSettings()}
             icon={<DownloadIcon />}
             label={t('common.actions.export')}
           />
+
           <Button
             onClick={() => document.getElementById('file-input')?.click()}
             icon={<UploadIcon />}
             label={t('common.actions.import')}
           />
         </div>
+
         <FileUpload id="file-input" accept="application/json" onLoad={importSettings} />
       </Row>
+
       <Modal
         open={resetting}
         onClose={() => setResetting(false)}
@@ -90,6 +97,7 @@ export function AdvancedOptions({
   sectionName,
 }: SectionProps) {
   const t = useT();
+
   const sub = {
     data: { title: 'settings.advanced.data.title' as const, content: <DataSection /> },
     customcss: {
@@ -100,6 +108,7 @@ export function AdvancedOptions({
             title={t('settings.advanced.custom_css.title')}
             subtitle={t('settings.advanced.custom_css.description')}
           />
+
           <Action>
             <Text name="app.customCss" textarea customcss />
           </Action>
@@ -123,58 +132,69 @@ export function AdvancedOptions({
   return (
     <>
       <Header title={t('settings.advanced.title')} report={false} />
+
       <Section
         title={t('settings.advanced.data.title')}
         subtitle={t('settings.advanced.data.description')}
         onClick={open('data')}
         icon={<ChartPieIcon />}
       />
+
       <Section
         title={t('settings.advanced.custom_css.title')}
         subtitle={t('settings.advanced.custom_css.description')}
         onClick={open('customcss')}
         icon={<CodeIcon />}
       />
+
       <Section
         title={t('widgets.settings.title')}
         subtitle={t('widgets.settings.description')}
         onClick={open('customwidget')}
         icon={<BlocksIcon />}
       />
+
       {isExtension && (
         <Row>
           <Content
             title={t('settings.advanced.sync.title')}
             subtitle={t('settings.advanced.sync.description')}
           />
+
           <Action>
             <Switch name="app.sync" element=".other" />
           </Action>
         </Row>
       )}
+
       <Row>
         <Content
           title={t('settings.advanced.offline_mode.title')}
           subtitle={t('settings.advanced.offline_mode.description')}
         />
+
         <Action>
           <Switch name="app.offlineMode" element=".other" />
         </Action>
       </Row>
+
       <Row>
         <Content
           title={t('settings.advanced.marketplace_img_proxy.title')}
           subtitle={t('settings.advanced.marketplace_img_proxy.description')}
         />
+
         <Action>
           <Switch name="app.imageProxy" element=".other" />
         </Action>
       </Row>
+
       <Row>
         <Content
           title={t('settings.advanced.timezone.title')}
           subtitle={t('settings.advanced.timezone.description')}
         />
+
         <Action>
           <Dropdown
             label={t('settings.advanced.timezone.title')}
@@ -190,20 +210,24 @@ export function AdvancedOptions({
           />
         </Action>
       </Row>
+
       <Row>
         <Content
           title={t('settings.advanced.tab_name.title')}
           subtitle={t('settings.advanced.tab_name.description')}
         />
+
         <Action>
           <Text name="app.tabName" placeholder={t('app.tab_name')} />
         </Action>
       </Row>
+
       <Row final>
         <Content
           title={t('settings.experimental.title')}
           subtitle={t('settings.advanced.experimental_warning')}
         />
+
         <Action>
           <Switch
             name="experimental.enabled"

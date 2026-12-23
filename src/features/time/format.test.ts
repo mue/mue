@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import {
   clockParts,
   clockText,
@@ -9,8 +10,9 @@ import {
 } from '@/features/time/format';
 
 const at = (iso: string) => new Date(iso);
-const clock = (iso: string, timeformat: string, zero = true, seconds = false) =>
-  clockText(clockParts(at(iso), { timeformat, zero, seconds }));
+const clock = (iso: string, timeformat: string, zero = true, seconds = false) => {
+  return clockText(clockParts(at(iso), { timeformat, zero, seconds }));
+};
 
 describe('clock', () => {
   it('formats 24 hour time', () => {
@@ -23,10 +25,12 @@ describe('clock', () => {
     expect(clock('2026-03-10T00:30', 'twelvehour', false)).toBe('12:30');
     expect(clock('2026-03-10T12:30', 'twelvehour', false)).toBe('12:30');
     expect(clock('2026-03-10T13:30', 'twelvehour')).toBe('01:30');
+
     expect(
       clockParts(at('2026-03-10T11:59'), { timeformat: 'twelvehour', zero: true, seconds: false })
         .ampm,
     ).toBe('AM');
+
     expect(
       clockParts(at('2026-03-10T12:00'), { timeformat: 'twelvehour', zero: true, seconds: false })
         .ampm,
@@ -50,21 +54,27 @@ describe('date', () => {
   it('formats short dates in every order and separator', () => {
     expect(dateText(day, short, 'en-GB')).toBe('07.03.2026');
     expect(dateText(day, { ...short, datezero: false }, 'en-GB')).toBe('7.3.2026');
+
     expect(dateText(day, { ...short, dateFormat: 'MDY', shortFormat: 'slashes' }, 'en-GB')).toBe(
       '03/07/2026',
     );
+
     expect(dateText(day, { ...short, dateFormat: 'YMD', shortFormat: 'gaps' }, 'en-GB')).toBe(
       '2026 - 03 - 07',
     );
+
     expect(dateText(day, { ...short, shortFormat: 'dash' }, 'en-GB')).toBe('07-03-2026');
   });
 
   it('formats long dates', () => {
     const long = { ...short, dateType: 'long' };
+
     expect(dateText(day, long, 'en-GB')).toBe('7 March 2026');
+
     expect(dateText(day, { ...long, datenth: true, dayofweek: true }, 'en-GB')).toBe(
       '7th March 2026, Saturday',
     );
+
     expect(dateText(day, { ...long, longFormat: 'MDY' }, 'en-GB')).toBe('March 7, 2026');
     expect(dateText(day, { ...long, longFormat: 'YMD' }, 'en-GB')).toBe('2026 March 7');
   });

@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import {
   ArrowUpRightIcon,
   FolderOpenIcon,
@@ -7,11 +6,14 @@ import {
   UserIcon,
   XIcon,
 } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { navigate } from 'wouter/use-hash-location';
+
 import { Button } from '@/components/ui/button';
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
+
 import type { QuoteData } from '@/features/quote/api/quote-loader';
 
 const link =
@@ -31,10 +33,12 @@ function InfoRow({
       <div className="flex items-center justify-center rounded-full bg-modal p-2 text-[1.2rem] text-glass-foreground">
         {icon}
       </div>
+
       <div className="flex flex-1 flex-col gap-1">
         <span className="text-[0.75rem] font-semibold tracking-[0.5px] text-glass-muted uppercase">
           {label}
         </span>
+
         <span className="text-[0.95rem] text-glass-foreground capitalize">{children}</span>
       </div>
     </div>
@@ -47,6 +51,7 @@ export default function QuoteInfoModal({ modalClose, quoteData }: Props) {
   const t = useT();
   const quoteType = useSetting('quote.type');
   const offline = useSetting('app.offlineMode');
+
   const kind = offline
     ? 'offline'
     : quoteType === 'custom'
@@ -54,6 +59,7 @@ export default function QuoteInfoModal({ modalClose, quoteData }: Props) {
       : quoteType === 'quote_pack'
         ? 'pack'
         : 'unknown';
+
   const source =
     kind === 'pack' && quoteData.packName
       ? quoteData.packName
@@ -68,6 +74,7 @@ export default function QuoteInfoModal({ modalClose, quoteData }: Props) {
     <div className="flex w-[550px] flex-col gap-[15px] bg-modal-secondary p-[15px]">
       <div className="flex items-center justify-between">
         <h4 className="m-0 cursor-pointer text-[1.25rem]">{t('quote.widget.info.title')}</h4>
+
         <Hint label={t('welcome.buttons.close')}>
           <div className="relative grid">
             <button
@@ -81,12 +88,14 @@ export default function QuoteInfoModal({ modalClose, quoteData }: Props) {
           </div>
         </Hint>
       </div>
+
       <div className="grid grid-cols-1 gap-6 py-4">
         {(quoteData.authorimg || quoteData.authorOccupation) && (
           <div className="flex items-start gap-4 rounded-[8px] border border-solid border-[rgb(255_152_0/30%)] bg-[rgb(255_152_0/10%)] p-4">
             <div className="shrink-0 text-[1.5rem] text-[#ff9800]">
               <TriangleAlertIcon />
             </div>
+
             <div className="flex-1 wrap-break-word">
               <p className="m-0 text-[0.9rem] leading-[1.5] text-glass-foreground">
                 {t('quote.widget.info.warning')}
@@ -94,15 +103,18 @@ export default function QuoteInfoModal({ modalClose, quoteData }: Props) {
             </div>
           </div>
         )}
+
         <div className="grid grid-cols-2 gap-3">
           <InfoRow icon={<ShapesIcon />} label={t('quote.widget.info.type.title')}>
             {t(`quote.widget.info.type.options.${kind}`)}
           </InfoRow>
+
           {quoteData.realAuthor && quoteData.realAuthor !== quoteData.author && (
             <InfoRow icon={<UserIcon />} label={t('quote.widget.info.original_author')}>
               {quoteData.realAuthor}
             </InfoRow>
           )}
+
           <InfoRow icon={<FolderOpenIcon />} label={t('quote.widget.info.source.title')}>
             {quoteData.packId ? (
               <button
@@ -117,11 +129,13 @@ export default function QuoteInfoModal({ modalClose, quoteData }: Props) {
               source
             )}
           </InfoRow>
+
           {quoteData.authorOccupation && quoteData.authorOccupation !== 'Unknown' && (
             <InfoRow icon={<UserIcon />} label={t('quote.widget.info.occupation')}>
               {quoteData.authorOccupation}
             </InfoRow>
           )}
+
           {quoteData.authorlink && (
             <InfoRow icon={<FolderOpenIcon />} label={t('quote.widget.info.wikipedia')}>
               <a
@@ -136,6 +150,7 @@ export default function QuoteInfoModal({ modalClose, quoteData }: Props) {
             </InfoRow>
           )}
         </div>
+
         <div className="flex justify-end border-0 border-t border-solid border-modal-active pt-4">
           <Button type="settings" onClick={modalClose} label={t('welcome.buttons.close')} />
         </div>

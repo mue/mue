@@ -1,8 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { resetStorage } from '@/lib/storage/persisted';
+
 import { buildPhotoPool, refreshAPIPackCache } from '@/features/background/api/photo-pack-api';
 import { backgroundState } from '@/features/background/state';
 import { updateLibrary } from '@/features/marketplace/library';
-import { resetStorage } from '@/lib/storage/persisted';
 
 beforeEach(() => {
   resetStorage();
@@ -25,6 +27,7 @@ describe('buildPhotoPool', () => {
       ],
       enabled: { off: false },
     });
+
     backgroundState.setState({
       packCache: { api: { photos: [{ url: { default: 'b' } }], fetchedAt: Date.now() } },
     });
@@ -43,7 +46,9 @@ describe('refreshAPIPackCache', () => {
         { id: 'p', name: 'P', type: 'photos', api_enabled: true, api_endpoint: 'https://x.test/r' },
       ],
     });
+
     let call = 0;
+
     vi.stubGlobal(
       'fetch',
       vi.fn(() =>
@@ -54,6 +59,7 @@ describe('refreshAPIPackCache', () => {
     );
 
     expect(await refreshAPIPackCache('p')).toBe(true);
+
     expect(
       backgroundState
         .getState()

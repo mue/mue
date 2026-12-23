@@ -6,8 +6,10 @@ export const OPENSTREETMAP_URL = 'https://www.openstreetmap.org';
 export const MARKETPLACE_URL = 'https://muetab.com/marketplace';
 export const CHANGELOG_URL = 'https://muetab.com/blog/changelog';
 export const PRIVACY_URL = 'https://muetab.com/privacy';
+
 export const BUG_REPORT =
   'https://github.com/mue/mue/issues/new?assignees=&labels=bug&projects=&template=issue_report.yml&title=%5BBug%5D+Insert+issue+name+here';
+
 export const SENTRY_DSN =
   'https://430352fd4b174d688ebd82fc85c22c58@o1217438.ingest.sentry.io/6359480';
 

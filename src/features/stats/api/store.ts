@@ -1,4 +1,5 @@
 import { createPersistedStore } from '@/lib/storage/persisted';
+
 import type { StatsProgress } from '@/features/stats/api/progress';
 
 export type StatsData = {

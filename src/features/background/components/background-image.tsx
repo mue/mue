@@ -1,11 +1,13 @@
+import { cn } from 'cn';
 import { useEffect, useState, type Ref } from 'react';
 import { navigate } from 'wouter/use-hash-location';
-import { cn } from 'cn';
+
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
+
 import { getAllBackgrounds } from '@/features/background/api/custom-background-db';
-import type { PhotoInfo } from '@/features/background/media/transition';
 import PhotoInformation from '@/features/background/components/photo-information';
+import type { PhotoInfo } from '@/features/background/media/transition';
 
 type Props = {
   ref: Ref<HTMLDivElement>;
@@ -15,18 +17,28 @@ type Props = {
 
 export function BackgroundImage({ ref, hidden, photoInfo }: Props) {
   const t = useT();
+
   const custom = useSetting('background.type') === 'custom';
+
   const [empty, setEmpty] = useState(false);
 
   useEffect(() => {
-    if (!custom) return;
+    if (!custom) {
+      return;
+    }
+
     let current = true;
+
     getAllBackgrounds()
       .then((backgrounds: unknown[] | null) => current && setEmpty(!backgrounds?.length))
       .catch((error: unknown) => {
         console.error('Failed to load custom backgrounds:', error);
-        if (current) setEmpty(true);
+
+        if (current) {
+          setEmpty(true);
+        }
       });
+
     return () => {
       current = false;
     };
@@ -42,12 +54,15 @@ export function BackgroundImage({ ref, hidden, photoInfo }: Props) {
           hidden && 'hidden!',
         )}
       />
+
       {custom && empty && (
         <div className="absolute bottom-5 left-5 z-1 rounded-[10px] bg-black/60 px-[30px] py-5 text-white">
           <h2 className="m-0 mb-2.5 text-[20px]">{t('background.widget.no_images.title')}</h2>
+
           <p className="m-0 mb-[15px] text-[14px] opacity-90">
             {t('background.widget.no_images.description')}
           </p>
+
           <button
             className="cursor-pointer rounded-[5px] border border-white/30 bg-white/20 px-5 py-2.5 text-[14px] font-medium text-white transition-all duration-200 hover:bg-white/30"
             onClick={() => navigate('/settings/background/source')}
@@ -56,6 +71,7 @@ export function BackgroundImage({ ref, hidden, photoInfo }: Props) {
           </button>
         </div>
       )}
+
       {photoInfo?.credit && !hidden && <PhotoInformation info={photoInfo} />}
     </>
   );

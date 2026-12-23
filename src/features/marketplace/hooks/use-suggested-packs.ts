@@ -1,9 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
+
 import { API_URL } from '@/config/constants';
-import type { MarketplaceItem } from '@/features/marketplace/types';
-import { useInstalled } from '@/features/marketplace/library';
-import { useSetting } from '@/lib/settings';
 import { fetchJSON } from '@/lib/query';
+import { useSetting } from '@/lib/settings';
+
+import { useInstalled } from '@/features/marketplace/library';
+import type { MarketplaceItem } from '@/features/marketplace/types';
 
 export function useSuggestedPacks(category: string, limit = 4, minToShow = 2) {
   const offline = useSetting('app.offlineMode');
@@ -19,8 +21,12 @@ export function useSuggestedPacks(category: string, limit = 4, minToShow = 2) {
     enabled: !offline,
   });
 
-  if (!trending) return null;
+  if (!trending) {
+    return null;
+  }
+
   const ids = new Set(installed.map((item) => item.id));
   const available = trending.filter((item) => !ids.has(item.id));
+
   return available.length >= minToShow ? available.slice(0, limit) : null;
 }

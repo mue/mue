@@ -1,8 +1,9 @@
 import { Checkbox } from '@/components/settings/controls/checkbox';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Action, Content, Row } from '@/components/settings/settings-item';
-import { useT } from '@/lib/i18n';
 import { FREQUENCY_OPTIONS } from '@/lib/frequency-manager';
+import { useT } from '@/lib/i18n';
+
 import { backgroundState } from '@/features/background/state';
 
 export function DisplaySettings({ usingImage }: { usingImage: boolean }) {
@@ -15,6 +16,7 @@ export function DisplaySettings({ usingImage }: { usingImage: boolean }) {
           title={t('background.settings.frequency.title')}
           subtitle={t('background.settings.frequency.description')}
         />
+
         <Action>
           <Dropdown
             name="background.frequency"
@@ -27,11 +29,13 @@ export function DisplaySettings({ usingImage }: { usingImage: boolean }) {
           />
         </Action>
       </Row>
+
       <Row final>
         <Content
           title={t('background.settings.display.title')}
           subtitle={t('background.settings.display.description')}
         />
+
         <Action>
           <Checkbox
             name="background.transition"
@@ -39,17 +43,20 @@ export function DisplaySettings({ usingImage }: { usingImage: boolean }) {
             element=".other"
             disabled={!usingImage}
           />
+
           <Checkbox
             name="background.photoInformation"
             text={t('background.settings.photo_information')}
             element=".other"
           />
+
           <Checkbox
             name="background.photoMap"
             text={t('background.settings.show_map')}
             element=".other"
             disabled={!usingImage}
           />
+
           <Checkbox
             name="background.mapCrosshair"
             text={t('background.settings.map_crosshair')}

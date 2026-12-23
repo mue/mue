@@ -1,16 +1,18 @@
-import { useState, type MouseEvent } from 'react';
-import { CircleCheckIcon, FileUpIcon, PlusIcon, SettingsIcon, XIcon } from 'lucide-react';
-import placeholderIcon from '@/assets/icons/marketplace-placeholder.png';
 import { cn } from 'cn';
+import { CircleCheckIcon, FileUpIcon, PlusIcon, SettingsIcon, XIcon } from 'lucide-react';
+import { useState, type MouseEvent } from 'react';
+
+import placeholderIcon from '@/assets/icons/marketplace-placeholder.png';
+import { Switch } from '@/components/settings/controls/switch';
 import { Button } from '@/components/ui/button';
 import { Hint } from '@/components/ui/hint';
-import { Switch } from '@/components/settings/controls/switch';
 import { useT } from '@/lib/i18n';
+
 import { refreshAPIPackCache } from '@/features/background/api/photo-pack-api';
 import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
 import { ItemSettingsModal } from '@/features/marketplace/components/item-settings-modal';
-import { typeKeys, type MarketplaceItem } from '@/features/marketplace/types';
 import { getLibrary, updateLibrary, useLibrary } from '@/features/marketplace/library';
+import { typeKeys, type MarketplaceItem } from '@/features/marketplace/types';
 
 export type CardProps = {
   item: MarketplaceItem;
@@ -26,9 +28,16 @@ export type CardProps = {
 };
 
 const initials = (name?: string) => {
-  if (!name) return '??';
+  if (!name) {
+    return '??';
+  }
+
   const words = name.split(' ');
-  if (words.length === 1) return name.substring(0, 2).toUpperCase();
+
+  if (words.length === 1) {
+    return name.substring(0, 2).toUpperCase();
+  }
+
   return words
     .slice(0, 2)
     .map((word) => word[0])
@@ -38,6 +47,7 @@ const initials = (name?: string) => {
 
 const chip =
   'rounded-[150px] border border-solid px-[15px] py-0.5 text-[12px] [font-weight:bolder] text-glass-muted';
+
 const icon =
   'size-[60px]! rounded-[12px] bg-modal-active object-cover! transition-all duration-500';
 
@@ -54,19 +64,26 @@ export function ItemCard({
   showChips,
 }: CardProps) {
   const t = useT();
+
   const sideloaded = item.sideload === true;
   const packId = item.id || item.name;
   const photoPack = item.type === 'photos' || item.type === 'photo_packs';
   const hasSettings = photoPack && !!item.settings_schema?.length;
+
   const enabled = useLibrary((library) => library.enabled[packId] !== false);
+
   const [settingsOpen, setSettingsOpen] = useState(false);
+
   const name = item.display_name || item.name;
   const collection = item.in_collections?.[0];
 
   const toggle = async (next: boolean) => {
     updateLibrary({ enabled: { ...getLibrary().enabled, [packId]: next } });
     onTogglePack?.(packId, next);
-    if (next && item.type === 'photos' && item.api_enabled) await refreshAPIPackCache(packId);
+
+    if (next && item.type === 'photos' && item.api_enabled) {
+      await refreshAPIPackCache(packId);
+    }
   };
 
   const stop =
@@ -91,6 +108,7 @@ export function ItemCard({
           <Switch header text={name} value={enabled} onChange={toggle} />
         </div>
       )}
+
       {sideloaded && (
         <Hint label={t('marketplace.library.sideload.title')}>
           <div className={cn('absolute top-3 z-2 grid', isAdded ? 'right-12' : 'right-3')}>
@@ -100,11 +118,13 @@ export function ItemCard({
           </div>
         </Hint>
       )}
+
       {isInstalled && item.colour && !sideloaded && !isAdded && (
         <div className="pointer-events-none absolute top-3 right-3 z-2 flex size-8 items-center justify-center rounded-full border-2 border-solid border-white/40 text-[20px] text-white shadow-[0_2px_6px_rgb(0_0_0/30%)] will-change-transform group-hover/item:scale-105">
           <CircleCheckIcon />
         </div>
       )}
+
       {!isInstalled && onInstall && !isAdded && (
         <button
           type="button"
@@ -115,6 +135,7 @@ export function ItemCard({
           <PlusIcon size={22} />
         </button>
       )}
+
       {item.icon_url ? (
         <img
           className={cn(icon, 'shrink-0')}
@@ -136,6 +157,7 @@ export function ItemCard({
           {initials(name)}
         </div>
       )}
+
       <div className="z-1 flex w-full flex-col items-start group-data-[view=list]/items:flex-1 group-data-[view=list]/items:flex-row group-data-[view=list]/items:items-center group-data-[view=list]/items:justify-between group-data-[view=list]/items:gap-[15px]">
         <span
           className={cn(
@@ -145,11 +167,13 @@ export function ItemCard({
         >
           {name}
         </span>
+
         {!isCurator && (
           <span className="text-[14px] text-glass-muted group-data-[view=list]/items:text-[13px]">
             {t('marketplace.by', { author: item.author ?? '' })}
           </span>
         )}
+
         {showChips && (
           <div className="mt-5 flex flex-row flex-wrap gap-2 group-data-[view=list]/items:ms-auto group-data-[view=list]/items:mt-0">
             {item.type && (
@@ -159,6 +183,7 @@ export function ItemCard({
                   : item.type}
               </span>
             )}
+
             {collection && !onCollection && !isAdded && (
               <span className={cn(chip, 'border-[rgb(209_213_219/40%)] bg-white/15')}>
                 {collection.display_name || collection.name}
@@ -166,6 +191,7 @@ export function ItemCard({
             )}
           </div>
         )}
+
         {isAdded && onUninstall && (
           <div className="mt-6 flex w-full gap-2">
             {hasSettings && (
@@ -176,6 +202,7 @@ export function ItemCard({
                 style={{ flex: 1 }}
               />
             )}
+
             <Button
               type="settings"
               onClick={stop(() => onUninstall(item.type, item.name))}
@@ -185,6 +212,7 @@ export function ItemCard({
           </div>
         )}
       </div>
+
       {isAdded && hasSettings && (
         <ItemSettingsModal
           pack={item}

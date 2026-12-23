@@ -23,11 +23,15 @@ function extensionBackend(area: Browser.storage.StorageArea): StorageBackend {
         changes: Record<string, Browser.storage.StorageChange>,
         areaName: string,
       ) => {
-        if (areaName !== 'local') return;
+        if (areaName !== 'local') {
+          return;
+        }
+
         listener(
           Object.fromEntries(Object.entries(changes).map(([key, { newValue }]) => [key, newValue])),
         );
       };
+
       browser.storage.onChanged.addListener(onChanged);
       return () => browser.storage.onChanged.removeListener(onChanged);
     },
@@ -35,7 +39,10 @@ function extensionBackend(area: Browser.storage.StorageArea): StorageBackend {
 }
 
 const parse = (raw: string | null) => {
-  if (raw === null) return undefined;
+  if (raw === null) {
+    return undefined;
+  }
+
   try {
     return JSON.parse(raw) as unknown;
   } catch {
@@ -57,13 +64,20 @@ const webBackend: StorageBackend = {
         console.error(`Failed to save ${key}`, error);
       }
     }
-    for (const key of removed) localStorage.removeItem(key);
+
+    for (const key of removed) {
+      localStorage.removeItem(key);
+    }
   },
   subscribe(listener) {
     const onStorage = (event: StorageEvent) => {
-      if (event.storageArea !== localStorage || event.key === null) return;
+      if (event.storageArea !== localStorage || event.key === null) {
+        return;
+      }
+
       listener({ [event.key]: parse(event.newValue) });
     };
+
     window.addEventListener('storage', onStorage);
     return () => window.removeEventListener('storage', onStorage);
   },

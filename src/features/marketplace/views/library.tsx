@@ -1,6 +1,8 @@
 import type { ComponentProps } from 'react';
-import { TabPanel, Tabs } from '@/features/main-modal/components/tabs';
+
 import { useT } from '@/lib/i18n';
+
+import { TabPanel, Tabs } from '@/features/main-modal/components/tabs';
 import { Added } from '@/features/marketplace/views/added';
 
 type Props = Pick<ComponentProps<typeof Tabs>, 'currentTab' | 'onSectionChange'>;
@@ -13,6 +15,7 @@ function Library({ currentTab, onSectionChange }: Props) {
       <TabPanel label={t('marketplace.library.added')} name="added">
         <Added />
       </TabPanel>
+
       <TabPanel label={t('marketplace.library.create')} name="create" />
     </Tabs>
   );
