@@ -4,8 +4,7 @@ import {
   Fragment,
   isValidElement,
   useEffect,
-  useLayoutEffect,
-  useRef,
+  useDeferredValue,
   useState,
   type ReactElement,
   type ReactNode,
@@ -123,7 +122,6 @@ export function Tabs({
 
   const experimental = useSetting('experimental.enabled');
   const [query, setQuery] = useState('');
-  const content = useRef<HTMLDivElement>(null);
 
   const currentLabel = panelByName(currentName)?.label ?? first?.label;
 
@@ -151,12 +149,6 @@ export function Tabs({
   useEffect(() => announceInitial(), []);
   useEffect(() => announceLink(), [linkTarget?.name]);
 
-  useLayoutEffect(() => {
-    if (content.current) {
-      content.current.scrollTop = 0;
-    }
-  }, [currentName]);
-
   const sidebar = activeTab === TAB_TYPES.SETTINGS || activeTab === TAB_TYPES.DISCOVER;
   const toggleSidebar = () => setAppState({ sidebarCollapsed: !getAppState().sidebarCollapsed });
 
@@ -176,6 +168,9 @@ export function Tabs({
   }, [sidebar]);
 
   const activePanel = panels.find((panel) => panel.props.label === currentLabel);
+  const settledPanel = useDeferredValue(activePanel);
+  const shownPanel = persistent ? activePanel : settledPanel;
+
   const visible = panels.filter(
     ({ props: { label, name, keywords = '' } }) =>
       (name !== 'experimental' || experimental) &&
@@ -248,16 +243,13 @@ export function Tabs({
       <div className="flex min-w-0 flex-1 flex-col">
         <ReminderInfo visible={reminder} onHide={hideReminder} />
 
-        <div
-          className="modalTabContent box-border flex min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto px-8 pt-6 pb-8 [scrollbar-gutter:stable]"
-          ref={content}
-        >
-          {activePanel && (
+        <div className="modalTabContent box-border flex min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto px-8 pt-6 pb-8 [scrollbar-gutter:stable]">
+          {shownPanel && (
             <ErrorBoundary
-              key={persistent ? 'panel' : activePanel.props.name}
+              key={persistent ? 'panel' : shownPanel.props.name}
               FallbackComponent={TabError}
             >
-              {activePanel.props.children}
+              {shownPanel.props.children}
             </ErrorBoundary>
           )}
         </div>

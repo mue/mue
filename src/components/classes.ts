@@ -12,6 +12,8 @@ export const field = inputStyles;
 export const panel = panelStyles;
 export const panelRows = `${panelStyles} ${panelRowsStyles}`;
 
+export const lateFade = '[animation:fadeIn_0.2s_ease-out_0.3s_backwards]';
+
 export const emptyItems = 'grid size-full place-items-center';
 export const emptyMessage =
   'grid place-items-center gap-[5px] p-[50px] [&_button]:flex [&_button]:flex-row [&_svg]:m-[10px] [&_svg]:text-[70px]';

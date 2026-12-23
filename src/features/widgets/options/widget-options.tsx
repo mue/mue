@@ -1,51 +1,41 @@
-import { Suspense, lazy, type ComponentType } from 'react';
+import type { ComponentType } from 'react';
 
+import { lazyPage } from '@/lib/lazy-page';
 import { WidgetScope } from '@/lib/settings';
 
 import type { SectionProps } from '@/features/settings/settings';
-import { SettingsLoader } from '@/features/settings/settings-loader';
 import type { WidgetItem, WidgetType } from '@/features/widgets/settings';
 
-const components: Record<WidgetType, ComponentType<SectionProps>> = {
-  greeting: lazy(() =>
-    import('@/features/greeting/options/greeting-options').then((m) => ({
-      default: m.GreetingOptions,
-    })),
+const components = {
+  greeting: lazyPage(() =>
+    import('@/features/greeting/options/greeting-options').then((m) => m.GreetingOptions),
   ),
-  time: lazy(() =>
-    import('@/features/time/options/time-options').then((m) => ({ default: m.TimeOptions })),
+  time: lazyPage(() => import('@/features/time/options/time-options').then((m) => m.TimeOptions)),
+  date: lazyPage(() => import('@/features/time/options/date-options').then((m) => m.DateOptions)),
+  quicklinks: lazyPage(() =>
+    import('@/features/quicklinks/options/quicklinks-options').then((m) => m.QuickLinksOptions),
   ),
-  date: lazy(() =>
-    import('@/features/time/options/date-options').then((m) => ({ default: m.DateOptions })),
+  quote: lazyPage(() =>
+    import('@/features/quote/options/quote-options').then((m) => m.QuoteOptions),
   ),
-  quicklinks: lazy(() =>
-    import('@/features/quicklinks/options/quicklinks-options').then((m) => ({
-      default: m.QuickLinksOptions,
-    })),
+  message: lazyPage(() =>
+    import('@/features/message/options/message-options').then((m) => m.MessageOptions),
   ),
-  quote: lazy(() =>
-    import('@/features/quote/options/quote-options').then((m) => ({ default: m.QuoteOptions })),
+  search: lazyPage(() =>
+    import('@/features/search/options/search-options').then((m) => m.SearchOptions),
   ),
-  message: lazy(() =>
-    import('@/features/message/options/message-options').then((m) => ({
-      default: m.MessageOptions,
-    })),
+  weather: lazyPage(() =>
+    import('@/features/weather/options/weather-options').then((m) => m.WeatherOptions),
   ),
-  search: lazy(() =>
-    import('@/features/search/options/search-options').then((m) => ({ default: m.SearchOptions })),
+  group: lazyPage(() =>
+    import('@/features/widgets/options/group-options').then((m) => m.GroupOptions),
   ),
-  weather: lazy(() =>
-    import('@/features/weather/options/weather-options').then((m) => ({
-      default: m.WeatherOptions,
-    })),
+  embed: lazyPage(() =>
+    import('@/features/widgets/options/embed-options').then((m) => m.EmbedOptions),
   ),
-  group: lazy(() =>
-    import('@/features/widgets/options/group-options').then((m) => ({ default: m.GroupOptions })),
-  ),
-  embed: lazy(() =>
-    import('@/features/widgets/options/embed-options').then((m) => ({ default: m.EmbedOptions })),
-  ),
-};
+} satisfies Record<WidgetType, ComponentType<SectionProps>>;
+
+export const widgetPages = Object.values(components);
 
 type Props = {
   item: WidgetItem;
@@ -54,18 +44,16 @@ type Props = {
 };
 
 export function WidgetOptions({ item, subSection, onSubSectionChange }: Props) {
-  const Options = components[item.type];
+  const Options: ComponentType<SectionProps> = components[item.type];
 
   return (
     <WidgetScope value={item.id}>
-      <Suspense fallback={<SettingsLoader />}>
-        <Options
-          key={item.id}
-          currentSubSection={subSection}
-          onSubSectionChange={onSubSectionChange}
-          sectionName={item.type}
-        />
-      </Suspense>
+      <Options
+        key={item.id}
+        currentSubSection={subSection}
+        onSubSectionChange={onSubSectionChange}
+        sectionName={item.type}
+      />
     </WidgetScope>
   );
 }

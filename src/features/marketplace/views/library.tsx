@@ -2,6 +2,7 @@ import type { ComponentProps } from 'react';
 
 import { useT } from '@/lib/i18n';
 
+import { Page } from '@/features/main-modal/components/page';
 import { TabPanel, Tabs } from '@/features/main-modal/components/tabs';
 import { Added } from '@/features/marketplace/views/added';
 
@@ -13,9 +14,9 @@ function Library({ currentTab, onSectionChange }: Props) {
   return (
     <Tabs currentTab={currentTab} onSectionChange={onSectionChange}>
       <TabPanel label={t('marketplace.library.added')} name="added">
-        <div className="mx-auto box-border flex min-h-full w-full shrink-0 max-w-[1100px] flex-col gap-6">
+        <Page className="mx-auto box-border flex min-h-full w-full shrink-0 max-w-[1100px] flex-col gap-6">
           <Added />
-        </div>
+        </Page>
       </TabPanel>
 
       <TabPanel label={t('marketplace.library.create')} name="create" />

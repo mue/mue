@@ -134,6 +134,14 @@
   }
 }
 
+@utility page-fade {
+  animation: fadeIn 0.6s ease-out backwards;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
 @utility spinner {
   display: inline-block;
   width: 50px;

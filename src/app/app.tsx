@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 import { Toaster } from 'sonner';
 
 import { settingsStore, useSetting } from '@/lib/settings';
@@ -11,8 +11,9 @@ import { tabLoad } from '@/features/stats/api/stats';
 import { Widgets } from '@/features/widgets/widgets';
 
 function useAppSetup() {
+  useLayoutEffect(() => loadSettings(), []);
+
   useEffect(() => {
-    loadSettings();
     void installDefaultPacks();
 
     const unsubscribe = settingsStore.subscribe((state, previous) => {

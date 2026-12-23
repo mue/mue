@@ -1,22 +1,22 @@
 import { Dialog } from 'radix-ui';
-import { Suspense, lazy, useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { navigate } from 'wouter/use-hash-location';
 
 import { Modal } from '@/components/ui/modal';
 import { getAppState, setAppState } from '@/lib/app-state';
 import { shouldAutoOpenModal } from '@/lib/deep-linking';
 import { useT } from '@/lib/i18n';
+import { lazyPage } from '@/lib/lazy-page';
 import { hideReminder, requestNewBackground, setWelcomeStatus } from '@/lib/ui';
+import { whenIdle } from '@/utils/when-idle';
 
 import { useDeepLink } from '@/app/router';
 import { Navbar } from '@/features/navbar/navbar';
 import { postEvent } from '@/features/stats/api/stats';
 import { Preview } from '@/features/welcome/preview';
 
-const loadMainModal = () => import('@/features/main-modal/main-modal');
-
-const Welcome = lazy(() => import('@/features/welcome/welcome'));
-const MainModal = lazy(() => loadMainModal().then((module) => ({ default: module.default })));
+const Welcome = lazyPage(() => import('@/features/welcome/welcome').then((m) => m.default));
+const MainModal = lazyPage(() => import('@/features/main-modal/main-modal').then((m) => m.default));
 
 const closeDuration = 400;
 
@@ -48,9 +48,12 @@ export function Modals() {
   const [mainModal, setMainModal] = useState(false);
 
   useEffect(() => {
-    const idle = window.requestIdleCallback ?? ((callback: () => void) => setTimeout(callback, 1));
-
-    idle(() => void loadMainModal());
+    whenIdle(() => {
+      MainModal.preload()
+        .then(() => import('@/features/main-modal/main-modal'))
+        .then(({ preloadFirstPage }) => preloadFirstPage())
+        .catch(() => {});
+    });
   }, []);
 
   const [welcomeModal, setWelcomeModal] = useState(startsWithWelcome);

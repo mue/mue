@@ -39,7 +39,7 @@ export function Navbar({ openModal }: { openModal: (modal: string) => void }) {
     >
       <div
         className={cn(
-          'navbar flex flex-row gap-2.5 animate-in fade-in duration-[2s] [&_button]:mt-0 [&_button]:cursor-pointer',
+          'navbar flex flex-row gap-2.5 page-fade [&_button]:mt-0 [&_button]:cursor-pointer',
           hidden && revealed,
         )}
       >

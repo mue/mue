@@ -1,9 +1,10 @@
+import { cn } from 'cn';
 import { WifiOffIcon } from 'lucide-react';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { navigate, useHashLocation } from 'wouter/use-hash-location';
 import { useStore } from 'zustand';
 
-import { emptyItems, subtitleStyle } from '@/components/classes';
+import { emptyItems, lateFade, subtitleStyle } from '@/components/classes';
 import { EmptyState } from '@/components/ui/empty-state';
 import { MARKETPLACE_URL } from '@/config/constants';
 import { useOffline } from '@/hooks/use-offline';
@@ -312,7 +313,12 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
       <Lightbox img={lightbox} onClose={() => setLightbox(null)} />
 
       {loading && (
-        <div className="flex flex-col items-center gap-[15px] absolute top-[20%] left-1/2 z-10 -translate-1/2">
+        <div
+          className={cn(
+            'flex flex-col items-center gap-[15px] absolute top-[20%] left-1/2 z-10 -translate-1/2',
+            lateFade,
+          )}
+        >
           <div className="spinner" />
           <span className={subtitleStyle}>{t('app.loading')}</span>
         </div>

@@ -1,8 +1,9 @@
 import { CopyPlusIcon, Trash2Icon } from 'lucide-react';
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 
 import { useT } from '@/lib/i18n';
 
+import { SettingsLoader } from '@/features/settings/settings-loader';
 import { duplicateWidget } from '@/features/widgets/api/items';
 import { LayoutSection } from '@/features/widgets/editor/layout-section';
 import { PanelFrame, type PanelProps } from '@/features/widgets/editor/panel-frame';
@@ -39,7 +40,10 @@ export function EditorPanel({ item, ...panel }: PanelProps & { item: WidgetItem 
       ]}
     >
       {!subSection && <LayoutSection item={item} />}
-      <WidgetOptions item={item} subSection={subSection} onSubSectionChange={setSubSection} />
+
+      <Suspense fallback={<SettingsLoader />}>
+        <WidgetOptions item={item} subSection={subSection} onSubSectionChange={setSubSection} />
+      </Suspense>
     </PanelFrame>
   );
 }

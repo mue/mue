@@ -106,7 +106,7 @@ function PhotoInformation({ info }: { info: Info }) {
       ) : (
         <div
           className={cn(
-            'photoInformation glass z-99 flex max-w-[400px] min-w-[320px] flex-col overflow-hidden [animation:fadeIn_2s] motion-reduce:[animation:none]',
+            'photoInformation glass z-99 flex max-w-[400px] min-w-[320px] flex-col overflow-hidden page-fade',
             opensDown && 'flex-col-reverse',
           )}
           onPointerEnter={() => setMapReady(true)}

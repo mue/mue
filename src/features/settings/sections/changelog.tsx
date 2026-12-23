@@ -1,7 +1,8 @@
+import { cn } from 'cn';
 import { WifiOffIcon } from 'lucide-react';
 import { useRef, useState } from 'react';
 
-import { emptyItems, subtitleStyle } from '@/components/classes';
+import { emptyItems, lateFade, subtitleStyle } from '@/components/classes';
 import { EmptyState } from '@/components/ui/empty-state';
 import { CHANGELOG_URL } from '@/config/constants';
 import { useOffline } from '@/hooks/use-offline';
@@ -40,7 +41,12 @@ export function Changelog() {
   return (
     <div className="relative size-full">
       {loading && (
-        <div className="flex flex-col items-center gap-[15px] absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2">
+        <div
+          className={cn(
+            'flex flex-col items-center gap-[15px] absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2',
+            lateFade,
+          )}
+        >
           <div className="spinner" />
           <span className={subtitleStyle}>{t('app.loading')}</span>
         </div>

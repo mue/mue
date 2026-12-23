@@ -1,6 +1,6 @@
 import { generateBlurHashDataUrl } from '@/features/background/media/blur-hash';
 
-const TRANSITION = 1200;
+const TRANSITION = 700;
 
 export type PhotoInfo = {
   hidden?: boolean;
@@ -56,13 +56,10 @@ export async function showImage(
   const blob = await blobUrl(url);
   const finalUrl = blob || url;
 
-  await new Promise((resolve) => {
-    const image = new Image();
+  const image = new Image();
 
-    image.onload = resolve;
-    image.onerror = resolve;
-    image.src = finalUrl;
-  });
+  image.src = finalUrl;
+  await image.decode().catch(() => {});
 
   if (!isCurrent()) {
     return blob;
@@ -74,7 +71,7 @@ export async function showImage(
   reflow(overlay);
   overlay.style.backgroundImage = `url(${finalUrl})`;
   reflow(overlay);
-  overlay.style.transition = `opacity ${TRANSITION / 1000}s ease-in-out`;
+  overlay.style.transition = `opacity ${TRANSITION / 1000}s ease-out`;
   reflow(overlay);
   overlay.style.opacity = '1';
 

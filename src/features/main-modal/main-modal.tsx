@@ -1,18 +1,36 @@
-import { Suspense, lazy, useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
+import {
+  Suspense,
+  useDeferredValue,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentType,
+} from 'react';
 import { navigate } from 'wouter/use-hash-location';
+
+import { lazyPage } from '@/lib/lazy-page';
+import { preloadPages } from '@/lib/preload-pages';
 
 import { useDeepLink, type DeepLink } from '@/app/router';
 import { ModalLoader } from '@/features/main-modal/components/modal-loader';
 import { ModalTopBar } from '@/features/main-modal/components/modal-top-bar';
 import { TAB_TYPES } from '@/features/main-modal/tab-config';
+import { WidgetsSection } from '@/features/settings/section-pages';
 import { isEditorPath } from '@/features/widgets/editor/route';
 
 type HistoryEntry = { section: string; sectionName: string; subSection: string | null };
 type IframeCrumb = Parameters<typeof ModalTopBar>[0]['iframeBreadcrumbs'][number];
 
-const Settings = lazy(() => import('@/features/settings/settings'));
-const Library = lazy(() => import('@/features/marketplace/views/library'));
-const Discover = lazy(() => import('@/features/marketplace/views/discover'));
+const Settings = lazyPage(() => import('@/features/settings/settings').then((m) => m.default));
+const Library = lazyPage(() =>
+  import('@/features/marketplace/views/library').then((m) => m.default),
+);
+const Discover = lazyPage(() =>
+  import('@/features/marketplace/views/discover').then((m) => m.default),
+);
+
+export const preloadFirstPage = () => preloadPages([Settings, WidgetsSection]);
 
 const views = {
   [TAB_TYPES.SETTINGS]: Settings,
@@ -31,6 +49,12 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
   }
 
   const currentTab = link?.tab || lastTab;
+
+  const settledLink = useDeferredValue(link);
+  const shownLink = settledLink?.tab === link?.tab ? link : settledLink;
+  const shownTab = shownLink?.tab || lastTab;
+
+  useEffect(() => preloadPages([Settings, Library, Discover]), []);
 
   const [currentSection, setCurrentSection] = useState('');
   const [currentSectionName, setCurrentSectionName] = useState('');
@@ -154,7 +178,7 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
   };
 
   const discovering = currentTab === TAB_TYPES.DISCOVER;
-  const View = views[currentTab] ?? views[TAB_TYPES.SETTINGS]!;
+  const View = views[shownTab] ?? views[TAB_TYPES.SETTINGS]!;
 
   return (
     <div className="flex size-full flex-col overflow-hidden">
@@ -176,13 +200,13 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
       <div className="flex min-h-0 flex-1 overflow-hidden">
         <Suspense fallback={<ModalLoader currentTab={currentTab} />}>
           <View
-            key={currentTab}
+            key={shownTab}
             changeTab={changeTab}
-            deepLinkData={link}
-            currentTab={currentTab}
+            deepLinkData={shownLink}
+            currentTab={shownTab}
             onSectionChange={changeSection}
             onSubSectionChange={changeSubSection}
-            currentSubSection={currentSubSection}
+            currentSubSection={(shownTab === TAB_TYPES.SETTINGS && shownLink?.subSection) || null}
             onBreadcrumbsChange={setIframeBreadcrumbs}
           />
         </Suspense>

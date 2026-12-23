@@ -30,7 +30,7 @@ body {
     align-items: center;
     gap: 20px;
     isolation: isolate;
-    animation: fadeIn 1s;
+    animation: fadeIn 0.6s ease-out backwards;
 
     &.fade-in-widgets {
       animation: none;
@@ -117,6 +117,11 @@ body {
 }
 
 .no-animations {
+  #widgets,
+  .page-fade {
+    animation: none !important;
+  }
+
   [role='dialog'],
   button,
   svg,
