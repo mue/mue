@@ -1,45 +1,16 @@
-import { cn } from 'cn';
-import { useState } from 'react';
+import { PackTile as SharedTile } from '@mue/ui/pack-card';
 
 import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 
-const initials = (name: string) => {
-  const words = name.trim().split(/\s+/).slice(0, 2);
+type Props = { item: MarketplaceItem; className?: string; dimmed?: boolean };
 
-  return words
-    .map((word) => word.charAt(0))
-    .join('')
-    .toUpperCase();
-};
+export const packArt = ({ display_name, name, icon_url, colour }: MarketplaceItem) => ({
+  name: display_name || name,
+  src: icon_url && getProxiedImageUrl(icon_url),
+  colour: colour || undefined,
+});
 
-type Props = { item: MarketplaceItem; className?: string };
-
-export function PackIcon({ item, className }: Props) {
-  const [failed, setFailed] = useState(false);
-
-  if (item.icon_url && !failed) {
-    return (
-      <img
-        alt=""
-        draggable={false}
-        loading="lazy"
-        src={getProxiedImageUrl(item.icon_url)}
-        onError={() => setFailed(true)}
-        className={cn('shrink-0 object-cover', className)}
-      />
-    );
-  }
-
-  return (
-    <span
-      aria-hidden
-      className={cn(
-        'grid shrink-0 place-items-center bg-background font-bold text-foreground',
-        className,
-      )}
-    >
-      {initials(item.display_name || item.name)}
-    </span>
-  );
+export function PackTile({ item, className, dimmed }: Props) {
+  return <SharedTile {...packArt(item)} className={className} dimmed={dimmed} />;
 }

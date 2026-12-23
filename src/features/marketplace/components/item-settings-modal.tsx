@@ -23,7 +23,7 @@ import { useT } from '@/lib/i18n';
 import { fetchJSON } from '@/lib/query';
 
 import { forgetAPIPack, refreshAPIPackCache } from '@/features/background/api/photo-pack-api';
-import { PackIcon } from '@/features/marketplace/components/pack-icon';
+import { PackTile } from '@/features/marketplace/components/pack-icon';
 import { getLibrary, updateLibrary, type PackSettings } from '@/features/marketplace/library';
 import type { MarketplaceItem, SettingsField } from '@/features/marketplace/types';
 
@@ -159,15 +159,7 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
         )}
       >
         <div className="flex items-center gap-4">
-          <div
-            className={cn(
-              'grid size-14 shrink-0 place-items-center rounded-(--radius-panel)',
-              !pack.colour && 'bg-muted',
-            )}
-            style={pack.colour ? { backgroundColor: pack.colour } : undefined}
-          >
-            <PackIcon item={pack} className="size-9 rounded-[8px] text-[13px]" />
-          </div>
+          <PackTile item={pack} className="size-14" />
 
           <div className="flex flex-col gap-1">
             <h2 className={cn(titleStyle, 'm-0! text-[18px]!')}>{title}</h2>

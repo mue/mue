@@ -1,16 +1,16 @@
 import { IconButton } from '@mue/ui/button';
+import { PackCard, packTitleStyles } from '@mue/ui/pack-card';
 import { cn } from 'cn';
 import { FileUpIcon, PlusIcon, SettingsIcon, Trash2Icon } from 'lucide-react';
 import { useState } from 'react';
 
-import { card } from '@/components/classes';
 import { Switch } from '@/components/settings/controls/switch';
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
 
 import { refreshAPIPackCache } from '@/features/background/api/photo-pack-api';
 import { ItemSettingsModal } from '@/features/marketplace/components/item-settings-modal';
-import { PackIcon } from '@/features/marketplace/components/pack-icon';
+import { packArt, PackTile } from '@/features/marketplace/components/pack-icon';
 import {
   getLibrary,
   hasPackSettings,
@@ -88,17 +88,6 @@ export function ItemCard({
     }
   };
 
-  const cover = {
-    className: cn(
-      'grid shrink-0 place-items-center transition-[opacity,filter] duration-200',
-      item.colour
-        ? 'bg-[linear-gradient(to_bottom,rgb(255_255_255/8%),rgb(0_0_0/12%))]'
-        : 'bg-muted',
-      dimmed && 'opacity-50 grayscale',
-    ),
-    style: item.colour ? { backgroundColor: item.colour } : undefined,
-  };
-
   const title = item.sideload ? (
     <span className="flex min-w-0 items-center gap-1.5 text-[15px] leading-snug font-semibold">
       <span className="truncate">{name}</span>
@@ -114,7 +103,7 @@ export function ItemCard({
     <button
       type="button"
       onClick={() => onOpen(item)}
-      className='block max-w-full cursor-pointer truncate border-0 bg-transparent p-0 text-start text-[15px] leading-snug font-semibold text-inherit outline-none transition-colors duration-150 [font-family:inherit] group-hover/card:text-brand-ink after:absolute after:inset-0 after:rounded-(--radius-panel) after:content-[""] focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset'
+      className={cn(packTitleStyles, list && 'block max-w-full truncate')}
     >
       {name}
     </button>
@@ -160,9 +149,7 @@ export function ItemCard({
   if (list) {
     return (
       <li className="group/card relative flex items-center gap-3.5 px-4 py-3">
-        <div {...cover} className={cn(cover.className, 'size-12 rounded-(--radius-control)')}>
-          <PackIcon item={item} className="size-8 rounded-[8px] text-[12px]" />
-        </div>
+        <PackTile item={item} dimmed={dimmed} />
 
         <div className={cn('min-w-0 flex-1', dimmed && 'text-muted-foreground')}>
           {title}
@@ -187,45 +174,42 @@ export function ItemCard({
     );
   }
 
+  const addLabel = `${t('common.actions.add')}: ${name}`;
+
   return (
-    <li className={cn(card, 'flex flex-col')}>
-      <div {...cover} className={cn(cover.className, 'aspect-[4/3]')}>
-        <PackIcon
-          item={item}
-          className="size-18 rounded-[16px] text-[20px] shadow-[0_10px_28px_-10px_rgb(0_0_0/50%)] transition-transform duration-500 ease-out-expo group-hover/card:scale-105"
-        />
-      </div>
+    <li>
+      <PackCard
+        {...packArt(item)}
+        title={title}
+        byline={author}
+        caption={caption}
+        dimmed={dimmed}
+        action={
+          onInstall && (
+            <Hint label={t('common.actions.add')}>
+              <button
+                type="button"
+                aria-label={addLabel}
+                onClick={() => onInstall(item)}
+                className="grid size-9 cursor-pointer place-items-center rounded-full border-0 bg-background/90 p-0 text-[18px] text-foreground transition-colors duration-150 hover:text-brand-ink focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <PlusIcon />
+              </button>
+            </Hint>
+          )
+        }
+        footer={
+          actions && (
+            <>
+              <span className="me-auto flex">
+                <Switch label={name} value={enabled} onChange={toggle} />
+              </span>
 
-      {onInstall && (
-        <Hint label={t('common.actions.add')}>
-          <button
-            type="button"
-            aria-label={`${t('common.actions.add')}: ${name}`}
-            onClick={() => onInstall(item)}
-            className="absolute end-2.5 top-2.5 z-1 grid size-9 cursor-pointer place-items-center rounded-full border-0 bg-background/90 p-0 text-[18px] text-foreground transition-colors duration-150 hover:text-brand-ink focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <PlusIcon />
-          </button>
-        </Hint>
-      )}
-
-      <div className={cn('flex flex-1 flex-col p-4', dimmed && 'text-muted-foreground')}>
-        {title}
-        {author && (
-          <p className="m-0 mt-0.5 truncate text-[13px] text-muted-foreground">{author}</p>
-        )}
-        <p className="m-0 mt-auto truncate pt-3 text-[12px] text-muted-foreground">{caption}</p>
-      </div>
-
-      {actions && (
-        <div className="relative z-1 flex items-center gap-1 border-0 border-t border-solid border-border py-2 ps-4 pe-2">
-          <span className="me-auto flex">
-            <Switch label={name} value={enabled} onChange={toggle} />
-          </span>
-
-          {actions}
-        </div>
-      )}
+              {actions}
+            </>
+          )
+        }
+      />
 
       {settings}
     </li>
