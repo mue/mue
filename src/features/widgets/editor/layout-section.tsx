@@ -8,7 +8,14 @@ import { Button } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
 
 import { ANCHOR_NAMES, pinTo, positionOf } from '@/features/widgets/api/geometry';
-import { moveToColumn, updateWidget, useShownWidgets } from '@/features/widgets/api/items';
+import {
+  COLUMNS,
+  columnOf,
+  inColumn,
+  moveToColumn,
+  updateWidget,
+  useShownWidgets,
+} from '@/features/widgets/api/items';
 import { ANCHOR_KEYS } from '@/features/widgets/editor/anchor-keys';
 import { measureObstacles, measureWidget, screenSize } from '@/features/widgets/editor/measure';
 import { NumberField } from '@/features/widgets/editor/number-field';
@@ -21,7 +28,8 @@ export function LayoutSection({ item }: { item: WidgetItem }) {
   const shown = useShownWidgets();
   const { id, type, position, width, height } = item;
 
-  const column = shown.filter((other) => other.position === null);
+  const side = columnOf(item);
+  const column = inColumn(shown, side);
   const index = column.findIndex((other) => other.id === id);
 
   const free = () => {
@@ -42,28 +50,27 @@ export function LayoutSection({ item }: { item: WidgetItem }) {
     }
   };
 
-  const positionTitle = t('widgets.editor.position');
-
   return (
     <Group>
-      <Row title={positionTitle}>
+      <div className="flex p-2">
         <Segmented
-          label={positionTitle}
-          value={position ? 'free' : 'column'}
-          onChange={(mode) => (mode === 'free' ? free() : moveToColumn(id, Infinity))}
+          label={t('widgets.editor.position')}
+          value={position ? 'free' : side}
+          onChange={(mode) => (mode === 'free' ? free() : moveToColumn(id, Infinity, mode))}
           options={[
-            { value: 'column', label: t('widgets.editor.column') },
-            { value: 'free', label: t('widgets.editor.free') },
+            ...COLUMNS.map((value) => ({ value, label: t(`widgets.editor.anchors.${value}`) })),
+            { value: 'free' as const, label: t('widgets.editor.free') },
           ]}
+          className="w-full [&_label]:px-1.5"
         />
-      </Row>
+      </div>
 
       {!position && column.length > 1 && (
         <Row title={t('widgets.editor.order')}>
           <Button
             type="icon"
             disabled={index <= 0}
-            onClick={() => moveToColumn(id, index - 1)}
+            onClick={() => moveToColumn(id, index - 1, side)}
             icon={<ArrowUpIcon />}
             tooltipTitle={t('widgets.editor.move_up')}
           />
@@ -71,7 +78,7 @@ export function LayoutSection({ item }: { item: WidgetItem }) {
           <Button
             type="icon"
             disabled={index === column.length - 1}
-            onClick={() => moveToColumn(id, index + 1)}
+            onClick={() => moveToColumn(id, index + 1, side)}
             icon={<ArrowDownIcon />}
             tooltipTitle={t('widgets.editor.move_down')}
           />
@@ -82,7 +89,7 @@ export function LayoutSection({ item }: { item: WidgetItem }) {
         title={t('widgets.editor.anchor')}
         description={position && t(`widgets.editor.anchors.${ANCHOR_KEYS[position.anchor]}`)}
       >
-        <div className="grid grid-cols-3 gap-[3px] rounded-[10px] bg-muted p-1.5">
+        <div className="grid grid-cols-3 gap-[3px] rounded-[10px] bg-muted p-1">
           {ANCHOR_NAMES.map((anchor) => {
             const active = anchor === position?.anchor;
             const label = t(`widgets.editor.anchors.${ANCHOR_KEYS[anchor]}`);
@@ -96,7 +103,7 @@ export function LayoutSection({ item }: { item: WidgetItem }) {
                 aria-pressed={active}
                 onClick={() => pin(anchor)}
                 className={cn(
-                  'grid size-6 cursor-pointer place-items-center rounded-[6px] border-0 p-0 transition-colors duration-150 before:size-[5px] before:rounded-full before:content-[""] focus-visible:ring-2 focus-visible:ring-ring',
+                  'grid size-5 cursor-pointer place-items-center rounded-[6px] border-0 p-0 transition-colors duration-150 before:size-[5px] before:rounded-full before:content-[""] focus-visible:ring-2 focus-visible:ring-ring',
                   active
                     ? 'bg-brand before:bg-primary-foreground'
                     : 'bg-transparent before:bg-muted-foreground hover:bg-background',
@@ -108,7 +115,7 @@ export function LayoutSection({ item }: { item: WidgetItem }) {
       </Row>
 
       {position && (
-        <div className="flex gap-3 px-4 py-3">
+        <div className="flex gap-2 px-3 py-2">
           <NumberField
             label={t('widgets.editor.offset_x')}
             value={position.x}
@@ -124,7 +131,7 @@ export function LayoutSection({ item }: { item: WidgetItem }) {
       )}
 
       {WIDGET_TYPES[type].resizableWidth && (
-        <div className="flex gap-3 px-4 py-3">
+        <div className="flex gap-2 px-3 py-2">
           <NumberField
             label={t('widgets.editor.width')}
             value={width}

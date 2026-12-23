@@ -32,7 +32,7 @@ export function NumberField({ label, value, placeholder, min, onChange }: Props)
   };
 
   return (
-    <label className="flex min-w-0 flex-1 flex-col gap-1.5">
+    <label className="flex min-w-0 flex-1 flex-col gap-1">
       <span className={fieldLabel}>{label}</span>
 
       <input
@@ -42,7 +42,7 @@ export function NumberField({ label, value, placeholder, min, onChange }: Props)
         min={min}
         onChange={(event) => change(event.target.value)}
         onBlur={() => setDraft(null)}
-        className={cn(field, 'w-full')}
+        className={cn(field, 'h-8 min-h-0 w-full')}
       />
     </label>
   );

@@ -13,7 +13,7 @@ import { useT } from '@/lib/i18n';
 
 import type { SectionProps } from '@/features/settings/settings';
 import { postEvent } from '@/features/stats/api/stats';
-import { reorderWidgets, useShownWidgets } from '@/features/widgets/api/items';
+import { columnOf, reorderWidgets, useShownWidgets } from '@/features/widgets/api/items';
 import { AddWidgetGrid } from '@/features/widgets/components/add-widget-grid';
 import { ANCHOR_KEYS } from '@/features/widgets/editor/anchor-keys';
 import { editorPath } from '@/features/widgets/editor/route';
@@ -54,10 +54,12 @@ export function WidgetsSection({
     );
   }
 
-  const placement = ({ position }: WidgetItem) => {
+  const placement = (item: WidgetItem) => {
+    const { position } = item;
+
     return position
       ? `${t(`widgets.editor.anchors.${ANCHOR_KEYS[position.anchor]}`)} • ${position.x}, ${position.y}`
-      : t('widgets.editor.column');
+      : t(`widgets.editor.columns.${columnOf(item)}`);
   };
 
   return (

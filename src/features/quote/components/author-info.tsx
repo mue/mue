@@ -31,7 +31,7 @@ export function AuthorInfo({ quote, onInfo, ...actions }: AuthorProps) {
 
   return (
     <div className="author-holder flex flex-col items-center justify-center animate-in fade-in duration-1000">
-      <div className="author glass m-2.5 flex h-[70px] flex-row font-light">
+      <div className="author glass m-2.5 flex h-[70px] in-data-column:mx-0 flex-row font-light">
         {showImage && <AuthorImage quote={quote} />}
 
         <div

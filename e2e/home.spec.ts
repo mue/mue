@@ -87,7 +87,7 @@ test('adds a second clock, drags it out of the column and undoes it', async ({ p
   await toolbar.getByRole('button', { name: 'Add a widget' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Time', exact: true }).click();
   await expect(clocks).toHaveCount(2);
-  await expect(panel.getByRole('radio', { name: 'Centre column' })).toBeChecked();
+  await expect(panel.getByRole('radio', { name: 'Centre', exact: true })).toBeChecked();
 
   const box = page.getByRole('button', { name: 'Time 2', exact: true });
   const start = (await box.boundingBox())!;
@@ -100,7 +100,7 @@ test('adds a second clock, drags it out of the column and undoes it', async ({ p
 
   await expect(panel.getByRole('radio', { name: 'Free' })).toBeChecked();
   await toolbar.getByRole('button', { name: 'Undo' }).click();
-  await expect(panel.getByRole('radio', { name: 'Centre column' })).toBeChecked();
+  await expect(panel.getByRole('radio', { name: 'Centre', exact: true })).toBeChecked();
   await page.keyboard.press('Control+z');
   await expect(clocks).toHaveCount(1);
   await page.keyboard.press('Control+Shift+z');

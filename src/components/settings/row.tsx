@@ -10,10 +10,11 @@ import { useSettingActions, useSettingsChanged, type SettingPath } from '@/lib/s
 import { postEvent } from '@/features/stats/api/stats';
 
 const row =
-  'relative box-border flex min-h-15 items-center gap-x-4 gap-y-2.5 px-4 py-2.5 transition-[background-color,opacity] duration-150 first:rounded-t-[12px] last:rounded-b-[12px]';
+  'relative box-border flex min-h-15 items-center gap-x-4 gap-y-2.5 px-4 py-2.5 transition-[background-color,opacity] duration-150 first:rounded-t-[12px] last:rounded-b-[12px] in-data-compact:min-h-11 in-data-compact:gap-x-3 in-data-compact:px-3 in-data-compact:py-1.5';
 
-const rowTitle = 'text-[14px] font-medium text-foreground';
-const rowDescription = 'mt-0.5 text-[13px] leading-[1.4] text-pretty text-muted-foreground';
+const rowTitle = 'text-[14px] font-medium text-foreground in-data-compact:text-[13px]';
+const rowDescription =
+  'mt-0.5 text-[13px] leading-[1.4] text-pretty text-muted-foreground in-data-compact:text-[12px]';
 const rowIcon = 'grid w-5 shrink-0 place-items-center text-[18px] text-muted-foreground';
 
 type Props = {

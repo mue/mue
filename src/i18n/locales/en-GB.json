@@ -196,6 +196,7 @@
       "confirm": "Confirm",
       "continue": "Continue",
       "default": "Default",
+      "delete": "Delete",
       "edit": "Edit",
       "export": "Export",
       "import": "Import",
@@ -1081,12 +1082,16 @@
         "top_right": "Top right"
       },
       "automatic": "Automatic",
-      "column": "Centre column",
+      "columns": {
+        "center": "Middle column",
+        "left": "Left column",
+        "right": "Right column"
+      },
       "deselect": "Deselect widget",
       "done": "Done",
       "free": "Free",
       "height": "Height",
-      "hint": "Drag a widget to move it, or click one to edit it. Hold Alt to turn off snapping.",
+      "hint": "Drag a widget to move it, or click one to edit it. Drop it at the side or middle of the screen to stack it. Hold Alt to turn off snapping.",
       "move_down": "Move down",
       "move_up": "Move up",
       "offset_x": "Horizontal offset",

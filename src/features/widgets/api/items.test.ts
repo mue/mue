@@ -7,6 +7,7 @@ import {
   addWidget,
   duplicateWidget,
   findWidget,
+  inColumn,
   isShown,
   moveToColumn,
   removeWidget,
@@ -123,6 +124,22 @@ describe('ordering', () => {
 
     moveToColumn('quote', 3);
     expect(column()).toEqual(['search', 'greeting', 'time', 'quote']);
+  });
+
+  it('keeps a separate order for each column', () => {
+    moveToColumn('quote', 0, 'left');
+    moveToColumn('time', 0, 'left');
+
+    const ids = (side: 'left' | 'center') => {
+      const state = settingsStore.getState();
+      const shown = getSetting('widgets.items').filter((item) => isShown(state, item));
+
+      return inColumn(shown, side).map((item) => item.id);
+    };
+
+    expect(ids('left')).toEqual(['time', 'quote']);
+    expect(ids('center')).toEqual(['greeting']);
+    expect(findWidget(duplicateWidget('time'))?.column).toBe('left');
   });
 
   it('reorders shown widgets around hidden ones', () => {

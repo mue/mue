@@ -40,8 +40,8 @@ export function EditorToolbar({ undo, top, inset, hidden, showHint, onAdd }: Pro
       className={cn(
         'settings pointer-events-none fixed inset-x-0 z-100 flex items-center gap-2.5 px-4 transition-[opacity,padding] duration-200',
         top ? 'top-4 flex-col' : 'bottom-4 flex-col-reverse',
-        inset === 'left' && 'pl-[356px]',
-        inset === 'right' && 'pr-[356px]',
+        inset === 'left' && 'max-[1000px]:pl-[320px]',
+        inset === 'right' && 'max-[1000px]:pr-[320px]',
         hidden && 'opacity-0',
       )}
     >
@@ -61,13 +61,14 @@ export function EditorToolbar({ undo, top, inset, hidden, showHint, onAdd }: Pro
 
           <Popover.Portal>
             <Popover.Content
+              data-compact
               side={top ? 'bottom' : 'top'}
               sideOffset={14}
               collisionPadding={16}
               aria-label={t('widgets.settings.add')}
               className={cn(
                 surface,
-                'settings z-101 box-border w-[360px] max-w-[calc(100vw-32px)] rounded-[14px] p-3 shadow-[0_24px_60px_-20px_rgb(0_0_0/60%)] duration-150 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0',
+                'settings z-101 box-border w-[288px] max-w-[calc(100vw-32px)] rounded-[14px] p-2 shadow-[0_24px_60px_-20px_rgb(0_0_0/60%)] duration-150 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0',
               )}
             >
               <AddWidgetGrid

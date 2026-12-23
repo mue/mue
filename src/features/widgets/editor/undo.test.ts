@@ -13,6 +13,7 @@ const x = () => findWidget('time')?.position?.x;
 beforeEach(() => {
   settingsStore.reset();
   undo = createUndo();
+  undo.record(true);
   return undo.watch();
 });
 
@@ -50,6 +51,23 @@ describe('editor undo', () => {
     undo.redo();
     expect(x()).toBe(5);
     expect(undo.steps.getState().future).toHaveLength(0);
+  });
+
+  it('keeps single actions made outside the editor', () => {
+    undo.record(false);
+    undo.run(() => removeWidget('time'));
+    expect(getSetting('time.enabled')).toBe(false);
+    undo.undo();
+    expect(getSetting('time.enabled')).toBe(true);
+  });
+
+  it('forgets its steps when widgets change outside the editor', () => {
+    place(1);
+    undo.record(false);
+    setSetting('time.zoom', 150);
+    expect(undo.steps.getState().past).toHaveLength(0);
+    undo.undo();
+    expect(getSetting('time.zoom')).toBe(150);
   });
 
   it('leaves other settings alone', () => {

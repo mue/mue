@@ -1,3 +1,4 @@
+import { cn } from 'cn';
 import { Suspense, lazy, useEffect, useState, type ComponentType } from 'react';
 import { useStore } from 'zustand';
 
@@ -13,11 +14,12 @@ import { Quote } from '@/features/quote/quote';
 import { Search } from '@/features/search/search';
 import { Clock } from '@/features/time/clock';
 import { DateWidget } from '@/features/time/date';
-import { useShownWidgets } from '@/features/widgets/api/items';
+import { inColumn, useShownWidgets } from '@/features/widgets/api/items';
 import { Embed } from '@/features/widgets/components/embed';
 import { WidgetFrame } from '@/features/widgets/components/widget-frame';
 import { useEditorRoute } from '@/features/widgets/editor/route';
-import type { WidgetType } from '@/features/widgets/settings';
+import { widgetUndo } from '@/features/widgets/editor/undo';
+import type { WidgetItem, WidgetType } from '@/features/widgets/settings';
 
 const Weather = lazy(() => import('@/features/weather/weather'));
 const Editor = lazy(() => import('@/features/widgets/editor/editor'));
@@ -34,6 +36,13 @@ const components: Record<WidgetType, ComponentType> = {
   embed: Embed,
 };
 
+const SIDES = {
+  left: 'left-4 items-start text-left',
+  right: 'right-4 items-end text-right',
+} as const;
+
+const SIDE_NAMES = ['left', 'right'] as const;
+
 export function Widgets() {
   const shown = useShownWidgets();
   const { open: editing, selected } = useEditorRoute();
@@ -42,6 +51,8 @@ export function Widgets() {
   const status = useStore(uiStore, (state) => state.welcome);
 
   const [fadeIn, setFadeIn] = useState(false);
+
+  useEffect(() => widgetUndo.watch(), []);
 
   useEffect(() => {
     return uiStore.subscribe(({ welcome }, previous) => {
@@ -60,6 +71,21 @@ export function Widgets() {
     });
   }, []);
 
+  const renderWidget = (item: WidgetItem) => {
+    const Component = components[item.type];
+
+    return (
+      <WidgetFrame key={item.id} item={item} editing={editing}>
+        <Suspense fallback={null}>
+          {!(item.type === 'weather' && offline) && <Component />}
+        </Suspense>
+      </WidgetFrame>
+    );
+  };
+
+  const sides = SIDE_NAMES.map((side) => ({ side, items: inColumn(shown, side) }));
+  const stacked = new Set(sides.flatMap(({ items }) => items));
+
   return (
     <>
       <div
@@ -69,17 +95,23 @@ export function Widgets() {
           showWelcome && status === null ? 'behind-welcome' : fadeIn ? 'fade-in-widgets' : undefined
         }
       >
-        {shown.map((item) => {
-          const Component = components[item.type];
+        {shown.filter((item) => !stacked.has(item)).map(renderWidget)}
 
-          return (
-            <WidgetFrame key={item.id} item={item} editing={editing}>
-              <Suspense fallback={null}>
-                {!(item.type === 'weather' && offline) && <Component />}
-              </Suspense>
-            </WidgetFrame>
-          );
-        })}
+        {sides.map(
+          ({ side, items }) =>
+            items.length > 0 && (
+              <div
+                key={side}
+                data-column={side}
+                className={cn(
+                  'pointer-events-none absolute inset-y-0 flex max-w-1/3 flex-col justify-center gap-5 *:pointer-events-auto',
+                  SIDES[side],
+                )}
+              >
+                {items.map(renderWidget)}
+              </div>
+            ),
+        )}
       </div>
 
       {editing && (

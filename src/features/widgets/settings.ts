@@ -21,12 +21,15 @@ export type Anchor =
   | 'bottom'
   | 'bottom-right';
 
+export type Column = 'left' | 'center' | 'right';
+
 export type Position = { anchor: Anchor; x: number; y: number };
 
 export type WidgetItem = {
   id: string;
   type: WidgetType;
   position: Position | null;
+  column?: Column;
   width: number | null;
   height: number | null;
   settings: Record<string, unknown> | null;

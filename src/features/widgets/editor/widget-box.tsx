@@ -4,6 +4,8 @@ import type { KeyboardEvent, PointerEvent } from 'react';
 import { useT } from '@/lib/i18n';
 
 import { edgesOf, type Rect } from '@/features/widgets/api/geometry';
+import { anchorOf } from '@/features/widgets/api/items';
+import { WidgetMenu } from '@/features/widgets/components/widget-menu';
 import type { WidgetItem } from '@/features/widgets/settings';
 import { WIDGET_TYPES } from '@/features/widgets/widget-types';
 
@@ -24,8 +26,9 @@ type Props = {
 
 const SIDES = { start: [1], middle: [-1, 1], end: [-1] } as const;
 
-function handlesFor({ type, position }: WidgetItem): Handle[] {
-  const [horizontal, vertical] = edgesOf(position?.anchor ?? 'center');
+function handlesFor(item: WidgetItem): Handle[] {
+  const { type } = item;
+  const [horizontal, vertical] = edgesOf(anchorOf(item));
   const columns = SIDES[horizontal];
   const rows = SIDES[vertical];
 
@@ -71,23 +74,25 @@ export function WidgetBox({
         translate: `${rect.x}px ${rect.y}px`,
       }}
     >
-      <button
-        type="button"
-        aria-label={name}
-        aria-pressed={selected}
-        onPointerDown={onMoveStart}
-        onKeyDown={onKeyDown}
-        onFocus={onSelect}
-        className={cn(
-          'absolute -inset-1.5 touch-none rounded-[10px] border-[1.5px] bg-transparent p-0 transition-[border-color,box-shadow] duration-150',
-          dragging ? 'cursor-grabbing' : 'cursor-grab',
-          selected
-            ? 'border-solid border-brand shadow-[0_0_0_1px_rgb(0_0_0/25%)]'
-            : empty
-              ? 'border-dashed border-white/70 hover:border-white'
-              : 'border-solid border-transparent hover:border-white hover:shadow-[0_0_0_1px_rgb(0_0_0/25%)]',
-        )}
-      />
+      <WidgetMenu id={item.id} onEdit={onSelect}>
+        <button
+          type="button"
+          aria-label={name}
+          aria-pressed={selected}
+          onPointerDown={onMoveStart}
+          onKeyDown={onKeyDown}
+          onFocus={onSelect}
+          className={cn(
+            'absolute -inset-1.5 touch-none rounded-[10px] border-[1.5px] bg-transparent p-0 transition-[border-color,box-shadow] duration-150',
+            dragging ? 'cursor-grabbing' : 'cursor-grab',
+            selected
+              ? 'border-solid border-brand shadow-[0_0_0_1px_rgb(0_0_0/25%)]'
+              : empty
+                ? 'border-dashed border-white/70 hover:border-white'
+                : 'border-solid border-transparent hover:border-white hover:shadow-[0_0_0_1px_rgb(0_0_0/25%)]',
+          )}
+        />
+      </WidgetMenu>
 
       <span
         className={cn(

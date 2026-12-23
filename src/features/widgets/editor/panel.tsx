@@ -8,7 +8,7 @@ import { useT } from '@/lib/i18n';
 
 import { duplicateWidget } from '@/features/widgets/api/items';
 import { LayoutSection } from '@/features/widgets/editor/layout-section';
-import { PANEL_WIDTH } from '@/features/widgets/editor/size-limits';
+import { PANEL_HEIGHT, PANEL_WIDTH } from '@/features/widgets/editor/size-limits';
 import { useWidgetActions } from '@/features/widgets/hooks';
 import { WidgetOptions } from '@/features/widgets/options/widget-options';
 import type { WidgetItem } from '@/features/widgets/settings';
@@ -42,14 +42,14 @@ export function EditorPanel({ item, side, hidden, onSelect }: Props) {
     <aside
       aria-label={t('widgets.editor.title')}
       inert={hidden}
-      style={{ width: PANEL_WIDTH }}
+      style={{ width: PANEL_WIDTH, maxHeight: `min(${PANEL_HEIGHT}px, calc(100vh - 32px))` }}
       className={cn(
-        'settings fixed inset-y-0 z-100 box-border flex max-w-[85vw] flex-col border-0 border-solid border-border bg-background text-foreground transition-opacity duration-150 animate-in fade-in',
-        side === 'right' ? 'right-0 border-l' : 'left-0 border-r',
+        'settings fixed top-4 z-100 box-border flex max-w-[calc(100vw-32px)] flex-col overflow-hidden rounded-[14px] bg-background text-foreground shadow-[0_24px_60px_-20px_rgb(0_0_0/60%)] ring-1 ring-border transition-opacity duration-150 animate-in fade-in',
+        side === 'right' ? 'right-4' : 'left-4',
         hidden && 'opacity-0',
       )}
     >
-      <header className="flex h-14 shrink-0 items-center gap-0.5 border-0 border-b border-solid border-border ps-4 pe-2.5">
+      <header className="flex h-11 shrink-0 items-center gap-0.5 border-0 border-b border-solid border-border ps-3 pe-1.5">
         {subSection && (
           <button
             type="button"
@@ -61,7 +61,7 @@ export function EditorPanel({ item, side, hidden, onSelect }: Props) {
           </button>
         )}
 
-        <h1 className="m-0 min-w-0 flex-1 truncate text-[16px] font-semibold">{nameOf(item.id)}</h1>
+        <h1 className="m-0 min-w-0 flex-1 truncate text-[14px] font-semibold">{nameOf(item.id)}</h1>
 
         {actions.map(({ label, icon: Icon, run }) => (
           <Hint key={label} label={label}>
@@ -74,7 +74,7 @@ export function EditorPanel({ item, side, hidden, onSelect }: Props) {
 
       <div
         data-compact
-        className="flex flex-1 flex-col gap-6 overflow-x-hidden overflow-y-auto p-4 [scrollbar-width:thin]"
+        className="flex min-h-0 flex-1 flex-col gap-4 overflow-x-hidden overflow-y-auto p-3 [scrollbar-color:var(--border)_transparent] [scrollbar-width:thin]"
       >
         {!subSection && <LayoutSection item={item} />}
         <WidgetOptions item={item} subSection={subSection} onSubSectionChange={setSubSection} />

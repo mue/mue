@@ -21,6 +21,10 @@ import {
   type Size,
 } from '@/features/widgets/api/geometry';
 import {
+  anchorOf,
+  COLUMNS,
+  columnOf,
+  inColumn,
   moveToColumn,
   setWidgetZoom,
   updateWidget,
@@ -35,26 +39,45 @@ import {
 } from '@/features/widgets/editor/measure';
 import { EditorPanel } from '@/features/widgets/editor/panel';
 import { editorPath } from '@/features/widgets/editor/route';
-import { MIN_HEIGHT, MIN_WIDTH, PANEL_WIDTH } from '@/features/widgets/editor/size-limits';
+import {
+  MIN_HEIGHT,
+  MIN_WIDTH,
+  PANEL_HEIGHT,
+  PANEL_WIDTH,
+} from '@/features/widgets/editor/size-limits';
 import { EditorToolbar } from '@/features/widgets/editor/toolbar';
 import { trackPointer } from '@/features/widgets/editor/track-pointer';
 import { isTyping, useUndo } from '@/features/widgets/editor/use-undo';
 import { WidgetBox, type Handle } from '@/features/widgets/editor/widget-box';
 import { useWidgetActions } from '@/features/widgets/hooks';
-import type { WidgetItem } from '@/features/widgets/settings';
+import type { Column, WidgetItem } from '@/features/widgets/settings';
 import { useWidgetNames } from '@/features/widgets/widget-types';
 
-type Drag = { id: string; rect: Rect; guides: Guide[]; index: number | null; line: number };
+type Slot = { side: Column; index: number; line: number };
+type Drag = { id: string; rect: Rect; guides: Guide[]; slot: Slot | null };
 
 const COLUMN_GAP = 10;
 const LEAVE_COLUMN = 60;
 const JOIN_COLUMN = 16;
+
+const LINE = { left: 'left-4', center: 'left-1/2 -translate-x-1/2', right: 'right-4' };
 
 const clamp = (value: number, min: number, max: number) => {
   return Math.round(Math.max(min, Math.min(max, value)));
 };
 
 const TOOLBAR = { width: 360, height: 72 };
+
+const panelZone = (side: 'left' | 'right'): Rect => {
+  const width = PANEL_WIDTH + 32;
+
+  return {
+    x: side === 'left' ? 0 : window.innerWidth - width,
+    y: 0,
+    width,
+    height: PANEL_HEIGHT + 32,
+  };
+};
 
 const toolbarZone = (top: boolean, { width, height }: Size): Rect => ({
   x: (width - TOOLBAR.width) / 2,
@@ -82,9 +105,8 @@ export default function Editor({ selected }: { selected: string | null }) {
   const moving = drag !== null || resizing;
 
   if (currentRect && !moving) {
-    const right = window.innerWidth - PANEL_WIDTH;
-    const underRight = currentRect.x + currentRect.width > right;
-    const underLeft = currentRect.x < PANEL_WIDTH;
+    const underRight = overlaps(currentRect, panelZone('right'));
+    const underLeft = overlaps(currentRect, panelZone('left'));
 
     if (side === 'right' ? underRight && !underLeft : underLeft && !underRight) {
       setSide(side === 'right' ? 'left' : 'right');
@@ -139,10 +161,34 @@ export default function Editor({ selected }: { selected: string | null }) {
 
     const screen = screenSize();
     const lines = snapLines(rectsExcept(item.id), screen);
-    const column = rectsExcept(
-      item.id,
-      shown.filter((other) => other.position === null),
-    );
+    const columns = COLUMNS.map((side) => ({
+      side,
+      rects: rectsExcept(item.id, inColumn(shown, side)),
+      reach: !item.position && columnOf(item) === side ? LEAVE_COLUMN : JOIN_COLUMN,
+    }));
+
+    const slotFor = (rect: Rect): Slot | null => {
+      for (const { side, rects: column, reach } of columns) {
+        const index = columnIndex(rect, column, screen, reach, side);
+
+        if (index === null) {
+          continue;
+        }
+
+        const next = column[index];
+        const last = column.at(-1);
+
+        const line = next
+          ? next.y - COLUMN_GAP
+          : last
+            ? last.y + last.height + COLUMN_GAP
+            : screen.height / 2;
+
+        return { side, index, line };
+      }
+
+      return null;
+    };
 
     let result: Drag | null = null;
 
@@ -150,20 +196,10 @@ export default function Editor({ selected }: { selected: string | null }) {
       event,
       (move) => {
         const moved = keepOnScreen({ ...start, x: start.x + move.x, y: start.y + move.y }, screen);
-        const reach = item.position ? JOIN_COLUMN : LEAVE_COLUMN;
-        const index = move.free ? null : columnIndex(moved, column, screen, reach);
-        const snapped =
-          move.free || index !== null ? { rect: moved, guides: [] } : snapRect(moved, lines);
+        const slot = move.free ? null : slotFor(moved);
+        const snapped = move.free || slot ? { rect: moved, guides: [] } : snapRect(moved, lines);
 
-        const next = index === null ? undefined : column[index];
-        const last = column.at(-1);
-        const line = next
-          ? next.y - COLUMN_GAP
-          : last
-            ? last.y + last.height + COLUMN_GAP
-            : screen.height / 2;
-
-        result = { id: item.id, ...snapped, index, line };
+        result = { id: item.id, ...snapped, slot };
 
         element.style.setProperty('--drag-x', `${result.rect.x - start.x}px`);
         element.style.setProperty('--drag-y', `${result.rect.y - start.y}px`);
@@ -178,10 +214,10 @@ export default function Editor({ selected }: { selected: string | null }) {
           return;
         }
 
-        if (result.index === null) {
-          updateWidget(item.id, { position: positionOf(result.rect, screen) });
+        if (result.slot) {
+          moveToColumn(item.id, result.slot.index, result.slot.side);
         } else {
-          moveToColumn(item.id, result.index);
+          updateWidget(item.id, { position: positionOf(result.rect, screen) });
         }
       },
     );
@@ -195,7 +231,7 @@ export default function Editor({ selected }: { selected: string | null }) {
     }
 
     const { id, type, width } = item;
-    const anchor = item.position?.anchor ?? 'center';
+    const anchor = anchorOf(item);
     const [horizontal, vertical] = edgesOf(anchor);
     const screen = screenSize();
     const lines = snapLines(rectsExcept(id), screen);
@@ -284,10 +320,12 @@ export default function Editor({ selected }: { selected: string | null }) {
       return;
     }
 
-    const index = shown.filter((other) => other.position === null).indexOf(item) + y;
+    const side = columnOf(item);
+    const target = COLUMNS[COLUMNS.indexOf(side) + x];
+    const index = x ? Infinity : inColumn(shown, side).indexOf(item) + y;
 
-    if (y && index >= 0) {
-      moveToColumn(item.id, index);
+    if (target && index >= 0) {
+      moveToColumn(item.id, index, target);
       requestAnimationFrame(() => box.focus());
     }
   };
@@ -335,10 +373,10 @@ export default function Editor({ selected }: { selected: string | null }) {
           />
         ))}
 
-        {drag && drag.index !== null && (
+        {drag?.slot && (
           <div
-            className="pointer-events-none absolute left-1/2 z-3 h-1 w-60 -translate-1/2 rounded-full bg-brand"
-            style={{ top: drag.line }}
+            className={`pointer-events-none absolute z-3 h-1 w-60 -translate-y-1/2 rounded-full bg-brand ${LINE[drag.slot.side]}`}
+            style={{ top: drag.slot.line }}
           />
         )}
       </div>

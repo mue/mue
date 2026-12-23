@@ -25,6 +25,7 @@ const snapshotOf = (state: Settings) => {
 export function createUndo() {
   const steps = createStore(() => ({ past: [] as Snapshot[], future: [] as Snapshot[] }));
 
+  let recording = false;
   let recorded = false;
   let restoring = false;
 
@@ -35,14 +36,33 @@ export function createUndo() {
     recorded = false;
   };
 
+  const startStep = () => {
+    recorded = false;
+  };
+
   return {
     steps,
-    startStep() {
-      recorded = false;
+    startStep,
+    record(on: boolean) {
+      recording = on;
+      startStep();
+    },
+    run(action: () => void) {
+      const before = recording;
+
+      recording = true;
+      startStep();
+      action();
+      recording = before;
     },
     watch() {
       return settingsStore.subscribe((state, previous) => {
         if (restoring || SECTIONS.every((section) => state[section] === previous[section])) {
+          return;
+        }
+
+        if (!recording) {
+          steps.setState({ past: [], future: [] });
           return;
         }
 
@@ -84,3 +104,5 @@ export function createUndo() {
 }
 
 export type Undo = ReturnType<typeof createUndo>;
+
+export const widgetUndo = createUndo();

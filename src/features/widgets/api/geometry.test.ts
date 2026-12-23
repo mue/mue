@@ -124,6 +124,13 @@ describe('the column', () => {
     expect(columnIndex(box(550, 100), column, screen, 60)).toBeNull();
   });
 
+  it('measures the side columns from the screen margins', () => {
+    expect(columnIndex(box(20, 425), [], screen, 16, 'left')).toBe(0);
+    expect(columnIndex(box(1080, 425), [], screen, 16, 'right')).toBe(0);
+    expect(columnIndex(box(60, 425), [], screen, 16, 'left')).toBeNull();
+    expect(columnIndex(box(550, 425), [], screen, 16, 'right')).toBeNull();
+  });
+
   it('takes a widget back when empty', () => {
     expect(columnIndex(box(550, 425), [], screen, 60)).toBe(0);
   });

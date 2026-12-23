@@ -1,4 +1,4 @@
-import type { Anchor, Position } from '@/features/widgets/settings';
+import type { Anchor, Column, Position } from '@/features/widgets/settings';
 
 export type Rect = { x: number; y: number; width: number; height: number };
 export type Size = { width: number; height: number };
@@ -180,13 +180,29 @@ export function snapRect(rect: Rect, lines: ReturnType<typeof snapLines>) {
   return { rect: { ...rect, x: rect.x + (x?.shift ?? 0), y: rect.y + (y?.shift ?? 0) }, guides };
 }
 
-export function columnIndex(rect: Rect, column: Rect[], screen: Size, reach: number) {
+function distanceFromColumn(rect: Rect, side: Column, screen: Size) {
+  return Math.abs(
+    {
+      left: rect.x - SCREEN_MARGIN,
+      center: middleX(rect) - screen.width / 2,
+      right: screen.width - SCREEN_MARGIN - rect.x - rect.width,
+    }[side],
+  );
+}
+
+export function columnIndex(
+  rect: Rect,
+  column: Rect[],
+  screen: Size,
+  reach: number,
+  side: Column = 'center',
+) {
   const top = Math.min(screen.height / 2, ...column.map((item) => item.y));
   const bottom = Math.max(screen.height / 2, ...column.map((item) => item.y + item.height));
   const y = middleY(rect);
 
   if (
-    Math.abs(middleX(rect) - screen.width / 2) > reach ||
+    distanceFromColumn(rect, side, screen) > reach ||
     y < top - COLUMN_REACH ||
     y > bottom + COLUMN_REACH
   ) {

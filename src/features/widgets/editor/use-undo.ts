@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 
-import { createUndo } from '@/features/widgets/editor/undo';
+import { widgetUndo as undo } from '@/features/widgets/editor/undo';
 
 const TEXT_TYPES = new Set(['text', 'number', 'url', 'search']);
 
@@ -12,12 +12,11 @@ export const isTyping = (target: EventTarget | null) => {
 };
 
 export function useUndo() {
-  const [undo] = useState(createUndo);
-
   useEffect(() => {
-    const unwatch = undo.watch();
     const listeners = new AbortController();
     const options = { capture: true, signal: listeners.signal };
+
+    undo.record(true);
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (isTyping(event.target)) {
@@ -51,10 +50,10 @@ export function useUndo() {
     window.addEventListener('keydown', onKeyDown, options);
 
     return () => {
-      unwatch();
+      undo.record(false);
       listeners.abort();
     };
-  }, [undo]);
+  }, []);
 
   return undo;
 }

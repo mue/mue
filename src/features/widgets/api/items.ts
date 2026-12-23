@@ -10,9 +10,17 @@ import {
   type Settings,
 } from '@/lib/settings';
 
-import type { PrimaryType, WidgetItem, WidgetType } from '@/features/widgets/settings';
+import type { Column, PrimaryType, WidgetItem, WidgetType } from '@/features/widgets/settings';
 
 export const EMBED_SIZE = { width: 400, height: 300 };
+export const COLUMNS: Column[] = ['left', 'center', 'right'];
+
+export const columnOf = (item: WidgetItem) => item.column ?? 'center';
+export const anchorOf = (item: WidgetItem) => item.position?.anchor ?? columnOf(item);
+
+export const inColumn = (items: WidgetItem[], column: Column) => {
+  return items.filter((item) => item.position === null && columnOf(item) === column);
+};
 
 const items = () => getSetting('widgets.items');
 const save = (next: WidgetItem[]) => setSetting('widgets.items', next);
@@ -92,12 +100,13 @@ export function duplicateWidget(id: string) {
     return null;
   }
 
-  const { type, position, width, height } = original;
+  const { type, position, column, width, height } = original;
   const settings = original.settings ?? settingsStore.getState()[type];
 
   const copy: WidgetItem = {
     ...createCopy(type, settings),
     position: position && { ...position, x: position.x + 24, y: position.y + 24 },
+    column,
     width,
     height,
   };
@@ -140,7 +149,7 @@ export function updateWidget(
   return save(items().map((item) => (item.id === id ? { ...item, ...changes } : item)));
 }
 
-export function moveToColumn(id: string, index: number) {
+export function moveToColumn(id: string, index: number, column: Column = 'center') {
   const state = settingsStore.getState();
   const moved = findWidget(id);
 
@@ -149,13 +158,13 @@ export function moveToColumn(id: string, index: number) {
   }
 
   const others = items().filter((item) => item.id !== id);
-  const column = others.filter((item) => item.position === null && isShown(state, item));
-  const next = column[index];
-  const last = column.at(-1);
+  const stack = inColumn(others, column).filter((item) => isShown(state, item));
+  const next = stack[index];
+  const last = stack.at(-1);
 
   const at = next ? others.indexOf(next) : last ? others.indexOf(last) + 1 : others.length;
 
-  save(others.toSpliced(at, 0, { ...moved, position: null }));
+  save(others.toSpliced(at, 0, { ...moved, position: null, column }));
 }
 
 export function reorderWidgets(shown: WidgetItem[]) {

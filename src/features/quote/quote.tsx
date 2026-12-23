@@ -92,7 +92,7 @@ export function Quote() {
 
   return (
     <div
-      className="quotediv flex flex-col items-center gap-2.5 animate-in fade-in duration-1000 data-[hidden=true]:hidden"
+      className="quotediv flex flex-col items-center gap-2.5 in-data-[column=left]:items-start in-data-[column=right]:items-end animate-in fade-in duration-1000 data-[hidden=true]:hidden"
       data-hidden={!enabled}
       style={{ fontSize: `${1.2 * (zoom / 100)}em` }}
     >

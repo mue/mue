@@ -7,7 +7,7 @@ export type Rects = Record<string, Rect & { empty: boolean }>;
 export const screenSize = () => ({ width: window.innerWidth, height: window.innerHeight });
 
 export const widgetElement = (id: string) => {
-  return document.querySelector<HTMLElement>(`#widgets > [data-widget='${CSS.escape(id)}']`);
+  return document.querySelector<HTMLElement>(`#widgets [data-widget='${CSS.escape(id)}']`);
 };
 
 export function measureWidget(id: string): Rect | null {
