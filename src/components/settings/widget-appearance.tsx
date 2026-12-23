@@ -1,3 +1,5 @@
+import { Field } from '@mue/ui/field';
+
 import { ColourPicker } from '@/components/settings/controls/colour-picker';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Group } from '@/components/settings/group';
@@ -28,33 +30,47 @@ export function FontRow({ font, title }: { font: Font; title: string }) {
   const unset = read(schema, `${font}.weight`) === '';
   const inherit = unset ? [{ value: '', text: t('common.actions.default') }] : [];
 
+  const fields = [
+    { part: 'family', label: t('common.appearance.font.family'), items: fonts },
+    {
+      part: 'weight',
+      label: t('common.appearance.font.weight.title'),
+      items: [
+        ...inherit,
+        ...weights.map(([value, key]) => ({
+          value: value as string,
+          text: t(`common.appearance.font.weight.${key}`),
+        })),
+      ],
+    },
+    {
+      part: 'style',
+      label: t('common.appearance.font.style.title'),
+      items: [
+        ...inherit,
+        ...styles.map((value) => ({
+          value: value as string,
+          text: t(`common.appearance.font.style.${value}`),
+        })),
+      ],
+    },
+  ] as const;
+
   return (
-    <Row title={title} reset={font}>
-      <Dropdown label={title} name={`${font}.family`} searchable items={fonts} />
-
-      <Dropdown
-        label={t('common.appearance.font.weight.title')}
-        name={`${font}.weight`}
-        items={[
-          ...inherit,
-          ...weights.map(([value, key]) => ({
-            value: value as string,
-            text: t(`common.appearance.font.weight.${key}`),
-          })),
-        ]}
-      />
-
-      <Dropdown
-        label={t('common.appearance.font.style.title')}
-        name={`${font}.style`}
-        items={[
-          ...inherit,
-          ...styles.map((value) => ({
-            value: value as string,
-            text: t(`common.appearance.font.style.${value}`),
-          })),
-        ]}
-      />
+    <Row stacked title={title} reset={font}>
+      <div className="grid grid-cols-[2fr_1fr_1fr] gap-3 pb-1.5 in-data-compact:grid-cols-2 in-data-compact:[&>:first-child]:col-span-2 max-sm:grid-cols-2 max-sm:[&>:first-child]:col-span-2">
+        {fields.map(({ part, label, items }) => (
+          <Field key={part} label={label}>
+            <Dropdown
+              fullWidth
+              label={`${title}: ${label}`}
+              name={`${font}.${part}`}
+              searchable={part === 'family'}
+              items={[...items]}
+            />
+          </Field>
+        ))}
+      </div>
     </Row>
   );
 }

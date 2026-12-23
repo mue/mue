@@ -27,7 +27,7 @@ export function WidgetHeader() {
   };
 
   return (
-    <div className="in-data-compact:hidden">
+    <div className="contents in-data-compact:hidden">
       <Header title={nameOf(id)}>
         <ReportButton title={nameOf(id)} />
 

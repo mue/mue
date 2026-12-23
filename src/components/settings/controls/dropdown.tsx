@@ -12,6 +12,7 @@ import {
   menuContent,
   menuField,
   menuList,
+  menuNote,
   menuOption,
 } from '@/components/settings/controls/menu-classes';
 import { useT } from '@/lib/i18n';
@@ -69,15 +70,13 @@ export function Dropdown({
   const content = (item: Item) => {
     return (
       <>
-        <span className="flex-1 truncate">
-          {item.text}
+        <span className="flex-1 truncate">{item.text}</span>
 
-          {item.value && item.value === fallback && (
-            <span className="text-muted-foreground"> ({t('common.actions.default')})</span>
-          )}
-        </span>
+        {item.value && item.value === fallback && (
+          <span className={menuNote}>{t('common.actions.default')}</span>
+        )}
 
-        {item.value === value && <CheckIcon className={menuCheck} />}
+        <CheckIcon className={cn(menuCheck, item.value !== value && 'invisible')} />
       </>
     );
   };
@@ -137,7 +136,7 @@ export function Dropdown({
               sideOffset={4}
               className={cn(
                 menuContent,
-                'max-w-[min(360px,90vw)] min-w-(--radix-select-trigger-width)',
+                'max-w-[min(360px,90vw)] min-w-[max(180px,var(--radix-select-trigger-width))]',
               )}
             >
               <Select.Viewport className={menuList}>

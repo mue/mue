@@ -1,5 +1,5 @@
 import { cn } from 'cn';
-import { ExternalLinkIcon, SearchXIcon } from 'lucide-react';
+import { ExternalLinkIcon, PlusIcon, SearchXIcon } from 'lucide-react';
 import { useState } from 'react';
 
 import { useChoice } from '@/components/settings/controls/choice';
@@ -40,6 +40,19 @@ const percentage = ({ percent }: Language, locale: string | null) => {
   return formatPercentage(Math.max(percent, 1) / 100, locale);
 };
 
+function AddTranslation() {
+  const t = useT();
+
+  return (
+    <Button
+      type="linkButton"
+      href={`${WEBLATE}/new-lang/mue/mue-tab/`}
+      icon={<PlusIcon />}
+      label={t('settings.language.add_translation')}
+    />
+  );
+}
+
 function CurrentLanguage({ language }: { language: Language }) {
   const t = useT();
   const locale = useNumberLocale();
@@ -49,27 +62,16 @@ function CurrentLanguage({ language }: { language: Language }) {
 
   return (
     <div className="flex flex-col gap-3 p-4">
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5">
-        <div className="min-w-0">
-          <div className="text-[20px] leading-[1.3] font-semibold text-foreground">
-            <bdi>{native}</bdi>
-          </div>
-
-          <div className="mt-0.5 text-[13px] text-muted-foreground">
-            {complete
-              ? t('settings.language.complete')
-              : t('settings.language.partial', { percent: percentage(language, locale) })}
-          </div>
+      <div>
+        <div className="text-[20px] leading-[1.3] font-semibold text-foreground">
+          <bdi>{native}</bdi>
         </div>
 
-        {!complete && (
-          <Button
-            type="linkButton"
-            href={`${WEBLATE}/projects/mue/`}
-            icon={<ExternalLinkIcon />}
-            label={t('settings.language.improve')}
-          />
-        )}
+        <div className="mt-0.5 text-[13px] text-muted-foreground">
+          {complete
+            ? t('settings.language.complete')
+            : t('settings.language.partial', { percent: percentage(language, locale) })}
+        </div>
       </div>
 
       {!complete && (
@@ -168,6 +170,22 @@ export function LanguageOptions() {
       <Group>
         {current && <CurrentLanguage language={current} />}
 
+        <Row
+          title={t('settings.language.missing')}
+          description={t('settings.language.missing_description')}
+        >
+          {current && current.percent < 100 && (
+            <Button
+              type="linkButton"
+              href={`${WEBLATE}/projects/mue/`}
+              icon={<ExternalLinkIcon />}
+              label={t('settings.language.improve')}
+            />
+          )}
+
+          <AddTranslation />
+        </Row>
+
         <SwitchRow
           name="app.localeFormatting"
           title={t('settings.language.locale_formatting')}
@@ -192,7 +210,9 @@ export function LanguageOptions() {
           icon={<SearchXIcon />}
           title={t('settings.language.no_results')}
           description={t('settings.language.no_results_description')}
-        />
+        >
+          <AddTranslation />
+        </EmptyState>
       )}
 
       {!needle &&
@@ -209,20 +229,6 @@ export function LanguageOptions() {
               </div>
             ),
         )}
-
-      <Group>
-        <Row
-          title={t('settings.language.missing')}
-          description={t('settings.language.missing_description')}
-        >
-          <Button
-            type="linkButton"
-            href={`${WEBLATE}/new-lang/mue/mue-tab/`}
-            icon={<ExternalLinkIcon />}
-            label={t('settings.language.add_translation')}
-          />
-        </Row>
-      </Group>
     </>
   );
 }
