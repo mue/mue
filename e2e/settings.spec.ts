@@ -177,3 +177,15 @@ test('keeps the background until the next tab after installing a pack', async ({
   await page.reload();
   await expect(credit).toContainText('Agra');
 });
+
+test('picks a font from the searchable list', async ({ page }) => {
+  await openWith(page, ready, '#/settings/appearance');
+
+  const content = page.locator('.modalTabContent');
+
+  await content.getByText('Lexend Deca', { exact: true }).first().click();
+  await page.getByRole('option', { name: 'Roboto', exact: true }).click();
+
+  await expect(page.getByRole('option')).toHaveCount(0);
+  await expect(content.getByText('Roboto', { exact: true })).toBeVisible();
+});
