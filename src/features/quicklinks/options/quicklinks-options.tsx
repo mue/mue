@@ -12,88 +12,18 @@ import {
 import { Modal } from '@/components/ui/modal';
 import { Button } from '@/components/ui/button';
 import { AddModal } from '@/components/modals/add-modal';
-import { Checkbox } from '@/components/settings/controls/checkbox';
-import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Action, Content, Row } from '@/components/settings/settings-item';
 import { Header } from '@/components/settings/header';
 import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
 import { Section } from '@/components/settings/section';
 import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
-import { setSetting, useSetting, type PathOf } from '@/lib/settings';
+import { setSetting, useSetting } from '@/lib/settings';
 import { getTitleFromUrl } from '@/utils/get-title-from-url';
 import { isValidUrl } from '@/utils/is-valid-url';
-import { BookmarkService } from '@/features/quicklinks/api/bookmark-service';
 import { SortableList, type Link } from '@/features/quicklinks/options/components/sortable-list';
 import { emptyNewMessage, subtitleStyle, titleStyle } from '@/components/classes';
-
-function SyncSection() {
-  const t = useT();
-  const [status, setStatus] = useState('');
-  const [syncing, setSyncing] = useState(false);
-
-  const sync = async () => {
-    setSyncing(true);
-    setStatus(t('quicklinks.settings.bookmark_sync.syncing'));
-    try {
-      if (!(await BookmarkService.requestPermissions())) {
-        setStatus(t('quicklinks.settings.bookmark_sync.permission_denied'));
-        setSyncing(false);
-        return;
-      }
-
-      setSetting('quicklinks.bookmarkSync.enabled', true);
-      const result = await BookmarkService.syncBookmarks();
-      setStatus(
-        t('quicklinks.settings.bookmark_sync.success', {
-          imported: result.imported,
-          updated: result.updated,
-          removed: result.removed,
-        }),
-      );
-    } catch (error) {
-      setStatus(
-        t('quicklinks.settings.bookmark_sync.error', {
-          message: (error as Error).message,
-        }),
-      );
-    }
-    setSyncing(false);
-  };
-
-  return (
-    <>
-      <Row>
-        <Content
-          title={t('quicklinks.settings.bookmark_sync.automatic.title')}
-          subtitle={t('quicklinks.settings.bookmark_sync.automatic.description')}
-        />
-        <Action>
-          <Checkbox
-            name="quicklinks.bookmarkSync.enabled"
-            text={t('quicklinks.settings.bookmark_sync.enable')}
-          />
-        </Action>
-      </Row>
-      <Row>
-        <Content
-          title={t('quicklinks.settings.bookmark_sync.manual.title')}
-          subtitle={t('quicklinks.settings.bookmark_sync.manual.description')}
-        />
-        <Action>
-          <Button
-            type="settings"
-            onClick={sync}
-            icon={<MdSync />}
-            label={t('quicklinks.settings.bookmark_sync.button')}
-            disabled={syncing}
-          />
-          {status && <p className="mt-2 text-[14px]">{status}</p>}
-        </Action>
-      </Row>
-    </>
-  );
-}
+import { subPages } from '@/features/quicklinks/options/quicklinks-subpages';
 
 type Props = {
   currentSubSection?: string | null;
@@ -215,166 +145,15 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
     save(arrayMove(links, from, to));
   };
 
-  const subPage = (key: 'appearance' | 'display' | 'organisation' | 'bookmark_sync') => (
-    <Header
-      title={t('quicklinks.settings.title')}
-      secondaryTitle={t(`quicklinks.settings.${key}.title`)}
-    />
-  );
-
-  const wrap = (children: ReactNode, zoomSetting?: PathOf<number>) => (
-    <PreferencesWrapper
-      setting="quicklinks.enabled"
-      visibilityToggle={false}
-      zoomSetting={zoomSetting}
-    >
+  const wrap = (children: ReactNode) => (
+    <PreferencesWrapper setting="quicklinks.enabled" visibilityToggle={false}>
       {children}
     </PreferencesWrapper>
   );
 
-  if (currentSubSection === 'appearance') {
-    const numbers = (values: string[]) => values.map((value) => ({ value, text: value }));
-
-    return (
-      <>
-        {subPage('appearance')}
-        {wrap(
-          <>
-            <Row>
-              <Content
-                title={t('quicklinks.settings.styling.title')}
-                subtitle={t('quicklinks.settings.styling.description')}
-              />
-              <Action>
-                <Dropdown
-                  label={t('quicklinks.settings.style.title')}
-                  name="quicklinks.style"
-                  items={[
-                    {
-                      value: 'card',
-                      text: t('quicklinks.settings.layout_mode.options.card'),
-                    },
-                    {
-                      value: 'icon',
-                      text: t('quicklinks.settings.style.options.icon'),
-                    },
-                    {
-                      value: 'text_only',
-                      text: t('quicklinks.settings.style.options.text_only'),
-                    },
-                    {
-                      value: 'metro',
-                      text: t('quicklinks.settings.style.options.metro'),
-                    },
-                  ]}
-                />
-              </Action>
-            </Row>
-            <Row>
-              <Content
-                title={t('quicklinks.settings.layout.title')}
-                subtitle={t('quicklinks.settings.layout.description')}
-              />
-              <Action>
-                <Dropdown
-                  label={t('quicklinks.settings.layout_mode.title')}
-                  name="quicklinks.layout"
-                  items={[
-                    {
-                      value: 'flex',
-                      text: t('quicklinks.settings.layout_mode.options.flex'),
-                    },
-                    {
-                      value: 'grid',
-                      text: t('quicklinks.settings.layout_mode.options.grid'),
-                    },
-                    {
-                      value: 'compact',
-                      text: t('quicklinks.settings.layout_mode.options.compact'),
-                    },
-                  ]}
-                />
-                <Dropdown
-                  label={t('quicklinks.settings.grid.columns')}
-                  name="quicklinks.gridColumns"
-                  items={[
-                    {
-                      value: 'auto',
-                      text: t('quicklinks.settings.grid.auto'),
-                    },
-                    ...numbers(['2', '3', '4', '5', '6']),
-                  ]}
-                />
-                <Dropdown
-                  label={t('quicklinks.settings.grid.rows')}
-                  name="quicklinks.gridRows"
-                  items={[
-                    {
-                      value: 'auto',
-                      text: t('quicklinks.settings.grid.auto'),
-                    },
-                    ...numbers(['2', '3', '4']),
-                  ]}
-                />
-              </Action>
-            </Row>
-          </>,
-          'quicklinks.zoom',
-        )}
-      </>
-    );
-  }
-
-  if (currentSubSection === 'display') {
-    return (
-      <>
-        {subPage('display')}
-        {wrap(
-          <Row>
-            <Content
-              title={t('settings.controls.additional_settings')}
-              subtitle={t('quicklinks.settings.description')}
-            />
-            <Action>
-              <Checkbox name="quicklinks.newTab" text={t('quicklinks.settings.open_new')} />
-              <Checkbox name="quicklinks.tooltip" text={t('quicklinks.settings.tooltip')} />
-            </Action>
-          </Row>,
-        )}
-      </>
-    );
-  }
-
-  if (currentSubSection === 'organisation') {
-    return (
-      <>
-        {subPage('organisation')}
-        {wrap(
-          <Row>
-            <Content
-              title={t('quicklinks.settings.grouping.title')}
-              subtitle={t('quicklinks.settings.grouping.description')}
-            />
-            <Action>
-              <Checkbox
-                name="quicklinks.grouping.enabled"
-                text={t('quicklinks.settings.grouping.enable')}
-                onChange={(value: boolean) => setSetting('quicklinks.grouping.showHeaders', value)}
-              />
-            </Action>
-          </Row>,
-        )}
-      </>
-    );
-  }
-
-  if (currentSubSection === 'sync') {
-    return (
-      <>
-        {subPage('bookmark_sync')}
-        {wrap(<SyncSection />)}
-      </>
-    );
+  if (currentSubSection && currentSubSection in subPages) {
+    const SubPage = subPages[currentSubSection as keyof typeof subPages];
+    return <SubPage />;
   }
 
   const addButton = (disabled: boolean) => (
