@@ -2,7 +2,14 @@ import { useState } from 'react';
 import { MdClose } from 'react-icons/md';
 import { Button } from 'components/Elements/Button';
 import { useT } from 'contexts';
-import { subtitleStyle, titleStyle } from 'components/classes';
+import {
+  modalFooter,
+  modalHeader,
+  modalInput,
+  smallModal,
+  subtitleStyle,
+  titleStyle,
+} from 'components/classes';
 import { cn } from 'cn';
 
 const source = 'modals.main.settings.sections.background.source';
@@ -15,8 +22,8 @@ export function FolderTaggingModal({ files, onConfirm, onCancel }: Props) {
   const confirm = () => onConfirm(folder.trim());
 
   return (
-    <div className="smallModal">
-      <div className="shareHeader">
+    <div className={smallModal}>
+      <div className={modalHeader}>
         <span className={titleStyle}>{t(`${source}.tag_images`)}</span>
         <button
           type="button"
@@ -48,11 +55,11 @@ export function FolderTaggingModal({ files, onConfirm, onCancel }: Props) {
               if (event.key === 'Enter') confirm();
             }}
             autoFocus
-            className="rounded-[8px] border border-solid border-modal-active bg-background px-4 py-3 text-[14px] text-glass-foreground transition-all duration-200 focus:border-[#ff5c25] focus:shadow-[0_0_0_3px_rgb(255_92_37/10%)]"
+            className={cn(modalInput, 'text-[14px] transition-all duration-200')}
           />
         </div>
       </div>
-      <div className="resetFooter">
+      <div className={modalFooter}>
         <Button
           type="settings"
           onClick={onCancel}

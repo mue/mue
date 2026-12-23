@@ -5,7 +5,14 @@ import { Button } from 'components/Elements/Button';
 import { Hint } from 'components/Hint';
 import { useT } from 'contexts';
 import type { CustomWidget } from './CustomWidgetList';
-import { titleStyle } from 'components/classes';
+import {
+  addModal,
+  addModalBody,
+  addModalFooter,
+  closeButton,
+  modalHeader,
+  titleStyle,
+} from 'components/classes';
 
 const section = 'modals.main.settings.sections.advanced.custom_widget';
 const places = ['center', 'top-left', 'top-right', 'bottom-left', 'bottom-right'];
@@ -31,14 +38,17 @@ export function AddWidgetModal({ error, editing, onSave, onClose }: Props) {
   const [renderAbove, setRenderAbove] = useState(editing?.renderAbove ?? false);
 
   return (
-    <div className="addLinkModal w-[600px] max-w-[90vw]">
-      <div className="shareHeader">
+    <div className={cn(addModal, 'w-[600px] max-w-[90vw]')}>
+      <div className={modalHeader}>
         <span className={titleStyle}>{t(`${section}.${editing ? 'edit' : 'new'}`)}</span>
         <Hint label={t('modals.main.settings.buttons.close')}>
           <div className="relative grid">
             <button
               type="button"
-              className="close float-none! grid! h-auto! bg-transparent! shadow-none!"
+              className={cn(
+                closeButton,
+                'float-none! grid! h-auto! bg-transparent! p-[15px]! shadow-none!',
+              )}
               onClick={onClose}
               aria-label={t('modals.main.settings.buttons.close')}
             >
@@ -47,7 +57,7 @@ export function AddWidgetModal({ error, editing, onSave, onClose }: Props) {
           </div>
         </Hint>
       </div>
-      <div className="quicklinkModalTextbox">
+      <div className={addModalBody}>
         <div className="col-span-2 flex flex-col gap-2">
           <input
             type="text"
@@ -103,8 +113,8 @@ export function AddWidgetModal({ error, editing, onSave, onClose }: Props) {
           </label>
         </div>
       </div>
-      <div className="addFooter">
-        <span className="dropdown-error">{error}</span>
+      <div className={addModalFooter}>
+        <span className="pl-[5px] text-[16px] text-[#e74c3c]">{error}</span>
         <Button
           type="settings"
           onClick={() => onSave({ name, url, position, renderAbove })}

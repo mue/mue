@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { MdClose, MdOutlineAddLink } from 'react-icons/md';
 import { Button } from 'components/Elements/Button';
 import { useT } from 'contexts';
-import { titleStyle } from 'components/classes';
+import { modalFooter, modalHeader, smallModal, titleStyle } from 'components/classes';
 
 const source = 'modals.main.settings.sections.background.source';
 
@@ -29,8 +29,8 @@ export function CustomURLModal({ onAdd, onCancel }: Props) {
   };
 
   return (
-    <form className="smallModal" onSubmit={submit} noValidate>
-      <div className="shareHeader">
+    <form className={smallModal} onSubmit={submit} noValidate>
+      <div className={modalHeader}>
         <span className={titleStyle}>{t(`${source}.add_url`)}</span>
         <button
           type="button"
@@ -69,7 +69,7 @@ export function CustomURLModal({ onAdd, onCancel }: Props) {
           </span>
         )}
       </div>
-      <div className="resetFooter">
+      <div className={modalFooter}>
         <Button
           type="settings"
           onClick={onCancel}

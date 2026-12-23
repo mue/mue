@@ -7,7 +7,8 @@ import { toast } from 'react-toastify';
 import { Button } from 'components/Elements/Button';
 import { Hint } from 'components/Hint';
 import { useT } from 'contexts';
-import { titleStyle } from 'components/classes';
+import { cn } from 'cn';
+import { closeButton, modalHeader, modalInput, smallModal, titleStyle } from 'components/classes';
 
 type Props = { data: string; modalClose: () => void };
 
@@ -50,13 +51,13 @@ export function ShareModal({ data, modalClose }: Props) {
   };
 
   return (
-    <div className="smallModal">
-      <div className="shareHeader">
+    <div className={smallModal}>
+      <div className={modalHeader}>
         <span className={titleStyle}>{t('widgets.quote.share')}</span>
         <Hint label={close}>
           <button
             type="button"
-            className="close border-0 bg-transparent text-inherit [font:inherit]"
+            className={cn(closeButton, 'border-0 bg-transparent text-inherit [font:inherit]')}
             onClick={modalClose}
             aria-label={close}
           >
@@ -76,7 +77,7 @@ export function ShareModal({ data, modalClose }: Props) {
         ))}
       </div>
       <div className="flex flex-row gap-[15px] [&_button]:w-10">
-        <input type="text" value={data} className="left field" readOnly />
+        <input type="text" value={data} className={modalInput} readOnly />
         <Button
           type="icon"
           icon={<MdContentCopy />}

@@ -7,7 +7,15 @@ import { Hint } from 'components/Hint';
 import { useT } from 'contexts';
 import { setRawSetting } from 'lib/settings';
 import { IconService } from 'utils/quicklinks';
-import { titleStyle } from 'components/classes';
+import { cn } from 'cn';
+import {
+  addModal,
+  addModalBody,
+  addModalFooter,
+  closeButton,
+  modalHeader,
+  titleStyle,
+} from 'components/classes';
 
 type Editable = {
   name: string;
@@ -123,15 +131,18 @@ export function AddModal<T extends Editable>({
   const close = t('modals.welcome.buttons.close');
 
   return (
-    <div className="addLinkModal w-[600px] max-w-[90vw]" onKeyDown={keyDown}>
-      <div className="shareHeader">
+    <div className={cn(addModal, 'w-[600px] max-w-[90vw]')} onKeyDown={keyDown}>
+      <div className={modalHeader}>
         <span className={titleStyle}>
           {edit ? t('widgets.quicklinks.edit') : t('widgets.quicklinks.new')}
         </span>
         <Hint label={close}>
           <button
             type="button"
-            className="close float-none! grid! h-auto! bg-transparent! shadow-none!"
+            className={cn(
+              closeButton,
+              'float-none! grid! h-auto! bg-transparent! p-[15px]! shadow-none!',
+            )}
             onClick={closeModal}
             aria-label={close}
           >
@@ -139,7 +150,7 @@ export function AddModal<T extends Editable>({
           </button>
         </Hint>
       </div>
-      <div className="quicklinkModalTextbox">
+      <div className={addModalBody}>
         <div className="col-span-2 grid grid-cols-[1fr_1fr] gap-4">
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between gap-3">
@@ -206,7 +217,9 @@ export function AddModal<T extends Editable>({
                 className="mt-2 size-10 rounded-[4px]"
               />
             )}
-            {uploadError && <span className="dropdown-error mt-1 block">{uploadError}</span>}
+            {uploadError && (
+              <span className="mt-1 block pl-[5px] text-[30px] text-[#e74c3c]">{uploadError}</span>
+            )}
           </div>
         )}
         {iconType === 'emoji' && (
@@ -215,8 +228,8 @@ export function AddModal<T extends Editable>({
           </div>
         )}
       </div>
-      <div className="addFooter">
-        <span className="dropdown-error">
+      <div className={addModalFooter}>
+        <span className="pl-[5px] text-[16px] text-[#e74c3c]">
           {iconError} {urlError}
         </span>
         <Button

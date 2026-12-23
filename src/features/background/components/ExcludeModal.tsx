@@ -3,7 +3,15 @@ import { Button } from 'components/Elements/Button';
 import { Hint } from 'components/Hint';
 import { useT } from 'contexts';
 import EventBus from 'utils/eventbus';
-import { subtitleStyle, titleStyle } from 'components/classes';
+import { cn } from 'cn';
+import {
+  closeButton,
+  modalFooter,
+  modalHeader,
+  smallModal,
+  subtitleStyle,
+  titleStyle,
+} from 'components/classes';
 
 type Props = { modalClose: () => void; info: { pun?: string; category?: string } };
 
@@ -19,15 +27,15 @@ export function ExcludeModal({ modalClose, info }: Props) {
   };
 
   return (
-    <div className="smallModal">
-      <div className="shareHeader">
+    <div className={smallModal}>
+      <div className={modalHeader}>
         <span className={titleStyle}>
           {t('modals.main.settings.sections.advanced.reset_modal.title')}
         </span>
         <Hint label={cancel}>
           <button
             type="button"
-            className="close border-0 bg-transparent text-inherit [font:inherit]"
+            className={cn(closeButton, 'border-0 bg-transparent text-inherit [font:inherit]')}
             onClick={modalClose}
             aria-label={cancel}
           >
@@ -38,7 +46,7 @@ export function ExcludeModal({ modalClose, info }: Props) {
       <span className={subtitleStyle}>
         {t('widgets.background.exclude_confirm', { category: info.category ?? '' })}
       </span>
-      <div className="resetFooter">
+      <div className={modalFooter}>
         <Button type="secondary" onClick={modalClose} icon={<MdClose />} label={cancel} />
         <Button
           type="settings"

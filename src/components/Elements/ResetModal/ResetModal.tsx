@@ -4,7 +4,15 @@ import { Hint } from 'components/Hint';
 import variables from 'config/variables';
 import { useT } from 'contexts';
 import { setDefaultSettings } from 'utils/settings';
-import { subtitleStyle, titleStyle } from 'components/classes';
+import { cn } from 'cn';
+import {
+  closeButton,
+  modalFooter,
+  modalHeader,
+  smallModal,
+  subtitleStyle,
+  titleStyle,
+} from 'components/classes';
 
 const section = 'modals.main.settings.sections.advanced.reset_modal';
 
@@ -19,13 +27,13 @@ export function ResetModal({ modalClose }: { modalClose: () => void }) {
   };
 
   return (
-    <div className="smallModal">
-      <div className="shareHeader">
+    <div className={smallModal}>
+      <div className={modalHeader}>
         <span className={titleStyle}>{t(`${section}.title`)}</span>
         <Hint label={cancel}>
           <button
             type="button"
-            className="close border-0 bg-transparent text-inherit [font:inherit]"
+            className={cn(closeButton, 'border-0 bg-transparent text-inherit [font:inherit]')}
             onClick={modalClose}
             aria-label={cancel}
           >
@@ -35,7 +43,7 @@ export function ResetModal({ modalClose }: { modalClose: () => void }) {
       </div>
       <span className={titleStyle}>{t(`${section}.question`)}</span>
       <span className={subtitleStyle}>{t(`${section}.information`)}</span>
-      <div className="resetFooter">
+      <div className={modalFooter}>
         <Button type="secondary" onClick={modalClose} icon={<MdClose />} label={cancel} />
         <Button
           type="settings"
