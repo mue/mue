@@ -114,6 +114,12 @@ export function Modals() {
     setWelcomeStatus('preview');
   };
 
+  const openMain = () => {
+    setMainModal(true);
+    postEvent('modal', 'Opened main');
+    navigate('/settings');
+  };
+
   const closeMain = () => {
     setMainModal(false);
     setClosing(true);
@@ -123,7 +129,15 @@ export function Modals() {
 
   return (
     <>
-      {!welcomeModal && <Navbar />}
+      {!welcomeModal && (
+        <Navbar
+          openModal={(modal) => {
+            if (modal === 'mainModal') {
+              openMain();
+            }
+          }}
+        />
+      )}
 
       <Dialog.Root open={mainModal} onOpenChange={(open) => !open && closeMain()} modal={false}>
         <Dialog.Portal>
