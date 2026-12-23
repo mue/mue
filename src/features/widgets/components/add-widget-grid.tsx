@@ -1,7 +1,7 @@
 import { cn } from 'cn';
 import { createElement } from 'react';
 
-import { card } from '@/components/classes';
+import { panel } from '@/components/classes';
 import { useT } from '@/lib/i18n';
 
 import { useWidgetActions } from '@/features/widgets/hooks';
@@ -16,34 +16,34 @@ export function AddWidgetGrid({ onAdd }: { onAdd: (id: string) => void }) {
   const { add } = useWidgetActions();
 
   return (
-    <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,max(240px,40%)),1fr))] gap-x-6 gap-y-4 in-data-compact:gap-y-2.5">
+    <div
+      className={cn(
+        panel,
+        'grid grid-cols-4 gap-x-2 gap-y-4 p-3 max-md:grid-cols-2 in-data-compact:grid-cols-2 in-data-compact:gap-x-1 in-data-compact:gap-y-3 in-data-compact:bg-transparent in-data-compact:p-0 in-data-compact:ring-0',
+      )}
+    >
       {WIDGET_CATEGORIES.map((category) => (
-        <section key={category} className="flex flex-col gap-2 in-data-compact:gap-1.5">
-          <h3 className="m-0! text-[13px]! leading-[1.4] font-medium text-muted-foreground in-data-compact:px-1 in-data-compact:text-[12px]!">
+        <section key={category} className="flex min-w-0 flex-col gap-0.5">
+          <h3 className="m-0! px-2.5 py-1 text-[12px]! leading-[1.4] font-medium text-muted-foreground">
             {t(`widgets.settings.categories.${category}`)}
           </h3>
 
-          <div className="grid grid-cols-3 gap-2 in-data-compact:gap-1.5">
-            {WIDGET_TYPE_NAMES.filter((type) => WIDGET_TYPES[type].category === category).map(
-              (type) => (
-                <button
-                  key={type}
-                  type="button"
-                  onClick={() => onAdd(add(type))}
-                  className={cn(
-                    card,
-                    'flex cursor-pointer flex-col items-center gap-2 border-0 px-2 py-4 text-[13px] font-medium [font-family:inherit] in-data-compact:gap-1.5 in-data-compact:px-1 in-data-compact:py-2.5 in-data-compact:text-[12px] focus-visible:ring-2 focus-visible:ring-ring',
-                  )}
-                >
-                  {createElement(WIDGET_TYPES[type].icon, {
-                    className:
-                      'text-[20px] text-muted-foreground transition-colors duration-150 group-hover/card:text-brand-ink',
-                  })}
-                  {t(WIDGET_TYPES[type].title)}
-                </button>
-              ),
-            )}
-          </div>
+          {WIDGET_TYPE_NAMES.filter((type) => WIDGET_TYPES[type].category === category).map(
+            (type) => (
+              <button
+                key={type}
+                type="button"
+                onClick={() => onAdd(add(type))}
+                className="group/add flex cursor-pointer items-center gap-2.5 rounded-[8px] border-0 bg-transparent px-2.5 py-2 text-start text-[14px] font-medium text-foreground transition-colors duration-150 [font-family:inherit] hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring in-data-compact:text-[13px]"
+              >
+                {createElement(WIDGET_TYPES[type].icon, {
+                  className:
+                    'shrink-0 text-[16px] text-muted-foreground transition-colors duration-150 group-hover/add:text-brand-ink',
+                })}
+                {t(WIDGET_TYPES[type].title)}
+              </button>
+            ),
+          )}
         </section>
       ))}
     </div>
