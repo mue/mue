@@ -10,24 +10,18 @@ import { createPortal } from 'react-dom';
 import { navigate } from 'wouter/use-hash-location';
 
 import { useT } from '@/lib/i18n';
-import { getSetting, useSetting } from '@/lib/settings';
+import { useSetting } from '@/lib/settings';
 
 import {
-  columnIndex,
   edgesOf,
-  keepOnScreen,
   moveBy,
   placeBeside,
   pinnedPoint,
-  positionOf,
   scaleRatio,
   SCREEN_MARGIN,
   snapEdges,
   snapLines,
-  snapRect,
   type Guide,
-  type Rect,
-  type Size,
 } from '@/features/widgets/api/geometry';
 import {
   anchorOf,
@@ -51,6 +45,7 @@ import {
   widgetElement,
   zoomOf,
 } from '@/features/widgets/editor/measure';
+import { MoveGuides } from '@/features/widgets/editor/move-guides';
 import { EditorPanel } from '@/features/widgets/editor/panel';
 import { settle, startPush } from '@/features/widgets/editor/push';
 import { editorPath } from '@/features/widgets/editor/route';
@@ -62,62 +57,19 @@ import {
 } from '@/features/widgets/editor/size-limits';
 import { DRAG_THRESHOLD, trackPointer } from '@/features/widgets/editor/track-pointer';
 import { UndoButtons } from '@/features/widgets/editor/undo-buttons';
+import { rectsOf, useMove, type Movable } from '@/features/widgets/editor/use-move';
 import { isTyping, useUndo } from '@/features/widgets/editor/use-undo';
 import { WidgetBox, type Handle } from '@/features/widgets/editor/widget-box';
 import { useWidgetActions } from '@/features/widgets/hooks';
 import {
   CONTROL_IDS,
   isControl,
-  type Column,
   type Position,
   type WidgetItem,
 } from '@/features/widgets/settings';
 import { useWidgetNames } from '@/features/widgets/widget-types';
 
-type Slot = { column: string; index: number; line: Rect };
-type Movable = { id: string; name: string; position: Position | null; item?: WidgetItem };
-type Drag = { id: string; rect: Rect; guides: Guide[]; slot: Slot | null };
-
-const COLUMN_GAP = 10;
-const LEAVE_COLUMN = 60;
-const JOIN_COLUMN = 16;
-
-const LINE = { width: 240, height: 4 };
-
-const contains = ({ x, y, width, height }: Rect, point: { x: number; y: number }) => {
-  return point.x >= x && point.x <= x + width && point.y >= y && point.y <= y + height;
-};
-
-const columnLine = (side: Column, y: number, screen: Size): Rect => {
-  const x = {
-    left: SCREEN_MARGIN,
-    center: (screen.width - LINE.width) / 2,
-    right: screen.width - SCREEN_MARGIN - LINE.width,
-  }[side];
-
-  return { x, y: y - LINE.height / 2, ...LINE };
-};
-
-function groupSlot(id: string, area: Rect, members: Rect[], point: { x: number; y: number }): Slot {
-  const row = getSetting('group.direction', id) === 'row';
-  const [start, length] = row ? (['x', 'width'] as const) : (['y', 'height'] as const);
-
-  const index = members.filter((rect) => rect[start] + rect[length] / 2 < point[start]).length;
-  const next = members[index];
-  const last = members.at(-1);
-
-  const at = next
-    ? next[start] - COLUMN_GAP
-    : last
-      ? last[start] + last[length] + COLUMN_GAP
-      : area[start] + area[length] / 2;
-
-  const line = row
-    ? { x: at - 2, y: area.y + 8, width: 4, height: area.height - 16 }
-    : { x: area.x + 8, y: at - 2, width: area.width - 16, height: 4 };
-
-  return { column: id, index, line };
-}
+type EditorItem = Movable & { name: string; position: Position | null };
 
 const clamp = (value: number, min: number, max: number) => {
   return Math.round(Math.max(min, Math.min(max, value)));
@@ -133,11 +85,19 @@ export default function Editor({ selected }: { selected: string | null }) {
   const controls = useSetting('widgets.controls');
   const rects = useWidgetRects([...shown.map((item) => item.id), ...CONTROL_IDS]);
 
-  const [drag, setDrag] = useState<Drag | null>(null);
   const [guides, setGuides] = useState<Guide[]>([]);
   const [resizing, setResizing] = useState(false);
   const [place, setPlace] = useState<{ x: number; y: number } | null>(null);
   const pressed = useRef<{ x: number; y: number } | null>(null);
+
+  const { drag, startMove } = useMove({
+    onStart: (id) => {
+      if (selected && selected !== id) {
+        select(null);
+      }
+    },
+    onClick: select,
+  });
 
   useUndo();
 
@@ -193,134 +153,6 @@ export default function Editor({ selected }: { selected: string | null }) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  const rectsExcept = (id: string, items = shown) => {
-    return items.flatMap((item) => {
-      const rect = item.id === id ? null : measureWidget(item.id);
-
-      return rect ? [rect] : [];
-    });
-  };
-
-  const startMove = (event: PointerEvent<HTMLElement>, { id, item }: Movable) => {
-    const element = widgetElement(id);
-    const start = measureWidget(id);
-
-    if (event.button !== 0 || !element || !start) {
-      return;
-    }
-
-    const screen = screenSize();
-    const lines = snapLines(rectsExcept(id), screen);
-    const joinsGroups = item !== undefined && item.type !== 'group';
-    const push = startPush(id, joinsGroups);
-
-    const columns = COLUMNS.map((side) => ({
-      side,
-      rects: rectsExcept(id, inColumn(shown, side)),
-      reach: item && !item.position && columnOf(item) === side ? LEAVE_COLUMN : JOIN_COLUMN,
-    }));
-
-    const groups = shown.flatMap((group) => {
-      const area = joinsGroups && group.type === 'group' ? measureWidget(group.id) : null;
-
-      return area
-        ? [{ id: group.id, area, members: rectsExcept(id, inColumn(shown, group.id)) }]
-        : [];
-    });
-
-    const slotFor = (rect: Rect, point: { x: number; y: number }): Slot | null => {
-      const group = groups.find(({ area }) => contains(area, point));
-
-      if (group) {
-        return groupSlot(group.id, group.area, group.members, point);
-      }
-
-      if (!item) {
-        return null;
-      }
-
-      for (const { side, rects: column, reach } of columns) {
-        const index = columnIndex(rect, column, screen, reach, side);
-
-        if (index === null) {
-          continue;
-        }
-
-        const next = column[index];
-        const last = column.at(-1);
-
-        const line = next
-          ? next.y - COLUMN_GAP
-          : last
-            ? last.y + last.height + COLUMN_GAP
-            : screen.height / 2;
-
-        return { column: side, index, line: columnLine(side, line, screen) };
-      }
-
-      return null;
-    };
-
-    let result: Drag | null = null;
-    let free = false;
-    const scale = zoomOf(element);
-
-    trackPointer(
-      event,
-      (move) => {
-        if (!result && selected && selected !== id) {
-          select(null);
-        }
-
-        const moved = keepOnScreen({ ...start, x: start.x + move.x, y: start.y + move.y }, screen);
-        const point = { x: event.clientX + move.x, y: event.clientY + move.y };
-        const slot = move.free ? null : slotFor(moved, point);
-
-        if (move.free || slot) {
-          push.clear();
-          result = { id, rect: moved, guides: [], slot };
-        } else {
-          const snapped = snapRect(moved, lines);
-          const rect = push.preview(snapped.rect) ?? snapped.rect;
-
-          result = { id, rect, guides: rect === snapped.rect ? snapped.guides : [], slot };
-        }
-
-        free = move.free;
-
-        element.style.setProperty('--drag-x', `${(result.rect.x - start.x) / scale}px`);
-        element.style.setProperty('--drag-y', `${(result.rect.y - start.y) / scale}px`);
-        setDrag(result);
-      },
-      (finished) => {
-        element.style.removeProperty('--drag-x');
-        element.style.removeProperty('--drag-y');
-        setDrag(null);
-
-        push.end(finished);
-
-        if (!result) {
-          select(id);
-          return;
-        }
-
-        if (!finished) {
-          return;
-        }
-
-        if (result.slot) {
-          moveToColumn(id, result.slot.index, result.slot.column);
-        } else {
-          placeAll({ [id]: positionOf(result.rect, screen) });
-        }
-
-        if (!free) {
-          settle(id);
-        }
-      },
-    );
-  };
-
   const startResize = (event: PointerEvent<HTMLElement>, item: WidgetItem, handle: Handle) => {
     const start = measureWidget(item.id);
 
@@ -332,7 +164,7 @@ export default function Editor({ selected }: { selected: string | null }) {
     const anchor = anchorOf(item);
     const [horizontal, vertical] = edgesOf(anchor);
     const screen = screenSize();
-    const lines = snapLines(rectsExcept(id), screen);
+    const lines = snapLines(rectsOf(shown, id), screen);
     const pinned = pinnedPoint(start, anchor);
     const zoom = widgetZoom(id, type);
     const push = startPush(id);
@@ -405,7 +237,7 @@ export default function Editor({ selected }: { selected: string | null }) {
     );
   };
 
-  const nudge = (event: KeyboardEvent<HTMLElement>, { id, item, position }: Movable) => {
+  const nudge = (event: KeyboardEvent<HTMLElement>, { id, item, position }: EditorItem) => {
     const box = event.currentTarget;
 
     if (item && (event.key === 'Delete' || event.key === 'Backspace')) {
@@ -456,7 +288,7 @@ export default function Editor({ selected }: { selected: string | null }) {
     photo: t('widgets.editor.photo'),
   };
 
-  const movables: Movable[] = [
+  const movables: EditorItem[] = [
     ...CONTROL_IDS.map((id) => ({ id, name: controlNames[id], position: controls[id] })),
     ...shown.map((item) => ({ id: item.id, name: nameOf(item.id), position: item.position, item })),
   ];
@@ -515,24 +347,7 @@ export default function Editor({ selected }: { selected: string | null }) {
           );
         })}
 
-        {[...(drag?.guides ?? []), ...guides].map(({ axis, at }) => (
-          <div
-            key={`${axis}${at}`}
-            className={`pointer-events-none absolute z-4 bg-brand ${axis === 'x' ? 'inset-y-0 w-px' : 'inset-x-0 h-px'}`}
-            style={axis === 'x' ? { left: at } : { top: at }}
-          />
-        ))}
-
-        {drag?.slot && (
-          <div
-            className="pointer-events-none absolute top-0 left-0 z-4 rounded-full bg-brand"
-            style={{
-              width: drag.slot.line.width,
-              height: drag.slot.line.height,
-              translate: `${drag.slot.line.x}px ${drag.slot.line.y}px`,
-            }}
-          />
-        )}
+        <MoveGuides guides={[...(drag?.guides ?? []), ...guides]} slot={drag?.slot} />
       </div>
 
       {current && place && (

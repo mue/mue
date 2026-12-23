@@ -28,6 +28,7 @@ const Weather = lazy(() => import('@/features/weather/weather'));
 const Todo = lazy(() =>
   import('@/features/todo/todo').then((module) => ({ default: module.Todo })),
 );
+const MoveHandle = lazy(() => import('@/features/widgets/editor/move-handle'));
 const Editor = lazy(() => import('@/features/widgets/editor/editor'));
 
 const components: Record<Exclude<WidgetType, 'group'>, ComponentType> = {
@@ -144,11 +145,9 @@ export function Widgets() {
         )}
       </div>
 
-      {editing && (
-        <Suspense fallback={null}>
-          <Editor selected={selected} />
-        </Suspense>
-      )}
+      <Suspense fallback={null}>
+        {editing ? <Editor selected={selected} /> : <MoveHandle />}
+      </Suspense>
     </>
   );
 }

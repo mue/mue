@@ -59,7 +59,9 @@ export function settle(id: string) {
 
     const { rect, pushed } = pushAway(mover?.rect ?? null, fixed, others, screenSize());
 
-    save(mover && rect && rect !== mover.rect ? [...pushed, { id, rect }] : pushed);
+    widgetUndo.amend(() => {
+      save(mover && rect && rect !== mover.rect ? [...pushed, { id, rect }] : pushed);
+    });
   });
 }
 

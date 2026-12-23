@@ -1158,6 +1158,7 @@
       "free": "Free",
       "height": "Height",
       "in_group": "In {name}",
+      "move": "Move {name}",
       "move_down": "Move down",
       "move_up": "Move up",
       "offset_x": "Horizontal offset",

@@ -269,3 +269,36 @@ test('duplicates a widget from its right-click menu and undoes it', async ({ pag
   await choose(quotes, 'Undo');
   await expect(searches).toHaveCount(1);
 });
+
+test('moves a widget by the handle on its top edge', async ({ page }) => {
+  const clock = page.locator('#widgets [data-widget="time"]');
+  const handle = page.getByRole('button', { name: 'Move Time' });
+  const start = (await clock.boundingBox())!;
+  const middle = start.x + start.width / 2;
+
+  await page.mouse.move(middle, start.y + start.height - 10);
+  await page.waitForTimeout(400);
+  await expect(handle).toHaveCount(0);
+
+  await page.mouse.move(middle + 30, start.y + 4, { steps: 3 });
+  await expect(handle).toBeVisible();
+
+  const pill = (await handle.boundingBox())!;
+
+  expect(pill.y).toBeLessThan(start.y);
+  expect(pill.y + pill.height).toBeGreaterThan(start.y);
+
+  await handle.hover();
+  await page.mouse.down();
+  await page.mouse.move(250, 300, { steps: 8 });
+  await page.mouse.up();
+  await expect.poll(async () => (await clock.boundingBox())!.x).toBeLessThan(start.x - 100);
+  await expect(page).not.toHaveURL(/#\/edit/);
+
+  await clock.click({ button: 'right' });
+  await page.getByRole('menuitem', { name: 'Undo' }).click();
+  await expect.poll(async () => (await clock.boundingBox())!.x).toBeCloseTo(start.x, 0);
+
+  await page.mouse.move(700, 700);
+  await expect(handle).toHaveCount(0);
+});
