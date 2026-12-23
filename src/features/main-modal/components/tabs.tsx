@@ -33,7 +33,7 @@ export function TabPanel({ children }: PanelProps) {
 }
 type Section = { name: string; label: TranslationKey };
 type Trigger = { type: string; data: unknown; id: number } | null;
-type DeepLink = { section?: string | null; category?: string } | null | undefined;
+type DeepLink = { section?: string | null; category?: string | null } | null | undefined;
 
 type Props = {
   children: ReactNode;
@@ -43,6 +43,7 @@ type Props = {
   deepLinkData?: DeepLink;
   navigationTrigger?: Trigger;
   sections?: Section[];
+  persistent?: boolean;
 };
 
 const divider =
@@ -120,6 +121,7 @@ export function Tabs({
   deepLinkData,
   navigationTrigger,
   sections,
+  persistent,
 }: Props) {
   const t = useT();
   const panels = Children.toArray(children).filter(isValidElement) as Panel[];
@@ -128,7 +130,7 @@ export function Tabs({
   const sectionByName = (name?: string | null) =>
     name ? sections?.find((section) => section.name === name) : undefined;
 
-  const linkTarget = sectionByName(deepLinkData?.section || deepLinkData?.category);
+  const linkTarget = sectionByName(deepLinkData?.section) ?? sectionByName(deepLinkData?.category);
   const [chosenName, setChosenName] = useState(() => {
     const linked = sectionByName(deepLinkData?.section) ?? sectionByName(deepLinkData?.category);
     return linked?.name ?? first?.name;
@@ -254,7 +256,10 @@ export function Tabs({
         >
           {panels.map((panel, index) =>
             panel.props.label === currentLabel ? (
-              <ErrorBoundary key={`error-boundary-${index}`} FallbackComponent={TabError}>
+              <ErrorBoundary
+                key={persistent ? 'panel' : `error-boundary-${index}`}
+                FallbackComponent={TabError}
+              >
                 {panel.props.children}
               </ErrorBoundary>
             ) : null,

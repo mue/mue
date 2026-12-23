@@ -171,7 +171,7 @@ function MainModal({
         [t('marketplace.categories.collections')]: 'collections',
       };
       const key = sectionKeys[section];
-      const leaving = key !== link?.category || link?.itemId || link?.collection;
+      const leaving = key !== link?.category || link?.itemId || link?.collection || link?.page;
       if (key && (chosen || !link?.category)) {
         navigate(`/${currentTab}/${key}`, { replace: !chosen || !leaving });
       }
@@ -224,6 +224,7 @@ function MainModal({
     restore(history.current[next]!);
   };
 
+  const discovering = currentTab === TAB_TYPES.DISCOVER;
   const View = views[currentTab] ?? views[TAB_TYPES.SETTINGS]!;
 
   return (
@@ -238,10 +239,10 @@ function MainModal({
         onTabChange={changeTab}
         onSubSectionChange={changeSubSection}
         onClose={modalClose}
-        onBack={() => step(-1)}
-        onForward={() => step(1)}
-        canGoBack={canGoBack}
-        canGoForward={canGoForward}
+        onBack={() => (discovering ? window.history.back() : step(-1))}
+        onForward={() => (discovering ? window.history.forward() : step(1))}
+        canGoBack={discovering || canGoBack}
+        canGoForward={discovering || canGoForward}
       />
       <div className="flex min-h-0 flex-1 overflow-hidden">
         <Suspense fallback={<ModalLoader currentTab={currentTab} />}>

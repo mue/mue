@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { WifiOffIcon } from 'lucide-react';
-import { navigate } from 'wouter/use-hash-location';
+import { navigate, useHashLocation } from 'wouter/use-hash-location';
+import { discoverPath, parseLocation, type DeepLink } from '@/app/router';
 import { TabPanel, Tabs } from '@/features/main-modal/components/tabs';
 import { MARKETPLACE_URL } from '@/config/constants';
 import { fetchMarketplaceItem } from '@/features/marketplace/api/item';
@@ -16,13 +17,6 @@ import { emptyItems, subtitleStyle } from '@/components/classes';
 import { EmptyState } from '@/components/ui/empty-state';
 
 type Crumb = { label: string; href?: string; clickable?: boolean };
-type DeepLink = {
-  section?: string | null;
-  category?: string;
-  itemId?: string;
-  collection?: string;
-} | null;
-
 type ContentProps = {
   category: string;
   deepLinkData?: DeepLink;
@@ -59,6 +53,7 @@ const itemPath = (deep: NonNullable<DeepLink>) => {
 };
 
 const frameUrl = (category: string, deep: DeepLink | undefined, query: string) => {
+  if (deep?.page) return `${MARKETPLACE_URL}/${deep.page}?embed=true${query}`;
   if (deep?.collection && !deep.itemId) {
     return `${MARKETPLACE_URL}/collection/${encodeURIComponent(deep.collection)}?embed=true${query}`;
   }
@@ -70,8 +65,6 @@ const frameUrl = (category: string, deep: DeepLink | undefined, query: string) =
 function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: ContentProps) {
   const t = useT();
   const frame = useRef<HTMLIFrameElement>(null);
-  const [visit, setVisit] = useState(0);
-  const [loaded, setLoaded] = useState<string | null>(null);
   const [lightbox, setLightbox] = useState<string | null>(null);
   const { installItem, uninstallItem } = useMarketplaceInstall();
   const offlineMode = useSetting('app.offlineMode');
@@ -79,17 +72,51 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
   const theme = resolvedTheme(useSetting('app.theme'));
 
   const query = `${preview ? '&preview=true' : ''}&theme=${theme}`;
-  const src = frameUrl(category, deepLinkData, query);
+  const [path] = useHashLocation();
+  const [src] = useState(() => frameUrl(category, deepLinkData, query));
+  const [loading, setLoading] = useState(true);
 
-  useEffect(() => () => onBreadcrumbsChange?.([]), [onBreadcrumbsChange]);
+  const claimEntry = (link: DeepLink | undefined) => {
+    const listed = link?.category && !link.page && link.category !== 'collections';
+    window.history.replaceState({ framed: true, list: listed ? link.category : 'all' }, '');
+  };
+
+  const visit = useEffectEvent((event: HashChangeEvent) => {
+    const link = parseLocation(new URL(event.newURL).hash.slice(1));
+    if (link?.tab !== 'discover') return;
+    if (!link.itemId && !link.page && !link.collection) onBreadcrumbsChange?.([]);
+    if (event.oldURL !== event.newURL && window.history.state?.framed) return;
+    setLoading(true);
+    frame.current?.contentWindow?.location.replace(frameUrl(link.category || 'all', link, query));
+    claimEntry(link);
+  });
+
+  const follow = useEffectEvent((href: string) => {
+    const state = window.history.state;
+    const listing = href === '/marketplace';
+    const section = listing ? state?.list : deepLinkData?.page ? 'all' : category;
+    const next = discoverPath(href, section, deepLinkData?.collection);
+    if (listing) onBreadcrumbsChange?.([]);
+    if (next && next !== path) navigate(next, { replace: true, state });
+  });
+
+  const claimInitial = useEffectEvent(() => claimEntry(deepLinkData));
 
   useEffect(() => {
-    const revisit = (event: HashChangeEvent) => {
-      if (event.oldURL === event.newURL) setVisit((current) => current + 1);
-    };
-    window.addEventListener('hashchange', revisit);
-    return () => window.removeEventListener('hashchange', revisit);
+    claimInitial();
+    const change = (event: HashChangeEvent) => visit(event);
+    window.addEventListener('hashchange', change);
+    return () => window.removeEventListener('hashchange', change);
   }, []);
+
+  useEffect(() => {
+    frame.current?.contentWindow?.postMessage(
+      { type: 'marketplace:config', payload: { theme } },
+      MARKETPLACE_URL,
+    );
+  }, [theme]);
+
+  useEffect(() => () => onBreadcrumbsChange?.([]), [onBreadcrumbsChange]);
 
   useEffect(() => {
     const post = (type: string, payload: unknown) =>
@@ -143,22 +170,17 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
           else if (payload?.category) navigate(`/discover/${payload.category}`);
           break;
         case 'marketplace:navigation':
-          if (payload?.path?.startsWith('/marketplace')) {
-            frame.current?.contentWindow?.location.replace(
-              `${origin}${payload.path}?embed=true${query}`,
-            );
-          }
+          if (payload?.path) follow(payload.path);
           break;
       }
     };
 
     window.addEventListener('message', receive);
     return () => window.removeEventListener('message', receive);
-  }, [installItem, uninstallItem, onBreadcrumbsChange, query]);
+  }, [installItem, uninstallItem, onBreadcrumbsChange]);
 
   const load = () => {
-    setLoaded(src);
-    onBreadcrumbsChange?.([]);
+    setLoading(false);
     frame.current?.contentWindow?.postMessage(
       { type: 'marketplace:theme', payload: { theme } },
       MARKETPLACE_URL,
@@ -176,8 +198,6 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
     );
   }
 
-  const loading = loaded !== src;
-
   return (
     <div className="relative -mx-8 -mt-4 -mb-8 min-h-0 flex-1">
       <Lightbox img={lightbox} onClose={() => setLightbox(null)} />
@@ -188,7 +208,6 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
         </div>
       )}
       <iframe
-        key={`${visit}|${src}`}
         ref={frame}
         src={src}
         onLoad={load}
@@ -213,6 +232,7 @@ function Discover({ currentTab, onSectionChange, deepLinkData, onBreadcrumbsChan
       currentTab={currentTab}
       onSectionChange={onSectionChange}
       sections={sections}
+      persistent
       deepLinkData={deepLinkData}
     >
       {sections.map(({ name, label }) => (

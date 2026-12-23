@@ -1,4 +1,5 @@
 import { navigate } from 'wouter/use-hash-location';
+import { discoverPath } from '@/app/router';
 import { ArrowLeftIcon, ArrowRightIcon, ChevronRightIcon, XIcon } from 'lucide-react';
 import { cn } from 'cn';
 import mueAboutIcon from '@/assets/icons/mue_about.png';
@@ -85,22 +86,9 @@ export function ModalTopBar({
       : subSection.charAt(0).toUpperCase() + subSection.slice(1);
   };
 
-  const followCrumb = (href: string, category: string | undefined, stepsBack: number) => {
-    if (href.includes('type=')) {
-      const type = new URLSearchParams(href.split('?')[1]).get('type');
-      if (type) navigate(`/discover/${type}`);
-    } else if (href.includes('/collections')) {
-      navigate('/discover/collections');
-    } else if (href.includes('/collection/')) {
-      const id = href.split('/collection/')[1]?.split('?')[0];
-      if (id) navigate(`/discover/collection/${id}`);
-    } else if (category) {
-      navigate(`/discover/${category}`);
-    } else if (href === '/marketplace' || href === '/marketplace/') {
-      navigate('/discover/all');
-    } else {
-      for (let step = 0; step < stepsBack; step++) window.history.back();
-    }
+  const followCrumb = (href: string, category?: string) => {
+    const path = discoverPath(href, category);
+    if (path) navigate(path);
   };
 
   const tabButton = NAVBAR_BUTTONS.find(({ tab }) => tab === currentTab);
@@ -123,7 +111,7 @@ export function ModalTopBar({
           label: key ? t(key) : crumb.label,
           onClick:
             crumb.clickable && index < relevant.length - 1 && href
-              ? () => followCrumb(href, crumbCategories[lower], relevant.length - index - 1)
+              ? () => followCrumb(href, crumbCategories[lower])
               : null,
         });
       });

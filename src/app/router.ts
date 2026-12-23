@@ -9,8 +9,16 @@ export type DeepLink = {
   category?: string | null;
   collection?: string | null;
   fromCollection?: boolean;
+  page?: string;
 } | null;
 
+const MARKETPLACE_PAGES = ['author', 'authors', 'create'];
+const PACK_CATEGORIES = ['all', 'photo_packs', 'quote_packs', 'preset_settings'];
+const CATEGORY_ALIASES: Record<string, string> = {
+  photos: 'photo_packs',
+  quotes: 'quote_packs',
+  settings: 'preset_settings',
+};
 const TABS: string[] = Object.values(TAB_TYPES);
 
 export function parseLocation(pathname: string): DeepLink {
@@ -39,7 +47,32 @@ export function parseLocation(pathname: string): DeepLink {
 
   if (section === 'item') return { ...link, category: 'all', itemId: subSection || null };
 
-  return { ...link, category: section || null };
+  if (section && MARKETPLACE_PAGES.includes(section)) {
+    return { ...link, category: 'all', page: subSection ? `${section}/${subSection}` : section };
+  }
+
+  const category = section ? (CATEGORY_ALIASES[section] ?? section) : null;
+  const itemId = category && PACK_CATEGORIES.includes(category) && subSection ? subSection : null;
+  return { ...link, section: category, category, itemId };
+}
+
+export function discoverPath(href: string, category = 'all', collection?: string | null) {
+  const { pathname, searchParams } = new URL(href, 'https://muetab.com');
+  const [root, kind, id] = pathname.split('/').filter(Boolean);
+  if (root !== 'marketplace') return null;
+  if (!kind) {
+    const type = searchParams.get('type') || category;
+    return `/discover/${CATEGORY_ALIASES[type] ?? type}`;
+  }
+  if (kind === 'collections') return '/discover/collections';
+  if (kind === 'collection' && id) return `/discover/collection/${id}`;
+  if ((kind === 'packs' || kind === 'presets') && id) {
+    if (collection) return `/discover/collection/${collection}/${id}`;
+    const section = PACK_CATEGORIES.includes(category) && category !== 'all' ? category : 'item';
+    return `/discover/${section}/${id}`;
+  }
+  if (MARKETPLACE_PAGES.includes(kind)) return `/discover/${id ? `${kind}/${id}` : kind}`;
+  return null;
 }
 
 export function useDeepLink() {

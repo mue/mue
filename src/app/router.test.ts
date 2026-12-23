@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseLocation } from '@/app/router';
+import { discoverPath, parseLocation } from '@/app/router';
 
 describe('parseLocation', () => {
   it('returns null on the home page', () => {
@@ -52,5 +52,33 @@ describe('parseLocation', () => {
       fromCollection: true,
       itemId: 'abc',
     });
+  });
+});
+
+describe('discoverPath', () => {
+  it('turns marketplace links into discover links', () => {
+    expect(discoverPath('/marketplace')).toBe('/discover/all');
+    expect(discoverPath('/marketplace?type=quote_packs')).toBe('/discover/quote_packs');
+    expect(discoverPath('/marketplace?type=quotes')).toBe('/discover/quote_packs');
+    expect(discoverPath('/marketplace/packs/abc')).toBe('/discover/item/abc');
+    expect(discoverPath('/marketplace/packs/abc', 'quote_packs')).toBe('/discover/quote_packs/abc');
+    expect(discoverPath('/marketplace/packs/abc', 'all', 'red')).toBe(
+      '/discover/collection/red/abc',
+    );
+    expect(discoverPath('/marketplace/authors')).toBe('/discover/authors');
+    expect(discoverPath('/marketplace/author/ada')).toBe('/discover/author/ada');
+    expect(discoverPath('/blog')).toBeNull();
+  });
+
+  it('reads short category names and items inside a category', () => {
+    expect(parseLocation('/discover/quotes')).toEqual(parseLocation('/discover/quote_packs'));
+    expect(parseLocation('/discover/quote_packs/abc')).toMatchObject({
+      category: 'quote_packs',
+      itemId: 'abc',
+    });
+  });
+
+  it('round-trips author pages', () => {
+    expect(parseLocation('/discover/author/ada')).toMatchObject({ page: 'author/ada' });
   });
 });

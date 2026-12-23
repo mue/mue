@@ -9,13 +9,16 @@ const marketplace = `<!doctype html><title>Marketplace</title>
   const show = () => {
     document.querySelector('h1').textContent = location.pathname + location.search;
   };
-  addEventListener('popstate', show);
+  const announce = () => {
+    show();
+    parent.postMessage({ type: 'marketplace:navigation', payload: { path: location.pathname } }, '*');
+  };
+  addEventListener('popstate', announce);
   document.querySelector('a').addEventListener('click', (event) => {
     event.preventDefault();
     const path = event.target.getAttribute('href');
     history.pushState(null, '', path);
-    show();
-    parent.postMessage({ type: 'marketplace:navigation', payload: { path } }, '*');
+    announce();
   });
   show();
 </script>`;
@@ -60,7 +63,8 @@ test('goes back through the marketplace one page at a time', async ({ page }) =>
   await expect(heading).toContainText('type=quote_packs');
 
   await page.frameLocator('iframe').getByRole('link', { name: 'Open pack' }).click();
-  await expect(heading).toContainText('/marketplace/packs/abc?embed=true');
+  await expect(heading).toContainText('/marketplace/packs/abc');
+  await expect(page).toHaveURL(/#\/discover\/quote_packs\/abc$/);
 
   await page.evaluate(() => window.history.back());
   await expect(page).toHaveURL(/#\/discover\/quote_packs$/);
@@ -75,7 +79,8 @@ test('leaves an open marketplace item from the sidebar', async ({ page }) => {
   await openDiscover(page);
   const heading = page.frameLocator('iframe').locator('h1');
   await page.frameLocator('iframe').getByRole('link', { name: 'Open pack' }).click();
-  await expect(heading).toContainText('/marketplace/packs/abc?embed=true');
+  await expect(heading).toContainText('/marketplace/packs/abc');
+  await expect(page).toHaveURL(/#\/discover\/item\/abc$/);
 
   await sidebar(page, 'All').click();
   await expect(page).toHaveURL(/#\/discover\/all$/);
