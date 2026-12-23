@@ -211,12 +211,8 @@ function MainModal({
       setCurrentSectionName(entry.sectionName);
       trigger('settings-section', entry.sectionName);
     }
-    if (currentTab === TAB_TYPES.SETTINGS) {
-      const hash = entry.subSection
-        ? `#${currentTab}/${entry.sectionName}/${entry.subSection}`
-        : `#${currentTab}/${entry.sectionName}`;
-      window.history.replaceState(null, '', hash);
-    }
+    const path = `/${currentTab}/${entry.sectionName}`;
+    navigate(entry.subSection ? `${path}/${entry.subSection}` : path, { replace: true });
   };
 
   const step = (by: number) => {
