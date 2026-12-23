@@ -1157,7 +1157,6 @@
   },
   "weather": {
     "settings": {
-      "auto": "Auto",
       "custom_settings": "Custom settings",
       "extra_info": {
         "atmospheric_pressure": "Atmospheric pressure",
@@ -1174,8 +1173,12 @@
         "wind_speed": "Wind speed"
       },
       "location": {
+        "failed": "Couldn't find your location. Check that your browser allows it.",
+        "none": "No places called \"{query}\"",
         "placeholder": "London",
-        "title": "Location"
+        "search": "Type a town or city",
+        "title": "Location",
+        "use_mine": "Use my location"
       },
       "temp_format": {
         "options": {

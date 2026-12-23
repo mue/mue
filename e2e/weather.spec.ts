@@ -52,3 +52,32 @@ test('says when the weather cannot be loaded', async ({ page }) => {
   await page.reload();
   await expect(page.locator('#widgets .weather')).toContainText('Weather unavailable');
 });
+
+test('offers places before anything is typed, then searches', async ({ page }) => {
+  await openWith(page, {
+    ...ready,
+    offlineMode: 'false',
+    weatherEnabled: 'true',
+    location: 'London',
+  });
+
+  await page.route('**/geocode?**', (route) =>
+    route.fulfill({
+      json: [
+        { name: 'York', displayName: 'York, England, GB', state: 'England', lat: 54, lon: -1 },
+      ],
+    }),
+  );
+
+  await page.evaluate(() => (location.hash = '#/settings/widgets/weather'));
+
+  const modal = page.locator('#modal');
+
+  await modal.getByRole('button', { name: 'Location', exact: true }).click();
+  await expect(page.getByRole('option', { name: 'Use my location' })).toBeVisible();
+  await expect(page.getByRole('option', { name: 'London' })).toBeVisible();
+
+  await page.getByPlaceholder('Type a town or city').fill('york');
+  await page.getByRole('option', { name: /York/ }).click();
+  await expect(modal.getByRole('button', { name: 'Location', exact: true })).toContainText('York');
+});

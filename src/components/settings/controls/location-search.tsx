@@ -1,10 +1,11 @@
-import { useQuery } from '@tanstack/react-query';
-import { LocateFixedIcon } from 'lucide-react';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { CheckIcon, LocateFixedIcon, MapPinIcon } from 'lucide-react';
 import { useState } from 'react';
+import { toast } from 'sonner';
 import { useDebounce } from 'use-debounce';
 
 import { Combobox, ComboboxOption } from '@/components/settings/controls/combobox';
-import { Button } from '@/components/ui/button';
+import { menuCheck } from '@/components/settings/controls/menu-classes';
 import { API_URL } from '@/config/constants';
 import { useT } from '@/lib/i18n';
 import { fetchJSON } from '@/lib/query';
@@ -19,6 +20,8 @@ type Place = {
   state?: string;
 };
 
+const icon = 'shrink-0 text-[16px] text-muted-foreground';
+
 export function LocationSearch({ label, placeholder }: { label: string; placeholder: string }) {
   const t = useT();
   const location = useSetting('weather.location');
@@ -30,7 +33,8 @@ export function LocationSearch({ label, placeholder }: { label: string; placehol
 
   const [debounced] = useDebounce(query, 300);
 
-  const searching = query.length >= 2;
+  const searching = query.trim().length >= 2;
+  const current = location?.displayName || location?.name || placeholder;
 
   const { data = [], isFetching } = useQuery({
     queryKey: ['geocode', debounced],
@@ -38,6 +42,7 @@ export function LocationSearch({ label, placeholder }: { label: string; placehol
       fetchJSON<Place[]>(`${API_URL}/geocode?q=${encodeURIComponent(debounced)}`, { signal }),
     enabled: debounced.length >= 2,
     staleTime: Infinity,
+    placeholderData: keepPreviousData,
   });
 
   const places = searching ? data : [];
@@ -48,7 +53,14 @@ export function LocationSearch({ label, placeholder }: { label: string; placehol
     setOpen(false);
   };
 
+  const failed = (error: unknown) => {
+    console.error('Could not find the location:', error);
+    toast(t('weather.settings.location.failed'));
+    setLocating(false);
+  };
+
   const locate = () => {
+    setOpen(false);
     setLocating(true);
 
     navigator.geolocation.getCurrentPosition(
@@ -58,65 +70,73 @@ export function LocationSearch({ label, placeholder }: { label: string; placehol
             `${API_URL}/gps?latitude=${lat}&longitude=${lon}`,
           );
 
-          if (place) {
-            const displayName = [place.name, place.state, place.country].filter(Boolean).join(', ');
-
-            save({ name: place.name, displayName, lat, lon });
+          if (!place) {
+            throw new Error('No place was found there');
           }
-        } catch (error) {
-          console.error('Auto location error:', error);
-        }
 
-        setLocating(false);
+          const displayName = [place.name, place.state, place.country].filter(Boolean).join(', ');
+
+          save({ name: place.name, displayName, lat, lon });
+          setLocating(false);
+        } catch (error) {
+          failed(error);
+        }
       },
-      (error) => {
-        console.error('Geolocation error:', error);
-        setLocating(false);
-      },
+      failed,
       { enableHighAccuracy: true },
     );
   };
 
   return (
-    <div className="flex max-w-full items-center gap-2">
-      <Combobox
-        label={label}
-        className="w-[200px]"
-        open={open}
-        onOpenChange={setOpen}
-        query={query}
-        onQueryChange={setQuery}
-        text={locating ? t('app.loading') : location?.displayName || location?.name || placeholder}
-      >
-        {places.map((place) => {
-          const id = `${place.lat},${place.lon}`;
+    <Combobox
+      label={label}
+      searchLabel={t('weather.settings.location.search')}
+      align="start"
+      className="w-[240px] max-w-full"
+      open={open}
+      onOpenChange={setOpen}
+      query={query}
+      onQueryChange={setQuery}
+      text={locating ? t('app.loading') : current}
+    >
+      {!searching && (
+        <>
+          <ComboboxOption value="locate" onSelect={locate}>
+            <LocateFixedIcon className={icon} />
+            <span className="flex-1 truncate">{t('weather.settings.location.use_mine')}</span>
+          </ComboboxOption>
 
-          return (
-            <ComboboxOption key={id} value={id} onSelect={() => save(place)}>
-              <span className="flex flex-1 flex-col gap-0.5 overflow-hidden">
-                <span className="truncate font-medium">{place.name}</span>
+          <ComboboxOption value="current" onSelect={() => setOpen(false)}>
+            <MapPinIcon className={icon} />
+            <span className="flex-1 truncate">{current}</span>
+            <CheckIcon className={menuCheck} />
+          </ComboboxOption>
+        </>
+      )}
 
-                <span className="truncate text-[0.75rem] text-muted-foreground">
-                  {[place.state, place.country].filter(Boolean).join(', ')}
-                </span>
+      {places.map((place) => {
+        const id = `${place.lat},${place.lon}`;
+
+        return (
+          <ComboboxOption key={id} value={id} onSelect={() => save(place)}>
+            <MapPinIcon className={icon} />
+
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span className="truncate font-medium">{place.name}</span>
+
+              <span className="truncate text-[12px] text-muted-foreground">
+                {[place.state, place.country].filter(Boolean).join(', ')}
               </span>
-            </ComboboxOption>
-          );
-        })}
+            </span>
+          </ComboboxOption>
+        );
+      })}
 
-        {searching && places.length === 0 && (
-          <div className="p-4 text-center text-[0.875rem] text-muted-foreground">
-            {loading ? t('app.loading') : t('weather.widget.not_found')}
-          </div>
-        )}
-      </Combobox>
-
-      <Button
-        type="icon"
-        icon={<LocateFixedIcon />}
-        tooltipTitle={t('weather.settings.auto')}
-        onClick={locate}
-      />
-    </div>
+      {searching && places.length === 0 && (
+        <div className="px-3 py-4 text-center text-[13px] text-muted-foreground">
+          {loading ? t('app.loading') : t('weather.settings.location.none', { query })}
+        </div>
+      )}
+    </Combobox>
   );
 }

@@ -514,7 +514,6 @@
   },
   "weather": {
     "settings": {
-      "auto": "Avtomatik",
       "custom_settings": "Xüsusi Parametrlər",
       "extra_info": {
         "atmospheric_pressure": "Atmosfer təzyiqi",

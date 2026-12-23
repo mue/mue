@@ -15,6 +15,8 @@ import { useT } from '@/lib/i18n';
 
 type Props = {
   label?: string;
+  searchLabel?: string;
+  align?: 'start' | 'end';
   open: boolean;
   onOpenChange: (open: boolean) => void;
   query: string;
@@ -28,6 +30,8 @@ type Props = {
 
 export function Combobox({
   label,
+  searchLabel,
+  align = 'end',
   open,
   onOpenChange,
   query,
@@ -39,7 +43,7 @@ export function Combobox({
   children,
 }: Props) {
   const t = useT();
-  const search = t('search.widget.label');
+  const search = searchLabel ?? t('search.widget.label');
 
   const trigger = (
     <Popover.Trigger
@@ -71,7 +75,7 @@ export function Combobox({
       <Popover.Portal>
         <Popover.Content
           sideOffset={4}
-          align="end"
+          align={align}
           className={cn(menuContent, 'w-(--radix-popover-trigger-width) min-w-[240px]')}
         >
           <Command label={label} shouldFilter={false} defaultValue={selected}>

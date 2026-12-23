@@ -371,7 +371,6 @@
   },
   "weather": {
     "settings": {
-      "auto": "Otomatis",
       "extra_info": {
         "atmospheric_pressure": "Tekanan atmosfer",
         "cloudiness": "Kondisi awan",

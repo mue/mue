@@ -516,7 +516,6 @@
   },
   "weather": {
     "settings": {
-      "auto": "தானி",
       "custom_settings": "தனிப்பயன் அமைப்புகள்",
       "extra_info": {
         "atmospheric_pressure": "வளிமண்டல அழுத்தம்",

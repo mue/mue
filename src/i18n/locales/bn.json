@@ -325,7 +325,6 @@
   },
   "weather": {
     "settings": {
-      "auto": "অটো",
       "custom_settings": "কাস্টম সেটিংস",
       "extra_info": {
         "atmospheric_pressure": "বায়ুমণ্ডলীয় চাপ",

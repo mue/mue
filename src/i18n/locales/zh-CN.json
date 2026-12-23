@@ -436,7 +436,6 @@
   },
   "weather": {
     "settings": {
-      "auto": "自动定位",
       "extra_info": {
         "atmospheric_pressure": "大气压",
         "cloudiness": "云量",

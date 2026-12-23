@@ -514,7 +514,6 @@
   },
   "weather": {
     "settings": {
-      "auto": "Automaatne",
       "custom_settings": "Kohandatud seaded",
       "extra_info": {
         "atmospheric_pressure": "Õhurõhk",

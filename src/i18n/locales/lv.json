@@ -514,7 +514,6 @@
   },
   "weather": {
     "settings": {
-      "auto": "Automātiski",
       "custom_settings": "Pielāgoti iestatījumi",
       "extra_info": {
         "atmospheric_pressure": "Atmosfēras spiediens",

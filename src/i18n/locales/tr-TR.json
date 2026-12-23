@@ -515,7 +515,6 @@
   },
   "weather": {
     "settings": {
-      "auto": "Otomatik",
       "custom_settings": "Özel Ayarlar",
       "extra_info": {
         "atmospheric_pressure": "Atmosferik Basınç",

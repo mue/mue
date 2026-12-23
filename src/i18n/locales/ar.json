@@ -517,7 +517,6 @@
   },
   "weather": {
     "settings": {
-      "auto": "تلقائي",
       "custom_settings": "إعدادات مخصصة",
       "extra_info": {
         "atmospheric_pressure": "الضغط الجوي",
