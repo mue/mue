@@ -3,6 +3,7 @@ import { useStore } from 'zustand';
 import type { Settings } from '@/lib/settings';
 import { createPersistedStore } from '@/lib/storage/persisted';
 
+import { currentPackName } from '@/features/marketplace/api/renamed-packs';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 
 export type PackSettings = Record<string, string>;
@@ -23,6 +24,8 @@ export type Library = ReturnType<typeof libraryStore.getState>;
 
 export const packId = (item: MarketplaceItem) => item.id || item.name;
 
+export const packName = (item: MarketplaceItem) => item.display_name || item.name;
+
 export const getLibrary = () => libraryStore.getState();
 
 export const updateLibrary = (changes: Partial<Library>) => libraryStore.setState(changes);
@@ -30,6 +33,14 @@ export const updateLibrary = (changes: Partial<Library>) => libraryStore.setStat
 export const useLibrary = <T>(select: (library: Library) => T) => useStore(libraryStore, select);
 
 export const useInstalled = () => useLibrary((library) => library.installed);
+
+export const findPack = (key: string, { installed } = getLibrary()) => {
+  return (
+    installed.find((item) => item.id === key) ??
+    installed.find((item) => item.name === key) ??
+    installed.find((item) => packName(item) === currentPackName(key))
+  );
+};
 
 export const hasPackSettings = (item: MarketplaceItem) => {
   return item.type === 'photos' && Boolean(item.settings_schema?.length);

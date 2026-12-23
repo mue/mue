@@ -1,6 +1,7 @@
 import { API_URL } from '@/config/constants';
 
 import { getHandler } from '@/features/marketplace/api/handler-registry';
+import { withCurrentName } from '@/features/marketplace/api/renamed-packs';
 import type { Pack } from '@/features/marketplace/api/types';
 import { getLibrary, packId, updateLibrary } from '@/features/marketplace/library';
 
@@ -30,7 +31,7 @@ export function install(
     return;
   }
 
-  const pack = sideload ? { ...input, sideload: true } : input;
+  const pack = withCurrentName(sideload ? { ...input, sideload: true } : input);
 
   updateLibrary({
     installed: [...installed, pack],

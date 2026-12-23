@@ -6,11 +6,13 @@ import { fromLegacy, isLegacyExport, stringify } from '@/lib/settings/legacy';
 import { withoutNavbar } from '@/lib/settings/navbar';
 import { requestNewBackground, requestNewQuote, setPlacing } from '@/lib/ui';
 
+import { withCurrentName } from '@/features/marketplace/api/renamed-packs';
 import { libraryStore } from '@/features/marketplace/library';
+import type { MarketplaceItem } from '@/features/marketplace/types';
 import { postEvent } from '@/features/stats/api/stats';
 import { statsStore } from '@/features/stats/api/store';
 
-type Backup = { settings?: object; library?: unknown; stats?: unknown };
+type Backup = { settings?: object; library?: { installed?: MarketplaceItem[] }; stats?: unknown };
 
 const group = (values: Record<string, unknown>, prefix: string) => {
   return Object.fromEntries(
@@ -45,7 +47,9 @@ export function importSettings(json: string, initial = false) {
   }
 
   if (backup.library) {
-    libraryStore.replace(backup.library);
+    const { installed, ...library } = backup.library;
+
+    libraryStore.replace({ ...library, installed: installed?.map(withCurrentName) });
   }
 
   if (backup.stats) {

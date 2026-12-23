@@ -6,6 +6,8 @@ import type { StoredValues } from '@/lib/storage/backend';
 import { initStorage } from '@/lib/storage/persisted';
 import { setPlacing } from '@/lib/ui';
 
+import { renamePacks } from '@/features/marketplace/api/renamed-packs';
+
 const languageCodes = languages.map(({ value }) => value);
 
 export const browserLanguage = () => {
@@ -24,7 +26,7 @@ function placed(moved: StoredValues) {
   return moved;
 }
 
-async function upgrade(values: StoredValues): Promise<StoredValues> {
+async function upgradeSettings(values: StoredValues): Promise<StoredValues> {
   const legacy = await upgradeLegacy(values);
 
   if (Object.keys(legacy).length) {
@@ -40,6 +42,12 @@ async function upgrade(values: StoredValues): Promise<StoredValues> {
     'settings:widgets': schema.widgets,
     'state:app': { defaultPacksPending: true },
   };
+}
+
+async function upgrade(values: StoredValues): Promise<StoredValues> {
+  const upgraded = await upgradeSettings(values);
+
+  return { ...upgraded, ...renamePacks({ ...values, ...upgraded }) };
 }
 
 export const initSettings = () => initStorage(upgrade);
