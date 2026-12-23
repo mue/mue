@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 import { openWith, ready } from './helpers';
 
@@ -191,4 +191,85 @@ test('removes every pack from the library and puts them back', async ({ page }) 
   await page.getByRole('button', { name: 'Undo' }).click();
   await expect(page.getByRole('switch', { name: 'Harbours' })).toBeChecked();
   await expect(page.getByRole('switch', { name: 'Fjords' })).not.toBeChecked();
+});
+
+for (const width of [1440, 1280, 900, 390]) {
+  test(`keeps settings, Library and Discover lined up at ${width}px wide`, async ({ page }) => {
+    const pack = (name: string, type: string) => ({ id: name, name, type, author: 'Someone' });
+
+    await page.setViewportSize({ width, height: 800 });
+
+    await openWith(page, {
+      ...ready,
+      offlineMode: 'false',
+      installed: JSON.stringify([
+        { ...pack('harbour', 'photos'), photos: [] },
+        { ...pack('stoics', 'quotes'), quotes: [] },
+      ]),
+    });
+
+    await page.route('https://muetab.com/marketplace**', (route) =>
+      route.fulfill({
+        contentType: 'text/html',
+        body: '<!doctype html><body style="margin:0"><h2 style="margin:0;padding:24px 16px">Packs</h2>',
+      }),
+    );
+
+    const content = page.locator('.modalTabContent');
+    const heading = page.locator('.modalTopBar h1');
+
+    const leftOf = async (locator: Locator) => (await locator.boundingBox())!.x;
+
+    const visit = async (path: string, title: string) => {
+      await page.evaluate((next) => (location.hash = next), path);
+      await expect(heading).toHaveText(title);
+      await page.waitForTimeout(500);
+
+      return {
+        bar: await page.locator('.modalTopBar').boundingBox(),
+        title: await leftOf(heading),
+      };
+    };
+
+    const settings = await visit('/settings/widgets', 'Widgets');
+
+    expect(await leftOf(content.getByRole('heading').first())).toBe(settings.title);
+
+    const library = await visit('/library', 'Library');
+    const libraryTab = await content.getByRole('tab').first().boundingBox();
+
+    expect(library).toEqual(settings);
+    expect(await leftOf(content.getByRole('list').first())).toBe(settings.title);
+
+    const discover = await visit('/discover/all', 'Discover');
+    const discoverTab = (await content.getByRole('button').first().boundingBox())!;
+    const packs = page.frameLocator('iframe').getByRole('heading');
+
+    expect(discover).toEqual(settings);
+    expect(libraryTab).toMatchObject({ x: discoverTab.x, y: discoverTab.y });
+    expect((await leftOf(packs)) + 16).toBe(settings.title);
+  });
+}
+
+test('keeps the Library tabs in view while its packs scroll', async ({ page }) => {
+  const packs = Array.from({ length: 30 }, (_, index) => ({
+    id: `pack-${index}`,
+    name: `Pack ${index}`,
+    type: index % 2 ? 'photos' : 'quotes',
+    author: 'Someone',
+    photos: [],
+    quotes: [],
+  }));
+
+  await openWith(page, { ...ready, installed: JSON.stringify(packs) }, '#/library');
+
+  const tabs = page.getByRole('tablist');
+
+  await expect(tabs).toBeVisible();
+  await page.waitForTimeout(500);
+
+  const before = await tabs.boundingBox();
+
+  await page.locator('.modalTabContent').evaluate((element) => element.scrollTo(0, 600));
+  expect(await tabs.boundingBox()).toEqual(before);
 });

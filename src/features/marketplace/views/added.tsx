@@ -1,5 +1,6 @@
 import { Segmented } from '@mue/ui/segmented';
 import { TabPanel, Tabs } from '@mue/ui/tabs';
+import { cn } from 'cn';
 import {
   CompassIcon,
   Grid3x3Icon,
@@ -15,7 +16,7 @@ import { toast } from 'sonner';
 import { navigate } from 'wouter/use-hash-location';
 import { useStore } from 'zustand';
 
-import { emptyItems } from '@/components/classes';
+import { emptyItems, pageTabs } from '@/components/classes';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { FileUpload } from '@/components/settings/controls/file-upload';
 import { SearchInput } from '@/components/settings/controls/search-input';
@@ -98,6 +99,8 @@ const problem = (input: Sideload) => {
 };
 
 const types = ['photo_packs', 'quote_packs', 'preset_settings'] as const;
+
+const headerLabel = 'max-md:sr-only';
 
 type Filter = 'all' | (typeof types)[number];
 
@@ -183,7 +186,7 @@ export function Added() {
       <Header
         title={t('app.tabs.library')}
         description={
-          installed.length > 0 &&
+          present.length === 1 &&
           t('background.settings.source.pack_count', { count: installed.length })
         }
       >
@@ -191,14 +194,14 @@ export function Added() {
           <Button
             onClick={checkUpdates}
             icon={<RefreshCwIcon />}
-            label={t('marketplace.library.check_updates')}
+            label={<span className={headerLabel}>{t('marketplace.library.check_updates')}</span>}
           />
         )}
 
         <Button
           onClick={() => document.getElementById('file-input')?.click()}
           icon={<PackagePlusIcon />}
-          label={t('marketplace.library.sideload.title')}
+          label={<span className={headerLabel}>{t('marketplace.library.sideload.title')}</span>}
         />
       </Header>
 
@@ -263,68 +266,74 @@ export function Added() {
       />
     );
 
+  const controls = (
+    <div className="flex flex-wrap items-center gap-2">
+      <div className="flex min-w-0 flex-1 basis-60">
+        <SearchInput
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder={t('marketplace.library.search')}
+        />
+      </div>
+
+      <Dropdown
+        label={t('marketplace.library.sort.title')}
+        value={sort}
+        onChange={(value) => {
+          setAppState({ librarySort: value });
+          postEvent('marketplace', 'Sort');
+        }}
+        items={[
+          { value: 'newest', text: t('marketplace.library.sort.options.newest') },
+          { value: 'a-z', text: t('marketplace.library.sort.options.name_asc') },
+          { value: 'recently-updated', text: t('marketplace.library.recently_updated') },
+        ]}
+      />
+
+      <Segmented
+        label={t('common.view_mode.title')}
+        value={view}
+        onChange={switchView}
+        options={(
+          [
+            ['grid', Grid3x3Icon],
+            ['list', ListIcon],
+          ] as const
+        ).map(([type, Icon]) => ({
+          value: type,
+          icon: <Icon aria-hidden />,
+          label: <span className="sr-only">{t(`common.view_mode.options.${type}`)}</span>,
+        }))}
+      />
+    </div>
+  );
+
   return (
     <>
       {header}
-
-      <div className="flex flex-wrap items-center gap-2">
-        <div className="flex min-w-0 flex-1 basis-60">
-          <SearchInput
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder={t('marketplace.library.search')}
-          />
-        </div>
-
-        <Dropdown
-          label={t('marketplace.library.sort.title')}
-          value={sort}
-          onChange={(value) => {
-            setAppState({ librarySort: value });
-            postEvent('marketplace', 'Sort');
-          }}
-          items={[
-            { value: 'newest', text: t('marketplace.library.sort.options.newest') },
-            { value: 'a-z', text: t('marketplace.library.sort.options.name_asc') },
-            { value: 'recently-updated', text: t('marketplace.library.recently_updated') },
-          ]}
-        />
-
-        <Segmented
-          label={t('common.view_mode.title')}
-          value={view}
-          onChange={switchView}
-          options={(
-            [
-              ['grid', Grid3x3Icon],
-              ['list', ListIcon],
-            ] as const
-          ).map(([type, Icon]) => ({
-            value: type,
-            icon: <Icon aria-hidden />,
-            label: <span className="sr-only">{t(`common.view_mode.options.${type}`)}</span>,
-          }))}
-        />
-      </div>
 
       {present.length > 1 ? (
         <Tabs
           label={t('marketplace.library.added')}
           value={current}
           onChange={setFilter}
-          className="-mt-3"
+          className={cn(pageTabs, 'sticky -top-6 z-2 -mt-6 -ms-8 -me-6 bg-background max-md:-mx-4')}
           tabs={(['all', ...present] as const).map((type) => ({
             value: type,
             label: t(`marketplace.categories.${type}`),
             count: countOf(found, type),
           }))}
         >
-          <TabPanel value={current} className="pt-5">
+          <TabPanel value={current} className="flex flex-col gap-6 pt-6">
+            {controls}
             {results}
           </TabPanel>
         </Tabs>
       ) : (
-        results
+        <>
+          {controls}
+          {results}
+        </>
       )}
 
       {everything && installed.length > 1 && (

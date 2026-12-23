@@ -4,7 +4,7 @@ import { Suspense, useDeferredValue, useEffect, useMemo, useRef, useState } from
 import { ErrorBoundary } from 'react-error-boundary';
 import { navigate } from 'wouter/use-hash-location';
 
-import { closeButton } from '@/components/classes';
+import { closeButton, pageScroll } from '@/components/classes';
 import { HeaderSlot } from '@/components/settings/header';
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
@@ -60,6 +60,9 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
   const discovering = current?.tab === TAB_TYPES.DISCOVER && settled?.tab === TAB_TYPES.DISCOVER;
   const shown = discovering ? current : settled;
   const shownName = pageName(shown);
+  const framed =
+    shown?.tab === TAB_TYPES.DISCOVER ||
+    (shownName === 'about' && shown?.subSection === 'changelog');
   const parent = parentPath(shown) ?? (shown?.tab === TAB_TYPES.DISCOVER ? origin : null);
 
   useEffect(() => preloadPages([Settings, Library, Discover]), []);
@@ -118,8 +121,8 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
     <div className="flex size-full overflow-hidden max-md:flex-col-reverse">
       <Sidebar current={pageName(current)} />
 
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-        <div className="modalTopBar box-border flex min-h-16 shrink-0 items-center gap-2 border-0 border-b border-solid border-border py-3 ps-8 pe-3 max-md:ps-4">
+      <div className="group/page flex min-h-0 min-w-0 flex-1 flex-col">
+        <div className="modalTopBar box-border flex min-h-16 shrink-0 items-center gap-2 border-0 border-b border-solid border-border py-3 ps-8 pe-3 group-has-[.page-tabs]/page:border-transparent max-md:ps-4">
           {parent && (
             <Hint label={t('common.navigation.back')}>
               <button
@@ -150,9 +153,7 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
         <div
           className={cn(
             'modalTabContent box-border flex min-h-0 min-w-0 flex-1 flex-col overflow-x-hidden',
-            shown?.tab === TAB_TYPES.DISCOVER
-              ? 'overflow-y-hidden'
-              : 'overflow-y-auto px-8 pt-6 pb-8 [scrollbar-gutter:stable] max-md:px-4 max-md:pt-4',
+            framed ? 'overflow-y-hidden' : pageScroll,
           )}
         >
           <HeaderSlot value={slot}>

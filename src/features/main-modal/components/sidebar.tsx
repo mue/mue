@@ -23,14 +23,13 @@ export function Sidebar({ current }: { current: string }) {
   return (
     <nav
       aria-label={t('app.tabs.settings')}
-      className="modalSidebar box-border flex h-full w-[200px] shrink-0 flex-col gap-3 overflow-x-hidden overflow-y-auto border-0 border-e border-solid border-border p-3 max-md:h-auto max-md:w-full max-md:flex-row max-md:justify-around max-md:gap-0 max-md:border-e-0 max-md:border-t max-md:px-2 max-md:py-1.5"
+      className="modalSidebar box-border flex h-full w-[200px] shrink-0 flex-col gap-6 overflow-x-hidden overflow-y-auto border-0 border-e border-solid border-border p-3 max-md:h-auto max-md:w-full max-md:flex-row max-md:justify-around max-md:gap-0 max-md:border-e-0 max-md:border-t max-md:px-2 max-md:py-1.5"
     >
       {SIDEBAR_GROUPS.map((items, index) => (
         <div
           key={items[0]!.name}
           className={cn(
             'flex shrink-0 flex-col gap-0.5 max-md:contents',
-            index === 1 && 'border-0 border-t border-solid border-border pt-3',
             index === SIDEBAR_GROUPS.length - 1 && 'mt-auto',
           )}
         >

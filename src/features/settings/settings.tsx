@@ -26,7 +26,7 @@ export type SectionProps = {
 
 const page = 'mx-auto box-border flex min-h-full w-full shrink-0 max-w-[860px] flex-col gap-6 pb-6';
 
-const fullPage = '-mx-8 -mt-6 -mb-8 h-[calc(100%+3.5rem)]';
+const fullPage = 'min-h-0 flex-1';
 
 const sections: Record<string, LazyPage<SectionProps>> = {
   widgets: WidgetsSection,

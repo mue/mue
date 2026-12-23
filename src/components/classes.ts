@@ -28,6 +28,10 @@ export const smallModal = 'box-border flex w-[360px] max-w-[90vw] flex-col gap-4
 export const modalHeader = 'flex flex-row items-center justify-between gap-3';
 export const closeButton = iconButtonStyles({ variant: 'ghost', size: 'sm' });
 
+export const pageScroll =
+  'overflow-y-auto ps-8 pe-6 pt-6 pb-8 [scrollbar-gutter:stable] max-md:px-4';
+export const pageTabs = 'page-tabs px-5 max-md:px-1';
+
 export const modalFooter = 'flex flex-row justify-end gap-2';
 
 export const glassIconButton =

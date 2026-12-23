@@ -151,7 +151,7 @@ export default function QuoteInfoModal({ modalClose, quoteData }: Props) {
           )}
         </div>
 
-        <div className="flex justify-end border-0 border-t border-solid border-modal-active pt-4">
+        <div className="flex justify-end">
           <Button type="settings" onClick={modalClose} label={t('welcome.buttons.close')} />
         </div>
       </div>

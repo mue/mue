@@ -5,7 +5,7 @@ import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { navigate, useHashLocation } from 'wouter/use-hash-location';
 import { useStore } from 'zustand';
 
-import { emptyItems, subtitleStyle } from '@/components/classes';
+import { emptyItems, pageScroll, pageTabs, subtitleStyle } from '@/components/classes';
 import { Header } from '@/components/settings/header';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -350,7 +350,7 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
   }
 
   return (
-    <div className="relative min-h-0 flex-1">
+    <div className="relative min-h-0 flex-1 md:ps-4">
       <Lightbox img={lightbox} onClose={() => setLightbox(null)} />
 
       {loading && !settingsId && (
@@ -372,12 +372,7 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
         )}
       />
 
-      <div
-        className={cn(
-          'absolute inset-0 overflow-y-auto px-8 pt-6 pb-8 [scrollbar-gutter:stable] max-md:px-4 max-md:pt-4',
-          !settingsId && 'hidden',
-        )}
-      >
+      <div className={cn(pageScroll, 'absolute inset-0', !settingsId && 'hidden')}>
         <Page
           path={settingsId}
           className="mx-auto box-border flex min-h-full w-full max-w-[860px] flex-col gap-6 pb-6"
@@ -416,8 +411,8 @@ function Discover({ deepLinkData }: Pick<ContentProps, 'deepLinkData'>) {
       <nav
         aria-label={t('app.tabs.discover')}
         className={cn(
-          'flex shrink-0 overflow-x-auto border-0 border-b border-solid border-border px-5 [scrollbar-width:none] max-md:px-1',
-          settings && 'hidden',
+          'flex shrink-0 overflow-x-auto border-0 border-b border-solid border-border [scrollbar-width:none]',
+          settings ? 'hidden' : pageTabs,
         )}
       >
         {sections.map(({ name, label }) => {

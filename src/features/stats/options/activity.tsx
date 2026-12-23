@@ -164,14 +164,13 @@ export function Activity() {
         <TabsChart key={shown.range} {...shown} timestamps={tabs.map((event) => event.timestamp)} />
       </div>
 
-      <div className="grid grid-cols-3 gap-px overflow-hidden rounded-b-[12px] bg-border max-[1000px]:grid-cols-2">
+      <div className="grid grid-cols-3 gap-x-4 gap-y-5 p-5 max-[1000px]:grid-cols-2">
         {FIGURES.map(([key, matches]) => (
-          <div key={key} className="bg-card px-5 py-4">
-            <Figure
-              label={t(`stats.settings.counters.${key}`)}
-              value={events.filter(matches).length}
-            />
-          </div>
+          <Figure
+            key={key}
+            label={t(`stats.settings.counters.${key}`)}
+            value={events.filter(matches).length}
+          />
         ))}
       </div>
     </Group>

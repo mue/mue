@@ -155,6 +155,8 @@ Pages are built from `Header`, `Group` (a titled card) and `Row` (label on the l
 - `PhotoStage` shows the current background with the user's effects at the top of a page. Put a live preview of what the page changes on it
 - `Segmented` for two to five short options, `Dropdown` for more, `Radio` for long lists
 - Controls take a `label` for screen readers and show no label of their own; in dialogs wrap them in `Field`
+- Content lines up with the title: `pageScroll` on the scrolling area, and `ps-4` around Discover's frame because muetab.com adds 16px itself. Tabs for a whole page use `pageTabs` and sit straight under the title bar, which then drops its own line
+- Draw a line only between rows of a list, or where scrolling content passes under something fixed. Spacing separates everything else
 - Tokens and shared components come from [`@mue/ui`](https://github.com/mue/ui), pinned to a tag in `package.json`. Read `node_modules/@mue/ui/llms.txt` and a component's page before using it. Change shared parts there, not here, and record design decisions in its `docs/patterns/`; `src/components/ui/` is for pieces only the extension needs
 - In new markup use the website's tokens (`bg-card`, `bg-muted`, `text-muted-foreground`, `ring-border`), not `glass-*` or `modal-*`, which are for widgets on the photo
 
