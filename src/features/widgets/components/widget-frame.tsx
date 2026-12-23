@@ -2,9 +2,9 @@ import { cn } from 'cn';
 import type { CSSProperties, ReactNode } from 'react';
 import { navigate } from 'wouter/use-hash-location';
 
-import { WidgetScope } from '@/lib/settings';
+import { useSetting, WidgetScope } from '@/lib/settings';
 
-import { placementStyle } from '@/features/widgets/api/geometry';
+import { besideNavbar, clearOfControls, placementStyle } from '@/features/widgets/api/geometry';
 import { columnOf, isSide } from '@/features/widgets/api/items';
 import { dragOffset } from '@/features/widgets/components/drag-offset';
 import { WidgetMenu } from '@/features/widgets/components/widget-menu';
@@ -22,6 +22,7 @@ const keepsBrowserMenu = (target: EventTarget) => {
 
 export function WidgetFrame({ item, editing, children }: Props) {
   const { id, type, position, width, height, settings } = item;
+  const controls = useSetting('widgets.controls');
 
   const grouped = !position && !isSide(columnOf(item));
   const layer = type !== 'embed' ? 'z-1' : settings?.renderAbove ? 'z-2' : 'z-0';
@@ -41,6 +42,8 @@ export function WidgetFrame({ item, editing, children }: Props) {
             layer,
             width === null ? 'items-center' : 'items-stretch',
             position && 'absolute',
+            position && '[--control-room:0px] max-sm:[--control-room:var(--room)]',
+            position && type === 'search' && 'max-sm:max-w-(--beside,100%)',
             position && width === null && 'w-max',
             editing ? 'empty:h-12 empty:w-40' : 'empty:hidden',
           )}
@@ -52,6 +55,8 @@ export function WidgetFrame({ item, editing, children }: Props) {
           style={
             {
               ...(position && placementStyle(position)),
+              ...(position && clearOfControls(position, controls)),
+              ...(position && type === 'search' && besideNavbar(position, controls)),
               ...(width !== null && { width }),
               ...(height !== null && { height }),
             } as CSSProperties

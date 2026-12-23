@@ -1,4 +1,10 @@
-import type { Anchor, Column, Position } from '@/features/widgets/settings';
+import {
+  CONTROL_IDS,
+  type Anchor,
+  type Column,
+  type ControlId,
+  type Position,
+} from '@/features/widgets/settings';
 
 export type Rect = { x: number; y: number; width: number; height: number };
 export type Size = { width: number; height: number };
@@ -204,6 +210,56 @@ export function placementStyle({ anchor, x, y }: Position) {
     ...inset(vertical, y, 'top', 'bottom'),
     '--shift-x': horizontal === 'middle' ? '-50%' : '0px',
     '--shift-y': vertical === 'middle' ? '-50%' : '0px',
+  };
+}
+
+const CONTROL_HEIGHTS: Record<ControlId, number> = { navbar: 44, photo: 72 };
+
+export function clearOfControls({ anchor, y }: Position, controls: Record<ControlId, Position>) {
+  const edge = ANCHORS[anchor][1];
+
+  if (edge === 'middle') {
+    return {};
+  }
+
+  const rooms = CONTROL_IDS.filter((id) => ANCHORS[controls[id].anchor][1] === edge).map((id) => {
+    return controls[id].y + CONTROL_HEIGHTS[id] + SCREEN_MARGIN;
+  });
+
+  return {
+    [edge === 'start' ? 'top' : 'bottom']: `max(${y}px, var(--control-room))`,
+    '--room': `${Math.max(0, ...rooms)}px`,
+  };
+}
+
+const MIN_BESIDE_NAVBAR = 104;
+
+export function besideNavbar({ anchor, x, y }: Position, controls: Record<ControlId, Position>) {
+  const { navbar, photo } = controls;
+  const [horizontal, vertical] = ANCHORS[anchor];
+  const [navbarSide, navbarEdge] = ANCHORS[navbar.anchor];
+
+  const sharesRow =
+    vertical !== 'middle' &&
+    vertical === navbarEdge &&
+    vertical !== ANCHORS[photo.anchor][1] &&
+    y < navbar.y + CONTROL_HEIGHTS.navbar;
+
+  const opposite =
+    (horizontal === 'start' && navbarSide === 'end') ||
+    (horizontal === 'end' && navbarSide === 'start');
+
+  if (!sharesRow || !opposite) {
+    return {};
+  }
+
+  const below = navbar.y + CONTROL_HEIGHTS.navbar + SCREEN_MARGIN;
+  const beside = `(100vw - ${x + navbar.x + PUSH_GAP}px - var(--navbar-width, 0px))`;
+  const whenTooNarrow = `(${MIN_BESIDE_NAVBAR}px - ${beside}) * 9999`;
+
+  return {
+    '--room': `clamp(0px, ${whenTooNarrow}, ${below}px)`,
+    '--beside': `max(${beside}, min(${whenTooNarrow}, 100vw - ${SCREEN_MARGIN * 2}px))`,
   };
 }
 

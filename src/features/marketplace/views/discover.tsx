@@ -352,7 +352,7 @@ function Discover({ deepLinkData }: Pick<ContentProps, 'deepLinkData'>) {
 
       <nav
         aria-label={t('app.tabs.discover')}
-        className="flex shrink-0 overflow-x-auto border-0 border-b border-solid border-border px-5 [scrollbar-width:none]"
+        className="flex shrink-0 overflow-x-auto border-0 border-b border-solid border-border px-5 [scrollbar-width:none] max-md:px-1"
       >
         {sections.map(({ name, label }) => {
           const active = category === name;

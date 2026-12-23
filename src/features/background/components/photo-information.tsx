@@ -1,6 +1,6 @@
 import { cn } from 'cn';
 import { InfoIcon } from 'lucide-react';
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type PointerEvent } from 'react';
 
 import { ShareModal } from '@/components/modals/share-modal';
 import { Modal } from '@/components/ui/modal';
@@ -51,6 +51,8 @@ function PhotoInformation({ info }: { info: Info }) {
 
   const [modal, setModal] = useState<'share' | 'exclude' | null>(null);
   const [mapReady, setMapReady] = useState(false);
+  const [open, setOpen] = useState(false);
+  const card = useRef<HTMLDivElement>(null);
 
   const legacy = useSetting('app.widgetStyle') === 'legacy';
 
@@ -58,6 +60,21 @@ function PhotoInformation({ info }: { info: Info }) {
 
   const map = useSetting('background.photoMap');
   const crosshair = useSetting('background.mapCrosshair');
+
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+
+    const closeOutside = (event: Event) => {
+      if (!card.current?.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+
+    document.addEventListener('pointerdown', closeOutside);
+    return () => document.removeEventListener('pointerdown', closeOutside);
+  }, [open]);
 
   if (info.hidden === true || !info.credit || !enabled) {
     return null;
@@ -76,9 +93,18 @@ function PhotoInformation({ info }: { info: Info }) {
 
   const close = () => setModal(null);
 
+  const toggle = (event: PointerEvent<HTMLDivElement>) => {
+    const pressed = event.target as Element;
+
+    if (event.pointerType === 'touch' && !pressed.closest('a, button')) {
+      setOpen(!open);
+    }
+  };
+
   return (
     <ControlFrame
       id="photo"
+      open={open}
       className="photoInformationHolder group/photo z-10 flex flex-col-reverse"
     >
       <Modal open={modal === 'share'} onClose={close} title={t('quote.widget.share')}>
@@ -105,11 +131,13 @@ function PhotoInformation({ info }: { info: Info }) {
         </div>
       ) : (
         <div
+          ref={card}
           className={cn(
-            'photoInformation glass z-99 flex max-w-[400px] min-w-[320px] flex-col overflow-hidden page-fade',
+            'photoInformation glass z-99 flex max-w-[min(400px,calc(100vw-32px))] min-w-[min(320px,calc(100vw-32px))] flex-col overflow-hidden page-fade',
             opensDown && 'flex-col-reverse',
           )}
           onPointerEnter={() => setMapReady(true)}
+          onPointerUp={toggle}
           onFocus={() => setMapReady(true)}
         >
           <div className={panel}>

@@ -114,7 +114,7 @@ export function Quote() {
       </Modal>
 
       <span
-        className="quote block max-w-[45vw] cursor-[initial] text-[0.8em] font-bold text-white in-data-sized:max-w-none select-none [text-shadow:0_0_10px_rgb(0_0_0/30%)]"
+        className="quote block max-w-[45vw] max-sm:max-w-[85vw] cursor-[initial] text-[0.8em] font-bold text-white in-data-sized:max-w-none select-none [text-shadow:0_0_10px_rgb(0_0_0/30%)]"
         style={{ ['--shadow-shift' as string]: '0.125rem' }}
       >
         {quote.quote}

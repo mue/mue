@@ -23,13 +23,13 @@ export function Sidebar({ current }: { current: string }) {
   return (
     <nav
       aria-label={t('app.tabs.settings')}
-      className="modalSidebar box-border flex h-full w-[200px] shrink-0 flex-col gap-3 overflow-x-hidden overflow-y-auto border-0 border-e border-solid border-border p-3 max-md:w-15"
+      className="modalSidebar box-border flex h-full w-[200px] shrink-0 flex-col gap-3 overflow-x-hidden overflow-y-auto border-0 border-e border-solid border-border p-3 max-md:h-auto max-md:w-full max-md:flex-row max-md:justify-around max-md:gap-0 max-md:border-e-0 max-md:border-t max-md:px-2 max-md:py-1.5"
     >
       {SIDEBAR_GROUPS.map((items, index) => (
         <div
           key={items[0]!.name}
           className={cn(
-            'flex shrink-0 flex-col gap-0.5',
+            'flex shrink-0 flex-col gap-0.5 max-md:contents',
             index === 1 && 'border-0 border-t border-solid border-border pt-3',
             index === SIDEBAR_GROUPS.length - 1 && 'mt-auto',
           )}
@@ -45,7 +45,7 @@ export function Sidebar({ current }: { current: string }) {
                 aria-current={active ? 'page' : undefined}
                 onClick={() => open(name, path)}
                 className={cn(
-                  'box-border flex h-9 w-full shrink-0 cursor-pointer items-center gap-3 rounded-[8px] border-0 px-2.5 text-start text-[14px] font-medium transition-colors duration-150 [font-family:inherit] focus-visible:ring-2 focus-visible:ring-ring',
+                  'box-border flex h-9 w-full shrink-0 max-md:h-10 max-md:max-w-10 max-md:min-w-0 max-md:shrink max-md:justify-center max-md:px-0 cursor-pointer items-center gap-3 rounded-[8px] border-0 px-2.5 text-start text-[14px] font-medium transition-colors duration-150 [font-family:inherit] focus-visible:ring-2 focus-visible:ring-ring',
                   active
                     ? 'bg-secondary text-foreground'
                     : 'bg-transparent text-muted-foreground hover:text-foreground',

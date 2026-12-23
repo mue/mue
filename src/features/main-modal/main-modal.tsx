@@ -114,11 +114,11 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
   };
 
   return (
-    <div className="flex size-full overflow-hidden">
+    <div className="flex size-full overflow-hidden max-md:flex-col-reverse">
       <Sidebar current={pageName(current)} />
 
-      <div className="flex min-w-0 flex-1 flex-col">
-        <div className="modalTopBar box-border flex min-h-16 shrink-0 items-center gap-2 border-0 border-b border-solid border-border py-3 ps-8 pe-3">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+        <div className="modalTopBar box-border flex min-h-16 shrink-0 items-center gap-2 border-0 border-b border-solid border-border py-3 ps-8 pe-3 max-md:ps-4">
           {parent && (
             <Hint label={t('common.navigation.back')}>
               <button
@@ -151,7 +151,7 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
             'modalTabContent box-border flex min-h-0 min-w-0 flex-1 flex-col overflow-x-hidden',
             shown?.tab === TAB_TYPES.DISCOVER
               ? 'overflow-y-hidden'
-              : 'overflow-y-auto px-8 pt-6 pb-8 [scrollbar-gutter:stable]',
+              : 'overflow-y-auto px-8 pt-6 pb-8 [scrollbar-gutter:stable] max-md:px-4 max-md:pt-4',
           )}
         >
           <HeaderSlot value={slot}>

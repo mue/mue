@@ -84,10 +84,10 @@ export function Search({ preview = false }: { preview?: boolean }) {
   const label = t('search.widget.label');
 
   return (
-    <div className="searchComponents flex flex-col" style={{ zoom: zoom / 100 }}>
+    <div className="searchComponents flex max-w-full flex-col" style={{ zoom: zoom / 100 }}>
       <form
         onSubmit={submit}
-        className="glass page-fade box-border flex h-11 w-[300px] max-w-full items-center gap-1 px-1.5 transition-shadow duration-150 in-data-sized:w-full focus-within:shadow-[0_0_0_2px_var(--glass-foreground)]"
+        className="glass page-fade box-border flex h-11 w-[min(300px,calc(100vw-32px))] max-w-full items-center gap-1 px-1.5 transition-shadow duration-150 in-data-sized:w-full focus-within:shadow-[0_0_0_2px_var(--glass-foreground)]"
       >
         <Hint label={label}>
           <button type="submit" aria-label={label} className={glassIconButton}>

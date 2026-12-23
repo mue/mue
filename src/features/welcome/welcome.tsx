@@ -35,7 +35,7 @@ function Welcome({ modalClose, modalSkip }: Props) {
   };
 
   return (
-    <div className="relative flex h-[80vh] w-[clamp(60vw,1200px,90vw)] flex-col items-center justify-center bg-background text-glass-foreground">
+    <div className="relative box-border flex h-[80vh] w-[clamp(60vw,1200px,90vw)] px-6 flex-col items-center justify-center bg-background text-glass-foreground">
       <div className="mb-12">
         <img
           src={logo}
@@ -58,7 +58,7 @@ function Welcome({ modalClose, modalSkip }: Props) {
           onKeyDown={(event) => event.key === 'Enter' && modalClose()}
           placeholder={t('welcome.intro.name_placeholder')}
           autoFocus
-          className="w-full rounded-[12px] border border-solid border-white/10 bg-white/3 px-6 py-4 text-center text-[1.1rem] text-inherit transition-all duration-200 [font-family:inherit] placeholder:opacity-40 focus:border-[rgba(210,26,17,0.5)] focus:bg-white/5 focus:shadow-[0_0_0_3px_rgba(210,26,17,0.1)] focus:outline-none"
+          className="box-border w-full rounded-[12px] border border-solid border-white/10 bg-white/3 px-6 py-4 text-center text-[1.1rem] text-inherit transition-all duration-200 [font-family:inherit] placeholder:opacity-40 focus:border-[rgba(210,26,17,0.5)] focus:bg-white/5 focus:shadow-[0_0_0_3px_rgba(210,26,17,0.1)] focus:outline-none"
         />
       </div>
 

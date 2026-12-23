@@ -71,7 +71,7 @@ export default function QuoteInfoModal({ modalClose, quoteData }: Props) {
   };
 
   return (
-    <div className="flex w-[550px] flex-col gap-[15px] bg-modal-secondary p-[15px]">
+    <div className="box-border flex w-[550px] max-w-[90vw] flex-col gap-[15px] bg-modal-secondary p-[15px]">
       <div className="flex items-center justify-between">
         <h4 className="m-0 cursor-pointer text-[1.25rem]">{t('quote.widget.info.title')}</h4>
 
@@ -104,7 +104,7 @@ export default function QuoteInfoModal({ modalClose, quoteData }: Props) {
           </div>
         )}
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3 max-sm:grid-cols-1">
           <InfoRow icon={<ShapesIcon />} label={t('quote.widget.info.type.title')}>
             {t(`quote.widget.info.type.options.${kind}`)}
           </InfoRow>

@@ -8,7 +8,17 @@
 @source '../**/*.ts';
 
 @custom-variant dark (&:where(.dark, .dark *));
-@custom-variant photo-open (&:is(:where(.group\/photo):is(:hover, :has(:focus-visible)) *));
+@custom-variant photo-open {
+  &:is(:where(.group\/photo):is([data-open='true'], :has(:focus-visible)) *) {
+    @slot;
+  }
+
+  @media (hover: hover) {
+    &:is(:where(.group\/photo):hover *) {
+      @slot;
+    }
+  }
+}
 
 @theme inline {
   --color-glass-button-hover: var(--glass-button-hover);
