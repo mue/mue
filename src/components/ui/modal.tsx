@@ -1,6 +1,6 @@
 import { cn } from 'cn';
 import { Dialog } from 'radix-ui';
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 
 type Props = {
   open: boolean;
@@ -24,6 +24,8 @@ export function Modal({
   dismissible = true,
   children,
 }: Props) {
+  const opener = useRef<Element | null>(null);
+
   return (
     <Dialog.Root open={open} onOpenChange={(next) => !next && onClose()}>
       <Dialog.Portal>
@@ -36,6 +38,16 @@ export function Modal({
         >
           <Dialog.Content
             aria-describedby={undefined}
+            onOpenAutoFocus={() => {
+              opener.current = document.activeElement;
+            }}
+            onCloseAutoFocus={(event) => {
+              event.preventDefault();
+
+              if (opener.current instanceof HTMLElement) {
+                opener.current.focus();
+              }
+            }}
             onInteractOutside={(event) => !dismissible && event.preventDefault()}
             className={cn(
               'overflow-hidden rounded-[12px] text-foreground shadow-[0_24px_60px_-20px_rgb(0_0_0/60%)] ring-1 ring-border outline-none select-none data-[state=open]:zoom-in-95 data-[state=closed]:zoom-out-95',

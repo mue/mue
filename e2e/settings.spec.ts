@@ -107,3 +107,13 @@ test('follows a link to a page inside another section', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Time', exact: true })).toBeVisible();
   await expect(page).toHaveURL(/#\/settings\/widgets\/time$/);
 });
+
+test('puts focus back on the button that opened a dialog', async ({ page }) => {
+  await openWith(page, ready, '#/settings/advanced/data');
+
+  const reset = page.getByRole('button', { name: 'Reset' });
+
+  await reset.click();
+  await page.getByRole('button', { name: 'Cancel' }).click();
+  await expect(reset).toBeFocused();
+});
