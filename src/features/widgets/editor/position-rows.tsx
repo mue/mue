@@ -1,7 +1,6 @@
 import { cn } from 'cn';
 
 import { Row, SwitchRow } from '@/components/settings/row';
-import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
 
 import { ANCHOR_NAMES, pinTo } from '@/features/widgets/api/geometry';
@@ -46,20 +45,20 @@ export function PositionRows({ id, position }: { id: string; position: Position 
             const label = t(`widgets.editor.anchors.${ANCHOR_KEYS[anchor]}`);
 
             return (
-              <Hint key={anchor} label={label} side="top">
-                <button
-                  type="button"
-                  aria-label={label}
-                  aria-pressed={active}
-                  onClick={() => pin(anchor)}
-                  className={cn(
-                    'grid size-5 cursor-pointer place-items-center rounded-[6px] border-0 p-0 transition-colors duration-150 before:size-[5px] before:rounded-full before:content-[""] focus-visible:ring-2 focus-visible:ring-ring',
-                    active
-                      ? 'bg-brand before:bg-primary-foreground'
-                      : 'bg-transparent before:bg-muted-foreground hover:bg-background',
-                  )}
-                />
-              </Hint>
+              <button
+                key={anchor}
+                type="button"
+                aria-label={label}
+                title={label}
+                aria-pressed={active}
+                onClick={() => pin(anchor)}
+                className={cn(
+                  'grid size-5 cursor-pointer place-items-center rounded-[6px] border-0 p-0 transition-colors duration-150 before:size-[5px] before:rounded-full before:content-[""] focus-visible:ring-2 focus-visible:ring-ring',
+                  active
+                    ? 'bg-brand before:bg-primary-foreground'
+                    : 'bg-transparent before:bg-muted-foreground hover:bg-background',
+                )}
+              />
             );
           })}
         </div>

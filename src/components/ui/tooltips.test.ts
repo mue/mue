@@ -12,6 +12,7 @@ const WITHOUT_TOOLTIP = new Set([
   'src/features/widgets/components/button-widget.tsx',
   'src/features/widgets/editor/editor.tsx',
   'src/features/widgets/editor/move-handle.tsx',
+  'src/features/widgets/editor/position-rows.tsx',
   'src/features/widgets/editor/widget-box.tsx',
 ]);
 

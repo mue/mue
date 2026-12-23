@@ -27,7 +27,7 @@ test('opens on the few settings people change, with the rest one step in', async
   const tall = (await panel.boundingBox())!.height;
 
   await panel.getByRole('button', { name: 'Font and colour' }).click();
-  await expect(panel.getByRole('combobox', { name: 'Font weight' })).toBeVisible();
+  await expect(panel.getByRole('combobox', { name: 'Font: Weight' })).toBeVisible();
   await expect.poll(async () => (await panel.boundingBox())!.height).toBeLessThan(tall - 100);
 
   await panel.getByRole('button', { name: 'Back' }).click();
