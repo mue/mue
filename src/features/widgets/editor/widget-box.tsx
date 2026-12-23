@@ -15,6 +15,7 @@ type Props = {
   rect: Rect;
   selected: boolean;
   dragging: boolean;
+  empty: boolean;
   onMoveStart: (event: PointerEvent<HTMLElement>) => void;
   onResizeStart: (event: PointerEvent<HTMLElement>, handle: Handle) => void;
   onKeyDown: (event: KeyboardEvent<HTMLElement>) => void;
@@ -53,6 +54,7 @@ export function WidgetBox({
   rect,
   selected,
   dragging,
+  empty,
   onMoveStart,
   onResizeStart,
   onKeyDown,
@@ -77,19 +79,21 @@ export function WidgetBox({
         onKeyDown={onKeyDown}
         onFocus={onSelect}
         className={cn(
-          'absolute -inset-1.5 touch-none rounded-[10px] border border-solid bg-transparent p-0 transition-[border-color,background-color] duration-150',
+          'absolute -inset-1.5 touch-none rounded-[10px] border-[1.5px] bg-transparent p-0 transition-[border-color,box-shadow] duration-150',
           dragging ? 'cursor-grabbing' : 'cursor-grab',
           selected
-            ? 'border-brand bg-brand/10'
-            : 'border-white/40 hover:border-brand hover:bg-brand/5',
+            ? 'border-solid border-brand shadow-[0_0_0_1px_rgb(0_0_0/25%)]'
+            : empty
+              ? 'border-dashed border-white/70 hover:border-white'
+              : 'border-solid border-transparent hover:border-white hover:shadow-[0_0_0_1px_rgb(0_0_0/25%)]',
         )}
       />
 
       <span
         className={cn(
-          'pointer-events-none absolute -left-1.5 rounded-[6px] bg-brand px-2 py-0.5 text-[12px] font-medium whitespace-nowrap text-primary-foreground transition-opacity duration-150',
+          'pointer-events-none absolute -left-1.5 rounded-[6px] bg-black/60 px-2 py-0.5 text-[12px] font-medium whitespace-nowrap text-white backdrop-blur-md transition-opacity duration-150',
           rect.y > 32 ? 'bottom-[calc(100%+10px)]' : 'top-[calc(100%+10px)]',
-          !selected && 'opacity-0 group-hover:opacity-100',
+          selected ? 'opacity-0' : !empty && 'opacity-0 group-hover:opacity-100',
         )}
       >
         {name}

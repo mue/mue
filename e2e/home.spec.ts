@@ -76,21 +76,53 @@ test('removes widgets from settings and puts them back', async ({ page }) => {
   }
 });
 
-test('adds a second clock and drags it out of the column', async ({ page }) => {
+test('adds a second clock, drags it out of the column and undoes it', async ({ page }) => {
   await page.getByRole('button', { name: 'Edit layout' }).click();
 
+  const toolbar = page.getByRole('toolbar', { name: 'Edit layout' });
   const panel = page.getByRole('complementary', { name: 'Edit layout' });
+  const clocks = page.locator('#widgets .clock');
 
-  await panel.getByRole('button', { name: 'Time', exact: true }).last().click();
-  await expect(page.locator('#widgets .clock')).toHaveCount(2);
+  await expect(panel).toHaveCount(0);
+  await toolbar.getByRole('button', { name: 'Add a widget' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Time', exact: true }).click();
+  await expect(clocks).toHaveCount(2);
+  await expect(panel.getByRole('radio', { name: 'Centre column' })).toBeChecked();
 
   const box = page.getByRole('button', { name: 'Time 2', exact: true });
   const start = (await box.boundingBox())!;
 
   await page.mouse.move(start.x + start.width / 2, start.y + start.height / 2);
   await page.mouse.down();
-  await page.mouse.move(200, 300, { steps: 5 });
+  await page.mouse.move(400, 300, { steps: 5 });
+  await expect(panel).toHaveCSS('opacity', '0');
   await page.mouse.up();
 
-  await expect(panel.getByRole('button', { name: 'Free' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(panel.getByRole('radio', { name: 'Free' })).toBeChecked();
+  await toolbar.getByRole('button', { name: 'Undo' }).click();
+  await expect(panel.getByRole('radio', { name: 'Centre column' })).toBeChecked();
+  await page.keyboard.press('Control+z');
+  await expect(clocks).toHaveCount(1);
+  await page.keyboard.press('Control+Shift+z');
+  await expect(clocks).toHaveCount(2);
+});
+
+test('moves a widget without dragging', async ({ page }) => {
+  await page.goto('/#/edit/time');
+
+  const panel = page.getByRole('complementary', { name: 'Edit layout' });
+  const time = page.locator('#widgets > [data-widget="time"]');
+  const greeting = page.locator('#widgets > [data-widget="greeting"]');
+  const top = async (widget: typeof time) => (await widget.boundingBox())!.y;
+
+  await panel.getByRole('button', { name: 'Move up' }).click();
+  await expect.poll(async () => (await top(time)) < (await top(greeting))).toBe(true);
+
+  await panel.getByRole('button', { name: 'Top right' }).click();
+
+  const navbar = (await page.locator('.navbar').boundingBox())!;
+
+  await expect.poll(() => top(time)).toBeGreaterThanOrEqual(navbar.y + navbar.height);
+  await panel.getByRole('button', { name: 'Close' }).click();
+  await expect(panel).toHaveCount(0);
 });

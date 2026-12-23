@@ -7,6 +7,8 @@ import {
   keepOnScreen,
   moveBy,
   nearestAnchor,
+  overlaps,
+  pinTo,
   pinnedPoint,
   positionOf,
   scaleRatio,
@@ -134,5 +136,37 @@ describe('scaling', () => {
     expect(pinned).toEqual({ x: 100, y: 100 });
     expect(scaleRatio(pinned, { x: 200, y: 150 }, { x: 300, y: 200 })).toBe(2);
     expect(scaleRatio(pinned, { x: 200, y: 150 }, { x: 0, y: 0 })).toBe(0);
+  });
+});
+
+describe('pinning to an anchor', () => {
+  const size = { width: 200, height: 100 };
+
+  it('sits at the margin on every edge and in the middle otherwise', () => {
+    expect(pinTo('top-left', size, screen, [])).toEqual({ anchor: 'top-left', x: 16, y: 16 });
+    expect(pinTo('bottom', size, screen, [])).toEqual({ anchor: 'bottom', x: 0, y: 16 });
+    expect(pinTo('center', size, screen, [])).toEqual({ anchor: 'center', x: 0, y: 0 });
+  });
+
+  it('stacks away from the edge past whatever is already there', () => {
+    const obstacles = [box(900, 68, 280, 60), box(1000, 16, 184, 44)];
+    const position = pinTo('top-right', size, screen, obstacles);
+
+    expect(position).toEqual({ anchor: 'top-right', x: 16, y: 144 });
+
+    expect(pinTo('bottom-left', size, screen, [box(16, 840, 300, 44)])).toEqual({
+      anchor: 'bottom-left',
+      x: 16,
+      y: 76,
+    });
+  });
+
+  it('goes back to the edge when there is no room left', () => {
+    expect(pinTo('top', size, screen, [box(400, 0, 400, 890)])).toMatchObject({ y: 16 });
+  });
+
+  it('only counts rectangles that share space as overlapping', () => {
+    expect(overlaps(box(0, 0), box(99, 49))).toBe(true);
+    expect(overlaps(box(0, 0), box(100, 0))).toBe(false);
   });
 });

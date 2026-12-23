@@ -66,6 +66,42 @@ export function positionOf(
   };
 }
 
+export const overlaps = (a: Rect, b: Rect) => {
+  return a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+};
+
+export function pinTo(anchor: Anchor, size: Size, screen: Size, obstacles: Rect[]): Position {
+  const [horizontal, vertical] = ANCHORS[anchor];
+  const { width, height } = size;
+
+  const x = horizontal === 'middle' ? 0 : SCREEN_MARGIN;
+
+  if (vertical === 'middle') {
+    return { anchor, x, y: 0 };
+  }
+
+  const left = {
+    start: x,
+    middle: (screen.width - width) / 2,
+    end: screen.width - width - x,
+  }[horizontal];
+
+  const topAt = (y: number) => (vertical === 'start' ? y : screen.height - height - y);
+  const fromEdge = (rect: Rect) => {
+    return vertical === 'start' ? rect.y + rect.height : screen.height - rect.y;
+  };
+
+  const y = obstacles
+    .toSorted((a, b) => fromEdge(a) - fromEdge(b))
+    .reduce((current, rect) => {
+      return overlaps({ x: left, y: topAt(current), width, height }, rect)
+        ? Math.round(fromEdge(rect)) + SCREEN_MARGIN
+        : current;
+    }, SCREEN_MARGIN);
+
+  return { anchor, x, y: y + height > screen.height - SCREEN_MARGIN ? SCREEN_MARGIN : y };
+}
+
 export function placementStyle({ anchor, x, y }: Position) {
   const [horizontal, vertical] = ANCHORS[anchor];
 

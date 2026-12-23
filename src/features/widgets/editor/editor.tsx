@@ -9,6 +9,7 @@ import {
   edgesOf,
   keepOnScreen,
   moveBy,
+  overlaps,
   pinnedPoint,
   positionOf,
   scaleRatio,
@@ -17,6 +18,7 @@ import {
   snapRect,
   type Guide,
   type Rect,
+  type Size,
 } from '@/features/widgets/api/geometry';
 import {
   moveToColumn,
@@ -33,8 +35,10 @@ import {
 } from '@/features/widgets/editor/measure';
 import { EditorPanel } from '@/features/widgets/editor/panel';
 import { editorPath } from '@/features/widgets/editor/route';
-import { MIN_HEIGHT, MIN_WIDTH } from '@/features/widgets/editor/size-limits';
+import { MIN_HEIGHT, MIN_WIDTH, PANEL_WIDTH } from '@/features/widgets/editor/size-limits';
+import { EditorToolbar } from '@/features/widgets/editor/toolbar';
 import { trackPointer } from '@/features/widgets/editor/track-pointer';
+import { isTyping, useUndo } from '@/features/widgets/editor/use-undo';
 import { WidgetBox, type Handle } from '@/features/widgets/editor/widget-box';
 import { useWidgetActions } from '@/features/widgets/hooks';
 import type { WidgetItem } from '@/features/widgets/settings';
@@ -50,6 +54,14 @@ const clamp = (value: number, min: number, max: number) => {
   return Math.round(Math.max(min, Math.min(max, value)));
 };
 
+const TOOLBAR = { width: 360, height: 72 };
+
+const toolbarZone = (top: boolean, { width, height }: Size): Rect => ({
+  x: (width - TOOLBAR.width) / 2,
+  y: top ? 0 : height - TOOLBAR.height,
+  ...TOOLBAR,
+});
+
 const select = (id: string | null) => navigate(editorPath(id), { replace: true });
 
 export default function Editor({ selected }: { selected: string | null }) {
@@ -61,8 +73,29 @@ export default function Editor({ selected }: { selected: string | null }) {
 
   const [drag, setDrag] = useState<Drag | null>(null);
   const [guides, setGuides] = useState<Guide[]>([]);
+  const [resizing, setResizing] = useState(false);
+  const [side, setSide] = useState<'left' | 'right'>('right');
+  const undo = useUndo();
 
   const current = shown.find((item) => item.id === selected);
+  const currentRect = current && rects[current.id];
+  const moving = drag !== null || resizing;
+
+  if (currentRect && !moving) {
+    const right = window.innerWidth - PANEL_WIDTH;
+    const underRight = currentRect.x + currentRect.width > right;
+    const underLeft = currentRect.x < PANEL_WIDTH;
+
+    if (side === 'right' ? underRight && !underLeft : underLeft && !underRight) {
+      setSide(side === 'right' ? 'left' : 'right');
+    }
+  }
+
+  const taken = (top: boolean) => {
+    return shown.some(({ id }) => rects[id] && overlaps(rects[id], toolbarZone(top, screenSize())));
+  };
+
+  const toolbarOnTop = taken(false) && !taken(true);
 
   useEffect(() => {
     const onKeyDown = (event: globalThis.KeyboardEvent) => {
@@ -70,8 +103,8 @@ export default function Editor({ selected }: { selected: string | null }) {
         return;
       }
 
-      if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) {
-        event.target.blur();
+      if (isTyping(event.target)) {
+        (event.target as HTMLElement).blur();
         return;
       }
 
@@ -188,6 +221,8 @@ export default function Editor({ selected }: { selected: string | null }) {
     trackPointer(
       event,
       (move) => {
+        setResizing(true);
+
         if (type !== 'embed' && handle.x && handle.y) {
           const pointer = { x: corner.x + move.x, y: corner.y + move.y };
           const next = clamp(zoom * scaleRatio(pinned, corner, pointer), 10, 400);
@@ -213,7 +248,10 @@ export default function Editor({ selected }: { selected: string | null }) {
 
         setGuides([...(across?.guides ?? []), ...(down?.guides ?? [])]);
       },
-      () => setGuides([]),
+      () => {
+        setGuides([]);
+        setResizing(false);
+      },
     );
   };
 
@@ -262,7 +300,7 @@ export default function Editor({ selected }: { selected: string | null }) {
           tabIndex={-1}
           aria-label={t('widgets.editor.deselect')}
           onClick={() => select(null)}
-          className="absolute inset-0 cursor-default border-0 bg-black/20 p-0"
+          className="absolute inset-0 cursor-default border-0 bg-transparent p-0"
         />
 
         {shown.map((item) => {
@@ -280,6 +318,7 @@ export default function Editor({ selected }: { selected: string | null }) {
               rect={rect}
               selected={item.id === selected}
               dragging={drag?.id === item.id}
+              empty={rects[item.id]?.empty ?? false}
               onMoveStart={(event) => startMove(event, item)}
               onResizeStart={(event, handle) => startResize(event, item, handle)}
               onKeyDown={(event) => nudge(event, item)}
@@ -304,7 +343,24 @@ export default function Editor({ selected }: { selected: string | null }) {
         )}
       </div>
 
-      <EditorPanel item={current} />
+      {current && (
+        <EditorPanel
+          key={current.id}
+          item={current}
+          side={side}
+          hidden={moving}
+          onSelect={select}
+        />
+      )}
+
+      <EditorToolbar
+        undo={undo}
+        top={toolbarOnTop}
+        inset={current ? side : null}
+        hidden={moving}
+        showHint={!current}
+        onAdd={select}
+      />
     </>,
     document.body,
   );

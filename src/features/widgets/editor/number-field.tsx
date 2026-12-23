@@ -1,6 +1,7 @@
+import { cn } from 'cn';
 import { useState } from 'react';
 
-import { fieldLabel } from '@/components/classes';
+import { field, fieldLabel } from '@/components/classes';
 
 type Props = {
   label: string;
@@ -41,7 +42,7 @@ export function NumberField({ label, value, placeholder, min, onChange }: Props)
         min={min}
         onChange={(event) => change(event.target.value)}
         onBlur={() => setDraft(null)}
-        className="box-border h-10 w-full rounded-[10px] border border-solid border-modal-active bg-modal px-3 text-[14px] text-glass-foreground transition duration-200 outline-none [font-family:inherit] placeholder:text-glass-muted hover:border-glass-foreground focus:border-glass-foreground"
+        className={cn(field, 'w-full')}
       />
     </label>
   );

@@ -85,7 +85,7 @@ export function Row({
     >
       {icon && <span className={rowIcon}>{icon}</span>}
 
-      <div className={cn('min-w-0', !stacked && 'flex-1 basis-40')}>
+      <div className={cn('min-w-0', !stacked && 'flex-1 basis-40 in-data-compact:basis-24')}>
         {onClick ? (
           <button
             type="button"

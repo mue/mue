@@ -1,12 +1,16 @@
 import { cn } from 'cn';
+import { ArrowDownIcon, ArrowUpIcon } from 'lucide-react';
 
-import { fieldLabel } from '@/components/classes';
+import { Group } from '@/components/settings/group';
+import { Row } from '@/components/settings/row';
+import { Button } from '@/components/ui/button';
+import { Segmented } from '@/components/ui/segmented';
 import { useT } from '@/lib/i18n';
 
-import { ANCHOR_NAMES, positionOf } from '@/features/widgets/api/geometry';
-import { moveToColumn, updateWidget } from '@/features/widgets/api/items';
+import { ANCHOR_NAMES, pinTo, positionOf } from '@/features/widgets/api/geometry';
+import { moveToColumn, updateWidget, useShownWidgets } from '@/features/widgets/api/items';
 import { ANCHOR_KEYS } from '@/features/widgets/editor/anchor-keys';
-import { measureWidget, screenSize } from '@/features/widgets/editor/measure';
+import { measureObstacles, measureWidget, screenSize } from '@/features/widgets/editor/measure';
 import { NumberField } from '@/features/widgets/editor/number-field';
 import { MIN_HEIGHT, MIN_WIDTH } from '@/features/widgets/editor/size-limits';
 import type { Anchor, WidgetItem } from '@/features/widgets/settings';
@@ -14,91 +18,113 @@ import { WIDGET_TYPES } from '@/features/widgets/widget-types';
 
 export function LayoutSection({ item }: { item: WidgetItem }) {
   const t = useT();
+  const shown = useShownWidgets();
   const { id, type, position, width, height } = item;
 
-  const pin = (anchor?: Anchor) => {
+  const column = shown.filter((other) => other.position === null);
+  const index = column.findIndex((other) => other.id === id);
+
+  const free = () => {
     const rect = measureWidget(id);
 
     if (rect) {
-      updateWidget(id, { position: positionOf(rect, screenSize(), anchor) });
+      updateWidget(id, { position: positionOf(rect, screenSize()) });
     }
   };
 
-  const modes = [
-    {
-      label: t('widgets.editor.column'),
-      active: !position,
-      choose: () => moveToColumn(id, Infinity),
-    },
-    { label: t('widgets.editor.free'), active: Boolean(position), choose: () => pin() },
-  ];
+  const pin = (anchor: Anchor) => {
+    const rect = measureWidget(id);
+
+    if (rect) {
+      const obstacles = measureObstacles(shown.filter((other) => other.id !== id));
+
+      updateWidget(id, { position: pinTo(anchor, rect, screenSize(), obstacles) });
+    }
+  };
+
+  const positionTitle = t('widgets.editor.position');
 
   return (
-    <section className="flex flex-col gap-4 border-0 border-b border-solid border-sidebar-border pb-5">
-      <div
-        role="group"
-        aria-label={t('widgets.editor.position')}
-        className="flex gap-1 rounded-[12px] bg-modal p-1 shadow-[0_0_0_1px_var(--modal-active)]"
+    <Group>
+      <Row title={positionTitle}>
+        <Segmented
+          label={positionTitle}
+          value={position ? 'free' : 'column'}
+          onChange={(mode) => (mode === 'free' ? free() : moveToColumn(id, Infinity))}
+          options={[
+            { value: 'column', label: t('widgets.editor.column') },
+            { value: 'free', label: t('widgets.editor.free') },
+          ]}
+        />
+      </Row>
+
+      {!position && column.length > 1 && (
+        <Row title={t('widgets.editor.order')}>
+          <Button
+            type="icon"
+            disabled={index <= 0}
+            onClick={() => moveToColumn(id, index - 1)}
+            icon={<ArrowUpIcon />}
+            tooltipTitle={t('widgets.editor.move_up')}
+          />
+
+          <Button
+            type="icon"
+            disabled={index === column.length - 1}
+            onClick={() => moveToColumn(id, index + 1)}
+            icon={<ArrowDownIcon />}
+            tooltipTitle={t('widgets.editor.move_down')}
+          />
+        </Row>
+      )}
+
+      <Row
+        title={t('widgets.editor.anchor')}
+        description={position && t(`widgets.editor.anchors.${ANCHOR_KEYS[position.anchor]}`)}
       >
-        {modes.map(({ label, active, choose }) => (
-          <button
-            key={label}
-            type="button"
-            aria-pressed={active}
-            onClick={() => !active && choose()}
-            className={cn(
-              'h-9 flex-1 cursor-pointer rounded-[9px] border-0 text-[14px] font-medium text-glass-foreground transition-colors duration-200 [font-family:inherit] focus-visible:ring-2 focus-visible:ring-brand',
-              active ? 'bg-modal-active' : 'bg-transparent hover:bg-modal-active/50',
-            )}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
+        <div className="grid grid-cols-3 gap-[3px] rounded-[10px] bg-muted p-1.5">
+          {ANCHOR_NAMES.map((anchor) => {
+            const active = anchor === position?.anchor;
+            const label = t(`widgets.editor.anchors.${ANCHOR_KEYS[anchor]}`);
+
+            return (
+              <button
+                key={anchor}
+                type="button"
+                aria-label={label}
+                title={label}
+                aria-pressed={active}
+                onClick={() => pin(anchor)}
+                className={cn(
+                  'grid size-6 cursor-pointer place-items-center rounded-[6px] border-0 p-0 transition-colors duration-150 before:size-[5px] before:rounded-full before:content-[""] focus-visible:ring-2 focus-visible:ring-ring',
+                  active
+                    ? 'bg-brand before:bg-primary-foreground'
+                    : 'bg-transparent before:bg-muted-foreground hover:bg-background',
+                )}
+              />
+            );
+          })}
+        </div>
+      </Row>
 
       {position && (
-        <div className="flex items-end gap-4">
-          <div className="flex flex-col gap-1.5">
-            <span className={fieldLabel}>{t('widgets.editor.anchor')}</span>
+        <div className="flex gap-3 px-4 py-3">
+          <NumberField
+            label={t('widgets.editor.offset_x')}
+            value={position.x}
+            onChange={(x) => updateWidget(id, { position: { ...position, x: x ?? 0 } })}
+          />
 
-            <div className="grid grid-cols-3 gap-1 rounded-[10px] bg-modal p-1.5 shadow-[0_0_0_1px_var(--modal-active)]">
-              {ANCHOR_NAMES.map((anchor) => (
-                <button
-                  key={anchor}
-                  type="button"
-                  aria-label={t(`widgets.editor.anchors.${ANCHOR_KEYS[anchor]}`)}
-                  title={t(`widgets.editor.anchors.${ANCHOR_KEYS[anchor]}`)}
-                  aria-pressed={anchor === position.anchor}
-                  onClick={() => pin(anchor)}
-                  className={cn(
-                    'size-6 cursor-pointer rounded-[6px] border-0 p-0 transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-brand',
-                    anchor === position.anchor
-                      ? 'bg-brand'
-                      : 'bg-modal-active hover:bg-glass-button-hover',
-                  )}
-                />
-              ))}
-            </div>
-          </div>
-
-          <div className="flex min-w-0 flex-1 flex-col gap-2">
-            <NumberField
-              label={t('widgets.editor.offset_x')}
-              value={position.x}
-              onChange={(x) => updateWidget(id, { position: { ...position, x: x ?? 0 } })}
-            />
-
-            <NumberField
-              label={t('widgets.editor.offset_y')}
-              value={position.y}
-              onChange={(y) => updateWidget(id, { position: { ...position, y: y ?? 0 } })}
-            />
-          </div>
+          <NumberField
+            label={t('widgets.editor.offset_y')}
+            value={position.y}
+            onChange={(y) => updateWidget(id, { position: { ...position, y: y ?? 0 } })}
+          />
         </div>
       )}
 
       {WIDGET_TYPES[type].resizableWidth && (
-        <div className="flex gap-4">
+        <div className="flex gap-3 px-4 py-3">
           <NumberField
             label={t('widgets.editor.width')}
             value={width}
@@ -117,6 +143,6 @@ export function LayoutSection({ item }: { item: WidgetItem }) {
           )}
         </div>
       )}
-    </section>
+    </Group>
   );
 }

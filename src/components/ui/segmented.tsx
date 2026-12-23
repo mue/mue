@@ -33,7 +33,7 @@ export function Segmented<T extends string>({
           <label
             key={option.value}
             className={cn(
-              'relative box-border flex h-[30px] min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[8px] px-3 text-[13px]! font-medium whitespace-nowrap transition-colors duration-150 has-focus-visible:ring-2 has-focus-visible:ring-ring [&_svg]:text-[14px]',
+              'relative box-border flex h-[30px] flex-auto cursor-pointer items-center justify-center gap-1.5 rounded-[8px] px-3 text-[13px]! font-medium whitespace-nowrap transition-colors duration-150 has-focus-visible:ring-2 has-focus-visible:ring-ring [&_svg]:text-[14px]',
               selected
                 ? 'bg-background text-foreground ring-1 ring-border'
                 : 'text-muted-foreground hover:text-foreground',
