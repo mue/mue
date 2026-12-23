@@ -5,6 +5,7 @@ import { extensionLocales } from './scripts/extension-locales';
 import tailwindcss from '@tailwindcss/vite';
 
 const safariResources = 'safari/Mue Extension/Resources';
+const safariProject = 'safari/Mue.xcodeproj/project.pbxproj';
 
 const permissions: Record<string, string[]> = {
   chrome: ['storage', 'search'],
@@ -57,6 +58,12 @@ export default defineConfig({
       if (wxt.config.browser !== 'safari') return;
       fs.rmSync(safariResources, { recursive: true, force: true });
       fs.cpSync(wxt.config.outDir, safariResources, { recursive: true });
+      const { version } = JSON.parse(fs.readFileSync(`${safariResources}/manifest.json`, 'utf8'));
+      const project = fs.readFileSync(safariProject, 'utf8');
+      fs.writeFileSync(
+        safariProject,
+        project.replace(/MARKETING_VERSION = [^;]+/g, `MARKETING_VERSION = ${version}`),
+      );
     },
   },
   alias: aliases,
