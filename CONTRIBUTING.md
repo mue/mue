@@ -48,68 +48,33 @@ Please be respectful and constructive in your interactions with the community.
 
 ### Scripts
 
-- `bun run dev` - Start development server with hot reload
-- `bun run dev:host` - Start development server accessible on network
-- `bun run build` - Build production extension for all browsers
-- `bun run lint` - Run ESLint and Stylelint
-- `bun run lint:fix` - Auto-fix linting issues
-- `bun run pretty` - Format code with Prettier
+- `bun run dev` - Launch Chrome with the extension loaded and hot reload
+- `bun run dev:firefox` - Same, in Firefox
+- `bun run dev:web` - Run Mue as a web page, without extension APIs
+- `bun run build` - Build the web version and the Chrome, Firefox and Safari extensions
+- `bun run test` - Run unit tests
+- `bun run typecheck` - Check types
+- `bun run lint` - Run oxlint (`lint:fix` to fix issues)
+- `bun run format` - Format code with oxfmt
 
 ### Testing Your Changes
 
-1. Load the extension in your browser:
-   - **Chrome/Edge**: Go to `chrome://extensions`, enable Developer mode, click "Load unpacked", select `dist` folder
-   - **Firefox**: Go to `about:debugging#/runtime/this-firefox`, click "Load Temporary Add-on", select any file in `dist` folder
+1. `bun run dev` loads the extension for you. To load a production build instead, run `bun run build`, then:
+   - **Chrome/Edge**: Go to `chrome://extensions`, enable Developer mode, click "Load unpacked", select the `build/chrome-mv3` folder
+   - **Firefox**: Go to `about:debugging#/runtime/this-firefox`, click "Load Temporary Add-on", select `build/firefox-mv3/manifest.json`
 
 2. Test your changes thoroughly across different browsers
 
 ## Branch Strategy
 
-Mue uses a three-branch workflow:
-
-```
-dev (active development)
- ↓
-beta (release candidates)
- ↓
-main (production/stable)
-```
-
-### Branches
-
-- **`dev`** - Active development branch
-  - All feature and bug fix PRs merge here first
-  - Maintainers can push directly for small fixes
-  - Contributors must create PRs
-  - CI must pass before merge
-
-- **`beta`** - Release candidate testing
-  - PRs from `dev` → `beta` for release candidates
-  - Triggers beta release workflow
-  - Requires 2 maintainer approvals
-  - Used for testing with beta testers before production
-
-- **`main`** - Production/stable releases
-  - PRs from `beta` → `main` only
-  - Triggers production release workflow
-  - Requires 2 maintainer approvals + manual environment approval
-  - Represents current live extension version
-
-### Special Branches
-
-- **`hotfix/*`** - Emergency production fixes
-  - Branch from `main` for critical bugs
-  - Triggers hotfix workflow (auto-merges to all branches)
-  - Maintainers only
+`main` is the only long-lived branch. Work on a short-lived branch and open a PR into `main`. Betas and releases are tags, so merging to `main` doesn't publish anything to the stores.
 
 ## Making Changes
 
-### For Contributors
-
-1. Create a feature branch from `dev`:
+1. Create a branch from `main`:
    ```bash
-   git checkout dev
-   git pull origin dev
+   git checkout main
+   git pull origin main
    git checkout -b feature/your-feature-name
    ```
 
@@ -124,15 +89,11 @@ main (production/stable)
    git push origin feature/your-feature-name
    ```
 
-6. Create a Pull Request targeting the `dev` branch
-
-### For Maintainers
-
-Maintainers can push directly to `dev` for small fixes, or follow the contributor process for larger changes.
+6. Create a Pull Request targeting `main`
 
 ## Commit Messages
 
-We use [Conventional Commits](https://www.conventionalcommits.org/) for automated changelog generation.
+We use [Conventional Commits](https://www.conventionalcommits.org/) to keep the history readable.
 
 ### Format
 
@@ -179,20 +140,13 @@ BREAKING CHANGE: Settings format has changed. Users will need to reconfigure the
 
 1. **Fill out the PR template** completely
 
-2. **Ensure all checks pass**:
-   - ✅ Build succeeds
-   - ✅ Linting passes
-   - ✅ No merge conflicts
+2. **Ensure CI passes**: lint, formatting, types, unit tests and the build
 
-3. **Get reviews**:
-   - Contributors: 1 maintainer approval required
-   - Beta → Main: 2 maintainer approvals required
+3. **Get a review** from a maintainer
 
 4. **Address review feedback**
 
-5. **Squash commits** if requested (maintainers can squash on merge)
-
-6. **Wait for merge** - maintainers will merge when ready
+5. **Wait for merge** - maintainers will merge when ready
 
 ### PR Guidelines
 
@@ -212,88 +166,26 @@ We follow [Semantic Versioning](https://semver.org/):
 - **Minor** (7.6.0): New features, backward-compatible
 - **Patch** (7.5.1): Bug fixes, small improvements
 
-### Release Workflow (Maintainers Only)
+### Releasing (Maintainers Only)
 
-#### 1. Development Phase
-
-Contributors and maintainers work on `dev` branch.
-
-#### 2. Create Beta Release
-
-When ready for testing:
-
-1. Run version bump workflow:
-   ```
-   Actions → Version Bump → Run workflow
-   - Branch: dev
-   - Bump type: minor/major/patch
-   - Pre-release: beta
-   ```
-
-2. Create PR from `dev` → `beta`
-
-3. Merge PR (triggers beta release workflow)
-
-4. Share beta release with testers
-
-5. Gather feedback and fix issues on `dev`
-
-6. Repeat until stable
-
-#### 3. Promote to Production
-
-When beta is stable:
-
-1. Create PR from `beta` → `main` with checklist:
-   - [ ] Beta tested for X days
-   - [ ] All critical bugs resolved
-   - [ ] Y+ testers approved
-   - [ ] Release notes prepared
-
-2. Get 2 maintainer approvals
-
-3. Merge PR (triggers production release workflow)
-
-4. Workflow pauses for manual approval (10 min wait)
-
-5. Approve in GitHub Actions → Environments → production
-
-6. Release is created on GitHub
-
-7. Approve the submit job to send the release to the Chrome, Firefox and Edge stores
-
-#### 4. Emergency Hotfix
-
-For critical production bugs:
-
-1. Create hotfix branch from `main`:
+1. Set `version` in `package.json`, such as `8.0.0-beta.1` or `8.0.0`, and merge it to `main`. The Safari project picks it up on the next Safari build.
+2. Tag that commit with the same version:
    ```bash
    git checkout main
    git pull origin main
-   git checkout -b hotfix/critical-bug-fix
+   git tag v8.0.0
+   git push origin v8.0.0
    ```
 
-2. Fix the issue and commit
+The Release workflow checks the tag matches `package.json`, builds the extension and creates a GitHub release with generated notes. A version with a suffix, such as `v8.0.0-beta.1`, stops there as a pre-release. A stable version is also submitted to the Chrome, Firefox and Edge stores.
 
-3. Push branch:
-   ```bash
-   git push origin hotfix/critical-bug-fix
-   ```
+If one store fails, submit to it by hand. Re-running the job uploads to all three again, and stores reject a version they already have.
 
-4. Run hotfix workflow:
-   ```
-   Actions → Hotfix Release → Run workflow
-   - Description: Brief description
-   - Branch name: hotfix/critical-bug-fix
-   ```
+To check the store credentials without uploading, run the Release workflow by hand from the Actions tab. The secrets it needs are listed in `.github/workflows/release.yml`.
 
-5. Workflow will:
-   - Auto-bump patch version
-   - Merge to `main`
-   - Create release
-   - Back-merge to `beta` and `dev`
+### Hotfixes (Maintainers Only)
 
-6. Immediately submit to stores
+If `main` has changes that aren't ready to ship, branch from the last release tag, fix the bug, raise the patch version and tag that branch. Then open a PR to bring the fix into `main`.
 
 ## Questions?
 

@@ -38,7 +38,6 @@ export default defineConfig({
       '_*',
       'assets/**',
       'dist/**',
-      'docs/**',
       'e2e/**',
       'playwright-report/**',
       'safari/**',

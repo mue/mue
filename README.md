@@ -42,21 +42,17 @@ A fully-featured demo of the tab extension is available in-browser at [demo.muet
 
 Install dependencies with `bun install`, and then you can run any of the following scripts as needed:
 
-- `bun run dev[:host]` - start development server
+- `bun run dev[:firefox]` - launch Chrome or Firefox with the extension loaded
+- `bun run dev:web` - run Mue as a web page
 - `bun run build` - build production copy of Mue
+- `bun run test` - run unit tests
 - `bun run lint[:fix]` - run linter
-- `bun run pretty` - run prettier
+- `bun run format` - format code with oxfmt
 - `bun run translations` - prune and sort locale files, update completion percentages and list unused keys
 
 ### Contributing
 
-We welcome contributions! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on:
-- Development workflow
-- Branch strategy (dev → beta → main)
-- Commit message format
-- Pull request process
-
-For maintainers, see [docs/RELEASE_PROCESS.md](docs/RELEASE_PROCESS.md) for release procedures.
+We welcome contributions! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow, commit format and release process.
 
 ## 🐳 Docker development
 

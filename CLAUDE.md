@@ -154,7 +154,7 @@ Add or change strings in `src/i18n/locales/en-GB.json` (the base file) only; oth
 Concise names without redundant prefixes. `const [open, setOpen] = useState(false)` not `const [isOpen, setIsOpen]`. Exception: `is` prefix is fine for boolean-returning functions (`isValid()`), `has` prefix for boolean properties.
 
 ### Branch strategy
-Three branches: `dev` (all PRs target here) → `beta` → `main`. Hotfix branches (`hotfix/*`) branch from `main`.
+`main` is the only long-lived branch and all PRs target it. Betas and releases are `v*` tags that match `version` in `package.json`; pushing one runs `.github/workflows/release.yml`, and stable versions go to the stores.
 
 ### Conventional commits
 Use `feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `test:`, `style:`, `perf:`. Scopes encouraged: `feat(weather): add hourly forecast`.

@@ -37,17 +37,6 @@
 - [ ] New and existing unit tests pass locally with my changes
 - [ ] I have updated the documentation accordingly
 
-### For Release PRs (beta → main)
-<!-- Only fill out if this is a release PR -->
-- [ ] Version has been bumped in all necessary files
-- [ ] Changelog has been updated
-- [ ] Beta testing period completed (minimum X days)
-- [ ] All critical bugs from beta have been resolved
-- [ ] Extension has been tested by at least X beta testers
-- [ ] No open P0/P1 issues blocking release
-- [ ] Release notes prepared
-- [ ] Store submission credentials verified
-
 ## Screenshots (if applicable)
 <!-- Add screenshots to help explain your changes -->
 
