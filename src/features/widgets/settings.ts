@@ -76,6 +76,7 @@ export const groupSettings = {
 export const embedSettings = {
   name: '',
   url: '',
+  refusedUrl: '',
   renderAbove: false,
   elementId: '',
 };

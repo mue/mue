@@ -303,11 +303,21 @@
   },
   "embed": {
     "settings": {
-      "description": "Show a site or tool on your new tab page",
+      "check": "Check this site",
+      "check_hint": "Mue checks the address you enter to see if the site can be shown. It is not stored.",
+      "checking": "Checking that this site can be shown…",
       "name": "Name",
       "render_above": "Render above other widgets",
       "title": "Embed",
-      "url": "Website address"
+      "unknown": "Couldn't tell if this site can be shown",
+      "url": "Website address",
+      "works": "This site can be shown"
+    },
+    "widget": {
+      "open": "Open site",
+      "refused": "{site} can't be shown here",
+      "refused_reason": "This site doesn't allow embedding",
+      "show_anyway": "Show anyway"
     }
   },
   "greeting": {

@@ -3,6 +3,7 @@ export const GITHUB_URL = 'https://api.github.com';
 export const OPENSTREETMAP_URL = 'https://www.openstreetmap.org';
 
 export const MARKETPLACE_URL = 'https://muetab.com/marketplace';
+export const EMBED_CHECK_URL = 'https://muetab.com/embed-check';
 export const CHANGELOG_URL = 'https://muetab.com/blog/changelog';
 export const PRIVACY_URL = 'https://muetab.com/privacy';
 
