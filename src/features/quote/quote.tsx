@@ -12,7 +12,12 @@ import { useT } from '@/lib/i18n';
 import { getSetting, useSetting, useWidgetScope } from '@/lib/settings';
 import { uiStore } from '@/lib/ui';
 
-import { getAuthorData, loadQuote, withAuthor } from '@/features/quote/api/quote-loader';
+import {
+  getAuthorData,
+  loadQuote,
+  shouldReplaceQuoteOnOpen,
+  withAuthor,
+} from '@/features/quote/api/quote-loader';
 import { AuthorInfo, AuthorInfoLegacy } from '@/features/quote/components/author-info';
 import QuoteInfoModal from '@/features/quote/components/quote-info-modal';
 import { quoteSlot, quoteState, setQuoteSlot } from '@/features/quote/state';
@@ -62,7 +67,7 @@ export function Quote() {
   useFrequencyInterval(frequency, due, refresh);
 
   useEffect(() => {
-    if (due()) {
+    if (shouldReplaceQuoteOnOpen(scope)) {
       refresh();
     }
 
@@ -71,7 +76,7 @@ export function Quote() {
         refresh();
       }
     });
-  }, [due, refresh]);
+  }, [scope, refresh]);
 
   if (quote.noQuote) {
     return null;

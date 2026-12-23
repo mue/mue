@@ -1,13 +1,34 @@
-import { setSetting } from '@/lib/settings';
+import { getSetting, setSetting } from '@/lib/settings';
 import { requestNewQuote } from '@/lib/ui';
 
 import type { PackHandler } from '@/features/marketplace/api/types';
+import { packId } from '@/features/marketplace/library';
+import { quoteState } from '@/features/quote/state';
 
 export const quotePackHandler: PackHandler = {
-  install: () => {
+  install: (pack, { enabled }) => {
+    if (!enabled) {
+      return {};
+    }
+
+    const { waitingPack, favourite } = quoteState.getState();
+    const previousType = waitingPack?.previousType ?? getSetting('quote.type');
+
+    quoteState.setState({ waitingPack: { id: packId(pack), previousType } });
     setSetting('quote.type', 'quote_pack');
-    return { refresh: requestNewQuote };
+
+    return {
+      show: requestNewQuote,
+      waiting: getSetting('quote.enabled') && !getSetting('app.offlineMode') && favourite === null,
+    };
   },
 
-  uninstall: () => ({ refresh: requestNewQuote }),
+  uninstall: (pack) => {
+    const { waitingPack } = quoteState.getState();
+
+    if (waitingPack?.id === packId(pack)) {
+      setSetting('quote.type', waitingPack.previousType);
+      quoteState.setState({ waitingPack: null });
+    }
+  },
 };

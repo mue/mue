@@ -1021,6 +1021,7 @@
     "error": "Something went wrong",
     "imported": "Successfully imported",
     "installed": "Successfully installed",
+    "installed_next_tab": "Installed. You'll see it the next time you open a tab.",
     "last_quote_pack": "Cannot remove the only remaining quote pack",
     "level_up": "Level up! You are now level {level}",
     "link_copied": "Link copied",
@@ -1029,6 +1030,7 @@
     "pack_disabled": "Pack disabled",
     "pack_enabled": "Pack enabled",
     "quote_copied": "Quote copied",
+    "show_now": "Show now",
     "stats_reset": "Stats reset",
     "uninstalled": "Successfully removed",
     "uninstalled_all": "Removed all addons"

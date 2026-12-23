@@ -34,3 +34,7 @@ export const useInstalled = () => useLibrary((library) => library.installed);
 export const isPackEnabled = (item: MarketplaceItem, library = getLibrary()) => {
   return library.enabled[packId(item)] !== false;
 };
+
+export const isPackActive = (id: string, library = getLibrary()) => {
+  return library.installed.some((item) => packId(item) === id && isPackEnabled(item, library));
+};

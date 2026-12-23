@@ -1,9 +1,8 @@
 import type { MarketplaceItem } from '@/features/marketplace/types';
 
 export type Pack = MarketplaceItem;
-type InstallResult = { refresh?: () => void };
 
 export type PackHandler = {
-  install: (pack: Pack, context: { installed: Pack[] }) => InstallResult;
-  uninstall: (pack: Pack, context: { name: string; installed: Pack[] }) => InstallResult;
+  install: (pack: Pack, context: { enabled: boolean }) => { show?: () => void; waiting?: boolean };
+  uninstall: (pack: Pack) => void;
 };

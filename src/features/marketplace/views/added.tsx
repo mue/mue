@@ -30,6 +30,7 @@ import { appState, setAppState } from '@/lib/app-state';
 import { useT } from '@/lib/i18n';
 
 import { install } from '@/features/marketplace/api/install';
+import { installedToast } from '@/features/marketplace/api/installed-toast';
 import { fetchMarketplaceItem } from '@/features/marketplace/api/item';
 import { uninstall } from '@/features/marketplace/api/uninstall';
 import { Items } from '@/features/marketplace/components/items';
@@ -144,8 +145,7 @@ export function Added() {
       return;
     }
 
-    install(input.type, input, { sideload: true });
-    toast(t('toasts.installed'));
+    installedToast(install(input.type, input, { sideload: true }));
     postEvent('marketplace', 'Sideload');
   };
 
