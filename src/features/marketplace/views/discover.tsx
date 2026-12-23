@@ -70,6 +70,7 @@ const frameUrl = (category: string, deep: DeepLink | undefined, query: string) =
 function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: ContentProps) {
   const t = useT();
   const frame = useRef<HTMLIFrameElement>(null);
+  const [visit, setVisit] = useState(0);
   const [loaded, setLoaded] = useState<string | null>(null);
   const [lightbox, setLightbox] = useState<string | null>(null);
   const { installItem, uninstallItem } = useMarketplaceInstall();
@@ -77,22 +78,24 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
   const preview = useStore(appState, (state) => state.showWelcome);
   const theme = resolvedTheme(useSetting('app.theme'));
 
-  const src = frameUrl(category, deepLinkData, `${preview ? '&preview=true' : ''}&theme=${theme}`);
+  const query = `${preview ? '&preview=true' : ''}&theme=${theme}`;
+  const src = frameUrl(category, deepLinkData, query);
 
   useEffect(() => () => onBreadcrumbsChange?.([]), [onBreadcrumbsChange]);
+
+  useEffect(() => {
+    const revisit = (event: HashChangeEvent) => {
+      if (event.oldURL === event.newURL) setVisit((current) => current + 1);
+    };
+    window.addEventListener('hashchange', revisit);
+    return () => window.removeEventListener('hashchange', revisit);
+  }, []);
 
   useEffect(() => {
     const post = (type: string, payload: unknown) =>
       frame.current?.contentWindow?.postMessage({ type, payload }, MARKETPLACE_URL);
     const announce = (id: string | undefined, installed: boolean) =>
       post('marketplace:item:installed', { id, installed });
-
-    const navigation = (path: string) => {
-      const [root, kind, id, item] = path.split('/').filter(Boolean);
-      if (root !== 'marketplace' || !id) return;
-      if (kind !== 'collection') navigate(`/discover/item/${id}`);
-      else navigate(item ? `/discover/collection/${id}/${item}` : `/discover/collection/${id}`);
-    };
 
     const receive = (event: MessageEvent) => {
       if (event.origin !== origin) return;
@@ -140,14 +143,18 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
           else if (payload?.category) navigate(`/discover/${payload.category}`);
           break;
         case 'marketplace:navigation':
-          if (payload?.path) navigation(payload.path);
+          if (payload?.path?.startsWith('/marketplace')) {
+            frame.current?.contentWindow?.location.replace(
+              `${origin}${payload.path}?embed=true${query}`,
+            );
+          }
           break;
       }
     };
 
     window.addEventListener('message', receive);
     return () => window.removeEventListener('message', receive);
-  }, [installItem, uninstallItem, onBreadcrumbsChange]);
+  }, [installItem, uninstallItem, onBreadcrumbsChange, query]);
 
   const load = () => {
     setLoaded(src);
@@ -181,6 +188,7 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
         </div>
       )}
       <iframe
+        key={`${visit}|${src}`}
         ref={frame}
         src={src}
         onLoad={load}
@@ -194,7 +202,7 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
 
 type Props = Pick<ContentProps, 'deepLinkData' | 'onBreadcrumbsChange'> & {
   currentTab: string;
-  onSectionChange?: (label: string, name: string) => void;
+  onSectionChange?: (label: string, name: string, chosen?: boolean) => void;
 };
 
 function Discover({ currentTab, onSectionChange, deepLinkData, onBreadcrumbsChange }: Props) {

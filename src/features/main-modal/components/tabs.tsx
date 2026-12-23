@@ -38,7 +38,7 @@ type DeepLink = { section?: string | null; category?: string } | null | undefine
 type Props = {
   children: ReactNode;
   currentTab: string;
-  onSectionChange?: (label: string, name: string) => void;
+  onSectionChange?: (label: string, name: string, chosen?: boolean) => void;
   resetToFirst?: boolean;
   deepLinkData?: DeepLink;
   navigationTrigger?: Trigger;
@@ -163,7 +163,7 @@ export function Tabs({
   const select = (label: string, name: string) => {
     if (name !== currentName) postEvent('tab', `Opened ${name}`);
     setChosenName(name);
-    onSectionChange?.(label, name);
+    onSectionChange?.(label, name, true);
   };
 
   const announceInitial = useEffectEvent(() => {

@@ -147,8 +147,7 @@ function MainModal({
     historyIndex.current = -1;
     updateNavButtons();
     if (tab === TAB_TYPES.DISCOVER) {
-      const section = link?.category || link?.section || 'all';
-      navigate(`/${tab}/${section}${link?.itemId ? `/${link.itemId}` : ''}`);
+      navigate(`/${tab}/all`);
     } else if (tab === TAB_TYPES.LIBRARY) {
       navigate(`/${tab}/added`);
     } else {
@@ -156,7 +155,7 @@ function MainModal({
     }
   };
 
-  const changeSection = (section: string, sectionName: string) => {
+  const changeSection = (section: string, sectionName: string, chosen = false) => {
     const sameSection = currentSectionName === '' || currentSectionName === sectionName;
     setCurrentSection(section);
     setCurrentSectionName(sectionName);
@@ -164,7 +163,6 @@ function MainModal({
     pushHistory({ section, sectionName, subSection: sameSection ? currentSubSection : null });
 
     if (currentTab === TAB_TYPES.DISCOVER) {
-      if (link?.itemId) return;
       const sectionKeys: Record<string, string> = {
         [t('marketplace.categories.all')]: 'all',
         [t('marketplace.categories.photo_packs')]: 'photo_packs',
@@ -173,7 +171,10 @@ function MainModal({
         [t('marketplace.categories.collections')]: 'collections',
       };
       const key = sectionKeys[section];
-      if (key) navigate(`/${currentTab}/${key}`);
+      const leaving = key !== link?.category || link?.itemId || link?.collection;
+      if (key && (chosen || !link?.category)) {
+        navigate(`/${currentTab}/${key}`, { replace: !chosen || !leaving });
+      }
     } else if (currentTab === TAB_TYPES.SETTINGS && sectionName) {
       const path =
         currentSubSection && sameSection
