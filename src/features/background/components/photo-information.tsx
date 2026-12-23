@@ -1,11 +1,13 @@
 import { cn } from 'cn';
 import { InfoIcon } from 'lucide-react';
 import { lazy, Suspense, useEffect, useRef, useState, type PointerEvent } from 'react';
+import { useStore } from 'zustand';
 
 import { ShareModal } from '@/components/modals/share-modal';
 import { Modal } from '@/components/ui/modal';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
+import { uiStore } from '@/lib/ui';
 
 import { ExcludeModal } from '@/features/background/components/exclude-modal';
 import { mapContainer, mapSection } from '@/features/background/components/map-classes';
@@ -49,6 +51,7 @@ const thumbnail = cn(
 function PhotoInformation({ info }: { info: Info }) {
   const t = useT();
   const enabled = useSetting('background.photoInformation');
+  const maximised = useStore(uiStore, (state) => state.maximised);
 
   const [modal, setModal] = useState<'share' | 'exclude' | null>(null);
   const [mapReady, setMapReady] = useState(false);
@@ -107,7 +110,10 @@ function PhotoInformation({ info }: { info: Info }) {
     <ControlFrame
       id="photo"
       open={open}
-      className="photoInformationHolder group/photo z-10 flex flex-col-reverse"
+      className={cn(
+        'photoInformationHolder group/photo z-10 flex flex-col-reverse',
+        maximised && 'hidden',
+      )}
     >
       <Modal open={modal === 'share'} onClose={close} title={t('quote.widget.share')}>
         <ShareModal data={info.photoURL || info.url || ''} image={info.url} modalClose={close} />

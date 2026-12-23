@@ -26,12 +26,17 @@ test('shows maximise and refresh side by side in the corner', async ({ page }) =
 test('comes back from maximised with the button or Escape', async ({ page }) => {
   await openWith(page, ready);
 
+  const credit = page.locator('.photoInformationHolder');
+
+  await expect(credit).toBeVisible();
   await maximise(page).click();
   await expect(clock(page)).toBeHidden({ timeout: 500 });
+  await expect(credit).toBeHidden();
   await expect(maximise(page)).toBeVisible();
   await expect(page.getByRole('button', { name: 'Reload page' })).toBeHidden();
   await maximise(page).click();
   await expect(clock(page)).toBeVisible();
+  await expect(credit).toBeVisible();
 
   await maximise(page).click();
   await expect(clock(page)).toBeHidden();
