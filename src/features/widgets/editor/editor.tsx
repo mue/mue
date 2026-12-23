@@ -42,6 +42,7 @@ import {
   screenSize,
   useWidgetRects,
   widgetElement,
+  zoomOf,
 } from '@/features/widgets/editor/measure';
 import { EditorPanel } from '@/features/widgets/editor/panel';
 import { settle, startPush } from '@/features/widgets/editor/push';
@@ -275,6 +276,7 @@ export default function Editor({ selected }: { selected: string | null }) {
 
     let result: Drag | null = null;
     let free = false;
+    const scale = zoomOf(element);
 
     trackPointer(
       event,
@@ -295,8 +297,8 @@ export default function Editor({ selected }: { selected: string | null }) {
 
         free = move.free;
 
-        element.style.setProperty('--drag-x', `${result.rect.x - start.x}px`);
-        element.style.setProperty('--drag-y', `${result.rect.y - start.y}px`);
+        element.style.setProperty('--drag-x', `${(result.rect.x - start.x) / scale}px`);
+        element.style.setProperty('--drag-y', `${(result.rect.y - start.y) / scale}px`);
         setDrag(result);
       },
       (finished) => {
@@ -338,6 +340,7 @@ export default function Editor({ selected }: { selected: string | null }) {
     const pinned = pinnedPoint(start, anchor);
     const zoom = widgetZoom(id, type);
     const push = startPush(id);
+    const scale = zoomOf(widgetElement(id));
 
     const pushOthers = () => {
       requestAnimationFrame(() => push.preview(item.position && measureWidget(id)));
@@ -384,8 +387,12 @@ export default function Editor({ selected }: { selected: string | null }) {
         const down = handle.y ? stretch('y', move.y, move.free) : null;
 
         updateWidget(id, {
-          ...(across && { width: clamp(start.width + across.growth, MIN_WIDTH, screen.width) }),
-          ...(down && { height: clamp(start.height + down.growth, MIN_HEIGHT, screen.height) }),
+          ...(across && {
+            width: clamp((start.width + across.growth) / scale, MIN_WIDTH, screen.width),
+          }),
+          ...(down && {
+            height: clamp((start.height + down.growth) / scale, MIN_HEIGHT, screen.height),
+          }),
         });
 
         setGuides([...(across?.guides ?? []), ...(down?.guides ?? [])]);

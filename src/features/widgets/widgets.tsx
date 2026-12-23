@@ -78,9 +78,11 @@ export function Widgets() {
 
       return (
         <WidgetFrame key={item.id} item={item} editing={editing}>
-          <WidgetGroup empty={members.length === 0} editing={editing}>
-            {members.map(renderWidget)}
-          </WidgetGroup>
+          {(members.length > 0 || editing) && (
+            <WidgetGroup position={item.position} empty={members.length === 0}>
+              {members.map(renderWidget)}
+            </WidgetGroup>
+          )}
         </WidgetFrame>
       );
     }
@@ -122,7 +124,7 @@ export function Widgets() {
                 key={side}
                 data-column={side}
                 className={cn(
-                  'pointer-events-none absolute inset-y-0 flex max-w-1/3 flex-col justify-center gap-5 *:pointer-events-auto',
+                  'pointer-events-none absolute inset-y-0 flex max-w-1/3 flex-col [--group-room:33.33vw] justify-center gap-5 *:pointer-events-auto',
                   SIDES[side],
                 )}
               >

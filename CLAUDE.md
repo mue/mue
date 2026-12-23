@@ -124,6 +124,7 @@ feature/
 - Everything that can be dragged also has a button in `layout-section.tsx`; `pinTo` in `api/geometry.ts` keeps pinned widgets clear of the navbar and each other
 - `widgets.controls` holds the positions of the navbar, photo information and edit button. They render in a `ControlFrame` and can be moved in the editor like widgets
 - `editor/push.ts` moves other free widgets out of the way (`widgets.push`), live while dragging. Stacked widgets stay put. Call `settle(id)` after anything that moves or resizes a widget in the editor
+- A group sizes itself to its widgets and `components/use-fit.ts` scales it down with CSS `zoom` when it is too big for the screen or column. Divide on-screen distances by `zoomOf(element)` before writing them to a widget's styles
 - `widget-types.ts` lists the types. A new type also needs an entry in `widgets.tsx` and `options/widget-options.tsx`
 - Option pages render both in settings (`#/settings/widgets/<id>/<page>`) and in the editor panel, where `in-data-compact:` classes apply
 - Widgets must not position themselves. `in-data-sized:` applies when the user has set a width
