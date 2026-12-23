@@ -1,5 +1,5 @@
 import { backgroundState } from '@/features/background/state';
-import { getLibrary, isPackEnabled } from '@/features/marketplace/library';
+import { getLibrary, isPackEnabled, packId } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 
 export type Photo = {
@@ -358,13 +358,17 @@ export function refreshStaleAPIPacks() {
   }
 }
 
-export function buildPhotoPool() {
+export function buildPhotoPool(only?: string) {
   const library = getLibrary();
   const { packCache } = backgroundState.getState();
   const pool: PoolPhoto[] = [];
 
   for (const pack of library.installed) {
-    if (pack.type !== 'photos' || !isPackEnabled(pack, library)) {
+    if (
+      pack.type !== 'photos' ||
+      !isPackEnabled(pack, library) ||
+      (only !== undefined && packId(pack) !== only)
+    ) {
       continue;
     }
 

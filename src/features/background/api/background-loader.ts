@@ -1,4 +1,5 @@
 import { API_URL } from '@/config/constants';
+import { isDue } from '@/lib/frequency-manager';
 import { getSetting } from '@/lib/settings';
 
 import {
@@ -16,6 +17,7 @@ import { randomColourStyleBuilder } from '@/features/background/media/random-col
 import videoCheck from '@/features/background/media/video-check';
 import { backgroundState, type BackgroundData } from '@/features/background/state';
 import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
+import { isPackActive } from '@/features/marketplace/library';
 
 export type { BackgroundData } from '@/features/background/state';
 
@@ -115,7 +117,14 @@ function toPackImage(photo: PoolPhoto): BackgroundData {
 
 async function photoPackImage() {
   const exclude = getSetting('background.exclude');
-  const pool = buildPhotoPool().filter((photo) => !exclude.includes(photoUrl(photo)));
+  const { waitingPack } = backgroundState.getState();
+
+  const available = (only?: string) => {
+    return buildPhotoPool(only).filter((photo) => !exclude.includes(photoUrl(photo)));
+  };
+
+  const waiting = waitingPack ? available(waitingPack.id) : [];
+  const pool = waiting.length ? waiting : available();
 
   refreshStaleAPIPacks();
 
@@ -205,10 +214,25 @@ export async function loadBackground() {
   const data = await nextBackground();
 
   if (data) {
-    backgroundState.setState({ current: storable(data), startTime: Date.now() });
+    backgroundState.setState({
+      current: storable(data),
+      startTime: Date.now(),
+      waitingPack: null,
+    });
   }
 
   return data;
+}
+
+export function shouldReplaceOnOpen() {
+  const { current, startTime, waitingPack } = backgroundState.getState();
+  const id = current?.type === 'photo_pack' && current.photoInfo?.pack_id;
+
+  return (
+    isDue(getSetting('background.frequency'), startTime) ||
+    waitingPack !== null ||
+    (typeof id === 'string' && !isPackActive(id))
+  );
 }
 
 export async function restoreBackground(): Promise<BackgroundData | null> {

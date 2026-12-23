@@ -8,6 +8,7 @@ import { uiStore } from '@/lib/ui';
 import {
   loadBackground,
   restoreBackground,
+  shouldReplaceOnOpen,
   type BackgroundData,
 } from '@/features/background/api/background-loader';
 import { BackgroundImage } from '@/features/background/components/background-image';
@@ -67,7 +68,7 @@ export default function Background() {
 
   useEffect(() => {
     void (async () => {
-      const cached = due() ? null : await restoreBackground();
+      const cached = shouldReplaceOnOpen() ? null : await restoreBackground();
 
       if (cached) {
         setData(cached);
@@ -109,7 +110,9 @@ export default function Background() {
       (key) => typeof key === 'string' && exclude.includes(key),
     );
 
-    if (excluded || (type !== current.type && current.type !== 'api')) {
+    const waiting = type === 'photo_pack' && backgroundState.getState().waitingPack !== null;
+
+    if (excluded || (type !== current.type && current.type !== 'api' && !waiting)) {
       refresh();
     }
   }, [enabled, type, exclude, refresh]);

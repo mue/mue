@@ -21,5 +21,5 @@ export function uninstall(type: string, name: string) {
       pack.id && !uninstalled.includes(pack.id) ? [...uninstalled, pack.id] : uninstalled,
   });
 
-  getHandler(type)?.uninstall(pack, { name, installed })?.refresh?.();
+  getHandler(type)?.uninstall(pack);
 }

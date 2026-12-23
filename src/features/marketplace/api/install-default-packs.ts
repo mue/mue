@@ -23,7 +23,7 @@ export async function installDefaultPacks() {
           continue;
         }
 
-        install(type, data, { enabled: pack.enabled });
+        install(type, data, { enabled: pack.enabled, now: true });
         installedAny = true;
       } catch (error) {
         console.error(`Failed to install the default ${type} pack ${pack.id}:`, error);

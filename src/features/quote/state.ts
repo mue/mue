@@ -1,4 +1,4 @@
-import { settingsStore } from '@/lib/settings';
+import { settingsStore, type getSetting } from '@/lib/settings';
 import { createPersistedStore } from '@/lib/storage/persisted';
 
 import type { QuoteData } from '@/features/quote/api/quote-loader';
@@ -9,6 +9,8 @@ export type QuoteSlot = {
   favourite: QuoteData | null;
 };
 
+type QuoteType = ReturnType<typeof getSetting<'quote.type'>>;
+
 const emptySlot: QuoteSlot = { current: null, startTime: 0, favourite: null };
 
 export const quoteState = createPersistedStore(
@@ -17,6 +19,7 @@ export const quoteState = createPersistedStore(
     current: null as QuoteData | null,
     startTime: 0,
     recent: [] as string[],
+    waitingPack: null as { id: string; previousType: QuoteType } | null,
     favourite: null as QuoteData | null,
     copies: {} as Record<string, QuoteSlot>,
   },

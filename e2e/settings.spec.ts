@@ -134,3 +134,44 @@ test('shows activity in stats and leaves room below the last section', async ({ 
 
   expect(edge.y + edge.height - (table.y + table.height)).toBeGreaterThanOrEqual(32);
 });
+
+test('keeps the background until the next tab after installing a pack', async ({ page }) => {
+  const pack = (id: string, name: string, location: string) => ({
+    id,
+    name,
+    type: 'photos',
+    author: 'Someone',
+    photos: [{ photographer: 'P', location, url: { default: `https://img.test/${id}.jpg` } }],
+  });
+
+  const taj = pack('taj', 'Taj Mahal', 'Agra');
+
+  await page.route('https://img.test/**', (route) => route.fulfill({ status: 404, body: '' }));
+
+  await openWith(page, {
+    ...ready,
+    offlineMode: 'false',
+    backgroundType: 'photo_pack',
+    backgroundFrequency: 'day',
+    installed: JSON.stringify([pack('harbour', 'Harbours', 'Whitby')]),
+  });
+
+  await page.route('**/marketplace/item/taj', (route) => route.fulfill({ json: { data: taj } }));
+
+  await page.route('**/marketplace/trending?**', (route) =>
+    route.fulfill({ json: { data: [taj, pack('fjord', 'Fjords', 'Bergen')] } }),
+  );
+
+  const credit = page.locator('.photoInformationHolder');
+  const message = page.getByText("You'll see it the next time you open a tab");
+
+  await expect(credit).toContainText('Whitby');
+  await page.evaluate(() => (location.hash = '#/settings/background/source'));
+  await page.getByRole('button', { name: 'Taj Mahal' }).click();
+  await expect(message).toBeVisible();
+  await expect(credit).toContainText('Whitby');
+
+  await page.evaluate(() => (location.hash = ''));
+  await page.reload();
+  await expect(credit).toContainText('Agra');
+});

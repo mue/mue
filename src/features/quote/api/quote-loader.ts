@@ -1,7 +1,8 @@
+import { isDue } from '@/lib/frequency-manager';
 import { getLanguage } from '@/lib/i18n';
 import { getSetting } from '@/lib/settings';
 
-import { getLibrary, isPackEnabled } from '@/features/marketplace/library';
+import { getLibrary, isPackActive, isPackEnabled, packId } from '@/features/marketplace/library';
 import { fetchAuthorFromWikidata } from '@/features/quote/api/wikidata-author-fetcher';
 import offlineQuotes from '@/features/quote/offline-quotes.json';
 import { quoteSlot, quoteState, setQuoteSlot } from '@/features/quote/state';
@@ -110,17 +111,22 @@ export function selectQuote(scope: string | null = null): QuoteData {
     return offlineQuote();
   }
 
-  const pool = getLibrary()
-    .installed.filter((item) => item.type === 'quotes' && isPackEnabled(item))
-    .flatMap((item) =>
-      ((item.quotes ?? []) as PackQuote[]).map((quote) => ({
-        ...quote,
-        fallbackauthorimg: item.icon_url,
-        packName: item.display_name || item.name,
-        packId: item.id ?? null,
-        noAuthorImg: item.noAuthorImg || quote.noAuthorImg,
-      })),
-    );
+  const packs = getLibrary().installed.filter(
+    (item) => item.type === 'quotes' && isPackEnabled(item),
+  );
+
+  const { waitingPack } = quoteState.getState();
+  const waiting = packs.filter((item) => item.quotes?.length && packId(item) === waitingPack?.id);
+
+  const pool = (waiting.length ? waiting : packs).flatMap((item) =>
+    ((item.quotes ?? []) as PackQuote[]).map((quote) => ({
+      ...quote,
+      fallbackauthorimg: item.icon_url,
+      packName: item.display_name || item.name,
+      packId: item.id ?? null,
+      noAuthorImg: item.noAuthorImg || quote.noAuthorImg,
+    })),
+  );
 
   if (!pool.length) {
     return offlineQuote();
@@ -144,5 +150,22 @@ export function loadQuote(scope: string | null = null) {
   const quote = quoteSlot(quoteState.getState(), scope).favourite ?? selectQuote(scope);
 
   setQuoteSlot(scope, { current: quote, startTime: Date.now() });
+
+  if (getSetting('quote.type', scope) === 'quote_pack') {
+    quoteState.setState({ waitingPack: null });
+  }
+
   return quote;
+}
+
+export function shouldReplaceQuoteOnOpen(scope: string | null = null) {
+  const state = quoteState.getState();
+  const { current, startTime } = quoteSlot(state, scope);
+
+  return (
+    !current ||
+    isDue(getSetting('quote.frequency', scope), startTime) ||
+    (state.waitingPack !== null && getSetting('quote.type', scope) === 'quote_pack') ||
+    Boolean(current.packId && !isPackActive(current.packId))
+  );
 }

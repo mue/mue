@@ -15,7 +15,11 @@ async function trackDownload(id: string) {
   }
 }
 
-export function install(type: string, input: Pack, { sideload = false, enabled = true } = {}) {
+export function install(
+  type: string,
+  input: Pack,
+  { sideload = false, enabled = true, now = false } = {},
+) {
   const { installed, enabled: enabledPacks } = getLibrary();
 
   const duplicate = (item: Pack) => {
@@ -33,11 +37,15 @@ export function install(type: string, input: Pack, { sideload = false, enabled =
     enabled: { ...enabledPacks, [packId(pack)]: enabled },
   });
 
-  const result = getHandler(type)?.install(pack, { installed });
+  const { show, waiting } = getHandler(type)?.install(pack, { enabled }) ?? {};
 
   if (pack.id && !sideload) {
     void trackDownload(pack.id);
   }
 
-  result?.refresh?.();
+  if (now) {
+    show?.();
+  }
+
+  return waiting && !now ? show : undefined;
 }

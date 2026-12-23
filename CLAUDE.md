@@ -89,6 +89,10 @@ Every persisted store is made with `createPersistedStore(name, defaults, { split
 
 `initSettings()` (`lib/settings/init.ts`) loads everything before the first render. A 7.x install (flat keys in `localStorage`) is converted once by `lib/settings/legacy.ts`, which also reads 7.x export files and preset packs. Only 7.x to 8.0 is supported.
 
+### Installing packs
+
+Installing or removing a pack never changes what is on the page. `install()` marks a photo or quote pack as `waitingPack` in `state:background` or `state:quote`, and the next tab or refresh shows it once, whatever the update frequency. It returns a function that shows it straight away, for the message's Show now button, or nothing when it would have no effect (a favourite is pinned, offline mode, the widget is off, or the pack needs an API key). Default packs pass `now: true`.
+
 ### Data fetching
 
 Use TanStack Query (`useQuery`, the client and `fetchJSON` are in `src/lib/query.ts`) for server data such as weather, geocoding and marketplace lists. Don't cache responses in storage by hand.
