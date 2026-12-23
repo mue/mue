@@ -3,6 +3,7 @@ import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
 import { useStore } from 'zustand';
 import { useSetting } from '@/lib/settings';
+import { readDataUrl } from '@/utils/read-data-url';
 import { backgroundState, type Favourite } from '@/features/background/state';
 import type { PhotoInfo } from '@/features/background/api/transition';
 
@@ -12,12 +13,7 @@ async function currentImage() {
   const element = document.getElementById('backgroundImage');
   const url = element?.style.backgroundImage.replace('url("', '').replace('")', '') ?? '';
   if (!url.startsWith('blob:')) return url;
-  const blob = await (await fetch(url)).blob();
-  return new Promise<string>((resolve) => {
-    const reader = new FileReader();
-    reader.onloadend = () => resolve(reader.result as string);
-    reader.readAsDataURL(blob);
-  });
+  return readDataUrl(await (await fetch(url)).blob());
 }
 
 function locationText(location: unknown) {

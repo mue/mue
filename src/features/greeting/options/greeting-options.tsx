@@ -1,10 +1,8 @@
-import { MdAdd, MdCancel, MdEventNote, MdPalette, MdRefresh } from 'react-icons/md';
+import { MdAdd, MdCancel, MdEventNote, MdRefresh } from 'react-icons/md';
 import { toast } from 'react-toastify';
 import { cn } from 'cn';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/settings/controls/checkbox';
-import { ColourPicker } from '@/components/settings/controls/colour-picker';
-import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Switch } from '@/components/settings/controls/switch';
 import { Text } from '@/components/settings/controls/text';
 import { DatePicker } from '@/components/settings/controls/date-picker';
@@ -13,17 +11,15 @@ import { Header } from '@/components/settings/header';
 import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
 import { Section } from '@/components/settings/section';
 import { WidgetPreview } from '@/components/settings/preview';
-import googleFonts from '@/config/google-fonts.json';
 import { useT } from '@/lib/i18n';
-import { resetSetting, setSetting, useSetting } from '@/lib/settings';
+import { setSetting, useSetting } from '@/lib/settings';
 import defaultEvents from '@/features/greeting/events.json';
 import { Greeting } from '@/features/greeting/greeting';
-import { emptyNewMessage, subtitleStyle, titleStyle } from '@/components/classes';
+import { EmptyState } from '@/components/ui/empty-state';
+import { ListCard } from '@/components/settings/list-card';
+import { AppearanceSection, WidgetAppearance } from '@/components/settings/widget-appearance';
 
 type GreetingEvent = { id: string; name: string; month: number; date: number };
-
-const badge =
-  'flex rounded-full bg-[linear-gradient(#fff,#ddd)] p-[15px] text-[25px] shadow-[0_0_0_1px_var(--glass-ring)] dark:bg-[linear-gradient(#0e1013,#322a2a)]';
 
 type Props = {
   currentSubSection?: string | null;
@@ -46,24 +42,6 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
     saveEvents(
       events.map((event, position) => (position === index ? { ...event, ...changes } : event)),
     );
-
-  const resetAppearance = () => {
-    resetSetting('greeting.font');
-    resetSetting('greeting.colour');
-    toast(t('toasts.reset'));
-  };
-
-  const resetButton = (stop: boolean) => (
-    <Button
-      type="settings"
-      onClick={(event) => {
-        if (stop) event.stopPropagation();
-        resetAppearance();
-      }}
-      icon={<MdRefresh />}
-      label={t('common.actions.reset')}
-    />
-  );
 
   const addButton = (label: string) => (
     <Button type="settings" onClick={addEvent} icon={<MdAdd />} label={label} />
@@ -136,146 +114,54 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
           </Row>
           <div className="flex flex-col gap-2 pb-[50px]">
             {events.map((event, index) => (
-              <div
+              <ListCard
                 key={index}
-                className="flex flex-row items-center justify-between gap-3 rounded-[12px] border border-solid border-white/3 bg-modal p-2.5 shadow-[0_0_0_1px_var(--modal-active)]"
-              >
-                <div className="flex grow flex-row items-center gap-[25px]">
-                  <div className={badge}>
-                    <MdEventNote />
-                  </div>
-                  <div className="flex grow-3 flex-col">
-                    <span className="text-[13px] text-glass-muted">
-                      {t('greeting.settings.events.name')}
-                    </span>
-                    <input
-                      type="text"
-                      value={event.name}
-                      placeholder={t('greeting.settings.events.name')}
-                      onChange={(change) => updateEvent(index, { name: change.target.value })}
-                      className="h-14 rounded-[12px] border border-solid border-modal-active bg-modal px-4 py-0 font-[inherit] text-[16px] text-glass-foreground outline-none transition duration-200 placeholder:text-glass-muted hover:border-glass-foreground focus:border-glass-foreground"
+                icon={<MdEventNote />}
+                label={t('greeting.settings.events.name')}
+                action={
+                  <>
+                    <DatePicker
+                      value={new Date(2000, event.month - 1, event.date)}
+                      hideYear
+                      className="flex [&>div]:gap-[25px]"
+                      onChange={(date) =>
+                        updateEvent(index, { month: date.getMonth() + 1, date: date.getDate() })
+                      }
                     />
-                  </div>
-                </div>
-                <div className="flex flex-row items-center gap-[25px]">
-                  <DatePicker
-                    value={new Date(2000, event.month - 1, event.date)}
-                    hideYear
-                    className="flex [&>div]:gap-[25px]"
-                    onChange={(date) =>
-                      updateEvent(index, { month: date.getMonth() + 1, date: date.getDate() })
-                    }
-                  />
-                  <Button
-                    type="settings"
-                    onClick={() => saveEvents(events.filter((_, position) => position !== index))}
-                    icon={<MdCancel />}
-                    label={t('common.actions.remove')}
-                  />
-                </div>
-              </div>
+                    <Button
+                      type="settings"
+                      onClick={() => saveEvents(events.filter((_, position) => position !== index))}
+                      icon={<MdCancel />}
+                      label={t('common.actions.remove')}
+                    />
+                  </>
+                }
+              >
+                <input
+                  type="text"
+                  value={event.name}
+                  placeholder={t('greeting.settings.events.name')}
+                  onChange={(change) => updateEvent(index, { name: change.target.value })}
+                  className="h-14 rounded-[12px] border border-solid border-modal-active bg-modal px-4 py-0 font-[inherit] text-[16px] text-glass-foreground outline-none transition duration-200 placeholder:text-glass-muted hover:border-glass-foreground focus:border-glass-foreground"
+                />
+              </ListCard>
             ))}
           </div>
           {events.length === 0 && (
-            <div className="grid h-[400px] place-items-center [&_button]:px-5">
-              <div className={emptyNewMessage}>
-                <MdEventNote />
-                <span className={titleStyle}>{t('greeting.settings.events.empty.title')}</span>
-                <span className={subtitleStyle}>
-                  {t('greeting.settings.events.empty.description')}
-                </span>
-                {addButton(t('greeting.settings.events.add'))}
-              </div>
-            </div>
+            <EmptyState
+              icon={<MdEventNote />}
+              title={t('greeting.settings.events.empty.title')}
+              description={t('greeting.settings.events.empty.description')}
+            >
+              {addButton(t('greeting.settings.events.add'))}
+            </EmptyState>
           )}
         </div>
       </>
     );
   }
 
-  if (currentSubSection === 'appearance') {
-    return (
-      <>
-        <Header
-          title={t('greeting.settings.title')}
-          secondaryTitle={t('common.appearance.title')}
-          report={false}
-        >
-          {resetButton(false)}
-        </Header>
-        <Row>
-          <Content
-            title={t('common.appearance.font.title')}
-            subtitle={t('greeting.settings.appearance.font.description')}
-          />
-          <Action>
-            <Dropdown
-              label={t('common.appearance.font.custom')}
-              name="greeting.font.family"
-              searchable
-              items={googleFonts.map((font: string) => ({ value: font, text: font }))}
-            />
-          </Action>
-        </Row>
-        <Row>
-          <Content
-            title={t('common.appearance.font.weight.title')}
-            subtitle={t('greeting.settings.appearance.font.weight.description')}
-          />
-          <Action>
-            <Dropdown
-              label={t('common.appearance.font.weight.title')}
-              name="greeting.font.weight"
-              items={(
-                [
-                  ['700', 'bold'],
-                  ['100', 'thin'],
-                  ['200', 'extra_light'],
-                  ['300', 'light'],
-                  ['400', 'normal'],
-                  ['500', 'medium'],
-                  ['600', 'semi_bold'],
-                  ['800', 'extra_bold'],
-                ] as const
-              ).map(([value, key]) => ({
-                value,
-                text: t(`common.appearance.font.weight.${key}`),
-              }))}
-            />
-          </Action>
-        </Row>
-        <Row>
-          <Content
-            title={t('common.appearance.font.style.title')}
-            subtitle={t('greeting.settings.appearance.font.style.description')}
-          />
-          <Action>
-            <Dropdown
-              label={t('common.appearance.font.style.title')}
-              name="greeting.font.style"
-              items={(['normal', 'italic', 'oblique'] as const).map((value) => ({
-                value,
-                text: t(`common.appearance.font.style.${value}`),
-              }))}
-            />
-          </Action>
-        </Row>
-        <Row final>
-          <Content
-            title={t('common.appearance.color.title')}
-            subtitle={t('greeting.settings.appearance.color.description')}
-          />
-          <Action>
-            <ColourPicker
-              name="greeting.colour"
-              label={t('common.appearance.color.title')}
-              defaultValue="#ffffff"
-            />
-          </Action>
-        </Row>
-      </>
-    );
-  }
+  if (currentSubSection === 'appearance') return <WidgetAppearance widget="greeting" />;
 
   return (
     <>
@@ -302,14 +188,10 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
             <Text title={t('greeting.settings.name')} name="greeting.name" />
           </Action>
         </Row>
-        <Section
-          title={t('common.appearance.title')}
-          subtitle={t('greeting.settings.appearance.description')}
-          onClick={() => onSubSectionChange('appearance', sectionName)}
-          icon={<MdPalette />}
-        >
-          {resetButton(true)}
-        </Section>
+        <AppearanceSection
+          widget="greeting"
+          onOpen={() => onSubSectionChange('appearance', sectionName)}
+        />
         <Section
           title={t('greeting.settings.events.title')}
           subtitle={t('greeting.settings.events.description')}

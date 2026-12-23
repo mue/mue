@@ -11,6 +11,7 @@ import { setSetting, useSetting } from '@/lib/settings';
 import type { AppLink } from '@/features/navbar/settings';
 import { getTitleFromUrl } from '@/utils/get-title-from-url';
 import { isValidUrl } from '@/utils/is-valid-url';
+import { withProtocol } from '@/utils/with-protocol';
 
 export function AppsOptions({ appsEnabled }: { appsEnabled: boolean }) {
   const t = useT();
@@ -28,7 +29,7 @@ export function AppsOptions({ appsEnabled }: { appsEnabled: boolean }) {
   };
 
   const addLink = async (name: string, url: string, icon: string) => {
-    const full = url.startsWith('http://') || url.startsWith('https://') ? url : `https://${url}`;
+    const full = withProtocol(url);
     if (!isValidUrl(full)) {
       setUrlError(t('quicklinks.widget.url_error'));
       return;

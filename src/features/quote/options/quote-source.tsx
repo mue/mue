@@ -2,6 +2,7 @@ import { MdAdd, MdCancel, MdExplore, MdOutlineFormatQuote } from 'react-icons/md
 import { useNavigate } from 'react-router';
 import { toast } from 'react-toastify';
 import { Button } from '@/components/ui/button';
+import { EmptyState } from '@/components/ui/empty-state';
 import { Textarea } from '@/components/settings/controls/textarea';
 import { Action, Content, Row } from '@/components/settings/settings-item';
 import { Header } from '@/components/settings/header';
@@ -109,16 +110,13 @@ function CustomQuotes() {
           ))}
         </div>
       ) : (
-        <div className="flex flex-col items-center justify-center gap-4 px-5 py-[60px] text-center">
-          <MdOutlineFormatQuote className="mb-2 text-[4rem] text-glass-muted opacity-30" />
-          <span className="text-[1.25rem] font-semibold text-glass-foreground">
-            {t('quote.settings.empty')}
-          </span>
-          <span className="mb-2 max-w-[400px] text-[0.95rem] text-glass-muted">
-            {t('message.settings.empty.description')}
-          </span>
+        <EmptyState
+          icon={<MdOutlineFormatQuote />}
+          title={t('quote.settings.empty')}
+          description={t('message.settings.empty.description')}
+        >
           <AddQuoteButton onClick={addQuote} />
-        </div>
+        </EmptyState>
       )}
     </>
   );

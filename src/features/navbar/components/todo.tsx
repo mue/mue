@@ -8,23 +8,7 @@ import {
   MdPlaylistRemove,
   MdPushPin,
 } from 'react-icons/md';
-import {
-  closestCenter,
-  DndContext,
-  KeyboardSensor,
-  PointerSensor,
-  useSensor,
-  useSensors,
-  type DragEndEvent,
-} from '@dnd-kit/core';
-import {
-  arrayMove,
-  SortableContext,
-  sortableKeyboardCoordinates,
-  useSortable,
-  verticalListSortingStrategy,
-} from '@dnd-kit/sortable';
-import { CSS } from '@dnd-kit/utilities';
+import { Sortable, useSortableItem } from '@/components/ui/sortable';
 import { cn } from 'cn';
 import { Textarea } from '@/components/settings/controls/textarea';
 import { postEvent } from '@/features/stats/api/stats';
@@ -34,21 +18,15 @@ import { Hint } from '@/components/ui/hint';
 import { NavbarPopup, PopupTitle, popupButton } from '@/features/navbar/components/navbar-popup';
 import { emptyNewMessage } from '@/components/classes';
 
-type SortableHandle = ReturnType<typeof useSortable>;
-
 function SortableItem({
   id,
   children,
 }: {
   id: number;
-  children: (handle: Pick<SortableHandle, 'attributes' | 'listeners'>) => ReactNode;
+  children: (handle: ReturnType<typeof useSortableItem>['handle']) => ReactNode;
 }) {
-  const { attributes, listeners, setNodeRef, transform, transition } = useSortable({ id });
-  return (
-    <div ref={setNodeRef} style={{ transform: CSS.Transform.toString(transform), transition }}>
-      {children({ attributes, listeners })}
-    </div>
-  );
+  const { item, handle } = useSortableItem(id);
+  return <div {...item}>{children(handle)}</div>;
 }
 
 const rowIcon =
@@ -58,20 +36,12 @@ export function Todo() {
   const t = useT();
   const todo = useSetting('navbar.todo.items');
   const pinned = useSetting('navbar.todo.pinned');
-  const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
-    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
-  );
 
   const update = (next: typeof todo) => setSetting('navbar.todo.items', next);
 
   const pin = () => {
     postEvent('feature', 'Todo pin');
     setSetting('navbar.todo.pinned', !pinned);
-  };
-
-  const move = ({ active, over }: DragEndEvent) => {
-    if (over && active.id !== over.id) update(arrayMove(todo, Number(active.id), Number(over.id)));
   };
 
   return (
@@ -103,75 +73,70 @@ export function Todo() {
               </div>
             </div>
           ) : (
-            <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={move}>
-              <SortableContext
-                items={todo.map((_, index) => index)}
-                strategy={verticalListSortingStrategy}
-              >
-                <div>
-                  {todo.map((item, index) => (
-                    <SortableItem key={index} id={index}>
-                      {({ attributes, listeners }) => (
-                        <div
+            <Sortable items={todo} getId={(_, index) => index} onChange={update}>
+              <div>
+                {todo.map((item, index) => (
+                  <SortableItem key={index} id={index}>
+                    {(handle) => (
+                      <div
+                        className={cn(
+                          'glass-button mx-[5px] my-[15px] flex! flex-row items-center p-px! text-[16px]! text-glass-foreground!',
+                          item.done && 'line-through',
+                        )}
+                      >
+                        <button
+                          type="button"
+                          role="checkbox"
+                          aria-checked={item.done}
+                          aria-label={t('navbar.widget.todo.done')}
                           className={cn(
-                            'glass-button mx-[5px] my-[15px] flex! flex-row items-center p-px! text-[16px]! text-glass-foreground!',
-                            item.done && 'line-through',
+                            'mx-2 grid size-5 shrink-0 cursor-pointer place-items-center rounded-[6px] border-2 border-solid border-current bg-transparent p-0 text-inherit opacity-70 transition-opacity hover:opacity-100',
+                            item.done && 'opacity-100',
                           )}
+                          onClick={() =>
+                            update(
+                              todo.map((row, i) =>
+                                i === index ? { ...row, done: !row.done } : row,
+                              ),
+                            )
+                          }
                         >
-                          <button
-                            type="button"
-                            role="checkbox"
-                            aria-checked={item.done}
-                            aria-label={t('navbar.widget.todo.done')}
-                            className={cn(
-                              'mx-2 grid size-5 shrink-0 cursor-pointer place-items-center rounded-[6px] border-2 border-solid border-current bg-transparent p-0 text-inherit opacity-70 transition-opacity hover:opacity-100',
-                              item.done && 'opacity-100',
-                            )}
-                            onClick={() =>
-                              update(
-                                todo.map((row, i) =>
-                                  i === index ? { ...row, done: !row.done } : row,
-                                ),
-                              )
-                            }
-                          >
-                            {item.done && <MdCheck className="text-[14px]" />}
-                          </button>
-                          <Textarea
-                            className={cn(
-                              'w-[120px]! text-glass-foreground!',
-                              item.done && 'cursor-not-allowed',
-                            )}
-                            placeholder={t('navbar.widget.notes.placeholder')}
-                            value={item.value}
-                            onChange={(event) =>
-                              update(
-                                todo.map((row, i) =>
-                                  i === index ? { ...row, value: event.target.value } : row,
-                                ),
-                              )
-                            }
-                            readOnly={item.done}
-                            minRows={1}
-                          />
-                          <Hint label={t('common.actions.remove')}>
-                            <span>
-                              <MdDelete
-                                className={rowIcon}
-                                onClick={() => update(todo.filter((_, i) => i !== index))}
-                              />
-                            </span>
-                          </Hint>
-                          <div className="todo-drag-handle" {...attributes} {...listeners}>
-                            <MdOutlineDragIndicator className={rowIcon} />
-                          </div>
+                          {item.done && <MdCheck className="text-[14px]" />}
+                        </button>
+                        <Textarea
+                          className={cn(
+                            'w-[120px]! text-glass-foreground!',
+                            item.done && 'cursor-not-allowed',
+                          )}
+                          placeholder={t('navbar.widget.notes.placeholder')}
+                          value={item.value}
+                          onChange={(event) =>
+                            update(
+                              todo.map((row, i) =>
+                                i === index ? { ...row, value: event.target.value } : row,
+                              ),
+                            )
+                          }
+                          readOnly={item.done}
+                          minRows={1}
+                        />
+                        <Hint label={t('common.actions.remove')}>
+                          <span>
+                            <MdDelete
+                              className={rowIcon}
+                              onClick={() => update(todo.filter((_, i) => i !== index))}
+                            />
+                          </span>
+                        </Hint>
+                        <div className="todo-drag-handle" {...handle}>
+                          <MdOutlineDragIndicator className={rowIcon} />
                         </div>
-                      )}
-                    </SortableItem>
-                  ))}
-                </div>
-              </SortableContext>
-            </DndContext>
+                      </div>
+                    )}
+                  </SortableItem>
+                ))}
+              </div>
+            </Sortable>
           )}
         </div>
       </div>

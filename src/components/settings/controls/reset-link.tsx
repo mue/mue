@@ -1,18 +1,20 @@
+import type { ReactNode } from 'react';
 import { MdRefresh } from 'react-icons/md';
 import { cn } from 'cn';
 import { useT } from '@/lib/i18n';
 
-export function ResetLink({ onReset, className }: { onReset: () => void; className?: string }) {
-  const t = useT();
+type LinkProps = { icon: ReactNode; label: string; onClick: () => void; className?: string };
+
+export function ActionLink({ icon, label, onClick, className }: LinkProps) {
   return (
     <span
       role="button"
       tabIndex={0}
-      onClick={onReset}
+      onClick={onClick}
       onKeyDown={(event) => {
         if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault();
-          onReset();
+          onClick();
         }
       }}
       className={cn(
@@ -20,8 +22,20 @@ export function ResetLink({ onReset, className }: { onReset: () => void; classNa
         className,
       )}
     >
-      <MdRefresh />
-      {t('common.actions.reset')}
+      {icon}
+      {label}
     </span>
+  );
+}
+
+export function ResetLink({ onReset, className }: { onReset: () => void; className?: string }) {
+  const t = useT();
+  return (
+    <ActionLink
+      icon={<MdRefresh />}
+      label={t('common.actions.reset')}
+      onClick={onReset}
+      className={className}
+    />
   );
 }

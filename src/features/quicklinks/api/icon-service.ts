@@ -1,3 +1,5 @@
+import { readDataUrl } from '@/utils/read-data-url';
+
 type IconItem = { url?: string; icon?: string; iconType?: unknown; iconData?: unknown };
 
 const ICON_PROVIDERS: Record<string, (domain: string) => string | null> = {
@@ -41,18 +43,9 @@ export class IconService {
     ).trim();
   }
 
-  static uploadCustomIcon(file: File) {
-    return new Promise<string>((resolve, reject) => {
-      if (file.size > MAX_UPLOAD) {
-        reject(new Error('File must be under 2MB'));
-        return;
-      }
-
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result as string);
-      reader.onerror = () => reject(new Error('Failed to read file'));
-      reader.readAsDataURL(file);
-    });
+  static async uploadCustomIcon(file: File) {
+    if (file.size > MAX_UPLOAD) throw new Error('File must be under 2MB');
+    return readDataUrl(file);
   }
 
   static generateLetterAvatar(name: string) {

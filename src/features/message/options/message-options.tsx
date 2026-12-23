@@ -7,10 +7,8 @@ import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
 import { useT } from '@/lib/i18n';
 import { setSetting, useSetting } from '@/lib/settings';
 import { showReminder } from '@/lib/ui';
-import { emptyNewMessage, subtitleStyle, titleStyle } from '@/components/classes';
-
-const badge =
-  'rounded-full bg-[linear-gradient(#fff,#ddd)] shadow-[0_0_0_1px_var(--glass-ring)] dark:bg-[linear-gradient(#0e1013,#322a2a)]';
+import { EmptyState } from '@/components/ui/empty-state';
+import { ListCard } from '@/components/settings/list-card';
 
 export function MessageOptions() {
   const t = useT();
@@ -49,45 +47,37 @@ export function MessageOptions() {
         </Row>
         <div className="flex flex-col gap-2 pb-[50px]">
           {messages.map((message, index) => (
-            <div
+            <ListCard
               key={index}
-              className="flex flex-row items-center justify-between gap-3 rounded-[12px] border border-solid border-white/3 bg-modal p-2.5 shadow-[0_0_0_1px_var(--modal-active)]"
+              icon={<MdOutlineTextsms />}
+              label={t('message.settings.title')}
+              action={
+                <Button
+                  type="settings"
+                  onClick={() => remove(index)}
+                  icon={<MdCancel />}
+                  label={t('common.actions.remove')}
+                />
+              }
             >
-              <div className="flex grow flex-row items-center gap-[25px]">
-                <div className={`flex p-[15px] text-[25px] ${badge}`}>
-                  <MdOutlineTextsms />
-                </div>
-                <div className="flex grow-3 flex-col">
-                  <span className="text-[13px] text-glass-muted">
-                    {t('message.settings.title')}
-                  </span>
-                  <Textarea
-                    value={message}
-                    placeholder={t('message.settings.content')}
-                    onChange={(event) => edit(index, event.target.value)}
-                    minRows={2}
-                    className="w-auto"
-                  />
-                </div>
-              </div>
-              <Button
-                type="settings"
-                onClick={() => remove(index)}
-                icon={<MdCancel />}
-                label={t('common.actions.remove')}
+              <Textarea
+                value={message}
+                placeholder={t('message.settings.content')}
+                onChange={(event) => edit(index, event.target.value)}
+                minRows={2}
+                className="w-auto"
               />
-            </div>
+            </ListCard>
           ))}
         </div>
         {messages.length === 0 && (
-          <div className="grid h-[400px] place-items-center [&_button]:px-5">
-            <div className={emptyNewMessage}>
-              <MdOutlineTextsms />
-              <span className={titleStyle}>{t('message.settings.empty.title')}</span>
-              <span className={subtitleStyle}>{t('message.settings.empty.description')}</span>
-              {addButton}
-            </div>
-          </div>
+          <EmptyState
+            icon={<MdOutlineTextsms />}
+            title={t('message.settings.empty.title')}
+            description={t('message.settings.empty.description')}
+          >
+            {addButton}
+          </EmptyState>
         )}
       </PreferencesWrapper>
     </>

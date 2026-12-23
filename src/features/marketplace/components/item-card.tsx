@@ -4,6 +4,7 @@ import placeholderIcon from '@/assets/icons/marketplace-placeholder.png';
 import { cn } from 'cn';
 import { Button } from '@/components/ui/button';
 import { Hint } from '@/components/ui/hint';
+import { Switch } from '@/components/settings/controls/switch';
 import { useT } from '@/lib/i18n';
 import { refreshAPIPackCache } from '@/features/background/api/photo-pack-api';
 import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
@@ -62,8 +63,7 @@ export function ItemCard({
   const name = item.display_name || item.name;
   const collection = item.in_collections?.[0];
 
-  const toggle = async () => {
-    const next = !enabled;
+  const toggle = async (next: boolean) => {
     updateLibrary({ enabled: { ...getLibrary().enabled, [packId]: next } });
     onTogglePack?.(packId, next);
     if (next && item.type === 'photos' && item.api_enabled) await refreshAPIPackCache(packId);
@@ -87,24 +87,9 @@ export function ItemCard({
       onClick={() => !sideloaded && !settingsOpen && toggleFunction(item)}
     >
       {isAdded && onTogglePack && (
-        <button
-          type="button"
-          role="switch"
-          aria-checked={enabled}
-          aria-label={name}
-          onClick={stop(toggle)}
-          className={cn(
-            'absolute top-5 right-5 z-3 h-8 w-[52px] cursor-pointer rounded-2xl border-0 p-0 transition-[background-color] duration-200',
-            enabled ? 'bg-[#ff5c25]' : 'bg-[rgba(128,128,128,0.3)]',
-          )}
-        >
-          <span
-            className={cn(
-              'absolute top-1 size-6 rounded-full bg-white shadow-[0_2px_4px_rgba(0,0,0,0.2)] transition-[left] duration-200',
-              enabled ? 'left-6' : 'left-1',
-            )}
-          />
-        </button>
+        <div className="absolute top-3 right-5 z-3" onClick={(event) => event.stopPropagation()}>
+          <Switch header text={name} value={enabled} onChange={toggle} />
+        </div>
       )}
       {sideloaded && (
         <Hint label={t('marketplace.library.sideload.title')}>

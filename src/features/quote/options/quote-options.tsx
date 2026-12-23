@@ -1,4 +1,4 @@
-import { MdPalette, MdSource } from 'react-icons/md';
+import { MdSource } from 'react-icons/md';
 import { Checkbox } from '@/components/settings/controls/checkbox';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Action, Content, Row } from '@/components/settings/settings-item';
@@ -9,9 +9,9 @@ import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import { quoteState } from '@/features/quote/state';
 import { FREQUENCY_OPTIONS } from '@/lib/frequency-manager';
-import { QuoteResetButton, QuoteSourceDropdown } from '@/features/quote/options/quote-controls';
+import { QuoteSourceDropdown } from '@/features/quote/options/quote-controls';
 import { QuoteSource } from '@/features/quote/options/quote-source';
-import { QuoteAppearance } from '@/features/quote/options/quote-appearance';
+import { AppearanceSection, WidgetAppearance } from '@/components/settings/widget-appearance';
 
 type Props = {
   currentSubSection?: string | null;
@@ -24,7 +24,7 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
   const authorDetails = useSetting('quote.authorDetails');
 
   if (currentSubSection === 'source') return <QuoteSource />;
-  if (currentSubSection === 'appearance') return <QuoteAppearance />;
+  if (currentSubSection === 'appearance') return <WidgetAppearance widget="quote" />;
 
   return (
     <>
@@ -35,14 +35,10 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
         visibilityToggle
       />
       <PreferencesWrapper setting="quote.enabled" zoomSetting="quote.zoom" visibilityToggle>
-        <Section
-          icon={<MdPalette />}
-          title={t('common.appearance.title')}
-          subtitle={t('quote.settings.appearance.description')}
-          onClick={() => onSubSectionChange('appearance', sectionName)}
-        >
-          <QuoteResetButton stopPropagation />
-        </Section>
+        <AppearanceSection
+          widget="quote"
+          onOpen={() => onSubSectionChange('appearance', sectionName)}
+        />
         <Section
           icon={<MdSource />}
           title={t('background.settings.source.title')}

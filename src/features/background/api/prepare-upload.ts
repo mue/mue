@@ -1,4 +1,4 @@
-import { compressAccurately, filetoDataURL } from 'image-conversion';
+import { compressAccurately } from 'image-conversion';
 import type { CustomBackground as Background } from '@/features/background/api/custom-background-db';
 import {
   extractVideoThumbnail,
@@ -8,6 +8,7 @@ import {
   getImageDimensions,
 } from '@/features/background/api/image-metadata';
 import videoCheck from '@/features/background/api/video-check';
+import { readDataUrl } from '@/utils/read-data-url';
 
 type Upload = { dataUrl: string; metadata: Omit<Background, 'url' | 'uploadDate'> };
 
@@ -33,12 +34,7 @@ export async function prepareUpload(
   if (videoCheck(file.type)) {
     if (stored + file.size > quota) throw new Error('no_storage');
 
-    const dataUrl = await new Promise<string>((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onloadend = () => resolve(reader.result as string);
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
-    });
+    const dataUrl = await readDataUrl(file);
     const { thumbnail, dimensions } = await extractVideoThumbnail(dataUrl).catch(() => ({
       thumbnail: null,
       dimensions: null,
@@ -53,7 +49,7 @@ export async function prepareUpload(
   const compressed = await compressAccurately(file, { size: 450, accuracy: 0.9 });
   if (stored + compressed.size > quota) throw new Error('no_storage');
 
-  const dataUrl = await filetoDataURL(compressed);
+  const dataUrl = await readDataUrl(compressed);
   const [dimensions, blurHash] = await Promise.all([
     getImageDimensions(dataUrl),
     generateBlurHash(dataUrl).catch(() => null),

@@ -1,20 +1,4 @@
-import {
-  DndContext,
-  KeyboardSensor,
-  PointerSensor,
-  closestCenter,
-  useSensor,
-  useSensors,
-  type DragEndEvent,
-} from '@dnd-kit/core';
-import {
-  SortableContext,
-  arrayMove,
-  sortableKeyboardCoordinates,
-  useSortable,
-  verticalListSortingStrategy,
-} from '@dnd-kit/sortable';
-import { CSS } from '@dnd-kit/utilities';
+import { Sortable, useSortableItem } from '@/components/ui/sortable';
 import { MdOutlineDragIndicator } from 'react-icons/md';
 import { postEvent } from '@/features/stats/api/stats';
 import { useT, type TranslationKey } from '@/lib/i18n';
@@ -25,14 +9,12 @@ import { settingsSectionKey } from '@/features/main-modal/tab-config';
 
 function Item({ id }: { id: string }) {
   const t = useT();
-  const { attributes, listeners, setNodeRef, transform, transition } = useSortable({ id });
+  const { item, handle } = useSortableItem(id);
 
   return (
     <li
-      ref={setNodeRef}
-      style={{ transform: CSS.Transform.toString(transform), transition }}
-      {...attributes}
-      {...listeners}
+      {...item}
+      {...handle}
       className="z-999! mb-2.5 flex w-[200px] cursor-move items-center justify-between rounded-[12px] bg-modal-secondary p-[15px] text-[1.325rem] text-glass-foreground! shadow-[0_0_0_1px_var(--glass-ring)] hover:bg-modal-active! [&_svg]:text-[1.3rem] [&_svg]:text-glass-muted"
     >
       {t(`${settingsSectionKey(id)}.title` as TranslationKey)}
@@ -44,10 +26,6 @@ function Item({ id }: { id: string }) {
 export function Overview() {
   const t = useT();
   const order = useSetting('app.widgetOrder');
-  const sensors = useSensors(
-    useSensor(PointerSensor),
-    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
-  );
   const enabled: Record<string, boolean> = {
     greeting: useSetting('greeting.enabled'),
     time: useSetting('time.enabled'),
@@ -61,12 +39,6 @@ export function Overview() {
   const save = (next: string[]) => {
     setSetting('app.widgetOrder', next);
     postEvent('setting', 'Widget order');
-  };
-
-  const move = ({ active, over }: DragEndEvent) => {
-    if (over && active.id !== over.id) {
-      save(arrayMove(order, order.indexOf(active.id as string), order.indexOf(over.id as string)));
-    }
   };
 
   return (
@@ -87,15 +59,13 @@ export function Overview() {
         </div>
         <div>
           <span className={titleStyle}>{t('settings.order.title')}</span>
-          <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={move}>
-            <SortableContext items={order} strategy={verticalListSortingStrategy}>
-              <ul>
-                {visible.map((id) => (
-                  <Item key={id} id={id} />
-                ))}
-              </ul>
-            </SortableContext>
-          </DndContext>
+          <Sortable items={order} getId={(id) => id} onChange={save}>
+            <ul>
+              {visible.map((id) => (
+                <Item key={id} id={id} />
+              ))}
+            </ul>
+          </Sortable>
         </div>
       </div>
     </>

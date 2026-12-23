@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type DragEvent, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { useDropzone } from 'react-dropzone';
 import {
   MdAddPhotoAlternate,
   MdFolder,
@@ -11,7 +12,6 @@ import { cn } from 'cn';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/settings/controls/checkbox';
 import { Dropdown } from '@/components/settings/controls/dropdown';
-import { FileUpload } from '@/components/settings/controls/file-upload';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import {
@@ -33,6 +33,10 @@ import { FolderTaggingModal } from '@/features/background/options/folder-tagging
 import { emptyNewMessage, subtitleStyle, titleStyle } from '@/components/classes';
 import { requestNewBackground } from '@/lib/ui';
 
+const accept = {
+  'image/*': ['.jpg', '.jpeg', '.png', '.webp', '.gif'],
+  'video/*': ['.mp4', '.webm', '.ogg'],
+};
 const fallbackLimit = 50000000;
 const sorts = [
   ['date_desc', 'date_newest'],
@@ -74,10 +78,8 @@ export function CustomSettings() {
   const [adding, setAdding] = useState(false);
   const [loading, setLoading] = useState(true);
   const [progress, setProgress] = useState<{ current: number; total: number } | null>(null);
-  const [dragging, setDragging] = useState(false);
   const [selected, setSelected] = useState<Set<number>>(new Set());
   const [quota, setQuota] = useState(fallbackLimit);
-  const dragDepth = useRef(0);
 
   useEffect(() => {
     navigator.storage
@@ -221,12 +223,19 @@ export function CustomSettings() {
     }
   };
 
-  const openPicker = () => document.getElementById('bg-input')?.click();
-
-  const stop = (event: DragEvent) => {
-    event.preventDefault();
-    event.stopPropagation();
-  };
+  const {
+    getRootProps,
+    getInputProps,
+    isDragActive,
+    open: openPicker,
+  } = useDropzone({
+    accept,
+    noClick: true,
+    noKeyboard: true,
+    onDropAccepted: receive,
+    onDropRejected: (rejected) =>
+      toast(`${t('toasts.error')}: ${rejected.map(({ file }) => file.name).join(', ')}`),
+  });
 
   if (loading) return loader([t('app.loading')]);
   if (progress) {
@@ -246,30 +255,15 @@ export function CustomSettings() {
   return (
     <>
       <div
-        onDragOver={stop}
-        onDragEnter={(event) => {
-          stop(event);
-          dragDepth.current++;
-          if (event.dataTransfer.items?.length > 0) setDragging(true);
-        }}
-        onDragLeave={(event) => {
-          stop(event);
-          dragDepth.current--;
-          if (dragDepth.current === 0) setDragging(false);
-        }}
-        onDrop={(event) => {
-          stop(event);
-          setDragging(false);
-          dragDepth.current = 0;
-          const files = Array.from(event.dataTransfer.files);
-          if (files.length > 0) receive(files);
-        }}
-        className={cn(
-          'mb-[100px] bg-background',
-          dragging &&
-            'bg-[rgb(255_92_37/10%)] outline-2 -outline-offset-2 outline-[#ff5c25] outline-dashed transition-all duration-200',
-        )}
+        {...getRootProps({
+          className: cn(
+            'mb-[100px] bg-background',
+            isDragActive &&
+              'bg-[rgb(255_92_37/10%)] outline-2 -outline-offset-2 outline-[#ff5c25] outline-dashed transition-all duration-200',
+          ),
+        })}
       >
+        <input {...getInputProps()} />
         <div className="sticky top-[-20px] z-90 flex items-center justify-between bg-background pt-[25px] pb-[15px]">
           <div className="flex items-center gap-5 [&>svg]:text-[30px] [&>svg]:text-glass-muted">
             <MdAddPhotoAlternate />
@@ -364,13 +358,6 @@ export function CustomSettings() {
           )}
         </div>
       </div>
-
-      <FileUpload
-        id="bg-input"
-        accept="image/jpeg, image/png, image/webp, image/webm, image/gif, video/mp4, video/webm, video/ogg"
-        multiple
-        loadFunction={(files: File[]) => receive(files)}
-      />
 
       {hasVideo && (
         <>

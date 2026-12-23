@@ -19,7 +19,8 @@ import { useStore } from 'zustand';
 import { useSetting } from '@/lib/settings';
 import { appState, getAppState, setAppState } from '@/lib/app-state';
 import { hideReminder, uiStore } from '@/lib/ui';
-import ErrorBoundary from '@/features/main-modal/components/tab-error-boundary';
+import { ErrorBoundary } from 'react-error-boundary';
+import { TabError } from '@/features/main-modal/components/tab-error';
 import { ReminderInfo } from '@/features/main-modal/components/reminder-info';
 import { SidebarToggle } from '@/features/main-modal/components/sidebar-toggle';
 import { DIVIDER_LABELS, getIconComponent, TAB_TYPES } from '@/features/main-modal/tab-config';
@@ -252,7 +253,9 @@ export function Tabs({
         >
           {panels.map((panel, index) =>
             panel.props.label === currentLabel ? (
-              <ErrorBoundary key={`error-boundary-${index}`}>{panel.props.children}</ErrorBoundary>
+              <ErrorBoundary key={`error-boundary-${index}`} FallbackComponent={TabError}>
+                {panel.props.children}
+              </ErrorBoundary>
             ) : null,
           )}
         </div>

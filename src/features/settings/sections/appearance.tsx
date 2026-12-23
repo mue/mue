@@ -6,22 +6,9 @@ import { Slider } from '@/components/settings/controls/slider';
 import { Action, Content, Row } from '@/components/settings/settings-item';
 import { Header } from '@/components/settings/header';
 import { Section } from '@/components/settings/section';
-import googleFonts from '@/config/google-fonts.json';
+import { FontFamily, FontStyle, FontWeight } from '@/components/settings/widget-appearance';
 import { useT } from '@/lib/i18n';
 import values from '@/config/slider-values.json';
-
-const weights = [
-  ['400', 'normal'],
-  ['100', 'thin'],
-  ['200', 'extra_light'],
-  ['300', 'light'],
-  ['500', 'medium'],
-  ['600', 'semi_bold'],
-  ['700', 'bold'],
-  ['800', 'extra_bold'],
-] as const;
-const styles = ['normal', 'italic', 'oblique'] as const;
-const fonts = googleFonts.map((font) => ({ value: font, text: font }));
 
 type Props = {
   currentSubSection?: string | null;
@@ -32,33 +19,15 @@ type Props = {
 function FontOptions({ type }: { type: 'widget' | 'settings' }) {
   const t = useT();
   const key = `settings.appearance.${type}_font` as const;
+  const font = `app.${type}Font` as const;
 
   return (
     <Row>
       <Content title={t(`${key}.title`)} subtitle={t(`${key}.description`)} />
       <Action>
-        <Dropdown
-          label={t('common.appearance.font.custom')}
-          name={`app.${type}Font.family`}
-          searchable
-          items={fonts}
-        />
-        <Dropdown
-          label={t('common.appearance.font.weight.title')}
-          name={`app.${type}Font.weight`}
-          items={weights.map(([value, name]) => ({
-            value,
-            text: t(`common.appearance.font.weight.${name}`),
-          }))}
-        />
-        <Dropdown
-          label={t('common.appearance.font.style.title')}
-          name={`app.${type}Font.style`}
-          items={styles.map((value) => ({
-            value,
-            text: t(`common.appearance.font.style.${value}`),
-          }))}
-        />
+        <FontFamily font={font} />
+        <FontWeight font={font} />
+        <FontStyle font={font} />
       </Action>
     </Row>
   );

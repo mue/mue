@@ -22,7 +22,8 @@ import { uninstall } from '@/features/marketplace/api/uninstall';
 import { SideloadFailedModal } from '@/features/marketplace/components/sideload-failed-modal';
 import { Items } from '@/features/marketplace/components/items';
 import type { MarketplaceItem } from '@/features/marketplace/types';
-import { emptyItems, emptyNewMessage, subtitleStyle, titleStyle } from '@/components/classes';
+import { emptyItems } from '@/components/classes';
+import { EmptyState } from '@/components/ui/empty-state';
 import { useStore } from 'zustand';
 import { useInstalled } from '@/features/marketplace/library';
 import { fetchMarketplaceItem } from '@/features/marketplace/api/item';
@@ -143,9 +144,8 @@ export function Added() {
       </Modal>
       <FileUpload
         id="file-input"
-        type="settings"
         accept="application/json"
-        loadFunction={(file: string) => sideload(JSON.parse(file))}
+        onLoad={(file) => sideload(JSON.parse(file))}
       />
     </>
   );
@@ -157,19 +157,19 @@ export function Added() {
           <CustomActions>{sideloadButton}</CustomActions>
         </Header>
         {sideloadElements}
-        <div className={emptyItems}>
-          <div className={emptyNewMessage}>
-            <MdOutlineExtensionOff />
-            <span className={titleStyle}>{t('marketplace.library.empty.title')}</span>
-            <span className={subtitleStyle}>{t('marketplace.library.empty.description')}</span>
-            <Button
-              type="collection"
-              onClick={() => navigate('/discover/all')}
-              icon={<MdExplore />}
-              label={t('marketplace.library.get_some')}
-            />
-          </div>
-        </div>
+        <EmptyState
+          className={emptyItems}
+          icon={<MdOutlineExtensionOff />}
+          title={t('marketplace.library.empty.title')}
+          description={t('marketplace.library.empty.description')}
+        >
+          <Button
+            type="collection"
+            onClick={() => navigate('/discover/all')}
+            icon={<MdExplore />}
+            label={t('marketplace.library.get_some')}
+          />
+        </EmptyState>
       </>
     );
   }

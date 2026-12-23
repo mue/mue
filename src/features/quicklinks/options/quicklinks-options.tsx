@@ -1,6 +1,4 @@
-import type { DragEndEvent } from '@dnd-kit/core';
-import { arrayMove } from '@dnd-kit/sortable';
-import { useState, type MouseEvent, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import {
   MdAddLink,
   MdLinkOff,
@@ -21,8 +19,19 @@ import { useT } from '@/lib/i18n';
 import { setSetting, useSetting } from '@/lib/settings';
 import { getTitleFromUrl } from '@/utils/get-title-from-url';
 import { isValidUrl } from '@/utils/is-valid-url';
-import { SortableList, type Link } from '@/features/quicklinks/options/components/sortable-list';
-import { emptyNewMessage, subtitleStyle, titleStyle } from '@/components/classes';
+import { SortableRow, sortableRows } from '@/components/settings/sortable-row';
+import { EmptyState } from '@/components/ui/empty-state';
+import { SmartIcon } from '@/components/ui/smart-icon';
+import { Sortable } from '@/components/ui/sortable';
+import { withProtocol } from '@/utils/with-protocol';
+
+type Link = {
+  key: string;
+  name: string;
+  url: string;
+  icon?: string;
+  [field: string]: unknown;
+};
 import { subPages } from '@/features/quicklinks/options/quicklinks-subpages';
 
 type Props = {
@@ -52,8 +61,7 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
     setIconError('');
   };
 
-  const deleteLink = (key: string, event: MouseEvent) => {
-    event.preventDefault();
+  const deleteLink = (key: string) => {
     save(links.filter((link) => link.key !== key));
     postEvent('feature', 'Quicklink delete');
   };
@@ -65,7 +73,7 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
     iconType = 'auto',
     iconData: unknown = null,
   ) => {
-    const full = url.startsWith('http://') || url.startsWith('https://') ? url : `https://${url}`;
+    const full = withProtocol(url);
 
     if (!isValidUrl(full)) {
       setUrlError(t('quicklinks.widget.url_error'));
@@ -135,16 +143,6 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
     close();
   };
 
-  const dragEnd = ({ active, over }: DragEndEvent) => {
-    if (!over || !enabled || active.id === over.id) return;
-
-    const from = links.findIndex((link) => link.key === active.id);
-    const to = links.findIndex((link) => link.key === over.id);
-    if (from === -1 || to === -1) return;
-
-    save(arrayMove(links, from, to));
-  };
-
   const wrap = (children: ReactNode) => (
     <PreferencesWrapper setting="quicklinks.enabled" visibilityToggle={false}>
       {children}
@@ -199,29 +197,37 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
             <Action>{addButton(!enabled)}</Action>
           </Row>
           {links.length === 0 && (
-            <div className="grid h-[400px] place-items-center [&_button]:px-5">
-              <div className={emptyNewMessage}>
-                <MdLinkOff />
-                <span className={titleStyle}>{t('quicklinks.settings.empty')}</span>
-                <span className={subtitleStyle}>{t('message.settings.empty.description')}</span>
-                {addButton(false)}
-              </div>
-            </div>
+            <EmptyState
+              icon={<MdLinkOff />}
+              title={t('quicklinks.settings.empty')}
+              description={t('message.settings.empty.description')}
+            >
+              {addButton(false)}
+            </EmptyState>
           )}
         </>,
       )}
       {wrap(
         <div className="flex flex-col gap-2 pb-[50px]">
-          <SortableList
-            links={links}
-            enabled={enabled}
-            onDragEnd={dragEnd}
-            onEdit={(link) => {
-              setEditing(link);
-              setOpen(true);
-            }}
-            onDelete={deleteLink}
-          />
+          <Sortable items={links} getId={(link) => link.key} onChange={save}>
+            <ul className={sortableRows}>
+              {links.map((link) => (
+                <SortableRow
+                  key={link.key}
+                  id={link.key}
+                  icon={<SmartIcon item={link} size={32} />}
+                  title={link.name}
+                  url={link.url}
+                  disabled={!enabled}
+                  onEdit={() => {
+                    setEditing(link);
+                    setOpen(true);
+                  }}
+                  onRemove={() => deleteLink(link.key)}
+                />
+              ))}
+            </ul>
+          </Sortable>
         </div>,
       )}
       <Modal open={open} onClose={close} title={t('quicklinks.settings.title')}>

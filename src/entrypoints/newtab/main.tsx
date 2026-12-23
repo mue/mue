@@ -6,7 +6,8 @@ import { initSettings } from '@/lib/settings/init';
 import { startSync } from '@/lib/settings/sync';
 import { initI18n } from '@/lib/i18n';
 import { queryClient } from '@/lib/query';
-import { ErrorBoundary } from '@/app/error-boundary';
+import { ErrorBoundary } from 'react-error-boundary';
+import { CriticalError } from '@/app/critical-error';
 import { router } from '@/app/router';
 
 import '@/styles/tailwind.css';
@@ -23,7 +24,7 @@ const root = createRoot(document.getElementById('root')!);
     await initI18n();
 
     root.render(
-      <ErrorBoundary>
+      <ErrorBoundary FallbackComponent={CriticalError}>
         <QueryClientProvider client={queryClient}>
           <TooltipProvider delayDuration={0}>
             <RouterProvider router={router} />

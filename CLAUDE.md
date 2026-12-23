@@ -40,13 +40,13 @@ Tests live in `e2e/`. `e2e/extension.spec.ts` loads `build/chrome-mv3`, so run `
 
 ```
 src/
-├── app/           # App shell: app.tsx, router/, modals.tsx, error boundary and critical error screen
+├── app/           # App shell: app.tsx, router/, modals.tsx and critical error screen
 ├── entrypoints/   # WXT entrypoints (newtab page, background worker)
 ├── features/      # One folder per feature (see below)
 ├── components/
-│   ├── ui/        # Generic UI: button, tooltip, hint, smart icon
+│   ├── ui/        # Generic UI: button, tooltip, hint, modal, smart icon, empty state, sortable
 │   ├── modals/    # Shared modals: add, reset, share
-│   ├── settings/  # Settings page layout (section, header, settings item, preview) and controls/
+│   ├── settings/  # Settings page layout (section, header, settings item, preview, list rows, widget appearance) and controls/
 │   └── classes.ts # Tailwind class strings reused across components
 ├── lib/           # Infrastructure: settings store, UI store, i18n, migrations, frequency manager
 ├── hooks/         # Shared React hooks

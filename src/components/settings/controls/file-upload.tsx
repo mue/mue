@@ -1,37 +1,17 @@
-import type { ChangeEvent } from 'react';
+type Props = { id: string; accept?: string; onLoad: (text: string) => void };
 
-type Props = {
-  id: string;
-  type?: string;
-  accept?: string;
-  multiple?: boolean;
-  loadFunction: ((text: string) => void) | ((files: File[]) => void);
-};
-
-export function FileUpload({ id, type, accept, loadFunction, multiple }: Props) {
-  const upload = (event: ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(event.target.files ?? []);
-    event.target.value = '';
-    if (!files.length) return;
-
-    if (type !== 'settings') {
-      (loadFunction as (files: File[]) => void)(files);
-      return;
-    }
-
-    const reader = new FileReader();
-    reader.onload = () => (loadFunction as (text: string) => void)(reader.result as string);
-    reader.readAsText(files[0]!, 'UTF-8');
-  };
-
+export function FileUpload({ id, accept, onLoad }: Props) {
   return (
     <input
       id={id}
       type="file"
       className="hidden"
       accept={accept}
-      multiple={multiple ?? type !== 'settings'}
-      onChange={upload}
+      onChange={async (event) => {
+        const file = event.target.files?.[0];
+        event.target.value = '';
+        if (file) onLoad(await file.text());
+      }}
     />
   );
 }
