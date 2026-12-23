@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { AddModal } from '@/components/modals/add-modal';
 import { Action, Content, Row } from '@/components/settings/settings-item';
 import variables from '@/config/variables';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { QuickLink } from '@/features/quicklinks/options/quicklink';
 import { setRawSetting, useRawSetting } from '@/lib/settings';
 import { getTitleFromUrl } from '@/utils/get-title-from-url';

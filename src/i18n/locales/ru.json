@@ -1,8 +1,7 @@
 {
   "tabname": "Новая вкладка",
   "branding": {
-    "name": "Мю",
-    "author": "The Mue Authors"
+    "name": "Мю"
   },
   "widgets": {
     "greeting": {
@@ -16,8 +15,6 @@
     },
     "background": {
       "credit": "Фото",
-      "information": "Information",
-      "download": "Download",
       "downloads": "Загрузки",
       "views": "Просмотры",
       "likes": "Нравится",
@@ -26,8 +23,6 @@
       "resolution": "Разрешение",
       "source": "Источник",
       "category": "Категория",
-      "color": "Color",
-      "pack": "Pack",
       "exclude": "Больше не показывать",
       "exclude_confirm": "Вы уверены, что больше не хотите видеть это изображение?\nПримечание: если вам не нравятся изображения \"{category}\", вы можете отменить выбор категории в настройках источника фона.",
       "confirm": "Подтверждаю"
@@ -36,29 +31,15 @@
     "quicklinks": {
       "new": "Новая ссылка",
       "edit": "Изменить ссылку",
-      "name": "Name",
-      "url": "URL",
       "icon": "Значок (необязательно)",
-      "add": "Add",
       "name_error": "Должно содержать имя",
-      "url_error": "Должно содержать URL",
-      "suggested": "Suggested: {name}",
-      "name_placeholder": "Enter link name (optional)",
-      "url_placeholder": "example.com",
-      "icon_url_placeholder": "https://example.com/icon.png",
-      "icon_type_label": "Icon Type",
-      "icon_type_auto": "Auto-detect Icon",
-      "icon_type_custom_url": "Custom Icon URL",
-      "icon_type_upload": "Upload Icon",
-      "icon_type_emoji": "Emoji",
-      "icon_type_letter": "Letter Avatar"
+      "url_error": "Должно содержать URL"
     },
     "date": {
       "week": "Неделя"
     },
     "weather": {
       "not_found": "Не найдено",
-      "fetch_error": "Weather unavailable",
       "meters": "{amount} метры",
       "extra_information": "Дополнительная информация",
       "feels_like": "По ощущениям {amount}"
@@ -68,42 +49,20 @@
       "share": "Поделиться",
       "copy": "Копировать",
       "favourite": "Избранное",
-      "unfavourite": "Не нравится",
-      "info": {
-        "title": "Quote Information",
-        "warning": "The author's image, occupation and wikipedia page are automatically sourced from Wikipedia and Wikidata and may not always be accurate.",
-        "type": "Type",
-        "original_author": "Original Author",
-        "source": "Source",
-        "occupation": "Occupation",
-        "wikipedia": "Wikipedia",
-        "view_article": "View Article",
-        "source_offline": "Offline Mode",
-        "source_custom": "Custom Quote",
-        "source_pack": "Quote Pack",
-        "source_unknown": "Unknown",
-        "type_offline": "Offline",
-        "type_custom": "Custom",
-        "type_pack": "Quote Pack",
-        "type_unknown": "Unknown"
-      },
-      "author_info_aria": "Learn about the author of the quote."
+      "unfavourite": "Не нравится"
     },
     "navbar": {
       "tooltips": {
         "refresh": "Перезагрузить"
       },
       "notes": {
-        "title": "Notes",
-        "placeholder": "Напишите здесь",
-        "export_filename": "mue-notes.txt"
+        "placeholder": "Напишите здесь"
       },
       "todo": {
         "title": "Задачи",
         "pin": "Прикрепить",
         "add": "Добавить",
-        "no_todos": "Нет задач",
-        "done": "Done"
+        "no_todos": "Нет задач"
       },
       "apps": {
         "title": "Приложения",
@@ -113,17 +72,12 @@
   },
   "modals": {
     "main": {
-      "title": "Options",
       "loading": "Загрузка...",
       "file_upload_error": "Файл больше 2 МБ",
       "navbar": {
         "settings": "Настройки",
         "library": "Аддоны",
         "discover": "Магазин"
-      },
-      "sidebar": {
-        "collapse": "Collapse sidebar",
-        "expand": "Expand sidebar"
       },
       "error_boundary": {
         "title": "Ошибка",
@@ -135,31 +89,18 @@
       "settings": {
         "enabled": "Включено",
         "additional_settings": "Дополнительные настройки",
-        "slider": {
-          "edit": "Edit value for {title}"
-        },
-        "select_options": "Select options...",
-        "select_date": "Select Date",
-        "previous_month": "Previous month",
-        "next_month": "Next month",
         "reminder": {
-          "title": "NOTICE",
           "message": "Для того чтобы все изменения произошли, необходимо обновить страницу."
         },
         "sections": {
           "header": {
             "more_info": "Больше информации",
-            "hide": "Hide",
-            "show": "Show",
             "report_issue": "Сообщить о проблеме",
-            "preview": "Preview",
             "enabled": "Выберите, показывать ли этот виджет",
             "size": "Ползунок для управления размером виджета"
           },
           "time": {
             "title": "Время",
-            "format": "Format",
-            "type": "Type",
             "type_subtitle": "Выберите, в каком формате будет отображаться время: в цифровом, аналоговом или в процентах завершения дня",
             "digital": {
               "title": "Цифровые",
@@ -183,44 +124,10 @@
             "vertical_clock": {
               "title": "Вертикальные часы",
               "change_hour_colour": "Изменить цвет текста часа",
-              "change_minute_colour": "Изменить цвет текста минут",
-              "change_second_colour": "Change second text colour"
-            },
-            "appearance": {
-              "title": "Appearance",
-              "description": "Customise how the time looks",
-              "font": {
-                "title": "Font",
-                "description": "Change the font used for the time",
-                "custom": "Custom font"
-              },
-              "font_weight": {
-                "title": "Font Weight",
-                "description": "Change the thickness of the time text",
-                "thin": "Thin",
-                "extra_light": "Extra Light",
-                "light": "Light",
-                "normal": "Normal",
-                "medium": "Medium",
-                "semi_bold": "Semi-Bold",
-                "bold": "Bold",
-                "extra_bold": "Extra-Bold"
-              },
-              "font_style": {
-                "title": "Font Style",
-                "description": "Change the style of the time text",
-                "normal": "Normal",
-                "italic": "Italic",
-                "oblique": "Oblique"
-              },
-              "color": {
-                "title": "Text Colour",
-                "description": "Change the colour of the time text"
-              }
+              "change_minute_colour": "Изменить цвет текста минут"
             }
           },
           "date": {
-            "title": "Date",
             "week_number": "Число недели",
             "day_of_week": "День недели",
             "datenth": "Дата n-ая",
@@ -248,16 +155,7 @@
             "author_details": "Авторские сведения",
             "custom": "Пользовательская цитата",
             "custom_subtitle": "Установите свои собственные пользовательские цитаты",
-            "installed_packs_title": "Installed Quote Packs",
-            "get_more": "Get More",
-            "suggested_packs_title": "Suggested Quote Packs",
-            "suggested_packs_subtitle": "Trending packs you might like",
-            "explore_all": "Explore All",
             "no_quotes": "Без кавычек",
-            "quote_count": {
-              "singular": "quote",
-              "plural": "quotes"
-            },
             "author": "Автор",
             "custom_buttons": "Кнопки",
             "custom_author": "Пользовательский автор",
@@ -270,109 +168,29 @@
               "copy": "Кнопка копирования",
               "tweet": "Кнопка твита",
               "favourite": "Кнопка для оценки"
-            },
-            "frequency": {
-              "title": "Update Frequency",
-              "subtitle": "How often the quote changes"
-            },
-            "appearance": {
-              "title": "Appearance",
-              "description": "Customise how the quote looks",
-              "font": {
-                "title": "Font",
-                "description": "Change the font used for the quote",
-                "custom": "Custom font"
-              },
-              "font_weight": {
-                "title": "Font Weight",
-                "description": "Change the thickness of the quote text",
-                "thin": "Thin",
-                "extra_light": "Extra Light",
-                "light": "Light",
-                "normal": "Normal",
-                "medium": "Medium",
-                "semi_bold": "Semi-Bold",
-                "bold": "Bold",
-                "extra_bold": "Extra-Bold"
-              },
-              "font_style": {
-                "title": "Font Style",
-                "description": "Change the style of the quote text",
-                "normal": "Normal",
-                "italic": "Italic",
-                "oblique": "Oblique"
-              },
-              "color": {
-                "title": "Text Colour",
-                "description": "Change the colour of the quote text"
-              }
             }
           },
           "greeting": {
             "title": "Приветствие",
             "events": "События",
-            "events_description": "Control events on Mue such as birthdays.",
-            "enable_events": "Show messages on special days",
             "default": "Сообщение с приветствием по-умолчанию",
             "name": "Имя для приветствия",
             "birthday": "День рождения",
             "birthday_subtitle": "Показать сообщение с днем рождения, когда это ваш день рождения",
             "birthday_age": "Возраст рождения",
             "birthday_date": "Дата рождения",
-            "additional": "Настройки отображения приветствия",
-            "custom": "Custom events",
-            "event_name": "Event Name",
-            "day": "Day",
-            "month": "Month",
-            "no_events": "No Events",
-            "no_events_description": "Add Some Events",
-            "add_event": "Add Event",
-            "appearance": {
-              "title": "Appearance",
-              "description": "Customise how the greeting looks",
-              "font": {
-                "title": "Font",
-                "description": "Change the font used for the greeting",
-                "custom": "Custom font"
-              },
-              "font_weight": {
-                "title": "Font Weight",
-                "description": "Change the thickness of the greeting text",
-                "thin": "Thin",
-                "extra_light": "Extra Light",
-                "light": "Light",
-                "normal": "Normal",
-                "medium": "Medium",
-                "semi_bold": "Semi-Bold",
-                "bold": "Bold",
-                "extra_bold": "Extra-Bold"
-              },
-              "font_style": {
-                "title": "Font Style",
-                "description": "Change the style of the greeting text",
-                "normal": "Normal",
-                "italic": "Italic",
-                "oblique": "Oblique"
-              },
-              "color": {
-                "title": "Text Colour",
-                "description": "Change the colour of the greeting text"
-              }
-            }
+            "additional": "Настройки отображения приветствия"
           },
           "background": {
             "title": "Фон",
             "transition": "Затухающий переход",
             "photo_information": "Показать информацию о фотографии",
             "show_map": "Показывать карту местоположения на фотографии, если она доступна",
-            "map_crosshair": "Use crosshair marker on location map",
             "categories": "Категории",
-            "categories_unavailable": "Categories can't be loaded right now",
             "buttons": {
               "title": "Кнопки",
               "view": "Просмотр",
-              "favourite": "Любимые",
-              "download": "Download"
+              "favourite": "Любимые"
             },
             "effects": {
               "title": "Эффекты",
@@ -390,27 +208,14 @@
               }
             },
             "type": {
-              "title": "Type",
-              "api": "API",
               "custom_image": "Пользовательское изображение",
               "custom_colour": "Пользовательский цвет/градиент",
               "random_colour": "Случайный цвет",
               "random_gradient": "Случайный градиент"
             },
-            "unsplash": {
-              "title": "Unsplash Collection(s)",
-              "subtitle": "Select the collection(s) you want to use for your background",
-              "id": "Collection ID(s)",
-              "id_subtitle": "Enter a comma separated list of Unsplash IDs"
-            },
             "source": {
-              "title": "Source",
               "subtitle": "Выберите, откуда брать фоновые изображения",
               "api": "API для фона",
-              "api_title": "API",
-              "api_mue": "Mue",
-              "api_unsplash": "Unsplash",
-              "collection_placeholder": "e.g. 123456, 654321",
               "custom_background": "Пользовательский фон",
               "custom_colour": "Пользовательский цвет фон",
               "upload": "Загрузить",
@@ -419,105 +224,33 @@
               "drop_to_upload": "Перетащите, чтобы загрузить",
               "formats": "Доступные форматы: {list}",
               "select": "Или выберите",
-              "add_url": "Add URL",
-              "image_url": "Image URL",
-              "show_previous": "Show the previous image",
-              "show_next": "Show the next image",
               "disabled": "Выключен",
               "loop_video": "Зацикленное видео",
               "mute_video": "Отключить звук видео",
-              "persistent_storage_tooltip": "Request persistent storage to prevent browser from automatically clearing your images",
-              "persistent_storage_granted": "Persistent storage granted - your images are protected from eviction",
-              "persistent_storage_denied": "Persistent storage denied - images may be cleared if storage is low",
               "quality": {
                 "title": "Качество",
-                "original": "Original",
                 "high": "Высокое качество",
-                "normal": "Нормальное качество",
-                "datasaver": "Data Saver"
+                "normal": "Нормальное качество"
               },
               "custom_title": "Пользовательские изображения",
               "custom_description": "Выберите изображения с вашего локального компьютера",
-              "remove": "Удалить изображение",
-              "delete_selected": "Delete {count} Selected",
-              "uploading": "Uploading {current} of {total}...",
-              "images": "images",
-              "tag_images": "Tag Images",
-              "tag_description": "Add {count} images to a folder (optional)",
-              "folder_name": "Folder Name",
-              "folder_placeholder": "Leave empty for no folder",
-              "storage_info": "Storage Information",
-              "storage_description": "Mue uses browser storage to save your custom images. The current limit is approximately 4.85MB for all settings and images combined.",
-              "storage_current": "Current usage: {used} of {total} ({percent}%)",
-              "sort": {
-                "date_newest": "Date Added (Newest)",
-                "date_oldest": "Date Added (Oldest)",
-                "name_asc": "Name (A-Z)",
-                "name_desc": "Name (Z-A)",
-                "size_small": "File Size (Smallest)",
-                "size_large": "File Size (Largest)"
-              },
-              "pack_count": {
-                "singular": "pack",
-                "plural": "packs"
-              },
-              "photo_count": {
-                "singular": "photo",
-                "plural": "photos"
-              },
-              "image_count": {
-                "singular": "image",
-                "plural": "images"
-              },
-              "protect_images": "Protect images",
-              "persistent_storage_error": "Could not request persistent storage",
-              "selected": "{count} selected",
-              "delete": "Delete",
-              "select_all": "Select all",
-              "deselect_all": "Deselect all",
-              "unnamed": "Unnamed",
-              "get_more": "Get more"
+              "remove": "Удалить изображение"
             },
             "display": "Отображать",
             "display_subtitle": "Изменение способа загрузки фона и информации о фотографии",
             "api": "Настройки API",
-            "api_subtitle": "Варианты получения изображения из внешнего сервиса (API)",
-            "frequency": {
-              "title": "Update Frequency",
-              "subtitle": "How often the background changes",
-              "refresh": "Every tab",
-              "minute": "Once a minute",
-              "thirty": "Once every 30 minutes",
-              "hour": "Once an hour",
-              "day": "Once a day"
-            },
-            "installed_packs_title": "Installed Photo Packs",
-            "suggested_packs_title": "Suggested Photo Packs",
-            "suggested_packs_subtitle": "Trending packs you might like",
-            "explore_all": "Explore All",
-            "photo_pack_settings": {
-              "title": "{name} Settings",
-              "refresh_photos": "Refresh Photos",
-              "enabled": "Enabled",
-              "disabled": "Disabled",
-              "incomplete": "Configuration incomplete: {fields}",
-              "required": "{field} is required"
-            }
+            "api_subtitle": "Варианты получения изображения из внешнего сервиса (API)"
           },
           "search": {
             "title": "Панель поиска",
             "additional": "Дополнительные параметры отображения и функциональности поискового виджета",
             "voice_search": "Поиск голосом",
             "dropdown": "Выпадающий список поиска",
-            "focus": "Фокус на открытой вкладке",
-            "chrome_policy_title": "Search Engine Selection Removed",
-            "chrome_policy_warning": "In version 7.2, the ability to choose your search engine within Mue was removed to comply with new Chrome Web Store guidelines. Mue now uses your browser's default search engine. You can change this in Chrome Settings."
+            "focus": "Фокус на открытой вкладке"
           },
           "weather": {
             "title": "Погода",
             "location": "Локация",
-            "location_placeholder": "London",
-            "auto": "Auto",
             "widget_type": "Тип виджета",
             "temp_format": {
               "title": "Формат температуры",
@@ -526,7 +259,6 @@
               "kelvin": "Кельвин"
             },
             "extra_info": {
-              "title": "Extra information",
               "show_location": "Показать расположение",
               "show_description": "Показать описание",
               "weather_description": "Описание погоды",
@@ -563,66 +295,10 @@
               "metro": "Метро"
             },
             "styling": "Стиль быстрых ссылок",
-            "styling_description": "Настройка внешнего вида быстрых ссылок",
-            "layout": "Layout",
-            "layout_description": "Configure grid layout and organization",
-            "layout_mode": "Layout Mode",
-            "layout_grid": "Grid",
-            "layout_flex": "Flexible",
-            "layout_compact": "Compact",
-            "layout_card": "Card",
-            "grid_columns": "Grid Columns",
-            "grid_rows": "Grid Rows",
-            "grid_columns_auto": "Auto",
-            "appearance_title": "Appearance",
-            "appearance_subtitle": "Customize style and layout of quick links",
-            "display_title": "Display",
-            "display_subtitle": "Configure tooltips and tab behavior",
-            "organization_title": "Organization",
-            "organization_subtitle": "Organize links into groups",
-            "grouping": "Groups",
-            "grouping_description": "Organize quick links into groups",
-            "enable_grouping": "Enable Grouping",
-            "show_group_headers": "Show Group Headers",
-            "collapsible_groups": "Collapsible Groups",
-            "manage_groups": "Manage Groups",
-            "bookmark_sync": "Bookmark Sync",
-            "bookmark_sync_description": "Import and sync browser bookmarks",
-            "bookmark_sync_title": "Bookmark Sync",
-            "bookmark_sync_subtitle": "Automatically sync browser bookmarks to quick links",
-            "bookmark_sync_section_title": "Bookmark Sync",
-            "bookmark_sync_section_subtitle": "Import and sync browser bookmarks",
-            "enable_bookmark_sync": "Enable Bookmark Sync",
-            "sync_direction": "Sync Direction",
-            "import_only": "Import Only",
-            "two_way": "Two-Way Sync",
-            "sync_now": "Sync Now",
-            "manual_sync_title": "Manual Sync",
-            "manual_sync_subtitle": "Manually sync bookmarks now",
-            "sync_bookmarks_button": "Sync Bookmarks",
-            "syncing": "Syncing...",
-            "permission_denied": "Permission denied",
-            "sync_success": "Synced: {imported} imported, {updated} updated, {removed} removed",
-            "sync_error": "Error: {message}",
-            "icon_settings": "Icon Settings",
-            "icon_settings_description": "Configure icon behavior and fallbacks",
-            "custom_icons_enabled": "Allow Custom Icon Uploads",
-            "primary_icon_source": "Primary Icon Source",
-            "icon_type": "Icon Type",
-            "icon_auto": "Auto-detect",
-            "icon_custom_url": "Custom URL",
-            "icon_custom_upload": "Upload Image",
-            "icon_emoji": "Emoji",
-            "icon_letter": "Letter Avatar",
-            "upload_icon": "Upload Icon",
-            "group": "Group",
-            "no_group": "No Group"
+            "styling_description": "Настройка внешнего вида быстрых ссылок"
           },
           "message": {
-            "title": "Message",
-            "add": "Add message",
             "messages": "Сообщения",
-            "text": "Text",
             "no_messages": "Нет сообщений",
             "add_some": "Идем дальше и добавить некоторые.",
             "content": "Содержание сообщения"
@@ -636,71 +312,17 @@
               "new": "Новый"
             },
             "theme": {
-              "title": "Theme",
               "description": "Измените тему виджетов и модальных окон Mue",
-              "auto": "Auto",
               "light": "Светлая",
               "dark": "Тёмная"
             },
             "navbar": {
               "title": "Навбар",
-              "widgets": "Navbar Widgets",
-              "notes": "Notes",
               "refresh": "Кнопка перезагрузки",
               "refresh_subtitle": "Выберите, что будет обновляться при нажатии кнопки обновления",
               "hover": "Отображение только при наведении",
               "additional": "Измените стиль панели навигации и какие кнопки вы хотите отображать",
-              "refresh_options": {
-                "none": "None",
-                "page": "Page"
-              },
               "apps_subtitle": "Создайте ярлык других широко используемых веб-сайтов."
-            },
-            "widget_font": {
-              "title": "Widget Font",
-              "description": "Change the font used for widgets on the new tab page",
-              "custom": "Custom font",
-              "google": "Import from Google Fonts",
-              "weight": {
-                "title": "Font weight",
-                "thin": "Thin",
-                "extra_light": "Extra Light",
-                "light": "Light",
-                "normal": "Normal",
-                "medium": "Medium",
-                "semi_bold": "Semi-Bold",
-                "bold": "Bold",
-                "extra_bold": "Extra-Bold"
-              },
-              "style": {
-                "title": "Font style",
-                "normal": "Normal",
-                "italic": "Italic",
-                "oblique": "Oblique"
-              }
-            },
-            "settings_font": {
-              "title": "Settings Font",
-              "description": "Change the font used for the settings modal",
-              "custom": "Custom font",
-              "google": "Import from Google Fonts",
-              "weight": {
-                "title": "Font weight",
-                "thin": "Thin",
-                "extra_light": "Extra Light",
-                "light": "Light",
-                "normal": "Normal",
-                "medium": "Medium",
-                "semi_bold": "Semi-Bold",
-                "bold": "Bold",
-                "extra_bold": "Extra-Bold"
-              },
-              "style": {
-                "title": "Font style",
-                "normal": "Normal",
-                "italic": "Italic",
-                "oblique": "Oblique"
-              }
             },
             "accessibility": {
               "title": "Доступность",
@@ -708,9 +330,7 @@
               "animations": "Анимации",
               "text_shadow": {
                 "title": "Тень текста виджета",
-                "new": "Новое",
-                "old": "Old",
-                "none": "None"
+                "new": "Новое"
               },
               "widget_zoom": "Widget zoom",
               "toast_duration": "Продолжительность подсказки",
@@ -718,27 +338,14 @@
             }
           },
           "order": {
-            "title": "Порядок виджетов",
-            "preview": {
-              "date": "Thursday January 1st",
-              "quote": "Never gonna give you up",
-              "author": "Rick Astley",
-              "occupation": "English singer-songwriter"
-            }
+            "title": "Порядок виджетов"
           },
           "advanced": {
             "title": "Дополнительно",
             "offline_mode": "Офлайн режим",
             "offline_subtitle": "При включении все запросы к онлайн-сервисам будут отключены.",
-            "sync": "Sync settings",
-            "sync_subtitle": "Keep your preferences the same in every browser signed in to your account. If settings have already been synced from another device, they replace the ones here.",
-            "marketplace_img_proxy": "Use DuckDuckGo Image Proxy",
-            "marketplace_img_proxy_subtitle": "Proxy marketplace and photo pack images through DuckDuckGo for enhanced privacy. Useful if Imgur is blocked in your region.",
-            "data": "Data",
-            "data_description": "Choose whether to export your Mue settings to your computer, import an existing settings file, or reset your settings to their default values",
             "data_subtitle": "Выберите, следует ли экспортировать настройки Mue на компьютер, импортировать существующий файл настроек или сбросить настройки до значений по умолчанию",
             "reset_modal": {
-              "title": "WARNING",
               "question": "Вы хотите сбросить Mue?",
               "information": "Это приведет к удалению всех данных. Если вы хотите сохранить свои данные и предпочтения, сначала экспортируйте их.",
               "cancel": "Отменить"
@@ -746,41 +353,16 @@
             "customisation": "Кастомизация",
             "custom_css": "Пользовательский CSS",
             "custom_css_subtitle": "Настройте стиль Mue под себя с помощью каскадных таблиц стилей (CSS).",
-            "custom_widget": {
-              "title": "Custom Widget",
-              "subtitle": "Embed your favourite sites or tools directly into Mue with iFrames.",
-              "add": "Add Widget",
-              "new": "New Widget",
-              "edit": "Edit Widget",
-              "name": "Widget Name",
-              "url": "Widget URL",
-              "no_widgets": "No custom widgets",
-              "add_some": "Add some",
-              "render_above": "Render above other widgets",
-              "positions": {
-                "center": "Center (with other widgets)",
-                "top_left": "Top Left",
-                "top_right": "Top Right",
-                "bottom_left": "Bottom Left",
-                "bottom_right": "Bottom Right"
-              }
-            },
             "custom_js": "Пользовательский JS",
-            "tab_name": "Tab name",
             "tab_name_subtitle": "Измените название вкладки, которая появляется в вашем браузере",
             "timezone": {
               "title": "Часовой пояс",
               "subtitle": "Выберите часовой пояс из списка вместо автоматического по умолчанию с вашего компьютера",
               "automatic": "Автоматически"
             },
-            "experimental_warning": "Обратите внимание, что команда Mue не может оказать поддержку, если у вас включен экспериментальный режим. Пожалуйста, сначала отключите его и посмотрите, сохранится ли проблема, прежде чем обращаться в службу поддержки.",
-            "preview_data_disabled": {
-              "title": "Data Settings Disabled",
-              "description": "Data settings are disabled in preview mode. Please exit preview mode to use this feature."
-            }
+            "experimental_warning": "Обратите внимание, что команда Mue не может оказать поддержку, если у вас включен экспериментальный режим. Пожалуйста, сначала отключите его и посмотрите, сохранится ли проблема, прежде чем обращаться в службу поддержки."
           },
           "stats": {
-            "title": "Stats",
             "sections": {
               "tabs_opened": "Открытые вкладки",
               "backgrounds_favourited": "Избранные фоны",
@@ -792,69 +374,22 @@
             },
             "usage": "Статистика использования",
             "achievements": "Достижения",
-            "achievement_unlocked": "Achievement Unlocked: {name}",
-            "unlocked": "{count} разблокировано",
-            "locked": "Locked",
-            "level": "Level {level}",
-            "xp_to_next": "{xp} XP until the next level",
-            "level_up": "Level up! You are now level {level}",
-            "streak": "Streak",
-            "streak_days": "{count}-day streak",
-            "streak_best": "Best: {count} days",
-            "activity": "Activity",
-            "activity_chart": "Tabs opened by hour of the day",
-            "activity_hour": "{hour}:00, {count} events",
-            "xp_earned": "XP earned",
-            "total_xp": "Total XP",
-            "ranges": {
-              "today": "Today",
-              "yesterday": "Yesterday",
-              "week": "Week",
-              "month": "Month",
-              "year": "Year"
-            },
-            "sessions": {
-              "title": "Sessions",
-              "start": "Started",
-              "duration": "Duration",
-              "events": "Events",
-              "xp": "XP gained",
-              "empty": "No sessions recorded yet"
-            },
-            "clear_modal": {
-              "question": "Do you want to clear your stats?",
-              "information": "This will clear all achievements and usage statistics."
-            }
+            "unlocked": "{count} разблокировано"
           },
           "experimental": {
             "title": "Экспериментальные настройки",
-            "warning": "Данные настройки не были полностью протестированы/реализованы и могут работать некорректно!",
-            "developer": "Developer",
-            "debug_hotkey": "Debug hotkey (Ctrl + #)",
-            "debug_timeout": "Debug timeout",
-            "normal_toast": "Normal Toast",
-            "achievement_toast": "Achievement Unlocked Toast",
-            "toast_success": "Toasted successfully",
-            "clear_localstorage": "Clear LocalStorage",
-            "data_section": "Data"
+            "warning": "Данные настройки не были полностью протестированы/реализованы и могут работать некорректно!"
           },
           "language": {
             "title": "Язык",
-            "quote": "Язык цитат",
-            "search": "Search languages...",
-            "current": "Current",
-            "use_system": "Use system language",
-            "locale_formatting": "Format numbers for your language"
+            "quote": "Язык цитат"
           },
           "changelog": {
-            "title": "Журнал изменений",
-            "by": "By {author}",
-            "iframe_title": "Changelog"
+            "title": "Журнал изменений"
           },
           "about": {
             "title": "О программе",
             "version": {
-              "title": "Version",
               "checking_update": "Проверяю обновления",
               "update_available": "Обновление доступно",
               "no_update": "Нет доступных обновлений",
@@ -864,8 +399,6 @@
                 "description": "Обнаружена ошибка"
               }
             },
-            "contact_us": "Contact Us",
-            "support_mue": "Support Mue",
             "support_subtitle": "Поскольку Mue полностью бесплатен, мы полагаемся на пожертвования для покрытия счетов за сервер и финансирования развития",
             "support_donate": "Пожертвовать",
             "form_button": "Форма",
@@ -876,31 +409,16 @@
             "contributors": "Участники",
             "supporters": "Поддержка",
             "no_supporters": "В настоящее время нет поддержки Mue",
-            "photographers": "Фотографы",
-            "curators": "Add-on creators",
-            "social": {
-              "email": "Email",
-              "twitter": "X (Twitter)",
-              "discord": "Discord"
-            },
-            "license": "Licensed under the BSD-3-Clause License",
-            "copyright": "Copyright {startYear}-{currentYear}",
-            "authors": "The Mue Authors",
-            "image_count": "{count} images"
+            "photographers": "Фотографы"
           }
         },
         "buttons": {
           "reset": "Сбросить",
-          "default": "Default",
           "import": "Импорт",
-          "export": "Экспорт",
-          "cancel": "Cancel",
-          "continue": "Continue",
-          "close": "Close"
+          "export": "Экспорт"
         }
       },
       "marketplace": {
-        "title": "Marketplace",
         "by": "от {author}",
         "all": "Все",
         "photo_packs": "Наборы фото",
@@ -921,9 +439,6 @@
           "title": "Здесь пусто",
           "description": "Зайдите в магазин, чтобы найти что-то интересное"
         },
-        "get_some": "Get Some",
-        "remove_all": "Remove all addons",
-        "recently_updated": "Recently Updated",
         "sideload": {
           "title": "Загрузить",
           "description": "Установить аддон Mue, не представленную на торговой площадке, со своего компьютера",
@@ -939,116 +454,30 @@
         "sort": {
           "title": "Сортировка",
           "newest": "Установлено (Новое)",
-          "a_z": "Алфавитный (A-Z)",
-          "recently_updated": "Recently Updated"
+          "a_z": "Алфавитный (A-Z)"
         }
       }
     },
     "welcome": {
-      "sections": {
-        "intro": {
-          "name_label": "So, what should we call you?",
-          "name_placeholder": "Name"
-        },
-        "privacy": {
-          "links": {
-            "privacy_policy": "Privacy Policy"
-          }
-        }
-      },
       "buttons": {
-        "preview": "Preview",
-        "close": "Закрыть",
-        "continue": "Continue",
-        "skip": "Skip"
+        "close": "Закрыть"
       },
       "preview": {
-        "description": "You are currently in preview mode. Settings will be reset on closing this tab.",
         "continue": "Продолжить установку"
       }
     },
     "share": {
-      "copy_link": "Копировать ссылку",
-      "item_type": {
-        "image": "this image",
-        "quote": "this quote",
-        "marketplace_item": "this marketplace item"
-      },
-      "social": {
-        "twitter": "X (Twitter)",
-        "facebook": "Facebook",
-        "email": "Email",
-        "wechat": "WeChat",
-        "qq": "Tencent QQ"
-      },
-      "twitter_message": "Check out {name} on @getmue",
-      "email_subject": "Check out this on Mue!",
-      "email_body": "{name} on Mue: {url}"
+      "copy_link": "Копировать ссылку"
     }
-  },
-  "common": {
-    "navigation": {
-      "back": "Back",
-      "forward": "Forward",
-      "navigate_back": "Navigate back",
-      "navigate_forward": "Navigate forward",
-      "navigate_to": "Navigate to {item}",
-      "breadcrumb_navigation": "Breadcrumb navigation"
-    },
-    "actions": {
-      "edit": "Edit",
-      "remove": "Remove",
-      "close": "Close",
-      "send": "Send"
-    },
-    "alt_text": {
-      "preview": "Preview",
-      "location": "Location",
-      "screenshot": "Screenshot",
-      "logo": "Logo",
-      "example_setup": "Example Mue setup",
-      "welcome": {
-        "celebration": "Celebration icon",
-        "around_the_world": "Around the world icon",
-        "add_files": "Add files icon",
-        "dark_mode": "Dark mode icon",
-        "making_art": "Making art icon",
-        "private_data": "Private data icon",
-        "upgrade": "Upgrade icon"
-      }
-    },
-    "add_translation": "Add translation",
-    "above_widgets": "Above widgets",
-    "view_mode": {
-      "grid": "Grid view",
-      "list": "List view"
-    },
-    "search_label": "Search",
-    "microphone_search": "Microphone Search"
-  },
-  "error_boundary": {
-    "title": "A critical error has occurred",
-    "message": "The new tab page could not be loaded. Please uninstall the extension and try again.",
-    "report_button": "Report Issue",
-    "sent_successfully": "Sent Successfully",
-    "support_discord": "Support Discord",
-    "details": "Error details"
   },
   "toasts": {
     "quote": "Цитата скопирована",
-    "notes": "Notes copied",
     "reset": "Сброшено",
     "installed": "Успешно установлено",
     "uninstalled": "Успешно удалено",
-    "updated": "Successfully updated",
     "error": "Что-то пошло не так",
     "imported": "Успешно импортировано",
     "no_storage": "Недостаточно места",
-    "quote_pack_only_one": "Cannot remove the only remaining quote pack",
-    "link_copied": "Ссылка скопирована",
-    "stats_reset": "Stats reset",
-    "enabled": "Pack enabled",
-    "disabled": "Pack disabled",
-    "uninstalled_all": "Removed all addons"
+    "link_copied": "Ссылка скопирована"
   }
 }

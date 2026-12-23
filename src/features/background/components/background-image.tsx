@@ -1,7 +1,7 @@
 import { useEffect, useState, type Ref } from 'react';
 import { useNavigate } from 'react-router';
 import { cn } from 'cn';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import { getAllBackgrounds } from '@/features/background/api/custom-background-db';
 import type { PhotoInfo } from '@/features/background/api/transition';
@@ -47,18 +47,15 @@ export function BackgroundImage({ ref, hidden, photoInfo, currentAPI, url }: Pro
       />
       {empty && (
         <div className="absolute bottom-5 left-5 z-1 rounded-[10px] bg-black/60 px-[30px] py-5 text-white">
-          <h2 className="m-0 mb-2.5 text-[20px]">
-            {t('widgets.background.no_images_title') || 'No Custom Images'}
-          </h2>
+          <h2 className="m-0 mb-2.5 text-[20px]">{t('widgets.background.no_images_title')}</h2>
           <p className="m-0 mb-[15px] text-[14px] opacity-90">
-            {t('widgets.background.no_images_description') ||
-              'Please add custom images in the Background settings'}
+            {t('widgets.background.no_images_description')}
           </p>
           <button
             className="cursor-pointer rounded-[5px] border border-white/30 bg-white/20 px-5 py-2.5 text-[14px] font-medium text-white transition-all duration-200 hover:bg-white/30"
             onClick={() => navigate('/settings/background/source')}
           >
-            {t('widgets.background.add_images_button') || 'Add Images'}
+            {t('widgets.background.add_images_button')}
           </button>
         </div>
       )}

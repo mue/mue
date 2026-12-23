@@ -12,7 +12,7 @@ import { cn } from 'cn';
 import { SearchInput } from '@/components/settings/controls/search-input';
 import { Hint } from '@/components/ui/hint';
 import variables from '@/config/variables';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT, type TranslationKey } from '@/lib/i18n';
 import { getRawSetting, setRawSetting, useRawSetting } from '@/lib/settings';
 import ErrorBoundary from '@/features/main-modal/components/tab-error-boundary';
 import { ReminderInfo } from '@/features/main-modal/components/reminder-info';
@@ -25,7 +25,7 @@ type Panel = ReactElement<PanelProps>;
 export function TabPanel({ children }: PanelProps) {
   return <>{children}</>;
 }
-type Section = { name: string; label: string };
+type Section = { name: string; label: TranslationKey };
 type Trigger = { type: string; data: unknown; timestamp: number } | null;
 type DeepLink = { section?: string | null; category?: string } | null | undefined;
 
@@ -54,7 +54,7 @@ function TabButton({
   onClick: () => void;
 }) {
   const t = useT();
-  const Icon = getIconComponent(label, { getMessage: t });
+  const Icon = getIconComponent(label, t);
   const divided = DIVIDER_LABELS.some((key) => t(key) === label);
 
   if (

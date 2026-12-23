@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { MdClose } from 'react-icons/md';
 import Modal from 'react-modal';
 import variables from '@/config/variables';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
 
 type Props = { img: string | null; onClose: () => void };

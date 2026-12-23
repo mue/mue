@@ -1,14 +1,12 @@
 import type { IconType } from 'react-icons';
 import { MdDisabledVisible } from 'react-icons/md';
 import { WiBarometer, WiCloud, WiHumidity, WiWindy } from 'react-icons/wi';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import type { WeatherData } from '@/features/weather/api/weather';
 import { WeatherIcon } from '@/features/weather/components/weather-icon';
 import { WindDirectionIcon } from '@/features/weather/components/wind-direction-icon';
-
-const TITLES = 'modals.main.settings.sections.weather.extra_info';
 
 type Item = {
   setting:
@@ -19,7 +17,15 @@ type Item = {
     | 'visibility'
     | 'humidity';
   key: keyof WeatherData;
-  title: string;
+  title:
+    | 'cloudiness'
+    | 'wind_speed'
+    | 'atmospheric_pressure'
+    | 'weather_description'
+    | 'visibility'
+    | 'humidity'
+    | 'min_temp'
+    | 'max_temp';
   icon?: IconType;
   unit?: string;
 };
@@ -82,7 +88,9 @@ export function Expanded({ weather, type }: { weather: WeatherData; type: number
                 )}
               </span>
             </TooltipTrigger>
-            <TooltipContent side="left">{t(`${TITLES}.${title}`)}</TooltipContent>
+            <TooltipContent side="left">
+              {t(`modals.main.settings.sections.weather.extra_info.${title}`)}
+            </TooltipContent>
           </Tooltip>
         ))}
       </div>

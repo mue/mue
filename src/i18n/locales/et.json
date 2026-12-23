@@ -1,9 +1,5 @@
 {
   "tabname": "Uus vahekaart",
-  "branding": {
-    "name": "Mue",
-    "author": "The Mue Authors"
-  },
   "widgets": {
     "greeting": {
       "morning": "Tere hommikust",
@@ -26,8 +22,6 @@
       "resolution": "Resolutsioon",
       "source": "Allikas",
       "category": "Kategooria",
-      "color": "Color",
-      "pack": "Pack",
       "exclude": "Ära enam näita",
       "exclude_confirm": "Kas oled kindel, et ei soovi seda pilti enam näha?\nMärkus: kui sulle ei meeldi \"{category}\" pildid, saad selle kategooria taustapildi allika seadetest eemaldada.",
       "confirm": "Kinnita"
@@ -37,28 +31,16 @@
       "new": "Uus link",
       "edit": "Muuda linki",
       "name": "Nimi",
-      "url": "URL",
       "icon": "Ikoon (valikuline)",
       "add": "Lisa",
       "name_error": "Nimi peab olema määratud",
-      "url_error": "URL peab olema määratud",
-      "suggested": "Suggested: {name}",
-      "name_placeholder": "Enter link name (optional)",
-      "url_placeholder": "example.com",
-      "icon_url_placeholder": "https://example.com/icon.png",
-      "icon_type_label": "Icon Type",
-      "icon_type_auto": "Auto-detect Icon",
-      "icon_type_custom_url": "Custom Icon URL",
-      "icon_type_upload": "Upload Icon",
-      "icon_type_emoji": "Emoji",
-      "icon_type_letter": "Letter Avatar"
+      "url_error": "URL peab olema määratud"
     },
     "date": {
       "week": "Nädal"
     },
     "weather": {
       "not_found": "Ei leitud",
-      "fetch_error": "Weather unavailable",
       "meters": "{amount} meetrit",
       "extra_information": "Lisateave",
       "feels_like": "Tundub nagu {amount}"
@@ -68,26 +50,7 @@
       "share": "Jaga",
       "copy": "Kopeeri",
       "favourite": "Lisa lemmikuks",
-      "unfavourite": "Eemalda lemmikutest",
-      "info": {
-        "title": "Quote Information",
-        "warning": "The author's image, occupation and wikipedia page are automatically sourced from Wikipedia and Wikidata and may not always be accurate.",
-        "type": "Type",
-        "original_author": "Original Author",
-        "source": "Source",
-        "occupation": "Occupation",
-        "wikipedia": "Wikipedia",
-        "view_article": "View Article",
-        "source_offline": "Offline Mode",
-        "source_custom": "Custom Quote",
-        "source_pack": "Quote Pack",
-        "source_unknown": "Unknown",
-        "type_offline": "Offline",
-        "type_custom": "Custom",
-        "type_pack": "Quote Pack",
-        "type_unknown": "Unknown"
-      },
-      "author_info_aria": "Learn about the author of the quote."
+      "unfavourite": "Eemalda lemmikutest"
     },
     "navbar": {
       "tooltips": {
@@ -95,15 +58,13 @@
       },
       "notes": {
         "title": "Märkmed",
-        "placeholder": "Kirjuta siia",
-        "export_filename": "mue-notes.txt"
+        "placeholder": "Kirjuta siia"
       },
       "todo": {
         "title": "Ülesanded",
         "pin": "Kinnita",
         "add": "Lisa",
-        "no_todos": "Ülesandeid pole",
-        "done": "Done"
+        "no_todos": "Ülesandeid pole"
       },
       "apps": {
         "title": "Rakendused",
@@ -121,10 +82,6 @@
         "library": "Lisad",
         "discover": "Rakenduste pood"
       },
-      "sidebar": {
-        "collapse": "Collapse sidebar",
-        "expand": "Expand sidebar"
-      },
       "error_boundary": {
         "title": "Viga",
         "message": "Mue komponendi laadimine ebaõnnestus",
@@ -135,13 +92,6 @@
       "settings": {
         "enabled": "Lubatud",
         "additional_settings": "Lisaseaded",
-        "slider": {
-          "edit": "Edit value for {title}"
-        },
-        "select_options": "Select options...",
-        "select_date": "Select Date",
-        "previous_month": "Previous month",
-        "next_month": "Next month",
         "reminder": {
           "title": "MÄRKUS",
           "message": "Kõigi muudatuste rakendamiseks tuleb leht värskendada."
@@ -149,10 +99,7 @@
         "sections": {
           "header": {
             "more_info": "Lisateave",
-            "hide": "Hide",
-            "show": "Show",
             "report_issue": "Teata probleemist",
-            "preview": "Preview",
             "enabled": "Vali, kas näidata seda vidinat või mitte",
             "size": "Liugur vidina suuruse muutmiseks"
           },
@@ -185,38 +132,6 @@
               "change_hour_colour": "Muuda tunni teksti värvi",
               "change_minute_colour": "Muuda minuti teksti värvi",
               "change_second_colour": "Muuda sekundi teksti värvi"
-            },
-            "appearance": {
-              "title": "Appearance",
-              "description": "Customise how the time looks",
-              "font": {
-                "title": "Font",
-                "description": "Change the font used for the time",
-                "custom": "Custom font"
-              },
-              "font_weight": {
-                "title": "Font Weight",
-                "description": "Change the thickness of the time text",
-                "thin": "Thin",
-                "extra_light": "Extra Light",
-                "light": "Light",
-                "normal": "Normal",
-                "medium": "Medium",
-                "semi_bold": "Semi-Bold",
-                "bold": "Bold",
-                "extra_bold": "Extra-Bold"
-              },
-              "font_style": {
-                "title": "Font Style",
-                "description": "Change the style of the time text",
-                "normal": "Normal",
-                "italic": "Italic",
-                "oblique": "Oblique"
-              },
-              "color": {
-                "title": "Text Colour",
-                "description": "Change the colour of the time text"
-              }
             }
           },
           "date": {
@@ -248,16 +163,7 @@
             "author_details": "Näita autori üksikasju",
             "custom": "Kohandatud tsitaat",
             "custom_subtitle": "Määra oma kohandatud tsitaadid",
-            "installed_packs_title": "Installed Quote Packs",
-            "get_more": "Get More",
-            "suggested_packs_title": "Suggested Quote Packs",
-            "suggested_packs_subtitle": "Trending packs you might like",
-            "explore_all": "Explore All",
             "no_quotes": "Tsitaate pole",
-            "quote_count": {
-              "singular": "quote",
-              "plural": "quotes"
-            },
             "author": "Autor",
             "custom_buttons": "Nupud",
             "custom_author": "Kohandatud autor",
@@ -270,42 +176,6 @@
               "copy": "Kopeeri",
               "tweet": "Tweedi",
               "favourite": "Lisa lemmikuks"
-            },
-            "frequency": {
-              "title": "Update Frequency",
-              "subtitle": "How often the quote changes"
-            },
-            "appearance": {
-              "title": "Appearance",
-              "description": "Customise how the quote looks",
-              "font": {
-                "title": "Font",
-                "description": "Change the font used for the quote",
-                "custom": "Custom font"
-              },
-              "font_weight": {
-                "title": "Font Weight",
-                "description": "Change the thickness of the quote text",
-                "thin": "Thin",
-                "extra_light": "Extra Light",
-                "light": "Light",
-                "normal": "Normal",
-                "medium": "Medium",
-                "semi_bold": "Semi-Bold",
-                "bold": "Bold",
-                "extra_bold": "Extra-Bold"
-              },
-              "font_style": {
-                "title": "Font Style",
-                "description": "Change the style of the quote text",
-                "normal": "Normal",
-                "italic": "Italic",
-                "oblique": "Oblique"
-              },
-              "color": {
-                "title": "Text Colour",
-                "description": "Change the colour of the quote text"
-              }
             }
           },
           "greeting": {
@@ -326,48 +196,14 @@
             "month": "Kuu",
             "no_events": "Sündmusi pole",
             "no_events_description": "Lisa mõned sündmused",
-            "add_event": "Lisa sündmus",
-            "appearance": {
-              "title": "Appearance",
-              "description": "Customise how the greeting looks",
-              "font": {
-                "title": "Font",
-                "description": "Change the font used for the greeting",
-                "custom": "Custom font"
-              },
-              "font_weight": {
-                "title": "Font Weight",
-                "description": "Change the thickness of the greeting text",
-                "thin": "Thin",
-                "extra_light": "Extra Light",
-                "light": "Light",
-                "normal": "Normal",
-                "medium": "Medium",
-                "semi_bold": "Semi-Bold",
-                "bold": "Bold",
-                "extra_bold": "Extra-Bold"
-              },
-              "font_style": {
-                "title": "Font Style",
-                "description": "Change the style of the greeting text",
-                "normal": "Normal",
-                "italic": "Italic",
-                "oblique": "Oblique"
-              },
-              "color": {
-                "title": "Text Colour",
-                "description": "Change the colour of the greeting text"
-              }
-            }
+            "add_event": "Lisa sündmus"
           },
           "background": {
             "title": "Taust",
             "transition": "Sissehajumine",
             "photo_information": "Näita foto teavet",
             "show_map": "Näita asukoha kaarti foto teabes, kui saadaval",
-            "map_crosshair": "Use crosshair marker on location map",
             "categories": "Kategooriad",
-            "categories_unavailable": "Categories can't be loaded right now",
             "buttons": {
               "title": "Nupud",
               "view": "Suurenda",
@@ -391,7 +227,6 @@
             },
             "type": {
               "title": "Tüüp",
-              "api": "API",
               "custom_image": "Kohandatud pilt",
               "custom_colour": "Kohandatud värv/gradient",
               "random_colour": "Juhuslik värv",
@@ -407,10 +242,6 @@
               "title": "Allikas",
               "subtitle": "Vali, kust taustapilte võtta",
               "api": "Tausta API",
-              "api_title": "API",
-              "api_mue": "Mue",
-              "api_unsplash": "Unsplash",
-              "collection_placeholder": "e.g. 123456, 654321",
               "custom_background": "Kohandatud taust",
               "custom_colour": "Kohandatud taustavärv",
               "upload": "Lae üles",
@@ -420,15 +251,9 @@
               "formats": "Saadaolevad formaadid: {list}",
               "select": "Või vali",
               "add_url": "Lisa URL",
-              "image_url": "Image URL",
-              "show_previous": "Show the previous image",
-              "show_next": "Show the next image",
               "disabled": "Keelatud",
               "loop_video": "Korda videot",
               "mute_video": "Vaigista video",
-              "persistent_storage_tooltip": "Request persistent storage to prevent browser from automatically clearing your images",
-              "persistent_storage_granted": "Persistent storage granted - your images are protected from eviction",
-              "persistent_storage_denied": "Persistent storage denied - images may be cleared if storage is low",
               "quality": {
                 "title": "Kvaliteet",
                 "original": "Originaal",
@@ -438,92 +263,27 @@
               },
               "custom_title": "Kohandatud pildid",
               "custom_description": "Vali pildid oma arvutist",
-              "remove": "Eemalda pilt",
-              "delete_selected": "Delete {count} Selected",
-              "uploading": "Uploading {current} of {total}...",
-              "images": "images",
-              "tag_images": "Tag Images",
-              "tag_description": "Add {count} images to a folder (optional)",
-              "folder_name": "Folder Name",
-              "folder_placeholder": "Leave empty for no folder",
-              "storage_info": "Storage Information",
-              "storage_description": "Mue uses browser storage to save your custom images. The current limit is approximately 4.85MB for all settings and images combined.",
-              "storage_current": "Current usage: {used} of {total} ({percent}%)",
-              "sort": {
-                "date_newest": "Date Added (Newest)",
-                "date_oldest": "Date Added (Oldest)",
-                "name_asc": "Name (A-Z)",
-                "name_desc": "Name (Z-A)",
-                "size_small": "File Size (Smallest)",
-                "size_large": "File Size (Largest)"
-              },
-              "pack_count": {
-                "singular": "pack",
-                "plural": "packs"
-              },
-              "photo_count": {
-                "singular": "photo",
-                "plural": "photos"
-              },
-              "image_count": {
-                "singular": "image",
-                "plural": "images"
-              },
-              "protect_images": "Protect images",
-              "persistent_storage_error": "Could not request persistent storage",
-              "selected": "{count} selected",
-              "delete": "Delete",
-              "select_all": "Select all",
-              "deselect_all": "Deselect all",
-              "unnamed": "Unnamed",
-              "get_more": "Get more"
+              "remove": "Eemalda pilt"
             },
             "display": "Kuva",
             "display_subtitle": "Muuda tausta ja foto teabe laadimise viisi",
             "api": "API seaded",
-            "api_subtitle": "Valikud pildi saamiseks välisest teenusest (API)",
-            "frequency": {
-              "title": "Update Frequency",
-              "subtitle": "How often the background changes",
-              "refresh": "Every tab",
-              "minute": "Once a minute",
-              "thirty": "Once every 30 minutes",
-              "hour": "Once an hour",
-              "day": "Once a day"
-            },
-            "installed_packs_title": "Installed Photo Packs",
-            "suggested_packs_title": "Suggested Photo Packs",
-            "suggested_packs_subtitle": "Trending packs you might like",
-            "explore_all": "Explore All",
-            "photo_pack_settings": {
-              "title": "{name} Settings",
-              "refresh_photos": "Refresh Photos",
-              "enabled": "Enabled",
-              "disabled": "Disabled",
-              "incomplete": "Configuration incomplete: {fields}",
-              "required": "{field} is required"
-            }
+            "api_subtitle": "Valikud pildi saamiseks välisest teenusest (API)"
           },
           "search": {
             "title": "Otsing",
             "additional": "Lisavalikud otsingu vidina kuvamiseks ja funktsionaalsuseks",
             "voice_search": "Häälega otsing",
             "dropdown": "Otsingu rippmenüü",
-            "focus": "Fookus vahekaardi avamisel",
-            "chrome_policy_title": "Search Engine Selection Removed",
-            "chrome_policy_warning": "In version 7.2, the ability to choose your search engine within Mue was removed to comply with new Chrome Web Store guidelines. Mue now uses your browser's default search engine. You can change this in Chrome Settings."
+            "focus": "Fookus vahekaardi avamisel"
           },
           "weather": {
             "title": "Ilm",
             "location": "Asukoht",
-            "location_placeholder": "London",
             "auto": "Automaatne",
             "widget_type": "Vidina tüüp",
             "temp_format": {
-              "title": "Temperatuuri formaat",
-              "celsius": "Celsius",
-              "fahrenheit": "Fahrenheit",
-              "kelvin": "Kelvin"
+              "title": "Temperatuuri formaat"
             },
             "extra_info": {
               "title": "Lisateave",
@@ -559,64 +319,10 @@
             "style": "Stiil",
             "options": {
               "icon": "Ikoon",
-              "text_only": "Ainult tekst",
-              "metro": "Metro"
+              "text_only": "Ainult tekst"
             },
             "styling": "Kujundus",
-            "styling_description": "Kohanda kiirlinkide välimust",
-            "layout": "Layout",
-            "layout_description": "Configure grid layout and organization",
-            "layout_mode": "Layout Mode",
-            "layout_grid": "Grid",
-            "layout_flex": "Flexible",
-            "layout_compact": "Compact",
-            "layout_card": "Card",
-            "grid_columns": "Grid Columns",
-            "grid_rows": "Grid Rows",
-            "grid_columns_auto": "Auto",
-            "appearance_title": "Appearance",
-            "appearance_subtitle": "Customize style and layout of quick links",
-            "display_title": "Display",
-            "display_subtitle": "Configure tooltips and tab behavior",
-            "organization_title": "Organization",
-            "organization_subtitle": "Organize links into groups",
-            "grouping": "Groups",
-            "grouping_description": "Organize quick links into groups",
-            "enable_grouping": "Enable Grouping",
-            "show_group_headers": "Show Group Headers",
-            "collapsible_groups": "Collapsible Groups",
-            "manage_groups": "Manage Groups",
-            "bookmark_sync": "Bookmark Sync",
-            "bookmark_sync_description": "Import and sync browser bookmarks",
-            "bookmark_sync_title": "Bookmark Sync",
-            "bookmark_sync_subtitle": "Automatically sync browser bookmarks to quick links",
-            "bookmark_sync_section_title": "Bookmark Sync",
-            "bookmark_sync_section_subtitle": "Import and sync browser bookmarks",
-            "enable_bookmark_sync": "Enable Bookmark Sync",
-            "sync_direction": "Sync Direction",
-            "import_only": "Import Only",
-            "two_way": "Two-Way Sync",
-            "sync_now": "Sync Now",
-            "manual_sync_title": "Manual Sync",
-            "manual_sync_subtitle": "Manually sync bookmarks now",
-            "sync_bookmarks_button": "Sync Bookmarks",
-            "syncing": "Syncing...",
-            "permission_denied": "Permission denied",
-            "sync_success": "Synced: {imported} imported, {updated} updated, {removed} removed",
-            "sync_error": "Error: {message}",
-            "icon_settings": "Icon Settings",
-            "icon_settings_description": "Configure icon behavior and fallbacks",
-            "custom_icons_enabled": "Allow Custom Icon Uploads",
-            "primary_icon_source": "Primary Icon Source",
-            "icon_type": "Icon Type",
-            "icon_auto": "Auto-detect",
-            "icon_custom_url": "Custom URL",
-            "icon_custom_upload": "Upload Image",
-            "icon_emoji": "Emoji",
-            "icon_letter": "Letter Avatar",
-            "upload_icon": "Upload Icon",
-            "group": "Group",
-            "no_group": "No Group"
+            "styling_description": "Kohanda kiirlinkide välimust"
           },
           "message": {
             "title": "Sõnum",
@@ -656,52 +362,6 @@
               },
               "apps_subtitle": "Loo otsetee oma teistele sageli kasutatavatele veebisaitidele."
             },
-            "widget_font": {
-              "title": "Widget Font",
-              "description": "Change the font used for widgets on the new tab page",
-              "custom": "Custom font",
-              "google": "Import from Google Fonts",
-              "weight": {
-                "title": "Font weight",
-                "thin": "Thin",
-                "extra_light": "Extra Light",
-                "light": "Light",
-                "normal": "Normal",
-                "medium": "Medium",
-                "semi_bold": "Semi-Bold",
-                "bold": "Bold",
-                "extra_bold": "Extra-Bold"
-              },
-              "style": {
-                "title": "Font style",
-                "normal": "Normal",
-                "italic": "Italic",
-                "oblique": "Oblique"
-              }
-            },
-            "settings_font": {
-              "title": "Settings Font",
-              "description": "Change the font used for the settings modal",
-              "custom": "Custom font",
-              "google": "Import from Google Fonts",
-              "weight": {
-                "title": "Font weight",
-                "thin": "Thin",
-                "extra_light": "Extra Light",
-                "light": "Light",
-                "normal": "Normal",
-                "medium": "Medium",
-                "semi_bold": "Semi-Bold",
-                "bold": "Bold",
-                "extra_bold": "Extra-Bold"
-              },
-              "style": {
-                "title": "Font style",
-                "normal": "Normal",
-                "italic": "Italic",
-                "oblique": "Oblique"
-              }
-            },
             "accessibility": {
               "title": "Ligipääsetavus",
               "description": "Muuda Mue mugavaks ja ligipääsetavaks",
@@ -718,22 +378,12 @@
             }
           },
           "order": {
-            "title": "Vidinate järjekord",
-            "preview": {
-              "date": "Thursday January 1st",
-              "quote": "Never gonna give you up",
-              "author": "Rick Astley",
-              "occupation": "English singer-songwriter"
-            }
+            "title": "Vidinate järjekord"
           },
           "advanced": {
             "title": "Täpsemad seaded",
             "offline_mode": "Võrguühenduseta režiim",
             "offline_subtitle": "Kui see on lubatud, keelatakse kõik päringud veebiteenustele.",
-            "sync": "Sync settings",
-            "sync_subtitle": "Keep your preferences the same in every browser signed in to your account. If settings have already been synced from another device, they replace the ones here.",
-            "marketplace_img_proxy": "Use DuckDuckGo Image Proxy",
-            "marketplace_img_proxy_subtitle": "Proxy marketplace and photo pack images through DuckDuckGo for enhanced privacy. Useful if Imgur is blocked in your region.",
             "data": "Andmed",
             "data_description": "Vali, kas eksportida oma Mue seaded arvutisse, importida olemasolev seadete fail või lähtestada seaded vaikeväärtustele",
             "data_subtitle": "Halda oma andmeid Mues.",
@@ -746,25 +396,6 @@
             "customisation": "Kohandamine",
             "custom_css": "Kohandatud CSS",
             "custom_css_subtitle": "Kohanda Mue stiili kaskaadlaadistiku (CSS) abil.",
-            "custom_widget": {
-              "title": "Custom Widget",
-              "subtitle": "Embed your favourite sites or tools directly into Mue with iFrames.",
-              "add": "Add Widget",
-              "new": "New Widget",
-              "edit": "Edit Widget",
-              "name": "Widget Name",
-              "url": "Widget URL",
-              "no_widgets": "No custom widgets",
-              "add_some": "Add some",
-              "render_above": "Render above other widgets",
-              "positions": {
-                "center": "Center (with other widgets)",
-                "top_left": "Top Left",
-                "top_right": "Top Right",
-                "bottom_left": "Bottom Left",
-                "bottom_right": "Bottom Right"
-              }
-            },
             "custom_js": "Kohandatud JS",
             "tab_name": "Vahekaardi nimi",
             "tab_name_subtitle": "Muuda brauseris kuvatava vahekaardi nime",
@@ -795,32 +426,6 @@
             "achievement_unlocked": "Saavutus avatud: {name}",
             "unlocked": "{count} avatud",
             "locked": "Lukus",
-            "level": "Level {level}",
-            "xp_to_next": "{xp} XP until the next level",
-            "level_up": "Level up! You are now level {level}",
-            "streak": "Streak",
-            "streak_days": "{count}-day streak",
-            "streak_best": "Best: {count} days",
-            "activity": "Activity",
-            "activity_chart": "Tabs opened by hour of the day",
-            "activity_hour": "{hour}:00, {count} events",
-            "xp_earned": "XP earned",
-            "total_xp": "Total XP",
-            "ranges": {
-              "today": "Today",
-              "yesterday": "Yesterday",
-              "week": "Week",
-              "month": "Month",
-              "year": "Year"
-            },
-            "sessions": {
-              "title": "Sessions",
-              "start": "Started",
-              "duration": "Duration",
-              "events": "Events",
-              "xp": "XP gained",
-              "empty": "No sessions recorded yet"
-            },
             "clear_modal": {
               "question": "Kas soovid oma statistika kustutada?",
               "information": "See kustutab kõik saavutused ja kasutusstatistika."
@@ -829,27 +434,15 @@
           "experimental": {
             "title": "Eksperimentaalne",
             "warning": "Neid seadeid pole täielikult testitud/rakendatud ja need ei pruugi korrektselt töötada!",
-            "developer": "Arendaja",
-            "debug_hotkey": "Debug hotkey (Ctrl + #)",
-            "debug_timeout": "Debug timeout",
-            "normal_toast": "Normal Toast",
-            "achievement_toast": "Achievement Unlocked Toast",
-            "toast_success": "Toasted successfully",
-            "clear_localstorage": "Clear LocalStorage",
-            "data_section": "Data"
+            "developer": "Arendaja"
           },
           "language": {
             "title": "Keel",
-            "quote": "Tsitaadi keel",
-            "search": "Search languages...",
-            "current": "Current",
-            "use_system": "Use system language",
-            "locale_formatting": "Format numbers for your language"
+            "quote": "Tsitaadi keel"
           },
           "changelog": {
             "title": "Muudatuste logi",
-            "by": "Autor: {author}",
-            "iframe_title": "Changelog"
+            "by": "Autor: {author}"
           },
           "about": {
             "title": "Teave",
@@ -877,30 +470,16 @@
             "supporters": "Toetajad",
             "no_supporters": "Hetkel pole Muel toetajaid",
             "photographers": "Fotograafid",
-            "curators": "Lisade loojad",
-            "social": {
-              "email": "Email",
-              "twitter": "X (Twitter)",
-              "discord": "Discord"
-            },
-            "license": "Licensed under the BSD-3-Clause License",
-            "copyright": "Copyright {startYear}-{currentYear}",
-            "authors": "The Mue Authors",
-            "image_count": "{count} images"
+            "curators": "Lisade loojad"
           }
         },
         "buttons": {
           "reset": "Lähtesta",
-          "default": "Default",
           "import": "Impordi",
-          "export": "Ekspordi",
-          "cancel": "Cancel",
-          "continue": "Continue",
-          "close": "Close"
+          "export": "Ekspordi"
         }
       },
       "marketplace": {
-        "title": "Marketplace",
         "by": "autor: {author}",
         "all": "Kõik",
         "photo_packs": "Fotokomplektid",
@@ -921,9 +500,6 @@
           "title": "Tühi",
           "description": "Lisasid pole installitud"
         },
-        "get_some": "Get Some",
-        "remove_all": "Remove all addons",
-        "recently_updated": "Recently Updated",
         "sideload": {
           "title": "Kõrvalt laadimine",
           "description": "Installi Mue lisa, mida pole rakenduste poes, oma arvutist",
@@ -939,17 +515,12 @@
         "sort": {
           "title": "Sorteeri",
           "newest": "Installitud (uusimad)",
-          "a_z": "Tähestikuline (A-Z)",
-          "recently_updated": "Recently Updated"
+          "a_z": "Tähestikuline (A-Z)"
         }
       }
     },
     "welcome": {
       "sections": {
-        "intro": {
-          "name_label": "So, what should we call you?",
-          "name_placeholder": "Name"
-        },
         "privacy": {
           "links": {
             "privacy_policy": "Privaatsuspoliitika"
@@ -958,9 +529,7 @@
       },
       "buttons": {
         "preview": "Eelvaade",
-        "close": "Sulge",
-        "continue": "Continue",
-        "skip": "Skip"
+        "close": "Sulge"
       },
       "preview": {
         "description": "Oled praegu eelvaaterežiimis. Seaded lähtestatakse selle vahelehe sulgemisel.",
@@ -968,71 +537,8 @@
       }
     },
     "share": {
-      "copy_link": "Kopeeri link",
-      "item_type": {
-        "image": "this image",
-        "quote": "this quote",
-        "marketplace_item": "this marketplace item"
-      },
-      "social": {
-        "twitter": "X (Twitter)",
-        "facebook": "Facebook",
-        "email": "Email",
-        "wechat": "WeChat",
-        "qq": "Tencent QQ"
-      },
-      "twitter_message": "Check out {name} on @getmue",
-      "email_subject": "Check out this on Mue!",
-      "email_body": "{name} on Mue: {url}"
+      "copy_link": "Kopeeri link"
     }
-  },
-  "common": {
-    "navigation": {
-      "back": "Back",
-      "forward": "Forward",
-      "navigate_back": "Navigate back",
-      "navigate_forward": "Navigate forward",
-      "navigate_to": "Navigate to {item}",
-      "breadcrumb_navigation": "Breadcrumb navigation"
-    },
-    "actions": {
-      "edit": "Edit",
-      "remove": "Remove",
-      "close": "Close",
-      "send": "Send"
-    },
-    "alt_text": {
-      "preview": "Preview",
-      "location": "Location",
-      "screenshot": "Screenshot",
-      "logo": "Logo",
-      "example_setup": "Example Mue setup",
-      "welcome": {
-        "celebration": "Celebration icon",
-        "around_the_world": "Around the world icon",
-        "add_files": "Add files icon",
-        "dark_mode": "Dark mode icon",
-        "making_art": "Making art icon",
-        "private_data": "Private data icon",
-        "upgrade": "Upgrade icon"
-      }
-    },
-    "add_translation": "Add translation",
-    "above_widgets": "Above widgets",
-    "view_mode": {
-      "grid": "Grid view",
-      "list": "List view"
-    },
-    "search_label": "Search",
-    "microphone_search": "Microphone Search"
-  },
-  "error_boundary": {
-    "title": "A critical error has occurred",
-    "message": "The new tab page could not be loaded. Please uninstall the extension and try again.",
-    "report_button": "Report Issue",
-    "sent_successfully": "Sent Successfully",
-    "support_discord": "Support Discord",
-    "details": "Error details"
   },
   "toasts": {
     "quote": "Tsitaat kopeeritud",
@@ -1044,11 +550,7 @@
     "error": "Midagi läks valesti",
     "imported": "Edukalt imporditud",
     "no_storage": "Pole piisavalt mäluruumi",
-    "quote_pack_only_one": "Cannot remove the only remaining quote pack",
     "link_copied": "Link kopeeritud",
-    "stats_reset": "Statistika lähtestatud",
-    "enabled": "Pack enabled",
-    "disabled": "Pack disabled",
-    "uninstalled_all": "Removed all addons"
+    "stats_reset": "Statistika lähtestatud"
   }
 }

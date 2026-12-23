@@ -4,7 +4,7 @@ import placeholderIcon from '@/assets/icons/marketplace-placeholder.png';
 import { cn } from 'cn';
 import { Button } from '@/components/ui/button';
 import { Hint } from '@/components/ui/hint';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { refreshAPIPackCache } from '@/features/background/api/photo-pack-api';
 import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
 import { ItemSettingsModal } from '@/features/marketplace/components/item-settings-modal';
@@ -181,7 +181,9 @@ export function ItemCard({
           <div className="mt-5 flex flex-row flex-wrap gap-2 group-data-[view=list]/items:ms-auto group-data-[view=list]/items:mt-0">
             {item.type && (
               <span className={cn(chip, 'border-[rgb(209_213_219/30%)] bg-white/10')}>
-                {t(`modals.main.marketplace.${typeKeys[item.type] || item.type}`)}
+                {typeKeys[item.type]
+                  ? t(`modals.main.marketplace.${typeKeys[item.type]!}`)
+                  : item.type}
               </span>
             )}
             {collection && !onCollection && !isAdded && (

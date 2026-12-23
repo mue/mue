@@ -37,9 +37,9 @@ describe('temperatures', () => {
   });
 
   it('uses localised symbols', () => {
-    expect(temperatureSymbol('celsius', 'en_GB')).toBe('°C');
+    expect(temperatureSymbol('celsius', 'en-GB')).toBe('°C');
     expect(temperatureSymbol('fahrenheit', 'ar')).toBe('°ف');
-    expect(temperatureSymbol('unknown', 'en_GB')).toBe('K');
+    expect(temperatureSymbol('unknown', 'en-GB')).toBe('K');
   });
 });
 

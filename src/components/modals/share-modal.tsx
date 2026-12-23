@@ -6,7 +6,7 @@ import { SiTencentqq, SiX } from 'react-icons/si';
 import { toast } from 'react-toastify';
 import { Button } from '@/components/ui/button';
 import { Hint } from '@/components/ui/hint';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { cn } from 'cn';
 import { closeButton, modalHeader, modalInput, smallModal, titleStyle } from '@/components/classes';
 
@@ -25,7 +25,7 @@ export function ShareModal({ data, modalClose }: Props) {
 
   const open = (url: string) => window.open(url, '_blank')?.focus();
 
-  const targets: [ReactNode, string, string][] = [
+  const targets: [ReactNode, 'twitter' | 'facebook' | 'email' | 'wechat' | 'qq', string][] = [
     [
       <SiX key="x" />,
       'twitter',

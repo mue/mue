@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { MdOutlineWifiOff } from 'react-icons/md';
 import { CHANGELOG_URL } from '@/config/constants';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import { emptyItems, emptyMessage, subtitleStyle } from '@/components/classes';
 

@@ -122,6 +122,6 @@ const symbols: Record<string, Record<string, string>> = {
 };
 
 export function temperatureSymbol(format: string, language: string) {
-  const lang = language.split('_')[0]!;
+  const lang = language.split('-')[0]!;
   return symbols[lang]?.[format] || symbols.default![format] || 'K';
 }

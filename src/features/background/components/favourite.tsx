@@ -1,6 +1,6 @@
 import { MdStar, MdStarBorder } from 'react-icons/md';
 import variables from '@/config/variables';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { resetSetting, setSetting, useSetting } from '@/lib/settings';
 import type { PhotoInfo } from '@/features/background/api/transition';
 

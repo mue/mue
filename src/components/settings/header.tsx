@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { MdFlag, MdOutlineVisibility, MdOutlineVisibilityOff } from 'react-icons/md';
 import { Button } from '@/components/ui/button';
 import variables from '@/config/variables';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { getRawSetting, setRawSetting, useRawSetting } from '@/lib/settings';
 import { mainTitleStyle } from '@/components/classes';
 import { cn } from 'cn';

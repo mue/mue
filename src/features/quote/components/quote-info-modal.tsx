@@ -4,7 +4,7 @@ import { MdCategory, MdClose, MdPerson, MdSource, MdWarning } from 'react-icons/
 import { useNavigate } from 'react-router';
 import { Button } from '@/components/ui/button';
 import { Hint } from '@/components/ui/hint';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import type { QuoteData } from '@/features/quote/api/quote-loader';
 

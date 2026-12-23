@@ -1,10 +1,8 @@
 import { useState } from 'react';
 import { MdClose, MdOutlineAddLink } from 'react-icons/md';
 import { Button } from '@/components/ui/button';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { modalFooter, modalHeader, smallModal, titleStyle } from '@/components/classes';
-
-const source = 'modals.main.settings.sections.background.source';
 
 export function isImageURL(value: string) {
   try {
@@ -31,7 +29,9 @@ export function CustomURLModal({ onAdd, onCancel }: Props) {
   return (
     <form className={smallModal} onSubmit={submit} noValidate>
       <div className={modalHeader}>
-        <span className={titleStyle}>{t(`${source}.add_url`)}</span>
+        <span className={titleStyle}>
+          {t('modals.main.settings.sections.background.source.add_url')}
+        </span>
         <button
           type="button"
           className="grid cursor-pointer place-items-center rounded-[12px] border-none bg-transparent p-[0.5em] text-glass-foreground outline-none transition duration-500 hover:bg-modal-active [&_svg]:text-[2em]"
@@ -46,7 +46,7 @@ export function CustomURLModal({ onAdd, onCancel }: Props) {
           htmlFor="background-url"
           className="text-[12px] font-medium tracking-[0.5px] text-glass-muted uppercase"
         >
-          {t(`${source}.image_url`)}
+          {t('modals.main.settings.sections.background.source.image_url')}
         </label>
         <input
           id="background-url"
@@ -79,7 +79,7 @@ export function CustomURLModal({ onAdd, onCancel }: Props) {
           type="settings"
           onClick={submit}
           icon={<MdOutlineAddLink />}
-          label={t(`${source}.add_url`)}
+          label={t('modals.main.settings.sections.background.source.add_url')}
         />
       </div>
     </form>

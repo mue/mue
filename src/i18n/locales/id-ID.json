@@ -1,0 +1,408 @@
+{
+  "tabname": "Tab Baru",
+  "widgets": {
+    "greeting": {
+      "morning": "Selamat Pagi",
+      "afternoon": "Selamat Siang",
+      "evening": "Selamat Malam",
+      "christmas": "Selamat Natal",
+      "newyear": "Selamat Tahun Baru",
+      "halloween": "Selamat Hari Halloween",
+      "birthday": "Selamat Ulang Tahun"
+    },
+    "background": {
+      "credit": "Foto oleh",
+      "information": "Informasi",
+      "download": "Unduh",
+      "downloads": "Unduhan",
+      "views": "Tayangan",
+      "likes": "Suka",
+      "location": "Lokasi",
+      "camera": "Kamera",
+      "resolution": "Resolusi",
+      "source": "Sumber",
+      "category": "Kategori",
+      "exclude": "Jangan tampilkan lagi",
+      "exclude_confirm": "Apakah Anda yakin tidak ingin melihat gambar ini lagi?\nCatatan: jika Anda tidak menyukai gambar \"{category}\", Anda dapat membatalkan pilihan kategori di setelan sumber latar belakang.",
+      "confirm": "Konfirmasi"
+    },
+    "search": "Cari",
+    "quicklinks": {
+      "new": "Pranala Baru",
+      "name": "Nama",
+      "icon": "Ikon (opsional)",
+      "add": "Tambah",
+      "name_error": "Harap cantumkan nama",
+      "url_error": "Harap cantumkan URL"
+    },
+    "date": {
+      "week": "Pekan"
+    },
+    "weather": {
+      "not_found": "Tidak Ditemukan",
+      "meters": "{amount} meter",
+      "extra_information": "Informasi Tambahan",
+      "feels_like": "Terasa seperti {jumlah}"
+    },
+    "quote": {
+      "link_tooltip": "Buka di Wikipedia",
+      "share": "Bagikan",
+      "copy": "Salin",
+      "favourite": "Favorit",
+      "unfavourite": "Copot favorit"
+    },
+    "navbar": {
+      "tooltips": {
+        "refresh": "Muat Ulang"
+      },
+      "notes": {
+        "title": "Catatan",
+        "placeholder": "Ketik di sini"
+      },
+      "todo": {
+        "title": "Tugas",
+        "pin": "Sematkan",
+        "add": "Tambah",
+        "no_todos": "Tidak ada Tugas"
+      },
+      "apps": {
+        "title": "Aplikasi",
+        "no_apps": "Link aplikasi tidak ditemukan"
+      }
+    }
+  },
+  "modals": {
+    "main": {
+      "title": "Setelan",
+      "loading": "Sedang memuat...",
+      "file_upload_error": "Ukuran berkas lebih dari 2MB",
+      "navbar": {
+        "settings": "Pengaturan",
+        "library": "Pengaya",
+        "discover": "Marketplace"
+      },
+      "error_boundary": {
+        "title": "Galat",
+        "message": "Gagal memuat komponen Mue",
+        "report_error": "Kirim Laporan Galat",
+        "sent": "Terkirim!",
+        "refresh": "Muat Ulang"
+      },
+      "settings": {
+        "enabled": "Aktif",
+        "additional_settings": "Pengaturan Tambahan",
+        "reminder": {
+          "title": "PERHATIAN",
+          "message": "Agar semua perubahan dapat diterapkan, harap muat ulang halaman ini"
+        },
+        "sections": {
+          "header": {
+            "more_info": "Info lebih lanjut",
+            "report_issue": "Laporkan Masalah",
+            "enabled": "Pilih apakah akan menampilkan widget ini atau tidak",
+            "size": "Slider untuk mengontrol seberapa besar widget tersebut"
+          },
+          "time": {
+            "title": "Waktu",
+            "type": "Tipe",
+            "digital": {
+              "subtitle": "Mengubah tampilan jam digital",
+              "seconds": "Detik",
+              "twentyfourhour": "24",
+              "twelvehour": "12 (AM/PM)"
+            },
+            "analogue": {
+              "title": "Analog",
+              "subtitle": "Mengubah tampilan jam analog",
+              "second_hand": "Jarum Detik",
+              "minute_hand": "Jarum Menit",
+              "hour_hand": "Jarum Jam",
+              "hour_marks": "Penanda Jam",
+              "minute_marks": "Penanda Menit",
+              "round_clock": "Latar belakang berbentuk bulat"
+            },
+            "percentage_complete": "Persentase",
+            "vertical_clock": {
+              "title": "Jam Vertikal",
+              "change_hour_colour": "Ubah warna teks jam",
+              "change_minute_colour": "Ubah warna teks menit"
+            }
+          },
+          "date": {
+            "title": "Tanggal",
+            "week_number": "Nomor Urut Pekan",
+            "day_of_week": "Hari",
+            "datenth": "Imbuhan nth",
+            "type": {
+              "short": "Ringkas",
+              "long": "Lengkap",
+              "subtitle": "Apakah akan menampilkan tanggal dalam bentuk panjang atau bentuk pendek"
+            },
+            "type_settings": "Tampilkan setelan dan format untuk jenis tanggal yang dipilih",
+            "short_date": "Tanggal Ringkas",
+            "short_format": "Format Ringkas",
+            "long_format": "Format panjang",
+            "short_separator": {
+              "title": "Pemisah",
+              "dots": "Titik",
+              "dash": "Setrip",
+              "gaps": "Spasi",
+              "slashes": "Garis Miring"
+            }
+          },
+          "quote": {
+            "title": "Kutipan",
+            "additional": "Pengaturan lain untuk menyesuaikan gaya widget kutipan",
+            "author_link": "Pranala penulis",
+            "author_details": "Tampilkan detail penulis",
+            "custom": "Kutipan kustom",
+            "custom_subtitle": "Tetapkan kutipan khusus Anda sendiri",
+            "no_quotes": "Tidak ada kutipan",
+            "author": "Kreator",
+            "custom_buttons": "Tombol",
+            "custom_author": "Penulis kustom",
+            "author_img": "Tampilkan pemilik gambar",
+            "add": "Tambahkan kutipan",
+            "buttons": {
+              "title": "Aksi",
+              "copy": "Salin",
+              "favourite": "Favorit"
+            }
+          },
+          "greeting": {
+            "title": "Sapaan",
+            "events": "Hari Besar",
+            "default": "Sapaan bawaan",
+            "name": "Nama",
+            "birthday": "Hari Ulang Tahun",
+            "birthday_age": "Usia",
+            "birthday_date": "Tanggal Ulang Tahun"
+          },
+          "background": {
+            "transition": "Transisi Fade-in",
+            "photo_information": "Tampilkan informasi foto",
+            "show_map": "Tampilkan informasi lokasi foto jika ada",
+            "buttons": {
+              "title": "Aksi",
+              "view": "Layar Penuh",
+              "favourite": "Favorit",
+              "download": "Unduh"
+            },
+            "effects": {
+              "title": "Efek",
+              "blur": "Sesuaikan blur",
+              "brightness": "Sesuaikan kecerahan",
+              "filters": {
+                "title": "Filter background",
+                "amount": "Sesuaikan filter"
+              }
+            },
+            "type": {
+              "title": "Tipe",
+              "custom_image": "Gambar kustom",
+              "custom_colour": "Warna/gradasi kustom",
+              "random_colour": "Warna acak",
+              "random_gradient": "Gradasi acak"
+            },
+            "source": {
+              "title": "Sumber",
+              "custom_background": "Background kustom",
+              "custom_colour": "Background warna kustom",
+              "upload": "Unggah",
+              "add_colour": "Tambah warna",
+              "add_background": "Tambah background",
+              "add_url": "Tambah URL",
+              "disabled": "Nonaktif",
+              "loop_video": "Ulang video",
+              "mute_video": "Bisukan video",
+              "quality": {
+                "title": "Kualitas"
+              }
+            }
+          },
+          "search": {
+            "title": "Cari",
+            "voice_search": "Pencarian suara",
+            "dropdown": "Dropdown pencarian"
+          },
+          "weather": {
+            "title": "Cuaca",
+            "location": "Lokasi",
+            "auto": "Otomatis",
+            "temp_format": {
+              "title": "Format suhu"
+            },
+            "extra_info": {
+              "title": "Informasi Tambahan",
+              "show_location": "Tampilkan lokasi",
+              "show_description": "Tampilkan deskripsi",
+              "cloudiness": "Kondisi awan",
+              "humidity": "Kelembapan",
+              "visibility": "Jarak pandang",
+              "wind_speed": "Kecepatan angin",
+              "wind_direction": "Arah angin",
+              "min_temp": "Temperatur minimal",
+              "max_temp": "Temperatur maksimal",
+              "atmospheric_pressure": "Tekanan atmosfer"
+            }
+          },
+          "quicklinks": {
+            "title": "Pranala cepat",
+            "open_new": "Buka di tab baru",
+            "text_only": "Hanya teks",
+            "no_quicklinks": "No quicklinks",
+            "styling": "Quick Links Styling"
+          },
+          "message": {
+            "title": "Pesan",
+            "add": "Tambahkan pesan",
+            "text": "Teks"
+          },
+          "appearance": {
+            "title": "Antarmuka",
+            "theme": {
+              "title": "Tema",
+              "auto": "Otomatis"
+            },
+            "navbar": {
+              "notes": "Catatan",
+              "refresh": "Muat ulang",
+              "hover": "Tampilkan ketika hover",
+              "refresh_options": {
+                "none": "Nonaktif",
+                "page": "Halaman"
+              },
+              "apps_subtitle": "Buat sebuah pintasan untuk situs yang umum kamu gunakan lainnya."
+            },
+            "accessibility": {
+              "title": "Aksesibilitas",
+              "description": "Accessibility settings for Mue",
+              "animations": "Animasi",
+              "widget_zoom": "Widget zoom",
+              "toast_duration": "Durasi toast"
+            }
+          },
+          "order": {
+            "title": "Urutan Widget"
+          },
+          "advanced": {
+            "title": "Lanjutan",
+            "offline_mode": "Mode Luring",
+            "data_subtitle": "Choose whether to export your Mue settings to your computer, import an existing settings file, or reset your settings to their default values",
+            "reset_modal": {
+              "title": "PERINGATAN",
+              "question": "Apakah Anda ingin me-reset Mue?",
+              "information": "Aksi ini akan menghapus semua data Anda. Harap ekspor pengaturan Anda sebelum melakukan reset.",
+              "cancel": "Batal"
+            },
+            "customisation": "Kustomisasi",
+            "custom_css": "CSS Kustom",
+            "custom_js": "JS Kustom",
+            "tab_name": "Nama tab",
+            "timezone": {
+              "title": "Zona Waktu",
+              "automatic": "Otomatis"
+            },
+            "experimental_warning": "Harap diperhatikan bahwa tim Mue tidak menyediakan dukungan jika Anda mengaktifkan mode experimental. Harap nonaktifkan terlebih dahulu dan lihat apabila kendala Anda masih terjadi sebelum menghubungi kami."
+          },
+          "stats": {
+            "title": "Statistik",
+            "sections": {
+              "tabs_opened": "Riwayat tab terbuka",
+              "backgrounds_favourited": "Backgrounds favorit",
+              "backgrounds_downloaded": "Backgrounds terunduh",
+              "quotes_favourited": "Kutipan favorit",
+              "quicklinks_added": "Pranala cepat ditambahkan",
+              "settings_changed": "Perubahan pengaturan",
+              "addons_installed": "Add-ons ditambahkan"
+            },
+            "usage": "Statistik Penggunaan"
+          },
+          "language": {
+            "title": "Bahasa",
+            "quote": "Bahasa untuk kutipan"
+          },
+          "changelog": {
+            "title": "Changelog",
+            "by": "Oleh {author}"
+          },
+          "about": {
+            "title": "Tentang Mue",
+            "version": {
+              "title": "Versi",
+              "checking_update": "Periksa pembaruan",
+              "update_available": "Pembaruan tersedia",
+              "no_update": "Tidak ada pembaruan",
+              "offline_mode": "Periksa pembaruan tidak dapat dilakukan pada mode luring",
+              "error": {
+                "title": "Gagal mendapatkan informasi pembaruan",
+                "description": "Muncul galat saat mencoba mendapatkan informasi pembaruan. Harap coba lagi nanti."
+              }
+            },
+            "contact_us": "Hubungi Kami",
+            "support_mue": "Dukung Mue",
+            "resources_used": {
+              "title": "Resources yang kami gunakan"
+            },
+            "contributors": "Kontributor",
+            "supporters": "Suporter",
+            "no_supporters": "Mue belum punya suporter saat ini.",
+            "photographers": "Fotografer"
+          }
+        },
+        "buttons": {
+          "import": "Impor",
+          "export": "Ekspor"
+        }
+      },
+      "marketplace": {
+        "offline": {
+          "title": "Sepertinya Anda sedang dalam mode luring",
+          "description": "Harap periksa kembali koneksi Anda dan coba lagi nanti"
+        }
+      },
+      "addons": {
+        "added": "Terinstal",
+        "check_updates": "Periksa pembaruan",
+        "no_updates": "Tidak ada pembaruan",
+        "updates_available": "Terdapat {amount} pembaruan",
+        "empty": {
+          "title": "Kosong",
+          "description": "Belum ada addons yang terinstal"
+        },
+        "sort": {
+          "title": "Urutkan",
+          "newest": "Terinstal (Terbaru)",
+          "a_z": "Abjad (A-Z)"
+        }
+      }
+    },
+    "welcome": {
+      "sections": {
+        "privacy": {
+          "links": {
+            "privacy_policy": "Kebijakan Privasi"
+          }
+        }
+      },
+      "buttons": {
+        "preview": "Pratinjau",
+        "close": "Tutup"
+      },
+      "preview": {
+        "description": "Kamu dalam mode Pratinjau. Pengaturan akan direset ketika tab ini ditutup.",
+        "continue": "Lanjutkan setup"
+      }
+    }
+  },
+  "toasts": {
+    "quote": "Berhasil menyalin kutipan",
+    "notes": "Berhasil menyalin catatan",
+    "reset": "Reset berhasil",
+    "installed": "Berhasil menginstal",
+    "uninstalled": "Berhasil menghapus",
+    "updated": "Berhasil diperbarui",
+    "error": "Terdapat kesalahan",
+    "imported": "Berhasil mengimpor"
+  }
+}

@@ -3,7 +3,7 @@ import { MdMic, MdSearch } from 'react-icons/md';
 import { browser } from 'wxt/browser';
 
 import variables from '@/config/variables';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 

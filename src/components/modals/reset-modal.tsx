@@ -2,7 +2,7 @@ import { MdClose, MdRestartAlt } from 'react-icons/md';
 import { Button } from '@/components/ui/button';
 import { Hint } from '@/components/ui/hint';
 import variables from '@/config/variables';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { setDefaultSettings } from '@/features/settings/api/default';
 import { cn } from 'cn';
 import {
@@ -14,11 +14,9 @@ import {
   titleStyle,
 } from '@/components/classes';
 
-const section = 'modals.main.settings.sections.advanced.reset_modal';
-
 export function ResetModal({ modalClose }: { modalClose: () => void }) {
   const t = useT();
-  const cancel = t(`${section}.cancel`);
+  const cancel = t('modals.main.settings.sections.advanced.reset_modal.cancel');
 
   const reset = () => {
     variables.stats.postEvent('setting', 'Reset');
@@ -29,7 +27,9 @@ export function ResetModal({ modalClose }: { modalClose: () => void }) {
   return (
     <div className={smallModal}>
       <div className={modalHeader}>
-        <span className={titleStyle}>{t(`${section}.title`)}</span>
+        <span className={titleStyle}>
+          {t('modals.main.settings.sections.advanced.reset_modal.title')}
+        </span>
         <Hint label={cancel}>
           <button
             type="button"
@@ -41,8 +41,12 @@ export function ResetModal({ modalClose }: { modalClose: () => void }) {
           </button>
         </Hint>
       </div>
-      <span className={titleStyle}>{t(`${section}.question`)}</span>
-      <span className={subtitleStyle}>{t(`${section}.information`)}</span>
+      <span className={titleStyle}>
+        {t('modals.main.settings.sections.advanced.reset_modal.question')}
+      </span>
+      <span className={subtitleStyle}>
+        {t('modals.main.settings.sections.advanced.reset_modal.information')}
+      </span>
       <div className={modalFooter}>
         <Button type="secondary" onClick={modalClose} icon={<MdClose />} label={cancel} />
         <Button

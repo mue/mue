@@ -13,7 +13,7 @@ import {
 import { toast } from 'react-toastify';
 import { Button } from '@/components/ui/button';
 import { Header } from '@/components/settings/header';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import {
   checkAchievements,
   getLocalisedAchievementData,
@@ -30,7 +30,6 @@ import { Sessions } from '@/features/stats/options/sessions';
 import { emptyItems, emptyMessage, subtitleStyle, titleStyle } from '@/components/classes';
 import { cn } from 'cn';
 
-const section = 'modals.main.settings.sections.stats';
 const subtitle = 'text-glass-muted';
 const badge = 'rounded-full p-[15px] text-[20px]! shadow-[0_0_0_1px_var(--glass-ring)]';
 
@@ -95,7 +94,7 @@ export function Stats() {
   if (preview) {
     return (
       <>
-        <Header title={t(`${section}.title`)} report={false} />
+        <Header title={t('modals.main.settings.sections.stats.title')} report={false} />
         <div className={emptyItems}>
           <div className={emptyMessage}>
             <div className="flex flex-col items-center gap-[15px]">
@@ -115,7 +114,7 @@ export function Stats() {
 
   return (
     <>
-      <Header title={t(`${section}.title`)} report={false}>
+      <Header title={t('modals.main.settings.sections.stats.title')} report={false}>
         <Button
           type="settings"
           onClick={download}
@@ -142,10 +141,14 @@ export function Stats() {
       <div className="modalInfoPage flex w-full flex-col gap-[30px]">
         <Overview progress={progress} />
         <div>
-          <span className="text-[24px] font-semibold">{t(`${section}.achievements`)}</span>
+          <span className="text-[24px] font-semibold">
+            {t('modals.main.settings.sections.stats.achievements')}
+          </span>
           <br />
           <span className={subtitle}>
-            {t(`${section}.unlocked`, { count: `${unlocked.length}/${achievements.length}` })}
+            {t('modals.main.settings.sections.stats.unlocked', {
+              count: `${unlocked.length}/${achievements.length}`,
+            })}
           </span>
         </div>
         <div className="flex flex-col gap-[15px]">
@@ -160,7 +163,9 @@ export function Stats() {
             onClick={() => setShowLocked(!showLocked)}
             className="flex cursor-pointer items-center justify-between border-0 bg-transparent p-0 text-left text-inherit [font:inherit]"
           >
-            <span className="text-[24px] font-semibold">{t(`${section}.locked`)}</span>
+            <span className="text-[24px] font-semibold">
+              {t('modals.main.settings.sections.stats.locked')}
+            </span>
             {showLocked ? (
               <MdExpandLess className="text-[24px]" />
             ) : (

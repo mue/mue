@@ -1,5 +1,5 @@
 import { MdClose, MdRefresh } from 'react-icons/md';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 
 export function ReminderInfo({ visible, onHide }: { visible: boolean; onHide: () => void }) {
   const t = useT();

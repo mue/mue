@@ -46,7 +46,7 @@ Install dependencies with `bun install`, and then you can run any of the followi
 - `bun run build` - build production copy of Mue
 - `bun run lint[:fix]` - run linter
 - `bun run pretty` - run prettier
-- `bun run translations` - migrate old translation format to new
+- `bun run translations` - prune locale files against `en-GB.json`
 - `bun run translations:percentages` - update translation completion percentages from Weblate
 
 ### Contributing

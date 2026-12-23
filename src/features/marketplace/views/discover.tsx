@@ -3,7 +3,7 @@ import { MdOutlineWifiOff } from 'react-icons/md';
 import { useNavigate } from 'react-router';
 import { TabPanel, Tabs } from '@/features/main-modal/components/tabs';
 import { API_URL, MARKETPLACE_URL } from '@/config/constants';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { useMarketplaceInstall } from '@/features/marketplace/hooks/use-marketplace-install';
 import { Lightbox } from '@/features/marketplace/components/lightbox';
 import type { MarketplaceItem } from '@/features/marketplace/types';
@@ -32,9 +32,9 @@ const categoryPaths: Record<string, string> = {
 const typePaths: Record<string, string> = { photos: 'packs', quotes: 'packs', settings: 'presets' };
 const origin = new URL(MARKETPLACE_URL).origin;
 
-const sections = ['all', 'photo_packs', 'quote_packs', 'preset_settings', 'collections'].map(
-  (name) => ({ name, label: `modals.main.marketplace.${name}` }),
-);
+const sections = (
+  ['all', 'photo_packs', 'quote_packs', 'preset_settings', 'collections'] as const
+).map((name) => ({ name, label: `modals.main.marketplace.${name}` as const }));
 
 const resolvedTheme = (theme: string) =>
   theme === 'auto'

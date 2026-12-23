@@ -1,6 +1,6 @@
 import { MdRefresh } from 'react-icons/md';
 import { cn } from 'cn';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 
 export function ResetLink({ onReset, className }: { onReset: () => void; className?: string }) {
   const t = useT();

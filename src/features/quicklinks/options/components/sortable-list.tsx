@@ -18,7 +18,7 @@ import type { MouseEvent } from 'react';
 import { MdDelete, MdEdit, MdOutlineDragIndicator } from 'react-icons/md';
 import { cn } from 'cn';
 import { SmartIcon } from '@/components/ui/smart-icon';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 
 export type Link = {
   key: string;

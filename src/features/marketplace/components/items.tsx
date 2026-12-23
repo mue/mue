@@ -1,7 +1,7 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { cn } from 'cn';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { ItemCard, type CardProps } from '@/features/marketplace/components/item-card';
 import { getRawSetting } from '@/lib/settings';

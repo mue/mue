@@ -1,9 +1,5 @@
 {
   "tabname": "புதிய தாவல்",
-  "branding": {
-    "name": "Mue",
-    "author": "The Mue Authors"
-  },
   "widgets": {
     "greeting": {
       "morning": "காலை வணக்கம்",
@@ -26,8 +22,6 @@
       "resolution": "பகுத்தல்",
       "source": "மூலம்",
       "category": "வகை",
-      "color": "Color",
-      "pack": "Pack",
       "exclude": "மீண்டும் காட்ட வேண்டாம்",
       "exclude_confirm": "இந்த படத்தை மீண்டும் பார்க்க விரும்பவில்லை என்பது உறுதி?\n குறிப்பு: \"{category}\" படங்கள் உங்களுக்கு பிடிக்கவில்லை என்றால், பின்னணி மூல அமைப்புகளில் வகையை நீங்கள் தேர்வு செய்யலாம்.",
       "confirm": "உறுதிப்படுத்தவும்"
@@ -41,24 +35,13 @@
       "icon": "படவுரு (விரும்பினால்)",
       "add": "கூட்டு",
       "name_error": "பெயரை வழங்க வேண்டும்",
-      "url_error": "முகவரி ஐ வழங்க வேண்டும்",
-      "suggested": "Suggested: {name}",
-      "name_placeholder": "Enter link name (optional)",
-      "url_placeholder": "example.com",
-      "icon_url_placeholder": "https://example.com/icon.png",
-      "icon_type_label": "Icon Type",
-      "icon_type_auto": "Auto-detect Icon",
-      "icon_type_custom_url": "Custom Icon URL",
-      "icon_type_upload": "Upload Icon",
-      "icon_type_emoji": "Emoji",
-      "icon_type_letter": "Letter Avatar"
+      "url_error": "முகவரி ஐ வழங்க வேண்டும்"
     },
     "date": {
       "week": "வாரம்"
     },
     "weather": {
       "not_found": "கண்டுபிடிக்கப்படவில்லை",
-      "fetch_error": "Weather unavailable",
       "meters": "{amount} மீட்டர்",
       "extra_information": "கூடுதல் செய்தி",
       "feels_like": "{amount} போல உணர்கிறது"
@@ -68,26 +51,7 @@
       "share": "பங்கு",
       "copy": "நகலெடு",
       "favourite": "பிடித்த",
-      "unfavourite": "விடுதலை",
-      "info": {
-        "title": "Quote Information",
-        "warning": "The author's image, occupation and wikipedia page are automatically sourced from Wikipedia and Wikidata and may not always be accurate.",
-        "type": "Type",
-        "original_author": "Original Author",
-        "source": "Source",
-        "occupation": "Occupation",
-        "wikipedia": "Wikipedia",
-        "view_article": "View Article",
-        "source_offline": "Offline Mode",
-        "source_custom": "Custom Quote",
-        "source_pack": "Quote Pack",
-        "source_unknown": "Unknown",
-        "type_offline": "Offline",
-        "type_custom": "Custom",
-        "type_pack": "Quote Pack",
-        "type_unknown": "Unknown"
-      },
-      "author_info_aria": "Learn about the author of the quote."
+      "unfavourite": "விடுதலை"
     },
     "navbar": {
       "tooltips": {
@@ -95,15 +59,13 @@
       },
       "notes": {
         "title": "குறிப்புகள்",
-        "placeholder": "இங்கே தட்டச்சு செய்க",
-        "export_filename": "mue-notes.txt"
+        "placeholder": "இங்கே தட்டச்சு செய்க"
       },
       "todo": {
         "title": "அனைத்தும்",
         "pin": "முள்",
         "add": "கூட்டு",
-        "no_todos": "எல்லாம் இல்லை",
-        "done": "Done"
+        "no_todos": "எல்லாம் இல்லை"
       },
       "apps": {
         "title": "பயன்பாடுகள்",
@@ -121,10 +83,6 @@
         "library": "துணை நிரல்கள்",
         "discover": "சந்தை"
       },
-      "sidebar": {
-        "collapse": "Collapse sidebar",
-        "expand": "Expand sidebar"
-      },
       "error_boundary": {
         "title": "பிழை",
         "message": "மியூவின் இந்த கூறுகளை ஏற்றுவதில் தோல்வி",
@@ -135,13 +93,6 @@
       "settings": {
         "enabled": "இயக்கப்பட்டது",
         "additional_settings": "கூடுதல் அமைப்புகள்",
-        "slider": {
-          "edit": "Edit value for {title}"
-        },
-        "select_options": "Select options...",
-        "select_date": "Select Date",
-        "previous_month": "Previous month",
-        "next_month": "Next month",
         "reminder": {
           "title": "அறிவிப்பு",
           "message": "அனைத்து மாற்றங்களும் நடக்க, பக்கம் புதுப்பிக்கப்பட வேண்டும்."
@@ -149,10 +100,7 @@
         "sections": {
           "header": {
             "more_info": "மேலும் செய்தி",
-            "hide": "Hide",
-            "show": "Show",
             "report_issue": "சிக்கல் அறிக்கை",
-            "preview": "Preview",
             "enabled": "இந்த விட்செட்டைக் காட்டலாமா வேண்டாமா என்பதைத் தேர்வுசெய்க",
             "size": "விட்செட் எவ்வளவு பெரியது என்பதைக் கட்டுப்படுத்த ச்லைடர்"
           },
@@ -185,38 +133,6 @@
               "change_hour_colour": "மணிநேர உரை நிறத்தை மாற்றவும்",
               "change_minute_colour": "நிமிட உரை நிறத்தை மாற்றவும்",
               "change_second_colour": "இரண்டாவது உரை நிறத்தை மாற்றவும்"
-            },
-            "appearance": {
-              "title": "Appearance",
-              "description": "Customise how the time looks",
-              "font": {
-                "title": "Font",
-                "description": "Change the font used for the time",
-                "custom": "Custom font"
-              },
-              "font_weight": {
-                "title": "Font Weight",
-                "description": "Change the thickness of the time text",
-                "thin": "Thin",
-                "extra_light": "Extra Light",
-                "light": "Light",
-                "normal": "Normal",
-                "medium": "Medium",
-                "semi_bold": "Semi-Bold",
-                "bold": "Bold",
-                "extra_bold": "Extra-Bold"
-              },
-              "font_style": {
-                "title": "Font Style",
-                "description": "Change the style of the time text",
-                "normal": "Normal",
-                "italic": "Italic",
-                "oblique": "Oblique"
-              },
-              "color": {
-                "title": "Text Colour",
-                "description": "Change the colour of the time text"
-              }
             }
           },
           "date": {
@@ -248,16 +164,7 @@
             "author_details": "ஆசிரியர் விவரங்கள்",
             "custom": "தனிப்பயன் மேற்கோள்",
             "custom_subtitle": "உங்கள் சொந்த தனிப்பயன் மேற்கோள்களை அமைக்கவும்",
-            "installed_packs_title": "Installed Quote Packs",
-            "get_more": "Get More",
-            "suggested_packs_title": "Suggested Quote Packs",
-            "suggested_packs_subtitle": "Trending packs you might like",
-            "explore_all": "Explore All",
             "no_quotes": "மேற்கோள்கள் இல்லை",
-            "quote_count": {
-              "singular": "quote",
-              "plural": "quotes"
-            },
             "author": "நூலாசிரியர்",
             "custom_buttons": "பொத்தான்கள்",
             "custom_author": "தனிப்பயன் ஆசிரியர்",
@@ -270,42 +177,6 @@
               "copy": "நகலெடு",
               "tweet": "ட்வீட்",
               "favourite": "பிடித்த"
-            },
-            "frequency": {
-              "title": "Update Frequency",
-              "subtitle": "How often the quote changes"
-            },
-            "appearance": {
-              "title": "Appearance",
-              "description": "Customise how the quote looks",
-              "font": {
-                "title": "Font",
-                "description": "Change the font used for the quote",
-                "custom": "Custom font"
-              },
-              "font_weight": {
-                "title": "Font Weight",
-                "description": "Change the thickness of the quote text",
-                "thin": "Thin",
-                "extra_light": "Extra Light",
-                "light": "Light",
-                "normal": "Normal",
-                "medium": "Medium",
-                "semi_bold": "Semi-Bold",
-                "bold": "Bold",
-                "extra_bold": "Extra-Bold"
-              },
-              "font_style": {
-                "title": "Font Style",
-                "description": "Change the style of the quote text",
-                "normal": "Normal",
-                "italic": "Italic",
-                "oblique": "Oblique"
-              },
-              "color": {
-                "title": "Text Colour",
-                "description": "Change the colour of the quote text"
-              }
             }
           },
           "greeting": {
@@ -326,48 +197,14 @@
             "month": "மாதம்",
             "no_events": "நிகழ்வுகள் இல்லை",
             "no_events_description": "சில நிகழ்வுகளைச் சேர்க்கவும்",
-            "add_event": "நிகழ்வைச் சேர்க்கவும்",
-            "appearance": {
-              "title": "Appearance",
-              "description": "Customise how the greeting looks",
-              "font": {
-                "title": "Font",
-                "description": "Change the font used for the greeting",
-                "custom": "Custom font"
-              },
-              "font_weight": {
-                "title": "Font Weight",
-                "description": "Change the thickness of the greeting text",
-                "thin": "Thin",
-                "extra_light": "Extra Light",
-                "light": "Light",
-                "normal": "Normal",
-                "medium": "Medium",
-                "semi_bold": "Semi-Bold",
-                "bold": "Bold",
-                "extra_bold": "Extra-Bold"
-              },
-              "font_style": {
-                "title": "Font Style",
-                "description": "Change the style of the greeting text",
-                "normal": "Normal",
-                "italic": "Italic",
-                "oblique": "Oblique"
-              },
-              "color": {
-                "title": "Text Colour",
-                "description": "Change the colour of the greeting text"
-              }
-            }
+            "add_event": "நிகழ்வைச் சேர்க்கவும்"
           },
           "background": {
             "title": "பின்னணி",
             "transition": "மங்கலான மாற்றம்",
             "photo_information": "புகைப்பட தகவல்களைக் காட்டு",
             "show_map": "கிடைத்தால் புகைப்படத் தகவல்களில் இருப்பிட வரைபடத்தைக் காட்டு",
-            "map_crosshair": "Use crosshair marker on location map",
             "categories": "வகைகள்",
-            "categories_unavailable": "Categories can't be loaded right now",
             "buttons": {
               "title": "பொத்தான்கள்",
               "view": "அதிகரிக்கவும்",
@@ -407,10 +244,6 @@
               "title": "மூலம்",
               "subtitle": "பின்னணி படங்களை எங்கிருந்து பெறுவது என்பதைத் தேர்ந்தெடுக்கவும்",
               "api": "பின்னணி பநிஇ",
-              "api_title": "API",
-              "api_mue": "Mue",
-              "api_unsplash": "Unsplash",
-              "collection_placeholder": "e.g. 123456, 654321",
               "custom_background": "தனிப்பயன் பின்னணி",
               "custom_colour": "தனிப்பயன் பின்னணி நிறம்",
               "upload": "பதிவேற்றும்",
@@ -420,15 +253,9 @@
               "formats": "கிடைக்கக்கூடிய வடிவங்கள்: {list}",
               "select": "அல்லது தேர்ந்தெடுக்கவும்",
               "add_url": "முகவரி ஐச் சேர்க்கவும்",
-              "image_url": "Image URL",
-              "show_previous": "Show the previous image",
-              "show_next": "Show the next image",
               "disabled": "முடக்கப்பட்டது",
               "loop_video": "லூப் வீடியோ",
               "mute_video": "முடக்கு வீடியோ",
-              "persistent_storage_tooltip": "Request persistent storage to prevent browser from automatically clearing your images",
-              "persistent_storage_granted": "Persistent storage granted - your images are protected from eviction",
-              "persistent_storage_denied": "Persistent storage denied - images may be cleared if storage is low",
               "quality": {
                 "title": "தகுதி",
                 "original": "அசல்",
@@ -438,85 +265,23 @@
               },
               "custom_title": "தனிப்பயன் படங்கள்",
               "custom_description": "உங்கள் உள்ளக கணினியிலிருந்து படங்களைத் தேர்ந்தெடுக்கவும்",
-              "remove": "படத்தை அகற்று",
-              "delete_selected": "Delete {count} Selected",
-              "uploading": "Uploading {current} of {total}...",
-              "images": "images",
-              "tag_images": "Tag Images",
-              "tag_description": "Add {count} images to a folder (optional)",
-              "folder_name": "Folder Name",
-              "folder_placeholder": "Leave empty for no folder",
-              "storage_info": "Storage Information",
-              "storage_description": "Mue uses browser storage to save your custom images. The current limit is approximately 4.85MB for all settings and images combined.",
-              "storage_current": "Current usage: {used} of {total} ({percent}%)",
-              "sort": {
-                "date_newest": "Date Added (Newest)",
-                "date_oldest": "Date Added (Oldest)",
-                "name_asc": "Name (A-Z)",
-                "name_desc": "Name (Z-A)",
-                "size_small": "File Size (Smallest)",
-                "size_large": "File Size (Largest)"
-              },
-              "pack_count": {
-                "singular": "pack",
-                "plural": "packs"
-              },
-              "photo_count": {
-                "singular": "photo",
-                "plural": "photos"
-              },
-              "image_count": {
-                "singular": "image",
-                "plural": "images"
-              },
-              "protect_images": "Protect images",
-              "persistent_storage_error": "Could not request persistent storage",
-              "selected": "{count} selected",
-              "delete": "Delete",
-              "select_all": "Select all",
-              "deselect_all": "Deselect all",
-              "unnamed": "Unnamed",
-              "get_more": "Get more"
+              "remove": "படத்தை அகற்று"
             },
             "display": "காட்சி",
             "display_subtitle": "பின்னணி மற்றும் புகைப்படத் தகவல்கள் எவ்வாறு ஏற்றப்படுகின்றன என்பதை மாற்றவும்",
             "api": "பநிஇ அமைப்புகள்",
-            "api_subtitle": "வெளிப்புற சேவையிலிருந்து (ஏபிஐ) படத்தைப் பெறுவதற்கான விருப்பங்கள்",
-            "frequency": {
-              "title": "Update Frequency",
-              "subtitle": "How often the background changes",
-              "refresh": "Every tab",
-              "minute": "Once a minute",
-              "thirty": "Once every 30 minutes",
-              "hour": "Once an hour",
-              "day": "Once a day"
-            },
-            "installed_packs_title": "Installed Photo Packs",
-            "suggested_packs_title": "Suggested Photo Packs",
-            "suggested_packs_subtitle": "Trending packs you might like",
-            "explore_all": "Explore All",
-            "photo_pack_settings": {
-              "title": "{name} Settings",
-              "refresh_photos": "Refresh Photos",
-              "enabled": "Enabled",
-              "disabled": "Disabled",
-              "incomplete": "Configuration incomplete: {fields}",
-              "required": "{field} is required"
-            }
+            "api_subtitle": "வெளிப்புற சேவையிலிருந்து (ஏபிஐ) படத்தைப் பெறுவதற்கான விருப்பங்கள்"
           },
           "search": {
             "title": "தேடல்",
             "additional": "தேடல் விட்செட் காட்சி மற்றும் செயல்பாட்டிற்கான கூடுதல் விருப்பங்கள்",
             "voice_search": "குரல் தேடல்",
             "dropdown": "கீழ்தோன்றும் தேடல்",
-            "focus": "தாவல் திறந்த மீது கவனம் செலுத்துங்கள்",
-            "chrome_policy_title": "Search Engine Selection Removed",
-            "chrome_policy_warning": "In version 7.2, the ability to choose your search engine within Mue was removed to comply with new Chrome Web Store guidelines. Mue now uses your browser's default search engine. You can change this in Chrome Settings."
+            "focus": "தாவல் திறந்த மீது கவனம் செலுத்துங்கள்"
           },
           "weather": {
             "title": "வானிலை",
             "location": "இடம்",
-            "location_placeholder": "London",
             "auto": "தானி",
             "widget_type": "விட்செட் வகை",
             "temp_format": {
@@ -563,60 +328,7 @@
               "metro": "மெட்ரோ"
             },
             "styling": "ச்டைலிங்",
-            "styling_description": "விரைவான இணைப்புகள் தோற்றத்தைத் தனிப்பயனாக்குங்கள்",
-            "layout": "Layout",
-            "layout_description": "Configure grid layout and organization",
-            "layout_mode": "Layout Mode",
-            "layout_grid": "Grid",
-            "layout_flex": "Flexible",
-            "layout_compact": "Compact",
-            "layout_card": "Card",
-            "grid_columns": "Grid Columns",
-            "grid_rows": "Grid Rows",
-            "grid_columns_auto": "Auto",
-            "appearance_title": "Appearance",
-            "appearance_subtitle": "Customize style and layout of quick links",
-            "display_title": "Display",
-            "display_subtitle": "Configure tooltips and tab behavior",
-            "organization_title": "Organization",
-            "organization_subtitle": "Organize links into groups",
-            "grouping": "Groups",
-            "grouping_description": "Organize quick links into groups",
-            "enable_grouping": "Enable Grouping",
-            "show_group_headers": "Show Group Headers",
-            "collapsible_groups": "Collapsible Groups",
-            "manage_groups": "Manage Groups",
-            "bookmark_sync": "Bookmark Sync",
-            "bookmark_sync_description": "Import and sync browser bookmarks",
-            "bookmark_sync_title": "Bookmark Sync",
-            "bookmark_sync_subtitle": "Automatically sync browser bookmarks to quick links",
-            "bookmark_sync_section_title": "Bookmark Sync",
-            "bookmark_sync_section_subtitle": "Import and sync browser bookmarks",
-            "enable_bookmark_sync": "Enable Bookmark Sync",
-            "sync_direction": "Sync Direction",
-            "import_only": "Import Only",
-            "two_way": "Two-Way Sync",
-            "sync_now": "Sync Now",
-            "manual_sync_title": "Manual Sync",
-            "manual_sync_subtitle": "Manually sync bookmarks now",
-            "sync_bookmarks_button": "Sync Bookmarks",
-            "syncing": "Syncing...",
-            "permission_denied": "Permission denied",
-            "sync_success": "Synced: {imported} imported, {updated} updated, {removed} removed",
-            "sync_error": "Error: {message}",
-            "icon_settings": "Icon Settings",
-            "icon_settings_description": "Configure icon behavior and fallbacks",
-            "custom_icons_enabled": "Allow Custom Icon Uploads",
-            "primary_icon_source": "Primary Icon Source",
-            "icon_type": "Icon Type",
-            "icon_auto": "Auto-detect",
-            "icon_custom_url": "Custom URL",
-            "icon_custom_upload": "Upload Image",
-            "icon_emoji": "Emoji",
-            "icon_letter": "Letter Avatar",
-            "upload_icon": "Upload Icon",
-            "group": "Group",
-            "no_group": "No Group"
+            "styling_description": "விரைவான இணைப்புகள் தோற்றத்தைத் தனிப்பயனாக்குங்கள்"
           },
           "message": {
             "title": "செய்தி",
@@ -656,52 +368,6 @@
               },
               "apps_subtitle": "நீங்கள் பொதுவாகப் பயன்படுத்தப்படும் பிற வலைத்தளங்களின் குறுக்குவழியை உருவாக்கவும்."
             },
-            "widget_font": {
-              "title": "Widget Font",
-              "description": "Change the font used for widgets on the new tab page",
-              "custom": "Custom font",
-              "google": "Import from Google Fonts",
-              "weight": {
-                "title": "Font weight",
-                "thin": "Thin",
-                "extra_light": "Extra Light",
-                "light": "Light",
-                "normal": "Normal",
-                "medium": "Medium",
-                "semi_bold": "Semi-Bold",
-                "bold": "Bold",
-                "extra_bold": "Extra-Bold"
-              },
-              "style": {
-                "title": "Font style",
-                "normal": "Normal",
-                "italic": "Italic",
-                "oblique": "Oblique"
-              }
-            },
-            "settings_font": {
-              "title": "Settings Font",
-              "description": "Change the font used for the settings modal",
-              "custom": "Custom font",
-              "google": "Import from Google Fonts",
-              "weight": {
-                "title": "Font weight",
-                "thin": "Thin",
-                "extra_light": "Extra Light",
-                "light": "Light",
-                "normal": "Normal",
-                "medium": "Medium",
-                "semi_bold": "Semi-Bold",
-                "bold": "Bold",
-                "extra_bold": "Extra-Bold"
-              },
-              "style": {
-                "title": "Font style",
-                "normal": "Normal",
-                "italic": "Italic",
-                "oblique": "Oblique"
-              }
-            },
             "accessibility": {
               "title": "அணுகல்",
               "description": "மியூ வசதியாகவும் அணுகக்கூடியதாகவும் ஆக்குங்கள்",
@@ -718,22 +384,12 @@
             }
           },
           "order": {
-            "title": "விட்செட் ஆர்டர்",
-            "preview": {
-              "date": "Thursday January 1st",
-              "quote": "Never gonna give you up",
-              "author": "Rick Astley",
-              "occupation": "English singer-songwriter"
-            }
+            "title": "விட்செட் ஆர்டர்"
           },
           "advanced": {
             "title": "மேம்பட்ட",
             "offline_mode": "இணைப்பில்லாத பயன்முறை",
             "offline_subtitle": "இயக்கப்பட்டால், நிகழ்நிலை சேவைகளுக்கான அனைத்து கோரிக்கைகளும் முடக்கப்படும்.",
-            "sync": "Sync settings",
-            "sync_subtitle": "Keep your preferences the same in every browser signed in to your account. If settings have already been synced from another device, they replace the ones here.",
-            "marketplace_img_proxy": "Use DuckDuckGo Image Proxy",
-            "marketplace_img_proxy_subtitle": "Proxy marketplace and photo pack images through DuckDuckGo for enhanced privacy. Useful if Imgur is blocked in your region.",
             "data": "தகவல்கள்",
             "data_description": "உங்கள் MUE அமைப்புகளை உங்கள் கணினியில் ஏற்றுமதி செய்யலாமா, ஏற்கனவே உள்ள அமைப்புகள் கோப்பை இறக்குமதி செய்யலாமா அல்லது உங்கள் அமைப்புகளை அவற்றின் இயல்புநிலை மதிப்புகளுக்கு மீட்டமைக்க வேண்டுமா என்பதைத் தேர்வுசெய்க",
             "data_subtitle": "உங்கள் தரவை MUE இல் நிர்வகிக்கவும்.",
@@ -746,25 +402,6 @@
             "customisation": "தனிப்பயனாக்கம்",
             "custom_css": "தனிப்பயன் சிஎச்எச்",
             "custom_css_subtitle": "மியூ ச்டைலிங் அடுக்கு பாணி தாள்கள் (சிஎச்எச்) மூலம் உங்களுக்கு தனிப்பயனாக்கப்பட்டது.",
-            "custom_widget": {
-              "title": "Custom Widget",
-              "subtitle": "Embed your favourite sites or tools directly into Mue with iFrames.",
-              "add": "Add Widget",
-              "new": "New Widget",
-              "edit": "Edit Widget",
-              "name": "Widget Name",
-              "url": "Widget URL",
-              "no_widgets": "No custom widgets",
-              "add_some": "Add some",
-              "render_above": "Render above other widgets",
-              "positions": {
-                "center": "Center (with other widgets)",
-                "top_left": "Top Left",
-                "top_right": "Top Right",
-                "bottom_left": "Bottom Left",
-                "bottom_right": "Bottom Right"
-              }
-            },
             "custom_js": "தனிப்பயன் js",
             "tab_name": "தாவல் பெயர்",
             "tab_name_subtitle": "உங்கள் உலாவியில் தோன்றும் தாவலின் பெயரை மாற்றவும்",
@@ -795,32 +432,6 @@
             "achievement_unlocked": "சாதனை திறக்கப்பட்டது: {name}",
             "unlocked": "{count} திறக்கப்பட்டது",
             "locked": "பூட்டப்பட்டுள்ளது",
-            "level": "Level {level}",
-            "xp_to_next": "{xp} XP until the next level",
-            "level_up": "Level up! You are now level {level}",
-            "streak": "Streak",
-            "streak_days": "{count}-day streak",
-            "streak_best": "Best: {count} days",
-            "activity": "Activity",
-            "activity_chart": "Tabs opened by hour of the day",
-            "activity_hour": "{hour}:00, {count} events",
-            "xp_earned": "XP earned",
-            "total_xp": "Total XP",
-            "ranges": {
-              "today": "Today",
-              "yesterday": "Yesterday",
-              "week": "Week",
-              "month": "Month",
-              "year": "Year"
-            },
-            "sessions": {
-              "title": "Sessions",
-              "start": "Started",
-              "duration": "Duration",
-              "events": "Events",
-              "xp": "XP gained",
-              "empty": "No sessions recorded yet"
-            },
             "clear_modal": {
               "question": "உங்கள் புள்ளிவிவரங்களை அழிக்க விரும்புகிறீர்களா?",
               "information": "இது அனைத்து சாதனைகள் மற்றும் பயன்பாட்டு புள்ளிவிவரங்களை அழிக்கும்."
@@ -829,27 +440,15 @@
           "experimental": {
             "title": "சோதனை",
             "warning": "இந்த அமைப்புகள் முழுமையாக சோதிக்கப்படவில்லை/செயல்படுத்தப்படவில்லை மற்றும் சரியாக வேலை செய்யாது!",
-            "developer": "உருவாக்குநர்",
-            "debug_hotkey": "Debug hotkey (Ctrl + #)",
-            "debug_timeout": "Debug timeout",
-            "normal_toast": "Normal Toast",
-            "achievement_toast": "Achievement Unlocked Toast",
-            "toast_success": "Toasted successfully",
-            "clear_localstorage": "Clear LocalStorage",
-            "data_section": "Data"
+            "developer": "உருவாக்குநர்"
           },
           "language": {
             "title": "மொழி",
-            "quote": "மேற்கோள் மொழி",
-            "search": "Search languages...",
-            "current": "Current",
-            "use_system": "Use system language",
-            "locale_formatting": "Format numbers for your language"
+            "quote": "மேற்கோள் மொழி"
           },
           "changelog": {
             "title": "பதிவை மாற்றவும்",
-            "by": "எழுதியவர் {author}",
-            "iframe_title": "Changelog"
+            "by": "எழுதியவர் {author}"
           },
           "about": {
             "title": "பற்றி",
@@ -877,30 +476,16 @@
             "supporters": "ஆதரவாளர்கள்",
             "no_supporters": "தற்போது MUE ஆதரவாளர்கள் இல்லை",
             "photographers": "புகைப்படக் கலைஞர்கள்",
-            "curators": "கூடுதல் படைப்பாளிகள்",
-            "social": {
-              "email": "Email",
-              "twitter": "X (Twitter)",
-              "discord": "Discord"
-            },
-            "license": "Licensed under the BSD-3-Clause License",
-            "copyright": "Copyright {startYear}-{currentYear}",
-            "authors": "The Mue Authors",
-            "image_count": "{count} images"
+            "curators": "கூடுதல் படைப்பாளிகள்"
           }
         },
         "buttons": {
           "reset": "மீட்டமை",
-          "default": "Default",
           "import": "இறக்குமதி",
-          "export": "ஏற்றுமதி",
-          "cancel": "Cancel",
-          "continue": "Continue",
-          "close": "Close"
+          "export": "ஏற்றுமதி"
         }
       },
       "marketplace": {
-        "title": "Marketplace",
         "by": "எழுதியவர் {author}",
         "all": "அனைத்தும்",
         "photo_packs": "புகைப்பட பொதிகள்",
@@ -921,9 +506,6 @@
           "title": "காலி",
           "description": "துணை நிரல்கள் எதுவும் நிறுவப்படவில்லை"
         },
-        "get_some": "Get Some",
-        "remove_all": "Remove all addons",
-        "recently_updated": "Recently Updated",
         "sideload": {
           "title": "பக்கவாட்டு",
           "description": "உங்கள் கணினியிலிருந்து சந்தையில் இல்லாத ஒரு மியூ துணை நிரலை நிறுவவும்",
@@ -939,17 +521,12 @@
         "sort": {
           "title": "வரிசைப்படுத்து",
           "newest": "நிறுவப்பட்டது (புதியது)",
-          "a_z": "அகரவரிசை (A-Z)",
-          "recently_updated": "Recently Updated"
+          "a_z": "அகரவரிசை (A-Z)"
         }
       }
     },
     "welcome": {
       "sections": {
-        "intro": {
-          "name_label": "So, what should we call you?",
-          "name_placeholder": "Name"
-        },
         "privacy": {
           "links": {
             "privacy_policy": "தனியுரிமைக் கொள்கை"
@@ -958,9 +535,7 @@
       },
       "buttons": {
         "preview": "முன்னோட்டம்",
-        "close": "மூடு",
-        "continue": "Continue",
-        "skip": "Skip"
+        "close": "மூடு"
       },
       "preview": {
         "description": "நீங்கள் தற்போது முன்னோட்ட பயன்முறையில் இருக்கிறீர்கள். இந்த தாவலை மூடுவதற்கு அமைப்புகள் மீட்டமைக்கப்படும்.",
@@ -968,71 +543,8 @@
       }
     },
     "share": {
-      "copy_link": "இணைப்பை நகலெடுக்கவும்",
-      "item_type": {
-        "image": "this image",
-        "quote": "this quote",
-        "marketplace_item": "this marketplace item"
-      },
-      "social": {
-        "twitter": "X (Twitter)",
-        "facebook": "Facebook",
-        "email": "Email",
-        "wechat": "WeChat",
-        "qq": "Tencent QQ"
-      },
-      "twitter_message": "Check out {name} on @getmue",
-      "email_subject": "Check out this on Mue!",
-      "email_body": "{name} on Mue: {url}"
+      "copy_link": "இணைப்பை நகலெடுக்கவும்"
     }
-  },
-  "common": {
-    "navigation": {
-      "back": "Back",
-      "forward": "Forward",
-      "navigate_back": "Navigate back",
-      "navigate_forward": "Navigate forward",
-      "navigate_to": "Navigate to {item}",
-      "breadcrumb_navigation": "Breadcrumb navigation"
-    },
-    "actions": {
-      "edit": "Edit",
-      "remove": "Remove",
-      "close": "Close",
-      "send": "Send"
-    },
-    "alt_text": {
-      "preview": "Preview",
-      "location": "Location",
-      "screenshot": "Screenshot",
-      "logo": "Logo",
-      "example_setup": "Example Mue setup",
-      "welcome": {
-        "celebration": "Celebration icon",
-        "around_the_world": "Around the world icon",
-        "add_files": "Add files icon",
-        "dark_mode": "Dark mode icon",
-        "making_art": "Making art icon",
-        "private_data": "Private data icon",
-        "upgrade": "Upgrade icon"
-      }
-    },
-    "add_translation": "Add translation",
-    "above_widgets": "Above widgets",
-    "view_mode": {
-      "grid": "Grid view",
-      "list": "List view"
-    },
-    "search_label": "Search",
-    "microphone_search": "Microphone Search"
-  },
-  "error_boundary": {
-    "title": "A critical error has occurred",
-    "message": "The new tab page could not be loaded. Please uninstall the extension and try again.",
-    "report_button": "Report Issue",
-    "sent_successfully": "Sent Successfully",
-    "support_discord": "Support Discord",
-    "details": "Error details"
   },
   "toasts": {
     "quote": "மேற்கோள் நகலெடுக்கப்பட்டது",
@@ -1044,11 +556,7 @@
     "error": "ஏதோ தவறு நடந்தது",
     "imported": "வெற்றிகரமாக இறக்குமதி செய்யப்பட்டது",
     "no_storage": "போதுமான சேமிப்பு இல்லை",
-    "quote_pack_only_one": "Cannot remove the only remaining quote pack",
     "link_copied": "இணைப்பு நகலெடுக்கப்பட்டது",
-    "stats_reset": "புள்ளிவிவரங்கள் மீட்டமைக்கப்படுகின்றன",
-    "enabled": "Pack enabled",
-    "disabled": "Pack disabled",
-    "uninstalled_all": "Removed all addons"
+    "stats_reset": "புள்ளிவிவரங்கள் மீட்டமைக்கப்படுகின்றன"
   }
 }

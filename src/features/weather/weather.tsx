@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import variables from '@/config/variables';
-import { useT } from '@/lib/i18n/translation-context';
+import { useLanguage, useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import { formatNumber } from '@/utils/format-number';
 import {
@@ -17,6 +16,7 @@ import { WeatherSkeleton } from '@/features/weather/components/weather-skeleton'
 
 export function WeatherWidget() {
   const t = useT();
+  const language = useLanguage();
   const storedLocation = useSetting('location');
   const format = useSetting('tempformat');
   const type = useSetting('weatherType');
@@ -38,7 +38,7 @@ export function WeatherWidget() {
 
   const { value } = result;
   const temperature = (kelvin: number) =>
-    `${formatNumber(convertTemperature(kelvin, format))}${temperatureSymbol(format, variables.languagecode || 'en_GB')}`;
+    `${formatNumber(convertTemperature(kelvin, format))}${temperatureSymbol(format, language)}`;
   const style = { fontSize: `${zoom / 100}em` };
   const shell =
     'weather glass absolute right-4 bottom-4 flex cursor-[initial] flex-col select-none animate-in fade-in duration-1000';

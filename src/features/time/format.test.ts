@@ -48,25 +48,25 @@ describe('date', () => {
   const day = at('2026-03-07T10:00');
 
   it('formats short dates in every order and separator', () => {
-    expect(dateText(day, short, 'en_GB')).toBe('07.03.2026');
-    expect(dateText(day, { ...short, datezero: false }, 'en_GB')).toBe('7.3.2026');
-    expect(dateText(day, { ...short, dateFormat: 'MDY', shortFormat: 'slashes' }, 'en_GB')).toBe(
+    expect(dateText(day, short, 'en-GB')).toBe('07.03.2026');
+    expect(dateText(day, { ...short, datezero: false }, 'en-GB')).toBe('7.3.2026');
+    expect(dateText(day, { ...short, dateFormat: 'MDY', shortFormat: 'slashes' }, 'en-GB')).toBe(
       '03/07/2026',
     );
-    expect(dateText(day, { ...short, dateFormat: 'YMD', shortFormat: 'gaps' }, 'en_GB')).toBe(
+    expect(dateText(day, { ...short, dateFormat: 'YMD', shortFormat: 'gaps' }, 'en-GB')).toBe(
       '2026 - 03 - 07',
     );
-    expect(dateText(day, { ...short, shortFormat: 'dash' }, 'en_GB')).toBe('07-03-2026');
+    expect(dateText(day, { ...short, shortFormat: 'dash' }, 'en-GB')).toBe('07-03-2026');
   });
 
   it('formats long dates', () => {
     const long = { ...short, dateType: 'long' };
-    expect(dateText(day, long, 'en_GB')).toBe('7 March 2026');
-    expect(dateText(day, { ...long, datenth: true, dayofweek: true }, 'en_GB')).toBe(
+    expect(dateText(day, long, 'en-GB')).toBe('7 March 2026');
+    expect(dateText(day, { ...long, datenth: true, dayofweek: true }, 'en-GB')).toBe(
       '7th March 2026, Saturday',
     );
-    expect(dateText(day, { ...long, longFormat: 'MDY' }, 'en_GB')).toBe('March 7, 2026');
-    expect(dateText(day, { ...long, longFormat: 'YMD' }, 'en_GB')).toBe('2026 March 7');
+    expect(dateText(day, { ...long, longFormat: 'MDY' }, 'en-GB')).toBe('March 7, 2026');
+    expect(dateText(day, { ...long, longFormat: 'YMD' }, 'en-GB')).toBe('2026 March 7');
   });
 
   it('numbers ISO weeks', () => {

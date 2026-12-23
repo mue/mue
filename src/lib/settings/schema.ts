@@ -76,7 +76,7 @@ export const schema = {
   statsData: json<StatsData>({}),
   statsProgress: json<Partial<StatsProgress>>({}),
   achievements: json<string[]>([]),
-  language: str('en_GB'),
+  language: str('en-GB'),
   achievementTimestamps: json<Record<string, number>>({}),
   localeFormatting: bool(true),
   offlineMode: bool(false),

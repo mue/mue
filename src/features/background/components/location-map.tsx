@@ -2,7 +2,7 @@ import maplibregl, { type LngLatBoundsLike } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { useEffect, useRef, useState } from 'react';
 import variables from '@/config/variables';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { mapContainer, mapSection } from '@/features/background/components/map-classes';
 import { getRawSetting } from '@/lib/settings';
 

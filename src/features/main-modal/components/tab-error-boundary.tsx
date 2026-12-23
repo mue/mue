@@ -2,10 +2,8 @@ import { captureException } from '@sentry/react';
 import { Component, useState, type ReactNode } from 'react';
 import { MdErrorOutline, MdRefresh } from 'react-icons/md';
 import { Button } from '@/components/ui/button';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { emptyItems, emptyNewMessage, subtitleStyle, titleStyle } from '@/components/classes';
-
-const section = 'modals.main.error_boundary';
 
 function Fallback({ error }: { error: unknown }) {
   const t = useT();
@@ -15,16 +13,16 @@ function Fallback({ error }: { error: unknown }) {
     <div className={emptyItems}>
       <div className={emptyNewMessage}>
         <MdErrorOutline />
-        <span className={titleStyle}>{t(`${section}.title`)}</span>
-        <span className={subtitleStyle}>{t(`${section}.message`)}</span>
+        <span className={titleStyle}>{t('modals.main.error_boundary.title')}</span>
+        <span className={subtitleStyle}>{t('modals.main.error_boundary.message')}</span>
         <div className="flex flex-row items-center gap-[30px]">
           {reported ? (
-            <span className={subtitleStyle}>{t(`${section}.sent`)}</span>
+            <span className={subtitleStyle}>{t('modals.main.error_boundary.sent')}</span>
           ) : (
             <Button
               type="settings"
               icon={<MdErrorOutline />}
-              label={t(`${section}.report_error`)}
+              label={t('modals.main.error_boundary.report_error')}
               onClick={() => {
                 captureException(error);
                 setReported(true);
@@ -34,7 +32,7 @@ function Fallback({ error }: { error: unknown }) {
           <Button
             type="settings"
             icon={<MdRefresh />}
-            label={t(`${section}.refresh`)}
+            label={t('modals.main.error_boundary.refresh')}
             onClick={() => window.location.reload()}
           />
         </div>

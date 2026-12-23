@@ -3,7 +3,7 @@ import { MdCheck, MdClose, MdWidgets } from 'react-icons/md';
 import { cn } from 'cn';
 import { Button } from '@/components/ui/button';
 import { Hint } from '@/components/ui/hint';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import type { CustomWidget } from '@/features/widgets/custom-widget-list';
 import {
   addModal,
@@ -14,8 +14,14 @@ import {
   titleStyle,
 } from '@/components/classes';
 
-const section = 'modals.main.settings.sections.advanced.custom_widget';
-const places = ['center', 'top-left', 'top-right', 'bottom-left', 'bottom-right'];
+export const POSITION_KEYS = {
+  center: 'center',
+  'top-left': 'top_left',
+  'top-right': 'top_right',
+  'bottom-left': 'bottom_left',
+  'bottom-right': 'bottom_right',
+} as const;
+const places = Object.keys(POSITION_KEYS) as (keyof typeof POSITION_KEYS)[];
 const singleLine = (value: string) => value.replace(/(\r\n|\n|\r)/gm, '');
 
 export type WidgetFields = Pick<CustomWidget, 'name' | 'url' | 'position' | 'renderAbove'>;
@@ -40,7 +46,11 @@ export function AddWidgetModal({ error, editing, onSave, onClose }: Props) {
   return (
     <div className={cn(addModal, 'w-[600px] max-w-[90vw]')}>
       <div className={modalHeader}>
-        <span className={titleStyle}>{t(`${section}.${editing ? 'edit' : 'new'}`)}</span>
+        <span className={titleStyle}>
+          {editing
+            ? t('modals.main.settings.sections.advanced.custom_widget.edit')
+            : t('modals.main.settings.sections.advanced.custom_widget.new')}
+        </span>
         <Hint label={t('modals.main.settings.buttons.close')}>
           <div className="relative grid">
             <button
@@ -62,8 +72,8 @@ export function AddWidgetModal({ error, editing, onSave, onClose }: Props) {
           <input
             type="text"
             className={field}
-            placeholder={t(`${section}.name`)}
-            aria-label={t(`${section}.name`)}
+            placeholder={t('modals.main.settings.sections.advanced.custom_widget.name')}
+            aria-label={t('modals.main.settings.sections.advanced.custom_widget.name')}
             value={name}
             onChange={(event) => setName(singleLine(event.target.value))}
           />
@@ -72,8 +82,8 @@ export function AddWidgetModal({ error, editing, onSave, onClose }: Props) {
           <input
             type="text"
             className={field}
-            placeholder={t(`${section}.url`)}
-            aria-label={t(`${section}.url`)}
+            placeholder={t('modals.main.settings.sections.advanced.custom_widget.url')}
+            aria-label={t('modals.main.settings.sections.advanced.custom_widget.url')}
             value={url}
             onChange={(event) => setUrl(singleLine(event.target.value))}
           />
@@ -86,7 +96,9 @@ export function AddWidgetModal({ error, editing, onSave, onClose }: Props) {
           >
             {places.map((place) => (
               <option key={place} value={place}>
-                {t(`${section}.positions.${place.replace('-', '_')}`)}
+                {t(
+                  `modals.main.settings.sections.advanced.custom_widget.positions.${POSITION_KEYS[place]}`,
+                )}
               </option>
             ))}
           </select>
@@ -94,7 +106,7 @@ export function AddWidgetModal({ error, editing, onSave, onClose }: Props) {
         <div className="col-span-2 flex flex-col gap-2">
           <label className="group relative flex w-full cursor-pointer items-center justify-between py-2">
             <span className="pointer-events-none flex-1 text-[1rem] text-glass-foreground transition-colors duration-200 group-hover:text-[#ff5c25]">
-              {t(`${section}.render_above`)}
+              {t('modals.main.settings.sections.advanced.custom_widget.render_above')}
             </span>
             <input
               type="checkbox"
@@ -119,7 +131,11 @@ export function AddWidgetModal({ error, editing, onSave, onClose }: Props) {
           type="settings"
           onClick={() => onSave({ name, url, position, renderAbove })}
           icon={<MdWidgets />}
-          label={t(`${section}.${editing ? 'edit_button' : 'add'}`)}
+          label={
+            editing
+              ? t('modals.main.settings.sections.advanced.custom_widget.edit')
+              : t('modals.main.settings.sections.advanced.custom_widget.add')
+          }
         />
       </div>
     </div>

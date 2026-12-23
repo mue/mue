@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { MdCropFree } from 'react-icons/md';
 import variables from '@/config/variables';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { getSetting } from '@/lib/settings';
 import { NavbarButton } from '@/features/navbar/components/navbar-button';
 

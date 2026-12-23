@@ -2,7 +2,7 @@ import { MdExplore } from 'react-icons/md';
 import { Button } from '@/components/ui/button';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Action, Content, Row } from '@/components/settings/settings-item';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { Items } from '@/features/marketplace/components/items';
 import { SuggestedPacks } from '@/features/marketplace/components/suggested-packs';
 import { sourceItems } from '@/features/background/options/sections/items';
@@ -14,8 +14,6 @@ export type PhotoPack = {
   api_enabled?: boolean;
   photos?: unknown[];
 };
-
-const background = 'modals.main.settings.sections.background';
 
 type Props = {
   backgroundType: string;
@@ -40,8 +38,6 @@ export function SourceSection({
 }: Props) {
   const t = useT();
   const showPacks = backgroundType === 'photo_pack' && marketplaceEnabled && packs.length > 0;
-  const count = (amount: number, key: string) =>
-    `${amount} ${t(`${background}.source.${key}.${amount === 1 ? 'singular' : 'plural'}`)}`;
 
   return (
     <>
@@ -51,12 +47,12 @@ export function SourceSection({
         }
       >
         <Content
-          title={t(`${background}.source.title`)}
-          subtitle={t(`${background}.source.subtitle`)}
+          title={t('modals.main.settings.sections.background.source.title')}
+          subtitle={t('modals.main.settings.sections.background.source.subtitle')}
         />
         <Action>
           <Dropdown
-            label={t(`${background}.type.title`)}
+            label={t('modals.main.settings.sections.background.type.title')}
             name="backgroundType"
             onChange={onTypeChange}
             items={sourceItems(t, marketplaceEnabled)}
@@ -67,15 +63,15 @@ export function SourceSection({
         <>
           <Row final>
             <Content
-              title={t(`${background}.installed_packs_title`)}
-              subtitle={`${count(packs.length, 'pack_count')} • ${count(photoCount, 'photo_count')}`}
+              title={t('modals.main.settings.sections.background.installed_packs_title')}
+              subtitle={`${t('modals.main.settings.sections.background.source.pack_count', { count: packs.length })} • ${t('modals.main.settings.sections.background.source.photo_count', { count: photoCount })}`}
             />
             <Action>
               <Button
                 type="settings"
                 onClick={onGetMore}
                 icon={<MdExplore />}
-                label={t(`${background}.source.get_more`)}
+                label={t('modals.main.settings.sections.background.source.get_more')}
               />
             </Action>
           </Row>

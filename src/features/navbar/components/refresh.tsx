@@ -1,5 +1,5 @@
 import { MdRefresh } from 'react-icons/md';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import { NavbarButton } from '@/features/navbar/components/navbar-button';
 import { requestNewBackground, requestNewQuote } from '@/lib/ui';
@@ -25,7 +25,7 @@ export function Refresh() {
       : option === 'quote'
         ? quote
         : option === 'quotebackground'
-          ? new Intl.ListFormat(language.replace(/_/g, '-') || 'en-GB', {
+          ? new Intl.ListFormat(language, {
               style: 'long',
               type: 'conjunction',
             }).format([quote, background])

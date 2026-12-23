@@ -1,6 +1,6 @@
 import { MdOutlineApps, MdPlaylistRemove } from 'react-icons/md';
 import { SmartIcon } from '@/components/ui/smart-icon';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import { Hint } from '@/components/ui/hint';
 import { NavbarPopup, PopupTitle } from '@/features/navbar/components/navbar-popup';

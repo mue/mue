@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { cn } from 'cn';
 import { Slider } from '@/components/settings/controls/slider';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { useRawSetting } from '@/lib/settings';
 import values from '@/config/slider-values.json';
 import { Action, Content, Row } from '@/components/settings/settings-item';

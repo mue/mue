@@ -1,9 +1,5 @@
 {
   "tabname": "Nueva pestaña",
-  "branding": {
-    "name": "Mue",
-    "author": "The Mue Authors"
-  },
   "widgets": {
     "greeting": {
       "morning": "Buenos días",
@@ -26,8 +22,6 @@
       "resolution": "Resolución",
       "source": "Fuente",
       "category": "Categoría",
-      "color": "Color",
-      "pack": "Pack",
       "exclude": "No mostrar de nuevo",
       "exclude_confirm": "¿Estás seguro de que no quieres volver a ver esta imagen?\nNota: si no te gustan las imágenes de \"{category}\", puedes anular la selección de la categoría en la configuración de la fuente de fondo.",
       "confirm": "Confirmar"
@@ -37,28 +31,16 @@
       "new": "Nuevo enlace",
       "edit": "Modificar el enlace",
       "name": "Nombre",
-      "url": "URL",
       "icon": "Icono (opcional)",
       "add": "Añadir",
       "name_error": "Debe indicar el nombre",
-      "url_error": "Debe indicar la URL",
-      "suggested": "Suggested: {name}",
-      "name_placeholder": "Enter link name (optional)",
-      "url_placeholder": "example.com",
-      "icon_url_placeholder": "https://example.com/icon.png",
-      "icon_type_label": "Icon Type",
-      "icon_type_auto": "Auto-detect Icon",
-      "icon_type_custom_url": "Custom Icon URL",
-      "icon_type_upload": "Upload Icon",
-      "icon_type_emoji": "Emoji",
-      "icon_type_letter": "Letter Avatar"
+      "url_error": "Debe indicar la URL"
     },
     "date": {
       "week": "Semana"
     },
     "weather": {
       "not_found": "No encontrado",
-      "fetch_error": "Weather unavailable",
       "meters": "{amount} metros",
       "extra_information": "Información adicional",
       "feels_like": "Parece que {amount}"
@@ -68,26 +50,7 @@
       "share": "Compartir",
       "copy": "Copiar",
       "favourite": "Favorito",
-      "unfavourite": "No favorito",
-      "info": {
-        "title": "Quote Information",
-        "warning": "The author's image, occupation and wikipedia page are automatically sourced from Wikipedia and Wikidata and may not always be accurate.",
-        "type": "Type",
-        "original_author": "Original Author",
-        "source": "Source",
-        "occupation": "Occupation",
-        "wikipedia": "Wikipedia",
-        "view_article": "View Article",
-        "source_offline": "Offline Mode",
-        "source_custom": "Custom Quote",
-        "source_pack": "Quote Pack",
-        "source_unknown": "Unknown",
-        "type_offline": "Offline",
-        "type_custom": "Custom",
-        "type_pack": "Quote Pack",
-        "type_unknown": "Unknown"
-      },
-      "author_info_aria": "Learn about the author of the quote."
+      "unfavourite": "No favorito"
     },
     "navbar": {
       "tooltips": {
@@ -95,15 +58,12 @@
       },
       "notes": {
         "title": "Notas",
-        "placeholder": "Escribe aquí",
-        "export_filename": "mue-notes.txt"
+        "placeholder": "Escribe aquí"
       },
       "todo": {
         "title": "Tareas",
-        "pin": "Pin",
         "add": "Añadir",
-        "no_todos": "Sin tareas",
-        "done": "Done"
+        "no_todos": "Sin tareas"
       },
       "apps": {
         "title": "Aplicaciones",
@@ -121,12 +81,7 @@
         "library": "Addons",
         "discover": "Tienda"
       },
-      "sidebar": {
-        "collapse": "Collapse sidebar",
-        "expand": "Expand sidebar"
-      },
       "error_boundary": {
-        "title": "Error",
         "message": "No se ha podido cargar este componente de Mue",
         "report_error": "Enviar informe de error",
         "sent": "¡Enviado!",
@@ -135,13 +90,6 @@
       "settings": {
         "enabled": "Activado",
         "additional_settings": "Ajustes adicionales",
-        "slider": {
-          "edit": "Edit value for {title}"
-        },
-        "select_options": "Select options...",
-        "select_date": "Select Date",
-        "previous_month": "Previous month",
-        "next_month": "Next month",
         "reminder": {
           "title": "AVISO",
           "message": "Para que se produzcan todos los cambios hay que recargar la página."
@@ -149,10 +97,7 @@
         "sections": {
           "header": {
             "more_info": "Más información",
-            "hide": "Hide",
-            "show": "Show",
             "report_issue": "Informar del problema",
-            "preview": "Preview",
             "enabled": "Elija si desea mostrar o no este widget",
             "size": "Control del deslizamiento para controlar el tamaño del widget"
           },
@@ -162,7 +107,6 @@
             "type": "Tipo",
             "type_subtitle": "Elija si desea mostrar la hora en formato digital, formato analógico o un porcentaje de finalización del día",
             "digital": {
-              "title": "Digital",
               "subtitle": "Cambiar el aspecto del reloj digital",
               "seconds": "Segundos",
               "twentyfourhour": "24 Horas",
@@ -183,40 +127,7 @@
             "vertical_clock": {
               "title": "Reloj en vertical",
               "change_hour_colour": "Cambiar el color de las horas",
-              "change_minute_colour": "Cambiar el color de los minutos",
-              "change_second_colour": "Change second text colour"
-            },
-            "appearance": {
-              "title": "Appearance",
-              "description": "Customise how the time looks",
-              "font": {
-                "title": "Font",
-                "description": "Change the font used for the time",
-                "custom": "Custom font"
-              },
-              "font_weight": {
-                "title": "Font Weight",
-                "description": "Change the thickness of the time text",
-                "thin": "Thin",
-                "extra_light": "Extra Light",
-                "light": "Light",
-                "normal": "Normal",
-                "medium": "Medium",
-                "semi_bold": "Semi-Bold",
-                "bold": "Bold",
-                "extra_bold": "Extra-Bold"
-              },
-              "font_style": {
-                "title": "Font Style",
-                "description": "Change the style of the time text",
-                "normal": "Normal",
-                "italic": "Italic",
-                "oblique": "Oblique"
-              },
-              "color": {
-                "title": "Text Colour",
-                "description": "Change the colour of the time text"
-              }
+              "change_minute_colour": "Cambiar el color de los minutos"
             }
           },
           "date": {
@@ -228,17 +139,6 @@
               "short": "Corto",
               "long": "Largo",
               "subtitle": "Visualización de la fecha en formato largo o corto"
-            },
-            "type_settings": "Display settings and format for the selected date type",
-            "short_date": "Short date",
-            "short_format": "Short format",
-            "long_format": "Long format",
-            "short_separator": {
-              "title": "Short separator",
-              "dots": "Dots",
-              "dash": "Dash",
-              "gaps": "Gaps",
-              "slashes": "Slashes"
             }
           },
           "quote": {
@@ -248,16 +148,7 @@
             "author_details": "Detalles del autor",
             "custom": "Cita personalizada",
             "custom_subtitle": "Establece tus propias cotizaciones personalizados",
-            "installed_packs_title": "Installed Quote Packs",
-            "get_more": "Get More",
-            "suggested_packs_title": "Suggested Quote Packs",
-            "suggested_packs_subtitle": "Trending packs you might like",
-            "explore_all": "Explore All",
             "no_quotes": "Sin comillas",
-            "quote_count": {
-              "singular": "quote",
-              "plural": "quotes"
-            },
             "author": "Autor",
             "custom_buttons": "Botones",
             "custom_author": "Autor personalizado",
@@ -270,104 +161,25 @@
               "copy": "Botón de copiar",
               "tweet": "Botón de Tweet",
               "favourite": "Botón de favoritos"
-            },
-            "frequency": {
-              "title": "Update Frequency",
-              "subtitle": "How often the quote changes"
-            },
-            "appearance": {
-              "title": "Appearance",
-              "description": "Customise how the quote looks",
-              "font": {
-                "title": "Font",
-                "description": "Change the font used for the quote",
-                "custom": "Custom font"
-              },
-              "font_weight": {
-                "title": "Font Weight",
-                "description": "Change the thickness of the quote text",
-                "thin": "Thin",
-                "extra_light": "Extra Light",
-                "light": "Light",
-                "normal": "Normal",
-                "medium": "Medium",
-                "semi_bold": "Semi-Bold",
-                "bold": "Bold",
-                "extra_bold": "Extra-Bold"
-              },
-              "font_style": {
-                "title": "Font Style",
-                "description": "Change the style of the quote text",
-                "normal": "Normal",
-                "italic": "Italic",
-                "oblique": "Oblique"
-              },
-              "color": {
-                "title": "Text Colour",
-                "description": "Change the colour of the quote text"
-              }
             }
           },
           "greeting": {
             "title": "Saludo",
             "events": "Eventos",
-            "events_description": "Control events on Mue such as birthdays.",
-            "enable_events": "Show messages on special days",
             "default": "Mensaje del saludo por defecto",
             "name": "Nombre para el saludo",
             "birthday": "Cumpleaños",
             "birthday_subtitle": "Mostrar un mensaje de Feliz Cumpleaños cuando sea su cumpleaños",
             "birthday_age": "Edad de cumpleaños",
             "birthday_date": "Fecha de cumpleaños",
-            "additional": "Ajustes para la visualización del saludo",
-            "custom": "Custom events",
-            "event_name": "Event Name",
-            "day": "Day",
-            "month": "Month",
-            "no_events": "No Events",
-            "no_events_description": "Add Some Events",
-            "add_event": "Add Event",
-            "appearance": {
-              "title": "Appearance",
-              "description": "Customise how the greeting looks",
-              "font": {
-                "title": "Font",
-                "description": "Change the font used for the greeting",
-                "custom": "Custom font"
-              },
-              "font_weight": {
-                "title": "Font Weight",
-                "description": "Change the thickness of the greeting text",
-                "thin": "Thin",
-                "extra_light": "Extra Light",
-                "light": "Light",
-                "normal": "Normal",
-                "medium": "Medium",
-                "semi_bold": "Semi-Bold",
-                "bold": "Bold",
-                "extra_bold": "Extra-Bold"
-              },
-              "font_style": {
-                "title": "Font Style",
-                "description": "Change the style of the greeting text",
-                "normal": "Normal",
-                "italic": "Italic",
-                "oblique": "Oblique"
-              },
-              "color": {
-                "title": "Text Colour",
-                "description": "Change the colour of the greeting text"
-              }
-            }
+            "additional": "Ajustes para la visualización del saludo"
           },
           "background": {
             "title": "Fondo",
             "transition": "Transición fade-in",
             "photo_information": "Ver información de la foto",
             "show_map": "Mostrar el mapa de la ubicación en la información de la foto si está disponible",
-            "map_crosshair": "Use crosshair marker on location map",
             "categories": "Categorías",
-            "categories_unavailable": "Categories can't be loaded right now",
             "buttons": {
               "title": "Botones",
               "view": "Ver",
@@ -383,7 +195,6 @@
                 "title": "Filtros del fondo",
                 "amount": "Cantidad del filtro",
                 "grayscale": "Escala de grises",
-                "sepia": "Sepia",
                 "invert": "Invertir",
                 "saturate": "Saturar",
                 "contrast": "Contraste"
@@ -391,26 +202,15 @@
             },
             "type": {
               "title": "Tipo",
-              "api": "API",
               "custom_image": "Imagen personalizada",
               "custom_colour": "Color/degradado personalizado",
               "random_colour": "Color aleatorio",
               "random_gradient": "Degradado aleatorio"
             },
-            "unsplash": {
-              "title": "Unsplash Collection(s)",
-              "subtitle": "Select the collection(s) you want to use for your background",
-              "id": "Collection ID(s)",
-              "id_subtitle": "Enter a comma separated list of Unsplash IDs"
-            },
             "source": {
               "title": "Fuente",
               "subtitle": "Seleccione de dónde obtener las imágenes de fondo",
               "api": "API de fondos",
-              "api_title": "API",
-              "api_mue": "Mue",
-              "api_unsplash": "Unsplash",
-              "collection_placeholder": "e.g. 123456, 654321",
               "custom_background": "Fondo personalizado",
               "custom_colour": "Color del fondo personalizado",
               "upload": "Subir",
@@ -420,89 +220,23 @@
               "formats": "Formatos disponibles: {list}",
               "select": "O seleccionar",
               "add_url": "Añadir URL",
-              "image_url": "Image URL",
-              "show_previous": "Show the previous image",
-              "show_next": "Show the next image",
               "disabled": "Desactivado",
               "loop_video": "Vídeo en bucle",
               "mute_video": "Silenciar video",
-              "persistent_storage_tooltip": "Request persistent storage to prevent browser from automatically clearing your images",
-              "persistent_storage_granted": "Persistent storage granted - your images are protected from eviction",
-              "persistent_storage_denied": "Persistent storage denied - images may be cleared if storage is low",
               "quality": {
                 "title": "Calidad",
-                "original": "Original",
                 "high": "Calidad alta",
                 "normal": "Calidad normal",
                 "datasaver": "Ahorro de datos"
               },
               "custom_title": "Imágenes personalizadas",
               "custom_description": "Selecciona imágenes de tu ordenador",
-              "remove": "Eliminar imagen",
-              "delete_selected": "Delete {count} Selected",
-              "uploading": "Uploading {current} of {total}...",
-              "images": "images",
-              "tag_images": "Tag Images",
-              "tag_description": "Add {count} images to a folder (optional)",
-              "folder_name": "Folder Name",
-              "folder_placeholder": "Leave empty for no folder",
-              "storage_info": "Storage Information",
-              "storage_description": "Mue uses browser storage to save your custom images. The current limit is approximately 4.85MB for all settings and images combined.",
-              "storage_current": "Current usage: {used} of {total} ({percent}%)",
-              "sort": {
-                "date_newest": "Date Added (Newest)",
-                "date_oldest": "Date Added (Oldest)",
-                "name_asc": "Name (A-Z)",
-                "name_desc": "Name (Z-A)",
-                "size_small": "File Size (Smallest)",
-                "size_large": "File Size (Largest)"
-              },
-              "pack_count": {
-                "singular": "pack",
-                "plural": "packs"
-              },
-              "photo_count": {
-                "singular": "photo",
-                "plural": "photos"
-              },
-              "image_count": {
-                "singular": "image",
-                "plural": "images"
-              },
-              "protect_images": "Protect images",
-              "persistent_storage_error": "Could not request persistent storage",
-              "selected": "{count} selected",
-              "delete": "Delete",
-              "select_all": "Select all",
-              "deselect_all": "Deselect all",
-              "unnamed": "Unnamed",
-              "get_more": "Get more"
+              "remove": "Eliminar imagen"
             },
             "display": "Mostrar",
             "display_subtitle": "Cambiar cómo se carga la información de fondo y de la foto",
             "api": "Configuración de la API",
-            "api_subtitle": "Opciones para obtener una imagen de un servicio externo (API)",
-            "frequency": {
-              "title": "Update Frequency",
-              "subtitle": "How often the background changes",
-              "refresh": "Every tab",
-              "minute": "Once a minute",
-              "thirty": "Once every 30 minutes",
-              "hour": "Once an hour",
-              "day": "Once a day"
-            },
-            "installed_packs_title": "Installed Photo Packs",
-            "suggested_packs_title": "Suggested Photo Packs",
-            "suggested_packs_subtitle": "Trending packs you might like",
-            "explore_all": "Explore All",
-            "photo_pack_settings": {
-              "title": "{name} Settings",
-              "refresh_photos": "Refresh Photos",
-              "enabled": "Enabled",
-              "disabled": "Disabled",
-              "incomplete": "Configuration incomplete: {fields}",
-              "required": "{field} is required"
-            }
+            "api_subtitle": "Opciones para obtener una imagen de un servicio externo (API)"
           },
           "search": {
             "title": "Búsqueda",
@@ -510,20 +244,14 @@
             "voice_search": "Búsqueda por voz",
             "dropdown": "Menú desplegable de búsqueda",
             "focus": "Centrarse en la pestaña abierta",
-            "chrome_policy_title": "Search Engine Selection Removed",
             "chrome_policy_warning": "En la versión 7.2, la posibilidad de elegir un motor de búsqueda en Mue se ha quitado para cumplir las nuevas directrices de la Chrome Web Store. Mue ahora utiliza el motor de búsqueda predeterminado de tu navegador. Puedes cambiarlo en la configuración de Chrome."
           },
           "weather": {
             "title": "Clima",
             "location": "Ubicación",
-            "location_placeholder": "London",
-            "auto": "Auto",
             "widget_type": "Tipo de widget",
             "temp_format": {
-              "title": "Formato de la temperatura",
-              "celsius": "Celsius",
-              "fahrenheit": "Fahrenheit",
-              "kelvin": "Kelvin"
+              "title": "Formato de la temperatura"
             },
             "extra_info": {
               "title": "Información extra",
@@ -559,64 +287,10 @@
             "style": "Estilo",
             "options": {
               "icon": "Icono",
-              "text_only": "Solo texto",
-              "metro": "Metro"
+              "text_only": "Solo texto"
             },
             "styling": "Estilo de los enlaces rápidos",
-            "styling_description": "Personalizar el aspecto de los enlaces rápidos",
-            "layout": "Layout",
-            "layout_description": "Configure grid layout and organization",
-            "layout_mode": "Layout Mode",
-            "layout_grid": "Grid",
-            "layout_flex": "Flexible",
-            "layout_compact": "Compact",
-            "layout_card": "Card",
-            "grid_columns": "Grid Columns",
-            "grid_rows": "Grid Rows",
-            "grid_columns_auto": "Auto",
-            "appearance_title": "Appearance",
-            "appearance_subtitle": "Customize style and layout of quick links",
-            "display_title": "Display",
-            "display_subtitle": "Configure tooltips and tab behavior",
-            "organization_title": "Organization",
-            "organization_subtitle": "Organize links into groups",
-            "grouping": "Groups",
-            "grouping_description": "Organize quick links into groups",
-            "enable_grouping": "Enable Grouping",
-            "show_group_headers": "Show Group Headers",
-            "collapsible_groups": "Collapsible Groups",
-            "manage_groups": "Manage Groups",
-            "bookmark_sync": "Bookmark Sync",
-            "bookmark_sync_description": "Import and sync browser bookmarks",
-            "bookmark_sync_title": "Bookmark Sync",
-            "bookmark_sync_subtitle": "Automatically sync browser bookmarks to quick links",
-            "bookmark_sync_section_title": "Bookmark Sync",
-            "bookmark_sync_section_subtitle": "Import and sync browser bookmarks",
-            "enable_bookmark_sync": "Enable Bookmark Sync",
-            "sync_direction": "Sync Direction",
-            "import_only": "Import Only",
-            "two_way": "Two-Way Sync",
-            "sync_now": "Sync Now",
-            "manual_sync_title": "Manual Sync",
-            "manual_sync_subtitle": "Manually sync bookmarks now",
-            "sync_bookmarks_button": "Sync Bookmarks",
-            "syncing": "Syncing...",
-            "permission_denied": "Permission denied",
-            "sync_success": "Synced: {imported} imported, {updated} updated, {removed} removed",
-            "sync_error": "Error: {message}",
-            "icon_settings": "Icon Settings",
-            "icon_settings_description": "Configure icon behavior and fallbacks",
-            "custom_icons_enabled": "Allow Custom Icon Uploads",
-            "primary_icon_source": "Primary Icon Source",
-            "icon_type": "Icon Type",
-            "icon_auto": "Auto-detect",
-            "icon_custom_url": "Custom URL",
-            "icon_custom_upload": "Upload Image",
-            "icon_emoji": "Emoji",
-            "icon_letter": "Letter Avatar",
-            "upload_icon": "Upload Icon",
-            "group": "Group",
-            "no_group": "No Group"
+            "styling_description": "Personalizar el aspecto de los enlaces rápidos"
           },
           "message": {
             "title": "Mensaje",
@@ -638,13 +312,11 @@
             "theme": {
               "title": "Tema",
               "description": "Cambiar el tema de los widgets y formas de Mue",
-              "auto": "Auto",
               "light": "Claro",
               "dark": "Oscuro"
             },
             "navbar": {
               "title": "Barra de búsqueda",
-              "widgets": "Navbar Widgets",
               "notes": "Notas",
               "refresh": "Botón de recargar",
               "refresh_subtitle": "Elija qué se actualiza al pulsar el botón de actualización",
@@ -653,89 +325,25 @@
               "refresh_options": {
                 "none": "Ninguno",
                 "page": "Página"
-              },
-              "apps_subtitle": "Create a shortcut of your other commonly used websites."
-            },
-            "widget_font": {
-              "title": "Widget Font",
-              "description": "Change the font used for widgets on the new tab page",
-              "custom": "Custom font",
-              "google": "Import from Google Fonts",
-              "weight": {
-                "title": "Font weight",
-                "thin": "Thin",
-                "extra_light": "Extra Light",
-                "light": "Light",
-                "normal": "Normal",
-                "medium": "Medium",
-                "semi_bold": "Semi-Bold",
-                "bold": "Bold",
-                "extra_bold": "Extra-Bold"
-              },
-              "style": {
-                "title": "Font style",
-                "normal": "Normal",
-                "italic": "Italic",
-                "oblique": "Oblique"
-              }
-            },
-            "settings_font": {
-              "title": "Settings Font",
-              "description": "Change the font used for the settings modal",
-              "custom": "Custom font",
-              "google": "Import from Google Fonts",
-              "weight": {
-                "title": "Font weight",
-                "thin": "Thin",
-                "extra_light": "Extra Light",
-                "light": "Light",
-                "normal": "Normal",
-                "medium": "Medium",
-                "semi_bold": "Semi-Bold",
-                "bold": "Bold",
-                "extra_bold": "Extra-Bold"
-              },
-              "style": {
-                "title": "Font style",
-                "normal": "Normal",
-                "italic": "Italic",
-                "oblique": "Oblique"
               }
             },
             "accessibility": {
               "title": "Accesibilidad",
               "description": "Ajustes de accesibilidad para Mue",
               "animations": "Animaciones",
-              "text_shadow": {
-                "title": "Widget text shadow",
-                "new": "New",
-                "old": "Old",
-                "none": "None"
-              },
               "widget_zoom": "Zoom del widget",
               "toast_duration": "Duración de la notificación",
               "milliseconds": "milisegundos"
             }
           },
           "order": {
-            "title": "Orden de widgets",
-            "preview": {
-              "date": "Thursday January 1st",
-              "quote": "Never gonna give you up",
-              "author": "Rick Astley",
-              "occupation": "English singer-songwriter"
-            }
+            "title": "Orden de widgets"
           },
           "advanced": {
             "title": "Avanzado",
             "offline_mode": "Modo sin conexión",
             "offline_subtitle": "Cuando esté activada, se desactivarán todas las solicitudes a los servicios en línea.",
-            "sync": "Sync settings",
-            "sync_subtitle": "Keep your preferences the same in every browser signed in to your account. If settings have already been synced from another device, they replace the ones here.",
-            "marketplace_img_proxy": "Use DuckDuckGo Image Proxy",
-            "marketplace_img_proxy_subtitle": "Proxy marketplace and photo pack images through DuckDuckGo for enhanced privacy. Useful if Imgur is blocked in your region.",
             "data": "Datos",
-            "data_description": "Choose whether to export your Mue settings to your computer, import an existing settings file, or reset your settings to their default values",
             "data_subtitle": "Administra tus datos en Mue.",
             "reset_modal": {
               "title": "ADVERTENCIA",
@@ -746,25 +354,6 @@
             "customisation": "Personalización",
             "custom_css": "CSS personalizado",
             "custom_css_subtitle": "Personaliza el estilo de Mue con hojas de estilo en cascada (CSS).",
-            "custom_widget": {
-              "title": "Custom Widget",
-              "subtitle": "Embed your favourite sites or tools directly into Mue with iFrames.",
-              "add": "Add Widget",
-              "new": "New Widget",
-              "edit": "Edit Widget",
-              "name": "Widget Name",
-              "url": "Widget URL",
-              "no_widgets": "No custom widgets",
-              "add_some": "Add some",
-              "render_above": "Render above other widgets",
-              "positions": {
-                "center": "Center (with other widgets)",
-                "top_left": "Top Left",
-                "top_right": "Top Right",
-                "bottom_left": "Bottom Left",
-                "bottom_right": "Bottom Right"
-              }
-            },
             "custom_js": "JS personalizado",
             "tab_name": "Nombre de la pestaña",
             "tab_name_subtitle": "Cambiar el nombre de la pestaña que aparece en el navegador",
@@ -773,11 +362,7 @@
               "subtitle": "Elija una zona horaria de la lista en lugar de la predeterminada automáticamente de su ordenador",
               "automatic": "Automático"
             },
-            "experimental_warning": "Por favor, ten en cuenta que el equipo de Mue no puede dar soporte si tienes el modo experimental activado. Por favor, desactívalo primero y comprueba si el problema sigue ocurriendo antes de contactar con el equipo de soporte.",
-            "preview_data_disabled": {
-              "title": "Data Settings Disabled",
-              "description": "Data settings are disabled in preview mode. Please exit preview mode to use this feature."
-            }
+            "experimental_warning": "Por favor, ten en cuenta que el equipo de Mue no puede dar soporte si tienes el modo experimental activado. Por favor, desactívalo primero y comprueba si el problema sigue ocurriendo antes de contactar con el equipo de soporte."
           },
           "stats": {
             "title": "Estadísticas",
@@ -792,64 +377,19 @@
             },
             "usage": "Estadísticas de uso",
             "achievements": "Logros",
-            "achievement_unlocked": "Achievement Unlocked: {name}",
-            "unlocked": "{count} Desbloqueado",
-            "locked": "Locked",
-            "level": "Level {level}",
-            "xp_to_next": "{xp} XP until the next level",
-            "level_up": "Level up! You are now level {level}",
-            "streak": "Streak",
-            "streak_days": "{count}-day streak",
-            "streak_best": "Best: {count} days",
-            "activity": "Activity",
-            "activity_chart": "Tabs opened by hour of the day",
-            "activity_hour": "{hour}:00, {count} events",
-            "xp_earned": "XP earned",
-            "total_xp": "Total XP",
-            "ranges": {
-              "today": "Today",
-              "yesterday": "Yesterday",
-              "week": "Week",
-              "month": "Month",
-              "year": "Year"
-            },
-            "sessions": {
-              "title": "Sessions",
-              "start": "Started",
-              "duration": "Duration",
-              "events": "Events",
-              "xp": "XP gained",
-              "empty": "No sessions recorded yet"
-            },
-            "clear_modal": {
-              "question": "Do you want to clear your stats?",
-              "information": "This will clear all achievements and usage statistics."
-            }
+            "unlocked": "{count} Desbloqueado"
           },
           "experimental": {
-            "title": "Experimental",
             "warning": "¡Estos ajustes no han sido totalmente probados/implementados y pueden no funcionar correctamente!",
-            "developer": "Desarrollador",
-            "debug_hotkey": "Debug hotkey (Ctrl + #)",
-            "debug_timeout": "Debug timeout",
-            "normal_toast": "Normal Toast",
-            "achievement_toast": "Achievement Unlocked Toast",
-            "toast_success": "Toasted successfully",
-            "clear_localstorage": "Clear LocalStorage",
-            "data_section": "Data"
+            "developer": "Desarrollador"
           },
           "language": {
             "title": "Idioma",
-            "quote": "Idioma de las citas",
-            "search": "Search languages...",
-            "current": "Current",
-            "use_system": "Use system language",
-            "locale_formatting": "Format numbers for your language"
+            "quote": "Idioma de las citas"
           },
           "changelog": {
             "title": "Registro de cambios",
-            "by": "Por {author}",
-            "iframe_title": "Changelog"
+            "by": "Por {author}"
           },
           "about": {
             "title": "Acerca de",
@@ -876,31 +416,16 @@
             "contributors": "Contribuyentes",
             "supporters": "Partidarios",
             "no_supporters": "Actualmente no hay partidarios de Mue",
-            "photographers": "Fotógrafos",
-            "curators": "Add-on creators",
-            "social": {
-              "email": "Email",
-              "twitter": "X (Twitter)",
-              "discord": "Discord"
-            },
-            "license": "Licensed under the BSD-3-Clause License",
-            "copyright": "Copyright {startYear}-{currentYear}",
-            "authors": "The Mue Authors",
-            "image_count": "{count} images"
+            "photographers": "Fotógrafos"
           }
         },
         "buttons": {
           "reset": "Reiniciar",
-          "default": "Default",
           "import": "Importar",
-          "export": "Exportar",
-          "cancel": "Cancel",
-          "continue": "Continue",
-          "close": "Close"
+          "export": "Exportar"
         }
       },
       "marketplace": {
-        "title": "Marketplace",
         "by": "por {author}",
         "all": "Todo",
         "photo_packs": "Paquetes de fotos",
@@ -921,9 +446,6 @@
           "title": "Vacío",
           "description": "No hay addons instalados"
         },
-        "get_some": "Get Some",
-        "remove_all": "Remove all addons",
-        "recently_updated": "Recently Updated",
         "sideload": {
           "title": "Cargar localmente",
           "description": "Instala un complemento Mue que no esté en la tienda de su ordenador",
@@ -939,17 +461,12 @@
         "sort": {
           "title": "Ordenar",
           "newest": "Instalado (Nuevos)",
-          "a_z": "Alfabético (A-Z)",
-          "recently_updated": "Recently Updated"
+          "a_z": "Alfabético (A-Z)"
         }
       }
     },
     "welcome": {
       "sections": {
-        "intro": {
-          "name_label": "So, what should we call you?",
-          "name_placeholder": "Name"
-        },
         "privacy": {
           "links": {
             "privacy_policy": "Política de privacidad"
@@ -958,9 +475,7 @@
       },
       "buttons": {
         "preview": "Vista previa",
-        "close": "Cerrar",
-        "continue": "Continue",
-        "skip": "Skip"
+        "close": "Cerrar"
       },
       "preview": {
         "description": "Actualmente se encuentra en el modo de vista previa. La configuración se restablecerá al cerrar esta pestaña.",
@@ -968,71 +483,8 @@
       }
     },
     "share": {
-      "copy_link": "Copiar enlace",
-      "item_type": {
-        "image": "this image",
-        "quote": "this quote",
-        "marketplace_item": "this marketplace item"
-      },
-      "social": {
-        "twitter": "X (Twitter)",
-        "facebook": "Facebook",
-        "email": "Email",
-        "wechat": "WeChat",
-        "qq": "Tencent QQ"
-      },
-      "twitter_message": "Check out {name} on @getmue",
-      "email_subject": "Check out this on Mue!",
-      "email_body": "{name} on Mue: {url}"
+      "copy_link": "Copiar enlace"
     }
-  },
-  "common": {
-    "navigation": {
-      "back": "Back",
-      "forward": "Forward",
-      "navigate_back": "Navigate back",
-      "navigate_forward": "Navigate forward",
-      "navigate_to": "Navigate to {item}",
-      "breadcrumb_navigation": "Breadcrumb navigation"
-    },
-    "actions": {
-      "edit": "Edit",
-      "remove": "Remove",
-      "close": "Close",
-      "send": "Send"
-    },
-    "alt_text": {
-      "preview": "Preview",
-      "location": "Location",
-      "screenshot": "Screenshot",
-      "logo": "Logo",
-      "example_setup": "Example Mue setup",
-      "welcome": {
-        "celebration": "Celebration icon",
-        "around_the_world": "Around the world icon",
-        "add_files": "Add files icon",
-        "dark_mode": "Dark mode icon",
-        "making_art": "Making art icon",
-        "private_data": "Private data icon",
-        "upgrade": "Upgrade icon"
-      }
-    },
-    "add_translation": "Add translation",
-    "above_widgets": "Above widgets",
-    "view_mode": {
-      "grid": "Grid view",
-      "list": "List view"
-    },
-    "search_label": "Search",
-    "microphone_search": "Microphone Search"
-  },
-  "error_boundary": {
-    "title": "A critical error has occurred",
-    "message": "The new tab page could not be loaded. Please uninstall the extension and try again.",
-    "report_button": "Report Issue",
-    "sent_successfully": "Sent Successfully",
-    "support_discord": "Support Discord",
-    "details": "Error details"
   },
   "toasts": {
     "quote": "Cita copiada",
@@ -1044,11 +496,6 @@
     "error": "Algo salió mal",
     "imported": "Importado correctamente",
     "no_storage": "No hay espacio suficiente",
-    "quote_pack_only_one": "Cannot remove the only remaining quote pack",
-    "link_copied": "Enlace copiado",
-    "stats_reset": "Stats reset",
-    "enabled": "Pack enabled",
-    "disabled": "Pack disabled",
-    "uninstalled_all": "Removed all addons"
+    "link_copied": "Enlace copiado"
   }
 }

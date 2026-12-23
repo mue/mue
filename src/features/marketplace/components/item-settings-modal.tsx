@@ -9,7 +9,7 @@ import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Slider } from '@/components/settings/controls/slider';
 import { Switch } from '@/components/settings/controls/switch';
 import { API_URL } from '@/config/constants';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { refreshAPIPackCache } from '@/features/background/api/photo-pack-api';
 import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
 import type { MarketplaceItem, SettingsField } from '@/features/marketplace/types';
@@ -18,7 +18,6 @@ import { getRawSetting, setRawSetting } from '@/lib/settings';
 type Props = { pack: MarketplaceItem; isOpen: boolean; onClose: () => void; isEnabled: boolean };
 type Values = Record<string, unknown>;
 
-const section = 'modals.main.settings.sections.background.photo_pack_settings';
 const settingsKey = (id?: string) => `photopack_settings_${id}`;
 const instant = ['dropdown', 'switch', 'slider', 'chipselect'];
 const divider = 'border-black/10 dark:border-white/10';
@@ -216,7 +215,9 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
                 )}
               >
                 {isEnabled ? <MdCheckCircle /> : <MdCancel />}
-                {t(`${section}.${isEnabled ? 'enabled' : 'disabled'}`)}
+                {isEnabled
+                  ? t('modals.main.settings.sections.background.photo_pack_settings.enabled')
+                  : t('modals.main.settings.sections.background.photo_pack_settings.disabled')}
               </span>
             </span>
           </div>
@@ -235,9 +236,13 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
           <div className="flex items-center gap-2 rounded-[8px] border border-solid border-[rgb(244_67_54/30%)] bg-[rgb(244_67_54/10%)] px-4 py-3 text-[14px] text-[#f44336] [&_svg]:shrink-0 [&_svg]:text-[20px]">
             <MdWarning />
             <span>
-              {t(`${section}.incomplete`, {
+              {t('modals.main.settings.sections.background.photo_pack_settings.incomplete', {
                 fields: missing
-                  .map((field) => t(`${section}.required`, { field: field.label }))
+                  .map((field) =>
+                    t('modals.main.settings.sections.background.photo_pack_settings.required', {
+                      field: field.label,
+                    }),
+                  )
                   .join(', '),
               })}
             </span>
@@ -254,7 +259,7 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
           <Button
             onClick={refresh}
             icon={<MdRefresh />}
-            label={t(`${section}.refresh_photos`)}
+            label={t('modals.main.settings.sections.background.photo_pack_settings.refresh_photos')}
             disabled={refreshing || !ready}
           />
         </div>

@@ -1,5 +1,5 @@
 import { toast } from 'react-toastify';
-import variables from '@/config/variables';
+import { t } from '@/lib/i18n';
 import { getSetting, setSetting, type StatsData } from '@/lib/settings';
 import { getLocalisedAchievementData, newAchievements } from '@/features/stats/api/achievements';
 import { logEvent } from '@/features/stats/api/event-log';
@@ -11,7 +11,6 @@ import {
   type StatsProgress,
 } from '@/features/stats/api/progress';
 
-const section = 'modals.main.settings.sections.stats';
 const tabId = `tab_${Date.now()}_${Math.random().toString(36).slice(2, 11)}`;
 const quiet = { icon: false, closeButton: false } as const;
 
@@ -26,7 +25,10 @@ async function announceAchievements(stats: StatsData) {
   if (getSetting('showWelcome')) return;
   for (const achievement of newAchievements(stats)) {
     const { name } = await getLocalisedAchievementData(achievement.id);
-    toast.info(`🏆 ${variables.getMessage(`${section}.achievement_unlocked`, { name })}`, quiet);
+    toast.info(
+      `🏆 ${t('modals.main.settings.sections.stats.achievement_unlocked', { name })}`,
+      quiet,
+    );
   }
 }
 
@@ -41,7 +43,7 @@ function record(type: string, name: string, stats: StatsData) {
   setSetting('statsProgress', progress);
   if (levelled && !getSetting('showWelcome')) {
     toast.info(
-      `🎉 ${variables.getMessage(`${section}.level_up`, { level: progress.level })}`,
+      `🎉 ${t('modals.main.settings.sections.stats.level_up', { level: progress.level })}`,
       quiet,
     );
   }

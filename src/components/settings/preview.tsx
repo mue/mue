@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { useRawSetting } from '@/lib/settings';
 
 export function WidgetPreview({ setting, children }: { setting: string; children: ReactNode }) {

@@ -3,7 +3,7 @@ import Modal from 'react-modal';
 import { toast } from 'react-toastify';
 import { ShareModal } from '@/components/modals/share-modal';
 import variables from '@/config/variables';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { useFrequencyInterval } from '@/hooks/use-frequency-interval';
 import {
   getRawSetting,

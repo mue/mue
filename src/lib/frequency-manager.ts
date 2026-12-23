@@ -13,7 +13,7 @@ export type FrequencyType = 'background' | 'quote';
 const section = 'modals.main.settings.sections.background.frequency';
 export const FREQUENCY_OPTIONS = (Object.keys(FREQUENCY_INTERVALS) as Frequency[]).map((value) => ({
   value,
-  text: `${section}.${value}`,
+  text: `${section}.${value}` as const,
 }));
 
 const MAX_ELAPSED = 7 * FREQUENCY_INTERVALS.day;

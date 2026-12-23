@@ -2,7 +2,7 @@ import { MdAssignment, MdContentCopy, MdDownload, MdPushPin } from 'react-icons/
 import { toast } from 'react-toastify';
 import { Textarea } from '@/components/settings/controls/textarea';
 import variables from '@/config/variables';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { setSetting, useSetting } from '@/lib/settings';
 import { saveFile } from '@/utils/save-file';
 import { Hint } from '@/components/ui/hint';

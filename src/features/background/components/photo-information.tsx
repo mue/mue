@@ -19,7 +19,7 @@ import { cn } from 'cn';
 import { ShareModal } from '@/components/modals/share-modal';
 import { Hint } from '@/components/ui/hint';
 import variables from '@/config/variables';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { getSetting, useSetting } from '@/lib/settings';
 import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
 import { mapContainer, mapSection } from '@/features/background/components/map-classes';

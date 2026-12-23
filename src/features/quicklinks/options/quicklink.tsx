@@ -2,7 +2,7 @@ import type { MouseEvent } from 'react';
 import { MdCancel, MdDragHandle, MdEdit } from 'react-icons/md';
 import { Button } from '@/components/ui/button';
 import { SmartIcon } from '@/components/ui/smart-icon';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 
 type Item = { key: string; name: string; url: string; icon?: string };
 
@@ -52,7 +52,7 @@ export function QuickLink({ item, startEditLink, deleteLink }: Props) {
           type="settings"
           onClick={(event) => deleteLink(item.key, event)}
           icon={<MdCancel />}
-          label={t('modals.main.marketplace.product.buttons.remove')}
+          label={t('common.actions.remove')}
         />
       </div>
     </div>

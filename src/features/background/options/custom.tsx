@@ -20,7 +20,7 @@ import { Hint } from '@/components/ui/hint';
 import { Checkbox } from '@/components/settings/controls/checkbox';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { FileUpload } from '@/components/settings/controls/file-upload';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { setRawSetting, useRawSetting } from '@/lib/settings';
 import {
   addBackground,
@@ -302,7 +302,7 @@ export function CustomSettings() {
       );
     } catch (error) {
       console.error('Storage request error:', error);
-      toast(t(`${source}.persistent_storage_error`));
+      toast(t('modals.main.settings.sections.background.source.persistent_storage_error'));
     }
   };
 
@@ -316,7 +316,10 @@ export function CustomSettings() {
   if (loading) return loader([t('modals.main.loading')]);
   if (progress) {
     return loader([
-      t(`${source}.uploading`, { current: progress.current, total: progress.total }),
+      t('modals.main.settings.sections.background.source.uploading', {
+        current: progress.current,
+        total: progress.total,
+      }),
       `${Math.round((progress.current / progress.total) * 100)}%`,
     ]);
   }
@@ -356,8 +359,12 @@ export function CustomSettings() {
           <div className="flex items-center gap-5 [&>svg]:text-[30px] [&>svg]:text-glass-muted">
             <MdAddPhotoAlternate />
             <div className="flex flex-col">
-              <span className={titleStyle}>{t(`${source}.custom_title`)}</span>
-              <span className={subtitleStyle}>{t(`${source}.custom_description`)}</span>
+              <span className={titleStyle}>
+                {t('modals.main.settings.sections.background.source.custom_title')}
+              </span>
+              <span className={subtitleStyle}>
+                {t('modals.main.settings.sections.background.source.custom_description')}
+              </span>
             </div>
           </div>
           <div className="flex items-center gap-[15px]">
@@ -365,13 +372,13 @@ export function CustomSettings() {
               type="settings"
               onClick={openPicker}
               icon={<MdOutlineFileUpload />}
-              label={t(`${source}.upload`)}
+              label={t('modals.main.settings.sections.background.source.upload')}
             />
             <Button
               type="settings"
               onClick={() => setAdding(true)}
               icon={<MdOutlineAddLink />}
-              label={t(`${source}.add_url`)}
+              label={t('modals.main.settings.sections.background.source.add_url')}
             />
           </div>
         </div>
@@ -379,19 +386,23 @@ export function CustomSettings() {
         <div className="sticky top-[68px] z-89 mb-[15px] flex items-center justify-between border-0 border-b border-solid border-modal-active bg-background py-3">
           <div className="flex items-center gap-2.5 text-[14px] text-glass-muted">
             <span className="flex font-medium text-glass-foreground">
-              {count} {t(`${source}.image_count.${count === 1 ? 'singular' : 'plural'}`)}
+              {t('modals.main.settings.sections.background.source.image_count', { count })}
               <span className="font-normal text-glass-muted">
                 {' '}
                 · {formatBytes(used)} / {formatBytes(quota)}
                 {percent > 80 && typeof navigator.storage?.persist === 'function' && (
-                  <Hint label={t(`${source}.persistent_storage_tooltip`)}>
+                  <Hint
+                    label={t(
+                      'modals.main.settings.sections.background.source.persistent_storage_tooltip',
+                    )}
+                  >
                     <div className="relative grid">
                       <button
                         type="button"
                         onClick={protect}
                         className={cn(link, 'text-[13px] text-[#ff5c25]')}
                       >
-                        {t(`${source}.protect_images`)}
+                        {t('modals.main.settings.sections.background.source.protect_images')}
                       </button>
                     </div>
                   </Hint>
@@ -402,21 +413,25 @@ export function CustomSettings() {
             {selected.size > 0 ? (
               <>
                 <span className="font-medium">
-                  {t(`${source}.selected`, { count: selected.size })}
+                  {t('modals.main.settings.sections.background.source.selected', {
+                    count: selected.size,
+                  })}
                 </span>
                 <button
                   type="button"
                   onClick={removeSelected}
                   className={cn(link, 'text-[14px] text-[rgb(255_71_87)]')}
                 >
-                  {t(`${source}.delete`)}
+                  {t('modals.main.settings.sections.background.source.delete')}
                 </button>
                 <button
                   type="button"
                   onClick={selected.size < count ? selectAll : () => setSelected(new Set())}
                   className={cn(link, 'text-[14px] text-glass-muted hover:text-glass-foreground')}
                 >
-                  {t(`${source}.${selected.size < count ? 'select_all' : 'deselect_all'}`)}
+                  {selected.size < count
+                    ? t('modals.main.settings.sections.background.source.select_all')
+                    : t('modals.main.settings.sections.background.source.deselect_all')}
                 </button>
               </>
             ) : (
@@ -426,7 +441,7 @@ export function CustomSettings() {
                   onClick={selectAll}
                   className={cn(link, 'text-[14px] text-glass-muted hover:text-glass-foreground')}
                 >
-                  {t(`${source}.select_all`)}
+                  {t('modals.main.settings.sections.background.source.select_all')}
                 </button>
               )
             )}
@@ -434,7 +449,10 @@ export function CustomSettings() {
           <div className="flex items-center">
             <Dropdown
               name="customImageSort"
-              items={sorts.map(([value, key]) => ({ value, text: t(`${source}.sort.${key}`) }))}
+              items={sorts.map(([value, key]) => ({
+                value,
+                text: t(`modals.main.settings.sections.background.source.sort.${key}`),
+              }))}
             />
           </div>
         </div>
@@ -469,7 +487,9 @@ export function CustomSettings() {
                     >
                       <input
                         type="checkbox"
-                        aria-label={bg.name || t(`${source}.unnamed`)}
+                        aria-label={
+                          bg.name || t('modals.main.settings.sections.background.source.unnamed')
+                        }
                         checked={selected.has(index)}
                         onChange={() => toggle(index)}
                         className="relative size-5 cursor-pointer appearance-none rounded-[4px] border-2 border-solid border-white bg-black/60 shadow-[0_2px_8px_rgb(0_0_0/30%)] backdrop-blur-[4px] transition-all duration-200 checked:border-[#ff5c25] checked:bg-[#ff5c25] checked:after:absolute checked:after:top-0.5 checked:after:left-[5px] checked:after:h-2.5 checked:after:w-[5px] checked:after:rotate-45 checked:after:border-0 checked:after:border-r-2 checked:after:border-b-2 checked:after:border-solid checked:after:border-white checked:after:content-[''] hover:scale-110 hover:border-[#ff5c25]"
@@ -489,7 +509,10 @@ export function CustomSettings() {
                       ) : (
                         <>
                           <img
-                            alt={bg.name || t(`${source}.unnamed`)}
+                            alt={
+                              bg.name ||
+                              t('modals.main.settings.sections.background.source.unnamed')
+                            }
                             src={video ? (bg.thumbnail as string) : bg.url}
                             loading="lazy"
                             className="relative z-1 size-full object-cover"
@@ -515,7 +538,9 @@ export function CustomSettings() {
                           <button
                             key={offset}
                             type="button"
-                            aria-label={t(`${source}.${label}`)}
+                            aria-label={t(
+                              `modals.main.settings.sections.background.source.${label}`,
+                            )}
                             onClick={() => neighbour(offset)}
                             disabled={disabled}
                             className="pointer-events-auto flex size-9 cursor-pointer items-center justify-center rounded-full border-0 bg-black/60 text-white backdrop-blur-[8px] transition-all duration-200 enabled:hover:scale-110 enabled:hover:bg-black/80 disabled:cursor-not-allowed disabled:opacity-30 [&_svg]:text-[24px]"
@@ -530,7 +555,7 @@ export function CustomSettings() {
                         className="truncate text-[14px] font-medium text-glass-foreground"
                         title={bg.name}
                       >
-                        {bg.name || t(`${source}.unnamed`)}
+                        {bg.name || t('modals.main.settings.sections.background.source.unnamed')}
                       </span>
                       <div className="flex flex-wrap gap-2 text-[12px] text-glass-muted">
                         {bg.dimensions && (
@@ -548,10 +573,10 @@ export function CustomSettings() {
                         )}
                       </div>
                     </div>
-                    <Hint label={t(`${source}.remove`)}>
+                    <Hint label={t('modals.main.settings.sections.background.source.remove')}>
                       <button
                         type="button"
-                        aria-label={t(`${source}.remove`)}
+                        aria-label={t('modals.main.settings.sections.background.source.remove')}
                         onClick={(event) => {
                           event.stopPropagation();
                           void change(() => deleteBackground(index));
@@ -570,16 +595,18 @@ export function CustomSettings() {
               <div className={emptyNewMessage}>
                 <MdAddPhotoAlternate />
                 <span className="text-[18px] font-medium text-glass-foreground">
-                  {t(`${source}.drop_to_upload`)}
+                  {t('modals.main.settings.sections.background.source.drop_to_upload')}
                 </span>
                 <span className="text-[14px] text-glass-muted">
-                  {t(`${source}.formats`, { list: 'jpeg, png, webp, webm, gif, mp4, webm, ogg' })}
+                  {t('modals.main.settings.sections.background.source.formats', {
+                    list: 'jpeg, png, webp, webm, gif, mp4, webm, ogg',
+                  })}
                 </span>
                 <Button
                   type="settings"
                   onClick={openPicker}
                   icon={<MdFolder />}
-                  label={t(`${source}.select`)}
+                  label={t('modals.main.settings.sections.background.source.select')}
                 />
               </div>
             </div>
@@ -596,8 +623,14 @@ export function CustomSettings() {
 
       {hasVideo && (
         <>
-          <Checkbox name="backgroundVideoLoop" text={t(`${source}.loop_video`)} />
-          <Checkbox name="backgroundVideoMute" text={t(`${source}.mute_video`)} />
+          <Checkbox
+            name="backgroundVideoLoop"
+            text={t('modals.main.settings.sections.background.source.loop_video')}
+          />
+          <Checkbox
+            name="backgroundVideoMute"
+            text={t('modals.main.settings.sections.background.source.mute_video')}
+          />
         </>
       )}
 

@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router';
 import { Button } from '@/components/ui/button';
 import { Action, Content, Row } from '@/components/settings/settings-item';
 import { API_URL } from '@/config/constants';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { useMarketplaceInstall } from '@/features/marketplace/hooks/use-marketplace-install';
 import { Items } from '@/features/marketplace/components/items';
@@ -21,7 +21,10 @@ export function SuggestedPacks({ category, limit = 4, minToShow = 2 }: Props) {
 
   if (!suggestions?.length) return null;
 
-  const section = `modals.main.settings.sections.${category === 'quote_packs' ? 'quote' : 'background'}`;
+  const section =
+    category === 'quote_packs'
+      ? 'modals.main.settings.sections.quote'
+      : 'modals.main.settings.sections.background';
 
   const install = async (item: MarketplaceItem) => {
     const id = item.id || item.name;

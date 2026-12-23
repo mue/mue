@@ -1,4 +1,4 @@
-import variables from '@/config/variables';
+import { getLanguage } from '@/lib/i18n';
 import { getRawSetting, getSetting, setRawSetting } from '@/lib/settings';
 import { QueueManager } from '@/lib/background-queue';
 import { resetStartTime, shouldUpdateByFrequency } from '@/lib/frequency-manager';
@@ -59,7 +59,7 @@ function offlineQuote(): QuoteData {
 export async function getAuthorData(author: string): Promise<AuthorData> {
   if (!getSetting('authorImg') || author === 'Unknown') return noAuthor;
   try {
-    const result = await fetchAuthorFromWikidata(author, variables.languagecode.split('_')[0]);
+    const result = await fetchAuthorFromWikidata(author, getLanguage().split('-')[0]);
     if (!result) return noAuthor;
     return {
       authorimg: result.imageUrl || null,

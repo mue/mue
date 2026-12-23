@@ -1,6 +1,6 @@
 import { toast } from 'react-toastify';
 import variables from '@/config/variables';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { install } from '@/features/marketplace/api/install';
 import { uninstall } from '@/features/marketplace/api/uninstall';
 import type { MarketplaceItem } from '@/features/marketplace/types';

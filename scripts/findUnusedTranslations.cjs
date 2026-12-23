@@ -3,8 +3,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const LOCALE_FILE = path.join(__dirname, '../src/i18n/locales/en_GB.json');
-const ACHIEVEMENTS_FILE = path.join(__dirname, '../src/i18n/locales/achievements/en_GB.json');
+const LOCALE_FILE = path.join(__dirname, '../src/i18n/locales/en-GB.json');
+const ACHIEVEMENTS_FILE = path.join(__dirname, '../src/i18n/locales/achievements/en-GB.json');
 const SEARCH_DIR = path.join(__dirname, '../src');
 const FILE_EXTENSIONS = ['.js', '.jsx', '.ts', '.tsx', '.json'];
 
@@ -30,11 +30,10 @@ function flattenKeys(obj, prefix = '') {
   return keys;
 }
 
-
 function getAllFiles(dir, fileList = []) {
   const files = fs.readdirSync(dir);
 
-  files.forEach(file => {
+  files.forEach((file) => {
     const filePath = path.join(dir, file);
     const stat = fs.statSync(filePath);
 
@@ -69,12 +68,18 @@ function isKeyUsed(key, files, fileContentsCache) {
   patterns.push(new RegExp(`['"\`]${escapedFullKey}['"\`]`, 'g'));
 
   if (keySegments.length >= 2) {
-    const lastTwo = keySegments.slice(-2).map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\.');
+    const lastTwo = keySegments
+      .slice(-2)
+      .map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+      .join('\\.');
     patterns.push(new RegExp(`['"\`]${lastTwo}['"\`]`, 'g'));
   }
 
   if (keySegments.length >= 3) {
-    const lastThree = keySegments.slice(-3).map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\.');
+    const lastThree = keySegments
+      .slice(-3)
+      .map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+      .join('\\.');
     patterns.push(new RegExp(`['"\`]${lastThree}['"\`]`, 'g'));
   }
 
@@ -105,7 +110,6 @@ function isKeyUsed(key, files, fileContentsCache) {
   return false;
 }
 
-
 function main() {
   console.log('Finding unused translation keys...\n');
 
@@ -115,7 +119,7 @@ function main() {
     const localeContent = fs.readFileSync(LOCALE_FILE, 'utf-8');
     const localeData = JSON.parse(localeContent);
     translationKeys = flattenKeys(localeData);
-    console.log(`Found ${translationKeys.length} translation keys in en_GB.json`);
+    console.log(`Found ${translationKeys.length} translation keys in en-GB.json`);
   } catch (error) {
     console.error(`Error reading locale file: ${error.message}`);
     process.exit(1);
@@ -127,7 +131,7 @@ function main() {
       const achievementsData = JSON.parse(achievementsContent);
       const achievementKeys = flattenKeys(achievementsData, 'achievements');
       translationKeys.push(...achievementKeys);
-      console.log(`Found ${achievementKeys.length} achievement keys in achievements/en_GB.json`);
+      console.log(`Found ${achievementKeys.length} achievement keys in achievements/en-GB.json`);
     }
   } catch (error) {
     console.warn(`Warning: Could not read achievements file: ${error.message}`);
@@ -154,9 +158,11 @@ function main() {
     processed++;
 
     if (processed % 10 === 0 || processed === totalKeys) {
-      const percent = Math.round(processed / totalKeys * 100);
+      const percent = Math.round((processed / totalKeys) * 100);
       const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
-      process.stdout.write(`\r   Progress: ${processed}/${totalKeys} (${percent}%) - ${elapsed}s elapsed`);
+      process.stdout.write(
+        `\r   Progress: ${processed}/${totalKeys} (${percent}%) - ${elapsed}s elapsed`,
+      );
     }
 
     if (isKeyUsed(key, files, fileContentsCache)) {
@@ -181,7 +187,7 @@ function main() {
     console.log('Unused translation keys:\n');
 
     const grouped = {};
-    unusedKeys.forEach(key => {
+    unusedKeys.forEach((key) => {
       const topLevel = key.split('.')[0];
       if (!grouped[topLevel]) {
         grouped[topLevel] = [];
@@ -189,12 +195,14 @@ function main() {
       grouped[topLevel].push(key);
     });
 
-    Object.keys(grouped).sort().forEach(category => {
-      console.log(`\n  ${category}:`);
-      grouped[category].sort().forEach(key => {
-        console.log(`    - ${key}`);
+    Object.keys(grouped)
+      .sort()
+      .forEach((category) => {
+        console.log(`\n  ${category}:`);
+        grouped[category].sort().forEach((key) => {
+          console.log(`    - ${key}`);
+        });
       });
-    });
 
     const outputFile = path.join(__dirname, '../unused-translations.txt');
     const outputContent = [
@@ -204,7 +212,7 @@ function main() {
       `# Note: This script checks for full keys and partial keys (last 2-3 segments)`,
       `# to catch dynamic template literal usage like \`\${PREFIX}.key\``,
       '',
-      ...unusedKeys.sort()
+      ...unusedKeys.sort(),
     ].join('\n');
 
     fs.writeFileSync(outputFile, outputContent, 'utf-8');
@@ -216,7 +224,9 @@ function main() {
   console.log('\n' + '='.repeat(70) + '\n');
 
   if (unusedKeys.length > 0) {
-    console.log('Tip: You can safely remove these keys from your translation files to reduce bundle size.');
+    console.log(
+      'Tip: You can safely remove these keys from your translation files to reduce bundle size.',
+    );
     console.log('Note: Some keys might be used dynamically - review before removing!');
   }
 }

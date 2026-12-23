@@ -17,12 +17,10 @@ import {
 import { CSS } from '@dnd-kit/utilities';
 import { MdOutlineDragIndicator } from 'react-icons/md';
 import variables from '@/config/variables';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT, type TranslationKey } from '@/lib/i18n';
 import { setSetting, useRawSetting, useSetting } from '@/lib/settings';
 import { WidgetPreview } from '@/features/settings/sections/overview-preview';
 import { mainTitleStyle, titleStyle } from '@/components/classes';
-
-const sections = 'modals.main.settings.sections';
 
 function Item({ id }: { id: string }) {
   const t = useT();
@@ -36,7 +34,7 @@ function Item({ id }: { id: string }) {
       {...listeners}
       className="z-999! mb-2.5 flex w-[200px] cursor-move items-center justify-between rounded-[12px] bg-modal-secondary p-[15px] text-[1.325rem] text-glass-foreground! shadow-[0_0_0_1px_var(--glass-ring)] hover:bg-modal-active! [&_svg]:text-[1.3rem] [&_svg]:text-glass-muted"
     >
-      {t(`${sections}.${id}.title`)}
+      {t(`modals.main.settings.sections.${id}.title` as TranslationKey)}
       <MdOutlineDragIndicator />
     </li>
   );
@@ -72,7 +70,7 @@ export function Overview() {
 
   return (
     <>
-      <span className={mainTitleStyle}>{t(`${sections}.order.title`)}</span>
+      <span className={mainTitleStyle}>{t('modals.main.settings.sections.order.title')}</span>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-[30px]">
         <div>
           <span className={titleStyle}>{t('modals.welcome.buttons.preview')}</span>
@@ -87,7 +85,7 @@ export function Overview() {
           </div>
         </div>
         <div>
-          <span className={titleStyle}>{t(`${sections}.order.title`)}</span>
+          <span className={titleStyle}>{t('modals.main.settings.sections.order.title')}</span>
           <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={move}>
             <SortableContext items={order} strategy={verticalListSortingStrategy}>
               <ul>

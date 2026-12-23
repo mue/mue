@@ -1,13 +1,13 @@
 {
-  "en_GB": {
+  "en-GB": {
     "percent": 100,
     "lastChange": "2025-11-01T18:26:28.748698Z"
   },
-  "de_DE": {
+  "de-DE": {
     "percent": 99.6,
     "lastChange": "2025-11-02T18:51:15.668198Z"
   },
-  "en_US": {
+  "en-US": {
     "percent": 99.4,
     "lastChange": "2025-11-27T16:00:13.299953Z"
   },
@@ -19,7 +19,7 @@
     "percent": 100,
     "lastChange": "2026-01-02T11:01:50.048816Z"
   },
-  "id_ID": {
+  "id-ID": {
     "percent": 99,
     "lastChange": "2025-11-02T18:51:31.688786Z"
   },
@@ -35,23 +35,23 @@
     "percent": 99.6,
     "lastChange": "2025-11-02T18:51:43.544130Z"
   },
-  "tr_TR": {
+  "tr-TR": {
     "percent": 99.6,
     "lastChange": "2025-11-02T18:51:47.582567Z"
   },
-  "zh_CN": {
+  "zh-CN": {
     "percent": 99.2,
     "lastChange": "2025-11-02T18:51:51.182076Z"
   },
-  "pt_BR": {
+  "pt-BR": {
     "percent": 98.8,
     "lastChange": "2025-11-02T18:51:54.789336Z"
   },
-  "es_419": {
+  "es-419": {
     "percent": 99.6,
     "lastChange": "2025-11-02T18:51:58.826381Z"
   },
-  "pt_PT": {
+  "pt-PT": {
     "percent": 99,
     "lastChange": "2025-11-02T18:52:02.248380Z"
   },
@@ -75,7 +75,7 @@
     "percent": 99.6,
     "lastChange": "2025-11-02T18:52:20.051219Z"
   },
-  "zh_Hant": {
+  "zh-Hant": {
     "percent": 99.6,
     "lastChange": "2025-11-02T18:52:23.571948Z"
   },

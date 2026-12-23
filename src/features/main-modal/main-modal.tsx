@@ -9,7 +9,7 @@ import {
   type ComponentType,
 } from 'react';
 import { useNavigate } from 'react-router';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { useRouterBridge, type DeepLink } from '@/app/router/router-bridge';
 import { ModalLoader } from '@/features/main-modal/components/modal-loader';
 import { ModalTopBar } from '@/features/main-modal/components/modal-top-bar';

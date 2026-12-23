@@ -1,9 +1,5 @@
 {
   "tabname": "Nouvel onglet",
-  "branding": {
-    "name": "Mue",
-    "author": "The Mue Authors"
-  },
   "widgets": {
     "greeting": {
       "morning": "Bonjour",
@@ -16,7 +12,6 @@
     },
     "background": {
       "credit": "Photo de",
-      "information": "Information",
       "download": "Télécharger",
       "downloads": "Téléchargements",
       "views": "Vues",
@@ -24,10 +19,7 @@
       "location": "Emplacement",
       "camera": "Appareil photo",
       "resolution": "Résolution",
-      "source": "Source",
       "category": "Catégorie",
-      "color": "Color",
-      "pack": "Pack",
       "exclude": "Ne plus afficher",
       "exclude_confirm": "Êtes-vous sûr de ne plus vouloir revoir cette image ?\nRemarque : si vous n'aimez pas les images \"{category}\", vous pouvez désélectionner la catégorie dans les paramètres de source d'arrière-plan.",
       "confirm": "Confirmer"
@@ -37,28 +29,16 @@
       "new": "Nouveau lien",
       "edit": "Modifier le lien",
       "name": "Nom",
-      "url": "URL",
       "icon": "Icône (facultatif)",
       "add": "Ajouter",
       "name_error": "Le nom est obligatoire",
-      "url_error": "L'URL est obligatoire",
-      "suggested": "Suggested: {name}",
-      "name_placeholder": "Enter link name (optional)",
-      "url_placeholder": "example.com",
-      "icon_url_placeholder": "https://example.com/icon.png",
-      "icon_type_label": "Icon Type",
-      "icon_type_auto": "Auto-detect Icon",
-      "icon_type_custom_url": "Custom Icon URL",
-      "icon_type_upload": "Upload Icon",
-      "icon_type_emoji": "Emoji",
-      "icon_type_letter": "Letter Avatar"
+      "url_error": "L'URL est obligatoire"
     },
     "date": {
       "week": "Semaine"
     },
     "weather": {
       "not_found": "Non trouvé",
-      "fetch_error": "Weather unavailable",
       "meters": "{amount} mètres",
       "extra_information": "Informations supplémentaires",
       "feels_like": "Ressenti {amount}"
@@ -68,42 +48,20 @@
       "share": "Partager",
       "copy": "Copier",
       "favourite": "Favori",
-      "unfavourite": "Défavorisé",
-      "info": {
-        "title": "Quote Information",
-        "warning": "The author's image, occupation and wikipedia page are automatically sourced from Wikipedia and Wikidata and may not always be accurate.",
-        "type": "Type",
-        "original_author": "Original Author",
-        "source": "Source",
-        "occupation": "Occupation",
-        "wikipedia": "Wikipedia",
-        "view_article": "View Article",
-        "source_offline": "Offline Mode",
-        "source_custom": "Custom Quote",
-        "source_pack": "Quote Pack",
-        "source_unknown": "Unknown",
-        "type_offline": "Offline",
-        "type_custom": "Custom",
-        "type_pack": "Quote Pack",
-        "type_unknown": "Unknown"
-      },
-      "author_info_aria": "Learn about the author of the quote."
+      "unfavourite": "Défavorisé"
     },
     "navbar": {
       "tooltips": {
         "refresh": "Rafraîchir"
       },
       "notes": {
-        "title": "Notes",
-        "placeholder": "Tapez ici",
-        "export_filename": "mue-notes.txt"
+        "placeholder": "Tapez ici"
       },
       "todo": {
         "title": "À faire",
         "pin": "Épingler",
         "add": "Ajouter",
-        "no_todos": "Aucune tâche",
-        "done": "Done"
+        "no_todos": "Aucune tâche"
       },
       "apps": {
         "title": "Applications",
@@ -113,17 +71,12 @@
   },
   "modals": {
     "main": {
-      "title": "Options",
       "loading": "Chargement...",
       "file_upload_error": "Le fichier dépasse 2 Mo",
       "navbar": {
         "settings": "Paramètres",
         "library": "Add-ons",
         "discover": "Marché"
-      },
-      "sidebar": {
-        "collapse": "Collapse sidebar",
-        "expand": "Expand sidebar"
       },
       "error_boundary": {
         "title": "Erreur",
@@ -135,13 +88,6 @@
       "settings": {
         "enabled": "Activé",
         "additional_settings": "Paramètres additionnels",
-        "slider": {
-          "edit": "Edit value for {title}"
-        },
-        "select_options": "Select options...",
-        "select_date": "Select Date",
-        "previous_month": "Previous month",
-        "next_month": "Next month",
         "reminder": {
           "title": "AVIS",
           "message": "Pour que tous les changements prennent effet, la page doit être rafraîchie."
@@ -149,17 +95,12 @@
         "sections": {
           "header": {
             "more_info": "Plus d'informations",
-            "hide": "Hide",
-            "show": "Show",
             "report_issue": "Signaler un problème",
-            "preview": "Preview",
             "enabled": "Choisissez d'afficher ou non ce widget",
             "size": "Curseur pour contrôler la taille du widget"
           },
           "time": {
             "title": "Heure",
-            "format": "Format",
-            "type": "Type",
             "type_subtitle": "Choisissez d'afficher l'heure au format numérique ou analogique, ou un pourcentage d'achèvement de la journée",
             "digital": {
               "title": "Numérique",
@@ -185,48 +126,14 @@
               "change_hour_colour": "Changer la couleur du texte de l'heure",
               "change_minute_colour": "Changer la couleur du texte des minutes",
               "change_second_colour": "Changer la couleur du texte des secondes"
-            },
-            "appearance": {
-              "title": "Appearance",
-              "description": "Customise how the time looks",
-              "font": {
-                "title": "Font",
-                "description": "Change the font used for the time",
-                "custom": "Custom font"
-              },
-              "font_weight": {
-                "title": "Font Weight",
-                "description": "Change the thickness of the time text",
-                "thin": "Thin",
-                "extra_light": "Extra Light",
-                "light": "Light",
-                "normal": "Normal",
-                "medium": "Medium",
-                "semi_bold": "Semi-Bold",
-                "bold": "Bold",
-                "extra_bold": "Extra-Bold"
-              },
-              "font_style": {
-                "title": "Font Style",
-                "description": "Change the style of the time text",
-                "normal": "Normal",
-                "italic": "Italic",
-                "oblique": "Oblique"
-              },
-              "color": {
-                "title": "Text Colour",
-                "description": "Change the colour of the time text"
-              }
             }
           },
           "date": {
-            "title": "Date",
             "week_number": "Numéro de semaine",
             "day_of_week": "Jour de la semaine",
             "datenth": "Date avec ordinal",
             "type": {
               "short": "Court",
-              "long": "Long",
               "subtitle": "Afficher ou non la date sous forme longue ou courte"
             },
             "type_settings": "Paramètres d'affichage et format pour le type de date sélectionné",
@@ -248,16 +155,7 @@
             "author_details": "Détails de l'auteur",
             "custom": "Citation personnalisée",
             "custom_subtitle": "Définir vos propres citations",
-            "installed_packs_title": "Installed Quote Packs",
-            "get_more": "Get More",
-            "suggested_packs_title": "Suggested Quote Packs",
-            "suggested_packs_subtitle": "Trending packs you might like",
-            "explore_all": "Explore All",
             "no_quotes": "Pas de citations",
-            "quote_count": {
-              "singular": "quote",
-              "plural": "quotes"
-            },
             "author": "Auteur",
             "custom_buttons": "Boutons",
             "custom_author": "Auteur personnalisé",
@@ -270,42 +168,6 @@
               "copy": "Copier",
               "tweet": "Tweeter",
               "favourite": "Favori"
-            },
-            "frequency": {
-              "title": "Update Frequency",
-              "subtitle": "How often the quote changes"
-            },
-            "appearance": {
-              "title": "Appearance",
-              "description": "Customise how the quote looks",
-              "font": {
-                "title": "Font",
-                "description": "Change the font used for the quote",
-                "custom": "Custom font"
-              },
-              "font_weight": {
-                "title": "Font Weight",
-                "description": "Change the thickness of the quote text",
-                "thin": "Thin",
-                "extra_light": "Extra Light",
-                "light": "Light",
-                "normal": "Normal",
-                "medium": "Medium",
-                "semi_bold": "Semi-Bold",
-                "bold": "Bold",
-                "extra_bold": "Extra-Bold"
-              },
-              "font_style": {
-                "title": "Font Style",
-                "description": "Change the style of the quote text",
-                "normal": "Normal",
-                "italic": "Italic",
-                "oblique": "Oblique"
-              },
-              "color": {
-                "title": "Text Colour",
-                "description": "Change the colour of the quote text"
-              }
             }
           },
           "greeting": {
@@ -326,48 +188,14 @@
             "month": "Mois",
             "no_events": "Pas d'événements",
             "no_events_description": "Ajouter des événements",
-            "add_event": "Ajouter un événement",
-            "appearance": {
-              "title": "Appearance",
-              "description": "Customise how the greeting looks",
-              "font": {
-                "title": "Font",
-                "description": "Change the font used for the greeting",
-                "custom": "Custom font"
-              },
-              "font_weight": {
-                "title": "Font Weight",
-                "description": "Change the thickness of the greeting text",
-                "thin": "Thin",
-                "extra_light": "Extra Light",
-                "light": "Light",
-                "normal": "Normal",
-                "medium": "Medium",
-                "semi_bold": "Semi-Bold",
-                "bold": "Bold",
-                "extra_bold": "Extra-Bold"
-              },
-              "font_style": {
-                "title": "Font Style",
-                "description": "Change the style of the greeting text",
-                "normal": "Normal",
-                "italic": "Italic",
-                "oblique": "Oblique"
-              },
-              "color": {
-                "title": "Text Colour",
-                "description": "Change the colour of the greeting text"
-              }
-            }
+            "add_event": "Ajouter un événement"
           },
           "background": {
             "title": "Fond d'écran",
             "transition": "Transition en fondu",
             "photo_information": "Afficher les informations de la photo",
             "show_map": "Afficher la carte de localisation sur les informations de la photo si disponible",
-            "map_crosshair": "Use crosshair marker on location map",
             "categories": "Catégories",
-            "categories_unavailable": "Categories can't be loaded right now",
             "buttons": {
               "title": "Boutons",
               "view": "Agrandir",
@@ -390,8 +218,6 @@
               }
             },
             "type": {
-              "title": "Type",
-              "api": "API",
               "custom_image": "Image personnalisée",
               "custom_colour": "Couleur/dégradé personnalisé",
               "random_colour": "Couleur aléatoire",
@@ -404,13 +230,8 @@
               "id_subtitle": "Entrez une liste d'IDs Unsplash séparés par des virgules"
             },
             "source": {
-              "title": "Source",
               "subtitle": "Sélectionnez d'où obtenir les images d'arrière-plan",
               "api": "API de fond d'écran",
-              "api_title": "API",
-              "api_mue": "Mue",
-              "api_unsplash": "Unsplash",
-              "collection_placeholder": "e.g. 123456, 654321",
               "custom_background": "Fond d'écran personnalisé",
               "custom_colour": "Couleur de fond personnalisée",
               "upload": "Télécharger",
@@ -420,89 +241,23 @@
               "formats": "Formats disponibles : {list}",
               "select": "Ou sélectionnez",
               "add_url": "Ajouter une URL",
-              "image_url": "Image URL",
-              "show_previous": "Show the previous image",
-              "show_next": "Show the next image",
               "disabled": "Désactivé",
               "loop_video": "Vidéo en boucle",
               "mute_video": "Muet",
-              "persistent_storage_tooltip": "Request persistent storage to prevent browser from automatically clearing your images",
-              "persistent_storage_granted": "Persistent storage granted - your images are protected from eviction",
-              "persistent_storage_denied": "Persistent storage denied - images may be cleared if storage is low",
               "quality": {
                 "title": "Qualité",
-                "original": "Original",
                 "high": "Haute qualité",
                 "normal": "Qualité normale",
                 "datasaver": "Économiseur de données"
               },
               "custom_title": "Images personnalisées",
               "custom_description": "Sélectionnez des images depuis votre ordinateur local",
-              "remove": "Supprimer l'image",
-              "delete_selected": "Delete {count} Selected",
-              "uploading": "Uploading {current} of {total}...",
-              "images": "images",
-              "tag_images": "Tag Images",
-              "tag_description": "Add {count} images to a folder (optional)",
-              "folder_name": "Folder Name",
-              "folder_placeholder": "Leave empty for no folder",
-              "storage_info": "Storage Information",
-              "storage_description": "Mue uses browser storage to save your custom images. The current limit is approximately 4.85MB for all settings and images combined.",
-              "storage_current": "Current usage: {used} of {total} ({percent}%)",
-              "sort": {
-                "date_newest": "Date Added (Newest)",
-                "date_oldest": "Date Added (Oldest)",
-                "name_asc": "Name (A-Z)",
-                "name_desc": "Name (Z-A)",
-                "size_small": "File Size (Smallest)",
-                "size_large": "File Size (Largest)"
-              },
-              "pack_count": {
-                "singular": "pack",
-                "plural": "packs"
-              },
-              "photo_count": {
-                "singular": "photo",
-                "plural": "photos"
-              },
-              "image_count": {
-                "singular": "image",
-                "plural": "images"
-              },
-              "protect_images": "Protect images",
-              "persistent_storage_error": "Could not request persistent storage",
-              "selected": "{count} selected",
-              "delete": "Delete",
-              "select_all": "Select all",
-              "deselect_all": "Deselect all",
-              "unnamed": "Unnamed",
-              "get_more": "Get more"
+              "remove": "Supprimer l'image"
             },
             "display": "Afficher",
             "display_subtitle": "Modifier la façon dont le fond d'écran et les informations photo sont chargés",
             "api": "Paramètres de l'API",
-            "api_subtitle": "Options pour obtenir une image à partir d'un service externe (API)",
-            "frequency": {
-              "title": "Update Frequency",
-              "subtitle": "How often the background changes",
-              "refresh": "Every tab",
-              "minute": "Once a minute",
-              "thirty": "Once every 30 minutes",
-              "hour": "Once an hour",
-              "day": "Once a day"
-            },
-            "installed_packs_title": "Installed Photo Packs",
-            "suggested_packs_title": "Suggested Photo Packs",
-            "suggested_packs_subtitle": "Trending packs you might like",
-            "explore_all": "Explore All",
-            "photo_pack_settings": {
-              "title": "{name} Settings",
-              "refresh_photos": "Refresh Photos",
-              "enabled": "Enabled",
-              "disabled": "Disabled",
-              "incomplete": "Configuration incomplete: {fields}",
-              "required": "{field} is required"
-            }
+            "api_subtitle": "Options pour obtenir une image à partir d'un service externe (API)"
           },
           "search": {
             "title": "Recherche",
@@ -510,20 +265,14 @@
             "voice_search": "Recherche vocale",
             "dropdown": "Menu déroulant de recherche",
             "focus": "Focus sur l'onglet ouvert",
-            "chrome_policy_title": "Search Engine Selection Removed",
             "chrome_policy_warning": "Dans la version 7.2, la possibilité de choisir votre moteur de recherche dans Mue a été supprimée afin de se conformer aux nouvelles directives du Chrome Web Store. Mue utilise désormais le moteur de recherche par défaut de votre navigateur. Vous pouvez modifier ce paramètre dans les paramètres de Chrome."
           },
           "weather": {
             "title": "Météo",
             "location": "Emplacement",
-            "location_placeholder": "London",
-            "auto": "Auto",
             "widget_type": "Type de widget",
             "temp_format": {
-              "title": "Format de température",
-              "celsius": "Celsius",
-              "fahrenheit": "Fahrenheit",
-              "kelvin": "Kelvin"
+              "title": "Format de température"
             },
             "extra_info": {
               "title": "Informations supplémentaires",
@@ -541,7 +290,6 @@
             },
             "options": {
               "basic": "Basique",
-              "standard": "Standard",
               "expanded": "Étendu",
               "custom": "Personnalisé"
             },
@@ -556,72 +304,16 @@
             "add_link": "Ajouter un lien",
             "no_quicklinks": "Aucun lien rapide",
             "edit": "Éditer",
-            "style": "Style",
             "options": {
               "icon": "Icône",
               "text_only": "Texte seulement",
               "metro": "Métro"
             },
             "styling": "Style",
-            "styling_description": "Personnaliser l'apparence des liens rapides",
-            "layout": "Layout",
-            "layout_description": "Configure grid layout and organization",
-            "layout_mode": "Layout Mode",
-            "layout_grid": "Grid",
-            "layout_flex": "Flexible",
-            "layout_compact": "Compact",
-            "layout_card": "Card",
-            "grid_columns": "Grid Columns",
-            "grid_rows": "Grid Rows",
-            "grid_columns_auto": "Auto",
-            "appearance_title": "Appearance",
-            "appearance_subtitle": "Customize style and layout of quick links",
-            "display_title": "Display",
-            "display_subtitle": "Configure tooltips and tab behavior",
-            "organization_title": "Organization",
-            "organization_subtitle": "Organize links into groups",
-            "grouping": "Groups",
-            "grouping_description": "Organize quick links into groups",
-            "enable_grouping": "Enable Grouping",
-            "show_group_headers": "Show Group Headers",
-            "collapsible_groups": "Collapsible Groups",
-            "manage_groups": "Manage Groups",
-            "bookmark_sync": "Bookmark Sync",
-            "bookmark_sync_description": "Import and sync browser bookmarks",
-            "bookmark_sync_title": "Bookmark Sync",
-            "bookmark_sync_subtitle": "Automatically sync browser bookmarks to quick links",
-            "bookmark_sync_section_title": "Bookmark Sync",
-            "bookmark_sync_section_subtitle": "Import and sync browser bookmarks",
-            "enable_bookmark_sync": "Enable Bookmark Sync",
-            "sync_direction": "Sync Direction",
-            "import_only": "Import Only",
-            "two_way": "Two-Way Sync",
-            "sync_now": "Sync Now",
-            "manual_sync_title": "Manual Sync",
-            "manual_sync_subtitle": "Manually sync bookmarks now",
-            "sync_bookmarks_button": "Sync Bookmarks",
-            "syncing": "Syncing...",
-            "permission_denied": "Permission denied",
-            "sync_success": "Synced: {imported} imported, {updated} updated, {removed} removed",
-            "sync_error": "Error: {message}",
-            "icon_settings": "Icon Settings",
-            "icon_settings_description": "Configure icon behavior and fallbacks",
-            "custom_icons_enabled": "Allow Custom Icon Uploads",
-            "primary_icon_source": "Primary Icon Source",
-            "icon_type": "Icon Type",
-            "icon_auto": "Auto-detect",
-            "icon_custom_url": "Custom URL",
-            "icon_custom_upload": "Upload Image",
-            "icon_emoji": "Emoji",
-            "icon_letter": "Letter Avatar",
-            "upload_icon": "Upload Icon",
-            "group": "Group",
-            "no_group": "No Group"
+            "styling_description": "Personnaliser l'apparence des liens rapides"
           },
           "message": {
-            "title": "Message",
             "add": "Ajouter un message",
-            "messages": "Messages",
             "text": "Texte",
             "no_messages": "Pas de messages",
             "add_some": "Allez-y et ajoutez-en.",
@@ -638,74 +330,24 @@
             "theme": {
               "title": "Thème",
               "description": "Changer le thème des widgets et modaux Mue",
-              "auto": "Auto",
               "light": "Clair",
               "dark": "Sombre"
             },
             "navbar": {
               "title": "Barre de navigation",
               "widgets": "Widgets de la barre de navigation",
-              "notes": "Notes",
               "refresh": "Rafraîchir",
               "refresh_subtitle": "Choisissez ce qui est actualisé lorsque vous cliquez sur le bouton d'actualisation",
               "hover": "Afficher uniquement au survol",
               "additional": "Modifier le style de la barre de navigation et les boutons que vous souhaitez afficher",
               "refresh_options": {
-                "none": "Aucun",
-                "page": "Page"
+                "none": "Aucun"
               },
               "apps_subtitle": "Créez un raccourci de vos autres sites Web couramment utilisés."
-            },
-            "widget_font": {
-              "title": "Widget Font",
-              "description": "Change the font used for widgets on the new tab page",
-              "custom": "Custom font",
-              "google": "Import from Google Fonts",
-              "weight": {
-                "title": "Font weight",
-                "thin": "Thin",
-                "extra_light": "Extra Light",
-                "light": "Light",
-                "normal": "Normal",
-                "medium": "Medium",
-                "semi_bold": "Semi-Bold",
-                "bold": "Bold",
-                "extra_bold": "Extra-Bold"
-              },
-              "style": {
-                "title": "Font style",
-                "normal": "Normal",
-                "italic": "Italic",
-                "oblique": "Oblique"
-              }
-            },
-            "settings_font": {
-              "title": "Settings Font",
-              "description": "Change the font used for the settings modal",
-              "custom": "Custom font",
-              "google": "Import from Google Fonts",
-              "weight": {
-                "title": "Font weight",
-                "thin": "Thin",
-                "extra_light": "Extra Light",
-                "light": "Light",
-                "normal": "Normal",
-                "medium": "Medium",
-                "semi_bold": "Semi-Bold",
-                "bold": "Bold",
-                "extra_bold": "Extra-Bold"
-              },
-              "style": {
-                "title": "Font style",
-                "normal": "Normal",
-                "italic": "Italic",
-                "oblique": "Oblique"
-              }
             },
             "accessibility": {
               "title": "Accessibilité",
               "description": "Paramètres d'accessibilité pour Mue",
-              "animations": "Animations",
               "text_shadow": {
                 "title": "Ombre du texte des widgets",
                 "new": "Nouveau",
@@ -718,22 +360,12 @@
             }
           },
           "order": {
-            "title": "Ordre des widgets",
-            "preview": {
-              "date": "Thursday January 1st",
-              "quote": "Never gonna give you up",
-              "author": "Rick Astley",
-              "occupation": "English singer-songwriter"
-            }
+            "title": "Ordre des widgets"
           },
           "advanced": {
             "title": "Avancé",
             "offline_mode": "Mode hors ligne",
             "offline_subtitle": "Lorsqu'il est activé, toutes les requêtes vers les services en ligne seront désactivées.",
-            "sync": "Sync settings",
-            "sync_subtitle": "Keep your preferences the same in every browser signed in to your account. If settings have already been synced from another device, they replace the ones here.",
-            "marketplace_img_proxy": "Use DuckDuckGo Image Proxy",
-            "marketplace_img_proxy_subtitle": "Proxy marketplace and photo pack images through DuckDuckGo for enhanced privacy. Useful if Imgur is blocked in your region.",
             "data": "Données",
             "data_description": "Choisissez d'exporter vos paramètres Mue sur votre ordinateur, d'importer un fichier de paramètres existant ou de réinitialiser vos paramètres à leurs valeurs par défaut",
             "data_subtitle": "Gérez vos données sur Mue.",
@@ -746,25 +378,6 @@
             "customisation": "Personnalisation",
             "custom_css": "CSS personnalisé",
             "custom_css_subtitle": "Personnalisez le style de Mue avec des feuilles de style en cascade (CSS).",
-            "custom_widget": {
-              "title": "Custom Widget",
-              "subtitle": "Embed your favourite sites or tools directly into Mue with iFrames.",
-              "add": "Add Widget",
-              "new": "New Widget",
-              "edit": "Edit Widget",
-              "name": "Widget Name",
-              "url": "Widget URL",
-              "no_widgets": "No custom widgets",
-              "add_some": "Add some",
-              "render_above": "Render above other widgets",
-              "positions": {
-                "center": "Center (with other widgets)",
-                "top_left": "Top Left",
-                "top_right": "Top Right",
-                "bottom_left": "Bottom Left",
-                "bottom_right": "Bottom Right"
-              }
-            },
             "custom_js": "JS personnalisé",
             "tab_name": "Nom de l'onglet",
             "tab_name_subtitle": "Modifier le nom de l'onglet qui apparaît dans votre navigateur",
@@ -795,32 +408,6 @@
             "achievement_unlocked": "Succès débloqué : {name}",
             "unlocked": "{count} débloqués",
             "locked": "Verrouillé",
-            "level": "Level {level}",
-            "xp_to_next": "{xp} XP until the next level",
-            "level_up": "Level up! You are now level {level}",
-            "streak": "Streak",
-            "streak_days": "{count}-day streak",
-            "streak_best": "Best: {count} days",
-            "activity": "Activity",
-            "activity_chart": "Tabs opened by hour of the day",
-            "activity_hour": "{hour}:00, {count} events",
-            "xp_earned": "XP earned",
-            "total_xp": "Total XP",
-            "ranges": {
-              "today": "Today",
-              "yesterday": "Yesterday",
-              "week": "Week",
-              "month": "Month",
-              "year": "Year"
-            },
-            "sessions": {
-              "title": "Sessions",
-              "start": "Started",
-              "duration": "Duration",
-              "events": "Events",
-              "xp": "XP gained",
-              "empty": "No sessions recorded yet"
-            },
             "clear_modal": {
               "question": "Voulez-vous effacer vos statistiques ?",
               "information": "Cela effacera tous les succès et statistiques d'utilisation."
@@ -829,32 +416,19 @@
           "experimental": {
             "title": "Expérimental",
             "warning": "Ces paramètres n'ont pas été entièrement testés/implémentés et peuvent ne pas fonctionner correctement !",
-            "developer": "Développeur",
-            "debug_hotkey": "Debug hotkey (Ctrl + #)",
-            "debug_timeout": "Debug timeout",
-            "normal_toast": "Normal Toast",
-            "achievement_toast": "Achievement Unlocked Toast",
-            "toast_success": "Toasted successfully",
-            "clear_localstorage": "Clear LocalStorage",
-            "data_section": "Data"
+            "developer": "Développeur"
           },
           "language": {
             "title": "Langue",
-            "quote": "Langue des citations",
-            "search": "Search languages...",
-            "current": "Current",
-            "use_system": "Use system language",
-            "locale_formatting": "Format numbers for your language"
+            "quote": "Langue des citations"
           },
           "changelog": {
             "title": "Journal des modifications",
-            "by": "Par {author}",
-            "iframe_title": "Changelog"
+            "by": "Par {author}"
           },
           "about": {
             "title": "À propos",
             "version": {
-              "title": "Version",
               "checking_update": "Vérification des mises à jour",
               "update_available": "Mise à jour disponible",
               "no_update": "Aucune mise à jour disponible",
@@ -874,39 +448,23 @@
               "bg_images": "Images de fond hors ligne"
             },
             "contributors": "Contributeurs",
-            "supporters": "Supporters",
             "no_supporters": "Il n'y a actuellement aucun supporter de Mue",
             "photographers": "Photographes",
-            "curators": "Créateurs d'add-ons",
-            "social": {
-              "email": "Email",
-              "twitter": "X (Twitter)",
-              "discord": "Discord"
-            },
-            "license": "Licensed under the BSD-3-Clause License",
-            "copyright": "Copyright {startYear}-{currentYear}",
-            "authors": "The Mue Authors",
-            "image_count": "{count} images"
+            "curators": "Créateurs d'add-ons"
           }
         },
         "buttons": {
           "reset": "Réinitialiser",
-          "default": "Default",
           "import": "Importer",
-          "export": "Exporter",
-          "cancel": "Cancel",
-          "continue": "Continue",
-          "close": "Close"
+          "export": "Exporter"
         }
       },
       "marketplace": {
-        "title": "Marketplace",
         "by": "par {author}",
         "all": "Tout",
         "photo_packs": "Packs de photos",
         "quote_packs": "Packs de citations",
         "preset_settings": "Paramètres prédéfinis",
-        "collections": "Collections",
         "offline": {
           "title": "On dirait que vous êtes hors ligne",
           "description": "Veuillez vous connecter à Internet"
@@ -921,9 +479,6 @@
           "title": "Vide",
           "description": "Aucun add-on n'est installé"
         },
-        "get_some": "Get Some",
-        "remove_all": "Remove all addons",
-        "recently_updated": "Recently Updated",
         "sideload": {
           "title": "Chargement manuel",
           "description": "Installez un addon Mue qui n'est pas sur le marché depuis votre ordinateur",
@@ -939,17 +494,12 @@
         "sort": {
           "title": "Trier",
           "newest": "Installé (plus récent)",
-          "a_z": "Alphabétique (A-Z)",
-          "recently_updated": "Recently Updated"
+          "a_z": "Alphabétique (A-Z)"
         }
       }
     },
     "welcome": {
       "sections": {
-        "intro": {
-          "name_label": "So, what should we call you?",
-          "name_placeholder": "Name"
-        },
         "privacy": {
           "links": {
             "privacy_policy": "Politique de confidentialité"
@@ -958,9 +508,7 @@
       },
       "buttons": {
         "preview": "Aperçu",
-        "close": "Fermer",
-        "continue": "Continue",
-        "skip": "Skip"
+        "close": "Fermer"
       },
       "preview": {
         "description": "Vous êtes actuellement en mode aperçu. Les paramètres seront réinitialisés à la fermeture de cet onglet.",
@@ -968,71 +516,8 @@
       }
     },
     "share": {
-      "copy_link": "Copier le lien",
-      "item_type": {
-        "image": "this image",
-        "quote": "this quote",
-        "marketplace_item": "this marketplace item"
-      },
-      "social": {
-        "twitter": "X (Twitter)",
-        "facebook": "Facebook",
-        "email": "Email",
-        "wechat": "WeChat",
-        "qq": "Tencent QQ"
-      },
-      "twitter_message": "Check out {name} on @getmue",
-      "email_subject": "Check out this on Mue!",
-      "email_body": "{name} on Mue: {url}"
+      "copy_link": "Copier le lien"
     }
-  },
-  "common": {
-    "navigation": {
-      "back": "Back",
-      "forward": "Forward",
-      "navigate_back": "Navigate back",
-      "navigate_forward": "Navigate forward",
-      "navigate_to": "Navigate to {item}",
-      "breadcrumb_navigation": "Breadcrumb navigation"
-    },
-    "actions": {
-      "edit": "Edit",
-      "remove": "Remove",
-      "close": "Close",
-      "send": "Send"
-    },
-    "alt_text": {
-      "preview": "Preview",
-      "location": "Location",
-      "screenshot": "Screenshot",
-      "logo": "Logo",
-      "example_setup": "Example Mue setup",
-      "welcome": {
-        "celebration": "Celebration icon",
-        "around_the_world": "Around the world icon",
-        "add_files": "Add files icon",
-        "dark_mode": "Dark mode icon",
-        "making_art": "Making art icon",
-        "private_data": "Private data icon",
-        "upgrade": "Upgrade icon"
-      }
-    },
-    "add_translation": "Add translation",
-    "above_widgets": "Above widgets",
-    "view_mode": {
-      "grid": "Grid view",
-      "list": "List view"
-    },
-    "search_label": "Search",
-    "microphone_search": "Microphone Search"
-  },
-  "error_boundary": {
-    "title": "A critical error has occurred",
-    "message": "The new tab page could not be loaded. Please uninstall the extension and try again.",
-    "report_button": "Report Issue",
-    "sent_successfully": "Sent Successfully",
-    "support_discord": "Support Discord",
-    "details": "Error details"
   },
   "toasts": {
     "quote": "Citation copiée",
@@ -1044,11 +529,7 @@
     "error": "Quelque chose s'est mal passé",
     "imported": "Importé avec succès",
     "no_storage": "Pas assez d'espace de stockage",
-    "quote_pack_only_one": "Cannot remove the only remaining quote pack",
     "link_copied": "Lien copié",
-    "stats_reset": "Statistiques réinitialisées",
-    "enabled": "Pack enabled",
-    "disabled": "Pack disabled",
-    "uninstalled_all": "Removed all addons"
+    "stats_reset": "Statistiques réinitialisées"
   }
 }

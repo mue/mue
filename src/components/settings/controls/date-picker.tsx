@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { MdChevronLeft, MdChevronRight, MdExpandMore } from 'react-icons/md';
 import { Popover as PopoverPrimitive } from 'radix-ui';
 import { cn } from 'cn';
-import { useT } from '@/lib/i18n/translation-context';
-import { useTranslation } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
+import { useLanguage } from '@/lib/i18n';
 
 type Props = {
   value?: Date;
@@ -20,8 +20,7 @@ const navButton =
 
 export function DatePicker({ value, onChange, hideYear, className }: Props) {
   const t = useT();
-  const { language } = useTranslation();
-  const locale = language.replace('_', '-');
+  const locale = useLanguage();
   const [open, setOpen] = useState(false);
   const [view, setView] = useState(() => value ?? new Date());
 

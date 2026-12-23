@@ -1,12 +1,10 @@
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Slider } from '@/components/settings/controls/slider';
 import { Action, Content, Row } from '@/components/settings/settings-item';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import values from '@/config/slider-values.json';
 import { filterItems } from '@/features/background/options/sections/items';
-
-const background = 'modals.main.settings.sections.background';
 
 export function EffectsSettings() {
   const t = useT();
@@ -26,20 +24,28 @@ export function EffectsSettings() {
   return (
     <Row final>
       <Content
-        title={t(`${background}.effects.title`)}
-        subtitle={t(`${background}.effects.subtitle`)}
+        title={t('modals.main.settings.sections.background.effects.title')}
+        subtitle={t('modals.main.settings.sections.background.effects.subtitle')}
       />
       <Action>
-        {slider('blur', t(`${background}.effects.blur`), '0')}
-        {slider('brightness', t(`${background}.effects.brightness`), '100')}
+        {slider('blur', t('modals.main.settings.sections.background.effects.blur'), '0')}
+        {slider(
+          'brightness',
+          t('modals.main.settings.sections.background.effects.brightness'),
+          '100',
+        )}
         <Dropdown
-          label={t(`${background}.effects.filters.title`)}
+          label={t('modals.main.settings.sections.background.effects.filters.title')}
           name="backgroundFilter"
           element="#backgroundImage"
           items={filterItems(t)}
         />
         {filter !== 'none' &&
-          slider('backgroundFilterAmount', t(`${background}.effects.filters.amount`), '0')}
+          slider(
+            'backgroundFilterAmount',
+            t('modals.main.settings.sections.background.effects.filters.amount'),
+            '0',
+          )}
       </Action>
     </Row>
   );

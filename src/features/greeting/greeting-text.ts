@@ -1,3 +1,4 @@
+import type { Translate } from '@/lib/i18n';
 import { nth } from '@/utils/date';
 
 export type CustomEvent = { name: string; month: number; date: number };
@@ -11,8 +12,6 @@ export type GreetingSettings = {
   birthday: string;
   birthdayage: boolean;
 };
-
-type Translate = (key: string) => string;
 
 function age(birth: Date, now: number) {
   return Math.abs(new Date(now - birth.getTime()).getUTCFullYear() - 1970);
@@ -53,7 +52,7 @@ export function greetingText(
       const years = age(birth, now.getTime());
       if (settings.birthdayage && years !== 0) {
         const [before, after] = t('widgets.greeting.birthday').split(' ');
-        message = `${before} ${nth(years, language.split('_')[0])} ${after}`;
+        message = `${before} ${nth(years, language.split('-')[0])} ${after}`;
       } else {
         message = t('widgets.greeting.birthday');
       }

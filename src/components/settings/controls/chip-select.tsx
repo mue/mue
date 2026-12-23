@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { MdCheck, MdClose, MdExpandMore } from 'react-icons/md';
 import { Popover as PopoverPrimitive } from 'radix-ui';
 import { cn } from 'cn';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { setRawSetting, useRawSetting } from '@/lib/settings';
 import { fieldLabel } from '@/components/settings/controls/control';
 

@@ -1,5 +1,4 @@
-import variables from '@/config/variables';
-import { useT } from '@/lib/i18n/translation-context';
+import { useLanguage, useT } from '@/lib/i18n';
 import { useAlignedNow } from '@/hooks/use-aligned-now';
 import { useSetting } from '@/lib/settings';
 import { convertTimezone } from '@/utils/date';
@@ -7,6 +6,7 @@ import { greetingText } from '@/features/greeting/greeting-text';
 
 export function Greeting({ preview = false }: { preview?: boolean }) {
   const t = useT();
+  const language = useLanguage();
   const enabled = useSetting('greeting');
   const zoom = useSetting('zoomGreeting');
   const timezone = useSetting('timezone');
@@ -29,7 +29,7 @@ export function Greeting({ preview = false }: { preview?: boolean }) {
       className="greeting m-0 cursor-[initial] font-bold select-none animate-in fade-in duration-1000"
       style={{ fontSize: `${1.6 * (zoom / 100)}em`, ['--shadow-shift' as string]: '0.2rem' }}
     >
-      {greetingText(now, settings, t, variables.languagecode)}
+      {greetingText(now, settings, t, language)}
     </span>
   );
 }

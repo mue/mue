@@ -3,8 +3,8 @@ import { RouterProvider } from 'react-router';
 import * as Sentry from '@sentry/react';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import variables from '@/config/variables';
-import { getRawSetting, initSettings, startSync } from '@/lib/settings';
-import { initTranslations, loadTranslationWithFallback } from '@/lib/i18n/translations';
+import { initSettings, startSync } from '@/lib/settings';
+import { initI18n } from '@/lib/i18n';
 import { migrateAPIUsersToPhotoPacks } from '@/lib/migrations';
 import { ErrorBoundary } from '@/app/error-boundary';
 import { router } from '@/app/router';
@@ -14,12 +14,6 @@ import '@/styles/base.css';
 import '@/styles/vendor.css';
 import 'react-toastify/dist/ReactToastify.css';
 
-declare global {
-  interface Window {
-    t: (text: string, values?: Record<string, string | number>) => string | undefined;
-  }
-}
-
 const root = createRoot(document.getElementById('root')!);
 
 (async () => {
@@ -27,17 +21,7 @@ const root = createRoot(document.getElementById('root')!);
     await initSettings();
     await startSync();
 
-    const languagecode = getRawSetting('language') || 'en_GB';
-    const language = initTranslations(
-      languagecode,
-      await loadTranslationWithFallback(languagecode),
-    );
-    variables.language = language;
-    variables.languagecode = languagecode;
-
-    document.documentElement.lang = languagecode.replace('_', '-');
-
-    window.t = (text, values) => language.getMessage(variables.languagecode, text, values || {});
+    await initI18n();
 
     migrateAPIUsersToPhotoPacks();
 

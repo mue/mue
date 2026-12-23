@@ -16,7 +16,7 @@ import { Dropdown } from '@/components/settings/controls/dropdown';
 import { FileUpload } from '@/components/settings/controls/file-upload';
 import { CustomActions, Header } from '@/components/settings/header';
 import variables from '@/config/variables';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { install } from '@/features/marketplace/api/install';
 import { uninstall } from '@/features/marketplace/api/uninstall';
 import { SideloadFailedModal } from '@/features/marketplace/components/sideload-failed-modal';
@@ -174,7 +174,7 @@ export function Added() {
   if (installed.length === 0) {
     return (
       <>
-        <Header title={t('modals.main.navbar.addons')} report={false}>
+        <Header title={t('modals.main.navbar.library')} report={false}>
           <CustomActions>{sideloadButton}</CustomActions>
         </Header>
         {sideloadElements}
@@ -187,7 +187,7 @@ export function Added() {
               type="collection"
               onClick={() => navigate('/discover/all')}
               icon={<MdExplore />}
-              label={t('modals.main.marketplace.addons.get_some')}
+              label={t('modals.main.addons.get_some')}
             />
           </div>
         </div>
@@ -228,7 +228,7 @@ export function Added() {
             { value: 'a-z', text: t('modals.main.addons.sort.a_z') },
             {
               value: 'recently-updated',
-              text: t('modals.main.marketplace.addons.recently_updated'),
+              text: t('modals.main.addons.recently_updated'),
             },
           ]}
         />

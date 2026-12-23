@@ -1,6 +1,6 @@
 import { MdPerson } from 'react-icons/md';
 import { Hint } from '@/components/ui/hint';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import type { QuoteData } from '@/features/quote/api/quote-loader';
 import { QuoteButtons, type QuoteActions } from '@/features/quote/components/quote-buttons';

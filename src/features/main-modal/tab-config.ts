@@ -1,4 +1,5 @@
 import type { IconType } from 'react-icons';
+import type { Translate, TranslationKey } from '@/lib/i18n';
 import {
   MdTune,
   MdBookmarks,
@@ -90,9 +91,9 @@ export const MESSAGE_KEYS = {
   QUOTE_PACKS: 'modals.main.marketplace.quote_packs',
   PRESET_SETTINGS: 'modals.main.marketplace.preset_settings',
   COLLECTIONS: 'modals.main.marketplace.collections',
-};
+} as const satisfies Record<string, TranslationKey>;
 
-const LABEL_ICONS: [string, IconType][] = [
+const LABEL_ICONS: [TranslationKey, IconType][] = [
   [MESSAGE_KEYS.OVERVIEW, ICON_COMPONENTS.OVERVIEW],
   [MESSAGE_KEYS.SETTINGS, ICON_COMPONENTS.SETTINGS],
   [MESSAGE_KEYS.LIBRARY, ICON_COMPONENTS.LIBRARY],
@@ -123,12 +124,10 @@ const LABEL_ICONS: [string, IconType][] = [
   [MESSAGE_KEYS.COLLECTIONS, ICON_COMPONENTS.COLLECTIONS],
 ];
 
-export const getIconComponent = (
-  label: string,
-  { getMessage }: { getMessage: (key: string) => string },
-) => LABEL_ICONS.find(([key]) => getMessage(key) === label)?.[1];
+export const getIconComponent = (label: string, t: Translate) =>
+  LABEL_ICONS.find(([key]) => t(key) === label)?.[1];
 
-export const NAVBAR_BUTTONS: { tab: TabType; icon: IconType; messageKey: string }[] = [
+export const NAVBAR_BUTTONS: { tab: TabType; icon: IconType; messageKey: TranslationKey }[] = [
   {
     tab: TAB_TYPES.SETTINGS,
     icon: ICON_COMPONENTS.SETTINGS,
@@ -146,7 +145,7 @@ export const NAVBAR_BUTTONS: { tab: TabType; icon: IconType; messageKey: string 
   },
 ];
 
-export const DIVIDER_LABELS = [
+export const DIVIDER_LABELS: TranslationKey[] = [
   'modals.main.settings.sections.weather.title',
   'modals.main.settings.sections.language.title',
   'modals.main.marketplace.all',

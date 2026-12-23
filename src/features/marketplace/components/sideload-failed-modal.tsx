@@ -1,6 +1,6 @@
 import { MdClose } from 'react-icons/md';
 import { Hint } from '@/components/ui/hint';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { cn } from 'cn';
 import {
   closeButton,

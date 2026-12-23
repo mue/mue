@@ -2,11 +2,9 @@ import { ChipSelect } from '@/components/settings/controls/chip-select';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Text } from '@/components/settings/controls/text';
 import { Action, Content, Row } from '@/components/settings/settings-item';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { clearQueuesOnSettingChange } from '@/features/background/api/queue-operations';
 import { qualityItems } from '@/features/background/options/sections/items';
-
-const background = 'modals.main.settings.sections.background';
 
 export type Category = { name: string; count?: number };
 
@@ -18,11 +16,14 @@ export function APISettings({ backgroundAPI, categories }: Props) {
   return (
     <>
       <Row final={backgroundAPI === 'mue'}>
-        <Content title={t(`${background}.api`)} subtitle={t(`${background}.api_subtitle`)} />
+        <Content
+          title={t('modals.main.settings.sections.background.api')}
+          subtitle={t('modals.main.settings.sections.background.api_subtitle')}
+        />
         <Action>
           {categories === 'loading' ? (
             <Dropdown
-              label={t(`${background}.category`)}
+              label={t('modals.main.settings.sections.background.categories')}
               name="apiCategories"
               items={[
                 { value: 'loading', text: t('modals.main.loading') },
@@ -31,18 +32,18 @@ export function APISettings({ backgroundAPI, categories }: Props) {
             />
           ) : categories === 'offline' ? (
             <span className="text-[14px] text-glass-muted">
-              {t(`${background}.categories_unavailable`)}
+              {t('modals.main.settings.sections.background.categories_unavailable')}
             </span>
           ) : (
             <ChipSelect
-              label={t(`${background}.categories`)}
+              label={t('modals.main.settings.sections.background.categories')}
               options={categories}
               name="apiCategories"
               onChange={() => clearQueuesOnSettingChange('apiCategories')}
             />
           )}
           <Dropdown
-            label={t(`${background}.source.quality.title`)}
+            label={t('modals.main.settings.sections.background.source.quality.title')}
             name="apiQuality"
             element=".other"
             items={qualityItems(t)}
@@ -53,13 +54,15 @@ export function APISettings({ backgroundAPI, categories }: Props) {
       {backgroundAPI === 'unsplash' && (
         <Row final>
           <Content
-            title={t(`${background}.unsplash.title`)}
-            subtitle={t(`${background}.unsplash.subtitle`)}
+            title={t('modals.main.settings.sections.background.unsplash.title')}
+            subtitle={t('modals.main.settings.sections.background.unsplash.subtitle')}
           />
           <Action>
             <Text
-              title={t(`${background}.unsplash.id`)}
-              placeholder={t(`${background}.source.collection_placeholder`)}
+              title={t('modals.main.settings.sections.background.unsplash.id')}
+              placeholder={t(
+                'modals.main.settings.sections.background.source.collection_placeholder',
+              )}
               name="unsplashCollections"
               element="#backgroundImage"
               onChange={() => clearQueuesOnSettingChange('unsplashCollections')}

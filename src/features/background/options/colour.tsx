@@ -2,7 +2,7 @@ import { MdRefresh } from 'react-icons/md';
 import ColorPicker from 'react-best-gradient-color-picker';
 import { toast } from 'react-toastify';
 import { Action, Content, Row } from '@/components/settings/settings-item';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { setRawSetting, useRawSetting } from '@/lib/settings';
 
 const fallback = 'rgba(0, 0, 0, 100)';

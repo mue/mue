@@ -3,12 +3,12 @@ const path = require('path');
 const https = require('https');
 
 const CODE_MAPPINGS = {
-  de: 'de_DE',
-  id: 'id_ID',
+  de: 'de-DE',
+  id: 'id-ID',
   nb_NO: 'no',
-  tr: 'tr_TR',
-  zh_Hans: 'zh_CN',
-  pt: 'pt_PT',
+  tr: 'tr-TR',
+  zh_Hans: 'zh-CN',
+  pt: 'pt-PT',
 };
 
 const WEBLATE_API_URL = 'https://hosted.weblate.org/api/components/mue/mue-tab-7-1/statistics/';
@@ -46,7 +46,7 @@ function fetchWeblateStats() {
 }
 
 function mapLanguageCode(weblateCode) {
-  return CODE_MAPPINGS[weblateCode] || weblateCode;
+  return CODE_MAPPINGS[weblateCode] || weblateCode.replace(/_/g, '-');
 }
 
 async function updateTranslationPercentages() {

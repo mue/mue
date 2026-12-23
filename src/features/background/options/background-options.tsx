@@ -6,7 +6,7 @@ import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Header } from '@/components/settings/header';
 import { Section } from '@/components/settings/section';
 import variables from '@/config/variables';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { getRawSetting, useRawSetting, useSetting } from '@/lib/settings';
 import { uninstall } from '@/features/marketplace/api/uninstall';
 import { clearQueuesOnSettingChange } from '@/features/background/api/queue-operations';
@@ -21,7 +21,6 @@ import {
   type PhotoPack,
 } from '@/features/background/options/sections/source-section';
 
-const background = 'modals.main.settings.sections.background';
 const generated = ['colour', 'random_colour', 'random_gradient'];
 
 const isOffline = () => navigator.onLine === false || getRawSetting('offlineMode') === 'true';
@@ -108,7 +107,10 @@ export function BackgroundOptions({ currentSubSection, onSubSectionChange, secti
   if (currentSubSection === 'source') {
     return (
       <>
-        <Header title={t(`${background}.title`)} secondaryTitle={t(`${background}.source.title`)} />
+        <Header
+          title={t('modals.main.settings.sections.background.title')}
+          secondaryTitle={t('modals.main.settings.sections.background.source.title')}
+        />
         <SourceSection
           backgroundType={backgroundType}
           marketplaceEnabled={marketplaceEnabled}
@@ -131,8 +133,8 @@ export function BackgroundOptions({ currentSubSection, onSubSectionChange, secti
     return (
       <>
         <Header
-          title={t(`${background}.title`)}
-          secondaryTitle={t(`${background}.effects.title`)}
+          title={t('modals.main.settings.sections.background.title')}
+          secondaryTitle={t('modals.main.settings.sections.background.effects.title')}
         />
         {showEffects && <EffectsSettings />}
       </>
@@ -141,15 +143,19 @@ export function BackgroundOptions({ currentSubSection, onSubSectionChange, secti
 
   return (
     <>
-      <Header title={t(`${background}.title`)} setting="background" element="#backgroundImage" />
+      <Header
+        title={t('modals.main.settings.sections.background.title')}
+        setting="background"
+        element="#backgroundImage"
+      />
       <Section
         icon={<MdPhotoLibrary />}
-        title={t(`${background}.source.title`)}
-        subtitle={t(`${background}.source.subtitle`)}
+        title={t('modals.main.settings.sections.background.source.title')}
+        subtitle={t('modals.main.settings.sections.background.source.subtitle')}
         onClick={() => onSubSectionChange('source', sectionName)}
         action={
           <Dropdown
-            label={t(`${background}.type.title`)}
+            label={t('modals.main.settings.sections.background.type.title')}
             name="backgroundType"
             onChange={changeType}
             items={sourceItems(t, marketplaceEnabled)}
@@ -160,8 +166,8 @@ export function BackgroundOptions({ currentSubSection, onSubSectionChange, secti
         <>
           <Section
             icon={<MdOutlineAutoAwesome />}
-            title={t(`${background}.effects.title`)}
-            subtitle={t(`${background}.effects.subtitle`)}
+            title={t('modals.main.settings.sections.background.effects.title')}
+            subtitle={t('modals.main.settings.sections.background.effects.subtitle')}
             onClick={() => onSubSectionChange('effects', sectionName)}
           />
           <DisplaySettings usingImage={usingImage} />

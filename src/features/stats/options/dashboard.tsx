@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react';
 import { cn } from 'cn';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { formatNumber } from '@/utils/format-number';
 import { getEvents, type StatsEvent } from '@/features/stats/api/event-log';
 import type { StatsProgress } from '@/features/stats/api/progress';
 
-const section = 'modals.main.settings.sections.stats';
 const RANGES = ['today', 'yesterday', 'week', 'month', 'year'] as const;
 type Range = (typeof RANGES)[number];
 
@@ -13,7 +12,7 @@ const CENTER = 250;
 const RADIUS = 200;
 const INNER = 30;
 
-const FIGURES: [string, (event: StatsEvent) => boolean][] = [
+const FIGURES = [
   ['sections.tabs_opened', (event) => event.type === 'tab-load'],
   ['sections.backgrounds_favourited', (event) => event.name === 'background-favourite'],
   ['sections.backgrounds_downloaded', (event) => event.name === 'background-download'],
@@ -24,7 +23,7 @@ const FIGURES: [string, (event: StatsEvent) => boolean][] = [
     'sections.addons_installed',
     (event) => event.type === 'marketplace' && event.name === 'install',
   ],
-];
+] as const satisfies readonly (readonly [string, (event: StatsEvent) => boolean])[];
 
 export function rangeBounds(range: Range, now = new Date()): [number, number] {
   const start = new Date(now);
@@ -65,7 +64,7 @@ function HourChart({ events }: { events: StatsEvent[] }) {
     <svg
       viewBox="-30 -30 560 560"
       role="img"
-      aria-label={t(`${section}.activity_chart`)}
+      aria-label={t('modals.main.settings.sections.stats.activity_chart')}
       className="w-full max-w-[400px]"
     >
       <circle cx={CENTER} cy={CENTER} r={INNER} className="fill-modal-active" />
@@ -105,7 +104,9 @@ function HourChart({ events }: { events: StatsEvent[] }) {
                 d={`M ${x1} ${y1} L ${x2} ${y2} A ${outer} ${outer} 0 0 1 ${x3} ${y3} L ${x4} ${y4} A ${INNER} ${INNER} 0 0 0 ${x1} ${y1} Z`}
                 fill="#d21a11"
               >
-                <title>{t(`${section}.activity_hour`, { hour, count })}</title>
+                <title>
+                  {t('modals.main.settings.sections.stats.activity_hour', { hour, count })}
+                </title>
               </path>
             )}
           </g>
@@ -144,7 +145,9 @@ export function Dashboard({ progress }: { progress: StatsProgress }) {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-row flex-wrap items-center justify-between gap-2.5">
-        <span className="text-[24px] font-semibold">{t(`${section}.activity`)}</span>
+        <span className="text-[24px] font-semibold">
+          {t('modals.main.settings.sections.stats.activity')}
+        </span>
         <div className="flex flex-row gap-1">
           {RANGES.map((value) => (
             <button
@@ -159,7 +162,7 @@ export function Dashboard({ progress }: { progress: StatsProgress }) {
                   : 'bg-modal-secondary hover:bg-modal-active',
               )}
             >
-              {t(`${section}.ranges.${value}`)}
+              {t(`modals.main.settings.sections.stats.ranges.${value}`)}
             </button>
           ))}
         </div>
@@ -169,15 +172,18 @@ export function Dashboard({ progress }: { progress: StatsProgress }) {
           <HourChart events={events} />
         </div>
         <div className="grid grid-cols-2 gap-8 rounded-[12px] bg-modal-secondary p-8 shadow-[0_0_0_1px_var(--modal-active)]">
-          <Figure label={t(`${section}.xp_earned`)} value={xp} />
+          <Figure label={t('modals.main.settings.sections.stats.xp_earned')} value={xp} />
           {FIGURES.map(([key, matches]) => (
             <Figure
               key={key}
-              label={t(`${section}.${key}`)}
+              label={t(`modals.main.settings.sections.stats.${key}`)}
               value={events.filter(matches).length}
             />
           ))}
-          <Figure label={t(`${section}.total_xp`)} value={progress.totalXp} />
+          <Figure
+            label={t('modals.main.settings.sections.stats.total_xp')}
+            value={progress.totalXp}
+          />
         </div>
       </div>
     </div>

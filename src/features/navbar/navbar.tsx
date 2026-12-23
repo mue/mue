@@ -1,7 +1,7 @@
 import { Suspense, lazy } from 'react';
 import { MdSettings } from 'react-icons/md';
 import { cn } from 'cn';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import { Apps } from '@/features/navbar/components/apps';
 import { Maximise } from '@/features/navbar/components/maximise';
@@ -16,16 +16,13 @@ const Todo = lazy(() =>
 export function Navbar({ openModal }: { openModal: (modal: string) => void }) {
   const t = useT();
   const hover = useSetting('navbarHover');
-  const option = useSetting('refreshOption');
   const view = useSetting('view');
   const background = useSetting('background');
   const notes = useSetting('notesEnabled');
   const todo = useSetting('todoEnabled');
   const apps = useSetting('appsEnabled');
   const refresh = useSetting('refresh');
-  const settingsLabel = t('modals.main.navbar.settings', {
-    type: t(`modals.main.navbar.tooltips.refresh_${option}`),
-  });
+  const settingsLabel = t('modals.main.navbar.settings');
 
   const navbar = (
     <div className="navbar-container absolute top-4 right-4 flex flex-col">

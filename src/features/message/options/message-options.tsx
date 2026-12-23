@@ -4,11 +4,9 @@ import { Textarea } from '@/components/settings/controls/textarea';
 import { Action, Content, Row } from '@/components/settings/settings-item';
 import { Header } from '@/components/settings/header';
 import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { setRawSetting, setSetting, useSetting } from '@/lib/settings';
 import { emptyNewMessage, subtitleStyle, titleStyle } from '@/components/classes';
-
-const section = 'modals.main.settings.sections.message';
 
 const badge =
   'rounded-full bg-[linear-gradient(#fff,#ddd)] shadow-[0_0_0_1px_var(--glass-ring)] dark:bg-[linear-gradient(#0e1013,#322a2a)]';
@@ -32,15 +30,25 @@ export function MessageOptions() {
   };
 
   const addButton = (
-    <Button type="settings" onClick={add} icon={<MdAdd />} label={t(`${section}.add`)} />
+    <Button
+      type="settings"
+      onClick={add}
+      icon={<MdAdd />}
+      label={t('modals.main.settings.sections.message.add')}
+    />
   );
 
   return (
     <>
-      <Header title={t(`${section}.title`)} setting="message" element=".message" visibilityToggle />
+      <Header
+        title={t('modals.main.settings.sections.message.title')}
+        setting="message"
+        element=".message"
+        visibilityToggle
+      />
       <PreferencesWrapper setting="message" zoomSetting="zoomMessage" visibilityToggle>
         <Row final>
-          <Content title={t(`${section}.messages`)} />
+          <Content title={t('modals.main.settings.sections.message.messages')} />
           <Action>{addButton}</Action>
         </Row>
         <div className="flex flex-col gap-2 pb-[50px]">
@@ -54,10 +62,12 @@ export function MessageOptions() {
                   <MdOutlineTextsms />
                 </div>
                 <div className="flex grow-3 flex-col">
-                  <span className="text-[13px] text-glass-muted">{t(`${section}.title`)}</span>
+                  <span className="text-[13px] text-glass-muted">
+                    {t('modals.main.settings.sections.message.title')}
+                  </span>
                   <Textarea
                     value={message}
-                    placeholder={t(`${section}.content`)}
+                    placeholder={t('modals.main.settings.sections.message.content')}
                     onChange={(event) => edit(index, event.target.value)}
                     minRows={2}
                     className="w-auto"
@@ -68,7 +78,7 @@ export function MessageOptions() {
                 type="settings"
                 onClick={() => remove(index)}
                 icon={<MdCancel />}
-                label={t('modals.main.marketplace.product.buttons.remove')}
+                label={t('common.actions.remove')}
               />
             </div>
           ))}
@@ -77,8 +87,12 @@ export function MessageOptions() {
           <div className="grid h-[400px] place-items-center [&_button]:px-5">
             <div className={emptyNewMessage}>
               <MdOutlineTextsms />
-              <span className={titleStyle}>{t(`${section}.no_messages`)}</span>
-              <span className={subtitleStyle}>{t(`${section}.add_some`)}</span>
+              <span className={titleStyle}>
+                {t('modals.main.settings.sections.message.no_messages')}
+              </span>
+              <span className={subtitleStyle}>
+                {t('modals.main.settings.sections.message.add_some')}
+              </span>
               {addButton}
             </div>
           </div>

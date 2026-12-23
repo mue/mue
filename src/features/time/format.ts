@@ -63,7 +63,7 @@ export function dateText(now: Date, settings: DateSettings, language: string) {
     return order.join(separator);
   }
 
-  const lang = language.split('_')[0];
+  const lang = language.split('-')[0];
   const day = settings.datenth ? nth(now.getDate(), lang) : now.getDate();
   const weekday = settings.dayofweek
     ? `, ${now.toLocaleDateString(lang, { weekday: 'long' })}`

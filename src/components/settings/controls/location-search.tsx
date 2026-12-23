@@ -4,7 +4,7 @@ import { Popover as PopoverPrimitive } from 'radix-ui';
 import { useDebouncedCallback } from 'use-debounce';
 import { cn } from 'cn';
 import variables from '@/config/variables';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { removeRawSetting, setRawSetting, useRawSetting } from '@/lib/settings';
 import { fieldLabel } from '@/components/settings/controls/control';
 

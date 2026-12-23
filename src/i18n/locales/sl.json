@@ -1,9 +1,5 @@
 {
   "tabname": "Nov zavihek",
-  "branding": {
-    "name": "Mue",
-    "author": "The Mue Authors"
-  },
   "widgets": {
     "greeting": {
       "morning": "Dobro jutro",
@@ -26,8 +22,6 @@
       "resolution": "Ločljivost",
       "source": "Vir",
       "category": "Kategorija",
-      "color": "Color",
-      "pack": "Pack",
       "exclude": "Ne prikaži več",
       "exclude_confirm": "Ali ste prepričani, da ne želite več videti te slike?\nOpomba: če vam slike iz kategorije \"{category}\" niso všeč, lahko izklopite kategorijo v nastavitvah vira ozadja.",
       "confirm": "Potrdi"
@@ -37,28 +31,16 @@
       "new": "Nova povezava",
       "edit": "Uredi povezavo",
       "name": "Ime",
-      "url": "URL",
       "icon": "Ikona (neobvezno)",
       "add": "Dodaj",
       "name_error": "Vnesite ime",
-      "url_error": "Vnesite URL",
-      "suggested": "Suggested: {name}",
-      "name_placeholder": "Enter link name (optional)",
-      "url_placeholder": "example.com",
-      "icon_url_placeholder": "https://example.com/icon.png",
-      "icon_type_label": "Icon Type",
-      "icon_type_auto": "Auto-detect Icon",
-      "icon_type_custom_url": "Custom Icon URL",
-      "icon_type_upload": "Upload Icon",
-      "icon_type_emoji": "Emoji",
-      "icon_type_letter": "Letter Avatar"
+      "url_error": "Vnesite URL"
     },
     "date": {
       "week": "Teden"
     },
     "weather": {
       "not_found": "Ni najdeno",
-      "fetch_error": "Weather unavailable",
       "meters": "{amount} metrov",
       "extra_information": "Dodatne informacije",
       "feels_like": "Občutek kot {amount}"
@@ -68,26 +50,7 @@
       "share": "Deli",
       "copy": "Kopiraj",
       "favourite": "Priljubljeno",
-      "unfavourite": "Odstrani iz priljubljenih",
-      "info": {
-        "title": "Quote Information",
-        "warning": "The author's image, occupation and wikipedia page are automatically sourced from Wikipedia and Wikidata and may not always be accurate.",
-        "type": "Type",
-        "original_author": "Original Author",
-        "source": "Source",
-        "occupation": "Occupation",
-        "wikipedia": "Wikipedia",
-        "view_article": "View Article",
-        "source_offline": "Offline Mode",
-        "source_custom": "Custom Quote",
-        "source_pack": "Quote Pack",
-        "source_unknown": "Unknown",
-        "type_offline": "Offline",
-        "type_custom": "Custom",
-        "type_pack": "Quote Pack",
-        "type_unknown": "Unknown"
-      },
-      "author_info_aria": "Learn about the author of the quote."
+      "unfavourite": "Odstrani iz priljubljenih"
     },
     "navbar": {
       "tooltips": {
@@ -95,15 +58,13 @@
       },
       "notes": {
         "title": "Opombe",
-        "placeholder": "Vnesite tukaj",
-        "export_filename": "mue-notes.txt"
+        "placeholder": "Vnesite tukaj"
       },
       "todo": {
         "title": "Opravila",
         "pin": "Pripni",
         "add": "Dodaj",
-        "no_todos": "Ni opravil",
-        "done": "Done"
+        "no_todos": "Ni opravil"
       },
       "apps": {
         "title": "Aplikacije",
@@ -121,10 +82,6 @@
         "library": "Dodatki",
         "discover": "Tržnica"
       },
-      "sidebar": {
-        "collapse": "Collapse sidebar",
-        "expand": "Expand sidebar"
-      },
       "error_boundary": {
         "title": "Napaka",
         "message": "Ni uspelo naložiti te komponente Mue",
@@ -135,13 +92,6 @@
       "settings": {
         "enabled": "Omogočeno",
         "additional_settings": "Dodatne nastavitve",
-        "slider": {
-          "edit": "Edit value for {title}"
-        },
-        "select_options": "Select options...",
-        "select_date": "Select Date",
-        "previous_month": "Previous month",
-        "next_month": "Next month",
         "reminder": {
           "title": "OPOMNIK",
           "message": "Za uveljavitev vseh sprememb je potrebno osvežiti stran."
@@ -149,10 +99,7 @@
         "sections": {
           "header": {
             "more_info": "Več informacij",
-            "hide": "Hide",
-            "show": "Show",
             "report_issue": "Prijavi težavo",
-            "preview": "Preview",
             "enabled": "Izberite, ali želite prikazati ta pripomoček",
             "size": "Drsnik za nadzor velikosti pripomočka"
           },
@@ -185,38 +132,6 @@
               "change_hour_colour": "Spremeni barvo besedila ure",
               "change_minute_colour": "Spremeni barvo besedila minute",
               "change_second_colour": "Spremeni barvo besedila sekunde"
-            },
-            "appearance": {
-              "title": "Appearance",
-              "description": "Customise how the time looks",
-              "font": {
-                "title": "Font",
-                "description": "Change the font used for the time",
-                "custom": "Custom font"
-              },
-              "font_weight": {
-                "title": "Font Weight",
-                "description": "Change the thickness of the time text",
-                "thin": "Thin",
-                "extra_light": "Extra Light",
-                "light": "Light",
-                "normal": "Normal",
-                "medium": "Medium",
-                "semi_bold": "Semi-Bold",
-                "bold": "Bold",
-                "extra_bold": "Extra-Bold"
-              },
-              "font_style": {
-                "title": "Font Style",
-                "description": "Change the style of the time text",
-                "normal": "Normal",
-                "italic": "Italic",
-                "oblique": "Oblique"
-              },
-              "color": {
-                "title": "Text Colour",
-                "description": "Change the colour of the time text"
-              }
             }
           },
           "date": {
@@ -248,16 +163,7 @@
             "author_details": "Podrobnosti avtorja",
             "custom": "Lastni citat",
             "custom_subtitle": "Nastavite svoje lastne citate",
-            "installed_packs_title": "Installed Quote Packs",
-            "get_more": "Get More",
-            "suggested_packs_title": "Suggested Quote Packs",
-            "suggested_packs_subtitle": "Trending packs you might like",
-            "explore_all": "Explore All",
             "no_quotes": "Brez citatov",
-            "quote_count": {
-              "singular": "quote",
-              "plural": "quotes"
-            },
             "author": "Avtor",
             "custom_buttons": "Gumbi",
             "custom_author": "Lastni avtor",
@@ -270,42 +176,6 @@
               "copy": "Kopiraj",
               "tweet": "Tviti",
               "favourite": "Priljubljeno"
-            },
-            "frequency": {
-              "title": "Update Frequency",
-              "subtitle": "How often the quote changes"
-            },
-            "appearance": {
-              "title": "Appearance",
-              "description": "Customise how the quote looks",
-              "font": {
-                "title": "Font",
-                "description": "Change the font used for the quote",
-                "custom": "Custom font"
-              },
-              "font_weight": {
-                "title": "Font Weight",
-                "description": "Change the thickness of the quote text",
-                "thin": "Thin",
-                "extra_light": "Extra Light",
-                "light": "Light",
-                "normal": "Normal",
-                "medium": "Medium",
-                "semi_bold": "Semi-Bold",
-                "bold": "Bold",
-                "extra_bold": "Extra-Bold"
-              },
-              "font_style": {
-                "title": "Font Style",
-                "description": "Change the style of the quote text",
-                "normal": "Normal",
-                "italic": "Italic",
-                "oblique": "Oblique"
-              },
-              "color": {
-                "title": "Text Colour",
-                "description": "Change the colour of the quote text"
-              }
             }
           },
           "greeting": {
@@ -326,48 +196,14 @@
             "month": "Mesec",
             "no_events": "Ni dogodkov",
             "no_events_description": "Dodajte nekaj dogodkov",
-            "add_event": "Dodaj dogodek",
-            "appearance": {
-              "title": "Appearance",
-              "description": "Customise how the greeting looks",
-              "font": {
-                "title": "Font",
-                "description": "Change the font used for the greeting",
-                "custom": "Custom font"
-              },
-              "font_weight": {
-                "title": "Font Weight",
-                "description": "Change the thickness of the greeting text",
-                "thin": "Thin",
-                "extra_light": "Extra Light",
-                "light": "Light",
-                "normal": "Normal",
-                "medium": "Medium",
-                "semi_bold": "Semi-Bold",
-                "bold": "Bold",
-                "extra_bold": "Extra-Bold"
-              },
-              "font_style": {
-                "title": "Font Style",
-                "description": "Change the style of the greeting text",
-                "normal": "Normal",
-                "italic": "Italic",
-                "oblique": "Oblique"
-              },
-              "color": {
-                "title": "Text Colour",
-                "description": "Change the colour of the greeting text"
-              }
-            }
+            "add_event": "Dodaj dogodek"
           },
           "background": {
             "title": "Ozadje",
             "transition": "Prehod zbledi",
             "photo_information": "Prikaži informacije o fotografiji",
             "show_map": "Prikaži zemljevid lokacije na informacijah o fotografiji, če je na voljo",
-            "map_crosshair": "Use crosshair marker on location map",
             "categories": "Kategorije",
-            "categories_unavailable": "Categories can't be loaded right now",
             "buttons": {
               "title": "Gumbi",
               "view": "Povečaj",
@@ -391,7 +227,6 @@
             },
             "type": {
               "title": "Tip",
-              "api": "API",
               "custom_image": "Lastna slika",
               "custom_colour": "Lastna barva/gradient",
               "random_colour": "Naključna barva",
@@ -407,10 +242,6 @@
               "title": "Vir",
               "subtitle": "Izberite, od kod želite pridobiti slike ozadja",
               "api": "API za ozadje",
-              "api_title": "API",
-              "api_mue": "Mue",
-              "api_unsplash": "Unsplash",
-              "collection_placeholder": "e.g. 123456, 654321",
               "custom_background": "Lastno ozadje",
               "custom_colour": "Lastna barva ozadja",
               "upload": "Naloži",
@@ -420,15 +251,9 @@
               "formats": "Razpoložljivi formati: {list}",
               "select": "Ali izberite",
               "add_url": "Dodaj URL",
-              "image_url": "Image URL",
-              "show_previous": "Show the previous image",
-              "show_next": "Show the next image",
               "disabled": "Onemogočeno",
               "loop_video": "Ponovi video",
               "mute_video": "Utišaj video",
-              "persistent_storage_tooltip": "Request persistent storage to prevent browser from automatically clearing your images",
-              "persistent_storage_granted": "Persistent storage granted - your images are protected from eviction",
-              "persistent_storage_denied": "Persistent storage denied - images may be cleared if storage is low",
               "quality": {
                 "title": "Kakovost",
                 "original": "Izvirnik",
@@ -438,92 +263,28 @@
               },
               "custom_title": "Lastne slike",
               "custom_description": "Izberite slike iz svojega računalnika",
-              "remove": "Odstrani sliko",
-              "delete_selected": "Delete {count} Selected",
-              "uploading": "Uploading {current} of {total}...",
-              "images": "images",
-              "tag_images": "Tag Images",
-              "tag_description": "Add {count} images to a folder (optional)",
-              "folder_name": "Folder Name",
-              "folder_placeholder": "Leave empty for no folder",
-              "storage_info": "Storage Information",
-              "storage_description": "Mue uses browser storage to save your custom images. The current limit is approximately 4.85MB for all settings and images combined.",
-              "storage_current": "Current usage: {used} of {total} ({percent}%)",
-              "sort": {
-                "date_newest": "Date Added (Newest)",
-                "date_oldest": "Date Added (Oldest)",
-                "name_asc": "Name (A-Z)",
-                "name_desc": "Name (Z-A)",
-                "size_small": "File Size (Smallest)",
-                "size_large": "File Size (Largest)"
-              },
-              "pack_count": {
-                "singular": "pack",
-                "plural": "packs"
-              },
-              "photo_count": {
-                "singular": "photo",
-                "plural": "photos"
-              },
-              "image_count": {
-                "singular": "image",
-                "plural": "images"
-              },
-              "protect_images": "Protect images",
-              "persistent_storage_error": "Could not request persistent storage",
-              "selected": "{count} selected",
-              "delete": "Delete",
-              "select_all": "Select all",
-              "deselect_all": "Deselect all",
-              "unnamed": "Unnamed",
-              "get_more": "Get more"
+              "remove": "Odstrani sliko"
             },
             "display": "Prikaz",
             "display_subtitle": "Spremenite, kako se ozadje in informacije o fotografiji nalagajo",
             "api": "API nastavitve",
-            "api_subtitle": "Možnosti za pridobivanje slike iz zunanje storitve (API)",
-            "frequency": {
-              "title": "Update Frequency",
-              "subtitle": "How often the background changes",
-              "refresh": "Every tab",
-              "minute": "Once a minute",
-              "thirty": "Once every 30 minutes",
-              "hour": "Once an hour",
-              "day": "Once a day"
-            },
-            "installed_packs_title": "Installed Photo Packs",
-            "suggested_packs_title": "Suggested Photo Packs",
-            "suggested_packs_subtitle": "Trending packs you might like",
-            "explore_all": "Explore All",
-            "photo_pack_settings": {
-              "title": "{name} Settings",
-              "refresh_photos": "Refresh Photos",
-              "enabled": "Enabled",
-              "disabled": "Disabled",
-              "incomplete": "Configuration incomplete: {fields}",
-              "required": "{field} is required"
-            }
+            "api_subtitle": "Možnosti za pridobivanje slike iz zunanje storitve (API)"
           },
           "search": {
             "title": "Iskanje",
             "additional": "Dodatne možnosti za prikaz in funkcionalnost pripomočka za iskanje",
             "voice_search": "Glasovno iskanje",
             "dropdown": "Spustni meni iskanja",
-            "focus": "Osredotoči se ob odprtju zavihka",
-            "chrome_policy_title": "Search Engine Selection Removed",
-            "chrome_policy_warning": "In version 7.2, the ability to choose your search engine within Mue was removed to comply with new Chrome Web Store guidelines. Mue now uses your browser's default search engine. You can change this in Chrome Settings."
+            "focus": "Osredotoči se ob odprtju zavihka"
           },
           "weather": {
             "title": "Vreme",
             "location": "Lokacija",
-            "location_placeholder": "London",
             "auto": "Samodejno",
             "widget_type": "Tip pripomočka",
             "temp_format": {
               "title": "Oblika temperature",
-              "celsius": "Celzija",
-              "fahrenheit": "Fahrenheit",
-              "kelvin": "Kelvin"
+              "celsius": "Celzija"
             },
             "extra_info": {
               "title": "Dodatne informacije",
@@ -559,64 +320,10 @@
             "style": "Slog",
             "options": {
               "icon": "Ikona",
-              "text_only": "Samo besedilo",
-              "metro": "Metro"
+              "text_only": "Samo besedilo"
             },
             "styling": "Slog",
-            "styling_description": "Prilagodite videz hitrih povezav",
-            "layout": "Layout",
-            "layout_description": "Configure grid layout and organization",
-            "layout_mode": "Layout Mode",
-            "layout_grid": "Grid",
-            "layout_flex": "Flexible",
-            "layout_compact": "Compact",
-            "layout_card": "Card",
-            "grid_columns": "Grid Columns",
-            "grid_rows": "Grid Rows",
-            "grid_columns_auto": "Auto",
-            "appearance_title": "Appearance",
-            "appearance_subtitle": "Customize style and layout of quick links",
-            "display_title": "Display",
-            "display_subtitle": "Configure tooltips and tab behavior",
-            "organization_title": "Organization",
-            "organization_subtitle": "Organize links into groups",
-            "grouping": "Groups",
-            "grouping_description": "Organize quick links into groups",
-            "enable_grouping": "Enable Grouping",
-            "show_group_headers": "Show Group Headers",
-            "collapsible_groups": "Collapsible Groups",
-            "manage_groups": "Manage Groups",
-            "bookmark_sync": "Bookmark Sync",
-            "bookmark_sync_description": "Import and sync browser bookmarks",
-            "bookmark_sync_title": "Bookmark Sync",
-            "bookmark_sync_subtitle": "Automatically sync browser bookmarks to quick links",
-            "bookmark_sync_section_title": "Bookmark Sync",
-            "bookmark_sync_section_subtitle": "Import and sync browser bookmarks",
-            "enable_bookmark_sync": "Enable Bookmark Sync",
-            "sync_direction": "Sync Direction",
-            "import_only": "Import Only",
-            "two_way": "Two-Way Sync",
-            "sync_now": "Sync Now",
-            "manual_sync_title": "Manual Sync",
-            "manual_sync_subtitle": "Manually sync bookmarks now",
-            "sync_bookmarks_button": "Sync Bookmarks",
-            "syncing": "Syncing...",
-            "permission_denied": "Permission denied",
-            "sync_success": "Synced: {imported} imported, {updated} updated, {removed} removed",
-            "sync_error": "Error: {message}",
-            "icon_settings": "Icon Settings",
-            "icon_settings_description": "Configure icon behavior and fallbacks",
-            "custom_icons_enabled": "Allow Custom Icon Uploads",
-            "primary_icon_source": "Primary Icon Source",
-            "icon_type": "Icon Type",
-            "icon_auto": "Auto-detect",
-            "icon_custom_url": "Custom URL",
-            "icon_custom_upload": "Upload Image",
-            "icon_emoji": "Emoji",
-            "icon_letter": "Letter Avatar",
-            "upload_icon": "Upload Icon",
-            "group": "Group",
-            "no_group": "No Group"
+            "styling_description": "Prilagodite videz hitrih povezav"
           },
           "message": {
             "title": "Sporočilo",
@@ -656,52 +363,6 @@
               },
               "apps_subtitle": "Ustvarite bližnjico do drugih pogosto uporabljenih spletnih mest."
             },
-            "widget_font": {
-              "title": "Widget Font",
-              "description": "Change the font used for widgets on the new tab page",
-              "custom": "Custom font",
-              "google": "Import from Google Fonts",
-              "weight": {
-                "title": "Font weight",
-                "thin": "Thin",
-                "extra_light": "Extra Light",
-                "light": "Light",
-                "normal": "Normal",
-                "medium": "Medium",
-                "semi_bold": "Semi-Bold",
-                "bold": "Bold",
-                "extra_bold": "Extra-Bold"
-              },
-              "style": {
-                "title": "Font style",
-                "normal": "Normal",
-                "italic": "Italic",
-                "oblique": "Oblique"
-              }
-            },
-            "settings_font": {
-              "title": "Settings Font",
-              "description": "Change the font used for the settings modal",
-              "custom": "Custom font",
-              "google": "Import from Google Fonts",
-              "weight": {
-                "title": "Font weight",
-                "thin": "Thin",
-                "extra_light": "Extra Light",
-                "light": "Light",
-                "normal": "Normal",
-                "medium": "Medium",
-                "semi_bold": "Semi-Bold",
-                "bold": "Bold",
-                "extra_bold": "Extra-Bold"
-              },
-              "style": {
-                "title": "Font style",
-                "normal": "Normal",
-                "italic": "Italic",
-                "oblique": "Oblique"
-              }
-            },
             "accessibility": {
               "title": "Dostopnost",
               "description": "Naredite Mue udoben in dostopen",
@@ -718,22 +379,12 @@
             }
           },
           "order": {
-            "title": "Vrstni red pripomočkov",
-            "preview": {
-              "date": "Thursday January 1st",
-              "quote": "Never gonna give you up",
-              "author": "Rick Astley",
-              "occupation": "English singer-songwriter"
-            }
+            "title": "Vrstni red pripomočkov"
           },
           "advanced": {
             "title": "Napredno",
             "offline_mode": "Način brez povezave",
             "offline_subtitle": "Ko je omogočen, bodo vse zahteve do spletnih storitev onemogočene.",
-            "sync": "Sync settings",
-            "sync_subtitle": "Keep your preferences the same in every browser signed in to your account. If settings have already been synced from another device, they replace the ones here.",
-            "marketplace_img_proxy": "Use DuckDuckGo Image Proxy",
-            "marketplace_img_proxy_subtitle": "Proxy marketplace and photo pack images through DuckDuckGo for enhanced privacy. Useful if Imgur is blocked in your region.",
             "data": "Podatki",
             "data_description": "Izberite, ali želite izvoziti nastavitve Mue na svoj računalnik, uvoziti obstoječo datoteko nastavitev ali ponastaviti nastavitve na privzete vrednosti",
             "data_subtitle": "Upravljajte svoje podatke na Mue.",
@@ -746,25 +397,6 @@
             "customisation": "Prilagajanje",
             "custom_css": "Lastni CSS",
             "custom_css_subtitle": "Naredite Mue stil prilagojen vam s kaskadnimi slogi (CSS).",
-            "custom_widget": {
-              "title": "Custom Widget",
-              "subtitle": "Embed your favourite sites or tools directly into Mue with iFrames.",
-              "add": "Add Widget",
-              "new": "New Widget",
-              "edit": "Edit Widget",
-              "name": "Widget Name",
-              "url": "Widget URL",
-              "no_widgets": "No custom widgets",
-              "add_some": "Add some",
-              "render_above": "Render above other widgets",
-              "positions": {
-                "center": "Center (with other widgets)",
-                "top_left": "Top Left",
-                "top_right": "Top Right",
-                "bottom_left": "Bottom Left",
-                "bottom_right": "Bottom Right"
-              }
-            },
             "custom_js": "Lastni JS",
             "tab_name": "Ime zavihka",
             "tab_name_subtitle": "Spremenite ime zavihka, ki se prikaže v vašem brskalniku",
@@ -795,32 +427,6 @@
             "achievement_unlocked": "Dosežek odklenjen: {name}",
             "unlocked": "{count} odklenjenih",
             "locked": "Zaklenjeno",
-            "level": "Level {level}",
-            "xp_to_next": "{xp} XP until the next level",
-            "level_up": "Level up! You are now level {level}",
-            "streak": "Streak",
-            "streak_days": "{count}-day streak",
-            "streak_best": "Best: {count} days",
-            "activity": "Activity",
-            "activity_chart": "Tabs opened by hour of the day",
-            "activity_hour": "{hour}:00, {count} events",
-            "xp_earned": "XP earned",
-            "total_xp": "Total XP",
-            "ranges": {
-              "today": "Today",
-              "yesterday": "Yesterday",
-              "week": "Week",
-              "month": "Month",
-              "year": "Year"
-            },
-            "sessions": {
-              "title": "Sessions",
-              "start": "Started",
-              "duration": "Duration",
-              "events": "Events",
-              "xp": "XP gained",
-              "empty": "No sessions recorded yet"
-            },
             "clear_modal": {
               "question": "Ali želite počistiti svojo statistiko?",
               "information": "To bo počistilo vse dosežke in statistiko uporabe."
@@ -829,27 +435,15 @@
           "experimental": {
             "title": "Eksperimentalno",
             "warning": "Te nastavitve niso bile popolnoma preizkušene/implementirane in morda ne bodo delovale pravilno!",
-            "developer": "Razvijalec",
-            "debug_hotkey": "Debug hotkey (Ctrl + #)",
-            "debug_timeout": "Debug timeout",
-            "normal_toast": "Normal Toast",
-            "achievement_toast": "Achievement Unlocked Toast",
-            "toast_success": "Toasted successfully",
-            "clear_localstorage": "Clear LocalStorage",
-            "data_section": "Data"
+            "developer": "Razvijalec"
           },
           "language": {
             "title": "Jezik",
-            "quote": "Jezik citata",
-            "search": "Search languages...",
-            "current": "Current",
-            "use_system": "Use system language",
-            "locale_formatting": "Format numbers for your language"
+            "quote": "Jezik citata"
           },
           "changelog": {
             "title": "Dnevnik sprememb",
-            "by": "Avtor {author}",
-            "iframe_title": "Changelog"
+            "by": "Avtor {author}"
           },
           "about": {
             "title": "O nas",
@@ -877,30 +471,16 @@
             "supporters": "Podporniki",
             "no_supporters": "Trenutno ni podpornikov Mue",
             "photographers": "Fotografi",
-            "curators": "Ustvarjalci dodatkov",
-            "social": {
-              "email": "Email",
-              "twitter": "X (Twitter)",
-              "discord": "Discord"
-            },
-            "license": "Licensed under the BSD-3-Clause License",
-            "copyright": "Copyright {startYear}-{currentYear}",
-            "authors": "The Mue Authors",
-            "image_count": "{count} images"
+            "curators": "Ustvarjalci dodatkov"
           }
         },
         "buttons": {
           "reset": "Ponastavi",
-          "default": "Default",
           "import": "Uvozi",
-          "export": "Izvozi",
-          "cancel": "Cancel",
-          "continue": "Continue",
-          "close": "Close"
+          "export": "Izvozi"
         }
       },
       "marketplace": {
-        "title": "Marketplace",
         "by": "avtor {author}",
         "all": "Vse",
         "photo_packs": "Paketi fotografij",
@@ -921,9 +501,6 @@
           "title": "Prazno",
           "description": "Ni nameščenih dodatkov"
         },
-        "get_some": "Get Some",
-        "remove_all": "Remove all addons",
-        "recently_updated": "Recently Updated",
         "sideload": {
           "title": "Stransko naloži",
           "description": "Namestite dodatek Mue, ki ni na tržnici, iz svojega računalnika",
@@ -939,17 +516,12 @@
         "sort": {
           "title": "Razvrsti",
           "newest": "Nameščeno (najnovejše)",
-          "a_z": "Abecedno (A-Ž)",
-          "recently_updated": "Recently Updated"
+          "a_z": "Abecedno (A-Ž)"
         }
       }
     },
     "welcome": {
       "sections": {
-        "intro": {
-          "name_label": "So, what should we call you?",
-          "name_placeholder": "Name"
-        },
         "privacy": {
           "links": {
             "privacy_policy": "Pravilnik o zasebnosti"
@@ -958,9 +530,7 @@
       },
       "buttons": {
         "preview": "Predogled",
-        "close": "Zapri",
-        "continue": "Continue",
-        "skip": "Skip"
+        "close": "Zapri"
       },
       "preview": {
         "description": "Trenutno ste v načinu predogleda. Nastavitve bodo ob zapiranju tega zavihka ponastavljene.",
@@ -968,71 +538,8 @@
       }
     },
     "share": {
-      "copy_link": "Kopiraj povezavo",
-      "item_type": {
-        "image": "this image",
-        "quote": "this quote",
-        "marketplace_item": "this marketplace item"
-      },
-      "social": {
-        "twitter": "X (Twitter)",
-        "facebook": "Facebook",
-        "email": "Email",
-        "wechat": "WeChat",
-        "qq": "Tencent QQ"
-      },
-      "twitter_message": "Check out {name} on @getmue",
-      "email_subject": "Check out this on Mue!",
-      "email_body": "{name} on Mue: {url}"
+      "copy_link": "Kopiraj povezavo"
     }
-  },
-  "common": {
-    "navigation": {
-      "back": "Back",
-      "forward": "Forward",
-      "navigate_back": "Navigate back",
-      "navigate_forward": "Navigate forward",
-      "navigate_to": "Navigate to {item}",
-      "breadcrumb_navigation": "Breadcrumb navigation"
-    },
-    "actions": {
-      "edit": "Edit",
-      "remove": "Remove",
-      "close": "Close",
-      "send": "Send"
-    },
-    "alt_text": {
-      "preview": "Preview",
-      "location": "Location",
-      "screenshot": "Screenshot",
-      "logo": "Logo",
-      "example_setup": "Example Mue setup",
-      "welcome": {
-        "celebration": "Celebration icon",
-        "around_the_world": "Around the world icon",
-        "add_files": "Add files icon",
-        "dark_mode": "Dark mode icon",
-        "making_art": "Making art icon",
-        "private_data": "Private data icon",
-        "upgrade": "Upgrade icon"
-      }
-    },
-    "add_translation": "Add translation",
-    "above_widgets": "Above widgets",
-    "view_mode": {
-      "grid": "Grid view",
-      "list": "List view"
-    },
-    "search_label": "Search",
-    "microphone_search": "Microphone Search"
-  },
-  "error_boundary": {
-    "title": "A critical error has occurred",
-    "message": "The new tab page could not be loaded. Please uninstall the extension and try again.",
-    "report_button": "Report Issue",
-    "sent_successfully": "Sent Successfully",
-    "support_discord": "Support Discord",
-    "details": "Error details"
   },
   "toasts": {
     "quote": "Citat kopiran",
@@ -1044,11 +551,7 @@
     "error": "Prišlo je do napake",
     "imported": "Uspešno uvoženo",
     "no_storage": "Ni dovolj prostora za shranjevanje",
-    "quote_pack_only_one": "Cannot remove the only remaining quote pack",
     "link_copied": "Povezava kopirana",
-    "stats_reset": "Statistika ponastavljena",
-    "enabled": "Pack enabled",
-    "disabled": "Pack disabled",
-    "uninstalled_all": "Removed all addons"
+    "stats_reset": "Statistika ponastavljena"
   }
 }

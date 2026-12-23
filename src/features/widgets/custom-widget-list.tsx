@@ -16,7 +16,8 @@ import {
 import { CSS } from '@dnd-kit/utilities';
 import { MdDelete, MdEdit, MdOutlineDragIndicator, MdWidgets } from 'react-icons/md';
 import { cn } from 'cn';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
+import { POSITION_KEYS } from '@/features/widgets/add-widget-modal';
 
 export type CustomWidget = {
   key: string;
@@ -29,7 +30,6 @@ export type CustomWidget = {
 
 type Actions = { onEdit: (widget: CustomWidget) => void; onRemove: (key: string) => void };
 
-const positions = 'modals.main.settings.sections.advanced.custom_widget.positions';
 const action =
   'flex shrink-0 cursor-pointer items-center gap-1.5 rounded-[8px] border border-solid border-black/15 dark:border-white/15 bg-black/5 dark:bg-white/5 px-4 py-2 text-[14px] whitespace-nowrap text-black dark:text-white transition-all duration-200 hover:border-black/25 dark:hover:border-white/25 hover:bg-black/10 dark:hover:bg-white/10 [&_svg]:shrink-0 [&_svg]:text-[16px]';
 
@@ -67,7 +67,9 @@ function Item({ widget, onEdit, onRemove }: { widget: CustomWidget } & Actions) 
         </div>
         <div className="truncate text-[13px] text-black/50 dark:text-white/50">{widget.url}</div>
         <div className="text-[11px] text-black/40 dark:text-white/40 italic">
-          {t(`${positions}.${widget.position?.replace('-', '_')}`) || t(`${positions}.top_right`)}
+          {t(
+            `modals.main.settings.sections.advanced.custom_widget.positions.${POSITION_KEYS[widget.position as keyof typeof POSITION_KEYS] ?? 'top_right'}`,
+          )}
           {widget.renderAbove ? ` • ${t('common.above_widgets')}` : ''}
         </div>
       </div>

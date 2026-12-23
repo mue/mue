@@ -1,5 +1,4 @@
-import variables from '@/config/variables';
-import { useT } from '@/lib/i18n/translation-context';
+import { useLanguage, useT } from '@/lib/i18n';
 import { useAlignedNow } from '@/hooks/use-aligned-now';
 import { useSetting } from '@/lib/settings';
 import { convertTimezone } from '@/utils/date';
@@ -7,6 +6,7 @@ import { dateText, isoWeek, weekText } from '@/features/time/format';
 
 export function DateWidget({ preview = false }: { preview?: boolean }) {
   const t = useT();
+  const language = useLanguage();
   const enabled = useSetting('date');
   const timezone = useSetting('timezone');
   const zoom = useSetting('zoomDate');
@@ -30,7 +30,7 @@ export function DateWidget({ preview = false }: { preview?: boolean }) {
       className="date cursor-[initial] font-bold capitalize select-none"
       style={{ fontSize: `${zoom / 100}em`, ['--shadow-shift' as string]: '0.125rem' }}
     >
-      {dateText(now, settings, variables.languagecode)}
+      {dateText(now, settings, language)}
       <br />
       {weekNumber && weekText(t('widgets.date.week'), isoWeek(now))}
     </span>

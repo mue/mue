@@ -1,4 +1,4 @@
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { SidebarSkeleton } from '@/features/main-modal/components/sidebar-skeleton';
 import { emptyItems, emptyMessage, subtitleStyle } from '@/components/classes';
 

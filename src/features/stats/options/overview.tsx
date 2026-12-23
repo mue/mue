@@ -1,8 +1,7 @@
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { formatNumber } from '@/utils/format-number';
 import type { StatsProgress } from '@/features/stats/api/progress';
 
-const section = 'modals.main.settings.sections.stats';
 const card =
   'flex flex-row items-center gap-6 rounded-[12px] bg-modal-secondary px-8 py-6 shadow-[0_0_0_1px_var(--modal-active)]';
 const RADIUS = 42;
@@ -44,10 +43,10 @@ export function Overview({ progress }: { progress: StatsProgress }) {
         </div>
         <div className="flex flex-col">
           <span className="text-[24px] font-bold">
-            {t(`${section}.level`, { level: progress.level })}
+            {t('modals.main.settings.sections.stats.level', { level: progress.level })}
           </span>
           <span className="text-glass-muted">
-            {t(`${section}.xp_to_next`, {
+            {t('modals.main.settings.sections.stats.xp_to_next', {
               xp: formatNumber(Math.round(progress.nextLevelXp - progress.currentLevelXp)),
             })}
           </span>
@@ -55,10 +54,18 @@ export function Overview({ progress }: { progress: StatsProgress }) {
       </div>
       <div className={card}>
         <div className="flex flex-col">
-          <span className="text-[24px] font-bold">{t(`${section}.streak`)}</span>
-          <span>{t(`${section}.streak_days`, { count: progress.streak.current })}</span>
+          <span className="text-[24px] font-bold">
+            {t('modals.main.settings.sections.stats.streak')}
+          </span>
+          <span>
+            {t('modals.main.settings.sections.stats.streak_days', {
+              count: progress.streak.current,
+            })}
+          </span>
           <span className="text-glass-muted">
-            {t(`${section}.streak_best`, { count: progress.streak.highest })}
+            {t('modals.main.settings.sections.stats.streak_best', {
+              count: progress.streak.highest,
+            })}
           </span>
         </div>
       </div>

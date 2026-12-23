@@ -28,7 +28,7 @@ import { CSS } from '@dnd-kit/utilities';
 import { cn } from 'cn';
 import { Textarea } from '@/components/settings/controls/textarea';
 import variables from '@/config/variables';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { setSetting, useSetting } from '@/lib/settings';
 import { Hint } from '@/components/ui/hint';
 import { NavbarPopup, PopupTitle, popupButton } from '@/features/navbar/components/navbar-popup';
@@ -156,7 +156,7 @@ export function Todo() {
                             readOnly={item.done}
                             minRows={1}
                           />
-                          <Hint label={t('modals.main.marketplace.product.buttons.remove')}>
+                          <Hint label={t('common.actions.remove')}>
                             <span>
                               <MdDelete
                                 className={rowIcon}

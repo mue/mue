@@ -1,6 +1,6 @@
 import { getRawSetting } from '@/lib/settings';
 export function getLocaleCode() {
-  const language = getRawSetting('language')?.replace(/_/g, '-') || 'en-GB';
+  const language = getRawSetting('language') || 'en-GB';
 
   const numberingSystems: Record<string, string> = {
     ar: 'arab',

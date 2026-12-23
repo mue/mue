@@ -1,13 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { greetingText, type GreetingSettings } from '@/features/greeting/greeting-text';
-
-const messages: Record<string, string> = {
-  'widgets.greeting.morning': 'Good Morning',
-  'widgets.greeting.afternoon': 'Good Afternoon',
-  'widgets.greeting.evening': 'Good Evening',
-  'widgets.greeting.birthday': 'Happy Birthday',
-};
-const t = (key: string) => messages[key] ?? key;
+import { t } from '@/lib/i18n';
 
 const defaults: GreetingSettings = {
   defaultGreetingMessage: true,
@@ -20,7 +13,7 @@ const defaults: GreetingSettings = {
 };
 
 const at = (iso: string) => new Date(iso);
-const text = (now: Date, settings: Partial<GreetingSettings> = {}, language = 'en_GB') =>
+const text = (now: Date, settings: Partial<GreetingSettings> = {}, language = 'en-GB') =>
   greetingText(now, { ...defaults, ...settings }, t, language);
 
 describe('greetingText', () => {

@@ -1,7 +1,7 @@
 import type { ChangeEvent } from 'react';
 import { toast } from 'react-toastify';
 import { cn } from 'cn';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { setRawSetting, useRawSetting } from '@/lib/settings';
 import { ResetLink } from '@/components/settings/controls/reset-link';
 import { announce, fieldLabel, type ControlProps } from '@/components/settings/controls/control';

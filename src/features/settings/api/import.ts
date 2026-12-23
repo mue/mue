@@ -1,5 +1,6 @@
 import { toast } from 'react-toastify';
 import variables from '@/config/variables';
+import { t } from '@/lib/i18n';
 import { requestNewQuote } from '@/lib/ui';
 import { getRawSetting, removeRawSetting, setRawSetting } from '@/lib/settings';
 
@@ -21,6 +22,6 @@ export function importSettings(json: string, initial = false) {
   }
 
   requestNewQuote();
-  toast(variables.getMessage('toasts.imported'));
+  toast(t('toasts.imported'));
   if (!initial) variables.stats.postEvent('tab', 'Settings imported');
 }

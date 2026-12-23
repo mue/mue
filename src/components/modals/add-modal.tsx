@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Text } from '@/components/settings/controls/text';
 import { Hint } from '@/components/ui/hint';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { removeRawSetting, setRawSetting } from '@/lib/settings';
 import { IconService } from '@/features/quicklinks/api/icon-service';
 import { cn } from 'cn';

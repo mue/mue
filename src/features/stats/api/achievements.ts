@@ -1,4 +1,4 @@
-import variables from '@/config/variables';
+import { DEFAULT_LANGUAGE, getLanguage } from '@/lib/i18n';
 import { getSetting, setSetting, type StatsData } from '@/lib/settings';
 import data from '@/features/stats/achievements.json';
 
@@ -51,12 +51,7 @@ async function loadTranslations(locale: string): Promise<Translations> {
   if (loaded[locale]) return loaded[locale];
   const key = Object.keys(loaders).find((path) => path.endsWith(`/${locale}.json`));
   if (!key) {
-    if (locale === 'en_GB') {
-      console.error('Achievement translation en_GB not found, returning empty object');
-      return (loaded[locale] = {});
-    }
-    console.warn(`Achievement translation not found for: ${locale}, falling back to en_GB`);
-    return loadTranslations('en_GB');
+    return (loaded[locale] = {});
   }
   try {
     return (loaded[locale] = (await loaders[key]!()).default);
@@ -67,9 +62,7 @@ async function loadTranslations(locale: string): Promise<Translations> {
 }
 
 export async function getLocalisedAchievementData(id: string) {
-  const locale = variables.languagecode || getSetting('language') || 'en_GB';
-  const localised =
-    (await loadTranslations(locale))[id] ??
-    (locale !== 'en_GB' ? (await loadTranslations('en_GB'))[id] : undefined);
-  return localised ?? { name: id, description: '' };
+  const english = (await loadTranslations(DEFAULT_LANGUAGE))[id];
+  const localised = (await loadTranslations(getLanguage()))[id];
+  return { name: id, description: '', ...english, ...localised };
 }

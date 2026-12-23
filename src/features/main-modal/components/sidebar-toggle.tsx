@@ -1,6 +1,6 @@
 import { FiSidebar } from 'react-icons/fi';
 import { Hint } from '@/components/ui/hint';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 
 export function SidebarToggle({
   collapsed,

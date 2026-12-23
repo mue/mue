@@ -12,11 +12,9 @@ import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
 import { Section } from '@/components/settings/section';
 import { WidgetPreview } from '@/components/settings/preview';
 import googleFonts from '@/config/google-fonts.json';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { removeRawSetting, setRawSetting, useSetting } from '@/lib/settings';
 import { Clock } from '@/features/time/clock';
-
-const section = 'modals.main.settings.sections.time';
 
 type Props = {
   currentSubSection?: string | null;
@@ -61,17 +59,26 @@ export function TimeOptions({ currentSubSection, onSubSectionChange, sectionName
 
   const digital = (
     <Row final>
-      <Content title={t(`${section}.digital.title`)} subtitle={t(`${section}.digital.subtitle`)} />
+      <Content
+        title={t('modals.main.settings.sections.time.digital.title')}
+        subtitle={t('modals.main.settings.sections.time.digital.subtitle')}
+      />
       <Action>
         <Radio
           name="timeformat"
           options={[
-            { name: t(`${section}.digital.twentyfourhour`), value: 'twentyfourhour' },
-            { name: t(`${section}.digital.twelvehour`), value: 'twelvehour' },
+            {
+              name: t('modals.main.settings.sections.time.digital.twentyfourhour'),
+              value: 'twentyfourhour',
+            },
+            {
+              name: t('modals.main.settings.sections.time.digital.twelvehour'),
+              value: 'twelvehour',
+            },
           ]}
         />
-        <Checkbox name="seconds" text={t(`${section}.digital.seconds`)} />
-        <Checkbox name="zero" text={t(`${section}.digital.zero`)} />
+        <Checkbox name="seconds" text={t('modals.main.settings.sections.time.digital.seconds')} />
+        <Checkbox name="zero" text={t('modals.main.settings.sections.time.digital.zero')} />
       </Action>
     </Row>
   );
@@ -81,8 +88,8 @@ export function TimeOptions({ currentSubSection, onSubSectionChange, sectionName
     analogue: (
       <Row final>
         <Content
-          title={t(`${section}.analogue.title`)}
-          subtitle={t(`${section}.analogue.subtitle`)}
+          title={t('modals.main.settings.sections.time.analogue.title')}
+          subtitle={t('modals.main.settings.sections.time.analogue.subtitle')}
         />
         <Action>
           {(
@@ -95,42 +102,52 @@ export function TimeOptions({ currentSubSection, onSubSectionChange, sectionName
               ['roundClock', 'round_clock'],
             ] as const
           ).map(([name, key]) => (
-            <Checkbox key={name} name={name} text={t(`${section}.analogue.${key}`)} />
+            <Checkbox
+              key={name}
+              name={name}
+              text={t(`modals.main.settings.sections.time.analogue.${key}`)}
+            />
           ))}
         </Action>
       </Row>
     ),
     verticalClock: (
       <>
-        {colour('hourColour', t(`${section}.vertical_clock.change_hour_colour`))}
-        {colour('minuteColour', t(`${section}.vertical_clock.change_minute_colour`))}
-        {colour('secondColour', t(`${section}.vertical_clock.change_second_colour`))}
+        {colour(
+          'hourColour',
+          t('modals.main.settings.sections.time.vertical_clock.change_hour_colour'),
+        )}
+        {colour(
+          'minuteColour',
+          t('modals.main.settings.sections.time.vertical_clock.change_minute_colour'),
+        )}
+        {colour(
+          'secondColour',
+          t('modals.main.settings.sections.time.vertical_clock.change_second_colour'),
+        )}
         {digital}
       </>
     ),
   };
 
   if (currentSubSection === 'appearance') {
-    const weight = `${section}.appearance.font_weight`;
-    const style = `${section}.appearance.font_style`;
-
     return (
       <>
         <Header
-          title={t(`${section}.title`)}
-          secondaryTitle={t(`${section}.appearance.title`)}
+          title={t('modals.main.settings.sections.time.title')}
+          secondaryTitle={t('modals.main.settings.sections.time.appearance.title')}
           report={false}
         >
           {resetButton(false)}
         </Header>
         <Row>
           <Content
-            title={t(`${section}.appearance.font.title`)}
-            subtitle={t(`${section}.appearance.font.description`)}
+            title={t('modals.main.settings.sections.time.appearance.font.title')}
+            subtitle={t('modals.main.settings.sections.time.appearance.font.description')}
           />
           <Action>
             <Dropdown
-              label={t(`${section}.appearance.font.custom`)}
+              label={t('modals.main.settings.sections.time.appearance.font.custom')}
               name="clockFont"
               searchable
               items={googleFonts.map((font: string) => ({ value: font, text: font }))}
@@ -138,10 +155,13 @@ export function TimeOptions({ currentSubSection, onSubSectionChange, sectionName
           </Action>
         </Row>
         <Row>
-          <Content title={t(`${weight}.title`)} subtitle={t(`${weight}.description`)} />
+          <Content
+            title={t('modals.main.settings.sections.time.appearance.font_weight.title')}
+            subtitle={t('modals.main.settings.sections.time.appearance.font_weight.description')}
+          />
           <Action>
             <Dropdown
-              label={t(`${weight}.title`)}
+              label={t('modals.main.settings.sections.time.appearance.font_weight.title')}
               name="clockFontWeight"
               items={(
                 [
@@ -154,32 +174,38 @@ export function TimeOptions({ currentSubSection, onSubSectionChange, sectionName
                   ['600', 'semi_bold'],
                   ['800', 'extra_bold'],
                 ] as const
-              ).map(([value, key]) => ({ value, text: t(`${weight}.${key}`) }))}
+              ).map(([value, key]) => ({
+                value,
+                text: t(`modals.main.settings.sections.time.appearance.font_weight.${key}`),
+              }))}
             />
           </Action>
         </Row>
         <Row>
-          <Content title={t(`${style}.title`)} subtitle={t(`${style}.description`)} />
+          <Content
+            title={t('modals.main.settings.sections.time.appearance.font_style.title')}
+            subtitle={t('modals.main.settings.sections.time.appearance.font_style.description')}
+          />
           <Action>
             <Dropdown
-              label={t(`${style}.title`)}
+              label={t('modals.main.settings.sections.time.appearance.font_style.title')}
               name="clockFontStyle"
               items={(['normal', 'italic', 'oblique'] as const).map((value) => ({
                 value,
-                text: t(`${style}.${value}`),
+                text: t(`modals.main.settings.sections.time.appearance.font_style.${value}`),
               }))}
             />
           </Action>
         </Row>
         <Row final>
           <Content
-            title={t(`${section}.appearance.color.title`)}
-            subtitle={t(`${section}.appearance.color.description`)}
+            title={t('modals.main.settings.sections.time.appearance.color.title')}
+            subtitle={t('modals.main.settings.sections.time.appearance.color.description')}
           />
           <Action>
             <ColourPicker
               name="clockColor"
-              label={t(`${section}.appearance.color.title`)}
+              label={t('modals.main.settings.sections.time.appearance.color.title')}
               defaultValue="#ffffff"
             />
           </Action>
@@ -191,7 +217,7 @@ export function TimeOptions({ currentSubSection, onSubSectionChange, sectionName
   return (
     <>
       <Header
-        title={t(`${section}.title`)}
+        title={t('modals.main.settings.sections.time.title')}
         setting="time"
         element=".clock-container"
         visibilityToggle
@@ -201,23 +227,32 @@ export function TimeOptions({ currentSubSection, onSubSectionChange, sectionName
       </WidgetPreview>
       <PreferencesWrapper setting="time" zoomSetting="zoomClock" visibilityToggle>
         <Section
-          title={t(`${section}.appearance.title`)}
-          subtitle={t(`${section}.appearance.description`)}
+          title={t('modals.main.settings.sections.time.appearance.title')}
+          subtitle={t('modals.main.settings.sections.time.appearance.description')}
           onClick={() => onSubSectionChange('appearance', sectionName)}
           icon={<MdPalette />}
         >
           {resetButton(true)}
         </Section>
         <Row final={timeType === 'percentageComplete'}>
-          <Content title={t(`${section}.type`)} subtitle={t(`${section}.type_subtitle`)} />
+          <Content
+            title={t('modals.main.settings.sections.time.type')}
+            subtitle={t('modals.main.settings.sections.time.type_subtitle')}
+          />
           <Action>
             <Dropdown
               name="timeType"
               items={[
-                { value: 'digital', text: t(`${section}.digital.title`) },
-                { value: 'analogue', text: t(`${section}.analogue.title`) },
-                { value: 'percentageComplete', text: t(`${section}.percentage_complete`) },
-                { value: 'verticalClock', text: t(`${section}.vertical_clock.title`) },
+                { value: 'digital', text: t('modals.main.settings.sections.time.digital.title') },
+                { value: 'analogue', text: t('modals.main.settings.sections.time.analogue.title') },
+                {
+                  value: 'percentageComplete',
+                  text: t('modals.main.settings.sections.time.percentage_complete'),
+                },
+                {
+                  value: 'verticalClock',
+                  text: t('modals.main.settings.sections.time.vertical_clock.title'),
+                },
               ]}
             />
           </Action>

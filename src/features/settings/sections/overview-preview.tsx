@@ -2,14 +2,13 @@ import { Suspense, lazy } from 'react';
 import { FaDiscord } from 'react-icons/fa';
 import { MdPerson } from 'react-icons/md';
 import { SiGithubsponsors, SiX } from 'react-icons/si';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import '@/features/time/components/analog-clock.css';
 import { subtitleStyle } from '@/components/classes';
 
 const Analog = lazy(() => import('react-clock'));
 
-const preview = 'modals.main.settings.sections.order.preview';
 const clock = 'clock-container leading-none font-bold select-none';
 
 function Clock() {
@@ -65,16 +64,20 @@ function Quote() {
 
   return (
     <div className="mt-[5px] flex flex-col items-center gap-[5px]">
-      <span className={subtitleStyle}>&ldquo;{t(`${preview}.quote`)}&rdquo;</span>
+      <span className={subtitleStyle}>
+        &ldquo;{t('modals.main.settings.sections.order.preview.quote')}&rdquo;
+      </span>
       <div className="flex items-center gap-[25px] rounded-[12px] bg-modal-active py-0 ps-[5px] pe-5 text-[smaller]">
         <div className="flex">
           <MdPerson className="rounded-[12px] bg-modal p-2.5" />
         </div>
         <div className="flex flex-col p-[5px]">
           <span className="font-semibold text-glass-foreground text-[length:medium]">
-            {t(`${preview}.author`)}
+            {t('modals.main.settings.sections.order.preview.author')}
           </span>
-          <span className="text-glass-muted text-[smaller]">{t(`${preview}.occupation`)}</span>
+          <span className="text-glass-muted text-[smaller]">
+            {t('modals.main.settings.sections.order.preview.occupation')}
+          </span>
         </div>
       </div>
     </div>
@@ -94,7 +97,11 @@ export function WidgetPreview({ id }: { id: string }) {
     case 'quote':
       return <Quote />;
     case 'date':
-      return <span className="font-bold capitalize select-none">{t(`${preview}.date`)}</span>;
+      return (
+        <span className="font-bold capitalize select-none">
+          {t('modals.main.settings.sections.order.preview.date')}
+        </span>
+      );
     case 'message':
       return (
         <h2 className="m-0 text-[1rem] font-bold">

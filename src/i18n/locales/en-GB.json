@@ -30,7 +30,10 @@
       "pack": "Pack",
       "exclude": "Don't show again",
       "exclude_confirm": "Are you sure you don't want to see this image again?\nNote: if you don't like \"{category}\" images, you can deselect the category in the background source settings.",
-      "confirm": "Confirm"
+      "confirm": "Confirm",
+      "no_images_title": "No custom images",
+      "no_images_description": "Add custom images in the background settings",
+      "add_images_button": "Add images"
     },
     "search": "Search",
     "quicklinks": {
@@ -51,7 +54,8 @@
       "icon_type_custom_url": "Custom Icon URL",
       "icon_type_upload": "Upload Icon",
       "icon_type_emoji": "Emoji",
-      "icon_type_letter": "Letter Avatar"
+      "icon_type_letter": "Letter Avatar",
+      "icon_error": "Icon must be a valid URL"
     },
     "date": {
       "week": "Week"
@@ -254,10 +258,6 @@
             "suggested_packs_subtitle": "Trending packs you might like",
             "explore_all": "Explore All",
             "no_quotes": "No quotes",
-            "quote_count": {
-              "singular": "quote",
-              "plural": "quotes"
-            },
             "author": "Author",
             "custom_buttons": "Buttons",
             "custom_author": "Custom author",
@@ -306,7 +306,9 @@
                 "title": "Text Colour",
                 "description": "Change the colour of the quote text"
               }
-            }
+            },
+            "quote_count_one": "{count} quote",
+            "quote_count_other": "{count} quotes"
           },
           "greeting": {
             "title": "Greeting",
@@ -457,18 +459,6 @@
                 "size_small": "File Size (Smallest)",
                 "size_large": "File Size (Largest)"
               },
-              "pack_count": {
-                "singular": "pack",
-                "plural": "packs"
-              },
-              "photo_count": {
-                "singular": "photo",
-                "plural": "photos"
-              },
-              "image_count": {
-                "singular": "image",
-                "plural": "images"
-              },
               "protect_images": "Protect images",
               "persistent_storage_error": "Could not request persistent storage",
               "selected": "{count} selected",
@@ -476,7 +466,13 @@
               "select_all": "Select all",
               "deselect_all": "Deselect all",
               "unnamed": "Unnamed",
-              "get_more": "Get more"
+              "get_more": "Get more",
+              "pack_count_one": "{count} pack",
+              "pack_count_other": "{count} packs",
+              "photo_count_one": "{count} photo",
+              "photo_count_other": "{count} photos",
+              "image_count_one": "{count} image",
+              "image_count_other": "{count} images"
             },
             "display": "Display",
             "display_subtitle": "Change how background and photo information are loaded",
@@ -933,14 +929,19 @@
             "no_author": "No author provided",
             "no_type": "No type provided",
             "invalid_photos": "Invalid photos object",
-            "invalid_quotes": "Invalid quotes object"
+            "invalid_quotes": "Invalid quotes object",
+            "no_version": "No version provided"
           }
         },
         "sort": {
           "title": "Sort",
           "newest": "Recently Added",
           "a_z": "Name (A-Z)",
-          "recently_updated": "Recently Updated"
+          "recently_updated": "Recently Updated",
+          "z_a": "Name (Z-A)"
+        },
+        "create": {
+          "title": "Create"
         }
       }
     },
@@ -1049,6 +1050,7 @@
     "stats_reset": "Stats reset",
     "enabled": "Pack enabled",
     "disabled": "Pack disabled",
-    "uninstalled_all": "Removed all addons"
+    "uninstalled_all": "Removed all addons",
+    "deleted": "Successfully deleted"
   }
 }

@@ -2,12 +2,10 @@ import { useEffect, useState } from 'react';
 import { Outlet } from 'react-router';
 import { ToastContainer } from 'react-toastify';
 import variables from '@/config/variables';
-import { TranslationProvider } from '@/lib/i18n/translation-context';
 import Background from '@/features/background/background';
 import { CustomWidgets } from '@/features/widgets/custom-widgets';
 import Modals from '@/app/modals';
 import { Widgets } from '@/features/widgets/widgets';
-import { getLoadedTranslations } from '@/lib/i18n/translations';
 import { getRawSetting, useSetting } from '@/lib/settings';
 import { installDefaultPacks } from '@/features/marketplace/api/install-default-packs';
 import { loadSettings } from '@/features/settings/api/load';
@@ -50,10 +48,7 @@ export function App() {
   useAppSetup();
 
   return (
-    <TranslationProvider
-      initialLanguage={variables.languagecode || getRawSetting('language') || 'en_GB'}
-      initialTranslations={getLoadedTranslations()}
-    >
+    <>
       {showBackground && <Background />}
       <CustomWidgets />
       <ToastContainer
@@ -68,7 +63,7 @@ export function App() {
         <Modals />
       </div>
       <Outlet />
-    </TranslationProvider>
+    </>
   );
 }
 

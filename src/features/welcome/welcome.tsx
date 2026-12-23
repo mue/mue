@@ -3,7 +3,7 @@ import { FaDiscord, FaGithub, FaTwitter } from 'react-icons/fa';
 import logo from '@/assets/icons/mue_about.png';
 import { Button } from '@/components/ui/button';
 import variables from '@/config/variables';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { removeRawSetting, setRawSetting } from '@/lib/settings';
 
 const continueStyle = {

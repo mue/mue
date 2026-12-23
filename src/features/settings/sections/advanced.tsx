@@ -20,7 +20,7 @@ import { Text } from '@/components/settings/controls/text';
 import { Action, Content, Row } from '@/components/settings/settings-item';
 import { Header } from '@/components/settings/header';
 import { Section } from '@/components/settings/section';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { AddWidgetModal, type WidgetFields } from '@/features/widgets/add-widget-modal';
 import { CustomWidgetList, type CustomWidget } from '@/features/widgets/custom-widget-list';
 import timezones from '@/features/time/timezones.json';
@@ -80,10 +80,10 @@ function DataSection() {
           <div className="flex flex-col items-center gap-[15px]">
             <MdError />
             <span className={cn(titleStyle, 'm-[10px]')}>
-              {t(`${section}.preview_data_disabled.title`)}
+              {t('modals.main.settings.sections.advanced.preview_data_disabled.title')}
             </span>
             <span className={subtitleStyle}>
-              {t(`${section}.preview_data_disabled.description`)}
+              {t('modals.main.settings.sections.advanced.preview_data_disabled.description')}
             </span>
           </div>
         </div>
@@ -94,7 +94,10 @@ function DataSection() {
   return (
     <>
       <Row final>
-        <Content title={t(`${section}.data`)} subtitle={t(`${section}.data_description`)} />
+        <Content
+          title={t('modals.main.settings.sections.advanced.data')}
+          subtitle={t('modals.main.settings.sections.advanced.data_description')}
+        />
         <div className="grid grid-cols-2 gap-5 [&_button]:px-2.5 [&_button]:py-[5px] [&>:first-child]:col-span-2">
           <Button
             onClick={() => setResetting(true)}
@@ -201,22 +204,29 @@ function WidgetSection() {
       type="settings"
       onClick={() => setOpen(true)}
       icon={<MdWidgets />}
-      label={t(`${widgetSection}.add`)}
+      label={t('modals.main.settings.sections.advanced.custom_widget.add')}
     />
   );
 
   return (
     <>
       <Row>
-        <Content title={t(`${widgetSection}.title`)} subtitle={t(`${widgetSection}.subtitle`)} />
+        <Content
+          title={t('modals.main.settings.sections.advanced.custom_widget.title')}
+          subtitle={t('modals.main.settings.sections.advanced.custom_widget.subtitle')}
+        />
         <Action>{add}</Action>
       </Row>
       {widgets.length === 0 ? (
         <div className="grid h-[400px] place-items-center [&_button]:px-5">
           <div className={emptyNewMessage}>
             <MdWidgets />
-            <span className={titleStyle}>{t(`${widgetSection}.no_widgets`)}</span>
-            <span className={subtitleStyle}>{t(`${widgetSection}.add_some`)}</span>
+            <span className={titleStyle}>
+              {t('modals.main.settings.sections.advanced.custom_widget.no_widgets')}
+            </span>
+            <span className={subtitleStyle}>
+              {t('modals.main.settings.sections.advanced.custom_widget.add_some')}
+            </span>
             {add}
           </div>
         </div>
@@ -249,14 +259,14 @@ function WidgetSection() {
 export function AdvancedOptions({ currentSubSection, onSubSectionChange, sectionName }: Props) {
   const t = useT();
   const sub = {
-    data: { title: `${section}.data`, content: <DataSection /> },
+    data: { title: `${section}.data` as const, content: <DataSection /> },
     customcss: {
-      title: `${section}.custom_css`,
+      title: `${section}.custom_css` as const,
       content: (
         <Row final>
           <Content
-            title={t(`${section}.custom_css`)}
-            subtitle={t(`${section}.custom_css_subtitle`)}
+            title={t('modals.main.settings.sections.advanced.custom_css')}
+            subtitle={t('modals.main.settings.sections.advanced.custom_css_subtitle')}
           />
           <Action>
             <Text name="customcss" textarea customcss />
@@ -264,13 +274,17 @@ export function AdvancedOptions({ currentSubSection, onSubSectionChange, section
         </Row>
       ),
     },
-    customwidget: { title: `${widgetSection}.title`, content: <WidgetSection /> },
+    customwidget: { title: `${widgetSection}.title` as const, content: <WidgetSection /> },
   }[currentSubSection ?? ''];
 
   if (sub) {
     return (
       <>
-        <Header title={t(`${section}.title`)} secondaryTitle={t(sub.title)} report={false} />
+        <Header
+          title={t('modals.main.settings.sections.advanced.title')}
+          secondaryTitle={t(sub.title)}
+          report={false}
+        />
         {sub.content}
       </>
     );
@@ -280,43 +294,49 @@ export function AdvancedOptions({ currentSubSection, onSubSectionChange, section
 
   return (
     <>
-      <Header title={t(`${section}.title`)} report={false} />
+      <Header title={t('modals.main.settings.sections.advanced.title')} report={false} />
       <Section
-        title={t(`${section}.data`)}
-        subtitle={t(`${section}.data_subtitle`)}
+        title={t('modals.main.settings.sections.advanced.data')}
+        subtitle={t('modals.main.settings.sections.advanced.data_subtitle')}
         onClick={open('data')}
         icon={<MdDataUsage />}
       />
       <Section
-        title={t(`${section}.custom_css`)}
-        subtitle={t(`${section}.custom_css_subtitle`)}
+        title={t('modals.main.settings.sections.advanced.custom_css')}
+        subtitle={t('modals.main.settings.sections.advanced.custom_css_subtitle')}
         onClick={open('customcss')}
         icon={<MdCode />}
       />
       <Section
-        title={t(`${widgetSection}.title`)}
-        subtitle={t(`${widgetSection}.subtitle`)}
+        title={t('modals.main.settings.sections.advanced.custom_widget.title')}
+        subtitle={t('modals.main.settings.sections.advanced.custom_widget.subtitle')}
         onClick={open('customwidget')}
         icon={<MdWidgets />}
       />
       {isExtension && (
         <Row>
-          <Content title={t(`${section}.sync`)} subtitle={t(`${section}.sync_subtitle`)} />
+          <Content
+            title={t('modals.main.settings.sections.advanced.sync')}
+            subtitle={t('modals.main.settings.sections.advanced.sync_subtitle')}
+          />
           <Action>
             <Switch name={SYNC_TOGGLE} element=".other" />
           </Action>
         </Row>
       )}
       <Row>
-        <Content title={t(`${section}.offline_mode`)} subtitle={t(`${section}.offline_subtitle`)} />
+        <Content
+          title={t('modals.main.settings.sections.advanced.offline_mode')}
+          subtitle={t('modals.main.settings.sections.advanced.offline_subtitle')}
+        />
         <Action>
           <Switch name="offlineMode" element=".other" />
         </Action>
       </Row>
       <Row>
         <Content
-          title={t(`${section}.marketplace_img_proxy`)}
-          subtitle={t(`${section}.marketplace_img_proxy_subtitle`)}
+          title={t('modals.main.settings.sections.advanced.marketplace_img_proxy')}
+          subtitle={t('modals.main.settings.sections.advanced.marketplace_img_proxy_subtitle')}
         />
         <Action>
           <Switch
@@ -328,22 +348,28 @@ export function AdvancedOptions({ currentSubSection, onSubSectionChange, section
       </Row>
       <Row>
         <Content
-          title={t(`${section}.timezone.title`)}
-          subtitle={t(`${section}.timezone.subtitle`)}
+          title={t('modals.main.settings.sections.advanced.timezone.title')}
+          subtitle={t('modals.main.settings.sections.advanced.timezone.subtitle')}
         />
         <Action>
           <Dropdown
             name="timezone"
             searchable
             items={[
-              { value: 'auto', text: t(`${section}.timezone.automatic`) },
+              {
+                value: 'auto',
+                text: t('modals.main.settings.sections.advanced.timezone.automatic'),
+              },
               ...timezones.map((zone: string) => ({ value: zone, text: zone })),
             ]}
           />
         </Action>
       </Row>
       <Row>
-        <Content title={t(`${section}.tab_name`)} subtitle={t(`${section}.tab_name_subtitle`)} />
+        <Content
+          title={t('modals.main.settings.sections.advanced.tab_name')}
+          subtitle={t('modals.main.settings.sections.advanced.tab_name_subtitle')}
+        />
         <Action>
           <Text name="tabName" default={t('tabname')} />
         </Action>
@@ -351,7 +377,7 @@ export function AdvancedOptions({ currentSubSection, onSubSectionChange, section
       <Row final>
         <Content
           title={t('modals.main.settings.sections.experimental.title')}
-          subtitle={t(`${section}.experimental_warning`)}
+          subtitle={t('modals.main.settings.sections.advanced.experimental_warning')}
         />
         <Action>
           <Switch name="experimental" text={t('modals.main.settings.enabled')} element=".other" />

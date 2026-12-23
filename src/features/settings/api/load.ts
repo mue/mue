@@ -1,4 +1,4 @@
-import variables from '@/config/variables';
+import { t } from '@/lib/i18n';
 import ExperimentalInit from '@/lib/experimental';
 import { getRawSetting, removeRawSetting, setRawSetting } from '@/lib/settings';
 
@@ -96,7 +96,7 @@ export function loadSettings(hotreload = false) {
   }
 
   applyTheme();
-  document.title = setting('tabName') || variables.getMessage('tabname');
+  document.title = setting('tabName') || t('tabname');
 
   if (hotreload) {
     for (const id of CUSTOM_STYLES) document.getElementById(id)?.remove();

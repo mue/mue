@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { cn } from 'cn';
 import variables from '@/config/variables';
-import { useTranslation } from '@/lib/i18n/translation-context';
+import { changeLanguage, useLanguage } from '@/lib/i18n';
 import { setRawSetting, useRawSetting } from '@/lib/settings';
 import { announce, fieldLabel, type ControlProps } from '@/components/settings/controls/control';
 import { requestNewQuote } from '@/lib/ui';
@@ -10,7 +10,7 @@ type Option = { name: ReactNode; value: string; disabled?: boolean };
 type Props = ControlProps<string> & { title?: ReactNode; options: Option[] };
 
 export function Radio({ name, title, options, element, onChange, disabled }: Props) {
-  const { changeLanguage, language } = useTranslation();
+  const language = useLanguage();
   const stored = useRawSetting(name);
   const value = name === 'language' ? language : stored;
 

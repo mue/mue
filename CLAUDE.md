@@ -19,7 +19,7 @@ bun run typecheck        # tsc --noEmit
 bun run lint             # oxlint
 bun run lint:fix         # Auto-fix lint issues
 bun run format           # Format with oxfmt (format:check in CI)
-bun run translations     # Sync all locale files from en_GB.json base
+bun run translations     # Prune locale files against en-GB.json (drops removed keys and copied English)
 bun run translations:percentages  # Update translation completion stats
 bun run translations:unused       # Find unused translation keys
 ```
@@ -63,9 +63,9 @@ Files and folders are kebab-case (`settings-item.tsx`, `use-frequency-interval.t
 
 ### Bootstrap Flow
 
-1. `src/entrypoints/newtab/main.tsx` - Initializes i18n, sets up Sentry, runs data migrations, exposes global `window.t()`, renders `<RouterProvider router={router} />`
+1. `src/entrypoints/newtab/main.tsx` - Loads settings, initializes i18n (`initI18n()`), sets up Sentry, runs data migrations, renders `<RouterProvider router={router} />`
 2. `src/app/router/` - Hash-based router (`createHashRouter`) required for extension compatibility. `router-bridge.ts` handles modal deep-linking.
-3. `src/app/app.tsx` - Checks first-run state, calls `loadSettings()` (which applies theme, fonts and custom CSS to the DOM) and reapplies it when those settings change. Renders `<TranslationProvider>` → `<Background>` + `<CustomWidgets>` + `<Widgets>` + `<Modals>`
+3. `src/app/app.tsx` - Checks first-run state, calls `loadSettings()` (which applies theme, fonts and custom CSS to the DOM) and reapplies it when those settings change. Renders `<Background>` + `<CustomWidgets>` + `<Widgets>` + `<Modals>`
 
 ### Settings (`src/lib/settings/`)
 
@@ -103,14 +103,22 @@ Class names such as `greeting`, `clock` and `quotediv` carry no styles but stay 
 
 `src/app/modals.tsx` orchestrates the main modal, welcome and preview. The main modal (`features/main-modal`) has three tabs: Settings, Discover (marketplace), Library. Deep-linking via URL hash: `#settings/appearance/fonts`, `#discover/quote_packs`.
 
+### i18n (`src/lib/i18n/`)
+
+One i18next instance. English (`en-GB.json`) is bundled and is the fallback for every missing string; other locales load on demand. Locale codes are BCP 47 (`en-GB`, `zh-Hant`); only `public/_locales` keeps the browser's underscore names.
+
+- `useT()` in components, `t()` everywhere else; `useLanguage()` for the current code
+- Keys are typed from `en-GB.json` (`i18next.d.ts`), so an unknown key fails the typecheck. Write keys literally, or build them from typed unions; `TranslationKey` types a key held in data
+- Placeholders are `{name}`; plurals use `_one` / `_other` keys with `t(key, { count })`
+- `changeLanguage(code)` switches language; the saved `language` setting is followed too, so imports and sync apply
+
 ### Global Variables (`src/config/variables.ts`)
 
-Singleton object holding `language` (i18n instance), `languagecode`, `stats`, and `constants`. Mutated during initialization. `variables.getMessage()` is dynamically set by the translation context.
+Singleton object holding `stats` and `constants`.
 
 ### Hooks
 
 - `useFrequencyInterval()` - configurable update intervals with visibility-aware pause/resume
-- `useT()` / `useTranslation()` (`@/lib/i18n/translation-context`) - access the translation function
 
 ## Code Rules
 
@@ -124,10 +132,10 @@ No emojis in console logs, placeholders, or code strings. Exception: user-facing
 
 ### All user-visible strings must use i18n
 
-Never hardcode user-facing text. Use `const t = useT(); t('widgets.greeting.morning')` or `getMessage('key')`. Console logs don't need i18n.
+Never hardcode user-facing text. Use `const t = useT(); t('widgets.greeting.morning')` in components, or `t()` from `@/lib/i18n` elsewhere. Console logs don't need i18n.
 
 ### Translation workflow
-Edit `src/i18n/locales/en_GB.json` first (it's the base file), then run `bun run translations` to sync all other locales.
+Add or change strings in `src/i18n/locales/en-GB.json` (the base file) only; other locales come from Weblate. Locale files hold only real translations, never copied English. Run `bun run translations` after removing or renaming keys.
 
 ### Naming conventions
 Concise names without redundant prefixes. `const [open, setOpen] = useState(false)` not `const [isOpen, setIsOpen]`. Exception: `is` prefix is fine for boolean-returning functions (`isValid()`), `has` prefix for boolean properties.

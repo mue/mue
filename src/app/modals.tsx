@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router';
 import Modal from 'react-modal';
 import { Dialog } from 'radix-ui';
 import variables from '@/config/variables';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 import { shouldAutoOpenModal } from '@/lib/deep-linking';
 import { install } from '@/features/marketplace/api/install';
 import { Preview } from '@/features/welcome/preview';

@@ -1,4 +1,4 @@
-import { useT } from '@/lib/i18n/translation-context';
+import { useT } from '@/lib/i18n';
 
 export function Preview({ setup }: { setup: () => void }) {
   const t = useT();

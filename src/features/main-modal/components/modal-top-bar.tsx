@@ -5,11 +5,11 @@ import { cn } from 'cn';
 import mueAboutIcon from '@/assets/icons/mue_about.png';
 import { Button } from '@/components/ui/button';
 import { Hint } from '@/components/ui/hint';
-import { useT } from '@/lib/i18n/translation-context';
+import { useT, translationExists, type TranslationKey } from '@/lib/i18n';
 import { NAVBAR_BUTTONS, TAB_TYPES } from '@/features/main-modal/tab-config';
 import { getRawSetting } from '@/lib/settings';
 
-const marketplaceKeys: Record<string, string> = {
+const marketplaceKeys: Record<string, TranslationKey> = {
   photo_packs: 'modals.main.marketplace.photo_packs',
   'photo packs': 'modals.main.marketplace.photo_packs',
   photos: 'modals.main.marketplace.photo_packs',
@@ -100,9 +100,8 @@ export function ModalTopBar({
 
   const subSectionLabel = (subSection: string, sectionName: string) => {
     const key = `modals.main.settings.sections.${sectionName}.${subSection}.title`;
-    const translated = t(key);
-    return translated && translated !== key
-      ? translated
+    return translationExists(key)
+      ? t(key as TranslationKey)
       : subSection.charAt(0).toUpperCase() + subSection.slice(1);
   };
 

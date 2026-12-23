@@ -41,7 +41,7 @@ export type MarketplaceItem = {
   quotes?: unknown[];
 };
 
-export const typeKeys: Record<string, string> = {
+export const typeKeys: Record<string, 'photo_packs' | 'quote_packs' | 'preset_settings'> = {
   photos: 'photo_packs',
   quotes: 'quote_packs',
   settings: 'preset_settings',
