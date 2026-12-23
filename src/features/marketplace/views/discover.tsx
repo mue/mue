@@ -130,10 +130,6 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
         case 'marketplace:breadcrumbs':
           if (payload?.breadcrumbs && onBreadcrumbsChange) {
             onBreadcrumbsChange(payload.breadcrumbs);
-            if (payload.breadcrumbs.length > 0) {
-              const content = document.querySelector('.modalTabContent');
-              if (content) content.scrollTop = 0;
-            }
           }
           break;
         case 'marketplace:lightbox':
@@ -176,7 +172,7 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
   const loading = loaded !== src;
 
   return (
-    <div className="relative min-h-screen w-full">
+    <div className="relative -mx-8 -mt-4 -mb-8 min-h-0 flex-1">
       <Lightbox img={lightbox} onClose={() => setLightbox(null)} />
       {loading && (
         <div className="flex flex-col items-center gap-[15px] absolute top-[20%] left-1/2 z-10 -translate-1/2">
@@ -188,9 +184,8 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
         ref={frame}
         src={src}
         onLoad={load}
-        scrolling="no"
         title={t('marketplace.title')}
-        className="h-[1500px] min-h-screen w-full border-0 transition-opacity duration-200 ease-in-out"
+        className="block size-full border-0 transition-opacity duration-200 ease-in-out"
         style={{ opacity: loading ? 0 : 1 }}
       />
     </div>
