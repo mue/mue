@@ -17,7 +17,7 @@ const london = {
   visibility: 10000,
 };
 
-test('shows the weather and turns it off and on from settings', async ({ page }) => {
+test('shows the weather and removes it and puts it back from settings', async ({ page }) => {
   await openWith(page, {
     ...ready,
     offlineMode: 'false',
@@ -33,10 +33,10 @@ test('shows the weather and turns it off and on from settings', async ({ page })
 
   await expect(weather).toContainText('20°C');
 
-  await page.evaluate(() => (location.hash = '#/settings/weather'));
-  await page.getByRole('button', { name: 'Hide' }).click();
+  await page.evaluate(() => (location.hash = '#/settings/widgets/weather'));
+  await page.getByRole('button', { name: 'Remove', exact: true }).first().click();
   await expect(weather).toHaveCount(0);
-  await page.getByRole('button', { name: 'Show' }).click();
+  await page.getByRole('button', { name: 'Undo' }).last().click();
   await expect(weather).toContainText('20°C');
 });
 

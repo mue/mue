@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-import { mockNetwork } from './helpers';
+import { mockNetwork, stored } from './helpers';
 
 const packs: Record<string, object> = {
   d58909e759ec: {
@@ -72,27 +72,21 @@ test('moves a 7.x API user onto photo and quote packs and keeps their settings',
   await page.goto('/');
 
   await expect
-    .poll(() => page.evaluate(() => localStorage.getItem('api_migration_completed')))
-    .toBe('true');
+    .poll(async () => (await stored(page, 'state:app'))?.defaultPacksPending, { timeout: 15_000 })
+    .toBe(false);
 
-  const state = await page.evaluate(() => ({
-    backgroundType: localStorage.getItem('backgroundType'),
-    quoteType: localStorage.getItem('quoteType'),
-    enabled: JSON.parse(localStorage.getItem('enabledPacks') ?? '{}'),
-    installed: JSON.parse(localStorage.getItem('installed') ?? '[]').map(
-      (pack: { id: string }) => pack.id,
-    ),
-  }));
+  expect(await stored(page, 'settings:background')).toMatchObject({ type: 'photo_pack' });
+  expect(await stored(page, 'settings:quote')).toMatchObject({ type: 'quote_pack' });
 
-  expect(state.backgroundType).toBe('photo_pack');
-  expect(state.quoteType).toBe('quote_pack');
-
-  expect(state.enabled).toMatchObject({
+  expect(await stored(page, 'library:enabled')).toMatchObject({
     d58909e759ec: true,
     c0094361594f: false,
     '0c8a5bdebd13': true,
   });
 
-  expect(state.installed).toEqual(expect.arrayContaining(Object.keys(packs)));
+  const installed = (await stored(page, 'library:installed')) as { id: string }[];
+
+  expect(installed.map(({ id }) => id)).toEqual(expect.arrayContaining(Object.keys(packs)));
+  expect(await page.evaluate(() => localStorage.getItem('greetingName'))).toBeNull();
   await expect(page.locator('.greeting')).toContainText('Seven');
 });

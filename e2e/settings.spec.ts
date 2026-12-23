@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 
 import { expect, test } from '@playwright/test';
 
-import { openWith, ready } from './helpers';
+import { openWith, ready, stored } from './helpers';
 
 test('exports settings as JSON', async ({ page }) => {
   await openWith(page, { ...ready, greetingName: 'Export Me' }, '#/settings/advanced/data');
@@ -12,13 +12,14 @@ test('exports settings as JSON', async ({ page }) => {
   await page.getByRole('button', { name: 'Export' }).click();
 
   const file = await (await download).path();
-  const settings = JSON.parse(await readFile(file, 'utf8'));
+  const { version, settings } = JSON.parse(await readFile(file, 'utf8'));
 
-  expect(settings.greetingName).toBe('Export Me');
-  expect(settings.theme).toBe('dark');
+  expect(version).toBe(8);
+  expect(settings.greeting.name).toBe('Export Me');
+  expect(settings.app.theme).toBe('dark');
 });
 
-test('imports a settings file', async ({ page }) => {
+test('imports a 7.x settings file', async ({ page }) => {
   await openWith(page, { ...ready, greeting: 'true', theme: 'dark' }, '#/settings/advanced/data');
   await expect(page.locator('body')).toHaveClass(/\bdark\b/);
 
@@ -31,17 +32,21 @@ test('imports a settings file', async ({ page }) => {
   });
 
   await expect(page.locator('.greeting')).toContainText('Imported');
-  expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('light');
   await expect(page.locator('body')).not.toHaveClass(/\bdark\b/);
-  expect(await page.evaluate(() => localStorage.getItem('backgroundType'))).toBe('photo_pack');
+  expect(await stored(page, 'settings:app')).toMatchObject({ theme: 'light' });
+  expect(await stored(page, 'settings:background')).toMatchObject({ type: 'photo_pack' });
 });
 
 test('resets settings to their defaults without showing the welcome again', async ({ page }) => {
   await openWith(page, { ...ready, greetingName: 'Gone soon' }, '#/settings/advanced/data');
   await page.getByRole('button', { name: 'Reset' }).click();
-  await page.locator('.ReactModal__Content').getByRole('button', { name: 'Reset' }).click();
-  await expect.poll(() => page.evaluate(() => localStorage.getItem('theme'))).toBe('auto');
-  expect(await page.evaluate(() => localStorage.getItem('greetingName'))).toBeFalsy();
+  await page.getByRole('dialog').last().getByRole('button', { name: 'Reset' }).click();
+
+  await expect
+    .poll(async () => (await stored(page, 'settings:app').catch(() => null))?.theme)
+    .toBe('auto');
+
+  expect(await stored(page, 'settings:greeting')).toMatchObject({ name: '' });
   await expect(page.locator('.greeting')).toBeVisible();
   await expect(page.getByLabel('So, what should we call you?')).toHaveCount(0);
 });

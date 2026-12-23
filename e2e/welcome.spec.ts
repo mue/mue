@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-import { mockNetwork } from './helpers';
+import { mockNetwork, stored } from './helpers';
 
 test.beforeEach(async ({ page }) => {
   await mockNetwork(page);
@@ -17,7 +17,7 @@ test('asks for a name on first run and shows the dashboard after', async ({ page
 
   await expect(name).toBeHidden();
   await expect(page.locator('#widgets')).toHaveClass(/fade-in-widgets/);
-  expect(await page.evaluate(() => localStorage.getItem('showWelcome'))).toBe('false');
+  expect(await stored(page, 'state:app')).toMatchObject({ showWelcome: false });
 
   await page.reload();
   await expect(page.locator('.greeting')).toContainText('Grace');

@@ -28,6 +28,10 @@ export async function mockNetwork(page: Page) {
   );
 }
 
+export const stored = (page: Page, key: string) => {
+  return page.evaluate((name) => JSON.parse(localStorage.getItem(name) ?? 'null'), key);
+};
+
 export async function openWith(page: Page, settings: Record<string, string>, hash = '') {
   await mockNetwork(page);
 
