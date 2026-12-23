@@ -53,7 +53,7 @@ src/
 ├── lib/           # Infrastructure: settings store, UI store, i18n, migrations, frequency manager
 ├── hooks/         # Shared React hooks
 ├── utils/         # Small pure helpers (dates, numbers, links, file saving)
-├── config/        # Constants, global variables and shared JSON data
+├── config/        # Constants and shared JSON data
 ├── i18n/          # Locale files (locales/), language list, translation percentages
 ├── assets/        # Images and icons
 └── styles/        # tailwind.css, base.css, vendor.css
@@ -111,10 +111,6 @@ One i18next instance. English (`en-GB.json`) is bundled and is the fallback for 
 - Keys are typed from `en-GB.json` (`i18next.d.ts`), so an unknown key fails the typecheck. Write keys literally, or build them from typed unions; `TranslationKey` types a key held in data
 - Placeholders are `{name}`; plurals use `_one` / `_other` keys with `t(key, { count })`
 - `changeLanguage(code)` switches language; the saved `language` setting is followed too, so imports and sync apply
-
-### Global Variables (`src/config/variables.ts`)
-
-Singleton object holding `stats` and `constants`.
 
 ### Hooks
 

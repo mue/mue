@@ -27,7 +27,7 @@ import {
 import { CSS } from '@dnd-kit/utilities';
 import { cn } from 'cn';
 import { Textarea } from '@/components/settings/controls/textarea';
-import variables from '@/config/variables';
+import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
 import { setSetting, useSetting } from '@/lib/settings';
 import { Hint } from '@/components/ui/hint';
@@ -66,7 +66,7 @@ export function Todo() {
   const update = (next: typeof todo) => setSetting('todo', next);
 
   const pin = () => {
-    variables.stats.postEvent('feature', 'Todo pin');
+    postEvent('feature', 'Todo pin');
     setSetting('todoPinned', !pinned);
   };
 

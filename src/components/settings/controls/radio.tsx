@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { cn } from 'cn';
-import variables from '@/config/variables';
+import { postEvent } from '@/features/stats/api/stats';
 import { changeLanguage, useLanguage } from '@/lib/i18n';
 import { setRawSetting, useRawSetting } from '@/lib/settings';
 import { announce, fieldLabel, type ControlProps } from '@/components/settings/controls/control';
@@ -19,7 +19,7 @@ export function Radio({ name, title, options, element, onChange, disabled }: Pro
     if (name === 'language') changeLanguage(next);
     else setRawSetting(name, next);
     onChange?.(next);
-    variables.stats.postEvent('setting', `${name} from ${value} to ${next}`);
+    postEvent('setting', `${name} from ${value} to ${next}`);
     if (name === 'language') requestNewQuote();
     else announce(element);
   };

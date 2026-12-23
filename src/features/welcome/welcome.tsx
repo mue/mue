@@ -2,7 +2,7 @@ import { useState, type ChangeEvent } from 'react';
 import { FaDiscord, FaGithub, FaTwitter } from 'react-icons/fa';
 import logo from '@/assets/icons/mue_about.png';
 import { Button } from '@/components/ui/button';
-import variables from '@/config/variables';
+import { DISCORD_SERVER, ORG_NAME, TWITTER_HANDLE } from '@/config/constants';
 import { useT } from '@/lib/i18n';
 import { removeRawSetting, setRawSetting } from '@/lib/settings';
 
@@ -15,7 +15,6 @@ const continueStyle = {
 
 type Props = { modalClose: () => void; modalSkip: () => void };
 
-const { DISCORD_SERVER, ORG_NAME, TWITTER_HANDLE } = variables.constants;
 const links = [
   [`https://discord.gg/${DISCORD_SERVER}`, FaDiscord, 'Discord'],
   [`https://github.com/${ORG_NAME}`, FaGithub, 'GitHub'],

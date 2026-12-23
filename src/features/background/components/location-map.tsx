@@ -1,7 +1,7 @@
 import maplibregl, { type LngLatBoundsLike } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { useEffect, useRef, useState } from 'react';
-import variables from '@/config/variables';
+import { OPENSTREETMAP_URL } from '@/config/constants';
 import { useT } from '@/lib/i18n';
 import { mapContainer, mapSection } from '@/features/background/components/map-classes';
 import { getRawSetting } from '@/lib/settings';
@@ -164,7 +164,7 @@ export function LocationMap({ latitude, longitude, compact = false, crosshair = 
   return (
     <div className={mapSection(compact)}>
       <a
-        href={`${variables.constants.OPENSTREETMAP_URL}/?mlat=${latitude}&mlon=${longitude}`}
+        href={`${OPENSTREETMAP_URL}/?mlat=${latitude}&mlon=${longitude}`}
         target="_blank"
         rel="noopener noreferrer"
         className="block"

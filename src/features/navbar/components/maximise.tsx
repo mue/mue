@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { MdCropFree } from 'react-icons/md';
-import variables from '@/config/variables';
+import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
 import { getSetting } from '@/lib/settings';
 import { NavbarButton } from '@/features/navbar/components/navbar-button';
@@ -30,10 +30,10 @@ export function Maximise() {
     if (widgets) widgets.style.display = hidden ? 'flex' : 'none';
     if (hidden) {
       filterBackground(getSetting('blur'), getSetting('brightness'), true);
-      variables.stats.postEvent('feature', 'Background unmaximise');
+      postEvent('feature', 'Background unmaximise');
     } else {
       filterBackground(0, 100, false);
-      variables.stats.postEvent('feature', 'Background maximise');
+      postEvent('feature', 'Background maximise');
     }
     setHidden(!hidden);
   };

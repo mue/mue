@@ -1,4 +1,4 @@
-import variables from '@/config/variables';
+import { API_URL } from '@/config/constants';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { QueueManager } from '@/lib/background-queue';
 import {
@@ -50,7 +50,7 @@ function apiUrl(api: string, excludedPun: string | null, unsplashExclude: string
     ...(safeParseJSON<string[]>('backgroundExclude', []) ?? []),
     ...(excludedPun ? [excludedPun] : []),
   ];
-  const baseURL = `${variables.constants.API_URL}/images`;
+  const baseURL = `${API_URL}/images`;
 
   if (api !== 'unsplash' && api !== 'pexels') {
     return `${baseURL}/random?categories=${categories || ''}&quality=${quality}&exclude=${excludes}`;

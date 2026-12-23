@@ -20,7 +20,7 @@ import { Header } from '@/components/settings/header';
 import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
 import { Section } from '@/components/settings/section';
 import googleFonts from '@/config/google-fonts.json';
-import variables from '@/config/variables';
+import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
 import { Items } from '@/features/marketplace/components/items';
 import { SuggestedPacks } from '@/features/marketplace/components/suggested-packs';
@@ -146,8 +146,8 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
 
     uninstall(type, name);
     toast(t('toasts.uninstalled'));
-    variables.stats.postEvent('marketplace-item', `${name} uninstalled`);
-    variables.stats.postEvent('marketplace', 'Uninstall');
+    postEvent('marketplace-item', `${name} uninstalled`);
+    postEvent('marketplace', 'Uninstall');
     window.dispatchEvent(new Event('installedAddonsChanged'));
   };
 
@@ -262,7 +262,7 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
               filter=""
               toggleFunction={(pack) => {
                 navigate(`/discover/item/${pack.id || pack.name}`);
-                variables.stats.postEvent('marketplace', 'ItemPage viewed');
+                postEvent('marketplace', 'ItemPage viewed');
               }}
               onUninstall={removePack}
               onTogglePack={() => {}}

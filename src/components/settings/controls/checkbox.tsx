@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { MdCheck } from 'react-icons/md';
 import { cn } from 'cn';
-import variables from '@/config/variables';
+import { postEvent } from '@/features/stats/api/stats';
 import { setRawSetting, useRawSetting } from '@/lib/settings';
 import { announce, type ControlProps } from '@/components/settings/controls/control';
 
@@ -14,7 +14,7 @@ export function Checkbox({ name, text, element, onChange, disabled }: Props) {
     const value = !checked;
     setRawSetting(name, String(value));
     onChange?.(value);
-    variables.stats.postEvent('setting', `${name} ${value ? 'enabled' : 'disabled'}`);
+    postEvent('setting', `${name} ${value ? 'enabled' : 'disabled'}`);
     announce(element);
   };
 

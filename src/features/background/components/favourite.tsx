@@ -1,5 +1,5 @@
 import { MdStar, MdStarBorder } from 'react-icons/md';
-import variables from '@/config/variables';
+import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
 import { resetSetting, setSetting, useSetting } from '@/lib/settings';
 import type { PhotoInfo } from '@/features/background/api/transition';
@@ -30,7 +30,7 @@ export function useFavourite(info: PhotoInfo) {
   const toggle = async () => {
     if (favourited) {
       resetSetting('favourite');
-      variables.stats.postEvent('feature', 'Background favourite');
+      postEvent('feature', 'Background favourite');
       return;
     }
     if (type === 'colour') return;
@@ -60,7 +60,7 @@ export function useFavourite(info: PhotoInfo) {
         ),
       );
     }
-    variables.stats.postEvent('feature', 'Background unfavourite');
+    postEvent('feature', 'Background unfavourite');
   };
 
   return {

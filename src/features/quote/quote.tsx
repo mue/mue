@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import Modal from 'react-modal';
 import { toast } from 'react-toastify';
 import { ShareModal } from '@/components/modals/share-modal';
-import variables from '@/config/variables';
+import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
 import { useFrequencyInterval } from '@/hooks/use-frequency-interval';
 import {
@@ -51,13 +51,13 @@ export function Quote() {
   const actions = {
     favourited: Boolean(favourite) && favourite === text,
     onCopy: () => {
-      variables.stats.postEvent('feature', 'Quote copied');
+      postEvent('feature', 'Quote copied');
       navigator.clipboard.writeText(text);
       toast(t('toasts.quote'));
     },
     onFavourite: () => {
       setSetting('favouriteQuote', favourite ? '' : text);
-      variables.stats.postEvent('feature', 'Quote favourite');
+      postEvent('feature', 'Quote favourite');
     },
     onShare: () => setModal('share'),
     onInfo: () => setModal('info'),

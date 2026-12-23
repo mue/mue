@@ -2,7 +2,8 @@ import { Suspense, lazy, useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import Modal from 'react-modal';
 import { Dialog } from 'radix-ui';
-import variables from '@/config/variables';
+import { API_URL } from '@/config/constants';
+import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
 import { shouldAutoOpenModal } from '@/lib/deep-linking';
 import { install } from '@/features/marketplace/api/install';
@@ -31,9 +32,7 @@ const installDefaultPack = async () => {
   }
 
   try {
-    const response = await fetch(
-      `${variables.constants.API_URL}/marketplace/item/${defaultPackId}`,
-    );
+    const response = await fetch(`${API_URL}/marketplace/item/${defaultPackId}`);
     const { data } = await response.json();
     install(data.type, data, false, true);
     window.dispatchEvent(new Event('installedAddonsChanged'));
@@ -87,7 +86,7 @@ export function Modals() {
     const timer = setTimeout(() => {
       if (routed && !mainModal) {
         setMainModal(true);
-        if (linkedTab) variables.stats.postEvent('modal', `Opened via deep link: ${linkedTab}`);
+        if (linkedTab) postEvent('modal', `Opened via deep link: ${linkedTab}`);
       } else if (!routed && mainModal) {
         setMainModal(false);
       }
@@ -111,7 +110,7 @@ export function Modals() {
     if (welcomePending && !noIntro) {
       setMainModal(false);
       setWelcomeModal(true);
-      variables.stats.postEvent('modal', 'Opened welcome');
+      postEvent('modal', 'Opened welcome');
     }
 
     if (noIntro && welcomePending) {
@@ -147,7 +146,7 @@ export function Modals() {
 
   const openMain = () => {
     setMainModal(true);
-    variables.stats.postEvent('modal', 'Opened main');
+    postEvent('modal', 'Opened main');
     navigate('/settings');
   };
 

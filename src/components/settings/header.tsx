@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import { MdFlag, MdOutlineVisibility, MdOutlineVisibilityOff } from 'react-icons/md';
 import { Button } from '@/components/ui/button';
-import variables from '@/config/variables';
+import { BUG_REPORT } from '@/config/constants';
+import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
 import { getRawSetting, setRawSetting, useRawSetting } from '@/lib/settings';
 import { mainTitleStyle } from '@/components/classes';
@@ -36,7 +37,7 @@ export function Header({
     if (!setting) return;
     const next = getRawSetting(setting) !== 'true';
     setRawSetting(setting, String(next));
-    variables.stats.postEvent('setting', `${name ?? setting} ${next ? 'enabled' : 'disabled'}`);
+    postEvent('setting', `${name ?? setting} ${next ? 'enabled' : 'disabled'}`);
     announce(element);
   };
 
@@ -59,9 +60,7 @@ export function Header({
         {report !== false && (
           <Button
             type="settings"
-            onClick={() =>
-              window.open(variables.constants.BUG_REPORT + title.split(' ').join('+'), '_blank')
-            }
+            onClick={() => window.open(BUG_REPORT + title.split(' ').join('+'), '_blank')}
             icon={<MdFlag />}
             label={t('modals.main.settings.sections.header.report_issue')}
           />

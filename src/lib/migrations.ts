@@ -30,7 +30,7 @@ export async function migrateAPIUsersToPhotoPacks() {
   const wasUsingAPIBackgrounds = backgroundType === 'api';
   const wasUsingAPIQuotes = getRawSetting('quoteType') === 'api';
 
-  const { default: variables } = await import('@/config/variables');
+  const { API_URL } = await import('@/config/constants');
   const { default: defaultPacks } = await import('@/config/default-packs.json');
   const { install } = await import('@/features/marketplace/api/install');
   const { refreshAPIPackCache } = await import('@/features/background/api/photo-pack-api');
@@ -43,7 +43,7 @@ export async function migrateAPIUsersToPhotoPacks() {
   const sources = Object.fromEntries(SOURCE_KEYS.map((key) => [key, getRawSetting(key)]));
 
   const fetchItem = async (id: string) => {
-    const response = await fetch(`${variables.constants.API_URL}/marketplace/item/${id}`);
+    const response = await fetch(`${API_URL}/marketplace/item/${id}`);
     return (await response.json()).data as MarketplaceItem | undefined;
   };
 

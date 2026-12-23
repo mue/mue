@@ -1,5 +1,5 @@
 import { toast } from 'react-toastify';
-import variables from '@/config/variables';
+import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
 import { install } from '@/features/marketplace/api/install';
 import { uninstall } from '@/features/marketplace/api/uninstall';
@@ -13,16 +13,16 @@ export function useMarketplaceInstall() {
   const installItem = (type: string, data: MarketplaceItem) => {
     install(type, data);
     toast(t('toasts.installed'));
-    variables.stats.postEvent('marketplace-item', `${data.display_name || data.name} installed`);
-    variables.stats.postEvent('marketplace', 'Install');
+    postEvent('marketplace-item', `${data.display_name || data.name} installed`);
+    postEvent('marketplace', 'Install');
     changed();
   };
 
   const uninstallItem = (type: string, name: string) => {
     uninstall(type, name);
     toast(t('toasts.uninstalled'));
-    variables.stats.postEvent('marketplace-item', `${name} uninstalled`);
-    variables.stats.postEvent('marketplace', 'Uninstall');
+    postEvent('marketplace-item', `${name} uninstalled`);
+    postEvent('marketplace', 'Uninstall');
     changed();
   };
 

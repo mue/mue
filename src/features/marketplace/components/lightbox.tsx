@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { MdClose } from 'react-icons/md';
 import Modal from 'react-modal';
-import variables from '@/config/variables';
+import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
 import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
 
@@ -11,7 +11,7 @@ export function Lightbox({ img, onClose }: Props) {
   const t = useT();
 
   useEffect(() => {
-    if (img) variables.stats.postEvent('modal', 'Opened lightbox');
+    if (img) postEvent('modal', 'Opened lightbox');
   }, [img]);
 
   return (

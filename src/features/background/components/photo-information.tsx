@@ -18,7 +18,8 @@ import { useNavigate } from 'react-router';
 import { cn } from 'cn';
 import { ShareModal } from '@/components/modals/share-modal';
 import { Hint } from '@/components/ui/hint';
-import variables from '@/config/variables';
+import { API_URL } from '@/config/constants';
+import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
 import { getSetting, useSetting } from '@/lib/settings';
 import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
@@ -61,11 +62,9 @@ async function download(info: Info) {
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
-  variables.stats.postEvent('feature', 'Background download');
+  postEvent('feature', 'Background download');
   if (info.source === 'mue' && info.id) {
-    fetch(`${variables.constants.API_URL}/images/${info.id}/download`, { method: 'POST' }).catch(
-      () => {},
-    );
+    fetch(`${API_URL}/images/${info.id}/download`, { method: 'POST' }).catch(() => {});
   }
 }
 

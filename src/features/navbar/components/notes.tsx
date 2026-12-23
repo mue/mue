@@ -1,7 +1,7 @@
 import { MdAssignment, MdContentCopy, MdDownload, MdPushPin } from 'react-icons/md';
 import { toast } from 'react-toastify';
 import { Textarea } from '@/components/settings/controls/textarea';
-import variables from '@/config/variables';
+import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
 import { setSetting, useSetting } from '@/lib/settings';
 import { saveFile } from '@/utils/save-file';
@@ -14,19 +14,19 @@ export function Notes() {
   const pinned = useSetting('notesPinned');
 
   const pin = () => {
-    variables.stats.postEvent('feature', 'Notes pin');
+    postEvent('feature', 'Notes pin');
     setSetting('notesPinned', !pinned);
   };
 
   const copy = () => {
-    variables.stats.postEvent('feature', 'Notes copied');
+    postEvent('feature', 'Notes copied');
     navigator.clipboard.writeText(notes);
     toast(t('toasts.notes'));
   };
 
   const download = () => {
     if (!notes) return;
-    variables.stats.postEvent('feature', 'Notes download');
+    postEvent('feature', 'Notes download');
     saveFile(notes, t('widgets.navbar.notes.export_filename'), 'text/plain');
   };
 

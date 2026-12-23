@@ -1,4 +1,4 @@
-import variables from '@/config/variables';
+import { postEvent } from '@/features/stats/api/stats';
 import { saveFile } from '@/utils/save-file';
 import { getRawSetting, rawSettingKeys } from '@/lib/settings';
 
@@ -12,5 +12,5 @@ export function exportSettings() {
   const time = `${pad(date.getHours())}-${pad(date.getMinutes())}-${pad(date.getSeconds())}`;
 
   saveFile(settings, `mue_settings_backup_${day}_${time}.json`);
-  variables.stats.postEvent('tab', 'Settings exported');
+  postEvent('tab', 'Settings exported');
 }

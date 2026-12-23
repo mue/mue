@@ -1,4 +1,4 @@
-import variables from '@/config/variables';
+import { API_URL } from '@/config/constants';
 import defaultPacks from '@/config/default-packs.json';
 import { refreshAPIPackCache } from '@/features/background/api/photo-pack-api';
 import { install } from '@/features/marketplace/api/install';
@@ -21,7 +21,7 @@ export async function installDefaultPacks() {
   for (const [type, packs] of Object.entries(defaultPacks as Record<string, DefaultPack[]>)) {
     for (const pack of packs) {
       try {
-        const response = await fetch(`${variables.constants.API_URL}/marketplace/item/${pack.id}`);
+        const response = await fetch(`${API_URL}/marketplace/item/${pack.id}`);
         const { data } = (await response.json()) as { data?: Pack };
         if (data?.type !== type) continue;
 

@@ -1,7 +1,7 @@
 import { MdClose, MdRestartAlt } from 'react-icons/md';
 import { Button } from '@/components/ui/button';
 import { Hint } from '@/components/ui/hint';
-import variables from '@/config/variables';
+import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
 import { setDefaultSettings } from '@/features/settings/api/default';
 import { cn } from 'cn';
@@ -19,7 +19,7 @@ export function ResetModal({ modalClose }: { modalClose: () => void }) {
   const cancel = t('modals.main.settings.sections.advanced.reset_modal.cancel');
 
   const reset = () => {
-    variables.stats.postEvent('setting', 'Reset');
+    postEvent('setting', 'Reset');
     setDefaultSettings(true);
     window.location.reload();
   };

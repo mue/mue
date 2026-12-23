@@ -5,7 +5,7 @@ import { Checkbox } from '@/components/settings/controls/checkbox';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Header } from '@/components/settings/header';
 import { Action, Content, Row } from '@/components/settings/settings-item';
-import variables from '@/config/variables';
+import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
 import { setRawSetting, useRawSetting } from '@/lib/settings';
 import { AppsOptions } from '@/features/navbar/options/apps-options';
@@ -23,7 +23,7 @@ function NavbarButton({
 
   const toggle = () => {
     setRawSetting(setting, String(!enabled));
-    variables.stats.postEvent('setting', `${setting} ${enabled ? 'disabled' : 'enabled'}`);
+    postEvent('setting', `${setting} ${enabled ? 'disabled' : 'enabled'}`);
   };
 
   return (

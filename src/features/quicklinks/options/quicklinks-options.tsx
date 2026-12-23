@@ -18,7 +18,7 @@ import { Action, Content, Row } from '@/components/settings/settings-item';
 import { Header } from '@/components/settings/header';
 import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
 import { Section } from '@/components/settings/section';
-import variables from '@/config/variables';
+import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
 import { getSetting, setSetting, useSetting } from '@/lib/settings';
 import { getTitleFromUrl } from '@/utils/get-title-from-url';
@@ -144,7 +144,7 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
   const deleteLink = (key: string, event: MouseEvent) => {
     event.preventDefault();
     save(links.filter((link) => link.key !== key));
-    variables.stats.postEvent('feature', 'Quicklink delete');
+    postEvent('feature', 'Quicklink delete');
   };
 
   const addLink = async (
@@ -192,7 +192,7 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
       },
     ]);
     close();
-    variables.stats.postEvent('feature', 'Quicklink add');
+    postEvent('feature', 'Quicklink add');
   };
 
   const editLink = async (

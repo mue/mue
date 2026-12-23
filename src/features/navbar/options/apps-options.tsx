@@ -4,7 +4,7 @@ import { MdAddLink } from 'react-icons/md';
 import { Button } from '@/components/ui/button';
 import { AddModal } from '@/components/modals/add-modal';
 import { Action, Content, Row } from '@/components/settings/settings-item';
-import variables from '@/config/variables';
+import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
 import { QuickLink } from '@/features/quicklinks/options/quicklink';
 import { setRawSetting, useRawSetting } from '@/lib/settings';
@@ -53,7 +53,7 @@ export function AppsOptions({ appsEnabled }: { appsEnabled: boolean }) {
       },
     ]);
     close();
-    variables.stats.postEvent('feature', 'App link add');
+    postEvent('feature', 'App link add');
   };
 
   const editLink = async (original: AppLink, name: string, url: string, icon: string) => {
@@ -69,7 +69,7 @@ export function AppsOptions({ appsEnabled }: { appsEnabled: boolean }) {
   const deleteLink = (key: string, event: MouseEvent) => {
     event.preventDefault();
     save(links.filter((link) => link.key !== key));
-    variables.stats.postEvent('feature', 'App link delete');
+    postEvent('feature', 'App link delete');
   };
 
   return (

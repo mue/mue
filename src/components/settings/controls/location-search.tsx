@@ -3,7 +3,7 @@ import { MdCheck, MdClose, MdExpandMore, MdMyLocation } from 'react-icons/md';
 import { Popover as PopoverPrimitive } from 'radix-ui';
 import { useDebouncedCallback } from 'use-debounce';
 import { cn } from 'cn';
-import variables from '@/config/variables';
+import { API_URL } from '@/config/constants';
 import { useT } from '@/lib/i18n';
 import { removeRawSetting, setRawSetting, useRawSetting } from '@/lib/settings';
 import { fieldLabel } from '@/components/settings/controls/control';
@@ -69,12 +69,9 @@ export function LocationSearch({ label, name, placeholder, disabled }: Props) {
     request.current?.abort();
     request.current = new AbortController();
     try {
-      const response = await fetch(
-        `${variables.constants.API_URL}/geocode?q=${encodeURIComponent(text)}`,
-        {
-          signal: request.current.signal,
-        },
-      );
+      const response = await fetch(`${API_URL}/geocode?q=${encodeURIComponent(text)}`, {
+        signal: request.current.signal,
+      });
       if (!response.ok) throw new Error('Search failed');
       setPlaces(await response.json());
       setFocused(-1);
@@ -95,7 +92,7 @@ export function LocationSearch({ label, name, placeholder, disabled }: Props) {
       async ({ coords }) => {
         try {
           const response = await fetch(
-            `${variables.constants.API_URL}/gps?latitude=${coords.latitude}&longitude=${coords.longitude}`,
+            `${API_URL}/gps?latitude=${coords.latitude}&longitude=${coords.longitude}`,
           );
           const [place] = await response.json();
           if (place) {

@@ -5,7 +5,8 @@ import { toast } from 'react-toastify';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Header } from '@/components/settings/header';
 import { Section } from '@/components/settings/section';
-import variables from '@/config/variables';
+import { API_URL } from '@/config/constants';
+import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
 import { getRawSetting, useRawSetting, useSetting } from '@/lib/settings';
 import { uninstall } from '@/features/marketplace/api/uninstall';
@@ -57,7 +58,7 @@ export function BackgroundOptions({ currentSubSection, onSubSectionChange, secti
     if (isOffline()) return;
 
     const controller = new AbortController();
-    fetch(`${variables.constants.API_URL}/images/categories`, { signal: controller.signal })
+    fetch(`${API_URL}/images/categories`, { signal: controller.signal })
       .then((response) => response.json())
       .then((data: Category[]) => {
         if (controller.signal.aborted) return;
@@ -77,7 +78,7 @@ export function BackgroundOptions({ currentSubSection, onSubSectionChange, secti
   const removePack = (type: string, name: string) => {
     uninstall(type, name);
     toast(t('toasts.uninstalled'));
-    variables.stats.postEvent('marketplace-item', `${name} uninstalled`);
+    postEvent('marketplace-item', `${name} uninstalled`);
     window.dispatchEvent(new Event('installedAddonsChanged'));
   };
 
@@ -121,7 +122,7 @@ export function BackgroundOptions({ currentSubSection, onSubSectionChange, secti
           onGetMore={() => navigate('/discover/photo_packs')}
           onOpen={(pack) => {
             navigate(`/discover/item/${pack.id || pack.name}`);
-            variables.stats.postEvent('marketplace', 'ItemPage viewed');
+            postEvent('marketplace', 'ItemPage viewed');
           }}
         />
         {sourceSettings()}

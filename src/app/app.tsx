@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Outlet } from 'react-router';
 import { ToastContainer } from 'react-toastify';
-import variables from '@/config/variables';
+import { tabLoad } from '@/features/stats/api/stats';
 import Background from '@/features/background/background';
 import { CustomWidgets } from '@/features/widgets/custom-widgets';
 import Modals from '@/app/modals';
@@ -33,7 +33,7 @@ function useAppSetup() {
     const unsubscribe = settingsStore.subscribe(({ raw }, { raw: previous }) => {
       if (domSettingsChanged(raw, previous)) loadSettings(true);
     });
-    variables.stats.tabLoad();
+    tabLoad();
 
     return unsubscribe;
   }, []);

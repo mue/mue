@@ -1,10 +1,10 @@
-import variables from '@/config/variables';
+import { API_URL } from '@/config/constants';
 import { getHandler } from '@/features/marketplace/api/handler-registry';
 import { readJSON, writeJSON, type Pack } from '@/features/marketplace/api/types';
 
 async function trackDownload(id: string) {
   try {
-    await fetch(`${variables.constants.API_URL}/marketplace/item/${id}/download`, {
+    await fetch(`${API_URL}/marketplace/item/${id}/download`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
     });

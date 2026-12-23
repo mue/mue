@@ -1,4 +1,4 @@
-import variables from '@/config/variables';
+import { API_URL } from '@/config/constants';
 import { getRawSetting, setRawSetting } from '@/lib/settings';
 
 export type WeatherLocation =
@@ -59,11 +59,11 @@ export function locationName(location: WeatherLocation) {
 
 function weatherUrl(location: WeatherLocation) {
   if (typeof location === 'object' && location.lat && location.lon) {
-    return `${variables.constants.API_URL}/weather?lat=${location.lat}&lon=${location.lon}`;
+    return `${API_URL}/weather?lat=${location.lat}&lon=${location.lon}`;
   }
   const city =
     typeof location === 'object' ? location.displayName || location.name || '' : location;
-  return `${variables.constants.API_URL}/weather?city=${encodeURIComponent(city)}`;
+  return `${API_URL}/weather?city=${encodeURIComponent(city)}`;
 }
 
 function readCache(url: string): WeatherData | null {

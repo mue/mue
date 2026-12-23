@@ -15,7 +15,8 @@ import { Button } from '@/components/ui/button';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { FileUpload } from '@/components/settings/controls/file-upload';
 import { CustomActions, Header } from '@/components/settings/header';
-import variables from '@/config/variables';
+import { API_URL } from '@/config/constants';
+import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
 import { install } from '@/features/marketplace/api/install';
 import { uninstall } from '@/features/marketplace/api/uninstall';
@@ -90,7 +91,7 @@ export function Added() {
     }
     install(input.type, input, true, false);
     toast(t('toasts.installed'));
-    variables.stats.postEvent('marketplace', 'Sideload');
+    postEvent('marketplace', 'Sideload');
     setInstalled(readInstalled());
     changed();
   };
@@ -101,9 +102,7 @@ export function Added() {
         .filter((item) => item.id)
         .map(async (item) => {
           try {
-            const response = await fetch(
-              `${variables.constants.API_URL}/marketplace/item/${item.id}`,
-            );
+            const response = await fetch(`${API_URL}/marketplace/item/${item.id}`);
             const { data } = await response.json();
             return data?.version !== item.version;
           } catch {
@@ -221,7 +220,7 @@ export function Added() {
           name="sortAddons"
           onChange={(value) => {
             setInstalled(sorted(value));
-            variables.stats.postEvent('marketplace', 'Sort');
+            postEvent('marketplace', 'Sort');
           }}
           items={[
             { value: 'newest', text: t('modals.main.addons.sort.newest') },
@@ -262,7 +261,7 @@ export function Added() {
         isAdded
         toggleFunction={(item) => {
           navigate(`/discover/item/${item.id || item.name}`);
-          variables.stats.postEvent('marketplace', 'ItemPage viewed');
+          postEvent('marketplace', 'ItemPage viewed');
         }}
         onUninstall={remove}
         onTogglePack={(_, enabled) => toast(enabled ? t('toasts.enabled') : t('toasts.disabled'))}

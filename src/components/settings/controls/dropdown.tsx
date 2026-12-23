@@ -3,7 +3,7 @@ import { MdCheck, MdClose, MdExpandMore } from 'react-icons/md';
 import { Popover as PopoverPrimitive } from 'radix-ui';
 import { toast } from 'react-toastify';
 import { cn } from 'cn';
-import variables from '@/config/variables';
+import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
 import { setRawSetting, useRawSetting } from '@/lib/settings';
 import { ResetLink } from '@/components/settings/controls/reset-link';
@@ -55,7 +55,7 @@ export function Dropdown({
 
   const choose = (next: string | undefined) => {
     if (next === undefined || next === t('modals.main.loading')) return;
-    variables.stats.postEvent('setting', `${name} from ${value} to ${next}`);
+    postEvent('setting', `${name} from ${value} to ${next}`);
     close();
     if (noSetting) setLocal(next);
     else setRawSetting(name, next);

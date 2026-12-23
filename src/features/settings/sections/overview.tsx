@@ -16,7 +16,7 @@ import {
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { MdOutlineDragIndicator } from 'react-icons/md';
-import variables from '@/config/variables';
+import { postEvent } from '@/features/stats/api/stats';
 import { useT, type TranslationKey } from '@/lib/i18n';
 import { setSetting, useRawSetting, useSetting } from '@/lib/settings';
 import { WidgetPreview } from '@/features/settings/sections/overview-preview';
@@ -59,7 +59,7 @@ export function Overview() {
 
   const save = (next: string[]) => {
     setSetting('order', next);
-    variables.stats.postEvent('setting', 'Widget order');
+    postEvent('setting', 'Widget order');
   };
 
   const move = ({ active, over }: DragEndEvent) => {

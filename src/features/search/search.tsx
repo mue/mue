@@ -2,7 +2,7 @@ import { useEffect, useRef, type FormEvent, type ReactNode } from 'react';
 import { MdMic, MdSearch } from 'react-icons/md';
 import { browser } from 'wxt/browser';
 
-import variables from '@/config/variables';
+import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
@@ -57,7 +57,7 @@ export function Search({ preview = false }: { preview?: boolean }) {
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    variables.stats.postEvent('feature', 'Search');
+    postEvent('feature', 'Search');
     search(input.current?.value || 'mue fast');
   };
 
@@ -73,7 +73,7 @@ export function Search({ preview = false }: { preview?: boolean }) {
       const text = input.current?.value;
       if (!text) return;
       setTimeout(() => {
-        variables.stats.postEvent('feature', 'Voice search');
+        postEvent('feature', 'Voice search');
         search(text);
       }, 1000);
     };

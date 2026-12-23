@@ -2,7 +2,7 @@ import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router';
 import * as Sentry from '@sentry/react';
 import { TooltipProvider } from '@/components/ui/tooltip';
-import variables from '@/config/variables';
+import { SENTRY_DSN } from '@/config/constants';
 import { initSettings, startSync } from '@/lib/settings';
 import { initI18n } from '@/lib/i18n';
 import { migrateAPIUsersToPhotoPacks } from '@/lib/migrations';
@@ -26,7 +26,7 @@ const root = createRoot(document.getElementById('root')!);
     migrateAPIUsersToPhotoPacks();
 
     Sentry.init({
-      dsn: variables.constants.SENTRY_DSN,
+      dsn: SENTRY_DSN,
       defaultIntegrations: false,
     });
 

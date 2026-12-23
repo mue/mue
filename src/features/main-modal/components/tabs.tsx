@@ -11,7 +11,7 @@ import {
 import { cn } from 'cn';
 import { SearchInput } from '@/components/settings/controls/search-input';
 import { Hint } from '@/components/ui/hint';
-import variables from '@/config/variables';
+import { postEvent } from '@/features/stats/api/stats';
 import { useT, type TranslationKey } from '@/lib/i18n';
 import { getRawSetting, setRawSetting, useRawSetting } from '@/lib/settings';
 import ErrorBoundary from '@/features/main-modal/components/tab-error-boundary';
@@ -145,7 +145,7 @@ export function Tabs({
   };
 
   const select = (label: string, name: string) => {
-    if (name !== currentName) variables.stats.postEvent('tab', `Opened ${name}`);
+    if (name !== currentName) postEvent('tab', `Opened ${name}`);
     show(name);
     onSectionChange?.(label, name);
   };

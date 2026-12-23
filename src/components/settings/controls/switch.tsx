@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { cn } from 'cn';
-import variables from '@/config/variables';
+import { postEvent } from '@/features/stats/api/stats';
 import { setRawSetting, useRawSetting } from '@/lib/settings';
 import { announce, type ControlProps } from '@/components/settings/controls/control';
 
@@ -13,7 +13,7 @@ export function Switch({ name, text, header, element, onChange, disabled }: Prop
     const value = !checked;
     setRawSetting(name, String(value));
     onChange?.(value);
-    variables.stats.postEvent('setting', `${name} ${value ? 'enabled' : 'disabled'}`);
+    postEvent('setting', `${name} ${value ? 'enabled' : 'disabled'}`);
     announce(element);
   };
 

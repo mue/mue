@@ -64,5 +64,3 @@ export function tabLoad() {
   const stats = getSetting('statsData');
   record('tab-load', 'new-tab', { ...stats, 'tabs-opened': (stats['tabs-opened'] ?? 0) + 1 });
 }
-
-export default { postEvent, tabLoad };
