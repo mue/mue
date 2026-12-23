@@ -1,6 +1,6 @@
+import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
 import { getRawSetting, setRawSetting } from '@/lib/settings';
-const DB_NAME = 'MueCustomBackgrounds';
-const DB_VERSION = 1;
+
 const STORE_NAME = 'backgrounds';
 
 export type Dimensions = { width: number; height: number };
@@ -18,33 +18,37 @@ export type CustomBackground = {
   thumbnail?: string | null;
 };
 
-const result = <T>(request: IDBRequest<T>) =>
-  new Promise<T>((resolve, reject) => {
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
+interface BackgroundDB extends DBSchema {
+  [STORE_NAME]: { key: number; value: CustomBackground; indexes: { url: string } };
+}
+
+let connection: Promise<IDBPDatabase<BackgroundDB>> | undefined;
+
+function open() {
+  connection ??= openDB<BackgroundDB>('MueCustomBackgrounds', 1, {
+    upgrade(db) {
+      db.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true }).createIndex(
+        'url',
+        'url',
+      );
+    },
+    terminated() {
+      connection = undefined;
+    },
+  }).catch((error) => {
+    connection = undefined;
+    throw error;
   });
-
-function openDB() {
-  const request = indexedDB.open(DB_NAME, DB_VERSION);
-  request.onupgradeneeded = () => {
-    const db = request.result;
-    if (!db.objectStoreNames.contains(STORE_NAME)) {
-      const store = db.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
-      store.createIndex('url', 'url', { unique: false });
-    }
-  };
-  return result(request);
+  return connection;
 }
 
-async function openStore(mode: IDBTransactionMode) {
-  return (await openDB()).transaction(STORE_NAME, mode).objectStore(STORE_NAME);
+async function writableStore() {
+  return (await open()).transaction(STORE_NAME, 'readwrite').store;
 }
-
-const getAll = (store: IDBObjectStore) => result(store.getAll() as IDBRequest<CustomBackground[]>);
 
 export async function getAllBackgroundsWithMetadata(): Promise<CustomBackground[]> {
   try {
-    const items = await getAll(await openStore('readonly'));
+    const items = await (await open()).getAll(STORE_NAME);
     return items.map((item) =>
       typeof item.url === 'string' && !item.name
         ? {
@@ -70,17 +74,16 @@ export async function getAllBackgrounds() {
 }
 
 export async function addBackground(background: CustomBackground | string) {
-  const store = await openStore('readwrite');
   const data =
     typeof background === 'string'
       ? { url: background, name: 'Image', uploadDate: Date.now(), folder: '' }
       : { ...background, uploadDate: background.uploadDate || Date.now() };
-  return result(store.add(data)) as Promise<number>;
+  return (await open()).add(STORE_NAME, data);
 }
 
 export async function updateBackground(index: number, background: CustomBackground | string) {
-  const store = await openStore('readwrite');
-  const item = (await getAll(store))[index];
+  const store = await writableStore();
+  const item = (await store.getAll())[index];
   if (!item) {
     await addBackground(background);
     return;
@@ -88,37 +91,37 @@ export async function updateBackground(index: number, background: CustomBackgrou
   if (typeof background === 'string') item.url = background;
   else Object.assign(item, background);
   item.updatedAt = Date.now();
-  await result(store.put(item));
+  await store.put(item);
 }
 
 export async function deleteBackground(index: number) {
-  const store = await openStore('readwrite');
-  const item = (await getAll(store))[index];
-  if (item) await result(store.delete(item.id as number));
+  const store = await writableStore();
+  const item = (await store.getAll())[index];
+  if (item) await store.delete(item.id as number);
 }
 
 export async function deleteMultipleBackgrounds(indices: number[]) {
-  const store = await openStore('readwrite');
-  const items = await getAll(store);
+  const store = await writableStore();
+  const items = await store.getAll();
   const ids = indices.filter((index) => items[index]).map((index) => items[index]!.id as number);
-  await Promise.all(ids.map((id) => result(store.delete(id))));
+  await Promise.all(ids.map((id) => store.delete(id)));
 }
 
 export async function clearAllBackgrounds() {
-  await result((await openStore('readwrite')).clear());
+  await (await open()).clear(STORE_NAME);
 }
 
 export async function getBackgroundCount() {
-  return result((await openStore('readonly')).count());
+  return (await open()).count(STORE_NAME);
 }
 
 export async function updateBackgroundMetadata(id: number, metadata: Partial<CustomBackground>) {
-  const store = await openStore('readwrite');
-  const item = (await result(store.get(id))) as CustomBackground | undefined;
+  const store = await writableStore();
+  const item = await store.get(id);
   if (!item) throw new Error('Background not found');
   Object.assign(item, metadata);
   item.updatedAt = Date.now();
-  await result(store.put(item));
+  await store.put(item);
 }
 
 function storedBackgrounds(stored: string) {

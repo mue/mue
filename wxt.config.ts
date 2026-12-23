@@ -2,7 +2,6 @@ import { defineConfig } from 'wxt';
 import fs from 'node:fs';
 import path from 'node:path';
 import { aliases } from './scripts/aliases';
-import { reactCompiler } from './scripts/reactCompiler';
 import tailwindcss from '@tailwindcss/vite';
 
 const permissions: Record<string, string[]> = {
@@ -16,6 +15,7 @@ export default defineConfig({
   publicDir: 'public',
   outDir: 'build',
   modules: ['@wxt-dev/module-react'],
+  react: { vite: { compiler: true, include: /\.tsx$/ } },
   manifestVersion: 3,
   manifest: ({ browser }) => ({
     default_locale: 'en',
@@ -60,5 +60,5 @@ export default defineConfig({
     },
   },
   alias: aliases,
-  vite: () => ({ plugins: [reactCompiler(), tailwindcss()] }),
+  vite: () => ({ plugins: [tailwindcss()] }),
 });

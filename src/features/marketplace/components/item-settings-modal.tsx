@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { MdCancel, MdCheckCircle, MdClose, MdRefresh, MdWarning } from 'react-icons/md';
 import Modal from 'react-modal';
+import { useDebouncedCallback } from 'use-debounce';
 import placeholderIcon from '@/assets/icons/marketplace-placeholder.png';
 import { cn } from 'cn';
 import { Button } from '@/components/ui/button';
@@ -39,7 +40,6 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
   );
   const [categories, setCategories] = useState<Record<string, { name: string }[]>>({});
   const [refreshing, setRefreshing] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const missing = fields.filter((field) => field.required && !values[field.key]);
   const ready = missing.length === 0;
@@ -66,13 +66,12 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
     return () => controller.abort();
   }, [pack.settings_schema]);
 
-  useEffect(() => () => clearTimeout(timer.current), []);
-
   const refresh = async () => {
     setRefreshing(true);
     await refreshAPIPackCache(pack.id ?? pack.name);
     setRefreshing(false);
   };
+  const refreshLater = useDebouncedCallback(refresh, 500);
 
   const change = (field: SettingsField, value: unknown) => {
     const next = { ...values, [field.key]: field.secure ? btoa(String(value)) : value };
@@ -85,9 +84,9 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
       setRawSetting('api_pack_cache', JSON.stringify(cache));
     }
 
-    clearTimeout(timer.current);
+    refreshLater.cancel();
     if (instant.includes(field.type)) refresh();
-    else timer.current = setTimeout(refresh, 500);
+    else refreshLater();
   };
 
   const render = (field: SettingsField) => {

@@ -1,8 +1,6 @@
 import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router';
-import * as Sentry from '@sentry/react';
 import { TooltipProvider } from '@/components/ui/tooltip';
-import { SENTRY_DSN } from '@/config/constants';
 import { initSettings, startSync } from '@/lib/settings';
 import { initI18n } from '@/lib/i18n';
 import { migrateAPIUsersToPhotoPacks } from '@/lib/migrations';
@@ -24,11 +22,6 @@ const root = createRoot(document.getElementById('root')!);
     await initI18n();
 
     migrateAPIUsersToPhotoPacks();
-
-    Sentry.init({
-      dsn: SENTRY_DSN,
-      defaultIntegrations: false,
-    });
 
     root.render(
       <ErrorBoundary>

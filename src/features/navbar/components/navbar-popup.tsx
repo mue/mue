@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import type { IconType } from 'react-icons';
-import { shift, useFloating } from '@floating-ui/react-dom';
+import { Popover } from 'radix-ui';
 import { cn } from 'cn';
 import { useNavbarButton } from '@/features/navbar/components/navbar-button';
 
@@ -29,7 +29,6 @@ export function NavbarPopup({
 }) {
   const [hovered, setHovered] = useState(false);
   const button = useNavbarButton();
-  const { refs, floatingStyles } = useFloating({ placement: 'bottom', middleware: [shift()] });
 
   return (
     <div
@@ -37,25 +36,28 @@ export function NavbarPopup({
       onMouseLeave={() => setHovered(false)}
       onFocus={() => setHovered(true)}
     >
-      <button
-        ref={refs.setReference}
-        aria-label={label}
-        className={cn('navbarButton', button.className)}
-        style={button.style}
-        onMouseEnter={() => setHovered(true)}
-        onBlur={() => setHovered(false)}
-      >
-        <Icon className="topicons" />
-      </button>
-      {(hovered || pinned) && (
-        <span
-          ref={refs.setFloating}
+      <Popover.Root open={hovered || pinned} onOpenChange={setHovered}>
+        <Popover.Anchor asChild>
+          <button
+            aria-label={label}
+            className={cn('navbarButton', button.className)}
+            style={button.style}
+            onMouseEnter={() => setHovered(true)}
+            onBlur={() => setHovered(false)}
+          >
+            <Icon className="topicons" />
+          </button>
+        </Popover.Anchor>
+        <Popover.Content
+          aria-label={label}
+          onOpenAutoFocus={(event) => event.preventDefault()}
+          onCloseAutoFocus={(event) => event.preventDefault()}
+          onInteractOutside={(event) => event.preventDefault()}
           className="notesContainer glass rounded-[12px]! p-[15px] text-center text-[1rem]!"
-          style={floatingStyles}
         >
           {children}
-        </span>
-      )}
+        </Popover.Content>
+      </Popover.Root>
     </div>
   );
 }

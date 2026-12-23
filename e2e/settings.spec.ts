@@ -37,3 +37,18 @@ test('resets settings to their defaults without showing the welcome again', asyn
   await expect(page.locator('.greeting')).toBeVisible();
   await expect(page.getByLabel('So, what should we call you?')).toHaveCount(0);
 });
+
+test('picks a birthday with the keyboard', async ({ page }) => {
+  await openWith(
+    page,
+    { ...ready, birthdayenabled: 'true', birthday: new Date(2000, 4, 17).toString() },
+    '#/settings/greeting/events',
+  );
+  await page.getByRole('button', { name: '17/05/2000' }).press('Enter');
+  await expect(page.getByRole('grid').locator('th').first()).toHaveText('Mon');
+  await expect(page.getByRole('button', { name: 'Wednesday, 17 May 2000' })).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('button', { name: '25/05/2000' })).toBeVisible();
+});

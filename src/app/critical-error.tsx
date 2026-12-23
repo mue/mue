@@ -1,14 +1,14 @@
 import { useState } from 'react';
-import { captureException } from '@sentry/react';
 import { t } from '@/lib/i18n';
+import { reportError } from '@/lib/report-error';
 
 type Props = { error: unknown; details?: string };
 
 export function CriticalError({ error, details }: Props) {
   const [reported, setReported] = useState(false);
 
-  const report = () => {
-    captureException(error);
+  const report = async () => {
+    await reportError(error);
     setReported(true);
   };
 

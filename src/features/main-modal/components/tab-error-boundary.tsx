@@ -1,8 +1,8 @@
-import { captureException } from '@sentry/react';
 import { Component, useState, type ReactNode } from 'react';
 import { MdErrorOutline, MdRefresh } from 'react-icons/md';
 import { Button } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
+import { reportError } from '@/lib/report-error';
 import { emptyItems, emptyNewMessage, subtitleStyle, titleStyle } from '@/components/classes';
 
 function Fallback({ error }: { error: unknown }) {
@@ -23,8 +23,8 @@ function Fallback({ error }: { error: unknown }) {
               type="settings"
               icon={<MdErrorOutline />}
               label={t('app.tab_error.report')}
-              onClick={() => {
-                captureException(error);
+              onClick={async () => {
+                await reportError(error);
                 setReported(true);
               }}
             />

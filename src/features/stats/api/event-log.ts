@@ -1,7 +1,4 @@
-const DB_NAME = 'MueStats';
-const DB_VERSION = 1;
-const EVENTS = 'events';
-const SESSIONS = 'sessions';
+import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
 
 export type StatsEvent = {
   type: string;
@@ -19,63 +16,55 @@ export type Session = {
   totalXp: number;
 };
 
-const result = <T>(request: IDBRequest<T>) =>
-  new Promise<T>((resolve, reject) => {
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
+interface StatsDB extends DBSchema {
+  events: { key: number; value: StatsEvent; indexes: { timestamp: number } };
+  sessions: { key: string; value: Session };
+}
 
-let connection: Promise<IDBDatabase> | undefined;
+let connection: Promise<IDBPDatabase<StatsDB>> | undefined;
 
 function open() {
-  connection ??= new Promise<IDBDatabase>((resolve, reject) => {
-    const request = indexedDB.open(DB_NAME, DB_VERSION);
-    request.onupgradeneeded = () => {
-      const db = request.result;
-      db.createObjectStore(EVENTS, { autoIncrement: true }).createIndex('timestamp', 'timestamp');
-      db.createObjectStore(SESSIONS, { keyPath: 'tabId' });
-    };
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => {
+  connection ??= openDB<StatsDB>('MueStats', 1, {
+    upgrade(db) {
+      db.createObjectStore('events', { autoIncrement: true }).createIndex('timestamp', 'timestamp');
+      db.createObjectStore('sessions', { keyPath: 'tabId' });
+    },
+    terminated() {
       connection = undefined;
-      reject(request.error);
-    };
+    },
+  }).catch((error) => {
+    connection = undefined;
+    throw error;
   });
   return connection;
 }
 
-async function store(name: string, mode: IDBTransactionMode) {
-  return (await open()).transaction(name, mode).objectStore(name);
-}
-
 export async function logEvent(event: StatsEvent) {
-  const sessions = await store(SESSIONS, 'readwrite');
-  const existing = (await result(sessions.get(event.tabId))) as Session | undefined;
+  const db = await open();
+  const { store, done } = db.transaction('sessions', 'readwrite');
+  const existing = await store.get(event.tabId);
   const startTime = existing?.startTime ?? event.timestamp;
-  const session: Session = {
+  await store.put({
     tabId: event.tabId,
     startTime,
     endTime: event.timestamp,
     duration: event.timestamp - startTime,
     eventCount: (existing?.eventCount ?? 0) + 1,
     totalXp: (existing?.totalXp ?? 0) + event.xp,
-  };
-  await result(sessions.put(session));
-  await result((await store(EVENTS, 'readwrite')).add(event));
+  });
+  await done;
+  await db.add('events', event);
 }
 
 export async function getEvents(from = 0, to = Number.MAX_SAFE_INTEGER) {
-  const index = (await store(EVENTS, 'readonly')).index('timestamp');
-  return result(index.getAll(IDBKeyRange.bound(from, to)) as IDBRequest<StatsEvent[]>);
+  return (await open()).getAllFromIndex('events', 'timestamp', IDBKeyRange.bound(from, to));
 }
 
 export async function getSessions() {
-  return result((await store(SESSIONS, 'readonly')).getAll() as IDBRequest<Session[]>);
+  return (await open()).getAll('sessions');
 }
 
 export async function clearEventLog() {
-  await Promise.all([
-    result((await store(EVENTS, 'readwrite')).clear()),
-    result((await store(SESSIONS, 'readwrite')).clear()),
-  ]);
+  const db = await open();
+  await Promise.all([db.clear('events'), db.clear('sessions')]);
 }

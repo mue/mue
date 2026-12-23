@@ -61,7 +61,7 @@ Files and folders are kebab-case (`settings-item.tsx`, `use-frequency-interval.t
 
 ### Bootstrap Flow
 
-1. `src/entrypoints/newtab/main.tsx` - Loads settings, initializes i18n (`initI18n()`), sets up Sentry, runs data migrations, renders `<RouterProvider router={router} />`
+1. `src/entrypoints/newtab/main.tsx` - Loads settings, initializes i18n (`initI18n()`), runs data migrations, renders `<RouterProvider router={router} />`
 2. `src/app/router/` - Hash-based router (`createHashRouter`) required for extension compatibility. `router-bridge.ts` handles modal deep-linking.
 3. `src/app/app.tsx` - Checks first-run state, calls `loadSettings()` (which applies theme, fonts and custom CSS to the DOM) and reapplies it when those settings change. Renders `<Background>` + `<CustomWidgets>` + `<Widgets>` + `<Modals>`
 
