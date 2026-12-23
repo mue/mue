@@ -46,5 +46,3 @@ export function PreferencesWrapper({ setting, zoomSetting, children }: Props) {
     </div>
   );
 }
-
-export default PreferencesWrapper;

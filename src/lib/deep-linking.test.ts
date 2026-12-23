@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createDeepLink, parseDeepLink } from '@/lib/deep-linking';
+import { parseDeepLink } from '@/lib/deep-linking';
 
 describe('parseDeepLink', () => {
   it('ignores empty and unknown hashes', () => {
@@ -41,22 +41,5 @@ describe('parseDeepLink', () => {
       itemId: 'abc',
       fromCollection: true,
     });
-  });
-});
-
-describe('createDeepLink', () => {
-  it('round-trips the supported shapes', () => {
-    for (const hash of [
-      '#discover/collection/featured/abc',
-      '#discover/collection/featured',
-      '#discover/quote_packs/abc',
-      '#discover/abc',
-      '#settings/background/source',
-      '#settings/appearance',
-      '#library',
-    ]) {
-      const link = parseDeepLink(hash);
-      expect(link && createDeepLink(link.tab, link)).toBe(hash);
-    }
   });
 });

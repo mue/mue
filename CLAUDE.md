@@ -40,7 +40,7 @@ Tests live in `e2e/`. `e2e/extension.spec.ts` loads `build/chrome-mv3`, so run `
 
 ```
 src/
-├── app/           # App shell: app.tsx, router/, modals.tsx and critical error screen
+├── app/           # App shell: app.tsx, router.ts, modals.tsx and critical error screen
 ├── entrypoints/   # WXT entrypoints (newtab page, background worker)
 ├── features/      # One folder per feature (see below)
 ├── components/
@@ -57,12 +57,12 @@ src/
 └── styles/        # tailwind.css, base.css, vendor.css
 ```
 
-Files and folders are kebab-case (`settings-item.tsx`, `use-frequency-interval.ts`). Import by path with the `@/` alias (`@/features/quote/quote`, `@/lib/settings`); there are no barrel `index.ts` files apart from modules with their own code (`lib/settings`, `app/router`). Tests sit next to the code they cover as `*.test.ts`.
+Files and folders are kebab-case (`settings-item.tsx`, `use-frequency-interval.ts`). Import by path with the `@/` alias (`@/features/quote/quote`, `@/lib/settings`); there are no barrel `index.ts` files apart from modules with their own code (`lib/settings`). Tests sit next to the code they cover as `*.test.ts`.
 
 ### Bootstrap Flow
 
-1. `src/entrypoints/newtab/main.tsx` - Loads settings, initializes i18n (`initI18n()`), runs data migrations, renders `<RouterProvider router={router} />`
-2. `src/app/router/` - Hash-based router (`createHashRouter`) required for extension compatibility. `router-bridge.ts` handles modal deep-linking.
+1. `src/entrypoints/newtab/main.tsx` - Loads settings, initializes i18n (`initI18n()`), runs data migrations, renders `<App />`
+2. `src/app/router.ts` - `useDeepLink()` turns the URL hash into the open tab, section and item (hash routing is required for extension compatibility). Navigate with `navigate('/settings/quote')` from `wouter/use-hash-location`.
 3. `src/app/app.tsx` - Checks first-run state, calls `loadSettings()` (which applies theme, fonts and custom CSS to the DOM) and reapplies it when those settings change. Renders `<Background>` + `<CustomWidgets>` + `<Widgets>` + `<Modals>`
 
 ### Settings (`src/lib/settings/`)
@@ -110,7 +110,7 @@ feature/
 
 ### Styling
 
-Components are styled with Tailwind utilities in their markup (preflight is off, so native buttons need `border-0 bg-transparent text-inherit`). Theme colours are CSS variables in `src/styles/tailwind.css`, which also defines the shared `glass`, `glass-button` and `spinner` utilities. Class strings reused across components (settings titles and subtitles, empty states, small and add modals) are exported from `@/components/classes`. Plain CSS in `src/styles/` covers what markup can't: `base.css` (global elements, fonts, keyframes) and `vendor.css` (react-toastify and the colour picker). That CSS is unlayered, so it beats utilities; use `!` to override it.
+Components are styled with Tailwind utilities in their markup (preflight is off, so native buttons need `border-0 bg-transparent text-inherit`). Theme colours are CSS variables in `src/styles/tailwind.css`, which also defines the shared `glass`, `glass-button` and `spinner` utilities. Class strings reused across components (settings titles and subtitles, empty states, small and add modals) are exported from `@/components/classes`. Plain CSS in `src/styles/` covers what markup can't: `base.css` (global elements, fonts, keyframes) and `vendor.css` (the colour picker). That CSS is unlayered, so it beats utilities; use `!` to override it.
 
 Class names such as `greeting`, `clock` and `quotediv` carry no styles but stay in the markup: users target them from the Custom CSS setting.
 

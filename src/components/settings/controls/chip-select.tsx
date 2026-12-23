@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { MdCheck, MdClose } from 'react-icons/md';
+import { CheckIcon, XIcon } from 'lucide-react';
 import { cn } from 'cn';
 import { useT } from '@/lib/i18n';
 import { Combobox, ComboboxOption } from '@/components/settings/controls/combobox';
@@ -53,7 +53,7 @@ export function ChipSelect({ label, options, value, onChange }: Props) {
                 className="inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] border-0 bg-modal-active px-2.5 py-1.5 text-[0.8125rem] text-glass-foreground capitalize [font-family:inherit] hover:opacity-80"
               >
                 {name}
-                <MdClose className="text-[0.75rem]! text-glass-muted" />
+                <XIcon className="text-[0.75rem]! text-glass-muted" />
               </button>
             ))}
             {trigger}
@@ -77,7 +77,7 @@ export function ChipSelect({ label, options, value, onChange }: Props) {
                     active ? 'border-brand bg-brand text-white' : 'border-modal-active',
                   )}
                 >
-                  {active && <MdCheck />}
+                  {active && <CheckIcon />}
                 </span>
                 <span className="flex-1 first-letter:uppercase">
                   {name}
@@ -90,5 +90,3 @@ export function ChipSelect({ label, options, value, onChange }: Props) {
     </div>
   );
 }
-
-export default ChipSelect;

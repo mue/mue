@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { MdCheck, MdExpandMore } from 'react-icons/md';
+import { CheckIcon, ChevronDownIcon } from 'lucide-react';
 import { Select } from 'radix-ui';
-import { toast } from 'react-toastify';
+import { toast } from 'sonner';
 import { cn } from 'cn';
 import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
@@ -72,7 +72,7 @@ export function Dropdown({
           <span className="text-glass-muted opacity-70"> ({t('common.actions.default')})</span>
         )}
       </span>
-      {item.value === value && <MdCheck className={menuCheck} />}
+      {item.value === value && <CheckIcon className={menuCheck} />}
     </>
   );
 
@@ -127,7 +127,7 @@ export function Dropdown({
           <Select.Trigger asChild aria-label={label || name}>
             <div tabIndex={disabled ? -1 : 0} className={menuField}>
               <span className="flex-1 truncate">{text}</span>
-              <MdExpandMore className={menuChevron} />
+              <ChevronDownIcon className={menuChevron} />
             </div>
           </Select.Trigger>
           <Select.Portal>
@@ -158,5 +158,3 @@ export function Dropdown({
     </div>
   );
 }
-
-export default Dropdown;

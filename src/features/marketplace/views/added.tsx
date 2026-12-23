@@ -1,15 +1,15 @@
 import { useMemo, useState } from 'react';
 import {
-  MdExplore,
-  MdOutlineExtensionOff,
-  MdSendTimeExtension,
-  MdUpdate,
-  MdViewList,
-  MdViewModule,
-} from 'react-icons/md';
+  CompassIcon,
+  Grid3x3Icon,
+  ListIcon,
+  PackagePlusIcon,
+  PackageXIcon,
+  RefreshCwIcon,
+} from 'lucide-react';
 import { Modal } from '@/components/ui/modal';
-import { useNavigate } from 'react-router';
-import { toast } from 'react-toastify';
+import { navigate } from 'wouter/use-hash-location';
+import { toast } from 'sonner';
 import { cn } from 'cn';
 import { Button } from '@/components/ui/button';
 import { Dropdown } from '@/components/settings/controls/dropdown';
@@ -73,7 +73,6 @@ const problem = (input: Sideload) => {
 
 export function Added() {
   const t = useT();
-  const navigate = useNavigate();
   const library = useInstalled();
   const sort = useStore(appState, (state) => state.librarySort);
   const view = useStore(appState, (state) => (state.libraryView === 'list' ? 'list' : 'grid'));
@@ -128,7 +127,7 @@ export function Added() {
     <Button
       type="settings"
       onClick={() => document.getElementById('file-input')?.click()}
-      icon={<MdSendTimeExtension />}
+      icon={<PackagePlusIcon />}
       label={t('marketplace.library.sideload.title')}
     />
   );
@@ -159,14 +158,14 @@ export function Added() {
         {sideloadElements}
         <EmptyState
           className={emptyItems}
-          icon={<MdOutlineExtensionOff />}
+          icon={<PackageXIcon />}
           title={t('marketplace.library.empty.title')}
           description={t('marketplace.library.empty.description')}
         >
           <Button
             type="collection"
             onClick={() => navigate('/discover/all')}
-            icon={<MdExplore />}
+            icon={<CompassIcon />}
             label={t('marketplace.library.get_some')}
           />
         </EmptyState>
@@ -183,13 +182,13 @@ export function Added() {
           <Button
             type="settings"
             onClick={checkUpdates}
-            icon={<MdUpdate />}
+            icon={<RefreshCwIcon />}
             label={t('marketplace.library.check_updates')}
           />
           <Button
             type="settings"
             onClick={removeAll}
-            icon={<MdOutlineExtensionOff />}
+            icon={<PackageXIcon />}
             label={t('marketplace.library.remove_all')}
           />
         </CustomActions>
@@ -214,8 +213,8 @@ export function Added() {
         <div className="flex items-center gap-2">
           {(
             [
-              ['grid', MdViewModule],
-              ['list', MdViewList],
+              ['grid', Grid3x3Icon],
+              ['list', ListIcon],
             ] as const
           ).map(([type, Icon]) => (
             <button
@@ -252,5 +251,3 @@ export function Added() {
     </>
   );
 }
-
-export default Added;

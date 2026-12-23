@@ -14,7 +14,7 @@ import { Expanded } from '@/features/weather/components/expanded';
 import { WeatherIcon } from '@/features/weather/components/weather-icon';
 import { WeatherSkeleton } from '@/features/weather/components/weather-skeleton';
 
-export function WeatherWidget() {
+function WeatherWidget() {
   const t = useT();
   const language = useLanguage();
   const location = resolveLocation(useSetting('weather.location'));

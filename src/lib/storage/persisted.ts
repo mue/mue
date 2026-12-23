@@ -3,7 +3,6 @@ import { backend, type StoredChanges, type StoredValues } from '@/lib/storage/ba
 
 type Entry = {
   reset: () => void;
-  keys: () => string[];
   hydrate: (values: StoredValues) => void;
   receive: (changes: StoredChanges) => void;
   snapshot: () => StoredValues;
@@ -25,7 +24,7 @@ const known: StoredValues = {};
 const isPlainObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
-export function sanitize<T>(defaults: T, value: unknown): T {
+function sanitize<T>(defaults: T, value: unknown): T {
   if (value === undefined) return defaults;
   if (defaults === null) return value as T;
   if (Array.isArray(defaults)) return (Array.isArray(value) ? value : defaults) as T;
@@ -121,7 +120,6 @@ export function createPersistedStore<T extends Record<string, unknown>>(
 
   const entry: Entry = {
     reset: () => store.setState(defaults, true),
-    keys,
     hydrate(values) {
       receiving = true;
       store.setState(fromStorage(values, defaults), true);
@@ -177,5 +175,3 @@ export async function initStorage(upgrade?: (values: StoredValues) => Promise<St
 export const resetStorage = () => {
   for (const entry of entries) entry.reset();
 };
-
-export const storedKeys = () => entries.flatMap((entry) => entry.keys());

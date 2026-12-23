@@ -1,7 +1,7 @@
 import { Suspense, lazy } from 'react';
-import { FaDiscord } from 'react-icons/fa';
-import { MdPerson } from 'react-icons/md';
-import { SiGithubsponsors, SiX } from 'react-icons/si';
+import { UserIcon } from 'lucide-react';
+import { siDiscord, siGithubsponsors, siX } from 'simple-icons';
+import { BrandIcon } from '@/components/ui/brand-icon';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import '@/features/time/components/analog-clock.css';
@@ -47,12 +47,12 @@ function Clock() {
 function QuickLinks() {
   return (
     <div className="flex gap-[5px]">
-      {[FaDiscord, SiX, SiGithubsponsors].map((Icon, index) => (
+      {[siDiscord, siX, siGithubsponsors].map((icon, index) => (
         <div
           key={index}
           className="mt-2.5 grid size-5 place-items-center rounded-full bg-modal-active p-[3px]"
         >
-          <Icon />
+          <BrandIcon icon={icon} />
         </div>
       ))}
     </div>
@@ -67,7 +67,7 @@ function Quote() {
       <span className={subtitleStyle}>&ldquo;{t('settings.order.preview.quote')}&rdquo;</span>
       <div className="flex items-center gap-[25px] rounded-[12px] bg-modal-active py-0 ps-[5px] pe-5 text-[smaller]">
         <div className="flex">
-          <MdPerson className="rounded-[12px] bg-modal p-2.5" />
+          <UserIcon className="rounded-[12px] bg-modal p-2.5" />
         </div>
         <div className="flex flex-col p-[5px]">
           <span className="font-semibold text-glass-foreground text-[length:medium]">

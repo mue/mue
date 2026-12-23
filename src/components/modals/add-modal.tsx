@@ -1,20 +1,14 @@
 import { useState, type ChangeEvent, type KeyboardEvent } from 'react';
-import { MdAddLink, MdClose } from 'react-icons/md';
+import { Link2Icon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Text } from '@/components/settings/controls/text';
-import { Hint } from '@/components/ui/hint';
+import { fieldLabel } from '@/components/settings/controls/control';
+import { ModalHeader } from '@/components/ui/modal-header';
 import { useT } from '@/lib/i18n';
 import { IconService } from '@/features/quicklinks/api/icon-service';
 import { cn } from 'cn';
-import {
-  addModal,
-  addModalBody,
-  addModalFooter,
-  closeButton,
-  modalHeader,
-  titleStyle,
-} from '@/components/classes';
+import { addModal, addModalBody, addModalClose, addModalFooter } from '@/components/classes';
 
 type Editable = {
   name: string;
@@ -57,8 +51,7 @@ const suggest = (url: string) => {
   }
 };
 
-const label =
-  'flex items-center gap-1 text-[12px] font-medium tracking-[0.5px] text-glass-muted uppercase';
+const label = cn(fieldLabel, 'flex items-center gap-1');
 const span2 = 'col-span-2 flex flex-col gap-2';
 
 export function AddModal<T extends Editable>({
@@ -109,28 +102,13 @@ export function AddModal<T extends Editable>({
     }
   };
 
-  const close = t('welcome.buttons.close');
-
   return (
     <div className={cn(addModal, 'w-[600px] max-w-[90vw]')} onKeyDown={keyDown}>
-      <div className={modalHeader}>
-        <span className={titleStyle}>
-          {edit ? t('quicklinks.widget.edit') : t('quicklinks.widget.new')}
-        </span>
-        <Hint label={close}>
-          <button
-            type="button"
-            className={cn(
-              closeButton,
-              'float-none! grid! h-auto! bg-transparent! p-[15px]! shadow-none!',
-            )}
-            onClick={closeModal}
-            aria-label={close}
-          >
-            <MdClose />
-          </button>
-        </Hint>
-      </div>
+      <ModalHeader
+        title={edit ? t('quicklinks.widget.edit') : t('quicklinks.widget.new')}
+        onClose={closeModal}
+        buttonClassName={addModalClose}
+      />
       <div className={addModalBody}>
         <div className="col-span-2 grid grid-cols-[1fr_1fr] gap-4">
           <div className="flex flex-col gap-2">
@@ -215,12 +193,10 @@ export function AddModal<T extends Editable>({
         <Button
           type="settings"
           onClick={submit}
-          icon={<MdAddLink />}
+          icon={<Link2Icon />}
           label={edit ? t('common.actions.edit') : t('common.actions.add')}
         />
       </div>
     </div>
   );
 }
-
-export default AddModal;

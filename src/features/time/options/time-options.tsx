@@ -11,14 +11,9 @@ import { AppearanceSection, WidgetAppearance } from '@/components/settings/widge
 import { useT } from '@/lib/i18n';
 import { useSetting, type PathOf } from '@/lib/settings';
 import { Clock } from '@/features/time/clock';
+import type { SectionProps } from '@/features/settings/settings';
 
-type Props = {
-  currentSubSection?: string | null;
-  onSubSectionChange: (subSection: string | null, sectionName: string) => void;
-  sectionName: string;
-};
-
-export function TimeOptions({ currentSubSection, onSubSectionChange, sectionName }: Props) {
+export function TimeOptions({ currentSubSection, onSubSectionChange, sectionName }: SectionProps) {
   const t = useT();
   const timeType = useSetting('time.type');
 
@@ -137,5 +132,3 @@ export function TimeOptions({ currentSubSection, onSubSectionChange, sectionName
     </>
   );
 }
-
-export default TimeOptions;

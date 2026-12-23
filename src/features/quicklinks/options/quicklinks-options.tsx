@@ -1,12 +1,12 @@
 import { useState, type ReactNode } from 'react';
 import {
-  MdAddLink,
-  MdLinkOff,
-  MdOutlineFolderOpen,
-  MdOutlineStyle,
-  MdOutlineVisibility,
-  MdSync,
-} from 'react-icons/md';
+  EyeIcon,
+  FolderOpenIcon,
+  Link2Icon,
+  RefreshCwIcon,
+  SwatchBookIcon,
+  UnlinkIcon,
+} from 'lucide-react';
 import { Modal } from '@/components/ui/modal';
 import { Button } from '@/components/ui/button';
 import { AddModal } from '@/components/modals/add-modal';
@@ -33,14 +33,13 @@ type Link = {
   [field: string]: unknown;
 };
 import { subPages } from '@/features/quicklinks/options/quicklinks-subpages';
+import type { SectionProps } from '@/features/settings/settings';
 
-type Props = {
-  currentSubSection?: string | null;
-  onSubSectionChange: (subSection: string | null, sectionName: string) => void;
-  sectionName: string;
-};
-
-export function QuickLinksOptions({ currentSubSection, onSubSectionChange, sectionName }: Props) {
+export function QuickLinksOptions({
+  currentSubSection,
+  onSubSectionChange,
+  sectionName,
+}: SectionProps) {
   const t = useT();
   const stored = useSetting('quicklinks.links');
   const links = (Array.isArray(stored) ? stored : []) as Link[];
@@ -158,7 +157,7 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
     <Button
       type="settings"
       onClick={() => setOpen(true)}
-      icon={<MdAddLink />}
+      icon={<Link2Icon />}
       label={t('quicklinks.settings.add_link')}
       disabled={disabled}
     />
@@ -175,10 +174,10 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
       <PreferencesWrapper setting="quicklinks.enabled" visibilityToggle>
         {(
           [
-            ['appearance', 'appearance', <MdOutlineStyle key="icon" />],
-            ['display', 'display', <MdOutlineVisibility key="icon" />],
-            ['organisation', 'organisation', <MdOutlineFolderOpen key="icon" />],
-            ['sync', 'bookmark_sync', <MdSync key="icon" />],
+            ['appearance', 'appearance', <SwatchBookIcon key="icon" />],
+            ['display', 'display', <EyeIcon key="icon" />],
+            ['organisation', 'organisation', <FolderOpenIcon key="icon" />],
+            ['sync', 'bookmark_sync', <RefreshCwIcon key="icon" />],
           ] as const
         ).map(([page, key, icon]) => (
           <Section
@@ -198,7 +197,7 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
           </Row>
           {links.length === 0 && (
             <EmptyState
-              icon={<MdLinkOff />}
+              icon={<UnlinkIcon />}
               title={t('quicklinks.settings.empty')}
               description={t('message.settings.empty.description')}
             >
@@ -244,5 +243,3 @@ export function QuickLinksOptions({ currentSubSection, onSubSectionChange, secti
     </>
   );
 }
-
-export default QuickLinksOptions;

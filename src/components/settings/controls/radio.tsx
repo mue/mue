@@ -72,5 +72,3 @@ export function Radio({ name, title, options, element, onChange, disabled }: Pro
     </div>
   );
 }
-
-export default Radio;

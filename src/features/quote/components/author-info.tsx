@@ -1,4 +1,4 @@
-import { MdPerson } from 'react-icons/md';
+import { UserIcon } from 'lucide-react';
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
@@ -13,7 +13,7 @@ function AuthorImage({ quote }: { quote: QuoteData }) {
       className="author-img glass flex h-full w-[70px] items-center justify-center rounded-[12px_0_0_12px]! bg-cover! bg-no-repeat!"
       style={{ backgroundImage: `url(${quote.authorimg})` }}
     >
-      {!quote.authorimg && quote.authorimg !== undefined && <MdPerson />}
+      {!quote.authorimg && quote.authorimg !== undefined && <UserIcon />}
     </div>
   );
   return quote.authorimglicense && quote.authorimg ? (

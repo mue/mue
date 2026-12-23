@@ -1,10 +1,12 @@
 import { useState } from 'react';
-import { MdClose, MdOutlineAddLink } from 'react-icons/md';
+import { Link2Icon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { ModalHeader } from '@/components/ui/modal-header';
+import { fieldLabel } from '@/components/settings/controls/control';
 import { useT } from '@/lib/i18n';
-import { modalFooter, modalHeader, smallModal, titleStyle } from '@/components/classes';
+import { modalFooter, smallModal } from '@/components/classes';
 
-export function isImageURL(value: string) {
+function isImageURL(value: string) {
   try {
     const url = new URL(value.trim());
     return url.protocol === 'https:' || url.protocol === 'http:';
@@ -28,22 +30,9 @@ export function CustomURLModal({ onAdd, onCancel }: Props) {
 
   return (
     <form className={smallModal} onSubmit={submit} noValidate>
-      <div className={modalHeader}>
-        <span className={titleStyle}>{t('background.settings.source.add_url')}</span>
-        <button
-          type="button"
-          className="grid cursor-pointer place-items-center rounded-[12px] border-none bg-transparent p-[0.5em] text-glass-foreground outline-none transition duration-500 hover:bg-modal-active [&_svg]:text-[2em]"
-          onClick={onCancel}
-          aria-label={t('common.actions.cancel')}
-        >
-          <MdClose />
-        </button>
-      </div>
+      <ModalHeader title={t('background.settings.source.add_url')} onClose={onCancel} />
       <div className="flex flex-col gap-2 p-5">
-        <label
-          htmlFor="background-url"
-          className="text-[12px] font-medium tracking-[0.5px] text-glass-muted uppercase"
-        >
+        <label htmlFor="background-url" className={fieldLabel}>
           {t('background.settings.source.image_url')}
         </label>
         <input
@@ -72,12 +61,10 @@ export function CustomURLModal({ onAdd, onCancel }: Props) {
         <Button
           type="settings"
           onClick={submit}
-          icon={<MdOutlineAddLink />}
+          icon={<Link2Icon />}
           label={t('background.settings.source.add_url')}
         />
       </div>
     </form>
   );
 }
-
-export default CustomURLModal;

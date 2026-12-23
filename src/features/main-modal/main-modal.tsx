@@ -8,9 +8,9 @@ import {
   useState,
   type ComponentType,
 } from 'react';
-import { useNavigate } from 'react-router';
+import { navigate } from 'wouter/use-hash-location';
 import { useT } from '@/lib/i18n';
-import { useRouterBridge, type DeepLink } from '@/app/router/router-bridge';
+import { useDeepLink, type DeepLink } from '@/app/router';
 import { ModalLoader } from '@/features/main-modal/components/modal-loader';
 import { ModalTopBar } from '@/features/main-modal/components/modal-top-bar';
 import { TAB_TYPES } from '@/features/main-modal/tab-config';
@@ -38,8 +38,7 @@ function MainModal({
   deepLinkData?: DeepLink;
 }) {
   const t = useT();
-  const navigate = useNavigate();
-  const { deepLinkData: routerDeepLink } = useRouterBridge();
+  const routerDeepLink = useDeepLink();
   const linkKey = JSON.stringify(routerDeepLink || deepLinkData || null);
   const link = useMemo(() => JSON.parse(linkKey) as DeepLink, [linkKey]);
 

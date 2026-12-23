@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import type { IconType } from 'react-icons';
+import { type LucideIcon } from 'lucide-react';
 import { Popover } from 'radix-ui';
 import { cn } from 'cn';
 import { useNavbarButton } from '@/features/navbar/components/navbar-button';
@@ -7,7 +7,7 @@ import { useNavbarButton } from '@/features/navbar/components/navbar-button';
 export const popupButton =
   'glass-button grow p-[11px]! text-[1.3rem]! disabled:cursor-not-allowed disabled:bg-modal!';
 
-export function PopupTitle({ icon: Icon, children }: { icon: IconType; children: ReactNode }) {
+export function PopupTitle({ icon: Icon, children }: { icon: LucideIcon; children: ReactNode }) {
   return (
     <div className="glass flex h-[50px] flex-row items-center justify-center gap-[5px] rounded-[12px] select-none [&>svg]:text-[1.5rem]">
       <Icon />
@@ -22,7 +22,7 @@ export function NavbarPopup({
   pinned,
   children,
 }: {
-  icon: IconType;
+  icon: LucideIcon;
   label: string;
   pinned: boolean;
   children: ReactNode;

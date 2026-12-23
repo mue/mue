@@ -43,5 +43,3 @@ export function CustomWidgets({ centered = false }: { centered?: boolean }) {
     </div>
   ));
 }
-
-export default CustomWidgets;

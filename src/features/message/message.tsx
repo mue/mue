@@ -24,5 +24,3 @@ export function Message() {
     </h2>
   );
 }
-
-export default Message;

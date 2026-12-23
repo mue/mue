@@ -2,10 +2,9 @@ import { useState } from 'react';
 import { t } from '@/lib/i18n';
 import { reportError } from '@/lib/report-error';
 
-type Props = { error: unknown; details?: string };
-
-export function CriticalError({ error, details }: Props) {
+export function CriticalError({ error }: { error: unknown }) {
   const [reported, setReported] = useState(false);
+  const details = error instanceof Error ? error.message : undefined;
 
   const report = async () => {
     await reportError(error);

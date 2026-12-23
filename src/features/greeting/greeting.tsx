@@ -1,7 +1,6 @@
 import { useLanguage, useT } from '@/lib/i18n';
-import { useAlignedNow } from '@/hooks/use-aligned-now';
+import { useZonedNow } from '@/hooks/use-zoned-now';
 import { useSetting } from '@/lib/settings';
-import { convertTimezone } from '@/utils/date';
 import { greetingText } from '@/features/greeting/greeting-text';
 
 export function Greeting({ preview = false }: { preview?: boolean }) {
@@ -9,7 +8,6 @@ export function Greeting({ preview = false }: { preview?: boolean }) {
   const language = useLanguage();
   const enabled = useSetting('greeting.enabled');
   const zoom = useSetting('greeting.zoom');
-  const timezone = useSetting('app.timezone');
   const settings = {
     defaultGreetingMessage: useSetting('greeting.defaultMessage'),
     events: useSetting('greeting.events'),
@@ -19,8 +17,7 @@ export function Greeting({ preview = false }: { preview?: boolean }) {
     birthday: useSetting('greeting.birthday.date'),
     birthdayage: useSetting('greeting.birthday.showAge'),
   };
-  const local = useAlignedNow(60_000);
-  const now = timezone && timezone !== 'auto' ? convertTimezone(local, timezone) : local;
+  const now = useZonedNow(60_000);
 
   if (!enabled && !preview) return null;
 
@@ -33,5 +30,3 @@ export function Greeting({ preview = false }: { preview?: boolean }) {
     </span>
   );
 }
-
-export default Greeting;

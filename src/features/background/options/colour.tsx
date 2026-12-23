@@ -1,6 +1,6 @@
-import { MdRefresh } from 'react-icons/md';
+import { RefreshCwIcon } from 'lucide-react';
 import ColorPicker from 'react-best-gradient-color-picker';
-import { toast } from 'react-toastify';
+import { toast } from 'sonner';
 import { Action, Content, Row } from '@/components/settings/settings-item';
 import { useT } from '@/lib/i18n';
 import { schema, setSetting, useSetting } from '@/lib/settings';
@@ -36,7 +36,7 @@ export function ColourSettings() {
             }}
             className="flex cursor-pointer items-center gap-[15px] rounded-[8px] border-0 bg-modal-secondary px-3 py-2 font-[inherit] text-[14px] text-[#ff5c25] transition-all duration-200 hover:-translate-y-px hover:bg-(--glass-button-hover) [&_svg]:text-[16px]"
           >
-            <MdRefresh />
+            <RefreshCwIcon />
             {t('common.actions.reset')}
           </button>
         </div>
@@ -44,5 +44,3 @@ export function ColourSettings() {
     </Row>
   );
 }
-
-export default ColourSettings;

@@ -28,5 +28,3 @@ export function WidgetPreview({
     </figure>
   );
 }
-
-export default WidgetPreview;

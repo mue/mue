@@ -1,4 +1,4 @@
-import { MdGetApp, MdIosShare, MdVisibilityOff } from 'react-icons/md';
+import { DownloadIcon, EyeOffIcon, ShareIcon, StarIcon } from 'lucide-react';
 import { cn } from 'cn';
 import { Hint } from '@/components/ui/hint';
 import { API_URL } from '@/config/constants';
@@ -42,22 +42,26 @@ export function Actions({
     <div className="hidden items-center gap-5 group-hover/photo:flex">
       {!info.offline && (
         <Hint label={t('quote.widget.share')} side="top">
-          <MdIosShare className={actionIcon} onClick={onShare} />
+          <ShareIcon className={actionIcon} onClick={onShare} />
         </Hint>
       )}
       {!favourite.hidden && (
         <Hint label={favourite.label} side="top">
-          <favourite.Icon className={cn(actionIcon, 'topicons')} onClick={favourite.toggle} />
+          <StarIcon
+            fill={favourite.favourited ? 'currentColor' : 'none'}
+            className={cn(actionIcon, 'topicons')}
+            onClick={favourite.toggle}
+          />
         </Hint>
       )}
       {!info.offline && (
         <Hint label={t('background.widget.download')} side="top">
-          <MdGetApp className={actionIcon} onClick={() => download(info)} />
+          <DownloadIcon className={actionIcon} onClick={() => download(info)} />
         </Hint>
       )}
       {info.pun && info.category && (
         <Hint label={t('background.widget.exclude.title')} side="top">
-          <MdVisibilityOff className={actionIcon} onClick={onExclude} />
+          <EyeOffIcon className={actionIcon} onClick={onExclude} />
         </Hint>
       )}
     </div>

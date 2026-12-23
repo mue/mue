@@ -1,4 +1,4 @@
-import { MdDone } from 'react-icons/md';
+import { CheckIcon } from 'lucide-react';
 import { ConfirmModal } from '@/components/modals/confirm-modal';
 import { useT } from '@/lib/i18n';
 import { updateSetting } from '@/lib/settings';
@@ -23,12 +23,10 @@ export function ExcludeModal({ modalClose, info }: Props) {
     <ConfirmModal
       title={t('settings.advanced.reset.title')}
       description={t('background.widget.exclude.question', { category: info.category ?? '' })}
-      icon={<MdDone />}
+      icon={<CheckIcon />}
       label={t('common.actions.confirm')}
       onConfirm={exclude}
       modalClose={modalClose}
     />
   );
 }
-
-export default ExcludeModal;

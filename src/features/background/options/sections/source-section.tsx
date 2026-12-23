@@ -1,4 +1,4 @@
-import { MdExplore } from 'react-icons/md';
+import { CompassIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Action, Content, Row } from '@/components/settings/settings-item';
@@ -67,7 +67,7 @@ export function SourceSection({
               <Button
                 type="settings"
                 onClick={onGetMore}
-                icon={<MdExplore />}
+                icon={<CompassIcon />}
                 label={t('background.settings.source.get_more')}
               />
             </Action>

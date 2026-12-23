@@ -5,7 +5,7 @@ import { Added } from '@/features/marketplace/views/added';
 
 type Props = Pick<ComponentProps<typeof Tabs>, 'currentTab' | 'onSectionChange'>;
 
-export function Library({ currentTab, onSectionChange }: Props) {
+function Library({ currentTab, onSectionChange }: Props) {
   const t = useT();
 
   return (

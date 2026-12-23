@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { MdClose } from 'react-icons/md';
+import { XIcon } from 'lucide-react';
 import { Modal } from '@/components/ui/modal';
 import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
@@ -27,7 +27,7 @@ export function Lightbox({ img, onClose }: Props) {
         aria-label={t('common.actions.close')}
         className="grid cursor-pointer place-items-center rounded-[12px] border-none bg-transparent p-[0.5em] text-[24px] text-white outline-none transition duration-500 [text-shadow:0_0_20px_rgb(0_0_0/30%)] hover:bg-modal-active [&_svg]:text-[2em]"
       >
-        <MdClose />
+        <XIcon />
       </button>
       {img && (
         <img

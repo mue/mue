@@ -1,5 +1,5 @@
 import { Suspense, lazy } from 'react';
-import { MdSettings } from 'react-icons/md';
+import { SettingsIcon } from 'lucide-react';
 import { cn } from 'cn';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
@@ -43,7 +43,7 @@ export function Navbar({ openModal }: { openModal: (modal: string) => void }) {
         {apps && <Apps />}
         {refresh && <Refresh />}
         <NavbarButton label={settingsLabel} onClick={() => openModal('mainModal')}>
-          <MdSettings className="settings-icon topicons" />
+          <SettingsIcon className="settings-icon topicons" />
         </NavbarButton>
       </div>
     </div>
@@ -55,5 +55,3 @@ export function Navbar({ openModal }: { openModal: (modal: string) => void }) {
     navbar
   );
 }
-
-export default Navbar;

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useStore } from 'zustand';
 import { Modal } from '@/components/ui/modal';
-import { toast } from 'react-toastify';
+import { toast } from 'sonner';
 import { ShareModal } from '@/components/modals/share-modal';
 import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
@@ -101,5 +101,3 @@ export function Quote() {
     </div>
   );
 }
-
-export default Quote;

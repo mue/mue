@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { MdOutlineWifiOff } from 'react-icons/md';
+import { WifiOffIcon } from 'lucide-react';
 import { CHANGELOG_URL } from '@/config/constants';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
@@ -24,7 +24,7 @@ export function Changelog() {
     return (
       <EmptyState
         className={emptyItems}
-        icon={<MdOutlineWifiOff />}
+        icon={<WifiOffIcon />}
         title={t('marketplace.offline.title')}
         description={t('marketplace.offline.description')}
       />
@@ -55,5 +55,3 @@ export function Changelog() {
     </div>
   );
 }
-
-export default Changelog;

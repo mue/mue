@@ -1,5 +1,5 @@
 import { Sortable, useSortableItem } from '@/components/ui/sortable';
-import { MdOutlineDragIndicator } from 'react-icons/md';
+import { GripVerticalIcon } from 'lucide-react';
 import { postEvent } from '@/features/stats/api/stats';
 import { useT, type TranslationKey } from '@/lib/i18n';
 import { setSetting, useSetting } from '@/lib/settings';
@@ -18,7 +18,7 @@ function Item({ id }: { id: string }) {
       className="z-999! mb-2.5 flex w-[200px] cursor-move items-center justify-between rounded-[12px] bg-modal-secondary p-[15px] text-[1.325rem] text-glass-foreground! shadow-[0_0_0_1px_var(--glass-ring)] hover:bg-modal-active! [&_svg]:text-[1.3rem] [&_svg]:text-glass-muted"
     >
       {t(`${settingsSectionKey(id)}.title` as TranslationKey)}
-      <MdOutlineDragIndicator />
+      <GripVerticalIcon />
     </li>
   );
 }
@@ -71,5 +71,3 @@ export function Overview() {
     </>
   );
 }
-
-export default Overview;

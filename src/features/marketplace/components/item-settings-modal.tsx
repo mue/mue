@@ -1,6 +1,12 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { MdCancel, MdCheckCircle, MdClose, MdRefresh, MdWarning } from 'react-icons/md';
+import {
+  CircleCheckIcon,
+  CircleXIcon,
+  RefreshCwIcon,
+  TriangleAlertIcon,
+  XIcon,
+} from 'lucide-react';
 import { Modal } from '@/components/ui/modal';
 import { useDebouncedCallback } from 'use-debounce';
 import placeholderIcon from '@/assets/icons/marketplace-placeholder.png';
@@ -186,7 +192,7 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
                     : 'bg-[rgb(158_158_158/20%)] text-[#9e9e9e]',
                 )}
               >
-                {isEnabled ? <MdCheckCircle /> : <MdCancel />}
+                {isEnabled ? <CircleCheckIcon /> : <CircleXIcon />}
                 {isEnabled
                   ? t('background.settings.photo_pack.enabled')
                   : t('background.settings.photo_pack.disabled')}
@@ -200,13 +206,13 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
           aria-label={t('common.actions.close')}
           className="flex cursor-pointer items-center justify-center rounded-[8px] border-0 bg-transparent p-2 text-[24px] text-inherit transition-[background] duration-200 hover:bg-black/5 dark:hover:bg-white/10"
         >
-          <MdClose />
+          <XIcon />
         </button>
       </div>
       <div className="flex flex-col gap-5 p-6">
         {!ready && (
           <div className="flex items-center gap-2 rounded-[8px] border border-solid border-[rgb(244_67_54/30%)] bg-[rgb(244_67_54/10%)] px-4 py-3 text-[14px] text-[#f44336] [&_svg]:shrink-0 [&_svg]:text-[20px]">
-            <MdWarning />
+            <TriangleAlertIcon />
             <span>
               {t('background.settings.photo_pack.incomplete', {
                 fields: missing
@@ -230,7 +236,7 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
         <div className={cn('flex justify-end border-0 border-t border-solid pt-4', divider)}>
           <Button
             onClick={refresh}
-            icon={<MdRefresh />}
+            icon={<RefreshCwIcon />}
             label={t('background.settings.photo_pack.refresh_photos')}
             disabled={refreshing || !ready}
           />
@@ -239,5 +245,3 @@ export function ItemSettingsModal({ pack, isOpen, onClose, isEnabled }: Props) {
     </Modal>
   );
 }
-
-export default ItemSettingsModal;

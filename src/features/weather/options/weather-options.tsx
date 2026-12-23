@@ -86,5 +86,3 @@ export function WeatherOptions() {
     </>
   );
 }
-
-export default WeatherOptions;

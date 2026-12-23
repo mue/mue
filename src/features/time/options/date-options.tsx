@@ -84,5 +84,3 @@ export function DateOptions() {
     </>
   );
 }
-
-export default DateOptions;

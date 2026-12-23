@@ -1,5 +1,5 @@
-import { useNavigate } from 'react-router';
-import { MdArrowBack, MdArrowForward, MdChevronRight, MdClose } from 'react-icons/md';
+import { navigate } from 'wouter/use-hash-location';
+import { ArrowLeftIcon, ArrowRightIcon, ChevronRightIcon, XIcon } from 'lucide-react';
 import { cn } from 'cn';
 import mueAboutIcon from '@/assets/icons/mue_about.png';
 import { Button } from '@/components/ui/button';
@@ -76,7 +76,6 @@ export function ModalTopBar({
   canGoForward,
 }: Props) {
   const t = useT();
-  const navigate = useNavigate();
   const installed = useLibrary((library) => library.installed.length);
 
   const subSectionLabel = (subSection: string, sectionName: string) => {
@@ -165,14 +164,14 @@ export function ModalTopBar({
                 t('common.navigation.navigate_back'),
                 onBack,
                 !canGoBack,
-                MdArrowBack,
+                ArrowLeftIcon,
               ],
               [
                 t('common.navigation.forward'),
                 t('common.navigation.navigate_forward'),
                 onForward,
                 !canGoForward,
-                MdArrowForward,
+                ArrowRightIcon,
               ],
             ] as const
           ).map(([hint, label, onClick, disabled, Icon]) => (
@@ -223,7 +222,7 @@ export function ModalTopBar({
                     </span>
                   )}
                   {!last && (
-                    <MdChevronRight
+                    <ChevronRightIcon
                       aria-hidden="true"
                       className="mx-1 text-[1.2rem] text-glass-muted opacity-50"
                     />
@@ -255,12 +254,10 @@ export function ModalTopBar({
             aria-label={t('welcome.buttons.close')}
             className={cn(iconButton, 'rounded-[12px] p-[0.4rem] duration-500')}
           >
-            <MdClose className="text-[24px]" />
+            <XIcon className="text-[24px]" />
           </button>
         </Hint>
       </div>
     </div>
   );
 }
-
-export default ModalTopBar;

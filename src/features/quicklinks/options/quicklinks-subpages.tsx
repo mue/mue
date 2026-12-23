@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { MdSync } from 'react-icons/md';
+import { RefreshCwIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/settings/controls/checkbox';
 import { Dropdown } from '@/components/settings/controls/dropdown';
@@ -92,7 +92,7 @@ function SyncSection() {
           <Button
             type="settings"
             onClick={sync}
-            icon={<MdSync />}
+            icon={<RefreshCwIcon />}
             label={t('quicklinks.settings.bookmark_sync.button')}
             disabled={syncing}
           />
@@ -103,7 +103,7 @@ function SyncSection() {
   );
 }
 
-export function AppearancePage() {
+function AppearancePage() {
   const t = useT();
   const numbers = (values: string[]) => values.map((value) => ({ value, text: value }));
   return (
@@ -192,7 +192,7 @@ export function AppearancePage() {
   );
 }
 
-export function DisplayPage() {
+function DisplayPage() {
   const t = useT();
   return (
     <SubPage section="display">
@@ -210,7 +210,7 @@ export function DisplayPage() {
   );
 }
 
-export function OrganisationPage() {
+function OrganisationPage() {
   const t = useT();
   return (
     <SubPage section="organisation">

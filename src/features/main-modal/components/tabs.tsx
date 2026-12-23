@@ -23,7 +23,7 @@ import { ErrorBoundary } from 'react-error-boundary';
 import { TabError } from '@/features/main-modal/components/tab-error';
 import { ReminderInfo } from '@/features/main-modal/components/reminder-info';
 import { SidebarToggle } from '@/features/main-modal/components/sidebar-toggle';
-import { DIVIDER_LABELS, getIconComponent, TAB_TYPES } from '@/features/main-modal/tab-config';
+import { SIDEBAR_ITEMS, TAB_TYPES } from '@/features/main-modal/tab-config';
 
 type PanelProps = { label: string; name: string; children?: ReactNode };
 type Panel = ReactElement<PanelProps>;
@@ -49,22 +49,22 @@ const divider =
   'mx-3 my-2 h-px border-0 bg-modal-active opacity-50 transition-opacity duration-300 in-data-collapsed:mx-2 in-data-collapsed:my-1 in-data-collapsed:opacity-0';
 
 function TabButton({
+  name,
   label,
   active,
   collapsed,
   onClick,
 }: {
+  name: string;
   label: string;
   active: boolean;
   collapsed: boolean;
   onClick: () => void;
 }) {
-  const t = useT();
-  const Icon = getIconComponent(label, t);
-  const divided = DIVIDER_LABELS.some((key) => t(key) === label);
+  const { icon: Icon, divided } = SIDEBAR_ITEMS[name] ?? {};
 
   const experimental = useSetting('experimental.enabled');
-  if (label === t('settings.experimental.title') && !experimental) {
+  if (name === 'experimental' && !experimental) {
     return <hr className={divider} />;
   }
 
@@ -232,6 +232,7 @@ export function Tabs({
           {visible.map((panel) => (
             <TabButton
               key={panel.props.name}
+              name={panel.props.name}
               label={panel.props.label}
               active={panel.props.label === currentLabel}
               collapsed={collapsed}
@@ -263,5 +264,3 @@ export function Tabs({
     </div>
   );
 }
-
-export default Tabs;

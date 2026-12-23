@@ -25,7 +25,7 @@ const FIGURES = [
   ],
 ] as const satisfies readonly (readonly [string, (event: StatsEvent) => boolean])[];
 
-export function rangeBounds(range: Range, now = new Date()): [number, number] {
+function rangeBounds(range: Range, now = new Date()): [number, number] {
   const start = new Date(now);
   start.setHours(0, 0, 0, 0);
   switch (range) {

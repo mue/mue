@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import {
-  MdCode,
-  MdDataUsage,
-  MdDownload,
-  MdError,
-  MdRestartAlt,
-  MdUpload,
-  MdWidgets,
-} from 'react-icons/md';
+  BlocksIcon,
+  ChartPieIcon,
+  CircleAlertIcon,
+  CodeIcon,
+  DownloadIcon,
+  RotateCcwIcon,
+  UploadIcon,
+} from 'lucide-react';
 import { Modal } from '@/components/ui/modal';
 import { Button } from '@/components/ui/button';
 import { ResetModal } from '@/components/modals/reset-modal';
@@ -28,13 +28,9 @@ import { exportSettings } from '@/features/settings/api/export';
 import { importSettings } from '@/features/settings/api/import';
 import { emptyItems } from '@/components/classes';
 import { EmptyState } from '@/components/ui/empty-state';
+import type { SectionProps } from '@/features/settings/settings';
 
 const widgetSection = 'widgets.settings';
-type Props = {
-  currentSubSection?: string | null;
-  onSubSectionChange: (subSection: string | null, sectionName: string) => void;
-  sectionName: string;
-};
 
 function DataSection() {
   const t = useT();
@@ -44,7 +40,7 @@ function DataSection() {
     return (
       <EmptyState
         className={emptyItems}
-        icon={<MdError />}
+        icon={<CircleAlertIcon />}
         title={t('settings.advanced.preview_data_disabled.title')}
         description={t('settings.advanced.preview_data_disabled.description')}
       />
@@ -61,17 +57,17 @@ function DataSection() {
         <div className="grid grid-cols-2 gap-5 [&_button]:px-2.5 [&_button]:py-[5px] [&>:first-child]:col-span-2">
           <Button
             onClick={() => setResetting(true)}
-            icon={<MdRestartAlt />}
+            icon={<RotateCcwIcon />}
             label={t('common.actions.reset')}
           />
           <Button
             onClick={() => exportSettings()}
-            icon={<MdDownload />}
+            icon={<DownloadIcon />}
             label={t('common.actions.export')}
           />
           <Button
             onClick={() => document.getElementById('file-input')?.click()}
-            icon={<MdUpload />}
+            icon={<UploadIcon />}
             label={t('common.actions.import')}
           />
         </div>
@@ -88,7 +84,11 @@ function DataSection() {
   );
 }
 
-export function AdvancedOptions({ currentSubSection, onSubSectionChange, sectionName }: Props) {
+export function AdvancedOptions({
+  currentSubSection,
+  onSubSectionChange,
+  sectionName,
+}: SectionProps) {
   const t = useT();
   const sub = {
     data: { title: 'settings.advanced.data.title' as const, content: <DataSection /> },
@@ -127,19 +127,19 @@ export function AdvancedOptions({ currentSubSection, onSubSectionChange, section
         title={t('settings.advanced.data.title')}
         subtitle={t('settings.advanced.data.description')}
         onClick={open('data')}
-        icon={<MdDataUsage />}
+        icon={<ChartPieIcon />}
       />
       <Section
         title={t('settings.advanced.custom_css.title')}
         subtitle={t('settings.advanced.custom_css.description')}
         onClick={open('customcss')}
-        icon={<MdCode />}
+        icon={<CodeIcon />}
       />
       <Section
         title={t('widgets.settings.title')}
         subtitle={t('widgets.settings.description')}
         onClick={open('customwidget')}
-        icon={<MdWidgets />}
+        icon={<BlocksIcon />}
       />
       {isExtension && (
         <Row>
@@ -215,5 +215,3 @@ export function AdvancedOptions({ currentSubSection, onSubSectionChange, section
     </>
   );
 }
-
-export default AdvancedOptions;

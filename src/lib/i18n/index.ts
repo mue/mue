@@ -6,7 +6,7 @@ import { getSetting, setSetting, settingsStore } from '@/lib/settings';
 export type Translate = TFunction;
 export type TranslationKey = ParseKeys;
 
-export const DEFAULT_LANGUAGE = 'en-GB';
+const DEFAULT_LANGUAGE = 'en-GB';
 
 const loaders = import.meta.glob<{ default: Record<string, unknown> }>([
   '../../i18n/locales/*.json',
@@ -15,7 +15,7 @@ const loaders = import.meta.glob<{ default: Record<string, unknown> }>([
 
 const fileFor = (language: string) => `../../i18n/locales/${language}.json`;
 
-export const languageCodes = [
+const languageCodes = [
   DEFAULT_LANGUAGE,
   ...Object.keys(loaders).map((path) => path.slice(path.lastIndexOf('/') + 1, -'.json'.length)),
 ];

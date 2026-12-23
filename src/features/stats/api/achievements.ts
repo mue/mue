@@ -2,10 +2,10 @@ import { t, type TranslationKey } from '@/lib/i18n';
 import { statsStore, type StatsData } from '@/features/stats/api/store';
 import data from '@/features/stats/achievements.json';
 
-export type Achievement = { id: string; condition: { type: string; amount: number } };
+type Achievement = { id: string; condition: { type: string; amount: number } };
 export type CheckedAchievement = Achievement & { achieved: boolean; timestamp?: number };
 
-export const achievements = data as Achievement[];
+const achievements = data as Achievement[];
 
 function isMet({ condition }: Achievement, stats: StatsData) {
   if (condition.type === 'tabsOpened') return (stats['tabs-opened'] ?? 0) >= condition.amount;

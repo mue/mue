@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { MdDelete, MdEdit, MdOutlineDragIndicator } from 'react-icons/md';
+import { GripVerticalIcon, PencilIcon, Trash2Icon } from 'lucide-react';
 import { cn } from 'cn';
 import { useSortableItem } from '@/components/ui/sortable';
 import { useT } from '@/lib/i18n';
@@ -34,7 +34,7 @@ export function SortableRow({ id, icon, title, url, detail, disabled, onEdit, on
         disabled && 'cursor-default',
       )}
     >
-      <MdOutlineDragIndicator
+      <GripVerticalIcon
         aria-hidden
         className="shrink-0 text-[20px] text-black/40 opacity-30 transition-[opacity,color] duration-200 group-hover:text-black/70 group-hover:opacity-100 dark:text-white/40 dark:group-hover:text-white/70"
       />
@@ -58,7 +58,7 @@ export function SortableRow({ id, icon, title, url, detail, disabled, onEdit, on
             'enabled:hover:border-black/25 enabled:hover:bg-black/10 dark:enabled:hover:border-white/25 dark:enabled:hover:bg-white/10',
           )}
         >
-          <MdEdit />
+          <PencilIcon />
           <span>{t('common.actions.edit')}</span>
         </button>
         <button
@@ -70,7 +70,7 @@ export function SortableRow({ id, icon, title, url, detail, disabled, onEdit, on
             'enabled:hover:border-[rgb(239_68_68/40%)] enabled:hover:bg-[rgb(239_68_68/15%)] enabled:hover:text-[#ef4444]',
           )}
         >
-          <MdDelete />
+          <Trash2Icon />
           <span>{t('common.actions.remove')}</span>
         </button>
       </div>

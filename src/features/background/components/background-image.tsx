@@ -1,5 +1,5 @@
 import { useEffect, useState, type Ref } from 'react';
-import { useNavigate } from 'react-router';
+import { navigate } from 'wouter/use-hash-location';
 import { cn } from 'cn';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
@@ -15,7 +15,6 @@ type Props = {
 
 export function BackgroundImage({ ref, hidden, photoInfo }: Props) {
   const t = useT();
-  const navigate = useNavigate();
   const custom = useSetting('background.type') === 'custom';
   const [empty, setEmpty] = useState(false);
 

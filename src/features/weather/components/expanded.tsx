@@ -1,6 +1,11 @@
-import type { IconType } from 'react-icons';
-import { MdDisabledVisible } from 'react-icons/md';
-import { WiBarometer, WiCloud, WiHumidity, WiWindy } from 'react-icons/wi';
+import {
+  CloudIcon,
+  DropletsIcon,
+  EyeIcon,
+  GaugeIcon,
+  WindIcon,
+  type LucideIcon,
+} from 'lucide-react';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
@@ -26,18 +31,18 @@ type Item = {
     | 'humidity'
     | 'min_temp'
     | 'max_temp';
-  icon?: IconType;
+  icon?: LucideIcon;
   unit?: string;
 };
 
 const items: Item[] = [
-  { setting: 'cloudiness', key: 'cloudiness', title: 'cloudiness', icon: WiCloud, unit: '%' },
-  { setting: 'windSpeed', key: 'wind_speed', title: 'wind_speed', icon: WiWindy, unit: 'm/s' },
+  { setting: 'cloudiness', key: 'cloudiness', title: 'cloudiness', icon: CloudIcon, unit: '%' },
+  { setting: 'windSpeed', key: 'wind_speed', title: 'wind_speed', icon: WindIcon, unit: 'm/s' },
   {
     setting: 'atmosphericPressure',
     key: 'pressure',
     title: 'atmospheric_pressure',
-    icon: WiBarometer,
+    icon: GaugeIcon,
     unit: 'hPa',
   },
   { setting: 'description', key: 'description', title: 'weather_description' },
@@ -45,10 +50,10 @@ const items: Item[] = [
     setting: 'visibility',
     key: 'visibility',
     title: 'visibility',
-    icon: MdDisabledVisible,
+    icon: EyeIcon,
     unit: 'm',
   },
-  { setting: 'humidity', key: 'humidity', title: 'humidity', icon: WiHumidity, unit: '%' },
+  { setting: 'humidity', key: 'humidity', title: 'humidity', icon: DropletsIcon, unit: '%' },
 ];
 
 export function Expanded({ weather, type }: { weather: WeatherData; type: number }) {

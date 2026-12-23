@@ -1,16 +1,16 @@
 import type { ReactNode } from 'react';
-import type { IconType } from 'react-icons';
-import { HiMiniArrowUpRight } from 'react-icons/hi2';
 import {
-  MdCategory,
-  MdFavorite,
-  MdGetApp,
-  MdLocationOn,
-  MdPhotoCamera,
-  MdPhotoLibrary,
-  MdVisibility,
-} from 'react-icons/md';
-import { useNavigate } from 'react-router';
+  ArrowUpRightIcon,
+  CameraIcon,
+  DownloadIcon,
+  EyeIcon,
+  HeartIcon,
+  ImagesIcon,
+  MapPinIcon,
+  ShapesIcon,
+  type LucideIcon,
+} from 'lucide-react';
+import { navigate } from 'wouter/use-hash-location';
 import { useT } from '@/lib/i18n';
 import { getLibrary } from '@/features/marketplace/library';
 import { locationName, type Info } from '@/features/background/components/photo-info';
@@ -31,7 +31,7 @@ function MetadataItem({
   label,
   value,
 }: {
-  icon: IconType;
+  icon: LucideIcon;
   label: string;
   value: ReactNode;
 }) {
@@ -52,7 +52,6 @@ function MetadataItem({
 
 export function Metadata({ info }: { info: Info }) {
   const t = useT();
-  const navigate = useNavigate();
   const location = locationName(info.location);
   const pack = packDisplayName(info.pack_id, info.pack_name);
   const count = (value?: number) => (value != null ? value.toLocaleString() : null);
@@ -60,23 +59,23 @@ export function Metadata({ info }: { info: Info }) {
   const items = [
     location &&
       location !== 'N/A' && {
-        icon: MdLocationOn,
+        icon: MapPinIcon,
         label: t('background.widget.location'),
         value: location,
       },
     info.camera &&
       info.camera !== 'N/A' && {
-        icon: MdPhotoCamera,
+        icon: CameraIcon,
         label: t('background.widget.camera'),
         value: info.camera,
       },
     info.category && {
-      icon: MdCategory,
+      icon: ShapesIcon,
       label: t('background.widget.category'),
       value: info.category[0]!.toUpperCase() + info.category.slice(1),
     },
     pack && {
-      icon: MdPhotoLibrary,
+      icon: ImagesIcon,
       label: t('background.widget.source'),
       value: (
         <span
@@ -87,26 +86,26 @@ export function Metadata({ info }: { info: Info }) {
           }}
         >
           {pack}
-          <HiMiniArrowUpRight />
+          <ArrowUpRightIcon />
         </span>
       ),
     },
     count(info.views) && {
-      icon: MdVisibility,
+      icon: EyeIcon,
       label: t('background.widget.views'),
       value: count(info.views),
     },
     count(info.downloads) && {
-      icon: MdGetApp,
+      icon: DownloadIcon,
       label: t('background.widget.downloads'),
       value: count(info.downloads),
     },
     count(info.likes) && {
-      icon: MdFavorite,
+      icon: HeartIcon,
       label: t('background.widget.likes'),
       value: count(info.likes),
     },
-  ].filter(Boolean) as { icon: IconType; label: string; value: ReactNode }[];
+  ].filter(Boolean) as { icon: LucideIcon; label: string; value: ReactNode }[];
 
   return (
     <div className="mt-3.5 grid grid-cols-2 gap-3">

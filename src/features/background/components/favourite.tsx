@@ -1,4 +1,3 @@
-import { MdStar, MdStarBorder } from 'react-icons/md';
 import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
 import { useStore } from 'zustand';
@@ -65,6 +64,5 @@ export function useFavourite(info: PhotoInfo) {
     favourited,
     label: favourited ? t('quote.widget.unfavourite') : t('quote.widget.favourite'),
     toggle,
-    Icon: favourited ? MdStar : MdStarBorder,
   };
 }

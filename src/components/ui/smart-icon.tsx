@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { cn } from 'cn';
 import { IconService } from '@/features/quicklinks/api/icon-service';
 
-export type IconItem = {
+type IconItem = {
   name: string;
   url?: string;
   icon?: string;
@@ -64,5 +64,3 @@ export function SmartIcon({ item, size = 32, fallbackChain, className }: Props) 
     />
   );
 }
-
-export default SmartIcon;

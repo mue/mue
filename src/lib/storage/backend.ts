@@ -43,7 +43,7 @@ const parse = (raw: string | null) => {
   }
 };
 
-export const webBackend: StorageBackend = {
+const webBackend: StorageBackend = {
   async load() {
     return Object.fromEntries(
       Object.keys(localStorage).map((key) => [key, parse(localStorage.getItem(key))]),

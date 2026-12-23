@@ -35,5 +35,3 @@ export function SidebarSkeleton({ currentTab = TAB_TYPES.SETTINGS }: { currentTa
     </div>
   );
 }
-
-export default SidebarSkeleton;

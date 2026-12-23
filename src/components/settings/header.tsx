@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { MdFlag, MdOutlineVisibility, MdOutlineVisibilityOff } from 'react-icons/md';
+import { EyeIcon, EyeOffIcon, FlagIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { BUG_REPORT } from '@/config/constants';
 import { postEvent } from '@/features/stats/api/stats';
@@ -54,7 +54,7 @@ export function Header({
           <Button
             type="settings"
             onClick={toggle}
-            icon={shown ? <MdOutlineVisibilityOff /> : <MdOutlineVisibility />}
+            icon={shown ? <EyeOffIcon /> : <EyeIcon />}
             label={shown ? t('settings.header.hide') : t('settings.header.show')}
           />
         )}
@@ -62,7 +62,7 @@ export function Header({
           <Button
             type="settings"
             onClick={() => window.open(BUG_REPORT + title.split(' ').join('+'), '_blank')}
-            icon={<MdFlag />}
+            icon={<FlagIcon />}
             label={t('settings.header.report_issue')}
           />
         )}
@@ -71,8 +71,6 @@ export function Header({
     </div>
   );
 }
-
-export default Header;
 
 export function CustomActions({ children }: { children?: ReactNode }) {
   return children;

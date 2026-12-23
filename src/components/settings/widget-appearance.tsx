@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { MdPalette, MdRefresh } from 'react-icons/md';
-import { toast } from 'react-toastify';
+import { PaletteIcon, RefreshCwIcon } from 'lucide-react';
+import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { ColourPicker } from '@/components/settings/controls/colour-picker';
 import { Dropdown } from '@/components/settings/controls/dropdown';
@@ -76,7 +76,7 @@ function ResetAppearance({ widget }: { widget: Widget }) {
         if (widget === 'time') resetSetting('time.verticalColours');
         toast(t('toasts.reset'));
       }}
-      icon={<MdRefresh />}
+      icon={<RefreshCwIcon />}
       label={t('common.actions.reset')}
     />
   );
@@ -86,7 +86,7 @@ export function AppearanceSection({ widget, onOpen }: { widget: Widget; onOpen: 
   const t = useT();
   return (
     <Section
-      icon={<MdPalette />}
+      icon={<PaletteIcon />}
       title={t('common.appearance.title')}
       subtitle={t(`${widget}.settings.appearance.description`)}
       onClick={onOpen}

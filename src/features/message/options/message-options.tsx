@@ -1,4 +1,4 @@
-import { MdAdd, MdCancel, MdOutlineTextsms } from 'react-icons/md';
+import { CircleXIcon, MessageSquareTextIcon, PlusIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/settings/controls/textarea';
 import { Action, Content, Row } from '@/components/settings/settings-item';
@@ -29,7 +29,7 @@ export function MessageOptions() {
   };
 
   const addButton = (
-    <Button type="settings" onClick={add} icon={<MdAdd />} label={t('message.settings.add')} />
+    <Button type="settings" onClick={add} icon={<PlusIcon />} label={t('message.settings.add')} />
   );
 
   return (
@@ -49,13 +49,13 @@ export function MessageOptions() {
           {messages.map((message, index) => (
             <ListCard
               key={index}
-              icon={<MdOutlineTextsms />}
+              icon={<MessageSquareTextIcon />}
               label={t('message.settings.title')}
               action={
                 <Button
                   type="settings"
                   onClick={() => remove(index)}
-                  icon={<MdCancel />}
+                  icon={<CircleXIcon />}
                   label={t('common.actions.remove')}
                 />
               }
@@ -72,7 +72,7 @@ export function MessageOptions() {
         </div>
         {messages.length === 0 && (
           <EmptyState
-            icon={<MdOutlineTextsms />}
+            icon={<MessageSquareTextIcon />}
             title={t('message.settings.empty.title')}
             description={t('message.settings.empty.description')}
           >
@@ -83,5 +83,3 @@ export function MessageOptions() {
     </>
   );
 }
-
-export default MessageOptions;

@@ -23,3 +23,4 @@ export const addModal =
 export const addModalBody =
   'grid grid-cols-2 grid-rows-[auto_1fr] gap-2.5 py-[15px] [&_button]:flex [&_button]:flex-row [&_button]:justify-center [&_button]:gap-5';
 export const addModalFooter = 'flex flex-row items-center justify-between';
+export const addModalClose = 'float-none! grid! h-auto! bg-transparent! p-[15px]! shadow-none!';

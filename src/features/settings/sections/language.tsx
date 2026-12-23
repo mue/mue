@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { MdComputer, MdOutlineOpenInNew } from 'react-icons/md';
+import { ExternalLinkIcon, MonitorIcon } from 'lucide-react';
 import { Checkbox } from '@/components/settings/controls/checkbox';
 import { Radio } from '@/components/settings/controls/radio';
 import { SearchInput } from '@/components/settings/controls/search-input';
@@ -70,7 +70,7 @@ export function LanguageOptions() {
             rel="noopener noreferrer"
           >
             {t('settings.language.add_translation')}
-            <MdOutlineOpenInNew />
+            <ExternalLinkIcon />
           </a>
         </div>
       </div>
@@ -95,7 +95,7 @@ export function LanguageOptions() {
           onClick={() => changeLanguage(system.value)}
           className="mb-4 flex cursor-pointer items-center gap-2 rounded-[8px] border border-solid border-black/10 bg-black/5 px-4 py-2.5 text-[14px] text-glass-foreground transition-all duration-200 hover:border-black/20 hover:bg-black/10 dark:border-white/10 dark:bg-white/8 dark:hover:border-white/20 dark:hover:bg-white/12"
         >
-          <MdComputer className="text-[18px] opacity-80" />
+          <MonitorIcon className="text-[18px] opacity-80" />
           {t('settings.language.use_system')}
           <span className="opacity-60">• {system.name}</span>
         </button>
@@ -106,5 +106,3 @@ export function LanguageOptions() {
     </>
   );
 }
-
-export default LanguageOptions;

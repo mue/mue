@@ -1,4 +1,4 @@
-export type IconType = 'auto' | 'custom_url' | 'custom_upload' | 'emoji' | 'letter';
+type IconType = 'auto' | 'custom_url' | 'custom_upload' | 'emoji' | 'letter';
 
 export type QuickLink = {
   key?: string;

@@ -42,5 +42,3 @@ export function SettingsLoader() {
     </div>
   );
 }
-
-export default SettingsLoader;

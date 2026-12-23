@@ -1,9 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { parseLocation } from '@/app/router/router-bridge';
+import { parseLocation } from '@/app/router';
 
 describe('parseLocation', () => {
   it('returns null on the home page', () => {
     expect(parseLocation('/')).toBeNull();
+  });
+
+  it('returns null for unknown pages', () => {
+    expect(parseLocation('/nope')).toBeNull();
+  });
+
+  it('treats old marketplace links as discover', () => {
+    expect(parseLocation('/marketplace')).toEqual(parseLocation('/discover'));
+    expect(parseLocation('/marketplace/quote_packs')).toEqual(
+      parseLocation('/discover/quote_packs'),
+    );
   });
 
   it('reads settings sections and subsections', () => {

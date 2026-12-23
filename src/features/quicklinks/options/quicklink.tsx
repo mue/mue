@@ -1,5 +1,5 @@
 import type { MouseEvent } from 'react';
-import { MdCancel, MdDragHandle, MdEdit } from 'react-icons/md';
+import { CircleXIcon, GripHorizontalIcon, PencilIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SmartIcon } from '@/components/ui/smart-icon';
 import { useT } from '@/lib/i18n';
@@ -21,7 +21,7 @@ export function QuickLink({ item, startEditLink, deleteLink }: Props) {
         aria-hidden
         className="me-1 flex cursor-grab items-center justify-center rounded-[8px] p-1.5 text-[20px] text-black/65 transition-[background,color] duration-[120ms] hover:bg-black/2 hover:text-black/90 dark:text-white/65 dark:hover:bg-white/2 dark:hover:text-white/90"
       >
-        <MdDragHandle />
+        <GripHorizontalIcon />
       </div>
       <div className="rounded-full bg-[linear-gradient(#fff,#ddd)] p-[15px] text-[25px] shadow-[0_0_0_1px_var(--glass-ring)] dark:bg-[linear-gradient(#0e1013,#322a2a)]">
         <SmartIcon item={item} size={30} />
@@ -45,18 +45,16 @@ export function QuickLink({ item, startEditLink, deleteLink }: Props) {
         <Button
           type="settings"
           onClick={() => startEditLink(item)}
-          icon={<MdEdit />}
+          icon={<PencilIcon />}
           label={t('common.actions.edit')}
         />
         <Button
           type="settings"
           onClick={(event) => deleteLink(item.key, event)}
-          icon={<MdCancel />}
+          icon={<CircleXIcon />}
           label={t('common.actions.remove')}
         />
       </div>
     </div>
   );
 }
-
-export default QuickLink;

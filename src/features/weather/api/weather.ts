@@ -1,4 +1,5 @@
 import { API_URL } from '@/config/constants';
+import { fetchJSON } from '@/lib/query';
 import type { WeatherLocation, WeatherType } from '@/features/weather/settings';
 
 export const WEATHER_LEVELS: Record<WeatherType, number> = {
@@ -48,7 +49,7 @@ export const resolveLocation = (location: WeatherLocation | null) => location ??
 export const locationName = (location: WeatherLocation) =>
   (location.displayName || location.name).split(',')[0];
 
-export function weatherUrl(location: WeatherLocation) {
+function weatherUrl(location: WeatherLocation) {
   if (location.lat && location.lon) {
     return `${API_URL}/weather?lat=${location.lat}&lon=${location.lon}`;
   }
@@ -60,9 +61,7 @@ export async function fetchWeather(
   signal?: AbortSignal,
 ): Promise<WeatherResult> {
   try {
-    const response = await fetch(weatherUrl(location), { signal });
-    if (!response.ok) throw new Error(`Network response was not ok: ${response.status}`);
-    const body: ApiResponse = await response.json();
+    const body = await fetchJSON<ApiResponse>(weatherUrl(location), { signal });
     if (body.status === 404) return { status: 'not_found' };
 
     const data: WeatherData = {

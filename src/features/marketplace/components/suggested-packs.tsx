@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { MdExplore } from 'react-icons/md';
-import { useNavigate } from 'react-router';
+import { CompassIcon } from 'lucide-react';
+import { navigate } from 'wouter/use-hash-location';
 import { Button } from '@/components/ui/button';
 import { Action, Content, Row } from '@/components/settings/settings-item';
 import { fetchMarketplaceItem } from '@/features/marketplace/api/item';
@@ -14,7 +14,6 @@ type Props = { category: 'quote_packs' | 'photo_packs'; limit?: number; minToSho
 
 export function SuggestedPacks({ category, limit = 4, minToShow = 2 }: Props) {
   const t = useT();
-  const navigate = useNavigate();
   const suggestions = useSuggestedPacks(category, limit, minToShow);
   const { installItem } = useMarketplaceInstall();
   const [installing, setInstalling] = useState<Set<string>>(new Set());
@@ -61,7 +60,7 @@ export function SuggestedPacks({ category, limit = 4, minToShow = 2 }: Props) {
           <Button
             type="settings"
             onClick={() => navigate(`/discover/${category}`)}
-            icon={<MdExplore />}
+            icon={<CompassIcon />}
             label={quotes ? t('quote.settings.explore_all') : t('background.settings.explore_all')}
           />
         </Action>
@@ -76,5 +75,3 @@ export function SuggestedPacks({ category, limit = 4, minToShow = 2 }: Props) {
     </>
   );
 }
-
-export default SuggestedPacks;

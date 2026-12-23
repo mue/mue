@@ -11,7 +11,7 @@ const LOCAL_ONLY = new Set(['experimental', 'app.sync']);
 type Values = Record<string, unknown>;
 type Area = Pick<Browser.storage.StorageArea, 'get' | 'set' | 'remove'>;
 
-export const syncedKeys = Object.entries(schema).flatMap(([section, fields]) =>
+const syncedKeys = Object.entries(schema).flatMap(([section, fields]) =>
   LOCAL_ONLY.has(section)
     ? []
     : Object.keys(fields)
@@ -29,7 +29,7 @@ const valueOf = (state: Settings, key: string) => {
 const fits = (key: string, value: unknown) =>
   PREFIX.length + key.length + (JSON.stringify(value)?.length ?? 0) <= MAX_ITEM_BYTES;
 
-export function createSync(area: Area) {
+function createSync(area: Area) {
   const remote = new Map<string, unknown>();
   let enabled = false;
   let queued: Values = {};

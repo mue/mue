@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState } from 'react';
-import { MdInfo } from 'react-icons/md';
+import { InfoIcon } from 'lucide-react';
 import { Modal } from '@/components/ui/modal';
 import { cn } from 'cn';
 import { ShareModal } from '@/components/modals/share-modal';
@@ -67,7 +67,7 @@ function PhotoInformation({ info }: { info: Info }) {
 
       {legacy ? (
         <div className="photoInformation-legacy z-99 flex cursor-[initial] items-center gap-[15px] text-[1.36em] [font-weight:bolder] text-white select-none [text-shadow:0_0_10px_rgb(0_0_0/30%)] [&_a]:text-white [&_a]:no-underline [&_a:hover]:underline [&_svg]:text-[1.36em]">
-          <MdInfo />
+          <InfoIcon />
           <span className="title">
             <span id="credit">
               <Credit info={info} />

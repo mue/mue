@@ -1,5 +1,11 @@
 import type { ReactNode } from 'react';
-import { MdAssignment, MdChecklist, MdCropFree, MdOutlineApps, MdRefresh } from 'react-icons/md';
+import {
+  ClipboardListIcon,
+  LayoutGridIcon,
+  ListChecksIcon,
+  MaximizeIcon,
+  RefreshCwIcon,
+} from 'lucide-react';
 import { cn } from 'cn';
 import { Checkbox } from '@/components/settings/controls/checkbox';
 import { Dropdown } from '@/components/settings/controls/dropdown';
@@ -61,23 +67,27 @@ export function NavbarOptions() {
 
   const buttons: { icon: ReactNode; setting: PathOf<boolean>; label: string }[] = [
     {
-      icon: <MdCropFree />,
+      icon: <MaximizeIcon />,
       setting: 'navbar.maximise',
       label: t('navbar.widget.maximise'),
     },
     {
-      icon: <MdAssignment />,
+      icon: <ClipboardListIcon />,
       setting: 'navbar.notes.enabled',
       label: t('navbar.settings.notes'),
     },
-    { icon: <MdChecklist />, setting: 'navbar.todo.enabled', label: t('navbar.widget.todo.title') },
     {
-      icon: <MdRefresh />,
+      icon: <ListChecksIcon />,
+      setting: 'navbar.todo.enabled',
+      label: t('navbar.widget.todo.title'),
+    },
+    {
+      icon: <RefreshCwIcon />,
       setting: 'navbar.refresh',
       label: t('navbar.settings.refresh.title'),
     },
     {
-      icon: <MdOutlineApps />,
+      icon: <LayoutGridIcon />,
       setting: 'navbar.apps.enabled',
       label: t('navbar.widget.apps.title'),
     },
@@ -132,5 +142,3 @@ export function NavbarOptions() {
     </>
   );
 }
-
-export default NavbarOptions;

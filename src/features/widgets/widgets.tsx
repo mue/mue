@@ -1,12 +1,12 @@
 import { Fragment, Suspense, lazy, useEffect, useState, type ReactNode } from 'react';
 import { useStore } from 'zustand';
-import Greeting from '@/features/greeting/greeting';
-import Message from '@/features/message/message';
-import QuickLinks from '@/features/quicklinks/quicklinks';
-import Quote from '@/features/quote/quote';
-import Search from '@/features/search/search';
-import Clock from '@/features/time/clock';
-import DateWidget from '@/features/time/date';
+import { Greeting } from '@/features/greeting/greeting';
+import { Message } from '@/features/message/message';
+import { QuickLinks } from '@/features/quicklinks/quicklinks';
+import { Quote } from '@/features/quote/quote';
+import { Search } from '@/features/search/search';
+import { Clock } from '@/features/time/clock';
+import { DateWidget } from '@/features/time/date';
 import { useSetting } from '@/lib/settings';
 import { appState } from '@/lib/app-state';
 import { resetStorage } from '@/lib/storage/persisted';
@@ -70,5 +70,3 @@ export function Widgets() {
     </div>
   );
 }
-
-export default Widgets;

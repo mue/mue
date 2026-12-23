@@ -3,7 +3,7 @@ import { TabPanel, Tabs } from '@/features/main-modal/components/tabs';
 import { useT, type TranslationKey } from '@/lib/i18n';
 import { SettingsLoader } from '@/features/settings/settings-loader';
 
-type SectionProps = {
+export type SectionProps = {
   currentSubSection?: string | null;
   onSubSectionChange: (subSection: string | null, sectionName: string) => void;
   sectionName: string;
@@ -145,7 +145,7 @@ const sections: { label: TranslationKey; name: string; component: ComponentType<
     { label: 'settings.about.title', name: 'about', component: About },
   ];
 
-export function Settings({ currentSubSection, onSubSectionChange, ...tabs }: Props) {
+function Settings({ currentSubSection, onSubSectionChange, ...tabs }: Props) {
   const t = useT();
 
   return (

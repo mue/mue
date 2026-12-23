@@ -1,4 +1,4 @@
-import { toast } from 'react-toastify';
+import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/settings/controls/checkbox';
 import { Slider } from '@/components/settings/controls/slider';
@@ -61,5 +61,3 @@ export function ExperimentalOptions() {
     </>
   );
 }
-
-export default ExperimentalOptions;

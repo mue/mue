@@ -1,5 +1,5 @@
 import { useState, type MouseEvent } from 'react';
-import { MdAdd, MdCheckCircle, MdClose, MdOutlineUploadFile, MdSettings } from 'react-icons/md';
+import { CircleCheckIcon, FileUpIcon, PlusIcon, SettingsIcon, XIcon } from 'lucide-react';
 import placeholderIcon from '@/assets/icons/marketplace-placeholder.png';
 import { cn } from 'cn';
 import { Button } from '@/components/ui/button';
@@ -95,14 +95,14 @@ export function ItemCard({
         <Hint label={t('marketplace.library.sideload.title')}>
           <div className={cn('absolute top-3 z-2 grid', isAdded ? 'right-12' : 'right-3')}>
             <div className="flex size-7 cursor-help items-center justify-center rounded-full bg-[rgb(100_100_100/90%)] text-[16px] text-white">
-              <MdOutlineUploadFile />
+              <FileUpIcon />
             </div>
           </div>
         </Hint>
       )}
       {isInstalled && item.colour && !sideloaded && !isAdded && (
         <div className="pointer-events-none absolute top-3 right-3 z-2 flex size-8 items-center justify-center rounded-full border-2 border-solid border-white/40 text-[20px] text-white shadow-[0_2px_6px_rgb(0_0_0/30%)] will-change-transform group-hover/item:scale-105">
-          <MdCheckCircle />
+          <CircleCheckIcon />
         </div>
       )}
       {!isInstalled && onInstall && !isAdded && (
@@ -112,7 +112,7 @@ export function ItemCard({
           onClick={stop(() => onInstall(item))}
           className="absolute top-5 right-5 z-2 flex size-9 cursor-pointer items-center justify-center rounded-full border border-solid border-white/18 bg-[linear-gradient(135deg,rgba(255,92,37,0.95)_0%,rgba(255,130,67,0.85)_100%)] p-0 text-white backdrop-blur-[10px] transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] hover:scale-115 hover:bg-[linear-gradient(135deg,rgba(255,92,37,1)_0%,rgba(255,130,67,0.95)_100%)]"
         >
-          <MdAdd size={22} />
+          <PlusIcon size={22} />
         </button>
       )}
       {item.icon_url ? (
@@ -172,14 +172,14 @@ export function ItemCard({
               <Button
                 type="settings"
                 onClick={stop(() => setSettingsOpen(true))}
-                icon={<MdSettings />}
+                icon={<SettingsIcon />}
                 style={{ flex: 1 }}
               />
             )}
             <Button
               type="settings"
               onClick={stop(() => onUninstall(item.type, item.name))}
-              icon={<MdClose />}
+              icon={<XIcon />}
               style={{ flex: 1 }}
             />
           </div>

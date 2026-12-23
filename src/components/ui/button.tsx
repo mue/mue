@@ -109,5 +109,3 @@ export function Button({
 
   return element;
 }
-
-export default Button;

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { MdOutlineWifiOff } from 'react-icons/md';
-import { useNavigate } from 'react-router';
+import { WifiOffIcon } from 'lucide-react';
+import { navigate } from 'wouter/use-hash-location';
 import { TabPanel, Tabs } from '@/features/main-modal/components/tabs';
 import { MARKETPLACE_URL } from '@/config/constants';
 import { fetchMarketplaceItem } from '@/features/marketplace/api/item';
@@ -69,7 +69,6 @@ const frameUrl = (category: string, deep: DeepLink | undefined, query: string) =
 
 function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: ContentProps) {
   const t = useT();
-  const navigate = useNavigate();
   const frame = useRef<HTMLIFrameElement>(null);
   const [loaded, setLoaded] = useState<string | null>(null);
   const [lightbox, setLightbox] = useState<string | null>(null);
@@ -152,7 +151,7 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
 
     window.addEventListener('message', receive);
     return () => window.removeEventListener('message', receive);
-  }, [installItem, uninstallItem, onBreadcrumbsChange, navigate]);
+  }, [installItem, uninstallItem, onBreadcrumbsChange]);
 
   const load = () => {
     setLoaded(src);
@@ -167,7 +166,7 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
     return (
       <EmptyState
         className={emptyItems}
-        icon={<MdOutlineWifiOff />}
+        icon={<WifiOffIcon />}
         title={t('marketplace.offline.title')}
         description={t('marketplace.offline.description')}
       />
@@ -203,12 +202,7 @@ type Props = Pick<ContentProps, 'deepLinkData' | 'onBreadcrumbsChange'> & {
   onSectionChange?: (label: string, name: string) => void;
 };
 
-export function Discover({
-  currentTab,
-  onSectionChange,
-  deepLinkData,
-  onBreadcrumbsChange,
-}: Props) {
+function Discover({ currentTab, onSectionChange, deepLinkData, onBreadcrumbsChange }: Props) {
   const t = useT();
 
   return (

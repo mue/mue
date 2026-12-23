@@ -1,10 +1,9 @@
 import { useEffect } from 'react';
-import { Outlet } from 'react-router';
-import { ToastContainer } from 'react-toastify';
+import { Toaster } from 'sonner';
 import { tabLoad } from '@/features/stats/api/stats';
 import Background from '@/features/background/background';
 import { CustomWidgets } from '@/features/widgets/custom-widgets';
-import Modals from '@/app/modals';
+import { Modals } from '@/app/modals';
 import { Widgets } from '@/features/widgets/widgets';
 import { settingsStore, useSetting } from '@/lib/settings';
 import { installDefaultPacks } from '@/features/marketplace/api/install-default-packs';
@@ -44,20 +43,25 @@ export function App() {
     <>
       {showBackground && <Background />}
       <CustomWidgets />
-      <ToastContainer
+      <Toaster
         position="top-center"
-        autoClose={toastDisplayTime}
-        newestOnTop
-        closeOnClick
-        pauseOnFocusLoss
+        closeButton
+        toastOptions={{
+          duration: toastDisplayTime,
+          unstyled: true,
+          classNames: {
+            toast: 'glass box-border flex min-h-16 w-full items-center gap-3 px-5 py-4 text-[15px]',
+            content: 'min-w-0 flex-1',
+            icon: 'flex shrink-0',
+            closeButton:
+              'order-last flex shrink-0 cursor-pointer border-0 bg-transparent p-0 text-inherit opacity-60 hover:opacity-100',
+          },
+        }}
       />
       <div id="center">
         <Widgets />
         <Modals />
       </div>
-      <Outlet />
     </>
   );
 }
-
-export default App;

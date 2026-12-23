@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { MdErrorOutline, MdRefresh } from 'react-icons/md';
+import { CircleAlertIcon, RefreshCwIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
 import { reportError } from '@/lib/report-error';
@@ -13,7 +13,7 @@ export function TabError({ error }: { error: unknown }) {
   return (
     <EmptyState
       className={emptyItems}
-      icon={<MdErrorOutline />}
+      icon={<CircleAlertIcon />}
       title={t('app.tab_error.title')}
       description={t('app.tab_error.message')}
     >
@@ -23,7 +23,7 @@ export function TabError({ error }: { error: unknown }) {
         ) : (
           <Button
             type="settings"
-            icon={<MdErrorOutline />}
+            icon={<CircleAlertIcon />}
             label={t('app.tab_error.report')}
             onClick={async () => {
               await reportError(error);
@@ -33,7 +33,7 @@ export function TabError({ error }: { error: unknown }) {
         )}
         <Button
           type="settings"
-          icon={<MdRefresh />}
+          icon={<RefreshCwIcon />}
           label={t('app.tab_error.refresh')}
           onClick={() => window.location.reload()}
         />

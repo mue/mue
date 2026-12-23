@@ -29,5 +29,7 @@ describe('isValidUrl', () => {
     expect(isValidUrl('http://example.org')).toBe(true);
     expect(isValidUrl('example.org')).toBe(false);
     expect(isValidUrl('ftp://example.org')).toBe(false);
+    expect(isValidUrl('see https://example.org')).toBe(false);
+    expect(isValidUrl('javascript:alert("https://example.org")')).toBe(false);
   });
 });

@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react';
 import {
-  MdCheck,
-  MdChecklist,
-  MdDelete,
-  MdOutlineDragIndicator,
-  MdPlaylistAdd,
-  MdPlaylistRemove,
-  MdPushPin,
-} from 'react-icons/md';
+  CheckIcon,
+  GripVerticalIcon,
+  ListChecksIcon,
+  ListPlusIcon,
+  ListXIcon,
+  PinIcon,
+  Trash2Icon,
+} from 'lucide-react';
 import { Sortable, useSortableItem } from '@/components/ui/sortable';
 import { cn } from 'cn';
 import { Textarea } from '@/components/settings/controls/textarea';
@@ -45,13 +45,13 @@ export function Todo() {
   };
 
   return (
-    <NavbarPopup icon={MdChecklist} label={t('navbar.widget.todo.title')} pinned={pinned}>
+    <NavbarPopup icon={ListChecksIcon} label={t('navbar.widget.todo.title')} pinned={pinned}>
       <div className="flex w-[223px] flex-col gap-[15px]">
-        <PopupTitle icon={MdChecklist}>{t('navbar.widget.todo.title')}</PopupTitle>
+        <PopupTitle icon={ListChecksIcon}>{t('navbar.widget.todo.title')}</PopupTitle>
         <div className="flex gap-2.5">
           <Hint label={t('navbar.widget.todo.pin')}>
             <button className={popupButton} onClick={pin}>
-              <MdPushPin />
+              <PinIcon />
             </button>
           </Hint>
           <Hint label={t('common.actions.add')}>
@@ -59,7 +59,7 @@ export function Todo() {
               className={popupButton}
               onClick={() => update([...todo, { value: '', done: false }])}
             >
-              <MdPlaylistAdd />
+              <ListPlusIcon />
             </button>
           </Hint>
         </div>
@@ -67,7 +67,7 @@ export function Todo() {
           {todo.length === 0 ? (
             <div className="grid h-[200px] place-items-center">
               <div className={emptyNewMessage}>
-                <MdPlaylistRemove />
+                <ListXIcon />
                 <span className="title">{t('navbar.widget.todo.empty')}</span>
                 <span className="subtitle">{t('message.settings.empty.description')}</span>
               </div>
@@ -101,7 +101,7 @@ export function Todo() {
                             )
                           }
                         >
-                          {item.done && <MdCheck className="text-[14px]" />}
+                          {item.done && <CheckIcon className="text-[14px]" />}
                         </button>
                         <Textarea
                           className={cn(
@@ -122,14 +122,14 @@ export function Todo() {
                         />
                         <Hint label={t('common.actions.remove')}>
                           <span>
-                            <MdDelete
+                            <Trash2Icon
                               className={rowIcon}
                               onClick={() => update(todo.filter((_, i) => i !== index))}
                             />
                           </span>
                         </Hint>
                         <div className="todo-drag-handle" {...handle}>
-                          <MdOutlineDragIndicator className={rowIcon} />
+                          <GripVerticalIcon className={rowIcon} />
                         </div>
                       </div>
                     )}

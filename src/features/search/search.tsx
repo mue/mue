@@ -1,5 +1,5 @@
 import { useEffect, useRef, type FormEvent, type ReactNode } from 'react';
-import { MdMic, MdSearch } from 'react-icons/md';
+import { MicIcon, SearchIcon } from 'lucide-react';
 import { browser } from 'wxt/browser';
 
 import { postEvent } from '@/features/stats/api/stats';
@@ -91,7 +91,7 @@ export function Search({ preview = false }: { preview?: boolean }) {
               className={buttonClass}
               onClick={startVoiceSearch}
             >
-              <MdMic />
+              <MicIcon />
             </IconButton>
           )}
         </div>
@@ -103,7 +103,7 @@ export function Search({ preview = false }: { preview?: boolean }) {
               className={buttonClass}
               type="submit"
             >
-              <MdSearch />
+              <SearchIcon />
             </IconButton>
           </div>
           <input
@@ -118,5 +118,3 @@ export function Search({ preview = false }: { preview?: boolean }) {
     </div>
   );
 }
-
-export default Search;

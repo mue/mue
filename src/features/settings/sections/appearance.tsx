@@ -1,4 +1,4 @@
-import { MdAccessibility } from 'react-icons/md';
+import { AccessibilityIcon } from 'lucide-react';
 import { Checkbox } from '@/components/settings/controls/checkbox';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Radio } from '@/components/settings/controls/radio';
@@ -9,12 +9,7 @@ import { Section } from '@/components/settings/section';
 import { FontFamily, FontStyle, FontWeight } from '@/components/settings/widget-appearance';
 import { useT } from '@/lib/i18n';
 import values from '@/config/slider-values.json';
-
-type Props = {
-  currentSubSection?: string | null;
-  onSubSectionChange: (subSection: string | null, sectionName: string) => void;
-  sectionName: string;
-};
+import type { SectionProps } from '@/features/settings/settings';
 
 function FontOptions({ type }: { type: 'widget' | 'settings' }) {
   const t = useT();
@@ -33,7 +28,11 @@ function FontOptions({ type }: { type: 'widget' | 'settings' }) {
   );
 }
 
-export function AppearanceOptions({ currentSubSection, onSubSectionChange, sectionName }: Props) {
+export function AppearanceOptions({
+  currentSubSection,
+  onSubSectionChange,
+  sectionName,
+}: SectionProps) {
   const t = useT();
 
   if (currentSubSection === 'accessibility') {
@@ -92,7 +91,7 @@ export function AppearanceOptions({ currentSubSection, onSubSectionChange, secti
       <Section
         title={t('settings.appearance.accessibility.title')}
         subtitle={t('settings.appearance.accessibility.description')}
-        icon={<MdAccessibility />}
+        icon={<AccessibilityIcon />}
         onClick={() => onSubSectionChange('accessibility', sectionName)}
       />
       <Row>
@@ -131,5 +130,3 @@ export function AppearanceOptions({ currentSubSection, onSubSectionChange, secti
     </>
   );
 }
-
-export default AppearanceOptions;

@@ -1,4 +1,4 @@
-import { MdContentCopy, MdIosShare, MdStar, MdStarBorder } from 'react-icons/md';
+import { CopyIcon, ShareIcon, StarIcon } from 'lucide-react';
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
@@ -27,14 +27,14 @@ export function QuoteButtons({ onCopy, onFavourite, onShare, favourited }: Quote
       {copy && (
         <Hint label={t('quote.widget.copy')}>
           <button className={button} onClick={onCopy} aria-label={t('quote.widget.copy')}>
-            <MdContentCopy className="copyButton" />
+            <CopyIcon className="copyButton" />
           </button>
         </Hint>
       )}
       {share && (
         <Hint label={t('quote.widget.share')}>
           <button className={button} onClick={onShare} aria-label={t('quote.widget.share')}>
-            <MdIosShare className="copyButton" />
+            <ShareIcon className="copyButton" />
           </button>
         </Hint>
       )}
@@ -42,9 +42,9 @@ export function QuoteButtons({ onCopy, onFavourite, onShare, favourited }: Quote
         <Hint label={favouriteLabel}>
           <button className={button} onClick={onFavourite} aria-label={favouriteLabel}>
             {favourited ? (
-              <MdStar className="copyButton" />
+              <StarIcon fill="currentColor" className="copyButton" />
             ) : (
-              <MdStarBorder className="copyButton" />
+              <StarIcon className="copyButton" />
             )}
           </button>
         </Hint>

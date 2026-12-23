@@ -1,3 +1,4 @@
+import { fetchJSON } from '@/lib/query';
 import { createPersistedStore } from '@/lib/storage/persisted';
 
 export type WikidataAuthor = {
@@ -25,7 +26,7 @@ const RANK_ORDER: Record<string, number> = { preferred: 0, normal: 1, deprecated
 
 async function query(api: string, params: Record<string, string>) {
   const search = new URLSearchParams({ ...params, format: 'json', origin: '*' });
-  return (await fetch(`${api}?${search}`)).json();
+  return fetchJSON<any>(`${api}?${search}`);
 }
 
 const label = (labels: Labels | undefined, language: string) =>

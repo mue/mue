@@ -1,4 +1,4 @@
-import { MdOutlineApps, MdPlaylistRemove } from 'react-icons/md';
+import { LayoutGridIcon, ListXIcon } from 'lucide-react';
 import { SmartIcon } from '@/components/ui/smart-icon';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
@@ -14,9 +14,9 @@ export function Apps() {
   const pinned = useSetting('navbar.apps.pinned');
 
   return (
-    <NavbarPopup icon={MdOutlineApps} label={t('navbar.widget.apps.title')} pinned={pinned}>
+    <NavbarPopup icon={LayoutGridIcon} label={t('navbar.widget.apps.title')} pinned={pinned}>
       <div className="flex w-[223px] flex-col gap-[15px]">
-        <PopupTitle icon={MdOutlineApps}>{t('navbar.widget.apps.title')}</PopupTitle>
+        <PopupTitle icon={LayoutGridIcon}>{t('navbar.widget.apps.title')}</PopupTitle>
       </div>
       {apps.length > 0 ? (
         <div className="grid max-h-[35rem] auto-rows-[100px] grid-cols-[repeat(3,auto)] place-items-center gap-2.5 overflow-y-auto rounded-[0.8em] bg-modal-secondary p-[1.2em]">
@@ -40,7 +40,7 @@ export function Apps() {
       ) : (
         <div className="grid h-[200px] place-items-center">
           <div className={emptyNewMessage}>
-            <MdPlaylistRemove />
+            <ListXIcon />
             <span className="title">{t('navbar.widget.apps.empty')}</span>
           </div>
         </div>

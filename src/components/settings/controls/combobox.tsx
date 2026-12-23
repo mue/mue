@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from 'react';
 import { Command } from 'cmdk';
-import { MdExpandMore } from 'react-icons/md';
+import { ChevronDownIcon } from 'lucide-react';
 import { Popover } from 'radix-ui';
 import { cn } from 'cn';
 import { useT } from '@/lib/i18n';
@@ -47,7 +47,7 @@ export function Combobox({
       )}
     >
       <span className="flex-1 truncate">{text}</span>
-      <MdExpandMore className={menuChevron} />
+      <ChevronDownIcon className={menuChevron} />
     </Popover.Trigger>
   );
 

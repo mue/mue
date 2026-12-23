@@ -1,6 +1,6 @@
-import { MdAdd, MdCancel, MdExplore, MdOutlineFormatQuote } from 'react-icons/md';
-import { useNavigate } from 'react-router';
-import { toast } from 'react-toastify';
+import { CircleXIcon, CompassIcon, PlusIcon, QuoteIcon } from 'lucide-react';
+import { navigate } from 'wouter/use-hash-location';
+import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Textarea } from '@/components/settings/controls/textarea';
@@ -23,7 +23,7 @@ const field =
 function AddQuoteButton({ onClick }: { onClick: () => void }) {
   const t = useT();
   return (
-    <Button type="settings" onClick={onClick} icon={<MdAdd />} label={t('quote.settings.add')} />
+    <Button type="settings" onClick={onClick} icon={<PlusIcon />} label={t('quote.settings.add')} />
   );
 }
 
@@ -70,7 +70,7 @@ function CustomQuotes() {
               <div className="flex w-full flex-col gap-5 pe-[50px]">
                 <div className="flex items-center justify-between">
                   <span className="flex items-center gap-2 text-[0.75rem] font-semibold tracking-[0.8px] text-glass-foreground uppercase opacity-70">
-                    <MdOutlineFormatQuote className="text-[1rem] opacity-60" />
+                    <QuoteIcon className="text-[1rem] opacity-60" />
                     {t('quote.settings.title')}
                   </span>
                   <button
@@ -81,7 +81,7 @@ function CustomQuotes() {
                     aria-label={t('common.actions.remove')}
                     className="flex cursor-pointer items-center justify-center rounded-[8px] border border-solid border-black/10 bg-modal-active p-2 text-[1.2rem] text-glass-foreground opacity-70 transition-all duration-200 group-hover:opacity-100 hover:scale-105 hover:border-[rgb(255_100_100/30%)] hover:bg-[rgb(255_100_100/15%)] hover:text-[rgb(255_100_100/90%)] active:scale-95 dark:border-white/10"
                   >
-                    <MdCancel />
+                    <CircleXIcon />
                   </button>
                 </div>
                 <div className="flex w-full flex-col gap-2">
@@ -111,7 +111,7 @@ function CustomQuotes() {
         </div>
       ) : (
         <EmptyState
-          icon={<MdOutlineFormatQuote />}
+          icon={<QuoteIcon />}
           title={t('quote.settings.empty')}
           description={t('message.settings.empty.description')}
         >
@@ -124,7 +124,6 @@ function CustomQuotes() {
 
 function QuotePacks() {
   const t = useT();
-  const navigate = useNavigate();
   const quotePacks = useQuotePacks();
   const totalQuotes = quotePacks.reduce((total, pack) => total + (pack.quotes?.length || 0), 0);
 
@@ -156,7 +155,7 @@ function QuotePacks() {
           <Button
             type="settings"
             onClick={() => navigate('/discover/quote_packs')}
-            icon={<MdExplore />}
+            icon={<CompassIcon />}
             label={t('quote.settings.get_more')}
           />
         </Action>

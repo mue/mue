@@ -1,5 +1,5 @@
-import { MdAssignment, MdContentCopy, MdDownload, MdPushPin } from 'react-icons/md';
-import { toast } from 'react-toastify';
+import { ClipboardListIcon, CopyIcon, DownloadIcon, PinIcon } from 'lucide-react';
+import { toast } from 'sonner';
 import { Textarea } from '@/components/settings/controls/textarea';
 import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
@@ -31,23 +31,23 @@ export function Notes() {
   };
 
   return (
-    <NavbarPopup icon={MdAssignment} label={t('navbar.widget.notes.title')} pinned={pinned}>
+    <NavbarPopup icon={ClipboardListIcon} label={t('navbar.widget.notes.title')} pinned={pinned}>
       <div className="flex flex-col gap-[15px]">
-        <PopupTitle icon={MdAssignment}>{t('navbar.widget.notes.title')}</PopupTitle>
+        <PopupTitle icon={ClipboardListIcon}>{t('navbar.widget.notes.title')}</PopupTitle>
         <div className="flex gap-2.5">
           <Hint label={t('navbar.widget.todo.pin')}>
             <button className={popupButton} onClick={pin}>
-              <MdPushPin />
+              <PinIcon />
             </button>
           </Hint>
           <Hint label={t('quote.widget.copy')}>
             <button className={popupButton} onClick={copy} disabled={!notes}>
-              <MdContentCopy />
+              <CopyIcon />
             </button>
           </Hint>
           <Hint label={t('background.widget.download')}>
             <button className={popupButton} onClick={download} disabled={!notes}>
-              <MdDownload />
+              <DownloadIcon />
             </button>
           </Hint>
         </div>

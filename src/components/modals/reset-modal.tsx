@@ -1,4 +1,4 @@
-import { MdRestartAlt } from 'react-icons/md';
+import { RotateCcwIcon } from 'lucide-react';
 import { ConfirmModal } from '@/components/modals/confirm-modal';
 import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
@@ -24,12 +24,10 @@ export function ResetModal({ modalClose }: { modalClose: () => void }) {
       title={t('settings.advanced.reset.title')}
       question={t('settings.advanced.reset.question')}
       description={t('settings.advanced.reset.information')}
-      icon={<MdRestartAlt />}
+      icon={<RotateCcwIcon />}
       label={t('common.actions.reset')}
       onConfirm={reset}
       modalClose={modalClose}
     />
   );
 }
-
-export default ResetModal;

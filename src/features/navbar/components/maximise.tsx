@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { MdCropFree } from 'react-icons/md';
+import { MaximizeIcon } from 'lucide-react';
 import { postEvent } from '@/features/stats/api/stats';
 import { useT } from '@/lib/i18n';
 import { getSetting } from '@/lib/settings';
@@ -40,7 +40,7 @@ export function Maximise() {
 
   return (
     <NavbarButton label={t('navbar.widget.maximise')} onClick={toggle}>
-      <MdCropFree className="topicons" />
+      <MaximizeIcon className="topicons" />
     </NavbarButton>
   );
 }

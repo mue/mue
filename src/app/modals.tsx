@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router';
+import { navigate } from 'wouter/use-hash-location';
 import { Modal } from '@/components/ui/modal';
 import { Dialog } from 'radix-ui';
 import { postEvent } from '@/features/stats/api/stats';
@@ -7,7 +7,7 @@ import { useT } from '@/lib/i18n';
 import { shouldAutoOpenModal } from '@/lib/deep-linking';
 import { Preview } from '@/features/welcome/preview';
 import { Navbar } from '@/features/navbar/navbar';
-import { useRouterBridge } from '@/app/router/router-bridge';
+import { useDeepLink } from '@/app/router';
 import { hideReminder, requestNewBackground, setWelcomeStatus } from '@/lib/ui';
 import { getAppState, setAppState } from '@/lib/app-state';
 
@@ -37,9 +37,7 @@ const editingText = (target: EventTarget | null) =>
 
 export function Modals() {
   const t = useT();
-  const location = useLocation();
-  const navigate = useNavigate();
-  const { deepLinkData } = useRouterBridge();
+  const deepLinkData = useDeepLink();
 
   const [mainModal, setMainModal] = useState(false);
 
@@ -51,7 +49,7 @@ export function Modals() {
   const [preview, setPreview] = useState(false);
   const [closing, setClosing] = useState(false);
 
-  const routed = location.pathname !== '/';
+  const routed = deepLinkData !== null;
   const linkedTab = deepLinkData?.tab;
 
   useEffect(() => {
@@ -86,7 +84,7 @@ export function Modals() {
     }
 
     if (!shouldAutoOpenModal() && !skipIntro) hideReminder();
-  }, [navigate]);
+  }, []);
 
   const closeWelcome = () => {
     setAppState({ showWelcome: false });
@@ -166,5 +164,3 @@ export function Modals() {
     </>
   );
 }
-
-export default Modals;

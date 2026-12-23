@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { MdArrowDownward, MdArrowUpward } from 'react-icons/md';
+import { ArrowDownIcon, ArrowUpIcon } from 'lucide-react';
 import { useT } from '@/lib/i18n';
 import { getSessions, type Session } from '@/features/stats/api/event-log';
 
@@ -11,7 +11,7 @@ const COLUMNS = [
 ] as const;
 type Column = (typeof COLUMNS)[number][0];
 
-export function formatDuration(ms: number) {
+function formatDuration(ms: number) {
   const seconds = Math.floor(ms / 1000);
   const minutes = Math.floor(seconds / 60);
   const hours = Math.floor(minutes / 60);
@@ -75,9 +75,9 @@ export function Sessions({ refresh }: { refresh: unknown }) {
                     {t(`stats.settings.sessions.${label}`)}
                     {sort.column === column &&
                       (sort.ascending ? (
-                        <MdArrowUpward aria-hidden />
+                        <ArrowUpIcon aria-hidden />
                       ) : (
-                        <MdArrowDownward aria-hidden />
+                        <ArrowDownIcon aria-hidden />
                       ))}
                   </button>
                 </th>

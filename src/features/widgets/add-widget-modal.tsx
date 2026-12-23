@@ -1,18 +1,11 @@
 import { useState } from 'react';
-import { MdCheck, MdClose, MdWidgets } from 'react-icons/md';
+import { BlocksIcon, CheckIcon } from 'lucide-react';
 import { cn } from 'cn';
 import { Button } from '@/components/ui/button';
-import { Hint } from '@/components/ui/hint';
+import { ModalHeader } from '@/components/ui/modal-header';
 import { useT } from '@/lib/i18n';
 import type { CustomWidget } from '@/features/widgets/custom-widget-list';
-import {
-  addModal,
-  addModalBody,
-  addModalFooter,
-  closeButton,
-  modalHeader,
-  titleStyle,
-} from '@/components/classes';
+import { addModal, addModalBody, addModalClose, addModalFooter } from '@/components/classes';
 
 export const POSITION_KEYS = {
   center: 'center',
@@ -45,26 +38,11 @@ export function AddWidgetModal({ error, editing, onSave, onClose }: Props) {
 
   return (
     <div className={cn(addModal, 'w-[600px] max-w-[90vw]')}>
-      <div className={modalHeader}>
-        <span className={titleStyle}>
-          {editing ? t('widgets.settings.edit') : t('widgets.settings.new')}
-        </span>
-        <Hint label={t('common.actions.close')}>
-          <div className="relative grid">
-            <button
-              type="button"
-              className={cn(
-                closeButton,
-                'float-none! grid! h-auto! bg-transparent! p-[15px]! shadow-none!',
-              )}
-              onClick={onClose}
-              aria-label={t('common.actions.close')}
-            >
-              <MdClose />
-            </button>
-          </div>
-        </Hint>
-      </div>
+      <ModalHeader
+        title={editing ? t('widgets.settings.edit') : t('widgets.settings.new')}
+        onClose={onClose}
+        buttonClassName={addModalClose}
+      />
       <div className={addModalBody}>
         <div className="col-span-2 flex flex-col gap-2">
           <input
@@ -116,7 +94,7 @@ export function AddWidgetModal({ error, editing, onSave, onClose }: Props) {
                 renderAbove && 'border-[#ff5c25] bg-[#ff5c25]',
               )}
             >
-              {renderAbove && <MdCheck />}
+              {renderAbove && <CheckIcon />}
             </span>
           </label>
         </div>
@@ -126,7 +104,7 @@ export function AddWidgetModal({ error, editing, onSave, onClose }: Props) {
         <Button
           type="settings"
           onClick={() => onSave({ name, url, position, renderAbove })}
-          icon={<MdWidgets />}
+          icon={<BlocksIcon />}
           label={editing ? t('widgets.settings.edit') : t('widgets.settings.add')}
         />
       </div>

@@ -1,5 +1,5 @@
 import type { ChangeEvent } from 'react';
-import { toast } from 'react-toastify';
+import { toast } from 'sonner';
 import { cn } from 'cn';
 import { useT } from '@/lib/i18n';
 import { ResetLink } from '@/components/settings/controls/reset-link';
@@ -85,5 +85,3 @@ export function Text({
     </div>
   );
 }
-
-export default Text;

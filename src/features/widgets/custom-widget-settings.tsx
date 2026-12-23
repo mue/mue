@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { MdWidgets } from 'react-icons/md';
+import { BlocksIcon } from 'lucide-react';
 import { Modal } from '@/components/ui/modal';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -84,7 +84,7 @@ export function CustomWidgetSettings() {
     <Button
       type="settings"
       onClick={() => setOpen(true)}
-      icon={<MdWidgets />}
+      icon={<BlocksIcon />}
       label={t('widgets.settings.add')}
     />
   );
@@ -97,7 +97,7 @@ export function CustomWidgetSettings() {
       </Row>
       {widgets.length === 0 ? (
         <EmptyState
-          icon={<MdWidgets />}
+          icon={<BlocksIcon />}
           title={t('widgets.settings.empty.title')}
           description={t('widgets.settings.empty.description')}
         >

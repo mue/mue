@@ -6,8 +6,8 @@ import {
   type MouseEvent,
   type ReactNode,
 } from 'react';
-import { MdEdit } from 'react-icons/md';
-import { toast } from 'react-toastify';
+import { PencilIcon } from 'lucide-react';
+import { toast } from 'sonner';
 import { useT } from '@/lib/i18n';
 import { ResetLink } from '@/components/settings/controls/reset-link';
 import {
@@ -123,7 +123,7 @@ export function Slider({
             className="appearance-none border-0 bg-transparent p-0 text-[1rem] font-semibold text-glass-foreground outline-none [appearance:textfield] [font-family:inherit] disabled:cursor-not-allowed [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
           />
           {!disabled && (
-            <MdEdit
+            <PencilIcon
               aria-hidden
               className="text-[14px] text-glass-muted opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100"
             />
@@ -179,5 +179,3 @@ export function Slider({
     </div>
   );
 }
-
-export default Slider;

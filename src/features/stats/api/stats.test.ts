@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
 
 const toast = vi.hoisted(() => ({ info: vi.fn() }));
-vi.mock('react-toastify', () => ({ toast }));
+vi.mock('sonner', () => ({ toast }));
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 

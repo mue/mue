@@ -1,15 +1,11 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { useDropzone } from 'react-dropzone';
-import {
-  MdAddPhotoAlternate,
-  MdFolder,
-  MdOutlineAddLink,
-  MdOutlineFileUpload,
-} from 'react-icons/md';
+import { FolderIcon, ImagePlusIcon, Link2Icon, UploadIcon } from 'lucide-react';
 import { Modal } from '@/components/ui/modal';
-import { toast } from 'react-toastify';
+import { toast } from 'sonner';
 import { cn } from 'cn';
 import { Button } from '@/components/ui/button';
+import { EmptyState } from '@/components/ui/empty-state';
 import { Checkbox } from '@/components/settings/controls/checkbox';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { useT } from '@/lib/i18n';
@@ -30,7 +26,7 @@ import { CustomBackgroundCard } from '@/features/background/options/custom-backg
 import { CustomSelectionBar } from '@/features/background/options/custom-selection-bar';
 import { CustomURLModal } from '@/features/background/options/custom-url-modal';
 import { FolderTaggingModal } from '@/features/background/options/folder-tagging-modal';
-import { emptyNewMessage, subtitleStyle, titleStyle } from '@/components/classes';
+import { subtitleStyle, titleStyle } from '@/components/classes';
 import { requestNewBackground } from '@/lib/ui';
 
 const accept = {
@@ -266,7 +262,7 @@ export function CustomSettings() {
         <input {...getInputProps()} />
         <div className="sticky top-[-20px] z-90 flex items-center justify-between bg-background pt-[25px] pb-[15px]">
           <div className="flex items-center gap-5 [&>svg]:text-[30px] [&>svg]:text-glass-muted">
-            <MdAddPhotoAlternate />
+            <ImagePlusIcon />
             <div className="flex flex-col">
               <span className={titleStyle}>{t('background.settings.source.custom.title')}</span>
               <span className={subtitleStyle}>
@@ -278,13 +274,13 @@ export function CustomSettings() {
             <Button
               type="settings"
               onClick={openPicker}
-              icon={<MdOutlineFileUpload />}
+              icon={<UploadIcon />}
               label={t('background.settings.source.upload')}
             />
             <Button
               type="settings"
               onClick={() => setAdding(true)}
-              icon={<MdOutlineAddLink />}
+              icon={<Link2Icon />}
               label={t('background.settings.source.add_url')}
             />
           </div>
@@ -336,25 +332,21 @@ export function CustomSettings() {
               })}
             </div>
           ) : (
-            <div className="flex h-[400px] items-center justify-center px-5 py-[60px] [&_button]:px-5">
-              <div className={emptyNewMessage}>
-                <MdAddPhotoAlternate />
-                <span className="text-[18px] font-medium text-glass-foreground">
-                  {t('background.settings.source.drop_to_upload')}
-                </span>
-                <span className="text-[14px] text-glass-muted">
-                  {t('background.settings.source.formats', {
-                    list: 'jpeg, png, webp, webm, gif, mp4, webm, ogg',
-                  })}
-                </span>
-                <Button
-                  type="settings"
-                  onClick={openPicker}
-                  icon={<MdFolder />}
-                  label={t('background.settings.source.select')}
-                />
-              </div>
-            </div>
+            <EmptyState
+              className="px-5 py-[60px]"
+              icon={<ImagePlusIcon />}
+              title={t('background.settings.source.drop_to_upload')}
+              description={t('background.settings.source.formats', {
+                list: 'jpeg, png, webp, webm, gif, mp4, webm, ogg',
+              })}
+            >
+              <Button
+                type="settings"
+                onClick={openPicker}
+                icon={<FolderIcon />}
+                label={t('background.settings.source.select')}
+              />
+            </EmptyState>
           )}
         </div>
       </div>
@@ -391,5 +383,3 @@ export function CustomSettings() {
     </>
   );
 }
-
-export default CustomSettings;

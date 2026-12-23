@@ -1,4 +1,4 @@
-import { toast } from 'react-toastify';
+import { toast } from 'sonner';
 import { t } from '@/lib/i18n';
 import { getAppState } from '@/lib/app-state';
 import { statsStore, type StatsData } from '@/features/stats/api/store';

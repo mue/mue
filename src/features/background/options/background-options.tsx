@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import { useStore } from 'zustand';
-import { MdOutlineAutoAwesome, MdPhotoLibrary } from 'react-icons/md';
-import { useNavigate } from 'react-router';
-import { toast } from 'react-toastify';
+import { ImagesIcon, SparklesIcon } from 'lucide-react';
+import { navigate } from 'wouter/use-hash-location';
+import { toast } from 'sonner';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Header } from '@/components/settings/header';
 import { Section } from '@/components/settings/section';
@@ -21,18 +21,16 @@ import {
   SourceSection,
   type PhotoPack,
 } from '@/features/background/options/sections/source-section';
+import type { SectionProps } from '@/features/settings/settings';
 
 const generated = ['colour', 'random_colour', 'random_gradient'];
 
-type Props = {
-  currentSubSection?: string | null;
-  onSubSectionChange: (subSection: string | null, sectionName: string) => void;
-  sectionName: string;
-};
-
-export function BackgroundOptions({ currentSubSection, onSubSectionChange, sectionName }: Props) {
+export function BackgroundOptions({
+  currentSubSection,
+  onSubSectionChange,
+  sectionName,
+}: SectionProps) {
   const t = useT();
-  const navigate = useNavigate();
   const backgroundType = useSetting('background.type');
   const packCache = useStore(backgroundState, (state) => state.packCache);
   const packs = useInstalled().filter((item) => item.type === 'photos') as PhotoPack[];
@@ -113,7 +111,7 @@ export function BackgroundOptions({ currentSubSection, onSubSectionChange, secti
         element="#backgroundImage"
       />
       <Section
-        icon={<MdPhotoLibrary />}
+        icon={<ImagesIcon />}
         title={t('background.settings.source.title')}
         subtitle={t('background.settings.source.description')}
         onClick={() => onSubSectionChange('source', sectionName)}
@@ -128,7 +126,7 @@ export function BackgroundOptions({ currentSubSection, onSubSectionChange, secti
       {showEffects && (
         <>
           <Section
-            icon={<MdOutlineAutoAwesome />}
+            icon={<SparklesIcon />}
             title={t('background.settings.effects.title')}
             subtitle={t('background.settings.effects.description')}
             onClick={() => onSubSectionChange('effects', sectionName)}
@@ -139,5 +137,3 @@ export function BackgroundOptions({ currentSubSection, onSubSectionChange, secti
     </>
   );
 }
-
-export default BackgroundOptions;

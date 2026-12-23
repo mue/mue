@@ -1,14 +1,6 @@
-import { MdClose } from 'react-icons/md';
-import { Hint } from '@/components/ui/hint';
+import { ModalHeader } from '@/components/ui/modal-header';
 import { useT } from '@/lib/i18n';
-import { cn } from 'cn';
-import {
-  closeButton,
-  modalHeader,
-  smallModal,
-  subtitleStyle,
-  titleStyle,
-} from '@/components/classes';
+import { smallModal, subtitleStyle } from '@/components/classes';
 
 export function SideloadFailedModal({
   modalClose,
@@ -18,27 +10,12 @@ export function SideloadFailedModal({
   reason: string;
 }) {
   const t = useT();
-  const cancel = t('common.actions.cancel');
 
   return (
     <div className={smallModal}>
-      <div className={modalHeader}>
-        <span className={titleStyle}>{t('app.tab_error.title')}</span>
-        <Hint label={cancel}>
-          <button
-            type="button"
-            className={cn(closeButton, 'border-0 bg-transparent text-inherit [font:inherit]')}
-            onClick={modalClose}
-            aria-label={cancel}
-          >
-            <MdClose />
-          </button>
-        </Hint>
-      </div>
+      <ModalHeader title={t('app.tab_error.title')} onClose={modalClose} />
       <span>{t('marketplace.library.sideload.failed')}</span>
       <span className={subtitleStyle}>{reason}</span>
     </div>
   );
 }
-
-export default SideloadFailedModal;

@@ -1,6 +1,6 @@
 import { useState, type MouseEvent } from 'react';
 import { Modal } from '@/components/ui/modal';
-import { MdAddLink } from 'react-icons/md';
+import { Link2Icon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { AddModal } from '@/components/modals/add-modal';
 import { Action, Content, Row } from '@/components/settings/settings-item';
@@ -81,7 +81,7 @@ export function AppsOptions({ appsEnabled }: { appsEnabled: boolean }) {
           <Button
             type="settings"
             onClick={() => setAdding(true)}
-            icon={<MdAddLink />}
+            icon={<Link2Icon />}
             label={t('quicklinks.settings.add_link')}
           />
         </Action>
@@ -114,5 +114,3 @@ export function AppsOptions({ appsEnabled }: { appsEnabled: boolean }) {
     </>
   );
 }
-
-export default AppsOptions;

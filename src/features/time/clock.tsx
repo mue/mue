@@ -1,7 +1,6 @@
 import { Suspense, lazy } from 'react';
-import { useAlignedNow } from '@/hooks/use-aligned-now';
+import { useZonedNow } from '@/hooks/use-zoned-now';
 import { useSetting } from '@/lib/settings';
-import { convertTimezone } from '@/utils/date';
 import { clockParts, clockText, dayPercentage } from '@/features/time/format';
 
 const AnalogClock = lazy(() => import('@/features/time/components/analog-clock'));
@@ -9,7 +8,6 @@ const AnalogClock = lazy(() => import('@/features/time/components/analog-clock')
 export function Clock({ preview = false }: { preview?: boolean }) {
   const enabled = useSetting('time.enabled');
   const type = useSetting('time.type');
-  const timezone = useSetting('app.timezone');
   const zoom = useSetting('time.zoom');
   const settings = {
     timeformat: useSetting('time.format'),
@@ -21,8 +19,7 @@ export function Clock({ preview = false }: { preview?: boolean }) {
     minute: useSetting('time.verticalColours.minute'),
     second: useSetting('time.verticalColours.second'),
   };
-  const local = useAlignedNow(settings.seconds || type === 'analogue' ? 1000 : 60_000);
-  const now = timezone && timezone !== 'auto' ? convertTimezone(local, timezone) : local;
+  const now = useZonedNow(settings.seconds || type === 'analogue' ? 1000 : 60_000);
 
   if (!enabled && !preview) return null;
 
@@ -64,5 +61,3 @@ export function Clock({ preview = false }: { preview?: boolean }) {
     </span>
   );
 }
-
-export default Clock;

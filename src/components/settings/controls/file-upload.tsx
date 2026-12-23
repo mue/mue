@@ -15,5 +15,3 @@ export function FileUpload({ id, accept, onLoad }: Props) {
     />
   );
 }
-
-export default FileUpload;

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { MdRefresh } from 'react-icons/md';
+import { RefreshCwIcon } from 'lucide-react';
 import { cn } from 'cn';
 import { useT } from '@/lib/i18n';
 
@@ -32,7 +32,7 @@ export function ResetLink({ onReset, className }: { onReset: () => void; classNa
   const t = useT();
   return (
     <ActionLink
-      icon={<MdRefresh />}
+      icon={<RefreshCwIcon />}
       label={t('common.actions.reset')}
       onClick={onReset}
       className={className}

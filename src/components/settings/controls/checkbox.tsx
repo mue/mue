@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { MdCheck } from 'react-icons/md';
+import { CheckIcon } from 'lucide-react';
 import { cn } from 'cn';
 import { postEvent } from '@/features/stats/api/stats';
 import {
@@ -52,11 +52,9 @@ export function Checkbox({ name, text, element, onChange, disabled }: Props) {
         )}
       >
         {checked && (
-          <MdCheck className="animate-in text-[1.125rem]! text-white duration-300 ease-[cubic-bezier(0.68,-0.55,0.265,1.55)] zoom-in-0 fade-in-0" />
+          <CheckIcon className="animate-in text-[1.125rem]! text-white duration-300 ease-[cubic-bezier(0.68,-0.55,0.265,1.55)] zoom-in-0 fade-in-0" />
         )}
       </span>
     </label>
   );
 }
-
-export default Checkbox;

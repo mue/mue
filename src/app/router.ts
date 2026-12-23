@@ -1,4 +1,5 @@
-import { useLocation, useNavigate, useParams } from 'react-router';
+import { useHashLocation } from 'wouter/use-hash-location';
+import { TAB_TYPES } from '@/features/main-modal/tab-config';
 
 export type DeepLink = {
   tab: string;
@@ -10,9 +11,12 @@ export type DeepLink = {
   fromCollection?: boolean;
 } | null;
 
+const TABS: string[] = Object.values(TAB_TYPES);
+
 export function parseLocation(pathname: string): DeepLink {
-  const [tab, section, subSection, collectionItem] = pathname.split('/').filter(Boolean);
-  if (!tab) return null;
+  const [root, section, subSection, collectionItem] = pathname.split('/').filter(Boolean);
+  const tab = root === 'marketplace' ? TAB_TYPES.DISCOVER : root;
+  if (!tab || !TABS.includes(tab)) return null;
 
   const link: NonNullable<DeepLink> = {
     tab,
@@ -38,15 +42,7 @@ export function parseLocation(pathname: string): DeepLink {
   return { ...link, category: section || null };
 }
 
-export function useRouterBridge() {
-  const location = useLocation();
-  const navigate = useNavigate();
-  const params = useParams();
-
-  return { deepLinkData: parseLocation(location.pathname), navigate, location, params };
-}
-
-export function useRouterNavigation() {
-  const navigate = useNavigate();
-  return { navigate: (hash: string) => navigate(hash.startsWith('#') ? hash.slice(1) : hash) };
+export function useDeepLink() {
+  const [pathname] = useHashLocation();
+  return parseLocation(pathname);
 }

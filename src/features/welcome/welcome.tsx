@@ -1,5 +1,6 @@
 import { useState, type ChangeEvent } from 'react';
-import { FaDiscord, FaGithub, FaTwitter } from 'react-icons/fa';
+import { siDiscord, siGithub, siX } from 'simple-icons';
+import { BrandIcon } from '@/components/ui/brand-icon';
 import logo from '@/assets/icons/mue_about.png';
 import { Button } from '@/components/ui/button';
 import { DISCORD_SERVER, ORG_NAME, TWITTER_HANDLE } from '@/config/constants';
@@ -16,12 +17,12 @@ const continueStyle = {
 type Props = { modalClose: () => void; modalSkip: () => void };
 
 const links = [
-  [`https://discord.gg/${DISCORD_SERVER}`, FaDiscord, 'Discord'],
-  [`https://github.com/${ORG_NAME}`, FaGithub, 'GitHub'],
-  [`https://twitter.com/${TWITTER_HANDLE}`, FaTwitter, 'Twitter'],
+  [`https://discord.gg/${DISCORD_SERVER}`, siDiscord, 'Discord'],
+  [`https://github.com/${ORG_NAME}`, siGithub, 'GitHub'],
+  [`https://twitter.com/${TWITTER_HANDLE}`, siX, 'X'],
 ] as const;
 
-export function Welcome({ modalClose, modalSkip }: Props) {
+function Welcome({ modalClose, modalSkip }: Props) {
   const t = useT();
   const [name, setName] = useState('');
 
@@ -73,7 +74,7 @@ export function Welcome({ modalClose, modalSkip }: Props) {
       </div>
       <div className="absolute bottom-8 flex flex-col items-center gap-1 text-[1rem] font-light opacity-40">
         <div className="flex gap-2">
-          {links.map(([href, Icon, label]) => (
+          {links.map(([href, icon, label]) => (
             <a
               key={label}
               href={href}
@@ -82,7 +83,7 @@ export function Welcome({ modalClose, modalSkip }: Props) {
               aria-label={label}
               className="font-medium text-glass-foreground no-underline transition-all duration-200 hover:scale-110 hover:text-[#ff5c25]"
             >
-              <Icon />
+              <BrandIcon icon={icon} />
             </a>
           ))}
         </div>

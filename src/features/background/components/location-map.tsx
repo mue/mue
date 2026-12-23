@@ -6,8 +6,10 @@ import { OPENSTREETMAP_URL } from '@/config/constants';
 import { useT } from '@/lib/i18n';
 import { mapContainer, mapSection } from '@/features/background/components/map-classes';
 import { getSetting } from '@/lib/settings';
+import { fetchJSON } from '@/lib/query';
 
 type Theme = 'light' | 'dark';
+type NominatimResult = { address?: { country_code?: string }; boundingbox?: unknown };
 type Props = { latitude: number; longitude: number; compact?: boolean; crosshair?: boolean };
 
 const MAP_STYLES: Record<Theme, string> = {
@@ -76,10 +78,10 @@ async function fetchCountryBounds(latitude: number, longitude: number, signal: A
     addressdetails: '1',
   }).toString();
 
-  const response = await fetch(url.toString(), { signal, headers: { Accept: 'application/json' } });
-  if (!response.ok) return null;
-
-  const data = await response.json();
+  const data = await fetchJSON<NominatimResult>(url.toString(), {
+    signal,
+    headers: { Accept: 'application/json' },
+  });
   const country: string | undefined = data?.address?.country_code?.toUpperCase();
   if (country && countryBounds.has(country)) return countryBounds.get(country) ?? null;
 
@@ -119,7 +121,7 @@ function useCountryBounds(compact: boolean, latitude: number, longitude: number)
   return compact ? (data ?? null) : null;
 }
 
-export function LocationMap({ latitude, longitude, compact = false, crosshair = false }: Props) {
+function LocationMap({ latitude, longitude, compact = false, crosshair = false }: Props) {
   const t = useT();
   const container = useRef<HTMLDivElement>(null);
   const theme = useResolvedTheme();

@@ -1,5 +1,5 @@
-import { MdAdd, MdCancel, MdEventNote, MdRefresh } from 'react-icons/md';
-import { toast } from 'react-toastify';
+import { CalendarDaysIcon, CircleXIcon, PlusIcon, RefreshCwIcon } from 'lucide-react';
+import { toast } from 'sonner';
 import { cn } from 'cn';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/settings/controls/checkbox';
@@ -18,16 +18,15 @@ import { Greeting } from '@/features/greeting/greeting';
 import { EmptyState } from '@/components/ui/empty-state';
 import { ListCard } from '@/components/settings/list-card';
 import { AppearanceSection, WidgetAppearance } from '@/components/settings/widget-appearance';
+import type { SectionProps } from '@/features/settings/settings';
 
 type GreetingEvent = { id: string; name: string; month: number; date: number };
 
-type Props = {
-  currentSubSection?: string | null;
-  onSubSectionChange: (subSection: string | null, sectionName: string) => void;
-  sectionName: string;
-};
-
-export function GreetingOptions({ currentSubSection, onSubSectionChange, sectionName }: Props) {
+export function GreetingOptions({
+  currentSubSection,
+  onSubSectionChange,
+  sectionName,
+}: SectionProps) {
   const t = useT();
   const events = useSetting('greeting.customEvents') as GreetingEvent[];
   const eventsEnabled = useSetting('greeting.events');
@@ -44,7 +43,7 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
     );
 
   const addButton = (label: string) => (
-    <Button type="settings" onClick={addEvent} icon={<MdAdd />} label={label} />
+    <Button type="settings" onClick={addEvent} icon={<PlusIcon />} label={label} />
   );
 
   if (currentSubSection === 'events') {
@@ -105,7 +104,7 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
                     saveEvents(defaultEvents);
                     toast(t('toasts.reset'));
                   }}
-                  icon={<MdRefresh />}
+                  icon={<RefreshCwIcon />}
                   label={t('common.actions.reset')}
                 />
                 {addButton(t('common.actions.add'))}
@@ -116,7 +115,7 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
             {events.map((event, index) => (
               <ListCard
                 key={index}
-                icon={<MdEventNote />}
+                icon={<CalendarDaysIcon />}
                 label={t('greeting.settings.events.name')}
                 action={
                   <>
@@ -131,7 +130,7 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
                     <Button
                       type="settings"
                       onClick={() => saveEvents(events.filter((_, position) => position !== index))}
-                      icon={<MdCancel />}
+                      icon={<CircleXIcon />}
                       label={t('common.actions.remove')}
                     />
                   </>
@@ -149,7 +148,7 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
           </div>
           {events.length === 0 && (
             <EmptyState
-              icon={<MdEventNote />}
+              icon={<CalendarDaysIcon />}
               title={t('greeting.settings.events.empty.title')}
               description={t('greeting.settings.events.empty.description')}
             >
@@ -196,11 +195,9 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
           title={t('greeting.settings.events.title')}
           subtitle={t('greeting.settings.events.description')}
           onClick={() => onSubSectionChange('events', sectionName)}
-          icon={<MdEventNote />}
+          icon={<CalendarDaysIcon />}
         />
       </PreferencesWrapper>
     </>
   );
 }
-
-export default GreetingOptions;

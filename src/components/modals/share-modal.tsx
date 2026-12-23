@@ -1,14 +1,12 @@
 import type { ReactNode } from 'react';
-import { AiFillWechat } from 'react-icons/ai';
-import { FaFacebookF } from 'react-icons/fa';
-import { MdClose, MdContentCopy, MdEmail } from 'react-icons/md';
-import { SiTencentqq, SiX } from 'react-icons/si';
-import { toast } from 'react-toastify';
+import { CopyIcon, MailIcon } from 'lucide-react';
+import { siFacebook, siQq, siWechat, siX } from 'simple-icons';
+import { BrandIcon } from '@/components/ui/brand-icon';
+import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
-import { Hint } from '@/components/ui/hint';
+import { ModalHeader } from '@/components/ui/modal-header';
 import { useT } from '@/lib/i18n';
-import { cn } from 'cn';
-import { closeButton, modalHeader, modalInput, smallModal, titleStyle } from '@/components/classes';
+import { modalInput, smallModal } from '@/components/classes';
 
 type Props = { data: string; modalClose: () => void };
 
@@ -21,28 +19,35 @@ const kind = (data: string) => {
 export function ShareModal({ data, modalClose }: Props) {
   const t = useT();
   const name = t(`share.item_type.options.${kind(data)}`);
-  const close = t('welcome.buttons.close');
 
   const open = (url: string) => window.open(url, '_blank')?.focus();
 
   const targets: [ReactNode, 'twitter' | 'facebook' | 'email' | 'wechat' | 'qq', string][] = [
     [
-      <SiX key="x" />,
+      <BrandIcon icon={siX} key="x" />,
       'twitter',
       `https://x.com/intent/tweet?text=${t('share.twitter_message', { name })}: ${data}`,
     ],
-    [<FaFacebookF key="f" />, 'facebook', `https://www.facebook.com/sharer/sharer.php?u=${data}`],
     [
-      <MdEmail key="e" />,
+      <BrandIcon icon={siFacebook} key="f" />,
+      'facebook',
+      `https://www.facebook.com/sharer/sharer.php?u=${data}`,
+    ],
+    [
+      <MailIcon key="e" />,
       'email',
       `mailto:email@example.com?subject=${encodeURIComponent(t('share.email_subject'))}&body=${encodeURIComponent(t('share.email_body', { name, url: data }))}`,
     ],
     [
-      <AiFillWechat key="w" />,
+      <BrandIcon icon={siWechat} key="w" />,
       'wechat',
       `https://api.qrserver.com/v1/create-qr-code/?size=154x154&data=${data}`,
     ],
-    [<SiTencentqq key="q" />, 'qq', `https://connect.qq.com/widget/shareqq/index.html?url=${data}`],
+    [
+      <BrandIcon icon={siQq} key="q" />,
+      'qq',
+      `https://connect.qq.com/widget/shareqq/index.html?url=${data}`,
+    ],
   ];
 
   const copy = () => {
@@ -52,19 +57,7 @@ export function ShareModal({ data, modalClose }: Props) {
 
   return (
     <div className={smallModal}>
-      <div className={modalHeader}>
-        <span className={titleStyle}>{t('quote.widget.share')}</span>
-        <Hint label={close}>
-          <button
-            type="button"
-            className={cn(closeButton, 'border-0 bg-transparent text-inherit [font:inherit]')}
-            onClick={modalClose}
-            aria-label={close}
-          >
-            <MdClose />
-          </button>
-        </Hint>
-      </div>
+      <ModalHeader title={t('quote.widget.share')} onClose={modalClose} />
       <div className="flex justify-between gap-[15px] [&_button]:w-10">
         {targets.map(([icon, social, url]) => (
           <Button
@@ -80,7 +73,7 @@ export function ShareModal({ data, modalClose }: Props) {
         <input type="text" value={data} className={modalInput} readOnly />
         <Button
           type="icon"
-          icon={<MdContentCopy />}
+          icon={<CopyIcon />}
           onClick={copy}
           tooltipTitle={t('share.copy_link')}
         />
@@ -88,5 +81,3 @@ export function ShareModal({ data, modalClose }: Props) {
     </div>
   );
 }
-
-export default ShareModal;

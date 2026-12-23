@@ -46,5 +46,3 @@ export function Switch({ name, value, text, header, element, onChange, disabled 
     </div>
   );
 }
-
-export default Switch;

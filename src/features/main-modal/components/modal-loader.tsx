@@ -23,5 +23,3 @@ export function ModalLoader({ currentTab }: { currentTab: string }) {
     </div>
   );
 }
-
-export default ModalLoader;

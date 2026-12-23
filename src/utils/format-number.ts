@@ -1,5 +1,5 @@
 import { getSetting } from '@/lib/settings';
-export function getLocaleCode() {
+function getLocaleCode() {
   const language = getSetting('app.language');
 
   const numberingSystems: Record<string, string> = {

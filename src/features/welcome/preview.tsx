@@ -12,5 +12,3 @@ export function Preview({ setup }: { setup: () => void }) {
     </div>
   );
 }
-
-export default Preview;

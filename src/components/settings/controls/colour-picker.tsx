@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { toast } from 'react-toastify';
+import { toast } from 'sonner';
 import { useT } from '@/lib/i18n';
 import {
   fieldLabel,
@@ -83,5 +83,3 @@ export function ColourPicker({
     </div>
   );
 }
-
-export default ColourPicker;

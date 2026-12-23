@@ -1,4 +1,4 @@
-import { MdRefresh } from 'react-icons/md';
+import { RefreshCwIcon } from 'lucide-react';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import { NavbarButton } from '@/features/navbar/components/navbar-button';
@@ -37,7 +37,7 @@ export function Refresh() {
       subtitle={subtitle}
       onClick={() => refresh(option)}
     >
-      <MdRefresh className="refreshicon topicons" />
+      <RefreshCwIcon className="refreshicon topicons" />
     </NavbarButton>
   );
 }

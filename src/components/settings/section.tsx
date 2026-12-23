@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
+import { ChevronRightIcon } from 'lucide-react';
 import { subtitleStyle, titleStyle } from '@/components/classes';
 
 type Props = {
@@ -32,12 +32,10 @@ export function Section({ title, subtitle, icon, onClick, action, children }: Pr
         {action ?? (
           <>
             {children}
-            <MdOutlineKeyboardArrowRight />
+            <ChevronRightIcon />
           </>
         )}
       </div>
     </div>
   );
 }
-
-export default Section;

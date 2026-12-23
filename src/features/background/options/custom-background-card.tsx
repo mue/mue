@@ -1,5 +1,11 @@
-import { BiSolidFilm } from 'react-icons/bi';
-import { MdCancel, MdChevronLeft, MdChevronRight, MdImage, MdPersonalVideo } from 'react-icons/md';
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  CircleXIcon,
+  FilmIcon,
+  ImageIcon,
+  TvIcon,
+} from 'lucide-react';
 import { cn } from 'cn';
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
@@ -67,7 +73,7 @@ export function CustomBackgroundCard({
         )}
         {video && !bg.thumbnail ? (
           <div className="flex size-full items-center justify-center bg-modal">
-            <MdPersonalVideo className="text-[60px] text-glass-muted" />
+            <TvIcon className="text-[60px] text-glass-muted" />
           </div>
         ) : (
           <>
@@ -77,7 +83,7 @@ export function CustomBackgroundCard({
               loading="lazy"
               className="relative z-1 size-full object-cover"
             />
-            <div className={corner}>{video ? <BiSolidFilm /> : <MdImage />}</div>
+            <div className={corner}>{video ? <FilmIcon /> : <ImageIcon />}</div>
           </>
         )}
         <div
@@ -86,8 +92,8 @@ export function CustomBackgroundCard({
         >
           {(
             [
-              [-1, <MdChevronLeft key="icon" />, first, 'show_previous'],
-              [1, <MdChevronRight key="icon" />, last, 'show_next'],
+              [-1, <ChevronLeftIcon key="icon" />, first, 'show_previous'],
+              [1, <ChevronRightIcon key="icon" />, last, 'show_next'],
             ] as const
           ).map(([offset, icon, disabled, label]) => (
             <button
@@ -131,7 +137,7 @@ export function CustomBackgroundCard({
           }}
           className="absolute top-2 right-2 z-11 flex size-8 cursor-pointer items-center justify-center rounded-full border-0 bg-[rgb(255_71_87/90%)] text-white opacity-0 shadow-[0_2px_8px_rgb(0_0_0/30%)] transition-all duration-200 group-hover:opacity-100 group-has-checked:opacity-100 hover:scale-110 hover:bg-[rgb(255_71_87)] [&_svg]:text-[20px]"
         >
-          <MdCancel />
+          <CircleXIcon />
         </button>
       </Hint>
     </div>

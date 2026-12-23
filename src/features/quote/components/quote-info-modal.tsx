@@ -1,7 +1,13 @@
 import type { ReactNode } from 'react';
-import { HiMiniArrowUpRight } from 'react-icons/hi2';
-import { MdCategory, MdClose, MdPerson, MdSource, MdWarning } from 'react-icons/md';
-import { useNavigate } from 'react-router';
+import {
+  ArrowUpRightIcon,
+  FolderOpenIcon,
+  ShapesIcon,
+  TriangleAlertIcon,
+  UserIcon,
+  XIcon,
+} from 'lucide-react';
+import { navigate } from 'wouter/use-hash-location';
 import { Button } from '@/components/ui/button';
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
@@ -39,7 +45,6 @@ type Props = { modalClose: () => void; quoteData: QuoteData };
 
 export default function QuoteInfoModal({ modalClose, quoteData }: Props) {
   const t = useT();
-  const navigate = useNavigate();
   const quoteType = useSetting('quote.type');
   const offline = useSetting('app.offlineMode');
   const kind = offline
@@ -71,7 +76,7 @@ export default function QuoteInfoModal({ modalClose, quoteData }: Props) {
               aria-label={t('welcome.buttons.close')}
               className="grid cursor-pointer place-items-center rounded-[8px] border-0 bg-transparent p-2 text-inherit transition-[background] duration-200 hover:bg-modal-active [&_svg]:text-[1.5rem]"
             >
-              <MdClose />
+              <XIcon />
             </button>
           </div>
         </Hint>
@@ -80,7 +85,7 @@ export default function QuoteInfoModal({ modalClose, quoteData }: Props) {
         {(quoteData.authorimg || quoteData.authorOccupation) && (
           <div className="flex items-start gap-4 rounded-[8px] border border-solid border-[rgb(255_152_0/30%)] bg-[rgb(255_152_0/10%)] p-4">
             <div className="shrink-0 text-[1.5rem] text-[#ff9800]">
-              <MdWarning />
+              <TriangleAlertIcon />
             </div>
             <div className="flex-1 wrap-break-word">
               <p className="m-0 text-[0.9rem] leading-[1.5] text-glass-foreground">
@@ -90,15 +95,15 @@ export default function QuoteInfoModal({ modalClose, quoteData }: Props) {
           </div>
         )}
         <div className="grid grid-cols-2 gap-3">
-          <InfoRow icon={<MdCategory />} label={t('quote.widget.info.type.title')}>
+          <InfoRow icon={<ShapesIcon />} label={t('quote.widget.info.type.title')}>
             {t(`quote.widget.info.type.options.${kind}`)}
           </InfoRow>
           {quoteData.realAuthor && quoteData.realAuthor !== quoteData.author && (
-            <InfoRow icon={<MdPerson />} label={t('quote.widget.info.original_author')}>
+            <InfoRow icon={<UserIcon />} label={t('quote.widget.info.original_author')}>
               {quoteData.realAuthor}
             </InfoRow>
           )}
-          <InfoRow icon={<MdSource />} label={t('quote.widget.info.source.title')}>
+          <InfoRow icon={<FolderOpenIcon />} label={t('quote.widget.info.source.title')}>
             {quoteData.packId ? (
               <button
                 type="button"
@@ -106,19 +111,19 @@ export default function QuoteInfoModal({ modalClose, quoteData }: Props) {
                 className={`${link} border-0 bg-transparent p-0 font-[inherit] text-[length:inherit] capitalize`}
               >
                 {source}
-                <HiMiniArrowUpRight />
+                <ArrowUpRightIcon />
               </button>
             ) : (
               source
             )}
           </InfoRow>
           {quoteData.authorOccupation && quoteData.authorOccupation !== 'Unknown' && (
-            <InfoRow icon={<MdPerson />} label={t('quote.widget.info.occupation')}>
+            <InfoRow icon={<UserIcon />} label={t('quote.widget.info.occupation')}>
               {quoteData.authorOccupation}
             </InfoRow>
           )}
           {quoteData.authorlink && (
-            <InfoRow icon={<MdSource />} label={t('quote.widget.info.wikipedia')}>
+            <InfoRow icon={<FolderOpenIcon />} label={t('quote.widget.info.wikipedia')}>
               <a
                 href={quoteData.authorlink}
                 target="_blank"
@@ -126,7 +131,7 @@ export default function QuoteInfoModal({ modalClose, quoteData }: Props) {
                 className={link}
               >
                 {t('quote.widget.info.view_article')}
-                <HiMiniArrowUpRight />
+                <ArrowUpRightIcon />
               </a>
             </InfoRow>
           )}

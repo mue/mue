@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { MdChevronLeft, MdChevronRight, MdExpandMore } from 'react-icons/md';
+import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
 import { Popover as PopoverPrimitive } from 'radix-ui';
 import { DayPicker } from 'react-day-picker';
 import { cn } from 'cn';
@@ -57,7 +57,7 @@ export function DatePicker({ value, onChange, hideYear, className }: Props) {
             className="flex h-14 cursor-pointer items-center justify-between gap-2 rounded-[12px] border border-modal-active bg-modal px-4 text-glass-foreground transition-all duration-200 outline-none hover:border-glass-foreground focus-visible:border-brand focus-visible:ring-3 focus-visible:ring-brand"
           >
             <span className="flex-1 overflow-hidden text-ellipsis whitespace-nowrap">{label}</span>
-            <MdExpandMore
+            <ChevronDownIcon
               className={cn(
                 '-m-1 shrink-0 rounded-full p-1 text-[1.5rem]! text-glass-muted transition-all duration-200 hover:bg-modal-active hover:text-glass-foreground',
                 open && 'rotate-180',
@@ -96,7 +96,7 @@ export function DatePicker({ value, onChange, hideYear, className }: Props) {
               }}
               components={{
                 Chevron: ({ orientation }) =>
-                  orientation === 'left' ? <MdChevronLeft /> : <MdChevronRight />,
+                  orientation === 'left' ? <ChevronLeftIcon /> : <ChevronRightIcon />,
               }}
               classNames={{
                 month: 'grid grid-cols-[auto_1fr_auto] items-center gap-2',
@@ -119,5 +119,3 @@ export function DatePicker({ value, onChange, hideYear, className }: Props) {
     </div>
   );
 }
-
-export default DatePicker;

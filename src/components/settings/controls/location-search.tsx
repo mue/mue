@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { MdMyLocation } from 'react-icons/md';
+import { LocateFixedIcon } from 'lucide-react';
 import { useDebounce } from 'use-debounce';
 import { useQuery } from '@tanstack/react-query';
 import { API_URL } from '@/config/constants';
@@ -71,7 +71,11 @@ export function LocationSearch({ label, placeholder }: { label: string; placehol
     <div className="relative flex w-[300px] flex-col gap-2">
       <div className="mb-2 flex items-center justify-between">
         <label className={fieldLabel}>{label}</label>
-        <ActionLink icon={<MdMyLocation />} label={t('weather.settings.auto')} onClick={locate} />
+        <ActionLink
+          icon={<LocateFixedIcon />}
+          label={t('weather.settings.auto')}
+          onClick={locate}
+        />
       </div>
       <Combobox
         label={label}
@@ -103,5 +107,3 @@ export function LocationSearch({ label, placeholder }: { label: string; placehol
     </div>
   );
 }
-
-export default LocationSearch;

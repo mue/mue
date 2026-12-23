@@ -1,15 +1,9 @@
 import { useState } from 'react';
-import { MdClose } from 'react-icons/md';
 import { Button } from '@/components/ui/button';
+import { ModalHeader } from '@/components/ui/modal-header';
+import { fieldLabel } from '@/components/settings/controls/control';
 import { useT } from '@/lib/i18n';
-import {
-  modalFooter,
-  modalHeader,
-  modalInput,
-  smallModal,
-  subtitleStyle,
-  titleStyle,
-} from '@/components/classes';
+import { modalFooter, modalInput, smallModal, subtitleStyle } from '@/components/classes';
 import { cn } from 'cn';
 
 type Props = { files: File[]; onConfirm: (folder: string) => void; onCancel: () => void };
@@ -21,17 +15,7 @@ export function FolderTaggingModal({ files, onConfirm, onCancel }: Props) {
 
   return (
     <div className={smallModal}>
-      <div className={modalHeader}>
-        <span className={titleStyle}>{t('background.settings.source.tag.title')}</span>
-        <button
-          type="button"
-          className="grid cursor-pointer place-items-center rounded-[12px] border-none bg-transparent p-[0.5em] text-glass-foreground outline-none transition duration-500 hover:bg-modal-active [&_svg]:text-[2em]"
-          onClick={onCancel}
-          aria-label={t('common.actions.cancel')}
-        >
-          <MdClose />
-        </button>
-      </div>
+      <ModalHeader title={t('background.settings.source.tag.title')} onClose={onCancel} />
       <div className="p-5">
         <p className={cn(subtitleStyle, 'mb-5')}>
           {t('background.settings.source.tag.description', {
@@ -39,10 +23,7 @@ export function FolderTaggingModal({ files, onConfirm, onCancel }: Props) {
           })}
         </p>
         <div className="flex flex-col gap-2">
-          <label
-            htmlFor="folder-name"
-            className="text-[12px] font-medium tracking-[0.5px] text-glass-muted uppercase"
-          >
+          <label htmlFor="folder-name" className={fieldLabel}>
             {t('background.settings.source.tag.folder_name')}
           </label>
           <input
@@ -66,5 +47,3 @@ export function FolderTaggingModal({ files, onConfirm, onCancel }: Props) {
     </div>
   );
 }
-
-export default FolderTaggingModal;

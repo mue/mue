@@ -198,7 +198,7 @@ function schemaParams(pack: MarketplaceItem, settings: Settings, params: URLSear
   }
 }
 
-export async function fetchFromProvider(packId: string, pack: MarketplaceItem, settings: Settings) {
+async function fetchFromProvider(packId: string, pack: MarketplaceItem, settings: Settings) {
   if (!pack.api_endpoint) {
     console.error(`Pack ${packId} has no api_endpoint defined`);
     return null;

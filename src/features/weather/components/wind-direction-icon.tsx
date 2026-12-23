@@ -1,23 +1,23 @@
 import {
-  WiDirectionDown,
-  WiDirectionDownLeft,
-  WiDirectionDownRight,
-  WiDirectionLeft,
-  WiDirectionRight,
-  WiDirectionUp,
-  WiDirectionUpLeft,
-  WiDirectionUpRight,
-} from 'react-icons/wi';
+  ArrowDownIcon,
+  ArrowDownLeftIcon,
+  ArrowDownRightIcon,
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ArrowUpIcon,
+  ArrowUpLeftIcon,
+  ArrowUpRightIcon,
+} from 'lucide-react';
 
 const directions = [
-  WiDirectionUp,
-  WiDirectionUpLeft,
-  WiDirectionLeft,
-  WiDirectionDownLeft,
-  WiDirectionDown,
-  WiDirectionDownRight,
-  WiDirectionRight,
-  WiDirectionUpRight,
+  ArrowUpIcon,
+  ArrowUpLeftIcon,
+  ArrowLeftIcon,
+  ArrowDownLeftIcon,
+  ArrowDownIcon,
+  ArrowDownRightIcon,
+  ArrowRightIcon,
+  ArrowUpRightIcon,
 ];
 
 export function WindDirectionIcon({ degrees }: { degrees: number }) {

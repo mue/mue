@@ -1,14 +1,12 @@
 import { useLanguage, useT } from '@/lib/i18n';
-import { useAlignedNow } from '@/hooks/use-aligned-now';
+import { useZonedNow } from '@/hooks/use-zoned-now';
 import { useSetting } from '@/lib/settings';
-import { convertTimezone } from '@/utils/date';
 import { dateText, isoWeek, weekText } from '@/features/time/format';
 
 export function DateWidget({ preview = false }: { preview?: boolean }) {
   const t = useT();
   const language = useLanguage();
   const enabled = useSetting('date.enabled');
-  const timezone = useSetting('app.timezone');
   const zoom = useSetting('date.zoom');
   const weekNumber = useSetting('date.weekNumber');
   const settings = {
@@ -20,8 +18,7 @@ export function DateWidget({ preview = false }: { preview?: boolean }) {
     dayofweek: useSetting('date.dayOfWeek'),
     longFormat: useSetting('date.longFormat'),
   };
-  const local = useAlignedNow(60_000);
-  const now = timezone && timezone !== 'auto' ? convertTimezone(local, timezone) : local;
+  const now = useZonedNow(60_000);
 
   if (!enabled && !preview) return null;
 
@@ -36,5 +33,3 @@ export function DateWidget({ preview = false }: { preview?: boolean }) {
     </span>
   );
 }
-
-export default DateWidget;

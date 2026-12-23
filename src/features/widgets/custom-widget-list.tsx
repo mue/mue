@@ -1,4 +1,4 @@
-import { MdWidgets } from 'react-icons/md';
+import { BlocksIcon } from 'lucide-react';
 import { SortableRow, sortableRows } from '@/components/settings/sortable-row';
 import { Sortable } from '@/components/ui/sortable';
 import { useT } from '@/lib/i18n';
@@ -34,7 +34,7 @@ export function CustomWidgetList({ widgets, onChange, onEdit, onRemove }: Props)
             <SortableRow
               key={widget.key}
               id={widget.key}
-              icon={<MdWidgets className="text-[28px] text-black/70 dark:text-white/70" />}
+              icon={<BlocksIcon className="text-[28px] text-black/70 dark:text-white/70" />}
               title={widget.id ? `${widget.name} (#${widget.id})` : widget.name}
               url={widget.url}
               detail={

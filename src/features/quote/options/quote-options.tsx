@@ -1,4 +1,4 @@
-import { MdSource } from 'react-icons/md';
+import { FolderOpenIcon } from 'lucide-react';
 import { Checkbox } from '@/components/settings/controls/checkbox';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Action, Content, Row } from '@/components/settings/settings-item';
@@ -12,14 +12,9 @@ import { FREQUENCY_OPTIONS } from '@/lib/frequency-manager';
 import { QuoteSourceDropdown } from '@/features/quote/options/quote-controls';
 import { QuoteSource } from '@/features/quote/options/quote-source';
 import { AppearanceSection, WidgetAppearance } from '@/components/settings/widget-appearance';
+import type { SectionProps } from '@/features/settings/settings';
 
-type Props = {
-  currentSubSection?: string | null;
-  onSubSectionChange: (subSection: string | null, sectionName: string) => void;
-  sectionName: string;
-};
-
-export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionName }: Props) {
+export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionName }: SectionProps) {
   const t = useT();
   const authorDetails = useSetting('quote.authorDetails');
 
@@ -40,7 +35,7 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
           onOpen={() => onSubSectionChange('appearance', sectionName)}
         />
         <Section
-          icon={<MdSource />}
+          icon={<FolderOpenIcon />}
           title={t('background.settings.source.title')}
           subtitle={t('quote.settings.source.description')}
           onClick={() => onSubSectionChange('source', sectionName)}
@@ -104,5 +99,3 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
     </>
   );
 }
-
-export default QuoteOptions;

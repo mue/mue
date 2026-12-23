@@ -1,9 +1,8 @@
 import type { ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { BiDonateHeart } from 'react-icons/bi';
-import { FaDiscord } from 'react-icons/fa';
-import { MdContactPage, MdEmail } from 'react-icons/md';
-import { SiX } from 'react-icons/si';
+import { ContactIcon, HandHeartIcon, MailIcon } from 'lucide-react';
+import { siDiscord, siX } from 'simple-icons';
+import { BrandIcon } from '@/components/ui/brand-icon';
 import logo from '@/assets/icons/mue_about.png';
 import { cn } from 'cn';
 import { Button } from '@/components/ui/button';
@@ -163,25 +162,25 @@ export function About() {
           <Button
             type="linkButton"
             href="https://muetab.com/contact"
-            icon={<MdContactPage />}
+            icon={<ContactIcon />}
             label={t('settings.about.contact.form')}
           />
           <Button
             type="linkIconButton"
             href={`mailto:${EMAIL}`}
-            icon={<MdEmail />}
+            icon={<MailIcon />}
             tooltipTitle={t('settings.about.social.email')}
           />
           <Button
             type="linkIconButton"
             href={`https://x.com/${TWITTER_HANDLE}`}
-            icon={<SiX />}
+            icon={<BrandIcon icon={siX} />}
             tooltipTitle={t('settings.about.social.twitter')}
           />
           <Button
             type="linkIconButton"
             href={`https://discord.gg/${DISCORD_SERVER}`}
-            icon={<FaDiscord />}
+            icon={<BrandIcon icon={siDiscord} />}
             tooltipTitle={t('settings.about.social.discord')}
           />
         </div>
@@ -194,7 +193,7 @@ export function About() {
           <Button
             type="linkButton"
             href={`https://github.com/sponsors/${ORG_NAME}`}
-            icon={<BiDonateHeart />}
+            icon={<HandHeartIcon />}
             label={t('settings.about.support.donate')}
           />
         </div>
@@ -259,5 +258,3 @@ export function About() {
     </div>
   );
 }
-
-export default About;

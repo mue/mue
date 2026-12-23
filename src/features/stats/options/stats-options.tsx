@@ -1,16 +1,16 @@
 import { useState } from 'react';
 import { Modal } from '@/components/ui/modal';
-import { FaTrophy } from 'react-icons/fa';
 import {
-  MdAccessTime,
-  MdDownload,
-  MdError,
-  MdExpandLess,
-  MdExpandMore,
-  MdLock,
-  MdRestartAlt,
-} from 'react-icons/md';
-import { toast } from 'react-toastify';
+  ChevronDownIcon,
+  ChevronUpIcon,
+  CircleAlertIcon,
+  ClockIcon,
+  DownloadIcon,
+  LockIcon,
+  RotateCcwIcon,
+  TrophyIcon,
+} from 'lucide-react';
+import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Header } from '@/components/settings/header';
 import { useT } from '@/lib/i18n';
@@ -44,16 +44,16 @@ function Achievement({ id, achieved, timestamp }: CheckedAchievement) {
   return (
     <div className="flex flex-row! items-center gap-2.5 rounded-[12px] border border-solid border-modal-active bg-modal-secondary px-2.5 py-5">
       {achieved ? (
-        <FaTrophy
+        <TrophyIcon
           className={`${badge} bg-[linear-gradient(#fff,#ddd)] dark:bg-[linear-gradient(#0e1013,#322a2a)]`}
         />
       ) : (
-        <MdLock className={badge} />
+        <LockIcon className={badge} />
       )}
       <div className="flex flex-col gap-0.5">
         {achieved && timestamp && (
           <span className="flex flex-row items-center gap-[5px] text-[12px] text-glass-muted">
-            <MdAccessTime /> {new Date(timestamp).toLocaleDateString()}
+            <ClockIcon /> {new Date(timestamp).toLocaleDateString()}
           </span>
         )}
         <span className="text-[18px] font-bold">{data.name}</span>
@@ -98,7 +98,7 @@ export function Stats() {
         <Header title={t('stats.settings.title')} report={false} />
         <EmptyState
           className={emptyItems}
-          icon={<MdError />}
+          icon={<CircleAlertIcon />}
           title={t('settings.advanced.preview_data_disabled.title')}
           description={t('settings.advanced.preview_data_disabled.description')}
         />
@@ -112,13 +112,13 @@ export function Stats() {
         <Button
           type="settings"
           onClick={download}
-          icon={<MdDownload />}
+          icon={<DownloadIcon />}
           label={t('background.widget.download')}
         />
         <Button
           type="settings"
           onClick={() => setClearing(true)}
-          icon={<MdRestartAlt />}
+          icon={<RotateCcwIcon />}
           label={t('common.actions.reset')}
         />
       </Header>
@@ -127,7 +127,7 @@ export function Stats() {
           title={t('settings.advanced.reset.title')}
           question={t('stats.settings.clear.question')}
           description={t('stats.settings.clear.information')}
-          icon={<MdRestartAlt />}
+          icon={<RotateCcwIcon />}
           label={t('common.actions.reset')}
           onConfirm={reset}
           modalClose={() => setClearing(false)}
@@ -158,9 +158,9 @@ export function Stats() {
           >
             <span className="text-[24px] font-semibold">{t('stats.settings.locked')}</span>
             {showLocked ? (
-              <MdExpandLess className="text-[24px]" />
+              <ChevronUpIcon className="text-[24px]" />
             ) : (
-              <MdExpandMore className="text-[24px]" />
+              <ChevronDownIcon className="text-[24px]" />
             )}
           </button>
           {showLocked && (
@@ -177,5 +177,3 @@ export function Stats() {
     </>
   );
 }
-
-export default Stats;

@@ -174,5 +174,3 @@ export function QuickLinks() {
     </div>
   );
 }
-
-export default QuickLinks;

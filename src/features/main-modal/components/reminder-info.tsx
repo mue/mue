@@ -1,4 +1,4 @@
-import { MdClose, MdRefresh } from 'react-icons/md';
+import { RefreshCwIcon, XIcon } from 'lucide-react';
 import { useT } from '@/lib/i18n';
 
 export function ReminderInfo({ visible, onHide }: { visible: boolean; onHide: () => void }) {
@@ -18,7 +18,7 @@ export function ReminderInfo({ visible, onHide }: { visible: boolean; onHide: ()
         onClick={() => window.location.reload()}
         className="flex shrink-0 cursor-pointer items-center gap-2 rounded-[12px] border border-solid border-modal-active bg-modal px-3.5 py-2 font-[inherit] text-[0.875rem] text-glass-foreground outline-none transition-all duration-500 hover:bg-modal-active focus:bg-modal-active focus:shadow-[0_0_0_1px_var(--glass-foreground)] active:bg-modal-active [&_svg]:text-[1rem]"
       >
-        <MdRefresh />
+        <RefreshCwIcon />
         {t('app.tab_error.refresh')}
       </button>
       <button
@@ -27,10 +27,8 @@ export function ReminderInfo({ visible, onHide }: { visible: boolean; onHide: ()
         aria-label={t('settings.reminder.title')}
         className="flex shrink-0 cursor-pointer items-center border-0 bg-transparent p-2 text-[32px] text-glass-foreground opacity-60 hover:opacity-100"
       >
-        <MdClose />
+        <XIcon />
       </button>
     </div>
   );
 }
-
-export default ReminderInfo;

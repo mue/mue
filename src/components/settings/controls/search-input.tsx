@@ -1,5 +1,5 @@
 import type { ChangeEvent } from 'react';
-import { MdSearch } from 'react-icons/md';
+import { SearchIcon } from 'lucide-react';
 import { cn } from 'cn';
 
 type Props = {
@@ -18,7 +18,7 @@ export function SearchInput({ value, onChange, placeholder, fullWidth, compact }
         compact ? 'w-auto flex-1' : fullWidth ? 'w-full' : 'w-[250px]',
       )}
     >
-      <MdSearch
+      <SearchIcon
         className={cn(
           'pointer-events-none absolute start-4 shrink-0 text-glass-muted',
           compact ? 'w-5 text-[18px]!' : 'text-[1.25rem]!',
@@ -39,5 +39,3 @@ export function SearchInput({ value, onChange, placeholder, fullWidth, compact }
     </div>
   );
 }
-
-export default SearchInput;

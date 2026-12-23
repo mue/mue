@@ -14,12 +14,6 @@ export const sourceItems = (t: Translate, marketplaceEnabled: boolean) => [
   },
 ];
 
-export const qualityItems = (t: Translate) =>
-  (['original', 'high', 'normal', 'datasaver'] as const).map((value) => ({
-    value,
-    text: t(`background.settings.source.quality.options.${value}`),
-  }));
-
 export const filterItems = (t: Translate) => [
   {
     value: 'none',
