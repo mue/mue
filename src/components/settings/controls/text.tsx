@@ -1,3 +1,4 @@
+import { useField } from '@mue/ui/field';
 import { cn } from 'cn';
 import type { ChangeEvent } from 'react';
 
@@ -23,6 +24,7 @@ export function Text({
   onChange,
   value: initial,
 }: Props) {
+  const inField = useField();
   const [value, setValue] = useControl<string>(name, initial ?? '');
 
   const change = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -48,6 +50,7 @@ export function Text({
 
   return (
     <input
+      {...inField}
       type="text"
       value={value}
       onChange={change}

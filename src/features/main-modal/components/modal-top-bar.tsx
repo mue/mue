@@ -1,3 +1,4 @@
+import { TabCount, tabStateStyles, tabStyles } from '@mue/ui/tabs';
 import { cn } from 'cn';
 import { ArrowLeftIcon, ArrowRightIcon, ChevronRightIcon, XIcon } from 'lucide-react';
 import { navigate } from 'wouter/use-hash-location';
@@ -193,20 +194,11 @@ export function ModalTopBar({
                 type="button"
                 aria-current={active ? 'page' : undefined}
                 onClick={() => onTabChange(tab)}
-                className={cn(
-                  'relative flex h-full cursor-pointer items-center gap-2 border-0 bg-transparent px-3 text-[14px] font-medium transition-colors duration-150 [font-family:inherit] after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full after:bg-brand after:transition-transform after:duration-300 after:ease-out-expo after:content-[""] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
-                  active
-                    ? 'text-foreground after:scale-x-100'
-                    : 'text-muted-foreground after:scale-x-0 hover:text-foreground',
-                )}
+                className={cn(tabStyles, 'h-full', tabStateStyles(active))}
               >
                 {t(messageKey)}
 
-                {tab === TAB_TYPES.LIBRARY && installed > 0 && (
-                  <span className="grid h-5 min-w-5 place-items-center rounded-full bg-secondary px-1.5 box-border text-[12px] font-semibold tabular-nums">
-                    {installed}
-                  </span>
-                )}
+                {tab === TAB_TYPES.LIBRARY && installed > 0 && <TabCount>{installed}</TabCount>}
               </button>
             );
           })}

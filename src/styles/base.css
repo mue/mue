@@ -91,9 +91,16 @@ body {
   }
 }
 
-::placeholder {
-  color: var(--glass-foreground);
-  opacity: 1;
+@layer base {
+  ::placeholder {
+    color: var(--glass-foreground);
+    opacity: 1;
+  }
+
+  label,
+  p {
+    font-size: 1rem;
+  }
 }
 
 #root {
@@ -321,11 +328,6 @@ body {
   100% {
     opacity: 1;
   }
-}
-
-label,
-p {
-  font-size: 1rem;
 }
 
 h2 {

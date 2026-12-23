@@ -1,7 +1,7 @@
+import { Segmented } from '@mue/ui/segmented';
 import { useEffect, useState } from 'react';
 
 import { Group } from '@/components/settings/group';
-import { Segmented } from '@/components/ui/segmented';
 import { useT } from '@/lib/i18n';
 import { formatNumber } from '@/utils/format-number';
 

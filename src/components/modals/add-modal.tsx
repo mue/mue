@@ -1,3 +1,4 @@
+import { Field } from '@mue/ui/field';
 import { cn } from 'cn';
 import { Link2Icon } from 'lucide-react';
 import { useState, type ChangeEvent, type KeyboardEvent } from 'react';
@@ -6,7 +7,6 @@ import { modalFooter, smallModal } from '@/components/classes';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Text } from '@/components/settings/controls/text';
 import { Button } from '@/components/ui/button';
-import { Field } from '@/components/ui/field';
 import { ModalHeader } from '@/components/ui/modal-header';
 import { useT } from '@/lib/i18n';
 
@@ -83,6 +83,12 @@ export function AddModal<T extends Editable>({
   const urlLabel = t('quicklinks.widget.url');
   const nameLabel = t('quicklinks.widget.name');
   const typeLabel = t('quicklinks.icon_type.title');
+  const iconLabel = t(
+    iconType === 'emoji'
+      ? 'quicklinks.icon_type.options.emoji'
+      : 'quicklinks.icon_type.options.custom_url',
+  );
+
   const suggested = !name && url ? suggest(url) : '';
 
   const upload = async (event: ChangeEvent<HTMLInputElement>) => {
@@ -150,7 +156,7 @@ export function AddModal<T extends Editable>({
         />
       </Field>
 
-      <Field label={typeLabel} error={iconError || uploadError}>
+      <Field label={typeLabel} error={uploadError}>
         <Dropdown
           label={typeLabel}
           value={iconType}
@@ -164,22 +170,6 @@ export function AddModal<T extends Editable>({
             { value: 'letter', text: t('quicklinks.icon_type.options.letter') },
           ]}
         />
-
-        {(iconType === 'custom_url' || iconType === 'emoji') && (
-          <Text
-            label={t(
-              iconType === 'emoji'
-                ? 'quicklinks.icon_type.options.emoji'
-                : 'quicklinks.icon_type.options.custom_url',
-            )}
-            value={icon}
-            fullWidth
-            onChange={setIcon}
-            placeholder={
-              iconType === 'emoji' ? undefined : t('quicklinks.widget.icon_url_placeholder')
-            }
-          />
-        )}
 
         {iconType === 'custom_upload' && (
           <div className="flex items-center gap-3 text-[14px]">
@@ -195,6 +185,20 @@ export function AddModal<T extends Editable>({
           </div>
         )}
       </Field>
+
+      {(iconType === 'custom_url' || iconType === 'emoji') && (
+        <Field label={iconLabel} error={iconError}>
+          <Text
+            label={iconLabel}
+            value={icon}
+            fullWidth
+            onChange={setIcon}
+            placeholder={
+              iconType === 'emoji' ? undefined : t('quicklinks.widget.icon_url_placeholder')
+            }
+          />
+        </Field>
+      )}
 
       <div className={modalFooter}>
         <Button onClick={closeModal} label={t('common.actions.cancel')} />

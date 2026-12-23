@@ -1,10 +1,10 @@
+import { Segmented } from '@mue/ui/segmented';
 import { cn } from 'cn';
 import { ArrowDownIcon, ArrowUpIcon } from 'lucide-react';
 
 import { Group } from '@/components/settings/group';
 import { Row } from '@/components/settings/row';
 import { Button } from '@/components/ui/button';
-import { Segmented } from '@/components/ui/segmented';
 import { useT } from '@/lib/i18n';
 
 import { ANCHOR_NAMES, pinTo, positionOf } from '@/features/widgets/api/geometry';

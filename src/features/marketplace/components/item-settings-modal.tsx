@@ -1,3 +1,4 @@
+import { Field } from '@mue/ui/field';
 import { useQuery } from '@tanstack/react-query';
 import { cn } from 'cn';
 import {
@@ -17,7 +18,6 @@ import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Slider } from '@/components/settings/controls/slider';
 import { Switch } from '@/components/settings/controls/switch';
 import { Button } from '@/components/ui/button';
-import { Field } from '@/components/ui/field';
 import { Modal } from '@/components/ui/modal';
 import { API_URL } from '@/config/constants';
 import { useT } from '@/lib/i18n';

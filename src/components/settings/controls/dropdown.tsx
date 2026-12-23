@@ -1,3 +1,4 @@
+import { useField } from '@mue/ui/field';
 import { cn } from 'cn';
 import { CheckIcon, ChevronDownIcon } from 'lucide-react';
 import { Select } from 'radix-ui';
@@ -46,6 +47,7 @@ export function Dropdown({
   ...props
 }: Props) {
   const t = useT();
+  const inField = useField();
 
   const options = items.filter((item) => item !== null);
 
@@ -126,6 +128,7 @@ export function Dropdown({
         >
           <Select.Trigger asChild aria-label={label || name}>
             <div
+              {...inField}
               tabIndex={disabled ? -1 : 0}
               className={cn(menuField, !fullWidth && 'max-w-[240px]')}
             >

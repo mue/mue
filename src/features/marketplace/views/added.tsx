@@ -1,3 +1,4 @@
+import { Segmented } from '@mue/ui/segmented';
 import {
   CompassIcon,
   Grid3x3Icon,
@@ -18,7 +19,6 @@ import { Header } from '@/components/settings/header';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Modal } from '@/components/ui/modal';
-import { Segmented } from '@/components/ui/segmented';
 import { appState, setAppState } from '@/lib/app-state';
 import { useT } from '@/lib/i18n';
 

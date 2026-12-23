@@ -2,6 +2,7 @@
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' source(none);
 @import 'tw-animate-css';
+@import '@mue/ui/theme.css';
 
 @source '../**/*.tsx';
 @source '../**/*.ts';
@@ -14,37 +15,15 @@
   --color-modal: var(--modal);
   --color-modal-active: var(--modal-active);
   --color-modal-secondary: var(--modal-secondary);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: 'Lexend Deca', sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace;
   --font-heading: 'Lexend Deca', sans-serif;
-  --color-brand: var(--brand);
-  --color-brand-ink: var(--brand-ink);
-  --color-ink: var(--ink);
-  --color-paper: var(--paper);
   --color-glass: var(--glass);
   --color-glass-foreground: var(--glass-foreground);
   --color-glass-muted: var(--glass-muted);
   --color-glass-ring: var(--glass-ring);
   --blur-glass: var(--glass-blur);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
   --color-success: var(--success);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-accent: var(--sidebar-accent);
@@ -54,16 +33,10 @@
   --radius-md: var(--radius);
   --radius-lg: calc(var(--radius) + 2px);
   --radius-xl: calc(var(--radius) + 4px);
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root {
   --radius: 0.75rem;
-
-  --brand: #ff5c25;
-  --brand-ink: #c8400f;
-  --ink: #14110f;
-  --paper: #ffffff;
 
   --glass: rgb(255 255 255 / 70%);
   --glass-foreground: #000000;
@@ -76,25 +49,7 @@
   --modal-active: #e7e3e9;
   --modal-secondary: #ffffff;
 
-  --background: #ffffff;
-  --foreground: #14110f;
-  --card: #ffffff;
-  --card-foreground: #14110f;
-  --popover: #ffffff;
-  --popover-foreground: #14110f;
-  --primary: #ff5c25;
-  --primary-foreground: #14110f;
-  --secondary: #f0f0f0;
-  --secondary-foreground: #14110f;
-  --muted: #f5f5f5;
-  --muted-foreground: #5f5f5f;
-  --accent: #f0f0f0;
-  --accent-foreground: #14110f;
-  --destructive: #c62a2a;
   --success: #2ed573;
-  --border: #e7e3e9;
-  --input: #dcd8de;
-  --ring: #ff5c25;
   --sidebar: #ffffff;
   --sidebar-foreground: #14110f;
   --sidebar-accent: #f0f0f0;
@@ -103,8 +58,6 @@
 }
 
 .dark {
-  --brand-ink: #ff7a4d;
-
   --glass: rgb(0 0 0 / 70%);
   --glass-foreground: #ffffff;
   --glass-muted: #a0a0a0;
@@ -115,22 +68,6 @@
   --modal-active: #262626;
   --modal-secondary: #151515;
 
-  --background: #0a0a0a;
-  --foreground: #f5f3f1;
-  --card: #151515;
-  --card-foreground: #f5f3f1;
-  --popover: #151515;
-  --popover-foreground: #f5f3f1;
-  --secondary: #262626;
-  --secondary-foreground: #f5f3f1;
-  --muted: #262626;
-  --muted-foreground: #a0a0a0;
-  --accent: #262626;
-  --accent-foreground: #f5f3f1;
-  --destructive: #ef5350;
-  --border: #2e2e2e;
-  --input: #484848;
-  --ring: #ff7a4d;
   --sidebar: #0a0a0a;
   --sidebar-foreground: #f5f3f1;
   --sidebar-accent: #262626;

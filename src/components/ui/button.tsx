@@ -1,25 +1,16 @@
+import { buttonStyles, iconButtonStyles } from '@mue/ui/button';
 import { cn } from 'cn';
 import type { CSSProperties, MouseEvent, ReactNode, Ref } from 'react';
 
 import { Hint } from '@/components/ui/hint';
 
-const base =
-  'box-border inline-flex h-9 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[10px] border-0 px-3.5 text-[14px] font-medium whitespace-nowrap no-underline transition-[background-color,color,box-shadow,filter,scale] duration-150 focus-visible:ring-2 focus-visible:ring-ring active:scale-98 disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0 [&_svg]:text-[16px]';
-
-const outline = 'bg-card text-foreground ring-1 ring-border hover:bg-secondary';
-const icon = cn(base, outline, 'size-9 p-0');
-
 const classes = {
-  settings: cn(base, outline),
-  secondary: cn(base, 'bg-secondary text-foreground ring-1 ring-border hover:bg-card'),
-  primary: cn(base, 'bg-brand font-semibold text-primary-foreground hover:brightness-90'),
-  destructive: cn(
-    base,
-    'bg-destructive font-semibold text-white hover:brightness-90 dark:text-ink',
-  ),
-  icon,
-  linkButton: cn(base, outline),
-  linkIconButton: icon,
+  settings: buttonStyles(),
+  primary: buttonStyles({ variant: 'primary' }),
+  destructive: buttonStyles({ variant: 'destructive' }),
+  icon: iconButtonStyles(),
+  linkButton: buttonStyles(),
+  linkIconButton: iconButtonStyles(),
 };
 
 export type ButtonProps = {

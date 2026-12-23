@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'wxt';
 
-import { aliases } from './scripts/aliases';
+import { aliases, outsideMue } from './scripts/aliases';
 import { extensionLocales } from './scripts/extension-locales';
 
 const safariResources = 'safari/Mue Extension/Resources';
@@ -19,7 +19,7 @@ export default defineConfig({
   srcDir: 'src',
   outDir: 'build',
   modules: ['@wxt-dev/module-react', '@wxt-dev/auto-icons'],
-  react: { vite: { compiler: true, include: /\.tsx$/ } },
+  react: { vite: { compiler: true, include: /\.tsx$/, exclude: outsideMue } },
   manifestVersion: 3,
   manifest: ({ browser }) => ({
     default_locale: 'en',
@@ -72,5 +72,8 @@ export default defineConfig({
     },
   },
   alias: aliases,
-  vite: () => ({ plugins: [tailwindcss()] }),
+  vite: () => ({
+    plugins: [tailwindcss()],
+    resolve: { dedupe: ['react', 'react-dom'] },
+  }),
 });

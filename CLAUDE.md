@@ -124,7 +124,7 @@ feature/
 
 ### Styling
 
-Components are styled with Tailwind utilities in their markup (preflight is off, so native buttons need `border-0 bg-transparent text-inherit`). Theme colours are CSS variables in `src/styles/tailwind.css`, which also defines the shared `glass`, `glass-button` and `spinner` utilities. Class strings reused across components (settings titles and subtitles, empty states, small and add modals) are exported from `@/components/classes`. Plain CSS in `src/styles/` covers what markup can't: `base.css` (global elements, fonts, keyframes) and `vendor.css` (the colour picker). That CSS is unlayered, so it beats utilities; use `!` to override it.
+Components are styled with Tailwind utilities in their markup (preflight is off, so native buttons need `border-0 bg-transparent text-inherit`). Shared theme colours come from `@mue/ui/theme.css`; `src/styles/tailwind.css` adds the extension's own and defines the shared `glass`, `glass-button` and `spinner` utilities. Class strings reused across components (settings titles and subtitles, empty states, small and add modals) are exported from `@/components/classes`. Plain CSS in `src/styles/` covers what markup can't: `base.css` (global elements, fonts, keyframes) and `vendor.css` (the colour picker). That CSS is unlayered, so it beats utilities; use `!` to override it.
 
 Class names such as `greeting`, `clock` and `quotediv` carry no styles but stay in the markup: users target them from the Custom CSS setting.
 
@@ -137,7 +137,7 @@ Pages are built from `Header`, `Group` (a titled card) and `Row` (label on the l
 - `<Row title onClick>` opens a sub-page. Prefer more rows on one page over a sub-page
 - `Segmented` for two to five short options, `Dropdown` for more, `Radio` for long lists
 - Controls take a `label` for screen readers and show no label of their own; in dialogs wrap them in `Field`
-- `src/components/ui/` holds pieces with no settings logic (`Button`, `Switch`, `Segmented`, `Field`), so they can move to a shared package
+- Tokens and shared components come from [`@mue/ui`](https://github.com/mue/ui), pinned to a tag in `package.json`. Read `node_modules/@mue/ui/llms.txt` and a component's page before using it. Change shared parts there, not here; `src/components/ui/` is for pieces only the extension needs
 - In new markup use the website's tokens (`bg-card`, `bg-muted`, `text-muted-foreground`, `ring-border`), not `glass-*` or `modal-*`, which are for widgets on the photo
 
 ### Modal & Settings System
