@@ -17,6 +17,9 @@ const MainModal = lazy(() => loadMainModal().then((module) => ({ default: module
 
 const closeDuration = 400;
 
+const noIntro = () => window.location.search === '?nointro=true';
+const startsWithWelcome = () => getAppState().showWelcome && (shouldAutoOpenModal() || !noIntro());
+
 const NON_TEXT_INPUTS = new Set([
   'checkbox',
   'radio',
@@ -44,7 +47,7 @@ export function Modals() {
     const idle = window.requestIdleCallback ?? ((callback: () => void) => setTimeout(callback, 1));
     idle(() => void loadMainModal());
   }, []);
-  const [welcomeModal, setWelcomeModal] = useState(false);
+  const [welcomeModal, setWelcomeModal] = useState(startsWithWelcome);
   const [preview, setPreview] = useState(false);
   const [closing, setClosing] = useState(false);
 
@@ -68,28 +71,21 @@ export function Modals() {
 
   useEffect(() => {
     const welcomePending = getAppState().showWelcome;
-    const noIntro = window.location.search === '?nointro=true';
+    const skipIntro = noIntro();
 
     if (welcomePending && shouldAutoOpenModal()) {
       navigate('/');
-      setMainModal(false);
-      setWelcomeModal(true);
-      setPreview(false);
       return;
     }
 
-    if (welcomePending && !noIntro) {
-      setMainModal(false);
-      setWelcomeModal(true);
-      postEvent('modal', 'Opened welcome');
-    }
+    if (welcomePending && !skipIntro) postEvent('modal', 'Opened welcome');
 
-    if (noIntro && welcomePending) {
+    if (skipIntro && welcomePending) {
       setAppState({ showWelcome: false });
       requestNewBackground();
     }
 
-    if (!shouldAutoOpenModal() && !noIntro) hideReminder();
+    if (!shouldAutoOpenModal() && !skipIntro) hideReminder();
   }, [navigate]);
 
   const closeWelcome = () => {

@@ -20,7 +20,7 @@ export function BackgroundImage({ ref, hidden, photoInfo }: Props) {
   const [empty, setEmpty] = useState(false);
 
   useEffect(() => {
-    if (!custom) return setEmpty(false);
+    if (!custom) return;
     let current = true;
     getAllBackgrounds()
       .then((backgrounds: unknown[] | null) => current && setEmpty(!backgrounds?.length))
@@ -43,7 +43,7 @@ export function BackgroundImage({ ref, hidden, photoInfo }: Props) {
           hidden && 'hidden!',
         )}
       />
-      {empty && (
+      {custom && empty && (
         <div className="absolute bottom-5 left-5 z-1 rounded-[10px] bg-black/60 px-[30px] py-5 text-white">
           <h2 className="m-0 mb-2.5 text-[20px]">{t('background.widget.no_images.title')}</h2>
           <p className="m-0 mb-[15px] text-[14px] opacity-90">

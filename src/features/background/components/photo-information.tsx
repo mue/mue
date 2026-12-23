@@ -299,8 +299,8 @@ function PhotoInformation({ info }: { info: Info }) {
   const text = primaryText(info);
   const close = () => setModal(null);
   const delays = ['[animation-delay:0.05s]', '[animation-delay:0.1s]', '[animation-delay:0.15s]'];
-  let revealed = 0;
-  const next = () => cn(reveal, delays[revealed++]);
+  const offset = showMap ? 1 : 0;
+  const revealAt = (index: number) => cn(reveal, delays[index]);
 
   return (
     <div className="photoInformationHolder group/photo absolute bottom-4 left-4 flex flex-col-reverse">
@@ -362,16 +362,16 @@ function PhotoInformation({ info }: { info: Info }) {
 
           <div className="hidden w-full flex-col opacity-0 transition-[opacity,translate] -translate-y-2.5 delay-100 duration-600 group-hover/photo:mt-2.5 group-hover/photo:grid group-hover/photo:translate-y-0 group-hover/photo:grid-cols-[auto_auto] group-hover/photo:gap-2.5 group-hover/photo:opacity-100 motion-reduce:transition-none">
             {showMap && (
-              <div className={cn(next(), 'col-span-full')}>
+              <div className={cn(revealAt(0), 'col-span-full')}>
                 <Suspense fallback={<div className={mapContainer()} />}>
                   <LocationMap latitude={latitude} longitude={longitude} crosshair={crosshair} />
                 </Suspense>
               </div>
             )}
-            <div className={next()}>
+            <div className={revealAt(offset)}>
               <Metadata info={info} />
             </div>
-            <div className={cn(next(), 'col-span-full pt-4')}>
+            <div className={cn(revealAt(offset + 1), 'col-span-full pt-4')}>
               <Actions
                 info={info}
                 onShare={() => setModal('share')}

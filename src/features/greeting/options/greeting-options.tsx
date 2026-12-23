@@ -37,7 +37,7 @@ export function GreetingOptions({ currentSubSection, onSubSectionChange, section
   const eventsEnabled = useSetting('greeting.events');
   const birthdayEnabled = useSetting('greeting.birthday.enabled');
   const storedBirthday = useSetting('greeting.birthday.date');
-  const birthday = storedBirthday ? new Date(storedBirthday) : new Date();
+  const birthday = storedBirthday ? new Date(storedBirthday) : undefined;
 
   const saveEvents = (next: GreetingEvent[]) => setSetting('greeting.customEvents', next);
   const addEvent = () =>

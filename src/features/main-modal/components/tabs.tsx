@@ -7,6 +7,8 @@ import {
   useState,
   type ReactElement,
   type ReactNode,
+  createElement,
+  useEffectEvent,
 } from 'react';
 import { cn } from 'cn';
 import { SearchInput } from '@/components/settings/controls/search-input';
@@ -29,7 +31,7 @@ export function TabPanel({ children }: PanelProps) {
   return <>{children}</>;
 }
 type Section = { name: string; label: TranslationKey };
-type Trigger = { type: string; data: unknown; timestamp: number } | null;
+type Trigger = { type: string; data: unknown; id: number } | null;
 type DeepLink = { section?: string | null; category?: string } | null | undefined;
 
 type Props = {
@@ -79,14 +81,13 @@ function TabButton({
             : 'before:start-0 before:top-1/2 before:h-[60%] before:w-[3px] before:-translate-y-1/2 before:rounded-e-[2px]'),
       )}
     >
-      {Icon && (
-        <Icon
-          className={cn(
+      {Icon &&
+        createElement(Icon, {
+          className: cn(
             'w-5 shrink-0 text-[20px] transition-colors duration-200 group-hover/tab:text-glass-foreground',
             active ? 'text-glass-foreground' : 'text-glass-muted',
-          )}
-        />
-      )}
+          ),
+        })}
       {!collapsed && (
         <>
           {' '}
@@ -126,10 +127,28 @@ export function Tabs({
   const sectionByName = (name?: string | null) =>
     name ? sections?.find((section) => section.name === name) : undefined;
 
-  const [currentName, setCurrentName] = useState(() => {
+  const linkTarget = sectionByName(deepLinkData?.section || deepLinkData?.category);
+  const [chosenName, setChosenName] = useState(() => {
     const linked = sectionByName(deepLinkData?.section) ?? sectionByName(deepLinkData?.category);
     return linked?.name ?? first?.name;
   });
+  const currentName = linkTarget?.name ?? chosenName;
+
+  const [seenTrigger, setSeenTrigger] = useState(navigationTrigger);
+  if (navigationTrigger !== seenTrigger) {
+    setSeenTrigger(navigationTrigger);
+    const target =
+      navigationTrigger?.type === 'settings-section'
+        ? sectionByName(navigationTrigger.data as string)
+        : undefined;
+    if (target) setChosenName(target.name);
+  }
+
+  const [seenReset, setSeenReset] = useState(resetToFirst);
+  if (resetToFirst !== seenReset) {
+    setSeenReset(resetToFirst);
+    if (resetToFirst && first) setChosenName(first.name);
+  }
   const reminder = useStore(uiStore, (state) => state.reminder);
   const collapsed = useStore(appState, (state) => state.sidebarCollapsed);
   const [query, setQuery] = useState('');
@@ -140,39 +159,30 @@ export function Tabs({
     ? t(linkedSection.label)
     : (panels.find((panel) => panel.props.name === currentName)?.props.label ?? first?.label);
 
-  const show = (name: string) => {
-    setCurrentName(name);
-    if (content.current) content.current.scrollTop = 0;
-  };
-
   const select = (label: string, name: string) => {
     if (name !== currentName) postEvent('tab', `Opened ${name}`);
-    show(name);
+    setChosenName(name);
     onSectionChange?.(label, name);
   };
 
-  useEffect(() => {
+  const announceInitial = useEffectEvent(() => {
     if (currentLabel && currentName) onSectionChange?.(currentLabel, currentName);
-  }, []);
+  });
 
-  useEffect(() => {
-    const target = sectionByName(deepLinkData?.section || deepLinkData?.category);
-    if (!target || target.name === currentName) return;
-    show(target.name);
-    onSectionChange?.(t(target.label), target.name);
-  }, [deepLinkData, sections, currentName]);
+  const announceLink = useEffectEvent(() => {
+    if (linkTarget) onSectionChange?.(t(linkTarget.label), linkTarget.name);
+  });
 
+  const announceFirst = useEffectEvent(() => {
+    if (resetToFirst && first) onSectionChange?.(first.label, first.name);
+  });
+
+  useEffect(() => announceInitial(), []);
+  useEffect(() => announceLink(), [linkTarget?.name]);
+  useLayoutEffect(() => announceFirst(), [resetToFirst]);
   useLayoutEffect(() => {
-    if (navigationTrigger?.type !== 'settings-section') return;
-    const target = sectionByName(navigationTrigger.data as string);
-    if (target) show(target.name);
-  }, [navigationTrigger, sections]);
-
-  useLayoutEffect(() => {
-    if (!resetToFirst || !first) return;
-    show(first.name);
-    onSectionChange?.(first.label, first.name);
-  }, [resetToFirst]);
+    if (content.current) content.current.scrollTop = 0;
+  }, [currentName]);
 
   const sidebar = activeTab === TAB_TYPES.SETTINGS || activeTab === TAB_TYPES.DISCOVER;
   const toggleSidebar = () => setAppState({ sidebarCollapsed: !getAppState().sidebarCollapsed });

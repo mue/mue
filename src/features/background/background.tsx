@@ -55,11 +55,11 @@ export default function Background() {
   useFrequencyInterval(frequency, due, load);
 
   useEffect(() => {
-    if (due()) {
-      load();
-      return;
-    }
-    restoreBackground().then((cached) => (cached ? setData(cached) : load()));
+    void (async () => {
+      const cached = due() ? null : await restoreBackground();
+      if (cached) setData(cached);
+      else await load();
+    })();
   }, [load]);
 
   const latest = useRef(data);

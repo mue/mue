@@ -15,7 +15,7 @@ import { ModalLoader } from '@/features/main-modal/components/modal-loader';
 import { ModalTopBar } from '@/features/main-modal/components/modal-top-bar';
 import { TAB_TYPES } from '@/features/main-modal/tab-config';
 
-type Trigger = { type: string; data: unknown; timestamp: number } | null;
+type Trigger = { type: string; data: unknown; id: number } | null;
 type HistoryEntry = { section: string; sectionName: string; subSection: string | null };
 type ProductView = Parameters<typeof ModalTopBar>[0]['productView'];
 type IframeCrumb = Parameters<typeof ModalTopBar>[0]['iframeBreadcrumbs'][number];
@@ -53,6 +53,11 @@ function MainModal({
     link?.subSection || null,
   );
   const [productView, setProductView] = useState<ProductView>(null);
+  const [productTab, setProductTab] = useState(currentTab);
+  if (productTab !== currentTab) {
+    setProductTab(currentTab);
+    setProductView(null);
+  }
   const [resetDiscoverToAll, setResetDiscoverToAll] = useState(false);
   const [navigationTrigger, setNavigationTrigger] = useState<Trigger>(null);
   const [iframeBreadcrumbs, setIframeBreadcrumbs] = useState<IframeCrumb[]>([]);
@@ -68,7 +73,7 @@ function MainModal({
   };
 
   const trigger = (type: string, data: unknown) =>
-    setNavigationTrigger({ type, data, timestamp: Date.now() });
+    setNavigationTrigger((current) => ({ type, data, id: (current?.id ?? 0) + 1 }));
 
   const pushHistory = (entry: HistoryEntry) => {
     const current = history.current[historyIndex.current];
@@ -83,10 +88,6 @@ function MainModal({
     historyIndex.current = history.current.length - 1;
     updateNavButtons();
   };
-
-  useEffect(() => {
-    setProductView(null);
-  }, [currentTab]);
 
   useEffect(() => {
     if (
@@ -108,28 +109,39 @@ function MainModal({
     };
   }, []);
 
-  useEffect(() => {
-    if (!link) return;
-
+  const followed = `${linkKey}|${currentTab}`;
+  const [seenLink, setSeenLink] = useState<string | null>(null);
+  if (link && followed !== seenLink) {
+    setSeenLink(followed);
     if (link.tab === TAB_TYPES.SETTINGS && link.section) {
       trigger('settings-section', link.section);
       setCurrentSubSection(link.subSection || null);
-      return;
-    }
-
-    const product = { id: link.itemId, type: link.category };
-    if (link.itemId && link.collection && link.fromCollection) {
-      trigger('collection', link.collection);
-      setTimeout(() => trigger('product', product), 100);
-    } else if (link.itemId) {
-      trigger('product', product);
+    } else if (link.itemId && !(link.collection && link.fromCollection)) {
+      trigger('product', { id: link.itemId, type: link.category });
     } else if (link.collection) {
       trigger('collection', link.collection);
-    } else {
+    } else if (!link.itemId) {
       setProductView(null);
       trigger('main', { clearCollection: true });
     }
-  }, [link, currentTab]);
+  }
+
+  const delayedProduct =
+    link &&
+    !(link.tab === TAB_TYPES.SETTINGS && link.section) &&
+    link.itemId &&
+    link.collection &&
+    link.fromCollection
+      ? link
+      : null;
+  useEffect(() => {
+    if (!delayedProduct) return;
+    const timer = setTimeout(
+      () => trigger('product', { id: delayedProduct.itemId, type: delayedProduct.category }),
+      100,
+    );
+    return () => clearTimeout(timer);
+  }, [delayedProduct, currentTab]);
 
   const changeTab = (tab: string) => {
     history.current = [];
