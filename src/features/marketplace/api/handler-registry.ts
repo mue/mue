@@ -1,5 +1,5 @@
-import { photoPackHandler } from '@/features/background/marketplace/photo-pack-handler';
-import { quotePackHandler } from '@/features/quote/marketplace/quote-pack-handler';
+import { photoPackHandler } from '@/features/background/api/photo-pack-handler';
+import { quotePackHandler } from '@/features/quote/api/quote-pack-handler';
 import { settingsHandler } from '@/features/marketplace/api/handlers/settings-handler';
 import type { PackHandler } from '@/features/marketplace/api/types';
 

@@ -1,5 +1,5 @@
 import { Suspense, lazy, type ComponentProps, type ComponentType } from 'react';
-import { TabPanel, Tabs } from '@/features/main-modal/tabs';
+import { TabPanel, Tabs } from '@/features/main-modal/components/tabs';
 import { useT } from '@/lib/i18n/translation-context';
 import { SettingsLoader } from '@/features/settings/settings-loader';
 

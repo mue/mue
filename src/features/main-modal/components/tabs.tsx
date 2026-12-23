@@ -15,9 +15,9 @@ import variables from '@/config/variables';
 import { useT } from '@/lib/i18n/translation-context';
 import { setRawSetting, useRawSetting } from '@/lib/settings';
 import EventBus from '@/lib/eventbus';
-import ErrorBoundary from '@/features/main-modal/tab-error-boundary';
-import { ReminderInfo } from '@/features/main-modal/reminder-info';
-import { SidebarToggle } from '@/features/main-modal/sidebar-toggle';
+import ErrorBoundary from '@/features/main-modal/components/tab-error-boundary';
+import { ReminderInfo } from '@/features/main-modal/components/reminder-info';
+import { SidebarToggle } from '@/features/main-modal/components/sidebar-toggle';
 import { DIVIDER_LABELS, getIconComponent, TAB_TYPES } from '@/features/main-modal/tab-config';
 
 type PanelProps = { label: string; name: string; children?: ReactNode };

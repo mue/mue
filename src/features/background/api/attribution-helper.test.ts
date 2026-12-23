@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addUTMParams, getAttributionConfig } from '@/features/background/utils/attribution-helper';
+import { addUTMParams, getAttributionConfig } from '@/features/background/api/attribution-helper';
 
 describe('getAttributionConfig', () => {
   it('uses provider defaults from the source', () => {

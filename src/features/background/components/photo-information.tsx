@@ -24,7 +24,7 @@ import { getSetting, useSetting } from '@/lib/settings';
 import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
 import { mapContainer, mapSection } from '@/features/background/components/map-classes';
 import type { PhotoInfo } from '@/features/background/api/transition';
-import { addUTMParams, getAttributionConfig } from '@/features/background/utils/attribution-helper';
+import { addUTMParams, getAttributionConfig } from '@/features/background/api/attribution-helper';
 import { ExcludeModal } from '@/features/background/components/exclude-modal';
 import { useFavourite } from '@/features/background/components/favourite';
 

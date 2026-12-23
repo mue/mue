@@ -1,5 +1,5 @@
 import { useT } from '@/lib/i18n/translation-context';
-import { SidebarSkeleton } from '@/features/main-modal/sidebar-skeleton';
+import { SidebarSkeleton } from '@/features/main-modal/components/sidebar-skeleton';
 import { emptyItems, emptyMessage, subtitleStyle } from '@/components/classes';
 
 export function ModalLoader({ currentTab }: { currentTab: string }) {

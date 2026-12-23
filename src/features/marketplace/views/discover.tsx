@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { MdOutlineWifiOff } from 'react-icons/md';
 import { useNavigate } from 'react-router';
-import { TabPanel, Tabs } from '@/features/main-modal/tabs';
+import { TabPanel, Tabs } from '@/features/main-modal/components/tabs';
 import { API_URL, MARKETPLACE_URL } from '@/config/constants';
 import { useT } from '@/lib/i18n/translation-context';
 import { useMarketplaceInstall } from '@/features/marketplace/hooks/use-marketplace-install';

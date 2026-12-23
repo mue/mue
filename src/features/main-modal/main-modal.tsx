@@ -11,8 +11,8 @@ import {
 import { useNavigate } from 'react-router';
 import { useT } from '@/lib/i18n/translation-context';
 import { useRouterBridge, type DeepLink } from '@/app/router/router-bridge';
-import { ModalLoader } from '@/features/main-modal/modal-loader';
-import { ModalTopBar } from '@/features/main-modal/modal-top-bar';
+import { ModalLoader } from '@/features/main-modal/components/modal-loader';
+import { ModalTopBar } from '@/features/main-modal/components/modal-top-bar';
 import { TAB_TYPES } from '@/features/main-modal/tab-config';
 
 type Trigger = { type: string; data: unknown; timestamp: number } | null;
