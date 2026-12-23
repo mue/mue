@@ -26,7 +26,8 @@ export const settingsHandler: PackHandler = {
       ),
     );
 
-    return { refresh };
+    refresh();
+    return {};
   },
 
   uninstall: () => {
@@ -37,6 +38,6 @@ export const settingsHandler: PackHandler = {
     }
 
     updateLibrary({ presetBackup: null });
-    return { refresh };
+    refresh();
   },
 };
