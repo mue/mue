@@ -49,4 +49,4 @@ export function ControlFrame({ id, className, open, children }: Props) {
 export const revealArea = 'group before:absolute before:-inset-x-24 before:-inset-y-4 before:-z-1';
 
 export const revealed =
-  'invisible opacity-0 transition-[visibility,opacity] duration-200 ease-linear group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100';
+  'opacity-0 transition-opacity duration-200 ease-linear group-focus-within:opacity-100 group-hover:opacity-100';

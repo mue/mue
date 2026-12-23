@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect } from 'react';
 import { Toaster } from 'sonner';
 
+import { startFrameNavigation } from '@/lib/frame-navigation';
 import { settingsStore, useSetting } from '@/lib/settings';
 
 import { Modals } from '@/app/modals';
@@ -12,6 +13,8 @@ import { Widgets } from '@/features/widgets/widgets';
 
 function useAppSetup() {
   useLayoutEffect(() => loadSettings(), []);
+
+  useEffect(() => startFrameNavigation(), []);
 
   useEffect(() => {
     void installDefaultPacks();

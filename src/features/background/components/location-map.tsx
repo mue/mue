@@ -202,13 +202,10 @@ function LocationMap({ latitude, longitude, compact = false, crosshair = false }
         href={`${OPENSTREETMAP_URL}/?mlat=${latitude}&mlon=${longitude}`}
         target="_blank"
         rel="noopener noreferrer"
+        aria-label={t('common.alt_text.location')}
         className="block"
       >
-        <div
-          ref={container}
-          className={mapContainer(compact, crosshair)}
-          aria-label={t('common.alt_text.location')}
-        />
+        <div ref={container} className={mapContainer(compact, crosshair)} />
       </a>
 
       {!compact && (

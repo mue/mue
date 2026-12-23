@@ -13,6 +13,12 @@ body {
   outline: none;
 }
 
+a:not([class*='focus-visible:ring']):focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
 #center {
   font-size: calc(10px + 2vmin);
   text-align: center;
