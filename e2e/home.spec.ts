@@ -56,27 +56,41 @@ test('maximises and restores the background', async ({ page }) => {
   await expect(page.locator('#widgets')).toBeVisible();
 });
 
-test('turns widgets off and on from settings', async ({ page }) => {
-  for (const [hash, selector] of [
-    ['#/settings/greeting', '.greeting'],
-    ['#/settings/time', '.clock-container'],
-    ['#/settings/quote', '.quotediv'],
-    ['#/settings/date', '.date'],
-    ['#/settings/quicklinks', '.quicklinkscontainer'],
-    ['#/settings/message', '.message'],
+test('removes widgets from settings and puts them back', async ({ page }) => {
+  for (const [id, selector] of [
+    ['greeting', '.greeting'],
+    ['time', '.clock-container'],
+    ['quote', '.quotediv'],
+    ['date', '.date'],
+    ['quicklinks', '.quicklinkscontainer'],
+    ['message', '.message'],
+    ['search', '#searchtext'],
   ] as const) {
-    await page.evaluate((h) => (location.hash = h), hash);
-    await page.getByRole('button', { name: 'Hide' }).click();
-    await expect(page.locator('#widgets').locator(selector)).toHaveCount(0);
-    await page.getByRole('button', { name: 'Show' }).click();
-    await expect(page.locator('#widgets').locator(selector)).toHaveCount(1);
+    const widget = page.locator('#widgets').locator(selector);
+
+    await page.evaluate((hash) => (location.hash = hash), `#/settings/widgets/${id}`);
+    await page.getByRole('button', { name: 'Remove', exact: true }).first().click();
+    await expect(widget).toHaveCount(0);
+    await page.getByRole('button', { name: 'Undo' }).last().click();
+    await expect(widget).toHaveCount(1);
   }
 });
 
-test('turns the search bar off and on from settings', async ({ page }) => {
-  await page.evaluate(() => (location.hash = '#/settings/search'));
-  await page.getByRole('button', { name: 'Hide' }).click();
-  await expect(page.locator('#searchtext')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Show' }).click();
-  await expect(page.locator('#searchtext')).toHaveCount(1);
+test('adds a second clock and drags it out of the column', async ({ page }) => {
+  await page.getByRole('button', { name: 'Edit layout' }).click();
+
+  const panel = page.getByRole('complementary', { name: 'Edit layout' });
+
+  await panel.getByRole('button', { name: 'Time', exact: true }).last().click();
+  await expect(page.locator('#widgets .clock')).toHaveCount(2);
+
+  const box = page.getByRole('button', { name: 'Time 2', exact: true });
+  const start = (await box.boundingBox())!;
+
+  await page.mouse.move(start.x + start.width / 2, start.y + start.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(200, 300, { steps: 5 });
+  await page.mouse.up();
+
+  await expect(panel.getByRole('button', { name: 'Free' })).toHaveAttribute('aria-pressed', 'true');
 });

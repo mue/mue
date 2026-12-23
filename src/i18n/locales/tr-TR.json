@@ -469,9 +469,6 @@
       "quote": "Alıntı dili",
       "title": "Dil"
     },
-    "order": {
-      "title": "Araç Sıralaması"
-    },
     "reminder": {
       "message": "Tüm değişikliklerin gerçekleşmesi için sayfanın yenilenmesi gerekir.",
       "title": "BİLDİRİM"
@@ -598,8 +595,7 @@
   },
   "welcome": {
     "buttons": {
-      "close": "Kapat",
-      "preview": "Ön İzleme"
+      "close": "Kapat"
     },
     "preview": {
       "continue": "Kuruluma devam et",

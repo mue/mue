@@ -29,6 +29,7 @@ body {
     justify-content: center;
     align-items: center;
     gap: 20px;
+    isolation: isolate;
     animation: fadeIn 1s;
 
     &.fade-in-widgets {
@@ -99,7 +100,7 @@ body {
   color: var(--glass-foreground);
 }
 
-.textBorder {
+.textBorder :is(.greeting, .clock, .quote, .quoteauthor, .date) {
   filter: drop-shadow(var(--shadow-shift) var(--shadow-shift) 0 #111c);
 }
 

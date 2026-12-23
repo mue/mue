@@ -1,18 +1,20 @@
 import { CircleXIcon, MessageSquareTextIcon, PlusIcon } from 'lucide-react';
 
 import { Textarea } from '@/components/settings/controls/textarea';
-import { Header } from '@/components/settings/header';
 import { ListCard } from '@/components/settings/list-card';
 import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
 import { Action, Content, Row } from '@/components/settings/settings-item';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { useT } from '@/lib/i18n';
-import { setSetting, useSetting } from '@/lib/settings';
+import { useSetting, useSettingActions } from '@/lib/settings';
 import { showReminder } from '@/lib/ui';
+
+import { WidgetHeader } from '@/features/widgets/options/widget-header';
 
 export function MessageOptions() {
   const t = useT();
+  const { setSetting } = useSettingActions();
   const messages = useSetting('message.messages');
 
   const add = () => setSetting('message.messages', [...messages, '']);
@@ -38,12 +40,7 @@ export function MessageOptions() {
 
   return (
     <>
-      <Header
-        title={t('message.settings.title')}
-        setting="message.enabled"
-        element=".message"
-        visibilityToggle
-      />
+      <WidgetHeader />
 
       <PreferencesWrapper setting="message.enabled" zoomSetting="message.zoom" visibilityToggle>
         <Row final>

@@ -30,9 +30,6 @@ import { exportSettings } from '@/features/settings/api/export';
 import { importSettings } from '@/features/settings/api/import';
 import type { SectionProps } from '@/features/settings/settings';
 import timezones from '@/features/time/timezones.json';
-import { CustomWidgetSettings } from '@/features/widgets/custom-widget-settings';
-
-const widgetSection = 'widgets.settings';
 
 function DataSection() {
   const t = useT();
@@ -115,7 +112,6 @@ export function AdvancedOptions({
         </Row>
       ),
     },
-    customwidget: { title: `${widgetSection}.title` as const, content: <CustomWidgetSettings /> },
   }[currentSubSection ?? ''];
 
   if (sub) {
@@ -145,13 +141,6 @@ export function AdvancedOptions({
         subtitle={t('settings.advanced.custom_css.description')}
         onClick={open('customcss')}
         icon={<CodeIcon />}
-      />
-
-      <Section
-        title={t('widgets.settings.title')}
-        subtitle={t('widgets.settings.description')}
-        onClick={open('customwidget')}
-        icon={<BlocksIcon />}
       />
 
       {isExtension && (

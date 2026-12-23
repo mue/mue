@@ -4,8 +4,8 @@ import { TAB_TYPES } from '@/features/main-modal/tab-config';
 
 const layouts: Record<string, { widths: number[]; dividers: number[]; search: boolean }> = {
   [TAB_TYPES.SETTINGS]: {
-    widths: [80, 100, 70, 90, 85, 75, 80, 95, 90, 75, 85, 90, 85, 80, 70, 95],
-    dividers: [10, 12],
+    widths: [80, 100, 70, 90, 85, 75, 80, 95, 90],
+    dividers: [2, 4],
     search: true,
   },
   [TAB_TYPES.DISCOVER]: { widths: [60, 95, 95, 110, 90], dividers: [0], search: false },

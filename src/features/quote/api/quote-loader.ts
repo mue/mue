@@ -4,7 +4,7 @@ import { getSetting } from '@/lib/settings';
 import { getLibrary, isPackEnabled } from '@/features/marketplace/library';
 import { fetchAuthorFromWikidata } from '@/features/quote/api/wikidata-author-fetcher';
 import offlineQuotes from '@/features/quote/offline-quotes.json';
-import { quoteState } from '@/features/quote/state';
+import { quoteSlot, quoteState, setQuoteSlot } from '@/features/quote/state';
 
 export type AuthorData = {
   authorimg: string | null;
@@ -89,9 +89,9 @@ export function withAuthor(quote: QuoteData, author: AuthorData | undefined): Qu
   return { ...quote, ...author, authorimg: quote.fallbackauthorimg, authorimglicense: null };
 }
 
-export function selectQuote(): QuoteData {
-  if (getSetting('quote.type') === 'custom') {
-    const valid = getSetting('quote.custom').filter((quote) => quote.quote.trim() !== '');
+export function selectQuote(scope: string | null = null): QuoteData {
+  if (getSetting('quote.type', scope) === 'custom') {
+    const valid = getSetting('quote.custom', scope).filter((quote) => quote.quote.trim() !== '');
 
     if (!valid.length) {
       return { noQuote: true };
@@ -140,9 +140,9 @@ export function selectQuote(): QuoteData {
   };
 }
 
-export function loadQuote() {
-  const quote = quoteState.getState().favourite ?? selectQuote();
+export function loadQuote(scope: string | null = null) {
+  const quote = quoteSlot(quoteState.getState(), scope).favourite ?? selectQuote(scope);
 
-  quoteState.setState({ current: quote, startTime: Date.now() });
+  setQuoteSlot(scope, { current: quote, startTime: Date.now() });
   return quote;
 }

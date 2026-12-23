@@ -456,9 +456,6 @@
       "quote": "Langue des citations",
       "title": "Langue"
     },
-    "order": {
-      "title": "Ordre des widgets"
-    },
     "reminder": {
       "message": "Pour que tous les changements prennent effet, la page doit être rafraîchie.",
       "title": "AVIS"
@@ -578,8 +575,7 @@
   },
   "welcome": {
     "buttons": {
-      "close": "Fermer",
-      "preview": "Aperçu"
+      "close": "Fermer"
     },
     "preview": {
       "continue": "Continuer la configuration",

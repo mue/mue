@@ -48,15 +48,15 @@ test('switches settings sections from the sidebar and the back arrow', async ({ 
   await page.getByRole('button', { name: 'Settings' }).click();
   const content = page.locator('.modalTabContent');
 
-  for (const name of ['Greeting', 'Time', 'Weather']) {
+  for (const name of ['Background', 'Navbar', 'Language']) {
     await sidebar(page, name).click();
     await expect(page).toHaveURL(new RegExp(`#/settings/${name.toLowerCase()}$`));
     await expect(content).toContainText(name);
   }
 
   await page.getByRole('button', { name: 'Navigate back' }).click();
-  await expect(page).toHaveURL(/#\/settings\/time$/);
-  await expect(content).toContainText('Time');
+  await expect(page).toHaveURL(/#\/settings\/navbar$/);
+  await expect(content).toContainText('Navbar');
 });
 
 test('goes back through the marketplace one page at a time', async ({ page }) => {

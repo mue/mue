@@ -9,7 +9,7 @@ import {
 import type { ReactNode } from 'react';
 
 import { Checkbox } from '@/components/settings/controls/checkbox';
-import { useControlValue, writeControl } from '@/components/settings/controls/control';
+import { useControlValue, useWriteControl } from '@/components/settings/controls/control';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Header } from '@/components/settings/header';
 import { Action, Content, Row } from '@/components/settings/settings-item';
@@ -29,6 +29,7 @@ function NavbarButton({
   label: string;
 }) {
   const enabled = useControlValue<boolean>(setting);
+  const writeControl = useWriteControl();
 
   const toggle = () => {
     writeControl(setting, !enabled);

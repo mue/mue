@@ -8,7 +8,6 @@ import Background from '@/features/background/background';
 import { installDefaultPacks } from '@/features/marketplace/api/install-default-packs';
 import { applySettings, loadSettings } from '@/features/settings/api/load';
 import { tabLoad } from '@/features/stats/api/stats';
-import { CustomWidgets } from '@/features/widgets/custom-widgets';
 import { Widgets } from '@/features/widgets/widgets';
 
 function useAppSetup() {
@@ -19,6 +18,7 @@ function useAppSetup() {
     const unsubscribe = settingsStore.subscribe((state, previous) => {
       if (
         state.app !== previous.app ||
+        state.widgets !== previous.widgets ||
         state.greeting.font !== previous.greeting.font ||
         state.greeting.colour !== previous.greeting.colour ||
         state.time.font !== previous.time.font ||
@@ -45,7 +45,6 @@ export function App() {
   return (
     <>
       {showBackground && <Background />}
-      <CustomWidgets />
 
       <Toaster
         position="top-center"
@@ -57,6 +56,8 @@ export function App() {
             toast: 'glass box-border flex min-h-16 w-full items-center gap-3 px-5 py-4 text-[15px]',
             content: 'min-w-0 flex-1',
             icon: 'flex shrink-0',
+            actionButton:
+              'shrink-0 cursor-pointer border-0 bg-transparent p-0 text-[15px] font-semibold text-brand [font-family:inherit] hover:opacity-80',
             closeButton:
               'order-last flex shrink-0 cursor-pointer border-0 bg-transparent p-0 text-inherit opacity-60 hover:opacity-100',
           },

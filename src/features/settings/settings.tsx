@@ -4,6 +4,7 @@ import { useT, type TranslationKey } from '@/lib/i18n';
 
 import { TabPanel, Tabs } from '@/features/main-modal/components/tabs';
 import { SettingsLoader } from '@/features/settings/settings-loader';
+import { WIDGET_TYPE_NAMES, WIDGET_TYPES } from '@/features/widgets/widget-types';
 
 export type SectionProps = {
   currentSubSection?: string | null;
@@ -17,46 +18,10 @@ const NavbarOptions = lazy(() =>
   import('@/features/navbar/options/navbar-options').then((m) => ({ default: m.NavbarOptions })),
 );
 
-const GreetingOptions = lazy(() =>
-  import('@/features/greeting/options/greeting-options').then((m) => ({
-    default: m.GreetingOptions,
-  })),
-);
-
-const TimeOptions = lazy(() =>
-  import('@/features/time/options/time-options').then((m) => ({ default: m.TimeOptions })),
-);
-
-const DateOptions = lazy(() =>
-  import('@/features/time/options/date-options').then((m) => ({ default: m.DateOptions })),
-);
-
-const QuickLinksOptions = lazy(() =>
-  import('@/features/quicklinks/options/quicklinks-options').then((m) => ({
-    default: m.QuickLinksOptions,
-  })),
-);
-
-const QuoteOptions = lazy(() =>
-  import('@/features/quote/options/quote-options').then((m) => ({ default: m.QuoteOptions })),
-);
-
-const MessageOptions = lazy(() =>
-  import('@/features/message/options/message-options').then((m) => ({ default: m.MessageOptions })),
-);
-
 const BackgroundOptions = lazy(() =>
   import('@/features/background/options/background-options').then((m) => ({
     default: m.BackgroundOptions,
   })),
-);
-
-const SearchOptions = lazy(() =>
-  import('@/features/search/options/search-options').then((m) => ({ default: m.SearchOptions })),
-);
-
-const WeatherOptions = lazy(() =>
-  import('@/features/weather/options/weather-options').then((m) => ({ default: m.WeatherOptions })),
 );
 
 const Stats = lazy(() =>
@@ -89,87 +54,37 @@ const LanguageOptions = lazy(() =>
   import('@/features/settings/sections/language').then((m) => ({ default: m.LanguageOptions })),
 );
 
-const Overview = lazy(() =>
-  import('@/features/settings/sections/overview').then((m) => ({ default: m.Overview })),
+const WidgetsSection = lazy(() =>
+  import('@/features/widgets/options/widgets-section').then((m) => ({ default: m.WidgetsSection })),
 );
 
 const sections: { label: TranslationKey; name: string; component: ComponentType<SectionProps> }[] =
   [
-    { label: 'settings.order.title', name: 'order', component: Overview },
-    {
-      label: 'navbar.settings.title',
-      name: 'navbar',
-      component: NavbarOptions,
-    },
-    {
-      label: 'greeting.settings.title',
-      name: 'greeting',
-      component: GreetingOptions,
-    },
-    { label: 'time.settings.title', name: 'time', component: TimeOptions },
-    {
-      label: 'quicklinks.settings.title',
-      name: 'quicklinks',
-      component: QuickLinksOptions,
-    },
-    { label: 'quote.settings.title', name: 'quote', component: QuoteOptions },
-    { label: 'date.settings.title', name: 'date', component: DateOptions },
-    {
-      label: 'message.settings.title',
-      name: 'message',
-      component: MessageOptions,
-    },
-    {
-      label: 'background.settings.title',
-      name: 'background',
-      component: BackgroundOptions,
-    },
-    {
-      label: 'search.settings.title',
-      name: 'search',
-      component: SearchOptions,
-    },
-    {
-      label: 'weather.settings.title',
-      name: 'weather',
-      component: WeatherOptions,
-    },
-    {
-      label: 'settings.appearance.title',
-      name: 'appearance',
-      component: AppearanceOptions,
-    },
-    {
-      label: 'settings.language.title',
-      name: 'language',
-      component: LanguageOptions,
-    },
-    {
-      label: 'settings.advanced.title',
-      name: 'advanced',
-      component: AdvancedOptions,
-    },
+    { label: 'widgets.settings.title', name: 'widgets', component: WidgetsSection },
+    { label: 'background.settings.title', name: 'background', component: BackgroundOptions },
+    { label: 'navbar.settings.title', name: 'navbar', component: NavbarOptions },
+    { label: 'settings.appearance.title', name: 'appearance', component: AppearanceOptions },
+    { label: 'settings.language.title', name: 'language', component: LanguageOptions },
+    { label: 'settings.advanced.title', name: 'advanced', component: AdvancedOptions },
     { label: 'stats.settings.title', name: 'stats', component: Stats },
-    {
-      label: 'settings.experimental.title',
-      name: 'experimental',
-      component: ExperimentalOptions,
-    },
-    {
-      label: 'settings.changelog.title',
-      name: 'changelog',
-      component: Changelog,
-    },
+    { label: 'settings.experimental.title', name: 'experimental', component: ExperimentalOptions },
+    { label: 'settings.changelog.title', name: 'changelog', component: Changelog },
     { label: 'settings.about.title', name: 'about', component: About },
   ];
 
 function Settings({ currentSubSection, onSubSectionChange, ...tabs }: Props) {
   const t = useT();
 
+  const keywords = (name: string) => {
+    return name === 'widgets'
+      ? WIDGET_TYPE_NAMES.map((type) => t(WIDGET_TYPES[type].title)).join(' ')
+      : undefined;
+  };
+
   return (
     <Tabs {...tabs}>
       {sections.map(({ label, name, component: Section }) => (
-        <TabPanel key={name} label={t(label)} name={name}>
+        <TabPanel key={name} label={t(label)} name={name} keywords={keywords(name)}>
           <Suspense fallback={<SettingsLoader />}>
             <div className="h-full animate-[fadeIn_0.3s_ease-out_both]">
               <Section

@@ -27,6 +27,7 @@ function WeatherWidget() {
   const type = WEATHER_LEVELS[useSetting('weather.type')];
 
   const zoom = useSetting('weather.zoom');
+  const style = { zoom: zoom / 100 };
 
   const { data: value } = useQuery({
     queryKey: ['weather', location],
@@ -36,16 +37,15 @@ function WeatherWidget() {
   });
 
   if (!value) {
-    return <WeatherSkeleton type={type} />;
+    return <WeatherSkeleton type={type} style={style} />;
   }
 
   const temperature = (kelvin: number) => {
     return `${formatNumber(convertTemperature(kelvin, format))}${temperatureSymbol(format, language)}`;
   };
 
-  const style = { fontSize: `${zoom / 100}em` };
   const shell =
-    'weather glass absolute right-4 bottom-4 flex cursor-[initial] flex-col select-none animate-in fade-in duration-1000';
+    'weather glass flex cursor-[initial] flex-col select-none animate-in fade-in duration-1000';
 
   if (value.status !== 'ok') {
     return (

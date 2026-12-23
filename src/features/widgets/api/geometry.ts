@@ -1,0 +1,179 @@
+import type { Anchor, Position } from '@/features/widgets/settings';
+
+export type Rect = { x: number; y: number; width: number; height: number };
+export type Size = { width: number; height: number };
+export type Guide = { axis: 'x' | 'y'; at: number };
+
+type Edge = 'start' | 'middle' | 'end';
+
+export const SNAP_DISTANCE = 8;
+export const SCREEN_MARGIN = 16;
+const COLUMN_REACH = 48;
+
+const FACTOR = { start: 0, middle: 0.5, end: 1 } as const;
+
+const ANCHORS: Record<Anchor, [Edge, Edge]> = {
+  'top-left': ['start', 'start'],
+  top: ['middle', 'start'],
+  'top-right': ['end', 'start'],
+  left: ['start', 'middle'],
+  center: ['middle', 'middle'],
+  right: ['end', 'middle'],
+  'bottom-left': ['start', 'end'],
+  bottom: ['middle', 'end'],
+  'bottom-right': ['end', 'end'],
+};
+
+export const ANCHOR_NAMES = Object.keys(ANCHORS) as Anchor[];
+
+export const edgesOf = (anchor: Anchor) => ANCHORS[anchor];
+
+const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
+
+export const middleX = (rect: Rect) => rect.x + rect.width / 2;
+export const middleY = (rect: Rect) => rect.y + rect.height / 2;
+
+export function nearestAnchor(rect: Rect, screen: Size): Anchor {
+  const third = (value: number, length: number): Edge => {
+    return value < length / 3 ? 'start' : value > (length * 2) / 3 ? 'end' : 'middle';
+  };
+
+  const x = third(middleX(rect), screen.width);
+  const y = third(middleY(rect), screen.height);
+
+  return ANCHOR_NAMES.find((name) => ANCHORS[name][0] === x && ANCHORS[name][1] === y)!;
+}
+
+function offset(edge: Edge, start: number, length: number, total: number) {
+  if (edge === 'end') {
+    return Math.round(total - start - length);
+  }
+
+  return Math.round(start + length * FACTOR[edge] - total * FACTOR[edge]);
+}
+
+export function positionOf(
+  rect: Rect,
+  screen: Size,
+  anchor: Anchor = nearestAnchor(rect, screen),
+): Position {
+  const [x, y] = ANCHORS[anchor];
+
+  return {
+    anchor,
+    x: offset(x, rect.x, rect.width, screen.width),
+    y: offset(y, rect.y, rect.height, screen.height),
+  };
+}
+
+export function placementStyle({ anchor, x, y }: Position) {
+  const [horizontal, vertical] = ANCHORS[anchor];
+
+  const inset = (edge: Edge, value: number, start: string, end: string) => {
+    return edge === 'end'
+      ? { [end]: value }
+      : { [start]: edge === 'middle' ? `calc(50% + ${value}px)` : value };
+  };
+
+  return {
+    ...inset(horizontal, x, 'left', 'right'),
+    ...inset(vertical, y, 'top', 'bottom'),
+    '--shift-x': horizontal === 'middle' ? '-50%' : '0px',
+    '--shift-y': vertical === 'middle' ? '-50%' : '0px',
+  };
+}
+
+export function moveBy(position: Position, x: number, y: number): Position {
+  const [horizontal, vertical] = ANCHORS[position.anchor];
+
+  return {
+    ...position,
+    x: position.x + (horizontal === 'end' ? -x : x),
+    y: position.y + (vertical === 'end' ? -y : y),
+  };
+}
+
+export function keepOnScreen(rect: Rect, screen: Size): Rect {
+  return {
+    ...rect,
+    x: clamp(rect.x, 0, Math.max(0, screen.width - rect.width)),
+    y: clamp(rect.y, 0, Math.max(0, screen.height - rect.height)),
+  };
+}
+
+export function snapLines(others: Rect[], screen: Size) {
+  const lines = (start: 'x' | 'y', length: 'width' | 'height') => [
+    screen[length] / 2,
+    SCREEN_MARGIN,
+    screen[length] - SCREEN_MARGIN,
+    ...others.flatMap((rect) => [
+      rect[start],
+      rect[start] + rect[length] / 2,
+      rect[start] + rect[length],
+    ]),
+  ];
+
+  return { x: lines('x', 'width'), y: lines('y', 'height') };
+}
+
+export function snapEdges(edges: number[], lines: number[]) {
+  let best: { shift: number; at: number } | null = null;
+
+  for (const at of lines) {
+    for (const edge of edges) {
+      const shift = at - edge;
+
+      if (Math.abs(shift) <= SNAP_DISTANCE && (!best || Math.abs(shift) < Math.abs(best.shift))) {
+        best = { shift, at };
+      }
+    }
+  }
+
+  return best;
+}
+
+export function snapRect(rect: Rect, lines: ReturnType<typeof snapLines>) {
+  const x = snapEdges([rect.x, middleX(rect), rect.x + rect.width], lines.x);
+  const y = snapEdges([rect.y, middleY(rect), rect.y + rect.height], lines.y);
+
+  const guides: Guide[] = [
+    ...(x ? [{ axis: 'x' as const, at: x.at }] : []),
+    ...(y ? [{ axis: 'y' as const, at: y.at }] : []),
+  ];
+
+  return { rect: { ...rect, x: rect.x + (x?.shift ?? 0), y: rect.y + (y?.shift ?? 0) }, guides };
+}
+
+export function columnIndex(rect: Rect, column: Rect[], screen: Size, reach: number) {
+  const top = Math.min(screen.height / 2, ...column.map((item) => item.y));
+  const bottom = Math.max(screen.height / 2, ...column.map((item) => item.y + item.height));
+  const y = middleY(rect);
+
+  if (
+    Math.abs(middleX(rect) - screen.width / 2) > reach ||
+    y < top - COLUMN_REACH ||
+    y > bottom + COLUMN_REACH
+  ) {
+    return null;
+  }
+
+  return column.filter((item) => middleY(item) < y).length;
+}
+
+export function pinnedPoint(rect: Rect, anchor: Anchor) {
+  const [x, y] = ANCHORS[anchor];
+
+  return { x: rect.x + rect.width * FACTOR[x], y: rect.y + rect.height * FACTOR[y] };
+}
+
+type Point = { x: number; y: number };
+
+export function scaleRatio(pinned: Point, start: Point, pointer: Point) {
+  const x = start.x - pinned.x;
+  const y = start.y - pinned.y;
+  const length = x * x + y * y;
+
+  return length
+    ? Math.max(0, ((pointer.x - pinned.x) * x + (pointer.y - pinned.y) * y) / length)
+    : 1;
+}

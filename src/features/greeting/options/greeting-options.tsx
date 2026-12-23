@@ -16,11 +16,12 @@ import { AppearanceSection, WidgetAppearance } from '@/components/settings/widge
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { useT } from '@/lib/i18n';
-import { setSetting, useSetting } from '@/lib/settings';
+import { useSetting, useSettingActions } from '@/lib/settings';
 
 import defaultEvents from '@/features/greeting/events.json';
 import { Greeting } from '@/features/greeting/greeting';
 import type { SectionProps } from '@/features/settings/settings';
+import { WidgetHeader } from '@/features/widgets/options/widget-header';
 
 type GreetingEvent = { id: string; name: string; month: number; date: number };
 
@@ -30,6 +31,7 @@ export function GreetingOptions({
   sectionName,
 }: SectionProps) {
   const t = useT();
+  const { setSetting } = useSettingActions();
   const events = useSetting('greeting.customEvents') as GreetingEvent[];
   const eventsEnabled = useSetting('greeting.events');
   const birthdayEnabled = useSetting('greeting.birthday.enabled');
@@ -188,12 +190,7 @@ export function GreetingOptions({
 
   return (
     <>
-      <Header
-        title={t('greeting.settings.title')}
-        setting="greeting.enabled"
-        element=".greeting"
-        visibilityToggle
-      />
+      <WidgetHeader />
 
       <WidgetPreview setting="greeting.enabled">
         <Greeting preview />

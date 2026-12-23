@@ -1,6 +1,7 @@
 import { cn } from 'cn';
-import { SettingsIcon } from 'lucide-react';
+import { LayoutDashboardIcon, SettingsIcon } from 'lucide-react';
 import { Suspense, lazy } from 'react';
+import { navigate } from 'wouter/use-hash-location';
 
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
@@ -10,6 +11,7 @@ import { Maximise } from '@/features/navbar/components/maximise';
 import { NavbarButton } from '@/features/navbar/components/navbar-button';
 import { Notes } from '@/features/navbar/components/notes';
 import { Refresh } from '@/features/navbar/components/refresh';
+import { editorPath } from '@/features/widgets/editor/route';
 
 const Todo = lazy(() =>
   import('@/features/navbar/components/todo').then((module) => ({ default: module.Todo })),
@@ -47,6 +49,10 @@ export function Navbar({ openModal }: { openModal: (modal: string) => void }) {
 
         {apps && <Apps />}
         {refresh && <Refresh />}
+
+        <NavbarButton label={t('widgets.editor.title')} onClick={() => navigate(editorPath())}>
+          <LayoutDashboardIcon className="topicons" />
+        </NavbarButton>
 
         <NavbarButton label={settingsLabel} onClick={() => openModal('mainModal')}>
           <SettingsIcon className="settings-icon topicons" />

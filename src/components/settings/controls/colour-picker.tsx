@@ -4,7 +4,7 @@ import { toast } from 'sonner';
 import {
   fieldLabel,
   useControlValue,
-  writeControl,
+  useWriteControl,
   type ControlProps,
 } from '@/components/settings/controls/control';
 import { ResetLink } from '@/components/settings/controls/reset-link';
@@ -29,6 +29,7 @@ export function ColourPicker({
 }: Props) {
   const t = useT();
   const stored = useControlValue<string>(name);
+  const writeControl = useWriteControl();
 
   const input = useRef<HTMLInputElement>(null);
 

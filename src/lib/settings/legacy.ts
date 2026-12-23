@@ -5,6 +5,7 @@ import type { StoredValues } from '@/lib/storage/backend';
 import { importBackgrounds } from '@/features/background/api/custom-background-db';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import type { QuickLink } from '@/features/quicklinks/api/types';
+import { embedSettings, widgetSettings, type WidgetItem } from '@/features/widgets/settings';
 
 type Flat = Record<string, string>;
 
@@ -30,7 +31,6 @@ const SETTING_KEYS: Record<string, string> = {
   dateFormat: 'date.shortFormat',
   shortFormat: 'date.shortSeparator',
   toastDisplayTime: 'app.toastDuration',
-  order: 'app.widgetOrder',
   theme: 'app.theme',
   timeformat: 'time.format',
   experimental: 'experimental.enabled',
@@ -117,7 +117,6 @@ const SETTING_KEYS: Record<string, string> = {
   tabName: 'app.tabName',
   customBackgroundColour: 'background.colour',
   customImageSort: 'background.customSort',
-  customWidgets: 'widgets.custom',
   syncSettings: 'app.sync',
   greetingColor: 'greeting.colour',
   greetingFont: 'greeting.font.family',
@@ -221,6 +220,55 @@ function upgradeQuickLinks(flat: Flat): QuickLink[] {
   }));
 }
 
+type LegacyEmbed = {
+  key: string;
+  id?: string;
+  name: string;
+  url: string;
+  position?: string;
+  renderAbove?: boolean;
+};
+
+const EMBED_CORNERS = ['top-left', 'top-right', 'bottom-left', 'bottom-right'] as const;
+
+function upgradeEmbed(embed: LegacyEmbed): WidgetItem {
+  const anchor =
+    embed.position === 'center'
+      ? null
+      : (EMBED_CORNERS.find((corner) => corner === embed.position) ?? 'top-right');
+
+  return {
+    id: `embed-${embed.key}`,
+    type: 'embed',
+    position: anchor && { anchor, x: 20, y: 20 },
+    width: anchor ? 300 : 800,
+    height: 400,
+    settings: {
+      ...embedSettings,
+      name: embed.name,
+      url: embed.url,
+      renderAbove: embed.renderAbove ?? false,
+      elementId: embed.id || embed.key,
+    },
+  };
+}
+
+function upgradeWidgets(flat: Flat): WidgetItem[] {
+  const order = parse<string[]>(flat.order, []);
+  const embeds = parse<LegacyEmbed[]>(flat.customWidgets, []);
+
+  const rank = ({ id }: WidgetItem) => {
+    const index = order.indexOf(id);
+
+    return index === -1 ? order.length : index;
+  };
+
+  return [
+    ...widgetSettings.items.toSorted((a, b) => rank(a) - rank(b)),
+    ...embeds.map(upgradeEmbed),
+  ];
+}
+
 function customQuotes(flat: Flat) {
   const raw = flat.customQuote;
 
@@ -282,6 +330,10 @@ export function legacySettings(flat: Flat): Settings {
 
   if (flat.quicklinks_groups !== undefined) {
     assign(settings, 'quicklinks.groups', parse(flat.quicklinks_groups, []));
+  }
+
+  if (flat.order !== undefined || flat.customWidgets !== undefined) {
+    assign(settings, 'widgets.items', upgradeWidgets(flat));
   }
 
   if (flat.customQuote !== undefined) {

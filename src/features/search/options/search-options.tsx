@@ -1,13 +1,13 @@
 import { TriangleAlertIcon } from 'lucide-react';
 
 import { Checkbox } from '@/components/settings/controls/checkbox';
-import { Header } from '@/components/settings/header';
 import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
 import { WidgetPreview } from '@/components/settings/preview';
 import { Action, Content, Row } from '@/components/settings/settings-item';
 import { useT } from '@/lib/i18n';
 
 import { Search } from '@/features/search/search';
+import { WidgetHeader } from '@/features/widgets/options/widget-header';
 
 const voiceSearchSupported = () => {
   return navigator.userAgent.includes('Chrome') && !('InstallTrigger' in window);
@@ -18,13 +18,13 @@ export function SearchOptions() {
 
   return (
     <>
-      <Header title={t('search.settings.title')} setting="search.enabled" visibilityToggle />
+      <WidgetHeader />
 
       <WidgetPreview setting="search.enabled">
         <Search preview />
       </WidgetPreview>
 
-      <PreferencesWrapper setting="search.enabled" visibilityToggle>
+      <PreferencesWrapper setting="search.enabled" zoomSetting="search.zoom" visibilityToggle>
         <div className="mb-5 flex flex-row items-center gap-[15px] rounded-[12px] bg-modal px-5 py-2.5 shadow-[0_0_0_1px_var(--modal-active)]">
           <TriangleAlertIcon className="min-w-6 rounded-full bg-[linear-gradient(#fff,#ddd)] p-[7px] text-[24px] shadow-[0_0_0_1px_var(--glass-ring)] dark:bg-[linear-gradient(#0e1013,#322a2a)]" />
 

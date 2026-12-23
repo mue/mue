@@ -6,7 +6,7 @@ import { useSortableItem } from '@/components/ui/sortable';
 import { useT } from '@/lib/i18n';
 
 const action =
-  'flex shrink-0 cursor-pointer items-center gap-1.5 rounded-[8px] border border-solid border-black/15 bg-black/5 px-4 py-2 text-[14px] whitespace-nowrap text-black transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60 dark:border-white/15 dark:bg-white/5 dark:text-white [&_svg]:shrink-0 [&_svg]:text-[16px]';
+  'flex shrink-0 cursor-pointer items-center gap-1.5 rounded-[8px] border border-solid border-black/15 bg-black/5 px-4 py-2 in-data-compact:px-2 text-[14px] whitespace-nowrap text-black transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60 dark:border-white/15 dark:bg-white/5 dark:text-white [&_svg]:shrink-0 [&_svg]:text-[16px]';
 
 export const sortableRows = 'm-0 flex w-full list-none flex-col gap-3 px-0 py-4';
 
@@ -31,7 +31,7 @@ export function SortableRow({ id, icon, title, url, detail, disabled, onEdit, on
       {...handle}
       role={undefined}
       className={cn(
-        'group flex cursor-grab items-center gap-4 rounded-[12px] border border-solid border-black/8 bg-black/3 px-5 py-4 transition-all duration-[10ms] select-none hover:border-black/12 hover:bg-black/6 active:cursor-grabbing dark:border-white/8 dark:bg-white/3 dark:hover:border-white/12 dark:hover:bg-white/6',
+        'group flex cursor-grab items-center gap-4 in-data-compact:gap-2.5 in-data-compact:p-2.5 rounded-[12px] border border-solid border-black/8 bg-black/3 px-5 py-4 transition-all duration-[10ms] select-none hover:border-black/12 hover:bg-black/6 active:cursor-grabbing dark:border-white/8 dark:bg-white/3 dark:hover:border-white/12 dark:hover:bg-white/6',
         disabled && 'cursor-default',
       )}
     >
@@ -40,7 +40,7 @@ export function SortableRow({ id, icon, title, url, detail, disabled, onEdit, on
         className="shrink-0 text-[20px] text-black/40 opacity-30 transition-[opacity,color] duration-200 group-hover:text-black/70 group-hover:opacity-100 dark:text-white/40 dark:group-hover:text-white/70"
       />
 
-      <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-solid border-black/10 bg-black/8 dark:border-white/10 dark:bg-white/8 [&_img]:pointer-events-none [&_img]:size-8 [&_img]:object-contain [&_img]:select-none">
+      <div className="flex size-12 in-data-compact:size-9 in-data-compact:[&_img]:size-5 shrink-0 items-center justify-center overflow-hidden rounded-full border border-solid border-black/10 bg-black/8 dark:border-white/10 dark:bg-white/8 [&_img]:pointer-events-none [&_img]:size-8 [&_img]:object-contain [&_img]:select-none">
         {icon}
       </div>
 
@@ -64,7 +64,7 @@ export function SortableRow({ id, icon, title, url, detail, disabled, onEdit, on
           )}
         >
           <PencilIcon />
-          <span>{t('common.actions.edit')}</span>
+          <span className="in-data-compact:sr-only">{t('common.actions.edit')}</span>
         </button>
 
         <button
@@ -77,7 +77,7 @@ export function SortableRow({ id, icon, title, url, detail, disabled, onEdit, on
           )}
         >
           <Trash2Icon />
-          <span>{t('common.actions.remove')}</span>
+          <span className="in-data-compact:sr-only">{t('common.actions.remove')}</span>
         </button>
       </div>
     </li>

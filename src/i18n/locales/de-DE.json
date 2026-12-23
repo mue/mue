@@ -441,9 +441,6 @@
       "quote": "Zitat-Sprache",
       "title": "Sprache"
     },
-    "order": {
-      "title": "Widget Sortieren"
-    },
     "reminder": {
       "message": "Damit alle Änderungen vorgenommen werden können, muss die Seite aktualisiert werden.",
       "title": "HINWEIS"
@@ -555,8 +552,7 @@
   },
   "welcome": {
     "buttons": {
-      "close": "Schließen",
-      "preview": "Vorschau"
+      "close": "Schließen"
     },
     "preview": {
       "continue": "Einrichtung fortführen",

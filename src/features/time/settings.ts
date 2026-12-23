@@ -5,6 +5,7 @@ export const timeSettings = {
   zoom: 100,
   type: 'digital' as 'digital' | 'analogue' | 'percentageComplete' | 'verticalClock',
   format: 'twentyfourhour' as 'twentyfourhour' | 'twelvehour',
+  timezone: 'auto',
   seconds: false,
   zeroPadded: true,
   analogue: {

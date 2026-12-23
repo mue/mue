@@ -293,6 +293,15 @@
       "week": "Week"
     }
   },
+  "embed": {
+    "settings": {
+      "description": "Show a site or tool on your new tab page",
+      "name": "Name",
+      "render_above": "Render above other widgets",
+      "title": "Embed",
+      "url": "Website address"
+    }
+  },
   "greeting": {
     "settings": {
       "appearance": {
@@ -840,15 +849,6 @@
       "title": "Language",
       "use_system": "Use system language"
     },
-    "order": {
-      "preview": {
-        "author": "Rick Astley",
-        "date": "Thursday January 1st",
-        "occupation": "English singer-songwriter",
-        "quote": "Never gonna give you up"
-      },
-      "title": "Widget order"
-    },
     "reminder": {
       "message": "In order for all of the changes to take place, the page must be refreshed.",
       "title": "Notice"
@@ -1015,6 +1015,10 @@
         "zero": "Zero-padded"
       },
       "percentage_complete": "Percentage complete",
+      "timezone": {
+        "description": "Show the time somewhere else in the world",
+        "same": "Same as Mue"
+      },
       "title": "Time",
       "type": {
         "description": "Choose whether to display the time in digital format, analogue format, or a percentage completion of the day",
@@ -1099,7 +1103,6 @@
     "buttons": {
       "close": "Close",
       "continue": "Continue",
-      "preview": "Preview",
       "skip": "Skip"
     },
     "intro": {
@@ -1115,29 +1118,46 @@
     }
   },
   "widgets": {
+    "editor": {
+      "anchor": "Pinned to",
+      "anchors": {
+        "bottom": "Bottom",
+        "bottom_left": "Bottom left",
+        "bottom_right": "Bottom right",
+        "center": "Centre",
+        "left": "Left",
+        "right": "Right",
+        "top": "Top",
+        "top_left": "Top left",
+        "top_right": "Top right"
+      },
+      "automatic": "Automatic",
+      "column": "Centre column",
+      "deselect": "Deselect widget",
+      "done": "Done",
+      "free": "Free",
+      "height": "Height",
+      "hint": "Drag a widget to move it, or select one to change its size and settings. Hold Alt to drag without snapping.",
+      "offset_x": "Horizontal offset",
+      "offset_y": "Vertical offset",
+      "on_page": "On your page",
+      "position": "Position",
+      "removed": "{name} removed",
+      "resize": "Resize widget",
+      "switch_side": "Move panel to the other side",
+      "title": "Edit layout",
+      "undo": "Undo",
+      "width": "Width"
+    },
     "settings": {
-      "above_widgets": "Above widgets",
-      "add": "Add widget",
-      "description": "Embed your favourite sites or tools directly into Mue with iFrames.",
-      "edit": "Edit widget",
+      "add": "Add a widget",
+      "description": "Everything on your new tab page. Drag to change the order.",
+      "duplicate": "Duplicate",
       "empty": {
-        "description": "Add some",
-        "title": "No custom widgets"
+        "description": "Add one below to get started",
+        "title": "No widgets on your page"
       },
-      "name": "Widget name",
-      "new": "New widget",
-      "position": {
-        "options": {
-          "bottom_left": "Bottom left",
-          "bottom_right": "Bottom right",
-          "center": "Centre (with other widgets)",
-          "top_left": "Top left",
-          "top_right": "Top right"
-        }
-      },
-      "render_above": "Render above other widgets",
-      "title": "Custom widget",
-      "url": "Widget URL"
+      "title": "Widgets"
     }
   }
 }

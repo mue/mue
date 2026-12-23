@@ -64,7 +64,7 @@ Files and folders are kebab-case (`settings-item.tsx`, `use-frequency-interval.t
 
 1. `src/entrypoints/newtab/main.tsx` - Loads settings, initializes i18n (`initI18n()`), runs data migrations, renders `<App />`
 2. `src/app/router.ts` - `useDeepLink()` turns the URL hash into the open tab, section and item (hash routing is required for extension compatibility). Navigate with `navigate('/settings/quote')` from `wouter/use-hash-location`.
-3. `src/app/app.tsx` - Checks first-run state, calls `loadSettings()` (which applies theme, fonts and custom CSS to the DOM) and reapplies it when those settings change. Renders `<Background>` + `<CustomWidgets>` + `<Widgets>` + `<Modals>`
+3. `src/app/app.tsx` - Checks first-run state, calls `loadSettings()` (which applies theme, fonts and custom CSS to the DOM) and reapplies it when those settings change. Renders `<Background>` + `<Widgets>` + `<Modals>`
 
 ### Settings (`src/lib/settings/`)
 
@@ -74,6 +74,7 @@ Each feature declares its settings and defaults in `features/<feature>/settings.
 - Controls take a path: `<Switch name="time.seconds" />`. Without `name` they hold local state from `value`
 - Components re-render when a setting they read changes, so there is nothing to broadcast after a write
 - `src/app/app.tsx` reapplies theme, fonts and custom CSS (`features/settings/api/load.ts`) when those settings change
+- `useSetting` and the controls follow the nearest `<WidgetScope value={id}>`: inside a copy of a widget, paths of its own section (`time.*`) read and write the copy's settings. In components inside a widget, write with `useSettingActions()`; elsewhere pass the widget id as the last argument of `getSetting` / `setSetting`
 - Sync (`sync.ts`) copies each `section.field` to `browser.storage.sync`, except `experimental` and `app.sync`
 
 ### Storage (`src/lib/storage/`)
@@ -98,7 +99,7 @@ A second Zustand store, not persisted, for one-off requests between components: 
 
 ### Features (`src/features/`)
 
-Widgets: background, greeting, message, navbar, quicklinks, quote, search, time, weather. App features: main-modal (the modal shell, tabs, sidebar and top bar), settings (the settings view, its sections and import/export), marketplace (discover, library, pack install), stats, welcome, widgets (widget layout and custom widgets).
+Widgets: background, greeting, message, navbar, quicklinks, quote, search, time, weather. App features: main-modal (the modal shell, tabs, sidebar and top bar), settings (the settings view, its sections and import/export), marketplace (discover, library, pack install), stats, welcome, widgets (widget layout, copies, embeds and the layout editor).
 
 ```
 feature/
@@ -108,6 +109,16 @@ feature/
 ├── hooks/        # Feature-specific hooks
 └── api/          # Data fetching and logic
 ```
+
+### Widgets (`src/features/widgets/`)
+
+`widgets.items` lists every widget: `position` is `null` for the centre column (array order) or `{ anchor, x, y }` with offsets measured inwards from one of nine anchors. The first widget of a type has the type as its id, `settings: null`, and uses the normal section with its `enabled` flag. Copies and embeds carry their own `settings`.
+
+- `api/items.ts` adds, duplicates, removes and moves widgets; `api/geometry.ts` holds the pure anchor, snapping and scaling maths
+- `editor/` is the on-page layout editor at `#/edit/<id>`, loaded on demand. It draws boxes over the live widgets rather than wrapping them
+- `widget-types.ts` lists the types. A new type also needs an entry in `widgets.tsx` and `options/widget-options.tsx`
+- Option pages render both in settings (`#/settings/widgets/<id>/<page>`) and in the editor panel, where `in-data-compact:` classes apply
+- Widgets must not position themselves. `in-data-sized:` applies when the user has set a width
 
 ### Styling
 

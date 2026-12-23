@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import { useStore } from 'zustand';
 
-import { getSetting, read, schema, setSetting, settingsStore, type PathOf } from '@/lib/settings';
+import { read, schema, useSetting, useSettingActions, type PathOf } from '@/lib/settings';
 import { showReminder } from '@/lib/ui';
 
 export type ControlProps<T> = {
@@ -12,13 +11,20 @@ export type ControlProps<T> = {
 };
 
 export const useControlValue = <T>(name?: PathOf<T>) => {
-  return useStore(settingsStore, (state) => (name ? read(state, name) : undefined)) as T;
+  const value = useSetting((name ?? 'app.theme') as never);
+
+  return (name ? value : undefined) as T;
 };
 
-export const readControl = <T>(name: PathOf<T>) => getSetting(name) as T;
+export function useWriteControl() {
+  const { setSetting } = useSettingActions();
+
+  return <T>(name: PathOf<T>, value: T) => setSetting(name, value as never);
+}
 
 export function useControl<T>(name: PathOf<T> | undefined, value: T) {
   const stored = useControlValue<T>(name);
+  const writeControl = useWriteControl();
 
   const [local, setLocal] = useState(value);
 
@@ -28,8 +34,6 @@ export function useControl<T>(name: PathOf<T> | undefined, value: T) {
 }
 
 export const defaultOf = <T>(name: PathOf<T>) => read(schema, name) as T;
-
-export const writeControl = <T>(name: PathOf<T>, value: T) => setSetting(name, value as never);
 
 export function announce(element?: string) {
   if (element && !document.querySelector(element)) {

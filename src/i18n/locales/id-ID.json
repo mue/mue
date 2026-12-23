@@ -336,9 +336,6 @@
       "quote": "Bahasa untuk kutipan",
       "title": "Bahasa"
     },
-    "order": {
-      "title": "Urutan Widget"
-    },
     "reminder": {
       "message": "Agar semua perubahan dapat diterapkan, harap muat ulang halaman ini",
       "title": "PERHATIAN"
@@ -432,8 +429,7 @@
   },
   "welcome": {
     "buttons": {
-      "close": "Tutup",
-      "preview": "Pratinjau"
+      "close": "Tutup"
     },
     "preview": {
       "continue": "Lanjutkan setup",

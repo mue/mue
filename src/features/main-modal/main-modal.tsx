@@ -5,6 +5,7 @@ import { useDeepLink, type DeepLink } from '@/app/router';
 import { ModalLoader } from '@/features/main-modal/components/modal-loader';
 import { ModalTopBar } from '@/features/main-modal/components/modal-top-bar';
 import { TAB_TYPES } from '@/features/main-modal/tab-config';
+import { isEditorPath } from '@/features/widgets/editor/route';
 
 type HistoryEntry = { section: string; sectionName: string; subSection: string | null };
 type IframeCrumb = Parameters<typeof ModalTopBar>[0]['iframeBreadcrumbs'][number];
@@ -80,7 +81,7 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
 
   useEffect(
     () => () => {
-      if (window.location.hash) {
+      if (window.location.hash && !isEditorPath(window.location.hash.slice(1))) {
         window.history.replaceState(null, '', window.location.pathname);
       }
     },
@@ -103,10 +104,11 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
 
   const changeSection = (section: string, sectionName: string, chosen = false) => {
     const sameSection = currentSectionName === '' || currentSectionName === sectionName;
+    const subSection = sameSection && !chosen ? currentSubSection : null;
 
     setCurrentSection(section);
     setCurrentSectionName(sectionName);
-    pushHistory({ section, sectionName, subSection: sameSection ? currentSubSection : null });
+    pushHistory({ section, sectionName, subSection });
 
     if (currentTab === TAB_TYPES.DISCOVER) {
       const leaving =
@@ -116,7 +118,7 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
         navigate(`/${currentTab}/${sectionName}`, { replace: !chosen || !leaving });
       }
     } else if (currentTab === TAB_TYPES.SETTINGS && sectionName) {
-      navigate(`/${settingsPath(sectionName, sameSection ? currentSubSection : null)}`, {
+      navigate(`/${settingsPath(sectionName, subSection)}`, {
         replace: true,
       });
     }

@@ -463,9 +463,6 @@
       "quote": "Idioma das citações",
       "title": "Idioma"
     },
-    "order": {
-      "title": "Ordem do widget"
-    },
     "reminder": {
       "message": "Para que todas as alterações ocorram, a página deve ser atualizada.",
       "title": "AVISO"
@@ -585,8 +582,7 @@
   },
   "welcome": {
     "buttons": {
-      "close": "Fechar",
-      "preview": "Pré-visualizar"
+      "close": "Fechar"
     },
     "preview": {
       "continue": "Continuar configuração",

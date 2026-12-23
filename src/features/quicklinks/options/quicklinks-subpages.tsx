@@ -8,7 +8,7 @@ import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
 import { Action, Content, Row } from '@/components/settings/settings-item';
 import { Button } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
-import { setSetting, type PathOf } from '@/lib/settings';
+import { useSettingActions, useWidgetScope, type PathOf } from '@/lib/settings';
 
 import { BookmarkService } from '@/features/quicklinks/api/bookmark-service';
 
@@ -41,6 +41,8 @@ function SubPage({ section, zoomSetting, children }: SubPageProps) {
 
 function SyncSection() {
   const t = useT();
+  const scope = useWidgetScope();
+  const { setSetting } = useSettingActions();
 
   const [status, setStatus] = useState('');
   const [syncing, setSyncing] = useState(false);
@@ -57,7 +59,7 @@ function SyncSection() {
       }
 
       setSetting('quicklinks.bookmarkSync.enabled', true);
-      const result = await BookmarkService.syncBookmarks();
+      const result = await BookmarkService.syncBookmarks(scope);
 
       setStatus(
         t('quicklinks.settings.bookmark_sync.success', {
@@ -232,6 +234,7 @@ function DisplayPage() {
 
 function OrganisationPage() {
   const t = useT();
+  const { setSetting } = useSettingActions();
 
   return (
     <SubPage section="organisation">

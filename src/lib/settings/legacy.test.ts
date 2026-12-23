@@ -16,10 +16,38 @@ describe('legacySettings', () => {
     expect(settings.time).toEqual({ zoom: 120, seconds: true, font: { family: 'Inter' } });
 
     expect(settings.app).toMatchObject({
-      widgetOrder: ['time', 'greeting'],
       textShadow: 'old',
       language: 'zh-Hant',
     });
+  });
+
+  it('turns the widget order and custom widgets into placed widgets', () => {
+    const { widgets } = legacySettings({
+      order: '["quote","time","greeting"]',
+      customWidgets: JSON.stringify([
+        { key: '1', id: 'notes', name: 'Notes', url: 'https://a.com', position: 'bottom-left' },
+        { key: '2', name: 'Board', url: 'https://b.com', position: 'center', renderAbove: true },
+      ]),
+    });
+
+    const column = widgets.items.filter((item) => item.position === null).map((item) => item.id);
+
+    expect(column.slice(0, 3)).toEqual(['quote', 'time', 'greeting']);
+    expect(column.at(-1)).toBe('embed-2');
+    expect(widgets.items.map((item) => item.id)).toEqual(
+      expect.arrayContaining(['search', 'date']),
+    );
+
+    expect(widgets.items.find((item) => item.id === 'embed-1')).toMatchObject({
+      type: 'embed',
+      position: { anchor: 'bottom-left', x: 20, y: 20 },
+      width: 300,
+      settings: { name: 'Notes', url: 'https://a.com', renderAbove: false, elementId: 'notes' },
+    });
+  });
+
+  it('leaves widgets out of presets that do not mention them', () => {
+    expect(legacySettings({ zoomClock: '120' }).widgets).toBeUndefined();
   });
 
   it('keeps old single custom quotes', () => {

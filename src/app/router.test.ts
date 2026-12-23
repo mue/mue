@@ -28,6 +28,25 @@ describe('parseLocation', () => {
     });
   });
 
+  it('reads a page inside a widget', () => {
+    expect(parseLocation('/settings/widgets/time-abc/appearance')).toMatchObject({
+      section: 'widgets',
+      subSection: 'time-abc/appearance',
+    });
+  });
+
+  it('sends old widget pages to the widgets section', () => {
+    expect(parseLocation('/settings/greeting/events')).toEqual(
+      parseLocation('/settings/widgets/greeting/events'),
+    );
+
+    expect(parseLocation('/settings/order')).toEqual(parseLocation('/settings/widgets'));
+  });
+
+  it('keeps the modal closed in the layout editor', () => {
+    expect(parseLocation('/edit/time')).toBeNull();
+  });
+
   it('reads a discover category', () => {
     expect(parseLocation('/discover/quote_packs')).toEqual({
       tab: 'discover',

@@ -469,9 +469,6 @@
       "quote": "Citatų kalba",
       "title": "Kalba"
     },
-    "order": {
-      "title": "Valdiklių tvarka"
-    },
     "reminder": {
       "message": "Kad visi pakeitimai įsigaliotų, puslapį reikia atnaujinti.",
       "title": "PASTABA"
@@ -599,8 +596,7 @@
   },
   "welcome": {
     "buttons": {
-      "close": "Uždaryti",
-      "preview": "Peržiūra"
+      "close": "Uždaryti"
     },
     "preview": {
       "continue": "Tęsti sąranką",

@@ -121,6 +121,10 @@ export function QuickLinks() {
 
   const size = 30 * (zoom / 100);
 
+  if (!items.length) {
+    return null;
+  }
+
   const link = (item: Link, key: string) => {
     return (
       <QuickLink

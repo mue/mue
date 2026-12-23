@@ -8,7 +8,7 @@ import { Action, Content, Row } from '@/components/settings/settings-item';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { useT } from '@/lib/i18n';
-import { setSetting, useSetting } from '@/lib/settings';
+import { useSetting, useSettingActions } from '@/lib/settings';
 import { requestNewQuote, showReminder } from '@/lib/ui';
 
 import { uninstall } from '@/features/marketplace/api/uninstall';
@@ -32,6 +32,7 @@ function AddQuoteButton({ onClick }: { onClick: () => void }) {
 
 function CustomQuotes() {
   const t = useT();
+  const { setSetting } = useSettingActions();
   const customQuotes = useSetting('quote.custom');
 
   const saveQuotes = (quotes: CustomQuote[]) => setSetting('quote.custom', quotes);

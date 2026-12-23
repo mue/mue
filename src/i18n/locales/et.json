@@ -469,9 +469,6 @@
       "quote": "Tsitaadi keel",
       "title": "Keel"
     },
-    "order": {
-      "title": "Vidinate järjekord"
-    },
     "reminder": {
       "message": "Kõigi muudatuste rakendamiseks tuleb leht värskendada.",
       "title": "MÄRKUS"
@@ -594,8 +591,7 @@
   },
   "welcome": {
     "buttons": {
-      "close": "Sulge",
-      "preview": "Eelvaade"
+      "close": "Sulge"
     },
     "preview": {
       "continue": "Jätka seadistamist",

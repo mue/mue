@@ -1,14 +1,14 @@
 import ExperimentalInit from '@/lib/experimental';
 import { t } from '@/lib/i18n';
-import { settingsStore, type Settings } from '@/lib/settings';
+import { readScoped, settingsStore, type Settings } from '@/lib/settings';
 
 import { unsetFont, type Font } from '@/features/settings/app-settings';
+import type { WidgetType } from '@/features/widgets/settings';
 
 const FONT_WEIGHTS =
   'ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800';
 
 const FALLBACK = "'Lexend Deca', sans-serif";
-const SHADOWED = ['greeting', 'clock', 'quote', 'quoteauthor', 'date'];
 
 function loadGoogleFont(family: string, id: string) {
   const href = `https://fonts.googleapis.com/css2?family=${family.replace(/ /g, '+')}:${FONT_WEIGHTS}&display=swap`;
@@ -69,9 +69,9 @@ function applyGlobalFont(id: string, font: Font, selectors: string) {
   );
 }
 
-function applyWidgetFont(id: string, font: Font, colour: string, selectors: string) {
+function widgetFontRule(font: Font, colour: string, selectors: string) {
   if (font.family) {
-    loadGoogleFont(font.family, `${id}-link`);
+    loadGoogleFont(font.family, `widgetfont-${font.family}`);
   }
 
   const rules = [
@@ -81,19 +81,44 @@ function applyWidgetFont(id: string, font: Font, colour: string, selectors: stri
     colour && `color: ${colour} !important;`,
   ].filter(Boolean);
 
-  setStyle(id, rules.length ? `${selectors} {${rules.join('')}}` : '');
+  return rules.length ? `${selectors} {${rules.join('')}}` : '';
 }
 
-export function applySettings({ app, greeting, time, quote }: Settings = settingsStore.getState()) {
+const FONT_TARGETS = {
+  greeting: ['.greeting'],
+  time: ['.clock'],
+  quote: ['.quote', '.quoteauthor'],
+} as const;
+
+const hasFont = (type: WidgetType): type is keyof typeof FONT_TARGETS => type in FONT_TARGETS;
+
+function widgetFontRules(state: Settings) {
+  return state.widgets.items.flatMap(({ id, type }) => {
+    if (!hasFont(type)) {
+      return [];
+    }
+
+    const targets = FONT_TARGETS[type].map((target) => `[data-widget='${id}'] ${target}`);
+
+    return widgetFontRule(
+      readScoped(state, `${type}.font`, id) as Font,
+      readScoped(state, `${type}.colour`, id) as string,
+      [...targets, ...(id === 'time' ? ['.date'] : [])].join(', '),
+    );
+  });
+}
+
+export function applySettings(state: Settings = settingsStore.getState()) {
+  const { app } = state;
+
   applyTheme(app.theme);
   document.title = app.tabName || t('app.tab_name');
   document.body.classList.toggle('no-animations', !app.animations);
 
-  for (const name of SHADOWED) {
-    document.querySelector(`.${name}`)?.classList.toggle('textBorder', app.textShadow === 'old');
-  }
+  const center = document.getElementById('center');
 
-  document.getElementById('center')?.classList.toggle('no-textBorder', app.textShadow === 'none');
+  center?.classList.toggle('textBorder', app.textShadow === 'old');
+  center?.classList.toggle('no-textBorder', app.textShadow === 'none');
 
   setStyle('customcss', app.customCss);
 
@@ -109,9 +134,7 @@ export function applySettings({ app, greeting, time, quote }: Settings = setting
     '.modal-content, .settings, .preferences, .marketplace, .welcome',
   );
 
-  applyWidgetFont('customgreetingfont', greeting.font, greeting.colour, '.greeting');
-  applyWidgetFont('customclockfont', time.font, time.colour, '.clock, .date');
-  applyWidgetFont('customquotefont', quote.font, quote.colour, '.quote, .quoteauthor');
+  setStyle('customwidgetfonts', widgetFontRules(state).join('\n'));
 }
 
 export function loadSettings() {

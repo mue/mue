@@ -24,7 +24,8 @@ export function Clock({ preview = false }: { preview?: boolean }) {
     second: useSetting('time.verticalColours.second'),
   };
 
-  const now = useZonedNow(settings.seconds || type === 'analogue' ? 1000 : 60_000);
+  const timezone = useSetting('time.timezone');
+  const now = useZonedNow(settings.seconds || type === 'analogue' ? 1000 : 60_000, timezone);
 
   if (!enabled && !preview) {
     return null;
@@ -42,7 +43,10 @@ export function Clock({ preview = false }: { preview?: boolean }) {
 
   if (type === 'verticalClock') {
     return (
-      <span className="vertical-clock clock-container text-[4em] leading-none select-none">
+      <span
+        className="vertical-clock clock-container leading-none select-none"
+        style={{ fontSize: `${4 * (zoom / 100)}em` }}
+      >
         <div className="hour" style={{ color: colours.hour }}>
           {parts.hour}
         </div>
@@ -51,7 +55,14 @@ export function Clock({ preview = false }: { preview?: boolean }) {
           {parts.minute}
         </div>
 
-        <div className="seconds m-[50px] text-[7rem] leading-0" style={{ color: colours.second }}>
+        <div
+          className="seconds leading-0"
+          style={{
+            color: colours.second,
+            fontSize: `${7 * (zoom / 100)}rem`,
+            margin: `${50 * (zoom / 100)}px`,
+          }}
+        >
           {parts.second}
         </div>
       </span>

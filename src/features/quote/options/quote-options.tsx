@@ -2,22 +2,23 @@ import { FolderOpenIcon } from 'lucide-react';
 
 import { Checkbox } from '@/components/settings/controls/checkbox';
 import { Dropdown } from '@/components/settings/controls/dropdown';
-import { Header } from '@/components/settings/header';
 import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
 import { Section } from '@/components/settings/section';
 import { Action, Content, Row } from '@/components/settings/settings-item';
 import { AppearanceSection, WidgetAppearance } from '@/components/settings/widget-appearance';
 import { FREQUENCY_OPTIONS } from '@/lib/frequency-manager';
 import { useT } from '@/lib/i18n';
-import { useSetting } from '@/lib/settings';
+import { useSetting, useWidgetScope } from '@/lib/settings';
 
 import { QuoteSourceDropdown } from '@/features/quote/options/quote-controls';
 import { QuoteSource } from '@/features/quote/options/quote-source';
-import { quoteState } from '@/features/quote/state';
+import { setQuoteSlot } from '@/features/quote/state';
 import type { SectionProps } from '@/features/settings/settings';
+import { WidgetHeader } from '@/features/widgets/options/widget-header';
 
 export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionName }: SectionProps) {
   const t = useT();
+  const scope = useWidgetScope();
   const authorDetails = useSetting('quote.authorDetails');
 
   if (currentSubSection === 'source') {
@@ -30,12 +31,7 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
 
   return (
     <>
-      <Header
-        title={t('quote.settings.title')}
-        setting="quote.enabled"
-        element=".quotediv"
-        visibilityToggle
-      />
+      <WidgetHeader />
 
       <PreferencesWrapper setting="quote.enabled" zoomSetting="quote.zoom" visibilityToggle>
         <AppearanceSection
@@ -75,7 +71,7 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
             <Dropdown
               name="quote.frequency"
               label={t('quote.settings.frequency.title')}
-              onChange={() => quoteState.setState({ startTime: Date.now() })}
+              onChange={() => setQuoteSlot(scope, { startTime: Date.now() })}
               items={FREQUENCY_OPTIONS.map((option) => ({
                 value: option.value,
                 text: t(option.text),

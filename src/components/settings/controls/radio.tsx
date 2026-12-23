@@ -5,7 +5,7 @@ import {
   announce,
   fieldLabel,
   useControlValue,
-  writeControl,
+  useWriteControl,
   type ControlProps,
 } from '@/components/settings/controls/control';
 
@@ -16,6 +16,7 @@ type Props = ControlProps<string> & { title?: ReactNode; options: Option[] };
 
 export function Radio({ name, title, options, element, onChange, disabled }: Props) {
   const value = useControlValue<string>(name);
+  const writeControl = useWriteControl();
 
   const select = (next: string) => {
     if (next === 'loading') {

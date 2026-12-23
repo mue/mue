@@ -95,6 +95,12 @@
       "ordinal": "Date nth"
     }
   },
+  "embed": {
+    "settings": {
+      "name": "Widget Name",
+      "title": "Custom Widget"
+    }
+  },
   "greeting": {
     "settings": {
       "events": {
@@ -335,9 +341,6 @@
     "header": {
       "report_issue": "Report Issue"
     },
-    "order": {
-      "title": "Widget Order"
-    },
     "reminder": {
       "title": "NOTICE"
     }
@@ -390,21 +393,16 @@
     }
   },
   "widgets": {
+    "editor": {
+      "anchors": {
+        "bottom_left": "Bottom Left",
+        "bottom_right": "Bottom Right",
+        "top_left": "Top Left",
+        "top_right": "Top Right"
+      }
+    },
     "settings": {
-      "add": "Add Widget",
-      "edit": "Edit Widget",
-      "name": "Widget Name",
-      "new": "New Widget",
-      "position": {
-        "options": {
-          "bottom_left": "Bottom Left",
-          "bottom_right": "Bottom Right",
-          "center": "Center (with other widgets)",
-          "top_left": "Top Left",
-          "top_right": "Top Right"
-        }
-      },
-      "title": "Custom Widget"
+      "add": "Add Widget"
     }
   }
 }

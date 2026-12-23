@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
 import {
   announce,
   useControlValue,
-  writeControl,
+  useWriteControl,
   type ControlProps,
 } from '@/components/settings/controls/control';
 
@@ -15,6 +15,7 @@ type Props = ControlProps<boolean> & { text?: ReactNode };
 
 export function Checkbox({ name, text, element, onChange, disabled }: Props) {
   const checked = useControlValue<boolean>(name);
+  const writeControl = useWriteControl();
 
   const toggle = () => {
     const value = !checked;

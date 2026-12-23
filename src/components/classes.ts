@@ -1,9 +1,10 @@
-export const titleStyle = 'text-[24px] font-semibold text-glass-foreground';
-export const subtitleStyle = 'text-[16px] text-glass-muted';
+export const titleStyle =
+  'text-[24px] font-semibold text-glass-foreground in-data-compact:text-[15px]';
+export const subtitleStyle = 'text-[16px] text-glass-muted in-data-compact:text-[13px]';
 export const linkStyle = 'cursor-pointer text-[16px] text-brand no-underline hover:opacity-80';
 
 export const mainTitleStyle =
-  'mb-[15px] flex items-center text-[38px] font-semibold text-glass-foreground capitalize';
+  'mb-[15px] flex items-center text-[38px] font-semibold text-glass-foreground capitalize in-data-compact:text-[18px]';
 
 export const emptyItems = 'grid size-full place-items-center';
 export const emptyMessage =

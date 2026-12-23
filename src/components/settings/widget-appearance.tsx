@@ -10,7 +10,7 @@ import { Action, Content, Row } from '@/components/settings/settings-item';
 import { Button } from '@/components/ui/button';
 import googleFonts from '@/config/google-fonts.json';
 import { useT } from '@/lib/i18n';
-import { resetSetting } from '@/lib/settings';
+import { useSettingActions } from '@/lib/settings';
 
 type Widget = 'greeting' | 'quote' | 'time';
 type Font = `${Widget}.font` | 'app.widgetFont' | 'app.settingsFont';
@@ -71,6 +71,7 @@ export function FontStyle({ font }: { font: Font }) {
 
 function ResetAppearance({ widget }: { widget: Widget }) {
   const t = useT();
+  const { resetSetting } = useSettingActions();
 
   return (
     <Button

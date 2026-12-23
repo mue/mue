@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { useStore } from 'zustand';
 
@@ -8,32 +8,22 @@ import { Modal } from '@/components/ui/modal';
 import { useFrequencyInterval } from '@/hooks/use-frequency-interval';
 import { isDue } from '@/lib/frequency-manager';
 import { useT } from '@/lib/i18n';
-import { getSetting, useSetting } from '@/lib/settings';
+import { getSetting, useSetting, useWidgetScope } from '@/lib/settings';
 import { uiStore } from '@/lib/ui';
 
 import { getAuthorData, loadQuote, withAuthor } from '@/features/quote/api/quote-loader';
 import { AuthorInfo, AuthorInfoLegacy } from '@/features/quote/components/author-info';
 import QuoteInfoModal from '@/features/quote/components/quote-info-modal';
-import { quoteState } from '@/features/quote/state';
+import { quoteSlot, quoteState, setQuoteSlot } from '@/features/quote/state';
 import { postEvent } from '@/features/stats/api/stats';
-
-const due = () => {
-  return (
-    !quoteState.getState().current ||
-    isDue(getSetting('quote.frequency'), quoteState.getState().startTime)
-  );
-};
-
-const refresh = () => {
-  loadQuote();
-};
 
 export function Quote() {
   const t = useT();
+  const scope = useWidgetScope();
 
-  const current = useStore(quoteState, (state) => state.current) ?? {};
+  const current = useStore(quoteState, (state) => quoteSlot(state, scope).current) ?? {};
 
-  const favourite = useStore(quoteState, (state) => state.favourite);
+  const favourite = useStore(quoteState, (state) => quoteSlot(state, scope).favourite);
   const authorImage = useSetting('quote.authorImage');
   const frequency = useSetting('quote.frequency');
 
@@ -57,6 +47,14 @@ export function Quote() {
   const legacy = useSetting('app.widgetStyle') === 'legacy';
   const text = `${quote.quote} - ${quote.author}`;
 
+  const due = useCallback(() => {
+    const slot = quoteSlot(quoteState.getState(), scope);
+
+    return !slot.current || isDue(getSetting('quote.frequency', scope), slot.startTime);
+  }, [scope]);
+
+  const refresh = useCallback(() => void loadQuote(scope), [scope]);
+
   useFrequencyInterval(frequency, due, refresh);
 
   useEffect(() => {
@@ -69,7 +67,7 @@ export function Quote() {
         refresh();
       }
     });
-  }, []);
+  }, [due, refresh]);
 
   if (quote.noQuote) {
     return null;
@@ -83,7 +81,7 @@ export function Quote() {
       toast(t('toasts.quote_copied'));
     },
     onFavourite: () => {
-      quoteState.setState({ favourite: favourite ? null : current });
+      setQuoteSlot(scope, { favourite: favourite ? null : current });
       postEvent('feature', 'Quote favourite');
     },
     onShare: () => setModal('share'),
@@ -107,7 +105,7 @@ export function Quote() {
       </Modal>
 
       <span
-        className="quote block max-w-[45vw] cursor-[initial] text-[0.8em] font-bold text-white select-none [text-shadow:0_0_10px_rgb(0_0_0/30%)]"
+        className="quote block max-w-[45vw] cursor-[initial] text-[0.8em] font-bold text-white in-data-sized:max-w-none select-none [text-shadow:0_0_10px_rgb(0_0_0/30%)]"
         style={{ ['--shadow-shift' as string]: '0.125rem' }}
       >
         {quote.quote}

@@ -9,7 +9,6 @@ import {
 import { useState, type ReactNode } from 'react';
 
 import { AddModal } from '@/components/modals/add-modal';
-import { Header } from '@/components/settings/header';
 import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
 import { Section } from '@/components/settings/section';
 import { Action, Content, Row } from '@/components/settings/settings-item';
@@ -20,7 +19,7 @@ import { Modal } from '@/components/ui/modal';
 import { SmartIcon } from '@/components/ui/smart-icon';
 import { Sortable } from '@/components/ui/sortable';
 import { useT } from '@/lib/i18n';
-import { setSetting, useSetting } from '@/lib/settings';
+import { useSetting, useSettingActions } from '@/lib/settings';
 import { getTitleFromUrl } from '@/utils/get-title-from-url';
 import { isValidUrl } from '@/utils/is-valid-url';
 import { withProtocol } from '@/utils/with-protocol';
@@ -36,6 +35,7 @@ type Link = {
 };
 import { subPages } from '@/features/quicklinks/options/quicklinks-subpages';
 import type { SectionProps } from '@/features/settings/settings';
+import { WidgetHeader } from '@/features/widgets/options/widget-header';
 
 export function QuickLinksOptions({
   currentSubSection,
@@ -43,6 +43,7 @@ export function QuickLinksOptions({
   sectionName,
 }: SectionProps) {
   const t = useT();
+  const { setSetting } = useSettingActions();
   const stored = useSetting('quicklinks.links');
 
   const links = (Array.isArray(stored) ? stored : []) as Link[];
@@ -181,12 +182,7 @@ export function QuickLinksOptions({
 
   return (
     <>
-      <Header
-        title={t('quicklinks.settings.title')}
-        setting="quicklinks.enabled"
-        element=".quicklinks-container"
-        visibilityToggle
-      />
+      <WidgetHeader />
 
       <PreferencesWrapper setting="quicklinks.enabled" visibilityToggle>
         {(

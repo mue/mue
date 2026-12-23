@@ -3,12 +3,7 @@ import { EyeIcon, EyeOffIcon, FlagIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { mainTitleStyle } from '@/components/classes';
-import {
-  announce,
-  readControl,
-  useControlValue,
-  writeControl,
-} from '@/components/settings/controls/control';
+import { announce, useControlValue, useWriteControl } from '@/components/settings/controls/control';
 import { Button } from '@/components/ui/button';
 import { BUG_REPORT } from '@/config/constants';
 import { useT } from '@/lib/i18n';
@@ -39,13 +34,14 @@ export function Header({
 }: Props) {
   const t = useT();
   const shown = useControlValue<boolean>(setting);
+  const writeControl = useWriteControl();
 
   const toggle = () => {
     if (!setting) {
       return;
     }
 
-    const next = !readControl<boolean>(setting);
+    const next = !shown;
 
     writeControl(setting, next);
     postEvent('setting', `${name ?? setting} ${next ? 'enabled' : 'disabled'}`);

@@ -13,7 +13,6 @@ export const appSettings = {
   textShadow: 'new' as 'new' | 'old' | 'none',
   widgetStyle: 'new' as 'new' | 'legacy',
   toastDuration: 2500,
-  widgetOrder: ['greeting', 'time', 'quicklinks', 'quote', 'date', 'message'],
   customCss: '',
   widgetFont: { family: '', weight: '400', style: 'normal' } as Font,
   settingsFont: { family: '', weight: '400', style: 'normal' } as Font,

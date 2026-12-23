@@ -27,7 +27,7 @@ import { TabError } from '@/features/main-modal/components/tab-error';
 import { SIDEBAR_ITEMS, TAB_TYPES } from '@/features/main-modal/tab-config';
 import { postEvent } from '@/features/stats/api/stats';
 
-type PanelProps = { label: string; name: string; children?: ReactNode };
+type PanelProps = { label: string; name: string; keywords?: string; children?: ReactNode };
 type Panel = ReactElement<PanelProps>;
 
 export function TabPanel({ children }: PanelProps) {
@@ -196,7 +196,8 @@ export function Tabs({
 
   const activePanel = panels.find((panel) => panel.props.label === currentLabel);
   const visible = panels.filter(
-    (panel) => !query.trim() || panel.props.label.toLowerCase().includes(query.toLowerCase()),
+    ({ props: { label, keywords = '' } }) =>
+      !query.trim() || `${label} ${keywords}`.toLowerCase().includes(query.toLowerCase()),
   );
 
   return (

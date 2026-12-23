@@ -26,8 +26,9 @@ function useAlignedNow(unit: number) {
   return now;
 }
 
-export function useZonedNow(unit: number) {
-  const timezone = useSetting('app.timezone');
+export function useZonedNow(unit: number, override = 'auto') {
+  const fallback = useSetting('app.timezone');
+  const timezone = override === 'auto' ? fallback : override;
   const local = useAlignedNow(unit);
 
   return timezone && timezone !== 'auto' ? convertTimezone(local, timezone) : local;

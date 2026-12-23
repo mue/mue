@@ -468,9 +468,6 @@
       "quote": "Sitat dili",
       "title": "Dil"
     },
-    "order": {
-      "title": "Vidjet Sırası"
-    },
     "reminder": {
       "message": "Bütün dəyişikliklərin qüvvəyə minməsi üçün səhifə yenilənməlidir.",
       "title": "XƏBƏRDARLIQ"
@@ -597,8 +594,7 @@
   },
   "welcome": {
     "buttons": {
-      "close": "Bağla",
-      "preview": "Ön Baxış"
+      "close": "Bağla"
     },
     "preview": {
       "continue": "Quraşdırmaya davam et",

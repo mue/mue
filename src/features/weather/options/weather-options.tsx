@@ -2,11 +2,12 @@ import { Checkbox } from '@/components/settings/controls/checkbox';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { LocationSearch } from '@/components/settings/controls/location-search';
 import { Radio } from '@/components/settings/controls/radio';
-import { Header } from '@/components/settings/header';
 import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
 import { Action, Content, Row } from '@/components/settings/settings-item';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
+
+import { WidgetHeader } from '@/features/widgets/options/widget-header';
 
 const extras = [
   ['weather.extraInfo.description', 'show_description'],
@@ -26,7 +27,7 @@ export function WeatherOptions() {
 
   return (
     <>
-      <Header title={t('weather.settings.title')} setting="weather.enabled" visibilityToggle />
+      <WidgetHeader />
 
       <PreferencesWrapper setting="weather.enabled" zoomSetting="weather.zoom" visibilityToggle>
         <Row>

@@ -21,6 +21,17 @@ const CATEGORY_ALIASES: Record<string, string> = {
   settings: 'preset_settings',
 };
 
+const WIDGET_SECTIONS = [
+  'greeting',
+  'time',
+  'quicklinks',
+  'quote',
+  'date',
+  'message',
+  'search',
+  'weather',
+];
+
 const TABS: string[] = Object.values(TAB_TYPES);
 
 export function parseLocation(pathname: string): DeepLink {
@@ -29,6 +40,14 @@ export function parseLocation(pathname: string): DeepLink {
 
   if (!tab || !TABS.includes(tab)) {
     return null;
+  }
+
+  if (tab === TAB_TYPES.SETTINGS) {
+    const path = pathname.split('/').filter(Boolean).slice(1);
+    const old = path[0] === 'order' || WIDGET_SECTIONS.includes(path[0] ?? '');
+    const [name, ...rest] = old ? ['widgets', ...path.filter((part) => part !== 'order')] : path;
+
+    return { tab, section: name || null, subSection: rest.join('/') || null, itemId: null };
   }
 
   const link: NonNullable<DeepLink> = {

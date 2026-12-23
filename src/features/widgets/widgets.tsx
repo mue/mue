@@ -1,4 +1,4 @@
-import { Fragment, Suspense, lazy, useEffect, useState, type ReactNode } from 'react';
+import { Suspense, lazy, useEffect, useState, type ComponentType } from 'react';
 import { useStore } from 'zustand';
 
 import { appState } from '@/lib/app-state';
@@ -13,39 +13,35 @@ import { Quote } from '@/features/quote/quote';
 import { Search } from '@/features/search/search';
 import { Clock } from '@/features/time/clock';
 import { DateWidget } from '@/features/time/date';
-import { CustomWidgets } from '@/features/widgets/custom-widgets';
+import { useShownWidgets } from '@/features/widgets/api/items';
+import { Embed } from '@/features/widgets/components/embed';
+import { WidgetFrame } from '@/features/widgets/components/widget-frame';
+import { useEditorRoute } from '@/features/widgets/editor/route';
+import type { WidgetType } from '@/features/widgets/settings';
 
 const Weather = lazy(() => import('@/features/weather/weather'));
+const Editor = lazy(() => import('@/features/widgets/editor/editor'));
+
+const components: Record<WidgetType, ComponentType> = {
+  search: Search,
+  greeting: Greeting,
+  time: Clock,
+  quicklinks: QuickLinks,
+  quote: Quote,
+  date: DateWidget,
+  message: Message,
+  weather: Weather,
+  embed: Embed,
+};
 
 export function Widgets() {
-  const order = useSetting('app.widgetOrder');
+  const shown = useShownWidgets();
+  const { open: editing, selected } = useEditorRoute();
+  const offline = useSetting('app.offlineMode');
   const showWelcome = useStore(appState, (state) => state.showWelcome);
   const status = useStore(uiStore, (state) => state.welcome);
 
   const [fadeIn, setFadeIn] = useState(false);
-
-  const enabled = {
-    time: useSetting('time.enabled'),
-    greeting: useSetting('greeting.enabled'),
-    quote: useSetting('quote.enabled'),
-    date: useSetting('date.enabled'),
-    quicklinks: useSetting('quicklinks.enabled'),
-    message: useSetting('message.enabled'),
-  };
-
-  const search = useSetting('search.enabled');
-  const weatherEnabled = useSetting('weather.enabled');
-
-  const online = !useSetting('app.offlineMode');
-
-  const widgets: Record<string, ReactNode> = {
-    time: enabled.time && <Clock />,
-    greeting: enabled.greeting && <Greeting />,
-    quote: enabled.quote && <Quote />,
-    date: enabled.date && <DateWidget />,
-    quicklinks: enabled.quicklinks && <QuickLinks />,
-    message: enabled.message && <Message />,
-  };
 
   useEffect(() => {
     return uiStore.subscribe(({ welcome }, previous) => {
@@ -65,22 +61,32 @@ export function Widgets() {
   }, []);
 
   return (
-    <div
-      id="widgets"
-      className={
-        showWelcome && status === null ? 'behind-welcome' : fadeIn ? 'fade-in-widgets' : undefined
-      }
-    >
-      <Suspense fallback={null}>
-        {search && <Search />}
+    <>
+      <div
+        id="widgets"
+        inert={editing}
+        className={
+          showWelcome && status === null ? 'behind-welcome' : fadeIn ? 'fade-in-widgets' : undefined
+        }
+      >
+        {shown.map((item) => {
+          const Component = components[item.type];
 
-        {order.map((id, index) => (
-          <Fragment key={index}>{widgets[id]}</Fragment>
-        ))}
+          return (
+            <WidgetFrame key={item.id} item={item} editing={editing}>
+              <Suspense fallback={null}>
+                {!(item.type === 'weather' && offline) && <Component />}
+              </Suspense>
+            </WidgetFrame>
+          );
+        })}
+      </div>
 
-        {weatherEnabled && online && <Weather />}
-        <CustomWidgets centered />
-      </Suspense>
-    </div>
+      {editing && (
+        <Suspense fallback={null}>
+          <Editor selected={selected} />
+        </Suspense>
+      )}
+    </>
   );
 }

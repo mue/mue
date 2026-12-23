@@ -114,8 +114,8 @@ export class BookmarkService {
     return `${Date.now()}_${Math.random().toString(36).substring(2)}${suffix}`;
   }
 
-  private static markSynced() {
-    setSetting('quicklinks.bookmarkSync.lastSync', Date.now());
+  private static markSynced(scope: string | null = null) {
+    setSetting('quicklinks.bookmarkSync.lastSync', Date.now(), scope);
   }
 
   static async importBookmarks(selected: Bookmark[] | null = null) {
@@ -132,8 +132,8 @@ export class BookmarkService {
     return added.length;
   }
 
-  static async syncBookmarks() {
-    const config = getSetting('quicklinks.bookmarkSync');
+  static async syncBookmarks(scope: string | null = null) {
+    const config = getSetting('quicklinks.bookmarkSync', scope);
 
     if (!config.enabled) {
       return { imported: 0, updated: 0, removed: 0 };
@@ -146,7 +146,7 @@ export class BookmarkService {
     let updated = 0;
     let removed = 0;
 
-    const kept = readQuicklinks().flatMap((link) => {
+    const kept = readQuicklinks(scope).flatMap((link) => {
       if (!link.bookmarkId || !link.syncEnabled) {
         return [link];
       }
@@ -183,8 +183,8 @@ export class BookmarkService {
         this.toLink(bookmark, kept.length + index, this.key(`_${index + 1}`)),
       );
 
-    writeQuicklinks([...kept, ...added]);
-    this.markSynced();
+    writeQuicklinks([...kept, ...added], scope);
+    this.markSynced(scope);
     return { imported: added.length, updated, removed };
   }
 

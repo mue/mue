@@ -4,7 +4,6 @@ import { Checkbox } from '@/components/settings/controls/checkbox';
 import { ColourPicker } from '@/components/settings/controls/colour-picker';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Radio } from '@/components/settings/controls/radio';
-import { Header } from '@/components/settings/header';
 import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
 import { WidgetPreview } from '@/components/settings/preview';
 import { Action, Content, Row } from '@/components/settings/settings-item';
@@ -14,6 +13,8 @@ import { useSetting, type PathOf } from '@/lib/settings';
 
 import type { SectionProps } from '@/features/settings/settings';
 import { Clock } from '@/features/time/clock';
+import timezones from '@/features/time/timezones.json';
+import { WidgetHeader } from '@/features/widgets/options/widget-header';
 
 export function TimeOptions({ currentSubSection, onSubSectionChange, sectionName }: SectionProps) {
   const t = useT();
@@ -32,7 +33,7 @@ export function TimeOptions({ currentSubSection, onSubSectionChange, sectionName
   };
 
   const digital = (
-    <Row final>
+    <Row>
       <Content
         title={t('time.settings.digital.title')}
         subtitle={t('time.settings.digital.description')}
@@ -62,7 +63,7 @@ export function TimeOptions({ currentSubSection, onSubSectionChange, sectionName
   const typeSettings: Record<string, ReactNode> = {
     digital,
     analogue: (
-      <Row final>
+      <Row>
         <Content
           title={t('time.settings.analogue.title')}
           subtitle={t('time.settings.analogue.description')}
@@ -100,12 +101,7 @@ export function TimeOptions({ currentSubSection, onSubSectionChange, sectionName
 
   return (
     <>
-      <Header
-        title={t('time.settings.title')}
-        setting="time.enabled"
-        element=".clock-container"
-        visibilityToggle
-      />
+      <WidgetHeader />
 
       <WidgetPreview setting="time.enabled">
         <Clock preview />
@@ -117,7 +113,7 @@ export function TimeOptions({ currentSubSection, onSubSectionChange, sectionName
           onOpen={() => onSubSectionChange('appearance', sectionName)}
         />
 
-        <Row final={timeType === 'percentageComplete'}>
+        <Row>
           <Content
             title={t('time.settings.type.title')}
             subtitle={t('time.settings.type.description')}
@@ -143,6 +139,24 @@ export function TimeOptions({ currentSubSection, onSubSectionChange, sectionName
         </Row>
 
         {typeSettings[timeType] ?? null}
+
+        <Row final>
+          <Content
+            title={t('settings.advanced.timezone.title')}
+            subtitle={t('time.settings.timezone.description')}
+          />
+
+          <Action>
+            <Dropdown
+              name="time.timezone"
+              searchable
+              items={[
+                { value: 'auto', text: t('time.settings.timezone.same') },
+                ...timezones.map((zone) => ({ value: zone, text: zone })),
+              ]}
+            />
+          </Action>
+        </Row>
       </PreferencesWrapper>
     </>
   );

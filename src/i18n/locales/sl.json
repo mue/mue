@@ -469,9 +469,6 @@
       "quote": "Jezik citata",
       "title": "Jezik"
     },
-    "order": {
-      "title": "Vrstni red pripomočkov"
-    },
     "reminder": {
       "message": "Za uveljavitev vseh sprememb je potrebno osvežiti stran.",
       "title": "OPOMNIK"
@@ -597,8 +594,7 @@
   },
   "welcome": {
     "buttons": {
-      "close": "Zapri",
-      "preview": "Predogled"
+      "close": "Zapri"
     },
     "preview": {
       "continue": "Nadaljuj z nastavitvijo",

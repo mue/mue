@@ -4,7 +4,7 @@ import { browser } from 'wxt/browser';
 
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useT } from '@/lib/i18n';
-import { useSetting } from '@/lib/settings';
+import { useSetting, useWidgetScope } from '@/lib/settings';
 
 import { postEvent } from '@/features/stats/api/stats';
 
@@ -50,6 +50,8 @@ function IconButton({
 
 export function Search({ preview = false }: { preview?: boolean }) {
   const t = useT();
+  const scope = useWidgetScope();
+  const zoom = useSetting('search.zoom');
   const voiceSearch = useSetting('search.voice');
   const searchFocus = useSetting('search.focus');
 
@@ -101,7 +103,7 @@ export function Search({ preview = false }: { preview?: boolean }) {
   };
 
   return (
-    <div className={`searchComponents flex flex-col ${preview ? '' : 'absolute top-4 left-4'}`}>
+    <div className="searchComponents flex flex-col" style={{ zoom: zoom / 100 }}>
       <div className="flex animate-in fade-in duration-[2s]">
         <div className="mt-px mr-2.5 flex gap-2.5">
           {voiceSearch && (
@@ -116,7 +118,10 @@ export function Search({ preview = false }: { preview?: boolean }) {
           )}
         </div>
 
-        <form onSubmit={submit} className="flex flex-row justify-start rounded-xl">
+        <form
+          onSubmit={submit}
+          className="flex flex-row justify-start rounded-xl in-data-sized:min-w-0 in-data-sized:flex-1"
+        >
           <div className="mt-px mr-2.5 flex gap-2.5">
             <IconButton
               label={t('search.widget.label')}
@@ -131,9 +136,9 @@ export function Search({ preview = false }: { preview?: boolean }) {
           <input
             ref={input}
             type="text"
-            id={preview ? undefined : 'searchtext'}
+            id={!preview && scope === 'search' ? 'searchtext' : undefined}
             placeholder={t('search.widget.label')}
-            className="glass border-none py-2.5 pr-0 pl-5 text-[1.2rem] outline-none placeholder:text-glass-foreground"
+            className="glass border-none in-data-sized:min-w-0 in-data-sized:flex-1 py-2.5 pr-0 pl-5 text-[1.2rem] outline-none placeholder:text-glass-foreground"
           />
         </form>
       </div>

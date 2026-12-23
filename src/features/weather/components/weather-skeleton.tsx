@@ -1,12 +1,17 @@
+import type { CSSProperties } from 'react';
+
 const pulse =
   'size-full animate-[skeleton-pulse_0.8s_ease-in-out_infinite] bg-[linear-gradient(-90deg,#efefef_0%,#ccc_50%,#efefef_100%)] bg-size-[400%_400%] dark:bg-[linear-gradient(-90deg,#000_0%,rgb(83_83_83)_50%,#000_100%)]';
 
 const block = `${pulse} text-transparent`;
 const small = `subtitle ${pulse} mb-[5px] text-[14px] text-transparent`;
 
-export function WeatherSkeleton({ type }: { type: number }) {
+export function WeatherSkeleton({ type, style }: { type: number; style: CSSProperties }) {
   return (
-    <div className="weather skeleton glass absolute right-4 bottom-4 flex cursor-[initial] flex-col select-none">
+    <div
+      className="weather skeleton glass flex cursor-[initial] flex-col select-none"
+      style={style}
+    >
       <div className="flex flex-col justify-between gap-2.5 p-[25px]">
         <div className="flex w-full flex-row items-center justify-between gap-2.5">
           <div className="flex items-center gap-2.5">

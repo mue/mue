@@ -1,6 +1,5 @@
 import { Checkbox } from '@/components/settings/controls/checkbox';
 import { Dropdown } from '@/components/settings/controls/dropdown';
-import { Header } from '@/components/settings/header';
 import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
 import { WidgetPreview } from '@/components/settings/preview';
 import { Action, Content, Row } from '@/components/settings/settings-item';
@@ -8,6 +7,7 @@ import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
 import { DateWidget } from '@/features/time/date';
+import { WidgetHeader } from '@/features/widgets/options/widget-header';
 
 const formats = ['DMY', 'MDY', 'YMD'].map((format) => ({ value: format, text: format }));
 
@@ -17,12 +17,7 @@ export function DateOptions() {
 
   return (
     <>
-      <Header
-        title={t('date.settings.title')}
-        setting="date.enabled"
-        element=".date"
-        visibilityToggle
-      />
+      <WidgetHeader />
 
       <WidgetPreview setting="date.enabled">
         <DateWidget preview />

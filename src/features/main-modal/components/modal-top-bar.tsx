@@ -10,6 +10,8 @@ import { useT, translationExists, type TranslationKey } from '@/lib/i18n';
 import { NAVBAR_BUTTONS, TAB_TYPES, settingsSectionKey } from '@/features/main-modal/tab-config';
 import { useLibrary } from '@/features/marketplace/library';
 import type { Breadcrumb } from '@/features/marketplace/views/discover';
+import { findWidget } from '@/features/widgets/api/items';
+import { useWidgetNames } from '@/features/widgets/widget-types';
 
 type Crumb = { label: string; onClick?: () => void };
 
@@ -46,6 +48,7 @@ export function ModalTopBar({
   canGoForward,
 }: Props) {
   const t = useT();
+  const widgetName = useWidgetNames();
   const installed = useLibrary((library) => library.installed.length);
 
   const subSectionLabel = (subSection: string, sectionName: string) => {
@@ -77,7 +80,19 @@ export function ModalTopBar({
         onClick: currentSubSection ? () => onSubSectionChange(null, currentSectionName) : undefined,
       });
 
-      if (currentSubSection) {
+      if (currentSubSection && currentSectionName === 'widgets') {
+        const [id = '', page] = currentSubSection.split('/');
+        const type = findWidget(id)?.type;
+
+        crumbs.push({
+          label: widgetName(id),
+          onClick: page ? () => onSubSectionChange(id, currentSectionName) : undefined,
+        });
+
+        if (page && type) {
+          crumbs.push({ label: subSectionLabel(page, type) });
+        }
+      } else if (currentSubSection) {
         crumbs.push({ label: subSectionLabel(currentSubSection, currentSectionName) });
       }
     }

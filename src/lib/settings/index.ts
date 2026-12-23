@@ -1,3 +1,4 @@
+import { createContext, useContext, useMemo } from 'react';
 import { useStore } from 'zustand';
 
 import {
@@ -27,20 +28,62 @@ function write(state: Record<string, unknown>, [key, ...rest]: string[], value: 
   };
 }
 
-export const getSetting = <P extends SettingPath>(path: P) => {
-  return read(settingsStore.getState(), path) as PathValue<P>;
+const WidgetScopeContext = createContext<string | null>(null);
+
+export const WidgetScope = WidgetScopeContext.Provider;
+export const useWidgetScope = () => useContext(WidgetScopeContext);
+
+const copyFor = (state: Settings, path: string, scope: string | null) => {
+  return scope === null
+    ? undefined
+    : state.widgets.items.find(
+        ({ id, type, settings }) => id === scope && settings && path.startsWith(`${type}.`),
+      );
+};
+
+export function readScoped(state: Settings, path: string, scope: string | null) {
+  const copy = copyFor(state, path, scope);
+
+  if (!copy) {
+    return read(state, path);
+  }
+
+  return read({ [copy.type]: copy.settings }, path) ?? read(schema, path);
+}
+
+export const getSetting = <P extends SettingPath>(path: P, scope: string | null = null) => {
+  return readScoped(settingsStore.getState(), path, scope) as PathValue<P>;
 };
 
 export const useSetting = <P extends SettingPath>(path: P) => {
-  return useStore(settingsStore, (state) => read(state, path)) as PathValue<P>;
+  const scope = useWidgetScope();
+
+  return useStore(settingsStore, (state) => readScoped(state, path, scope)) as PathValue<P>;
 };
 
-export function setSetting<P extends SettingPath>(path: P, value: PathValue<P>) {
-  if (Object.is(getSetting(path), value)) {
+export function setSetting<P extends SettingPath>(
+  path: P,
+  value: PathValue<P>,
+  scope: string | null = null,
+) {
+  if (Object.is(getSetting(path, scope), value)) {
     return;
   }
 
-  settingsStore.setState((state) => write(state, path.split('.'), value) as Settings, true);
+  settingsStore.setState((state) => {
+    const copy = copyFor(state, path, scope);
+
+    if (!copy) {
+      return write(state, path.split('.'), value) as Settings;
+    }
+
+    const settings = write(copy.settings!, path.split('.').slice(1), value);
+    const items = state.widgets.items.map((item) =>
+      item === copy ? ({ ...item, settings } as typeof item) : item,
+    );
+
+    return { ...state, widgets: { ...state.widgets, items } };
+  }, true);
 }
 
 export const updateSetting = <P extends SettingPath>(
@@ -50,7 +93,22 @@ export const updateSetting = <P extends SettingPath>(
   return setSetting(path, update(getSetting(path)));
 };
 
-export const resetSetting = (path: SettingPath) => setSetting(path, read(schema, path) as never);
+export const resetSetting = (path: SettingPath, scope: string | null = null) => {
+  return setSetting(path, read(schema, path) as never, scope);
+};
+
+export function useSettingActions() {
+  const scope = useWidgetScope();
+
+  return useMemo(
+    () => ({
+      setSetting: <P extends SettingPath>(path: P, value: PathValue<P>) =>
+        setSetting(path, value, scope),
+      resetSetting: (path: SettingPath) => resetSetting(path, scope),
+    }),
+    [scope],
+  );
+}
 
 export const resetSection = (section: Section) => {
   return settingsStore.setState((state) => ({ ...state, [section]: schema[section] }), true);

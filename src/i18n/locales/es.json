@@ -425,9 +425,6 @@
       "quote": "Idioma de las citas",
       "title": "Idioma"
     },
-    "order": {
-      "title": "Orden de widgets"
-    },
     "reminder": {
       "message": "Para que se produzcan todos los cambios hay que recargar la página.",
       "title": "AVISO"
@@ -540,8 +537,7 @@
   },
   "welcome": {
     "buttons": {
-      "close": "Cerrar",
-      "preview": "Vista previa"
+      "close": "Cerrar"
     },
     "preview": {
       "continue": "Continuar con la configuración",

@@ -469,9 +469,6 @@
       "quote": "Citātu valoda",
       "title": "Valoda"
     },
-    "order": {
-      "title": "Logrīku secība"
-    },
     "reminder": {
       "message": "Lai visas izmaiņas stātos spēkā, lapa ir jāatsvaidzina.",
       "title": "PAZIŅOJUMS"
@@ -599,8 +596,7 @@
   },
   "welcome": {
     "buttons": {
-      "close": "Aizvērt",
-      "preview": "Priekšskatīt"
+      "close": "Aizvērt"
     },
     "preview": {
       "continue": "Turpināt iestatīšanu",

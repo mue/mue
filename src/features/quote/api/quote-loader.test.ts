@@ -10,7 +10,8 @@ import {
   selectQuote,
   withAuthor,
 } from '@/features/quote/api/quote-loader';
-import { quoteState } from '@/features/quote/state';
+import { quoteSlot, quoteState } from '@/features/quote/state';
+import { addWidget } from '@/features/widgets/api/items';
 
 const wikidata = vi.hoisted(() => ({ fetchAuthorFromWikidata: vi.fn() }));
 
@@ -124,6 +125,21 @@ describe('author details', () => {
   it('skips unknown authors', async () => {
     expect((await getAuthorData('Unknown')).authorimg).toBeNull();
     expect(wikidata.fetchAuthorFromWikidata).not.toHaveBeenCalled();
+  });
+});
+
+describe('copies of the quote widget', () => {
+  it('load their own quote from their own settings', () => {
+    const copy = addWidget('quote');
+
+    setSetting('quote.type', 'custom', copy);
+    setSetting('quote.custom', [{ quote: 'Copy', author: 'Ada' }], copy);
+    quoteState.setState({ current: { quote: 'Original' } });
+
+    loadQuote(copy);
+
+    expect(quoteSlot(quoteState.getState(), copy).current).toMatchObject({ quote: '"Copy"' });
+    expect(quoteState.getState().current).toEqual({ quote: 'Original' });
   });
 });
 

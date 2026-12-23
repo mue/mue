@@ -331,9 +331,6 @@
       "quote": "Idioma de las citaciones",
       "title": "Idioma"
     },
-    "order": {
-      "title": "Orden de los widgets"
-    },
     "reminder": {
       "message": "Para que todos los cambios surjan efecto, recarga la pestaña.",
       "title": "AVISO"
@@ -417,8 +414,7 @@
   },
   "welcome": {
     "buttons": {
-      "close": "Cerrar",
-      "preview": "Vista previa"
+      "close": "Cerrar"
     },
     "preview": {
       "continue": "Continuar con la configuración",

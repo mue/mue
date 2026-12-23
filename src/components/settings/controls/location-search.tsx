@@ -9,7 +9,7 @@ import { ActionLink } from '@/components/settings/controls/reset-link';
 import { API_URL } from '@/config/constants';
 import { useT } from '@/lib/i18n';
 import { fetchJSON } from '@/lib/query';
-import { setSetting, useSetting } from '@/lib/settings';
+import { useSetting, useSettingActions } from '@/lib/settings';
 
 type Place = {
   name: string;
@@ -23,6 +23,7 @@ type Place = {
 export function LocationSearch({ label, placeholder }: { label: string; placeholder: string }) {
   const t = useT();
   const location = useSetting('weather.location');
+  const { setSetting } = useSettingActions();
 
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
