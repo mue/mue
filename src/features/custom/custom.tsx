@@ -1,0 +1,48 @@
+import { useT } from '@/lib/i18n';
+import { useSetting } from '@/lib/settings';
+import { setSetupDialog } from '@/lib/ui';
+
+import { findRecipePack } from '@/features/custom/api/packs';
+import { recipeOf } from '@/features/custom/api/recipe';
+import { Message, RecipeWidget, Surface } from '@/features/custom/components/recipe-widget';
+import { packName, useLibrary } from '@/features/marketplace/library';
+
+function Custom() {
+  const t = useT();
+  const id = useSetting('custom.recipe');
+  const options = useSetting('custom.options');
+  const card = useSetting('custom.card');
+  const zoom = useSetting('custom.zoom');
+
+  const pack = useLibrary((library) => findRecipePack(id, library));
+  const recipe = recipeOf(pack);
+
+  if (!pack || !recipe) {
+    return (
+      <Surface plain={card === 'plain'} title={t('custom.settings.title')} zoom={zoom}>
+        <Message
+          plain={card === 'plain'}
+          text={t(pack ? 'custom.widget.broken' : 'custom.widget.not_added')}
+          action={
+            pack
+              ? undefined
+              : { label: t('custom.widget.get'), run: () => setSetupDialog({ kind: 'find', id }) }
+          }
+        />
+      </Surface>
+    );
+  }
+
+  return (
+    <RecipeWidget
+      key={id}
+      recipe={recipe}
+      title={packName(pack)}
+      options={options}
+      card={card}
+      zoom={zoom}
+    />
+  );
+}
+
+export default Custom;

@@ -35,6 +35,9 @@ export type MarketplaceItem = {
   attribution?: unknown;
   settings?: Record<string, string>;
   setup?: unknown;
+  recipe?: unknown;
+  items?: unknown;
+  icon?: string;
   updated_at?: string;
   settings_schema?: SettingsField[];
   in_collections?: { name: string; display_name?: string }[];
@@ -44,7 +47,11 @@ export type MarketplaceItem = {
   noAuthorImg?: boolean;
 };
 
-export const typeKeys: Record<string, 'photo_packs' | 'quote_packs' | 'preset_settings'> = {
+export type PackCategory = 'photo_packs' | 'quote_packs' | 'preset_settings' | 'widgets';
+
+export const typeKeys: Record<string, PackCategory> = {
+  widget: 'widgets',
+  widgets: 'widgets',
   photos: 'photo_packs',
   quotes: 'quote_packs',
   settings: 'preset_settings',

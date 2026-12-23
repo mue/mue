@@ -10,7 +10,7 @@ type DeepLinkResult = {
   fromCollection?: boolean;
 };
 
-const CATEGORIES = ['preset_settings', 'photo_packs', 'quote_packs', 'all'];
+const CATEGORIES = ['preset_settings', 'photo_packs', 'quote_packs', 'widgets', 'all'];
 const TABS: string[] = Object.values(TAB_TYPES);
 
 export const parseDeepLink = (hash = window.location.hash): DeepLinkResult | null => {

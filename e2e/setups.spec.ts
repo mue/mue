@@ -47,7 +47,7 @@ test('shares a setup, adds only what is ticked and opens it again', async ({ pag
 
   const dialog = page.getByRole('dialog');
 
-  await expect(dialog).toContainText('Use Shared setup?');
+  await expect(dialog).toContainText('Use this setup?');
   await expect(dialog).toContainText('Hospital');
   await expect(dialog).not.toContainText(/Ada|secret/);
 });

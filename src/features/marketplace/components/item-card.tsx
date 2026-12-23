@@ -7,6 +7,7 @@ import { Switch } from '@/components/settings/controls/switch';
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
 
+import { WidgetControl } from '@/features/custom/components/widget-control';
 import { setPackEnabled } from '@/features/marketplace/api/pack-enabled';
 import { packArt, PackTile } from '@/features/marketplace/components/pack-icon';
 import {
@@ -79,6 +80,8 @@ export function ItemCard({
   const control =
     type === 'preset_settings' ? (
       <SetupControl pack={item} />
+    ) : type === 'widgets' ? (
+      <WidgetControl pack={item} />
     ) : (
       <Switch label={name} value={enabled} onChange={toggle} />
     );

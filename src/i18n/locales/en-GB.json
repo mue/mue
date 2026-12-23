@@ -334,6 +334,46 @@
       "until": "until {name}"
     }
   },
+  "custom": {
+    "dialog": {
+      "data": "Gets data from",
+      "new_sites": "New in this version",
+      "pictures": "Shows pictures from",
+      "show_preview": "Show a preview",
+      "sites_note": "These sites see a visit from your browser, the same as when you open them. Mue sends no cookies or personal details.",
+      "title": "Add {name}?",
+      "update": "Update",
+      "update_title": "Update {name}?"
+    },
+    "problems": {
+      "description": "Fix these in the file, then add it again.",
+      "title": "{name} can’t be added yet",
+      "title_unnamed": "This widget can’t be added yet",
+      "warnings": "It works, but look at this"
+    },
+    "settings": {
+      "about": "About this widget",
+      "no_sites": "It works without the internet",
+      "sites": "It gets its information from {sites}",
+      "title": "Custom widget"
+    },
+    "toasts": {
+      "added": "{name} added",
+      "updated": "{name} updated"
+    },
+    "uses_one": "{count} widget",
+    "uses_other": "{count} widgets",
+    "widget": {
+      "broken": "This widget has a mistake in it, so it can’t be shown.",
+      "failed": "Couldn’t reach {site}.",
+      "get": "Get it",
+      "missing": "Fill in {fields} to see this widget.",
+      "not_added": "This widget isn’t in your library.",
+      "not_found": "It isn’t in the marketplace. If you made it, add its file in the Library.",
+      "nothing": "Nothing to show right now.",
+      "open_settings": "Open settings"
+    }
+  },
   "date": {
     "settings": {
       "day_of_week": "Day of week",
@@ -444,14 +484,15 @@
       "collections": "Collections",
       "photo_packs": "Photo packs",
       "preset_settings": "Setups",
-      "quote_packs": "Quote packs"
+      "quote_packs": "Quote packs",
+      "widgets": "Widgets"
     },
     "create": "Create an addon",
     "library": {
       "added": "Added",
       "check_updates": "Check for updates",
       "empty": {
-        "description": "Add photos, quotes and setups from the marketplace.",
+        "description": "Add widgets, photos, quotes and setups from the marketplace.",
         "title": "No packs yet"
       },
       "get_some": "Browse the marketplace",
@@ -472,7 +513,9 @@
           "no_author": "No author provided",
           "no_name": "No name provided",
           "no_type": "No type provided",
-          "no_version": "No version provided"
+          "no_version": "No version provided",
+          "not_json": "The file isn’t written properly. Look for a missing comma, quote mark or bracket.",
+          "not_json_line": "The file isn’t written properly. Look for a missing comma, quote mark or bracket on or just before line {line}."
         },
         "failed": "Failed to sideload addon",
         "title": "Sideload"
@@ -504,7 +547,8 @@
     "types": {
       "photo_packs": "Photo pack",
       "preset_settings": "Setup",
-      "quote_packs": "Quote pack"
+      "quote_packs": "Quote pack",
+      "widgets": "Widget"
     }
   },
   "maximise": {
@@ -1039,7 +1083,6 @@
       "added_one": "Widget added",
       "added_other": "Widgets added",
       "button": "Add to my page",
-      "site": "It shows a page from {site}.",
       "title_one": "Add this widget?",
       "title_other": "Add these widgets?",
       "widgets": "Adds"
@@ -1069,8 +1112,9 @@
       "include": "Also include",
       "link": "Link",
       "name": "Name",
-      "name_placeholder": "Shared setup",
+      "name_hint": "People see it when they open the link. You can leave it empty.",
       "nothing_written": "Anyone with the link can use it. Nothing you’ve written is included.",
+      "own_recipes": "Not included: {names}. You added it from a file, so other people don’t have it.",
       "preview": "How it looks",
       "settings_description": "Make a link with your layout and look, and nothing you’ve written.",
       "setup": "Share my setup",
@@ -1083,6 +1127,7 @@
       "brings": "Comes with",
       "button": "Use this setup",
       "changes": "Changes",
+      "contacts": "Contacts",
       "go_back": "Go back",
       "hides": "Hides",
       "kept": "Your notes, links and everything else you’ve written stay. Hidden widgets come back when you add them again.",
@@ -1090,7 +1135,9 @@
       "pack_switch": "Add the packs it uses",
       "shows": "Shows",
       "title": "Use {name}?",
+      "title_unnamed": "Use this setup?",
       "used": "Now using {name}",
+      "used_unnamed": "Now using this setup",
       "went_back": "Your page is back to how it was"
     }
   },
@@ -1291,7 +1338,10 @@
     "todo_cleared": "Completed todos cleared",
     "uninstalled": "{name} removed",
     "uninstalled_all_one": "{count} pack removed",
-    "uninstalled_all_other": "{count} packs removed"
+    "uninstalled_all_other": "{count} packs removed",
+    "uninstalled_all_with_one": "{count} pack removed, and {widgets} from your page",
+    "uninstalled_all_with_other": "{count} packs removed, and {widgets} from your page",
+    "uninstalled_with": "{name} removed, and {widgets} from your page"
   },
   "todo": {
     "settings": {

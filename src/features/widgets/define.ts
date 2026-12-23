@@ -24,6 +24,7 @@ export type Definition = Choice & {
   resizableWidth?: boolean;
   resizableHeight?: boolean;
   needsInternet?: boolean;
+  needsRecipe?: boolean;
   defaults: Values;
   sharing: Record<string, Sharing>;
   choices?: Record<string, readonly string[]>;

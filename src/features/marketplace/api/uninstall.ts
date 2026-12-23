@@ -1,6 +1,7 @@
 import { t } from '@/lib/i18n';
 import { undoToast } from '@/lib/undo-toast';
 
+import { countUses } from '@/features/custom/api/packs';
 import { getHandler } from '@/features/marketplace/api/handler-registry';
 import type { Pack } from '@/features/marketplace/api/types';
 import {
@@ -80,5 +81,12 @@ export function uninstall(key: string) {
 }
 
 export function uninstallWithUndo(pack: Pack) {
-  undoToast(t('toasts.uninstalled', { name: packName(pack) }), removePacks([pack]));
+  const name = packName(pack);
+  const uses = countUses([pack]);
+
+  const message = uses
+    ? t('toasts.uninstalled_with', { name, widgets: t('custom.uses', { count: uses }) })
+    : t('toasts.uninstalled', { name });
+
+  undoToast(message, removePacks([pack]));
 }

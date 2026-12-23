@@ -1,19 +1,39 @@
+import type { LucideIcon } from 'lucide-react';
 import { useStore } from 'zustand';
 import { useShallow } from 'zustand/react/shallow';
 
 import { useT, type TranslationKey } from '@/lib/i18n';
 import { settingsStore, useSetting, type Settings } from '@/lib/settings';
 
+import { isRecipePack, recipeName } from '@/features/custom/api/packs';
+import { packId, packName, useLibrary } from '@/features/marketplace/library';
+import type { MarketplaceItem } from '@/features/marketplace/types';
 import { useShownWidgets } from '@/features/widgets/api/items';
 import { WIDGET_CATEGORIES } from '@/features/widgets/define';
 import { WIDGET_TYPES, WIDGETS, type WidgetType } from '@/features/widgets/definitions';
 import type { WidgetItem } from '@/features/widgets/settings';
 
-const CHOICES = WIDGET_TYPES.flatMap((type) => {
-  const { icon, title, category, variants = {} } = WIDGETS[type];
+export type WidgetChoice = {
+  id: string;
+  type: WidgetType;
+  variant?: string;
+  recipe?: string;
+  icon: LucideIcon;
+  recipeIcon?: string;
+  title: TranslationKey;
+  name?: string;
+  category: (typeof WIDGET_CATEGORIES)[number];
+};
+
+const CHOICES = WIDGET_TYPES.flatMap((type): WidgetChoice[] => {
+  const { icon, title, category, needsRecipe, variants = {} } = WIDGETS[type];
+
+  if (needsRecipe) {
+    return [];
+  }
 
   return [
-    { id: type as string, type, variant: null, icon, title, category },
+    { id: type, type, icon, title, category },
     ...Object.entries(variants).map(([id, variant]) => ({
       id,
       type,
@@ -25,12 +45,31 @@ const CHOICES = WIDGET_TYPES.flatMap((type) => {
   ];
 });
 
-export type WidgetChoice = { id: string; type: WidgetType; variant: string | null };
-
-export const WIDGET_CHOICES = WIDGET_CATEGORIES.map((category) => ({
+const WIDGET_CHOICES = WIDGET_CATEGORIES.map((category) => ({
   category,
   choices: CHOICES.filter((choice) => choice.category === category),
 }));
+
+const recipeChoice = (pack: MarketplaceItem): WidgetChoice => ({
+  id: `custom:${packId(pack)}`,
+  type: 'custom',
+  recipe: packId(pack),
+  icon: WIDGETS.custom.icon,
+  recipeIcon: pack.icon,
+  title: WIDGETS.custom.title,
+  name: packName(pack),
+  category: WIDGETS.custom.category,
+});
+
+export function useWidgetChoices() {
+  const packs = useLibrary(useShallow(({ installed }) => installed.filter(isRecipePack)));
+
+  return WIDGET_CHOICES.map(({ category, choices }) => ({
+    category,
+    choices:
+      category === WIDGETS.custom.category ? [...choices, ...packs.map(recipeChoice)] : choices,
+  }));
+}
 
 const settingsOf = (state: Settings, { type, settings }: WidgetItem) => settings ?? state[type];
 
@@ -51,8 +90,17 @@ export function useWidgetNames() {
     useShallow((state) => state.widgets.items.flatMap((item) => describe(state, item))),
   );
 
+  const recipes = useLibrary(
+    useShallow((library) => all.map(({ settings }) => recipeName(settings?.recipe, library))),
+  );
+
   const nameOf = (item: WidgetItem) => described[all.indexOf(item) * 2];
-  const titleOf = (item: WidgetItem) => described[all.indexOf(item) * 2 + 1] as TranslationKey;
+
+  const titleOf = (item: WidgetItem) => {
+    const index = all.indexOf(item);
+
+    return recipes[index] || t(described[index * 2 + 1] as TranslationKey);
+  };
 
   return (id: string) => {
     const item = all.find((other) => other.id === id);
@@ -67,9 +115,8 @@ export function useWidgetNames() {
       return name;
     }
 
-    const key = titleOf(item);
-    const title = t(key);
-    const index = shown.filter((other) => titleOf(other) === key).indexOf(item);
+    const title = titleOf(item);
+    const index = shown.filter((other) => titleOf(other) === title).indexOf(item);
 
     return index > 0 ? `${title} ${index + 1}` : title;
   };

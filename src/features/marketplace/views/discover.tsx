@@ -43,9 +43,15 @@ const categoryPaths: Record<string, string> = {
   photo_packs: 'packs',
   quote_packs: 'packs',
   preset_settings: 'presets',
+  widgets: 'widgets',
 };
 
-const typePaths: Record<string, string> = { photos: 'packs', quotes: 'packs', settings: 'presets' };
+const typePaths: Record<string, string> = {
+  photos: 'packs',
+  quotes: 'packs',
+  settings: 'presets',
+  widget: 'widgets',
+};
 const origin = new URL(MARKETPLACE_URL).origin;
 const readyTimeout = 3000;
 
@@ -59,12 +65,13 @@ const crumbKeys: Record<string, TranslationKey> = {
   preset_settings: 'marketplace.categories.preset_settings',
   'preset settings': 'marketplace.categories.preset_settings',
   settings: 'marketplace.categories.preset_settings',
+  widgets: 'marketplace.categories.widgets',
   collections: 'marketplace.categories.collections',
   all: 'marketplace.categories.all',
 };
 
 const sections = (
-  ['all', 'photo_packs', 'quote_packs', 'preset_settings', 'collections'] as const
+  ['all', 'widgets', 'photo_packs', 'quote_packs', 'preset_settings', 'collections'] as const
 ).map((name) => ({ name, label: `marketplace.categories.${name}` as const }));
 
 const resolvedTheme = (theme: string) => {
@@ -127,7 +134,7 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
   const settingsId =
     deepLinkData?.packSettings && deepLinkData.itemId ? packFromPath(deepLinkData.itemId) : null;
 
-  const query = `${preview ? '&preview=true' : ''}&theme=${theme}`;
+  const query = `${preview ? '&preview=true' : ''}&theme=${theme}&features=widgets`;
 
   const [path] = useHashLocation();
 

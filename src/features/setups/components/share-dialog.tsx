@@ -1,6 +1,12 @@
 import { Field } from '@mue/ui/field';
 import { encodeSetup, shareUrl } from '@mue/widget-kit/link';
-import { createSetup, findContent, type SetupContent } from '@mue/widget-kit/setup';
+import {
+  createSetup,
+  findContent,
+  type SetupContent,
+  type SetupState,
+  type StateWidget,
+} from '@mue/widget-kit/setup';
 import { cn } from 'cn';
 import { CheckIcon, CopyIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
@@ -12,6 +18,7 @@ import { ModalHeader } from '@/components/ui/modal-header';
 import { useLanguage, useT } from '@/lib/i18n';
 import { settingsStore, type Settings } from '@/lib/settings';
 
+import { findRecipePack } from '@/features/custom/api/packs';
 import { getLibrary, isPackEnabled, packId } from '@/features/marketplace/library';
 import { setupDefinitions } from '@/features/setups/api/definitions';
 import { describeContent } from '@/features/setups/api/describe';
@@ -40,6 +47,22 @@ function packsInUse({ background, quote }: Settings) {
     .map(packId);
 }
 
+const isOwnRecipe = ({ type, settings }: StateWidget) => {
+  const pack = type === 'custom' ? findRecipePack(settings.recipe) : undefined;
+
+  return type === 'custom' && (!pack?.id || pack.sideload === true);
+};
+
+function withoutOwnRecipes(state: SetupState) {
+  const members = state.widgets.flatMap((widget) => [widget, ...(widget.items ?? [])]);
+
+  const widgets = state.widgets
+    .filter((widget) => !isOwnRecipe(widget))
+    .map((widget) => ({ ...widget, items: widget.items?.filter((item) => !isOwnRecipe(item)) }));
+
+  return { state: { ...state, widgets }, kept: members.filter(isOwnRecipe).map(({ id }) => id) };
+}
+
 type Offer = { widget: string; ids: string[]; summary: string };
 
 function offersOf(found: SetupContent[], language: string): Offer[] {
@@ -61,7 +84,8 @@ export function ShareDialog({ widget, onClose }: { widget?: string; onClose: () 
   const nameOf = useWidgetNames();
 
   const [settings] = useState(() => settingsStore.getState());
-  const [state] = useState(() => setupState(settings, packsInUse(settings)));
+  const [all] = useState(() => setupState(settings, packsInUse(settings)));
+  const { state, kept } = withoutOwnRecipes(all);
   const [ticked, setTicked] = useState<string[]>([]);
   const [name, setName] = useState('');
   const [copied, setCopied] = useState(false);
@@ -79,11 +103,13 @@ export function ShareDialog({ widget, onClose }: { widget?: string; onClose: () 
     content: offers.filter((offer) => ticked.includes(offer.widget)).flatMap(({ ids }) => ids),
   });
 
+  const nothing = widget !== undefined && !setup.widgets;
+
   let link = '';
   let error = failed ? t('setups.share.copy_failed') : null;
 
   try {
-    link = shareUrl(encodeSetup(setup));
+    link = nothing ? '' : shareUrl(encodeSetup(setup));
   } catch (problem) {
     error = t(shareErrorKey(problem));
   }
@@ -133,15 +159,23 @@ export function ShareDialog({ widget, onClose }: { widget?: string; onClose: () 
         className="shrink-0"
       />
 
-      <span className={subtitleStyle}>
-        {t(
-          !offers.length
-            ? 'setups.share.nothing_written'
-            : widget
-              ? 'setups.share.widget_description'
-              : 'setups.share.description',
-        )}
-      </span>
+      {!nothing && (
+        <span className={subtitleStyle}>
+          {t(
+            !offers.length
+              ? 'setups.share.nothing_written'
+              : widget
+                ? 'setups.share.widget_description'
+                : 'setups.share.description',
+          )}
+        </span>
+      )}
+
+      {kept.length > 0 && (
+        <span className="text-[13px] text-muted-foreground">
+          {t('setups.share.own_recipes', { names: kept.map(nameOf).join(', ') })}
+        </span>
+      )}
 
       {offers.length > 0 && (
         <fieldset className="m-0 flex min-w-0 flex-col gap-0.5 border-0 p-0">
@@ -171,11 +205,10 @@ export function ShareDialog({ widget, onClose }: { widget?: string; onClose: () 
       )}
 
       {!widget && (
-        <Field label={nameLabel}>
+        <Field label={nameLabel} hint={t('setups.share.name_hint')}>
           <Text
             label={nameLabel}
             fullWidth
-            placeholder={t('setups.share.name_placeholder')}
             onChange={(value) => {
               setName(value);
               setCopied(false);

@@ -6,7 +6,7 @@ import { useT } from '@/lib/i18n';
 import { useSettingActions, useWidgetScope } from '@/lib/settings';
 import { setRenaming, uiStore } from '@/lib/ui';
 
-export type CardType = 'notes' | 'todo' | 'countdown' | 'pomodoro' | 'news' | 'time';
+export type CardType = 'notes' | 'todo' | 'countdown' | 'pomodoro' | 'news' | 'time' | 'custom';
 
 type Props = { type: CardType; name: string; title: string; fallback: string };
 

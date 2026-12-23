@@ -2,6 +2,7 @@ import { toast } from 'sonner';
 
 import { useT } from '@/lib/i18n';
 
+import { addRecipe } from '@/features/custom/api/packs';
 import { postEvent } from '@/features/stats/api/stats';
 import {
   addVariant,
@@ -18,14 +19,14 @@ export function useWidgetActions() {
   const t = useT();
   const nameOf = useWidgetNames();
 
-  const add = ({ id: choice, type, variant }: WidgetChoice) => {
-    const id = variant ? addVariant(type, variant) : addWidget(type);
+  const add = ({ id: choice, type, variant, recipe }: WidgetChoice) => {
+    const id = recipe ? addRecipe(recipe) : variant ? addVariant(type, variant) : addWidget(type);
 
     if (variant || WIDGETS[type].kind) {
       findSpace(id);
     }
 
-    postEvent('setting', `${choice}.enabled enabled`);
+    postEvent('setting', `${recipe ? type : choice}.enabled enabled`);
     return id;
   };
 

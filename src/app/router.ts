@@ -16,11 +16,12 @@ export type DeepLink = {
 } | null;
 
 const MARKETPLACE_PAGES = ['author', 'authors', 'create'];
-const PACK_CATEGORIES = ['all', 'photo_packs', 'quote_packs', 'preset_settings'];
+const PACK_CATEGORIES = ['all', 'photo_packs', 'quote_packs', 'preset_settings', 'widgets'];
 const CATEGORY_ALIASES: Record<string, string> = {
   photos: 'photo_packs',
   quotes: 'quote_packs',
   settings: 'preset_settings',
+  widget: 'widgets',
 };
 
 const SETTINGS_SECTIONS = ['widgets', 'background', 'appearance', 'general', 'stats', 'about'];
@@ -122,7 +123,7 @@ export function discoverPath(href: string, category = 'all', collection?: string
     return `/discover/collection/${id}`;
   }
 
-  if ((kind === 'packs' || kind === 'presets') && id) {
+  if ((kind === 'packs' || kind === 'presets' || kind === 'widgets') && id) {
     if (collection) {
       return `/discover/collection/${collection}/${id}`;
     }

@@ -1,4 +1,5 @@
 import { countdownWidget } from '@/features/countdown/widget';
+import { customWidget } from '@/features/custom/widget';
 import { greetingWidget } from '@/features/greeting/widget';
 import { maximiseWidget } from '@/features/maximise/widget';
 import { messageWidget } from '@/features/message/widget';
@@ -34,6 +35,7 @@ const widgets = {
   refresh: refreshWidget,
   maximise: maximiseWidget,
   settingsButton: settingsButtonWidget,
+  custom: customWidget,
   embed: embedWidget,
   group: groupWidget,
 };
@@ -46,8 +48,8 @@ type TypesWith<Shape> = {
 
 export type WidgetType = keyof Widgets;
 export type PrimaryType = TypesWith<{ defaults: { enabled: boolean } }>;
+export type ZoomableType = TypesWith<{ defaults: { zoom: number } }>;
 export type ButtonType = TypesWith<{ kind: 'button' }>;
-export type CardType = TypesWith<{ kind: 'card' }>;
 
 export type WidgetSections = { [Type in WidgetType]: Widgets[Type]['defaults'] };
 
@@ -60,7 +62,9 @@ export const isPrimary = (type: WidgetType): type is PrimaryType => {
 };
 
 export const isButton = (type: WidgetType): type is ButtonType => WIDGETS[type].kind === 'button';
-export const isCard = (type: WidgetType): type is CardType => WIDGETS[type].kind === 'card';
+export const isZoomable = (type: WidgetType): type is ZoomableType => {
+  return 'zoom' in WIDGETS[type].defaults;
+};
 
 export const PRIMARY_TYPES = WIDGET_TYPES.filter(isPrimary);
 

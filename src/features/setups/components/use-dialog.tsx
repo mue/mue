@@ -12,6 +12,7 @@ import { Switch } from '@/components/ui/switch';
 import { useLanguage, useT } from '@/lib/i18n';
 import { settingsStore, useSetting } from '@/lib/settings';
 
+import { useNeededRecipes } from '@/features/custom/api/use-needed-recipes';
 import { fetchMarketplaceItem } from '@/features/marketplace/api/item';
 import { getLibrary, packId, packName } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
@@ -61,12 +62,17 @@ export function UseDialog({ pack, setup: given, dropped, onClose }: Props) {
   const language = useLanguage();
   const nameOf = useWidgetNames();
 
-  const [setup] = useState(() => given ?? setupOf(pack, settingsStore.getState()));
-  const [changes] = useState(() => changesOf(settingsStore.getState(), setup));
+  const [whole] = useState(() => given ?? setupOf(pack, settingsStore.getState()));
+  const [current] = useState(() => settingsStore.getState());
+
+  const recipes = useNeededRecipes(whole.widgets);
+  const setup = whole.widgets ? { ...whole, widgets: recipes.widgets } : whole;
+  const changes = changesOf(current, setup);
   const [withPacks, setWithPacks] = useState(true);
 
   const packs = useMissingPacks(setup.packs);
   const name = packName(pack);
+  const named = !pack.sideload || !pack.setup || Boolean(whole.name);
   const widgets = membersOf(setup.widgets);
   const list = (values: string[]) => [...new Set(values)].join(', ');
 
@@ -78,16 +84,17 @@ export function UseDialog({ pack, setup: given, dropped, onClose }: Props) {
     },
     { label: t('setups.use.hides'), value: list(changes.hidden.map(nameOf)) },
     { label: t('setups.use.changes'), value: list(changes.looks.map((title) => t(title))) },
+    { label: t('setups.use.contacts'), value: list(recipes.sites) },
   ].filter(({ value }) => value);
 
   const start = () => {
-    const goBack = startSetup(pack, setup, withPacks ? packs.found : []);
+    const goBack = startSetup(pack, setup, [...recipes.packs, ...(withPacks ? packs.found : [])]);
 
     onClose();
     navigate('/');
     postEvent('marketplace', 'Setup used');
 
-    toast(t('setups.use.used', { name }), {
+    toast(named ? t('setups.use.used', { name }) : t('setups.use.used_unnamed'), {
       duration: BACK_DURATION,
       action: { label: t('setups.use.go_back'), onClick: goBack },
     });
@@ -95,7 +102,10 @@ export function UseDialog({ pack, setup: given, dropped, onClose }: Props) {
 
   return (
     <div className={cn(smallModal, 'max-h-[90dvh] w-[480px] overflow-y-auto')}>
-      <ModalHeader title={t('setups.use.title', { name })} onClose={onClose} />
+      <ModalHeader
+        title={named ? t('setups.use.title', { name }) : t('setups.use.title_unnamed')}
+        onClose={onClose}
+      />
       <SetupPreview setup={setup} label={t('setups.share.preview')} className="shrink-0" />
       <Facts facts={facts} />
 
@@ -112,7 +122,7 @@ export function UseDialog({ pack, setup: given, dropped, onClose }: Props) {
         </label>
       )}
 
-      {leftOut(dropped) && (
+      {(leftOut(dropped) || recipes.leftOut) && (
         <p className="m-0 text-[13px] text-muted-foreground">{t('setups.use.left_out')}</p>
       )}
 
@@ -125,7 +135,7 @@ export function UseDialog({ pack, setup: given, dropped, onClose }: Props) {
 
         <Button
           type="primary"
-          disabled={packs.loading}
+          disabled={packs.loading || recipes.loading}
           onClick={start}
           label={t('setups.use.button')}
         />

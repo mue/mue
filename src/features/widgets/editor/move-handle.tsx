@@ -33,6 +33,7 @@ const ABOVE_TEXT = 28;
 
 const PLAIN_TEXT = new Set<WidgetType>([
   'countdown',
+  'custom',
   'date',
   'greeting',
   'message',

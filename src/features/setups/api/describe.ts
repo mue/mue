@@ -47,7 +47,7 @@ export function describeContent(value: unknown, language: string): string[] {
 }
 
 const isChoice = (widget: GroupMember, key: string) => {
-  return key in (WIDGETS[typeOf(widget)].choices ?? {});
+  return key === 'recipe' || key in (WIDGETS[typeOf(widget)].choices ?? {});
 };
 
 export function contentOf(widget: GroupMember, language: string) {

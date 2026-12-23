@@ -2,6 +2,8 @@ import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
+import crypto from '@mue/widget-kit/examples/custom/crypto-price.json' with { type: 'json' };
+import answer from '@mue/widget-kit/examples/responses/crypto-price.json' with { type: 'json' };
 import { chromium, expect, test, type BrowserContext } from '@playwright/test';
 
 const extension = resolve('build/chrome-mv3');
@@ -60,4 +62,46 @@ test('keeps settings in extension storage and syncs them when asked', async () =
   await page.evaluate(() => chrome.storage.sync.set({ 'sync:greeting.name': 'From elsewhere' }));
   await page.goto(url);
   await expect(page.locator('.greeting')).toContainText('From elsewhere');
+});
+
+test('lets custom widgets read their sites without another permission', async () => {
+  const page = await context.newPage();
+
+  await page.goto(url);
+
+  const { permissions, host_permissions } = await page.evaluate(() => chrome.runtime.getManifest());
+
+  expect(host_permissions).toBeUndefined();
+  expect(permissions).toEqual(['storage', 'search']);
+
+  await context.route('https://api.coingecko.com/**', (route) => {
+    return route.fulfill({
+      json: answer.data.coin,
+      headers: { 'Access-Control-Allow-Origin': '*' },
+    });
+  });
+
+  await page.evaluate(async (pack) => {
+    const { 'settings:widgets': widgets } = await chrome.storage.local.get('settings:widgets');
+
+    const widget = {
+      id: 'custom-1',
+      type: 'custom',
+      position: { anchor: 'left', x: 16, y: 0 },
+      width: null,
+      height: null,
+      settings: { recipe: 'crypto', options: {} },
+    };
+
+    const { items = [], ...rest } = (widgets ?? {}) as { items?: object[] };
+
+    await chrome.storage.local.set({
+      'settings:widgets': { ...rest, items: [...items, widget] },
+      'library:installed': [{ ...pack, id: 'crypto' }],
+      'state:app': { showWelcome: false },
+    });
+  }, crypto);
+
+  await page.reload();
+  await expect(page.locator('#widgets .custom')).toContainText('Bitcoin');
 });

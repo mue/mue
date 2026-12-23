@@ -25,7 +25,7 @@ import { findSpace } from '@/features/widgets/editor/push';
 import { editorPath } from '@/features/widgets/editor/route';
 import { widgetUndo } from '@/features/widgets/editor/undo';
 import { useWidgetActions } from '@/features/widgets/hooks';
-import { WIDGET_CHOICES, type WidgetChoice } from '@/features/widgets/widget-types';
+import { useWidgetChoices, type WidgetChoice } from '@/features/widgets/widget-types';
 
 const startsEmpty = (id: string, type: WidgetType) => {
   const settings = findWidget(id)?.settings ?? settingsStore.getState()[type];
@@ -38,6 +38,7 @@ type Props = { onAdd?: (id: string) => void; children?: ReactElement };
 export function PageMenu({ onAdd, children }: Props) {
   const t = useT();
   const { add } = useWidgetActions();
+  const groups = useWidgetChoices();
   const keybinds = useSetting('keybinds.enabled');
   const canUndo = useStore(widgetUndo.steps, ({ recent }) => recent > 0);
 
@@ -74,7 +75,7 @@ export function PageMenu({ onAdd, children }: Props) {
 
             <ContextMenu.Portal>
               <ContextMenu.SubContent className={menuContent} collisionPadding={8}>
-                {WIDGET_CHOICES.map(({ category, choices }, index) => (
+                {groups.map(({ category, choices }, index) => (
                   <Fragment key={category}>
                     {index > 0 && <ContextMenu.Separator className={menuSeparator} />}
 
@@ -85,7 +86,7 @@ export function PageMenu({ onAdd, children }: Props) {
                         onSelect={() => addToPage(choice)}
                       >
                         {createElement(choice.icon)}
-                        {t(choice.title)}
+                        {choice.name ?? t(choice.title)}
                       </ContextMenu.Item>
                     ))}
                   </Fragment>

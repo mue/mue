@@ -7,6 +7,7 @@ import { setSetting } from '@/lib/settings';
 import { browserLanguage } from '@/lib/settings/init';
 import { flushStorage, resetStorage } from '@/lib/storage/persisted';
 
+import { forgetAnswers } from '@/features/custom/api/answers';
 import { postEvent } from '@/features/stats/api/stats';
 
 export function ResetModal({ modalClose }: { modalClose: () => void }) {
@@ -17,6 +18,7 @@ export function ResetModal({ modalClose }: { modalClose: () => void }) {
     resetStorage();
     setSetting('app.language', browserLanguage());
     setAppState({ showWelcome: false, defaultPacksPending: true });
+    await forgetAnswers();
     await flushStorage();
     window.location.reload();
   };

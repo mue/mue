@@ -22,9 +22,17 @@ type Place = {
 
 const icon = 'shrink-0 text-[16px] text-muted-foreground';
 
-export function LocationSearch({ label, placeholder }: { label: string; placeholder: string }) {
+type Props = {
+  label: string;
+  placeholder: string;
+  value?: { name: string; displayName?: string } | null;
+  onChange?: (place: Pick<Place, 'name' | 'displayName' | 'lat' | 'lon'>) => void;
+};
+
+export function LocationSearch({ label, placeholder, value, onChange }: Props) {
   const t = useT();
-  const location = useSetting('weather.location');
+  const saved = useSetting('weather.location');
+  const location = onChange ? value : saved;
   const { setSetting } = useSettingActions();
 
   const [open, setOpen] = useState(false);
@@ -49,7 +57,14 @@ export function LocationSearch({ label, placeholder }: { label: string; placehol
   const loading = isFetching || query !== debounced;
 
   const save = ({ name, displayName, lat, lon }: Place) => {
-    setSetting('weather.location', { name, displayName, lat, lon });
+    const chosen = { name, displayName, lat, lon };
+
+    if (onChange) {
+      onChange(chosen);
+    } else {
+      setSetting('weather.location', chosen);
+    }
+
     setOpen(false);
   };
 

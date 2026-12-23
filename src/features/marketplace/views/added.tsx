@@ -33,6 +33,7 @@ import { useT } from '@/lib/i18n';
 import { setSetupDialog } from '@/lib/ui';
 import { undoToast } from '@/lib/undo-toast';
 
+import { countUses } from '@/features/custom/api/packs';
 import { install } from '@/features/marketplace/api/install';
 import { installedToast } from '@/features/marketplace/api/installed-toast';
 import { fetchMarketplaceItem } from '@/features/marketplace/api/item';
@@ -101,7 +102,7 @@ const problem = (input: Sideload) => {
   return null;
 };
 
-const types = ['photo_packs', 'quote_packs', 'preset_settings'] as const;
+const types = ['widgets', 'photo_packs', 'quote_packs', 'preset_settings'] as const;
 
 const headerLabel = 'max-md:sr-only';
 
@@ -141,7 +142,30 @@ export function Added() {
 
   const everything = current === 'all' && !query.trim();
 
-  const sideload = (input: Sideload) => {
+  const sideload = async (text: string) => {
+    let input: Sideload;
+
+    try {
+      input = JSON.parse(text) as Sideload;
+    } catch (error) {
+      const line = /line (\d+)/.exec(String(error))?.[1];
+
+      setFailure(
+        line
+          ? t('marketplace.library.sideload.errors.not_json_line', { line })
+          : t('marketplace.library.sideload.errors.not_json'),
+      );
+      return;
+    }
+
+    if (input?.type === 'widget') {
+      const { receiveWidget } = await import('@/features/custom/api/receive');
+
+      receiveWidget(input, true);
+      postEvent('marketplace', 'Sideload');
+      return;
+    }
+
     const error = problem(input);
 
     if (error) {
@@ -166,7 +190,17 @@ export function Added() {
           try {
             const latest = await fetchMarketplaceItem(item.id!);
 
-            return latest.version !== item.version;
+            if (latest.version === item.version) {
+              return false;
+            }
+
+            if (item.type === 'widget') {
+              const { receiveWidget } = await import('@/features/custom/api/receive');
+
+              receiveWidget(latest);
+            }
+
+            return true;
           } catch {
             return false;
           }
@@ -183,7 +217,14 @@ export function Added() {
   };
 
   const removeAll = () => {
-    undoToast(t('toasts.uninstalled_all', { count: library.length }), removePacks(library));
+    const uses = countUses(library);
+    const count = library.length;
+
+    const message = uses
+      ? t('toasts.uninstalled_all_with', { count, widgets: t('custom.uses', { count: uses }) })
+      : t('toasts.uninstalled_all', { count });
+
+    undoToast(message, removePacks(library));
     postEvent('marketplace', 'Uninstall all');
   };
 
@@ -236,7 +277,7 @@ export function Added() {
       <FileUpload
         id="file-input"
         accept="application/json"
-        onLoad={(file) => sideload(JSON.parse(file))}
+        onLoad={(text) => void sideload(text)}
       />
 
       <Modal

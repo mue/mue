@@ -43,6 +43,13 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
       "yearly": false,
       "zoom": 100,
     },
+    "custom": {
+      "card": "auto",
+      "name": "",
+      "options": {},
+      "recipe": "",
+      "zoom": 100,
+    },
     "date": {
       "dayOfWeek": false,
       "enabled": false,

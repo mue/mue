@@ -24,8 +24,10 @@ import { TodoMenu } from '@/features/todo/todo-menu';
 import { CardMenu } from '@/features/widgets/components/card-menu';
 import { Embed } from '@/features/widgets/components/embed';
 import type { WidgetType } from '@/features/widgets/definitions';
+import '@/features/custom/state';
 import '@/features/news/state';
 
+const Custom = lazy(() => import('@/features/custom/custom'));
 const Weather = lazy(() => import('@/features/weather/weather'));
 const News = lazy(() => import('@/features/news/news'));
 const Todo = lazy(() =>
@@ -187,6 +189,16 @@ export const VIEWS: Record<WidgetType, View> = {
       import('@/features/settings-button/options/settings-button-options').then(
         (m) => m.SettingsButtonQuick,
       ),
+    ),
+  },
+  custom: {
+    component: Custom,
+    menu: <CardMenu />,
+    options: lazyPage(() =>
+      import('@/features/custom/options/custom-options').then((m) => m.CustomOptions),
+    ),
+    quick: lazyPage(() =>
+      import('@/features/custom/options/custom-options').then((m) => m.CustomQuick),
     ),
   },
   embed: {

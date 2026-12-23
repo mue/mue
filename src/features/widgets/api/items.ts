@@ -14,8 +14,8 @@ import {
 import { BUTTON_GAP, buttonSize, type PinnedButton } from '@/features/widgets/api/geometry';
 import {
   isButton,
-  isCard,
   isPrimary,
+  isZoomable,
   WIDGETS,
   type PrimaryType,
   type WidgetType,
@@ -174,10 +174,8 @@ export function addWidget(type: WidgetType) {
     return showAgain(kept);
   }
 
-  const start =
-    isCard(type) || isButton(type)
-      ? defaultItem(isButton(type) ? 'settingsButton' : type).position
-      : null;
+  const { kind, place = null } = WIDGETS[isButton(type) ? 'settingsButton' : type];
+  const start = kind ? place : null;
 
   const copy = {
     ...createCopy(type, schema[type]),
@@ -316,13 +314,13 @@ export function moveToColumn(id: string, index: number, column = 'center') {
 }
 
 export const widgetZoom = (id: string, type: WidgetType) => {
-  return isPrimary(type)
+  return isZoomable(type)
     ? (readScoped(settingsStore.getState(), `${type}.zoom`, id) as number)
     : 100;
 };
 
 export function setWidgetZoom(id: string, type: WidgetType, zoom: number) {
-  if (isPrimary(type)) {
+  if (isZoomable(type)) {
     setSetting(`${type}.zoom`, zoom, id);
   }
 }

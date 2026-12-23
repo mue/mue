@@ -97,6 +97,16 @@ A setup is a look and layout without anything personal. Marketplace items of typ
 - `api/start-setup.ts` keeps a snapshot of the look and layout in `library.presetBackup`. `goBack` restores that and keeps everything written since. `api/preset.ts` reduces flat 7.x presets to a setup, and also understands backups made before setups
 - Dialogs open with `setSetupDialog` from `lib/ui.ts` and load on demand: `use`, `add` (shared widgets), `share` and `link`. `#/setup/<code>` opens a link. Nothing is applied without the preview
 
+### Custom widgets (`src/features/custom/`)
+
+A custom widget is a recipe: JSON without code, from the marketplace (`type: 'widget'`) or a sideloaded file. It is stored as an installed pack, and the widget on the page has `type: 'custom'` with `{ recipe: <pack id>, options }`. Ready-made widgets are packs with `items` instead, which add ordinary widgets.
+
+- `api/recipe.ts` checks a recipe before every use. `components/recipe-widget.tsx` draws it with `WidgetView` from the kit, on a `WidgetCard` or as plain text. Changes to how blocks look or what a recipe can do belong in the kit, so the website matches
+- `api/load-answer.ts` keeps answers per address in IndexedDB (`api/answers.ts`), because they can be large. It asks again only when the recipe says so, waits after an error, and never in offline mode
+- Nothing is fetched before people agree: the dialog names every site, and an update that adds one asks again (`api/receive.ts`)
+- Options pages are generated from the recipe's option types in `components/option-row.tsx`. A new option type in the kit needs a control there
+- `useWidgetChoices()` lists what can be added, including installed custom widgets. `packs.ts` adds, counts and removes the widgets that use a pack
+
 ### Installing packs
 
 Installing or removing a pack never changes what is on the page. `install()` marks a photo or quote pack as `waitingPack` in `state:background` or `state:quote`, and the next tab or refresh shows it once, whatever the update frequency. It returns a function that shows it straight away, for the message's Show now button, or nothing when it would have no effect (a favourite is pinned, offline mode, the widget is off, or the pack needs an API key). Default packs pass `now: true`.

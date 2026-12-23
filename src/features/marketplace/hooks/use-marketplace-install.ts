@@ -14,6 +14,11 @@ export function useMarketplaceInstall() {
       return;
     }
 
+    if (type === 'widget') {
+      void import('@/features/custom/api/receive').then(({ receiveWidget }) => receiveWidget(data));
+      return;
+    }
+
     installedToast(install(type, data));
     postEvent('marketplace-item', `${data.display_name || data.name} installed`);
     postEvent('marketplace', 'Install');

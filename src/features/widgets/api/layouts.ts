@@ -2,7 +2,7 @@ import { getSetting, resetSetting, schema, setSetting, settingsStore } from '@/l
 
 import { placeInRow } from '@/features/widgets/api/geometry';
 import { columnOf, isPinnedButton, isSide } from '@/features/widgets/api/items';
-import { isButton, isPrimary, PRIMARY_TYPES, WIDGETS } from '@/features/widgets/definitions';
+import { isButton, isZoomable, PRIMARY_TYPES, WIDGETS } from '@/features/widgets/definitions';
 import type { Column, Position, PrimaryType, WidgetItem } from '@/features/widgets/settings';
 
 type Layout = Partial<Record<PrimaryType, Column | Position>>;
@@ -51,7 +51,7 @@ const resetItem = (item: WidgetItem): WidgetItem => {
     column: isSide(column) ? 'center' : column,
     width: WIDGETS[type].size ? width : null,
     height: WIDGETS[type].size ? height : null,
-    settings: isPrimary(type) ? { ...settings, zoom: schema[type].zoom } : settings,
+    settings: isZoomable(type) ? { ...settings, zoom: schema[type].zoom } : settings,
   };
 };
 

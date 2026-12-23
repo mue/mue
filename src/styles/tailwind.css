@@ -3,6 +3,7 @@
 @import 'tailwindcss/utilities.css' source(none);
 @import 'tw-animate-css';
 @import '@mue/ui/theme.css';
+@import '@mue/widget-kit/theme.css';
 
 @source '../**/*.tsx';
 @source '../**/*.ts';

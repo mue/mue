@@ -45,7 +45,7 @@ it('keeps the defaults that links people have already shared leave out', () => {
   const { look, controls, widgets } = setupDefinitions;
   const defaults = Object.fromEntries(
     Object.entries(widgets).map(([type, definition]) => {
-      return [type, typeof definition === 'function' ? {} : definition.defaults];
+      return [type, (typeof definition === 'function' ? definition({}) : definition).defaults];
     }),
   );
 

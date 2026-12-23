@@ -5,15 +5,16 @@ import { panel } from '@/components/classes';
 import { useT } from '@/lib/i18n';
 
 import { useWidgetActions } from '@/features/widgets/hooks';
-import { WIDGET_CHOICES } from '@/features/widgets/widget-types';
+import { useWidgetChoices } from '@/features/widgets/widget-types';
 
 export function AddWidgetGrid({ onAdd }: { onAdd: (id: string) => void }) {
   const t = useT();
   const { add } = useWidgetActions();
+  const groups = useWidgetChoices();
 
   return (
     <div className={cn(panel, 'grid grid-cols-4 gap-x-2 gap-y-4 p-3 max-md:grid-cols-2')}>
-      {WIDGET_CHOICES.map(({ category, choices }) => (
+      {groups.map(({ category, choices }) => (
         <section key={category} className="flex min-w-0 flex-col gap-0.5">
           <h3 className="m-0! px-2.5 py-1 text-[12px]! leading-[1.4] font-medium text-muted-foreground">
             {t(`widgets.settings.categories.${category}`)}
@@ -30,7 +31,7 @@ export function AddWidgetGrid({ onAdd }: { onAdd: (id: string) => void }) {
                 className:
                   'shrink-0 text-[16px] text-muted-foreground transition-colors duration-150 group-hover/add:text-brand-ink',
               })}
-              {t(choice.title)}
+              <span className="truncate">{choice.name ?? t(choice.title)}</span>
             </button>
           ))}
         </section>
