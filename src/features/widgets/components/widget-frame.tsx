@@ -1,5 +1,5 @@
 import { cn } from 'cn';
-import type { CSSProperties, MouseEvent, ReactNode } from 'react';
+import { useEffect, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { navigate } from 'wouter/use-hash-location';
 
 import { useSetting, WidgetScope } from '@/lib/settings';
@@ -30,11 +30,15 @@ const MENUS: Partial<Record<WidgetType, ReactNode>> = {
 const HAS_OWN_CLICK =
   'a, button, input, textarea, select, label, [role="button"], [contenteditable]';
 
+const seen = new Set<string>();
+
 type Props = { item: WidgetItem; editing: boolean; children: ReactNode };
 
 export function WidgetFrame({ item, editing, children }: Props) {
   const { id, type, position, width, height, settings } = item;
   const controls = useSetting('widgets.controls');
+
+  const [moved] = useState(() => seen.has(id));
 
   const grouped = !position && !isSide(columnOf(item));
   const layer = type !== 'embed' ? 'z-1' : settings?.renderAbove ? 'z-2' : 'z-0';
@@ -56,6 +60,10 @@ export function WidgetFrame({ item, editing, children }: Props) {
     }
   };
 
+  useEffect(() => {
+    seen.add(id);
+  }, [id]);
+
   return (
     <WidgetScope value={id}>
       <WidgetMenu id={id} onEdit={edit} actions={MENUS[type]}>
@@ -69,6 +77,8 @@ export function WidgetFrame({ item, editing, children }: Props) {
               : type !== 'group' && 'max-w-full',
             dragOffset,
             layer,
+            moved &&
+              '[&_.animate-in]:[animation-duration:0s]! [&_.page-fade]:[animation-duration:0s]!',
             width === null ? 'items-center' : 'items-stretch',
             position && 'absolute',
             position && '[--control-room:0px] max-sm:[--control-room:var(--room)]',

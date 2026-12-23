@@ -22,6 +22,8 @@ import { AuthorInfo, AuthorInfoLegacy } from '@/features/quote/components/author
 import QuoteInfoModal from '@/features/quote/components/quote-info-modal';
 import { quoteSlot, quoteState } from '@/features/quote/state';
 
+const opened = new Set<string | null>();
+
 const openMenu = (event: KeyboardEvent<HTMLElement>) => {
   if (event.key !== 'Enter' && event.key !== ' ') {
     return;
@@ -84,7 +86,13 @@ export function Quote() {
   useFrequencyInterval(frequency, due, refresh);
 
   useEffect(() => {
-    if (shouldReplaceQuoteOnOpen(scope)) {
+    const moved = opened.has(scope);
+    const timed = getSetting('quote.frequency', scope) !== 'refresh';
+    const missing = !quoteSlot(quoteState.getState(), scope).current;
+
+    opened.add(scope);
+
+    if (moved ? missing || (timed && due()) : shouldReplaceQuoteOnOpen(scope)) {
       refresh();
     }
 
@@ -93,7 +101,7 @@ export function Quote() {
         refresh();
       }
     });
-  }, [scope, refresh]);
+  }, [scope, due, refresh]);
 
   if (quote.noQuote) {
     return null;
