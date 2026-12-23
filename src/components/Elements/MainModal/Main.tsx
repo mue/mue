@@ -219,7 +219,7 @@ function MainModal({
   const View = views[currentTab] ?? views[TAB_TYPES.SETTINGS]!;
 
   return (
-    <div className="frame">
+    <div className="flex size-full flex-col overflow-hidden">
       <ModalTopBar
         currentTab={currentTab}
         currentSection={currentSection}
