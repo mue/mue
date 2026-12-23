@@ -24,19 +24,19 @@ const sorted = (tree: Tree): Tree =>
       }),
   );
 
-const prune = (tree: Tree, base: Tree, keepCopies: boolean): Tree => {
+const prune = (tree: Tree, base: Tree): Tree => {
   const result: Tree = {};
   for (const [key, value] of Object.entries(tree)) {
     const baseValue = base[key];
     if (baseValue === undefined) continue;
     if (typeof value === 'object' && typeof baseValue === 'object') {
-      const nested = prune(value, baseValue, keepCopies);
+      const nested = prune(value, baseValue);
       if (Object.keys(nested).length) result[key] = nested;
     } else if (
       typeof value === 'string' &&
       typeof baseValue === 'string' &&
       value.trim() &&
-      (keepCopies || value !== baseValue)
+      value !== baseValue
     ) {
       result[key] = value;
     }
@@ -65,9 +65,11 @@ for (const file of readdirSync(localesDir).filter((name) => name.endsWith('.json
   const locale = file.slice(0, -'.json'.length);
   if (locale === BASE) continue;
   const path = join(localesDir, file);
-  const pruned = sorted(prune(read(path), base, ENGLISH_VARIANTS.includes(locale)));
+  const pruned = sorted(prune(read(path), base));
   write(path, pruned);
-  percentages[locale] = Math.round((keys(pruned).length / baseKeys.length) * 1000) / 10;
+  percentages[locale] = ENGLISH_VARIANTS.includes(locale)
+    ? 100
+    : Math.round((keys(pruned).length / baseKeys.length) * 1000) / 10;
 }
 write(
   percentagesFile,
