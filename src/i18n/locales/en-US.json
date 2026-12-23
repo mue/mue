@@ -349,7 +349,6 @@
   },
   "stats": {
     "settings": {
-      "unlocked": "{count} Unlocked",
       "usage": "Usage Stats"
     }
   },

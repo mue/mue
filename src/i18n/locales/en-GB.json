@@ -893,12 +893,16 @@
       }
     },
     "settings": {
+      "achieved": "Unlocked",
       "achievements": "Achievements",
       "activity": {
-        "chart": "Tabs opened by hour of the day",
-        "hour": "{hour}:00, {count} events",
+        "chart": "Activity by hour of the day",
+        "empty": "No activity in this time",
+        "hour_one": "{hour}:00, {count} event",
+        "hour_other": "{hour}:00, {count} events",
         "title": "Activity"
       },
+      "all_unlocked": "You've unlocked everything.",
       "clear": {
         "information": "This will clear all achievements and usage statistics.",
         "question": "Do you want to clear your stats?"
@@ -914,6 +918,7 @@
       },
       "level": "Level {level}",
       "locked": "Locked",
+      "none_unlocked": "Nothing unlocked yet. Keep using Mue to earn achievements.",
       "range": {
         "options": {
           "month": "Month",
@@ -932,13 +937,12 @@
         "xp": "XP gained"
       },
       "streak": {
-        "best": "Best: {count} days",
-        "days": "{count}-day streak",
-        "title": "Streak"
+        "best_one": "Best: {count} day",
+        "best_other": "Best: {count} days",
+        "days": "{count}-day streak"
       },
       "title": "Stats",
       "total_xp": "Total XP",
-      "unlocked": "{count} unlocked",
       "usage": "Usage stats",
       "xp_earned": "XP earned",
       "xp_to_next": "{xp} XP until the next level"

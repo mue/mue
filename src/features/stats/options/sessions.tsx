@@ -2,7 +2,7 @@ import { ArrowDownIcon, ArrowUpIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 import { Group } from '@/components/settings/group';
-import { useT } from '@/lib/i18n';
+import { useLanguage, useT } from '@/lib/i18n';
 
 import { getSessions, type Session } from '@/features/stats/api/history';
 
@@ -33,6 +33,7 @@ function formatDuration(ms: number) {
 
 export function Sessions({ refresh }: { refresh: unknown }) {
   const t = useT();
+  const language = useLanguage();
   const [sessions, setSessions] = useState<Session[]>([]);
   const [sort, setSort] = useState<{ column: Column; ascending: boolean }>({
     column: 'startTime',
@@ -57,6 +58,8 @@ export function Sessions({ refresh }: { refresh: unknown }) {
     };
   }, [refresh]);
 
+  const started = new Intl.DateTimeFormat(language, { dateStyle: 'medium', timeStyle: 'short' });
+
   const sorted = [...sessions].sort(
     (a, b) => (sort.ascending ? 1 : -1) * (a[sort.column] - b[sort.column]),
   );
@@ -70,14 +73,14 @@ export function Sessions({ refresh }: { refresh: unknown }) {
 
   return (
     <Group title={t('stats.settings.sessions.title')}>
-      <div className="max-h-[400px] overflow-auto rounded-[12px]">
-        <table className="w-full border-collapse text-left text-[14px]">
+      <div className="max-h-[360px] overflow-auto rounded-[12px]">
+        <table className="w-full border-collapse text-start text-[14px] tabular-nums">
           <thead className="sticky top-0 bg-card">
             <tr className="border-0 border-b border-solid border-border">
               {COLUMNS.map(([column, label]) => (
                 <th
                   key={column}
-                  className="px-4 py-3"
+                  className="px-4 py-3 text-start text-[13px] font-medium text-muted-foreground"
                   aria-sort={
                     sort.column === column ? (sort.ascending ? 'ascending' : 'descending') : 'none'
                   }
@@ -85,7 +88,7 @@ export function Sessions({ refresh }: { refresh: unknown }) {
                   <button
                     type="button"
                     onClick={() => toggle(column)}
-                    className="inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 font-medium text-inherit [font:inherit]"
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-[4px] border-0 bg-transparent p-0 text-inherit [font:inherit] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     {t(`stats.settings.sessions.${label}`)}
 
@@ -104,14 +107,14 @@ export function Sessions({ refresh }: { refresh: unknown }) {
           <tbody>
             {sorted.length === 0 ? (
               <tr>
-                <td colSpan={4} className="px-4 py-3 text-center text-muted-foreground">
+                <td colSpan={4} className="px-4 py-8 text-center text-muted-foreground">
                   {t('stats.settings.sessions.empty')}
                 </td>
               </tr>
             ) : (
               sorted.map((session) => (
                 <tr key={session.tabId} className="border-0 border-t border-solid border-border">
-                  <td className="px-4 py-3">{new Date(session.startTime).toLocaleString()}</td>
+                  <td className="px-4 py-3">{started.format(session.startTime)}</td>
                   <td className="px-4 py-3">{formatDuration(session.duration)}</td>
                   <td className="px-4 py-3">{session.eventCount}</td>
                   <td className="px-4 py-3">{session.totalXp}</td>

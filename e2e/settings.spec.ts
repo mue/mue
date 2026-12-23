@@ -117,3 +117,20 @@ test('puts focus back on the button that opened a dialog', async ({ page }) => {
   await page.getByRole('button', { name: 'Cancel' }).click();
   await expect(reset).toBeFocused();
 });
+
+test('shows activity in stats and leaves room below the last section', async ({ page }) => {
+  await openWith(page, { ...ready, stats: 'true' }, '#/settings/stats');
+  await expect(page.getByRole('progressbar', { name: 'Level 1' })).toBeVisible();
+  await expect(page.getByRole('figure', { name: 'Activity by hour of the day' })).toBeVisible();
+  await page.getByRole('radio', { name: /^Locked/ }).check();
+  await expect(page.getByRole('radio', { name: /^Unlocked/ })).not.toBeChecked();
+
+  const content = page.locator('.modalTabContent');
+
+  await content.evaluate((element) => element.scrollTo(0, element.scrollHeight));
+
+  const edge = (await content.boundingBox())!;
+  const table = (await page.getByRole('table').boundingBox())!;
+
+  expect(edge.y + edge.height - (table.y + table.height)).toBeGreaterThanOrEqual(32);
+});

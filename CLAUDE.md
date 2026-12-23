@@ -137,7 +137,7 @@ Pages are built from `Header`, `Group` (a titled card) and `Row` (label on the l
 - `<Row title onClick>` opens a sub-page. Prefer more rows on one page over a sub-page
 - `Segmented` for two to five short options, `Dropdown` for more, `Radio` for long lists
 - Controls take a `label` for screen readers and show no label of their own; in dialogs wrap them in `Field`
-- Tokens and shared components come from [`@mue/ui`](https://github.com/mue/ui), pinned to a tag in `package.json`. Read `node_modules/@mue/ui/llms.txt` and a component's page before using it. Change shared parts there, not here; `src/components/ui/` is for pieces only the extension needs
+- Tokens and shared components come from [`@mue/ui`](https://github.com/mue/ui), pinned to a tag in `package.json`. Read `node_modules/@mue/ui/llms.txt` and a component's page before using it. Change shared parts there, not here, and record design decisions in its `docs/patterns/`; `src/components/ui/` is for pieces only the extension needs
 - In new markup use the website's tokens (`bg-card`, `bg-muted`, `text-muted-foreground`, `ring-border`), not `glass-*` or `modal-*`, which are for widgets on the photo
 
 ### Modal & Settings System

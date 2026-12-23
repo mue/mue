@@ -89,6 +89,8 @@ test('adds a second clock, drags it out of the column and undoes it', async ({ p
   await expect(clocks).toHaveCount(2);
   await expect(panel.getByRole('radio', { name: 'Centre', exact: true })).toBeChecked();
 
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+
   const box = page.getByRole('button', { name: 'Time 2', exact: true });
   const start = (await box.boundingBox())!;
 

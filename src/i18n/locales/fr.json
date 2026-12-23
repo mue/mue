@@ -467,7 +467,6 @@
       },
       "locked": "Verrouillé",
       "title": "Statistiques",
-      "unlocked": "{count} débloqués",
       "usage": "Statistiques d'utilisation"
     }
   },

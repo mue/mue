@@ -14,7 +14,7 @@ export type SectionProps = {
 };
 
 const page =
-  'mx-auto box-border flex min-h-full w-full max-w-[860px] animate-[fadeIn_0.2s_ease-out_both] flex-col gap-6 pb-6';
+  'mx-auto box-border flex min-h-full w-full shrink-0 max-w-[860px] animate-[fadeIn_0.2s_ease-out_both] flex-col gap-6 pb-6';
 
 const fullPage = '-mx-8 -mt-6 -mb-8 h-[calc(100%+3.5rem)]';
 

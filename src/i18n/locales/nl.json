@@ -287,8 +287,7 @@
   },
   "stats": {
     "settings": {
-      "achievements": "Prestaties",
-      "unlocked": "{count} Ontgrendeld"
+      "achievements": "Prestaties"
     }
   },
   "time": {

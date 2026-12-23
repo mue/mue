@@ -1,12 +1,6 @@
-import {
-  ChevronDownIcon,
-  ChevronUpIcon,
-  CircleAlertIcon,
-  DownloadIcon,
-  LockIcon,
-  RotateCcwIcon,
-  TrophyIcon,
-} from 'lucide-react';
+import { Segmented } from '@mue/ui/segmented';
+import { cn } from 'cn';
+import { CircleAlertIcon, DownloadIcon, LockIcon, RotateCcwIcon, TrophyIcon } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { useStore } from 'zustand';
@@ -18,7 +12,7 @@ import { Header } from '@/components/settings/header';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Modal } from '@/components/ui/modal';
-import { useT } from '@/lib/i18n';
+import { useLanguage, useT } from '@/lib/i18n';
 import { uiStore } from '@/lib/ui';
 import { saveFile } from '@/utils/save-file';
 
@@ -38,30 +32,31 @@ const pad = (value: number) => value.toString().padStart(2, '0');
 
 function Achievement({ id, achieved, timestamp }: CheckedAchievement) {
   useT();
+  const language = useLanguage();
   const data = achievementText(id);
 
   return (
-    <div className="flex items-center gap-3 rounded-[12px] bg-card p-3.5 ring-1 ring-border">
+    <li className="flex min-h-15 items-center gap-3.5 px-4 py-2.5">
       {achieved ? (
-        <TrophyIcon className="shrink-0 text-[20px] text-brand-ink" />
+        <TrophyIcon aria-hidden className="shrink-0 text-[18px] text-brand-ink" />
       ) : (
-        <LockIcon className="shrink-0 text-[20px] text-muted-foreground" />
+        <LockIcon aria-hidden className="shrink-0 text-[18px] text-muted-foreground" />
       )}
 
-      <div className="flex min-w-0 flex-1 flex-col">
-        <span className="text-[14px] font-medium">{data.name}</span>
-
-        <span className="text-[13px] text-muted-foreground">
-          {achieved ? data.description : '?????'}
+      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <span className={cn('text-[14px] font-medium', !achieved && 'text-muted-foreground')}>
+          {data.name}
         </span>
+
+        {achieved && <span className="text-[13px] text-muted-foreground">{data.description}</span>}
       </div>
 
       {achieved && timestamp && (
-        <span className="self-start text-[12px] text-muted-foreground">
-          {new Date(timestamp).toLocaleDateString()}
+        <span className="text-[13px] text-muted-foreground">
+          {new Date(timestamp).toLocaleDateString(language, { dateStyle: 'medium' })}
         </span>
       )}
-    </div>
+    </li>
   );
 }
 
@@ -73,12 +68,14 @@ export function Stats() {
 
   const preview = useStore(uiStore, (state) => state.welcome === 'preview');
 
-  const [showLocked, setShowLocked] = useState(false);
+  const [view, setView] = useState<'unlocked' | 'locked'>('unlocked');
   const [clearing, setClearing] = useState(false);
 
   const achievements = checkAchievements(stats);
   const unlocked = achievements.filter((achievement) => achievement.achieved);
   const locked = achievements.filter((achievement) => !achievement.achieved);
+
+  const shown = view === 'unlocked' ? unlocked : locked;
 
   const reset = () => {
     statsStore.setState({
@@ -147,30 +144,37 @@ export function Stats() {
 
       <Overview progress={progress} />
 
-      <section className="flex flex-col gap-2.5">
-        <Group
-          title={t('stats.settings.achievements')}
-          description={t('stats.settings.unlocked', {
-            count: `${unlocked.length}/${achievements.length}`,
-          })}
-          action={
-            <Button
-              onClick={() => setShowLocked(!showLocked)}
-              icon={showLocked ? <ChevronUpIcon /> : <ChevronDownIcon />}
-              iconPlacement="right"
-              label={t('stats.settings.locked')}
-            />
-          }
-        />
-
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-2.5">
-          {(showLocked ? [...unlocked, ...locked] : unlocked).map((achievement) => (
-            <Achievement key={achievement.id} {...achievement} />
-          ))}
-        </div>
-      </section>
-
       <Dashboard progress={progress} />
+
+      <Group
+        title={t('stats.settings.achievements')}
+        action={
+          <Segmented
+            label={t('stats.settings.achievements')}
+            value={view}
+            onChange={setView}
+            options={[
+              { value: 'unlocked', label: `${t('stats.settings.achieved')} (${unlocked.length})` },
+              { value: 'locked', label: `${t('stats.settings.locked')} (${locked.length})` },
+            ]}
+          />
+        }
+      >
+        {shown.length > 0 ? (
+          <ul className="m-0 list-none divide-y divide-border p-0">
+            {shown.map((achievement) => (
+              <Achievement key={achievement.id} {...achievement} />
+            ))}
+          </ul>
+        ) : (
+          <div className="px-4 py-8 text-center text-[14px] text-muted-foreground">
+            {t(
+              view === 'unlocked' ? 'stats.settings.none_unlocked' : 'stats.settings.all_unlocked',
+            )}
+          </div>
+        )}
+      </Group>
+
       <Sessions refresh={progress.totalXp} />
     </>
   );
