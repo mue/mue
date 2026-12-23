@@ -38,32 +38,26 @@ test('keeps settings in extension storage and syncs them when asked', async () =
   await page.getByLabel('So, what should we call you?').fill('Ext');
   await page.getByRole('button', { name: 'Continue' }).click();
 
-  const local = () => {
-    return page.evaluate(() =>
-      chrome.storage.local.get(['setting:greetingName', 'setting:showWelcome']),
-    );
-  };
-
   await expect
-    .poll(local)
-    .toEqual({ 'setting:greetingName': 'Ext', 'setting:showWelcome': 'false' });
+    .poll(() => page.evaluate(() => chrome.storage.local.get(['settings:greeting', 'state:app'])))
+    .toMatchObject({ 'settings:greeting': { name: 'Ext' }, 'state:app': { showWelcome: false } });
 
   await page.evaluate(() => localStorage.clear.call(sessionStorage));
   await page.reload();
   await expect(page.locator('.greeting')).toContainText('Ext');
 
   await page.goto(`${url}#/settings/advanced`);
-  await page.getByRole('switch', { name: 'syncSettings' }).click();
+  await page.getByRole('switch', { name: /^Sync settings/ }).click();
 
   await expect
     .poll(() =>
       page.evaluate(
-        async () => (await chrome.storage.sync.get('sync:greetingName'))['sync:greetingName'],
+        async () => (await chrome.storage.sync.get('sync:greeting.name'))['sync:greeting.name'],
       ),
     )
     .toBe('Ext');
 
-  await page.evaluate(() => chrome.storage.sync.set({ 'sync:greetingName': 'From elsewhere' }));
+  await page.evaluate(() => chrome.storage.sync.set({ 'sync:greeting.name': 'From elsewhere' }));
   await page.goto(url);
   await expect(page.locator('.greeting')).toContainText('From elsewhere');
 });

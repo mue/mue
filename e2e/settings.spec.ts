@@ -66,3 +66,44 @@ test('picks a birthday with the keyboard', async ({ page }) => {
   await page.keyboard.press('Enter');
   await expect(page.getByRole('button', { name: '25/05/2000' })).toBeVisible();
 });
+
+test('offers a reset only for settings that have changed', async ({ page }) => {
+  await openWith(page, ready, '#/settings/widgets/time');
+
+  const zoom = page.getByRole('slider', { name: 'Widget zoom' });
+  const reset = page.getByRole('button', { name: 'Reset' });
+
+  await expect(zoom).toHaveValue('100');
+  await expect(reset).toHaveCount(0);
+  await zoom.press('ArrowRight');
+  await expect(zoom).toHaveValue('101');
+  await reset.click();
+  await expect(zoom).toHaveValue('100');
+  await expect(reset).toHaveCount(0);
+});
+
+test('applies the theme and text shadow straight away', async ({ page }) => {
+  await openWith(page, ready, '#/settings/appearance');
+  await page.getByRole('radio', { name: 'Light' }).check();
+  await expect(page.locator('body')).not.toHaveClass(/\bdark\b/);
+  await page.getByRole('radio', { name: 'Old' }).check();
+  await expect(page.locator('#center')).toHaveClass(/\btextBorder\b/);
+});
+
+test('finds a section by the settings inside it', async ({ page }) => {
+  await openWith(page, ready, '#/settings/appearance');
+
+  const sections = page.locator('.modalSidebar').getByRole('button');
+
+  await page.getByPlaceholder('Search settings').fill('blur');
+  await expect(sections.filter({ hasText: 'Background' })).toBeVisible();
+  await expect(sections.filter({ hasText: 'Language' })).toHaveCount(0);
+});
+
+test('follows a link to a page inside another section', async ({ page }) => {
+  await openWith(page, ready, '#/settings/appearance');
+  await expect(page.getByRole('heading', { name: 'Appearance' })).toBeVisible();
+  await page.evaluate(() => (location.hash = '#/settings/widgets/time'));
+  await expect(page.getByRole('heading', { name: 'Time', exact: true })).toBeVisible();
+  await expect(page).toHaveURL(/#\/settings\/widgets\/time$/);
+});
