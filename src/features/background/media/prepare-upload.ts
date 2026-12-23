@@ -6,8 +6,8 @@ import {
   getDataUrlSize,
   getFileName,
   getImageDimensions,
-} from '@/features/background/api/image-metadata';
-import videoCheck from '@/features/background/api/video-check';
+} from '@/features/background/media/image-metadata';
+import videoCheck from '@/features/background/media/video-check';
 import { readDataUrl } from '@/utils/read-data-url';
 
 type Upload = { dataUrl: string; metadata: Omit<Background, 'url' | 'uploadDate'> };

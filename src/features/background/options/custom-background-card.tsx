@@ -10,9 +10,9 @@ import { cn } from 'cn';
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
 import type { CustomBackground as Background } from '@/features/background/api/custom-background-db';
-import { formatBytes } from '@/features/background/api/image-metadata';
-import { generateBlurHashDataUrl } from '@/features/background/api/blur-hash';
-import videoCheck from '@/features/background/api/video-check';
+import { formatBytes } from '@/features/background/media/image-metadata';
+import { generateBlurHashDataUrl } from '@/features/background/media/blur-hash';
+import videoCheck from '@/features/background/media/video-check';
 
 const corner =
   'absolute top-2 right-2 z-2 flex items-center justify-center rounded-[4px] bg-black/60 p-1 [&_svg]:text-[20px] [&_svg]:text-white transition-opacity duration-200 group-hover:opacity-0 group-has-checked:opacity-0';

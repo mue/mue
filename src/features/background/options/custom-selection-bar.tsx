@@ -1,7 +1,7 @@
 import { cn } from 'cn';
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
-import { formatBytes } from '@/features/background/api/image-metadata';
+import { formatBytes } from '@/features/background/media/image-metadata';
 
 const link =
   'ms-[5px] cursor-pointer border-0 bg-transparent p-0 underline transition-opacity duration-200 hover:opacity-80';

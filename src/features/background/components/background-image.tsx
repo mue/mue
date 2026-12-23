@@ -4,7 +4,7 @@ import { cn } from 'cn';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import { getAllBackgrounds } from '@/features/background/api/custom-background-db';
-import type { PhotoInfo } from '@/features/background/api/transition';
+import type { PhotoInfo } from '@/features/background/media/transition';
 import PhotoInformation from '@/features/background/components/photo-information';
 
 type Props = {

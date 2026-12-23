@@ -19,9 +19,9 @@ import {
   updateBackgroundMetadata,
 } from '@/features/background/api/custom-background-db';
 import { backgroundState } from '@/features/background/state';
-import { generateBlurHash, getImageDimensions } from '@/features/background/api/image-metadata';
-import videoCheck from '@/features/background/api/video-check';
-import { prepareUpload, sizeOf } from '@/features/background/api/prepare-upload';
+import { generateBlurHash, getImageDimensions } from '@/features/background/media/image-metadata';
+import videoCheck from '@/features/background/media/video-check';
+import { prepareUpload, sizeOf } from '@/features/background/media/prepare-upload';
 import { CustomBackgroundCard } from '@/features/background/options/custom-background-card';
 import { CustomSelectionBar } from '@/features/background/options/custom-selection-bar';
 import { CustomURLModal } from '@/features/background/options/custom-url-modal';

@@ -8,8 +8,8 @@ import {
   type BackgroundData,
 } from '@/features/background/api/background-loader';
 import { backgroundState } from '@/features/background/state';
-import { overlayStyle, videoFilter } from '@/features/background/api/filters';
-import { showImage } from '@/features/background/api/transition';
+import { overlayStyle, videoFilter } from '@/features/background/media/filters';
+import { showImage } from '@/features/background/media/transition';
 import { BackgroundImage } from '@/features/background/components/background-image';
 import { uiStore } from '@/lib/ui';
 

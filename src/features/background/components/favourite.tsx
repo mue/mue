@@ -4,7 +4,7 @@ import { useStore } from 'zustand';
 import { useSetting } from '@/lib/settings';
 import { readDataUrl } from '@/utils/read-data-url';
 import { backgroundState, type Favourite } from '@/features/background/state';
-import type { PhotoInfo } from '@/features/background/api/transition';
+import type { PhotoInfo } from '@/features/background/media/transition';
 
 const setFavourite = (favourite: Favourite | null) => backgroundState.setState({ favourite });
 

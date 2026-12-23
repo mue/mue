@@ -1,4 +1,4 @@
-import type { PhotoInfo } from '@/features/background/api/transition';
+import type { PhotoInfo } from '@/features/background/media/transition';
 
 export type Info = PhotoInfo & {
   url?: string;

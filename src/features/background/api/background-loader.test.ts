@@ -5,7 +5,7 @@ import { updateLibrary } from '@/features/marketplace/library';
 import { setSetting } from '@/lib/settings';
 import { resetStorage } from '@/lib/storage/persisted';
 
-vi.mock('@/features/background/api/avif-support', () => ({
+vi.mock('@/features/background/media/avif-support', () => ({
   supportsAVIF: () => Promise.resolve(false),
 }));
 

@@ -1,7 +1,7 @@
 import { API_URL } from '@/config/constants';
 import { getSetting } from '@/lib/settings';
 import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
-import { supportsAVIF } from '@/features/background/api/avif-support';
+import { supportsAVIF } from '@/features/background/media/avif-support';
 import { getOfflineImage } from '@/features/background/api/offline-image';
 import {
   getAllBackgroundsWithMetadata,
@@ -12,8 +12,8 @@ import {
   refreshStaleAPIPacks,
   type PoolPhoto,
 } from '@/features/background/api/photo-pack-api';
-import { randomColourStyleBuilder } from '@/features/background/api/random-colour';
-import videoCheck from '@/features/background/api/video-check';
+import { randomColourStyleBuilder } from '@/features/background/media/random-colour';
+import videoCheck from '@/features/background/media/video-check';
 import { backgroundState, type BackgroundData } from '@/features/background/state';
 
 export type { BackgroundData } from '@/features/background/state';

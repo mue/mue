@@ -1,5 +1,5 @@
 import { createPersistedStore } from '@/lib/storage/persisted';
-import type { PhotoInfo } from '@/features/background/api/transition';
+import type { PhotoInfo } from '@/features/background/media/transition';
 import type { Photo } from '@/features/background/api/photo-pack-api';
 
 export type BackgroundData = {
