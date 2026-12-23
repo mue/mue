@@ -1,5 +1,6 @@
 {
   "app": {
+    "extension_description": "Modern tarayıcılar için hızlı, açık ve kullanımı ücretsiz yeni sekme sayfası.",
     "loading": "Yükleniyor...",
     "tab_error": {
       "message": "Mue bileşeni yüklenemedi",

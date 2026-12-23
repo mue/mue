@@ -103,7 +103,7 @@ Class names such as `greeting`, `clock` and `quotediv` carry no styles but stay 
 
 ### i18n (`src/lib/i18n/`)
 
-One i18next instance. English (`en-GB.json`) is bundled and is the fallback for every missing string; other locales load on demand. Locale codes are BCP 47 (`en-GB`, `zh-Hant`); only `public/_locales` keeps the browser's underscore names.
+One i18next instance. English (`en-GB.json`) is bundled and is the fallback for every missing string; other locales load on demand. Locale codes are BCP 47 (`en-GB`, `zh-Hant`); `scripts/extension-locales.ts` turns them into the browser's `_locales` folders at build time, translating the manifest description from `app.extension_description`.
 
 - `useT()` in components, `t()` everywhere else; `useLanguage()` for the current code
 - Keys are grouped by feature: `<feature>.widget.*` for the new tab, `<feature>.settings.*` for its settings section, `settings.*` for settings-only sections (appearance, advanced, about...), `app.*` for the shell, `common.*` for shared words, `toasts.*`. Achievements live under `stats.achievements.<id>`

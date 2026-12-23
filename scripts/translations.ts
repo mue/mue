@@ -74,7 +74,8 @@ write(
   Object.fromEntries(Object.entries(percentages).sort(([a], [b]) => a.localeCompare(b))),
 );
 
-const source = sourceFiles(join(root, 'src'))
+const source = ['src', 'scripts']
+  .flatMap((dir) => sourceFiles(join(root, dir)))
   .map((file) => readFileSync(file, 'utf8'))
   .join('\n');
 const dynamicPrefixes = [...source.matchAll(/`([a-z][a-z0-9_.]*[._])\$\{/g)].map(

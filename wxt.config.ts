@@ -2,6 +2,7 @@ import { defineConfig } from 'wxt';
 import fs from 'node:fs';
 import path from 'node:path';
 import { aliases } from './scripts/aliases';
+import { extensionLocales } from './scripts/extension-locales';
 import tailwindcss from '@tailwindcss/vite';
 
 const permissions: Record<string, string[]> = {
@@ -12,7 +13,6 @@ const permissions: Record<string, string[]> = {
 
 export default defineConfig({
   srcDir: 'src',
-  publicDir: 'public',
   outDir: 'build',
   modules: ['@wxt-dev/module-react'],
   react: { vite: { compiler: true, include: /\.tsx$/ } },
@@ -57,6 +57,7 @@ export default defineConfig({
       };
       add('src/assets', 'src/assets');
       add('src/assets/icons', 'icons');
+      assets.push(...extensionLocales());
     },
   },
   alias: aliases,
