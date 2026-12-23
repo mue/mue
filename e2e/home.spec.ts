@@ -282,7 +282,27 @@ test('moves a widget by the handle on its top edge', async ({ page }) => {
 
   await handle.hover();
   await page.mouse.down();
-  await page.mouse.move(250, 300, { steps: 8 });
+
+  const gap = async () => {
+    const [pill, box] = [(await handle.boundingBox())!, (await clock.boundingBox())!];
+
+    return { x: Math.round(pill.x - box.x), y: Math.round(pill.y - box.y) };
+  };
+
+  const held = await gap();
+
+  for (const [x, y] of [
+    [500, 500],
+    [250, 300],
+  ] as const) {
+    await page.mouse.move(x, y, { steps: 8 });
+
+    const moved = await gap();
+
+    expect(Math.abs(moved.x - held.x)).toBeLessThanOrEqual(1);
+    expect(Math.abs(moved.y - held.y)).toBeLessThanOrEqual(1);
+  }
+
   await page.mouse.up();
   await expect.poll(async () => (await clock.boundingBox())!.x).toBeLessThan(start.x - 100);
   await expect(page).not.toHaveURL(/#\/edit/);

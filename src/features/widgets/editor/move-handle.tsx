@@ -35,7 +35,7 @@ const PLAIN_TEXT = new Set<WidgetType>([
   'time',
 ]);
 
-type Target = { id: string; rect: Rect };
+type Target = { id: string; rect: Rect; lift: number };
 
 const isPlainText = ({ id, type }: WidgetItem) => {
   return PLAIN_TEXT.has(type) && !widgetElement(id)?.firstElementChild?.matches('.glass');
@@ -82,10 +82,18 @@ export default function MoveHandle() {
         y >= box.y - ABOVE &&
         y <= box.y + reach;
 
-      return inside ? [{ id, rect: box }] : [];
+      return inside ? [{ widget, rect: box }] : [];
     });
 
-    return near.toSorted((a, b) => Math.abs(y - a.rect.y) - Math.abs(y - b.rect.y))[0] ?? null;
+    const [closest] = near.toSorted((a, b) => Math.abs(y - a.rect.y) - Math.abs(y - b.rect.y));
+
+    if (!closest) {
+      return null;
+    }
+
+    const { widget, rect: box } = closest;
+
+    return { id: widget.id, rect: box, lift: liftOf(widget, box) };
   };
 
   const schedule = (next: Target | null, delay: number) => {
@@ -175,7 +183,7 @@ export default function MoveHandle() {
     return null;
   }
 
-  const lift = liftOf(item, target?.rect ?? rect);
+  const lift = target?.lift ?? HALF_HEIGHT;
 
   return createPortal(
     <div
