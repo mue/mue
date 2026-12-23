@@ -39,11 +39,18 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
   const link = useMemo(() => JSON.parse(linkKey) as DeepLink, [linkKey]);
 
   const [lastLink, setLastLink] = useState(link);
+  const [origin, setOrigin] = useState<string | null>(null);
   const [slot, setSlot] = useState<HTMLElement | null>(null);
   const visited = useRef<string[]>([]);
 
   if (link && link !== lastLink) {
     setLastLink(link);
+
+    if (link.tab !== TAB_TYPES.DISCOVER || !link.category || link.section === 'all') {
+      setOrigin(null);
+    } else if (lastLink?.tab === TAB_TYPES.SETTINGS) {
+      setOrigin(['/settings', lastLink.section, lastLink.subSection].filter(Boolean).join('/'));
+    }
   }
 
   const current = link ?? lastLink;
@@ -52,7 +59,7 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
   const discovering = current?.tab === TAB_TYPES.DISCOVER && settled?.tab === TAB_TYPES.DISCOVER;
   const shown = discovering ? current : settled;
   const shownName = pageName(shown);
-  const parent = parentPath(current);
+  const parent = parentPath(shown) ?? (shown?.tab === TAB_TYPES.DISCOVER ? origin : null);
 
   useEffect(() => preloadPages([Settings, Library, Discover]), []);
 
@@ -84,7 +91,7 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
       return;
     }
 
-    if (current?.tab !== TAB_TYPES.DISCOVER) {
+    if (current?.tab !== TAB_TYPES.DISCOVER || parent === origin) {
       navigate(parent);
     } else if (visited.current.length > 1) {
       window.history.back();
