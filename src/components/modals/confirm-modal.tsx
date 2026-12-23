@@ -1,4 +1,5 @@
-import { MdClose, MdRestartAlt } from 'react-icons/md';
+import type { ReactNode } from 'react';
+import { MdClose } from 'react-icons/md';
 import { Button } from '@/components/ui/button';
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
@@ -12,20 +13,32 @@ import {
   titleStyle,
 } from '@/components/classes';
 
-export function ClearModal({
-  modalClose,
-  resetStats,
-}: {
+type Props = {
+  title: string;
+  question?: string;
+  description: string;
+  icon: ReactNode;
+  label: string;
+  onConfirm: () => void;
   modalClose: () => void;
-  resetStats: () => void;
-}) {
+};
+
+export function ConfirmModal({
+  title,
+  question,
+  description,
+  icon,
+  label,
+  onConfirm,
+  modalClose,
+}: Props) {
   const t = useT();
   const cancel = t('common.actions.cancel');
 
   return (
     <div className={smallModal}>
       <div className={modalHeader}>
-        <span className={titleStyle}>{t('settings.advanced.reset.title')}</span>
+        <span className={titleStyle}>{title}</span>
         <Hint label={cancel}>
           <button
             type="button"
@@ -37,19 +50,12 @@ export function ClearModal({
           </button>
         </Hint>
       </div>
-      <span className={titleStyle}>{t('stats.settings.clear.question')}</span>
-      <span className={subtitleStyle}>{t('stats.settings.clear.information')}</span>
+      {question && <span className={titleStyle}>{question}</span>}
+      <span className={subtitleStyle}>{description}</span>
       <div className={modalFooter}>
         <Button type="secondary" onClick={modalClose} icon={<MdClose />} label={cancel} />
-        <Button
-          type="settings"
-          onClick={resetStats}
-          icon={<MdRestartAlt />}
-          label={t('common.actions.reset')}
-        />
+        <Button type="settings" onClick={onConfirm} icon={icon} label={label} />
       </div>
     </div>
   );
 }
-
-export default ClearModal;

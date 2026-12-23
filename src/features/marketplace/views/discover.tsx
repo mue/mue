@@ -12,7 +12,8 @@ import { useStore } from 'zustand';
 import { useSetting } from '@/lib/settings';
 import { appState } from '@/lib/app-state';
 import { getLibrary } from '@/features/marketplace/library';
-import { emptyItems, emptyMessage, subtitleStyle } from '@/components/classes';
+import { emptyItems, subtitleStyle } from '@/components/classes';
+import { EmptyState } from '@/components/ui/empty-state';
 
 type Crumb = { label: string; href?: string; clickable?: boolean };
 type DeepLink = {
@@ -164,13 +165,12 @@ function DiscoverContent({ category, deepLinkData, onBreadcrumbsChange }: Conten
 
   if (!navigator.onLine || offlineMode) {
     return (
-      <div className={emptyItems}>
-        <div className={emptyMessage}>
-          <MdOutlineWifiOff />
-          <h1>{t('marketplace.offline.title')}</h1>
-          <p className="description">{t('marketplace.offline.description')}</p>
-        </div>
-      </div>
+      <EmptyState
+        className={emptyItems}
+        icon={<MdOutlineWifiOff />}
+        title={t('marketplace.offline.title')}
+        description={t('marketplace.offline.description')}
+      />
     );
   }
 

@@ -1,16 +1,6 @@
-import { MdClose, MdDone } from 'react-icons/md';
-import { Button } from '@/components/ui/button';
-import { Hint } from '@/components/ui/hint';
+import { MdDone } from 'react-icons/md';
+import { ConfirmModal } from '@/components/modals/confirm-modal';
 import { useT } from '@/lib/i18n';
-import { cn } from 'cn';
-import {
-  closeButton,
-  modalFooter,
-  modalHeader,
-  smallModal,
-  subtitleStyle,
-  titleStyle,
-} from '@/components/classes';
 import { updateSetting } from '@/lib/settings';
 
 type Props = {
@@ -20,7 +10,6 @@ type Props = {
 
 export function ExcludeModal({ modalClose, info }: Props) {
   const t = useT();
-  const cancel = t('common.actions.cancel');
 
   const exclude = () => {
     const key = info.pun ?? info.url;
@@ -31,33 +20,14 @@ export function ExcludeModal({ modalClose, info }: Props) {
   };
 
   return (
-    <div className={smallModal}>
-      <div className={modalHeader}>
-        <span className={titleStyle}>{t('settings.advanced.reset.title')}</span>
-        <Hint label={cancel}>
-          <button
-            type="button"
-            className={cn(closeButton, 'border-0 bg-transparent text-inherit [font:inherit]')}
-            onClick={modalClose}
-            aria-label={cancel}
-          >
-            <MdClose />
-          </button>
-        </Hint>
-      </div>
-      <span className={subtitleStyle}>
-        {t('background.widget.exclude.question', { category: info.category ?? '' })}
-      </span>
-      <div className={modalFooter}>
-        <Button type="secondary" onClick={modalClose} icon={<MdClose />} label={cancel} />
-        <Button
-          type="settings"
-          onClick={exclude}
-          icon={<MdDone />}
-          label={t('common.actions.confirm')}
-        />
-      </div>
-    </div>
+    <ConfirmModal
+      title={t('settings.advanced.reset.title')}
+      description={t('background.widget.exclude.question', { category: info.category ?? '' })}
+      icon={<MdDone />}
+      label={t('common.actions.confirm')}
+      onConfirm={exclude}
+      modalClose={modalClose}
+    />
   );
 }
 

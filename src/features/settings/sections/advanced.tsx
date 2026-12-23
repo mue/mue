@@ -26,8 +26,8 @@ import { isExtension } from '@/lib/storage/backend';
 import { uiStore } from '@/lib/ui';
 import { exportSettings } from '@/features/settings/api/export';
 import { importSettings } from '@/features/settings/api/import';
-import { emptyItems, emptyMessage, subtitleStyle, titleStyle } from '@/components/classes';
-import { cn } from 'cn';
+import { emptyItems } from '@/components/classes';
+import { EmptyState } from '@/components/ui/empty-state';
 
 const widgetSection = 'widgets.settings';
 type Props = {
@@ -42,19 +42,12 @@ function DataSection() {
 
   if (useStore(uiStore, (state) => state.welcome === 'preview')) {
     return (
-      <div className={emptyItems}>
-        <div className={emptyMessage}>
-          <div className="flex flex-col items-center gap-[15px]">
-            <MdError />
-            <span className={cn(titleStyle, 'm-[10px]')}>
-              {t('settings.advanced.preview_data_disabled.title')}
-            </span>
-            <span className={subtitleStyle}>
-              {t('settings.advanced.preview_data_disabled.description')}
-            </span>
-          </div>
-        </div>
-      </div>
+      <EmptyState
+        className={emptyItems}
+        icon={<MdError />}
+        title={t('settings.advanced.preview_data_disabled.title')}
+        description={t('settings.advanced.preview_data_disabled.description')}
+      />
     );
   }
 

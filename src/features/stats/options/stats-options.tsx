@@ -25,12 +25,12 @@ import { useStore } from 'zustand';
 import { statsStore } from '@/features/stats/api/store';
 import { uiStore } from '@/lib/ui';
 import { saveFile } from '@/utils/save-file';
-import { ClearModal } from '@/features/stats/options/clear-modal';
+import { ConfirmModal } from '@/components/modals/confirm-modal';
 import { Dashboard } from '@/features/stats/options/dashboard';
 import { Overview } from '@/features/stats/options/overview';
 import { Sessions } from '@/features/stats/options/sessions';
-import { emptyItems, emptyMessage, subtitleStyle, titleStyle } from '@/components/classes';
-import { cn } from 'cn';
+import { emptyItems } from '@/components/classes';
+import { EmptyState } from '@/components/ui/empty-state';
 
 const subtitle = 'text-glass-muted';
 const badge = 'rounded-full p-[15px] text-[20px]! shadow-[0_0_0_1px_var(--glass-ring)]';
@@ -96,19 +96,12 @@ export function Stats() {
     return (
       <>
         <Header title={t('stats.settings.title')} report={false} />
-        <div className={emptyItems}>
-          <div className={emptyMessage}>
-            <div className="flex flex-col items-center gap-[15px]">
-              <MdError />
-              <span className={cn(titleStyle, 'm-[10px]')}>
-                {t('settings.advanced.preview_data_disabled.title')}
-              </span>
-              <span className={subtitleStyle}>
-                {t('settings.advanced.preview_data_disabled.description')}
-              </span>
-            </div>
-          </div>
-        </div>
+        <EmptyState
+          className={emptyItems}
+          icon={<MdError />}
+          title={t('settings.advanced.preview_data_disabled.title')}
+          description={t('settings.advanced.preview_data_disabled.description')}
+        />
       </>
     );
   }
@@ -130,7 +123,15 @@ export function Stats() {
         />
       </Header>
       <Modal open={clearing} onClose={() => setClearing(false)} title={t('stats.settings.title')}>
-        <ClearModal modalClose={() => setClearing(false)} resetStats={reset} />
+        <ConfirmModal
+          title={t('settings.advanced.reset.title')}
+          question={t('stats.settings.clear.question')}
+          description={t('stats.settings.clear.information')}
+          icon={<MdRestartAlt />}
+          label={t('common.actions.reset')}
+          onConfirm={reset}
+          modalClose={() => setClearing(false)}
+        />
       </Modal>
       <div className="modalInfoPage flex w-full flex-col gap-[30px]">
         <Overview progress={progress} />

@@ -3,7 +3,8 @@ import { MdOutlineWifiOff } from 'react-icons/md';
 import { CHANGELOG_URL } from '@/config/constants';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
-import { emptyItems, emptyMessage, subtitleStyle } from '@/components/classes';
+import { emptyItems, subtitleStyle } from '@/components/classes';
+import { EmptyState } from '@/components/ui/empty-state';
 
 const resolve = (theme: string) =>
   theme === 'auto'
@@ -21,13 +22,12 @@ export function Changelog() {
 
   if (offline) {
     return (
-      <div className={emptyItems}>
-        <div className={emptyMessage}>
-          <MdOutlineWifiOff />
-          <h1>{t('marketplace.offline.title')}</h1>
-          <p className="description">{t('marketplace.offline.description')}</p>
-        </div>
-      </div>
+      <EmptyState
+        className={emptyItems}
+        icon={<MdOutlineWifiOff />}
+        title={t('marketplace.offline.title')}
+        description={t('marketplace.offline.description')}
+      />
     );
   }
 
