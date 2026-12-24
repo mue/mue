@@ -128,6 +128,7 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
 
   const [lightbox, setLightbox] = useState<string | null>(null);
   const frame = useRef<HTMLIFrameElement>(null);
+  const frameVisit = useRef<number>(undefined);
 
   const theme = resolvedTheme(useSetting('app.theme'));
 
@@ -144,8 +145,10 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
 
   const claimEntry = (link: DeepLink | undefined) => {
     const listed = link?.category && !link.page && link.category !== 'collections';
+    const list = listed ? link.category : 'all';
 
-    window.history.replaceState({ framed: true, list: listed ? link.category : 'all' }, '');
+    frameVisit.current = performance.timeOrigin + performance.now();
+    window.history.replaceState({ visit: frameVisit.current, list }, '');
   };
 
   const visit = useEffectEvent((event: HashChangeEvent) => {
@@ -160,11 +163,11 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
     }
 
     if (samePage(parseLocation(new URL(event.oldURL).hash.slice(1)), link)) {
-      window.history.replaceState({ ...window.history.state, framed: true }, '');
+      window.history.replaceState({ ...window.history.state, visit: frameVisit.current }, '');
       return;
     }
 
-    if (event.oldURL !== event.newURL && window.history.state?.framed) {
+    if (event.oldURL !== event.newURL && window.history.state?.visit === frameVisit.current) {
       return;
     }
 
