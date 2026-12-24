@@ -14,8 +14,6 @@ export const widgetElement = (id: string) => {
   );
 };
 
-export const zoomOf = (element: Element | null) => element?.currentCSSZoom ?? 1;
-
 export function measureWidget(id: string): Rect | null {
   const element = widgetElement(id);
 

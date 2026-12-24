@@ -1,6 +1,7 @@
 import { useState, type PointerEvent } from 'react';
 
 import { getSetting } from '@/lib/settings';
+import { zoomOf } from '@/utils/zoom-of';
 
 import {
   columnIndex,
@@ -21,12 +22,7 @@ import {
   placeAll,
   useShownWidgets,
 } from '@/features/widgets/api/items';
-import {
-  measureWidget,
-  screenSize,
-  widgetElement,
-  zoomOf,
-} from '@/features/widgets/editor/measure';
+import { measureWidget, screenSize, widgetElement } from '@/features/widgets/editor/measure';
 import { settle, startPush } from '@/features/widgets/editor/push';
 import { trackPointer } from '@/features/widgets/editor/track-pointer';
 import { widgetUndo } from '@/features/widgets/editor/undo';

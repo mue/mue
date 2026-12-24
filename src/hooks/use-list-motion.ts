@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 
 import { prefersLessMotion } from '@/utils/less-motion';
+import { zoomOf } from '@/utils/zoom-of';
 
 type Row = { element: HTMLElement; top: number };
 type Snapshot = { rows: Map<string, Row>; height: number };
@@ -29,7 +30,7 @@ function measure(list: HTMLElement): Snapshot {
 function measureOnScreen(list: HTMLElement): Snapshot {
   const { rows, height } = measure(list);
   const { top } = list.getBoundingClientRect();
-  const zoom = list.currentCSSZoom ?? 1;
+  const zoom = zoomOf(list);
 
   for (const row of rows.values()) {
     row.top = (row.element.getBoundingClientRect().top - top) / zoom;

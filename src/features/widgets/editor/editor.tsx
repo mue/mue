@@ -13,6 +13,7 @@ import { navigate } from 'wouter/use-hash-location';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import { whenIdle } from '@/utils/when-idle';
+import { zoomOf } from '@/utils/zoom-of';
 
 import {
   edgesOf,
@@ -47,7 +48,6 @@ import {
   screenSize,
   useWidgetRects,
   widgetElement,
-  zoomOf,
 } from '@/features/widgets/editor/measure';
 import { MoveGuides } from '@/features/widgets/editor/move-guides';
 import { EditorPanel } from '@/features/widgets/editor/panel';

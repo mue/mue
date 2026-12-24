@@ -17,6 +17,8 @@ import {
 import { CSS } from '@dnd-kit/utilities';
 import { useState, type ReactNode } from 'react';
 
+import { zoomOf } from '@/utils/zoom-of';
+
 const withinList: Modifier = ({ transform, draggingNodeRect: row, containerNodeRect: list }) => {
   if (!row || !list) {
     return { ...transform, x: 0 };
@@ -73,7 +75,7 @@ export function useSortableItem(id: Id, disabled = false) {
 
   const [element, setElement] = useState<HTMLElement | null>(null);
 
-  const zoom = element?.currentCSSZoom ?? 1;
+  const zoom = zoomOf(element);
 
   const shift = transform && { ...transform, x: transform.x / zoom, y: transform.y / zoom };
 
