@@ -44,7 +44,10 @@ export function PositionRows({ id, position }: { id: string; position: Position 
         title={t('widgets.editor.anchor')}
         description={position && t(`widgets.editor.anchors.${ANCHOR_KEYS[position.anchor]}`)}
       >
-        <div dir="ltr" className="relative isolate grid grid-cols-3 gap-[3px] rounded-[10px] bg-muted p-1">
+        <div
+          dir="ltr"
+          className="relative isolate grid grid-cols-3 gap-[3px] rounded-[10px] bg-muted p-1"
+        >
           <Trail item="button" className="rounded-[6px] bg-background ring-1 ring-border" />
 
           {ANCHOR_NAMES.map((anchor) => {
