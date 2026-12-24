@@ -30,12 +30,37 @@ jobs:
           path: build/*.zip
           retention-days: 14
 
+  dependencies:
+    name: Dependency review
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/dependency-review-action@v5
+
+  size:
+    name: Bundle size
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - uses: preactjs/compressed-size-action@f322c295dde06a1cb7ccaef105732dd8a726d1d9 # 2.10.0
+        with:
+          build-script: build:web
+          pattern: dist/assets/*.{js,css}
+          strip-hash: '-([\w-]{8})\.(?:js|css)$'
+          omit-unchanged: true
+
   dependabot:
     if: >-
       github.event_name == 'pull_request' &&
       github.event.pull_request.user.login == 'dependabot[bot]' &&
       !startsWith(github.head_ref, 'dependabot/github_actions/')
-    needs: build
+    needs: [build, dependencies]
     runs-on: ubuntu-latest
     permissions:
       contents: write
