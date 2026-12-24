@@ -13,6 +13,13 @@ export const notesWidget = defineWidget({
   place: { anchor: 'top-right', x: 16, y: 80 },
   resizableWidth: true,
   defaults: notesSettings,
-  sharing: { zoom: 'look', name: 'content', text: 'private' },
+  sharing: {
+    zoom: 'look',
+    name: 'content',
+    id: 'private',
+    text: 'private',
+    pinned: 'private',
+    others: 'private',
+  },
   nameOf: ({ name }) => name,
 });

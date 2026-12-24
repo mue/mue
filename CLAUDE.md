@@ -174,6 +174,7 @@ feature/
 - Quick links can be shown on the page or behind a button (`quicklinks.show`). `components/links-popup.tsx` opens the same links, with the same appearance settings, in a popup. It replaced the navbar's Apps: `lib/settings/navbar.ts` turns Apps that were on into a copy where they were, and keeps the links of Apps that were off in `quicklinks.appLinks`, which quick links settings offer to add
 - The world clock is a `time` widget with `type: 'world'`, offered as its own choice in `WIDGET_CHOICES`
 - News feeds are read through muetab.com/news-feed (most can't be read by a page) and kept in `state:news` for 30 minutes, so new tabs don't fetch again
+- Notes keeps the open note in `notes.id`, `text` and `pinned`, and the rest in `notes.others`. Change them through `features/notes/api/notes.ts`
 - The pomodoro timer is kept in `state:pomodoro` as the time it ends, one per widget, so it carries on across tabs and reloads. `timer.ts` holds the pure steps
 - Widgets must not position themselves. `in-data-sized:` applies when the user has set a width
 

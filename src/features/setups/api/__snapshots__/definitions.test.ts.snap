@@ -140,7 +140,10 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
     },
     "notes": {
       "enabled": false,
+      "id": "",
       "name": "",
+      "others": [],
+      "pinned": false,
       "text": "",
       "zoom": 100,
     },

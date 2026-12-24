@@ -649,10 +649,19 @@
       "title": "Notes"
     },
     "widget": {
+      "back": "Back to the note",
       "clear": "Clear notes",
       "copy": "Copy notes",
+      "deleted": "Note deleted",
+      "edit": "Edit (Alt+E)",
       "export_filename": "mue-notes.txt",
-      "placeholder": "Type here"
+      "list": "All notes",
+      "new": "New note (Alt+N)",
+      "pin": "Pin",
+      "placeholder": "Type here",
+      "preview": "Show formatting (Alt+E)",
+      "unpin": "Unpin",
+      "untitled": "Empty note"
     }
   },
   "pomodoro": {
