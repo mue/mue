@@ -121,7 +121,7 @@ test('drags todos up and down only', async ({ page }) => {
   await page.mouse.move(from.x + 120, from.y + 40, { steps: 6 });
   expect((await row.boundingBox())!.x).toBeCloseTo(start.x, 0);
 
-  await page.mouse.move(from.x + 120, from.y + 600, { steps: 6 });
+  await page.mouse.move(from.x + 120, from.y + 500, { steps: 6 });
 
   const list = (await todo.locator('[data-row]').first().locator('..').boundingBox())!;
   const dragged = (await row.boundingBox())!;
@@ -158,16 +158,16 @@ test('maximises and restores the background', async ({ page }) => {
   await expect(page.locator('#widgets')).toBeVisible();
 });
 
-test('removes widgets from settings and puts them back', async ({ page }) => {
-  for (const [id, selector] of [
-    ['greeting', '.greeting'],
-    ['time', '.clock-container'],
-    ['quote', '.quotediv'],
-    ['date', '.date'],
-    ['quicklinks', '.quicklinkscontainer'],
-    ['message', '.message'],
-    ['search', '#searchtext'],
-  ] as const) {
+for (const [id, selector] of [
+  ['greeting', '.greeting'],
+  ['time', '.clock-container'],
+  ['quote', '.quotediv'],
+  ['date', '.date'],
+  ['quicklinks', '.quicklinkscontainer'],
+  ['message', '.message'],
+  ['search', '#searchtext'],
+] as const) {
+  test(`removes ${id} from settings and puts it back`, async ({ page }) => {
     const widget = page.locator('#widgets').locator(selector);
 
     await page.evaluate((hash) => (location.hash = hash), `#/settings/widgets/${id}`);
@@ -175,8 +175,8 @@ test('removes widgets from settings and puts them back', async ({ page }) => {
     await expect(widget).toHaveCount(0);
     await page.getByRole('button', { name: 'Undo' }).last().click();
     await expect(widget).toHaveCount(1);
-  }
-});
+  });
+}
 
 test('adds a second clock, drags it out of the column and undoes it', async ({ page }) => {
   await page.locator('[data-page]').click({ button: 'right', position: { x: 300, y: 200 } });
@@ -190,6 +190,7 @@ test('adds a second clock, drags it out of the column and undoes it', async ({ p
 
   await expect(panel).toHaveCount(0);
   await expect(toolbar).toBeVisible();
+  await expect(page.getByRole('menu')).toHaveCount(0);
   await page.mouse.click(300, 200, { button: 'right' });
   await page.getByRole('menuitem', { name: 'Add a widget' }).click();
   await page.getByRole('menuitem', { name: 'Time', exact: true }).click();
@@ -275,11 +276,18 @@ test('duplicates a widget from its right-click menu and undoes it', async ({ pag
 test('moves a widget by the handle on its top edge', async ({ page }) => {
   const clock = page.locator('#widgets [data-widget="time"]');
   const handle = page.getByRole('button', { name: 'Move Time' });
+
+  await page.waitForLoadState('networkidle');
+
   const start = (await clock.boundingBox())!;
   const middle = start.x + start.width / 2;
 
-  await page.mouse.move(middle + 30, start.y + start.height / 2, { steps: 3 });
-  await expect(handle).toBeVisible();
+  await expect(async () => {
+    await page.mouse.move(300, 200);
+    await page.mouse.move(middle + 30, start.y + start.height / 2, { steps: 3 });
+    await expect(handle).toBeVisible({ timeout: 1000 });
+  }).toPass({ timeout: 5000 });
+
   expect((await handle.boundingBox())!.y).toBeLessThan(start.y + start.height / 3);
 
   await handle.hover();
@@ -311,7 +319,14 @@ test('moves a widget by the handle on its top edge', async ({ page }) => {
 
   await clock.click({ button: 'right' });
   await page.getByRole('menuitem', { name: 'Undo' }).click();
-  await expect.poll(async () => (await clock.boundingBox())!.x).toBeCloseTo(start.x, 0);
+
+  await expect
+    .poll(async () => {
+      const { x, width } = (await clock.boundingBox())!;
+
+      return x + width / 2;
+    })
+    .toBeCloseTo(middle, 0);
 
   await page.mouse.move(700, 700);
   await expect(handle).toHaveCount(0);

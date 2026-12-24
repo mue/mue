@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-import { openWith, ready, stored } from './helpers';
+import { openWith, ready, reloadWithWidgets, settled, stored } from './helpers';
 
 const pack = {
   id: 'wise',
@@ -48,17 +48,8 @@ const openQuote = async (page: Page, items?: object[], settings?: Record<string,
     });
   });
 
-  await page.evaluate((widgets) => {
-    localStorage.removeItem('cache:wikidata');
-
-    if (widgets) {
-      const saved = JSON.parse(localStorage.getItem('settings:widgets')!);
-
-      localStorage.setItem('settings:widgets', JSON.stringify({ ...saved, items: widgets }));
-    }
-  }, items);
-
-  await page.reload();
+  await page.evaluate(() => localStorage.removeItem('cache:wikidata'));
+  await reloadWithWidgets(page, (saved) => items ?? saved);
 
   return answer;
 };
@@ -66,23 +57,11 @@ const openQuote = async (page: Page, items?: object[], settings?: Record<string,
 const author = (page: Page) => page.getByRole('button', { name: /Ada Lovelace/ });
 const info = (page: Page) => page.getByRole('dialog', { name: 'Quote information' });
 
-const settled = async (page: Page) => {
-  await info(page).evaluate((element) =>
-    Promise.all(
-      element.getAnimations({ subtree: true }).map(({ playState, finished, effect }) => {
-        return playState === 'running' && effect?.getTiming().iterations !== Infinity
-          ? finished
-          : null;
-      }),
-    ),
-  );
-};
-
 test('keeps the size of quote information while the author loads', async ({ page }) => {
   const answer = await openQuote(page);
 
   await author(page).click();
-  await settled(page);
+  await settled(info(page));
 
   const before = (await info(page).boundingBox())!;
 
@@ -95,7 +74,7 @@ test('keeps the size of quote information while the author loads', async ({ page
     'https://en.wikipedia.org/wiki/Ada_Lovelace',
   );
 
-  await settled(page);
+  await settled(info(page));
 
   const after = (await info(page).boundingBox())!;
 
@@ -109,7 +88,7 @@ test('works from the keyboard and never covers the quote', async ({ page }) => {
   await author(page).focus();
   await page.keyboard.press('Enter');
   await expect(info(page)).toBeVisible();
-  await settled(page);
+  await settled(info(page));
 
   const box = (await info(page).boundingBox())!;
   const quote = (await page.locator('.quote').boundingBox())!;
@@ -119,7 +98,9 @@ test('works from the keyboard and never covers the quote', async ({ page }) => {
   await info(page).getByRole('button', { name: 'Favourite', exact: true }).focus();
   await page.keyboard.press('Enter');
   await expect(info(page).getByRole('button', { name: 'Unfavourite' })).toBeVisible();
-  expect((await stored(page, 'state:quote:favourite')).author).toBe('Ada Lovelace');
+  await expect
+    .poll(async () => (await stored(page, 'state:quote:favourite'))?.author)
+    .toBe('Ada Lovelace');
 
   await page.keyboard.press('Escape');
   await expect(info(page)).toHaveCount(0);
@@ -146,7 +127,7 @@ for (const [anchor, x, y] of [
 
     answer();
     await author(page).click();
-    await settled(page);
+    await settled(info(page));
 
     const box = (await info(page).boundingBox())!;
 
@@ -197,12 +178,16 @@ test.describe('on a touch screen', () => {
     answer();
 
     await expect
-      .poll(() => page.locator('.author').evaluate((element) => element.currentCSSZoom))
-      .toBeLessThan(1);
+      .poll(() => {
+        return page.locator('.author').evaluate((element) => {
+          return element.getBoundingClientRect().width / (element as HTMLElement).offsetWidth;
+        });
+      })
+      .toBeLessThan(0.98);
 
     await author(page).tap();
     await expect(info(page).getByText('English mathematician')).toBeVisible();
-    await settled(page);
+    await settled(info(page));
 
     const box = (await info(page).boundingBox())!;
     const card = (await page.locator('.author').boundingBox())!;

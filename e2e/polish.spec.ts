@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-import { openWith, ready, stored } from './helpers';
+import { openWith, ready, settled, stored } from './helpers';
 
 const gradient = 'linear-gradient(90deg, #ff0000 0%, #0000ff 100%)';
 
@@ -75,6 +75,7 @@ test('names reset, shows it on demand and moves nothing', async ({ page }) => {
   const reset = page.getByRole('button', { name: 'Reset Widget zoom' });
 
   await expect(zoom).toBeVisible();
+  await settled(page.locator('#modal'));
 
   const before = await zoom.boundingBox();
 

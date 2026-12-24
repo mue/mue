@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-import { openWith, ready } from './helpers';
+import { openWith, ready, reloadWithWidgets } from './helpers';
 
 const SITE = 'https://example.com/';
 
@@ -168,19 +168,21 @@ test('stays on screen at every edge and offers to add links when empty', async (
   const popup = page.getByRole('dialog');
 
   const setWidget = (changes: { position?: object; links?: object[] }) => {
-    return page.evaluate(({ position, links }) => {
-      const widgets = JSON.parse(localStorage.getItem('settings:widgets')!);
-      const widget = widgets.items.find(({ id }: { id: string }) => id === 'quicklinks-apps');
-
-      widget.position = position ?? widget.position;
-      widget.settings.links = links ?? widget.settings.links;
-      localStorage.setItem('settings:widgets', JSON.stringify(widgets));
-    }, changes);
+    return reloadWithWidgets(page, (items) => {
+      return items.map((item) => {
+        return item.id === 'quicklinks-apps'
+          ? {
+              ...item,
+              ...(changes.position && { position: changes.position }),
+              settings: { ...item.settings, ...(changes.links && { links: changes.links }) },
+            }
+          : item;
+      });
+    });
   };
 
   for (const anchor of ['top-left', 'left', 'right', 'bottom', 'bottom-right']) {
     await setWidget({ position: { anchor, x: 0, y: 0 } });
-    await page.reload();
     await button.click();
 
     await expect(popup).toBeVisible();
@@ -194,7 +196,6 @@ test('stays on screen at every edge and offers to add links when empty', async (
   }
 
   await setWidget({ links: [] });
-  await page.reload();
   await button.click();
   await popup.getByRole('button', { name: 'Add link' }).click();
   await expect(page).toHaveURL(/#\/settings\/widgets\/quicklinks-apps$/);
@@ -206,25 +207,21 @@ test.describe('on a touch screen', () => {
   test('opens and closes inside a group with taps', async ({ page }) => {
     await openWith(page, shownApps(4));
 
-    await page.evaluate(() => {
-      const widgets = JSON.parse(localStorage.getItem('settings:widgets')!);
-      const widget = widgets.items.find(({ id }: { id: string }) => id === 'quicklinks-apps');
-
-      Object.assign(widget, { position: null, column: 'group-1' });
-
-      widgets.items.push({
+    await reloadWithWidgets(page, (items) => [
+      ...items.map((item) => {
+        return item.id === 'quicklinks-apps'
+          ? { ...item, position: null, column: 'group-1' }
+          : item;
+      }),
+      {
         id: 'group-1',
         type: 'group',
         position: { anchor: 'left', x: 40, y: 0 },
         width: null,
         height: null,
         settings: { background: 'glass' },
-      });
-
-      localStorage.setItem('settings:widgets', JSON.stringify(widgets));
-    });
-
-    await page.reload();
+      },
+    ]);
 
     const button = page.locator('.widget-group .quicklinks-button button');
     const popup = page.getByRole('dialog');

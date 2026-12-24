@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 
-import { openWith, ready, stored } from './helpers';
+import { openWith, ready, reloadWithWidgets, stored } from './helpers';
 
 const maximise = (page: Page) => page.getByRole('button', { name: 'Maximise', exact: true });
 const clock = (page: Page) => page.locator('#widgets .clock');
@@ -67,26 +67,19 @@ test('comes back when the maximise button is removed', async ({ page }) => {
 test('keeps the maximise button usable inside a group', async ({ page }) => {
   await openWith(page, { ...ready, refresh: 'true' });
 
-  await page.evaluate(() => {
-    const widgets = JSON.parse(localStorage.getItem('settings:widgets')!);
-    const item = widgets.items.find(({ id }: { id: string }) => id === 'maximise');
-
-    Object.assign(item, { position: null, column: 'group-1' });
-
-    widgets.items.push({
+  await reloadWithWidgets(page, (items) => [
+    ...items.map((item) => {
+      return item.id === 'maximise' ? { ...item, position: null, column: 'group-1' } : item;
+    }),
+    {
       id: 'group-1',
       type: 'group',
       position: { anchor: 'left', x: 40, y: 0 },
       width: null,
       height: null,
       settings: { background: 'glass', description: 'Buttons' },
-    });
-
-    localStorage.setItem('settings:widgets', JSON.stringify(widgets));
-  });
-
-  await page.waitForLoadState('networkidle');
-  await page.reload();
+    },
+  ]);
 
   const description = page.getByText('Buttons', { exact: true });
 
@@ -271,19 +264,17 @@ test('adds settings once for an existing page and leaves it removed', async ({ p
 test('moves the new settings button off a widget that is already there', async ({ page }) => {
   await openWith(page, { ...ready, order: '["time"]' });
 
-  await page.evaluate(() => {
-    const widgets = JSON.parse(localStorage.getItem('settings:widgets')!);
-    const time = widgets.items.find(({ id }: { id: string }) => id === 'time');
+  await page.evaluate(() => localStorage.removeItem('settings:settingsButton'));
 
-    time.position = { anchor: 'top-right', x: 118, y: 16 };
-
-    widgets.items = widgets.items.filter(({ id }: { id: string }) => id !== 'settingsButton');
-    localStorage.removeItem('settings:settingsButton');
-    localStorage.setItem('settings:widgets', JSON.stringify(widgets));
+  await reloadWithWidgets(page, (items) => {
+    return items
+      .filter(({ id }) => id !== 'settingsButton')
+      .map((item) => {
+        return item.id === 'time'
+          ? { ...item, position: { anchor: 'top-right', x: 118, y: 16 } }
+          : item;
+      });
   });
-
-  await page.waitForLoadState('networkidle');
-  await page.reload();
 
   await expect
     .poll(async () => {
@@ -312,18 +303,10 @@ const withApps = {
 };
 
 const place = async (page: Page, id: string, position: object) => {
-  await page.evaluate(
-    ([name, next]) => {
-      const widgets = JSON.parse(localStorage.getItem('settings:widgets')!);
+  await reloadWithWidgets(page, (items) => {
+    return items.map((item) => (item.id === id ? { ...item, position } : item));
+  });
 
-      widgets.items.find((item: { id: string }) => item.id === name).position = next;
-      localStorage.setItem('settings:widgets', JSON.stringify(widgets));
-    },
-    [id, position] as const,
-  );
-
-  await page.waitForLoadState('networkidle');
-  await page.reload();
   await page.waitForTimeout(500);
 };
 
