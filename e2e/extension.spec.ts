@@ -67,6 +67,10 @@ test('keeps settings in extension storage and syncs them when asked', async () =
 test('lets custom widgets read their sites without another permission', async () => {
   const page = await context.newPage();
 
+  await context.route('**/api.muetab.com/**', (route) => {
+    return route.fulfill({ status: 404, json: {} });
+  });
+
   await page.goto(url);
 
   const { permissions, host_permissions } = await page.evaluate(() => chrome.runtime.getManifest());

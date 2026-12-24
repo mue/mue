@@ -362,6 +362,6 @@ test('double-clicking a widget edits it, but not its text or buttons', async ({ 
   await text.dblclick({ position: { x: 40, y: 12 } });
   await expect(page).not.toHaveURL(/#\/edit/);
 
-  await card.dblclick({ position: { x: 150, y: 20 } });
+  await card.dblclick({ position: { x: 100, y: 20 } });
   await expect(page).toHaveURL(/#\/edit\/notes$/);
 });
