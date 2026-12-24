@@ -16,10 +16,11 @@ import {
   menuOption,
 } from '@/components/settings/controls/menu-classes';
 import { useT } from '@/lib/i18n';
+import { matchesText } from '@/utils/matches-text';
 
 import { postEvent } from '@/features/stats/api/stats';
 
-type Item = { value: string; text: string };
+type Item = { value: string; text: string; note?: string; alsoCalled?: string };
 
 type Props = Omit<ControlProps<string>, 'name'> & {
   name?: ControlProps<string>['name'];
@@ -56,6 +57,8 @@ export function Dropdown({
   const index = options.findIndex((item) => item.value === value);
   const text = options[index]?.text ?? value;
 
+  const found = options.filter((item) => matchesText(query, item.text, item.note, item.alsoCalled));
+
   const choose = (next: string | undefined) => {
     if (next === undefined || next === t('app.loading')) {
       return;
@@ -68,13 +71,14 @@ export function Dropdown({
   };
 
   const content = (item: Item) => {
+    const isDefault = item.value !== '' && item.value === fallback;
+    const note = item.note ?? (isDefault ? t('common.actions.default') : '');
+
     return (
       <>
         <span className="flex-1 truncate">{item.text}</span>
 
-        {item.value && item.value === fallback && (
-          <span className={menuNote}>{t('common.actions.default')}</span>
-        )}
+        {note && <span className={menuNote}>{note}</span>}
 
         <CheckIcon className={cn(menuCheck, item.value !== value && 'invisible')} />
       </>
@@ -96,17 +100,17 @@ export function Dropdown({
           text={text}
           className={fullWidth ? 'w-full' : 'w-full max-w-[220px]'}
         >
-          {options
-            .filter((item) => item.text.toLowerCase().includes(query.toLowerCase()))
-            .map((item) => (
-              <ComboboxOption
-                key={item.value}
-                value={item.value}
-                onSelect={() => choose(item.value)}
-              >
-                {content(item)}
-              </ComboboxOption>
-            ))}
+          {found.map((item) => (
+            <ComboboxOption key={item.value} value={item.value} onSelect={() => choose(item.value)}>
+              {content(item)}
+            </ComboboxOption>
+          ))}
+
+          {found.length === 0 && (
+            <p role="status" className="m-0 px-2.5 py-2 text-[13px] text-muted-foreground">
+              {t('marketplace.shelf.no_matches', { query: query.trim() })}
+            </p>
+          )}
         </Combobox>
       ) : (
         <Select.Root

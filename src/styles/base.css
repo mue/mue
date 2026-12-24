@@ -19,7 +19,7 @@ a:not([class*='focus-visible:ring']):focus-visible {
   border-radius: 4px;
 }
 
-#center {
+:is(#center, .page-copy) {
   font-size: calc(10px + 2vmin);
   text-align: center;
   position: absolute;
@@ -29,7 +29,7 @@ a:not([class*='focus-visible:ring']):focus-visible {
   place-items: center;
   margin: 0;
 
-  #widgets {
+  :is(#widgets, .widgets-copy) {
     color: var(--page-text, #fff);
     display: flex;
     flex-direction: column;

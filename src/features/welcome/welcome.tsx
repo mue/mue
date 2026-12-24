@@ -15,18 +15,25 @@ import { Row, SwitchRow } from '@/components/settings/row';
 import { BrandIcon } from '@/components/ui/brand-icon';
 import { Button } from '@/components/ui/button';
 import { DISCORD_SERVER, ORG_NAME, PRIVACY_URL } from '@/config/constants';
-import { useT } from '@/lib/i18n';
+import { useLanguage, useT } from '@/lib/i18n';
 import { requestNewBackground, requestNewQuote } from '@/lib/ui';
 
 import { importSettings } from '@/features/settings/api/import';
-import { allLanguages } from '@/features/settings/api/languages';
+import {
+  allLanguages,
+  isReadable,
+  suggestedLanguages,
+  translatedName,
+} from '@/features/settings/api/languages';
 import { applyLayout, LAYOUT_NAMES, type LayoutName } from '@/features/widgets/api/layouts';
 import { LayoutSketch } from '@/features/widgets/gallery/layout-ideas';
 
 const STEPS = ['intro', 'look'] as const;
 const LAST = STEPS.length - 1;
 
-const LANGUAGES = allLanguages.map(({ code, native }) => ({ value: code, text: native }));
+const SUGGESTED = suggestedLanguages(navigator.languages);
+
+const LANGUAGES = [...new Set([...SUGGESTED, ...allLanguages])];
 
 const LINKS = [
   [`https://discord.gg/${DISCORD_SERVER}`, siDiscord, 'Discord'],
@@ -35,6 +42,7 @@ const LINKS = [
 
 function Intro({ onImport }: { onImport: (json: string) => void }) {
   const t = useT();
+  const display = useLanguage();
 
   const name = t('welcome.intro.name_label');
   const language = t('settings.language.title');
@@ -51,7 +59,17 @@ function Intro({ onImport }: { onImport: (json: string) => void }) {
         </Row>
 
         <Row title={language}>
-          <Dropdown name="app.language" label={language} items={LANGUAGES} />
+          <Dropdown
+            searchable
+            name="app.language"
+            label={language}
+            items={LANGUAGES.map(({ code, native }) => ({
+              value: code,
+              text: native,
+              note: isReadable(code, display) ? '' : translatedName(code, display),
+              alsoCalled: translatedName(code, 'en'),
+            }))}
+          />
         </Row>
 
         <Row

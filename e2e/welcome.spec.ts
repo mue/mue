@@ -77,3 +77,14 @@ test('tells people coming from 7.x what changed, once', async ({ page }) => {
   await expect(page.locator('#widgets')).toBeVisible();
   await expect(tour).toHaveCount(0);
 });
+
+test('finds a language by its name in English', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Language' }).click();
+  await page.keyboard.type('zzq');
+  await expect(page.getByText('Nothing called “zzq”')).toBeVisible();
+
+  await page.getByRole('combobox').fill('german');
+  await page.getByRole('option', { name: /Deutsch/ }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'de-DE');
+});

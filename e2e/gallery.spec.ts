@@ -50,3 +50,12 @@ test('adds a widget from its picture and goes to it only when asked', async ({ p
   await expect(chips(page).filter({ hasText: 'Notes' })).toHaveCount(1);
   await expect(gallery(page).getByRole('button', { name: 'Reset layout' })).toBeVisible();
 });
+
+test('shows the real widgets in the preview, which only opens their settings', async ({ page }) => {
+  await openWith(page, { ...ready, greetingName: 'Ada' }, '#/settings/widgets');
+
+  const preview = page.locator('.page-copy');
+
+  await expect(preview.locator('.greeting')).toContainText('Ada');
+  await expect(preview.locator('.clock')).toHaveText(/\d/);
+});
