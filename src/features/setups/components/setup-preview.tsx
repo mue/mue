@@ -7,6 +7,7 @@ import type { CSSProperties } from 'react';
 import { schema } from '@/lib/settings/schema';
 
 import { Photo } from '@/features/background/components/photo';
+import { shadeOf } from '@/features/settings/api/theme';
 import { pickLook } from '@/features/setups/api/look';
 
 const DARK = { '--card': 'rgb(0 0 0 / 70%)', '--border': '#484848' };
@@ -35,12 +36,8 @@ type Props = {
   className?: string;
 };
 
-const isDark = (theme: string) => {
-  return theme === 'auto' ? matchMedia('(prefers-color-scheme: dark)').matches : theme === 'dark';
-};
-
 export function SetupPreview({ setup, look, label, className }: Props) {
-  const { theme, background } = look ?? withDefaults(pickLook(schema), setup.look);
+  const { background, ...app } = look ?? withDefaults(pickLook(schema), setup.look);
   const { enabled, type, colour, blur, brightness, filter, filterAmount } = background;
 
   const photo = enabled && (type === 'photo_pack' || type === 'custom');
@@ -52,7 +49,7 @@ export function SetupPreview({ setup, look, label, className }: Props) {
         'relative isolate overflow-hidden rounded-[12px] bg-[#2e2e2e] ring-1 ring-border',
         className,
       )}
-      style={(isDark(theme) ? DARK : LIGHT) as CSSProperties}
+      style={(shadeOf(app) === 'dark' ? DARK : LIGHT) as CSSProperties}
     >
       {photo && <Photo filters={{ blur, brightness, filter, amount: filterAmount }} />}
 

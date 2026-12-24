@@ -1,7 +1,11 @@
 import { cn } from 'cn';
 import { ClipboardListIcon, RefreshCwIcon, SettingsIcon } from 'lucide-react';
 
+import { useSetting } from '@/lib/settings';
+
 import { Photo } from '@/features/background/components/photo';
+import { readableOn } from '@/features/settings/api/contrast';
+import type { Theme } from '@/features/settings/api/theme';
 
 function Backdrop() {
   return (
@@ -12,29 +16,37 @@ function Backdrop() {
   );
 }
 
-function MiniWindow({ dark, className }: { dark?: boolean; className?: string }) {
-  const line = cn('h-1 rounded-full', dark ? 'bg-paper/25' : 'bg-ink/20');
+type WindowColours = { background: string; text?: string; accent: string };
+
+const LIGHT = { background: '#ffffff', text: '#14110f', accent: 'var(--brand)' };
+const DARK = { background: '#14110f', text: '#ffffff', accent: 'var(--brand)' };
+
+type MiniWindowProps = { colours: WindowColours; className?: string };
+
+export function MiniWindow({ colours, className }: MiniWindowProps) {
+  const { background, text, accent } = colours;
+  const line = 'h-1 rounded-full bg-current/25';
 
   return (
     <span
+      style={{ background, color: text || readableOn(background) }}
       className={cn(
         'absolute inset-x-[16%] top-5 bottom-0 flex overflow-hidden rounded-t-[8px]',
-        dark ? 'bg-ink' : 'bg-paper',
         className,
       )}
     >
-      <span className={cn('flex w-1/4 flex-col gap-1.5 p-2', dark ? 'bg-paper/8' : 'bg-ink/5')}>
+      <span className="flex w-1/4 flex-col gap-1.5 bg-current/7 p-2">
         <span className={line} />
         <span className={line} />
         <span className={line} />
       </span>
 
       <span className="flex flex-1 flex-col gap-2.5 p-2.5">
-        <span className={cn('h-1.5 w-1/2 rounded-full', dark ? 'bg-paper' : 'bg-ink')} />
+        <span className="h-1.5 w-1/2 rounded-full bg-current" />
 
         <span className="flex items-center justify-between">
           <span className={cn(line, 'w-1/2')} />
-          <span className="h-2 w-3.5 rounded-full bg-brand" />
+          <span className="h-2 w-3.5 rounded-full" style={{ background: accent }} />
         </span>
 
         <span className={cn(line, 'w-1/3')} />
@@ -43,14 +55,20 @@ function MiniWindow({ dark, className }: { dark?: boolean; className?: string })
   );
 }
 
-export function ThemePreview({ theme }: { theme: 'auto' | 'light' | 'dark' }) {
+export function ThemePreview({ theme }: { theme: Theme }) {
+  const palette = useSetting('app.palette');
+  const colours = { auto: LIGHT, light: LIGHT, dark: DARK, custom: palette }[theme];
+
   return (
     <>
       <Backdrop />
-      <MiniWindow dark={theme === 'dark'} />
+      <MiniWindow colours={colours} />
 
       {theme === 'auto' && (
-        <MiniWindow dark className="[clip-path:polygon(60%_0,100%_0,100%_100%,40%_100%)]" />
+        <MiniWindow
+          colours={DARK}
+          className="[clip-path:polygon(60%_0,100%_0,100%_100%,40%_100%)]"
+        />
       )}
     </>
   );

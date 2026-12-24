@@ -9,6 +9,7 @@ import { fetchJSON } from '@/lib/query';
 import { getSetting, useSetting } from '@/lib/settings';
 
 import { mapContainer, mapSection } from '@/features/background/components/map-classes';
+import { shadeOf } from '@/features/settings/api/theme';
 
 import 'maplibre-gl/dist/maplibre-gl.css';
 
@@ -35,15 +36,7 @@ const credits = [
   ['https://www.openstreetmap.org/about/', '© OpenStreetMap'],
 ] as const;
 
-function resolveTheme(): Theme {
-  const theme = getSetting('app.theme');
-
-  if (theme === 'auto') {
-    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  }
-
-  return theme === 'dark' ? 'dark' : 'light';
-}
+const resolveTheme = (): Theme => shadeOf(getSetting('app'));
 
 function createMarker(theme: Theme, compact: boolean) {
   const marker = document.createElement('div');

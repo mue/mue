@@ -2,11 +2,13 @@ import { describe, expect, it } from 'vitest';
 
 import {
   accentColours,
-  accentStyles,
   channelsOf,
   contrast,
+  paletteColours,
   readableOn,
 } from '@/features/settings/api/contrast';
+import { shadeOf, themeStyles } from '@/features/settings/api/theme';
+import { appSettings } from '@/features/settings/app-settings';
 
 const STEPS = [0, 51, 102, 153, 204, 255];
 
@@ -55,8 +57,48 @@ describe('an accent', () => {
   });
 
   it('adds nothing until one is chosen, or when it is not a colour', () => {
-    expect(accentStyles('')).toBe('');
-    expect(accentStyles('red;}body{display:none')).toBe('');
-    expect(accentStyles('#5a4fcf')).toContain(':where(.dark){--brand:');
+    const { theme, palette } = appSettings;
+    const stylesOf = (accent: string) => themeStyles({ theme, palette, accent });
+
+    expect(stylesOf('')).toBe('');
+    expect(stylesOf('red;}body{display:none')).toBe('');
+    expect(stylesOf('#5a4fcf')).toContain(':where(.dark){--brand:');
+  });
+});
+
+describe('a theme of your own', () => {
+  it.each([
+    ['', ''],
+    ['#808080', '#808080'],
+    ['#00ff00', '#ff00ff'],
+  ])('can be read on any background, with text %s and accent %s', (text, accent) => {
+    for (const background of everyColour.map(hex)) {
+      const colours = paletteColours({ background, text, accent })!;
+
+      expect(between(colours['--foreground'], colours['--card'])).toBeGreaterThanOrEqual(4.5);
+      expect(between(colours['--foreground'], colours['--muted'])).toBeGreaterThanOrEqual(4.5);
+
+      expect(between(colours['--muted-foreground'], colours['--secondary'])).toBeGreaterThanOrEqual(
+        4.5,
+      );
+
+      expect(between(colours['--brand'], colours['--card'])).toBeGreaterThanOrEqual(3);
+      expect(between(colours['--brand-ink'], colours['--muted'])).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it('counts as light or dark by its background', () => {
+    const { palette } = appSettings;
+
+    expect(shadeOf({ theme: 'custom', palette })).toBe('dark');
+    expect(shadeOf({ theme: 'custom', palette: { ...palette, background: '#fbf7ee' } })).toBe(
+      'light',
+    );
+  });
+
+  it('never puts anything but colours on the page', () => {
+    const palette = { background: 'red;}body{display:none', text: '', accent: '' };
+
+    expect(themeStyles({ theme: 'custom', palette, accent: '' })).toBe('');
   });
 });

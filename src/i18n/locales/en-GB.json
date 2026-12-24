@@ -1148,12 +1148,22 @@
         "title": "Style"
       },
       "theme": {
-        "description": "Used for widgets and windows",
+        "description": "Used for widgets, settings and windows",
+        "gallery": {
+          "description": "Ready-made colours from the marketplace",
+          "title": "Themes"
+        },
         "match_device": "Follows your device",
         "options": {
           "auto": "Auto",
+          "custom": "Custom",
           "dark": "Dark",
           "light": "Light"
+        },
+        "palette": {
+          "accent": "Accent",
+          "background": "Background",
+          "text": "Text"
         },
         "title": "Theme"
       },

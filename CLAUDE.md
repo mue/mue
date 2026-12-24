@@ -226,9 +226,11 @@ Every widget with text can have its own font, colour, background and CSS (`font`
 ### Accent and page colours
 
 - `app.accent` replaces Mue orange everywhere: settings, dialogs, widgets, Discover and the changelog. Empty means orange. `features/settings/api/contrast.ts` turns it into `--brand`, `--brand-ink`, `--primary`, `--primary-foreground` and `--ring` for both themes, moved towards black or white only as far as needed to be seen. Use those tokens, never a fixed orange, and nothing else is needed
+- `app.theme` can be `custom`: `app.palette` has a background, a text and an accent, and `paletteColours` makes every token of settings, dialogs, menus and cards from them (`api/theme.ts` puts them on the page). A new surface token needs a line there. Ask `shadeOf(app)` whether it is light or dark, never `app.theme`
+- The themes page (`sections/themes.tsx`) lists `data/themes.json` from the marketplace, asked for only when that page opens. Choosing one copies its colours into `app.palette`, so nothing is installed and a new tab never asks for it
 - `app.widgetColour` is the text colour of widgets on the page (`--page-text`). A widget's own colour wins over it, and cards keep the colour that suits their background. Don't write `text-white` in a widget
 - `use-frame-look.ts` is what embedded muetab.com pages are told about the look, in the `marketplace:config` message and never in their address
-- There are no themes apart from setups. "Only the look" in the share dialog makes a setup without widgets, which leaves the layout alone
+- "Only the look" in the share dialog makes a setup without widgets, which leaves the layout alone
 
 ### Ready-made looks (`src/features/setups/ready.ts`)
 

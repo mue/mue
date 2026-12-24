@@ -7,15 +7,20 @@ import { Row, SwitchRow } from '@/components/settings/row';
 import { SurfaceRows } from '@/components/settings/surface-rows';
 import { FontRow } from '@/components/settings/widget-appearance';
 import { useT } from '@/lib/i18n';
+import { useSetting } from '@/lib/settings';
 
+import { readableOn } from '@/features/settings/api/contrast';
 import {
   ShadowPreview,
   StylePreview,
   ThemePreview,
 } from '@/features/settings/sections/appearance-previews';
+import type { SectionProps } from '@/features/settings/settings';
 
-export function AppearanceOptions() {
+export function AppearanceOptions({ sectionName, onSubSectionChange }: SectionProps) {
   const t = useT();
+  const custom = useSetting('app.theme') === 'custom';
+  const { background } = useSetting('app.palette');
 
   const theme = t('settings.appearance.theme.title');
   const accent = t('settings.appearance.accent');
@@ -34,7 +39,7 @@ export function AppearanceOptions() {
             large
             name="app.theme"
             label={theme}
-            options={(['auto', 'light', 'dark'] as const).map((value) => ({
+            options={(['auto', 'light', 'dark', 'custom'] as const).map((value) => ({
               value,
               label: t(`settings.appearance.theme.options.${value}`),
               hint: value === 'auto' ? t('settings.appearance.theme.match_device') : undefined,
@@ -43,9 +48,31 @@ export function AppearanceOptions() {
           />
         </Row>
 
-        <Row title={accent} reset="app.accent">
-          <ColourPicker name="app.accent" label={accent} unset="#ff5c25" />
-        </Row>
+        {custom ? (
+          (['background', 'text', 'accent'] as const).map((part) => (
+            <Row
+              key={part}
+              title={t(`settings.appearance.theme.palette.${part}`)}
+              reset={`app.palette.${part}`}
+            >
+              <ColourPicker
+                name={`app.palette.${part}`}
+                label={t(`settings.appearance.theme.palette.${part}`)}
+                unset={readableOn(background)}
+              />
+            </Row>
+          ))
+        ) : (
+          <Row title={accent} reset="app.accent">
+            <ColourPicker name="app.accent" label={accent} unset="#ff5c25" />
+          </Row>
+        )}
+
+        <Row
+          title={t('settings.appearance.theme.gallery.title')}
+          description={t('settings.appearance.theme.gallery.description')}
+          onClick={() => onSubSectionChange('themes', sectionName)}
+        />
       </Group>
 
       <Group title={t('widgets.settings.title')}>

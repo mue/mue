@@ -73,6 +73,7 @@ export const membersOf = (widgets: Setup['widgets'] = []) => {
 
 const LOOKS = {
   theme: 'settings.appearance.theme.title',
+  palette: 'settings.appearance.theme.title',
   accent: 'settings.appearance.accent',
   widgetStyle: 'settings.appearance.style.title',
   textShadow: 'settings.appearance.accessibility.text_shadow.title',
@@ -90,9 +91,11 @@ export function changesOf(state: Settings, setup: Setup) {
   const before = pickLook(state) as Values;
   const after = pickLook(next) as Values;
 
-  const looks = Object.entries(LOOKS)
+  const changed = Object.entries(LOOKS)
     .filter(([key]) => !same(before[key], after[key]))
     .map(([, title]) => title);
+
+  const looks = [...new Set(changed)];
 
   const hidden = state.widgets.items.filter((item) => {
     const other = next.widgets.items.find(({ id }) => id === item.id);

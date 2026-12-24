@@ -82,3 +82,40 @@ test('a widget’s own background starts as the page’s', async ({ page }) => {
     .poll(async () => (await stored(page, 'settings:time'))?.surface)
     .toMatchObject({ custom: true, background: 'solid' });
 });
+
+test('a theme from the marketplace colours settings and cards, and is only asked for there', async ({
+  page,
+}) => {
+  let asked = 0;
+
+  await page.route('https://marketplace-data.muetab.com/themes.json', (route) => {
+    asked += 1;
+
+    return route.fulfill({
+      json: [
+        { name: 'Night', author: 'Ada', background: '#1a1b26', text: '#c0caf5', accent: '#7aa2f7' },
+        { name: 'Broken', background: 'red', accent: '#ffffff' },
+      ],
+    });
+  });
+
+  await openWith(page, { ...ready, theme: 'light', offlineMode: 'false' }, '#/settings/appearance');
+  await expect(page.getByRole('radio', { name: 'Custom' })).toBeVisible();
+  expect(asked).toBe(0);
+
+  const light = await colourOf(page, '--card');
+
+  await page.getByRole('button', { name: /^Themes/ }).click();
+  await expect(page.getByRole('button', { name: /^Broken/ })).toHaveCount(0);
+  await page.getByRole('button', { name: /^Night/ }).click();
+
+  await expect.poll(() => colourOf(page, '--card')).toBe('rgb(26 27 38)');
+  await expect(page.locator('body')).toHaveClass(/dark/);
+
+  await page.reload();
+  await expect.poll(() => colourOf(page, '--glass-tint')).toBe('rgb(26 27 38)');
+
+  await page.evaluate(() => (location.hash = '#/settings/appearance'));
+  await page.getByRole('radio', { name: 'Light' }).check({ force: true });
+  await expect.poll(() => colourOf(page, '--card')).toBe(light);
+});

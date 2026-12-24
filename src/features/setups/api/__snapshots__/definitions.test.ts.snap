@@ -26,6 +26,11 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
       "transition": true,
       "type": "photo_pack",
     },
+    "palette": {
+      "accent": "#8ab4ff",
+      "background": "#1d2433",
+      "text": "",
+    },
     "styles": "",
     "surface": {
       "background": "glass",

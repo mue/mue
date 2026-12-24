@@ -4,7 +4,7 @@ import { t } from '@/lib/i18n';
 import { readScoped, settingsStore, type Settings } from '@/lib/settings';
 import { isExtension } from '@/lib/storage/backend';
 
-import { accentStyles } from '@/features/settings/api/contrast';
+import { shadeOf, themeStyles } from '@/features/settings/api/theme';
 import { unsetFont, type Font } from '@/features/settings/app-settings';
 import { isStyled, WIDGET_TYPES, type StyledType } from '@/features/widgets/definitions';
 
@@ -31,6 +31,8 @@ export function loadGoogleFont(family: string, id: string) {
   document.head.appendChild(link);
 }
 
+const AFTER: Record<string, string> = { 'theme-colours': 'customcss' };
+
 function setStyle(id: string, css: string) {
   let style = document.getElementById(id);
 
@@ -43,20 +45,19 @@ function setStyle(id: string, css: string) {
   if (!style) {
     style = document.createElement('style');
     style.id = id;
-    document.head.appendChild(style);
+    document.head.insertBefore(style, document.getElementById(AFTER[id] ?? ''));
   }
 
   style.textContent = css;
 }
 
-export function applyTheme(theme: Settings['app']['theme']) {
+export function applyTheme(app: Settings['app']) {
   const { classList } = document.body;
-  const dark =
-    theme === 'dark' ||
-    (theme === 'auto' && window.matchMedia?.('(prefers-color-scheme: dark)').matches);
+  const dark = shadeOf(app) === 'dark';
 
   classList.toggle('dark', dark);
   classList.toggle('light', !dark);
+  setStyle('theme-colours', themeStyles(app));
 }
 
 function applyGlobalFont(id: string, font: Font, selectors: string) {
@@ -142,7 +143,7 @@ function widgetCss(state: Settings) {
 export function applySettings(state: Settings = settingsStore.getState()) {
   const { app } = state;
 
-  applyTheme(app.theme);
+  applyTheme(app);
   document.title = app.tabName || (isExtension ? t('app.tab_name') : DEMO_TITLE);
   document.body.classList.toggle('no-animations', !app.animations);
 
@@ -151,7 +152,6 @@ export function applySettings(state: Settings = settingsStore.getState()) {
   center?.classList.toggle('textBorder', app.textShadow === 'old');
   center?.classList.toggle('no-textBorder', app.textShadow === 'none');
 
-  setStyle('accent', accentStyles(app.accent));
   setStyle('setupstyles', cleanStyles(app.styles).styles);
   setStyle('customcss', [app.customCss, ...widgetCss(state)].join('\n'));
 

@@ -1,3 +1,5 @@
+import type { Palette } from '@/features/settings/api/contrast';
+import type { Theme } from '@/features/settings/api/theme';
 import { pageSurface } from '@/features/settings/surface';
 
 export type Font = { family: string; weight: string; style: string };
@@ -5,7 +7,8 @@ export type Font = { family: string; weight: string; style: string };
 export const unsetFont: Font = { family: '', weight: '', style: '' };
 
 export const appSettings = {
-  theme: 'auto' as 'auto' | 'light' | 'dark',
+  theme: 'auto' as Theme,
+  palette: { background: '#1d2433', text: '', accent: '#8ab4ff' } as Palette,
   accent: '',
   widgetColour: '',
   language: 'en-GB',

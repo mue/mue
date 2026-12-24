@@ -43,7 +43,7 @@ export function CriticalError({ error }: { error: unknown }) {
   const details = describe(error);
   const loaded = storageLoaded();
 
-  useLayoutEffect(() => applyTheme(getSetting('app.theme')), []);
+  useLayoutEffect(() => applyTheme(getSetting('app')), []);
 
   const backUp = () => {
     exportSettings();

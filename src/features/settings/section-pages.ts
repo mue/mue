@@ -20,6 +20,10 @@ export const AppearanceOptions = lazyPage(() =>
   import('@/features/settings/sections/appearance').then((m) => m.AppearanceOptions),
 );
 
+export const Themes = lazyPage(() =>
+  import('@/features/settings/sections/themes').then((m) => m.Themes),
+);
+
 export const Changelog = lazyPage(() =>
   import('@/features/settings/sections/changelog').then((m) => m.Changelog),
 );

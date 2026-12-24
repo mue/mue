@@ -2,6 +2,7 @@ import type { Settings } from '@/lib/settings';
 
 const LOOK_FIELDS = [
   'theme',
+  'palette',
   'accent',
   'widgetStyle',
   'textShadow',
