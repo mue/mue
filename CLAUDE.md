@@ -116,6 +116,10 @@ Removing packs (`removePacks`) returns a function that puts them back with their
 
 Pack settings are a page (`components/pack-settings.tsx`), under wherever it was opened from: `#/library/added/<id>`, `#/settings/background/source/<id>` and `#/discover/item/<id>/settings`. In Discover it covers the frame, which stays loaded underneath.
 
+### Photo APIs people add
+
+"Add API" on the photo packs page (`options/photo-api-modal.tsx`) installs a sideloaded pack with `api_provider: 'custom'`. `api/custom-photo-api.ts` finds the photos in whatever the address answers with: an image, or JSON in most shapes.
+
 ### Hidden photos
 
 "Don't show again" adds a photo's pun or address to `background.exclude`, which syncs, and what is needed to show it in the list (`#/settings/background/hidden`) to `state:background:hidden`, which doesn't. `api/hidden-photos.ts` holds all of it. Hiding a favourite stops it being the favourite.

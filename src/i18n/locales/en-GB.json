@@ -157,6 +157,16 @@
           "granted": "Persistent storage granted - your images are protected from eviction",
           "tooltip": "Request persistent storage to prevent browser from automatically clearing your images"
         },
+        "photo_api": {
+          "add": "Add API",
+          "checking": "Checking…",
+          "description": "An address that gives a photo, or JSON with links to photos. Put any key it needs in the address.",
+          "duplicate": "You already have a pack with this name",
+          "failed": "Couldn't get a photo from this address",
+          "name": "Name",
+          "title": "Add a photo API",
+          "url": "API address"
+        },
         "photo_count_one": "{count} photo",
         "photo_count_other": "{count} photos",
         "protect_images": "Protect images",

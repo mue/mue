@@ -1,3 +1,4 @@
+import { fetchCustomPhotos } from '@/features/background/api/custom-photo-api';
 import { backgroundState } from '@/features/background/state';
 import { getLibrary, isPackEnabled, packId } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
@@ -287,6 +288,15 @@ const photoUrl = (photo: Photo) => {
   return typeof photo.url === 'string' ? photo.url : (photo.url?.default ?? '');
 };
 
+async function customPhotos(pack: MarketplaceItem) {
+  try {
+    return await fetchCustomPhotos(pack.api_endpoint ?? '');
+  } catch (error) {
+    console.error(`Fetch from ${pack.name} failed:`, error);
+    return null;
+  }
+}
+
 const refreshing = new Set<string>();
 
 export async function refreshAPIPackCache(id: string) {
@@ -300,9 +310,15 @@ export async function refreshAPIPackCache(id: string) {
 
   try {
     const settings = getLibrary().packSettings[id] ?? {};
-    const results = await Promise.all(
-      Array.from({ length: 5 }, () => fetchFromProvider(id, pack, settings)),
-    );
+    const custom = pack.api_provider === 'custom';
+
+    const results = (
+      await Promise.all(
+        Array.from({ length: 5 }, () => {
+          return custom ? customPhotos(pack) : fetchFromProvider(id, pack, settings);
+        }),
+      )
+    ).flat();
 
     const seen = new Set<string>();
     const photos = results.filter((photo): photo is Photo => {
@@ -352,7 +368,9 @@ export function refreshStaleAPIPacks() {
     const cached = packCache[pack.id];
     const interval = (pack.cache_refresh_interval ?? 0) * 1000 || DEFAULT_CACHE_REFRESH_INTERVAL;
 
-    if (!cached || Date.now() - cached.fetchedAt > interval || cached.photos.length < 5) {
+    const enough = pack.api_provider === 'custom' ? 1 : 5;
+
+    if (!cached || Date.now() - cached.fetchedAt > interval || cached.photos.length < enough) {
       refreshAPIPackCache(pack.id).catch((error) =>
         console.error(`Failed to refresh ${pack.id}:`, error),
       );
