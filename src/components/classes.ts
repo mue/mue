@@ -20,11 +20,12 @@ export const emptyItems = 'grid size-full place-items-center';
 export const emptyNewMessage =
   'flex max-w-[360px] flex-col items-center gap-1.5 text-center select-none [&>svg]:mb-2 [&>svg]:text-[32px] [&>svg]:text-muted-foreground';
 
-export const smallModal = 'box-border flex w-[360px] max-w-[90vw] flex-col gap-4 bg-background p-5';
+export const smallModal =
+  'box-border flex max-h-[90dvh] w-[360px] max-w-[90vw] flex-col gap-4 overflow-y-auto bg-background p-5';
 export const modalHeader = 'flex flex-row items-center justify-between gap-3';
 
 export const pageScroll =
-  'overflow-y-auto ps-8 pe-6 pt-6 pb-8 [scrollbar-gutter:stable] max-md:px-4';
+  'overflow-y-auto ps-8 pe-6 pt-6 pb-8 [scrollbar-gutter:stable] has-[.page-tabs]:scroll-pt-16 max-md:px-4';
 export const pageTabs = 'page-tabs px-5 max-md:px-1';
 export const stickyPageTabs = `${pageTabs} sticky -top-6 z-2 -mt-6 -ms-8 -me-6 bg-background max-md:-mx-4`;
 

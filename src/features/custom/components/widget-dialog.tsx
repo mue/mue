@@ -118,7 +118,7 @@ export function WidgetDialog({
   };
 
   return (
-    <div className={cn(smallModal, 'max-h-[90dvh] w-[440px] overflow-y-auto')}>
+    <div className={cn(smallModal, 'w-[440px]')}>
       <ModalHeader
         title={t(before ? 'custom.dialog.update_title' : 'custom.dialog.title', { name })}
         onClose={onClose}

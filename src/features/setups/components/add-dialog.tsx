@@ -101,7 +101,7 @@ export function AddDialog({
   };
 
   return (
-    <div className={cn(smallModal, 'max-h-[90dvh] w-[440px] overflow-y-auto')}>
+    <div className={cn(smallModal, 'w-[440px]')}>
       <ModalHeader
         title={
           updating && name

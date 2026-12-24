@@ -170,7 +170,7 @@ export function ShareDialog({ widget, onClose }: { widget?: string; onClose: () 
   const nameLabel = t('setups.share.name');
 
   return (
-    <div className={cn(smallModal, 'max-h-[90dvh] w-[440px] overflow-y-auto')}>
+    <div className={cn(smallModal, 'w-[440px]')}>
       <ModalHeader
         title={t(widget ? 'setups.share.widget' : 'setups.share.setup')}
         onClose={onClose}

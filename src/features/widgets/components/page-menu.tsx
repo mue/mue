@@ -22,7 +22,7 @@ import { menuContent, menuEntry, menuSeparator } from '@/features/widgets/compon
 import { MenuTrail } from '@/features/widgets/components/menu-trail';
 import { WIDGETS, type WidgetType } from '@/features/widgets/definitions';
 import { findSpace } from '@/features/widgets/editor/push';
-import { editorPath } from '@/features/widgets/editor/route';
+import { editorPath, useEditorRoute } from '@/features/widgets/editor/route';
 import { widgetUndo } from '@/features/widgets/editor/undo';
 import { useWidgetActions } from '@/features/widgets/hooks';
 import type { WidgetChoice } from '@/features/widgets/widget-types';
@@ -39,6 +39,7 @@ export function PageMenu({ onAdd, children }: Props) {
   const t = useT();
   const { add } = useWidgetActions();
   const keybinds = useSetting('keybinds.enabled');
+  const { open: editing } = useEditorRoute();
   const canUndo = useStore(widgetUndo.steps, ({ recent }) => recent > 0);
 
   const addToPage = (choice: WidgetChoice) => {
@@ -120,6 +121,7 @@ export function PageMenu({ onAdd, children }: Props) {
       {!children && (
         <button
           type="button"
+          inert={editing}
           onClick={openSettings}
           className="glass-button fixed top-4 left-1/2 z-30 -translate-x-1/2 not-focus-visible:sr-only"
         >

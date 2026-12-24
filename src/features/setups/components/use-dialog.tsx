@@ -113,7 +113,7 @@ export function UseDialog({ pack, setup: given, dropped, onClose }: Props) {
   };
 
   return (
-    <div className={cn(smallModal, 'max-h-[90dvh] w-[480px] overflow-y-auto')}>
+    <div className={cn(smallModal, 'w-[480px]')}>
       <ModalHeader
         title={named ? t('setups.use.title', { name }) : t('setups.use.title_unnamed')}
         onClose={onClose}

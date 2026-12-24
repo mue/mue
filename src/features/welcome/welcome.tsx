@@ -1,6 +1,6 @@
 import { cn } from 'cn';
 import { UploadIcon } from 'lucide-react';
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { siDiscord, siGithub } from 'simple-icons';
 
 import logo from '@/assets/icons/mue_about.png';
@@ -186,10 +186,15 @@ type Props = { modalClose: () => void; modalSkip: () => void };
 function Welcome({ modalClose, modalSkip }: Props) {
   const t = useT();
 
+  const form = useRef<HTMLFormElement>(null);
   const [step, setStep] = useState(0);
   const [layout, setLayout] = useState<LayoutName | null>('default');
 
   const name = STEPS[step] ?? 'intro';
+
+  useLayoutEffect(() => {
+    form.current?.scrollTo(0, 0);
+  }, [step]);
 
   const next = () => (step === LAST ? modalClose() : setStep(step + 1));
 
@@ -207,6 +212,7 @@ function Welcome({ modalClose, modalSkip }: Props) {
 
   return (
     <form
+      ref={form}
       onSubmit={(event) => {
         event.preventDefault();
         next();

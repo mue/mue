@@ -21,7 +21,8 @@ import { GalleryCard } from '@/features/widgets/gallery/widget-card';
 const FILTERS = ['all', ...WIDGET_CATEGORIES] as const;
 const PLACEHOLDERS = 8;
 
-const grid = 'm-0 grid list-none grid-cols-4 max-md:grid-cols-2 gap-2 p-0';
+const grid =
+  'm-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(170px,calc(50%-4px)),1fr))] gap-2 p-0';
 
 function Cards({ entries }: { entries: GalleryEntry[] }) {
   return (
@@ -73,6 +74,8 @@ export function Gallery() {
 
   return (
     <section className="flex flex-col gap-3">
+      <h2 className="sr-only">{t('widgets.settings.add')}</h2>
+
       <div className="flex flex-wrap items-center gap-2">
         <Segmented
           label={t('widgets.settings.add')}

@@ -35,7 +35,7 @@ export function GalleryCard({ name, about, author, picture, add }: GalleryEntry)
 
       <div className="flex min-h-11 items-center gap-2 ps-1.5">
         <div className="min-w-0 flex-1">
-          <h3 className="m-0! truncate text-[14px]! leading-snug font-medium text-foreground">
+          <h3 className="m-0! line-clamp-2 text-[14px]! leading-snug font-medium text-foreground">
             {name}
           </h3>
 
@@ -50,14 +50,14 @@ export function GalleryCard({ name, about, author, picture, add }: GalleryEntry)
                 <button
                   type="button"
                   onClick={() => navigate(editorPath(added))}
-                  className={`${linkStyle} rounded-[4px] border-0 bg-transparent p-0 text-[12px]! font-medium [font-family:inherit] focus-visible:ring-2 focus-visible:ring-ring`}
+                  className={`${linkStyle} relative before:absolute before:-inset-x-1 before:-inset-y-1.5 before:content-[''] rounded-[4px] border-0 bg-transparent p-0 text-[12px]! font-medium [font-family:inherit] focus-visible:ring-2 focus-visible:ring-ring`}
                 >
                   {t('widgets.settings.show')}
                 </button>
               </span>
             ) : (
               <>
-                {about && <span className="block truncate">{about}</span>}
+                {about && <span className="line-clamp-2">{about}</span>}
 
                 {author && (
                   <span className="block truncate">{t('marketplace.by', { author })}</span>

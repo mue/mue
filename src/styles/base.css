@@ -173,6 +173,30 @@ a:not([class*='focus-visible:ring']):focus-visible {
   }
 }
 
+.no-animations #center #widgets.fade-in-widgets > * {
+  opacity: 1;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #center #widgets,
+  #center #widgets.fade-in-widgets > * {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+@media (max-height: 480px) {
+  #center #widgets {
+    padding-top: 64px;
+    gap: 12px;
+
+    [data-widget]:not([data-sized]) .quote {
+      max-width: 80vw;
+    }
+  }
+}
+
 @font-face {
   font-family: 'Lexend Deca Display';
   font-style: normal;

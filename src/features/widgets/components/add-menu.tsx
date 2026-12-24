@@ -12,6 +12,9 @@ import { menuContent, menuEntry, menuSeparator } from '@/features/widgets/compon
 import { MenuTrail } from '@/features/widgets/components/menu-trail';
 import { useWidgetChoices, type WidgetChoice } from '@/features/widgets/widget-types';
 
+const SMALL_SCREEN = 640;
+const OVERLAP = 72;
+
 const STEPS: Record<string, Step> = {
   ArrowLeft: 'left',
   ArrowRight: 'right',
@@ -66,6 +69,7 @@ export function AddMenu({ onAdd }: { onAdd: (choice: WidgetChoice) => void }) {
             'w-[min(348px,var(--radix-context-menu-content-available-width))] min-w-40',
           )}
           collisionPadding={8}
+          sideOffset={window.innerWidth < SMALL_SCREEN ? -OVERLAP : 0}
           onKeyDownCapture={moveInGrid}
         >
           <MenuTrail />

@@ -32,7 +32,7 @@ function KeybindList() {
   });
 
   return (
-    <dl className="m-0 flex max-h-[60vh] flex-col gap-2.5 overflow-y-auto">
+    <dl className="m-0 flex flex-col gap-2.5">
       {rows.map(({ name, keys }) => (
         <div key={name} className="flex items-center justify-between gap-4 text-[14px]">
           <dt>{name}</dt>
