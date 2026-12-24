@@ -82,6 +82,10 @@ const clamp = (value: number, min: number, max: number) => {
   return Math.round(Math.max(min, Math.min(max, value)));
 };
 
+const focusPanel = () => {
+  document.querySelector<HTMLElement>('[data-editor-panel] [data-panel-body]')?.focus();
+};
+
 const select = (id: string | null) => navigate(editorPath(id), { replace: true });
 
 function wrappedWidth(id: string, width: number) {
@@ -310,6 +314,12 @@ export default function Editor({ selected }: { selected: string | null }) {
     if (item && (event.key === 'Delete' || event.key === 'Backspace')) {
       event.preventDefault();
       remove(id);
+      return;
+    }
+
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      focusPanel();
       return;
     }
 

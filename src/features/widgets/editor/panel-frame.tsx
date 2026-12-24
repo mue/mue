@@ -114,6 +114,16 @@ export function PanelFrame({
 
   const shown = Math.min(height ?? place.maxHeight, place.maxHeight);
 
+  const returnToWidget = (event: KeyboardEvent<HTMLElement>) => {
+    const [first] = event.currentTarget.querySelectorAll('button:not(:disabled)');
+    const atStart = event.target === first || event.target === body.current;
+
+    if (event.key === 'Tab' && event.shiftKey && atStart) {
+      event.preventDefault();
+      document.querySelector<HTMLElement>('[data-widget-box][aria-pressed="true"]')?.focus();
+    }
+  };
+
   const goBack = (event: KeyboardEvent) => {
     if (event.key === 'Escape' && onBack && !isTyping(event.target) && !event.defaultPrevented) {
       event.preventDefault();
@@ -127,7 +137,10 @@ export function PanelFrame({
       data-editor-panel
       aria-label={t('widgets.editor.title')}
       inert={hidden}
-      onKeyDown={goBack}
+      onKeyDown={(event) => {
+        returnToWidget(event);
+        goBack(event);
+      }}
       style={{
         width: place.width,
         height: height === null ? undefined : shown,
@@ -180,6 +193,7 @@ export function PanelFrame({
           <div
             key={page}
             ref={body}
+            data-panel-body
             tabIndex={-1}
             onFocus={remember}
             className="flex min-h-0 flex-1 flex-col gap-3 overflow-x-hidden overflow-y-auto p-3 outline-none duration-200 animate-in fade-in motion-reduce:animate-none"
