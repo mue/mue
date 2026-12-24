@@ -169,3 +169,40 @@ test('keeps Mue’s own widgets when the list makes no sense', async ({ page }) 
   await expect(page.getByRole('heading', { name: 'Time', exact: true })).toBeVisible();
   await expect(page.getByText('From the marketplace')).toHaveCount(0);
 });
+
+test('more photo packs can be searched, and lead to Discover', async ({ page }) => {
+  const pack = (id: string, display_name: string) => ({
+    id,
+    name: id,
+    display_name,
+    type: 'photos',
+  });
+  const popular = Array.from({ length: 10 }, (_, index) => pack(`p${index}`, `Popular ${index}`));
+
+  await openWith(page, { ...ready, offlineMode: 'false' }, '#/settings/background');
+
+  await page.route('**/marketplace/trending?*', (route) => {
+    return route.fulfill({ json: { data: popular } });
+  });
+
+  await page.route('**/marketplace/items/photo_packs', (route) => {
+    return route.fulfill({ json: { data: [...popular, pack('rare', 'Rare birds')] } });
+  });
+
+  await page.evaluate(() => (location.hash = '#/settings/background/source'));
+
+  await expect(page.getByText('Popular 7')).toBeVisible();
+  await expect(page.getByText('Popular 8')).toHaveCount(0);
+
+  const search = page.getByRole('textbox', { name: 'Search packs' });
+
+  await search.fill('rare');
+  await expect(page.getByText('Rare birds')).toBeVisible();
+  await expect(page.getByText('Popular 7')).toHaveCount(0);
+
+  await search.fill('zzz');
+  await expect(page.getByText('Nothing called “zzz”')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Open Discover' }).click();
+  await expect(page).toHaveURL(/#\/discover\/photo_packs/);
+});

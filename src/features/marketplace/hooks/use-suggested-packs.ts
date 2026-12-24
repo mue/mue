@@ -26,13 +26,13 @@ function usePackList(path: string, enabled: boolean) {
   return { packs: data ?? NOTHING, loading: enabled && isPending };
 }
 
-export function useSuggestedPacks(category: 'quote_packs' | 'photo_packs', all: boolean) {
+export function useSuggestedPacks(category: 'quote_packs' | 'photo_packs', searching: boolean) {
   const offline = useOffline();
   const installed = useInstalled();
   const language = useLanguage().split('-')[0];
 
   const popular = usePackList(`trending?limit=${POOL}&category=${category}`, !offline);
-  const every = usePackList(`items/${category}`, !offline && all);
+  const every = usePackList(`items/${category}`, !offline && searching);
 
   const ids = new Set(installed.map((item) => item.id));
   const inLanguage = (item: MarketplaceItem) => Number(item.language === language);
@@ -42,5 +42,9 @@ export function useSuggestedPacks(category: 'quote_packs' | 'photo_packs', all: 
     .filter((item) => !ids.has(item.id))
     .toSorted((a, b) => inLanguage(b) - inLanguage(a));
 
-  return { packs: offline ? NOTHING : packs, loading: popular.loading };
+  return {
+    packs: offline ? NOTHING : packs,
+    loading: popular.loading,
+    searching: every.loading,
+  };
 }

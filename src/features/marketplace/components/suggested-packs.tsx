@@ -1,4 +1,6 @@
+import { CompassIcon } from 'lucide-react';
 import { useState } from 'react';
+import { navigate } from 'wouter/use-hash-location';
 
 import { cardGrid } from '@/components/classes';
 import { SearchInput } from '@/components/settings/controls/search-input';
@@ -15,22 +17,24 @@ import { useAddPack } from '@/features/marketplace/hooks/use-add-pack';
 import { useSuggestedPacks } from '@/features/marketplace/hooks/use-suggested-packs';
 import { packName } from '@/features/marketplace/library';
 
-const FEW = 4;
+const SHOWN = 8;
 
 export function SuggestedPacks({ category }: { category: 'quote_packs' | 'photo_packs' }) {
   const t = useT();
   const addPack = useAddPack();
 
-  const [all, setAll] = useState(false);
   const [query, setQuery] = useState('');
 
-  const { packs, loading } = useSuggestedPacks(category, all);
+  const typed = query.trim() !== '';
+  const { packs, loading, searching } = useSuggestedPacks(category, typed);
 
   if (!packs.length && !loading) {
     return null;
   }
 
-  const found = packs.filter((item) => matchesText(query, packName(item), item.author));
+  const found = typed
+    ? packs.filter((item) => matchesText(query, packName(item), item.author))
+    : packs.slice(0, SHOWN);
 
   return (
     <>
@@ -38,32 +42,35 @@ export function SuggestedPacks({ category }: { category: 'quote_packs' | 'photo_
         title={t(`marketplace.shelf.${category}`)}
         description={t('marketplace.shelf.title')}
         action={
-          !all &&
-          packs.length > FEW && (
-            <Button onClick={() => setAll(true)} label={t('marketplace.shelf.show_all')} />
-          )
+          <div className="flex w-60 max-w-full">
+            <SearchInput
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder={t('marketplace.shelf.search_packs')}
+            />
+          </div>
         }
       />
 
-      {all && (
-        <SearchInput
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder={t('marketplace.shelf.search_packs')}
-        />
-      )}
-
-      {loading ? (
-        <PackSkeletons count={FEW} className={cardGrid} />
+      {loading || (searching && found.length === 0) ? (
+        <PackSkeletons count={loading ? SHOWN : SHOWN / 2} className={cardGrid} />
       ) : (
         <Items
-          items={all ? found : packs.slice(0, FEW)}
+          items={found}
           onOpen={(item) => setSetupDialog({ kind: 'pack', item })}
           onInstall={addPack}
         />
       )}
 
-      {all && found.length === 0 && <NoMatches query={query} />}
+      {typed && !searching && found.length === 0 && <NoMatches query={query} />}
+
+      <div className="flex justify-center">
+        <Button
+          icon={<CompassIcon />}
+          onClick={() => navigate(`/discover/${category}`)}
+          label={t('marketplace.library.get_some')}
+        />
+      </div>
     </>
   );
 }
