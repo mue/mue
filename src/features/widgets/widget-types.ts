@@ -2,9 +2,10 @@ import type { LucideIcon } from 'lucide-react';
 import { useStore } from 'zustand';
 import { useShallow } from 'zustand/react/shallow';
 
-import { useT, type TranslationKey } from '@/lib/i18n';
+import { useLanguage, useT, type TranslationKey } from '@/lib/i18n';
 import { settingsStore, useSetting, type Settings } from '@/lib/settings';
 
+import { bundledPacks } from '@/features/custom/api/bundled';
 import { isRecipePack, recipeName } from '@/features/custom/api/packs';
 import { packId, packName, useLibrary } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
@@ -67,7 +68,10 @@ const recipeChoice = (pack: MarketplaceItem): WidgetChoice => ({
 });
 
 export function useWidgetChoices() {
-  const packs = useLibrary(useShallow(({ installed }) => installed.filter(isRecipePack)));
+  useLanguage();
+
+  const installed = useLibrary(useShallow((library) => library.installed.filter(isRecipePack)));
+  const packs = [...bundledPacks(), ...installed];
 
   return WIDGET_CHOICES.map(({ category, choices }) => ({
     category,

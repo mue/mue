@@ -422,6 +422,39 @@
     }
   },
   "custom": {
+    "bundled": {
+      "checklist": {
+        "description": "Things you do every day, ready to tick again each morning",
+        "empty": "Add things to do in the options.",
+        "example": "Stretch\nDrink some water\nGo outside",
+        "hint": "One on each line",
+        "name": "Daily checklist",
+        "option": "Things to do"
+      },
+      "focus": {
+        "clear": "Clear",
+        "description": "Asks for the one thing that matters today",
+        "name": "Daily focus",
+        "option": "Question",
+        "question": "What is your main focus today?",
+        "today": "Today"
+      },
+      "habit": {
+        "description": "Tick a habit each day and grow a streak",
+        "example": "Read for ten minutes",
+        "name": "Habit tracker",
+        "option": "Habit",
+        "streak": "Streak: {days}"
+      },
+      "water": {
+        "add": "Drink a glass",
+        "description": "Counts the glasses you drink each day",
+        "name": "Water counter",
+        "option": "Glasses a day",
+        "remove": "Take one back",
+        "today": "Water today"
+      }
+    },
     "dialog": {
       "data": "Gets data from",
       "new_sites": "New in this version",
@@ -1279,6 +1312,20 @@
       "paste": "Paste a link",
       "placeholder": "https://share.muetab.com/#…",
       "title": "Add from a link"
+    },
+    "ready": {
+      "description": "A whole page with its background and widgets. You see what changes first, and you can go back.",
+      "options": {
+        "desk": "Busy desk",
+        "midnight": "Midnight",
+        "numbers": "Big numbers",
+        "quiet": "Quiet morning",
+        "soft": "Soft shapes",
+        "stage": "Main stage",
+        "thought": "One thought",
+        "wall": "Link wall"
+      },
+      "title": "Start from a look"
     },
     "share": {
       "button": "Share",

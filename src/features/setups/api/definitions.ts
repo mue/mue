@@ -78,7 +78,9 @@ export const setupDefinitions: Definitions = {
     ...Object.fromEntries(WIDGET_TYPES.map((type) => [type, definitionOf(type)])),
     time: withFormer('time'),
     date: withFormer('date', { shortFormat: dateFormats, longFormat: dateFormats }),
-    weather: withFormer('weather', { type: ['basic', 'standard', 'expanded', 'custom'] }),
+    weather: withFormer('weather', {
+      type: ['basic', 'standard', 'expanded', 'compact', 'sentence', 'custom'],
+    }),
     quicklinks: withFormer('quicklinks'),
     quote: quoteDefinition,
     quoteInfo: quoteInfoDefinition,
