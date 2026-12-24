@@ -42,6 +42,7 @@ export function Widgets() {
   const pageLook = usePageLook();
   const showWelcome = useStore(appState, (state) => state.showWelcome);
   const status = useStore(uiStore, (state) => state.welcome);
+  const covered = useStore(uiStore, (state) => state.dialogs > 0);
 
   const maximised = useMaximised(
     editing,
@@ -202,7 +203,7 @@ export function Widgets() {
       </div>
 
       <Suspense fallback={null}>
-        {editing ? <Editor selected={selected} /> : !maximised && <MoveHandle />}
+        {editing ? <Editor selected={selected} /> : !maximised && !covered && <MoveHandle />}
       </Suspense>
     </>
   );

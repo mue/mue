@@ -24,6 +24,13 @@ test('sets up a name and layout on first run and shows the dashboard after', asy
   const tour = page.locator('[data-tour]');
 
   await expect(tour).toContainText('Everything is a widget');
+
+  const { x, y, width } = (await page.locator('.clock').boundingBox())!;
+
+  await page.mouse.move(x + width / 2, y + 4);
+  await page.waitForTimeout(700);
+  await expect(page.getByRole('button', { name: /^Move / })).toHaveCount(0);
+
   await tour.getByRole('button', { name: 'Next' }).click();
   await expect(tour).toContainText('Right-click anywhere');
   await tour.getByRole('button', { name: 'Skip' }).click();

@@ -1713,7 +1713,7 @@
       },
       "progress": "{step} of {total}",
       "settings": {
-        "description": "Change anything here, and open Discover for more photos, quotes and widgets.",
+        "description": "Change anything here, and add more widgets, photos and themes.",
         "title": "Settings and more"
       },
       "upgrade": {
