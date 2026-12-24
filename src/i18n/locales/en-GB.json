@@ -1030,7 +1030,7 @@
         "title": "Data"
       },
       "marketplace_img_proxy": {
-        "description": "Loads marketplace and photo pack images through DuckDuckGo for more privacy. Useful if Imgur is blocked in your region.",
+        "description": "Load all marketplace and photo pack pictures through DuckDuckGo, so the sites that host them don't see you.",
         "title": "Use DuckDuckGo image proxy"
       },
       "offline_mode": {

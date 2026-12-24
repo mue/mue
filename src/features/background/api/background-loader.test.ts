@@ -3,7 +3,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { setSetting } from '@/lib/settings';
 import { resetStorage } from '@/lib/storage/persisted';
 
-import { loadBackground } from '@/features/background/api/background-loader';
+import {
+  loadBackground,
+  restoreBackground,
+  shouldReplaceOnOpen,
+} from '@/features/background/api/background-loader';
+import { toggleFavourite } from '@/features/background/api/favourite';
 import { backgroundState } from '@/features/background/state';
 import { updateLibrary } from '@/features/marketplace/library';
 
@@ -110,5 +115,81 @@ describe('loadBackground', () => {
     expect(data?.photoInfo?.photographerURL).toBe('https://mue.photos/@jane-doe');
     expect(data?.photoInfo?.photoURL).toBe('https://mue.photos/p/i0');
     expect(data?.photoInfo?.pun).toBe('116');
+  });
+});
+
+describe('photos on Imgur', () => {
+  const address = 'https://i.imgur.com/a.png';
+  const proxied = `https://proxy.duckduckgo.com/iu/?u=${encodeURIComponent(address)}`;
+
+  it('load through DuckDuckGo and keep their own address', async () => {
+    updateLibrary({ installed: [pack([address])] });
+
+    const data = await loadBackground();
+
+    expect(data?.url).toBe(proxied);
+    expect(data?.photoInfo?.url).toBe(address);
+    expect(backgroundState.getState().recent).toEqual([address]);
+  });
+
+  it('go through it when they were stored before, but only once', async () => {
+    for (const url of [address, proxied]) {
+      const current = {
+        type: 'photo_pack',
+        source: 'photo_pack',
+        url,
+        photoInfo: { url: address },
+      };
+
+      backgroundState.setState({ current, startTime: Date.now() });
+      expect((await restoreBackground())?.url).toBe(proxied);
+    }
+  });
+
+  it('never go through it when their address is private or they are videos', async () => {
+    const [photo] = pack([address]).photos;
+
+    updateLibrary({ installed: [{ ...pack([]), photos: [{ ...photo, private: true }] }] });
+    expect((await loadBackground())?.url).toBe(address);
+
+    backgroundState.setState({
+      favourite: { type: 'photo_pack', url: address, private: true },
+    });
+
+    expect((await loadBackground())?.url).toBe(address);
+
+    backgroundState.setState({ favourite: null });
+    updateLibrary({ installed: [pack(['https://i.imgur.com/a.mp4'])] });
+    expect((await loadBackground())?.url).toBe('https://i.imgur.com/a.mp4');
+  });
+
+  it('are favourites under their own address', async () => {
+    const element = document.createElement('div');
+
+    element.id = 'backgroundImage';
+    element.style.backgroundImage = `url("${proxied}")`;
+    document.body.append(element);
+    updateLibrary({ installed: [pack([address])] });
+
+    await toggleFavourite((await loadBackground())!.photoInfo!);
+    element.remove();
+    expect(backgroundState.getState().favourite).toMatchObject({ url: address, original: address });
+
+    const shown = await loadBackground();
+
+    expect(shown?.url).toBe(proxied);
+    expect(shown?.photoInfo?.url).toBe(address);
+  });
+
+  it('are not asked for in offline mode', async () => {
+    updateLibrary({ installed: [pack([address])] });
+    await loadBackground();
+    expect(shouldReplaceOnOpen()).toBe(false);
+
+    setSetting('app.offlineMode', true);
+    backgroundState.setState({ favourite: { type: 'photo_pack', url: address } });
+    expect(shouldReplaceOnOpen()).toBe(true);
+    expect((await loadBackground())?.url).toMatch(/^offline-images\//);
+    expect(shouldReplaceOnOpen()).toBe(false);
   });
 });

@@ -145,6 +145,10 @@ Installed items update by themselves: when settings open, at most once a day, `a
 
 A photo pack in the marketplace can ask any site that allows it, without code here or in the Mue API. `photo_map` in its JSON says where things are in the answer: `list` is the path to the photos (or the tag, in a feed), `take` limits them, and `url`, `photographer`, `description` and `photo_page` are texts with `{paths}` in them. `{date}` in `api_endpoint` is today, and the pack's settings are added to the address. `api/mapped-photos.ts` reads it. Add a new source this way rather than as another provider in `photo-pack-api.ts`.
 
+### Pictures through DuckDuckGo
+
+Imgur answers some countries with a picture saying it isn't available, which looks like any other picture. So `getProxiedImageUrl` (`marketplace/api/image-proxy.ts`) always loads pictures on Imgur through DuckDuckGo, and those on other sites only when `app.imageProxy` is on. Use it wherever a pack's picture is shown, but not for `private` photos. Store, compare, copy and share the original address. The proxy doesn't let a page read its answer, so downloading such a photo opens it in a tab instead.
+
 ### Textures, time of day and videos
 
 `TextureLayer` draws `background.texture` above the effects, so blur leaves it alone. `background.moving` makes gradients drift, unless animations are off or motion is reduced. With `background.dayPhotos`, own photos come from the folder chosen for that part of the day (`utils/day-part.ts`), and a new part counts as due. Photo packs can hold videos, which skip the image proxy.

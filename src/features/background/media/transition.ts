@@ -1,3 +1,5 @@
+import { isProxied } from '@/features/marketplace/api/image-proxy';
+
 export type PhotoInfo = {
   hidden?: boolean;
   offline?: boolean;
@@ -40,7 +42,7 @@ function decodeImage(url: string) {
 }
 
 export async function prepareImage(url: string, signal: AbortSignal) {
-  const blob = await blobUrl(url, signal);
+  const blob = isProxied(url) ? null : await blobUrl(url, signal);
 
   try {
     signal.throwIfAborted();

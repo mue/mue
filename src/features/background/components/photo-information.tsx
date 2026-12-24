@@ -15,6 +15,7 @@ import { Credit } from '@/features/background/components/photo-credit';
 import { linkTo, type Info } from '@/features/background/components/photo-info';
 import { PhotoMenu } from '@/features/background/components/photo-menu';
 import { Metadata } from '@/features/background/components/photo-metadata';
+import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
 import { ControlFrame } from '@/features/widgets/components/control-frame';
 
 const LocationMap = lazy(() => import('@/features/background/components/location-map'));
@@ -136,7 +137,11 @@ function PhotoInformation({ info }: { info: Info }) {
       )}
     >
       <Modal open={sharing} onClose={close} title={t('quote.widget.share')}>
-        <ShareModal data={linkTo(info) ?? ''} image={info.url} modalClose={close} />
+        <ShareModal
+          data={linkTo(info) ?? ''}
+          image={info.private ? info.url : getProxiedImageUrl(info.url)}
+          modalClose={close}
+        />
       </Modal>
 
       <PhotoMenu

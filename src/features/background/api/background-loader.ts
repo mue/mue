@@ -20,7 +20,7 @@ import { supportsAVIF } from '@/features/background/media/avif-support';
 import { randomColourStyleBuilder } from '@/features/background/media/random-colour';
 import videoCheck from '@/features/background/media/video-check';
 import { backgroundState, type BackgroundData } from '@/features/background/state';
-import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
+import { getProxiedImageUrl, withoutProxy } from '@/features/marketplace/api/image-proxy';
 import { isPackActive } from '@/features/marketplace/library';
 
 export type { BackgroundData } from '@/features/background/state';
@@ -92,12 +92,22 @@ const photoUrl = (photo: PoolPhoto) => {
   return typeof photo.url === 'string' ? photo.url : (photo.url.default ?? '');
 };
 
+const isRemote = (url?: string) => /^https?:/.test(url ?? '');
+
+function throughProxy(data: BackgroundData): BackgroundData {
+  const fromPack = (data.type ?? data.photoInfo?.type) === 'photo_pack';
+
+  return fromPack && !data.photoInfo?.private && !data.video
+    ? { ...data, url: getProxiedImageUrl(data.url) }
+    : data;
+}
+
 function toPackImage(photo: PoolPhoto): BackgroundData {
   const url = photoUrl(photo);
   const video = videoCheck(url);
 
-  return {
-    url: photo.private || video ? url : getProxiedImageUrl(url),
+  return throughProxy({
+    url,
     type: 'photo_pack',
     ...(video && { video }),
     photoInfo: {
@@ -121,14 +131,14 @@ function toPackImage(photo: PoolPhoto): BackgroundData {
       photoURL: photo.photo_page,
       attribution_config: photo.attribution_config ?? undefined,
     },
-  };
+  });
 }
 
 async function photoPackImage() {
   const { waitingPack, returning } = backgroundState.getState();
 
   if (returning) {
-    return returning;
+    return throughProxy(returning);
   }
 
   const available = (only?: string) => {
@@ -215,11 +225,17 @@ function favouriteImage(): BackgroundData | null {
     return { type: 'colour', style: `background:${favourite.url}` };
   }
 
-  return {
-    url: favourite.url,
-    ...(videoCheck(favourite.url) && { video: true }),
-    photoInfo: { ...favourite, url: favourite.url },
-  };
+  const url = favourite.private ? favourite.url : withoutProxy(favourite.url);
+
+  if (getSetting('app.offlineMode') && isRemote(url)) {
+    return null;
+  }
+
+  return throughProxy({
+    url,
+    ...(videoCheck(url) && { video: true }),
+    photoInfo: { ...favourite, url },
+  });
 }
 
 async function nextBackground(): Promise<BackgroundData | null> {
@@ -280,6 +296,7 @@ export function shouldReplaceOnOpen() {
 
   return (
     !current ||
+    (getSetting('app.offlineMode') && isRemote(current.url)) ||
     type === 'colour' ||
     current.source !== type ||
     isBackgroundDue() ||
@@ -292,7 +309,7 @@ export async function restoreBackground(): Promise<BackgroundData | null> {
   const { current } = backgroundState.getState();
 
   if (!current || current.type !== 'custom' || current.id === undefined) {
-    return current;
+    return current && throughProxy(current);
   }
 
   const stored = await getBackground(current.id);

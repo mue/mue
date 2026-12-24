@@ -4,6 +4,7 @@ import { readDataUrl } from '@/utils/read-data-url';
 import { photoKey } from '@/features/background/api/hidden-photos';
 import type { PhotoInfo } from '@/features/background/media/transition';
 import { backgroundState, type Favourite } from '@/features/background/state';
+import { withoutProxy } from '@/features/marketplace/api/image-proxy';
 import { postEvent } from '@/features/stats/api/stats';
 
 const setFavourite = (favourite: Favourite | null) => backgroundState.setState({ favourite });
@@ -57,7 +58,7 @@ export async function toggleFavourite(info: PhotoInfo) {
         ? { type, url }
         : {
             type,
-            url,
+            url: info.private ? url : withoutProxy(url),
             original: photoKey({ url: info.url, private: info.private }),
             private: info.private,
             credit: info.credit || '',
