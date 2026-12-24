@@ -5,7 +5,7 @@ import { PackSettings } from '@/features/marketplace/components/pack-settings';
 import { packFromPath } from '@/features/marketplace/pack-path';
 import { Added } from '@/features/marketplace/views/added';
 
-const page = 'mx-auto box-border flex min-h-full w-full shrink-0 flex-col gap-6';
+const page = 'box-border flex min-h-full w-full shrink-0 flex-col gap-6';
 
 function Library({ pack }: { pack: string | null }) {
   return (

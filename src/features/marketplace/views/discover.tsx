@@ -385,7 +385,7 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
       <div className={cn(pageScroll, 'absolute inset-0', !settingsId && 'hidden')}>
         <Page
           path={settingsId}
-          className="mx-auto box-border flex min-h-full w-full max-w-[860px] flex-col gap-6 pb-6"
+          className="box-border flex min-h-full w-full max-w-[860px] flex-col gap-6 pb-6"
         >
           {settingsId && <PackSettings id={settingsId} />}
         </Page>

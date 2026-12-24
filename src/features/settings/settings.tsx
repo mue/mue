@@ -24,7 +24,7 @@ export type SectionProps = {
   sectionName: string;
 };
 
-const page = 'mx-auto box-border flex min-h-full w-full shrink-0 max-w-[860px] flex-col gap-6 pb-6';
+const page = 'box-border flex min-h-full w-full shrink-0 max-w-[860px] flex-col gap-6 pb-6';
 
 const fullPage = 'min-h-0 flex-1';
 
