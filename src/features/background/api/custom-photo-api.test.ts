@@ -2,11 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { resetStorage } from '@/lib/storage/persisted';
 
-import {
-  addPhotoAPI,
-  fetchCustomPhotos,
-  photosIn,
-} from '@/features/background/api/custom-photo-api';
+import { addPhotoAPI } from '@/features/background/api/add-photo-api';
+import { fetchCustomPhotos, photosIn } from '@/features/background/api/custom-photo-api';
 import { buildPhotoPool, refreshAPIPackCache } from '@/features/background/api/photo-pack-api';
 import { getLibrary } from '@/features/marketplace/library';
 

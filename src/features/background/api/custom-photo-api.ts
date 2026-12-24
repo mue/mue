@@ -1,6 +1,4 @@
 import type { Photo } from '@/features/background/api/photo-pack-api';
-import { install } from '@/features/marketplace/api/install';
-import { getLibrary } from '@/features/marketplace/library';
 
 const PHOTO_KEYS = [
   'file',
@@ -153,23 +151,4 @@ export async function givesPhotos(endpoint: string) {
     console.error('Could not read the photo API:', error);
     return false;
   }
-}
-
-export const isNameTaken = (name: string) => {
-  return getLibrary().installed.some((pack) => pack.name === name);
-};
-
-export function addPhotoAPI(name: string, endpoint: string) {
-  return install(
-    'photos',
-    {
-      id: `photo-api-${Date.now().toString(36)}`,
-      name,
-      type: 'photos',
-      api_enabled: true,
-      api_provider: 'custom',
-      api_endpoint: endpoint,
-    },
-    { sideload: true },
-  );
 }

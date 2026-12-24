@@ -10,7 +10,8 @@ import { useT } from '@/lib/i18n';
 import { isValidUrl } from '@/utils/is-valid-url';
 import { withProtocol } from '@/utils/with-protocol';
 
-import { addPhotoAPI, givesPhotos, isNameTaken } from '@/features/background/api/custom-photo-api';
+import { addPhotoAPI, isNameTaken } from '@/features/background/api/add-photo-api';
+import { givesPhotos } from '@/features/background/api/custom-photo-api';
 import { installedToast } from '@/features/marketplace/api/installed-toast';
 
 export function PhotoAPIModal({ onClose }: { onClose: () => void }) {
