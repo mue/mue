@@ -132,9 +132,9 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
               size="sm"
               label={t('common.navigation.navigate_back')}
               onClick={back}
-              className="-ms-2 rtl:-scale-x-100"
+              className="group/icon -ms-2 rtl:-scale-x-100"
             >
-              <ArrowLeftIcon />
+              <ArrowLeftIcon className="transition-[translate] duration-200 ease-out-expo group-hover/icon:-translate-x-0.5 motion-reduce:transition-none" />
             </IconButton>
           )}
 
@@ -145,8 +145,9 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
             size="sm"
             label={t('welcome.buttons.close')}
             onClick={modalClose}
+            className="group/icon"
           >
-            <XIcon />
+            <XIcon className="transition-[rotate] duration-300 ease-out-expo group-hover/icon:rotate-90 motion-reduce:transition-none" />
           </IconButton>
         </div>
 

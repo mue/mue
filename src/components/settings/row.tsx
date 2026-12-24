@@ -11,7 +11,7 @@ import { useSettingActions, useSettingsChanged, type SettingPath } from '@/lib/s
 import { postEvent } from '@/features/stats/api/stats';
 
 const row =
-  'relative box-border flex min-h-15 items-center gap-x-4 gap-y-2.5 px-4 py-2.5 transition-[background-color,opacity] duration-150 first:rounded-t-[12px] last:rounded-b-[12px] in-data-compact:min-h-11 in-data-compact:gap-x-3 in-data-compact:px-3 in-data-compact:py-1.5';
+  'relative box-border flex min-h-15 items-center gap-x-4 gap-y-2.5 px-4 py-2.5 transition-[background-color,opacity] duration-150 starting:opacity-0 first:rounded-t-[12px] last:rounded-b-[12px] in-data-compact:min-h-11 in-data-compact:gap-x-3 in-data-compact:px-3 in-data-compact:py-1.5';
 
 const rowTitle = 'text-[14px] font-medium text-foreground in-data-compact:text-[13px]';
 const rowDescription =
@@ -118,7 +118,7 @@ export function Row({
       className={cn(
         row,
         stacked ? 'flex-col items-stretch! justify-center' : 'flex-wrap',
-        onClick && 'hover:bg-secondary',
+        onClick && 'group/row hover:bg-secondary',
         inactive && 'cursor-not-allowed opacity-50',
       )}
     >
@@ -141,7 +141,7 @@ export function Row({
       )}
 
       {onClick && (
-        <ChevronRightIcon className="shrink-0 text-[18px] text-muted-foreground rtl:rotate-180" />
+        <ChevronRightIcon className="shrink-0 text-[18px] text-muted-foreground transition-[translate] duration-200 ease-out-expo group-hover/row:translate-x-0.5 motion-reduce:transition-none rtl:rotate-180 rtl:group-hover/row:-translate-x-0.5" />
       )}
     </div>
   );

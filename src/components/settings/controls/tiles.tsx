@@ -1,20 +1,37 @@
 import { glideStyles, useGlide } from '@mue/ui/motion';
 import { cn } from 'cn';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 
 import { useChoice } from '@/components/settings/controls/choice';
 import type { ControlProps } from '@/components/settings/controls/control';
+import { crossFade } from '@/utils/cross-fade';
 
 type Option = { value: string; label: string; hint?: string; preview: ReactNode };
 type Props = Omit<ControlProps<string>, 'disabled'> & {
   label: string;
   options: Option[];
   large?: boolean;
+  blend?: boolean;
 };
 
-export function Tiles({ label, options, large, ...control }: Props) {
+export function Tiles({ label, options, large, blend, ...control }: Props) {
   const [value, select] = useChoice(control);
   const glide = useGlide();
+  const [pressed, setPressed] = useState<string | null>(null);
+
+  const choose = (next: string) => {
+    if (!blend) {
+      select(next);
+      return;
+    }
+
+    setPressed(next);
+
+    crossFade(() => {
+      select(next);
+      setPressed(null);
+    });
+  };
 
   return (
     <div
@@ -39,8 +56,8 @@ export function Tiles({ label, options, large, ...control }: Props) {
               type="radio"
               name={control.name}
               value={option.value}
-              checked={selected}
-              onChange={() => select(option.value)}
+              checked={(pressed ?? value) === option.value}
+              onChange={() => choose(option.value)}
               className="absolute inset-0 z-1 m-0 size-full cursor-pointer opacity-0"
             />
 

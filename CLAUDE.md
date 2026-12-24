@@ -248,7 +248,7 @@ Class names such as `greeting`, `clock` and `quotediv` carry no styles but stay 
 
 ### Small movements
 
-Marks that show what is chosen or pointed at slide instead of jumping, with `useGlide` and `Trail` from `@mue/ui/motion` (read its page first). Menus on the page put `<MenuTrail />` first in their content. Buttons on the page use `buttonIcon` for their icon. Anything that moves has `data-glide` or a CSS transition with `motion-reduce:transition-none`, so it stops for people who want less motion and when animations are off in Mue. Nothing may run while it stands still.
+Marks that show what is chosen or pointed at slide instead of jumping, with `useGlide` and `Trail` from `@mue/ui/motion` (read its page first). Menus on the page put `<MenuTrail />` first in their content. Buttons on the page use `buttonIcon` for their icon. Anything that moves has `data-glide` or a CSS transition with `motion-reduce:transition-none`, so it stops for people who want less motion and when animations are off in Mue. Nothing may run while it stands still. A change to the whole look, such as choosing a theme, goes through `crossFade` (`utils/cross-fade.ts`), but never one people drag, such as a colour.
 
 ### Settings pages
 

@@ -37,6 +37,7 @@ export function AppearanceOptions({ sectionName, onSubSectionChange }: SectionPr
         <Row stacked title={theme} description={t('settings.appearance.theme.description')}>
           <Tiles
             large
+            blend
             name="app.theme"
             label={theme}
             options={(['auto', 'light', 'dark', 'custom'] as const).map((value) => ({

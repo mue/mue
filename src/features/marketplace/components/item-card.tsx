@@ -172,9 +172,9 @@ export function ItemCard({
                 type="button"
                 aria-label={addLabel}
                 onClick={() => onInstall(item)}
-                className="grid size-9 cursor-pointer place-items-center rounded-full border-0 bg-background/90 p-0 text-[18px] text-foreground transition-colors duration-150 hover:text-brand-ink focus-visible:ring-2 focus-visible:ring-ring"
+                className="group/add grid size-9 cursor-pointer place-items-center rounded-full border-0 bg-background/90 p-0 text-[18px] text-foreground transition-colors duration-150 hover:text-brand-ink focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <PlusIcon />
+                <PlusIcon className="transition-[rotate] duration-300 ease-out-expo group-hover/add:rotate-90 motion-reduce:transition-none" />
               </button>
             </Hint>
           )

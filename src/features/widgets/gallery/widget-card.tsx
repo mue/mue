@@ -21,7 +21,7 @@ export function GalleryCard({ name, about, author, picture, add }: GalleryEntry)
   const present = shown.some(({ id }) => id === added);
 
   return (
-    <li className="flex min-w-0 flex-col gap-2 rounded-[12px] bg-card p-2 ring-1 ring-border [content-visibility:auto] [contain-intrinsic-size:auto_156px]">
+    <li className="group/card flex min-w-0 flex-col gap-2 rounded-[12px] bg-card p-2 ring-1 ring-border [content-visibility:auto] [contain-intrinsic-size:auto_156px]">
       {picture}
 
       <div className="flex min-h-11 items-center gap-2 ps-1.5">
@@ -60,7 +60,9 @@ export function GalleryCard({ name, about, author, picture, add }: GalleryEntry)
 
         <Button
           type="icon"
-          icon={<PlusIcon />}
+          icon={
+            <PlusIcon className="transition-[rotate] duration-300 ease-out-expo [button:hover>&]:rotate-90 motion-reduce:transition-none" />
+          }
           tooltipTitle={t('widgets.settings.add_name', { name })}
           onClick={() => add(setAdded)}
         />

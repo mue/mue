@@ -1,3 +1,4 @@
+import { popStyles } from '@mue/ui/motion';
 import { cn } from 'cn';
 import type { ReactNode } from 'react';
 
@@ -38,7 +39,7 @@ export function Radio({ label, options, ...control }: Props) {
                 selected ? 'border-brand' : 'border-input',
               )}
             >
-              {selected && <span className="size-2 rounded-full bg-brand" />}
+              {selected && <span className={cn(popStyles, 'size-2 rounded-full bg-brand')} />}
             </span>
           </label>
         );

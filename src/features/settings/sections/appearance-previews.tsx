@@ -29,6 +29,7 @@ export function MiniWindow({ colours, className }: MiniWindowProps) {
 
   return (
     <span
+      data-glide
       style={{ background, color: text || readableOn(background) }}
       className={cn(
         'absolute inset-x-[16%] top-5 bottom-0 flex overflow-hidden rounded-t-[8px]',

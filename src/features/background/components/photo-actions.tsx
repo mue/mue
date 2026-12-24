@@ -1,6 +1,7 @@
 import { popStyles } from '@mue/ui/motion';
 import { cn } from 'cn';
-import { DownloadIcon, EyeOffIcon, ShareIcon, StarIcon } from 'lucide-react';
+import { CheckIcon, DownloadIcon, EyeOffIcon, ShareIcon, StarIcon } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
 import { glassAction } from '@/components/classes';
 import { Hint } from '@/components/ui/hint';
@@ -13,6 +14,8 @@ import { linkTo, locationName, type Info } from '@/features/background/component
 import videoCheck from '@/features/background/media/video-check';
 import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
 import { postEvent } from '@/features/stats/api/stats';
+
+const SAVED_DURATION = 2000;
 
 const slug = (text: string) => text.toLowerCase().replaceAll(',', '').replaceAll(' ', '-');
 
@@ -37,6 +40,24 @@ export async function download(info: Info) {
 export function Actions({ info, onShare }: { info: Info; onShare: () => void }) {
   const t = useT();
   const favourite = useFavourite(info);
+  const [saved, setSaved] = useState(false);
+
+  useEffect(() => {
+    if (!saved) {
+      return;
+    }
+
+    const timer = setTimeout(() => setSaved(false), SAVED_DURATION);
+
+    return () => clearTimeout(timer);
+  }, [saved]);
+
+  const save = () => {
+    download(info).then(
+      () => setSaved(true),
+      (error) => console.error('Could not download the photo:', error),
+    );
+  };
 
   return (
     <div className="flex gap-2">
@@ -76,9 +97,9 @@ export function Actions({ info, onShare }: { info: Info; onShare: () => void }) 
             type="button"
             className={glassAction}
             aria-label={t('background.widget.download')}
-            onClick={() => download(info)}
+            onClick={save}
           >
-            <DownloadIcon />
+            {saved ? <CheckIcon className={popStyles} /> : <DownloadIcon />}
           </button>
         </Hint>
       )}

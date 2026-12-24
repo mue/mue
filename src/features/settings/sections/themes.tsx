@@ -13,6 +13,7 @@ import { useT } from '@/lib/i18n';
 import { fetchJSON } from '@/lib/query';
 import { updateSetting, useSetting } from '@/lib/settings';
 import { undoToast } from '@/lib/undo-toast';
+import { crossFade } from '@/utils/cross-fade';
 import { times } from '@/utils/times';
 
 import { LoadFailed } from '@/features/marketplace/components/load-failed';
@@ -77,7 +78,7 @@ export function ThemeList() {
   const isOwn = theme === 'custom' && !themes.some((item) => idOf(paletteOf(item)) === selected);
 
   const wear = (changes: { theme: Theme; palette: Palette }) => {
-    updateSetting('app', (app) => ({ ...app, ...changes }));
+    crossFade(() => updateSetting('app', (app) => ({ ...app, ...changes })));
   };
 
   const use = (name: string, next: Palette) => {
@@ -141,7 +142,10 @@ export function ThemeList() {
                           : 'ring-1 ring-border group-hover:ring-2 group-hover:ring-input',
                       )}
                     >
-                      <MiniWindow colours={colours} />
+                      <MiniWindow
+                        colours={colours}
+                        className="transition-transform duration-300 ease-out-expo group-hover:-translate-y-1 motion-reduce:transition-none"
+                      />
                     </span>
 
                     <span className="w-full min-w-0 px-0.5">
