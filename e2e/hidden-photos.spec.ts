@@ -45,11 +45,14 @@ test('hides a photo, even a favourite, and brings it back', async ({ page }) => 
   await expect(credit.getByRole('button', { name: 'Unfavourite' })).toBeVisible();
   await credit.getByRole('button', { name: "Don't show again" }).click();
   await expect(credit).toContainText(second!);
-  expect(await stored(page, 'state:background:favourite')).toBeNull();
+  await expect.poll(() => stored(page, 'state:background:favourite')).toBeNull();
 
   await page.getByRole('button', { name: 'Undo' }).click();
   await expect(credit).toContainText(first!);
-  expect((await stored(page, 'state:background:favourite')).location).toBe(first);
+
+  await expect
+    .poll(async () => (await stored(page, 'state:background:favourite'))?.location)
+    .toBe(first);
 
   await page.mouse.move(640, 60);
   await credit.click({ button: 'right' });
@@ -64,7 +67,8 @@ test('hides a photo, even a favourite, and brings it back', async ({ page }) => 
   await expect(row).toContainText('Photo by P');
   await row.getByRole('button', { name: 'Show again' }).click();
   await expect(page.getByText('No hidden photos')).toBeVisible();
-  expect((await stored(page, 'settings:background')) ?? {}).not.toMatchObject({
-    exclude: [expect.anything()],
-  });
+
+  await expect
+    .poll(async () => (await stored(page, 'settings:background'))?.exclude ?? [])
+    .toEqual([]);
 });

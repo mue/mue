@@ -33,8 +33,10 @@ test('imports a 7.x settings file', async ({ page }) => {
 
   await expect(page.locator('.greeting')).toContainText('Imported');
   await expect(page.locator('body')).not.toHaveClass(/\bdark\b/);
-  expect(await stored(page, 'settings:app')).toMatchObject({ theme: 'light' });
-  expect(await stored(page, 'settings:background')).toMatchObject({ type: 'photo_pack' });
+  await expect.poll(() => stored(page, 'settings:app')).toMatchObject({ theme: 'light' });
+  await expect
+    .poll(() => stored(page, 'settings:background'))
+    .toMatchObject({ type: 'photo_pack' });
 });
 
 test('resets settings to their defaults without showing the welcome again', async ({ page }) => {
@@ -46,7 +48,9 @@ test('resets settings to their defaults without showing the welcome again', asyn
     .poll(async () => (await stored(page, 'settings:app').catch(() => null))?.theme)
     .toBe('auto');
 
-  expect(await stored(page, 'settings:greeting')).toMatchObject({ name: '' });
+  await expect
+    .poll(() => stored(page, 'settings:greeting').catch(() => null))
+    .toMatchObject({ name: '' });
   await expect(page.locator('.greeting')).toBeVisible();
   await expect(page.getByLabel('So, what should we call you?')).toHaveCount(0);
 });

@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 
 import background from './fixtures/background.json' with { type: 'json' };
 
@@ -32,6 +32,20 @@ export const stored = (page: Page, key: string) => {
   return page.evaluate((name) => JSON.parse(localStorage.getItem(name) ?? 'null'), key);
 };
 
+export const settled = async (locator: Locator) => {
+  await locator.evaluate(async (root) => {
+    const running = () => {
+      return root.getAnimations({ subtree: true }).filter(({ playState, effect }) => {
+        return playState === 'running' && effect?.getTiming().iterations !== Infinity;
+      });
+    };
+
+    for (let animations = running(); animations.length > 0; animations = running()) {
+      await Promise.allSettled(animations.map(({ finished }) => finished));
+    }
+  });
+};
+
 export async function openWith(page: Page, settings: Record<string, string>, hash = '') {
   await mockNetwork(page);
 
@@ -49,4 +63,33 @@ export async function openWith(page: Page, settings: Record<string, string>, has
   }, settings);
 
   await page.goto(`/${hash}`);
+}
+
+type Item = { id: string; type: string; settings: Record<string, unknown> | null };
+
+export async function reloadWithWidgets<T extends object>(
+  page: Page,
+  change: (items: Item[]) => T[],
+) {
+  const saved = async () => (await stored(page, 'settings:widgets'))?.items;
+
+  await expect.poll(saved).toBeTruthy();
+
+  const items = change(await saved());
+
+  await page.addInitScript(
+    ([widgets, token]) => {
+      if (sessionStorage.getItem(token)) {
+        return;
+      }
+
+      const current = JSON.parse(localStorage.getItem('settings:widgets')!);
+
+      sessionStorage.setItem(token, 'true');
+      localStorage.setItem('settings:widgets', JSON.stringify({ ...current, items: widgets }));
+    },
+    [items, crypto.randomUUID()] as const,
+  );
+
+  await page.reload();
 }

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-import { openWith, ready, settled } from './helpers';
+import { openWith, ready, reloadWithWidgets, settled } from './helpers';
 
 test('keeps the same quote while it is moved between columns', async ({ page }) => {
   const quotes = Array.from({ length: 40 }, (_, index) => ({
@@ -42,28 +42,17 @@ test('follows the pointer inside a scaled down group', async ({ page }) => {
   const place = { width: null, height: null, position: null };
 
   await openWith(page, { ...ready, time: 'true', quote: 'true', zoomClock: '1000' });
-  await page.waitForLoadState('networkidle');
-
-  await page.evaluate(
-    (items) => {
-      const saved = JSON.parse(localStorage.getItem('settings:widgets')!);
-
-      localStorage.setItem('settings:widgets', JSON.stringify({ ...saved, items }));
+  await reloadWithWidgets(page, () => [
+    {
+      ...place,
+      id: 'group-1',
+      type: 'group',
+      position: { anchor: 'center', x: 0, y: 0 },
+      settings: {},
     },
-    [
-      {
-        ...place,
-        id: 'group-1',
-        type: 'group',
-        position: { anchor: 'center', x: 0, y: 0 },
-        settings: {},
-      },
-      { ...place, id: 'time', type: 'time', column: 'group-1', settings: null },
-      { ...place, id: 'quote', type: 'quote', column: 'group-1', settings: null },
-    ],
-  );
-
-  await page.reload();
+    { ...place, id: 'time', type: 'time', column: 'group-1', settings: null },
+    { ...place, id: 'quote', type: 'quote', column: 'group-1', settings: null },
+  ]);
   await page.evaluate(() => (location.hash = '#/edit'));
 
   const time = page.locator('#widgets [data-widget="time"]');

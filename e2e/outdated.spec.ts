@@ -7,24 +7,41 @@ const openEditor = async (page: Page) => {
   await page.getByRole('menuitem', { name: 'Edit layout' }).click();
 };
 
-const replaceEditor = (page: Page, isGone: () => boolean) => {
-  return page.route('**/assets/editor-*.js', (route) => {
-    return isGone()
-      ? route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Mue</title>' })
-      : route.continue();
+const removeEditor = (page: Page, file: string) => {
+  return page.route(file, (route) => {
+    return route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Mue</title>' });
   });
 };
 
-test('refreshes an out of date tab and carries on', async ({ page }) => {
-  let gone = true;
+const openOldVersion = async (page: Page) => {
+  let old = true;
+
+  await page.route('**/assets/index-*.js', async (route) => {
+    if (!old) {
+      return route.continue();
+    }
+
+    const response = await route.fetch();
+    const body = await response.text();
+
+    return route.fulfill({
+      contentType: 'text/javascript',
+      headers: { 'Cache-Control': 'no-store' },
+      body: body.replaceAll(/editor-[\w-]+\.js/g, 'editor-old.js'),
+    });
+  });
 
   await openWith(page, ready);
-  await replaceEditor(page, () => gone);
+  old = false;
+};
+
+test('refreshes an out of date tab and carries on', async ({ page }) => {
+  await removeEditor(page, '**/assets/editor-old.js');
+  await openOldVersion(page);
 
   const refreshed = page.waitForEvent('load');
 
   await openEditor(page);
-  gone = false;
   await refreshed;
 
   await expect(page).toHaveURL(/#\/edit$/);
@@ -35,7 +52,7 @@ test('shows the error instead of refreshing for ever', async ({ page }) => {
   let loads = 0;
 
   await openWith(page, ready);
-  await replaceEditor(page, () => true);
+  await removeEditor(page, '**/assets/editor-*.js');
   page.on('load', () => (loads += 1));
 
   await openEditor(page);
