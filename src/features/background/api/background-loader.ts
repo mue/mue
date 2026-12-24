@@ -1,10 +1,12 @@
 import { API_URL } from '@/config/constants';
 import { isDue } from '@/lib/frequency-manager';
 import { getSetting } from '@/lib/settings';
+import { dayPartOf } from '@/utils/day-part';
 
 import {
   getAllBackgroundsWithMetadata,
   getBackground,
+  type CustomBackground,
 } from '@/features/background/api/custom-background-db';
 import { nextInOrder } from '@/features/background/api/custom-order';
 import { isHidden } from '@/features/background/api/hidden-photos';
@@ -92,10 +94,12 @@ const photoUrl = (photo: PoolPhoto) => {
 
 function toPackImage(photo: PoolPhoto): BackgroundData {
   const url = photoUrl(photo);
+  const video = videoCheck(url);
 
   return {
-    url: photo.private ? url : getProxiedImageUrl(url),
+    url: photo.private || video ? url : getProxiedImageUrl(url),
     type: 'photo_pack',
+    ...(video && { video }),
     photoInfo: {
       hidden: false,
       credit: photo.photographer,
@@ -147,12 +151,36 @@ async function photoPackImage() {
   return toPackImage(photo);
 }
 
-async function customImage(): Promise<BackgroundData | null> {
-  const backgrounds = await getAllBackgroundsWithMetadata();
+function forNow(backgrounds: CustomBackground[]) {
+  if (!getSetting('background.dayPhotos')) {
+    return backgrounds;
+  }
 
-  if (!backgrounds.length) {
+  const folder = getSetting('background.dayFolders')[dayPartOf(new Date())];
+  const matching = backgrounds.filter((background) => folder && background.folder === folder);
+
+  return matching.length ? matching : backgrounds;
+}
+
+export function isBackgroundDue() {
+  const { startTime } = backgroundState.getState();
+
+  const isOtherPart =
+    getSetting('background.type') === 'custom' &&
+    getSetting('background.dayPhotos') &&
+    dayPartOf(new Date(startTime)) !== dayPartOf(new Date());
+
+  return isOtherPart || isDue(getSetting('background.frequency'), startTime);
+}
+
+async function customImage(): Promise<BackgroundData | null> {
+  const all = await getAllBackgroundsWithMetadata();
+
+  if (!all.length) {
     return null;
   }
+
+  const backgrounds = forNow(all);
 
   const { next, current } = backgroundState.getState();
 
@@ -162,7 +190,7 @@ async function customImage(): Promise<BackgroundData | null> {
       : pickFresh(backgrounds, (background) => String(background.id));
   };
 
-  const selected = backgrounds.find((background) => background.id === next) ?? following();
+  const selected = all.find((background) => background.id === next) ?? following();
 
   remember(String(selected.id));
 
@@ -186,7 +214,11 @@ function favouriteImage(): BackgroundData | null {
     return { type: 'colour', style: `background:${favourite.url}` };
   }
 
-  return { url: favourite.url, photoInfo: { ...favourite, url: favourite.url } };
+  return {
+    url: favourite.url,
+    ...(videoCheck(favourite.url) && { video: true }),
+    photoInfo: { ...favourite, url: favourite.url },
+  };
 }
 
 async function nextBackground(): Promise<BackgroundData | null> {
@@ -241,7 +273,7 @@ export async function loadBackground(show: Show = () => Promise.resolve(true)) {
 }
 
 export function shouldReplaceOnOpen() {
-  const { current, startTime, waitingPack } = backgroundState.getState();
+  const { current, waitingPack } = backgroundState.getState();
   const type = getSetting('background.type');
   const pack = current?.photoInfo?.pack_id;
 
@@ -249,7 +281,7 @@ export function shouldReplaceOnOpen() {
     !current ||
     type === 'colour' ||
     current.source !== type ||
-    isDue(getSetting('background.frequency'), startTime) ||
+    isBackgroundDue() ||
     (waitingPack !== null && type === 'photo_pack') ||
     (typeof pack === 'string' && !isPackActive(pack))
   );

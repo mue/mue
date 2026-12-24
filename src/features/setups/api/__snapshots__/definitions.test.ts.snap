@@ -18,7 +18,10 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
       "enabled": true,
       "filter": "none",
       "filterAmount": 0,
+      "moving": false,
       "photoInformation": true,
+      "texture": "none",
+      "textureAmount": 20,
       "transition": true,
       "type": "photo_pack",
     },
@@ -329,6 +332,7 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
     },
     "quicklinks": {
       "appLinks": [],
+      "bookmarkFolder": "",
       "colour": "",
       "css": "",
       "enabled": false,
@@ -354,6 +358,7 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
       "newTab": false,
       "pinned": false,
       "show": "page",
+      "source": "links",
       "style": "icon",
       "surface": {
         "background": "glass",

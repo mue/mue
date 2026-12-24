@@ -1,3 +1,4 @@
+import type { LinkSource } from '@/features/quicklinks/api/browser-links';
 import type { QuickLinkGroup } from '@/features/quicklinks/api/groups-utils';
 import type { QuickLink } from '@/features/quicklinks/api/types';
 import { widgetAppearance } from '@/features/widgets/appearance';
@@ -20,5 +21,7 @@ export const quicklinksSettings = {
   grouped: false,
   groupStyle: 'headings' as 'headings' | 'folders',
   syncBookmarks: false,
+  source: 'links' as LinkSource,
+  bookmarkFolder: '',
   ...widgetAppearance,
 };

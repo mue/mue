@@ -1,6 +1,7 @@
 import { cn } from 'cn';
 import { useStore } from 'zustand';
 
+import { TextureLayer } from '@/features/background/components/texture-layer';
 import { useFilters, videoFilter, type FilterSettings } from '@/features/background/media/filters';
 import { paintOf } from '@/features/background/media/paint';
 import { shownBackground } from '@/features/background/state';
@@ -37,7 +38,12 @@ function FilteredPhoto({ filters }: { filters: FilterSettings }) {
 }
 
 function SavedPhoto() {
-  return <FilteredPhoto filters={useFilters()} />;
+  return (
+    <>
+      <FilteredPhoto filters={useFilters()} />
+      <TextureLayer />
+    </>
+  );
 }
 
 export function Photo({ filters }: { filters?: FilterSettings }) {

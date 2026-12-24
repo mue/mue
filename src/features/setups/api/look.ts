@@ -20,6 +20,9 @@ const BACKGROUND_FIELDS = [
   'filterAmount',
   'transition',
   'photoInformation',
+  'texture',
+  'textureAmount',
+  'moving',
 ] as const;
 
 export const pick = <T extends object, Key extends keyof T>(values: T, keys: readonly Key[]) => {

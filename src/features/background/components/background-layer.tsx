@@ -24,6 +24,8 @@ export function BackgroundLayer({ layer, top, onSettled }: Props) {
   const muted = useSetting('background.videoMute');
   const loop = useSetting('background.videoLoop');
 
+  const moving = useSetting('background.moving');
+
   const [ready, setReady] = useState(!layer.video);
   const [settled, setSettled] = useState(false);
   const video = useRef<HTMLVideoElement>(null);
@@ -72,6 +74,17 @@ export function BackgroundLayer({ layer, top, onSettled }: Props) {
         onLoadedData={() => setReady(true)}
         onError={() => setReady(true)}
       />
+    );
+  }
+
+  if (moving && layer.paint?.includes('gradient(')) {
+    return (
+      <div
+        id={top && !layer.placeholder ? 'backgroundImage' : undefined}
+        className={cn(className, 'overflow-hidden')}
+      >
+        <div className="drifting absolute -inset-1/2" style={{ background: layer.paint }} />
+      </div>
     );
   }
 

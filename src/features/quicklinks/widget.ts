@@ -59,10 +59,13 @@ export const quicklinksWidget = defineWidget({
     grouped: 'look',
     groupStyle: 'look',
     syncBookmarks: 'private',
+    source: 'private',
+    bookmarkFolder: 'private',
     ...appearanceSharing,
   },
   choices: {
     show: ['page', 'button'],
+    source: ['links', 'bookmarks', 'top_sites'],
     style: ['card', 'icon', 'text_only', 'metro', 'tile', 'hexagon'],
     groupStyle: ['headings', 'folders'],
     layout: ['flex', 'grid', 'compact'],

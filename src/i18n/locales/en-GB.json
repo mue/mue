@@ -62,6 +62,15 @@
         },
         "title": "Order"
       },
+      "day_photos": {
+        "afternoon": "Afternoon, from 12:00",
+        "all": "All images",
+        "description": "Choose a folder for each part of the day",
+        "evening": "Evening, from 18:00",
+        "morning": "Morning, from 5:00",
+        "night": "Night, from 22:00",
+        "title": "Match the time of day"
+      },
       "display": {
         "title": "Display"
       },
@@ -110,6 +119,10 @@
       },
       "installed_packs": "Your photo packs",
       "map_crosshair": "Use crosshair marker on location map",
+      "moving": {
+        "description": "The colours drift slowly. It uses a little more battery.",
+        "title": "Moving gradient"
+      },
       "photo_information": "Show photo information",
       "photo_pack": {
         "incomplete": "Fill in {fields} to see photos from this pack.",
@@ -215,6 +228,18 @@
       "suggested_packs": {
         "description": "Trending packs you might like",
         "title": "Suggested photo packs"
+      },
+      "texture": {
+        "amount": "Strength",
+        "options": {
+          "dots": "Dots",
+          "grain": "Grain",
+          "grid": "Grid",
+          "lines": "Lines",
+          "none": "None",
+          "vignette": "Dark edges"
+        },
+        "title": "Texture"
       },
       "title": "Background",
       "transition": "Fade-in transition",
@@ -841,6 +866,20 @@
         },
         "title": "Show"
       },
+      "source": {
+        "about": {
+          "bookmarks": "Follows the folder as it changes. Folders inside it are groups.",
+          "top_sites": "Your browser picks these. They never leave your device, so their icons are letters."
+        },
+        "bar": "Bookmarks bar",
+        "folder": "Folder",
+        "options": {
+          "bookmarks": "A bookmarks folder",
+          "links": "My own links",
+          "top_sites": "Most visited sites"
+        },
+        "title": "What to show"
+      },
       "style": {
         "options": {
           "hexagon": "Hexagons",
@@ -860,6 +899,7 @@
       "tooltip": "Tooltip"
     },
     "widget": {
+      "allow": "Allow Mue to show these links",
       "edit": "Edit link",
       "icon_error": "Icon must be a valid URL",
       "icon_url_placeholder": "https://example.com/icon.png",

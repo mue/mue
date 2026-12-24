@@ -2,6 +2,7 @@ import { toast } from 'sonner';
 import { navigate } from 'wouter/use-hash-location';
 
 import { t } from '@/lib/i18n';
+import { queryClient } from '@/lib/query';
 import { getSetting, settingsStore } from '@/lib/settings';
 import {
   requestNewBackground,
@@ -16,6 +17,7 @@ import { toggleFavourite } from '@/features/background/api/favourite';
 import { backgroundState, shownBackground } from '@/features/background/state';
 import type { KeybindAction } from '@/features/keybinds/settings';
 import { toggleTimer } from '@/features/pomodoro/state';
+import { browserLinksQuery, sourceOf } from '@/features/quicklinks/api/browser-links';
 import { inShownOrder } from '@/features/quicklinks/api/shown-order';
 import { followedQuote } from '@/features/quote/api/links';
 import { copyQuote, currentQuote, toggleFavouriteQuote } from '@/features/quote/api/quote-actions';
@@ -158,6 +160,25 @@ export const KEYBINDS: Record<KeybindAction, Action> = {
   },
 };
 
+function shownLinks(id: string | null) {
+  const source = sourceOf(id);
+  const folder = getSetting('quicklinks.bookmarkFolder', id);
+
+  if (source === 'links') {
+    return {
+      links: getSetting('quicklinks.links', id),
+      groups: getSetting('quicklinks.groups', id),
+    };
+  }
+
+  return (
+    queryClient.getQueryData(browserLinksQuery(source, folder).queryKey) ?? {
+      links: [],
+      groups: [],
+    }
+  );
+}
+
 export function quickLinkAt(index: number) {
   const id = targetWidget('quicklinks');
 
@@ -165,11 +186,9 @@ export function quickLinkAt(index: number) {
     return null;
   }
 
-  const links = inShownOrder(
-    getSetting('quicklinks.links', id),
-    getSetting('quicklinks.groups', id),
-    getSetting('quicklinks.grouped', id),
-  );
+  const shown = shownLinks(id);
+
+  const links = inShownOrder(shown.links, shown.groups, getSetting('quicklinks.grouped', id));
 
   const link = links[index];
 

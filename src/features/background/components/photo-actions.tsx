@@ -8,17 +8,20 @@ import { useT } from '@/lib/i18n';
 import { hideWithUndo, photoKey } from '@/features/background/api/hidden-photos';
 import { useFavourite } from '@/features/background/components/favourite';
 import { linkTo, locationName, type Info } from '@/features/background/components/photo-info';
+import videoCheck from '@/features/background/media/video-check';
 import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
 import { postEvent } from '@/features/stats/api/stats';
 
 const slug = (text: string) => text.toLowerCase().replaceAll(',', '').replaceAll(' ', '-');
 
 export async function download(info: Info) {
-  const response = await fetch(info.private ? info.url! : getProxiedImageUrl(info.url ?? ''));
+  const video = videoCheck(info.url);
+  const direct = info.private || video;
+  const response = await fetch(direct ? info.url! : getProxiedImageUrl(info.url ?? ''));
   const link = document.createElement('a');
 
   link.href = URL.createObjectURL(await response.blob());
-  link.download = `mue-${slug(info.credit ?? '')}-${slug(locationName(info.location) || 'unknown')}.jpg`;
+  link.download = `mue-${slug(info.credit ?? '')}-${slug(locationName(info.location) || 'unknown')}.${video ? 'mp4' : 'jpg'}`;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

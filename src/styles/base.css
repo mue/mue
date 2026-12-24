@@ -135,8 +135,19 @@ a:not([class*='focus-visible:ring']):focus-visible {
   filter: drop-shadow(var(--shadow-shift) var(--shadow-shift) 0 #111c);
 }
 
+@keyframes drift {
+  from {
+    transform: translate(-20%, -15%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(20%, 15%) rotate(20deg);
+  }
+}
+
 .no-animations {
   #widgets,
+  .drifting,
   .page-fade {
     animation: none !important;
   }

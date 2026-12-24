@@ -3,8 +3,10 @@ import type { CSSProperties } from 'react';
 
 import { Hint } from '@/components/ui/hint';
 import { SmartIcon } from '@/components/ui/smart-icon';
+import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
+import { useLinks } from '@/features/quicklinks/api/use-links';
 import { DOCK_ICON, growNear, settle } from '@/features/quicklinks/components/dock';
 import { Folder } from '@/features/quicklinks/components/folder';
 
@@ -148,8 +150,9 @@ function QuickLink({
 }
 
 export function LinkList({ popup = false }: { popup?: boolean }) {
-  const items = useSetting('quicklinks.links') as Link[];
-  const groups = useSetting('quicklinks.groups');
+  const t = useT();
+  const { links, groups, allow } = useLinks();
+  const items = links as Link[];
   const layout = useSetting('quicklinks.layout');
   const gridColumns = useSetting('quicklinks.gridColumns');
   const gridRows = useSetting('quicklinks.gridRows');
@@ -173,6 +176,14 @@ export function LinkList({ popup = false }: { popup?: boolean }) {
     '--quicklink-text': `${14 * (zoom / 100)}px`,
     '--quicklink-icon': `${size}px`,
   } as CSSProperties;
+
+  if (allow) {
+    return (
+      <button type="button" onClick={allow} className="glass-button text-[14px]!">
+        {t('quicklinks.widget.allow')}
+      </button>
+    );
+  }
 
   if (!items.length) {
     return null;

@@ -1,5 +1,7 @@
 import type { Frequency } from '@/lib/frequency-manager';
 
+import type { Texture } from '@/features/background/media/texture';
+
 export type BackgroundType =
   | 'photo_pack'
   | 'custom'
@@ -25,4 +27,9 @@ export const backgroundSettings = {
   customSort: 'date_desc',
   customOrder: 'random' as 'random' | 'sorted',
   exclude: [] as string[],
+  texture: 'none' as Texture,
+  textureAmount: 20,
+  moving: false,
+  dayPhotos: false,
+  dayFolders: { morning: '', afternoon: '', evening: '', night: '' },
 };
