@@ -12,14 +12,14 @@ import {
 import { useT } from '@/lib/i18n';
 
 const directions = [
-  ['north', ArrowUpIcon],
-  ['north_east', ArrowUpLeftIcon],
+  ['north', ArrowDownIcon],
+  ['north_east', ArrowDownLeftIcon],
   ['east', ArrowLeftIcon],
-  ['south_east', ArrowDownLeftIcon],
-  ['south', ArrowDownIcon],
-  ['south_west', ArrowDownRightIcon],
+  ['south_east', ArrowUpLeftIcon],
+  ['south', ArrowUpIcon],
+  ['south_west', ArrowUpRightIcon],
   ['west', ArrowRightIcon],
-  ['north_west', ArrowUpRightIcon],
+  ['north_west', ArrowDownRightIcon],
 ] as const;
 
 export function WindDirectionIcon({ degrees }: { degrees: number }) {
