@@ -27,7 +27,7 @@ const PLACEHOLDER_DELAY = 400;
 type Paint = Omit<Layer, 'key' | 'fade'>;
 
 function placeholderOf(info?: PhotoInfo): Pick<Paint, 'image' | 'paint'> | null {
-  const image = info?.blur_hash ? generateBlurHashDataUrl(info.blur_hash, 64, 64) : null;
+  const image = info?.blur_hash ? generateBlurHashDataUrl(info.blur_hash) : null;
 
   if (image) {
     return { image };

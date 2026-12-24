@@ -44,7 +44,7 @@ export function CustomBackgroundCard({
   const t = useT();
 
   const video = videoCheck(bg.url);
-  const blur = bg.blurHash && !video ? generateBlurHashDataUrl(bg.blurHash, 32, 32) : null;
+  const blur = bg.blurHash && !video ? generateBlurHashDataUrl(bg.blurHash) : null;
 
   return (
     <div
