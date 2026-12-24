@@ -1051,7 +1051,7 @@
       "customisation": "Customisation",
       "data": {
         "backup": {
-          "description": "Save your settings, packs and stats to a file, or load them from one. Importing replaces what's here.",
+          "description": "Save your settings, packs and stats to a file, or load them from one. Importing replaces what's here. You can also import a file from Tabliss, Bonjourr or Renewed Tab.",
           "title": "Backup"
         },
         "reset": {
@@ -1537,6 +1537,9 @@
     "error": "Something went wrong",
     "hidden": "{name} hidden",
     "imported": "Successfully imported",
+    "imported_from": "Imported from {name}",
+    "imported_from_some_one": "Imported from {name}, except {count} widget that Mue doesn't have",
+    "imported_from_some_other": "Imported from {name}, except {count} widgets that Mue doesn't have",
     "installed": "Added to Mue",
     "installed_next_tab": "Added to Mue. You'll see it the next time you open a tab.",
     "last_quote_pack": "Cannot remove the only remaining quote pack",
@@ -1650,7 +1653,7 @@
     },
     "intro": {
       "description": "Set up the basics. You can change them later.",
-      "import_description": "Bring your settings from an exported file",
+      "import_description": "Bring your settings from an exported file. Files from Tabliss, Bonjourr and Renewed Tab work too.",
       "import_title": "Used Mue before?",
       "name_label": "Your name",
       "name_placeholder": "Name",

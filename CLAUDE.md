@@ -89,6 +89,10 @@ Every persisted store is made with `createPersistedStore(name, defaults, { split
 
 `initSettings()` (`lib/settings/init.ts`) loads everything before the first render. A 7.x install (flat keys in `localStorage`) is converted once by `lib/settings/legacy.ts`, which also reads 7.x export files and preset packs. Only 7.x to 8.0 is supported. In the extension the old `localStorage` stays for 30 days (`state:upgradedAt`) in case something went wrong, and tabs opened together take turns, so the upgrade runs once. 7.1.1, 7.6.0 and 7.6.1 all store different keys: check each of them when changing `legacy.ts`.
 
+### Imports from other extensions (`src/features/settings/api/extensions/`)
+
+Import also takes export files from Tabliss and TablissNG, Bonjourr (14 and later) and Renewed Tab. `import-extension.ts` recognises the file, one parser per extension turns it into an `Imported`, and `apply.ts` puts it on the page. It never changes what someone wrote: a widget they have used gets a copy beside it, the widgets that were there are turned off or hidden, and the message offers Undo. Their code is GPL, so write parsers from the format and never copy it.
+
 ### Sync (`src/lib/settings/sync/`)
 
 `state:sync` keeps what this device and `browser.storage.sync` last agreed on. A local value that differs from it hasn't been sent, so a synced value never replaces it.

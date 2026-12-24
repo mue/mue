@@ -17,6 +17,7 @@ import { libraryStore } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import type { QuoteData } from '@/features/quote/api/quote-loader';
 import { quoteState } from '@/features/quote/state';
+import { importFromExtension } from '@/features/settings/api/extensions/import-extension';
 import { postEvent } from '@/features/stats/api/stats';
 import { statsStore } from '@/features/stats/api/store';
 
@@ -64,6 +65,15 @@ async function addLegacyExtras(flat: Record<string, string>) {
 
 export function importSettings(json: string, initial = false) {
   const content = JSON.parse(json) as Record<string, unknown>;
+
+  if (importFromExtension(content)) {
+    if (!initial) {
+      postEvent('tab', 'Settings imported');
+    }
+
+    return;
+  }
+
   const legacy = isLegacyExport(content) ? stringify(content) : null;
   const backup: Backup = legacy ? fromLegacyExport(legacy) : content;
 
