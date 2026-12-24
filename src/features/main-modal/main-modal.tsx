@@ -67,6 +67,10 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
   useEffect(() => preloadPages([Settings, Library, Discover]), []);
 
   useEffect(() => {
+    void import('@/features/marketplace/api/update-packs').then((module) => module.updateDaily());
+  }, []);
+
+  useEffect(() => {
     const trail = visited.current;
 
     if (!link || trail.at(-1) === linkKey) {

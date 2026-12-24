@@ -627,7 +627,13 @@
         "title": "Sort"
       },
       "updated_one": "{count} item updated",
-      "updated_other": "{count} items updated"
+      "updated_other": "{count} items updated",
+      "waiting": {
+        "description": "The new version contacts another site, so Mue asks you first.",
+        "review": "Review",
+        "title_one": "{count} widget has an update to look at",
+        "title_other": "{count} widgets have an update to look at"
+      }
     },
     "live": "Live feed",
     "offline": {

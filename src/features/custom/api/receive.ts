@@ -34,7 +34,7 @@ const itemFields = (pack: MarketplaceItem) => {
   return Object.fromEntries(Object.entries(pack).filter(([key]) => FIELDS.includes(key)));
 };
 
-const sameWidget = (a: MarketplaceItem, b: MarketplaceItem) => {
+export const sameWidget = (a: MarketplaceItem, b: MarketplaceItem) => {
   return JSON.stringify(itemFields(a)) === JSON.stringify(itemFields(b));
 };
 
@@ -50,7 +50,7 @@ export const contactsOf = (pack: MarketplaceItem) => {
   return [...sitesIn(items), ...feedsIn(items)];
 };
 
-const addsSites = (before: MarketplaceItem, after: MarketplaceItem) => {
+export const addsSites = (before: MarketplaceItem, after: MarketplaceItem) => {
   const known = contactsOf(before);
 
   return contactsOf(after).some((site) => !known.includes(site));

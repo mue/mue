@@ -9,6 +9,8 @@ export const appState = createPersistedStore('state:app', {
   librarySort: 'newest',
   libraryView: 'grid',
   recentColours: [] as string[],
+  updatesCheckedAt: 0,
+  updatesWaiting: {} as Record<string, string>,
 });
 
 export const getAppState = () => appState.getState();

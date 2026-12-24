@@ -135,6 +135,8 @@ Removing packs (`removePacks`) returns a function that puts them back with their
 
 Pack settings are a page (`components/pack-settings.tsx`), under wherever it was opened from: `#/library/added/<id>`, `#/settings/background/source/<id>` and `#/discover/item/<id>/settings`. In Discover it covers the frame, which stays loaded underneath.
 
+Installed items update by themselves: when settings open, at most once a day, `api/update-packs.ts` compares `versions.json` from the marketplace (when each item last changed) with `updated_at`, and only fetches what differs. A widget whose new version contacts another site is never updated quietly: it waits in `state:app` (`updatesWaiting`), with a dot beside Library and a row there. Setups are left alone, because updating one would change the page.
+
 ### Photo APIs people add
 
 "Add API" on the photo packs page (`options/photo-api-modal.tsx`) installs a sideloaded pack with `api_provider: 'custom'`. `api/custom-photo-api.ts` finds the photos in whatever the address answers with: an image, or JSON in most shapes. Addresses people enter can hold a key, so photos whose address may hold it are `private`: no copy, share or image proxy, and hidden by a hash.

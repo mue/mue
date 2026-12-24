@@ -39,6 +39,7 @@ import { removePacks, uninstallWithUndo } from '@/features/marketplace/api/unins
 import { updatePacks } from '@/features/marketplace/api/update-packs';
 import { Items } from '@/features/marketplace/components/items';
 import { SideloadFailedModal } from '@/features/marketplace/components/sideload-failed-modal';
+import { useWaitingUpdates } from '@/features/marketplace/hooks/use-waiting-updates';
 import { packId, packName, useInstalled } from '@/features/marketplace/library';
 import { packPath } from '@/features/marketplace/pack-path';
 import { typeKeys, type MarketplaceItem } from '@/features/marketplace/types';
@@ -122,6 +123,8 @@ export function Added() {
   const view = useStore(appState, (state) => (state.libraryView === 'list' ? 'list' : 'grid'));
   const installed = useMemo(() => sorted(library, sort), [library, sort]);
 
+  const waiting = useWaitingUpdates();
+
   const [failure, setFailure] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
@@ -182,11 +185,17 @@ export function Added() {
   };
 
   const checkUpdates = async () => {
-    const count = await updatePacks();
+    try {
+      const { updated, waiting } = await updatePacks();
 
-    toast(
-      count ? t('marketplace.library.updated', { count }) : t('marketplace.library.no_updates'),
-    );
+      if (updated) {
+        toast(t('marketplace.library.updated', { count: updated }));
+      } else if (!waiting) {
+        toast(t('marketplace.library.no_updates'));
+      }
+    } catch {
+      toast(t('marketplace.shelf.failed'));
+    }
   };
 
   const removeAll = () => {
@@ -218,6 +227,21 @@ export function Added() {
           onClick={() => setSetupDialog({ kind: 'link' })}
           icon={<LinkIcon />}
           label={t('setups.link.paste')}
+        />
+      </Row>
+    </Group>
+  );
+
+  const waitingRow = waiting > 0 && (
+    <Group>
+      <Row
+        title={t('marketplace.library.waiting.title', { count: waiting })}
+        description={t('marketplace.library.waiting.description')}
+      >
+        <Button
+          type="primary"
+          onClick={checkUpdates}
+          label={t('marketplace.library.waiting.review')}
         />
       </Row>
     </Group>
@@ -356,6 +380,7 @@ export function Added() {
   return (
     <>
       {header}
+      {waitingRow}
 
       {present.length > 1 ? (
         <Tabs

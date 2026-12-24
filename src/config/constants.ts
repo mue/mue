@@ -5,6 +5,7 @@ export const OPENSTREETMAP_URL = 'https://www.openstreetmap.org';
 export const MARKETPLACE_URL = 'https://muetab.com/marketplace';
 export const MARKETPLACE_DATA_URL = 'https://marketplace-data.muetab.com';
 export const THEMES_URL = `${MARKETPLACE_DATA_URL}/themes.json`;
+export const VERSIONS_URL = `${MARKETPLACE_DATA_URL}/versions.json`;
 export const EMBED_CHECK_URL = 'https://muetab.com/embed-check';
 export const NEWS_FEED_URL = 'https://muetab.com/news-feed';
 export const CHANGELOG_URL = 'https://muetab.com/blog/changelog';

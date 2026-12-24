@@ -100,3 +100,40 @@ test('offers packs when there are none left', async ({ page }) => {
 
   await expect(page.getByText('No quote packs')).toBeVisible();
 });
+
+test('checks for updates once settings open, and waits with one that adds a site', async ({
+  page,
+}) => {
+  const fact = shelf[1]!.item;
+  let checks = 0;
+
+  await openWith(page, { ...ready, offlineMode: 'false' });
+  await expect.poll(() => stored(page, 'state:app')).toBeTruthy();
+
+  await page.route(DATA, (route) => {
+    checks += 1;
+    return route.fulfill({ json: { [fact.id]: '2026-12-20' } });
+  });
+
+  await page.route(`**/marketplace/item/${fact.id}`, (route) => {
+    const recipe = { ...fact.recipe, data: { answer: { url: 'https://other.example.net/' } } };
+
+    return route.fulfill({ json: { data: { ...fact, recipe, updated_at: '2026-12-20' } } });
+  });
+
+  await page.evaluate((item) => {
+    localStorage.setItem('library:installed', JSON.stringify([item]));
+  }, fact);
+
+  await page.reload();
+  await expect(page.locator('.clock')).toBeVisible();
+  expect(checks).toBe(0);
+
+  await page.evaluate(() => (location.hash = '#/library/added'));
+  await expect(page.getByText('1 widget has an update to look at')).toBeVisible();
+  await expect(page.getByRole('dialog')).toHaveCount(1);
+  expect(checks).toBe(1);
+
+  await page.getByRole('button', { name: 'Review' }).click();
+  await expect(page.getByRole('dialog').last()).toContainText('other.example.net');
+});

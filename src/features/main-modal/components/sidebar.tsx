@@ -5,12 +5,15 @@ import { navigate } from 'wouter/use-hash-location';
 import { useT } from '@/lib/i18n';
 
 import { SIDEBAR_GROUPS } from '@/features/main-modal/tab-config';
+import { useWaitingUpdates } from '@/features/marketplace/hooks/use-waiting-updates';
 import { useLibrary } from '@/features/marketplace/library';
 import { postEvent } from '@/features/stats/api/stats';
 
 export function Sidebar({ current }: { current: string }) {
   const t = useT();
   const installed = useLibrary((library) => library.installed.length);
+
+  const waiting = useWaitingUpdates();
 
   const open = (name: string, path: string) => {
     if (name !== current) {
@@ -52,6 +55,14 @@ export function Sidebar({ current }: { current: string }) {
               >
                 <Icon className={cn('shrink-0 text-[17px]', active && 'text-brand-ink')} />
                 <span className="min-w-0 flex-1 truncate max-md:sr-only">{t(label)}</span>
+
+                {name === 'library' && waiting > 0 && (
+                  <span
+                    role="img"
+                    aria-label={t('marketplace.library.waiting.title', { count: waiting })}
+                    className="size-2 shrink-0 rounded-full bg-brand"
+                  />
+                )}
 
                 {name === 'library' && installed > 0 && (
                   <span aria-hidden className="max-md:hidden">
