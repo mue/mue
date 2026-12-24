@@ -206,3 +206,40 @@ test('more photo packs can be searched, and lead to Discover', async ({ page }) 
   await page.getByRole('button', { name: 'Open Discover' }).click();
   await expect(page).toHaveURL(/#\/discover\/photo_packs/);
 });
+
+test('a card in Discover adds its pack, and hears what is in the Library', async ({ page }) => {
+  const istanbul = { id: 'istanbul', name: 'istanbul', display_name: 'Istanbul', type: 'photos' };
+  const photos = [{ photographer: 'Someone', location: 'Istanbul', url: { default: '/x.jpg' } }];
+
+  await page.route('https://muetab.com/marketplace?*', (route) => {
+    return route.fulfill({
+      contentType: 'text/html',
+      body: `<button>Add</button><p></p><script>
+        const tell = (type, payload) => parent.postMessage({ type, payload }, '*');
+        const item = { id: 'istanbul', name: 'istanbul', display_name: 'Istanbul' };
+
+        addEventListener('message', ({ data }) => {
+          if (data.type === 'marketplace:library') {
+            document.querySelector('p').textContent = data.payload.installed.join();
+          }
+        });
+
+        document.querySelector('button').onclick = () => tell('marketplace:item:install', { item });
+        tell('marketplace:ready', null);
+      </script>`,
+    });
+  });
+
+  await openWith(page, { ...ready, offlineMode: 'false' });
+
+  await page.route('**/marketplace/item/istanbul', (route) => {
+    return route.fulfill({ json: { data: { ...istanbul, photos } } });
+  });
+
+  await page.evaluate(() => (location.hash = '#/discover/photo_packs'));
+
+  const frame = page.frameLocator('iframe');
+
+  await frame.getByRole('button', { name: 'Add' }).click();
+  await expect(frame.locator('p')).toContainText('istanbul');
+});

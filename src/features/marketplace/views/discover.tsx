@@ -21,6 +21,7 @@ import { fetchMarketplaceItem } from '@/features/marketplace/api/item';
 import { DiscoverSkeleton } from '@/features/marketplace/components/discover-skeleton';
 import { Lightbox } from '@/features/marketplace/components/lightbox';
 import { PackSettings } from '@/features/marketplace/components/pack-settings';
+import { useAddPack } from '@/features/marketplace/hooks/use-add-pack';
 import { useMarketplaceInstall } from '@/features/marketplace/hooks/use-marketplace-install';
 import {
   findPack,
@@ -126,6 +127,7 @@ const samePage = (from: DeepLink, to: DeepLink) => {
 function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps) {
   const t = useT();
   const { installItem, uninstallItem } = useMarketplaceInstall();
+  const addToLibrary = useAddPack();
   const offline = useOffline();
   const preview = useStore(appState, (state) => state.showWelcome);
 
@@ -197,6 +199,8 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
 
   const openSettings = useEffectEvent(() => navigate(packSettingsPath(path)));
 
+  const addPack = useEffectEvent(addToLibrary);
+
   const claimInitial = useEffectEvent(() => claimEntry(deepLinkData));
 
   useEffect(() => {
@@ -210,6 +214,15 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
   const sendLook = useEffectEvent(() => {
     frame.current?.contentWindow?.postMessage(
       { type: 'marketplace:config', payload: look },
+      MARKETPLACE_URL,
+    );
+  });
+
+  const sendLibrary = useEffectEvent(() => {
+    const installed = getLibrary().installed.flatMap(({ id, name }) => [id, name].filter(Boolean));
+
+    frame.current?.contentWindow?.postMessage(
+      { type: 'marketplace:library', payload: { installed } },
       MARKETPLACE_URL,
     );
   });
@@ -249,6 +262,7 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
         case 'marketplace:ready':
           if (event.source === frame.current?.contentWindow) {
             sendLook();
+            sendLibrary();
             setLoading(false);
           }
 
@@ -261,6 +275,11 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
           }
 
           const id = item.id || item.name;
+
+          if (!item.type) {
+            void addPack(item);
+            break;
+          }
 
           fetchMarketplaceItem(id)
             .then((data) => installItem(data.type, data))
@@ -335,6 +354,10 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
       installed
         .filter((item) => !previous.installed.some((other) => packId(other) === packId(item)))
         .forEach((item) => announce(packId(item), true));
+
+      if (installed !== previous.installed) {
+        sendLibrary();
+      }
     });
 
     window.addEventListener('message', receive);

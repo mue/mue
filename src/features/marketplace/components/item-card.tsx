@@ -1,5 +1,5 @@
 import { IconButton } from '@mue/ui/button';
-import { PackCard, packTitleStyles } from '@mue/ui/pack-card';
+import { packActionStyles, PackCard, packTitleStyles } from '@mue/ui/pack-card';
 import { cn } from 'cn';
 import { FileUpIcon, PlusIcon, SettingsIcon, Trash2Icon } from 'lucide-react';
 
@@ -172,7 +172,7 @@ export function ItemCard({
                 type="button"
                 aria-label={addLabel}
                 onClick={() => onInstall(item)}
-                className="group/add grid size-9 cursor-pointer place-items-center rounded-full border-0 bg-background/90 p-0 text-[18px] text-foreground transition-colors duration-150 hover:text-brand-ink focus-visible:ring-2 focus-visible:ring-ring"
+                className={cn(packActionStyles, 'group/add')}
               >
                 <PlusIcon className="transition-[rotate] duration-300 ease-out-expo group-hover/add:rotate-90 motion-reduce:transition-none" />
               </button>

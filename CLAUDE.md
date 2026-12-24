@@ -234,6 +234,7 @@ Every widget with text can have its own font, colour, background and CSS (`font`
 - The themes page (`sections/themes.tsx`) lists `data/themes.json` from the marketplace, asked for only when that page opens. Choosing one copies its colours into `app.palette`, so nothing is installed and a new tab never asks for it. Discover has the same list as a tab of its own, drawn here rather than in the frame. `discover-skeleton.tsx` has the shapes shown while the frame loads: keep them like the pages on muetab.com
 - `app.widgetColour` is the text colour of widgets on the page (`--page-text`). A widget's own colour wins over it, and cards keep the colour that suits their background. Don't write `text-white` in a widget
 - `use-frame-look.ts` is what embedded muetab.com pages are told about the look, in the `marketplace:config` message and never in their address
+- Discover's cards have the favourite at the top left and + at the top right, like Mue's own. `marketplace:library` tells the frame what is installed, and a `marketplace:item:install` without a `type` comes from a card, so Mue fetches the whole item before adding it
 - "Only the look" in the share dialog makes a setup without widgets, which leaves the layout alone
 
 ### Ready-made looks (`src/features/setups/ready.ts`)
