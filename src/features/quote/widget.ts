@@ -2,7 +2,7 @@ import { QuoteIcon } from 'lucide-react';
 
 import { FREQUENCY_INTERVALS } from '@/lib/frequency-manager';
 
-import { quoteSettings } from '@/features/quote/settings';
+import { quoteSettings, type CustomQuote } from '@/features/quote/settings';
 import { defineWidget } from '@/features/widgets/define';
 
 export const quoteWidget = defineWidget({
@@ -31,4 +31,11 @@ export const quoteWidget = defineWidget({
     frequency: Object.keys(FREQUENCY_INTERVALS),
   },
   lists: { custom: { quote: '', author: '' } },
+  complete: (settings) => {
+    const custom = (settings.custom as Partial<CustomQuote>[])
+      .filter(({ quote }) => quote?.trim())
+      .map(({ quote, author = '' }) => ({ quote, author }));
+
+    return { ...settings, custom, type: custom.length ? settings.type : 'quote_pack' };
+  },
 });

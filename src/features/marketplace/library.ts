@@ -25,9 +25,29 @@ export type Library = ReturnType<typeof libraryStore.getState>;
 
 export const packId = (item: MarketplaceItem) => item.id || item.name;
 
+export function isSamePack(item: MarketplaceItem, input: MarketplaceItem) {
+  if (item.id && input.id) {
+    return item.id === input.id;
+  }
+
+  const sameName = item.type === input.type && item.name === input.name;
+
+  if (input.id) {
+    return sameName && !item.sideload;
+  }
+
+  return sameName && (!item.id || Boolean(item.sideload));
+}
+
 export const packName = (item: MarketplaceItem) => item.display_name || item.name;
 
 export const getLibrary = () => libraryStore.getState();
+
+export function withFreeId(pack: MarketplaceItem): MarketplaceItem {
+  const taken = getLibrary().installed.some((item) => packId(item) === packId(pack));
+
+  return taken && !pack.id ? { ...pack, id: `file-${crypto.randomUUID()}` } : pack;
+}
 
 export const updateLibrary = (changes: Partial<Library>) => libraryStore.setState(changes);
 

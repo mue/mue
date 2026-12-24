@@ -1,6 +1,7 @@
 import type { Settings } from '@/lib/settings';
 
 import { pick, pickLook } from '@/features/setups/api/look';
+import { isShown } from '@/features/widgets/api/items';
 import {
   isPrimary,
   PRIMARY_TYPES,
@@ -43,6 +44,16 @@ const personal = (type: WidgetType, settings: Values) => {
   return pick(settings, keysOf(type, ['content', 'private']));
 };
 
+const placedOf = ({ id, type, position, column, width, height, hidden, settings }: WidgetItem) => ({
+  id,
+  position,
+  column,
+  width,
+  height,
+  hidden,
+  settings: settings && pick(settings, lookKeys(type)),
+});
+
 export function takeSnapshot(state: Settings): Snapshot {
   const { items, controls } = state.widgets;
 
@@ -54,28 +65,58 @@ export function takeSnapshot(state: Settings): Snapshot {
     look: pickLook(state),
     controls,
     sections: Object.fromEntries(sections),
-    items: items.map(({ id, type, position, column, width, height, hidden, settings }) => ({
-      id,
-      position,
-      column,
-      width,
-      height,
-      hidden,
-      settings: settings && pick(settings, lookKeys(type)),
-    })),
+    items: items.map(placedOf),
   };
 }
 
-export function restoreSnapshot(state: Settings, snapshot: Snapshot, added: Added = {}): Settings {
+export const shownIds = (state: Settings) => {
+  return state.widgets.items.filter((item) => isShown(state, item)).map(({ id }) => id);
+};
+
+const addedSince = (state: Settings, shown: string[] | undefined) => {
+  return new Set(shown && shownIds(state).filter((id) => !shown.includes(id)));
+};
+
+export type Changes = { added: Added; shown?: string[] };
+
+export function withAddedSince(before: Snapshot, state: Settings, { shown }: Changes): Snapshot {
+  const since = addedSince(state, shown);
+
+  const items = state.widgets.items.filter(({ id }) => since.has(id));
+  const known = new Set(before.items.map(({ id }) => id));
+  const current = new Map(items.map((item) => [item.id, placedOf(item)]));
+
+  const sections = items
+    .filter(({ settings }) => settings === null)
+    .map(({ type }) => [type, pick(state[type] as Values, lookKeys(type))] as const);
+
+  return {
+    ...before,
+    sections: { ...before.sections, ...Object.fromEntries(sections) },
+    items: [
+      ...before.items.map((item) => current.get(item.id) ?? item),
+      ...[...current.values()].filter(({ id }) => !known.has(id)),
+    ],
+  };
+}
+
+export function restoreSnapshot(
+  state: Settings,
+  snapshot: Snapshot,
+  { added, shown }: Changes,
+): Settings {
   const { items } = state.widgets;
   const known = new Set(snapshot.items.map(({ id }) => id));
+  const since = addedSince(state, shown);
 
   const restored = snapshot.items.flatMap(({ settings, ...placed }) => {
     const item = items.find(({ id }) => id === placed.id);
 
-    return item
-      ? [{ ...item, ...placed, settings: item.settings && { ...item.settings, ...settings } }]
-      : [];
+    if (!item || since.has(item.id)) {
+      return item ? [item] : [];
+    }
+
+    return [{ ...item, ...placed, settings: item.settings && { ...item.settings, ...settings } }];
   });
 
   const isUntouched = ({ id, type, settings }: WidgetItem) => {
@@ -85,12 +126,16 @@ export function restoreSnapshot(state: Settings, snapshot: Snapshot, added: Adde
   };
 
   const others = items
-    .filter((item) => !known.has(item.id) && !isUntouched(item))
-    .map((item) => (item.id in added ? { ...item, hidden: true } : item));
+    .filter((item) => !known.has(item.id))
+    .filter((item) => since.has(item.id) || !isUntouched(item))
+    .map((item) => ({
+      ...item,
+      hidden: item.id in added && !since.has(item.id) ? true : undefined,
+    }));
 
-  const sections = Object.entries(snapshot.sections).map(([type, look]) => {
-    return [type, { ...state[type as PrimaryType], ...look }] as const;
-  });
+  const sections = Object.entries(snapshot.sections)
+    .filter(([type]) => !since.has(type))
+    .map(([type, look]) => [type, { ...state[type as PrimaryType], ...look }] as const);
 
   const { background, ...app } = snapshot.look;
 
@@ -103,9 +148,9 @@ export function restoreSnapshot(state: Settings, snapshot: Snapshot, added: Adde
   };
 }
 
-export type SetupBackup = {
+export type SetupBackup = Changes & {
   setup: string;
   before: Snapshot;
-  added: Added;
   enabled: Record<string, boolean>;
+  packs?: string[];
 };

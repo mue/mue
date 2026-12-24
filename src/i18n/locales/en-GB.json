@@ -5,6 +5,7 @@
       "copied": "Copied",
       "copy": "Copy details",
       "details": "Error details",
+      "leave_setup": "Go back to before this setup",
       "message": "Reloading usually fixes this, and it won't remove anything.",
       "reload": "Reload",
       "report": "Send report",
@@ -369,7 +370,7 @@
       "new_sites": "New in this version",
       "pictures": "Shows pictures from",
       "show_preview": "Show a preview",
-      "sites_note": "These sites see a visit from your browser, the same as when you open them. Mue sends no cookies or personal details.",
+      "sites_note": "Your browser asks these sites directly, and only after you add the widget or show a preview. They see what any site you visit does, such as your IP address, and the options you pick. Nothing goes through Mue.",
       "title": "Add “{name}”?",
       "update": "Update",
       "update_title": "Update “{name}”?"
@@ -1201,7 +1202,7 @@
       "go_back": "Go back",
       "hides": "Hides",
       "kept": "Your notes, links and everything else you’ve written stay. Hidden widgets come back when you add them again.",
-      "left_out": "A widget was left out, because Mue can’t add it from here.",
+      "left_out": "Something was left out, because Mue can’t add it from here.",
       "pack_switch": "Add the packs it uses",
       "shows": "Shows",
       "title": "Use “{name}”?",
@@ -1509,6 +1510,7 @@
     }
   },
   "widgets": {
+    "broken": "This widget couldn’t be shown. Remove it, or right-click it to change its settings.",
     "editor": {
       "all_settings": "All {name} settings",
       "anchor": "Pinned to",

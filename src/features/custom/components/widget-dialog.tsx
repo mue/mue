@@ -12,13 +12,13 @@ import { useT } from '@/lib/i18n';
 import { undoToast } from '@/lib/undo-toast';
 
 import { Photo } from '@/features/background/components/photo';
-import { addRecipe, replacePack } from '@/features/custom/api/packs';
+import { addRecipe, countUses, replacePack } from '@/features/custom/api/packs';
 import { ProblemList } from '@/features/custom/components/problems-dialog';
 import { NamedIcon } from '@/features/custom/components/recipe-icon';
 import { RecipeWidget } from '@/features/custom/components/recipe-widget';
 import { install } from '@/features/marketplace/api/install';
 import { removePacks } from '@/features/marketplace/api/uninstall';
-import { findPack, packId, packName } from '@/features/marketplace/library';
+import { getLibrary, packId, packName } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { Facts } from '@/features/setups/components/facts';
 import { removeWidget } from '@/features/widgets/api/items';
@@ -56,7 +56,7 @@ export function WidgetDialog({ pack, recipe, before, notes = [], toLibrary, onCl
   ].filter(({ value }) => value);
 
   const add = () => {
-    const isNew = !findPack(packId(pack));
+    const isNew = !getLibrary().installed.some((item) => packId(item) === packId(pack));
 
     if (isNew) {
       install('widget', pack, { sideload: pack.sideload });
@@ -78,7 +78,7 @@ export function WidgetDialog({ pack, recipe, before, notes = [], toLibrary, onCl
     undoToast(t('custom.toasts.added', { name }), () => {
       removeWidget(id);
 
-      if (isNew) {
+      if (isNew && countUses([pack]) === 0) {
         removePacks([pack]);
       }
     });

@@ -22,5 +22,6 @@ export const pomodoroWidget = defineWidget({
     autoStart: 'look',
     sound: 'look',
   },
+  ranges: { work: [1, 120], shortBreak: [1, 60], longBreak: [1, 60], rounds: [1, 12] },
   nameOf: ({ name }) => name,
 });

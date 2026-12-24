@@ -1,4 +1,5 @@
 import { IconButton } from '@mue/ui/button';
+import { cn } from 'cn';
 import { XIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 
@@ -16,7 +17,7 @@ export function ModalHeader({ title, onClose }: Props) {
 
   return (
     <div className={modalHeader}>
-      <span className={titleStyle}>{title}</span>
+      <span className={cn(titleStyle, 'min-w-0 wrap-anywhere')}>{title}</span>
 
       <IconButton variant="ghost" size="sm" label={close} onClick={onClose}>
         <XIcon />

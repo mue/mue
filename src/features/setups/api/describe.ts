@@ -3,7 +3,8 @@ import type { Dropped, GroupMember, Setup } from '@mue/widget-kit/setup';
 import type { TranslationKey } from '@/lib/i18n';
 import type { Settings } from '@/lib/settings';
 
-import { applySetup, completeSettings, partsOf, typeOf } from '@/features/setups/api/apply';
+import { applySetup, partsOf } from '@/features/setups/api/apply';
+import { completeSettings, typeOf } from '@/features/setups/api/clean';
 import { pickLook } from '@/features/setups/api/look';
 import { keysOf, same } from '@/features/setups/api/snapshot';
 import { cityName } from '@/features/time/cities';
@@ -34,8 +35,10 @@ function describeEntry(entry: unknown) {
   }
 
   const { name, title, quote, zone, url } = entry as Record<string, string | undefined>;
+  const label = name || title || quote || (zone ? cityName({ zone, name: '' }) : undefined);
+  const site = url && URL.canParse(url) && new URL(url).host.replace(/^www\./, '');
 
-  return name || title || quote || (zone ? cityName({ zone, name: '' }) : url);
+  return label && site && label !== site ? `${label} (${site})` : (label ?? url);
 }
 
 export function describeContent(value: unknown, language: string): string[] {
@@ -96,6 +99,8 @@ export function changesOf(state: Settings, setup: Setup) {
   return { looks, hidden: hidden.map(({ id }) => id) };
 }
 
+const LEFT_OUT = ['unknown-widget', 'recipe', 'unsafe'];
+
 export const leftOut = (dropped: Dropped[] = []) => {
-  return dropped.some(({ reason }) => reason === 'unknown-widget' || reason === 'recipe');
+  return dropped.some(({ reason }) => LEFT_OUT.includes(reason));
 };

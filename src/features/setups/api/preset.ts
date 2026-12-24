@@ -6,6 +6,7 @@ import { buttonSettings, withoutNavbar } from '@/lib/settings/navbar';
 
 import { packId, type Library } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
+import { cleanSetup } from '@/features/setups/api/clean';
 import { setupDefinitions } from '@/features/setups/api/definitions';
 import {
   restoreSnapshot,
@@ -59,7 +60,11 @@ export function setupFromPreset(preset: MarketplaceItem, state: Settings): Setup
 }
 
 export const setupOf = (pack: MarketplaceItem, state: Settings): Setup => {
-  return pack.setup ? readSetup(pack.setup, setupDefinitions).setup : setupFromPreset(pack, state);
+  const setup = pack.setup
+    ? readSetup(pack.setup, setupDefinitions).setup
+    : setupFromPreset(pack, state);
+
+  return cleanSetup(setup).value;
 };
 
 const isBackup = (backup: SetupBackup | Settings): backup is SetupBackup => 'before' in backup;
@@ -103,7 +108,9 @@ function restoreOldBackup(state: Settings, backup: Settings, pack: MarketplaceIt
     widgets: { ...state.widgets, items: [...state.widgets.items, ...lost] },
   };
 
-  return restoreSnapshot(complete, takeSnapshot(old), Object.fromEntries(added) as Added);
+  return restoreSnapshot(complete, takeSnapshot(old), {
+    added: Object.fromEntries(added) as Added,
+  });
 }
 
 export function restoreBackup(
@@ -112,7 +119,7 @@ export function restoreBackup(
   pack: MarketplaceItem | undefined,
 ) {
   return isBackup(backup)
-    ? restoreSnapshot(state, backup.before, backup.added)
+    ? restoreSnapshot(state, backup.before, backup)
     : restoreOldBackup(state, backup, pack);
 }
 

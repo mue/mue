@@ -12,7 +12,7 @@ const mine = {
   notes: 'secret note',
   notesEnabled: 'true',
   quicklinksenabled: 'true',
-  quicklinks: '[{"name":"Hospital","url":"https://hospital.test","key":"1"}]',
+  quicklinks: '[{"name":"Hospital","url":"https://hospital.example.org","key":"1"}]',
 };
 
 const rightClickPage = (page: Page) => {
@@ -60,7 +60,7 @@ test('shares a setup, adds only what is ticked and opens it again', async ({ pag
   const dialog = page.getByRole('dialog');
 
   await expect(dialog).toContainText('Use this setup?');
-  await expect(dialog).toContainText('Hospital');
+  await expect(dialog).toContainText('Hospital (hospital.example.org)');
   await expect(dialog).not.toContainText(/Ada|secret/);
 });
 
@@ -111,4 +111,115 @@ test('adds shared widgets from a pasted link and undoes it', async ({ page }) =>
   await expect(group).toContainText('Exams');
   await page.getByRole('button', { name: 'Undo' }).click();
   await expect(group).toHaveCount(0);
+});
+
+const HOSTILE = {
+  'a quote without text': '1A0Y5NgNBFRamEThCCDUC0LMvUpsX3tCtAFYFtUAEAA',
+  'a link with only an icon': '1A0Y5NgNBFRamEViTEdZYQKQjaAuiqgpY-tcCEQA',
+  'far too many rounds': '1A0Y5NgNBFRamEQX5ucAsVQQqr_HGAdgdQBawvEEBtUC_AAA',
+};
+
+for (const [name, code] of Object.entries(HOSTILE)) {
+  test(`survives a link with ${name}`, async ({ page }) => {
+    await openWith(page, mine, `#/setup/${code}`);
+    await page.getByRole('button', { name: 'Use this setup' }).click();
+    await expect(page.getByText(/Now using/)).toBeVisible();
+    await page.reload();
+
+    await page.evaluate(() => (location.hash = '#/library/added'));
+    await page.locator('#modal').getByRole('button', { name: 'Go back' }).click();
+    await page.evaluate(() => (location.hash = '#/'));
+    await expect(page.locator('#widgets .quicklinkscontainer')).toBeVisible();
+  });
+}
+
+test('never lets a link cover the page or load a local address', async ({ page }) => {
+  const local: string[] = [];
+
+  page.on('request', (request) => {
+    if (request.url().includes('127.0.0.1')) {
+      local.push(request.url());
+    }
+  });
+
+  await openWith(
+    page,
+    mine,
+    '#/setup/1gxvtnJiTqwBsBIEMw2oHqA4j1lSiEwIk9ehaGgDzPphEDh2M4gOhwwCc-hGlCFJOhvCQkwSilQJspBgamesZAKGhlYmJkZl-Mrh9jKXPWgsMdwA',
+  );
+
+  const dialog = page.getByRole('dialog');
+
+  await expect(dialog).toContainText('Something was left out');
+  await dialog.getByRole('button', { name: 'Use this setup' }).click();
+  await expect(page.locator('#widgets iframe')).toHaveCount(0);
+
+  const settings = page.locator('[data-widget="settingsButton"] button');
+
+  await expect(settings).toBeInViewport();
+  await settings.click();
+  await expect(page.locator('#modal')).toBeVisible();
+  expect(local).toEqual([]);
+});
+
+test('shows where links lead and keeps the close button beside a long name', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+
+  await openWith(
+    page,
+    mine,
+    '#/setup/1gxvtkp-XWJqSmFuQVpyckQmsNYEdjZJiYM8uu6Qosyqz5PCSEmC_I7G0oCQpFSiSmlRcnlqUnZRYCipZMJ0FKRZA9R6xLiE1MRCOLozMhkUNuIzApwBWaOBWgTVzYSoryM8F2lVEwDaU3I5FAXomhCuJrQUA',
+  );
+
+  const dialog = page.getByRole('dialog');
+  const box = (await dialog.boundingBox())!;
+  const close = (await dialog.getByRole('button', { name: 'Close' }).boundingBox())!;
+
+  expect(close.x + close.width).toBeLessThanOrEqual(box.x + box.width);
+});
+
+test('shows the rest of the page when one widget is broken', async ({ page }) => {
+  await openWith(page, mine);
+  await expect(page.locator('#widgets .clock')).toBeVisible();
+
+  await page.evaluate(() => {
+    const quote = JSON.parse(localStorage.getItem('settings:quote') ?? '{}') as object;
+
+    localStorage.setItem(
+      'settings:quote',
+      JSON.stringify({ ...quote, type: 'custom', custom: [null] }),
+    );
+  });
+
+  await page.reload();
+  await expect(page.locator('#widgets .clock')).toBeVisible();
+  await expect(page.locator('.criticalError')).toHaveCount(0);
+});
+
+test('offers a way out of a setup after a crash', async ({ page }) => {
+  await openWith(page, mine, `#/setup/${CLASSIC}`);
+  await page.getByRole('button', { name: 'Use this setup' }).click();
+  await expect(page.locator('#widgets .clock')).toContainText(/AM|PM/);
+
+  await page.addInitScript(() => {
+    if (sessionStorage.getItem('crash')) {
+      const listen = window.addEventListener.bind(window) as (...parts: unknown[]) => void;
+
+      window.addEventListener = (type: string, ...rest: unknown[]) => {
+        if (type === 'keydown') {
+          throw new Error('Crashed on purpose');
+        }
+
+        listen(type, ...rest);
+      };
+    }
+  });
+
+  await page.evaluate(() => sessionStorage.setItem('crash', 'true'));
+  await page.reload();
+  await page.getByRole('button', { name: 'Go back to before this setup' }).click();
+  await expect.poll(async () => (await stored(page, 'library:presetBackup')) === null).toBe(true);
+  await page.evaluate(() => sessionStorage.removeItem('crash'));
+  await page.reload();
+  await expect(page.locator('#widgets .quicklinkscontainer')).toBeVisible();
 });

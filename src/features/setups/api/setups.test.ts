@@ -4,13 +4,15 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { getSetting, setSetting, settingsStore, type Settings } from '@/lib/settings';
 import { resetStorage } from '@/lib/storage/persisted';
 
-import { uninstall } from '@/features/marketplace/api/uninstall';
+import { addRecipe } from '@/features/custom/api/packs';
+import { install } from '@/features/marketplace/api/install';
+import { removePacks, uninstall } from '@/features/marketplace/api/uninstall';
 import { getLibrary, updateLibrary } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { setupDefinitions } from '@/features/setups/api/definitions';
 import presets from '@/features/setups/api/fixtures/presets.json';
 import { setupFromPreset, setupOf } from '@/features/setups/api/preset';
-import { startSetup } from '@/features/setups/api/start-setup';
+import { leaveSetup, startSetup } from '@/features/setups/api/start-setup';
 import { setupState } from '@/features/setups/api/state';
 import {
   addWidget,
@@ -238,6 +240,75 @@ describe('going back', () => {
 
     uninstall('study');
     expect(getLibrary().enabled).toMatchObject({ mine: true });
+  });
+});
+
+describe('things added after using a setup', () => {
+  const photos = (id: string) => ({ id, name: id, type: 'photos', photos: [] });
+  const withPhotos: Setup = { v: 1, packs: ['theirs'] };
+
+  it('takes the packs of the setup away again, and puts them back with undo', () => {
+    updateLibrary({ installed: [photos('mine')], enabled: { mine: true } });
+    startSetup(pack(withPhotos), withPhotos, [photos('theirs')]);
+
+    const ids = () => getLibrary().installed.map(({ id }) => id);
+    const undo = uninstall('study');
+
+    expect(ids()).toEqual(['mine']);
+    undo?.();
+    expect(ids().toSorted()).toEqual(['mine', 'study', 'theirs']);
+    expect(getLibrary().enabled).toMatchObject({ mine: false, theirs: true });
+  });
+
+  it('takes the packs away from the message too, but not a pack I added since', () => {
+    const undo = startSetup(pack(withPhotos), withPhotos, [photos('theirs')]);
+
+    install('photos', photos('later'));
+    undo();
+    expect(getLibrary().installed.map(({ id }) => id)).toEqual(['later']);
+  });
+
+  it('keeps showing notes I turned on since', () => {
+    start({ v: 1, widgets: [{ type: 'time', place: 'center' }] });
+    expect(shown()).not.toContain('notes');
+    addWidget('notes');
+    uninstall('study');
+    expect(shown()).toContain('notes');
+    expect(shown()).toContain('greeting');
+  });
+
+  it('keeps showing what I added between two setups', () => {
+    start({ v: 1, widgets: [{ type: 'time', place: 'center' }] }, 'first');
+    addWidget('notes');
+    const copy = duplicateWidget('notes')!;
+
+    start({ v: 1, widgets: [{ type: 'time', place: ['top', 0, 0] }] });
+    expect(shown()).not.toContain(copy);
+
+    uninstall('study');
+    expect(shown()).toEqual(expect.arrayContaining(['notes', copy, 'greeting']));
+  });
+
+  it('puts a setup back after removing everything, whatever was added after it', () => {
+    start(study);
+    const recipe = { id: 'cats', name: 'Cats', type: 'widget', recipe: { v: 1, view: {} } };
+
+    install('widget', recipe);
+    addRecipe('cats');
+    const before = state();
+    const undo = removePacks(getLibrary().installed);
+
+    expect(getSetting('app.theme')).toBe('auto');
+    undo();
+    expect(state()).toEqual(before);
+    expect(getLibrary().presetBackup).not.toBeNull();
+  });
+
+  it('can be left from the page that shows after a crash', () => {
+    start(study);
+    leaveSetup();
+    expect(getSetting('app.theme')).toBe('auto');
+    expect(getLibrary().presetBackup).toBeNull();
   });
 });
 

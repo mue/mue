@@ -7,10 +7,7 @@
     "tab_error": {
       "report": "Send Error Report"
     },
-    "tab_name": "New Tab",
-    "tabs": {
-      "discover": "Marketplace"
-    }
+    "tab_name": "New Tab"
   },
   "background": {
     "settings": {
@@ -116,7 +113,6 @@
     "by": "By {author}",
     "categories": {
       "photo_packs": "Photo Packs",
-      "preset_settings": "Preset Settings",
       "quote_packs": "Quote Packs"
     },
     "library": {

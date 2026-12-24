@@ -1,3 +1,4 @@
+import { publicSiteOf } from '@mue/widget-kit/setup';
 import { NewspaperIcon } from 'lucide-react';
 
 import { newsSettings, type NewsFeed } from '@/features/news/settings';
@@ -17,7 +18,7 @@ export const newsWidget = defineWidget({
   complete: (settings) => ({
     ...settings,
     feeds: (settings.feeds as Partial<NewsFeed>[])
-      .filter(({ url }) => url && URL.canParse(url))
+      .filter(({ url }) => url && publicSiteOf(url))
       .map(({ url, title }) => ({ url, title: title || new URL(url!).hostname })),
   }),
   nameOf: ({ name }) => name,

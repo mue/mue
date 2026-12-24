@@ -3,7 +3,7 @@ import { useStore } from 'zustand';
 
 import { Modal } from '@/components/ui/modal';
 import { useT } from '@/lib/i18n';
-import { setSetupDialog, uiStore } from '@/lib/ui';
+import { closeSetupDialog as close, uiStore } from '@/lib/ui';
 
 import { FindDialog } from '@/features/custom/components/find-dialog';
 import { ProblemsDialog } from '@/features/custom/components/problems-dialog';
@@ -13,8 +13,6 @@ import { LinkDialog, readLink } from '@/features/setups/components/link-dialog';
 import { ShareDialog } from '@/features/setups/components/share-dialog';
 import { UseDialog } from '@/features/setups/components/use-dialog';
 import type { SetupDialog } from '@/features/setups/dialog';
-
-const close = () => setSetupDialog(null);
 
 function Content({ dialog }: { dialog: SetupDialog }) {
   const t = useT();
@@ -59,14 +57,16 @@ export function SetupDialogs() {
   const dialog = useStore(uiStore, (state) => state.setupDialog);
 
   const [last, setLast] = useState(dialog);
+  const [opened, setOpened] = useState(0);
 
   if (dialog && dialog !== last) {
     setLast(dialog);
+    setOpened(opened + 1);
   }
 
   return (
     <Modal open={dialog !== null} onClose={close} title={t(titles[last?.kind ?? 'link'])}>
-      {last && <Content key={last.kind} dialog={last} />}
+      {last && <Content key={opened} dialog={last} />}
     </Modal>
   );
 }

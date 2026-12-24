@@ -13,7 +13,7 @@ type Props = {
 
 export function EmptyState({ icon, title, description, className, children }: Props) {
   return (
-    <div className={cn('grid min-h-[200px] place-items-center p-8', className)}>
+    <div className={cn('box-border grid min-h-[200px] place-items-center p-8', className)}>
       <div className={emptyNewMessage}>
         {icon}
         <span className="text-[15px] font-semibold text-foreground">{title}</span>

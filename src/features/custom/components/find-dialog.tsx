@@ -9,6 +9,7 @@ import { useT } from '@/lib/i18n';
 import { recipeOf } from '@/features/custom/api/recipe';
 import { WidgetDialog } from '@/features/custom/components/widget-dialog';
 import { fetchMarketplaceItem } from '@/features/marketplace/api/item';
+import { packId } from '@/features/marketplace/library';
 
 export function FindDialog({ id, onClose }: { id: string; onClose: () => void }) {
   const t = useT();
@@ -21,7 +22,7 @@ export function FindDialog({ id, onClose }: { id: string; onClose: () => void })
 
   const recipe = recipeOf(data);
 
-  if (data && recipe) {
+  if (data && recipe && packId(data) === id) {
     return <WidgetDialog pack={data} recipe={recipe} toLibrary onClose={onClose} />;
   }
 

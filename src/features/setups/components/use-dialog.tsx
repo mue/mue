@@ -18,6 +18,7 @@ import { getLibrary, packId, packName } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { changesOf, contentOf, leftOut, membersOf, titleOf } from '@/features/setups/api/describe';
 import { setupOf } from '@/features/setups/api/preset';
+import { sitesIn } from '@/features/setups/api/sites';
 import { startSetup } from '@/features/setups/api/start-setup';
 import { Facts } from '@/features/setups/components/facts';
 import { SetupPreview } from '@/features/setups/components/setup-preview';
@@ -84,7 +85,10 @@ export function UseDialog({ pack, setup: given, dropped, onClose }: Props) {
     },
     { label: t('setups.use.hides'), value: list(changes.hidden.map(nameOf)) },
     { label: t('setups.use.changes'), value: list(changes.looks.map((title) => t(title))) },
-    { label: t('setups.use.contacts'), value: list(recipes.sites) },
+    {
+      label: t('setups.use.contacts'),
+      value: list([...recipes.sites, ...sitesIn(setup.widgets ?? [])]),
+    },
   ].filter(({ value }) => value);
 
   const start = () => {

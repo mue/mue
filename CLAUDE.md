@@ -92,8 +92,10 @@ Every persisted store is made with `createPersistedStore(name, defaults, { split
 
 A setup is a look and layout without anything personal. Marketplace items of type `settings`, share links and shared widgets all use the format in [`@mue/widget-kit`](https://github.com/mue/widget-kit) (read its `llms.txt`). Change the format, links or recipes there, not here.
 
+- Everything from a link or the marketplace goes through `api/clean.ts` before it is previewed or used. A widget's `complete` drops list entries that miss something it needs and any address that isn't a public site (`publicSiteOf`), and `ranges` limits its numbers. Give every new list, number or address one of these. What people type themselves is never checked this way
+- `WidgetBoundary` keeps a widget that throws from taking the page down, and the crash page offers to leave the setup
 - `api/apply.ts` applies one. It never writes to anything a person wrote: a widget that brings its own content is always a new copy, and widgets without a place are hidden, never deleted. The settings button always stays
-- `api/start-setup.ts` keeps a snapshot of the look and layout in `library.presetBackup`. `goBack` restores that and keeps everything written since. `api/preset.ts` reduces flat 7.x presets to a setup, and also understands backups made before setups
+- `api/start-setup.ts` keeps a snapshot of the look and layout in `library.presetBackup`. `goBack` restores that, removes the packs the setup brought, and keeps everything written or added since. `api/preset.ts` reduces flat 7.x presets to a setup, and also understands backups made before setups
 - Dialogs open with `setSetupDialog` from `lib/ui.ts` and load on demand: `use`, `add` (shared widgets), `share` and `link`. `#/setup/<code>` (or `#/share/<code>`, which the website uses) opens a link. Nothing is applied without the preview
 - In Chrome and Edge muetab.com can ask the background worker to open that preview (`externally_connectable`, `api/open-from-site.ts`). It can do nothing else
 

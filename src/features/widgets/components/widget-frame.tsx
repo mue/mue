@@ -8,6 +8,7 @@ import { keepsBrowserMenu } from '@/features/widgets/api/browser-menu';
 import { besideButtons, clearOfEdges, placementStyle } from '@/features/widgets/api/geometry';
 import { columnOf, isSide, usePinnedButtons, useShownAsButton } from '@/features/widgets/api/items';
 import { dragOffset } from '@/features/widgets/components/drag-offset';
+import { WidgetBoundary } from '@/features/widgets/components/widget-boundary';
 import { WidgetMenu } from '@/features/widgets/components/widget-menu';
 import { isButton } from '@/features/widgets/definitions';
 import { editorPath } from '@/features/widgets/editor/route';
@@ -32,7 +33,8 @@ export function WidgetFrame({ item, editing, children }: Props) {
   const [moved] = useState(() => seen.has(id));
 
   const grouped = !position && !isSide(columnOf(item));
-  const layer = type !== 'embed' ? 'z-1' : settings?.renderAbove ? 'z-2' : 'z-0';
+  const embedLayer = settings?.renderAbove ? 'z-2' : 'z-0';
+  const layer = type === 'settingsButton' ? 'z-11' : type === 'embed' ? embedLayer : 'z-1';
 
   const edit = () => navigate(editorPath(id));
 
@@ -94,7 +96,7 @@ export function WidgetFrame({ item, editing, children }: Props) {
             } as CSSProperties
           }
         >
-          {children}
+          <WidgetBoundary item={item}>{children}</WidgetBoundary>
         </div>
       </WidgetMenu>
     </WidgetScope>

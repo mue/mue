@@ -1,3 +1,4 @@
+import { publicSiteOf } from '@mue/widget-kit/setup';
 import { AppWindowIcon } from 'lucide-react';
 
 import { defineWidget } from '@/features/widgets/define';
@@ -23,9 +24,14 @@ export const embedWidget = defineWidget({
     name: 'content',
     url: 'content',
     refusedUrl: 'private',
-    renderAbove: 'look',
+    renderAbove: 'private',
     elementId: 'private',
   },
+  complete: (settings) => ({
+    ...settings,
+    url: publicSiteOf(String(settings.url)) ? settings.url : '',
+    renderAbove: false,
+  }),
   nameOf: ({ name }) => name,
   startsEmpty: () => true,
 });

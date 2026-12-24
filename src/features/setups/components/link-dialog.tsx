@@ -1,7 +1,7 @@
 import { Field } from '@mue/ui/field';
 import { Input } from '@mue/ui/input';
 import { readShare, ShareError, type ShareErrorCode } from '@mue/widget-kit/link';
-import { kindOf } from '@mue/widget-kit/setup';
+import { kindOf, type Dropped } from '@mue/widget-kit/setup';
 import { cn } from 'cn';
 import { ArrowRightIcon } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
@@ -12,6 +12,7 @@ import { ModalHeader } from '@/components/ui/modal-header';
 import { useT, type TranslationKey } from '@/lib/i18n';
 import { setSetupDialog } from '@/lib/ui';
 
+import { cleanSetup } from '@/features/setups/api/clean';
 import { setupDefinitions } from '@/features/setups/api/definitions';
 import type { SetupDialog } from '@/features/setups/dialog';
 
@@ -28,11 +29,15 @@ export const shareErrorKey = (error: unknown) => {
   return ERRORS[error instanceof ShareError ? error.code : 'broken'];
 };
 
+const LOST: Dropped = { path: 'widgets', reason: 'unsafe' };
+
 type Result = { dialog: SetupDialog } | { error: TranslationKey };
 
 export function readLink(text: string, unnamed: string): Result {
   try {
-    const { setup, dropped } = readShare(text, setupDefinitions);
+    const read = readShare(text, setupDefinitions);
+    const { value: setup, lost } = cleanSetup(read.setup);
+    const dropped = lost ? [...read.dropped, LOST] : read.dropped;
     const { name, widgets = [] } = setup;
 
     switch (kindOf(setup)) {

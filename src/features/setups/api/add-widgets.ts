@@ -2,7 +2,7 @@ import type { SetupWidget } from '@mue/widget-kit/setup';
 
 import { getSetting, schema, setSetting } from '@/lib/settings';
 
-import { completeSettings, typeOf } from '@/features/setups/api/apply';
+import { cleanWidgets, completeSettings, typeOf } from '@/features/setups/api/clean';
 import { createCopy, stagger } from '@/features/widgets/api/items';
 import { WIDGETS } from '@/features/widgets/definitions';
 import { findSpace } from '@/features/widgets/editor/push';
@@ -38,7 +38,9 @@ function placeOf({ place, ...widget }: SetupWidget) {
   return { position: stagger(anchor ? { anchor, x: x!, y: y! } : (usual ?? FREE)) };
 }
 
-export function addWidgets(widgets: SetupWidget[]) {
+export function addWidgets(given: SetupWidget[]) {
+  const { value: widgets } = cleanWidgets(given);
+
   const added = widgets.flatMap((widget) => {
     const item = createItem(widget, placeOf(widget));
 
