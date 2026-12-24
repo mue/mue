@@ -134,6 +134,8 @@ function write(changes: StoredValues) {
 
 export const flushStorage = () => flush();
 
+export const storageLoaded = () => listening;
+
 export function createPersistedStore<T extends Record<string, unknown>>(
   name: string,
   defaults: T,

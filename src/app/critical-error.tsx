@@ -1,12 +1,13 @@
 import {
   CheckIcon,
   CopyIcon,
+  DownloadIcon,
   LifeBuoyIcon,
   RefreshCwIcon,
   RotateCcwIcon,
   SendIcon,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 
 import logo from '@/assets/icons/mue_about.png';
 import { ResetModal } from '@/components/modals/reset-modal';
@@ -15,6 +16,11 @@ import { Modal } from '@/components/ui/modal';
 import { DISCORD_SERVER, VERSION } from '@/config/constants';
 import { useT } from '@/lib/i18n';
 import { reportError } from '@/lib/report-error';
+import { getSetting } from '@/lib/settings';
+import { storageLoaded } from '@/lib/storage/persisted';
+
+import { exportSettings } from '@/features/settings/api/export';
+import { applyTheme } from '@/features/settings/api/load';
 
 const describe = (error: unknown) => {
   const message = String(error);
@@ -27,11 +33,20 @@ const describe = (error: unknown) => {
 export function CriticalError({ error }: { error: unknown }) {
   const t = useT();
 
+  const [saved, setSaved] = useState(false);
   const [copied, setCopied] = useState(false);
   const [report, setReport] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
   const [resetting, setResetting] = useState(false);
 
   const details = describe(error);
+  const loaded = storageLoaded();
+
+  useLayoutEffect(() => applyTheme(getSetting('app.theme')), []);
+
+  const backUp = () => {
+    exportSettings();
+    setSaved(true);
+  };
 
   const copy = async () => {
     await navigator.clipboard.writeText(details).catch(() => {});
@@ -74,6 +89,14 @@ export function CriticalError({ error }: { error: unknown }) {
             onClick={() => window.location.reload()}
           />
 
+          {loaded && (
+            <Button
+              icon={saved ? <CheckIcon /> : <DownloadIcon />}
+              label={t(`app.critical_error.${saved ? 'saved' : 'save'}`)}
+              onClick={backUp}
+            />
+          )}
+
           <Button
             icon={reported ? <CheckIcon /> : <SendIcon />}
             label={t(`app.critical_error.${reported ? 'sent' : 'report'}`)}
@@ -113,17 +136,19 @@ export function CriticalError({ error }: { error: unknown }) {
           </div>
         </details>
 
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="m-0 min-w-0 flex-1 basis-60 text-[14px] text-pretty text-muted-foreground">
-            {t('app.critical_error.reset')}
-          </p>
+        {loaded && (
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="m-0 min-w-0 flex-1 basis-60 text-[14px] text-pretty text-muted-foreground">
+              {t('app.critical_error.reset')}
+            </p>
 
-          <Button
-            icon={<RotateCcwIcon />}
-            label={t('settings.advanced.data.reset.title')}
-            onClick={() => setResetting(true)}
-          />
-        </div>
+            <Button
+              icon={<RotateCcwIcon />}
+              label={t('settings.advanced.data.reset.title')}
+              onClick={() => setResetting(true)}
+            />
+          </div>
+        )}
       </div>
 
       <Modal

@@ -118,6 +118,12 @@ test('explains a crash and lets people start again', async ({ page }) => {
 
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Mue ran into a problem' })).toBeVisible();
+  await expect(page.locator('body')).toHaveClass(/\bdark\b/);
+
+  const download = page.waitForEvent('download');
+
+  await page.getByRole('button', { name: 'Save backup' }).click();
+  await download;
   await page.getByText('Error details').click();
   await expect(page.getByText(/Broken on purpose/)).toBeVisible();
   await page.getByRole('button', { name: 'Reset Mue' }).click();

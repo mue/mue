@@ -45,7 +45,7 @@ function setStyle(id: string, css: string) {
   style.textContent = css;
 }
 
-function applyTheme(theme: Settings['app']['theme']) {
+export function applyTheme(theme: Settings['app']['theme']) {
   const { classList } = document.body;
   const dark =
     theme === 'dark' ||
