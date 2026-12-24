@@ -131,7 +131,10 @@ test('opens a preview for muetab.com and nothing for anyone else', async () => {
   expect((await opened).url()).toContain(`newtab.html#/setup/${code}`);
 
   await page.goto('https://demo.muetab.com/');
-  expect(await page.evaluate(() => typeof globalThis.chrome?.runtime?.sendMessage)).toBe(
-    'undefined',
-  );
+
+  const reachable = await page.evaluate(() => {
+    return typeof chrome !== 'undefined' && Boolean(chrome.runtime?.sendMessage);
+  });
+
+  expect(reachable).toBe(false);
 });
