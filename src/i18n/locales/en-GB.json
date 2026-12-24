@@ -1174,7 +1174,7 @@
         "editLayout": "Edit layout",
         "favouriteBackground": "Favourite background",
         "favouriteQuote": "Favourite quote",
-        "help": "Show keybinds",
+        "help": "Show keyboard shortcuts",
         "maximise": "Maximise background",
         "newBackground": "New background",
         "newQuote": "New quote",
@@ -1190,11 +1190,11 @@
         "keys": "Shift + right-click",
         "title": "Open the browser’s own menu"
       },
-      "change": "Change keybinds",
+      "change": "Change keyboard shortcuts",
       "clash": "Also used for {name}",
       "enabled": {
         "description": "They only work after you click on the page, and never while you type",
-        "title": "Use keybinds"
+        "title": "Use keyboard shortcuts"
       },
       "quick_links": {
         "description": "Press 1 to 9 for the first nine",
@@ -1203,7 +1203,7 @@
       "recording": "Press keys...",
       "remove": "Remove the key for {name}",
       "summary": "Keys for search, new backgrounds and more",
-      "title": "Keybinds",
+      "title": "Keyboard shortcuts",
       "unset": "Not set"
     },
     "language": {
