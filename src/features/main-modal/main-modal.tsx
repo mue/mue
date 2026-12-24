@@ -18,7 +18,6 @@ import { TabError } from '@/features/main-modal/components/tab-error';
 import { TAB_TYPES } from '@/features/main-modal/tab-config';
 import { WidgetsSection } from '@/features/settings/section-pages';
 import { SettingsLoader } from '@/features/settings/settings-loader';
-import { isEditorPath } from '@/features/widgets/editor/route';
 
 const Settings = lazyPage(() => import('@/features/settings/settings').then((m) => m.default));
 const Library = lazyPage(() =>
@@ -83,7 +82,7 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
 
   useEffect(
     () => () => {
-      if (window.location.hash && !isEditorPath(window.location.hash.slice(1))) {
+      if (window.location.hash === '#/') {
         window.history.replaceState(null, '', window.location.pathname);
       }
     },
