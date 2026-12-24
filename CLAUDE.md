@@ -271,6 +271,8 @@ Pages are built from `Header`, `Group` (a titled card) and `Row` (label on the l
 
 `src/app/modals.tsx` orchestrates the main modal, welcome and preview. Dialogs use `Modal` from `@/components/ui/modal` (Radix Dialog), which needs a `title` for screen readers. The main modal (`features/main-modal`) has one sidebar (`SIDEBAR_GROUPS` in `tab-config.ts`) for the settings sections, Library and Discover (marketplace). Smaller pages are sub-pages of a section (`subPages` in `settings.tsx`, such as `general/language`), and `MOVED_SECTIONS` in `router.ts` keeps old links working. `Header` renders into the bar at the top of the modal, where sub-pages get a back arrow (`parentPath`). Deep-linking via URL hash: `#/settings/general/language`, `#/discover/quote_packs`.
 
+`main-modal/use-kept-focus.ts` keeps the keyboard's place in there: a new page focuses its heading, going back focuses the row that was opened, and when the focused thing is removed the next one gets the focus. Nothing else is needed on a page. `ModalHeader` names its dialog.
+
 ### i18n (`src/lib/i18n/`)
 
 One i18next instance. English (`en-GB.json`) is bundled and is the fallback for every missing string; other locales load on demand. Locale codes are BCP 47 (`en-GB`, `zh-Hant`); `scripts/extension-locales.ts` turns them into the browser's `_locales` folders at build time, translating the manifest description from `app.extension_description`.
