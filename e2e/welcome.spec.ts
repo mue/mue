@@ -25,7 +25,7 @@ test('sets up a name and layout on first run and shows the dashboard after', asy
 
   await expect(tour).toContainText('Everything is a widget');
 
-  const { x, y, width } = (await page.locator('.clock').boundingBox())!;
+  const { x, y, width } = (await page.locator('#widgets .clock').boundingBox())!;
 
   await page.mouse.move(x + width / 2, y + 4);
   await page.waitForTimeout(700);

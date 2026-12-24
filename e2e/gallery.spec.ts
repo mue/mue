@@ -117,7 +117,7 @@ test('asks for no fonts in offline mode, even for the looks', async ({ page }) =
   const requests: string[] = [];
 
   page.on('request', (request) => {
-    if (request.url().includes('fonts.googleapis.com')) {
+    if (new URL(request.url()).hostname === 'fonts.googleapis.com') {
       requests.push(request.url());
     }
   });
