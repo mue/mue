@@ -33,12 +33,22 @@ const WidgetScopeContext = createContext<string | null>(null);
 export const WidgetScope = WidgetScopeContext.Provider;
 export const useWidgetScope = () => useContext(WidgetScopeContext);
 
+type Sample = { type: string; settings: Record<string, unknown> };
+
+const SampleContext = createContext<Sample | null>(null);
+
+export const SampleSettings = SampleContext.Provider;
+
 const copyFor = (state: Settings, path: string, scope: string | null) => {
   return scope === null
     ? undefined
     : state.widgets.items.find(
         ({ id, type, settings }) => id === scope && settings && path.startsWith(`${type}.`),
       );
+};
+
+const readCopy = ({ type, settings }: Sample, path: string) => {
+  return read({ [type]: settings }, path) ?? read(schema, path);
 };
 
 export function readScoped(state: Settings, path: string, scope: string | null) {
@@ -48,7 +58,7 @@ export function readScoped(state: Settings, path: string, scope: string | null) 
     return read(state, path);
   }
 
-  return read({ [copy.type]: copy.settings }, path) ?? read(schema, path);
+  return readCopy(copy as Sample, path);
 }
 
 export const getSetting = <P extends SettingPath>(path: P, scope: string | null = null) => {
@@ -57,8 +67,13 @@ export const getSetting = <P extends SettingPath>(path: P, scope: string | null 
 
 export const useSetting = <P extends SettingPath>(path: P) => {
   const scope = useWidgetScope();
+  const sample = useContext(SampleContext);
 
-  return useStore(settingsStore, (state) => readScoped(state, path, scope)) as PathValue<P>;
+  return useStore(settingsStore, (state) => {
+    return sample && path.startsWith(`${sample.type}.`)
+      ? readCopy(sample, path)
+      : readScoped(state, path, scope);
+  }) as PathValue<P>;
 };
 
 export function setSetting<P extends SettingPath>(

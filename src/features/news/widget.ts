@@ -6,6 +6,7 @@ import { defineWidget } from '@/features/widgets/define';
 export const newsWidget = defineWidget({
   icon: NewspaperIcon,
   title: 'news.settings.title',
+  about: 'news.settings.about',
   category: 'text',
   kind: 'card',
   place: { anchor: 'right', x: 16, y: 0 },

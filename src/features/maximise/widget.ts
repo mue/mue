@@ -6,6 +6,7 @@ import { defineWidget } from '@/features/widgets/define';
 export const maximiseWidget = defineWidget({
   icon: MaximizeIcon,
   title: 'maximise.settings.title',
+  about: 'maximise.settings.about',
   category: 'custom',
   kind: 'button',
   place: { anchor: 'top-right', x: 118, y: 16 },

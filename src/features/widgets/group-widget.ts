@@ -13,6 +13,7 @@ export const groupSettings = {
 export const groupWidget = defineWidget({
   icon: GroupIcon,
   title: 'group.settings.title',
+  about: 'group.settings.about',
   category: 'custom',
   defaults: groupSettings,
   sharing: {

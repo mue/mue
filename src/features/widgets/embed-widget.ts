@@ -13,6 +13,7 @@ export const embedSettings = {
 export const embedWidget = defineWidget({
   icon: AppWindowIcon,
   title: 'embed.settings.title',
+  about: 'embed.settings.about',
   category: 'custom',
   size: { width: 400, height: 300 },
   resizableWidth: true,

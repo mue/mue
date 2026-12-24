@@ -9,6 +9,7 @@ const WORLD_TITLE = 'time.settings.world.title';
 export const timeWidget = defineWidget({
   icon: AlarmClockIcon,
   title: 'time.settings.title',
+  about: 'time.settings.about',
   category: 'time_weather',
   defaults: timeSettings,
   sharing: {
@@ -41,6 +42,7 @@ export const timeWidget = defineWidget({
     world_clock: {
       icon: GlobeIcon,
       title: WORLD_TITLE,
+      about: 'time.settings.world.about',
       category: 'time_weather',
       place: { anchor: 'left', x: 16, y: 0 },
       settings: { type: 'world' },
@@ -53,6 +55,8 @@ export const timeWidget = defineWidget({
 export const dateWidget = defineWidget({
   icon: CalendarDaysIcon,
   title: 'date.settings.title',
+  about: 'date.settings.about',
+  sample: () => ({ dayOfWeek: true }),
   category: 'time_weather',
   defaults: dateSettings,
   sharing: {

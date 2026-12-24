@@ -1,0 +1,48 @@
+import { expect, test, type Page } from '@playwright/test';
+
+import { openWith, ready } from './helpers';
+
+const gallery = (page: Page) => page.locator('#modal');
+const card = (page: Page, name: string) => {
+  return gallery(page)
+    .getByRole('listitem')
+    .filter({ has: page.getByRole('heading', { name, exact: true }) });
+};
+
+const chips = (page: Page) => gallery(page).getByRole('list').first().getByRole('button');
+
+test('adds a widget from its picture and goes to it only when asked', async ({ page }) => {
+  const requests: string[] = [];
+
+  await openWith(page, { ...ready, offlineMode: 'false' });
+  page.on('request', (request) => requests.push(request.url()));
+  await page.goto('/#/settings/widgets');
+
+  await gallery(page).getByRole('radio', { name: 'Links' }).check({ force: true });
+  await expect(card(page, 'Notes')).toHaveCount(0);
+  await gallery(page).getByRole('radio', { name: 'All' }).check({ force: true });
+
+  const notes = card(page, 'Notes');
+
+  await expect(notes).toContainText('A place to jot things down');
+  await expect(notes.locator('.notesContainer textarea')).toHaveValue(/Ring the dentist/);
+
+  await notes.getByRole('button', { name: 'Add Notes' }).click();
+  await expect(notes).toContainText('Added');
+  await expect(gallery(page)).toBeVisible();
+  await expect(page.locator('#widgets [data-widget="notes"]')).toHaveCount(1);
+  await expect(chips(page).filter({ hasText: 'Notes' })).toHaveCount(1);
+  await expect(page.locator('#widgets .notesContainer textarea')).toHaveValue('');
+
+  await card(page, 'News').scrollIntoViewIfNeeded();
+  await expect(card(page, 'News').getByText('Local news').first()).toBeAttached();
+  await expect(card(page, 'Weather').locator('.weather')).toBeAttached();
+  expect(
+    requests.filter((url) => {
+      return !url.includes('localhost') && /news-feed|weather/.test(url);
+    }),
+  ).toEqual([]);
+
+  await notes.getByRole('button', { name: 'Go to it' }).click();
+  await expect(page).toHaveURL(/#\/edit\/notes$/);
+});

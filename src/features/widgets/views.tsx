@@ -35,7 +35,7 @@ const Todo = lazy(() =>
 );
 
 type View = {
-  component: ComponentType | null;
+  component: ComponentType<{ preview?: boolean }> | null;
   menu?: ReactNode;
   options: LazyPage<SectionProps>;
   quick: LazyPage<SectionProps>;

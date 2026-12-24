@@ -1,5 +1,6 @@
 import { buttonStyles } from '@mue/ui/button';
 import { cn } from 'cn';
+import { GlobeIcon } from 'lucide-react';
 
 import { useT } from '@/lib/i18n';
 import { useSetting, useSettingActions } from '@/lib/settings';
@@ -35,7 +36,27 @@ function Refused({ url }: { url: string }) {
   );
 }
 
-export function Embed() {
+function EmbedPreview() {
+  return (
+    <div className="glass flex h-[180px] w-[280px] flex-col overflow-hidden">
+      <div className="flex h-8 items-center gap-1.5 bg-glass-foreground/10 px-3">
+        {[1, 2, 3].map((dot) => (
+          <i key={dot} className="size-2 rounded-full bg-glass-foreground/40" />
+        ))}
+      </div>
+
+      <div className="grid flex-1 place-items-center text-[56px] text-glass-muted">
+        <GlobeIcon strokeWidth={1.25} />
+      </div>
+    </div>
+  );
+}
+
+export function Embed({ preview = false }: { preview?: boolean }) {
+  return preview ? <EmbedPreview /> : <LiveEmbed />;
+}
+
+function LiveEmbed() {
   const name = useSetting('embed.name');
   const url = useSetting('embed.url');
   const refused = useSetting('embed.refusedUrl') === url;

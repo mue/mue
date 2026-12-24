@@ -21,25 +21,28 @@ export type WidgetChoice = {
   icon: LucideIcon;
   recipeIcon?: string;
   title: TranslationKey;
+  about: TranslationKey;
   name?: string;
+  description?: string;
   category: (typeof WIDGET_CATEGORIES)[number];
 };
 
 const CHOICES = WIDGET_TYPES.flatMap((type): WidgetChoice[] => {
-  const { icon, title, category, needsRecipe, variants = {} } = WIDGETS[type];
+  const { icon, title, about, category, needsRecipe, variants = {} } = WIDGETS[type];
 
   if (needsRecipe) {
     return [];
   }
 
   return [
-    { id: type, type, icon, title, category },
+    { id: type, type, icon, title, about, category },
     ...Object.entries(variants).map(([id, variant]) => ({
       id,
       type,
       variant: id,
       icon: variant.icon,
       title: variant.title,
+      about: variant.about,
       category: variant.category,
     })),
   ];
@@ -57,7 +60,9 @@ const recipeChoice = (pack: MarketplaceItem): WidgetChoice => ({
   icon: WIDGETS.custom.icon,
   recipeIcon: pack.icon,
   title: WIDGETS.custom.title,
+  about: WIDGETS.custom.about,
   name: packName(pack),
+  description: pack.description,
   category: WIDGETS.custom.category,
 });
 

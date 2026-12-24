@@ -43,7 +43,38 @@ const openMenu = (event: KeyboardEvent<HTMLElement>) => {
   );
 };
 
-export function Quote() {
+const holder =
+  'quotediv flex flex-col items-center gap-2.5 in-data-[column=left]:items-start in-data-[column=right]:items-end animate-in fade-in duration-1000 data-[hidden=true]:hidden';
+
+const line =
+  'quote block rounded-[4px] outline-offset-4 focus-visible:outline-2! focus-visible:outline-white! max-w-[45vw] max-sm:max-w-[85vw] cursor-[initial] text-[0.8em] font-bold text-white in-data-sized:max-w-none select-none [text-shadow:0_0_10px_rgb(0_0_0/30%)]';
+
+function QuotePreview() {
+  const [quote] = useSetting('quote.custom');
+  const legacy = useSetting('app.widgetStyle') === 'legacy';
+
+  if (!quote) {
+    return null;
+  }
+
+  return (
+    <div className={holder} style={{ fontSize: '1.2em' }}>
+      <span className={line}>{quote.quote}</span>
+
+      {legacy ? (
+        <AuthorInfoLegacy quote={quote} />
+      ) : (
+        <AuthorInfo quote={quote} loading={false} open={false} onOpenChange={() => {}} />
+      )}
+    </div>
+  );
+}
+
+export function Quote({ preview = false }: { preview?: boolean }) {
+  return preview ? <QuotePreview /> : <LiveQuote />;
+}
+
+function LiveQuote() {
   const t = useT();
   const scope = useWidgetScope();
 
@@ -115,11 +146,7 @@ export function Quote() {
   }
 
   return (
-    <div
-      className="quotediv flex flex-col items-center gap-2.5 in-data-[column=left]:items-start in-data-[column=right]:items-end animate-in fade-in duration-1000 data-[hidden=true]:hidden"
-      data-hidden={!enabled}
-      style={{ fontSize: `${1.2 * (zoom / 100)}em` }}
-    >
+    <div className={holder} data-hidden={!enabled} style={{ fontSize: `${1.2 * (zoom / 100)}em` }}>
       <Modal open={sharing} onClose={() => setSharedQuote(null)} title={t('quote.widget.share')}>
         <ShareModal data={quoteText(quote)} modalClose={() => setSharedQuote(null)} />
       </Modal>
@@ -129,7 +156,7 @@ export function Quote() {
         tabIndex={0}
         aria-haspopup="menu"
         onKeyDown={openMenu}
-        className="quote block rounded-[4px] outline-offset-4 focus-visible:outline-2! focus-visible:outline-white! max-w-[45vw] max-sm:max-w-[85vw] cursor-[initial] text-[0.8em] font-bold text-white in-data-sized:max-w-none select-none [text-shadow:0_0_10px_rgb(0_0_0/30%)]"
+        className={line}
         style={{ ['--shadow-shift' as string]: '0.125rem' }}
       >
         {quote.quote}

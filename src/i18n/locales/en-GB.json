@@ -297,6 +297,7 @@
   },
   "countdown": {
     "settings": {
+      "about": "Days until something",
       "after": {
         "options": {
           "count": "Count up",
@@ -355,6 +356,7 @@
       "about": "About this widget",
       "no_sites": "It works without the internet",
       "sites": "It gets its information from {sites}",
+      "summary": "A widget from the marketplace",
       "title": "Custom widget"
     },
     "toasts": {
@@ -376,6 +378,7 @@
   },
   "date": {
     "settings": {
+      "about": "Today's date",
       "day_of_week": "Day of week",
       "display": {},
       "long_format": "Long format",
@@ -406,6 +409,7 @@
   },
   "embed": {
     "settings": {
+      "about": "Another website on your page",
       "check": "Check this site",
       "check_hint": "Mue checks the address you enter to see if the site can be shown. It is not stored.",
       "checking": "Checking that this site can be shown…",
@@ -425,6 +429,7 @@
   },
   "greeting": {
     "settings": {
+      "about": "Says hello, and knows special days",
       "birthday": {
         "age": "Birthday age",
         "date": "Birthday date",
@@ -459,6 +464,7 @@
   },
   "group": {
     "settings": {
+      "about": "Keeps widgets together",
       "background": {
         "colour": "Colour",
         "glass": "Glass",
@@ -553,11 +559,13 @@
   },
   "maximise": {
     "settings": {
+      "about": "Hides everything but the photo",
       "title": "Maximise"
     }
   },
   "message": {
     "settings": {
+      "about": "Your own words",
       "add": "Add message",
       "content": "Message content",
       "empty": {
@@ -565,11 +573,13 @@
         "title": "No messages"
       },
       "messages": "Messages",
+      "sample": "Be kind to yourself",
       "title": "Message"
     }
   },
   "news": {
     "settings": {
+      "about": "Headlines from sites you pick",
       "add": {
         "checking": "Checking…",
         "description": "Paste the address of a news site or an RSS feed",
@@ -581,6 +591,11 @@
       "images": {
         "description": "Pictures load straight from the news sites, so they can see that you opened a tab",
         "title": "Show pictures"
+      },
+      "sample": {
+        "first": "Storm expected to clear by the weekend",
+        "second": "New park opens beside the river",
+        "source": "Local news"
       },
       "sources": {
         "description": "Mue reads feeds through muetab.com, because most news sites only allow that. Which ones you pick is not stored there.",
@@ -597,6 +612,8 @@
   },
   "notes": {
     "settings": {
+      "about": "A place to jot things down",
+      "sample": "Ring the dentist\nBuy tape",
       "title": "Notes"
     },
     "widget": {
@@ -608,6 +625,7 @@
   },
   "pomodoro": {
     "settings": {
+      "about": "A focus timer with breaks",
       "auto_start": {
         "description": "Start the next break or focus session without pressing start",
         "title": "Carry on automatically"
@@ -654,6 +672,7 @@
       "title": "Icon type"
     },
     "settings": {
+      "about": "Your favourite sites",
       "add_link": "Add link",
       "app_links": {
         "description_one": "Apps is now part of quick links. Add your {count} saved link to this widget.",
@@ -776,6 +795,7 @@
   },
   "quote": {
     "settings": {
+      "about": "A new quote as often as you like",
       "add": "Add quote",
       "author": "Author",
       "author_details": "Author details",
@@ -795,6 +815,10 @@
       "installed_packs": "Your quote packs",
       "quote_count_one": "{count} quote",
       "quote_count_other": "{count} quotes",
+      "sample": {
+        "author": "Robert Frost",
+        "text": "The best way out is always through."
+      },
       "source": {
         "description": "Choose where to get quotes from"
       },
@@ -829,6 +853,7 @@
   },
   "refresh": {
     "settings": {
+      "about": "A new photo, quote or page",
       "description": "Choose what is refreshed when you click the refresh button",
       "options": {
         "page": "Page"
@@ -844,6 +869,7 @@
   },
   "search": {
     "settings": {
+      "about": "Search the web",
       "chrome_policy": {
         "description": "In version 7.2, the ability to choose your search engine within Mue was removed to comply with new Chrome Web Store guidelines. Mue now uses your browser's default search engine. You can change this in Chrome Settings.",
         "title": "Search engine selection removed"
@@ -1251,6 +1277,7 @@
   },
   "time": {
     "settings": {
+      "about": "The time, digital or analogue",
       "analogue": {
         "description": "Change how the analogue clock looks",
         "hour_hand": "Hours hand",
@@ -1288,6 +1315,7 @@
         "title": "Vertical clock"
       },
       "world": {
+        "about": "The time in other cities",
         "add": "Add a city",
         "cities": "Cities",
         "city_name": "Name for {city}",
@@ -1345,6 +1373,12 @@
   },
   "todo": {
     "settings": {
+      "about": "A list you can tick off",
+      "sample": {
+        "first": "Book the train",
+        "second": "Wrap presents",
+        "third": "Water the plants"
+      },
       "title": "Todo"
     },
     "widget": {
@@ -1360,6 +1394,7 @@
   },
   "weather": {
     "settings": {
+      "about": "The weather where you are",
       "custom_settings": "Custom settings",
       "extra_info": {
         "atmospheric_pressure": "Atmospheric pressure",
@@ -1472,18 +1507,24 @@
       "width": "Width"
     },
     "settings": {
+      "about_settings_button": "Opens settings",
       "add": "Add a widget",
-      "categories": {
-        "custom": "Custom",
-        "search_links": "Search and links",
-        "text": "Text",
-        "time_weather": "Time and weather"
-      },
-      "description": "Everything on your new tab page. Use Edit layout to move or reorder widgets.",
+      "add_name": "Add {name}",
+      "added": "Added",
+      "discover": "More in Discover",
       "duplicate": "Duplicate",
+      "edit_page": "Edit on the page",
       "empty": {
         "description": "Add one below to get started",
         "title": "No widgets on your page"
+      },
+      "fewer": "Show fewer",
+      "filters": {
+        "all": "All",
+        "custom": "More",
+        "search_links": "Links",
+        "text": "Text",
+        "time_weather": "Time"
       },
       "hover": "Only display on hover",
       "layouts": {
@@ -1497,11 +1538,13 @@
           "spread": "Spread out"
         },
         "reset": "Reset layout",
-        "title": "Layout ideas",
+        "title": "Start from a layout",
         "was_reset": "Layout reset"
       },
+      "more_chips": "{count} more",
       "on_page": "On your page",
       "rename": "Rename",
+      "show": "Go to it",
       "title": "Widgets"
     }
   }

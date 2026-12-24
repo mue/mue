@@ -83,6 +83,14 @@ export function Widgets() {
     return () => clearTimeout(timer);
   }, [placing]);
 
+  const selectedType = shown.find(({ id }) => id === selected)?.type;
+
+  useEffect(() => {
+    if (selectedType) {
+      void VIEWS[selectedType].quick.preload();
+    }
+  }, [selectedType]);
+
   const renderWidget = (item: WidgetItem) => {
     if (item.type === 'group') {
       const members = inColumn(shown, item.id);

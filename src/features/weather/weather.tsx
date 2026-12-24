@@ -12,12 +12,31 @@ import {
   resolveLocation,
   temperatureSymbol,
   WEATHER_LEVELS,
+  type WeatherResult,
 } from '@/features/weather/api/weather';
 import { Expanded } from '@/features/weather/components/expanded';
 import { WeatherIcon } from '@/features/weather/components/weather-icon';
 import { WeatherSkeleton } from '@/features/weather/components/weather-skeleton';
 
-function WeatherWidget() {
+const SAMPLE: WeatherResult = {
+  status: 'ok',
+  data: {
+    icon: '02d',
+    description: '',
+    temp: 284,
+    temp_min: 280,
+    temp_max: 286,
+    feels_like: 282,
+    humidity: 70,
+    wind_speed: 3,
+    wind_degrees: 90,
+    cloudiness: 20,
+    visibility: 10000,
+    pressure: 1015,
+  },
+};
+
+function WeatherWidget({ preview = false }: { preview?: boolean }) {
   const t = useT();
   const language = useLanguage();
   const locale = useNumberLocale();
@@ -31,12 +50,15 @@ function WeatherWidget() {
   const zoom = useSetting('weather.zoom');
   const style = { zoom: zoom / 100 };
 
-  const { data: value } = useQuery({
+  const { data = null } = useQuery({
+    enabled: !preview,
     queryKey: ['weather', location],
     queryFn: ({ signal }) => fetchWeather(location, signal),
     staleTime: 5 * 60 * 1000,
     refetchInterval: 15 * 60 * 1000,
   });
+
+  const value = preview ? SAMPLE : data;
 
   if (!value) {
     return <WeatherSkeleton type={type} style={style} />;

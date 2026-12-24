@@ -1,7 +1,7 @@
 import type { Sharing } from '@mue/widget-kit/setup';
 import type { LucideIcon } from 'lucide-react';
 
-import type { TranslationKey } from '@/lib/i18n';
+import type { Translate, TranslationKey } from '@/lib/i18n';
 
 import type { Position } from '@/features/widgets/settings';
 
@@ -12,6 +12,7 @@ type Values = Record<string, unknown>;
 type Choice = {
   icon: LucideIcon;
   title: TranslationKey;
+  about: TranslationKey;
   category: (typeof WIDGET_CATEGORIES)[number];
 };
 
@@ -32,6 +33,7 @@ export type Definition = Choice & {
   lists?: Values;
   variants?: Record<string, Variant>;
   nameOf?: (settings: Values) => unknown;
+  sample?: (t: Translate) => Values;
   titleOf?: (settings: Values) => TranslationKey;
   complete?: (settings: Values) => Values;
   startsEmpty?: (settings: Values) => boolean;

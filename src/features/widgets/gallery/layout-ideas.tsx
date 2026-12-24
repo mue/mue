@@ -1,10 +1,9 @@
 import { cn } from 'cn';
-import { RotateCcwIcon } from 'lucide-react';
-import type { CSSProperties } from 'react';
+import { ChevronDownIcon, LayoutTemplateIcon, RotateCcwIcon } from 'lucide-react';
+import { useId, useState, type CSSProperties } from 'react';
 import { toast } from 'sonner';
 
 import { panel } from '@/components/classes';
-import { Group } from '@/components/settings/group';
 import { Button } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
 
@@ -73,6 +72,9 @@ function LayoutSketch({ name }: { name: LayoutName }) {
 
 export function LayoutIdeas() {
   const t = useT();
+  const id = useId();
+
+  const [open, setOpen] = useState(false);
 
   const change = (message: string, action: () => () => void) => {
     const undo = widgetUndo.run(action);
@@ -80,34 +82,56 @@ export function LayoutIdeas() {
     toast(message, { action: { label: t('widgets.editor.undo'), onClick: undo } });
   };
 
+  const title = t('widgets.settings.layouts.title');
+
   return (
-    <section className="flex flex-col gap-2.5">
-      <Group
-        title={t('widgets.settings.layouts.title')}
-        description={t('widgets.settings.layouts.description')}
-        action={
+    <section className={panel}>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen(!open)}
+        className="flex min-h-15 w-full cursor-pointer items-center gap-4 rounded-[12px] border-0 bg-transparent px-4 py-2.5 text-start text-foreground transition-colors duration-150 [font-family:inherit] hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        <LayoutTemplateIcon className="w-5 shrink-0 text-[18px] text-muted-foreground" />
+        <span className="flex-1 text-[14px] font-medium">{title}</span>
+
+        <ChevronDownIcon
+          className={cn(
+            'shrink-0 text-[18px] text-muted-foreground transition-transform duration-200 motion-reduce:transition-none',
+            open && 'rotate-180',
+          )}
+        />
+      </button>
+
+      <div id={id} hidden={!open} className="p-2 pt-0">
+        <div className="flex items-center justify-between gap-4 px-2 pb-2">
+          <p className="m-0 text-[13px]! text-pretty text-muted-foreground">
+            {t('widgets.settings.layouts.description')}
+          </p>
+
           <Button
             onClick={() => change(t('widgets.settings.layouts.was_reset'), resetLayout)}
             icon={<RotateCcwIcon />}
             label={t('widgets.settings.layouts.reset')}
           />
-        }
-      />
+        </div>
 
-      <div className={cn(panel, 'grid grid-cols-5 gap-1 p-2 max-md:grid-cols-2')}>
-        {LAYOUT_NAMES.map((name) => (
-          <button
-            key={name}
-            type="button"
-            onClick={() => {
-              change(t('widgets.settings.layouts.applied'), () => applyLayout(name));
-            }}
-            className="flex cursor-pointer flex-col gap-2 rounded-[10px] border-0 bg-transparent p-2 text-center text-[13px] font-medium text-foreground transition-colors duration-150 [font-family:inherit] hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <LayoutSketch name={name} />
-            {t(`widgets.settings.layouts.options.${name}`)}
-          </button>
-        ))}
+        <div className="grid grid-cols-5 gap-1 max-md:grid-cols-2">
+          {LAYOUT_NAMES.map((name) => (
+            <button
+              key={name}
+              type="button"
+              onClick={() => {
+                change(t('widgets.settings.layouts.applied'), () => applyLayout(name));
+              }}
+              className="flex cursor-pointer flex-col gap-2 rounded-[10px] border-0 bg-transparent p-2 text-center text-[13px] font-medium text-foreground transition-colors duration-150 [font-family:inherit] hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <LayoutSketch name={name} />
+              {t(`widgets.settings.layouts.options.${name}`)}
+            </button>
+          ))}
+        </div>
       </div>
     </section>
   );

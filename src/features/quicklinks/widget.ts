@@ -8,6 +8,16 @@ import { defineWidget } from '@/features/widgets/define';
 export const quicklinksWidget = defineWidget({
   icon: LinkIcon,
   title: 'quicklinks.settings.title',
+  about: 'quicklinks.settings.about',
+  sample: () => ({
+    zoom: 130,
+    links: ['Mail', 'Books', 'Recipes', 'Football'].map((name) => ({
+      key: name,
+      name,
+      url: 'https://example.com',
+      iconType: 'letter',
+    })),
+  }),
   category: 'search_links',
   resizableWidth: true,
   defaults: quicklinksSettings,

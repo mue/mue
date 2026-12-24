@@ -8,6 +8,10 @@ import { defineWidget } from '@/features/widgets/define';
 export const quoteWidget = defineWidget({
   icon: QuoteIcon,
   title: 'quote.settings.title',
+  about: 'quote.settings.about',
+  sample: (t) => ({
+    custom: [{ quote: t('quote.settings.sample.text'), author: t('quote.settings.sample.author') }],
+  }),
   category: 'text',
   resizableWidth: true,
   defaults: quoteSettings,

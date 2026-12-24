@@ -6,6 +6,7 @@ import { defineWidget } from '@/features/widgets/define';
 export const countdownWidget = defineWidget({
   icon: HourglassIcon,
   title: 'countdown.settings.title',
+  about: 'countdown.settings.about',
   category: 'time_weather',
   kind: 'card',
   place: { anchor: 'left', x: 16, y: 0 },

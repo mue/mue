@@ -9,8 +9,11 @@ import { useSetting, useWidgetScope } from '@/lib/settings';
 import { timeAgo } from '@/utils/units';
 
 import { pickHeadlines, useFeeds, type Headline } from '@/features/news/api/feeds';
+import type { NewsFeed } from '@/features/news/settings';
 import { WidgetCard } from '@/features/widgets/components/widget-card';
 import { editorPath } from '@/features/widgets/editor/route';
+
+const NO_FEEDS: NewsFeed[] = [];
 
 type RowProps = { story: Headline; now: number; images: boolean };
 
@@ -56,21 +59,33 @@ function HeadlineRow({ story, now, images }: RowProps) {
   );
 }
 
-export function News() {
+type Props = { preview?: boolean };
+
+export function News({ preview = false }: Props) {
   const t = useT();
   const id = useWidgetScope();
   const zoom = useSetting('news.zoom');
-  const sources = useSetting('news.feeds');
+  const chosen = useSetting('news.feeds');
   const count = useSetting('news.count');
   const images = useSetting('news.images');
   const now = useAlignedNow(60_000).getTime();
 
+  const sources = preview ? NO_FEEDS : chosen;
+
   const { feeds, loading, fetching, refresh, offline } = useFeeds(sources);
 
-  const headlines = pickHeadlines(
-    sources.map(({ title }, index) => ({ source: title, stories: feeds[index] ?? [] })),
-    count,
-  );
+  const headlines = preview
+    ? (['first', 'second'] as const).map((key) => ({
+        title: t(`news.settings.sample.${key}`),
+        source: t('news.settings.sample.source'),
+        link: `#${key}`,
+        time: now - 3_600_000,
+        image: null,
+      }))
+    : pickHeadlines(
+        sources.map(({ title }, index) => ({ source: title, stories: feeds[index] ?? [] })),
+        count,
+      );
 
   const message = 'flex flex-col items-center gap-3 px-4 pt-2 pb-5 text-center text-glass-muted';
 

@@ -7,6 +7,7 @@ import { defineWidget } from '@/features/widgets/define';
 export const refreshWidget = defineWidget({
   icon: RefreshCwIcon,
   title: 'refresh.settings.title',
+  about: 'refresh.settings.about',
   category: 'custom',
   kind: 'button',
   place: { anchor: 'top-right', x: 67, y: 16 },
