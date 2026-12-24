@@ -1108,10 +1108,10 @@
         "title": "Settings"
       },
       "style": {
-        "description": "Choose between the modern look and the one from before 7.0",
+        "description": "Show widgets on cards, or straight on the background",
         "options": {
-          "legacy": "Legacy",
-          "new": "New"
+          "legacy": "Plain",
+          "new": "Cards"
         },
         "title": "Style"
       },
