@@ -165,7 +165,7 @@ export type PanelSpot = {
   maxHeight: number;
 };
 
-const LEAST_PANEL_HEIGHT = 200;
+const LEAST_PANEL_HEIGHT = 160;
 
 export function placePanel(rect: Rect, size: Size, area: Rect): PanelSpot {
   const width = Math.min(size.width, area.width);
