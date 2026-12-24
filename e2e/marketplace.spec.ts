@@ -63,7 +63,9 @@ test('adds a marketplace widget where Mue’s own are, without a question when i
 
 test('names the sites first when a widget has any, and stays in the list', async ({ page }) => {
   const asked = await open(page, '#/settings/widgets/add');
-  const card = page.getByRole('listitem').filter({ hasText: 'Something to know.' });
+  const card = page
+    .getByRole('listitem')
+    .filter({ has: page.getByRole('heading', { name: 'Fact', exact: true }) });
 
   await card.getByRole('button').click();
 
