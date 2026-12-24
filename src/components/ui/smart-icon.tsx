@@ -4,6 +4,7 @@ import { useState } from 'react';
 
 import { forgetIcon, iconQuery, originOf } from '@/features/quicklinks/api/find-icon';
 import { IconService } from '@/features/quicklinks/api/icon-service';
+import { readableOn } from '@/features/settings/api/contrast';
 
 type IconItem = {
   name: string;
@@ -23,15 +24,12 @@ function Letter({ name, size, className }: Omit<PictureProps, 'url'>) {
 
   return (
     <div
-      className={cn(
-        base,
-        'flex rounded-full leading-none font-semibold text-white uppercase',
-        className,
-      )}
+      className={cn(base, 'flex rounded-full leading-none font-semibold uppercase', className)}
       style={{
         width: size,
         height: size,
         backgroundColor: avatar.backgroundColor,
+        color: readableOn(avatar.backgroundColor),
         fontSize: size * 0.5,
       }}
     >

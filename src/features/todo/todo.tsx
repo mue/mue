@@ -103,7 +103,7 @@ function TodoCard() {
                   )}
                 />
                 {t('todo.widget.completed')}
-                <span className="tabular-nums opacity-70">{completed.length}</span>
+                <span className="tabular-nums">{completed.length}</span>
               </button>
 
               <GlassAction

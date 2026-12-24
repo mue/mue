@@ -71,7 +71,7 @@ function QuickLink({
     return (
       <a
         {...props}
-        className="quickLinksMetro glass flex min-w-[100px] flex-col items-center gap-2.5 px-10 py-5 text-left no-underline transition-all duration-800 hover:bg-glass-button-hover! [&_img]:w-auto [&_img]:self-center"
+        className="quickLinksMetro glass flex min-w-[100px] flex-col items-center gap-2.5 px-10 py-5 text-left no-underline transition-all duration-800 glass-hover [&_img]:w-auto [&_img]:self-center"
       >
         <SmartIcon item={item} size={size} />
         <span data-part="name" className="subtitle text-glass-muted">
@@ -86,7 +86,7 @@ function QuickLink({
       <a
         {...props}
         className={cn(
-          'quickLinksTile glass box-border flex flex-col items-center justify-center gap-1.5 p-2 text-center no-underline transition-colors duration-200 hover:bg-glass-button-hover! focus-visible:ring-2 focus-visible:ring-current',
+          'quickLinksTile glass box-border flex flex-col items-center justify-center gap-1.5 p-2 text-center no-underline transition-colors duration-200 glass-hover focus-visible:ring-2 focus-visible:ring-current',
           style === 'hexagon' &&
             'rounded-none! [clip-path:polygon(50%_0,100%_25%,100%_75%,50%_100%,0_75%,0_25%)]',
         )}
@@ -109,7 +109,7 @@ function QuickLink({
       <div className="flex items-start justify-center">
         <a
           {...props}
-          className="quickLinksCard group group/link flex flex-col items-center justify-start gap-1.5 rounded-[12px] p-[5px] no-underline transition-all duration-200 hover:bg-white/20"
+          className="quickLinksCard group group/link flex flex-col items-center justify-start gap-1.5 rounded-[12px] p-[5px] text-inherit no-underline transition-all duration-200 hover:bg-white/20"
         >
           <div>
             {' '}
@@ -122,7 +122,7 @@ function QuickLink({
 
           <span
             data-part="name"
-            className="line-clamp-2 max-w-[76px] overflow-hidden text-center leading-[1.2] text-ellipsis break-words text-glass-foreground [text-shadow:0_0_10px_rgb(0_0_0/30%)]"
+            className="line-clamp-2 max-w-[76px] overflow-hidden text-center leading-[1.2] text-ellipsis break-words text-inherit [text-shadow:0_0_10px_rgb(0_0_0/30%)]"
           >
             {item.name}
           </span>

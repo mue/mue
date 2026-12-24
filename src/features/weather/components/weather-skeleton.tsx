@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 
 const pulse =
-  'size-full animate-[skeleton-pulse_0.8s_ease-in-out_infinite] bg-[linear-gradient(-90deg,#efefef_0%,#ccc_50%,#efefef_100%)] bg-size-[400%_400%] dark:bg-[linear-gradient(-90deg,#000_0%,rgb(83_83_83)_50%,#000_100%)]';
+  'size-full animate-[skeleton-pulse_0.8s_ease-in-out_infinite] bg-[linear-gradient(-90deg,color-mix(in_srgb,var(--glass-foreground)_8%,transparent)_0%,color-mix(in_srgb,var(--glass-foreground)_24%,transparent)_50%,color-mix(in_srgb,var(--glass-foreground)_8%,transparent)_100%)] bg-size-[400%_400%]';
 
 const block = `${pulse} text-transparent`;
 const small = `subtitle ${pulse} mb-[5px] text-[14px] text-transparent`;
@@ -36,7 +36,7 @@ export function WeatherSkeleton({ type, style }: { type: number; style: CSSPrope
       </div>
 
       {type >= 3 && (
-        <div className="border-t border-glass-button-hover px-[25px] pb-[25px] text-left">
+        <div className="border-t border-glass-foreground/12 px-[25px] pb-[25px] text-left">
           <span className={small}>extra information</span>
 
           <div className="grid grid-cols-2 gap-2.5 pt-2.5 text-[18px]">

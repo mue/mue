@@ -71,7 +71,7 @@ export function Expanded({ weather }: { weather: WeatherData }) {
   return (
     <div
       data-part="details"
-      className="weatherExpandedInfo border-t border-glass-button-hover px-[25px] pb-[25px] text-left"
+      className="weatherExpandedInfo border-t border-glass-foreground/12 px-[25px] pb-[25px] text-left"
     >
       <span className="subtitle text-[14px] text-glass-muted">
         {t('weather.widget.extra_information')}

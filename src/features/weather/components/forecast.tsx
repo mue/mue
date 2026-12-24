@@ -43,7 +43,7 @@ export function Forecast({ location, temperature, preview }: Props) {
   return (
     <ul
       data-part="forecast"
-      className="m-0 flex list-none justify-between gap-4 border-t border-glass-button-hover px-[25px] py-4 text-[14px]"
+      className="m-0 flex list-none justify-between gap-4 border-t border-glass-foreground/12 px-[25px] py-4 text-[14px]"
     >
       {days.map(({ date, icon, description, temp_min, temp_max }) => (
         <li key={date} className="flex flex-col items-center gap-1 whitespace-nowrap">
