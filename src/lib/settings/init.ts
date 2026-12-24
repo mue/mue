@@ -1,11 +1,13 @@
 import languages from '@/i18n/languages.json';
+import { setAppState } from '@/lib/app-state';
+import { setSetting } from '@/lib/settings';
 import { updateFormer } from '@/lib/settings/former';
 import { forgetOldLegacy, upgradeLegacy } from '@/lib/settings/legacy';
 import { moveNavbar } from '@/lib/settings/navbar';
 import { separateQuoteInfo } from '@/lib/settings/quote-info';
 import { schema } from '@/lib/settings/schema';
 import type { StoredValues } from '@/lib/storage/backend';
-import { initStorage } from '@/lib/storage/persisted';
+import { initStorage, resetStorage } from '@/lib/storage/persisted';
 import { setPlacing } from '@/lib/ui';
 
 import { renamePacks } from '@/features/marketplace/api/renamed-packs';
@@ -68,3 +70,9 @@ async function upgrade(values: StoredValues): Promise<StoredValues> {
 }
 
 export const initSettings = () => initStorage(upgrade);
+
+export function startAgain() {
+  resetStorage();
+  setSetting('app.language', browserLanguage());
+  setAppState({ defaultPacksPending: true });
+}

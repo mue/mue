@@ -122,6 +122,14 @@ export function Modals() {
     setWelcomeStatus('preview');
   };
 
+  const continueWelcome = () => {
+    setPreview(false);
+    setMainModal(false);
+    navigate('/', { replace: true });
+    setWelcomeModal(true);
+    setWelcomeStatus(null);
+  };
+
   const closeMain = () => {
     setMainModal(false);
     setClosing(true);
@@ -191,7 +199,7 @@ export function Modals() {
         </Suspense>
       )}
 
-      {preview && <Preview setup={() => window.location.reload()} />}
+      {preview && <Preview setup={continueWelcome} />}
     </>
   );
 }

@@ -4,7 +4,7 @@ import { useStore } from 'zustand';
 
 import { appState } from '@/lib/app-state';
 import { useSetting } from '@/lib/settings';
-import { resetStorage } from '@/lib/storage/persisted';
+import { startAgain } from '@/lib/settings/init';
 import { setPlacing, uiStore } from '@/lib/ui';
 
 import { useMaximised } from '@/features/maximise/use-maximised';
@@ -61,12 +61,9 @@ export function Widgets() {
         return;
       }
 
-      if (welcome === 'preview') {
-        window.onbeforeunload = () => resetStorage();
-      }
+      window.onbeforeunload = welcome === 'preview' ? () => startAgain() : null;
 
       if (welcome === 'done') {
-        window.onbeforeunload = null;
         setFadeIn(true);
       }
     });

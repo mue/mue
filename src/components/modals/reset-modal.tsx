@@ -5,10 +5,10 @@ import { Button } from '@/components/ui/button';
 import { ModalHeader } from '@/components/ui/modal-header';
 import { setAppState } from '@/lib/app-state';
 import { useT } from '@/lib/i18n';
-import { setSetting, useSetting } from '@/lib/settings';
-import { browserLanguage } from '@/lib/settings/init';
+import { useSetting } from '@/lib/settings';
+import { startAgain } from '@/lib/settings/init';
 import { forgetLegacy } from '@/lib/settings/legacy';
-import { flushStorage, resetStorage } from '@/lib/storage/persisted';
+import { flushStorage } from '@/lib/storage/persisted';
 
 import { forgetAnswers } from '@/features/custom/api/answers';
 import { exportSettings } from '@/features/settings/api/export';
@@ -42,9 +42,8 @@ export function ResetModal({ modalClose }: { modalClose: () => void }) {
 
   const reset = async () => {
     setResetting(true);
-    resetStorage();
-    setSetting('app.language', browserLanguage());
-    setAppState({ showWelcome: false, defaultPacksPending: true });
+    startAgain();
+    setAppState({ showWelcome: false });
     await forgetAnswers();
 
     await clearEventLog().catch((error) => console.error('Failed to clear the stats log', error));

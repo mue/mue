@@ -1037,8 +1037,8 @@
         "title": "Offline mode"
       },
       "preview_data_disabled": {
-        "description": "Exit preview mode to back up or reset your data.",
-        "title": "Data settings disabled"
+        "description": "Finish setting up Mue first.",
+        "title": "Not part of the preview"
       },
       "privacy": "Privacy",
       "reset": {
@@ -1222,9 +1222,6 @@
       "starting_description": "Most of Mue will still show in English.",
       "suggested": "From your browser",
       "title": "Language"
-    },
-    "reminder": {
-      "title": "Notice"
     }
   },
   "setups": {
@@ -1636,7 +1633,8 @@
     },
     "preview": {
       "continue": "Continue setup",
-      "description": "You are currently in preview mode. Settings will be reset on closing this tab."
+      "description": "Try anything you like. It's all undone when you close this tab, unless you finish setting up.",
+      "title": "Preview"
     },
     "privacy": {
       "policy_link": "Privacy policy"
