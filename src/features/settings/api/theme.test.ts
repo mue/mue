@@ -23,6 +23,10 @@ describe('text on a colour', () => {
     expect(readableOn('#102030')).toBe('#ffffff');
     expect(readableOn('rgb(250, 250, 250)')).toBe('#000000');
 
+    for (const middle of ['#d9534f', '#808080', '#4a90d9']) {
+      expect(readableOn(middle)).toBe('#000000');
+    }
+
     for (const colour of everyColour.map(hex)) {
       expect(between(readableOn(colour), colour)).toBeGreaterThanOrEqual(4.5);
     }

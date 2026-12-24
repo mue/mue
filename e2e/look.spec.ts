@@ -119,3 +119,21 @@ test('a theme from the marketplace colours settings and cards, and is only asked
   await page.getByRole('radio', { name: 'Light' }).check({ force: true });
   await expect.poll(() => colourOf(page, '--card')).toBe(light);
 });
+
+test('gives back colours someone chose, after trying a theme', async ({ page }) => {
+  await page.route('https://marketplace-data.muetab.com/themes.json', (route) => {
+    return route.fulfill({ json: [{ name: 'Night', background: '#1a1b26', accent: '#7aa2f7' }] });
+  });
+
+  await openWith(page, { ...ready, offlineMode: 'false' }, '#/settings/appearance');
+  await page.getByRole('radio', { name: 'Custom' }).check({ force: true });
+  await choose(page, 'Background', '#203040');
+  await expect.poll(() => colourOf(page, '--card')).toBe('rgb(32 48 64)');
+
+  await page.evaluate(() => (location.hash = '#/settings/appearance/themes'));
+  await page.getByRole('button', { name: /^Night/ }).click();
+  await expect.poll(() => colourOf(page, '--card')).toBe('rgb(26 27 38)');
+
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await expect.poll(() => colourOf(page, '--card')).toBe('rgb(32 48 64)');
+});

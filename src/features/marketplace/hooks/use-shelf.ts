@@ -16,14 +16,27 @@ export function useShelf(name: 'widgets' | 'setups', wanted = true) {
   const offline = useOffline();
   const enabled = wanted && !offline;
 
-  const { data = NOTHING, isPending } = useQuery({
+  const {
+    data = NOTHING,
+    isPending,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['shelf', name],
-    queryFn: ({ signal }) => {
-      return fetchJSON<ShelfEntry[]>(`${MARKETPLACE_DATA_URL}/shelf/${name}.json`, { signal });
+    queryFn: async ({ signal }) => {
+      const url = `${MARKETPLACE_DATA_URL}/shelf/${name}.json`;
+      const entries = await fetchJSON<ShelfEntry[]>(url, { signal });
+
+      return entries.filter((entry) => entry?.item?.id && entry.item.name);
     },
     enabled,
     staleTime: HOUR,
   });
 
-  return { entries: enabled ? data : NOTHING, loading: enabled && isPending };
+  return {
+    entries: enabled ? data : NOTHING,
+    loading: enabled && isPending,
+    failed: enabled && isError,
+    retry: () => void refetch(),
+  };
 }

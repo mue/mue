@@ -84,9 +84,10 @@ test('names the sites first when a widget has any, and stays in the list', async
 test('finds widgets by name, whoever made them', async ({ page }) => {
   await open(page, '#/settings/widgets/add');
   await expect(page.getByText('Glasses of water').first()).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Time', exact: true })).toBeVisible();
 
   await page.getByRole('textbox', { name: 'Search widgets' }).fill('ada');
-  await expect(page.getByRole('heading', { name: 'Clock' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Time', exact: true })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Work links' })).toBeVisible();
 });
 
@@ -130,10 +131,41 @@ test('checks for updates once settings open, and waits with one that adds a site
   expect(checks).toBe(0);
 
   await page.evaluate(() => (location.hash = '#/library/added'));
-  await expect(page.getByText('1 widget has an update to look at')).toBeVisible();
+  await expect(page.getByText('1 update to look at')).toBeVisible();
   await expect(page.getByRole('dialog')).toHaveCount(1);
   expect(checks).toBe(1);
 
   await page.getByRole('button', { name: 'Review' }).click();
   await expect(page.getByRole('dialog').last()).toContainText('other.example.net');
+});
+
+test('says when more looks can’t be loaded, and tries again', async ({ page }) => {
+  await open(page, '#/settings/widgets');
+  await page.getByRole('button', { name: 'More from the marketplace' }).click();
+  await expect(page.getByText('Couldn’t load more looks')).toBeVisible();
+
+  await page.route('**/shelf/setups.json', (route) => {
+    const setup = { v: 1, look: { theme: 'dark' } };
+    const item = {
+      id: 'dddddddddddd',
+      name: 'dusk',
+      display_name: 'Dusk',
+      type: 'settings',
+      setup,
+    };
+
+    return route.fulfill({ json: [{ item }, {}, null] });
+  });
+
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await expect(page.getByRole('button', { name: 'Dusk' })).toBeVisible();
+});
+
+test('keeps Mue’s own widgets when the list makes no sense', async ({ page }) => {
+  await open(page, '#/settings/widgets');
+  await page.route('**/shelf/widgets.json', (route) => route.fulfill({ json: { oops: true } }));
+
+  await page.getByRole('tab', { name: 'Add a widget' }).click();
+  await expect(page.getByRole('heading', { name: 'Time', exact: true })).toBeVisible();
+  await expect(page.getByText('From the marketplace')).toHaveCount(0);
 });

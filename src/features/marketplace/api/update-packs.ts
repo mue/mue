@@ -2,8 +2,9 @@ import { VERSIONS_URL } from '@/config/constants';
 import { isOffline } from '@/hooks/use-offline';
 import { getAppState, setAppState } from '@/lib/app-state';
 import { fetchJSON } from '@/lib/query';
+import { queueSetupDialog } from '@/lib/ui';
 
-import { refreshAPIPackCache } from '@/features/background/api/photo-pack-api';
+import { renewAPIPack } from '@/features/background/api/photo-pack-api';
 import { fetchLatestItem } from '@/features/marketplace/api/item';
 import { getLibrary, packId, replacePack } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
@@ -13,12 +14,21 @@ type Outcome = 'updated' | 'waiting' | 'same';
 
 const DAY = 24 * 60 * 60 * 1000;
 
+const siteOf = ({ api_endpoint = '' }: MarketplaceItem) => {
+  return /^https:\/\/([^/?#]+)/.exec(api_endpoint)?.[1] ?? '';
+};
+
 async function updateWidget(
   item: MarketplaceItem,
   latest: MarketplaceItem,
   quiet: boolean,
 ): Promise<Outcome> {
-  const { addsSites, receiveWidget, sameWidget } = await import('@/features/custom/api/receive');
+  const { addsSites, canRead, receiveWidget, sameWidget } =
+    await import('@/features/custom/api/receive');
+
+  if (!canRead(latest)) {
+    return 'same';
+  }
 
   if (sameWidget(item, latest)) {
     replacePack(latest);
@@ -38,8 +48,7 @@ async function updateWidget(
 }
 
 async function update(item: MarketplaceItem, quiet: boolean): Promise<Outcome> {
-  const id = packId(item);
-  const latest = await fetchLatestItem(id);
+  const latest = await fetchLatestItem(packId(item));
 
   if (latest.updated_at === item.updated_at) {
     return 'same';
@@ -49,12 +58,16 @@ async function update(item: MarketplaceItem, quiet: boolean): Promise<Outcome> {
     return updateWidget(item, latest, quiet);
   }
 
-  replacePack(latest);
+  if (latest.api_enabled && siteOf(latest) !== siteOf(item)) {
+    if (!quiet) {
+      queueSetupDialog({ kind: 'pack', item: latest, update: siteOf(latest) });
+    }
 
-  if (latest.api_enabled) {
-    void refreshAPIPackCache(id);
+    return 'waiting';
   }
 
+  replacePack(latest);
+  renewAPIPack(packId(latest));
   return 'updated';
 }
 
@@ -75,11 +88,22 @@ export async function updatePacks({ quiet = false } = {}) {
     });
   };
 
-  const waiting = withOutcome('waiting').map((item) => [packId(item), dates[packId(item)]!]);
+  const waiting = withOutcome('waiting').map(packId);
+  const failed = changed.filter((_, index) => results[index]?.status === 'rejected').map(packId);
 
-  setAppState({ updatesCheckedAt: Date.now(), updatesWaiting: Object.fromEntries(waiting) });
+  const { updatesCheckedAt, updatesWaiting } = getAppState();
+  const stillWaiting = failed.filter((id) => updatesWaiting[id]);
 
-  return { updated: withOutcome('updated').length, waiting: waiting.length };
+  setAppState({
+    updatesCheckedAt: failed.length ? updatesCheckedAt : Date.now(),
+    updatesWaiting: Object.fromEntries([...waiting, ...stillWaiting].map((id) => [id, dates[id]!])),
+  });
+
+  return {
+    updated: withOutcome('updated').length,
+    waiting: waiting.length,
+    failed: failed.length,
+  };
 }
 
 export async function updateDaily() {

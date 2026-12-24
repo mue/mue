@@ -14,7 +14,7 @@ export type SetupDialog =
       notes?: Problem[];
       onAdded?: (id: string) => void;
     }
-  | { kind: 'pack'; item: MarketplaceItem }
+  | { kind: 'pack'; item: MarketplaceItem; update?: string }
   | { kind: 'problems'; name: string; problems: Problem[] }
   | { kind: 'find'; id: string }
   | { kind: 'share'; widget?: string };

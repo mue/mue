@@ -183,15 +183,17 @@ export function Added() {
 
   const checkUpdates = async () => {
     try {
-      const { updated, waiting } = await updatePacks();
+      const { updated, waiting, failed } = await updatePacks();
 
       if (updated) {
         toast(t('marketplace.library.updated', { count: updated }));
+      } else if (failed) {
+        toast(t('marketplace.library.updates_failed'));
       } else if (!waiting) {
         toast(t('marketplace.library.no_updates'));
       }
     } catch {
-      toast(t('marketplace.shelf.failed'));
+      toast(t('marketplace.library.updates_failed'));
     }
   };
 

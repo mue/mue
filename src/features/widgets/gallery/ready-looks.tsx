@@ -9,6 +9,7 @@ import { useT } from '@/lib/i18n';
 import { setSetupDialog } from '@/lib/ui';
 import { times } from '@/utils/times';
 
+import { LoadFailed } from '@/features/marketplace/components/load-failed';
 import { useShelf } from '@/features/marketplace/hooks/use-shelf';
 import { packId, packName } from '@/features/marketplace/library';
 import { loadGoogleFont } from '@/features/settings/api/load';
@@ -16,6 +17,8 @@ import { SetupPreview } from '@/features/setups/components/setup-preview';
 import { READY_NAMES, READY_SETUPS, type ReadyName } from '@/features/setups/ready';
 
 const PLACEHOLDERS = 4;
+
+const grid = '-mx-2 grid grid-cols-4 gap-1 max-md:grid-cols-2';
 
 const showInFont = (label: HTMLElement | null, family: string) => {
   if (label) {
@@ -59,26 +62,38 @@ function Look({ setup, name, author, onOpen }: LookProps) {
 }
 
 function ShelfLooks() {
-  const { entries, loading } = useShelf('setups');
+  const t = useT();
+  const { entries, loading, failed, retry } = useShelf('setups');
 
-  if (loading) {
-    return times(PLACEHOLDERS).map((index) => (
-      <div key={index} aria-hidden className="flex flex-col items-center gap-2 p-2">
-        <Skeleton className="aspect-[16/10] w-full" />
-        <Skeleton className="h-3.5 w-1/2" />
-      </div>
-    ));
-  }
+  return (
+    <>
+      <Group title={t('marketplace.shelf.title')} />
 
-  return entries.map(({ item }) => (
-    <Look
-      key={packId(item)}
-      setup={readSetup(item.setup).setup}
-      name={packName(item)}
-      author={item.author}
-      onOpen={() => setSetupDialog({ kind: 'use', pack: item })}
-    />
-  ));
+      {failed ? (
+        <LoadFailed title={t('marketplace.shelf.looks_failed')} onRetry={retry} />
+      ) : (
+        <div className={grid} aria-busy={loading}>
+          {loading &&
+            times(PLACEHOLDERS).map((index) => (
+              <div key={index} aria-hidden className="flex flex-col items-center gap-2 p-2">
+                <Skeleton className="aspect-[16/10] w-full" />
+                <Skeleton className="h-3.5 w-1/2" />
+              </div>
+            ))}
+
+          {entries.map(({ item }) => (
+            <Look
+              key={packId(item)}
+              setup={readSetup(item.setup).setup}
+              name={packName(item)}
+              author={item.author}
+              onOpen={() => setSetupDialog({ kind: 'use', pack: item })}
+            />
+          ))}
+        </div>
+      )}
+    </>
+  );
 }
 
 export function ReadyLooks() {
@@ -110,7 +125,7 @@ export function ReadyLooks() {
         }
       />
 
-      <div className="-mx-2 grid grid-cols-4 gap-1 max-md:grid-cols-2">
+      <div className={grid}>
         {READY_NAMES.map((id) => (
           <Look
             key={id}
@@ -119,9 +134,9 @@ export function ReadyLooks() {
             onOpen={() => open(id)}
           />
         ))}
-
-        {more && <ShelfLooks />}
       </div>
+
+      {more && <ShelfLooks />}
     </section>
   );
 }

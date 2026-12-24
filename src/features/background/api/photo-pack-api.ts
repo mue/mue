@@ -343,14 +343,26 @@ export async function refreshAPIPackCache(id: string) {
       console.warn(`No photos fetched for pack ${id}`);
     }
 
-    backgroundState.setState((state) => ({
-      packCache: { ...state.packCache, [id]: { photos, fetchedAt: Date.now() } },
-    }));
+    backgroundState.setState(({ packCache }) => {
+      const kept = photos.length ? photos : (packCache[id]?.photos ?? []);
+
+      return { packCache: { ...packCache, [id]: { photos: kept, fetchedAt: Date.now() } } };
+    });
 
     return photos.length > 0;
   } finally {
     refreshing.delete(id);
   }
+}
+
+export function renewAPIPack(id: string) {
+  backgroundState.setState(({ packCache }) => {
+    const cached = packCache[id];
+
+    return cached ? { packCache: { ...packCache, [id]: { ...cached, fetchedAt: 0 } } } : {};
+  });
+
+  refreshStaleAPIPacks();
 }
 
 export function forgetAPIPack(id: string) {

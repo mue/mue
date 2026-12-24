@@ -628,11 +628,12 @@
       },
       "updated_one": "{count} item updated",
       "updated_other": "{count} items updated",
+      "updates_failed": "Couldn’t check for updates. Check your connection, then try again.",
       "waiting": {
         "description": "The new version contacts another site, so Mue asks you first.",
         "review": "Review",
-        "title_one": "{count} widget has an update to look at",
-        "title_other": "{count} widgets have an update to look at"
+        "title_one": "{count} update to look at",
+        "title_other": "{count} updates to look at"
       }
     },
     "live": "Live feed",
@@ -650,14 +651,18 @@
       "use": "Show photos from this pack"
     },
     "shelf": {
-      "failed": "Couldn’t load this",
-      "failed_description": "Check your connection, or try again in a moment.",
+      "add_failed": "Couldn’t add {name}. Check your connection, then try again.",
+      "check_connection": "Check your connection, then try again.",
+      "live_photos": "New photos come straight from their source, so there’s nothing to show until you add it.",
+      "looks_failed": "Couldn’t load more looks",
       "more_looks": "More from the marketplace",
       "no_matches": "Nothing called “{query}”",
+      "pack_failed": "Couldn’t load what’s inside",
       "photo_packs": "More photo packs",
       "quote_packs": "More quote packs",
       "search_packs": "Search packs",
       "show_all": "Show all",
+      "themes_failed": "Couldn’t load the themes",
       "title": "From the marketplace"
     },
     "title": "Marketplace",
@@ -1161,6 +1166,7 @@
       "theme": {
         "description": "Used for widgets, settings and windows",
         "gallery": {
+          "applied": "{name} applied",
           "description": "Ready-made colours from the marketplace",
           "title": "Themes"
         },

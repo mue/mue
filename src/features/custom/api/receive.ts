@@ -55,6 +55,12 @@ export const contactsOf = (pack: MarketplaceItem) => {
   return [...sitesIn(items), ...feedsIn(items)];
 };
 
+export const canRead = (pack: MarketplaceItem) => {
+  return pack.recipe !== undefined
+    ? recipeOf(pack) !== null
+    : cleanWidgets(readItems(pack.items, setupDefinitions).items).value.length > 0;
+};
+
 export const addsSites = (before: MarketplaceItem, after: MarketplaceItem) => {
   const known = contactsOf(before);
 

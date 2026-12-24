@@ -6,7 +6,7 @@ import { useT } from '@/lib/i18n';
 
 import { fetchMarketplaceItem } from '@/features/marketplace/api/item';
 import { useMarketplaceInstall } from '@/features/marketplace/hooks/use-marketplace-install';
-import { packId } from '@/features/marketplace/library';
+import { packId, packName } from '@/features/marketplace/library';
 import { packPath } from '@/features/marketplace/pack-path';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 
@@ -34,7 +34,7 @@ export function useAddPack() {
       }
     } catch (error) {
       console.error('Failed to fetch the pack:', error);
-      toast(t('marketplace.shelf.failed'));
+      toast(t('marketplace.shelf.add_failed', { name: packName(item) }));
     } finally {
       adding.current.delete(id);
     }

@@ -135,7 +135,7 @@ Removing packs (`removePacks`) returns a function that puts them back with their
 
 Pack settings are a page (`components/pack-settings.tsx`), under wherever it was opened from: `#/library/added/<id>`, `#/settings/background/source/<id>` and `#/discover/item/<id>/settings`. In Discover it covers the frame, which stays loaded underneath.
 
-Installed items update by themselves: when settings open, at most once a day, `api/update-packs.ts` compares `versions.json` from the marketplace (when each item last changed) with `updated_at`, and only fetches what differs. A widget whose new version contacts another site is never updated quietly: it waits in `state:app` (`updatesWaiting`), with a dot beside Library and a row there. Setups are left alone, because updating one would change the page.
+Installed items update by themselves: when settings open, at most once a day, `api/update-packs.ts` compares `versions.json` from the marketplace (when each item last changed) with `updated_at`, and only fetches what differs. A widget or photo pack whose new version contacts another site is never updated quietly: it waits in `state:app` (`updatesWaiting`), with a dot beside Library and a row there. Setups are left alone, because updating one would change the page.
 
 ### Photo APIs people add
 

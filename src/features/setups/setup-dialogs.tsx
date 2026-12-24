@@ -35,7 +35,7 @@ function Content({ dialog }: { dialog: SetupDialog }) {
     case 'widget':
       return <WidgetPackDialog {...dialog} onClose={close} />;
     case 'pack':
-      return <PackDialog item={dialog.item} onClose={close} />;
+      return <PackDialog {...dialog} onClose={close} />;
     case 'problems':
       return <ProblemsDialog {...dialog} onClose={close} />;
     case 'find':

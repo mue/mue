@@ -79,7 +79,7 @@ it('only fetches what changed, and leaves setups and files alone', async () => {
     pack('own', { updated_at: NEW }),
   ]);
 
-  expect(await updatePacks({ quiet: true })).toEqual({ updated: 1, waiting: 0 });
+  expect(await updatePacks({ quiet: true })).toEqual({ updated: 1, waiting: 0, failed: 0 });
   expect(fetching).toHaveBeenCalledTimes(2);
   expect(installedPack('changed')?.quotes).toEqual([{ quote: 'new' }]);
   expect(getLibrary().enabled).toEqual({ changed: false });
@@ -89,7 +89,7 @@ it('keeps a widget as it is until someone agrees to its new site', async () => {
   install(widget(OLD, 'one.example.net'));
   serve([widget(NEW, 'two.example.net')]);
 
-  expect(await updatePacks({ quiet: true })).toEqual({ updated: 0, waiting: 1 });
+  expect(await updatePacks({ quiet: true })).toEqual({ updated: 0, waiting: 1, failed: 0 });
   expect(installedPack('widget')?.updated_at).toBe(OLD);
   expect(getAppState().updatesWaiting).toEqual({ widget: NEW });
 });
@@ -116,4 +116,47 @@ it('tries again next time when the check fails', async () => {
   vi.stubGlobal('fetch', () => Promise.reject(new TypeError('Failed to fetch')));
   await updateDaily();
   expect(getAppState().updatesCheckedAt).toBe(0);
+});
+
+it('keeps a widget that works when the new version is for a newer Mue', async () => {
+  const before = widget(OLD, 'one.example.net');
+
+  install(before);
+  serve([{ ...widget(NEW, 'one.example.net'), recipe: { v: 99, view: [] } }]);
+
+  expect(await updatePacks({ quiet: true })).toEqual({ updated: 0, waiting: 0, failed: 0 });
+  expect(installedPack('widget')).toEqual(before);
+});
+
+it('asks before photos come from another site, and leaves packs that are off alone', async () => {
+  const live = (changes: Partial<MarketplaceItem>) => {
+    return pack('live', { type: 'photos', api_enabled: true, ...changes });
+  };
+
+  install(live({ api_endpoint: 'https://one.example.net/a' }));
+  updateLibrary({ enabled: { live: false } });
+  serve([live({ api_endpoint: 'https://two.example.net/a', updated_at: NEW })]);
+
+  expect((await updatePacks({ quiet: true })).waiting).toBe(1);
+
+  const fetching = serve([live({ api_endpoint: 'https://one.example.net/b', updated_at: NEW })]);
+
+  expect((await updatePacks({ quiet: true })).updated).toBe(1);
+  expect(fetching).toHaveBeenCalledTimes(2);
+});
+
+it('says when it failed, tries again and forgets nothing that waits', async () => {
+  install(widget(OLD, 'one.example.net'));
+  setAppState({ updatesWaiting: { widget: NEW } });
+
+  vi.stubGlobal('fetch', (input: string) => {
+    return Promise.resolve(
+      String(input).endsWith('versions.json')
+        ? Response.json({ widget: NEW })
+        : new Response('', { status: 500 }),
+    );
+  });
+
+  expect(await updatePacks({ quiet: true })).toEqual({ updated: 0, waiting: 0, failed: 1 });
+  expect(getAppState()).toMatchObject({ updatesCheckedAt: 0, updatesWaiting: { widget: NEW } });
 });
