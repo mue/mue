@@ -218,13 +218,13 @@ test('opens stats with the real numbers from the first frame', async ({ page }) 
   const week = expect.stringMatching(/^30\dTabs opened/);
   const year = expect.stringMatching(/^60\dTabs opened/);
 
-  expect(await frames()).toEqual([week]);
+  await expect.poll(frames).toEqual([week]);
 
   await page.getByText('Year', { exact: true }).click();
   await expect(page.getByText(/^60\d$/)).toBeVisible();
   await page.waitForTimeout(500);
 
-  expect(await frames()).toEqual([week, year]);
+  await expect.poll(frames).toEqual([week, year]);
 });
 
 for (const [tag, message] of [
