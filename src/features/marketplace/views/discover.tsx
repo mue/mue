@@ -13,7 +13,6 @@ import { MARKETPLACE_URL } from '@/config/constants';
 import { useOffline } from '@/hooks/use-offline';
 import { appState } from '@/lib/app-state';
 import { useT, type TranslationKey } from '@/lib/i18n';
-import { useSetting } from '@/lib/settings';
 
 import { discoverPath, packSettingsPath, parseLocation, type DeepLink } from '@/app/router';
 import { Page } from '@/features/main-modal/components/page';
@@ -30,6 +29,7 @@ import {
 } from '@/features/marketplace/library';
 import { packFromPath } from '@/features/marketplace/pack-path';
 import type { MarketplaceItem } from '@/features/marketplace/types';
+import { useFrameLook } from '@/features/settings/api/use-frame-look';
 
 type FrameCrumb = { label: string };
 
@@ -73,14 +73,6 @@ const crumbKeys: Record<string, TranslationKey> = {
 const sections = (
   ['all', 'widgets', 'photo_packs', 'quote_packs', 'preset_settings', 'collections'] as const
 ).map((name) => ({ name, label: `marketplace.categories.${name}` as const }));
-
-const resolvedTheme = (theme: string) => {
-  return theme === 'auto'
-    ? matchMedia('(prefers-color-scheme: dark)').matches
-      ? 'dark'
-      : 'light'
-    : theme;
-};
 
 const itemPath = (deep: NonNullable<DeepLink>) => {
   if (deep.category && deep.category !== 'all') {
@@ -130,12 +122,12 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
   const frame = useRef<HTMLIFrameElement>(null);
   const frameVisit = useRef<number>(undefined);
 
-  const theme = resolvedTheme(useSetting('app.theme'));
+  const look = useFrameLook();
 
   const settingsId =
     deepLinkData?.packSettings && deepLinkData.itemId ? packFromPath(deepLinkData.itemId) : null;
 
-  const query = `${preview ? '&preview=true' : ''}&theme=${theme}&features=widgets`;
+  const query = `${preview ? '&preview=true' : ''}&theme=${look.theme}&features=widgets`;
 
   const [path] = useHashLocation();
 
@@ -204,12 +196,14 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
     return () => window.removeEventListener('hashchange', change);
   }, []);
 
-  useEffect(() => {
+  const sendLook = useEffectEvent(() => {
     frame.current?.contentWindow?.postMessage(
-      { type: 'marketplace:config', payload: { theme } },
+      { type: 'marketplace:config', payload: look },
       MARKETPLACE_URL,
     );
-  }, [theme]);
+  });
+
+  useEffect(() => sendLook(), [look]);
 
   useEffect(() => {
     if (!loaded) {
@@ -243,6 +237,7 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
       switch (type) {
         case 'marketplace:ready':
           if (event.source === frame.current?.contentWindow) {
+            sendLook();
             setLoading(false);
           }
 
@@ -339,15 +334,6 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
     };
   }, [installItem, uninstallItem, onTitleChange, t]);
 
-  const load = () => {
-    setLoaded(true);
-
-    frame.current?.contentWindow?.postMessage(
-      { type: 'marketplace:theme', payload: { theme } },
-      MARKETPLACE_URL,
-    );
-  };
-
   if (offline) {
     return (
       <EmptyState
@@ -373,7 +359,7 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
       <iframe
         ref={frame}
         src={src}
-        onLoad={load}
+        onLoad={() => setLoaded(true)}
         title={t('marketplace.title')}
         inert={settingsId !== null}
         className={cn(

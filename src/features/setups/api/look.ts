@@ -2,10 +2,12 @@ import type { Settings } from '@/lib/settings';
 
 const LOOK_FIELDS = [
   'theme',
+  'accent',
   'widgetStyle',
   'textShadow',
   'animations',
   'widgetFont',
+  'widgetColour',
   'surface',
   'styles',
 ] as const;

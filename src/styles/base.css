@@ -30,7 +30,7 @@ a:not([class*='focus-visible:ring']):focus-visible {
   margin: 0;
 
   #widgets {
-    color: #fff;
+    color: var(--page-text, #fff);
     display: flex;
     flex-direction: column;
     justify-content: center;

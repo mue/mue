@@ -36,7 +36,10 @@ export function useWidgetLook({
 }
 
 export const usePageLook = () => {
-  return pageVars(useStore(settingsStore, (state) => state.app.surface));
+  const surface = useStore(settingsStore, (state) => state.app.surface);
+  const colour = useStore(settingsStore, (state) => state.app.widgetColour);
+
+  return pageVars(surface, colour);
 };
 
 export function useScopedLook(type: WidgetType) {

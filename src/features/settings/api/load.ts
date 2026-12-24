@@ -4,6 +4,7 @@ import { t } from '@/lib/i18n';
 import { readScoped, settingsStore, type Settings } from '@/lib/settings';
 import { isExtension } from '@/lib/storage/backend';
 
+import { accentStyles } from '@/features/settings/api/contrast';
 import { unsetFont, type Font } from '@/features/settings/app-settings';
 import { isStyled, WIDGET_TYPES, type StyledType } from '@/features/widgets/definitions';
 
@@ -150,6 +151,7 @@ export function applySettings(state: Settings = settingsStore.getState()) {
   center?.classList.toggle('textBorder', app.textShadow === 'old');
   center?.classList.toggle('no-textBorder', app.textShadow === 'none');
 
+  setStyle('accent', accentStyles(app.accent));
   setStyle('setupstyles', cleanStyles(app.styles).styles);
   setStyle('customcss', [app.customCss, ...widgetCss(state)].join('\n'));
 

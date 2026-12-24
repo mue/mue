@@ -34,6 +34,7 @@ import { useWidgetNames } from '@/features/widgets/widget-types';
 
 const COPIED_DURATION = 2500;
 const CUSTOM_CSS = 'custom-css';
+const LOOK_ONLY = 'look-only';
 
 function packsInUse({ background, quote }: Settings) {
   const types = [
@@ -49,6 +50,10 @@ function packsInUse({ background, quote }: Settings) {
     })
     .map(packId);
 }
+
+const isPhotoPack = (id: string) => {
+  return getLibrary().installed.some((pack) => packId(pack) === id && pack.type === 'photos');
+};
 
 const isOwnRecipe = ({ type, settings }: StateWidget) => {
   const pack = type === 'custom' ? findRecipePack(settings.recipe) : undefined;
@@ -97,9 +102,14 @@ export function ShareDialog({ widget, onClose }: { widget?: string; onClose: () 
 
   const followers = widget ? followersOf(settings, widget).map(({ id }) => id) : [];
 
-  const include = widget
+  const lookOnly = ticked.includes(LOOK_ONLY);
+  const packs = lookOnly ? state.packs?.filter(isPhotoPack) : state.packs;
+
+  const ownParts = widget
     ? { look: false, packs: false, places: false, widgets: [widget, ...followers] }
     : undefined;
+
+  const include = lookOnly ? { widgets: [], places: false } : ownParts;
 
   const offers = offersOf(findContent(state, setupDefinitions, include), language);
 
@@ -107,10 +117,14 @@ export function ShareDialog({ widget, onClose }: { widget?: string; onClose: () 
   const styles = own && ticked.includes(CUSTOM_CSS) ? own.styles : '';
   const look = { ...state.look, styles: [settings.app.styles, styles].filter(Boolean).join('\n') };
 
-  const setup = createSetup({ ...state, look, name: name.trim() || undefined }, setupDefinitions, {
-    ...include,
-    content: offers.filter((offer) => ticked.includes(offer.widget)).flatMap(({ ids }) => ids),
-  });
+  const setup = createSetup(
+    { ...state, packs, look, name: name.trim() || undefined },
+    setupDefinitions,
+    {
+      ...include,
+      content: offers.filter((offer) => ticked.includes(offer.widget)).flatMap(({ ids }) => ids),
+    },
+  );
 
   const nothing = widget !== undefined && !setup.widgets;
 
@@ -224,6 +238,18 @@ export function ShareDialog({ widget, onClose }: { widget?: string; onClose: () 
             </label>
           ))}
         </fieldset>
+      )}
+
+      {!widget && (
+        <label className="flex cursor-pointer items-center gap-3 text-[14px]">
+          <input
+            type="checkbox"
+            checked={ticked.includes(LOOK_ONLY)}
+            onChange={() => toggle(LOOK_ONLY)}
+            className="size-4 shrink-0 accent-brand"
+          />
+          {t('setups.share.look_only')}
+        </label>
       )}
 
       {!widget && (

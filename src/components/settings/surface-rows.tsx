@@ -3,8 +3,10 @@ import { Segmented } from '@/components/settings/controls/segmented';
 import { Slider } from '@/components/settings/controls/slider';
 import { Row, SwitchRow } from '@/components/settings/row';
 import { useT } from '@/lib/i18n';
-import { useSetting } from '@/lib/settings';
+import { useSetting, useSettingActions } from '@/lib/settings';
+import { same } from '@/utils/same';
 
+import { pageSurface } from '@/features/settings/surface';
 import { SURFACE_RANGES } from '@/features/widgets/appearance';
 import type { StyledType } from '@/features/widgets/definitions';
 
@@ -95,12 +97,24 @@ export function SurfaceRows({ base, padded = false }: { base: Base; padded?: boo
 
 export function WidgetSurface({ widget }: { widget: StyledType }) {
   const t = useT();
-  const custom = useSetting(`${widget}.surface.custom`);
+  const surface = useSetting(`${widget}.surface`);
+  const { custom } = surface;
+  const page = useSetting('app.surface');
+  const { setSetting } = useSettingActions();
+
+  const start = (on: boolean) => {
+    const { custom: _custom, ...own } = surface;
+
+    if (on && same(own, pageSurface)) {
+      setSetting(`${widget}.surface`, { ...page, custom: true });
+    }
+  };
 
   return (
     <>
       <SwitchRow
         name={`${widget}.surface.custom`}
+        onChange={start}
         title={t('common.appearance.surface.custom.title')}
         description={t('common.appearance.surface.custom.description')}
       />

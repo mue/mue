@@ -1,3 +1,4 @@
+import { ColourPicker } from '@/components/settings/controls/colour-picker';
 import { Slider } from '@/components/settings/controls/slider';
 import { Tiles } from '@/components/settings/controls/tiles';
 import { Group } from '@/components/settings/group';
@@ -17,6 +18,8 @@ export function AppearanceOptions() {
   const t = useT();
 
   const theme = t('settings.appearance.theme.title');
+  const accent = t('settings.appearance.accent');
+  const colour = t('common.appearance.color.title');
   const style = t('settings.appearance.style.title');
   const shadow = t('settings.appearance.accessibility.text_shadow.title');
   const toast = t('settings.appearance.accessibility.toast_duration');
@@ -38,6 +41,10 @@ export function AppearanceOptions() {
               preview: <ThemePreview theme={value} />,
             }))}
           />
+        </Row>
+
+        <Row title={accent} reset="app.accent">
+          <ColourPicker name="app.accent" label={accent} unset="#ff5c25" />
         </Row>
       </Group>
 
@@ -73,6 +80,9 @@ export function AppearanceOptions() {
 
       <Group title={t('settings.appearance.fonts')}>
         <FontRow font="app.widgetFont" title={t('settings.appearance.widget_font.title')} />
+        <Row title={colour} reset="app.widgetColour">
+          <ColourPicker name="app.widgetColour" label={colour} />
+        </Row>
         <FontRow font="app.settingsFont" title={t('settings.appearance.settings_font.title')} />
       </Group>
 

@@ -34,7 +34,7 @@ export function WidgetPreview({
       >
         <Photo />
         <div
-          className={cn('relative', look.boxed && 'glass')}
+          className={cn('relative text-[var(--page-text,#fff)]', look.boxed && 'glass')}
           style={{ ...pageLook, ...look.style }}
         >
           {children}

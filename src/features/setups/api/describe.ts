@@ -73,9 +73,11 @@ export const membersOf = (widgets: Setup['widgets'] = []) => {
 
 const LOOKS = {
   theme: 'settings.appearance.theme.title',
+  accent: 'settings.appearance.accent',
   widgetStyle: 'settings.appearance.style.title',
   textShadow: 'settings.appearance.accessibility.text_shadow.title',
   widgetFont: 'common.appearance.font.title',
+  widgetColour: 'common.appearance.color.title',
   surface: 'settings.appearance.cards',
   styles: 'settings.advanced.setup_styles.title',
   animations: 'settings.appearance.accessibility.animations',

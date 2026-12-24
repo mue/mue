@@ -1118,6 +1118,7 @@
       }
     },
     "appearance": {
+      "accent": "Accent colour",
       "accessibility": {
         "animations": "Animations",
         "milliseconds": "milliseconds",
@@ -1304,6 +1305,7 @@
       "description": "Anyone with the link can use your layout and look. Nothing you’ve written is included unless you tick it.",
       "include": "Also include",
       "link": "Link",
+      "look_only": "Only the look: colours, fonts and background",
       "name": "Name",
       "name_hint": "People see it when they open the link. You can leave it empty.",
       "nothing_written": "Anyone with the link can use it. Nothing you’ve written is included.",

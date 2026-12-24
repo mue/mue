@@ -219,9 +219,16 @@ feature/
 
 Every widget with text can have its own font, colour, background and CSS (`font`, `colour`, `surface`, `css`), from `widgetAppearance` in `features/widgets/appearance.ts`. Spread it into the widget's defaults, `appearanceSharing` into `sharing` and `appearanceChoices` into `choices`, and end its options page with `<WidgetAppearance widget="…" />`.
 
-- `app.surface` is the background of every widget; `surface.custom` gives one widget its own. Both become the `--glass-*` variables, so draw boxes with the `glass` utilities and nothing else is needed. `boxed` in `defineWidget` says whether a widget has no box of its own and should be given one
+- `app.surface` is the background of every widget; `surface.custom` gives one widget its own, starting from the page's. Both become the `--glass-*` variables, so draw boxes with the `glass` utilities and nothing else is needed. `boxed` in `defineWidget` says whether a widget has no box of its own and should be given one
 - Mark the parts people may want to style with `data-part` and list them in `features/widgets/parts.ts`. A test compares the two, and the Custom CSS page shows the list
 - `css` on a widget is `private`. `app.styles` is the CSS a setup brings: it is kept apart from `app.customCss`, cleaned with `cleanStyles` from the kit each time it is applied, and goes when the setup is left
+
+### Accent and page colours
+
+- `app.accent` replaces Mue orange everywhere: settings, dialogs, widgets, Discover and the changelog. Empty means orange. `features/settings/api/contrast.ts` turns it into `--brand`, `--brand-ink`, `--primary`, `--primary-foreground` and `--ring` for both themes, moved towards black or white only as far as needed to be seen. Use those tokens, never a fixed orange, and nothing else is needed
+- `app.widgetColour` is the text colour of widgets on the page (`--page-text`). A widget's own colour wins over it, and cards keep the colour that suits their background. Don't write `text-white` in a widget
+- `use-frame-look.ts` is what embedded muetab.com pages are told about the look, in the `marketplace:config` message and never in their address
+- There are no themes apart from setups. "Only the look" in the share dialog makes a setup without widgets, which leaves the layout alone
 
 ### Ready-made looks (`src/features/setups/ready.ts`)
 

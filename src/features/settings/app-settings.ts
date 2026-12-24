@@ -6,6 +6,8 @@ export const unsetFont: Font = { family: '', weight: '', style: '' };
 
 export const appSettings = {
   theme: 'auto' as 'auto' | 'light' | 'dark',
+  accent: '',
+  widgetColour: '',
   language: 'en-GB',
   localeFormatting: true,
   tabName: '',

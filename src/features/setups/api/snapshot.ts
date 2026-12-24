@@ -1,4 +1,5 @@
 import type { Settings } from '@/lib/settings';
+import { schema } from '@/lib/settings/schema';
 
 import { pick, pickLook } from '@/features/setups/api/look';
 import { isShown } from '@/features/widgets/api/items';
@@ -138,13 +139,14 @@ export function restoreSnapshot(
     .filter(([type]) => !since.has(type))
     .map(([type, look]) => [type, { ...state[type as PrimaryType], ...look }] as const);
 
-  const { background, ...app } = snapshot.look;
+  const unset = pickLook(schema);
+  const { background, ...app } = { ...unset, ...snapshot.look };
 
   return {
     ...state,
     ...Object.fromEntries(sections),
     app: { ...state.app, ...app },
-    background: { ...state.background, ...background },
+    background: { ...state.background, ...unset.background, ...background },
     widgets: { ...state.widgets, controls: snapshot.controls, items: [...restored, ...others] },
   };
 }

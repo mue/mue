@@ -115,7 +115,7 @@ export function AuthorInfoLegacy({ quote, zoom = 100 }: { quote: QuoteData; zoom
         {quote.authorlink ? (
           <a
             href={quote.authorlink}
-            className="quoteAuthorLink text-white no-underline select-none"
+            className="quoteAuthorLink text-inherit no-underline select-none"
             target="_blank"
             rel="noopener noreferrer"
             aria-label={t('quote.widget.author_info_label')}

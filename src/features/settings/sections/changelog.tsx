@@ -8,26 +8,19 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { CHANGELOG_URL } from '@/config/constants';
 import { useOffline } from '@/hooks/use-offline';
 import { useT } from '@/lib/i18n';
-import { useSetting } from '@/lib/settings';
+
+import { useFrameLook } from '@/features/settings/api/use-frame-look';
 
 const origin = new URL(CHANGELOG_URL).origin;
 const readyTimeout = 1000;
-
-const resolve = (theme: string) => {
-  return theme === 'auto'
-    ? window.matchMedia?.('(prefers-color-scheme: dark)').matches
-      ? 'dark'
-      : 'light'
-    : theme;
-};
 
 export function Changelog() {
   const t = useT();
 
   const offline = useOffline();
-  const theme = resolve(useSetting('app.theme'));
+  const look = useFrameLook();
 
-  const [src] = useState(() => `${CHANGELOG_URL}?embed=true&theme=${theme}`);
+  const [src] = useState(() => `${CHANGELOG_URL}?embed=true&theme=${look.theme}`);
   const [loaded, setLoaded] = useState(false);
   const [ready, setReady] = useState(false);
   const frame = useRef<HTMLIFrameElement>(null);
@@ -60,11 +53,11 @@ export function Changelog() {
   useEffect(() => {
     if (ready) {
       frame.current?.contentWindow?.postMessage(
-        { type: 'marketplace:config', payload: { theme } },
+        { type: 'marketplace:config', payload: look },
         origin,
       );
     }
-  }, [ready, theme]);
+  }, [ready, look]);
 
   const header = <Header title={t('settings.changelog.title')} />;
 

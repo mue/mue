@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { pageSurface, type Surface } from '@/features/settings/surface';
-import { pageVars, readableOn, surfaceVars, widgetVars } from '@/features/widgets/appearance';
+import { pageVars, surfaceVars, widgetVars } from '@/features/widgets/appearance';
 
 const withSurface = (changes: Partial<Surface>) => surfaceVars({ ...pageSurface, ...changes });
 
@@ -21,7 +21,7 @@ describe('appearance', () => {
     expect(withSurface({ background: 'none' })).toMatchObject({
       '--glass': 'transparent',
       '--glass-border': '0px',
-      '--glass-foreground': '#ffffff',
+      '--glass-foreground': 'var(--page-text, #ffffff)',
     });
   });
 
@@ -32,11 +32,9 @@ describe('appearance', () => {
     });
   });
 
-  it('picks text that can be read on the background', () => {
-    expect(readableOn('#ffee00')).toBe('#000000');
-    expect(readableOn('#fff')).toBe('#000000');
-    expect(readableOn('#102030')).toBe('#ffffff');
-    expect(readableOn('rgb(250, 250, 250)')).toBe('#000000');
+  it('gives the page a text colour, and nothing else', () => {
+    expect(pageVars(pageSurface, '#20352a')).toEqual({ '--page-text': '#20352a' });
+    expect(pageVars(pageSurface, 'url(https://x.test)')).toEqual({});
   });
 
   it('lets a chosen text colour win over the background', () => {

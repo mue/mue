@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 
+import { readableOn } from '@/features/settings/api/contrast';
 import { unsetFont } from '@/features/settings/app-settings';
 import { pageSurface, type Surface } from '@/features/settings/surface';
 
@@ -50,22 +51,6 @@ const fade = (colour: string, percent: number) => {
   return `color-mix(in srgb, ${colour} ${percent}%, transparent)`;
 };
 
-function channelsOf(colour: string) {
-  if (!colour.startsWith('#')) {
-    return (colour.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
-  }
-
-  const digits = colour.length < 6 ? colour.slice(1).replace(/./g, '$&$&') : colour.slice(1);
-
-  return [0, 2, 4].map((start) => parseInt(digits.slice(start, start + 2), 16));
-}
-
-export function readableOn(colour: string) {
-  const [red = 0, green = 0, blue = 0] = channelsOf(colour);
-
-  return (red * 299 + green * 587 + blue * 114) / 1000 >= 140 ? '#000000' : '#ffffff';
-}
-
 const textVars = (colour: string) => ({
   '--glass-foreground': colour,
   '--glass-muted': fade(colour, 70),
@@ -90,7 +75,7 @@ export function surfaceVars(surface: Surface): CSSProperties {
       '--glass-border': '0px',
       '--glass-shadow': SHADOWS.none,
       '--glass-radius': `${amount(surface, 'radius')}px`,
-      ...textVars('#ffffff'),
+      ...textVars('var(--page-text, #ffffff)'),
     } as CSSProperties;
   }
 
@@ -113,8 +98,13 @@ const isUntouched = (surface: Surface) => {
   });
 };
 
-export const pageVars = (surface: Surface): CSSProperties => {
-  return isUntouched(surface) ? {} : surfaceVars(surface);
+export const pageVars = (surface: Surface, colour = ''): CSSProperties => {
+  const text = safeColour(colour);
+
+  return {
+    ...(!isUntouched(surface) && surfaceVars(surface)),
+    ...(text && { '--page-text': text }),
+  } as CSSProperties;
 };
 
 type Appearance = { colour?: string; surface?: Surface & { custom: boolean } };
@@ -125,7 +115,7 @@ export function widgetVars({ colour = '', surface }: Appearance): CSSProperties 
   return {
     ...(surface?.custom && surfaceVars(surface)),
     ...(text && { ...textVars(text), color: text }),
-  };
+  } as CSSProperties;
 }
 
 export const boxPadding = (surface: Surface) => amount(surface, 'padding');

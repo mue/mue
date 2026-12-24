@@ -10,10 +10,10 @@ import {
 } from '@/components/settings/controls/control';
 import { menuChevron, menuContent, menuField } from '@/components/settings/controls/menu-classes';
 
-type Props = { name: ControlProps<string>['name']; label: string };
+type Props = { name: ControlProps<string>['name']; label: string; unset?: string };
 
-export function ColourPicker({ name, label }: Props) {
-  const value = useControlValue<string>(name) || '#ffffff';
+export function ColourPicker({ name, label, unset = '#ffffff' }: Props) {
+  const value = useControlValue<string>(name) || unset;
   const writeControl = useWriteControl();
 
   return (
