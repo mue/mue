@@ -360,7 +360,10 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
       <Lightbox img={lightbox} onClose={() => setLightbox(null)} />
 
       {loading && !settingsId && (
-        <DiscoverSkeleton item={Boolean(deepLinkData?.itemId)} featured={category === 'all'} />
+        <DiscoverSkeleton
+          item={Boolean(deepLinkData?.itemId)}
+          featured={['all', 'photo_packs'].includes(category)}
+        />
       )}
 
       <iframe
