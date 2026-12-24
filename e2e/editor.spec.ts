@@ -110,8 +110,14 @@ test('moves out of the way when the widget grows', async ({ page }) => {
 });
 
 test("is never empty while a widget's settings load", async ({ page }) => {
-  await page.route(/assets\/(time-options|slider|dropdown).*\.js/, async (route) => {
-    await new Promise((resolve) => setTimeout(resolve, 2500));
+  let release = () => {};
+
+  const held = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+
+  await page.route(/assets\/time-options.*\.js/, async (route) => {
+    await held;
     await route.continue();
   });
 
@@ -121,6 +127,7 @@ test("is never empty while a widget's settings load", async ({ page }) => {
 
   await expect(panel.getByRole('status', { name: 'Loading' })).toBeVisible();
   await expect(panel.getByRole('button', { name: 'Position' })).toBeVisible();
+  release();
   await expect(panel.getByRole('combobox', { name: 'Type' })).toBeVisible();
   await expect(panel.getByRole('status', { name: 'Loading' })).toHaveCount(0);
 });

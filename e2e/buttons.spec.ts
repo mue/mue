@@ -85,6 +85,7 @@ test('keeps the maximise button usable inside a group', async ({ page }) => {
     localStorage.setItem('settings:widgets', JSON.stringify(widgets));
   });
 
+  await page.waitForLoadState('networkidle');
   await page.reload();
 
   const description = page.getByText('Buttons', { exact: true });
@@ -253,6 +254,7 @@ test('adds settings once for an existing page and leaves it removed', async ({ p
 
   expect(refresh.right).toBeCloseTo(1264, 0);
   await expect(settingsButton(page)).toHaveCount(1);
+  await page.waitForLoadState('networkidle');
   await page.reload();
   await expect(settingsButton(page)).toHaveCount(1);
 
@@ -260,6 +262,7 @@ test('adds settings once for an existing page and leaves it removed', async ({ p
   await page.getByRole('menuitem', { name: 'Delete' }).click();
   await expect(settingsButton(page)).toHaveCount(0);
 
+  await page.waitForLoadState('networkidle');
   await page.reload();
   await expect(clock(page)).toBeVisible();
   await expect(settingsButton(page)).toHaveCount(0);
@@ -279,6 +282,7 @@ test('moves the new settings button off a widget that is already there', async (
     localStorage.setItem('settings:widgets', JSON.stringify(widgets));
   });
 
+  await page.waitForLoadState('networkidle');
   await page.reload();
 
   await expect
@@ -318,6 +322,7 @@ const place = async (page: Page, id: string, position: object) => {
     [id, position] as const,
   );
 
+  await page.waitForLoadState('networkidle');
   await page.reload();
   await page.waitForTimeout(500);
 };
