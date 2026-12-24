@@ -8,6 +8,8 @@ import { copyOfPage } from '@/features/widgets/gallery/page-copy';
 import type { WidgetItem } from '@/features/widgets/settings';
 import { useWidgetNames } from '@/features/widgets/widget-types';
 
+const MEASURE_GAP = 100;
+
 const percent = (length: number, total: number) => `${(length / total) * 100}%`;
 
 const hasNoCard = ({ type, settings }: WidgetItem) => {
@@ -57,7 +59,8 @@ function Miniature({ changed }: { changed: unknown }) {
 export function PagePreview({ onOpen }: { onOpen: (id: string) => void }) {
   const nameOf = useWidgetNames();
   const shown = useShownWidgets();
-  const rects = useWidgetRects(shown.map(({ id }) => id));
+  const ids = shown.map(({ id }) => id);
+  const rects = useWidgetRects(ids, MEASURE_GAP);
 
   const screen = screenSize();
 

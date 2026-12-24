@@ -26,7 +26,7 @@ export function measureWidget(id: string): Rect | null {
   return { x, y, width, height };
 }
 
-export function useWidgetRects(ids: string[]) {
+export function useWidgetRects(ids: string[], gap = 0) {
   const key = JSON.stringify(ids);
 
   const [rects, setRects] = useState<Rects>({});
@@ -34,6 +34,11 @@ export function useWidgetRects(ids: string[]) {
   useEffect(() => {
     let last = '';
     let frame = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    const again = () => {
+      frame = requestAnimationFrame(measure);
+    };
 
     const measure = () => {
       const next: Rects = {};
@@ -53,12 +58,20 @@ export function useWidgetRects(ids: string[]) {
         setRects(next);
       }
 
-      frame = requestAnimationFrame(measure);
+      if (gap) {
+        timer = setTimeout(again, gap);
+      } else {
+        again();
+      }
     };
 
     measure();
-    return () => cancelAnimationFrame(frame);
-  }, [key]);
+
+    return () => {
+      clearTimeout(timer);
+      cancelAnimationFrame(frame);
+    };
+  }, [key, gap]);
 
   return rects;
 }
