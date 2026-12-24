@@ -52,6 +52,7 @@ function ClockFace({ preview }: { preview: boolean }) {
   if (type === 'verticalClock') {
     return (
       <span
+        data-part="clock"
         className="vertical-clock clock-container leading-none select-none"
         style={{ fontSize: `${4 * (zoom / 100)}em` }}
       >
@@ -81,11 +82,14 @@ function ClockFace({ preview }: { preview: boolean }) {
 
   return (
     <span
+      data-part="clock"
       className="clock clock-container m-0 cursor-[initial] font-bold select-none animate-in fade-in [animation-duration:1s]"
       style={{ fontSize: `${4 * (zoom / 100)}em`, ['--shadow-shift' as string]: '0.4rem' }}
     >
       {percentage ? dayPercentage(now, locale) : clockText(parts)}
-      <span className="ampm text-[0.5em]">{percentage ? '' : parts.ampm}</span>
+      <span data-part="period" className="ampm text-[0.5em]">
+        {percentage ? '' : parts.ampm}
+      </span>
     </span>
   );
 }
@@ -104,6 +108,7 @@ export function Clock({ preview = false }: { preview?: boolean }) {
       <ClockFace preview={preview} />
 
       <span
+        data-part="name"
         className="clock-name cursor-default leading-[1.3] font-medium select-none"
         style={{ fontSize: `${0.8 * (zoom / 100)}em` }}
       >

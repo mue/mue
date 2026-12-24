@@ -1,6 +1,8 @@
+import { widgetAppearance } from '@/features/widgets/appearance';
+
 export type WeatherLocation = { name: string; displayName?: string; lat?: number; lon?: number };
 
-export type WeatherType = 'basic' | 'standard' | 'expanded';
+export type WeatherType = 'basic' | 'standard' | 'expanded' | 'compact' | 'sentence';
 
 export const weatherSettings = {
   enabled: false,
@@ -8,6 +10,7 @@ export const weatherSettings = {
   type: 'standard' as WeatherType,
   location: null as WeatherLocation | null,
   tempFormat: 'celsius' as 'celsius' | 'fahrenheit' | 'kelvin',
+  forecast: false,
   details: {
     description: true,
     cloudiness: true,
@@ -16,4 +19,5 @@ export const weatherSettings = {
     windSpeed: true,
     atmosphericPressure: true,
   },
+  ...widgetAppearance,
 };

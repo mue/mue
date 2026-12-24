@@ -9,6 +9,7 @@ import { PageRow } from '@/components/settings/page-row';
 import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
 import { Row } from '@/components/settings/row';
 import { SortableRow } from '@/components/settings/sortable-row';
+import { WidgetAppearance } from '@/components/settings/widget-appearance';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Modal } from '@/components/ui/modal';
@@ -20,8 +21,10 @@ import { getTitleFromUrl } from '@/utils/get-title-from-url';
 import { isValidUrl } from '@/utils/is-valid-url';
 import { withProtocol } from '@/utils/with-protocol';
 
+import { canAskBrowser } from '@/features/quicklinks/api/browser-links';
 import { AppLinks } from '@/features/quicklinks/options/app-links';
 import { subPages } from '@/features/quicklinks/options/quicklinks-subpages';
+import { SourceRows } from '@/features/quicklinks/options/source-rows';
 import type { SectionProps } from '@/features/settings/settings';
 import { postEvent } from '@/features/stats/api/stats';
 import { ShowRow } from '@/features/widgets/options/show-row';
@@ -230,6 +233,8 @@ export function QuickLinksOptions({
 }: SectionProps) {
   const t = useT();
 
+  const own = useSetting('quicklinks.source') === 'links' || !canAskBrowser();
+
   if (currentSubSection === 'links') {
     return (
       <>
@@ -250,10 +255,11 @@ export function QuickLinksOptions({
       <WidgetHeader />
 
       <PreferencesWrapper setting="quicklinks.enabled">
-        <Links />
-        <AppLinks />
+        {own && <Links />}
+        {own && <AppLinks />}
 
         <Group>
+          <SourceRows />
           <ShowRow type="quicklinks" />
 
           {(
@@ -272,6 +278,8 @@ export function QuickLinksOptions({
             />
           ))}
         </Group>
+
+        <WidgetAppearance widget="quicklinks" />
       </PreferencesWrapper>
     </>
   );

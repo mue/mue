@@ -8,6 +8,7 @@ import { findRecipePack } from '@/features/custom/api/packs';
 import { recipeOf } from '@/features/custom/api/recipe';
 import { customSettings } from '@/features/custom/settings';
 import { pickLook } from '@/features/setups/api/look';
+import { appearanceChoices, appearanceSharing } from '@/features/widgets/appearance';
 import { WIDGET_TYPES, WIDGETS, type WidgetType } from '@/features/widgets/definitions';
 
 const definitionOf = (type: WidgetType): WidgetDefinition => {
@@ -18,13 +19,19 @@ const definitionOf = (type: WidgetType): WidgetDefinition => {
 
 function customDefinition({ recipe }: Record<string, unknown>): WidgetDefinition {
   const known = recipeDefinition(recipeOf(findRecipePack(recipe)));
-  const { name, card, zoom } = customSettings;
+  const { name, card, zoom, font, colour, surface, css } = customSettings;
 
   return {
     ...known,
-    defaults: { ...known.defaults, name, card, zoom },
-    sharing: { ...known.sharing, name: 'content', card: 'look', zoom: 'look' },
-    choices: { ...known.choices, card: ['auto', 'glass', 'plain'] },
+    defaults: { ...known.defaults, name, card, zoom, font, colour, surface, css },
+    sharing: {
+      ...known.sharing,
+      name: 'content',
+      card: 'look',
+      zoom: 'look',
+      ...appearanceSharing,
+    },
+    choices: { ...known.choices, card: ['auto', 'glass', 'plain'], ...appearanceChoices },
   };
 }
 
@@ -71,7 +78,9 @@ export const setupDefinitions: Definitions = {
     ...Object.fromEntries(WIDGET_TYPES.map((type) => [type, definitionOf(type)])),
     time: withFormer('time'),
     date: withFormer('date', { shortFormat: dateFormats, longFormat: dateFormats }),
-    weather: withFormer('weather', { type: ['basic', 'standard', 'expanded', 'custom'] }),
+    weather: withFormer('weather', {
+      type: ['basic', 'standard', 'expanded', 'compact', 'sentence', 'custom'],
+    }),
     quicklinks: withFormer('quicklinks'),
     quote: quoteDefinition,
     quoteInfo: quoteInfoDefinition,

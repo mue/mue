@@ -4,6 +4,7 @@ import { Segmented } from '@/components/settings/controls/segmented';
 import { Group } from '@/components/settings/group';
 import { PreferencesWrapper, ZoomRow } from '@/components/settings/preferences-wrapper';
 import { Row, SwitchRow } from '@/components/settings/row';
+import { WidgetAppearance } from '@/components/settings/widget-appearance';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
@@ -59,7 +60,7 @@ export function WeatherQuick() {
         <Dropdown
           label={type}
           name="weather.type"
-          items={(['basic', 'standard', 'expanded'] as const).map((key) => ({
+          items={(['sentence', 'compact', 'basic', 'standard', 'expanded'] as const).map((key) => ({
             value: key,
             text: t(`weather.settings.widget_type.options.${key}`),
           }))}
@@ -72,7 +73,10 @@ export function WeatherQuick() {
 export function WeatherOptions() {
   const t = useT();
 
-  const expanded = useSetting('weather.type') === 'expanded';
+  const type = useSetting('weather.type');
+
+  const expanded = type === 'expanded';
+  const card = type !== 'sentence' && type !== 'compact';
 
   return (
     <>
@@ -81,6 +85,14 @@ export function WeatherOptions() {
       <PreferencesWrapper setting="weather.enabled">
         <Group>
           <WeatherQuick />
+
+          {card && (
+            <SwitchRow
+              name="weather.forecast"
+              title={t('weather.settings.forecast.title')}
+              description={t('weather.settings.forecast.description')}
+            />
+          )}
 
           <ZoomRow name="weather.zoom" />
         </Group>
@@ -92,6 +104,8 @@ export function WeatherOptions() {
             ))}
           </Group>
         )}
+
+        <WidgetAppearance widget="weather" />
       </PreferencesWrapper>
     </>
   );

@@ -48,6 +48,7 @@ export function dayPercentage(now: Date, locale: string | null) {
 }
 
 export type DateSettings = {
+  pattern?: string;
   dateType: string;
   datezero: boolean;
   dateFormat: string;
@@ -63,7 +64,31 @@ const separators: Record<string, string> = {
   slashes: '/',
 };
 
+export function patternText(now: Date, pattern: string, language: string) {
+  const named = (options: Intl.DateTimeFormatOptions) => now.toLocaleDateString(language, options);
+
+  const parts: Record<string, () => string> = {
+    weekday: () => named({ weekday: 'long' }),
+    weekday_short: () => named({ weekday: 'short' }),
+    day: () => String(now.getDate()),
+    day_padded: () => pad(now.getDate()),
+    month: () => named({ month: 'long' }),
+    month_short: () => named({ month: 'short' }),
+    month_number: () => pad(now.getMonth() + 1),
+    year: () => String(now.getFullYear()),
+    week: () => String(isoWeek(now)),
+  };
+
+  return pattern.replace(/\{(\w+)\}/g, (found, name: string) => {
+    return Object.hasOwn(parts, name) ? parts[name]!() : found;
+  });
+}
+
 export function dateText(now: Date, settings: DateSettings, language: string) {
+  if (settings.dateType === 'custom') {
+    return patternText(now, settings.pattern ?? '', language);
+  }
+
   if (settings.dateType === 'short') {
     const separator = separators[settings.shortFormat];
 

@@ -15,6 +15,7 @@ import { Gallery } from '@/features/widgets/gallery/gallery';
 import { LayoutIdeas } from '@/features/widgets/gallery/layout-ideas';
 import { OnPage } from '@/features/widgets/gallery/on-page';
 import { PagePreview } from '@/features/widgets/gallery/page-preview';
+import { ReadyLooks } from '@/features/widgets/gallery/ready-looks';
 import { WidgetOptions } from '@/features/widgets/options/widget-options';
 
 type Tab = 'page' | 'add';
@@ -79,6 +80,7 @@ export function WidgetsSection({
             <OnPage onOpen={openWidget} />
           </div>
 
+          <ReadyLooks />
           <LayoutIdeas />
         </TabPanel>
 

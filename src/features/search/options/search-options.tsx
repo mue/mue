@@ -1,7 +1,9 @@
+import { Text } from '@/components/settings/controls/text';
 import { Group } from '@/components/settings/group';
 import { PreferencesWrapper, ZoomRow } from '@/components/settings/preferences-wrapper';
 import { WidgetPreview } from '@/components/settings/preview';
-import { SwitchRow } from '@/components/settings/row';
+import { Row, SwitchRow } from '@/components/settings/row';
+import { WidgetAppearance } from '@/components/settings/widget-appearance';
 import { useT } from '@/lib/i18n';
 
 import { Search } from '@/features/search/search';
@@ -27,6 +29,7 @@ export function SearchQuick() {
 
 export function SearchOptions() {
   const t = useT();
+  const placeholder = t('search.settings.placeholder');
 
   return (
     <>
@@ -39,8 +42,27 @@ export function SearchOptions() {
       <PreferencesWrapper setting="search.enabled">
         <Group>
           <SearchQuick />
+
+          <Row title={placeholder} reset="search.placeholder">
+            <Text
+              label={placeholder}
+              name="search.placeholder"
+              placeholder={t('search.widget.label')}
+            />
+          </Row>
+
+          <SwitchRow name="search.button" title={t('search.settings.button')} />
+
+          <SwitchRow
+            name="search.sums"
+            title={t('search.settings.sums.title')}
+            description={t('search.settings.sums.description')}
+          />
+
           <ZoomRow name="search.zoom" />
         </Group>
+
+        <WidgetAppearance widget="search" />
       </PreferencesWrapper>
     </>
   );

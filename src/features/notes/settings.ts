@@ -1,3 +1,5 @@
+import { widgetAppearance } from '@/features/widgets/appearance';
+
 export type Note = { id: string; text: string; pinned: boolean };
 
 export const notesSettings = {
@@ -11,4 +13,5 @@ export const notesSettings = {
   text: '',
   pinned: false,
   others: [] as Note[],
+  ...widgetAppearance,
 };

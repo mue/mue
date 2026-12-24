@@ -6,6 +6,7 @@ import { Header } from '@/components/settings/header';
 import { PageRow } from '@/components/settings/page-row';
 import { PreferencesWrapper, ZoomRow } from '@/components/settings/preferences-wrapper';
 import { Row } from '@/components/settings/row';
+import { WidgetAppearance } from '@/components/settings/widget-appearance';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { useT } from '@/lib/i18n';
@@ -110,6 +111,8 @@ export function MessageOptions({ currentSubSection }: SectionProps) {
         </Group>
 
         <Messages />
+
+        <WidgetAppearance widget="message" />
       </PreferencesWrapper>
     </>
   );

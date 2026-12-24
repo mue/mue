@@ -1,6 +1,7 @@
 import { MessageSquareTextIcon } from 'lucide-react';
 
 import { messageSettings } from '@/features/message/settings';
+import { appearanceChoices, appearanceSharing } from '@/features/widgets/appearance';
 import { defineWidget } from '@/features/widgets/define';
 
 const hasMessage = (messages: unknown) => {
@@ -14,8 +15,10 @@ export const messageWidget = defineWidget({
   sample: (t) => ({ messages: [t('message.settings.sample')] }),
   category: 'text',
   resizableWidth: true,
+  choices: appearanceChoices,
+  boxed: true,
   defaults: messageSettings,
-  sharing: { zoom: 'look', messages: 'content' },
+  sharing: { zoom: 'look', messages: 'content', ...appearanceSharing },
   lists: { messages: '' },
   complete: (settings) => ({
     ...settings,

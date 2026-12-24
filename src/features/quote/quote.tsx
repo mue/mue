@@ -118,6 +118,7 @@ function LiveQuote() {
         tabIndex={0}
         aria-haspopup="menu"
         onKeyDown={openMenu}
+        data-part="text"
         className={line}
         style={{ ['--shadow-shift' as string]: '0.125rem' }}
       >

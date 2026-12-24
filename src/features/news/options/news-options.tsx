@@ -11,6 +11,7 @@ import { Header } from '@/components/settings/header';
 import { PageRow } from '@/components/settings/page-row';
 import { PreferencesWrapper, ZoomRow } from '@/components/settings/preferences-wrapper';
 import { Row, SwitchRow } from '@/components/settings/row';
+import { WidgetAppearance } from '@/components/settings/widget-appearance';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { useOffline } from '@/hooks/use-offline';
@@ -206,6 +207,8 @@ export function NewsOptions({ currentSubSection }: SectionProps) {
 
           <ZoomRow name="news.zoom" />
         </Group>
+
+        <WidgetAppearance widget="news" />
       </PreferencesWrapper>
     </>
   );

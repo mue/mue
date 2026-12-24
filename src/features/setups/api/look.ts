@@ -1,6 +1,14 @@
 import type { Settings } from '@/lib/settings';
 
-const LOOK_FIELDS = ['theme', 'widgetStyle', 'textShadow', 'animations', 'widgetFont'] as const;
+const LOOK_FIELDS = [
+  'theme',
+  'widgetStyle',
+  'textShadow',
+  'animations',
+  'widgetFont',
+  'surface',
+  'styles',
+] as const;
 
 const BACKGROUND_FIELDS = [
   'enabled',
@@ -12,6 +20,9 @@ const BACKGROUND_FIELDS = [
   'filterAmount',
   'transition',
   'photoInformation',
+  'texture',
+  'textureAmount',
+  'moving',
 ] as const;
 
 export const pick = <T extends object, Key extends keyof T>(values: T, keys: readonly Key[]) => {

@@ -118,6 +118,8 @@ A custom widget is a recipe: JSON without code, from the marketplace (`type: 'wi
 - `api/recipe.ts` checks a recipe before every use. `components/recipe-widget.tsx` draws it with `WidgetView` from the kit, on a `WidgetCard` or as plain text. Changes to how blocks look or what a recipe can do belong in the kit, so the website matches
 - `api/load-answer.ts` keeps answers per address in IndexedDB (`api/answers.ts`), because they can be large. It asks again only when the recipe says so, waits after an error, and never in offline mode
 - Nothing is fetched before people agree: the dialog names every site, and an update that adds one asks again (`api/receive.ts`)
+- A recipe can remember things (`saved`). They are in `custom.saved`, which is `private`: never in a setup, a shared widget or an address. `WidgetView` calls `onSave`, and a preview leaves it out, so its controls do nothing
+- Mue ships no recipes of its own. Ours (Daily focus, Habit tracker, Water counter, Daily checklist...) are in the marketplace. Write a new widget as a recipe there when its blocks are enough. Widgets that already exist stay as they are: their settings, sync, shared links and translations depend on it
 - Options pages are generated from the recipe's option types in `components/option-row.tsx`. A new option type in the kit needs a control there
 - `useWidgetChoices()` lists what can be added, including installed custom widgets. `packs.ts` adds, counts and removes the widgets that use a pack
 
@@ -132,6 +134,10 @@ Pack settings are a page (`components/pack-settings.tsx`), under wherever it was
 ### Photo APIs people add
 
 "Add API" on the photo packs page (`options/photo-api-modal.tsx`) installs a sideloaded pack with `api_provider: 'custom'`. `api/custom-photo-api.ts` finds the photos in whatever the address answers with: an image, or JSON in most shapes. Addresses people enter can hold a key, so photos whose address may hold it are `private`: no copy, share or image proxy, and hidden by a hash.
+
+### Textures, time of day and videos
+
+`TextureLayer` draws `background.texture` above the effects, so blur leaves it alone. `background.moving` makes gradients drift, unless animations are off or motion is reduced. With `background.dayPhotos`, own photos come from the folder chosen for that part of the day (`utils/day-part.ts`), and a new part counts as due. Photo packs can hold videos, which skip the image proxy.
 
 ### Hidden photos
 
@@ -169,7 +175,7 @@ feature/
 - `api/layouts.ts` holds the ready-made layouts and Reset layout. Both keep copies, embeds and groups, and return a function that undoes them
 - `api/items.ts` adds, duplicates, removes and moves widgets; `api/geometry.ts` holds the pure anchor, snapping and scaling maths
 - `editor/` is the on-page layout editor at `#/edit/<id>`, loaded on demand. It draws boxes over the live widgets rather than wrapping them
-- The editor shows a small bar with undo and redo in the bottom corner. Clicking a widget selects it and shows `panel.tsx` beside it instead, with undo and redo in its header. The panel opens on a widget's few most used settings (`quick` in `views.tsx`, which every widget must bring), its size, and rows that open Font and colour, Position or another page. Everything else is on the full settings page, linked at the bottom. `placePanel` in `api/geometry.ts` puts it beside, below or above the widget so it never covers it. Dragging doesn't select, and shows the bar rather than the panel. Resizing a quote of several lines by its corner fixes its width, so it scales instead of wrapping differently. Clicking away or Escape closes the editor. Right-clicking opens only the menu, which is also how widgets are added in the editor. `undo.ts` records changes to the widget settings, one step per gesture. It is shared with the right-click menu (`components/widget-menu.tsx`, and `page-menu.tsx` for the empty page, which adds widgets and is the way into settings) where Undo only shows until the next click elsewhere (`recent`), and forgets its steps when widgets change outside the editor. The panel never gets shorter while a widget is selected, so its pages don't jump
+- The editor shows a small bar with undo and redo in the bottom corner. Clicking a widget selects it and shows `panel.tsx` beside it instead, with undo and redo in its header. The panel opens on a widget's few most used settings (`quick` in `views.tsx`, which every widget must bring), its size, and rows that open Appearance, Position or another page. Everything else is on the full settings page, linked at the bottom. `placePanel` in `api/geometry.ts` puts it beside, below or above the widget so it never covers it. Dragging doesn't select, and shows the bar rather than the panel. Resizing a quote of several lines by its corner fixes its width, so it scales instead of wrapping differently. Clicking away or Escape closes the editor. Right-clicking opens only the menu, which is also how widgets are added in the editor. `undo.ts` records changes to the widget settings, one step per gesture. It is shared with the right-click menu (`components/widget-menu.tsx`, and `page-menu.tsx` for the empty page, which adds widgets and is the way into settings) where Undo only shows until the next click elsewhere (`recent`), and forgets its steps when widgets change outside the editor. The panel never gets shorter while a widget is selected, so its pages don't jump
 - Everything that can be dragged also has a button in `layout-section.tsx`, the panel's Position page; `pinTo` in `api/geometry.ts` keeps pinned widgets clear of each other
 - `widgets.controls` holds the position of the photo information, which renders in a `ControlFrame` and can be moved in the editor like a widget
 - There is no navbar. Settings (`settingsButton`), Refresh and Maximise are button widgets (`isButton` in `api/items.ts`, `components/button-widget.tsx`), side by side at the top right by default. Layout ideas keep them there. On small screens `clearOfEdges` and `besideButtons` in `api/geometry.ts` keep other widgets clear of pinned buttons
@@ -188,6 +194,7 @@ feature/
 - Browsers hide whether an embed was refused, so `api/embed-check.ts` asks muetab.com/embed-check when an address is saved and keeps the answer in `embed.refusedUrl`. Local addresses are never sent
 - `editor/move-handle.tsx` is the pill that appears when the pointer is near a widget's top edge outside the editor. It and the editor share the dragging in `editor/use-move.ts` On button widgets it appears a little later and clear of the button (`pillLift`), and tooltips and the quick links popup leave a gap for it (`use-pill-room.ts`)
 - Quick links can be shown on the page or behind a button (`quicklinks.show`). `features/quicklinks/components/links-popup.tsx` opens the same links, with the same appearance settings, in a popup. It replaced the navbar's Apps: `lib/settings/navbar.ts` turns Apps that were on into a copy where they were, and keeps the links of Apps that were off in `quicklinks.appLinks`, which quick links settings offer to add
+- `quicklinks.source` shows a bookmarks folder or the most visited sites instead of saved links (`api/browser-links.ts`), with an optional permission asked for when it is chosen. Read links through `useLinks()`, not the setting. Nothing from the browser is stored or shared, and most visited sites have letters for icons, because looking up an icon tells another site. The folder is kept by name, since ids differ between devices
 - Bookmark sync (`features/quicklinks/api/bookmark-sync.ts`) follows the bookmarks bar in every open tab. `state:bookmarks` keeps which bookmark became which link on this device, because bookmark ids differ between devices. `match-bookmarks.ts` never changes a link someone edited or brings back one they removed; only syncing by hand does that
 - Notes and todos can be behind a button too (`show`, `keepOpen`, `hover`). `components/button-popup.tsx` is the button and popup all three share; what is inside can offer `<PopupPin />`. People upgrading from 7.x get their notes and todos this way, in the corner where they were, so nothing private appears on the page. New ones start on the page
 - The world clock is a `time` widget with `type: 'world'`, offered as its own choice in `WIDGET_CHOICES`
@@ -199,6 +206,18 @@ feature/
 ### Welcome and tour (`src/features/welcome/`)
 
 `welcome.tsx` is two short steps for new people. `tour.tsx` then highlights parts of the page one at a time, with Skip. `tour` in `state:app` says which one is waiting: `new` after the welcome, `upgrade` after coming from 7.x, `null` once finished or skipped. It waits while settings, the editor or a dialog is open, and leaves out steps whose widget isn't on the page. Add a step in `STEPS`, with its target in `useTargets` and its text in `welcome.tour`.
+
+### Widget appearance
+
+Every widget with text can have its own font, colour, background and CSS (`font`, `colour`, `surface`, `css`), from `widgetAppearance` in `features/widgets/appearance.ts`. Spread it into the widget's defaults, `appearanceSharing` into `sharing` and `appearanceChoices` into `choices`, and end its options page with `<WidgetAppearance widget="…" />`.
+
+- `app.surface` is the background of every widget; `surface.custom` gives one widget its own. Both become the `--glass-*` variables, so draw boxes with the `glass` utilities and nothing else is needed. `boxed` in `defineWidget` says whether a widget has no box of its own and should be given one
+- Mark the parts people may want to style with `data-part` and list them in `features/widgets/parts.ts`. A test compares the two, and the Custom CSS page shows the list
+- `css` on a widget is `private`. `app.styles` is the CSS a setup brings: it is kept apart from `app.customCss`, cleaned with `cleanStyles` from the kit each time it is applied, and goes when the setup is left
+
+### Ready-made looks (`src/features/setups/ready.ts`)
+
+Whole pages offered under Widgets, opened in the same preview as any setup. They may only use what ships with Mue and our own marketplace widgets, named by id in `MARKETPLACE_WIDGETS` and left out of the page when they can't be fetched: no other site, and no name, picture or code from another project. A test checks each one, and that nothing in it is dropped when it is read.
 
 ### Styling
 

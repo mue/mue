@@ -2,11 +2,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useStore } from 'zustand';
 
 import { useFrequencyInterval } from '@/hooks/use-frequency-interval';
-import { isDue } from '@/lib/frequency-manager';
 import { getSetting, settingsStore, useSetting } from '@/lib/settings';
 import { uiStore } from '@/lib/ui';
 
 import {
+  isBackgroundDue,
   loadBackground,
   restoreBackground,
   shouldReplaceOnOpen,
@@ -25,8 +25,6 @@ import { backgroundState, shownBackground } from '@/features/background/state';
 const PLACEHOLDER_DELAY = 400;
 
 type Paint = Omit<Layer, 'key' | 'fade'>;
-
-const due = () => isDue(getSetting('background.frequency'), backgroundState.getState().startTime);
 
 function placeholderOf(info?: PhotoInfo): Pick<Paint, 'image' | 'paint'> | null {
   const image = info?.blur_hash ? generateBlurHashDataUrl(info.blur_hash, 64, 64) : null;
@@ -136,7 +134,7 @@ export default function Background() {
 
   const load = useCallback(() => void run(), [run]);
 
-  useFrequencyInterval(frequency, due, load);
+  useFrequencyInterval(frequency, isBackgroundDue, load);
 
   useEffect(() => {
     void run({ restore: true });

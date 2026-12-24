@@ -76,6 +76,8 @@ const LOOKS = {
   widgetStyle: 'settings.appearance.style.title',
   textShadow: 'settings.appearance.accessibility.text_shadow.title',
   widgetFont: 'common.appearance.font.title',
+  surface: 'settings.appearance.cards',
+  styles: 'settings.advanced.setup_styles.title',
   animations: 'settings.appearance.accessibility.animations',
   background: 'background.settings.title',
 } as const;

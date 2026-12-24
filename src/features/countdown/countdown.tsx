@@ -47,11 +47,11 @@ export function Countdown({ preview = false }: { preview?: boolean }) {
         className="countdown flex cursor-default flex-col items-center leading-[1.2] font-bold select-none"
         style={{ fontSize: `${zoom / 100}em` }}
       >
-        <span className="text-[2.2em]">
+        <span data-part="amount" className="text-[2.2em]">
           {phase === 'today' ? t('countdown.widget.today') : amount}
         </span>
 
-        <span className="text-[0.75em] font-medium">
+        <span data-part="text" className="text-[0.75em] font-medium">
           {phase === 'today'
             ? name
             : t(`countdown.widget.${phase === 'before' ? 'until' : 'since'}`, { name })}
@@ -102,7 +102,10 @@ export function Countdown({ preview = false }: { preview?: boolean }) {
                   : unitLabel(value, unit, language)}
               </dt>
 
-              <dd className="m-0 text-[24px] leading-tight font-semibold tabular-nums">
+              <dd
+                data-part="amount"
+                className="m-0 text-[24px] leading-tight font-semibold tabular-nums"
+              >
                 {formatNumber(value, locale)}
               </dd>
             </div>

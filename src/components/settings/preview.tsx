@@ -6,6 +6,8 @@ import { useT } from '@/lib/i18n';
 import { useWidgetScope, type PathOf } from '@/lib/settings';
 
 import { Photo } from '@/features/background/components/photo';
+import { usePageLook, useScopedLook } from '@/features/widgets/components/use-widget-look';
+import type { WidgetType } from '@/features/widgets/definitions';
 
 export function WidgetPreview({
   setting,
@@ -17,6 +19,8 @@ export function WidgetPreview({
   const t = useT();
   const scope = useWidgetScope();
   const enabled = useControlValue<boolean>(setting);
+  const pageLook = usePageLook();
+  const look = useScopedLook(setting.split('.')[0] as WidgetType);
 
   return (
     <figure aria-label={t('settings.header.preview')} className="m-0 in-data-compact:hidden">
@@ -29,7 +33,12 @@ export function WidgetPreview({
         )}
       >
         <Photo />
-        <div className="relative">{children}</div>
+        <div
+          className={cn('relative', look.boxed && 'glass')}
+          style={{ ...pageLook, ...look.style }}
+        >
+          {children}
+        </div>
       </div>
     </figure>
   );

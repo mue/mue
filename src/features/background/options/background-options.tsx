@@ -5,7 +5,7 @@ import { useStore } from 'zustand';
 import { Group } from '@/components/settings/group';
 import { Header } from '@/components/settings/header';
 import { ReportButton } from '@/components/settings/report-button';
-import { Row } from '@/components/settings/row';
+import { Row, SwitchRow } from '@/components/settings/row';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
@@ -13,6 +13,7 @@ import { ColourSettings } from '@/features/background/options/colour';
 import { CustomSettings } from '@/features/background/options/custom';
 import { HiddenPhotos } from '@/features/background/options/hidden-photos';
 import { BackgroundPreview } from '@/features/background/options/sections/background-preview';
+import { DayPhotos } from '@/features/background/options/sections/day-photos';
 import {
   CustomOrderRow,
   DisplaySettings,
@@ -21,6 +22,7 @@ import {
 import { EffectsSettings } from '@/features/background/options/sections/effects-settings';
 import { SourceSection } from '@/features/background/options/sections/source-section';
 import { SourceTiles } from '@/features/background/options/sections/source-tiles';
+import { TextureSettings } from '@/features/background/options/sections/texture-settings';
 import { backgroundState } from '@/features/background/state';
 import { uninstallWithUndo } from '@/features/marketplace/api/uninstall';
 import { PackSettings } from '@/features/marketplace/components/pack-settings';
@@ -39,6 +41,7 @@ export function BackgroundOptions({
 }: SectionProps) {
   const t = useT();
   const backgroundType = useSetting('background.type');
+  const colour = useSetting('background.colour');
   const hidden = useSetting('background.exclude').length;
   const packCache = useStore(backgroundState, (state) => state.packCache);
 
@@ -100,6 +103,10 @@ export function BackgroundOptions({
     );
   }
 
+  const gradient =
+    backgroundType === 'random_gradient' ||
+    (backgroundType === 'colour' && colour.includes('gradient('));
+
   const title = t('background.settings.title');
   const manage = () => onSubSectionChange('source', sectionName);
 
@@ -145,6 +152,14 @@ export function BackgroundOptions({
         )}
 
         {backgroundType === 'custom' && <CustomOrderRow />}
+        {backgroundType === 'custom' && <DayPhotos />}
+        {gradient && (
+          <SwitchRow
+            name="background.moving"
+            title={t('background.settings.moving.title')}
+            description={t('background.settings.moving.description')}
+          />
+        )}
         {backgroundType !== 'colour' && <FrequencyRow />}
       </Group>
 
@@ -156,6 +171,8 @@ export function BackgroundOptions({
           <DisplaySettings />
         </>
       )}
+
+      <TextureSettings />
     </>
   );
 }

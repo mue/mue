@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
   convertTemperature,
+  fetchForecast,
   fetchWeather,
   locationName,
   resolveLocation,
@@ -63,6 +64,18 @@ describe('fetchWeather', () => {
     expect(fetch.mock.calls[0]![0]).toMatch(/\/weather\?lat=53.8&lon=-1.5$/);
     expect(fetch.mock.calls[1]![0]).toMatch(/city=Rome$/);
     expect(result).toMatchObject({ status: 'ok', data: { temp: 283.15, wind_degrees: 220 } });
+  });
+
+  it('asks for the coming days of the same place', async () => {
+    const days = [
+      { date: '2027-01-04', icon: '01d', description: '', temp_min: 280, temp_max: 287 },
+    ];
+    const fetch = respond({ days });
+
+    vi.stubGlobal('fetch', fetch);
+
+    expect(await fetchForecast({ name: 'Leeds', lat: 53.8, lon: -1.5 })).toEqual(days);
+    expect(fetch.mock.calls[0]![0]).toMatch(/\/forecast\?lat=53.8&lon=-1.5$/);
   });
 
   it('reports not found and failures', async () => {

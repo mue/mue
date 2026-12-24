@@ -8,6 +8,7 @@ import { useT } from '@/lib/i18n';
 import { useSetting, useSettingActions, useWidgetScope } from '@/lib/settings';
 
 import { nextLink } from '@/features/quicklinks/api/next-link';
+import { useLinks } from '@/features/quicklinks/api/use-links';
 import { LinkList } from '@/features/quicklinks/components/link-list';
 import { postEvent } from '@/features/stats/api/stats';
 import { ButtonPopup, PopupPin } from '@/features/widgets/components/button-popup';
@@ -39,7 +40,8 @@ export function LinksPopup() {
   const nameOf = useWidgetNames();
   const { setSetting } = useSettingActions();
 
-  const links = useSetting('quicklinks.links');
+  const source = useSetting('quicklinks.source');
+  const { links, allow } = useLinks();
   const layout = useSetting('quicklinks.layout');
   const columns = useSetting('quicklinks.gridColumns');
   const zoom = useSetting('quicklinks.zoom');
@@ -79,7 +81,7 @@ export function LinksPopup() {
           <PopupPin />
         </div>
 
-        {links.length > 0 ? (
+        {links.length > 0 || allow ? (
           <div className="min-h-0 overflow-auto px-3 pt-4 pb-4">
             <LinkList popup />
           </div>
@@ -89,11 +91,13 @@ export function LinksPopup() {
               {t('quicklinks.settings.empty')}
             </p>
 
-            <Button
-              onClick={() => navigate(`/settings/widgets/${id}`)}
-              icon={<PlusIcon />}
-              label={t('quicklinks.settings.add_link')}
-            />
+            {source === 'links' && (
+              <Button
+                onClick={() => navigate(`/settings/widgets/${id}`)}
+                icon={<PlusIcon />}
+                label={t('quicklinks.settings.add_link')}
+              />
+            )}
           </div>
         )}
       </div>

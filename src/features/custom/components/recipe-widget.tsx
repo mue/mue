@@ -1,4 +1,4 @@
-import { withoutHeading, type Recipe } from '@mue/widget-kit/recipe';
+import { withoutHeading, type Recipe, type SavedEntries } from '@mue/widget-kit/recipe';
 import { WidgetView, type WidgetImageProps } from '@mue/widget-kit/view';
 import { cn } from 'cn';
 import { ImageOffIcon } from 'lucide-react';
@@ -88,17 +88,27 @@ type Props = {
   recipe: Recipe;
   title: string;
   options: Record<string, unknown>;
+  saved?: SavedEntries;
+  onSave?: (saved: SavedEntries) => void;
   card?: CustomCard;
   zoom?: number;
 };
 
-export function RecipeWidget({ recipe, title, options, card = 'auto', zoom = 100 }: Props) {
+export function RecipeWidget({
+  recipe,
+  title,
+  options,
+  saved = {},
+  onSave,
+  card = 'auto',
+  zoom = 100,
+}: Props) {
   const t = useT();
   const id = useWidgetScope();
-  const drawn = useRecipe(recipe, options);
+  const drawn = useRecipe(recipe, options, saved);
 
   const content = useRef<HTMLDivElement>(null);
-  const { view, loading, offline, missing, failed, retry } = drawn;
+  const { save, view, loading, offline, missing, failed, retry } = drawn;
 
   const plain = (card === 'auto' ? drawn.card : card) === 'plain';
   const shown = plain ? view : withoutHeading(view, title);
@@ -154,7 +164,13 @@ export function RecipeWidget({ recipe, title, options, card = 'auto', zoom = 100
     }
 
     if (shown) {
-      return <WidgetView view={shown} image={offline ? NoPicture : undefined} />;
+      return (
+        <WidgetView
+          view={shown}
+          image={offline ? NoPicture : undefined}
+          onSave={onSave && ((key, value) => onSave(save(saved, key, value)))}
+        />
+      );
     }
 
     if (offline && recipe.data) {

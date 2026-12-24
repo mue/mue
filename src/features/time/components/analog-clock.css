@@ -8,3 +8,8 @@
 .react-clock__mark__body {
   background: var(--glass-foreground) !important;
 }
+
+.react-clock__mark__number {
+  font-weight: 600;
+  line-height: 1;
+}

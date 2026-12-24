@@ -26,6 +26,18 @@ describe('greetingText', () => {
     expect(text(at('2026-03-10T18:00'))).toBe('Good Evening');
   });
 
+  it('uses greetings people wrote, and the usual ones for the rest', () => {
+    const messages = { morning: 'Wakey wakey', afternoon: '', evening: '', night: 'Go to bed' };
+
+    expect(text(at('2026-03-10T08:00'), { messages })).toBe('Wakey wakey');
+    expect(text(at('2026-03-10T12:00'), { messages })).toBe('Good Afternoon');
+    expect(text(at('2026-03-10T23:00'), { messages })).toBe('Go to bed');
+    expect(text(at('2026-03-10T03:00'), { messages })).toBe('Go to bed');
+    expect(text(at('2026-03-10T03:00'), { messages: { ...messages, night: '' } })).toBe(
+      'Wakey wakey',
+    );
+  });
+
   it('appends a trimmed name', () => {
     expect(text(at('2026-03-10T08:00'), { greetingName: '  Sam ' })).toBe('Good Morning, Sam');
     expect(text(at('2026-03-10T08:00'), { greetingName: '   ' })).toBe('Good Morning');

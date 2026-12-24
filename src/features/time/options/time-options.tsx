@@ -108,6 +108,8 @@ export function TimeOptions({ currentSubSection }: SectionProps) {
   const nameTitle = t('embed.settings.name');
   const layoutTitle = t('time.settings.world.layout.title');
   const marksTitle = t('time.settings.analogue.marks.title');
+  const numbersTitle = t('time.settings.analogue.numbers.title');
+  const handsTitle = t('time.settings.analogue.hands.title');
   const vertical = timeType === 'verticalClock';
   const digital = t('time.settings.digital.title');
 
@@ -195,6 +197,28 @@ export function TimeOptions({ currentSubSection }: SectionProps) {
                 options={(['none', 'hours', 'all'] as const).map((value) => ({
                   value,
                   label: t(`time.settings.analogue.marks.options.${value}`),
+                }))}
+              />
+            </Row>
+
+            <Row title={numbersTitle}>
+              <Segmented
+                name="time.numbers"
+                label={numbersTitle}
+                options={(['none', 'numbers', 'roman'] as const).map((value) => ({
+                  value,
+                  label: t(`time.settings.analogue.numbers.options.${value}`),
+                }))}
+              />
+            </Row>
+
+            <Row title={handsTitle}>
+              <Segmented
+                name="time.hands"
+                label={handsTitle}
+                options={(['classic', 'thin', 'bold'] as const).map((value) => ({
+                  value,
+                  label: t(`time.settings.analogue.hands.options.${value}`),
                 }))}
               />
             </Row>

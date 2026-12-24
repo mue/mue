@@ -5,6 +5,7 @@ import { Text } from '@/components/settings/controls/text';
 import { Group } from '@/components/settings/group';
 import { ZoomRow } from '@/components/settings/preferences-wrapper';
 import { Row } from '@/components/settings/row';
+import { WidgetAppearance } from '@/components/settings/widget-appearance';
 import { useT } from '@/lib/i18n';
 import { useSetting, useSettingActions } from '@/lib/settings';
 
@@ -92,6 +93,8 @@ export function CustomOptions() {
         <StyleRow />
         <ZoomRow name="custom.zoom" />
       </Group>
+
+      <WidgetAppearance widget="custom" />
 
       {pack && (
         <Group>

@@ -1,6 +1,6 @@
 import type { Frequency } from '@/lib/frequency-manager';
 
-import { unsetFont } from '@/features/settings/app-settings';
+import { widgetAppearance } from '@/features/widgets/appearance';
 
 export type CustomQuote = { quote: string; author: string };
 
@@ -10,8 +10,7 @@ export const quoteSettings = {
   type: 'quote_pack' as 'quote_pack' | 'custom',
   frequency: 'refresh' as Frequency,
   custom: [] as CustomQuote[],
-  font: unsetFont,
-  colour: '',
+  ...widgetAppearance,
 };
 
 export const quoteInfoSettings = {
@@ -21,6 +20,5 @@ export const quoteInfoSettings = {
   image: true,
   link: true,
   beneath: true,
-  font: unsetFont,
-  colour: '',
+  ...widgetAppearance,
 };

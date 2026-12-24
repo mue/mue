@@ -1,9 +1,11 @@
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Segmented } from '@/components/settings/controls/segmented';
+import { Text } from '@/components/settings/controls/text';
 import { Group } from '@/components/settings/group';
 import { PreferencesWrapper, ZoomRow } from '@/components/settings/preferences-wrapper';
 import { WidgetPreview } from '@/components/settings/preview';
 import { Row, SwitchRow } from '@/components/settings/row';
+import { WidgetAppearance } from '@/components/settings/widget-appearance';
 import { useLanguage, useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
@@ -29,11 +31,15 @@ function TypeRow() {
         options={[
           { value: 'long', label: t('date.settings.type.options.long') },
           { value: 'short', label: t('date.settings.type.options.short') },
+          { value: 'custom', label: t('date.settings.type.options.custom') },
         ]}
       />
     </Row>
   );
 }
+
+const PARTS =
+  '{weekday} {weekday_short} {day} {day_padded} {month} {month_short} {month_number} {year} {week}';
 
 const SUNDAY = new Date(2023, 0, 1);
 
@@ -76,14 +82,31 @@ function FormatRow() {
   );
 }
 
+function PatternRow() {
+  const t = useT();
+  const title = t('date.settings.pattern.title');
+
+  return (
+    <Row
+      title={title}
+      description={t('date.settings.pattern.description', { parts: PARTS })}
+      reset="date.pattern"
+    >
+      <Text label={title} name="date.pattern" />
+    </Row>
+  );
+}
+
 export function DateQuick() {
   const t = useT();
-  const long = useSetting('date.type') === 'long';
+  const type = useSetting('date.type');
+  const long = type === 'long';
+  const custom = type === 'custom';
 
   return (
     <>
       <TypeRow />
-      <FormatRow />
+      {custom ? <PatternRow /> : <FormatRow />}
 
       {long && <SwitchRow name="date.dayOfWeek" title={t('date.settings.day_of_week')} />}
     </>
@@ -92,7 +115,9 @@ export function DateQuick() {
 
 export function DateOptions() {
   const t = useT();
-  const long = useSetting('date.type') === 'long';
+  const type = useSetting('date.type');
+  const long = type === 'long';
+  const custom = type === 'custom';
   const week = useSetting('date.weekNumber');
 
   const separator = t('date.settings.short_separator.title');
@@ -113,14 +138,16 @@ export function DateOptions() {
         </Group>
 
         <Group title={t('background.settings.display.title')}>
-          <FormatRow />
+          {custom ? <PatternRow /> : <FormatRow />}
 
-          {long ? (
+          {long && (
             <>
               <SwitchRow name="date.dayOfWeek" title={t('date.settings.day_of_week')} />
               <SwitchRow name="date.ordinal" title={t('date.settings.ordinal')} />
             </>
-          ) : (
+          )}
+
+          {type === 'short' && (
             <Row title={separator}>
               <Dropdown
                 label={separator}
@@ -135,8 +162,10 @@ export function DateOptions() {
 
           <SwitchRow name="date.weekNumber" title={t('date.settings.week_number')} />
           {week && <WeekStartRow />}
-          <SwitchRow name="date.zeroPadded" title={t('time.settings.digital.zero')} />
+          {!custom && <SwitchRow name="date.zeroPadded" title={t('time.settings.digital.zero')} />}
         </Group>
+
+        <WidgetAppearance widget="date" />
       </PreferencesWrapper>
     </>
   );

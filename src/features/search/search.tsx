@@ -1,12 +1,16 @@
+import { cn } from 'cn';
 import { MicIcon, SearchIcon } from 'lucide-react';
-import { useEffect, useRef, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 
 import { glassIconButton } from '@/components/classes';
 import { Hint } from '@/components/ui/hint';
+import { useNumberLocale } from '@/hooks/use-number-locale';
 import { useT } from '@/lib/i18n';
 import { useSetting, useWidgetScope } from '@/lib/settings';
+import { formatNumber } from '@/utils/format-number';
 
 import { search } from '@/features/search/api';
+import { sumOf } from '@/features/search/sum';
 import { postEvent } from '@/features/stats/api/stats';
 
 type SpeechRecognitionResultEvent = { results: { 0: { 0: { transcript: string } } } };
@@ -22,6 +26,12 @@ export function Search({ preview = false }: { preview?: boolean }) {
   const zoom = useSetting('search.zoom');
   const voiceSearch = useSetting('search.voice');
   const searchFocus = useSetting('search.focus');
+  const placeholder = useSetting('search.placeholder');
+  const button = useSetting('search.button');
+  const sums = useSetting('search.sums');
+  const locale = useNumberLocale();
+
+  const [answer, setAnswer] = useState<number | null>(null);
 
   const input = useRef<HTMLInputElement>(null);
 
@@ -74,25 +84,36 @@ export function Search({ preview = false }: { preview?: boolean }) {
   const label = t('search.widget.label');
 
   return (
-    <div className="searchComponents flex max-w-full flex-col" style={{ zoom: zoom / 100 }}>
+    <div
+      className="searchComponents relative flex max-w-full flex-col"
+      style={{ zoom: zoom / 100 }}
+    >
       <form
         onSubmit={submit}
+        data-part="box"
         className="glass page-fade box-border flex h-11 w-[min(300px,calc(100vw-32px))] max-w-full items-center gap-1 px-1.5 transition-shadow duration-150 in-data-sized:w-full focus-within:shadow-[0_0_0_2px_var(--glass-foreground)]"
       >
-        <Hint label={label}>
-          <button type="submit" aria-label={label} className={glassIconButton}>
-            <SearchIcon />
-          </button>
-        </Hint>
+        {button && (
+          <Hint label={label}>
+            <button data-part="button" type="submit" aria-label={label} className={glassIconButton}>
+              <SearchIcon />
+            </button>
+          </Hint>
+        )}
 
         <input
           ref={input}
           type="text"
+          data-part="input"
           data-widget-menu
           id={!preview && scope === 'search' ? 'searchtext' : undefined}
           aria-label={label}
-          placeholder={label}
-          className="h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-start text-[16px] text-glass-foreground placeholder:text-glass-muted"
+          placeholder={placeholder || label}
+          onChange={sums ? (event) => setAnswer(sumOf(event.target.value)) : undefined}
+          className={cn(
+            'h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-start text-[16px] text-glass-foreground placeholder:text-glass-muted',
+            !button && 'px-2.5',
+          )}
         />
 
         {voiceSearch && (
@@ -108,6 +129,15 @@ export function Search({ preview = false }: { preview?: boolean }) {
           </Hint>
         )}
       </form>
+
+      {sums && answer !== null && (
+        <output
+          data-part="answer"
+          className="glass absolute top-full left-0 z-1 mt-2 px-3 py-2 text-[18px] font-semibold tabular-nums"
+        >
+          = {formatNumber(answer, locale)}
+        </output>
+      )}
     </div>
   );
 }

@@ -1,9 +1,11 @@
+import { cleanStyles } from '@mue/widget-kit/setup';
+
 import { t } from '@/lib/i18n';
 import { readScoped, settingsStore, type Settings } from '@/lib/settings';
 import { isExtension } from '@/lib/storage/backend';
 
 import { unsetFont, type Font } from '@/features/settings/app-settings';
-import type { WidgetType } from '@/features/widgets/settings';
+import { isStyled, WIDGET_TYPES, type StyledType } from '@/features/widgets/definitions';
 
 const FONT_WEIGHTS =
   'ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800';
@@ -91,23 +93,48 @@ const FONT_TARGETS = {
   time: ['.clock'],
   quote: ['.quote'],
   quoteInfo: ['.quoteauthor', '.author-content .title', '.author-content .subtitle'],
+  date: ['.date'],
+  message: ['.message', '.message *'],
 } as const;
 
-const hasFont = (type: WidgetType): type is keyof typeof FONT_TARGETS => type in FONT_TARGETS;
+const targetsOf = (type: StyledType, id: string) => {
+  const inside = type in FONT_TARGETS ? FONT_TARGETS[type as keyof typeof FONT_TARGETS] : null;
+
+  return inside
+    ? inside.map((target) => `[data-widget='${id}'] ${target}`)
+    : [`[data-widget='${id}'] *`, `[data-widget-popup='${id}'] *`];
+};
+
+export const widgetStylesChanged = (state: Settings, previous: Settings) => {
+  return WIDGET_TYPES.filter(isStyled).some((type) => {
+    return (['font', 'colour', 'css'] as const).some((key) => {
+      return state[type][key] !== previous[type][key];
+    });
+  });
+};
 
 function widgetFontRules(state: Settings) {
   return state.widgets.items.flatMap(({ id, type }) => {
-    if (!hasFont(type)) {
+    if (!isStyled(type)) {
       return [];
     }
 
-    const targets = FONT_TARGETS[type].map((target) => `[data-widget='${id}'] ${target}`);
+    const targets = targetsOf(type, id);
+    const hasOwnColour = type in FONT_TARGETS;
 
     return widgetFontRule(
       readScoped(state, `${type}.font`, id) as Font,
-      readScoped(state, `${type}.colour`, id) as string,
+      hasOwnColour ? (readScoped(state, `${type}.colour`, id) as string) : '',
       [...targets, ...(id === 'time' ? ['.date'] : [])].join(', '),
     );
+  });
+}
+
+function widgetCss(state: Settings) {
+  return state.widgets.items.flatMap(({ id, type }) => {
+    const css = isStyled(type) && (readScoped(state, `${type}.css`, id) as string).trim();
+
+    return css ? [`[data-widget='${id}'], [data-widget-popup='${id}'] {\n${css}\n}`] : [];
   });
 }
 
@@ -123,7 +150,8 @@ export function applySettings(state: Settings = settingsStore.getState()) {
   center?.classList.toggle('textBorder', app.textShadow === 'old');
   center?.classList.toggle('no-textBorder', app.textShadow === 'none');
 
-  setStyle('customcss', app.customCss);
+  setStyle('setupstyles', cleanStyles(app.styles).styles);
+  setStyle('customcss', [app.customCss, ...widgetCss(state)].join('\n'));
 
   applyGlobalFont(
     'customwidgetfont',

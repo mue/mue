@@ -3,9 +3,12 @@ import type { CSSProperties } from 'react';
 
 import { Hint } from '@/components/ui/hint';
 import { SmartIcon } from '@/components/ui/smart-icon';
+import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
+import { useLinks } from '@/features/quicklinks/api/use-links';
 import { DOCK_ICON, growNear, settle } from '@/features/quicklinks/components/dock';
+import { Folder } from '@/features/quicklinks/components/folder';
 
 type Link = { key: string; name: string; url: string; groupId?: string };
 
@@ -47,6 +50,7 @@ function QuickLink({
   const props = {
     href: item.url,
     draggable: false,
+    'data-part': 'link',
     ...(newTab && { target: '_blank', rel: 'noopener noreferrer' }),
   };
 
@@ -70,7 +74,32 @@ function QuickLink({
         className="quickLinksMetro glass flex min-w-[100px] flex-col items-center gap-2.5 px-10 py-5 text-left no-underline transition-all duration-800 hover:bg-glass-button-hover! [&_img]:w-auto [&_img]:self-center"
       >
         <SmartIcon item={item} size={size} />
-        <span className="subtitle text-glass-muted">{item.name}</span>
+        <span data-part="name" className="subtitle text-glass-muted">
+          {item.name}
+        </span>
+      </a>
+    );
+  }
+
+  if (style === 'tile' || style === 'hexagon') {
+    return (
+      <a
+        {...props}
+        className={cn(
+          'quickLinksTile glass box-border flex flex-col items-center justify-center gap-1.5 p-2 text-center no-underline transition-colors duration-200 hover:bg-glass-button-hover! focus-visible:ring-2 focus-visible:ring-current',
+          style === 'hexagon' &&
+            'rounded-none! [clip-path:polygon(50%_0,100%_25%,100%_75%,50%_100%,0_75%,0_25%)]',
+        )}
+        style={{ width: size * 3.4, height: size * (style === 'hexagon' ? 3.9 : 3.4) }}
+      >
+        <SmartIcon item={item} size={size} />
+
+        <span
+          data-part="name"
+          className="line-clamp-1 max-w-full px-1 leading-[1.3] break-all text-glass-foreground"
+        >
+          {item.name}
+        </span>
       </a>
     );
   }
@@ -91,7 +120,10 @@ function QuickLink({
             </div>
           </div>
 
-          <span className="line-clamp-2 max-w-[76px] overflow-hidden text-center leading-[1.2] text-ellipsis break-words text-glass-foreground [text-shadow:0_0_10px_rgb(0_0_0/30%)]">
+          <span
+            data-part="name"
+            className="line-clamp-2 max-w-[76px] overflow-hidden text-center leading-[1.2] text-ellipsis break-words text-glass-foreground [text-shadow:0_0_10px_rgb(0_0_0/30%)]"
+          >
             {item.name}
           </span>
         </a>
@@ -118,12 +150,14 @@ function QuickLink({
 }
 
 export function LinkList({ popup = false }: { popup?: boolean }) {
-  const items = useSetting('quicklinks.links') as Link[];
-  const groups = useSetting('quicklinks.groups');
+  const t = useT();
+  const { links, groups, allow } = useLinks();
+  const items = links as Link[];
   const layout = useSetting('quicklinks.layout');
   const gridColumns = useSetting('quicklinks.gridColumns');
   const gridRows = useSetting('quicklinks.gridRows');
   const inGroups = useSetting('quicklinks.grouped');
+  const groupStyle = useSetting('quicklinks.groupStyle');
   const style = useSetting('quicklinks.style');
   const zoom = useSetting('quicklinks.zoom');
   const newTab = useSetting('quicklinks.newTab');
@@ -137,6 +171,19 @@ export function LinkList({ popup = false }: { popup?: boolean }) {
     layout === 'grid' && columns[gridColumns],
     layout === 'grid' && rows[gridRows],
   );
+
+  const sizes = {
+    '--quicklink-text': `${14 * (zoom / 100)}px`,
+    '--quicklink-icon': `${size}px`,
+  } as CSSProperties;
+
+  if (allow) {
+    return (
+      <button type="button" onClick={allow} className="glass-button text-[14px]!">
+        {t('quicklinks.widget.allow')}
+      </button>
+    );
+  }
 
   if (!items.length) {
     return null;
@@ -168,8 +215,20 @@ export function LinkList({ popup = false }: { popup?: boolean }) {
           return null;
         }
 
+        if (groupStyle === 'folders') {
+          return (
+            <Folder key={group.id} name={group.name} items={members} size={size}>
+              <div className={arrangement} style={sizes}>
+                {members.map((item, index) =>
+                  link(item, `quicklink-${item.key}-${group.id}-${index}`),
+                )}
+              </div>
+            </Folder>
+          );
+        }
+
         return (
-          <div key={group.id} className="col-span-full mt-4 first:mt-0">
+          <div key={group.id} data-part="group" className="col-span-full mt-4 first:mt-0">
             <div className="mb-3 flex cursor-pointer items-center gap-2 rounded-lg bg-current/5 px-3 py-2 select-none">
               {typeof group.icon === 'string' && <span className="text-[20px]">{group.icon}</span>}
 
@@ -199,6 +258,7 @@ export function LinkList({ popup = false }: { popup?: boolean }) {
     <div
       onPointerMove={growNear}
       onPointerLeave={settle}
+      data-part="links"
       className={cn(
         'quicklinkscontainer z-1 box-border max-w-full overflow-x-visible rounded-[12px]',
         !popup && 'px-[25px]',
@@ -206,12 +266,7 @@ export function LinkList({ popup = false }: { popup?: boolean }) {
         '[&_span]:text-(length:--quicklink-text)!',
         style !== 'text_only' && '[&_img]:h-(--quicklink-icon)!',
       )}
-      style={
-        {
-          '--quicklink-text': `${14 * (zoom / 100)}px`,
-          '--quicklink-icon': `${size}px`,
-        } as CSSProperties
-      }
+      style={sizes}
     >
       {grouped}
     </div>

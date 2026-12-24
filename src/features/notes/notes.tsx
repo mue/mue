@@ -134,6 +134,7 @@ function NotesCard() {
             key={id}
             autoFocus={focus}
             aria-label={title}
+            data-part="input"
             className="box-border block max-h-[50vh] w-full resize-none border-0 bg-transparent px-4 pt-1 pb-4 text-[14px] leading-relaxed text-glass-foreground placeholder:text-glass-muted"
             placeholder={t('notes.widget.placeholder')}
             value={text}

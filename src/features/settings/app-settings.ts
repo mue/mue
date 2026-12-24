@@ -1,3 +1,5 @@
+import { pageSurface } from '@/features/settings/surface';
+
 export type Font = { family: string; weight: string; style: string };
 
 export const unsetFont: Font = { family: '', weight: '', style: '' };
@@ -14,8 +16,10 @@ export const appSettings = {
   widgetStyle: 'new' as 'new' | 'legacy',
   toastDuration: 2500,
   customCss: '',
+  styles: '',
   widgetFont: { family: '', weight: '400', style: 'normal' } as Font,
   settingsFont: { family: '', weight: '400', style: 'normal' } as Font,
+  surface: pageSurface,
   imageProxy: false,
   sync: false,
 };

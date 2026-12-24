@@ -62,6 +62,15 @@
         },
         "title": "Order"
       },
+      "day_photos": {
+        "afternoon": "Afternoon, from 12:00",
+        "all": "All images",
+        "description": "Choose a folder for each part of the day",
+        "evening": "Evening, from 18:00",
+        "morning": "Morning, from 5:00",
+        "night": "Night, from 22:00",
+        "title": "Match the time of day"
+      },
       "display": {
         "title": "Display"
       },
@@ -110,6 +119,10 @@
       },
       "installed_packs": "Your photo packs",
       "map_crosshair": "Use crosshair marker on location map",
+      "moving": {
+        "description": "The colours drift slowly. It uses a little more battery.",
+        "title": "Moving gradient"
+      },
       "photo_information": "Show photo information",
       "photo_pack": {
         "incomplete": "Fill in {fields} to see photos from this pack.",
@@ -216,6 +229,18 @@
         "description": "Trending packs you might like",
         "title": "Suggested photo packs"
       },
+      "texture": {
+        "amount": "Strength",
+        "options": {
+          "dots": "Dots",
+          "grain": "Grain",
+          "grid": "Grid",
+          "lines": "Lines",
+          "none": "None",
+          "vignette": "Dark edges"
+        },
+        "title": "Texture"
+      },
       "title": "Background",
       "transition": "Fade-in transition",
       "type": {
@@ -280,6 +305,10 @@
       "color": {
         "title": "Text colour"
       },
+      "css": {
+        "description": "Only changes this widget. It isn't included when you share",
+        "title": "CSS for this widget"
+      },
       "font": {
         "family": "Typeface",
         "style": {
@@ -299,6 +328,35 @@
           "semi_bold": "Semi bold",
           "thin": "Thin",
           "title": "Weight"
+        }
+      },
+      "surface": {
+        "background": {
+          "options": {
+            "glass": "Glass",
+            "none": "None",
+            "solid": "Solid"
+          },
+          "title": "Background"
+        },
+        "blur": "Blur",
+        "border": "Border",
+        "borderColour": "Border colour",
+        "colour": "Background colour",
+        "custom": {
+          "description": "Use something other than the style in Appearance",
+          "title": "Its own background"
+        },
+        "opacity": "Opacity",
+        "padding": "Space inside",
+        "radius": "Rounded corners",
+        "shadow": {
+          "options": {
+            "none": "None",
+            "soft": "Soft",
+            "strong": "Strong"
+          },
+          "title": "Shadow"
         }
       },
       "title": "Appearance"
@@ -409,6 +467,10 @@
       "display": {},
       "format": "Format",
       "ordinal": "Ordinal suffix (1st, 2nd)",
+      "pattern": {
+        "description": "Write the date your way, using {parts}",
+        "title": "Pattern"
+      },
       "short_separator": {
         "options": {
           "dash": "Dash",
@@ -422,6 +484,7 @@
       "type": {
         "description": "Whether to display the date in long form or short form",
         "options": {
+          "custom": "Custom",
           "long": "Long",
           "short": "Short"
         }
@@ -476,6 +539,13 @@
         "enable": "Show messages on special days",
         "name": "Event name",
         "title": "Events"
+      },
+      "messages": {
+        "afternoon": "Afternoon",
+        "evening": "Evening",
+        "morning": "Morning",
+        "night": "Night, from 22:00 to 5:00",
+        "title": "Your own greetings"
       },
       "name": "Name for greeting",
       "title": "Greeting"
@@ -748,6 +818,13 @@
         "columns": "Grid columns",
         "rows": "Grid rows"
       },
+      "group_style": {
+        "options": {
+          "folders": "Folders",
+          "headings": "Headings"
+        },
+        "title": "Show groups as"
+      },
       "grouping": {
         "description": "Organise quick links into groups",
         "enable": "Enable grouping",
@@ -789,11 +866,27 @@
         },
         "title": "Show"
       },
+      "source": {
+        "about": {
+          "bookmarks": "Follows the folder as it changes. Folders inside it are groups.",
+          "top_sites": "Your browser picks these. They never leave your device, so their icons are letters."
+        },
+        "bar": "Bookmarks bar",
+        "folder": "Folder",
+        "options": {
+          "bookmarks": "A bookmarks folder",
+          "links": "My own links",
+          "top_sites": "Most visited sites"
+        },
+        "title": "What to show"
+      },
       "style": {
         "options": {
+          "hexagon": "Hexagons",
           "icon": "Icon",
           "metro": "Metro",
-          "text_only": "Text only"
+          "text_only": "Text only",
+          "tile": "Tiles"
         },
         "title": "Style"
       },
@@ -806,6 +899,7 @@
       "tooltip": "Tooltip"
     },
     "widget": {
+      "allow": "Allow Mue to show these links",
       "edit": "Edit link",
       "icon_error": "Icon must be a valid URL",
       "icon_url_placeholder": "https://example.com/icon.png",
@@ -900,7 +994,13 @@
   },
   "search": {
     "settings": {
+      "button": "Search button",
       "focus": "Focus on tab open",
+      "placeholder": "Text in the box",
+      "sums": {
+        "description": "Shows the answer when you type a sum, such as 12 * 4",
+        "title": "Work out sums"
+      },
       "title": "Search",
       "voice_search": "Voice search"
     },
@@ -945,6 +1045,7 @@
     "advanced": {
       "custom_css": {
         "description": "Style Mue with your own CSS.",
+        "parts": "Names you can use",
         "title": "Custom CSS"
       },
       "customisation": "Customisation",
@@ -990,6 +1091,10 @@
         "saved": "Backup saved to your downloads.",
         "title": "Reset Mue?"
       },
+      "setup_styles": {
+        "description": "The setup you use changes how widgets look with its own CSS",
+        "title": "Styles from a setup"
+      },
       "sync": {
         "description": "Keep your preferences the same in every browser signed in to your account. If settings have already been synced from another device, they replace the ones here. Notes, to-dos, links and other lists from both are kept.",
         "title": "Sync settings",
@@ -1028,6 +1133,7 @@
         "toast_duration": "Notification time",
         "widget_zoom": "Widget zoom"
       },
+      "cards": "Widget background",
       "fonts": "Fonts",
       "settings_font": {
         "title": "Settings"
@@ -1174,11 +1280,27 @@
       "placeholder": "https://share.muetab.com/#…",
       "title": "Add from a link"
     },
+    "ready": {
+      "description": "A whole page with its background and widgets. You see what changes first, and you can go back. Some use free widgets from the marketplace.",
+      "options": {
+        "desk": "Busy desk",
+        "midnight": "Midnight",
+        "numbers": "Big numbers",
+        "quiet": "Quiet morning",
+        "soft": "Soft shapes",
+        "stage": "Main stage",
+        "thought": "One thought",
+        "wall": "Link wall"
+      },
+      "title": "Start from a look"
+    },
     "share": {
       "button": "Share",
       "copied": "Copied",
       "copy": "Copy link",
       "copy_failed": "Couldn’t copy it. Select the link and copy it yourself.",
+      "css_partly": "Only the parts that change how widgets look",
+      "css_whole": "All of it",
       "description": "Anyone with the link can use your layout and look. Nothing you’ve written is included unless you tick it.",
       "include": "Also include",
       "link": "Link",
@@ -1205,6 +1327,10 @@
       "left_out": "Something was left out, because Mue can’t add it from here.",
       "pack_switch": "Add the packs it uses",
       "shows": "Shows",
+      "styles": {
+        "description": "CSS that only changes how widgets look. You can remove it later",
+        "title": "Use its styles"
+      },
       "title": "Use “{name}”?",
       "title_unnamed": "Use this setup?",
       "used": "Now using “{name}”",
@@ -1325,6 +1451,14 @@
     "settings": {
       "analogue": {
         "description": "Change how the analogue clock looks",
+        "hands": {
+          "options": {
+            "bold": "Bold",
+            "classic": "Classic",
+            "thin": "Thin"
+          },
+          "title": "Hands"
+        },
         "marks": {
           "options": {
             "all": "Hours and minutes",
@@ -1332,6 +1466,14 @@
             "none": "None"
           },
           "title": "Marks"
+        },
+        "numbers": {
+          "options": {
+            "none": "None",
+            "numbers": "1, 2, 3",
+            "roman": "I, II, III"
+          },
+          "title": "Numbers"
         },
         "round_clock": "Rounded background",
         "second_hand": "Seconds hand",
@@ -1454,6 +1596,10 @@
         "weather_description": "Weather description",
         "wind_speed": "Wind speed"
       },
+      "forecast": {
+        "description": "The weather for the four days after today",
+        "title": "Show the next days"
+      },
       "location": {
         "failed": "Couldn't find your location. Check that your browser allows it.",
         "none": "No places called \"{query}\"",
@@ -1474,7 +1620,9 @@
       "widget_type": {
         "options": {
           "basic": "Basic",
+          "compact": "Compact",
           "expanded": "Expanded",
+          "sentence": "Sentence",
           "standard": "Standard"
         },
         "title": "Widget type"
@@ -1484,7 +1632,9 @@
       "extra_information": "Extra information",
       "feels_like": "Feels like {amount}",
       "fetch_error": "Weather unavailable",
-      "not_found": "Not found"
+      "not_found": "Not found",
+      "sentence": "{description}, {temperature} with a high of {high} today",
+      "sentence_short": "{temperature} with a high of {high} today"
     }
   },
   "welcome": {
@@ -1567,7 +1717,6 @@
         "left": "Left column",
         "right": "Right column"
       },
-      "font": "Font and colour",
       "free": "Free",
       "height": "Height",
       "in_group": "In {name}",

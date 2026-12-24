@@ -24,6 +24,7 @@ export function Pomodoro({ preview = false }: { preview?: boolean }) {
       <div className="flex items-center gap-1 px-4 pt-1 pb-3">
         <span
           role="timer"
+          data-part="time"
           className="me-auto cursor-default text-[44px] leading-none font-semibold tabular-nums select-none"
         >
           {clockText(left)}

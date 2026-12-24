@@ -60,6 +60,30 @@ function TypedField({ option, value, numeric, onChange }: TypedProps) {
   );
 }
 
+function ListField({ option, value, onChange }: Props) {
+  const [draft, setDraft] = useState<string | null>(null);
+  const lines = Array.isArray(value) ? value : [];
+
+  const commit = () => {
+    if (draft !== null) {
+      onChange(draft.split('\n'));
+      setDraft(null);
+    }
+  };
+
+  return (
+    <textarea
+      value={draft ?? lines.join('\n')}
+      rows={Math.max(3, lines.length + 1)}
+      placeholder={option.placeholder}
+      aria-label={option.label}
+      onChange={(event) => setDraft(event.target.value)}
+      onBlur={commit}
+      className={cn(field, 'h-auto w-[220px] max-w-full resize-y py-2')}
+    />
+  );
+}
+
 function ChoiceField({ option, value, onChange }: Props) {
   const choices = (option.choices ?? []).map((choice) => {
     return typeof choice === 'string' ? { value: choice, label: choice } : choice;
@@ -94,6 +118,8 @@ function Control({ option, value, onChange }: Props) {
       return <TypedField option={option} value={String(value ?? '')} onChange={onChange} numeric />;
     case 'choice':
       return <ChoiceField option={option} value={value} onChange={onChange} />;
+    case 'list':
+      return <ListField option={option} value={value} onChange={onChange} />;
     case 'switch':
       return <Switch label={label} value={value === true} onChange={onChange} />;
     case 'date':

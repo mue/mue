@@ -1,5 +1,5 @@
 import { useT } from '@/lib/i18n';
-import { useSetting } from '@/lib/settings';
+import { useSetting, useSettingActions } from '@/lib/settings';
 import { setSetupDialog } from '@/lib/ui';
 
 import { findRecipePack } from '@/features/custom/api/packs';
@@ -9,8 +9,10 @@ import { packName, useLibrary } from '@/features/marketplace/library';
 
 function Custom() {
   const t = useT();
+  const { setSetting } = useSettingActions();
   const id = useSetting('custom.recipe');
   const options = useSetting('custom.options');
+  const saved = useSetting('custom.saved');
   const card = useSetting('custom.card');
   const zoom = useSetting('custom.zoom');
 
@@ -39,6 +41,8 @@ function Custom() {
       recipe={recipe}
       title={packName(pack)}
       options={options}
+      saved={saved}
+      onSave={(next) => setSetting('custom.saved', next)}
       card={card}
       zoom={zoom}
     />

@@ -67,7 +67,15 @@ export function UseDialog({ pack, setup: given, dropped, onClose }: Props) {
   const [current] = useState(() => settingsStore.getState());
 
   const recipes = useNeededRecipes(whole.widgets);
-  const setup = whole.widgets ? { ...whole, widgets: recipes.widgets } : whole;
+  const [withStyles, setWithStyles] = useState(true);
+
+  const { styles, ...look } = whole.look ?? {};
+
+  const setup = {
+    ...whole,
+    ...(whole.widgets && { widgets: recipes.widgets }),
+    ...(styles && !withStyles && { look }),
+  };
   const changes = changesOf(current, setup);
   const [withPacks, setWithPacks] = useState(true);
 
@@ -112,6 +120,19 @@ export function UseDialog({ pack, setup: given, dropped, onClose }: Props) {
       />
       <SetupPreview setup={setup} label={t('setups.share.preview')} className="shrink-0" />
       <Facts facts={facts} />
+
+      {styles && (
+        <label className="flex cursor-pointer items-center gap-4 rounded-[10px] bg-muted px-3.5 py-2.5 text-[14px]">
+          <span className="min-w-0 flex-1">
+            <span className="block font-medium">{t('setups.use.styles.title')}</span>
+            <span className="text-[13px] text-muted-foreground">
+              {t('setups.use.styles.description')}
+            </span>
+          </span>
+
+          <Switch checked={withStyles} onChange={setWithStyles} />
+        </label>
+      )}
 
       {packs.found.length > 0 && (
         <label className="flex cursor-pointer items-center gap-4 rounded-[10px] bg-muted px-3.5 py-2.5 text-[14px]">

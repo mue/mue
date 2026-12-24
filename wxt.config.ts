@@ -28,7 +28,7 @@ export default defineConfig({
     description: '__MSG_description__',
     homepage_url: 'https://muetab.com',
     permissions: permissions[browser] ?? permissions.chrome,
-    optional_permissions: browser === 'safari' ? undefined : ['bookmarks'],
+    optional_permissions: browser === 'safari' ? undefined : ['bookmarks', 'topSites'],
     action: browser === 'safari' ? undefined : { default_icon: 'icons/128.png' },
     ...(browser === 'chrome' && {
       externally_connectable: { matches: ['https://muetab.com/*'] },

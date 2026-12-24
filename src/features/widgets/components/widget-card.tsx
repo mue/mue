@@ -34,6 +34,7 @@ export function WidgetCard({
   return (
     <section
       aria-label={title}
+      data-part="card"
       style={{ zoom: zoom / 100 }}
       className={cn(
         'glass group/card page-fade flex w-[300px] max-w-full flex-col overflow-hidden text-start text-[14px] in-data-sized:w-full',

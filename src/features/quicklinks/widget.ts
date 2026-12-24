@@ -4,9 +4,11 @@ import { LinkIcon } from 'lucide-react';
 import type { QuickLinkGroup } from '@/features/quicklinks/api/groups-utils';
 import type { QuickLink } from '@/features/quicklinks/api/types';
 import { quicklinksSettings } from '@/features/quicklinks/settings';
+import { appearanceChoices, appearanceSharing } from '@/features/widgets/appearance';
 import { defineWidget } from '@/features/widgets/define';
 
 const LONGEST_EMOJI = 16;
+const DRAWN_ON_CARDS = ['metro', 'tile', 'hexagon'];
 
 const siteName = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 
@@ -38,6 +40,7 @@ export const quicklinksWidget = defineWidget({
   }),
   category: 'search_links',
   resizableWidth: true,
+  boxed: ({ show, style }) => show !== 'button' && !DRAWN_ON_CARDS.includes(String(style)),
   defaults: quicklinksSettings,
   sharing: {
     zoom: 'look',
@@ -54,14 +57,21 @@ export const quicklinksWidget = defineWidget({
     gridColumns: 'look',
     gridRows: 'look',
     grouped: 'look',
+    groupStyle: 'look',
     syncBookmarks: 'private',
+    source: 'private',
+    bookmarkFolder: 'private',
+    ...appearanceSharing,
   },
   choices: {
     show: ['page', 'button'],
-    style: ['card', 'icon', 'text_only', 'metro'],
+    source: ['links', 'bookmarks', 'top_sites'],
+    style: ['card', 'icon', 'text_only', 'metro', 'tile', 'hexagon'],
+    groupStyle: ['headings', 'folders'],
     layout: ['flex', 'grid', 'compact'],
     gridColumns: ['auto', '2', '3', '4', '5', '6'],
     gridRows: ['auto', '2', '3', '4'],
+    ...appearanceChoices,
   },
   lists: {
     links: { name: '', url: '', icon: '', iconType: '', groupId: '' },
