@@ -11,15 +11,17 @@ const placeOf = async (page: Page, id: string) => {
   return { x: Math.round(x), y: Math.round(y), right: x + width, bottom: y + height };
 };
 
-test('shows maximise and refresh side by side in the corner', async ({ page }) => {
+test('shows maximise, refresh and settings in their 7.x order in the corner', async ({ page }) => {
   await openWith(page, ready);
 
+  const cog = await placeOf(page, 'settingsButton');
   const refresh = await placeOf(page, 'refresh');
   const other = await placeOf(page, 'maximise');
 
   expect(refresh.y).toBe(16);
   expect(other.y).toBe(16);
-  expect(refresh.right).toBeCloseTo(1264, 0);
+  expect(cog.right).toBeCloseTo(1264, 0);
+  expect(cog.x - refresh.right).toBeCloseTo(8, 0);
   expect(refresh.x - other.right).toBeCloseTo(8, 0);
 });
 
@@ -169,8 +171,10 @@ test('puts the 7.x navbar settings on both widgets', async ({ page }) => {
 
   const button = page.getByRole('button', { name: 'New background' });
   const box = (await button.boundingBox())!;
+  const cog = await placeOf(page, 'settingsButton');
 
-  expect(box.x + box.width).toBeCloseTo(1264, 0);
+  expect(cog.right).toBeCloseTo(1264, 0);
+  expect(cog.x - (box.x + box.width)).toBeCloseTo(8, 0);
   expect(box.width).toBeCloseTo(52.8, 0);
   expect(await stored(page, 'settings:navbar')).toBeNull();
 });
@@ -243,9 +247,9 @@ test('puts settings, refresh and maximise in the corner of a new install', async
 test('adds settings once for an existing page and leaves it removed', async ({ page }) => {
   await openWith(page, { ...ready, refresh: 'true' });
 
-  const refresh = await placeOf(page, 'refresh');
+  const cog = await placeOf(page, 'settingsButton');
 
-  expect(refresh.right).toBeCloseTo(1264, 0);
+  expect(cog.right).toBeCloseTo(1264, 0);
   await expect(settingsButton(page)).toHaveCount(1);
   await page.waitForLoadState('networkidle');
   await page.reload();
