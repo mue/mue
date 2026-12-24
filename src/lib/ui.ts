@@ -16,6 +16,7 @@ type UiState = {
   placing: string | null;
   dialogs: number;
   photoOpen: boolean;
+  videoPaused: boolean | null;
   keybindHelp: boolean;
 };
 
@@ -33,6 +34,7 @@ export const uiStore = createStore<UiState>()(() => ({
   placing: null,
   dialogs: 0,
   photoOpen: false,
+  videoPaused: null,
   keybindHelp: false,
 }));
 
@@ -75,6 +77,8 @@ export const setMaximised = (maximised: boolean, by: string | null = null) => {
 };
 
 export const setPhotoOpen = (photoOpen: boolean) => uiStore.setState({ photoOpen });
+
+export const setVideoPaused = (videoPaused: boolean) => uiStore.setState({ videoPaused });
 
 export const setKeybindHelp = (keybindHelp: boolean) => uiStore.setState({ keybindHelp });
 

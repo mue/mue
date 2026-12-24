@@ -134,6 +134,7 @@ function QuickLink({
   const link = (
     <a
       {...props}
+      aria-label={item.name || item.url}
       className="group/link -m-[5px] inline-flex contain-layout rounded-[8px] p-[5px] text-inherit focus-visible:ring-2 focus-visible:ring-current"
     >
       <span data-dock className={DOCK_ICON}>

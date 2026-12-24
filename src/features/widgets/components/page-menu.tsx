@@ -1,6 +1,8 @@
 import {
   KeyboardIcon,
   LayoutDashboardIcon,
+  PauseIcon,
+  PlayIcon,
   SettingsIcon,
   Share2Icon,
   Undo2Icon,
@@ -12,8 +14,10 @@ import { useStore } from 'zustand';
 
 import { useT } from '@/lib/i18n';
 import { settingsStore, useSetting } from '@/lib/settings';
-import { setKeybindHelp, setSetupDialog } from '@/lib/ui';
+import { setKeybindHelp, setSetupDialog, setVideoPaused } from '@/lib/ui';
 
+import { useVideoPaused } from '@/features/background/media/use-video-paused';
+import { shownBackground } from '@/features/background/state';
 import { KeyHint } from '@/features/keybinds/key-hint';
 import { shiftForBrowserMenu } from '@/features/widgets/api/browser-menu';
 import { findWidget } from '@/features/widgets/api/items';
@@ -39,6 +43,9 @@ export function PageMenu({ onAdd, children }: Props) {
   const t = useT();
   const { add } = useWidgetActions();
   const keybinds = useSetting('keybinds.enabled');
+  const background = useSetting('background.enabled');
+  const video = useStore(shownBackground, ({ data }) => Boolean(data?.video));
+  const paused = useVideoPaused();
   const { open: editing } = useEditorRoute();
   const canUndo = useStore(widgetUndo.steps, ({ recent }) => recent > 0);
 
@@ -54,6 +61,10 @@ export function PageMenu({ onAdd, children }: Props) {
     }
   };
 
+  const pausable = background && video && !children;
+  const pauseLabel = t(paused ? 'background.widget.menu.play' : 'background.widget.menu.pause');
+
+  const togglePaused = () => setVideoPaused(!paused);
   const openSettings = () => navigate('/settings');
 
   return (
@@ -100,6 +111,13 @@ export function PageMenu({ onAdd, children }: Props) {
             </ContextMenu.Item>
           )}
 
+          {pausable && (
+            <ContextMenu.Item className={menuEntry} onSelect={togglePaused}>
+              {paused ? <PlayIcon /> : <PauseIcon />}
+              {pauseLabel}
+            </ContextMenu.Item>
+          )}
+
           <ContextMenu.Separator className={menuSeparator} />
 
           <ContextMenu.Item className={menuEntry} onSelect={openSettings}>
@@ -126,6 +144,17 @@ export function PageMenu({ onAdd, children }: Props) {
           className="glass-button fixed top-4 left-1/2 z-30 -translate-x-1/2 not-focus-visible:sr-only"
         >
           {t('app.tabs.settings')}
+        </button>
+      )}
+
+      {pausable && (
+        <button
+          type="button"
+          inert={editing}
+          onClick={togglePaused}
+          className="glass-button fixed top-4 left-1/2 z-30 -translate-x-1/2 not-focus-visible:sr-only"
+        >
+          {pauseLabel}
         </button>
       )}
     </ContextMenu.Root>

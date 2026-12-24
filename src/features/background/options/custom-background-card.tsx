@@ -58,7 +58,7 @@ export function CustomBackgroundCard({
     >
       <div
         className={cn(
-          'absolute top-2 left-2 z-12 opacity-0 transition-opacity duration-200 group-hover/card:opacity-100 has-checked:opacity-100',
+          'absolute top-2 left-2 z-12 opacity-0 transition-opacity duration-200 group-hover/card:opacity-100 group-has-focus-visible/card:opacity-100 has-checked:opacity-100 pointer-coarse:opacity-100',
           selecting && 'opacity-100',
         )}
       >
@@ -67,7 +67,7 @@ export function CustomBackgroundCard({
           aria-label={bg.name || t('background.settings.source.unnamed')}
           checked={selected}
           onChange={onToggle}
-          className="relative size-5 cursor-pointer appearance-none rounded-[4px] border-2 border-solid border-white bg-black/60 shadow-[0_2px_8px_rgb(0_0_0/30%)] backdrop-blur-[4px] transition-all duration-200 checked:border-brand checked:bg-brand checked:after:absolute checked:after:top-0.5 checked:after:left-[5px] checked:after:h-2.5 checked:after:w-[5px] checked:after:rotate-45 checked:after:border-0 checked:after:border-r-2 checked:after:border-b-2 checked:after:border-solid checked:after:border-primary-foreground checked:after:content-[''] hover:scale-110 hover:border-brand"
+          className="relative size-5 cursor-pointer appearance-none rounded-[4px] border-2 border-solid border-white bg-black/60 shadow-[0_2px_8px_rgb(0_0_0/30%)] backdrop-blur-[4px] transition-all duration-200 checked:border-brand checked:bg-brand checked:after:absolute checked:after:top-0.5 checked:after:left-[5px] checked:after:h-2.5 checked:after:w-[5px] checked:after:rotate-45 checked:after:border-0 checked:after:border-r-2 checked:after:border-b-2 checked:after:border-solid checked:after:border-primary-foreground checked:after:content-[''] hover:scale-110 hover:border-brand focus-visible:ring-2 focus-visible:ring-white"
         />
       </div>
 
@@ -98,7 +98,7 @@ export function CustomBackgroundCard({
 
         <div
           data-nav
-          className="pointer-events-none absolute top-1/2 right-0 left-0 z-2 flex -translate-y-1/2 justify-between px-2 opacity-0 transition-opacity duration-300 group-hover/card:opacity-100"
+          className="pointer-events-none absolute top-1/2 right-0 left-0 z-2 flex -translate-y-1/2 justify-between px-2 opacity-0 transition-opacity duration-300 group-hover/card:opacity-100 group-has-focus-visible/card:opacity-100 pointer-coarse:opacity-100"
         >
           {(
             [
@@ -112,7 +112,7 @@ export function CustomBackgroundCard({
                 aria-label={t(`background.settings.source.${label}`)}
                 onClick={() => !disabled && onNeighbour(offset)}
                 aria-disabled={disabled}
-                className="pointer-events-auto flex size-9 cursor-pointer items-center justify-center rounded-full border-0 bg-black/60 text-white backdrop-blur-[8px] transition-all duration-200 not-aria-disabled:hover:scale-110 not-aria-disabled:hover:bg-black/80 aria-disabled:cursor-not-allowed aria-disabled:opacity-30 [&_svg]:text-[24px]"
+                className="pointer-events-auto flex size-9 cursor-pointer items-center justify-center rounded-full border-0 bg-black/60 text-white backdrop-blur-[8px] transition-all duration-200 not-aria-disabled:hover:scale-110 not-aria-disabled:hover:bg-black/80 aria-disabled:cursor-not-allowed aria-disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-white [&_svg]:text-[24px]"
               >
                 {icon}
               </button>
@@ -151,7 +151,7 @@ export function CustomBackgroundCard({
             event.stopPropagation();
             onRemove();
           }}
-          className="absolute top-2 right-2 z-11 flex size-8 cursor-pointer items-center justify-center rounded-full border-0 bg-destructive text-destructive-foreground opacity-0 shadow-[0_2px_8px_rgb(0_0_0/30%)] transition-all duration-200 group-hover/card:opacity-100 group-has-checked/card:opacity-100 hover:scale-110 hover:brightness-90 [&_svg]:text-[20px]"
+          className="absolute top-2 right-2 z-11 flex size-8 cursor-pointer items-center justify-center rounded-full border-0 bg-destructive text-destructive-foreground opacity-0 shadow-[0_2px_8px_rgb(0_0_0/30%)] transition-all duration-200 group-hover/card:opacity-100 group-has-checked/card:opacity-100 group-has-focus-visible/card:opacity-100 pointer-coarse:opacity-100 focus-visible:ring-2 focus-visible:ring-white hover:scale-110 hover:brightness-90 [&_svg]:text-[20px]"
         >
           <CircleXIcon />
         </button>

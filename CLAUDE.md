@@ -32,7 +32,7 @@ bun run test:e2e:ui       # Open the Playwright UI
 bun run test              # Unit tests (Vitest)
 ```
 
-Tests live in `e2e/` and run in Chromium, Firefox and WebKit (`bunx playwright install firefox webkit` once; `--project=chromium` for one browser). `e2e/extension.spec.ts` is Chromium only and loads `build/chrome-mv3`, so run `bun run build` first or it is skipped.
+Tests live in `e2e/` and run in Chromium, Firefox and WebKit (`bunx playwright install firefox webkit` once; `--project=chromium` for one browser). `e2e/extension.spec.ts` is Chromium only and loads `build/chrome-mv3`, so run `bun run build` first or it is skipped. `e2e/accessibility.spec.ts` checks the page and settings with axe.
 
 ## Architecture
 
@@ -151,7 +151,7 @@ Imgur answers some countries with a picture saying it isn't available, which loo
 
 ### Textures, time of day and videos
 
-`TextureLayer` draws `background.texture` above the effects, so blur leaves it alone. `background.moving` makes gradients drift, at `background.movingSpeed`, unless animations are off or motion is reduced. With `background.dayPhotos`, own photos come from the folder chosen for that part of the day (`utils/day-part.ts`), and a new part counts as due. Photo packs can hold videos, which skip the image proxy.
+`TextureLayer` draws `background.texture` above the effects, so blur leaves it alone. `background.moving` makes gradients drift, at `background.movingSpeed`, unless animations are off or motion is reduced. With `background.dayPhotos`, own photos come from the folder chosen for that part of the day (`utils/day-part.ts`), and a new part counts as due. Photo packs can hold videos, which skip the image proxy. Videos start paused when animations are off or motion is reduced (`media/use-video-paused.ts`), and the page menu pauses and plays them.
 
 ### Hidden photos
 

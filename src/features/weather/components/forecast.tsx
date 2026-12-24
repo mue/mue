@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { cn } from 'cn';
 
-import { useLanguage } from '@/lib/i18n';
+import { useLanguage, useT } from '@/lib/i18n';
 
 import { fetchForecast, type ForecastDay } from '@/features/weather/api/weather';
 import { WeatherIcon } from '@/features/weather/components/weather-icon';
@@ -21,6 +21,7 @@ type Props = {
 };
 
 export function Forecast({ location, temperature, preview }: Props) {
+  const t = useT();
   const language = useLanguage();
 
   const { data, isPending } = useQuery({
@@ -58,8 +59,15 @@ export function Forecast({ location, temperature, preview }: Props) {
           <span className="text-[12px] text-glass-muted">{weekday(date)}</span>
           <WeatherIcon name={icon} className="my-1 size-5" />
           <span className="sr-only">{description}</span>
-          <span className="font-medium">{temperature(temp_max)}</span>
-          <span className="text-glass-muted">{temperature(temp_min)}</span>
+          <span className="font-medium">
+            <span className="sr-only">{t('weather.widget.high')} </span>
+            {temperature(temp_max)}
+          </span>
+
+          <span className="text-glass-muted">
+            <span className="sr-only">{t('weather.widget.low')} </span>
+            {temperature(temp_min)}
+          </span>
         </li>
       ))}
     </ul>

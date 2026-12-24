@@ -38,6 +38,7 @@ function NameAndDate() {
         reset="countdown.date"
       >
         <DatePicker
+          label={t('countdown.settings.date.title')}
           value={parseDate(date) ?? undefined}
           onChange={(next) => setSetting('countdown.date', formatDate(next))}
         />

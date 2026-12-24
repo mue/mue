@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect } from 'react';
 
 import { getAppState } from '@/lib/app-state';
 import { startFrameNavigation } from '@/lib/frame-navigation';
-import { useDirection } from '@/lib/i18n';
+import { useDirection, useT } from '@/lib/i18n';
 import { settingsStore, useSetting } from '@/lib/settings';
 
 import { Modals } from '@/app/modals';
@@ -55,6 +55,7 @@ function useAppSetup() {
 }
 
 export function App() {
+  const t = useT();
   const direction = useDirection();
   const showBackground = useSetting('background.enabled');
 
@@ -70,10 +71,11 @@ export function App() {
 
       <Toaster />
 
-      <div id="center">
+      <main id="center">
+        <h1 className="sr-only">{t('app.tab_name')}</h1>
         <Widgets />
         <Modals />
-      </div>
+      </main>
     </Direction.Provider>
   );
 }
