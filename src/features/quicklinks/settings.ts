@@ -18,6 +18,7 @@ export const quicklinksSettings = {
   gridColumns: 'auto',
   gridRows: 'auto',
   grouped: false,
+  groupStyle: 'headings' as 'headings' | 'folders',
   syncBookmarks: false,
   ...widgetAppearance,
 };

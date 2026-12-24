@@ -15,8 +15,11 @@ function eventName(event: CustomEvent, t: Translate) {
   return builtIn && event.name === builtIn[0] ? t(builtIn[1]) : event.name;
 }
 
+export type TimeOfDay = 'morning' | 'afternoon' | 'evening' | 'night';
+
 export type GreetingSettings = {
   defaultGreetingMessage: boolean;
+  messages?: Record<TimeOfDay, string>;
   events: boolean;
   customEvents: CustomEvent[];
   greetingName: string;
@@ -29,19 +32,27 @@ function age(birth: Date, now: number) {
   return Math.abs(new Date(now - birth.getTime()).getUTCFullYear() - 1970);
 }
 
+function messageAt(hour: number, messages: GreetingSettings['messages'], t: Translate) {
+  if (messages?.night && (hour >= 22 || hour < 5)) {
+    return messages.night;
+  }
+
+  if (hour < 12) {
+    return messages?.morning || t('greeting.widget.morning');
+  }
+
+  return hour < 18
+    ? messages?.afternoon || t('greeting.widget.afternoon')
+    : messages?.evening || t('greeting.widget.evening');
+}
+
 export function greetingText(
   now: Date,
   settings: GreetingSettings,
   t: Translate,
   language: string,
 ) {
-  const hour = now.getHours();
-  let message =
-    hour < 12
-      ? t('greeting.widget.morning')
-      : hour < 18
-        ? t('greeting.widget.afternoon')
-        : t('greeting.widget.evening');
+  let message = messageAt(now.getHours(), settings.messages, t);
 
   if (!settings.defaultGreetingMessage) {
     message = '';

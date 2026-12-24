@@ -12,5 +12,13 @@ export const searchWidget = defineWidget({
   resizableWidth: true,
   choices: appearanceChoices,
   defaults: searchSettings,
-  sharing: { zoom: 'look', voice: 'look', focus: 'look', ...appearanceSharing },
+  sharing: {
+    zoom: 'look',
+    voice: 'look',
+    focus: 'look',
+    placeholder: 'content',
+    button: 'look',
+    sums: 'look',
+    ...appearanceSharing,
+  },
 });

@@ -132,6 +132,8 @@ function AppearancePage() {
               { value: 'icon', text: t('quicklinks.settings.style.options.icon') },
               { value: 'text_only', text: t('quicklinks.settings.style.options.text_only') },
               { value: 'metro', text: t('quicklinks.settings.style.options.metro') },
+              { value: 'tile', text: t('quicklinks.settings.style.options.tile') },
+              { value: 'hexagon', text: t('quicklinks.settings.style.options.hexagon') },
             ]}
           />
         </Row>
@@ -186,6 +188,8 @@ function DisplayPage() {
 
 function OrganisationPage() {
   const t = useT();
+  const grouped = useSetting('quicklinks.grouped');
+  const title = t('quicklinks.settings.group_style.title');
 
   return (
     <SubPage section="organisation">
@@ -195,6 +199,19 @@ function OrganisationPage() {
           title={t('quicklinks.settings.grouping.title')}
           description={t('quicklinks.settings.grouping.description')}
         />
+
+        {grouped && (
+          <Row title={title}>
+            <Segmented
+              name="quicklinks.groupStyle"
+              label={title}
+              options={(['headings', 'folders'] as const).map((value) => ({
+                value,
+                label: t(`quicklinks.settings.group_style.options.${value}`),
+              }))}
+            />
+          </Row>
+        )}
       </Group>
     </SubPage>
   );

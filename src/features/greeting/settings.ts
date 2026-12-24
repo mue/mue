@@ -7,6 +7,7 @@ export const greetingSettings = {
   zoom: 100,
   name: '',
   defaultMessage: true,
+  messages: { morning: '', afternoon: '', evening: '', night: '' },
   events: true,
   customEvents: [
     { id: 'widgets.greeting.christmas', name: 'Merry Christmas', month: 12, date: 25 },

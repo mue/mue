@@ -5,5 +5,8 @@ export const searchSettings = {
   zoom: 100,
   voice: false,
   focus: false,
+  placeholder: '',
+  button: true,
+  sums: false,
   ...widgetAppearance,
 };

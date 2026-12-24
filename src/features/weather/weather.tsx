@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { cn } from 'cn';
 
 import { useNumberLocale } from '@/hooks/use-number-locale';
 import { useLanguage, useT } from '@/lib/i18n';
@@ -45,7 +46,8 @@ function WeatherWidget({ preview = false }: { preview?: boolean }) {
 
   const format = useSetting('weather.tempFormat');
 
-  const type = WEATHER_LEVELS[useSetting('weather.type')];
+  const kind = useSetting('weather.type');
+  const type = WEATHER_LEVELS[kind];
 
   const zoom = useSetting('weather.zoom');
   const style = { zoom: zoom / 100 };
@@ -59,6 +61,10 @@ function WeatherWidget({ preview = false }: { preview?: boolean }) {
   });
 
   const value = preview ? SAMPLE : data;
+
+  if (!value && kind === 'sentence') {
+    return null;
+  }
 
   if (!value) {
     return <WeatherSkeleton type={type} style={style} />;
@@ -84,6 +90,32 @@ function WeatherWidget({ preview = false }: { preview?: boolean }) {
   }
 
   const weather = value.data;
+
+  if (kind === 'sentence') {
+    const amounts = { temperature: temperature(weather.temp), high: temperature(weather.temp_max) };
+
+    return (
+      <p
+        className="weather m-0 cursor-default text-[20px] leading-[1.4] font-medium select-none first-letter:uppercase"
+        style={style}
+      >
+        {weather.description
+          ? t('weather.widget.sentence', { ...amounts, description: weather.description })
+          : t('weather.widget.sentence_short', amounts)}
+      </p>
+    );
+  }
+
+  if (kind === 'compact') {
+    return (
+      <div className={cn(shell, 'px-3 py-2')} style={style}>
+        <div className="weathericon flex items-center gap-2 [&_svg]:size-6!">
+          <WeatherIcon name={weather.icon} className="grid items-center" />
+          <span className="text-[18px] font-medium">{temperature(weather.temp)}</span>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={shell} style={style}>

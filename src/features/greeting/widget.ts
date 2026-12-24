@@ -16,6 +16,7 @@ export const greetingWidget = defineWidget({
     zoom: 'look',
     name: 'private',
     defaultMessage: 'look',
+    messages: 'content',
     events: 'look',
     customEvents: 'private',
     birthday: 'private',

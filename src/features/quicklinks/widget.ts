@@ -8,6 +8,7 @@ import { appearanceChoices, appearanceSharing } from '@/features/widgets/appeara
 import { defineWidget } from '@/features/widgets/define';
 
 const LONGEST_EMOJI = 16;
+const DRAWN_ON_CARDS = ['metro', 'tile', 'hexagon'];
 
 const siteName = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 
@@ -39,7 +40,7 @@ export const quicklinksWidget = defineWidget({
   }),
   category: 'search_links',
   resizableWidth: true,
-  boxed: ({ show }) => show !== 'button',
+  boxed: ({ show, style }) => show !== 'button' && !DRAWN_ON_CARDS.includes(String(style)),
   defaults: quicklinksSettings,
   sharing: {
     zoom: 'look',
@@ -56,12 +57,14 @@ export const quicklinksWidget = defineWidget({
     gridColumns: 'look',
     gridRows: 'look',
     grouped: 'look',
+    groupStyle: 'look',
     syncBookmarks: 'private',
     ...appearanceSharing,
   },
   choices: {
     show: ['page', 'button'],
-    style: ['card', 'icon', 'text_only', 'metro'],
+    style: ['card', 'icon', 'text_only', 'metro', 'tile', 'hexagon'],
+    groupStyle: ['headings', 'folders'],
     layout: ['flex', 'grid', 'compact'],
     gridColumns: ['auto', '2', '3', '4', '5', '6'],
     gridRows: ['auto', '2', '3', '4'],

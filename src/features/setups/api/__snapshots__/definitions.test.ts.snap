@@ -109,6 +109,7 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
       "format": "DMY",
       "longFormat": "DMY",
       "ordinal": false,
+      "pattern": "{weekday} {day} {month}",
       "shortFormat": "DMY",
       "shortSeparator": "dots",
       "surface": {
@@ -170,6 +171,12 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
         "family": "",
         "style": "",
         "weight": "",
+      },
+      "messages": {
+        "afternoon": "",
+        "evening": "",
+        "morning": "",
+        "night": "",
       },
       "name": "",
       "surface": {
@@ -322,6 +329,7 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
       },
       "gridColumns": "auto",
       "gridRows": "auto",
+      "groupStyle": "headings",
       "grouped": false,
       "grouping": {
         "collapsible": true,
@@ -414,6 +422,7 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
       "zoom": 100,
     },
     "search": {
+      "button": true,
       "colour": "",
       "enabled": true,
       "focus": false,
@@ -422,6 +431,8 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
         "style": "",
         "weight": "",
       },
+      "placeholder": "",
+      "sums": false,
       "surface": {
         "background": "glass",
         "blur": 15,
@@ -476,8 +487,10 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
         "weight": "",
       },
       "format": "twentyfourhour",
+      "hands": "classic",
       "marks": "none",
       "name": "",
+      "numbers": "none",
       "round": false,
       "secondHand": false,
       "seconds": false,

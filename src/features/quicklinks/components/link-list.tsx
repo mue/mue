@@ -6,6 +6,7 @@ import { SmartIcon } from '@/components/ui/smart-icon';
 import { useSetting } from '@/lib/settings';
 
 import { DOCK_ICON, growNear, settle } from '@/features/quicklinks/components/dock';
+import { Folder } from '@/features/quicklinks/components/folder';
 
 type Link = { key: string; name: string; url: string; groupId?: string };
 
@@ -75,6 +76,26 @@ function QuickLink({
     );
   }
 
+  if (style === 'tile' || style === 'hexagon') {
+    return (
+      <a
+        {...props}
+        className={cn(
+          'quickLinksTile glass box-border flex flex-col items-center justify-center gap-1.5 p-2 text-center no-underline transition-colors duration-200 hover:bg-glass-button-hover! focus-visible:ring-2 focus-visible:ring-current',
+          style === 'hexagon' &&
+            'rounded-none! [clip-path:polygon(50%_0,100%_25%,100%_75%,50%_100%,0_75%,0_25%)]',
+        )}
+        style={{ width: size * 3.4, height: size * (style === 'hexagon' ? 3.9 : 3.4) }}
+      >
+        <SmartIcon item={item} size={size} />
+
+        <span className="line-clamp-1 max-w-full px-1 leading-[1.3] break-all text-glass-foreground">
+          {item.name}
+        </span>
+      </a>
+    );
+  }
+
   if (style === 'card') {
     return (
       <div className="flex items-start justify-center">
@@ -124,6 +145,7 @@ export function LinkList({ popup = false }: { popup?: boolean }) {
   const gridColumns = useSetting('quicklinks.gridColumns');
   const gridRows = useSetting('quicklinks.gridRows');
   const inGroups = useSetting('quicklinks.grouped');
+  const groupStyle = useSetting('quicklinks.groupStyle');
   const style = useSetting('quicklinks.style');
   const zoom = useSetting('quicklinks.zoom');
   const newTab = useSetting('quicklinks.newTab');
@@ -137,6 +159,11 @@ export function LinkList({ popup = false }: { popup?: boolean }) {
     layout === 'grid' && columns[gridColumns],
     layout === 'grid' && rows[gridRows],
   );
+
+  const sizes = {
+    '--quicklink-text': `${14 * (zoom / 100)}px`,
+    '--quicklink-icon': `${size}px`,
+  } as CSSProperties;
 
   if (!items.length) {
     return null;
@@ -166,6 +193,18 @@ export function LinkList({ popup = false }: { popup?: boolean }) {
 
         if (!members.length) {
           return null;
+        }
+
+        if (groupStyle === 'folders') {
+          return (
+            <Folder key={group.id} name={group.name} items={members} size={size}>
+              <div className={arrangement} style={sizes}>
+                {members.map((item, index) =>
+                  link(item, `quicklink-${item.key}-${group.id}-${index}`),
+                )}
+              </div>
+            </Folder>
+          );
         }
 
         return (
@@ -206,12 +245,7 @@ export function LinkList({ popup = false }: { popup?: boolean }) {
         '[&_span]:text-(length:--quicklink-text)!',
         style !== 'text_only' && '[&_img]:h-(--quicklink-icon)!',
       )}
-      style={
-        {
-          '--quicklink-text': `${14 * (zoom / 100)}px`,
-          '--quicklink-icon': `${size}px`,
-        } as CSSProperties
-      }
+      style={sizes}
     >
       {grouped}
     </div>

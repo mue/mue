@@ -57,6 +57,7 @@ export function GreetingOptions({
   const { setSetting } = useSettingActions();
   const events = useSetting('greeting.customEvents') as GreetingEvent[];
   const eventsEnabled = useSetting('greeting.events');
+  const defaultMessage = useSetting('greeting.defaultMessage');
   const birthdayEnabled = useSetting('greeting.birthday.enabled');
   const storedBirthday = useSetting('greeting.birthday.date');
 
@@ -189,6 +190,22 @@ export function GreetingOptions({
           />
 
           <ZoomRow name="greeting.zoom" />
+        </Group>
+
+        <Group title={t('greeting.settings.messages.title')} inactive={!defaultMessage}>
+          {(['morning', 'afternoon', 'evening', 'night'] as const).map((time) => {
+            const title = t(`greeting.settings.messages.${time}`);
+
+            return (
+              <Row key={time} title={title} reset={`greeting.messages.${time}`}>
+                <Text
+                  label={title}
+                  name={`greeting.messages.${time}`}
+                  placeholder={t(`greeting.widget.${time === 'night' ? 'evening' : time}`)}
+                />
+              </Row>
+            );
+          })}
         </Group>
 
         <WidgetAppearance widget="greeting" />

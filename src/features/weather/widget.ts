@@ -10,6 +10,7 @@ export const weatherWidget = defineWidget({
   category: 'time_weather',
   place: { anchor: 'bottom-right', x: 16, y: 16 },
   needsInternet: true,
+  boxed: ({ type }) => type === 'sentence',
   defaults: weatherSettings,
   sharing: {
     zoom: 'look',
@@ -20,7 +21,7 @@ export const weatherWidget = defineWidget({
     ...appearanceSharing,
   },
   choices: {
-    type: ['basic', 'standard', 'expanded'],
+    type: ['basic', 'standard', 'expanded', 'compact', 'sentence'],
     tempFormat: ['celsius', 'fahrenheit', 'kelvin'],
     ...appearanceChoices,
   },

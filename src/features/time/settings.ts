@@ -15,6 +15,8 @@ export const timeSettings = {
   secondHand: false,
   marks: 'none' as 'none' | 'hours' | 'all',
   round: false,
+  numbers: 'none' as 'none' | 'numbers' | 'roman',
+  hands: 'classic' as 'classic' | 'thin' | 'bold',
   cities: [
     { id: 'london', zone: 'Europe/London', name: '' },
     { id: 'new-york', zone: 'America/New_York', name: '' },
@@ -28,7 +30,8 @@ export const timeSettings = {
 export const dateSettings = {
   enabled: false,
   zoom: 100,
-  type: 'long' as 'long' | 'short',
+  type: 'long' as 'long' | 'short' | 'custom',
+  pattern: '{weekday} {day} {month}',
   format: 'DMY',
   shortSeparator: 'dots',
   dayOfWeek: false,

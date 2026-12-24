@@ -2,7 +2,7 @@ import { widgetAppearance } from '@/features/widgets/appearance';
 
 export type WeatherLocation = { name: string; displayName?: string; lat?: number; lon?: number };
 
-export type WeatherType = 'basic' | 'standard' | 'expanded';
+export type WeatherType = 'basic' | 'standard' | 'expanded' | 'compact' | 'sentence';
 
 export const weatherSettings = {
   enabled: false,

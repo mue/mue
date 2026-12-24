@@ -438,6 +438,10 @@
       "display": {},
       "format": "Format",
       "ordinal": "Ordinal suffix (1st, 2nd)",
+      "pattern": {
+        "description": "Write the date your way, using {parts}",
+        "title": "Pattern"
+      },
       "short_separator": {
         "options": {
           "dash": "Dash",
@@ -451,6 +455,7 @@
       "type": {
         "description": "Whether to display the date in long form or short form",
         "options": {
+          "custom": "Custom",
           "long": "Long",
           "short": "Short"
         }
@@ -505,6 +510,13 @@
         "enable": "Show messages on special days",
         "name": "Event name",
         "title": "Events"
+      },
+      "messages": {
+        "afternoon": "Afternoon",
+        "evening": "Evening",
+        "morning": "Morning",
+        "night": "Night, from 22:00 to 5:00",
+        "title": "Your own greetings"
       },
       "name": "Name for greeting",
       "title": "Greeting"
@@ -777,6 +789,13 @@
         "columns": "Grid columns",
         "rows": "Grid rows"
       },
+      "group_style": {
+        "options": {
+          "folders": "Folders",
+          "headings": "Headings"
+        },
+        "title": "Show groups as"
+      },
       "grouping": {
         "description": "Organise quick links into groups",
         "enable": "Enable grouping",
@@ -820,9 +839,11 @@
       },
       "style": {
         "options": {
+          "hexagon": "Hexagons",
           "icon": "Icon",
           "metro": "Metro",
-          "text_only": "Text only"
+          "text_only": "Text only",
+          "tile": "Tiles"
         },
         "title": "Style"
       },
@@ -929,7 +950,13 @@
   },
   "search": {
     "settings": {
+      "button": "Search button",
       "focus": "Focus on tab open",
+      "placeholder": "Text in the box",
+      "sums": {
+        "description": "Shows the answer when you type a sum, such as 12 * 4",
+        "title": "Work out sums"
+      },
       "title": "Search",
       "voice_search": "Voice search"
     },
@@ -1355,6 +1382,14 @@
     "settings": {
       "analogue": {
         "description": "Change how the analogue clock looks",
+        "hands": {
+          "options": {
+            "bold": "Bold",
+            "classic": "Classic",
+            "thin": "Thin"
+          },
+          "title": "Hands"
+        },
         "marks": {
           "options": {
             "all": "Hours and minutes",
@@ -1362,6 +1397,14 @@
             "none": "None"
           },
           "title": "Marks"
+        },
+        "numbers": {
+          "options": {
+            "none": "None",
+            "numbers": "1, 2, 3",
+            "roman": "I, II, III"
+          },
+          "title": "Numbers"
         },
         "round_clock": "Rounded background",
         "second_hand": "Seconds hand",
@@ -1504,7 +1547,9 @@
       "widget_type": {
         "options": {
           "basic": "Basic",
+          "compact": "Compact",
           "expanded": "Expanded",
+          "sentence": "Sentence",
           "standard": "Standard"
         },
         "title": "Widget type"
@@ -1514,7 +1559,9 @@
       "extra_information": "Extra information",
       "feels_like": "Feels like {amount}",
       "fetch_error": "Weather unavailable",
-      "not_found": "Not found"
+      "not_found": "Not found",
+      "sentence": "{description}, {temperature} with a high of {high} today",
+      "sentence_short": "{temperature} with a high of {high} today"
     }
   },
   "welcome": {

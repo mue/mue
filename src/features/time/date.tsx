@@ -14,6 +14,7 @@ export function DateWidget({ preview = false }: { preview?: boolean }) {
 
   const settings = {
     dateType: useSetting('date.type'),
+    pattern: useSetting('date.pattern'),
     datezero: useSetting('date.zeroPadded'),
     dateFormat: useSetting('date.format'),
     shortFormat: useSetting('date.shortSeparator'),

@@ -12,6 +12,7 @@ export function Greeting({ preview = false }: { preview?: boolean }) {
 
   const settings = {
     defaultGreetingMessage: useSetting('greeting.defaultMessage'),
+    messages: useSetting('greeting.messages'),
     events: useSetting('greeting.events'),
     customEvents: useSetting('greeting.customEvents'),
     greetingName: useSetting('greeting.name'),

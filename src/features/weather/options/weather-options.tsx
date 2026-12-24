@@ -60,7 +60,7 @@ export function WeatherQuick() {
         <Dropdown
           label={type}
           name="weather.type"
-          items={(['basic', 'standard', 'expanded'] as const).map((key) => ({
+          items={(['sentence', 'compact', 'basic', 'standard', 'expanded'] as const).map((key) => ({
             value: key,
             text: t(`weather.settings.widget_type.options.${key}`),
           }))}

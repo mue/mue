@@ -7,6 +7,7 @@ import {
   isoWeek,
   weekNumber,
   weekText,
+  patternText,
   type DateSettings,
 } from '@/features/time/format';
 
@@ -94,5 +95,19 @@ describe('date', () => {
     expect(weekNumber(at('2026-12-27T00:30'), 'sunday')).toBe(1);
     expect(weekNumber(at('2026-01-02T12:00'), 'saturday')).toBe(1);
     expect(weekNumber(at('2026-01-03T12:00'), 'saturday')).toBe(2);
+  });
+});
+
+describe('custom dates', () => {
+  const day = new Date(2026, 2, 7, 10);
+
+  it('fills in every part and keeps the rest', () => {
+    expect(patternText(day, '{weekday_short}, {day_padded}/{month_number} {year}!', 'en-GB')).toBe(
+      'Sat, 07/03 2026!',
+    );
+  });
+
+  it('leaves unknown parts as they are', () => {
+    expect(patternText(day, '{day} {constructor} {', 'en-GB')).toBe('7 {constructor} {');
   });
 });
