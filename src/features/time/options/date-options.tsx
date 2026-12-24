@@ -4,7 +4,7 @@ import { Group } from '@/components/settings/group';
 import { PreferencesWrapper, ZoomRow } from '@/components/settings/preferences-wrapper';
 import { WidgetPreview } from '@/components/settings/preview';
 import { Row, SwitchRow } from '@/components/settings/row';
-import { useT } from '@/lib/i18n';
+import { useLanguage, useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
 import { DateWidget } from '@/features/time/date';
@@ -29,6 +29,36 @@ function TypeRow() {
         options={[
           { value: 'long', label: t('date.settings.type.options.long') },
           { value: 'short', label: t('date.settings.type.options.short') },
+        ]}
+      />
+    </Row>
+  );
+}
+
+const SUNDAY = new Date(2023, 0, 1);
+
+function WeekStartRow() {
+  const t = useT();
+  const language = useLanguage();
+  const title = t('date.settings.week_start.title');
+
+  const dayName = (offset: number) => {
+    const day = new Date(SUNDAY);
+
+    day.setDate(day.getDate() + offset);
+
+    return day.toLocaleDateString(language, { weekday: 'long' });
+  };
+
+  return (
+    <Row title={title} description={t('date.settings.week_start.description')}>
+      <Dropdown
+        label={title}
+        name="date.weekStart"
+        items={[
+          { value: 'monday', text: dayName(1) },
+          { value: 'sunday', text: dayName(0) },
+          { value: 'saturday', text: dayName(6) },
         ]}
       />
     </Row>
@@ -69,6 +99,7 @@ export function DateQuick() {
 export function DateOptions() {
   const t = useT();
   const long = useSetting('date.type') === 'long';
+  const week = useSetting('date.weekNumber');
 
   const separator = t('date.settings.short_separator.title');
 
@@ -113,6 +144,7 @@ export function DateOptions() {
           )}
 
           <SwitchRow name="date.weekNumber" title={t('date.settings.week_number')} />
+          {week && <WeekStartRow />}
           <SwitchRow name="date.zeroPadded" title={t('time.settings.digital.zero')} />
         </Group>
       </PreferencesWrapper>

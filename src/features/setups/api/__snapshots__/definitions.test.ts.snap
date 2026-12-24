@@ -59,6 +59,7 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
       "shortSeparator": "dots",
       "type": "long",
       "weekNumber": false,
+      "weekStart": "monday",
       "zeroPadded": true,
       "zoom": 100,
     },

@@ -1,6 +1,8 @@
 import { nth } from '@/utils/date';
 import { formatDigits, formatPercentage } from '@/utils/format-number';
 
+import type { WeekStart } from '@/features/time/settings';
+
 export type ClockSettings = {
   timeformat: string;
   zero: boolean;
@@ -119,6 +121,23 @@ export function isoWeek(now: Date) {
   }
 
   return 1 + Math.ceil((firstThursday - date.valueOf()) / 604800000);
+}
+
+const DAY = 24 * 60 * 60 * 1000;
+
+export function weekNumber(now: Date, start: WeekStart) {
+  if (start === 'monday') {
+    return isoWeek(now);
+  }
+
+  const firstDay = start === 'sunday' ? 0 : 6;
+  const daysIntoWeek = (now.getDay() - firstDay + 7) % 7;
+
+  const lastDay = new Date(now.getFullYear(), now.getMonth(), now.getDate() - daysIntoWeek + 6);
+  const newYear = new Date(lastDay.getFullYear(), 0, 1);
+  const days = Math.round((lastDay.valueOf() - newYear.valueOf()) / DAY);
+
+  return Math.floor(days / 7) + 1;
 }
 
 export function weekText(label: string, week: number) {

@@ -2,14 +2,15 @@ import { useZonedNow } from '@/hooks/use-zoned-now';
 import { useLanguage, useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
-import { dateText, isoWeek, weekText } from '@/features/time/format';
+import { dateText, weekNumber, weekText } from '@/features/time/format';
 
 export function DateWidget({ preview = false }: { preview?: boolean }) {
   const t = useT();
   const language = useLanguage();
   const enabled = useSetting('date.enabled');
   const zoom = useSetting('date.zoom');
-  const weekNumber = useSetting('date.weekNumber');
+  const showWeek = useSetting('date.weekNumber');
+  const weekStart = useSetting('date.weekStart');
 
   const settings = {
     dateType: useSetting('date.type'),
@@ -34,7 +35,7 @@ export function DateWidget({ preview = false }: { preview?: boolean }) {
     >
       {dateText(now, settings, language)}
       <br />
-      {weekNumber && weekText(t('date.widget.week'), isoWeek(now))}
+      {showWeek && weekText(t('date.widget.week'), weekNumber(now, weekStart))}
     </span>
   );
 }

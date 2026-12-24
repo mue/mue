@@ -411,7 +411,11 @@
           "short": "Short"
         }
       },
-      "week_number": "Week number"
+      "week_number": "Week number",
+      "week_start": {
+        "description": "Weeks from Monday follow the ISO standard. For the others, week 1 is the one with 1 January.",
+        "title": "Week starts on"
+      }
     },
     "widget": {
       "week": "Week"
@@ -1201,10 +1205,6 @@
   },
   "stats": {
     "achievements": {
-      "727": {
-        "description": "Open 727 tabs",
-        "name": "When You See It"
-      },
       "1337": {
         "description": "Open 1337 tabs",
         "name": "MU3T4B"
@@ -1212,6 +1212,10 @@
       "21addons": {
         "description": "Install 21 add-ons",
         "name": "They installed 21 add-ons? Whaaat?"
+      },
+      "727": {
+        "description": "Open 727 tabs",
+        "name": "When You See It"
       },
       "808s": {
         "description": "Open 808 tabs",

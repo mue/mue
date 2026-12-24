@@ -1,6 +1,8 @@
 import { unsetFont } from '@/features/settings/app-settings';
 import type { City } from '@/features/time/cities';
 
+export type WeekStart = 'monday' | 'sunday' | 'saturday';
+
 export const timeSettings = {
   enabled: true,
   zoom: 100,
@@ -38,6 +40,7 @@ export const dateSettings = {
   longFormat: 'DMY',
   dayOfWeek: false,
   weekNumber: false,
+  weekStart: 'monday' as WeekStart,
   ordinal: false,
   zeroPadded: true,
 };

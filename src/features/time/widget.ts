@@ -67,6 +67,7 @@ export const dateWidget = defineWidget({
     longFormat: 'look',
     dayOfWeek: 'look',
     weekNumber: 'look',
+    weekStart: 'look',
     ordinal: 'look',
     zeroPadded: 'look',
   },
@@ -75,5 +76,6 @@ export const dateWidget = defineWidget({
     shortFormat: ['DMY', 'MDY', 'YMD'],
     shortSeparator: ['dash', 'dots', 'gaps', 'slashes'],
     longFormat: ['DMY', 'MDY', 'YMD'],
+    weekStart: ['monday', 'sunday', 'saturday'],
   },
 });

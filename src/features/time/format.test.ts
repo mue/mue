@@ -5,6 +5,7 @@ import {
   clockText,
   dateText,
   isoWeek,
+  weekNumber,
   weekText,
   type DateSettings,
 } from '@/features/time/format';
@@ -85,5 +86,14 @@ describe('date', () => {
     expect(isoWeek(at('2026-12-19T12:00'))).toBe(51);
     expect(weekText('Week', 51)).toBe('Week 51');
     expect(weekText('Woche {number}', 51)).toBe('Woche 51');
+  });
+
+  it('numbers weeks from Sunday or Saturday, starting with the one with 1 January', () => {
+    expect(weekNumber(at('2027-01-01T12:00'), 'monday')).toBe(53);
+    expect(weekNumber(at('2027-01-01T12:00'), 'sunday')).toBe(1);
+    expect(weekNumber(at('2026-12-26T23:30'), 'sunday')).toBe(52);
+    expect(weekNumber(at('2026-12-27T00:30'), 'sunday')).toBe(1);
+    expect(weekNumber(at('2026-01-02T12:00'), 'saturday')).toBe(1);
+    expect(weekNumber(at('2026-01-03T12:00'), 'saturday')).toBe(2);
   });
 });
