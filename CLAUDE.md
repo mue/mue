@@ -221,7 +221,7 @@ Every widget with text can have its own font, colour, background and CSS (`font`
 
 ### Ready-made looks (`src/features/setups/ready.ts`)
 
-Whole pages offered under Widgets, opened in the same preview as any setup. They may only use what ships with Mue and our own marketplace widgets, named by id in `MARKETPLACE_WIDGETS` and left out of the page when they can't be fetched: no other site, and no name, picture or code from another project. A test checks each one, and that nothing in it is dropped when it is read.
+Whole pages offered under Widgets, opened in the same preview as any setup. They may only use what ships with Mue and our own marketplace widgets, named by id in `MARKETPLACE_WIDGETS` and left out of the page when they can't be fetched: no other site, and no name, picture or code from another project. A test checks each one, and that nothing in it is dropped when it is read. Each has a font of its own from `config/google-fonts.json`, which `inItsFont` gives to all its widgets.
 
 ### Styling
 

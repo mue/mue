@@ -2,8 +2,16 @@ import { Group } from '@/components/settings/group';
 import { useT } from '@/lib/i18n';
 import { setSetupDialog } from '@/lib/ui';
 
+import { loadGoogleFont } from '@/features/settings/api/load';
 import { SetupPreview } from '@/features/setups/components/setup-preview';
 import { READY_NAMES, READY_SETUPS, type ReadyName } from '@/features/setups/ready';
+
+const showInFont = (label: HTMLElement | null, family: string) => {
+  if (label) {
+    loadGoogleFont(family, `lookfont-${family}`);
+    label.style.setProperty('font-family', `'${family}', 'Lexend Deca', sans-serif`, 'important');
+  }
+};
 
 export function ReadyLooks() {
   const t = useT();
@@ -35,7 +43,9 @@ export function ReadyLooks() {
               <SetupPreview setup={READY_SETUPS[id]} label="" className="rounded-[8px]" />
             </span>
 
-            {t(`setups.ready.options.${id}`)}
+            <span ref={(label) => showInFont(label, READY_SETUPS[id].look.widgetFont.family)}>
+              {t(`setups.ready.options.${id}`)}
+            </span>
           </button>
         ))}
       </div>
