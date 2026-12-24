@@ -47,7 +47,7 @@ export function Combobox({
 
   const trigger = (
     <Popover.Trigger
-      aria-label={label}
+      aria-label={label && typeof text === 'string' ? `${label}: ${text}` : label}
       className={cn(
         menuField,
         className,

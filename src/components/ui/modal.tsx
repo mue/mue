@@ -1,8 +1,10 @@
 import { DialogFrame, DialogTitle } from '@mue/ui/dialog';
 import { cn } from 'cn';
-import { useEffect, type ReactNode } from 'react';
+import { createContext, useEffect, useState, type ReactNode } from 'react';
 
 import { countDialog } from '@/lib/ui';
+
+export const TitledContext = createContext<((titled: boolean) => void) | null>(null);
 
 type Props = {
   open: boolean;
@@ -15,6 +17,8 @@ type Props = {
 };
 
 export function Modal({ open, title, className, children, ...props }: Props) {
+  const [titled, setTitled] = useState(false);
+
   useEffect(() => (open ? countDialog() : undefined), [open]);
 
   return (
@@ -24,8 +28,8 @@ export function Modal({ open, title, className, children, ...props }: Props) {
       className={cn('overflow-hidden select-none', className)}
       {...props}
     >
-      <DialogTitle className="sr-only">{title}</DialogTitle>
-      {children}
+      {!titled && <DialogTitle className="sr-only">{title}</DialogTitle>}
+      <TitledContext value={setTitled}>{children}</TitledContext>
     </DialogFrame>
   );
 }

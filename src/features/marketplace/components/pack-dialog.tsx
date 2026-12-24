@@ -64,7 +64,10 @@ function Quotes({ pack }: { pack: MarketplaceItem }) {
   return (
     <ul className="m-0 flex list-none flex-col gap-3 p-0">
       {((pack.quotes ?? []) as Quote[]).slice(0, QUOTES).map(({ quote, author }) => (
-        <li key={quote} className="rounded-[10px] bg-muted px-3.5 py-3 text-[14px]">
+        <li
+          key={quote}
+          className="[unicode-bidi:plaintext] rounded-[10px] bg-muted px-3.5 py-3 text-[14px]"
+        >
           <span className="line-clamp-3">{quote}</span>
 
           {author && <span className="mt-1 block text-[13px] text-muted-foreground">{author}</span>}
@@ -75,14 +78,16 @@ function Quotes({ pack }: { pack: MarketplaceItem }) {
 }
 
 function Placeholders({ photos }: { photos: boolean }) {
+  const label = useT()('app.loading');
+
   return photos ? (
-    <div className={photoGrid}>
+    <div role="status" aria-label={label} className={photoGrid}>
       {times(PHOTOS).map((index) => (
         <Skeleton key={index} className={photoTile} />
       ))}
     </div>
   ) : (
-    <div className="flex flex-col gap-3">
+    <div role="status" aria-label={label} className="flex flex-col gap-3">
       {times(QUOTES).map((index) => (
         <Skeleton key={index} className="h-17 rounded-[10px]" />
       ))}
@@ -135,7 +140,7 @@ export function PackDialog({ item, update, onClose }: Props) {
   };
 
   return (
-    <div className={cn(smallModal, 'max-h-[90dvh] w-[480px] overflow-y-auto')}>
+    <div className={cn(smallModal, 'w-[480px]')}>
       <ModalHeader
         title={update === undefined ? name : t('custom.dialog.update_title', { name })}
         onClose={onClose}

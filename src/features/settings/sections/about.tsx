@@ -36,7 +36,7 @@ const retry =
 function Link({ href, children }: { href: string; children: ReactNode }) {
   return (
     <a
-      className="text-brand-ink no-underline hover:underline"
+      className="text-brand-ink underline underline-offset-2 hover:no-underline"
       href={href}
       target="_blank"
       rel="noopener noreferrer"

@@ -9,6 +9,7 @@ export function NoMatches({ query }: { query: string }) {
 
   return (
     <EmptyState
+      role="status"
       icon={<SearchIcon />}
       title={
         typed

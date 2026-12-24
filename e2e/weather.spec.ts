@@ -73,11 +73,11 @@ test('offers places before anything is typed, then searches', async ({ page }) =
 
   const modal = page.locator('#modal');
 
-  await modal.getByRole('button', { name: 'Location', exact: true }).click();
+  await modal.getByRole('button', { name: /^Location: / }).click();
   await expect(page.getByRole('option', { name: 'Use my location' })).toBeVisible();
   await expect(page.getByRole('option', { name: 'London' })).toBeVisible();
 
   await page.getByPlaceholder('Type a town or city').fill('york');
   await page.getByRole('option', { name: /York/ }).click();
-  await expect(modal.getByRole('button', { name: 'Location', exact: true })).toContainText('York');
+  await expect(modal.getByRole('button', { name: 'Location: York' })).toBeVisible();
 });

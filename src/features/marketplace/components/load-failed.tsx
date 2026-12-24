@@ -11,6 +11,7 @@ export function LoadFailed({ title, onRetry, className }: Props) {
 
   return (
     <EmptyState
+      role="alert"
       className={className}
       icon={<CircleAlertIcon />}
       title={title}
