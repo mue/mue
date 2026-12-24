@@ -33,7 +33,6 @@ bun run test              # Unit tests (Vitest)
 ```
 
 Tests live in `e2e/` and run in Chromium, Firefox and WebKit (`bunx playwright install firefox webkit` once; `--project=chromium` for one browser). `e2e/extension.spec.ts` is Chromium only and loads `build/chrome-mv3`, so run `bun run build` first or it is skipped.
-Tests live in `e2e/`. `e2e/extension.spec.ts` loads `build/chrome-mv3`, so run `bun run build` first or it is skipped.
 
 ## Architecture
 

@@ -56,7 +56,7 @@ We welcome contributions! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for the
 
 ## 🌍 Translations
 
-We use [Weblate](https://weblate.org) for translations. To get started, please visit the [project](https://hosted.weblate.org/projects/mue/) and look for the latest version to start translating Mue into your langauge.
+We use [Weblate](https://weblate.org) for translations. To get started, please visit the [project](https://hosted.weblate.org/projects/mue/) and look for the latest version to start translating Mue into your language.
 
 ## Attribution
 
