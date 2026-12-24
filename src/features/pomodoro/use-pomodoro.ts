@@ -24,7 +24,7 @@ export function usePomodoro(preview: boolean) {
     autoStart: useSetting('pomodoro.autoStart'),
   };
 
-  const now = useAlignedNow(1000).getTime();
+  const now = useAlignedNow(1000, { whileHidden: true }).getTime();
   const running = timer.endsAt !== null;
   const over = !preview && isOver(timer, now);
 

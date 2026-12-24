@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 
 import { useSetting } from '@/lib/settings';
 import { convertTimezone } from '@/utils/date';
 
-export function useAlignedNow(unit: number) {
+export function useAlignedNow(unit: number, { whileHidden = false } = {}) {
   const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
+
+    const runs = () => whileHidden || !document.hidden;
 
     const schedule = () => {
       timer = setTimeout(
@@ -19,9 +22,26 @@ export function useAlignedNow(unit: number) {
       );
     };
 
-    schedule();
-    return () => clearTimeout(timer);
-  }, [unit]);
+    const visibilityChanged = () => {
+      clearTimeout(timer);
+
+      if (runs()) {
+        flushSync(() => setNow(new Date()));
+        schedule();
+      }
+    };
+
+    if (runs()) {
+      schedule();
+    }
+
+    document.addEventListener('visibilitychange', visibilityChanged);
+
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener('visibilitychange', visibilityChanged);
+    };
+  }, [unit, whileHidden]);
 
   return now;
 }
