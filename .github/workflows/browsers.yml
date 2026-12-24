@@ -15,23 +15,38 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-resolute
+      options: --ipc=host
     strategy:
       fail-fast: false
       matrix:
-        browser: [chromium, firefox, webkit]
-    name: ${{ matrix.browser }}
+        include:
+          - { browser: chromium, shard: 1, shards: 2, workers: 3 }
+          - { browser: chromium, shard: 2, shards: 2, workers: 3 }
+          - { browser: firefox, shard: 1, shards: 3, workers: 4 }
+          - { browser: firefox, shard: 2, shards: 3, workers: 4 }
+          - { browser: firefox, shard: 3, shards: 3, workers: 4 }
+          - { browser: webkit, shard: 1, shards: 5, workers: 2 }
+          - { browser: webkit, shard: 2, shards: 5, workers: 2 }
+          - { browser: webkit, shard: 3, shards: 5, workers: 2 }
+          - { browser: webkit, shard: 4, shards: 5, workers: 2 }
+          - { browser: webkit, shard: 5, shards: 5, workers: 2 }
+    name: ${{ matrix.browser }} ${{ matrix.shard }}/${{ matrix.shards }}
+    env:
+      HOME: /root
     steps:
       - uses: actions/checkout@v7
-      - uses: oven-sh/setup-bun@v2
+      - run: npm install --global "bun@$(node -p "require('./package.json').packageManager.split('@')[1]")"
       - run: bun install --frozen-lockfile
-      - run: bunx playwright install --with-deps ${{ matrix.browser }}
+      - run: bunx playwright install ${{ matrix.browser }}
       - if: matrix.browser == 'chromium'
-        run: bun run build
-      - run: bunx playwright test --project=${{ matrix.browser }}
+        run: bunx wxt build -b chrome
+      - run: bunx playwright test --project=${{ matrix.browser }} --shard=${{ matrix.shard }}/${{ matrix.shards }} --workers=${{ matrix.workers }}
       - if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: traces-${{ matrix.browser }}
+          name: traces-${{ matrix.browser }}-${{ matrix.shard }}
           path: test-results
           retention-days: 7
