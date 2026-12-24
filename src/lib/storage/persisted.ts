@@ -1,6 +1,7 @@
 import { createStore, type StoreApi } from 'zustand/vanilla';
 
 import { backend, type StoredChanges, type StoredValues } from '@/lib/storage/backend';
+import { same, stable } from '@/utils/same';
 
 type Entry = {
   reset: () => void;
@@ -11,6 +12,7 @@ type Entry = {
 
 export type PersistedStore<T> = StoreApi<T> & {
   defaults: T;
+  keys: () => string[];
   reset: () => void;
   replace: (values: unknown) => void;
 };
@@ -24,7 +26,20 @@ let flushQueued = false;
 let flushTimer: ReturnType<typeof setTimeout> | undefined;
 let lastFlush = -Infinity;
 let listening = false;
+let outside = false;
 const known: StoredValues = {};
+
+export const isFromOutside = () => outside;
+
+export function fromOutside(action: () => void) {
+  outside = true;
+
+  try {
+    action();
+  } finally {
+    outside = false;
+  }
+}
 
 const isPlainObject = (value: unknown): value is Record<string, unknown> => {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -62,7 +77,7 @@ function sanitize<T>(defaults: T, value: unknown): T {
 
 function isOwnEcho(key: string, value: unknown) {
   const queue = ownWrites.get(key);
-  const index = queue?.indexOf(JSON.stringify(value) ?? 'undefined') ?? -1;
+  const index = queue?.indexOf(stable(value)) ?? -1;
 
   if (index === -1) {
     ownWrites.delete(key);
@@ -101,7 +116,7 @@ function flush() {
     known[key] = value;
 
     if (listening) {
-      ownWrites.set(key, [...(ownWrites.get(key) ?? []), JSON.stringify(value) ?? 'undefined']);
+      ownWrites.set(key, [...(ownWrites.get(key) ?? []), stable(value)]);
     }
   }
 
@@ -215,7 +230,7 @@ export function createPersistedStore<T extends Record<string, unknown>>(
       );
 
       receiving = true;
-      store.setState(fromStorage(resolved, store.getState()), true);
+      fromOutside(() => store.setState(fromStorage(resolved, store.getState()), true));
       receiving = false;
     },
     snapshot: () => toStorage(store.getState()),
@@ -229,9 +244,38 @@ export function createPersistedStore<T extends Record<string, unknown>>(
 
   return Object.assign(store, {
     defaults,
+    keys,
     reset: () => store.setState(defaults, true),
     replace: (values: unknown) => store.setState(sanitize(defaults, values), true),
   });
+}
+
+function receiveAll(changes: StoredChanges) {
+  if (!Object.keys(changes).length) {
+    return;
+  }
+
+  Object.assign(known, changes);
+
+  for (const entry of entries) {
+    entry.receive(changes);
+  }
+}
+
+export async function catchUp(stores: { keys: () => string[] }[]) {
+  await flush();
+
+  const keys = stores.flatMap((store) => store.keys());
+  const before = new Map(keys.map((key) => [key, known[key]]));
+  const values = await backend.load(keys);
+
+  receiveAll(
+    Object.fromEntries(
+      Object.entries(values).filter(([key, value]) => {
+        return !(key in pending) && known[key] === before.get(key) && !same(value, known[key]);
+      }),
+    ),
+  );
 }
 
 export async function initStorage(upgrade?: (values: StoredValues) => Promise<StoredValues>) {
@@ -263,15 +307,7 @@ export async function initStorage(upgrade?: (values: StoredValues) => Promise<St
       Object.entries(changes).filter(([key, value]) => !isOwnEcho(key, value)),
     );
 
-    if (!Object.keys(external).length) {
-      return;
-    }
-
-    Object.assign(known, external);
-
-    for (const entry of entries) {
-      entry.receive(external);
-    }
+    receiveAll(external);
   });
 }
 

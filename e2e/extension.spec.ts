@@ -64,6 +64,81 @@ test('keeps settings in extension storage and syncs them when asked', async () =
   await expect(page.locator('.greeting')).toContainText('From elsewhere');
 });
 
+test('keeps long notes when syncing, and says what is too big to sync', async () => {
+  const long = 'A <long> "note" with 日本語. '.repeat(400);
+  const page = await context.newPage();
+
+  await context.route('**/api.muetab.com/**', (route) => {
+    return route.fulfill({ status: 404, json: {} });
+  });
+
+  await page.goto(url);
+
+  await page.evaluate(async () => {
+    await chrome.storage.local.set({
+      'state:app': { showWelcome: false },
+      'settings:app': { sync: true },
+      'settings:notes': { enabled: true },
+    });
+  });
+
+  const syncedNotes = () => {
+    return page.evaluate(async () => {
+      const items = await chrome.storage.sync.get(null);
+      const { from, parts, text } = (items['doc:notes'] ?? { parts: 0 }) as {
+        from: string;
+        parts: number;
+        text: string;
+      };
+
+      const rest = Array.from({ length: Math.max(0, parts - 1) }, (_, index) => {
+        return items[`doc:notes#${from}#${index + 1}`] as string;
+      });
+
+      return parts ? (JSON.parse([text, ...rest].join('')) as { text: string }[]) : [];
+    });
+  };
+
+  const field = page.locator('#widgets .notesContainer textarea');
+
+  await page.reload();
+
+  for (const text of ['Note one', long, 'Note three']) {
+    if (text !== 'Note one') {
+      await page
+        .locator('#widgets .notesContainer')
+        .getByRole('button', { name: 'New note' })
+        .click();
+    }
+
+    await field.fill(text);
+  }
+
+  await expect
+    .poll(async () => (await syncedNotes()).map(({ text }) => text).toSorted())
+    .toEqual([long, 'Note one', 'Note three']);
+
+  await page.close();
+
+  const next = await context.newPage();
+
+  await next.goto(url);
+  await expect(next.locator('#widgets .notesContainer textarea')).toHaveValue('Note three');
+
+  const { 'settings:notes': notes } = await next.evaluate(() => {
+    return chrome.storage.local.get('settings:notes');
+  });
+
+  expect((notes as { others: { text: string }[] }).others.map(({ text }) => text)).toEqual([
+    'Note one',
+    long,
+  ]);
+
+  await next.locator('#widgets .notesContainer textarea').fill('x'.repeat(110_000));
+  await next.goto(`${url}#/settings/general`);
+  await expect(next.getByText('Too big to sync: Notes')).toBeVisible();
+});
+
 test('lets custom widgets read their sites without another permission', async () => {
   const page = await context.newPage();
 

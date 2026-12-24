@@ -5,6 +5,7 @@ export type PhotoInfo = {
   colour?: string;
   blur_hash?: string | null;
   pun?: string;
+  private?: boolean;
   [key: string]: unknown;
 };
 

@@ -20,6 +20,10 @@ export type Info = PhotoInfo & {
   likes?: number;
 };
 
+export const linkTo = (info: Info) => {
+  return info.photoURL || (info.private ? undefined : info.url);
+};
+
 export const locationName = (location: Info['location']) => {
   return typeof location === 'string' ? location : location?.name || '';
 };

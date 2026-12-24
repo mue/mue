@@ -4,17 +4,14 @@ import { useT } from '@/lib/i18n';
 import { getSetting, useSetting, useSettingActions, useWidgetScope } from '@/lib/settings';
 import { undoToast } from '@/lib/undo-toast';
 
+import { clearDone, withIds, type Todo } from '@/features/todo/api/todos';
 import type { TodoItem } from '@/features/todo/settings';
 
-export type Todo = TodoItem & { id: string };
+export type { Todo } from '@/features/todo/api/todos';
 
 const SETTLE_DELAY = 600;
 
 const createId = () => Math.random().toString(36).slice(2, 10);
-
-const withIds = (items: TodoItem[]): Todo[] => {
-  return items.map((item, index) => ({ ...item, id: item.id ?? `item-${index}` }));
-};
 
 export function useTodo() {
   const t = useT();
@@ -83,9 +80,7 @@ export function useTodo() {
   const reorder = (next: Todo[]) => save([...next, ...completed]);
 
   const clearCompleted = () => {
-    save(items.filter(({ done }) => !done));
-
-    undoToast(t('toasts.todo_cleared'), () => save(items));
+    undoToast(t('toasts.todo_cleared'), clearDone(scope));
   };
 
   useEffect(() => {

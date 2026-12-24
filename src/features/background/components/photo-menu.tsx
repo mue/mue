@@ -18,7 +18,7 @@ import { requestNewBackground } from '@/lib/ui';
 import { hideWithUndo, photoKey } from '@/features/background/api/hidden-photos';
 import { useFavourite } from '@/features/background/components/favourite';
 import { download } from '@/features/background/components/photo-actions';
-import type { Info } from '@/features/background/components/photo-info';
+import { linkTo, type Info } from '@/features/background/components/photo-info';
 import { ControlMenu, MenuAction } from '@/features/widgets/components/control-menu';
 
 type Props = {
@@ -32,7 +32,7 @@ export function PhotoMenu({ info, coordinates, onShare, children }: Props) {
   const t = useT();
   const favourite = useFavourite(info);
 
-  const link = info.photoURL || info.url;
+  const link = linkTo(info);
 
   const copyLink = (url: string) => {
     navigator.clipboard.writeText(url);
@@ -74,7 +74,9 @@ export function PhotoMenu({ info, coordinates, onShare, children }: Props) {
             onSelect={() => download(info)}
           />
 
-          <MenuAction icon={ShareIcon} label={t('quote.widget.share')} onSelect={onShare} />
+          {link && (
+            <MenuAction icon={ShareIcon} label={t('quote.widget.share')} onSelect={onShare} />
+          )}
 
           {link?.startsWith('http') && (
             <MenuAction

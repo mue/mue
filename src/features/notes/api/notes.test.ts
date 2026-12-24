@@ -5,6 +5,7 @@ import { resetStorage } from '@/lib/storage/persisted';
 
 import {
   addNote,
+  clearNote,
   listNotes,
   noteTitle,
   openNote,
@@ -76,6 +77,25 @@ it('puts a deleted note back without losing what was written since', () => {
   expect(texts()).toEqual(['First']);
   undoOther();
   expect(texts()).toEqual(['Second, edited', 'First']);
+});
+
+it('puts a cleared note back in its own place, whichever note is open', () => {
+  const undo = clearNote(null);
+
+  expect(open().text).toBe('');
+  openNote(second, null);
+  undo();
+
+  expect(open()).toEqual(second);
+  expect(others()).toEqual([{ id: '', text: 'First', pinned: false }]);
+});
+
+it('keeps what was written in a note after it was cleared', () => {
+  const undo = clearNote(null);
+
+  setSetting('notes.text', 'New');
+  undo();
+  expect(open().text).toBe('First\n\nNew');
 });
 
 it('leaves an empty note after the last one is deleted', () => {
