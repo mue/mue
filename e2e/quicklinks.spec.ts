@@ -237,3 +237,62 @@ test.describe('on a touch screen', () => {
     await expect(popup).toHaveCount(0);
   });
 });
+
+for (const [path, control] of [
+  ['appearance', 'Grid columns'],
+  ['display', 'Open in new tab'],
+  ['organisation', 'Groups'],
+  ['sync', 'Automatic sync'],
+] as const) {
+  test(`opens the ${path} page of quick links settings`, async ({ page }) => {
+    await openWith(page, withLinks(), `#/settings/widgets/quicklinks/${path}`);
+    await expect(page.getByRole('dialog').getByText(control, { exact: true })).toBeVisible();
+  });
+}
+
+test('grows icons near the pointer like a dock without moving them', async ({ page }) => {
+  await openWith(page, withLinks({}, 5));
+
+  const links = page.locator('.quicklinkscontainer a');
+  const widths = () => {
+    return page
+      .locator('.quicklinkscontainer [data-dock]')
+      .evaluateAll((icons) => icons.map((icon) => icon.getBoundingClientRect().width));
+  };
+
+  const resting = await widths();
+  const places = await links.evaluateAll((all) =>
+    all.map((link) => link.getBoundingClientRect().x),
+  );
+
+  await links.nth(2).hover({ position: { x: 20, y: 12 } });
+  await expect.poll(async () => (await widths())[2]! / resting[2]!).toBeGreaterThan(1.27);
+
+  const near = await widths();
+
+  expect(near[1]).toBeGreaterThan(resting[1]!);
+  expect(near[1]).toBeLessThan(near[2]!);
+  expect(near[0]).toBeLessThan(near[1]!);
+  expect(await links.evaluateAll((all) => all.map((a) => a.getBoundingClientRect().x))).toEqual(
+    places,
+  );
+
+  const pill = page.getByRole('button', { name: 'Move Quick links' });
+
+  await links.first().hover();
+  await expect(pill).toBeVisible();
+  await expect.poll(async () => (await widths())[0]! / resting[0]!).toBeGreaterThan(1.27);
+
+  const icon = (await page.locator('[data-dock]').first().boundingBox())!;
+  const handle = (await pill.boundingBox())!;
+
+  expect(handle.y + handle.height).toBeLessThanOrEqual(icon.y);
+
+  await page.mouse.move(5, 300);
+  await expect.poll(widths).toEqual(resting);
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await links.nth(2).hover();
+  await page.waitForTimeout(300);
+  expect(await widths()).toEqual(resting);
+});

@@ -5,6 +5,8 @@ import { Hint } from '@/components/ui/hint';
 import { SmartIcon } from '@/components/ui/smart-icon';
 import { useSetting } from '@/lib/settings';
 
+import { DOCK_ICON, growNear, settle } from '@/features/quicklinks/components/dock';
+
 type Link = { key: string; name: string; url: string; groupId?: string };
 
 const layouts: Record<string, string> = {
@@ -78,10 +80,15 @@ function QuickLink({
       <div className="flex items-start justify-center">
         <a
           {...props}
-          className="quickLinksCard group flex flex-col items-center justify-start gap-1.5 rounded-[12px] p-[5px] no-underline transition-all duration-200 hover:bg-white/20"
+          className="quickLinksCard group group/link flex flex-col items-center justify-start gap-1.5 rounded-[12px] p-[5px] no-underline transition-all duration-200 hover:bg-white/20"
         >
-          <div className="flex size-[50px] items-center justify-center rounded-[14px] bg-modal transition-all duration-200 group-hover:scale-110 group-hover:bg-modal-active [&_img]:w-8 [&_img]:object-contain">
-            <SmartIcon item={item} size={size} />
+          <div>
+            {' '}
+            <div data-dock className={DOCK_ICON}>
+              <div className="flex size-[50px] items-center justify-center rounded-[14px] bg-modal transition-colors duration-200 group-hover:bg-modal-active [&_img]:w-8 [&_img]:object-contain">
+                <SmartIcon item={item} size={size} />
+              </div>
+            </div>
           </div>
 
           <span className="line-clamp-2 max-w-[76px] overflow-hidden text-center leading-[1.2] text-ellipsis break-words text-glass-foreground [text-shadow:0_0_10px_rgb(0_0_0/30%)]">
@@ -95,9 +102,11 @@ function QuickLink({
   const link = (
     <a
       {...props}
-      className="-m-[5px] inline-flex contain-layout rounded-[8px] p-[5px] text-inherit focus-visible:ring-2 focus-visible:ring-current"
+      className="group/link -m-[5px] inline-flex contain-layout rounded-[8px] p-[5px] text-inherit focus-visible:ring-2 focus-visible:ring-current"
     >
-      <SmartIcon item={item} size={size} />
+      <span data-dock className={DOCK_ICON}>
+        <SmartIcon item={item} size={size} />
+      </span>
     </a>
   );
 
@@ -192,6 +201,8 @@ export function LinkList({ popup = false }: { popup?: boolean }) {
 
   return (
     <div
+      onPointerMove={growNear}
+      onPointerLeave={settle}
       className={cn(
         'quicklinkscontainer z-1 box-border max-w-full overflow-x-visible rounded-[12px]',
         !popup && 'px-[25px]',

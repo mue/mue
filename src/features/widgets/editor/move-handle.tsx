@@ -7,6 +7,7 @@ import { navigate } from 'wouter/use-hash-location';
 import { useT } from '@/lib/i18n';
 import { settingsStore } from '@/lib/settings';
 
+import { dockRoom } from '@/features/quicklinks/components/dock';
 import { pillLift, type Rect } from '@/features/widgets/api/geometry';
 import { isShownAsButton, useShownWidgets } from '@/features/widgets/api/items';
 import { isPair } from '@/features/widgets/api/pairs';
@@ -31,6 +32,7 @@ const ABOVE = 16;
 const INSIDE = 28;
 const HALF_HEIGHT = 11;
 const ABOVE_TEXT = 28;
+const ABOVE_DOCK = 25;
 
 const PLAIN_TEXT = new Set<WidgetType>([
   'countdown',
@@ -62,11 +64,17 @@ function liftOf(item: WidgetItem, rect: Rect) {
     return pillLift(rect, screenSize(), popup && (popup.dataset.side === 'top' ? 'top' : 'bottom'));
   }
 
+  const element = widgetElement(item.id);
+  const room = item.type === 'quicklinks' ? dockRoom(element) : null;
+
+  if (room !== null) {
+    return ABOVE_DOCK + room;
+  }
+
   if (!isPlainText(item)) {
     return HALF_HEIGHT;
   }
 
-  const element = widgetElement(item.id);
   const top = (element && textTop(element)) ?? rect.y;
 
   return ABOVE_TEXT - (top - rect.y);

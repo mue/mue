@@ -251,7 +251,7 @@ export function LinksPopup() {
               </div>
 
               {links.length > 0 ? (
-                <div className="min-h-0 overflow-auto px-3 pt-2 pb-4">
+                <div className="min-h-0 overflow-auto px-3 pt-4 pb-4">
                   <LinkList popup />
                 </div>
               ) : (
