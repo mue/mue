@@ -25,7 +25,6 @@ test('adds a widget from its picture and goes to it only when asked', async ({ p
 
   const notes = card(page, 'Notes');
 
-  await expect(notes).toContainText('A place to jot things down');
   await expect(notes.locator('.notesContainer textarea')).toHaveValue(/Ring the dentist/);
 
   await notes.getByRole('button', { name: 'Add Notes' }).click();

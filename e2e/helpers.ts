@@ -62,9 +62,13 @@ export async function openWith(page: Page, settings: Record<string, string>, has
     }
   }, settings);
 
-  const tour = page.locator('[data-tour]');
+  await page.route('**/assets/tour-*.js', (route) => {
+    return route.fulfill({
+      contentType: 'text/javascript',
+      body: 'export const Tour = () => null;',
+    });
+  });
 
-  await page.addLocatorHandler(tour, () => tour.getByRole('button').first().click());
   await page.goto(`/${hash}`);
 }
 

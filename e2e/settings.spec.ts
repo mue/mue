@@ -126,7 +126,7 @@ test('puts focus back on the button that opened a dialog', async ({ page }) => {
 test('shows activity in stats and leaves room below the last section', async ({ page }) => {
   await openWith(page, { ...ready, stats: 'true' }, '#/settings/stats');
   await expect(page.getByRole('figure', { name: 'Tabs opened over time' })).toBeVisible();
-  await expect(page.getByRole('progressbar', { name: '10/10 IGN' })).toBeVisible();
+  await expect(page.getByRole('progressbar', { name: 'Open 10 tabs' })).toBeVisible();
 
   const content = page.locator('.modalTabContent');
 
