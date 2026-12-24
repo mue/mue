@@ -139,7 +139,7 @@ Installed items update by themselves: when settings open, at most once a day, `a
 
 ### Photo APIs people add
 
-"Add API" on the photo packs page (`options/photo-api-modal.tsx`) installs a sideloaded pack with `api_provider: 'custom'`. `api/custom-photo-api.ts` finds the photos in whatever the address answers with: an image, or JSON in most shapes. Addresses people enter can hold a key, so photos whose address may hold it are `private`: no copy, share or image proxy, and hidden by a hash.
+"Add API" on the photo packs page (`options/photo-api-modal.tsx`) installs a sideloaded pack with `api_provider: 'custom'`. `api/custom-photo-api.ts` finds the photos in whatever the address answers with: an image, or JSON in most shapes. Addresses people enter can hold a key, so photos whose address may hold it are `private`: no copy, share or image proxy, and hidden by a hash. Installing one is in `api/add-photo-api.ts`, apart from the rest, because every new tab loads `custom-photo-api.ts`.
 
 ### Photo packs that ask another site
 
@@ -160,6 +160,10 @@ Imgur answers some countries with a picture saying it isn't available, which loo
 ### Data fetching
 
 Use TanStack Query (`useQuery`, the client and `fetchJSON` are in `src/lib/query.ts`) for server data such as weather, geocoding and marketplace lists. Don't cache responses in storage by hand.
+
+### Speed
+
+Every new tab loads and runs the start file (`newtab-*.js`), so keep out of it what the first paint doesn't need. Installing packs (`marketplace/api/install.ts`), setups and recipes load on demand: nothing the page itself imports may import them. A clock (`useAlignedNow`) stops in a hidden tab, unless it has to ring (`whileHidden`).
 
 ### UI requests (`src/lib/ui.ts`)
 
@@ -243,7 +247,7 @@ Every widget with text can have its own font, colour, background and CSS (`font`
 
 ### Ready-made looks (`src/features/setups/ready.ts`)
 
-Whole pages offered under Widgets, opened in the same preview as any setup. They may only use what ships with Mue and our own marketplace widgets, named by id in `MARKETPLACE_WIDGETS` and left out of the page when they can't be fetched: no other site, and no name, picture or code from another project. A test checks each one, and that nothing in it is dropped when it is read. Each has a font of its own from `config/google-fonts.json`, which `inItsFont` gives to all its widgets.
+Whole pages offered under Widgets, opened in the same preview as any setup. They may only use what ships with Mue and our own marketplace widgets, named by id in `MARKETPLACE_WIDGETS` and left out of the page when they can't be fetched: no other site, and no name, picture or code from another project. A test checks each one, and that nothing in it is dropped when it is read. Each has a font of its own from `config/google-fonts.json`, which `inItsFont` gives to all its widgets. Their names are written in it with `gallery/look-fonts.tsx`, which loads only the letters needed, under a name of its own (`Look …`), so the same font on the page stays whole.
 
 ### Styling
 
