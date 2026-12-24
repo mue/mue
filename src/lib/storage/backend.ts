@@ -4,14 +4,14 @@ export type StoredValues = Record<string, unknown>;
 export type StoredChanges = Record<string, unknown>;
 
 export interface StorageBackend {
-  load(): Promise<StoredValues>;
+  load(keys?: string[]): Promise<StoredValues>;
   write(set: StoredValues, removed: string[]): Promise<void>;
   subscribe(listener: (changes: StoredChanges) => void): () => void;
 }
 
 function extensionBackend(area: Browser.storage.StorageArea): StorageBackend {
   return {
-    load: () => area.get(null),
+    load: (keys) => area.get(keys ?? null),
     async write(set, removed) {
       await Promise.all([
         Object.keys(set).length ? area.set(set) : undefined,
@@ -51,9 +51,12 @@ const parse = (raw: string | null) => {
 };
 
 const webBackend: StorageBackend = {
-  async load() {
+  async load(keys) {
     return Object.fromEntries(
-      Object.keys(localStorage).map((key) => [key, parse(localStorage.getItem(key))]),
+      (keys?.filter((key) => key in localStorage) ?? Object.keys(localStorage)).map((key) => [
+        key,
+        parse(localStorage.getItem(key)),
+      ]),
     );
   },
   async write(set, removed) {

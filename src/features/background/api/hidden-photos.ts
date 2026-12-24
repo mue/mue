@@ -2,6 +2,7 @@ import { t } from '@/lib/i18n';
 import { getSetting, setSetting } from '@/lib/settings';
 import { requestNewBackground } from '@/lib/ui';
 import { undoToast } from '@/lib/undo-toast';
+import { hash } from '@/utils/hash';
 
 import type { Photo } from '@/features/background/api/photo-pack-api';
 import { locationName, type Info } from '@/features/background/components/photo-info';
@@ -11,16 +12,34 @@ import { postEvent } from '@/features/stats/api/stats';
 
 const LIMIT = 50;
 
-type Keyed = { pun?: unknown; url?: unknown; original?: unknown; category?: unknown };
+type Keyed = {
+  pun?: unknown;
+  url?: unknown;
+  original?: unknown;
+  category?: unknown;
+  private?: unknown;
+};
+
+const PRIVATE = 'private:';
 
 const isKey = (key: unknown): key is string => {
   return typeof key === 'string' && key !== '' && !/^(data|blob):/.test(key);
 };
 
-export const photoKey = ({ pun, original, url }: Keyed) => [pun, original, url].find(isKey);
+const addressKey = (address: unknown, secret: unknown) => {
+  return secret && isKey(address) && !address.startsWith(PRIVATE)
+    ? `${PRIVATE}${hash(address)}`
+    : address;
+};
+
+export const photoKey = ({ pun, original, url, private: secret }: Keyed) => {
+  return [pun, addressKey(original, secret), addressKey(url, secret)].find(isKey);
+};
 
 export const isHidden = (photo: Keyed, hidden = getSetting('background.exclude')) => {
-  return [photo.pun, photo.original, photo.url, photo.category].some(
+  const { pun, original, url, category, private: secret } = photo;
+
+  return [pun, original, url, category, addressKey(original, secret), addressKey(url, secret)].some(
     (key) => isKey(key) && hidden.includes(key),
   );
 };
@@ -63,7 +82,7 @@ export function hidePhoto(info: Info) {
   const kept = keys.slice(-LIMIT);
 
   const details: HiddenPhoto = {
-    url: [info.original, info.url].find(isKey),
+    url: info.private ? undefined : [info.original, info.url].find(isKey),
     title: locationName(info.location) || info.description,
     credit: info.credit,
   };
@@ -109,11 +128,13 @@ const fromPacks = (key: string): HiddenPhoto | undefined => {
     ({ photos }) => photos,
   );
 
-  const photo = [...stored, ...fetched].find((item) => item.pun === key || addressOf(item) === key);
+  const photo = [...stored, ...fetched].find((item) => {
+    return photoKey({ ...item, url: addressOf(item) }) === key || addressOf(item) === key;
+  });
 
   return (
     photo && {
-      url: addressOf(photo),
+      url: photo.private ? undefined : addressOf(photo),
       title: locationName(photo.location) || photo.description,
       credit: photo.photographer,
     }
@@ -133,7 +154,7 @@ export function describeHidden(key: string, details?: HiddenPhoto): HiddenEntry 
     return { key, kind: 'photo', url: key };
   }
 
-  return { key, kind: /^\d+$/.test(key) ? 'photo' : 'category' };
+  return { key, kind: /^(\d+$|private:)/.test(key) ? 'photo' : 'category' };
 }
 
 export function thumbnailUrl(url: string) {

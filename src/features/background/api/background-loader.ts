@@ -94,7 +94,7 @@ function toPackImage(photo: PoolPhoto): BackgroundData {
   const url = photoUrl(photo);
 
   return {
-    url: getProxiedImageUrl(url),
+    url: photo.private ? url : getProxiedImageUrl(url),
     type: 'photo_pack',
     photoInfo: {
       hidden: false,
@@ -109,6 +109,7 @@ function toPackImage(photo: PoolPhoto): BackgroundData {
       camera: photo.camera,
       category: photo.category,
       pun: photo.pun,
+      private: photo.private,
       latitude: photo.latitude,
       longitude: photo.longitude,
       photographerURL: photo.photographer_page,

@@ -18,6 +18,7 @@ import { requestNewBackground, requestNewQuote, setSetupDialog, uiStore } from '
 import { exportSettings } from '@/features/settings/api/export';
 import { importSettings } from '@/features/settings/api/import';
 import { allLanguages } from '@/features/settings/api/languages';
+import { SyncRows } from '@/features/settings/sections/sync-rows';
 import type { SectionProps } from '@/features/settings/settings';
 import timezones from '@/features/time/timezones.json';
 
@@ -33,13 +34,7 @@ function DataGroup() {
         title={t('settings.advanced.data.title')}
         description={preview && t('settings.advanced.preview_data_disabled.description')}
       >
-        {isExtension && (
-          <SwitchRow
-            name="app.sync"
-            title={t('settings.advanced.sync.title')}
-            description={t('settings.advanced.sync.description')}
-          />
-        )}
+        {isExtension && <SyncRows />}
 
         <Row
           title={t('settings.advanced.data.backup.title')}

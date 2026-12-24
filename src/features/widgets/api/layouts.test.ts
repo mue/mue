@@ -6,6 +6,7 @@ import { resetStorage } from '@/lib/storage/persisted';
 import {
   addWidget,
   columnOf,
+  duplicateWidget,
   findWidget,
   inColumn,
   isShown,
@@ -71,6 +72,19 @@ describe('resetting the layout', () => {
 });
 
 describe('ready-made layouts', () => {
+  it('keeps what was written or added since when undone', () => {
+    const notes = duplicateWidget('notes')!;
+    const undo = applyLayout('clock');
+
+    setSetting('notes.text', 'Written since', notes);
+
+    const later = addWidget('embed');
+
+    undo();
+    expect(getSetting('notes.text', notes)).toBe('Written since');
+    expect(findWidget(later)).toBeDefined();
+  });
+
   it('default matches a new install', () => {
     const shown = shownIds();
     const placeOf = (id: string) => {

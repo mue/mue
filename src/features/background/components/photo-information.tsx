@@ -12,7 +12,7 @@ import { setPhotoOpen, uiStore } from '@/lib/ui';
 import { mapContainer, mapSection } from '@/features/background/components/map-classes';
 import { Actions } from '@/features/background/components/photo-actions';
 import { Credit } from '@/features/background/components/photo-credit';
-import type { Info } from '@/features/background/components/photo-info';
+import { linkTo, type Info } from '@/features/background/components/photo-info';
 import { PhotoMenu } from '@/features/background/components/photo-menu';
 import { Metadata } from '@/features/background/components/photo-metadata';
 import { ControlFrame } from '@/features/widgets/components/control-frame';
@@ -136,7 +136,7 @@ function PhotoInformation({ info }: { info: Info }) {
       )}
     >
       <Modal open={sharing} onClose={close} title={t('quote.widget.share')}>
-        <ShareModal data={info.photoURL || info.url || ''} image={info.url} modalClose={close} />
+        <ShareModal data={linkTo(info) ?? ''} image={info.url} modalClose={close} />
       </Modal>
 
       <PhotoMenu

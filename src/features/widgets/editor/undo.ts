@@ -1,6 +1,7 @@
 import { createStore } from 'zustand/vanilla';
 
 import { settingsStore, type Settings } from '@/lib/settings';
+import { isFromOutside } from '@/lib/storage/persisted';
 
 import { PRIMARY_TYPES } from '@/features/widgets/definitions';
 
@@ -85,7 +86,7 @@ export function createUndo() {
           return;
         }
 
-        if (!recording) {
+        if (!recording || isFromOutside()) {
           steps.setState({ past: [], future: [], recent: 0 });
           return;
         }

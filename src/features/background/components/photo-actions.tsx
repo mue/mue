@@ -7,14 +7,14 @@ import { useT } from '@/lib/i18n';
 
 import { hideWithUndo, photoKey } from '@/features/background/api/hidden-photos';
 import { useFavourite } from '@/features/background/components/favourite';
-import { locationName, type Info } from '@/features/background/components/photo-info';
+import { linkTo, locationName, type Info } from '@/features/background/components/photo-info';
 import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
 import { postEvent } from '@/features/stats/api/stats';
 
 const slug = (text: string) => text.toLowerCase().replaceAll(',', '').replaceAll(' ', '-');
 
 export async function download(info: Info) {
-  const response = await fetch(getProxiedImageUrl(info.url ?? ''));
+  const response = await fetch(info.private ? info.url! : getProxiedImageUrl(info.url ?? ''));
   const link = document.createElement('a');
 
   link.href = URL.createObjectURL(await response.blob());
@@ -35,7 +35,7 @@ export function Actions({ info, onShare }: { info: Info; onShare: () => void }) 
 
   return (
     <div className="flex gap-2">
-      {!info.offline && (
+      {!info.offline && linkTo(info) && (
         <Hint label={t('quote.widget.share')} side="top">
           <button
             type="button"

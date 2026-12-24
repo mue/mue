@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { getSetting, setSetting, settingsStore } from '@/lib/settings';
+import { fromOutside } from '@/lib/storage/persisted';
 
 import { findWidget, moveToColumn, removeWidget, updateWidget } from '@/features/widgets/api/items';
 import { createUndo, type Undo } from '@/features/widgets/editor/undo';
@@ -96,6 +97,15 @@ describe('editor undo', () => {
     expect(undo.steps.getState().recent).toBe(0);
     expect(undo.steps.getState().past).toHaveLength(1);
     menu.remove();
+  });
+
+  it('forgets its steps when another tab or device changes a widget', () => {
+    place(1);
+    undo.startStep();
+    fromOutside(() => setSetting('notes.text', 'From elsewhere'));
+    expect(undo.steps.getState().past).toHaveLength(0);
+    undo.undo();
+    expect(getSetting('notes.text')).toBe('From elsewhere');
   });
 
   it('leaves other settings alone', () => {

@@ -58,7 +58,8 @@ export async function toggleFavourite(info: PhotoInfo) {
         : {
             type,
             url,
-            original: photoKey({ url: info.url }),
+            original: photoKey({ url: info.url, private: info.private }),
+            private: info.private,
             credit: info.credit || '',
             location: locationText(info.location),
             camera: info.camera,

@@ -5,7 +5,14 @@ import { useSetting, useSettingActions, useWidgetScope } from '@/lib/settings';
 import { undoToast } from '@/lib/undo-toast';
 import { saveFile } from '@/utils/save-file';
 
-import { addNote, listNotes, openNote, removeNote, togglePinned } from '@/features/notes/api/notes';
+import {
+  addNote,
+  clearNote,
+  listNotes,
+  openNote,
+  removeNote,
+  togglePinned,
+} from '@/features/notes/api/notes';
 import type { Note } from '@/features/notes/settings';
 import { postEvent } from '@/features/stats/api/stats';
 
@@ -32,9 +39,7 @@ export function useNotes() {
   };
 
   const clear = () => {
-    change('');
-
-    undoToast(t('toasts.notes_cleared'), () => change(text));
+    undoToast(t('toasts.notes_cleared'), clearNote(scope));
   };
 
   const remove = (note: Note) => {

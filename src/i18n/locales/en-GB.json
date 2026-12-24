@@ -1003,8 +1003,16 @@
         "title": "Reset Mue?"
       },
       "sync": {
-        "description": "Keep your preferences the same in every browser signed in to your account. If settings have already been synced from another device, they replace the ones here.",
-        "title": "Sync settings"
+        "description": "Keep your preferences the same in every browser signed in to your account. If settings have already been synced from another device, they replace the ones here. Notes, to-dos, links and other lists from both are kept.",
+        "title": "Sync settings",
+        "too_big": {
+          "description": "Browsers only sync a small amount of data. This stays safe on this device, but won't appear on your others until it's shorter.",
+          "title": "Too big to sync: {items}"
+        },
+        "waiting": {
+          "description": "They're safe on this device, and Mue will keep trying.",
+          "title": "Some changes haven't synced yet"
+        }
       },
       "tab_name": {
         "description": "The name shown on the browser tab.",
