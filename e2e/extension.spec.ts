@@ -105,3 +105,33 @@ test('lets custom widgets read their sites without another permission', async ()
   await page.reload();
   await expect(page.locator('#widgets .custom')).toContainText('Bitcoin');
 });
+
+test('opens a preview for muetab.com and nothing for anyone else', async () => {
+  const code = '1gxvtDGzcQzoMxNiAXBJgsYukpELPqCcivlHNhKQUC5SEMlDJAAA';
+  const id = url.split('/')[2]!;
+  const page = await context.newPage();
+
+  await context.route(/^https:\/\/(demo\.)?muetab\.com\//, (route) => {
+    return route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Site</title>' });
+  });
+
+  const send = (message: object) => {
+    return page.evaluate(
+      async ([to, body]) => (await chrome.runtime.sendMessage(to, body)) as unknown,
+      [id, message] as const,
+    );
+  };
+
+  await page.goto('https://muetab.com/share');
+  expect(await send({ type: 'mue:share', code: '1abc' })).toEqual({ ok: false });
+
+  const opened = context.waitForEvent('page');
+
+  expect(await send({ type: 'mue:share', code })).toEqual({ ok: true });
+  expect((await opened).url()).toContain(`newtab.html#/setup/${code}`);
+
+  await page.goto('https://demo.muetab.com/');
+  expect(await page.evaluate(() => typeof globalThis.chrome?.runtime?.sendMessage)).toBe(
+    'undefined',
+  );
+});
