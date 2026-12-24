@@ -24,6 +24,7 @@ const SetupDialogs = lazyPage(() =>
 const MainModal = lazyPage(() => import('@/features/main-modal/main-modal').then((m) => m.default));
 
 const closeDuration = 400;
+const SETUP_LINK = /^\/(setup|share)\//;
 
 const noIntro = () => window.location.search === '?nointro=true';
 const startsWithWelcome = () => getAppState().showWelcome && (shouldAutoOpenModal() || !noIntro());
@@ -48,7 +49,7 @@ export function Modals() {
   const [closing, setClosing] = useState(false);
 
   const [path] = useHashLocation();
-  const setupLink = path.startsWith('/setup/') && !welcomeModal ? path : null;
+  const setupLink = SETUP_LINK.test(path) && !welcomeModal ? path : null;
   const setupsUsed = useStore(uiStore, (state) => state.setupsUsed);
 
   useEffect(() => {

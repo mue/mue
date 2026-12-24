@@ -1,5 +1,6 @@
 import { getSetting, setSetting } from '@/lib/settings';
 
+import { markAdded } from '@/features/custom/state';
 import {
   getLibrary,
   packId,
@@ -45,6 +46,7 @@ export function addRecipe(id: string, options: Record<string, unknown> = {}) {
   };
 
   setSetting('widgets.items', [...getSetting('widgets.items'), copy]);
+  markAdded(copy.id);
   return copy.id;
 }
 

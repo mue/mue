@@ -10,8 +10,9 @@ import { useWidgetScope } from '@/lib/settings';
 
 import { useRecipe } from '@/features/custom/api/use-recipe';
 import type { CustomCard } from '@/features/custom/settings';
-import { customState, rememberHeight } from '@/features/custom/state';
+import { customState, rememberHeight, takeAdded } from '@/features/custom/state';
 import { WidgetCard } from '@/features/widgets/components/widget-card';
+import { findSpace } from '@/features/widgets/editor/push';
 import { editorPath } from '@/features/widgets/editor/route';
 
 const SMALLEST = 72;
@@ -109,6 +110,10 @@ export function RecipeWidget({ recipe, title, options, card = 'auto', zoom = 100
 
     if (!id || !settled || !element) {
       return;
+    }
+
+    if (takeAdded(id)) {
+      findSpace(id);
     }
 
     const observer = new ResizeObserver(() => rememberHeight(id, element.offsetHeight));

@@ -352,13 +352,13 @@
       "pictures": "Shows pictures from",
       "show_preview": "Show a preview",
       "sites_note": "These sites see a visit from your browser, the same as when you open them. Mue sends no cookies or personal details.",
-      "title": "Add {name}?",
+      "title": "Add “{name}”?",
       "update": "Update",
-      "update_title": "Update {name}?"
+      "update_title": "Update “{name}”?"
     },
     "problems": {
       "description": "Fix these in the file, then add it again.",
-      "title": "{name} can’t be added yet",
+      "title": "“{name}” can’t be added yet",
       "title_unnamed": "This widget can’t be added yet",
       "warnings": "It works, but look at this"
     },
@@ -1173,9 +1173,9 @@
       "left_out": "A widget was left out, because Mue can’t add it from here.",
       "pack_switch": "Add the packs it uses",
       "shows": "Shows",
-      "title": "Use {name}?",
+      "title": "Use “{name}”?",
       "title_unnamed": "Use this setup?",
-      "used": "Now using {name}",
+      "used": "Now using “{name}”",
       "used_unnamed": "Now using this setup",
       "went_back": "Your page is back to how it was"
     }

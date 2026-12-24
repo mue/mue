@@ -29,6 +29,9 @@ export default defineConfig({
     permissions: permissions[browser] ?? permissions.chrome,
     optional_permissions: browser === 'safari' ? undefined : ['bookmarks'],
     action: browser === 'safari' ? undefined : { default_icon: 'icons/128.png' },
+    ...(browser === 'chrome' && {
+      externally_connectable: { matches: ['https://muetab.com/*'] },
+    }),
     ...(browser === 'firefox' && {
       chrome_settings_overrides: { homepage: 'newtab.html' },
       browser_specific_settings: { gecko: { id: '{ac143a20-4b61-4c81-abdd-4bff77032972}' } },

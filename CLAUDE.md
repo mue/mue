@@ -95,7 +95,8 @@ A setup is a look and layout without anything personal. Marketplace items of typ
 
 - `api/apply.ts` applies one. It never writes to anything a person wrote: a widget that brings its own content is always a new copy, and widgets without a place are hidden, never deleted. The settings button always stays
 - `api/start-setup.ts` keeps a snapshot of the look and layout in `library.presetBackup`. `goBack` restores that and keeps everything written since. `api/preset.ts` reduces flat 7.x presets to a setup, and also understands backups made before setups
-- Dialogs open with `setSetupDialog` from `lib/ui.ts` and load on demand: `use`, `add` (shared widgets), `share` and `link`. `#/setup/<code>` opens a link. Nothing is applied without the preview
+- Dialogs open with `setSetupDialog` from `lib/ui.ts` and load on demand: `use`, `add` (shared widgets), `share` and `link`. `#/setup/<code>` (or `#/share/<code>`, which the website uses) opens a link. Nothing is applied without the preview
+- In Chrome and Edge muetab.com can ask the background worker to open that preview (`externally_connectable`, `api/open-from-site.ts`). It can do nothing else
 
 ### Custom widgets (`src/features/custom/`)
 

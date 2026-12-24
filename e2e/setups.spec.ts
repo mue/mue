@@ -53,8 +53,8 @@ test('shares a setup, adds only what is ticked and opens it again', async ({ pag
 });
 
 test('uses a setup from a link and goes back without losing what was written', async ({ page }) => {
-  await openWith(page, mine, `#/setup/${CLASSIC}`);
-  await expect(page.getByRole('dialog')).toContainText('Use Classic?');
+  await openWith(page, mine, `#/share/${CLASSIC}`);
+  await expect(page.getByRole('dialog')).toContainText('Use “Classic”?');
   await expect(page.locator('#widgets .quicklinkscontainer')).toBeVisible();
 
   await page.getByRole('button', { name: 'Use this setup' }).click();

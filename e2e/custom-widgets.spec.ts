@@ -30,7 +30,7 @@ test('adds a widget from a file, keeps its data and removes it with its pack', a
 
   await pick(page, crypto);
 
-  const dialog = page.getByRole('dialog').filter({ hasText: 'Add Crypto price?' });
+  const dialog = page.getByRole('dialog').filter({ hasText: 'Add “Crypto price”?' });
 
   await expect(dialog).toContainText('api.coingecko.com');
   expect(requests).toBe(0);
