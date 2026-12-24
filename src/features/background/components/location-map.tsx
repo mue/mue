@@ -154,42 +154,51 @@ function LocationMap({ latitude, longitude, compact = false }: Props) {
   const bounds = useCountryBounds(compact, latitude, longitude);
 
   const container = useRef<HTMLDivElement>(null);
+  const shown = useRef<MapView>(null);
 
   useEffect(() => {
     if (!container.current) {
       return;
     }
 
-    const center: [number, number] = [longitude, latitude];
-    const zoom = compact ? COMPACT_ZOOM : STANDARD_ZOOM;
     const map = new MapView({
       container: container.current,
       style: MAP_STYLES[theme],
-      center,
-      zoom,
+      center: [longitude, latitude],
+      zoom: compact ? COMPACT_ZOOM : STANDARD_ZOOM,
       interactive: false,
       attributionControl: false,
     });
 
-    map.once('load', () => {
-      if (compact) {
-        hideLabels(map);
-      }
-
-      const camera =
-        compact && bounds
-          ? map.cameraForBounds(bounds, { padding: COUNTRY_ZOOM_PADDING, maxZoom: 3.2 })
-          : undefined;
-
-      map.jumpTo({ center, zoom: typeof camera?.zoom === 'number' ? camera.zoom : zoom });
-    });
+    if (compact) {
+      map.once('load', () => hideLabels(map));
+    }
 
     new Marker({ element: createMarker(theme, compact), anchor: 'center' })
-      .setLngLat(center)
+      .setLngLat([longitude, latitude])
       .addTo(map);
 
-    return () => map.remove();
-  }, [compact, bounds, latitude, longitude, theme]);
+    shown.current = map;
+
+    return () => {
+      shown.current = null;
+      map.remove();
+    };
+  }, [compact, latitude, longitude, theme]);
+
+  useEffect(() => {
+    const map = shown.current;
+
+    if (!map || !bounds) {
+      return;
+    }
+
+    const camera = map.cameraForBounds(bounds, { padding: COUNTRY_ZOOM_PADDING, maxZoom: 3.2 });
+
+    if (typeof camera?.zoom === 'number') {
+      map.jumpTo({ center: [longitude, latitude], zoom: camera.zoom });
+    }
+  }, [bounds, latitude, longitude, theme]);
 
   return (
     <div className={mapSection(compact)}>
