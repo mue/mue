@@ -75,7 +75,7 @@ export function ThemeList() {
 
   const selected = theme === 'custom' ? idOf(palette) : '';
 
-  const isOwn = theme === 'custom' && !themes.some((item) => idOf(paletteOf(item)) === selected);
+  const isListed = themes.some((item) => idOf(paletteOf(item)) === selected);
 
   const wear = (changes: { theme: Theme; palette: Palette }) => {
     crossFade(() => updateSetting('app', (app) => ({ ...app, ...changes })));
@@ -84,7 +84,7 @@ export function ThemeList() {
   const use = (name: string, next: Palette) => {
     wear({ theme: 'custom', palette: next });
 
-    if (isOwn) {
+    if (!isListed) {
       undoToast(t('settings.appearance.theme.gallery.applied', { name }), () => {
         wear({ theme, palette });
       });

@@ -82,8 +82,7 @@ export function Stats() {
 
       <Modal open={clearing} onClose={() => setClearing(false)} title={t('stats.settings.title')}>
         <ConfirmModal
-          title={t('settings.advanced.reset.title')}
-          question={t('stats.settings.clear.question')}
+          title={t('stats.settings.clear.question')}
           description={t('stats.settings.clear.information')}
           icon={<RotateCcwIcon />}
           label={t('common.actions.reset')}

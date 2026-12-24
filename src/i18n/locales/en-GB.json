@@ -1395,7 +1395,7 @@
       "all_unlocked": "You've unlocked everything.",
       "clear": {
         "information": "This will clear all achievements and usage statistics.",
-        "question": "Do you want to clear your stats?"
+        "question": "Reset your stats?"
       },
       "counters": {
         "addons_installed": "Add-ons installed",
@@ -1503,9 +1503,11 @@
     "background_pinned": "Unfavourite this background to see a new one",
     "background_unfavourited": "Background unfavourited",
     "clipboard_blocked": "Mue can't read your clipboard. Check your browser's permissions.",
-    "deleted": "Successfully deleted",
     "error": "Something went wrong",
     "hidden": "{name} hidden",
+    "images_failed": "Couldn't add {names}",
+    "images_removed_one": "{count} image removed",
+    "images_removed_other": "{count} images removed",
     "import_failed": "Mue can't read this file. Choose one exported from Mue, Tabliss, Bonjourr or Renewed Tab.",
     "imported": "Settings imported",
     "imported_from": "Imported from {name}",
@@ -1514,7 +1516,7 @@
     "installed": "Added to Mue",
     "installed_next_tab": "Added to Mue. You'll see it the next time you open a tab.",
     "link_copied": "Link copied",
-    "no_storage": "Not enough storage",
+    "no_storage": "Not enough space. Remove some images first.",
     "notes_cleared": "Notes cleared",
     "notes_copied": "Notes copied",
     "pack_disabled": "Pack disabled",

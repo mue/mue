@@ -7,7 +7,6 @@ import { useT } from '@/lib/i18n';
 
 type Props = {
   title: string;
-  question?: string;
   description: string;
   icon: ReactNode;
   label: string;
@@ -15,15 +14,7 @@ type Props = {
   modalClose: () => void;
 };
 
-export function ConfirmModal({
-  title,
-  question,
-  description,
-  icon,
-  label,
-  onConfirm,
-  modalClose,
-}: Props) {
+export function ConfirmModal({ title, description, icon, label, onConfirm, modalClose }: Props) {
   const t = useT();
   const cancel = t('common.actions.cancel');
 
@@ -31,10 +22,7 @@ export function ConfirmModal({
     <div className={smallModal}>
       <ModalHeader title={title} onClose={modalClose} />
 
-      <div className="flex flex-col gap-1">
-        {question && <span className="text-[14px] font-medium text-foreground">{question}</span>}
-        <span className={subtitleStyle}>{description}</span>
-      </div>
+      <span className={subtitleStyle}>{description}</span>
 
       <div className={modalFooter}>
         <Button onClick={modalClose} label={cancel} />

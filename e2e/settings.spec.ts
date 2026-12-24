@@ -319,3 +319,30 @@ test('picks a font from the searchable list', async ({ page }) => {
   await expect(page.getByRole('option')).toHaveCount(0);
   await expect(content.getByText('Roboto', { exact: true })).toBeVisible();
 });
+
+test('brings back an image that was removed', async ({ page }) => {
+  await openWith(page, { ...ready, backgroundType: 'custom' }, '#/settings/background/source');
+
+  const remove = page.getByRole('button', { name: 'Remove image' });
+
+  await page.locator('input[type="file"][multiple]').setInputFiles({
+    name: 'dot.png',
+    mimeType: 'image/png',
+    buffer: Buffer.from(
+      'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
+      'base64',
+    ),
+  });
+
+  await expect(remove).toHaveCount(1);
+  await remove.click();
+  await expect(remove).toHaveCount(0);
+
+  await page
+    .getByRole('listitem')
+    .filter({ hasText: '1 image removed' })
+    .getByRole('button', { name: 'Undo' })
+    .click();
+
+  await expect(remove).toHaveCount(1);
+});

@@ -14,6 +14,7 @@ import { Modal } from '@/components/ui/modal';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import { requestNewBackground } from '@/lib/ui';
+import { undoToast } from '@/lib/undo-toast';
 
 import {
   addBackground,
@@ -149,7 +150,7 @@ export function CustomSettings() {
     }
 
     if (failed.length > 0) {
-      toast(`${t('toasts.error')}: ${failed.join(', ')}`);
+      toast(t('toasts.images_failed', { names: failed.join(', ') }));
     }
 
     setProgress(null);
@@ -200,22 +201,23 @@ export function CustomSettings() {
 
   const remove = async (ids: number[]) => {
     const shown = shownBackground.getState().data?.id;
+    const removed = backgrounds.filter(({ id }) => ids.includes(id as number));
 
     await deleteBackgrounds(ids);
 
     if (shown !== undefined && ids.includes(shown)) {
       requestNewBackground();
     }
+
+    undoToast(t('toasts.images_removed', { count: ids.length }), () => {
+      void change(() => Promise.all(removed.map(addBackground)));
+    });
   };
 
-  const change = async (action: () => Promise<unknown>, message?: string) => {
+  const change = async (action: () => Promise<unknown>) => {
     try {
       await action();
       setBackgrounds(await getAllBackgroundsWithMetadata());
-
-      if (message) {
-        toast(message);
-      }
     } catch (error) {
       console.error('Error changing backgrounds:', error);
       toast(t('toasts.error'));
@@ -226,7 +228,7 @@ export function CustomSettings() {
     return change(async () => {
       await remove([...selected]);
       setSelected(new Set());
-    }, t('toasts.deleted'));
+    });
   };
 
   const toggle = (id: number) => {
@@ -267,7 +269,7 @@ export function CustomSettings() {
     noKeyboard: true,
     onDropAccepted: receive,
     onDropRejected: (rejected) =>
-      toast(`${t('toasts.error')}: ${rejected.map(({ file }) => file.name).join(', ')}`),
+      toast(t('toasts.images_failed', { names: rejected.map(({ file }) => file.name).join(', ') })),
   });
 
   if (loading) {
@@ -368,7 +370,7 @@ export function CustomSettings() {
               icon={<ImagePlusIcon />}
               title={t('background.settings.source.drop_to_upload')}
               description={t('background.settings.source.formats', {
-                list: 'jpeg, png, webp, webm, gif, mp4, webm, ogg',
+                list: 'jpeg, png, webp, gif, mp4, webm, ogg',
               })}
             >
               <Button
