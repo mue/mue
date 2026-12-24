@@ -100,7 +100,7 @@ test('writes the names of looks in small fonts that leave the fonts of the page 
 
   const name = gallery(page).getByText('Big numbers', { exact: true });
 
-  await expect(name).toHaveCSS('font-family', /^"Look Anton"/);
+  await expect(name).toHaveCSS('font-family', /^"?Look Anton"?,/);
 
   await expect
     .poll(() => page.evaluate(() => [...document.fonts].map(({ family }) => family)))
