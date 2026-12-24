@@ -63,6 +63,7 @@ export function AuthorInfo({ quote, zoom = 100, open = false, onOpenChange, chil
       <div
         ref={card}
         style={{ zoom: zoom / 100 }}
+        data-part="card"
         className="author-holder author glass box-border flex max-w-full items-center gap-1 p-1.5 [text-shadow:none] animate-in fade-in [animation-duration:1s]"
       >
         {showImage && <AuthorImage quote={quote} />}
@@ -72,7 +73,10 @@ export function AuthorInfo({ quote, zoom = 100, open = false, onOpenChange, chil
             type="button"
             className="author-content flex min-h-11 max-w-[320px] min-w-0 cursor-pointer flex-col items-start justify-center rounded-[8px] border-0 bg-transparent px-2.5 py-0 text-start text-inherit capitalize transition-colors duration-150 hover:bg-glass-foreground/10 focus-visible:ring-2 focus-visible:ring-glass-foreground aria-expanded:bg-glass-foreground/10"
           >
-            <span className="title max-w-full truncate text-[15px] leading-tight font-medium text-glass-foreground">
+            <span
+              data-part="name"
+              className="title max-w-full truncate text-[15px] leading-tight font-medium text-glass-foreground"
+            >
               {quote.author}
             </span>
 
@@ -85,7 +89,10 @@ export function AuthorInfo({ quote, zoom = 100, open = false, onOpenChange, chil
               )}
             >
               <span className="min-h-0 min-w-0 overflow-hidden">
-                <span className="subtitle block truncate pt-0.5 text-[13px] leading-tight text-glass-muted">
+                <span
+                  data-part="title"
+                  className="subtitle block truncate pt-0.5 text-[13px] leading-tight text-glass-muted"
+                >
                   {known && quote.authorOccupation}
                 </span>
               </span>
@@ -104,7 +111,7 @@ export function AuthorInfoLegacy({ quote, zoom = 100 }: { quote: QuoteData; zoom
 
   return (
     <div style={{ fontSize: `${1.2 * (zoom / 100)}em` }}>
-      <h1 className="quoteauthor inline text-[0.9em] tracking-[0.5px] select-none">
+      <h1 data-part="name" className="quoteauthor inline text-[0.9em] tracking-[0.5px] select-none">
         {quote.authorlink ? (
           <a
             href={quote.authorlink}

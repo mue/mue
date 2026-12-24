@@ -23,7 +23,11 @@ export default function AnalogClock({ now }: { now: Date }) {
   const hands = useSetting('time.hands');
 
   return (
-    <div className={cn('glass p-4', round && 'rounded-full!')} style={{ fontSize: 0.13 * zoom }}>
+    <div
+      data-part="face"
+      className={cn('glass p-4', round && 'rounded-full!')}
+      style={{ fontSize: 0.13 * zoom }}
+    >
       <Clock
         className="analogclock clock-container mx-auto cursor-[initial] select-none"
         value={now}

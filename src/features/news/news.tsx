@@ -26,6 +26,7 @@ function HeadlineRow({ story, now, images }: RowProps) {
         href={story.link}
         target="_blank"
         rel="noopener noreferrer"
+        data-part="story"
         className="flex items-start gap-3 px-4 py-2.5 text-glass-foreground no-underline transition-colors duration-150 hover:bg-glass-foreground/8 focus-visible:ring-2 focus-visible:ring-glass-foreground focus-visible:ring-inset"
       >
         <span className="min-w-0 flex-1">

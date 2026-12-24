@@ -1,6 +1,7 @@
 import { Field } from '@mue/ui/field';
 import { encodeSetup, shareUrl } from '@mue/widget-kit/link';
 import {
+  cleanStyles,
   createSetup,
   findContent,
   type SetupContent,
@@ -32,6 +33,7 @@ import { WIDGETS, type WidgetType } from '@/features/widgets/definitions';
 import { useWidgetNames } from '@/features/widgets/widget-types';
 
 const COPIED_DURATION = 2500;
+const CUSTOM_CSS = 'custom-css';
 
 function packsInUse({ background, quote }: Settings) {
   const types = [
@@ -101,7 +103,11 @@ export function ShareDialog({ widget, onClose }: { widget?: string; onClose: () 
 
   const offers = offersOf(findContent(state, setupDefinitions, include), language);
 
-  const setup = createSetup({ ...state, name: name.trim() || undefined }, setupDefinitions, {
+  const own = widget ? null : cleanStyles(settings.app.customCss);
+  const styles = own && ticked.includes(CUSTOM_CSS) ? own.styles : '';
+  const look = { ...state.look, styles: [settings.app.styles, styles].filter(Boolean).join('\n') };
+
+  const setup = createSetup({ ...state, look, name: name.trim() || undefined }, setupDefinitions, {
     ...include,
     content: offers.filter((offer) => ticked.includes(offer.widget)).flatMap(({ ids }) => ids),
   });
@@ -180,11 +186,24 @@ export function ShareDialog({ widget, onClose }: { widget?: string; onClose: () 
         </span>
       )}
 
-      {offers.length > 0 && (
+      {(offers.length > 0 || own?.styles) && (
         <fieldset className="m-0 flex min-w-0 flex-col gap-0.5 border-0 p-0">
           <legend className={cn(fieldLabel, 'mb-1.5 p-0')}>{t('setups.share.include')}</legend>
 
-          {offers.map(({ widget: id, summary }) => (
+          {[
+            ...offers.map((offer) => ({ ...offer, title: nameOf(offer.widget) })),
+            ...(own?.styles
+              ? [
+                  {
+                    widget: CUSTOM_CSS,
+                    title: t('settings.advanced.custom_css.title'),
+                    summary: t(
+                      own.dropped.length ? 'setups.share.css_partly' : 'setups.share.css_whole',
+                    ),
+                  },
+                ]
+              : []),
+          ].map(({ widget: id, title, summary }) => (
             <label
               key={id}
               className="-mx-2 flex cursor-pointer items-start gap-3 rounded-[8px] px-2 py-1.5 text-[14px] hover:bg-secondary"
@@ -197,7 +216,7 @@ export function ShareDialog({ widget, onClose }: { widget?: string; onClose: () 
               />
 
               <span className="min-w-0">
-                <span className="block">{nameOf(id)}</span>
+                <span className="block">{title}</span>
                 <span className="line-clamp-2 text-[13px] text-muted-foreground wrap-anywhere">
                   {summary}
                 </span>

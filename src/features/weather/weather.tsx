@@ -108,22 +108,26 @@ function WeatherWidget({ preview = false }: { preview?: boolean }) {
 
   if (kind === 'compact') {
     return (
-      <div className={cn(shell, 'px-3 py-2')} style={style}>
-        <div className="weathericon flex items-center gap-2 [&_svg]:size-6!">
+      <div data-part="card" className={cn(shell, 'px-3 py-2')} style={style}>
+        <div data-part="icon" className="weathericon flex items-center gap-2 [&_svg]:size-6!">
           <WeatherIcon name={weather.icon} className="grid items-center" />
-          <span className="text-[18px] font-medium">{temperature(weather.temp)}</span>
+          <span data-part="temperature" className="text-[18px] font-medium">
+            {temperature(weather.temp)}
+          </span>
         </div>
       </div>
     );
   }
 
   return (
-    <div className={shell} style={style}>
+    <div data-part="card" className={shell} style={style}>
       <div className="flex flex-col justify-between p-[25px] [&_svg]:text-[2em]!">
         <div className="flex w-full flex-row items-center justify-between">
-          <div className="weathericon flex items-center">
+          <div data-part="icon" className="weathericon flex items-center">
             <WeatherIcon name={weather.icon} className="grid items-center" />
-            <span className="text-[34px]">{temperature(weather.temp)}</span>
+            <span data-part="temperature" className="text-[34px]">
+              {temperature(weather.temp)}
+            </span>
           </div>
 
           {type >= 2 && (
@@ -141,11 +145,13 @@ function WeatherWidget({ preview = false }: { preview?: boolean }) {
 
         {type >= 2 && (
           <div className="flex w-full flex-row items-center justify-between gap-[25px] text-[18px] text-glass-soft [&>span]:flex [&>span]:items-center">
-            <span>
+            <span data-part="feels-like">
               {t('weather.widget.feels_like', { amount: temperature(weather.feels_like) })}
             </span>
 
-            <span className="loc">{locationName(location)}</span>
+            <span data-part="place" className="loc">
+              {locationName(location)}
+            </span>
           </div>
         )}
       </div>

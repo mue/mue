@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useStore } from 'zustand';
 
 import { ResetModal } from '@/components/modals/reset-modal';
+import { CssEditor } from '@/components/settings/controls/css-editor';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { FileUpload } from '@/components/settings/controls/file-upload';
 import { Text } from '@/components/settings/controls/text';
@@ -12,6 +13,7 @@ import { Row, SwitchRow } from '@/components/settings/row';
 import { Button } from '@/components/ui/button';
 import { Modal } from '@/components/ui/modal';
 import { useLanguage, useT } from '@/lib/i18n';
+import { setSetting, useSetting } from '@/lib/settings';
 import { isExtension } from '@/lib/storage/backend';
 import { requestNewBackground, requestNewQuote, setSetupDialog, uiStore } from '@/lib/ui';
 
@@ -21,6 +23,8 @@ import { allLanguages } from '@/features/settings/api/languages';
 import { SyncRows } from '@/features/settings/sections/sync-rows';
 import type { SectionProps } from '@/features/settings/settings';
 import timezones from '@/features/time/timezones.json';
+import { WIDGETS, type WidgetType } from '@/features/widgets/definitions';
+import { PARTS } from '@/features/widgets/parts';
 
 function DataGroup() {
   const t = useT();
@@ -96,6 +100,7 @@ export function GeneralOptions({
 }: SectionProps) {
   const t = useT();
   const language = useLanguage();
+  const styles = useSetting('app.styles');
 
   const tabName = t('settings.advanced.tab_name.title');
   const timezone = t('settings.advanced.timezone.title');
@@ -106,7 +111,39 @@ export function GeneralOptions({
     return (
       <>
         <Header title={customCss} description={customCssDescription} />
-        <Text name="app.customCss" label={customCss} code />
+        {styles && (
+          <Group>
+            <Row
+              title={t('settings.advanced.setup_styles.title')}
+              description={t('settings.advanced.setup_styles.description')}
+            >
+              <Button
+                onClick={() => setSetting('app.styles', '')}
+                label={t('common.actions.remove')}
+              />
+            </Row>
+          </Group>
+        )}
+
+        <CssEditor
+          name="app.customCss"
+          label={customCss}
+          placeholder={'[data-widget-type="time"] [data-part="clock"] {\n  letter-spacing: 4px;\n}'}
+        />
+
+        <Group title={t('settings.advanced.custom_css.parts')}>
+          {Object.entries(PARTS).map(([type, parts]) => (
+            <Row
+              key={type}
+              title={t(WIDGETS[type as WidgetType].title)}
+              description={
+                <code className="font-mono! select-text">
+                  {`[data-widget-type="${type}"]`} {parts.join(', ')}
+                </code>
+              }
+            />
+          ))}
+        </Group>
       </>
     );
   }

@@ -60,6 +60,7 @@ export function CardTitle({ type, name, title, fallback }: Props) {
       <button
         type="button"
         data-card-title
+        data-part="title"
         onClick={() => setRenaming(id)}
         className={`${box} cursor-text truncate bg-transparent transition-colors duration-150 hover:bg-glass-foreground/10 focus-visible:ring-2 focus-visible:ring-glass-foreground`}
       >

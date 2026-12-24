@@ -7,6 +7,7 @@ const LOOK_FIELDS = [
   'animations',
   'widgetFont',
   'surface',
+  'styles',
 ] as const;
 
 const BACKGROUND_FIELDS = [

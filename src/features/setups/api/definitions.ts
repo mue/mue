@@ -19,11 +19,11 @@ const definitionOf = (type: WidgetType): WidgetDefinition => {
 
 function customDefinition({ recipe }: Record<string, unknown>): WidgetDefinition {
   const known = recipeDefinition(recipeOf(findRecipePack(recipe)));
-  const { name, card, zoom, font, colour, surface } = customSettings;
+  const { name, card, zoom, font, colour, surface, css } = customSettings;
 
   return {
     ...known,
-    defaults: { ...known.defaults, name, card, zoom, font, colour, surface },
+    defaults: { ...known.defaults, name, card, zoom, font, colour, surface, css },
     sharing: {
       ...known.sharing,
       name: 'content',

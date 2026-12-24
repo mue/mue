@@ -16,6 +16,7 @@ export const appSettings = {
   widgetStyle: 'new' as 'new' | 'legacy',
   toastDuration: 2500,
   customCss: '',
+  styles: '',
   widgetFont: { family: '', weight: '400', style: 'normal' } as Font,
   settingsFont: { family: '', weight: '400', style: 'normal' } as Font,
   surface: pageSurface,

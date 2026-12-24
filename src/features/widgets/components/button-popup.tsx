@@ -239,6 +239,7 @@ export function ButtonPopup({
             aria-label={name}
             collisionPadding={8}
             data-widget-popup={id}
+            data-widget-type={type}
             style={{ ...pageLook, ...look, ...gaps }}
             onKeyDown={onContentKey}
             onPointerDown={typing ? () => show('click') : undefined}

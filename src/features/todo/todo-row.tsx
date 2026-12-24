@@ -141,6 +141,7 @@ export function ActiveRow(props: RowProps) {
           type="button"
           {...handle}
           aria-label={t('todo.widget.reorder')}
+          data-part="item"
           className={cn(
             'todo-drag-handle grid h-8 w-6 shrink-0 cursor-grab touch-none place-items-center rounded-(--radius-control) border-0 bg-transparent p-0 text-[16px] text-glass-muted focus-visible:ring-2 focus-visible:ring-glass-foreground active:cursor-grabbing',
             rowAction,

@@ -9,7 +9,7 @@ import { Toaster } from '@/app/toaster';
 import Background from '@/features/background/background';
 import { startKeybinds } from '@/features/keybinds/listen';
 import { startBookmarkSync } from '@/features/quicklinks/api/bookmark-sync';
-import { applySettings, fontsChanged, loadSettings } from '@/features/settings/api/load';
+import { applySettings, widgetStylesChanged, loadSettings } from '@/features/settings/api/load';
 import { tabLoad } from '@/features/stats/api/stats';
 import { Widgets } from '@/features/widgets/widgets';
 
@@ -33,7 +33,7 @@ function useAppSetup() {
       if (
         state.app !== previous.app ||
         state.widgets !== previous.widgets ||
-        fontsChanged(state, previous)
+        widgetStylesChanged(state, previous)
       ) {
         applySettings(state);
       }

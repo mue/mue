@@ -1,0 +1,19 @@
+import type { StyledType } from '@/features/widgets/definitions';
+
+export const PARTS: Record<StyledType, readonly string[]> = {
+  greeting: ['text'],
+  time: ['clock', 'period', 'face', 'name'],
+  date: ['text'],
+  message: ['text'],
+  quote: ['text'],
+  quoteInfo: ['card', 'name', 'title'],
+  weather: ['card', 'icon', 'temperature', 'feels-like', 'place', 'details'],
+  search: ['box', 'input', 'button', 'answer'],
+  quicklinks: ['links', 'link', 'name', 'folder', 'group'],
+  notes: ['card', 'title', 'input'],
+  todo: ['card', 'title', 'item'],
+  countdown: ['card', 'title', 'amount', 'text'],
+  pomodoro: ['card', 'title', 'time'],
+  news: ['card', 'title', 'story'],
+  custom: ['card', 'title'],
+};

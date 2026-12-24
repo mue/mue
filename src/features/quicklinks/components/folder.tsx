@@ -25,6 +25,7 @@ export function Folder({ name, items, size, children }: Props) {
       <Popover.Trigger asChild>
         <button
           type="button"
+          data-part="folder"
           className="quicklinksfolder flex cursor-pointer flex-col items-center gap-1.5 border-0 bg-transparent p-[5px] text-inherit"
         >
           <span
@@ -55,6 +56,7 @@ export function Folder({ name, items, size, children }: Props) {
           sideOffset={8}
           collisionPadding={8}
           data-widget-popup={id}
+          data-widget-type="quicklinks"
           style={{ ...pageLook, ...look.style }}
           className="glass z-20 max-h-[60vh] max-w-[min(420px,calc(100vw-16px))] overflow-y-auto p-4 outline-hidden"
         >

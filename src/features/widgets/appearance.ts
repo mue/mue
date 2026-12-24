@@ -7,9 +7,15 @@ export const widgetAppearance = {
   font: unsetFont,
   colour: '',
   surface: { custom: false, ...pageSurface },
+  css: '',
 };
 
-export const appearanceSharing = { font: 'look', colour: 'look', surface: 'look' } as const;
+export const appearanceSharing = {
+  font: 'look',
+  colour: 'look',
+  surface: 'look',
+  css: 'private',
+} as const;
 
 export const appearanceChoices = {
   'surface.background': ['glass', 'solid', 'none'],

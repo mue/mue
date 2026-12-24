@@ -48,6 +48,7 @@ function QuickLink({
   const props = {
     href: item.url,
     draggable: false,
+    'data-part': 'link',
     ...(newTab && { target: '_blank', rel: 'noopener noreferrer' }),
   };
 
@@ -71,7 +72,9 @@ function QuickLink({
         className="quickLinksMetro glass flex min-w-[100px] flex-col items-center gap-2.5 px-10 py-5 text-left no-underline transition-all duration-800 hover:bg-glass-button-hover! [&_img]:w-auto [&_img]:self-center"
       >
         <SmartIcon item={item} size={size} />
-        <span className="subtitle text-glass-muted">{item.name}</span>
+        <span data-part="name" className="subtitle text-glass-muted">
+          {item.name}
+        </span>
       </a>
     );
   }
@@ -89,7 +92,10 @@ function QuickLink({
       >
         <SmartIcon item={item} size={size} />
 
-        <span className="line-clamp-1 max-w-full px-1 leading-[1.3] break-all text-glass-foreground">
+        <span
+          data-part="name"
+          className="line-clamp-1 max-w-full px-1 leading-[1.3] break-all text-glass-foreground"
+        >
           {item.name}
         </span>
       </a>
@@ -112,7 +118,10 @@ function QuickLink({
             </div>
           </div>
 
-          <span className="line-clamp-2 max-w-[76px] overflow-hidden text-center leading-[1.2] text-ellipsis break-words text-glass-foreground [text-shadow:0_0_10px_rgb(0_0_0/30%)]">
+          <span
+            data-part="name"
+            className="line-clamp-2 max-w-[76px] overflow-hidden text-center leading-[1.2] text-ellipsis break-words text-glass-foreground [text-shadow:0_0_10px_rgb(0_0_0/30%)]"
+          >
             {item.name}
           </span>
         </a>
@@ -208,7 +217,7 @@ export function LinkList({ popup = false }: { popup?: boolean }) {
         }
 
         return (
-          <div key={group.id} className="col-span-full mt-4 first:mt-0">
+          <div key={group.id} data-part="group" className="col-span-full mt-4 first:mt-0">
             <div className="mb-3 flex cursor-pointer items-center gap-2 rounded-lg bg-current/5 px-3 py-2 select-none">
               {typeof group.icon === 'string' && <span className="text-[20px]">{group.icon}</span>}
 
@@ -238,6 +247,7 @@ export function LinkList({ popup = false }: { popup?: boolean }) {
     <div
       onPointerMove={growNear}
       onPointerLeave={settle}
+      data-part="links"
       className={cn(
         'quicklinkscontainer z-1 box-border max-w-full overflow-x-visible rounded-[12px]',
         !popup && 'px-[25px]',

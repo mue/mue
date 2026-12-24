@@ -27,7 +27,11 @@ export function Message() {
   }
 
   return (
-    <h2 className="message m-0 cursor-default select-none" style={{ fontSize: `${zoom / 100}em` }}>
+    <h2
+      data-part="text"
+      className="message m-0 cursor-default select-none"
+      style={{ fontSize: `${zoom / 100}em` }}
+    >
       {text.split('\\n').map((line) => (
         <span key={line}>
           {line}

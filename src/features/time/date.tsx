@@ -30,6 +30,7 @@ export function DateWidget({ preview = false }: { preview?: boolean }) {
 
   return (
     <span
+      data-part="text"
       className="date cursor-[initial] font-bold capitalize select-none"
       style={{ fontSize: `${zoom / 100}em`, ['--shadow-shift' as string]: '0.125rem' }}
     >

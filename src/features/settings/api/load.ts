@@ -1,3 +1,5 @@
+import { cleanStyles } from '@mue/widget-kit/setup';
+
 import { t } from '@/lib/i18n';
 import { readScoped, settingsStore, type Settings } from '@/lib/settings';
 import { isExtension } from '@/lib/storage/backend';
@@ -103,9 +105,11 @@ const targetsOf = (type: StyledType, id: string) => {
     : [`[data-widget='${id}'] *`, `[data-widget-popup='${id}'] *`];
 };
 
-export const fontsChanged = (state: Settings, previous: Settings) => {
+export const widgetStylesChanged = (state: Settings, previous: Settings) => {
   return WIDGET_TYPES.filter(isStyled).some((type) => {
-    return state[type].font !== previous[type].font || state[type].colour !== previous[type].colour;
+    return (['font', 'colour', 'css'] as const).some((key) => {
+      return state[type][key] !== previous[type][key];
+    });
   });
 };
 
@@ -126,6 +130,14 @@ function widgetFontRules(state: Settings) {
   });
 }
 
+function widgetCss(state: Settings) {
+  return state.widgets.items.flatMap(({ id, type }) => {
+    const css = isStyled(type) && (readScoped(state, `${type}.css`, id) as string).trim();
+
+    return css ? [`[data-widget='${id}'], [data-widget-popup='${id}'] {\n${css}\n}`] : [];
+  });
+}
+
 export function applySettings(state: Settings = settingsStore.getState()) {
   const { app } = state;
 
@@ -138,7 +150,8 @@ export function applySettings(state: Settings = settingsStore.getState()) {
   center?.classList.toggle('textBorder', app.textShadow === 'old');
   center?.classList.toggle('no-textBorder', app.textShadow === 'none');
 
-  setStyle('customcss', app.customCss);
+  setStyle('setupstyles', cleanStyles(app.styles).styles);
+  setStyle('customcss', [app.customCss, ...widgetCss(state)].join('\n'));
 
   applyGlobalFont(
     'customwidgetfont',

@@ -22,6 +22,7 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
       "transition": true,
       "type": "photo_pack",
     },
+    "styles": "",
     "surface": {
       "background": "glass",
       "blur": 15,
@@ -46,6 +47,7 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
     "countdown": {
       "after": "count",
       "colour": "",
+      "css": "",
       "date": "",
       "enabled": false,
       "font": {
@@ -75,6 +77,7 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
     "custom": {
       "card": "auto",
       "colour": "",
+      "css": "",
       "font": {
         "family": "",
         "style": "",
@@ -99,6 +102,7 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
     },
     "date": {
       "colour": "",
+      "css": "",
       "dayOfWeek": false,
       "enabled": false,
       "font": {
@@ -144,6 +148,7 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
         "showAge": false,
       },
       "colour": "",
+      "css": "",
       "customEvents": [
         {
           "date": 25,
@@ -207,6 +212,7 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
     },
     "message": {
       "colour": "",
+      "css": "",
       "enabled": false,
       "font": {
         "family": "",
@@ -231,6 +237,7 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
     "news": {
       "colour": "",
       "count": 5,
+      "css": "",
       "enabled": false,
       "feeds": [
         {
@@ -261,6 +268,7 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
     },
     "notes": {
       "colour": "",
+      "css": "",
       "enabled": false,
       "font": {
         "family": "",
@@ -292,6 +300,7 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
     "pomodoro": {
       "autoStart": false,
       "colour": "",
+      "css": "",
       "enabled": false,
       "font": {
         "family": "",
@@ -321,6 +330,7 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
     "quicklinks": {
       "appLinks": [],
       "colour": "",
+      "css": "",
       "enabled": false,
       "font": {
         "family": "",
@@ -366,6 +376,7 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
       "authorImage": true,
       "authorLink": true,
       "colour": "",
+      "css": "",
       "custom": [],
       "enabled": true,
       "font": {
@@ -392,6 +403,7 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
     "quoteInfo": {
       "beneath": true,
       "colour": "",
+      "css": "",
       "enabled": true,
       "font": {
         "family": "",
@@ -424,6 +436,7 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
     "search": {
       "button": true,
       "colour": "",
+      "css": "",
       "enabled": true,
       "focus": false,
       "font": {
@@ -480,6 +493,7 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
         },
       ],
       "colour": "",
+      "css": "",
       "enabled": true,
       "font": {
         "family": "",
@@ -519,6 +533,7 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
     },
     "todo": {
       "colour": "",
+      "css": "",
       "enabled": false,
       "font": {
         "family": "",
@@ -547,6 +562,7 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
     },
     "weather": {
       "colour": "",
+      "css": "",
       "details": {
         "atmosphericPressure": true,
         "cloudiness": true,

@@ -280,6 +280,10 @@
       "color": {
         "title": "Text colour"
       },
+      "css": {
+        "description": "Only changes this widget. It isn't included when you share",
+        "title": "CSS for this widget"
+      },
       "font": {
         "family": "Typeface",
         "style": {
@@ -1001,6 +1005,7 @@
     "advanced": {
       "custom_css": {
         "description": "Style Mue with your own CSS.",
+        "parts": "Names you can use",
         "title": "Custom CSS"
       },
       "customisation": "Customisation",
@@ -1045,6 +1050,10 @@
         "save_first": "A backup lets you bring it all back later.",
         "saved": "Backup saved to your downloads.",
         "title": "Reset Mue?"
+      },
+      "setup_styles": {
+        "description": "The setup you use changes how widgets look with its own CSS",
+        "title": "Styles from a setup"
       },
       "sync": {
         "description": "Keep your preferences the same in every browser signed in to your account. If settings have already been synced from another device, they replace the ones here. Notes, to-dos, links and other lists from both are kept.",
@@ -1236,6 +1245,8 @@
       "copied": "Copied",
       "copy": "Copy link",
       "copy_failed": "Couldn’t copy it. Select the link and copy it yourself.",
+      "css_partly": "Only the parts that change how widgets look",
+      "css_whole": "All of it",
       "description": "Anyone with the link can use your layout and look. Nothing you’ve written is included unless you tick it.",
       "include": "Also include",
       "link": "Link",
@@ -1262,6 +1273,10 @@
       "left_out": "Something was left out, because Mue can’t add it from here.",
       "pack_switch": "Add the packs it uses",
       "shows": "Shows",
+      "styles": {
+        "description": "CSS that only changes how widgets look. You can remove it later",
+        "title": "Use its styles"
+      },
       "title": "Use “{name}”?",
       "title_unnamed": "Use this setup?",
       "used": "Now using “{name}”",

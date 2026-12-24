@@ -90,11 +90,12 @@ export function Search({ preview = false }: { preview?: boolean }) {
     >
       <form
         onSubmit={submit}
+        data-part="box"
         className="glass page-fade box-border flex h-11 w-[min(300px,calc(100vw-32px))] max-w-full items-center gap-1 px-1.5 transition-shadow duration-150 in-data-sized:w-full focus-within:shadow-[0_0_0_2px_var(--glass-foreground)]"
       >
         {button && (
           <Hint label={label}>
-            <button type="submit" aria-label={label} className={glassIconButton}>
+            <button data-part="button" type="submit" aria-label={label} className={glassIconButton}>
               <SearchIcon />
             </button>
           </Hint>
@@ -103,6 +104,7 @@ export function Search({ preview = false }: { preview?: boolean }) {
         <input
           ref={input}
           type="text"
+          data-part="input"
           data-widget-menu
           id={!preview && scope === 'search' ? 'searchtext' : undefined}
           aria-label={label}
@@ -129,7 +131,10 @@ export function Search({ preview = false }: { preview?: boolean }) {
       </form>
 
       {sums && answer !== null && (
-        <output className="glass absolute top-full left-0 z-1 mt-2 px-3 py-2 text-[18px] font-semibold tabular-nums">
+        <output
+          data-part="answer"
+          className="glass absolute top-full left-0 z-1 mt-2 px-3 py-2 text-[18px] font-semibold tabular-nums"
+        >
           = {formatNumber(answer, locale)}
         </output>
       )}

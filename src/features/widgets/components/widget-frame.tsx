@@ -65,6 +65,7 @@ export function WidgetFrame({ item, editing, children }: Props) {
       <WidgetMenu id={id} onEdit={edit} actions={VIEWS[type].menu}>
         <div
           data-widget={id}
+          data-widget-type={type}
           data-sized={width === null ? undefined : true}
           className={cn(
             'pointer-events-auto flex flex-col',

@@ -1,6 +1,7 @@
 import { Field } from '@mue/ui/field';
 
 import { ColourPicker } from '@/components/settings/controls/colour-picker';
+import { CssEditor } from '@/components/settings/controls/css-editor';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Group } from '@/components/settings/group';
 import { Row } from '@/components/settings/row';
@@ -10,6 +11,7 @@ import { useT } from '@/lib/i18n';
 import { read, schema } from '@/lib/settings';
 
 import type { StyledType } from '@/features/widgets/definitions';
+import { PARTS } from '@/features/widgets/parts';
 
 type Font = `${StyledType}.font` | 'app.widgetFont' | 'app.settingsFont';
 
@@ -99,5 +101,25 @@ export function FontAndColour({ widget, title }: Props) {
 export function WidgetAppearance({ widget }: { widget: StyledType }) {
   const t = useT();
 
-  return <FontAndColour widget={widget} title={t('common.appearance.title')} />;
+  const css = t('common.appearance.css.title');
+
+  return (
+    <>
+      <FontAndColour widget={widget} title={t('common.appearance.title')} />
+
+      <Group title={css}>
+        <div className="flex flex-col gap-2 p-3">
+          <span className="text-[13px] text-muted-foreground">
+            {t('common.appearance.css.description')}
+          </span>
+
+          <CssEditor
+            name={`${widget}.css`}
+            label={css}
+            placeholder={`[data-part="${PARTS[widget][0]}"] {\n  letter-spacing: 1px;\n}`}
+          />
+        </div>
+      </Group>
+    </>
+  );
 }
