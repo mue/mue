@@ -60,16 +60,16 @@ const webBackend: StorageBackend = {
     );
   },
   async write(set, removed) {
+    for (const key of removed) {
+      localStorage.removeItem(key);
+    }
+
     for (const [key, value] of Object.entries(set)) {
       try {
         localStorage.setItem(key, JSON.stringify(value));
       } catch (error) {
         console.error(`Failed to save ${key}`, error);
       }
-    }
-
-    for (const key of removed) {
-      localStorage.removeItem(key);
     }
   },
   subscribe(listener) {

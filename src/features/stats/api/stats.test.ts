@@ -70,7 +70,10 @@ describe('stats', () => {
   });
 
   it('announces nothing during the welcome flow', async () => {
-    const { tabLoad, statsStore } = await load({ statsData: '{"tabs-opened":9}' });
+    const { tabLoad, statsStore } = await load({
+      showWelcome: 'true',
+      statsData: '{"tabs-opened":9}',
+    });
 
     tabLoad();
     await settle();

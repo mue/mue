@@ -25,7 +25,7 @@ export async function trackDownload(id: string) {
 export function install(
   type: string,
   input: Pack,
-  { sideload = false, enabled = true, now = false } = {},
+  { sideload = false, enabled = true, now = false, switchTo = true } = {},
 ) {
   const { installed, enabled: enabledPacks } = getLibrary();
 
@@ -40,7 +40,7 @@ export function install(
     enabled: { ...enabledPacks, [packId(pack)]: enabled },
   });
 
-  const { show, waiting } = getHandler(type)?.install(pack, { enabled }) ?? {};
+  const { show, waiting } = getHandler(type)?.install(pack, { enabled: enabled && switchTo }) ?? {};
 
   if (pack.id && !sideload) {
     void trackDownload(pack.id);

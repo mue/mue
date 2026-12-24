@@ -70,13 +70,14 @@ export async function getAllBackgroundsWithMetadata(): Promise<CustomBackground[
   }
 }
 
-export async function addBackground(background: CustomBackground | string) {
-  const data =
-    typeof background === 'string'
-      ? { url: background, name: 'Image', uploadDate: Date.now(), folder: '' }
-      : { ...background, uploadDate: background.uploadDate || Date.now() };
+function withDetails(background: CustomBackground | string): CustomBackground {
+  return typeof background === 'string'
+    ? { url: background, name: 'Image', uploadDate: Date.now(), folder: '' }
+    : { ...background, uploadDate: background.uploadDate || Date.now() };
+}
 
-  return (await open()).add(STORE_NAME, data);
+export async function addBackground(background: CustomBackground | string) {
+  return (await open()).add(STORE_NAME, withDetails(background));
 }
 
 export async function updateBackground(index: number, background: CustomBackground | string) {
@@ -135,11 +136,15 @@ export async function getBackground(id: number) {
 }
 
 export async function importBackgrounds(urls: string[]) {
-  if (!urls.length || (await getBackgroundCount()) > 0) {
+  if (!urls.length) {
     return;
   }
 
-  for (const url of urls) {
-    await addBackground(url);
+  const store = await writableStore();
+
+  if (!(await store.count())) {
+    await Promise.all(urls.map((url) => store.add(withDetails(url))));
   }
+
+  await store.transaction.done;
 }

@@ -278,20 +278,33 @@ export async function catchUp(stores: { keys: () => string[] }[]) {
   );
 }
 
-export async function initStorage(upgrade?: (values: StoredValues) => Promise<StoredValues>) {
-  let values = await backend.load();
+type Upgrade = (values: StoredValues) => Promise<StoredValues>;
 
-  if (upgrade) {
-    const upgraded = await upgrade(values);
+async function loadUpgraded(upgrade: Upgrade) {
+  const values = await backend.load();
+  const upgraded = await upgrade(values);
+  const changes = Object.entries(upgraded);
 
-    if (Object.keys(upgraded).length) {
-      const removed = Object.keys(upgraded).filter((key) => upgraded[key] === undefined);
-      const kept = Object.entries(upgraded).filter(([key]) => !removed.includes(key));
-
-      values = { ...values, ...upgraded };
-      await backend.write(Object.fromEntries(kept), removed);
-    }
+  if (!changes.length) {
+    return values;
   }
+
+  await backend.write(
+    Object.fromEntries(changes.filter(([, value]) => value !== undefined)),
+    changes.filter(([, value]) => value === undefined).map(([key]) => key),
+  );
+
+  return { ...values, ...upgraded };
+}
+
+function loadAlone(upgrade: Upgrade): Promise<StoredValues> {
+  return typeof navigator !== 'undefined' && navigator.locks
+    ? navigator.locks.request('mue-upgrade', () => loadUpgraded(upgrade))
+    : loadUpgraded(upgrade);
+}
+
+export async function initStorage(upgrade?: Upgrade) {
+  const values = await (upgrade ? loadAlone(upgrade) : backend.load());
 
   Object.assign(known, values);
 

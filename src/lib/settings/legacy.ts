@@ -1,11 +1,14 @@
+import { FREQUENCY_INTERVALS, type Frequency } from '@/lib/frequency-manager';
 import { normalizeLanguage } from '@/lib/i18n';
 import { read, schema, type Settings } from '@/lib/settings';
 import { moveNavbar, withoutButtons, type Navbar } from '@/lib/settings/navbar';
 import { separateQuoteInfo } from '@/lib/settings/quote-info';
-import type { StoredValues } from '@/lib/storage/backend';
+import { isExtension, type StoredValues } from '@/lib/storage/backend';
+import { parse, parseList, parseRecord } from '@/utils/parse';
 
 import { importBackgrounds } from '@/features/background/api/custom-background-db';
-import type { MarketplaceItem } from '@/features/marketplace/types';
+import offlineImages from '@/features/background/offline-images.json';
+import { legacyLibrary } from '@/features/marketplace/api/legacy-library';
 import type { QuickLink } from '@/features/quicklinks/api/types';
 import { upgradeLinks } from '@/features/quicklinks/api/upgrade-links';
 import { embedSettings } from '@/features/widgets/embed-widget';
@@ -114,6 +117,9 @@ const SETTING_KEYS: Record<string, string> = {
   customBackgroundColour: 'background.colour',
   customImageSort: 'background.customSort',
   syncSettings: 'app.sync',
+  font: 'app.widgetFont.family',
+  fontweight: 'app.widgetFont.weight',
+  fontstyle: 'app.widgetFont.style',
   greetingColor: 'greeting.colour',
   greetingFont: 'greeting.font.family',
   greetingFontWeight: 'greeting.font.weight',
@@ -142,34 +148,37 @@ const SETTING_KEYS: Record<string, string> = {
 const WEATHER_TYPES = ['basic', 'standard', 'expanded', 'custom'] as const;
 const TEXT_SHADOWS: Record<string, string> = { true: 'old', false: 'none' };
 
-const parse = <T>(raw: string | undefined, fallback: T): T => {
-  if (raw === undefined) {
-    return fallback;
-  }
+const LANGUAGES: Record<string, string> = { pt_PT: 'pt' };
 
-  try {
-    return (JSON.parse(raw) as T) ?? fallback;
-  } catch {
-    return fallback;
-  }
-};
+const RENAMED_FREQUENCIES = [
+  { key: 'backgroundchange', current: 'backgroundFrequency', path: 'background.frequency' },
+  { key: 'quotechange', current: 'quoteFrequency', path: 'quote.frequency' },
+];
 
 function decode(fallback: unknown, raw: string): unknown {
   if (typeof fallback === 'boolean') {
-    return raw === 'true';
+    return raw === 'true' || (raw !== 'false' && fallback);
   }
 
   if (typeof fallback === 'number') {
-    const value = Number(raw);
+    const value = raw.trim() ? Number(raw) : NaN;
 
-    return Number.isNaN(value) ? fallback : value;
+    return Number.isFinite(value) ? value : fallback;
   }
 
   if (typeof fallback === 'string') {
     return raw;
   }
 
-  return parse(raw, fallback);
+  return Array.isArray(fallback) ? parseList(raw, fallback) : parse(raw, fallback);
+}
+
+function frequencyOf(raw: string): Frequency {
+  const interval = Number(raw) || 0;
+  const slowestFirst = Object.entries(FREQUENCY_INTERVALS).toReversed();
+  const [name] = slowestFirst.find(([, time]) => interval >= time) ?? ['refresh'];
+
+  return name as Frequency;
 }
 
 function assign(target: Record<string, unknown>, path: string, value: unknown) {
@@ -186,16 +195,6 @@ function assign(target: Record<string, unknown>, path: string, value: unknown) {
 
 const isLegacyKey = (key: string) => !key.includes(':');
 const MARKERS = new Set(['firstRun', 'showWelcome', 'installed', 'statsData']);
-
-function upgradeQuickLinks(flat: Flat): QuickLink[] {
-  const links = parse<QuickLink[]>(flat.quicklinks, []);
-
-  if (flat.quicklinks_version === '2.0') {
-    return links;
-  }
-
-  return upgradeLinks(links);
-}
 
 type LegacyEmbed = {
   key: string;
@@ -231,8 +230,8 @@ function upgradeEmbed(embed: LegacyEmbed): WidgetItem {
 }
 
 function upgradeWidgets(flat: Flat): WidgetItem[] {
-  const order = parse<string[]>(flat.order, []);
-  const embeds = parse<LegacyEmbed[]>(flat.customWidgets, []);
+  const order = parseList<string>(flat.order);
+  const embeds = parseList<LegacyEmbed>(flat.customWidgets);
 
   const rank = ({ id }: WidgetItem) => {
     const index = order.indexOf(id);
@@ -256,10 +255,21 @@ function customQuotes(flat: Flat) {
   const parsed = parse<unknown>(raw, null);
 
   if (Array.isArray(parsed)) {
-    return parsed;
+    return (parsed as ({ quote?: string; author?: string } | null)[]).map((entry) => ({
+      quote: entry?.quote ?? '',
+      author: entry?.author ?? '',
+    }));
   }
 
   return [{ quote: raw, author: flat.customQuoteAuthor ?? '' }];
+}
+
+function weatherLocation(raw: string) {
+  const location = parse<unknown>(raw, raw);
+
+  return typeof location === 'object' && location !== null && 'name' in location
+    ? location
+    : { name: raw };
 }
 
 export function legacySettings(flat: Flat): Settings & { navbar?: Navbar } {
@@ -273,7 +283,15 @@ export function legacySettings(flat: Flat): Settings & { navbar?: Navbar } {
     }
   }
 
-  const config = parse<Record<string, unknown>>(flat.quicklinks_config, {});
+  for (const { key, current, path } of RENAMED_FREQUENCIES) {
+    const raw = flat[key];
+
+    if (raw !== undefined && flat[current] === undefined) {
+      assign(settings, path, frequencyOf(raw));
+    }
+  }
+
+  const config = parseRecord<unknown>(flat.quicklinks_config);
   const fromConfig: Record<string, string> = {
     layoutMode: 'quicklinks.layout',
     gridColumns: 'quicklinks.gridColumns',
@@ -302,11 +320,11 @@ export function legacySettings(flat: Flat): Settings & { navbar?: Navbar } {
   }
 
   if (flat.quicklinks !== undefined) {
-    assign(settings, 'quicklinks.links', upgradeQuickLinks(flat));
+    assign(settings, 'quicklinks.links', upgradeLinks(parseList<QuickLink>(flat.quicklinks)));
   }
 
   if (flat.quicklinks_groups !== undefined) {
-    assign(settings, 'quicklinks.groups', parse(flat.quicklinks_groups, []));
+    assign(settings, 'quicklinks.groups', parseList(flat.quicklinks_groups));
   }
 
   if (flat.order !== undefined || flat.customWidgets !== undefined) {
@@ -318,11 +336,19 @@ export function legacySettings(flat: Flat): Settings & { navbar?: Navbar } {
   }
 
   if (flat.language) {
-    assign(settings, 'app.language', normalizeLanguage(flat.language));
+    assign(settings, 'app.language', normalizeLanguage(LANGUAGES[flat.language] ?? flat.language));
   }
 
   if (flat.textBorder) {
     assign(settings, 'app.textShadow', TEXT_SHADOWS[flat.textBorder] ?? flat.textBorder);
+  }
+
+  if (flat.quickLinksStyle === 'text') {
+    assign(settings, 'quicklinks.style', 'text_only');
+  }
+
+  if (!flat.quickLinksStyle && flat.api_migration_completed) {
+    assign(settings, 'quicklinks.style', 'card');
   }
 
   if (flat.refreshOption) {
@@ -352,37 +378,21 @@ export function legacySettings(flat: Flat): Settings & { navbar?: Navbar } {
   }
 
   if (flat.location) {
-    const location = parse<unknown>(flat.location, flat.location);
-
-    assign(
-      settings,
-      'weather.location',
-      typeof location === 'string' ? { name: location } : location,
-    );
+    assign(settings, 'weather.location', weatherLocation(flat.location));
   }
 
   return settings as ReturnType<typeof legacySettings>;
 }
 
-const packSettings = (flat: Flat) => {
-  return Object.fromEntries(
-    Object.keys(flat)
-      .filter((key) => key.startsWith('photopack_settings_'))
-      .map((key) => [key.slice('photopack_settings_'.length), parse(flat[key], {})]),
-  );
-};
-
 function presetBackup(flat: Flat) {
-  const backup = parse<{ name: string; value: string | null }[] | null>(flat.backup_settings, null);
+  const backup = parseList<{ name: string; value: string | null }>(flat.backup_settings);
 
-  if (!Array.isArray(backup)) {
+  if (!backup.length) {
     return null;
   }
 
   return legacySettings(
-    Object.fromEntries(
-      backup.filter((entry) => entry.value !== null).map((entry) => [entry.name, entry.value!]),
-    ),
+    stringify(Object.fromEntries(backup.map((entry) => [entry.name, entry.value]))),
   );
 }
 
@@ -391,40 +401,68 @@ function favouriteQuote(raw: string | undefined) {
     return null;
   }
 
-  const [quote, author = ''] = raw.split(' - ');
+  const end = raw.lastIndexOf(' - ');
+  const quote = end === -1 ? raw : raw.slice(0, end);
+  const name = end === -1 ? '' : raw.slice(end + 3);
+  const author = ['null', 'undefined'].includes(name) ? '' : name;
 
   return { quote, author, realAuthor: author || null, needsAuthorData: Boolean(author) };
 }
 
+const RENUMBERED_IMAGES: Record<string, number> = {
+  'Ryan Hutton 2': 1,
+  'Francesco De Tommaso 3': 2,
+  'Andy Vu 4': 3,
+  'Sergi Ferrete 9': 4,
+  'Pixabay 12': 5,
+};
+
+const OFFLINE_IMAGE = /^.*src\/assets\/offline-images\/(\d+)\.webp$/;
+
+function favouritePhoto(raw: string | undefined) {
+  const photo = parse<{ url?: string; credit?: string } | null>(raw, null);
+
+  if (!photo?.url) {
+    return null;
+  }
+
+  const [, match] = OFFLINE_IMAGE.exec(photo.url) ?? [];
+
+  if (!match) {
+    return photo;
+  }
+
+  const credit = photo.credit as keyof typeof offlineImages | undefined;
+  const image = Number(match);
+  const kept = !credit || offlineImages[credit]?.photo.includes(image);
+  const current = kept ? image : RENUMBERED_IMAGES[`${credit} ${image}`];
+
+  return current ? { ...photo, url: `offline-images/${current}.webp` } : null;
+}
+
 export function fromLegacy(flat: Flat): StoredValues {
   const settings = legacySettings(flat);
-  const installed = parse<MarketplaceItem[]>(flat.installed, []);
   const values: StoredValues = Object.fromEntries(
     Object.entries(settings).map(([section, value]) => [`settings:${section}`, value]),
   );
 
   Object.assign(values, {
-    'library:installed': installed,
-    'library:enabled': parse(flat.enabledPacks, {}),
-    'library:packSettings': packSettings(flat),
+    ...legacyLibrary(flat),
     'library:presetBackup': presetBackup(flat),
-    'stats:data': parse(flat.statsData, {}),
-    'stats:achievements': parse(flat.achievements, []),
-    'stats:achievementTimestamps': parse(flat.achievementTimestamps, {}),
+    'stats:data': parseRecord(flat.statsData),
+    'stats:achievements': parseList(flat.achievements),
+    'stats:achievementTimestamps': parseRecord(flat.achievementTimestamps),
     'state:app': {
-      showWelcome: flat.showWelcome !== 'false',
+      showWelcome: flat.showWelcome === 'true',
       defaultPacksPending: true,
       librarySort: flat.sortAddons || 'newest',
       libraryView: flat.addonsViewType === 'list' ? 'list' : 'grid',
     },
-    'state:background:favourite': parse(
-      flat.favourite?.replace('src/assets/offline-images/', 'offline-images/'),
-      null,
-    ),
+    'state:background:favourite': favouritePhoto(flat.favourite),
     'state:quote:favourite': favouriteQuote(flat.favouriteQuote),
   });
 
-  const complete = { ...values, ...moveNavbar(values) };
+  const complete = { ...values, ...moveNavbar(values, { settingsInCorner: true }) };
 
   return { ...complete, ...separateQuoteInfo(complete) };
 }
@@ -441,18 +479,56 @@ export const isLegacyExport = (data: Record<string, unknown>) => {
   return !('version' in data) && Object.keys(data).some((key) => key in SETTING_KEYS);
 };
 
-function readLegacyStorage(): Flat | null {
-  if (typeof localStorage === 'undefined') {
-    return null;
-  }
+const UPGRADED_AT = 'state:upgradedAt';
+const KEEP_LEGACY_FOR = 30 * FREQUENCY_INTERVALS.day;
 
-  const keys = Object.keys(localStorage).filter(isLegacyKey);
+const legacyKeys = () => {
+  return typeof localStorage === 'undefined' ? [] : Object.keys(localStorage).filter(isLegacyKey);
+};
+
+function readLegacyStorage(): Flat | null {
+  const keys = legacyKeys();
 
   if (!keys.some((key) => key in SETTING_KEYS || MARKERS.has(key))) {
     return null;
   }
 
   return Object.fromEntries(keys.map((key) => [key, localStorage.getItem(key) ?? '']));
+}
+
+export function customBackgrounds(flat: Flat) {
+  const raw = flat.customBackground?.trim();
+
+  if (!raw) {
+    return [];
+  }
+
+  const saved = parse<unknown>(raw, raw);
+
+  return (Array.isArray(saved) ? saved : [raw]).filter(
+    (url): url is string => typeof url === 'string' && url !== '',
+  );
+}
+
+export function forgetLegacy() {
+  if (!isExtension) {
+    return;
+  }
+
+  for (const key of legacyKeys()) {
+    localStorage.removeItem(key);
+  }
+}
+
+export function forgetOldLegacy(values: StoredValues, now = Date.now()): StoredValues {
+  const upgradedAt = values[UPGRADED_AT];
+
+  if (typeof upgradedAt !== 'number' || now - upgradedAt < KEEP_LEGACY_FOR) {
+    return {};
+  }
+
+  forgetLegacy();
+  return { [UPGRADED_AT]: undefined };
 }
 
 export async function upgradeLegacy(values: StoredValues): Promise<StoredValues> {
@@ -469,14 +545,12 @@ export async function upgradeLegacy(values: StoredValues): Promise<StoredValues>
   const upgraded = fromLegacy(flat);
 
   try {
-    await importBackgrounds(parse<string[]>(flat.customBackground, []).filter(Boolean));
+    await importBackgrounds(customBackgrounds(flat));
   } catch (error) {
     console.error('Failed to move custom backgrounds to IndexedDB:', error);
   }
 
-  for (const key of Object.keys(flat)) {
-    localStorage.removeItem(key);
-  }
-
-  return upgraded;
+  return isExtension
+    ? { ...upgraded, [UPGRADED_AT]: Date.now() }
+    : { ...upgraded, ...Object.fromEntries(Object.keys(flat).map((key) => [key, undefined])) };
 }

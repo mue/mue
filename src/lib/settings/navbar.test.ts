@@ -247,6 +247,19 @@ it('converts the 7.x navbar', () => {
   expect(fromLegacy({ refreshOption: 'none' })['settings:refresh']).toEqual({ target: 'page' });
 });
 
+it('keeps the settings button in the corner for people coming from 7.x', () => {
+  const values = fromLegacy({
+    appsEnabled: 'true',
+    applinks: JSON.stringify(links),
+    zoomNavbar: '100',
+  });
+
+  expect(placeOf(values, 'settingsButton')).toEqual({ anchor: 'top-right', x: 16, y: 16 });
+  expect(placeOf(values, 'refresh')).toMatchObject({ x: 67 });
+  expect(placeOf(values, 'quicklinks-apps')).toMatchObject({ x: 118 });
+  expect(placeOf(values, 'maximise')).toMatchObject({ x: 170 });
+});
+
 it('converts notes, todos, apps and buttons together, in their old order', () => {
   const moved = moveNavbar({
     'settings:navbar': {

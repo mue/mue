@@ -7,6 +7,7 @@ import { setAppState } from '@/lib/app-state';
 import { useT } from '@/lib/i18n';
 import { setSetting, useSetting } from '@/lib/settings';
 import { browserLanguage } from '@/lib/settings/init';
+import { forgetLegacy } from '@/lib/settings/legacy';
 import { flushStorage, resetStorage } from '@/lib/storage/persisted';
 
 import { forgetAnswers } from '@/features/custom/api/answers';
@@ -48,6 +49,7 @@ export function ResetModal({ modalClose }: { modalClose: () => void }) {
 
     await clearEventLog().catch((error) => console.error('Failed to clear the stats log', error));
     await flushStorage();
+    forgetLegacy();
     window.location.reload();
   };
 

@@ -120,7 +120,7 @@ describe('typed settings', () => {
 });
 
 describe('upgrading from 7.x', () => {
-  it('converts the flat localStorage settings and clears them', async () => {
+  it('converts the flat localStorage settings and keeps a copy', async () => {
     localStorage.setItem('blur', '5');
     localStorage.setItem('greetingName', 'Ada');
     localStorage.setItem('weatherType', '3');
@@ -136,7 +136,7 @@ describe('upgrading from 7.x', () => {
     expect(getSetting('weather.location')).toEqual({ name: 'Paris' });
     expect(getSetting('background.type')).toBe('photo_pack');
     expect(appState.getState().showWelcome).toBe(false);
-    expect(localStorage.getItem('blur')).toBeNull();
+    expect(localStorage.getItem('blur')).toBe('5');
   });
 
   it('leaves 8.0 storage alone', async () => {

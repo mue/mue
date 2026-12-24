@@ -13,7 +13,11 @@ export const photoPackHandler: PackHandler = {
         (pack.settings_schema ?? []).map((field) => [field.key, String(field.default ?? '')]),
       );
 
-      updateLibrary({ packSettings: { ...getLibrary().packSettings, [pack.id]: defaults } });
+      const { packSettings } = getLibrary();
+
+      updateLibrary({
+        packSettings: { ...packSettings, [pack.id]: { ...defaults, ...packSettings[pack.id] } },
+      });
 
       if (!pack.requires_api_key) {
         void refreshAPIPackCache(pack.id);

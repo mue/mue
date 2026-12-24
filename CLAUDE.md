@@ -86,7 +86,7 @@ Every persisted store is made with `createPersistedStore(name, defaults, { split
 - `state:app` (`lib/app-state.ts`): welcome, default packs, sidebar and library view
 - `state:background:*` and `state:quote:*`: the current item, when it was shown, recently shown items, the favourite and the API pack cache
 
-`initSettings()` (`lib/settings/init.ts`) loads everything before the first render. A 7.x install (flat keys in `localStorage`) is converted once by `lib/settings/legacy.ts`, which also reads 7.x export files and preset packs. Only 7.x to 8.0 is supported.
+`initSettings()` (`lib/settings/init.ts`) loads everything before the first render. A 7.x install (flat keys in `localStorage`) is converted once by `lib/settings/legacy.ts`, which also reads 7.x export files and preset packs. Only 7.x to 8.0 is supported. In the extension the old `localStorage` stays for 30 days (`state:upgradedAt`) in case something went wrong, and tabs opened together take turns, so the upgrade runs once. 7.1.1, 7.6.0 and 7.6.1 all store different keys: check each of them when changing `legacy.ts`.
 
 ### Sync (`src/lib/settings/sync/`)
 

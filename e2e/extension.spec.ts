@@ -217,3 +217,67 @@ test('opens a preview for muetab.com and nothing for anyone else', async () => {
 
   expect(reachable).toBe(false);
 });
+
+test('upgrades 7.x once when several tabs open together, and keeps the old settings', async () => {
+  await context.route('**/api.muetab.com/**', (route) => route.fulfill({ status: 404, json: {} }));
+
+  const seeding = await context.newPage();
+
+  await seeding.goto(url);
+  await expect(seeding.getByLabel('So, what should we call you?')).toBeVisible();
+  await seeding.goto(url.replace('newtab.html', 'manifest.json'));
+
+  await seeding.evaluate(async () => {
+    await chrome.storage.local.clear();
+
+    const old = {
+      greetingName: 'Ada',
+      notes: 'Remember',
+      backgroundType: 'custom',
+      customBackground:
+        '["data:image/gif;base64,R0lGODlhAQABAAAAACw=","https://example.com/1.png"]',
+      showWelcome: 'false',
+    };
+
+    for (const [key, value] of Object.entries(old)) {
+      localStorage.setItem(key, value);
+    }
+  });
+
+  const tabs = await Promise.all(
+    Array.from({ length: 4 }, async () => {
+      const tab = await context.newPage();
+
+      await tab.goto(url);
+      return tab;
+    }),
+  );
+
+  for (const tab of tabs) {
+    await expect(tab.locator('.greeting')).toContainText('Ada');
+  }
+
+  const photos = await tabs[0]!.evaluate(async () => {
+    const db = await new Promise<IDBDatabase>((resolve) => {
+      const request = indexedDB.open('MueCustomBackgrounds');
+
+      request.onsuccess = () => resolve(request.result);
+    });
+
+    return new Promise<number>((resolve) => {
+      const request = db.transaction('backgrounds').objectStore('backgrounds').count();
+
+      request.onsuccess = () => resolve(request.result);
+    });
+  });
+
+  expect(photos).toBe(2);
+
+  expect(
+    await tabs[0]!.evaluate(async () => {
+      const { 'settings:notes': notes } = await chrome.storage.local.get('settings:notes');
+
+      return { kept: localStorage.getItem('notes'), notes: (notes as { text: string }).text };
+    }),
+  ).toEqual({ kept: 'Remember', notes: 'Remember' });
+});

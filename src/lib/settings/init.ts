@@ -1,5 +1,5 @@
 import languages from '@/i18n/languages.json';
-import { upgradeLegacy } from '@/lib/settings/legacy';
+import { forgetOldLegacy, upgradeLegacy } from '@/lib/settings/legacy';
 import { moveNavbar } from '@/lib/settings/navbar';
 import { separateQuoteInfo } from '@/lib/settings/quote-info';
 import { schema } from '@/lib/settings/schema';
@@ -37,7 +37,10 @@ async function upgradeSettings(values: StoredValues): Promise<StoredValues> {
   if (Object.keys(values).some((key) => key.startsWith('settings:'))) {
     const moved = moveNavbar(values);
 
-    return placed({ ...moved, ...separateQuoteInfo({ ...values, ...moved }) });
+    return {
+      ...placed({ ...moved, ...separateQuoteInfo({ ...values, ...moved }) }),
+      ...forgetOldLegacy(values),
+    };
   }
 
   return {

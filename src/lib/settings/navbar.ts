@@ -55,7 +55,7 @@ function savedLinks({ links }: NonNullable<Navbar['apps']>) {
   return upgradeLinks(saved.map((link, index) => ({ ...link, key: link.key ?? `${index}` })));
 }
 
-export function moveNavbar(values: StoredValues): StoredValues {
+export function moveNavbar(values: StoredValues, { settingsInCorner = false } = {}): StoredValues {
   const stored = values['settings:navbar'] as Navbar | undefined;
   const widgets = (values['settings:widgets'] ?? {}) as Widgets;
   const items = widgets.items ?? withoutButtons(widgetSettings.items);
@@ -132,6 +132,7 @@ export function moveNavbar(values: StoredValues): StoredValues {
     maximise: maximise.enabled && (background?.enabled ?? true),
     refresh: refresh.enabled,
     [APPS_ID]: true,
+    settingsButton: settingsInCorner,
   };
 
   const appsButton = button ? [APPS_ID] : [];
@@ -139,13 +140,15 @@ export function moveNavbar(values: StoredValues): StoredValues {
     ? ['maximise', ...appsButton, 'refresh']
     : [...appsButton, 'maximise', 'refresh'];
 
+  const corner = settingsInCorner ? ['settingsButton'] : [];
+
   const places = placeInRow(
-    order.filter((id) => visible[id]),
+    [...order, ...corner].filter((id) => visible[id]),
     widgets.controls?.navbar ?? CORNER,
     zoom,
   );
 
-  const placed = [...appsButton, ...(fresh ? ['maximise', 'refresh'] : [])];
+  const placed = [...appsButton, ...(fresh ? ['maximise', 'refresh'] : []), ...corner];
 
   const next = [
     ...items.filter(({ id }) => !button || id !== APPS_ID),
@@ -181,7 +184,7 @@ export function moveNavbar(values: StoredValues): StoredValues {
     const hidden = next.filter(({ id }) => fresh && visible[id] === false);
     const cog = next.find(({ id }) => id === 'settingsButton')!;
 
-    for (const item of [cog, ...hidden]) {
+    for (const item of [...(settingsInCorner ? [] : [cog]), ...hidden]) {
       const position = freeSlot(beside ?? CORNER, size, taken);
 
       next[next.indexOf(item)] = { ...item, position };

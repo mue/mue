@@ -4,7 +4,6 @@ export function upgradeLinks(links: QuickLink[]): QuickLink[] {
   const now = Date.now();
 
   return links.map((item, index) => ({
-    ...item,
     iconType: item.icon ? 'custom_url' : 'auto',
     iconData: null,
     iconFallbacks: [],
@@ -20,5 +19,6 @@ export function upgradeLinks(links: QuickLink[]): QuickLink[] {
     updatedAt: now,
     accessCount: 0,
     lastAccessed: null,
+    ...item,
   }));
 }
