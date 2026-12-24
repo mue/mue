@@ -66,7 +66,7 @@ test('switches settings sections from the sidebar and leaves a page with the bac
 
   await page.locator('.modalTabContent').getByRole('button', { name: 'Refresh' }).first().click();
   await expect(page.getByRole('heading', { name: 'Refresh', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Back' }).click();
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
   await expect(page).toHaveURL(/#\/settings\/widgets$/);
 });
 
@@ -184,7 +184,7 @@ test("opens a pack's settings from its page and from the library", async ({ page
   await expect(page.getByRole('heading', { name: 'Live photos' })).toBeVisible();
   await page.getByRole('textbox', { name: 'Access token' }).fill('mine');
 
-  await page.getByRole('button', { name: 'Back' }).click();
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
   await expect(page).toHaveURL(/#\/discover\/item\/abc$/);
   await expect(page.frameLocator('iframe').getByRole('button', { name: 'Settings' })).toBeVisible();
   expect(loads).toBe(1);
@@ -194,7 +194,7 @@ test("opens a pack's settings from its page and from the library", async ({ page
   await page.getByRole('menuitem', { name: 'Settings' }).click();
   await expect(page).toHaveURL(/#\/library\/added\/abc$/);
   await expect(page.getByRole('textbox', { name: 'Access token' })).toHaveValue('mine');
-  await page.getByRole('button', { name: 'Back' }).click();
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
   await expect(page).toHaveURL(/#\/library\/added$/);
 
   await page.evaluate(() => (location.hash = '#/library/added/gone'));

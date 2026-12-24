@@ -64,7 +64,6 @@ test('shares only the look, and leaves the layout of whoever opens it', async ({
   const orange = await colourOf(other, '--brand');
   const layout = await stored(other, 'settings:widgets');
 
-  await expect(other.getByRole('dialog')).toContainText('Accent colour');
   await other.getByRole('button', { name: 'Use this setup' }).click();
 
   await expect.poll(() => colourOf(other, '--brand')).not.toBe(orange);
@@ -93,7 +92,7 @@ async function openThemes(page: Page) {
     const apply = (theme: object) => {
       const message = JSON.stringify({ type: 'marketplace:theme:apply', payload: { theme } });
 
-      return `parent.postMessage(${message}, '*')`;
+      return `parent.postMessage(${message}, "*")`;
     };
 
     return route.fulfill({

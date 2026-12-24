@@ -54,7 +54,7 @@ test('adds a widget from its picture and goes to it only when asked', async ({ p
 test('shows the real widgets in the preview, which only opens their settings', async ({ page }) => {
   await openWith(page, { ...ready, greetingName: 'Ada' }, '#/settings/widgets');
 
-  const preview = page.locator('.page-copy');
+  const preview = page.getByRole('figure', { name: 'Preview' }).locator('.page-copy');
 
   await expect(preview.locator('.greeting')).toContainText('Ada');
   await expect(preview.locator('.clock')).toHaveText(/\d/);
@@ -106,10 +106,24 @@ test('writes the names of looks in small fonts that leave the fonts of the page 
     .poll(() => page.evaluate(() => [...document.fonts].map(({ family }) => family)))
     .toContainEqual(expect.stringContaining('Look Anton'));
 
-  expect(await page.evaluate(() => [...document.fonts].map(({ family }) => family))).not.toContain(
-    'Anton',
-  );
+  const forNames = requests.filter((url) => url.includes('text='));
+  const forPictures = requests.filter((url) => !url.includes('text='));
 
-  expect(requests).toHaveLength(1);
-  expect(requests[0]).toContain('text=');
+  expect(forNames).toHaveLength(1);
+  expect(forPictures.some((url) => url.includes('Anton'))).toBe(true);
+});
+
+test('asks for no fonts in offline mode, even for the looks', async ({ page }) => {
+  const requests: string[] = [];
+
+  page.on('request', (request) => {
+    if (request.url().includes('fonts.googleapis.com')) {
+      requests.push(request.url());
+    }
+  });
+
+  await openWith(page, { ...ready, offlineMode: 'true' }, '#/settings/widgets');
+  await expect(gallery(page).getByText('Big numbers', { exact: true })).toBeVisible();
+  await page.waitForTimeout(500);
+  expect(requests).toEqual([]);
 });

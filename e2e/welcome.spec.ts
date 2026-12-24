@@ -12,13 +12,13 @@ test('sets up a name and layout on first run and shows the dashboard after', asy
   const name = page.getByLabel(NAME);
 
   await name.fill('Grace');
-  await expect(page.locator('.greeting')).toContainText('Grace');
+  await expect(page.locator('#widgets .greeting')).toContainText('Grace');
   await name.press('Enter');
 
   await page.getByRole('button', { name: 'Just the clock' }).click();
-  await expect(page.locator('.greeting')).toHaveCount(0);
+  await expect(page.locator('#widgets .greeting')).toHaveCount(0);
   await page.getByRole('button', { name: 'Default' }).click();
-  await expect(page.locator('.greeting')).toContainText('Grace');
+  await expect(page.locator('#widgets .greeting')).toContainText('Grace');
   await page.getByRole('button', { name: 'Start using Mue' }).click();
 
   const tour = page.locator('[data-tour]');
@@ -40,7 +40,7 @@ test('sets up a name and layout on first run and shows the dashboard after', asy
   await expect.poll(() => stored(page, 'state:app')).toMatchObject({ showWelcome: false });
 
   await page.reload();
-  await expect(page.locator('.greeting')).toContainText('Grace');
+  await expect(page.locator('#widgets .greeting')).toContainText('Grace');
   await expect(page.getByLabel(NAME)).toHaveCount(0);
 });
 

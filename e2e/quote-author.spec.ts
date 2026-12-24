@@ -215,7 +215,7 @@ test('has its own settings, and asks which quote only when there are several', a
   await expect(author(page).locator('.author-img')).toHaveCount(0);
 
   await page.locator('#widgets').evaluate(() => (location.hash = '#/edit/quote'));
-  await panel(page).getByRole('button', { name: 'More' }).click();
+  await panel(page).getByRole('button', { name: 'More', exact: true }).click();
   await page.getByRole('menuitem', { name: 'Duplicate' }).click();
   await page.evaluate(() => (location.hash = '#/edit/quoteInfo'));
   await expect(panel(page).getByRole('combobox', { name: 'Quote' })).toBeVisible();
