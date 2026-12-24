@@ -5,6 +5,7 @@ export default defineConfig({
   plugins: [WxtVitest()],
   test: {
     environment: 'jsdom',
+    pool: 'vmThreads',
     testTimeout: 15_000,
     include: ['src/**/*.test.ts'],
     server: { deps: { inline: ['@mue/ui', '@mue/widget-kit'] } },
