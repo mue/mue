@@ -2,7 +2,7 @@ name: Browser tests
 
 on:
   push:
-    branches: [main, next, 'agent/**']
+    branches: [main, 'agent/**']
   pull_request:
 
 concurrency:
