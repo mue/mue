@@ -12,7 +12,7 @@ const FONT_WEIGHTS =
 
 const FALLBACK = "'Lexend Deca', sans-serif";
 
-function loadGoogleFont(family: string, id: string) {
+export function loadGoogleFont(family: string, id: string) {
   const href = `https://fonts.googleapis.com/css2?family=${family.replace(/ /g, '+')}:${FONT_WEIGHTS}&display=swap`;
   const existing = document.getElementById(id) as HTMLLinkElement | null;
 
@@ -90,7 +90,7 @@ const DEMO_TITLE = document.title;
 
 const FONT_TARGETS = {
   greeting: ['.greeting'],
-  time: ['.clock'],
+  time: ['.clock', '.analogclock *'],
   quote: ['.quote'],
   quoteInfo: ['.quoteauthor', '.author-content .title', '.author-content .subtitle'],
   date: ['.date'],

@@ -1,5 +1,7 @@
 import { SETUP_VERSION, type Setup } from '@mue/widget-kit/setup';
 
+import { unsetFont, type Font } from '@/features/settings/app-settings';
+
 export const MARKETPLACE_WIDGETS = {
   focus: '3e197ac5dce6',
   habit: '9c0b79a8ba0d',
@@ -20,15 +22,24 @@ export const READY_NAMES = [
 
 export type ReadyName = (typeof READY_NAMES)[number];
 
+const font = (family: string, weight = '400'): Font => {
+  return { family, weight, style: 'normal' };
+};
+
+type Look = Setup & Required<Pick<Setup, 'widgets'>> & { look: { widgetFont: Font } };
+
 const NO_BOX = { background: 'none' };
 
-export const READY_SETUPS: Record<ReadyName, Setup> = {
+const LOOKS: Record<ReadyName, Look> = {
   stage: {
     v: SETUP_VERSION,
-    look: { background: { type: 'photo_pack', brightness: 80, texture: 'vignette' } },
+    look: {
+      widgetFont: font('Montserrat', '500'),
+      background: { type: 'photo_pack', brightness: 80, texture: 'vignette' },
+    },
     widgets: [
       { type: 'search', place: ['top-left', 16, 16] },
-      { type: 'time', place: 'center', settings: { zoom: 170 } },
+      { type: 'time', place: 'center', settings: { font: font('Montserrat', '700'), zoom: 170 } },
       { type: 'greeting', place: 'center', settings: { zoom: 125 } },
       {
         type: 'custom',
@@ -47,6 +58,7 @@ export const READY_SETUPS: Record<ReadyName, Setup> = {
   quiet: {
     v: SETUP_VERSION,
     look: {
+      widgetFont: font('Raleway', '300'),
       theme: 'dark',
       surface: { background: 'glass', opacity: 35, blur: 18, radius: 16, border: 0 },
       background: { type: 'photo_pack', blur: 12, brightness: 85 },
@@ -66,6 +78,7 @@ export const READY_SETUPS: Record<ReadyName, Setup> = {
   thought: {
     v: SETUP_VERSION,
     look: {
+      widgetFont: font('Roboto Slab'),
       background: {
         type: 'colour',
         colour: 'linear-gradient(135deg, #20304f 0%, #7a4b6d 60%, #d98b6a 100%)',
@@ -79,6 +92,7 @@ export const READY_SETUPS: Record<ReadyName, Setup> = {
   numbers: {
     v: SETUP_VERSION,
     look: {
+      widgetFont: font('Anton'),
       theme: 'dark',
       textShadow: 'none',
       background: { type: 'colour', colour: '#111111' },
@@ -91,6 +105,7 @@ export const READY_SETUPS: Record<ReadyName, Setup> = {
   wall: {
     v: SETUP_VERSION,
     look: {
+      widgetFont: font('Roboto Condensed'),
       theme: 'dark',
       surface: { background: 'solid', colour: '#1c2733', opacity: 100, radius: 4 },
       background: {
@@ -101,8 +116,12 @@ export const READY_SETUPS: Record<ReadyName, Setup> = {
       },
     },
     widgets: [
-      { type: 'time', place: ['top-left', 24, 24], settings: { zoom: 60 } },
-      { type: 'date', place: ['top', 0, 40], settings: { zoom: 70 } },
+      {
+        type: 'time',
+        place: ['top-left', 24, 24],
+        settings: { font: font('Unica One'), zoom: 60 },
+      },
+      { type: 'date', place: ['top', 0, 40], settings: { font: font('Unica One'), zoom: 70 } },
       { type: 'search', place: 'center' },
       {
         type: 'quicklinks',
@@ -114,6 +133,7 @@ export const READY_SETUPS: Record<ReadyName, Setup> = {
   soft: {
     v: SETUP_VERSION,
     look: {
+      widgetFont: font('Dosis', '600'),
       theme: 'light',
       textShadow: 'none',
       surface: { background: 'solid', colour: '#fdf6ec', opacity: 95, radius: 32, border: 0 },
@@ -142,6 +162,7 @@ export const READY_SETUPS: Record<ReadyName, Setup> = {
   desk: {
     v: SETUP_VERSION,
     look: {
+      widgetFont: font('JetBrains Mono'),
       surface: { background: 'glass', opacity: 60, blur: 14, radius: 14 },
       background: { type: 'photo_pack', blur: 6, brightness: 70 },
     },
@@ -159,15 +180,31 @@ export const READY_SETUPS: Record<ReadyName, Setup> = {
   midnight: {
     v: SETUP_VERSION,
     look: {
+      widgetFont: font('Source Sans 3', '300'),
       theme: 'dark',
       surface: { ...NO_BOX },
       background: { type: 'photo_pack', filter: 'grayscale', filterAmount: 100, brightness: 45 },
     },
     widgets: [
       { type: 'greeting', place: 'left', settings: { zoom: 90 } },
-      { type: 'time', place: 'left', settings: { zoom: 150 } },
+      { type: 'time', place: 'left', settings: { font: font('Source Sans 3', '200'), zoom: 150 } },
       { type: 'date', place: 'left', settings: { zoom: 80 } },
       { type: 'quicklinks', place: 'left', settings: { style: 'text_only' } },
     ],
   },
 };
+
+const inItsFont = (setup: Look): Look => {
+  const { family } = setup.look.widgetFont;
+
+  const widgets = setup.widgets.map((widget) => ({
+    ...widget,
+    settings: { font: { ...unsetFont, family }, ...widget.settings },
+  }));
+
+  return { ...setup, widgets };
+};
+
+export const READY_SETUPS = Object.fromEntries(
+  READY_NAMES.map((name) => [name, inItsFont(LOOKS[name])]),
+) as Record<ReadyName, Look>;

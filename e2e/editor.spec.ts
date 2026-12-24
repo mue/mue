@@ -121,7 +121,10 @@ test("is never empty while a widget's settings load", async ({ page }) => {
     await route.continue();
   });
 
-  await openWith(page, ready, '#/edit/time');
+  await openWith(page, ready);
+  await page.evaluate(() => {
+    location.hash = '#/edit/time';
+  });
 
   const panel = panelOf(page);
 
