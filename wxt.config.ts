@@ -18,6 +18,7 @@ const permissions: Record<string, string[]> = {
 export default defineConfig({
   srcDir: 'src',
   outDir: 'build',
+  imports: false,
   modules: ['@wxt-dev/module-react', '@wxt-dev/auto-icons'],
   react: { vite: { compiler: true, include: /\.tsx$/, exclude: outsideMue } },
   manifestVersion: 3,

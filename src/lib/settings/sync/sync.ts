@@ -1,4 +1,4 @@
-import { browser } from 'wxt/browser';
+import { browser, type Browser } from 'wxt/browser';
 
 import { read, schema, settingsStore, type Settings } from '@/lib/settings';
 import { withSyncedInfo } from '@/lib/settings/quote-info';

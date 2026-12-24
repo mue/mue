@@ -1,5 +1,5 @@
 import { RefreshCwIcon } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Segmented } from '@/components/settings/controls/segmented';

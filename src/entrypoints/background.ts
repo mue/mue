@@ -1,3 +1,6 @@
+import { browser } from 'wxt/browser';
+import { defineBackground } from 'wxt/utils/define-background';
+
 import { previewPath, type SiteMessage } from '@/features/setups/api/open-from-site';
 
 export default defineBackground(() => {
