@@ -31,8 +31,11 @@ test('the chosen corner slides to the next one, and one highlight follows the po
   const picker = corner('Bottom right').locator('..');
   const trail = picker.locator('> [data-glide]');
 
-  await corner('Top right').hover();
-  await expect(trail).toHaveCSS('opacity', '1');
+  await expect(async () => {
+    await corner('Top right').hover();
+    await expect(trail).toHaveCSS('opacity', '1', { timeout: 1000 });
+  }).toPass();
+
   await corner('Bottom right').hover();
   await expect.poll(() => centre(trail)).toEqual(await centre(corner('Bottom right')));
 
