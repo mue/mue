@@ -182,6 +182,7 @@ describe('photos on Imgur', () => {
   });
 
   it('are not asked for in offline mode', async () => {
+    setSetting('background.frequency', 'day');
     updateLibrary({ installed: [pack([address])] });
     await loadBackground();
     expect(shouldReplaceOnOpen()).toBe(false);
