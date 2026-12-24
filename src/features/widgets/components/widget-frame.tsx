@@ -8,6 +8,7 @@ import { keepsBrowserMenu } from '@/features/widgets/api/browser-menu';
 import { besideButtons, clearOfEdges, placementStyle } from '@/features/widgets/api/geometry';
 import { columnOf, isSide, usePinnedButtons, useShownAsButton } from '@/features/widgets/api/items';
 import { dragOffset } from '@/features/widgets/components/drag-offset';
+import { useWidgetLook } from '@/features/widgets/components/use-widget-look';
 import { WidgetBoundary } from '@/features/widgets/components/widget-boundary';
 import { WidgetMenu } from '@/features/widgets/components/widget-menu';
 import { isButton } from '@/features/widgets/definitions';
@@ -30,6 +31,7 @@ export function WidgetFrame({ item, editing, children }: Props) {
   const legacy = useSetting('app.widgetStyle') === 'legacy';
   const asButton = isButton(type) || popupButton;
   const width = popupButton ? null : item.width;
+  const look = useWidgetLook(item);
 
   const [moved] = useState(() => seen.has(id));
 
@@ -74,6 +76,7 @@ export function WidgetFrame({ item, editing, children }: Props) {
               settings?.background === 'none' &&
               '[--group-room:calc(100vw+40px)]',
             dragOffset,
+            look.boxed && !popupButton && 'glass box-border',
             layer,
             type === 'maximise' && 'visible',
             type === 'quoteInfo' && !position && (legacy ? '-mt-2.5' : 'mx-2.5 mb-2.5'),
@@ -94,6 +97,7 @@ export function WidgetFrame({ item, editing, children }: Props) {
           }}
           style={
             {
+              ...look.style,
               ...(position && placementStyle(position)),
               ...(position && !asButton && clearOfEdges(position, photo, buttons)),
               ...(position && type === 'search' && besideButtons(position, photo, buttons)),

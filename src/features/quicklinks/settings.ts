@@ -1,5 +1,6 @@
 import type { QuickLinkGroup } from '@/features/quicklinks/api/groups-utils';
 import type { QuickLink } from '@/features/quicklinks/api/types';
+import { widgetAppearance } from '@/features/widgets/appearance';
 
 export const quicklinksSettings = {
   enabled: false,
@@ -18,4 +19,5 @@ export const quicklinksSettings = {
   gridRows: 'auto',
   grouped: false,
   syncBookmarks: false,
+  ...widgetAppearance,
 };

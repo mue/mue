@@ -52,6 +52,8 @@ export type PrimaryType = TypesWith<{ defaults: { enabled: boolean } }>;
 export type ZoomableType = TypesWith<{ defaults: { zoom: number } }>;
 export type ButtonType = TypesWith<{ kind: 'button' }>;
 
+export type StyledType = TypesWith<{ defaults: { surface: object } }>;
+
 export type WidgetSections = { [Type in WidgetType]: Widgets[Type]['defaults'] };
 
 export const WIDGETS: Record<WidgetType, Definition> = widgets;
@@ -63,6 +65,10 @@ export const isPrimary = (type: WidgetType): type is PrimaryType => {
 };
 
 export const isButton = (type: WidgetType): type is ButtonType => WIDGETS[type].kind === 'button';
+export const isStyled = (type: WidgetType): type is StyledType => {
+  return 'surface' in WIDGETS[type].defaults;
+};
+
 export const isZoomable = (type: WidgetType): type is ZoomableType => {
   return 'zoom' in WIDGETS[type].defaults;
 };

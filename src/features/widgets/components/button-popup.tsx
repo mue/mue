@@ -25,6 +25,7 @@ import { PILL_ROOM } from '@/features/widgets/api/geometry';
 import { useGlassButton } from '@/features/widgets/components/button-widget';
 import { Reveal } from '@/features/widgets/components/reveal';
 import { usePillRoom } from '@/features/widgets/components/use-pill-room';
+import { useScopedLook, usePageLook } from '@/features/widgets/components/use-widget-look';
 import { useEditorRoute } from '@/features/widgets/editor/route';
 import type { WidgetType } from '@/features/widgets/settings';
 import { useWidgetNames } from '@/features/widgets/widget-types';
@@ -91,6 +92,8 @@ export function ButtonPopup({
   const renaming = useStore(uiStore, (state) => state.renaming === id);
   const widgets = useSetting('widgets.items');
   const button = useGlassButton(zoom);
+  const pageLook = usePageLook();
+  const { style: look } = useScopedLook(type);
 
   const [opened, setOpened] = useState<'hover' | 'click' | null>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -236,7 +239,7 @@ export function ButtonPopup({
             aria-label={name}
             collisionPadding={8}
             data-widget-popup={id}
-            style={gaps}
+            style={{ ...pageLook, ...look, ...gaps }}
             onKeyDown={onContentKey}
             onPointerDown={typing ? () => show('click') : undefined}
             onEscapeKeyDown={(event) => {

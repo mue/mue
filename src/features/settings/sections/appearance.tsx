@@ -3,6 +3,7 @@ import { Tiles } from '@/components/settings/controls/tiles';
 import { Group } from '@/components/settings/group';
 import { Header } from '@/components/settings/header';
 import { Row, SwitchRow } from '@/components/settings/row';
+import { SurfaceRows } from '@/components/settings/surface-rows';
 import { FontRow } from '@/components/settings/widget-appearance';
 import { useT } from '@/lib/i18n';
 
@@ -64,6 +65,10 @@ export function AppearanceOptions() {
             }))}
           />
         </Row>
+      </Group>
+
+      <Group title={t('settings.appearance.cards')}>
+        <SurfaceRows base="app.surface" />
       </Group>
 
       <Group title={t('settings.appearance.fonts')}>

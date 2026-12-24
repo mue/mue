@@ -3,6 +3,7 @@ import { QuoteIcon, UserRoundIcon } from 'lucide-react';
 import { FREQUENCY_INTERVALS } from '@/lib/frequency-manager';
 
 import { quoteInfoSettings, quoteSettings, type CustomQuote } from '@/features/quote/settings';
+import { appearanceChoices, appearanceSharing } from '@/features/widgets/appearance';
 import { defineWidget } from '@/features/widgets/define';
 
 export const quoteWidget = defineWidget({
@@ -13,18 +14,19 @@ export const quoteWidget = defineWidget({
   }),
   category: 'text',
   resizableWidth: true,
+  boxed: true,
   defaults: quoteSettings,
   sharing: {
     zoom: 'look',
     type: 'content',
     frequency: 'look',
     custom: 'content',
-    font: 'look',
-    colour: 'look',
+    ...appearanceSharing,
   },
   choices: {
     type: ['quote_pack', 'custom'],
     frequency: Object.keys(FREQUENCY_INTERVALS),
+    ...appearanceChoices,
   },
   lists: { custom: { quote: '', author: '' } },
   complete: (settings) => {
@@ -40,6 +42,7 @@ export const quoteInfoWidget = defineWidget({
   icon: UserRoundIcon,
   title: 'quote_info.settings.title',
   category: 'text',
+  choices: appearanceChoices,
   defaults: quoteInfoSettings,
   sharing: {
     zoom: 'look',
@@ -47,8 +50,7 @@ export const quoteInfoWidget = defineWidget({
     image: 'look',
     link: 'look',
     beneath: 'look',
-    font: 'look',
-    colour: 'look',
+    ...appearanceSharing,
   },
   links: ['quote'],
 });

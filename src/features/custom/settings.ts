@@ -1,3 +1,5 @@
+import { widgetAppearance } from '@/features/widgets/appearance';
+
 export type CustomCard = 'auto' | 'glass' | 'plain';
 
 export const customSettings = {
@@ -6,4 +8,5 @@ export const customSettings = {
   name: '',
   card: 'auto' as CustomCard,
   zoom: 100,
+  ...widgetAppearance,
 };

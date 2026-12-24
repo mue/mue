@@ -4,6 +4,7 @@ import { Group } from '@/components/settings/group';
 import { PreferencesWrapper, ZoomRow } from '@/components/settings/preferences-wrapper';
 import { WidgetPreview } from '@/components/settings/preview';
 import { Row, SwitchRow } from '@/components/settings/row';
+import { WidgetAppearance } from '@/components/settings/widget-appearance';
 import { useLanguage, useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
@@ -137,6 +138,8 @@ export function DateOptions() {
           {week && <WeekStartRow />}
           <SwitchRow name="date.zeroPadded" title={t('time.settings.digital.zero')} />
         </Group>
+
+        <WidgetAppearance widget="date" />
       </PreferencesWrapper>
     </>
   );

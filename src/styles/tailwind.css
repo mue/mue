@@ -33,6 +33,7 @@
   --color-glass: var(--glass);
   --color-glass-foreground: var(--glass-foreground);
   --color-glass-muted: var(--glass-muted);
+  --color-glass-soft: var(--glass-soft);
   --color-glass-ring: var(--glass-ring);
   --blur-glass: var(--glass-blur);
   --color-success: var(--success);
@@ -51,9 +52,15 @@
   --radius: 0.75rem;
 
   --glass: rgb(255 255 255 / 70%);
-  --glass-foreground: #000000;
-  --glass-muted: #333333;
-  --glass-ring: #e7e3e9;
+  --glass-tint: #ffffff;
+  --glass-ink: #000000;
+  --glass-ink-muted: #333333;
+  --glass-ink-soft: #333333;
+  --glass-edge: #e7e3e9;
+  --glass-foreground: var(--glass-ink);
+  --glass-muted: var(--glass-ink-muted);
+  --glass-soft: var(--glass-ink-soft);
+  --glass-ring: var(--glass-edge);
   --glass-blur: 15px;
   --glass-button: #ffffff;
   --glass-button-hover: rgb(247 250 252 / 90%);
@@ -71,9 +78,15 @@
 
 .dark {
   --glass: rgb(0 0 0 / 70%);
-  --glass-foreground: #ffffff;
-  --glass-muted: #a0a0a0;
-  --glass-ring: #484848;
+  --glass-tint: #000000;
+  --glass-ink: #ffffff;
+  --glass-ink-muted: #a0a0a0;
+  --glass-ink-soft: #e7e7e7;
+  --glass-edge: #484848;
+  --glass-foreground: var(--glass-ink);
+  --glass-muted: var(--glass-ink-muted);
+  --glass-soft: var(--glass-ink-soft);
+  --glass-ring: var(--glass-edge);
   --glass-button: #222222;
   --glass-button-hover: #565656;
   --modal: #151515;
@@ -90,9 +103,11 @@
 @utility glass {
   backdrop-filter: blur(var(--glass-blur));
   background: var(--glass);
-  border-radius: var(--radius);
+  border-radius: var(--glass-radius, var(--radius));
   color: var(--glass-foreground);
-  box-shadow: 0 0 0 1px var(--glass-ring);
+  box-shadow:
+    0 0 0 var(--glass-border, 1px) var(--glass-ring),
+    var(--glass-shadow, 0 0 #0000);
 }
 
 @utility glass-button {
@@ -103,11 +118,13 @@
   cursor: pointer;
   border: none;
   outline: none;
-  border-radius: var(--radius);
+  border-radius: var(--glass-radius, var(--radius));
   backdrop-filter: blur(var(--glass-blur));
   background: var(--glass);
   color: var(--glass-foreground);
-  box-shadow: 0 0 0 1px var(--glass-ring);
+  box-shadow:
+    0 0 0 var(--glass-border, 1px) var(--glass-ring),
+    var(--glass-shadow, 0 0 #0000);
   transition:
     background-color 0.15s,
     box-shadow 0.15s;

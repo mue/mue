@@ -1,6 +1,13 @@
 import type { Settings } from '@/lib/settings';
 
-const LOOK_FIELDS = ['theme', 'widgetStyle', 'textShadow', 'animations', 'widgetFont'] as const;
+const LOOK_FIELDS = [
+  'theme',
+  'widgetStyle',
+  'textShadow',
+  'animations',
+  'widgetFont',
+  'surface',
+] as const;
 
 const BACKGROUND_FIELDS = [
   'enabled',

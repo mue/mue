@@ -10,6 +10,7 @@ import { setPlacing, uiStore } from '@/lib/ui';
 import { useMaximised } from '@/features/maximise/use-maximised';
 import { columnOf, inColumn, useShownWidgets } from '@/features/widgets/api/items';
 import { PageMenu } from '@/features/widgets/components/page-menu';
+import { usePageLook } from '@/features/widgets/components/use-widget-look';
 import { WidgetBoundary } from '@/features/widgets/components/widget-boundary';
 import { WidgetFrame } from '@/features/widgets/components/widget-frame';
 import { WidgetGroup } from '@/features/widgets/components/widget-group';
@@ -38,6 +39,7 @@ export function Widgets() {
   const { open: editing, selected } = useEditorRoute();
   const offline = useSetting('app.offlineMode');
   const beneath = useSetting('quoteInfo.beneath');
+  const pageLook = usePageLook();
   const showWelcome = useStore(appState, (state) => state.showWelcome);
   const status = useStore(uiStore, (state) => state.welcome);
 
@@ -172,6 +174,7 @@ export function Widgets() {
 
       <div
         id="widgets"
+        style={pageLook}
         inert={editing}
         className={cn(
           'pointer-events-none',

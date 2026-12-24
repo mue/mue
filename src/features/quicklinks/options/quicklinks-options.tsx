@@ -9,6 +9,7 @@ import { PageRow } from '@/components/settings/page-row';
 import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
 import { Row } from '@/components/settings/row';
 import { SortableRow } from '@/components/settings/sortable-row';
+import { WidgetAppearance } from '@/components/settings/widget-appearance';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Modal } from '@/components/ui/modal';
@@ -272,6 +273,8 @@ export function QuickLinksOptions({
             />
           ))}
         </Group>
+
+        <WidgetAppearance widget="quicklinks" />
       </PreferencesWrapper>
     </>
   );

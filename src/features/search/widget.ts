@@ -1,6 +1,7 @@
 import { SearchIcon } from 'lucide-react';
 
 import { searchSettings } from '@/features/search/settings';
+import { appearanceChoices, appearanceSharing } from '@/features/widgets/appearance';
 import { defineWidget } from '@/features/widgets/define';
 
 export const searchWidget = defineWidget({
@@ -9,6 +10,7 @@ export const searchWidget = defineWidget({
   category: 'search_links',
   place: { anchor: 'top-left', x: 16, y: 16 },
   resizableWidth: true,
+  choices: appearanceChoices,
   defaults: searchSettings,
-  sharing: { zoom: 'look', voice: 'look', focus: 'look' },
+  sharing: { zoom: 'look', voice: 'look', focus: 'look', ...appearanceSharing },
 });

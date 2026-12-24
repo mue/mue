@@ -1,6 +1,7 @@
 import { StickyNoteIcon } from 'lucide-react';
 
 import { notesSettings } from '@/features/notes/settings';
+import { appearanceChoices, appearanceSharing } from '@/features/widgets/appearance';
 import { defineWidget } from '@/features/widgets/define';
 
 export const notesWidget = defineWidget({
@@ -22,7 +23,8 @@ export const notesWidget = defineWidget({
     text: 'private',
     pinned: 'private',
     others: 'private',
+    ...appearanceSharing,
   },
-  choices: { show: ['page', 'button'] },
+  choices: { show: ['page', 'button'], ...appearanceChoices },
   nameOf: ({ name }) => name,
 });

@@ -1,3 +1,5 @@
+import { widgetAppearance } from '@/features/widgets/appearance';
+
 export type WeatherLocation = { name: string; displayName?: string; lat?: number; lon?: number };
 
 export type WeatherType = 'basic' | 'standard' | 'expanded';
@@ -16,4 +18,5 @@ export const weatherSettings = {
     windSpeed: true,
     atmosphericPressure: true,
   },
+  ...widgetAppearance,
 };

@@ -1,5 +1,5 @@
-import { unsetFont } from '@/features/settings/app-settings';
 import type { City } from '@/features/time/cities';
+import { widgetAppearance } from '@/features/widgets/appearance';
 
 export type WeekStart = 'monday' | 'sunday' | 'saturday';
 
@@ -22,8 +22,7 @@ export const timeSettings = {
   ] as City[],
   worldLayout: 'list' as 'list' | 'row',
   verticalColours: { hour: '#ffffff', minute: '#ffffff', second: '#ffffff' },
-  font: unsetFont,
-  colour: '',
+  ...widgetAppearance,
 };
 
 export const dateSettings = {
@@ -37,4 +36,5 @@ export const dateSettings = {
   weekStart: 'monday' as WeekStart,
   ordinal: false,
   zeroPadded: true,
+  ...widgetAppearance,
 };

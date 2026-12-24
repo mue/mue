@@ -1,6 +1,7 @@
 import { HandIcon } from 'lucide-react';
 
 import { greetingSettings } from '@/features/greeting/settings';
+import { appearanceChoices, appearanceSharing } from '@/features/widgets/appearance';
 import { defineWidget } from '@/features/widgets/define';
 
 export const greetingWidget = defineWidget({
@@ -8,6 +9,8 @@ export const greetingWidget = defineWidget({
   title: 'greeting.settings.title',
   category: 'text',
   resizableWidth: true,
+  choices: appearanceChoices,
+  boxed: true,
   defaults: greetingSettings,
   sharing: {
     zoom: 'look',
@@ -16,7 +19,6 @@ export const greetingWidget = defineWidget({
     events: 'look',
     customEvents: 'private',
     birthday: 'private',
-    font: 'look',
-    colour: 'look',
+    ...appearanceSharing,
   },
 });

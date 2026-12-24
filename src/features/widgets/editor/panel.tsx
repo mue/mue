@@ -6,13 +6,13 @@ import { Slider } from '@/components/settings/controls/slider';
 import { Group } from '@/components/settings/group';
 import { PageRow } from '@/components/settings/page-row';
 import { Row } from '@/components/settings/row';
-import { FontAndColour, type StyledWidget } from '@/components/settings/widget-appearance';
+import { FontAndColour } from '@/components/settings/widget-appearance';
 import { useT } from '@/lib/i18n';
 import { useSetting, WidgetScope, type PathOf } from '@/lib/settings';
 import { setSetupDialog } from '@/lib/ui';
 
 import { SettingsLoader } from '@/features/settings/settings-loader';
-import { isButton, WIDGETS } from '@/features/widgets/definitions';
+import { isButton, isStyled, WIDGETS, type StyledType } from '@/features/widgets/definitions';
 import { LayoutSection } from '@/features/widgets/editor/layout-section';
 import { PanelFrame, type PanelProps } from '@/features/widgets/editor/panel-frame';
 import { PanelMenu } from '@/features/widgets/editor/panel-menu';
@@ -20,22 +20,20 @@ import { QuickLoader } from '@/features/widgets/editor/quick-loader';
 import { usePlacement } from '@/features/widgets/editor/use-placement';
 import { useWidgetActions } from '@/features/widgets/hooks';
 import { WidgetOptions } from '@/features/widgets/options/widget-options';
-import type { WidgetItem, WidgetType } from '@/features/widgets/settings';
+import type { WidgetItem } from '@/features/widgets/settings';
 import { VIEWS } from '@/features/widgets/views';
 import { useWidgetNames } from '@/features/widgets/widget-types';
 
 type Props = PanelProps & { item: WidgetItem; onSelect: (id: string) => void };
 type OpenPage = (page: string) => void;
 
-const isStyled = (type: WidgetType): type is StyledWidget => 'font' in WIDGETS[type].defaults;
-
-function FontPageRow({ widget, onOpen }: { widget: StyledWidget; onOpen: OpenPage }) {
+function FontPageRow({ widget, onOpen }: { widget: StyledType; onOpen: OpenPage }) {
   const t = useT();
   const family = useSetting(`${widget}.font.family`);
 
   return (
     <PageRow
-      title={t('widgets.editor.font')}
+      title={t('common.appearance.title')}
       value={family || t('common.actions.default')}
       onClick={() => onOpen('font')}
     />
@@ -94,7 +92,7 @@ export function EditorPanel({ item, onSelect, ...panel }: Props) {
   const button = isButton(type);
 
   const titles: Record<string, string> = {
-    font: t('widgets.editor.font'),
+    font: t('common.appearance.title'),
     position: t('widgets.editor.position'),
   };
 

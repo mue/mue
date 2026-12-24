@@ -301,6 +301,35 @@
           "title": "Weight"
         }
       },
+      "surface": {
+        "background": {
+          "options": {
+            "glass": "Glass",
+            "none": "None",
+            "solid": "Solid"
+          },
+          "title": "Background"
+        },
+        "blur": "Blur",
+        "border": "Border",
+        "borderColour": "Border colour",
+        "colour": "Background colour",
+        "custom": {
+          "description": "Use something other than the style in Appearance",
+          "title": "Its own background"
+        },
+        "opacity": "Opacity",
+        "padding": "Space inside",
+        "radius": "Rounded corners",
+        "shadow": {
+          "options": {
+            "none": "None",
+            "soft": "Soft",
+            "strong": "Strong"
+          },
+          "title": "Shadow"
+        }
+      },
       "title": "Appearance"
     },
     "frequency": {
@@ -1028,6 +1057,7 @@
         "toast_duration": "Notification time",
         "widget_zoom": "Widget zoom"
       },
+      "cards": "Widget background",
       "fonts": "Fonts",
       "settings_font": {
         "title": "Settings"
@@ -1567,7 +1597,6 @@
         "left": "Left column",
         "right": "Right column"
       },
-      "font": "Font and colour",
       "free": "Free",
       "height": "Height",
       "in_group": "In {name}",

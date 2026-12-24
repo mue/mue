@@ -1,6 +1,7 @@
 import { CloudIcon } from 'lucide-react';
 
 import { weatherSettings } from '@/features/weather/settings';
+import { appearanceChoices, appearanceSharing } from '@/features/widgets/appearance';
 import { defineWidget } from '@/features/widgets/define';
 
 export const weatherWidget = defineWidget({
@@ -16,9 +17,11 @@ export const weatherWidget = defineWidget({
     location: 'private',
     tempFormat: 'look',
     details: 'look',
+    ...appearanceSharing,
   },
   choices: {
     type: ['basic', 'standard', 'expanded'],
     tempFormat: ['celsius', 'fahrenheit', 'kelvin'],
+    ...appearanceChoices,
   },
 });

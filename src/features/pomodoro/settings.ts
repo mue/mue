@@ -1,3 +1,5 @@
+import { widgetAppearance } from '@/features/widgets/appearance';
+
 export const pomodoroSettings = {
   enabled: false,
   zoom: 100,
@@ -8,4 +10,5 @@ export const pomodoroSettings = {
   rounds: 4,
   autoStart: false,
   sound: true,
+  ...widgetAppearance,
 };

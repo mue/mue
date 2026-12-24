@@ -1,6 +1,7 @@
 import { ListChecksIcon } from 'lucide-react';
 
 import { todoSettings } from '@/features/todo/settings';
+import { appearanceChoices, appearanceSharing } from '@/features/widgets/appearance';
 import { defineWidget } from '@/features/widgets/define';
 
 export const todoWidget = defineWidget({
@@ -26,7 +27,8 @@ export const todoWidget = defineWidget({
     name: 'content',
     items: 'private',
     hideCompleted: 'look',
+    ...appearanceSharing,
   },
-  choices: { show: ['page', 'button'] },
+  choices: { show: ['page', 'button'], ...appearanceChoices },
   nameOf: ({ name }) => name,
 });

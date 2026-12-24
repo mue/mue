@@ -1,3 +1,5 @@
+import { widgetAppearance } from '@/features/widgets/appearance';
+
 export type TodoItem = { id?: string; value: string; done: boolean };
 
 export const todoSettings = {
@@ -9,4 +11,5 @@ export const todoSettings = {
   name: '',
   items: [] as TodoItem[],
   hideCompleted: false,
+  ...widgetAppearance,
 };

@@ -24,6 +24,7 @@ export type Definition = Choice & {
   size?: { width: number; height: number };
   resizableWidth?: boolean;
   resizableHeight?: boolean;
+  boxed?: boolean | ((settings: Values) => boolean);
   needsInternet?: boolean;
   needsRecipe?: boolean;
   defaults: Values;

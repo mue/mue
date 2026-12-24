@@ -108,7 +108,7 @@ function WeatherWidget({ preview = false }: { preview?: boolean }) {
         </div>
 
         {type >= 2 && (
-          <div className="flex w-full flex-row items-center justify-between gap-[25px] text-[18px] text-[#333] dark:text-[#e7e7e7] [&>span]:flex [&>span]:items-center">
+          <div className="flex w-full flex-row items-center justify-between gap-[25px] text-[18px] text-glass-soft [&>span]:flex [&>span]:items-center">
             <span>
               {t('weather.widget.feels_like', { amount: temperature(weather.feels_like) })}
             </span>
