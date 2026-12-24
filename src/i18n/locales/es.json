@@ -16,6 +16,11 @@
   },
   "background": {
     "settings": {
+      "colour": {
+        "type": {
+          "title": "Estilo"
+        }
+      },
       "display": {
         "title": "Mostrar"
       },
@@ -36,6 +41,9 @@
         "title": "Efectos"
       },
       "photo_information": "Ver información de la foto",
+      "photo_pack": {
+        "refresh": "Recargar"
+      },
       "show_map": "Mostrar el mapa de la ubicación en la información de la foto si está disponible",
       "source": {
         "add_background": "Añadir fondo",
@@ -54,6 +62,9 @@
         "formats": "Formatos disponibles: {list}",
         "loop_video": "Vídeo en bucle",
         "mute_video": "Silenciar video",
+        "photo_api": {
+          "name": "Nombre"
+        },
         "quality": {
           "options": {
             "datasaver": "Ahorro de datos",
@@ -64,6 +75,11 @@
         },
         "remove": "Eliminar imagen",
         "select": "O seleccionar",
+        "sort": {
+          "options": {
+            "name_asc": "Alfabético (A-Z)"
+          }
+        },
         "title": "Fuente",
         "upload": "Subir"
       },
@@ -73,6 +89,7 @@
         "options": {
           "custom_colour": "Color/degradado personalizado",
           "custom_image": "Imagen personalizada",
+          "photo_pack": "Paquetes de fotos",
           "random_colour": "Color aleatorio",
           "random_gradient": "Degradado aleatorio"
         },
@@ -98,11 +115,50 @@
     "actions": {
       "add": "Añadir",
       "cancel": "Cancelar",
+      "close": "Cerrar",
       "confirm": "Confirmar",
       "edit": "Editar",
       "export": "Exportar",
       "import": "Importar",
       "reset": "Reiniciar"
+    },
+    "alt_text": {
+      "location": "Ubicación",
+      "preview": "Vista previa"
+    },
+    "appearance": {
+      "font": {
+        "style": {
+          "italic": "Cursiva",
+          "oblique": "Oblicua",
+          "title": "Estilo"
+        },
+        "title": "Fuente",
+        "weight": {
+          "bold": "Negrita",
+          "extra_light": "Extra fino",
+          "light": "Fino",
+          "medium": "Mediano",
+          "thin": "Delgado"
+        }
+      },
+      "title": "Apariencia"
+    },
+    "navigation": {
+      "back": "Atrás"
+    }
+  },
+  "countdown": {
+    "settings": {
+      "style": {
+        "options": {
+          "plain": "Texto"
+        },
+        "title": "Estilo"
+      },
+      "time": {
+        "title": "Tiempo"
+      }
     }
   },
   "date": {
@@ -121,6 +177,11 @@
     },
     "widget": {
       "week": "Semana"
+    }
+  },
+  "embed": {
+    "settings": {
+      "name": "Nombre"
     }
   },
   "greeting": {
@@ -146,6 +207,11 @@
       "halloween": "Feliz Halloween",
       "morning": "Buenos días",
       "newyear": "Feliz año nuevo"
+    }
+  },
+  "group": {
+    "settings": {
+      "description": "Descripción"
     }
   },
   "marketplace": {
@@ -218,8 +284,12 @@
   "quicklinks": {
     "settings": {
       "add_link": "Añadir un enlace",
+      "appearance": {
+        "title": "Apariencia"
+      },
       "description": "Ajustes adicionales para la visualización de enlaces rápidos y funciones",
       "empty": "Sin enlaces rápidos",
+      "links": "Enlaces",
       "open_new": "Abrir en una nueva pestaña",
       "style": {
         "options": {
@@ -260,6 +330,14 @@
     "widget": {
       "copy": "Copiar",
       "favourite": "Favorito",
+      "info": {
+        "source": {
+          "options": {
+            "custom": "Cita personalizada"
+          },
+          "title": "Fuente"
+        }
+      },
       "share": "Compartir",
       "unfavourite": "No favorito"
     }
@@ -267,7 +345,8 @@
   "quote_info": {
     "settings": {
       "image": "Mostrar la imagen del autor",
-      "link": "Enlace del autor"
+      "link": "Enlace del autor",
+      "quote": "Cita"
     }
   },
   "refresh": {
@@ -286,7 +365,8 @@
       "voice_search": "Búsqueda por voz"
     },
     "widget": {
-      "label": "Buscar"
+      "label": "Buscar",
+      "voice": "Búsqueda por voz"
     }
   },
   "settings": {
@@ -296,6 +376,9 @@
       },
       "resources_used": {
         "bg_images": "Imágenes de fondo sin conexión"
+      },
+      "social": {
+        "email": "Correo electrónico"
       },
       "support": {
         "donate": "Donar"
@@ -346,6 +429,9 @@
         "toast_duration": "Duración de la notificación",
         "widget_zoom": "Zoom del widget"
       },
+      "settings_font": {
+        "title": "Ajustes"
+      },
       "style": {
         "description": "Elige entre dos estilos, el antiguo (habilitado para usuarios anteriores a la versión 7.0) y nuestro elegante estilo moderno.",
         "options": {
@@ -374,7 +460,13 @@
     },
     "header": {
       "more_info": "Más información",
+      "preview": "Vista previa",
       "report_issue": "Informar del problema"
+    },
+    "keybinds": {
+      "actions": {
+        "search": "Buscar"
+      }
     },
     "language": {
       "quote": "Idioma de las citas",
@@ -384,8 +476,21 @@
       "title": "AVISO"
     }
   },
+  "setups": {
+    "share": {
+      "button": "Compartir",
+      "copy": "Copiar enlace",
+      "name": "Nombre"
+    },
+    "use": {
+      "changes": "Cambios"
+    }
+  },
   "share": {
-    "copy_link": "Copiar enlace"
+    "copy_link": "Copiar enlace",
+    "social": {
+      "email": "Correo electrónico"
+    }
   },
   "stats": {
     "settings": {
@@ -495,6 +600,9 @@
     "buttons": {
       "close": "Cerrar"
     },
+    "intro": {
+      "name_placeholder": "Nombre"
+    },
     "preview": {
       "continue": "Continuar con la configuración",
       "description": "Actualmente se encuentra en el modo de vista previa. La configuración se restablecerá al cerrar esta pestaña."
@@ -504,7 +612,16 @@
     }
   },
   "widgets": {
+    "editor": {
+      "automatic": "Automático"
+    },
     "settings": {
+      "filters": {
+        "all": "Todo",
+        "search_links": "Enlaces",
+        "text": "Texto",
+        "time_weather": "Tiempo"
+      },
       "hover": "Solo mostrar al pasar el cursor"
     }
   }

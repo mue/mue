@@ -17,6 +17,11 @@
   },
   "background": {
     "settings": {
+      "colour": {
+        "type": {
+          "title": "Stil"
+        }
+      },
       "display": {
         "title": "Anzeige"
       },
@@ -37,6 +42,9 @@
         "title": "Effekte"
       },
       "photo_information": "Foto-Informationen anzeigen",
+      "photo_pack": {
+        "refresh": "Neuladen"
+      },
       "show_map": "Standortkarte auf dem Foto anzeigen, falls verfügbar",
       "source": {
         "add_background": "Hintergrund hinzufügen",
@@ -65,6 +73,11 @@
         },
         "remove": "Bild entfernen",
         "select": "Auswählen",
+        "sort": {
+          "options": {
+            "name_asc": "Alphabetisch (A-Z)"
+          }
+        },
         "title": "Quelle",
         "upload": "Hochladen"
       },
@@ -74,9 +87,11 @@
         "options": {
           "custom_colour": "Benutzerdefinierte Farbe/Farbverlauf",
           "custom_image": "Benutzerdefiniertes Bild",
+          "photo_pack": "Fotopakete",
           "random_colour": "Zufällige Farben",
           "random_gradient": "Zufälliger Verlauf"
-        }
+        },
+        "title": "Typ"
       }
     },
     "widget": {
@@ -95,11 +110,46 @@
     "actions": {
       "add": "Hinzufügen",
       "cancel": "Abbrechen",
+      "close": "Schließen",
       "confirm": "Bestätigen",
       "edit": "Bearbeiten",
       "export": "Exportieren",
       "import": "Importieren",
+      "remove": "Entfernen",
       "reset": "Zurücksetzen"
+    },
+    "alt_text": {
+      "location": "Standort",
+      "preview": "Vorschau"
+    },
+    "appearance": {
+      "font": {
+        "style": {
+          "title": "Stil"
+        },
+        "title": "Schriftart",
+        "weight": {
+          "medium": "Mittel",
+          "thin": "Dünn"
+        }
+      },
+      "title": "Erscheinungsbild"
+    },
+    "navigation": {
+      "back": "Zurück"
+    }
+  },
+  "countdown": {
+    "settings": {
+      "date": {
+        "title": "Datum"
+      },
+      "style": {
+        "title": "Stil"
+      },
+      "time": {
+        "title": "Uhrzeit"
+      }
     }
   },
   "date": {
@@ -153,6 +203,11 @@
       "evening": "Guten Abend",
       "morning": "Guten Morgen",
       "newyear": "Frohes neues Jahr"
+    }
+  },
+  "group": {
+    "settings": {
+      "description": "Beschreibung"
     }
   },
   "marketplace": {
@@ -225,6 +280,9 @@
   "quicklinks": {
     "settings": {
       "add_link": "Link einfügen",
+      "appearance": {
+        "title": "Erscheinungsbild"
+      },
       "description": "Zusätzliche Einstellungen für die Anzeige von Schnellzugriffen und Funktionen",
       "empty": "Keine Schnellzugriffe",
       "open_new": "In neuen Tab öffnen",
@@ -266,6 +324,14 @@
     "widget": {
       "copy": "Kopieren",
       "favourite": "Favorit",
+      "info": {
+        "source": {
+          "options": {
+            "custom": "Benutzerdefiniertes Zitat"
+          },
+          "title": "Quelle"
+        }
+      },
       "share": "Teilen",
       "unfavourite": "Unfavorit"
     }
@@ -273,7 +339,8 @@
   "quote_info": {
     "settings": {
       "image": "Bild des Autors anzeigen",
-      "link": "Autor Link"
+      "link": "Autor Link",
+      "quote": "Zitat"
     }
   },
   "refresh": {
@@ -292,7 +359,8 @@
       "voice_search": "Sprachsuche"
     },
     "widget": {
-      "label": "Suche"
+      "label": "Suche",
+      "voice": "Sprachsuche"
     }
   },
   "settings": {
@@ -302,6 +370,9 @@
       },
       "resources_used": {
         "bg_images": "Offline Hintergrundbilder"
+      },
+      "social": {
+        "email": "E-Mail"
       },
       "support": {
         "donate": "Spenden"
@@ -359,6 +430,9 @@
         "toast_duration": "Toast Dauer",
         "widget_zoom": "Widget größe"
       },
+      "settings_font": {
+        "title": "Einstellungen"
+      },
       "style": {
         "description": "Wählen Sie zwischen zwei Stilen: Dem alten (aktiviert für Benutzer vor Version 7.0) und dem modernen Stil.",
         "options": {
@@ -387,7 +461,13 @@
     },
     "header": {
       "more_info": "Mehr Information",
+      "preview": "Vorschau",
       "report_issue": "Fehler Melden"
+    },
+    "keybinds": {
+      "actions": {
+        "search": "Suche"
+      }
     },
     "language": {
       "quote": "Zitat-Sprache",
@@ -397,8 +477,20 @@
       "title": "HINWEIS"
     }
   },
+  "setups": {
+    "share": {
+      "button": "Teilen",
+      "copy": "Link kopieren"
+    },
+    "use": {
+      "changes": "Änderungen"
+    }
+  },
   "share": {
-    "copy_link": "Link kopieren"
+    "copy_link": "Link kopieren",
+    "social": {
+      "email": "E-Mail"
+    }
   },
   "stats": {
     "settings": {
@@ -516,7 +608,15 @@
     }
   },
   "widgets": {
+    "editor": {
+      "automatic": "Automatisch"
+    },
     "settings": {
+      "added": "Hinzugefügt",
+      "filters": {
+        "all": "Alle",
+        "time_weather": "Uhrzeit"
+      },
       "hover": "Nur beim Hovern anzeigen"
     }
   }

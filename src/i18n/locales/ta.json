@@ -17,6 +17,11 @@
   },
   "background": {
     "settings": {
+      "colour": {
+        "type": {
+          "title": "சூல் தண்டு"
+        }
+      },
       "display": {
         "title": "காட்சி"
       },
@@ -38,12 +43,16 @@
         "title": "விளைவுகள்"
       },
       "photo_information": "புகைப்பட தகவல்களைக் காட்டு",
+      "photo_pack": {
+        "refresh": "புதுப்பிப்பு"
+      },
       "show_map": "கிடைத்தால் புகைப்படத் தகவல்களில் இருப்பிட வரைபடத்தைக் காட்டு",
       "source": {
         "add_background": "பின்னணியைச் சேர்க்கவும்",
         "add_colour": "வண்ணத்தைச் சேர்க்கவும்",
         "add_url": "முகவரி ஐச் சேர்க்கவும்",
         "api": {
+          "label": "பநிஇ",
           "title": "பின்னணி பநிஇ"
         },
         "custom": {
@@ -56,6 +65,9 @@
         "formats": "கிடைக்கக்கூடிய வடிவங்கள்: {list}",
         "loop_video": "லூப் வீடியோ",
         "mute_video": "முடக்கு வீடியோ",
+        "photo_api": {
+          "name": "பெயர்"
+        },
         "quality": {
           "options": {
             "datasaver": "தரவு சேமிப்பாளர்",
@@ -67,6 +79,11 @@
         },
         "remove": "படத்தை அகற்று",
         "select": "அல்லது தேர்ந்தெடுக்கவும்",
+        "sort": {
+          "options": {
+            "name_asc": "அகரவரிசை (A-Z)"
+          }
+        },
         "title": "மூலம்",
         "upload": "பதிவேற்றும்"
       },
@@ -76,6 +93,7 @@
         "options": {
           "custom_colour": "தனிப்பயன் நிறம்/சாய்வு",
           "custom_image": "தனிப்பயன் படம்",
+          "photo_pack": "புகைப்பட பொதிகள்",
           "random_colour": "சீரற்ற நிறம்",
           "random_gradient": "சீரற்ற சாய்வு"
         },
@@ -101,11 +119,56 @@
     "actions": {
       "add": "கூட்டு",
       "cancel": "ரத்துசெய்",
+      "close": "மூடு",
       "confirm": "உறுதிப்படுத்தவும்",
       "edit": "தொகு",
       "export": "ஏற்றுமதி",
       "import": "இறக்குமதி",
+      "remove": "அகற்று",
       "reset": "மீட்டமை"
+    },
+    "alt_text": {
+      "location": "இடம்",
+      "preview": "முன்னோட்டம்"
+    },
+    "appearance": {
+      "font": {
+        "style": {
+          "italic": "சாய்வு",
+          "normal": "சாதாரண",
+          "oblique": "சாய்வான",
+          "title": "சூல் தண்டு"
+        },
+        "title": "எழுத்துரு",
+        "weight": {
+          "bold": "தடிமான",
+          "extra_light": "கூடுதல் ஒளி",
+          "light": "ஒளி",
+          "medium": "சராசரி",
+          "normal": "சாதாரண",
+          "thin": "மெல்லிய"
+        }
+      },
+      "title": "தோற்றம்"
+    },
+    "navigation": {
+      "back": "பின்"
+    }
+  },
+  "countdown": {
+    "settings": {
+      "date": {
+        "title": "திகதி"
+      },
+      "style": {
+        "options": {
+          "plain": "உரை"
+        },
+        "title": "சூல் தண்டு"
+      },
+      "time": {
+        "title": "நேரம்"
+      }
     }
   },
   "date": {
@@ -135,6 +198,11 @@
     },
     "widget": {
       "week": "வாரம்"
+    }
+  },
+  "embed": {
+    "settings": {
+      "name": "பெயர்"
     }
   },
   "greeting": {
@@ -169,6 +237,14 @@
       "halloween": "இனிய ஆலோவீன்",
       "morning": "காலை வணக்கம்",
       "newyear": "புத்தாண்டு வாழ்த்துக்கள்"
+    }
+  },
+  "group": {
+    "settings": {
+      "background": {
+        "none": "எதுவுமில்லை"
+      },
+      "description": "விவரம்"
     }
   },
   "marketplace": {
@@ -235,14 +311,22 @@
       "title": "குறிப்புகள்"
     },
     "widget": {
+      "pin": "முள்",
       "placeholder": "இங்கே தட்டச்சு செய்க"
     }
   },
   "quicklinks": {
     "settings": {
       "add_link": "இணைப்பைச் சேர்க்கவும்",
+      "appearance": {
+        "title": "தோற்றம்"
+      },
       "description": "விரைவான இணைப்புகள் காட்சி மற்றும் செயல்பாடுகளுக்கான கூடுதல் அமைப்புகள்",
       "empty": "விரைவான இணைப்புகள் இல்லை",
+      "grid": {
+        "auto": "தானி"
+      },
+      "links": "இணைப்புகள்",
       "open_new": "புதிய தாவலில் திறக்கவும்",
       "style": {
         "options": {
@@ -286,6 +370,14 @@
     "widget": {
       "copy": "நகலெடு",
       "favourite": "பிடித்த",
+      "info": {
+        "source": {
+          "options": {
+            "custom": "தனிப்பயன் மேற்கோள்"
+          },
+          "title": "மூலம்"
+        }
+      },
       "share": "பங்கு",
       "unfavourite": "விடுதலை"
     }
@@ -293,7 +385,8 @@
   "quote_info": {
     "settings": {
       "image": "ஆசிரியரின் படத்தைக் காட்டு",
-      "link": "ஆசிரியர் இணைப்பு"
+      "link": "ஆசிரியர் இணைப்பு",
+      "quote": "மேற்கோள்"
     }
   },
   "refresh": {
@@ -312,7 +405,8 @@
       "voice_search": "குரல் தேடல்"
     },
     "widget": {
-      "label": "தேடல்"
+      "label": "தேடல்",
+      "voice": "குரல் தேடல்"
     }
   },
   "settings": {
@@ -322,6 +416,9 @@
       },
       "resources_used": {
         "bg_images": "இணைப்பில்லாத பின்னணி படங்கள்"
+      },
+      "social": {
+        "email": "மின்னஞ்சல்"
       },
       "support": {
         "donate": "நன்கொடை"
@@ -384,6 +481,9 @@
         "toast_duration": "சிற்றுண்டி காலம்",
         "widget_zoom": "விட்செட் சூம்"
       },
+      "settings_font": {
+        "title": "அமைப்புகள்"
+      },
       "style": {
         "description": "மரபு (7.0 க்கு முந்தைய பயனர்களுக்கு இயக்கப்பட்டது) மற்றும் எங்கள் மென்மையாய் நவீன ச்டைலிங் ஆகியவற்றுக்கு இடையே தேர்வு செய்யவும்.",
         "options": {
@@ -413,7 +513,13 @@
     },
     "header": {
       "more_info": "மேலும் செய்தி",
+      "preview": "முன்னோட்டம்",
       "report_issue": "சிக்கல் அறிக்கை"
+    },
+    "keybinds": {
+      "actions": {
+        "search": "தேடல்"
+      }
     },
     "language": {
       "quote": "மேற்கோள் மொழி",
@@ -423,8 +529,21 @@
       "title": "அறிவிப்பு"
     }
   },
+  "setups": {
+    "share": {
+      "button": "பங்கு",
+      "copy": "இணைப்பை நகலெடுக்கவும்",
+      "name": "பெயர்"
+    },
+    "use": {
+      "changes": "மாற்றங்கள்"
+    }
+  },
   "share": {
-    "copy_link": "இணைப்பை நகலெடுக்கவும்"
+    "copy_link": "இணைப்பை நகலெடுக்கவும்",
+    "social": {
+      "email": "மின்னஞ்சல்"
+    }
   },
   "stats": {
     "settings": {
@@ -440,6 +559,11 @@
         "quicklinks_added": "குயிக்லிங்க்ச் சேர்க்கப்பட்டது",
         "quotes_favourited": "மேற்கோள்கள் சாதகமானவை",
         "tabs_opened": "தாவல்கள் திறக்கப்பட்டன"
+      },
+      "range": {
+        "options": {
+          "month": "மாதம்"
+        }
       },
       "title": "புள்ளிவிவரங்கள்"
     }
@@ -547,6 +671,9 @@
     "buttons": {
       "close": "மூடு"
     },
+    "intro": {
+      "name_placeholder": "பெயர்"
+    },
     "preview": {
       "continue": "அமைவு தொடரவும்",
       "description": "நீங்கள் தற்போது முன்னோட்ட பயன்முறையில் இருக்கிறீர்கள். இந்த தாவலை மூடுவதற்கு அமைப்புகள் மீட்டமைக்கப்படும்."
@@ -556,7 +683,17 @@
     }
   },
   "widgets": {
+    "editor": {
+      "automatic": "தானியங்கி"
+    },
     "settings": {
+      "added": "சேர்க்கப்பட்டது",
+      "filters": {
+        "all": "அனைத்தும்",
+        "search_links": "இணைப்புகள்",
+        "text": "உரை",
+        "time_weather": "நேரம்"
+      },
       "hover": "ஓவரில் மட்டுமே காண்பி"
     }
   }

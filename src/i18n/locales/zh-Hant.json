@@ -17,6 +17,20 @@
     }
   },
   "background": {
+    "settings": {
+      "photo_pack": {
+        "refresh": "重新整理"
+      },
+      "source": {
+        "photo_api": {
+          "name": "名稱"
+        },
+        "title": "來源"
+      },
+      "type": {
+        "title": "類型"
+      }
+    },
     "widget": {
       "camera": "相機",
       "category": "類別",
@@ -36,6 +50,19 @@
     "actions": {
       "add": "增加",
       "confirm": "確認"
+    },
+    "alt_text": {
+      "location": "地點"
+    }
+  },
+  "countdown": {
+    "settings": {
+      "date": {
+        "title": "日期"
+      },
+      "time": {
+        "title": "時間"
+      }
     }
   },
   "date": {
@@ -53,6 +80,11 @@
     },
     "widget": {
       "week": "週"
+    }
+  },
+  "embed": {
+    "settings": {
+      "name": "名稱"
     }
   },
   "greeting": {
@@ -81,6 +113,7 @@
       "title": "筆記"
     },
     "widget": {
+      "pin": "釘選",
       "placeholder": "在此輸入"
     }
   },
@@ -98,6 +131,11 @@
     "widget": {
       "copy": "複製",
       "favourite": "收藏",
+      "info": {
+        "source": {
+          "title": "來源"
+        }
+      },
       "share": "分享",
       "unfavourite": "取消收藏"
     }
@@ -113,6 +151,11 @@
     }
   },
   "settings": {
+    "appearance": {
+      "settings_font": {
+        "title": "設定"
+      }
+    },
     "controls": {
       "additional_settings": "附加設定",
       "enabled": "已啟用"
@@ -121,8 +164,19 @@
       "more_info": "更多資訊",
       "report_issue": "報告問題"
     },
+    "keybinds": {
+      "actions": {
+        "search": "搜尋"
+      }
+    },
     "reminder": {
       "title": "注意"
+    }
+  },
+  "setups": {
+    "share": {
+      "button": "分享",
+      "name": "名稱"
     }
   },
   "time": {
@@ -167,10 +221,30 @@
     }
   },
   "weather": {
+    "settings": {
+      "extra_info": {
+        "title": "額外資訊"
+      },
+      "location": {
+        "title": "地點"
+      }
+    },
     "widget": {
       "extra_information": "額外資訊",
       "feels_like": "感覺像 {amount}",
       "not_found": "找不到"
+    }
+  },
+  "welcome": {
+    "intro": {
+      "name_placeholder": "名稱"
+    }
+  },
+  "widgets": {
+    "settings": {
+      "filters": {
+        "time_weather": "時間"
+      }
     }
   }
 }

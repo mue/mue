@@ -17,6 +17,11 @@
   },
   "background": {
     "settings": {
+      "colour": {
+        "type": {
+          "title": "Stilius"
+        }
+      },
       "display": {
         "title": "Rodymas"
       },
@@ -38,6 +43,9 @@
         "title": "Efektai"
       },
       "photo_information": "Rodyti nuotraukos informaciją",
+      "photo_pack": {
+        "refresh": "Atnaujinti"
+      },
       "show_map": "Rodyti vietos žemėlapį nuotraukos informacijoje, jei įmanoma",
       "source": {
         "add_background": "Pridėti foną",
@@ -56,6 +64,9 @@
         "formats": "Galimi formatai: {list}",
         "loop_video": "Kartoti vaizdo įrašą",
         "mute_video": "Nutildyti vaizdo įrašą",
+        "photo_api": {
+          "name": "Pavadinimas"
+        },
         "quality": {
           "options": {
             "datasaver": "Duomenų taupymas",
@@ -67,6 +78,11 @@
         },
         "remove": "Pašalinti paveikslėlį",
         "select": "Arba pasirinkite",
+        "sort": {
+          "options": {
+            "name_asc": "Abėcėlės tvarka (A-Ž)"
+          }
+        },
         "title": "Šaltinis",
         "upload": "Įkelti"
       },
@@ -76,6 +92,7 @@
         "options": {
           "custom_colour": "Pasirinktinė spalva/gradientas",
           "custom_image": "Pasirinktinis paveikslėlis",
+          "photo_pack": "Nuotraukų rinkiniai",
           "random_colour": "Atsitiktinė spalva",
           "random_gradient": "Atsitiktinis gradientas"
         },
@@ -101,11 +118,56 @@
     "actions": {
       "add": "Pridėti",
       "cancel": "Atšaukti",
+      "close": "Uždaryti",
       "confirm": "Patvirtinti",
       "edit": "Redaguoti",
       "export": "Eksportuoti",
       "import": "Importuoti",
+      "remove": "Pašalinti",
       "reset": "Atstatyti"
+    },
+    "alt_text": {
+      "location": "Vieta",
+      "preview": "Peržiūra"
+    },
+    "appearance": {
+      "font": {
+        "style": {
+          "italic": "Kursyvas",
+          "normal": "Normalus",
+          "oblique": "Pasviręs",
+          "title": "Stilius"
+        },
+        "title": "Šriftas",
+        "weight": {
+          "bold": "Paryškintas",
+          "extra_light": "Itin lengvas",
+          "light": "Lengvas",
+          "medium": "Vidutinis",
+          "normal": "Normalus",
+          "thin": "Plonas"
+        }
+      },
+      "title": "Išvaizda"
+    },
+    "navigation": {
+      "back": "Atgal"
+    }
+  },
+  "countdown": {
+    "settings": {
+      "date": {
+        "title": "Data"
+      },
+      "style": {
+        "options": {
+          "plain": "Tekstas"
+        },
+        "title": "Stilius"
+      },
+      "time": {
+        "title": "Laikas"
+      }
     }
   },
   "date": {
@@ -135,6 +197,11 @@
     },
     "widget": {
       "week": "Savaitė"
+    }
+  },
+  "embed": {
+    "settings": {
+      "name": "Pavadinimas"
     }
   },
   "greeting": {
@@ -169,6 +236,14 @@
       "halloween": "Linksmojo Helovino",
       "morning": "Labas rytas",
       "newyear": "Laimingų Naujųjų metų"
+    }
+  },
+  "group": {
+    "settings": {
+      "background": {
+        "none": "Nėra"
+      },
+      "description": "Aprašymas"
     }
   },
   "marketplace": {
@@ -235,14 +310,22 @@
       "title": "Užrašai"
     },
     "widget": {
+      "pin": "Prisegti",
       "placeholder": "Rašykite čia"
     }
   },
   "quicklinks": {
     "settings": {
       "add_link": "Pridėti nuorodą",
+      "appearance": {
+        "title": "Išvaizda"
+      },
       "description": "Papildomi greitųjų nuorodų rodymo ir funkcijų nustatymai",
       "empty": "Nėra greitųjų nuorodų",
+      "grid": {
+        "auto": "Automatiškai"
+      },
+      "links": "Nuorodos",
       "open_new": "Atidaryti naujame skirtuke",
       "style": {
         "options": {
@@ -284,6 +367,14 @@
     "widget": {
       "copy": "Kopijuoti",
       "favourite": "Įtraukti į mėgstamus",
+      "info": {
+        "source": {
+          "options": {
+            "custom": "Pasirinktinė citata"
+          },
+          "title": "Šaltinis"
+        }
+      },
       "share": "Dalintis",
       "unfavourite": "Pašalinti iš mėgstamų"
     }
@@ -291,7 +382,8 @@
   "quote_info": {
     "settings": {
       "image": "Rodyti autoriaus nuotrauką",
-      "link": "Autoriaus nuoroda"
+      "link": "Autoriaus nuoroda",
+      "quote": "Citata"
     }
   },
   "refresh": {
@@ -310,7 +402,8 @@
       "voice_search": "Paieška balsu"
     },
     "widget": {
-      "label": "Ieškoti"
+      "label": "Ieškoti",
+      "voice": "Paieška balsu"
     }
   },
   "settings": {
@@ -320,6 +413,9 @@
       },
       "resources_used": {
         "bg_images": "Autonominiai fono paveikslėliai"
+      },
+      "social": {
+        "email": "El. paštas"
       },
       "support": {
         "donate": "Paaukoti"
@@ -382,6 +478,9 @@
         "toast_duration": "Pranešimų trukmė",
         "widget_zoom": "Valdiklių mastelis"
       },
+      "settings_font": {
+        "title": "Nustatymai"
+      },
       "style": {
         "description": "Pasirinkite vieną iš dviejų stilių: senąjį (įjungtas naudotojams iki 7.0 versijos) arba mūsų dailų modernų stilių.",
         "options": {
@@ -411,7 +510,13 @@
     },
     "header": {
       "more_info": "Daugiau informacijos",
+      "preview": "Peržiūra",
       "report_issue": "Pranešti apie problemą"
+    },
+    "keybinds": {
+      "actions": {
+        "search": "Ieškoti"
+      }
     },
     "language": {
       "quote": "Citatų kalba",
@@ -421,8 +526,21 @@
       "title": "PASTABA"
     }
   },
+  "setups": {
+    "share": {
+      "button": "Dalintis",
+      "copy": "Kopijuoti nuorodą",
+      "name": "Pavadinimas"
+    },
+    "use": {
+      "changes": "Pakeitimai"
+    }
+  },
   "share": {
-    "copy_link": "Kopijuoti nuorodą"
+    "copy_link": "Kopijuoti nuorodą",
+    "social": {
+      "email": "El. paštas"
+    }
   },
   "stats": {
     "settings": {
@@ -438,6 +556,11 @@
         "quicklinks_added": "Pridėta greitųjų nuorodų",
         "quotes_favourited": "Pamėgta citatų",
         "tabs_opened": "Atidaryta skirtukų"
+      },
+      "range": {
+        "options": {
+          "month": "Mėnuo"
+        }
       },
       "title": "Statistika"
     }
@@ -545,6 +668,9 @@
     "buttons": {
       "close": "Uždaryti"
     },
+    "intro": {
+      "name_placeholder": "Pavadinimas"
+    },
     "preview": {
       "continue": "Tęsti sąranką",
       "description": "Šiuo metu esate peržiūros režime. Uždarius šį skirtuką, nustatymai bus atstatyti."
@@ -554,7 +680,17 @@
     }
   },
   "widgets": {
+    "editor": {
+      "automatic": "Automatiškai"
+    },
     "settings": {
+      "added": "Pridėta",
+      "filters": {
+        "all": "Visi",
+        "search_links": "Nuorodos",
+        "text": "Tekstas",
+        "time_weather": "Laikas"
+      },
       "hover": "Rodyti tik užvedus pelę"
     }
   }

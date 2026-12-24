@@ -18,6 +18,11 @@
   },
   "background": {
     "settings": {
+      "colour": {
+        "type": {
+          "title": "স্টাইল"
+        }
+      },
       "display": {
         "title": "প্রদর্শন"
       },
@@ -37,6 +42,9 @@
         "title": "প্রভাব"
       },
       "photo_information": "ছবির তথ্য দেখান",
+      "photo_pack": {
+        "refresh": "রিফ্রেশ"
+      },
       "show_map": "উপলব্ধ থাকলে ছবির তথ্যে অবস্থান মানচিত্র দেখান",
       "source": {
         "add_background": "পটভূমি যোগ করুন",
@@ -55,6 +63,9 @@
         "formats": "উপলব্ধ ফরম্যাট: {list}",
         "loop_video": "ভিডিও পুনরায় চালান",
         "mute_video": "ভিডিও নিঃশব্দ করুন",
+        "photo_api": {
+          "name": "নাম"
+        },
         "quality": {
           "options": {
             "datasaver": "ডেটা সাশ্রয়",
@@ -102,11 +113,39 @@
       "cancel": "বাতিল করুন",
       "confirm": "নিশ্চিত করুন",
       "edit": "সম্পাদনা করুন"
+    },
+    "alt_text": {
+      "location": "অবস্থান"
+    },
+    "appearance": {
+      "font": {
+        "style": {
+          "title": "স্টাইল"
+        }
+      }
+    }
+  },
+  "countdown": {
+    "settings": {
+      "style": {
+        "options": {
+          "plain": "পাঠ্য"
+        },
+        "title": "স্টাইল"
+      },
+      "time": {
+        "title": "সময়"
+      }
     }
   },
   "date": {
     "widget": {
       "week": "সপ্তাহ"
+    }
+  },
+  "embed": {
+    "settings": {
+      "name": "নাম"
     }
   },
   "greeting": {
@@ -166,6 +205,7 @@
       "title": "মন্তব্য"
     },
     "widget": {
+      "pin": "পিন",
       "placeholder": "এখানে লিখুন"
     }
   },
@@ -206,6 +246,11 @@
     "widget": {
       "copy": "কপি করুন",
       "favourite": "প্রিয়",
+      "info": {
+        "source": {
+          "title": "উৎস"
+        }
+      },
       "share": "শেয়ার করুন",
       "unfavourite": "অপছন্দ"
     }
@@ -252,6 +297,14 @@
         "title": "টাইম জোন"
       }
     },
+    "appearance": {
+      "settings_font": {
+        "title": "সেটিংস"
+      },
+      "style": {
+        "title": "স্টাইল"
+      }
+    },
     "controls": {
       "additional_settings": "অতিরিক্ত সেটিংস",
       "enabled": "সক্রিয়"
@@ -260,8 +313,19 @@
       "more_info": "আরও তথ্য",
       "report_issue": "সমস্যা দাখিল করুন"
     },
+    "keybinds": {
+      "actions": {
+        "search": "অনুসন্ধান করুন"
+      }
+    },
     "reminder": {
       "title": "নোটিশ"
+    }
+  },
+  "setups": {
+    "share": {
+      "button": "শেয়ার করুন",
+      "name": "নাম"
     }
   },
   "stats": {
@@ -361,6 +425,22 @@
       "extra_information": "অতিরিক্ত তথ্য",
       "feels_like": "মনে হচ্ছে {amount}",
       "not_found": "পাওয়া যায়নি"
+    }
+  },
+  "welcome": {
+    "intro": {
+      "name_placeholder": "নাম"
+    }
+  },
+  "widgets": {
+    "editor": {
+      "automatic": "স্বয়ংক্রিয়"
+    },
+    "settings": {
+      "filters": {
+        "text": "পাঠ্য",
+        "time_weather": "সময়"
+      }
     }
   }
 }

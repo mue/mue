@@ -38,6 +38,9 @@
         "title": "Effets"
       },
       "photo_information": "Afficher les informations de la photo",
+      "photo_pack": {
+        "refresh": "Rafraîchir"
+      },
       "show_map": "Afficher la carte de localisation sur les informations de la photo si disponible",
       "source": {
         "add_background": "Ajouter un fond d'écran",
@@ -56,6 +59,9 @@
         "formats": "Formats disponibles : {list}",
         "loop_video": "Vidéo en boucle",
         "mute_video": "Muet",
+        "photo_api": {
+          "name": "Nom"
+        },
         "quality": {
           "options": {
             "datasaver": "Économiseur de données",
@@ -66,6 +72,11 @@
         },
         "remove": "Supprimer l'image",
         "select": "Ou sélectionnez",
+        "sort": {
+          "options": {
+            "name_asc": "Alphabétique (A-Z)"
+          }
+        },
         "upload": "Télécharger"
       },
       "title": "Fond d'écran",
@@ -74,6 +85,7 @@
         "options": {
           "custom_colour": "Couleur/dégradé personnalisé",
           "custom_image": "Image personnalisée",
+          "photo_pack": "Packs de photos",
           "random_colour": "Couleur aléatoire",
           "random_gradient": "Dégradé aléatoire"
         }
@@ -97,11 +109,48 @@
     "actions": {
       "add": "Ajouter",
       "cancel": "Annuler",
+      "close": "Fermer",
       "confirm": "Confirmer",
       "edit": "Éditer",
       "export": "Exporter",
       "import": "Importer",
+      "remove": "Supprimer",
       "reset": "Réinitialiser"
+    },
+    "alt_text": {
+      "location": "Emplacement",
+      "preview": "Aperçu"
+    },
+    "appearance": {
+      "font": {
+        "style": {
+          "italic": "Italique"
+        },
+        "title": "Police",
+        "weight": {
+          "bold": "Gras",
+          "extra_light": "Extra léger",
+          "light": "Léger",
+          "medium": "Moyen",
+          "thin": "Fin"
+        }
+      },
+      "title": "Apparence"
+    },
+    "navigation": {
+      "back": "Retour"
+    }
+  },
+  "countdown": {
+    "settings": {
+      "style": {
+        "options": {
+          "plain": "Texte"
+        }
+      },
+      "time": {
+        "title": "Heure"
+      }
     }
   },
   "date": {
@@ -129,6 +178,11 @@
     },
     "widget": {
       "week": "Semaine"
+    }
+  },
+  "embed": {
+    "settings": {
+      "name": "Nom"
     }
   },
   "greeting": {
@@ -163,6 +217,13 @@
       "halloween": "Joyeux Halloween",
       "morning": "Bonjour",
       "newyear": "Bonne année"
+    }
+  },
+  "group": {
+    "settings": {
+      "background": {
+        "none": "Aucun"
+      }
     }
   },
   "marketplace": {
@@ -223,14 +284,19 @@
   },
   "notes": {
     "widget": {
+      "pin": "Épingler",
       "placeholder": "Tapez ici"
     }
   },
   "quicklinks": {
     "settings": {
       "add_link": "Ajouter un lien",
+      "appearance": {
+        "title": "Apparence"
+      },
       "description": "Paramètres supplémentaires pour l'affichage et les fonctions des liens rapides",
       "empty": "Aucun lien rapide",
+      "links": "Liens",
       "open_new": "Ouvrir dans un nouvel onglet",
       "style": {
         "options": {
@@ -272,6 +338,13 @@
     "widget": {
       "copy": "Copier",
       "favourite": "Favori",
+      "info": {
+        "source": {
+          "options": {
+            "custom": "Citation personnalisée"
+          }
+        }
+      },
       "share": "Partager",
       "unfavourite": "Défavorisé"
     }
@@ -279,7 +352,8 @@
   "quote_info": {
     "settings": {
       "image": "Afficher l'image de l'auteur",
-      "link": "Lien de l'auteur"
+      "link": "Lien de l'auteur",
+      "quote": "Citation"
     }
   },
   "refresh": {
@@ -295,7 +369,8 @@
       "voice_search": "Recherche vocale"
     },
     "widget": {
-      "label": "Rechercher"
+      "label": "Rechercher",
+      "voice": "Recherche vocale"
     }
   },
   "settings": {
@@ -305,6 +380,9 @@
       },
       "resources_used": {
         "bg_images": "Images de fond hors ligne"
+      },
+      "social": {
+        "email": "E-mail"
       },
       "support": {
         "donate": "Faire un don"
@@ -365,6 +443,9 @@
         "toast_duration": "Durée des notifications",
         "widget_zoom": "Zoom des widgets"
       },
+      "settings_font": {
+        "title": "Paramètres"
+      },
       "style": {
         "description": "Choisissez entre les deux styles, hérité (activé pour les utilisateurs antérieurs à la version 7.0) et notre style moderne et élégant.",
         "options": {
@@ -393,7 +474,13 @@
     },
     "header": {
       "more_info": "Plus d'informations",
+      "preview": "Aperçu",
       "report_issue": "Signaler un problème"
+    },
+    "keybinds": {
+      "actions": {
+        "search": "Rechercher"
+      }
     },
     "language": {
       "quote": "Langue des citations",
@@ -403,8 +490,21 @@
       "title": "AVIS"
     }
   },
+  "setups": {
+    "share": {
+      "button": "Partager",
+      "copy": "Copier le lien",
+      "name": "Nom"
+    },
+    "use": {
+      "changes": "Modifications"
+    }
+  },
   "share": {
-    "copy_link": "Copier le lien"
+    "copy_link": "Copier le lien",
+    "social": {
+      "email": "E-mail"
+    }
   },
   "stats": {
     "settings": {
@@ -420,6 +520,11 @@
         "quicklinks_added": "Liens rapides ajoutés",
         "quotes_favourited": "Citations ajoutées aux favoris",
         "tabs_opened": "Onglets ouverts"
+      },
+      "range": {
+        "options": {
+          "month": "Mois"
+        }
       },
       "title": "Statistiques"
     }
@@ -518,6 +623,9 @@
     "buttons": {
       "close": "Fermer"
     },
+    "intro": {
+      "name_placeholder": "Nom"
+    },
     "preview": {
       "continue": "Continuer la configuration",
       "description": "Vous êtes actuellement en mode aperçu. Les paramètres seront réinitialisés à la fermeture de cet onglet."
@@ -527,7 +635,17 @@
     }
   },
   "widgets": {
+    "editor": {
+      "automatic": "Automatique"
+    },
     "settings": {
+      "added": "Ajouté",
+      "filters": {
+        "all": "Tout",
+        "search_links": "Liens",
+        "text": "Texte",
+        "time_weather": "Heure"
+      },
       "hover": "Afficher uniquement au survol"
     }
   }

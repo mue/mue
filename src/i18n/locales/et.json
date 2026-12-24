@@ -17,6 +17,11 @@
   },
   "background": {
     "settings": {
+      "colour": {
+        "type": {
+          "title": "Stiil"
+        }
+      },
       "display": {
         "title": "Kuva"
       },
@@ -38,6 +43,9 @@
         "title": "Efektid"
       },
       "photo_information": "Näita foto teavet",
+      "photo_pack": {
+        "refresh": "Värskenda"
+      },
       "show_map": "Näita asukoha kaarti foto teabes, kui saadaval",
       "source": {
         "add_background": "Lisa taust",
@@ -56,6 +64,9 @@
         "formats": "Saadaolevad formaadid: {list}",
         "loop_video": "Korda videot",
         "mute_video": "Vaigista video",
+        "photo_api": {
+          "name": "Nimi"
+        },
         "quality": {
           "options": {
             "datasaver": "Andmesäästja",
@@ -67,6 +78,11 @@
         },
         "remove": "Eemalda pilt",
         "select": "Või vali",
+        "sort": {
+          "options": {
+            "name_asc": "Tähestikuline (A-Z)"
+          }
+        },
         "title": "Allikas",
         "upload": "Lae üles"
       },
@@ -76,6 +92,7 @@
         "options": {
           "custom_colour": "Kohandatud värv/gradient",
           "custom_image": "Kohandatud pilt",
+          "photo_pack": "Fotokomplektid",
           "random_colour": "Juhuslik värv",
           "random_gradient": "Juhuslik gradient"
         },
@@ -101,11 +118,55 @@
     "actions": {
       "add": "Lisa",
       "cancel": "Tühista",
+      "close": "Sulge",
       "confirm": "Kinnita",
       "edit": "Muuda",
       "export": "Ekspordi",
       "import": "Impordi",
+      "remove": "Eemalda",
       "reset": "Lähtesta"
+    },
+    "alt_text": {
+      "location": "Asukoht",
+      "preview": "Eelvaade"
+    },
+    "appearance": {
+      "font": {
+        "style": {
+          "italic": "Kursiiv",
+          "normal": "Tavaline",
+          "oblique": "Kaldkiri",
+          "title": "Stiil"
+        },
+        "weight": {
+          "bold": "Paks",
+          "extra_light": "Eriti kerge",
+          "light": "Kerge",
+          "medium": "Keskmine",
+          "normal": "Tavaline",
+          "thin": "Õhuke"
+        }
+      },
+      "title": "Välimus"
+    },
+    "navigation": {
+      "back": "Tagasi"
+    }
+  },
+  "countdown": {
+    "settings": {
+      "date": {
+        "title": "Kuupäev"
+      },
+      "style": {
+        "options": {
+          "plain": "Tekst"
+        },
+        "title": "Stiil"
+      },
+      "time": {
+        "title": "Aeg"
+      }
     }
   },
   "date": {
@@ -135,6 +196,11 @@
     },
     "widget": {
       "week": "Nädal"
+    }
+  },
+  "embed": {
+    "settings": {
+      "name": "Nimi"
     }
   },
   "greeting": {
@@ -169,6 +235,14 @@
       "halloween": "Head halloweeni",
       "morning": "Tere hommikust",
       "newyear": "Head uut aastat"
+    }
+  },
+  "group": {
+    "settings": {
+      "background": {
+        "none": "Puudub"
+      },
+      "description": "Kirjeldus"
     }
   },
   "marketplace": {
@@ -235,14 +309,22 @@
       "title": "Märkmed"
     },
     "widget": {
+      "pin": "Kinnita",
       "placeholder": "Kirjuta siia"
     }
   },
   "quicklinks": {
     "settings": {
       "add_link": "Lisa link",
+      "appearance": {
+        "title": "Välimus"
+      },
       "description": "Lisaseaded kiirlinkide kuvamiseks ja funktsioonideks",
       "empty": "Kiirlinke pole",
+      "grid": {
+        "auto": "Automaatne"
+      },
+      "links": "Lingid",
       "open_new": "Ava uues vahekaardis",
       "style": {
         "options": {
@@ -284,6 +366,14 @@
     "widget": {
       "copy": "Kopeeri",
       "favourite": "Lisa lemmikuks",
+      "info": {
+        "source": {
+          "options": {
+            "custom": "Kohandatud tsitaat"
+          },
+          "title": "Allikas"
+        }
+      },
       "share": "Jaga",
       "unfavourite": "Eemalda lemmikutest"
     }
@@ -291,7 +381,8 @@
   "quote_info": {
     "settings": {
       "image": "Näita autori pilti",
-      "link": "Autori link"
+      "link": "Autori link",
+      "quote": "Tsitaat"
     }
   },
   "refresh": {
@@ -310,7 +401,8 @@
       "voice_search": "Häälega otsing"
     },
     "widget": {
-      "label": "Otsi"
+      "label": "Otsi",
+      "voice": "Häälega otsing"
     }
   },
   "settings": {
@@ -320,6 +412,9 @@
       },
       "resources_used": {
         "bg_images": "Võrguühenduseta taustapildid"
+      },
+      "social": {
+        "email": "E-post"
       },
       "support": {
         "donate": "Anneta"
@@ -382,6 +477,9 @@
         "toast_duration": "Teate kestus",
         "widget_zoom": "Vidina suum"
       },
+      "settings_font": {
+        "title": "Seaded"
+      },
       "style": {
         "description": "Vali kahe stiili vahel: pärand (lubatud enne 7.0 versiooni kasutajatele) ja meie uus moodne kujundus.",
         "options": {
@@ -411,7 +509,13 @@
     },
     "header": {
       "more_info": "Lisateave",
+      "preview": "Eelvaade",
       "report_issue": "Teata probleemist"
+    },
+    "keybinds": {
+      "actions": {
+        "search": "Otsi"
+      }
     },
     "language": {
       "quote": "Tsitaadi keel",
@@ -421,8 +525,21 @@
       "title": "MÄRKUS"
     }
   },
+  "setups": {
+    "share": {
+      "button": "Jaga",
+      "copy": "Kopeeri link",
+      "name": "Nimi"
+    },
+    "use": {
+      "changes": "Muudatused"
+    }
+  },
   "share": {
-    "copy_link": "Kopeeri link"
+    "copy_link": "Kopeeri link",
+    "social": {
+      "email": "E-post"
+    }
   },
   "stats": {
     "settings": {
@@ -438,6 +555,11 @@
         "quicklinks_added": "Lisatud kiirlingid",
         "quotes_favourited": "Lemmikutesse lisatud tsitaadid",
         "tabs_opened": "Avatud vahekaardid"
+      },
+      "range": {
+        "options": {
+          "month": "Kuu"
+        }
       },
       "title": "Statistika"
     }
@@ -540,6 +662,9 @@
     "buttons": {
       "close": "Sulge"
     },
+    "intro": {
+      "name_placeholder": "Nimi"
+    },
     "preview": {
       "continue": "Jätka seadistamist",
       "description": "Oled praegu eelvaaterežiimis. Seaded lähtestatakse selle vahelehe sulgemisel."
@@ -549,7 +674,17 @@
     }
   },
   "widgets": {
+    "editor": {
+      "automatic": "Automaatne"
+    },
     "settings": {
+      "added": "Lisatud",
+      "filters": {
+        "all": "Kõik",
+        "search_links": "Lingid",
+        "text": "Tekst",
+        "time_weather": "Aeg"
+      },
       "hover": "Kuva ainult hiirega üle liikudes"
     }
   }

@@ -17,6 +17,11 @@
   },
   "background": {
     "settings": {
+      "colour": {
+        "type": {
+          "title": "Stils"
+        }
+      },
       "display": {
         "title": "Attēlošana"
       },
@@ -38,6 +43,9 @@
         "title": "Efekti"
       },
       "photo_information": "Rādīt fotogrāfijas informāciju",
+      "photo_pack": {
+        "refresh": "Atsvaidzināt"
+      },
       "show_map": "Rādīt atrašanās vietas karti fotogrāfijas informācijā, ja pieejama",
       "source": {
         "add_background": "Pievienot fonu",
@@ -56,6 +64,9 @@
         "formats": "Pieejamie formāti: {list}",
         "loop_video": "Atkārtot video",
         "mute_video": "Izslēgt video skaņu",
+        "photo_api": {
+          "name": "Nosaukums"
+        },
         "quality": {
           "options": {
             "datasaver": "Datu taupītājs",
@@ -67,6 +78,11 @@
         },
         "remove": "Noņemt attēlu",
         "select": "Vai izvēlieties",
+        "sort": {
+          "options": {
+            "name_asc": "Alfabētiski (A-Z)"
+          }
+        },
         "title": "Avots",
         "upload": "Augšupielādēt"
       },
@@ -76,6 +92,7 @@
         "options": {
           "custom_colour": "Pielāgota krāsa/gradients",
           "custom_image": "Pielāgots attēls",
+          "photo_pack": "Fotogrāfiju pakotnes",
           "random_colour": "Nejauša krāsa",
           "random_gradient": "Nejaušs gradients"
         },
@@ -101,11 +118,56 @@
     "actions": {
       "add": "Pievienot",
       "cancel": "Atcelt",
+      "close": "Aizvērt",
       "confirm": "Apstiprināt",
       "edit": "Rediģēt",
       "export": "Eksportēt",
       "import": "Importēt",
+      "remove": "Noņemt",
       "reset": "Atiestatīt"
+    },
+    "alt_text": {
+      "location": "Atrašanās vieta",
+      "preview": "Priekšskatīt"
+    },
+    "appearance": {
+      "font": {
+        "style": {
+          "italic": "Slīpraksts",
+          "normal": "Normāls",
+          "oblique": "Slīps",
+          "title": "Stils"
+        },
+        "title": "Fonts",
+        "weight": {
+          "bold": "Treknraksts",
+          "extra_light": "Īpaši viegls",
+          "light": "Viegls",
+          "medium": "Vidējs",
+          "normal": "Normāls",
+          "thin": "Plāns"
+        }
+      },
+      "title": "Izskats"
+    },
+    "navigation": {
+      "back": "Atpakaļ"
+    }
+  },
+  "countdown": {
+    "settings": {
+      "date": {
+        "title": "Datums"
+      },
+      "style": {
+        "options": {
+          "plain": "Teksts"
+        },
+        "title": "Stils"
+      },
+      "time": {
+        "title": "Laiks"
+      }
     }
   },
   "date": {
@@ -135,6 +197,11 @@
     },
     "widget": {
       "week": "Nedēļa"
+    }
+  },
+  "embed": {
+    "settings": {
+      "name": "Nosaukums"
     }
   },
   "greeting": {
@@ -169,6 +236,14 @@
       "halloween": "Priecīgus Helovīnus",
       "morning": "Labrīt",
       "newyear": "Laimīgu Jauno gadu"
+    }
+  },
+  "group": {
+    "settings": {
+      "background": {
+        "none": "Nav"
+      },
+      "description": "Apraksts"
     }
   },
   "marketplace": {
@@ -235,14 +310,22 @@
       "title": "Piezīmes"
     },
     "widget": {
+      "pin": "Piespraust",
       "placeholder": "Rakstiet šeit"
     }
   },
   "quicklinks": {
     "settings": {
       "add_link": "Pievienot saiti",
+      "appearance": {
+        "title": "Izskats"
+      },
       "description": "Papildu iestatījumi ātro saišu attēlošanai un funkcijām",
       "empty": "Nav ātro saišu",
+      "grid": {
+        "auto": "Automātiski"
+      },
+      "links": "Saites",
       "open_new": "Atvērt jaunā cilnē",
       "style": {
         "options": {
@@ -284,6 +367,14 @@
     "widget": {
       "copy": "Kopēt",
       "favourite": "Pievienot izlasei",
+      "info": {
+        "source": {
+          "options": {
+            "custom": "Pielāgots citāts"
+          },
+          "title": "Avots"
+        }
+      },
       "share": "Dalīties",
       "unfavourite": "Noņemt no izlases"
     }
@@ -291,7 +382,8 @@
   "quote_info": {
     "settings": {
       "image": "Rādīt autora attēlu",
-      "link": "Autora saite"
+      "link": "Autora saite",
+      "quote": "Citāts"
     }
   },
   "refresh": {
@@ -310,7 +402,8 @@
       "voice_search": "Balss meklēšana"
     },
     "widget": {
-      "label": "Meklēt"
+      "label": "Meklēt",
+      "voice": "Balss meklēšana"
     }
   },
   "settings": {
@@ -320,6 +413,9 @@
       },
       "resources_used": {
         "bg_images": "Bezsaistes fona attēli"
+      },
+      "social": {
+        "email": "E-pasts"
       },
       "support": {
         "donate": "Ziedot"
@@ -382,6 +478,9 @@
         "toast_duration": "Paziņojuma ilgums",
         "widget_zoom": "Logrīku tālummaiņa"
       },
+      "settings_font": {
+        "title": "Iestatījumi"
+      },
       "style": {
         "description": "Izvēlieties starp diviem stiliem, mantoto (iespējots lietotājiem pirms 7.0 versijas) un mūsu gludo moderno stilu.",
         "options": {
@@ -411,7 +510,13 @@
     },
     "header": {
       "more_info": "Vairāk informācijas",
+      "preview": "Priekšskatīt",
       "report_issue": "Ziņot par problēmu"
+    },
+    "keybinds": {
+      "actions": {
+        "search": "Meklēt"
+      }
     },
     "language": {
       "quote": "Citātu valoda",
@@ -421,8 +526,21 @@
       "title": "PAZIŅOJUMS"
     }
   },
+  "setups": {
+    "share": {
+      "button": "Dalīties",
+      "copy": "Kopēt saiti",
+      "name": "Nosaukums"
+    },
+    "use": {
+      "changes": "Izmaiņas"
+    }
+  },
   "share": {
-    "copy_link": "Kopēt saiti"
+    "copy_link": "Kopēt saiti",
+    "social": {
+      "email": "E-pasts"
+    }
   },
   "stats": {
     "settings": {
@@ -438,6 +556,11 @@
         "quicklinks_added": "Ātrās saites pievienotas",
         "quotes_favourited": "Citāti pievienoti izlasei",
         "tabs_opened": "Atvērtas cilnes"
+      },
+      "range": {
+        "options": {
+          "month": "Mēnesis"
+        }
       },
       "title": "Statistika"
     }
@@ -545,6 +668,9 @@
     "buttons": {
       "close": "Aizvērt"
     },
+    "intro": {
+      "name_placeholder": "Nosaukums"
+    },
     "preview": {
       "continue": "Turpināt iestatīšanu",
       "description": "Jūs pašlaik esat priekšskatījuma režīmā. Iestatījumi tiks atiestatīti, aizverot šo cilni."
@@ -554,7 +680,17 @@
     }
   },
   "widgets": {
+    "editor": {
+      "automatic": "Automātiski"
+    },
     "settings": {
+      "added": "Pievienots",
+      "filters": {
+        "all": "Visi",
+        "search_links": "Saites",
+        "text": "Teksts",
+        "time_weather": "Laiks"
+      },
       "hover": "Rādīt tikai, kad kursors ir virs"
     }
   }

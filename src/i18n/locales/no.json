@@ -19,7 +19,12 @@
         },
         "custom_background": "Personlig bakgrunn"
       },
-      "title": "Bakgrunn"
+      "title": "Bakgrunn",
+      "type": {
+        "options": {
+          "photo_pack": "Bilde pakker"
+        }
+      }
     },
     "widget": {
       "credit": "Bilde av",
@@ -30,7 +35,15 @@
     "actions": {
       "export": "Eksporter",
       "import": "Importer",
+      "remove": "Fjern",
       "reset": "Nullstill"
+    }
+  },
+  "countdown": {
+    "settings": {
+      "time": {
+        "title": "Tid"
+      }
     }
   },
   "greeting": {
@@ -88,6 +101,11 @@
       "title": "Sitat"
     }
   },
+  "quote_info": {
+    "settings": {
+      "quote": "Sitat"
+    }
+  },
   "refresh": {
     "settings": {
       "title": "Refresh button"
@@ -102,6 +120,11 @@
     }
   },
   "settings": {
+    "about": {
+      "version": {
+        "title": "Versjon"
+      }
+    },
     "advanced": {
       "offline_mode": {
         "title": "Frakoblet Modus"
@@ -110,6 +133,14 @@
     "appearance": {
       "accessibility": {
         "animations": "Animasjoner"
+      },
+      "settings_font": {
+        "title": "Instillinger"
+      }
+    },
+    "keybinds": {
+      "actions": {
+        "search": "Søk"
       }
     },
     "language": {
@@ -133,5 +164,13 @@
     "installed": "Installert",
     "quote_copied": "Sitat kopiert",
     "uninstalled": "Fjernet"
+  },
+  "widgets": {
+    "settings": {
+      "added": "Lagt til",
+      "filters": {
+        "time_weather": "Tid"
+      }
+    }
   }
 }

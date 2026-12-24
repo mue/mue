@@ -17,11 +17,19 @@
   },
   "background": {
     "settings": {
+      "colour": {
+        "type": {
+          "title": "Stijl"
+        }
+      },
       "display": {
         "title": "Weergave"
       },
       "effects": {
         "blur": "Vervaging instellen"
+      },
+      "photo_pack": {
+        "refresh": "Vernieuw"
       },
       "source": {
         "add_colour": "Kleur toevoegen",
@@ -36,11 +44,20 @@
         "disabled": "Uitgeschakeld",
         "drop_to_upload": "Sleep om up te loaden",
         "formats": "Beschikbare formaten: {list}",
+        "photo_api": {
+          "name": "Naam"
+        },
         "remove": "Verwijder Afbeelding",
         "select": "Of Selecteer",
+        "title": "Bron",
         "upload": "Uploaden"
       },
-      "title": "Achtergrond"
+      "title": "Achtergrond",
+      "type": {
+        "options": {
+          "photo_pack": "Fotoverzamelingen"
+        }
+      }
     },
     "widget": {
       "category": "Categorie",
@@ -62,7 +79,31 @@
       "edit": "Bewerk",
       "export": "Exporteren",
       "import": "Importeren",
+      "remove": "Verwijderen",
       "reset": "Herstellen"
+    },
+    "alt_text": {
+      "location": "Locatie"
+    },
+    "appearance": {
+      "font": {
+        "style": {
+          "title": "Stijl"
+        }
+      }
+    },
+    "navigation": {
+      "back": "Terug"
+    }
+  },
+  "countdown": {
+    "settings": {
+      "style": {
+        "title": "Stijl"
+      },
+      "time": {
+        "title": "Tijd"
+      }
     }
   },
   "date": {
@@ -71,6 +112,11 @@
       "type": {
         "description": "Of de datum in lange of korte vorm weergegeven moet worden"
       }
+    }
+  },
+  "embed": {
+    "settings": {
+      "name": "Naam"
     }
   },
   "greeting": {
@@ -93,6 +139,11 @@
       "halloween": "Fijne Halloween",
       "morning": "Goedemorgen",
       "newyear": "Gelukkig nieuwjaar"
+    }
+  },
+  "group": {
+    "settings": {
+      "description": "Beschrijving"
     }
   },
   "marketplace": {
@@ -145,6 +196,7 @@
       "title": "Notities"
     },
     "widget": {
+      "pin": "Vastzetten",
       "placeholder": "Typ hier"
     }
   },
@@ -188,13 +240,19 @@
     "widget": {
       "copy": "Kopieerknop",
       "favourite": "Favoriet",
+      "info": {
+        "source": {
+          "title": "Bron"
+        }
+      },
       "share": "Deel",
       "unfavourite": "Verwijder als favoriet"
     }
   },
   "quote_info": {
     "settings": {
-      "image": "Laat auteur van foto's zien"
+      "image": "Laat auteur van foto's zien",
+      "quote": "Citaat"
     }
   },
   "refresh": {
@@ -215,8 +273,14 @@
   },
   "settings": {
     "about": {
+      "social": {
+        "email": "E-mail"
+      },
       "support": {
         "donate": "Doneer"
+      },
+      "version": {
+        "title": "Versie"
       }
     },
     "advanced": {
@@ -235,6 +299,9 @@
       }
     },
     "appearance": {
+      "settings_font": {
+        "title": "Instellingen"
+      },
       "style": {
         "description": "Kies tussen de twee stijlen: legacy (ingeschakeld voor gebruikers vóór 7.0) en onze strakke moderne stijl.",
         "options": {
@@ -254,6 +321,11 @@
       "more_info": "Meer informatie",
       "report_issue": "Rapporteer Probleem"
     },
+    "keybinds": {
+      "actions": {
+        "search": "Zoeken"
+      }
+    },
     "language": {
       "title": "Taal"
     },
@@ -261,8 +333,18 @@
       "title": "AANKONDIGING"
     }
   },
+  "setups": {
+    "share": {
+      "button": "Deel",
+      "copy": "Kopieer link",
+      "name": "Naam"
+    }
+  },
   "share": {
-    "copy_link": "Kopieer link"
+    "copy_link": "Kopieer link",
+    "social": {
+      "email": "E-mail"
+    }
   },
   "stats": {
     "settings": {
@@ -312,7 +394,11 @@
     "settings": {
       "custom_settings": "Aangepaste Instellingen",
       "extra_info": {
+        "title": "Extra Informatie",
         "weather_description": "Weer beschrijving"
+      },
+      "location": {
+        "title": "Locatie"
       },
       "widget_type": {
         "options": {
@@ -328,6 +414,20 @@
       "extra_information": "Extra Informatie",
       "feels_like": "Voelt als {amount}",
       "not_found": "Niet Gevonden"
+    }
+  },
+  "welcome": {
+    "intro": {
+      "name_placeholder": "Naam"
+    }
+  },
+  "widgets": {
+    "settings": {
+      "added": "Toegevoegd",
+      "filters": {
+        "all": "Alles",
+        "time_weather": "Tijd"
+      }
     }
   }
 }

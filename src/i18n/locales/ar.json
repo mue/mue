@@ -18,6 +18,11 @@
   },
   "background": {
     "settings": {
+      "colour": {
+        "type": {
+          "title": "النمط"
+        }
+      },
       "display": {
         "title": "العرض"
       },
@@ -39,12 +44,16 @@
         "title": "التأثيرات"
       },
       "photo_information": "إظهار معلومات الصورة",
+      "photo_pack": {
+        "refresh": "تحديث"
+      },
       "show_map": "إظهار خريطة الموقع في معلومات الصورة إذا كانت متاحة",
       "source": {
         "add_background": "إضافة خلفية",
         "add_colour": "إضافة لون",
         "add_url": "إضافة رابط",
         "api": {
+          "label": "واجهة برمجية",
           "title": "واجهة برمجية للخلفية"
         },
         "custom": {
@@ -57,6 +66,9 @@
         "formats": "الصيغ المتاحة: {list}",
         "loop_video": "تكرار الفيديو",
         "mute_video": "كتم الفيديو",
+        "photo_api": {
+          "name": "الاسم"
+        },
         "quality": {
           "options": {
             "datasaver": "توفير البيانات",
@@ -68,6 +80,11 @@
         },
         "remove": "إزالة الصورة",
         "select": "أو اختر",
+        "sort": {
+          "options": {
+            "name_asc": "أبجدي (أ-ي)"
+          }
+        },
         "title": "المصدر",
         "upload": "رفع"
       },
@@ -77,6 +94,7 @@
         "options": {
           "custom_colour": "لون/تدرج مخصص",
           "custom_image": "صورة مخصصة",
+          "photo_pack": "حزم الصور",
           "random_colour": "لون عشوائي",
           "random_gradient": "تدرج عشوائي"
         },
@@ -102,11 +120,56 @@
     "actions": {
       "add": "إضافة",
       "cancel": "إلغاء",
+      "close": "إغلاق",
       "confirm": "تأكيد",
       "edit": "تعديل",
       "export": "تصدير",
       "import": "استيراد",
+      "remove": "إزالة",
       "reset": "إعادة تعيين"
+    },
+    "alt_text": {
+      "location": "الموقع",
+      "preview": "معاينة"
+    },
+    "appearance": {
+      "font": {
+        "style": {
+          "italic": "مائل",
+          "normal": "عادي",
+          "oblique": "مائل غير منتظم",
+          "title": "النمط"
+        },
+        "title": "الخط",
+        "weight": {
+          "bold": "غامق",
+          "extra_light": "خفيف جدًا",
+          "light": "خفيف",
+          "medium": "متوسط",
+          "normal": "عادي",
+          "thin": "رفيع"
+        }
+      },
+      "title": "المظهر"
+    },
+    "navigation": {
+      "back": "رجوع"
+    }
+  },
+  "countdown": {
+    "settings": {
+      "date": {
+        "title": "التاريخ"
+      },
+      "style": {
+        "options": {
+          "plain": "النص"
+        },
+        "title": "النمط"
+      },
+      "time": {
+        "title": "الوقت"
+      }
     }
   },
   "date": {
@@ -136,6 +199,11 @@
     },
     "widget": {
       "week": "الأسبوع"
+    }
+  },
+  "embed": {
+    "settings": {
+      "name": "الاسم"
     }
   },
   "greeting": {
@@ -170,6 +238,14 @@
       "halloween": "هالوين سعيد",
       "morning": "صباح الخير",
       "newyear": "سنة جديدة سعيدة"
+    }
+  },
+  "group": {
+    "settings": {
+      "background": {
+        "none": "بدون"
+      },
+      "description": "الوصف"
     }
   },
   "marketplace": {
@@ -236,14 +312,22 @@
       "title": "الملاحظات"
     },
     "widget": {
+      "pin": "تثبيت",
       "placeholder": "اكتب هنا"
     }
   },
   "quicklinks": {
     "settings": {
       "add_link": "إضافة رابط",
+      "appearance": {
+        "title": "المظهر"
+      },
       "description": "إعدادات إضافية لعرض ووظائف الروابط السريعة",
       "empty": "لا توجد روابط سريعة",
+      "grid": {
+        "auto": "تلقائي"
+      },
+      "links": "الروابط",
       "open_new": "فتح في علامة تبويب جديدة",
       "style": {
         "options": {
@@ -287,6 +371,14 @@
     "widget": {
       "copy": "نسخ",
       "favourite": "إضافة إلى المفضلة",
+      "info": {
+        "source": {
+          "options": {
+            "custom": "اقتباس مخصص"
+          },
+          "title": "المصدر"
+        }
+      },
       "share": "مشاركة",
       "unfavourite": "إزالة من المفضلة"
     }
@@ -294,7 +386,8 @@
   "quote_info": {
     "settings": {
       "image": "إظهار صورة المؤلف",
-      "link": "رابط المؤلف"
+      "link": "رابط المؤلف",
+      "quote": "الاقتباس"
     }
   },
   "refresh": {
@@ -313,7 +406,8 @@
       "voice_search": "البحث الصوتي"
     },
     "widget": {
-      "label": "بحث"
+      "label": "بحث",
+      "voice": "البحث الصوتي"
     }
   },
   "settings": {
@@ -323,6 +417,9 @@
       },
       "resources_used": {
         "bg_images": "صور خلفية غير متصلة"
+      },
+      "social": {
+        "email": "البريد الإلكتروني"
       },
       "support": {
         "donate": "التبرع"
@@ -385,6 +482,9 @@
         "toast_duration": "مدة الإشعار",
         "widget_zoom": "تكبير العنصر"
       },
+      "settings_font": {
+        "title": "الإعدادات"
+      },
       "style": {
         "description": "اختر بين النمطين، القديم (مفعل لمستخدمي ما قبل الإصدار 7.0) أو التصميم الحديث الأنيق.",
         "options": {
@@ -414,7 +514,13 @@
     },
     "header": {
       "more_info": "معلومات إضافية",
+      "preview": "معاينة",
       "report_issue": "الإبلاغ عن مشكلة"
+    },
+    "keybinds": {
+      "actions": {
+        "search": "بحث"
+      }
     },
     "language": {
       "quote": "لغة الاقتباس",
@@ -424,8 +530,21 @@
       "title": "تنبيه"
     }
   },
+  "setups": {
+    "share": {
+      "button": "مشاركة",
+      "copy": "نسخ الرابط",
+      "name": "الاسم"
+    },
+    "use": {
+      "changes": "التغييرات"
+    }
+  },
   "share": {
-    "copy_link": "نسخ الرابط"
+    "copy_link": "نسخ الرابط",
+    "social": {
+      "email": "البريد الإلكتروني"
+    }
   },
   "stats": {
     "settings": {
@@ -441,6 +560,11 @@
         "quicklinks_added": "الروابط السريعة المضافة",
         "quotes_favourited": "الاقتباسات المفضلة",
         "tabs_opened": "علامات التبويب المفتوحة"
+      },
+      "range": {
+        "options": {
+          "month": "الشهر"
+        }
       },
       "title": "الإحصائيات"
     }
@@ -548,6 +672,9 @@
     "buttons": {
       "close": "إغلاق"
     },
+    "intro": {
+      "name_placeholder": "الاسم"
+    },
     "preview": {
       "continue": "متابعة الإعداد",
       "description": "أنت حاليًا في وضع المعاينة. سيتم إعادة تعيين الإعدادات عند إغلاق علامة التبويب."
@@ -557,7 +684,17 @@
     }
   },
   "widgets": {
+    "editor": {
+      "automatic": "تلقائي"
+    },
     "settings": {
+      "added": "تمت الإضافة",
+      "filters": {
+        "all": "الكل",
+        "search_links": "الروابط",
+        "text": "النص",
+        "time_weather": "الوقت"
+      },
       "hover": "العرض عند التمرير"
     }
   }

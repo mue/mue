@@ -4,6 +4,11 @@
     "tab_name": "تب جدید"
   },
   "background": {
+    "settings": {
+      "source": {
+        "title": "منبع"
+      }
+    },
     "widget": {
       "camera": "دوربین",
       "category": "دسته بندی",
@@ -16,6 +21,11 @@
       "location": "مکان",
       "source": "منبع",
       "views": "نمایش ها"
+    }
+  },
+  "common": {
+    "alt_text": {
+      "location": "مکان"
     }
   },
   "greeting": {
@@ -36,6 +46,22 @@
           "name_asc": "Alphabetical (A-Z)",
           "newest": "Installed (Newest)"
         }
+      }
+    }
+  },
+  "quote": {
+    "widget": {
+      "info": {
+        "source": {
+          "title": "منبع"
+        }
+      }
+    }
+  },
+  "weather": {
+    "settings": {
+      "location": {
+        "title": "مکان"
       }
     }
   }

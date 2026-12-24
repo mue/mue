@@ -17,6 +17,11 @@
   },
   "background": {
     "settings": {
+      "colour": {
+        "type": {
+          "title": "Slog"
+        }
+      },
       "display": {
         "title": "Prikaz"
       },
@@ -38,6 +43,9 @@
         "title": "Učinki"
       },
       "photo_information": "Prikaži informacije o fotografiji",
+      "photo_pack": {
+        "refresh": "Osveži"
+      },
       "show_map": "Prikaži zemljevid lokacije na informacijah o fotografiji, če je na voljo",
       "source": {
         "add_background": "Dodaj ozadje",
@@ -56,6 +64,9 @@
         "formats": "Razpoložljivi formati: {list}",
         "loop_video": "Ponovi video",
         "mute_video": "Utišaj video",
+        "photo_api": {
+          "name": "Ime"
+        },
         "quality": {
           "options": {
             "datasaver": "Varčevalec podatkov",
@@ -67,6 +78,11 @@
         },
         "remove": "Odstrani sliko",
         "select": "Ali izberite",
+        "sort": {
+          "options": {
+            "name_asc": "Abecedno (A-Ž)"
+          }
+        },
         "title": "Vir",
         "upload": "Naloži"
       },
@@ -76,6 +92,7 @@
         "options": {
           "custom_colour": "Lastna barva/gradient",
           "custom_image": "Lastna slika",
+          "photo_pack": "Paketi fotografij",
           "random_colour": "Naključna barva",
           "random_gradient": "Naključni gradient"
         },
@@ -101,11 +118,56 @@
     "actions": {
       "add": "Dodaj",
       "cancel": "Prekliči",
+      "close": "Zapri",
       "confirm": "Potrdi",
       "edit": "Uredi",
       "export": "Izvozi",
       "import": "Uvozi",
+      "remove": "Odstrani",
       "reset": "Ponastavi"
+    },
+    "alt_text": {
+      "location": "Lokacija",
+      "preview": "Predogled"
+    },
+    "appearance": {
+      "font": {
+        "style": {
+          "italic": "Ležeče",
+          "normal": "Normalno",
+          "oblique": "Poševno",
+          "title": "Slog"
+        },
+        "title": "Pisava",
+        "weight": {
+          "bold": "Krepka",
+          "extra_light": "Zelo svetla",
+          "light": "Svetla",
+          "medium": "Srednja",
+          "normal": "Normalna",
+          "thin": "Tanka"
+        }
+      },
+      "title": "Videz"
+    },
+    "navigation": {
+      "back": "Nazaj"
+    }
+  },
+  "countdown": {
+    "settings": {
+      "date": {
+        "title": "Datum"
+      },
+      "style": {
+        "options": {
+          "plain": "Besedilo"
+        },
+        "title": "Slog"
+      },
+      "time": {
+        "title": "Čas"
+      }
     }
   },
   "date": {
@@ -135,6 +197,11 @@
     },
     "widget": {
       "week": "Teden"
+    }
+  },
+  "embed": {
+    "settings": {
+      "name": "Ime"
     }
   },
   "greeting": {
@@ -169,6 +236,14 @@
       "halloween": "Veselo noč čarovnic",
       "morning": "Dobro jutro",
       "newyear": "Srečno novo leto"
+    }
+  },
+  "group": {
+    "settings": {
+      "background": {
+        "none": "Brez"
+      },
+      "description": "Opis"
     }
   },
   "marketplace": {
@@ -235,14 +310,22 @@
       "title": "Opombe"
     },
     "widget": {
+      "pin": "Pripni",
       "placeholder": "Vnesite tukaj"
     }
   },
   "quicklinks": {
     "settings": {
       "add_link": "Dodaj povezavo",
+      "appearance": {
+        "title": "Videz"
+      },
       "description": "Dodatne nastavitve za prikaz in funkcije hitrih povezav",
       "empty": "Ni hitrih povezav",
+      "grid": {
+        "auto": "Samodejno"
+      },
+      "links": "Povezave",
       "open_new": "Odpri v novem zavihku",
       "style": {
         "options": {
@@ -284,6 +367,14 @@
     "widget": {
       "copy": "Kopiraj",
       "favourite": "Priljubljeno",
+      "info": {
+        "source": {
+          "options": {
+            "custom": "Lastni citat"
+          },
+          "title": "Vir"
+        }
+      },
       "share": "Deli",
       "unfavourite": "Odstrani iz priljubljenih"
     }
@@ -310,7 +401,8 @@
       "voice_search": "Glasovno iskanje"
     },
     "widget": {
-      "label": "Iskanje"
+      "label": "Iskanje",
+      "voice": "Glasovno iskanje"
     }
   },
   "settings": {
@@ -320,6 +412,9 @@
       },
       "resources_used": {
         "bg_images": "Ozadne slike brez povezave"
+      },
+      "social": {
+        "email": "E-pošta"
       },
       "support": {
         "donate": "Doniraj"
@@ -382,6 +477,9 @@
         "toast_duration": "Trajanje obvestila",
         "widget_zoom": "Povečava pripomočka"
       },
+      "settings_font": {
+        "title": "Nastavitve"
+      },
       "style": {
         "description": "Izberite med dvema slogoma, zapuščena (omogočena za uporabnike pred 7.0) in naša moderna elegantna oblika.",
         "options": {
@@ -411,7 +509,13 @@
     },
     "header": {
       "more_info": "Več informacij",
+      "preview": "Predogled",
       "report_issue": "Prijavi težavo"
+    },
+    "keybinds": {
+      "actions": {
+        "search": "Iskanje"
+      }
     },
     "language": {
       "quote": "Jezik citata",
@@ -421,8 +525,21 @@
       "title": "OPOMNIK"
     }
   },
+  "setups": {
+    "share": {
+      "button": "Deli",
+      "copy": "Kopiraj povezavo",
+      "name": "Ime"
+    },
+    "use": {
+      "changes": "Spremembe"
+    }
+  },
   "share": {
-    "copy_link": "Kopiraj povezavo"
+    "copy_link": "Kopiraj povezavo",
+    "social": {
+      "email": "E-pošta"
+    }
   },
   "stats": {
     "settings": {
@@ -438,6 +555,11 @@
         "quicklinks_added": "Dodane hitre povezave",
         "quotes_favourited": "Priljubljeni citati",
         "tabs_opened": "Odprti zavihki"
+      },
+      "range": {
+        "options": {
+          "month": "Mesec"
+        }
       },
       "title": "Statistika"
     }
@@ -543,6 +665,9 @@
     "buttons": {
       "close": "Zapri"
     },
+    "intro": {
+      "name_placeholder": "Ime"
+    },
     "preview": {
       "continue": "Nadaljuj z nastavitvijo",
       "description": "Trenutno ste v načinu predogleda. Nastavitve bodo ob zapiranju tega zavihka ponastavljene."
@@ -552,7 +677,17 @@
     }
   },
   "widgets": {
+    "editor": {
+      "automatic": "Samodejno"
+    },
     "settings": {
+      "added": "Dodano",
+      "filters": {
+        "all": "Vse",
+        "search_links": "Povezave",
+        "text": "Besedilo",
+        "time_weather": "Čas"
+      },
       "hover": "Prikaži samo ob prehodu miške"
     }
   }

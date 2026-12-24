@@ -17,6 +17,11 @@
   },
   "background": {
     "settings": {
+      "colour": {
+        "type": {
+          "title": "Üslub"
+        }
+      },
       "display": {
         "title": "Ekran"
       },
@@ -38,6 +43,9 @@
         "title": "Effektlər"
       },
       "photo_information": "Foto məlumatını göstər",
+      "photo_pack": {
+        "refresh": "Yenilə"
+      },
       "show_map": "Mövcud olduqda foto məlumatında yer xəritəsini göstər",
       "source": {
         "add_background": "Fon əlavə et",
@@ -56,6 +64,9 @@
         "formats": "Mövcud formatlar: {list}",
         "loop_video": "Videonu dövr et",
         "mute_video": "Videonu səssizləşdir",
+        "photo_api": {
+          "name": "Ad"
+        },
         "quality": {
           "options": {
             "datasaver": "Data Qənaəti",
@@ -67,6 +78,11 @@
         },
         "remove": "Şəkli Sil",
         "select": "Yaxud Seçin",
+        "sort": {
+          "options": {
+            "name_asc": "Əlifba sırası (A-Z)"
+          }
+        },
         "title": "Mənbə",
         "upload": "Yüklə"
       },
@@ -76,6 +92,7 @@
         "options": {
           "custom_colour": "Xüsusi rəng/qradiyent",
           "custom_image": "Xüsusi şəkil",
+          "photo_pack": "Foto Paketləri",
           "random_colour": "Təsadüfi rəng",
           "random_gradient": "Təsadüfi qradiyent"
         },
@@ -101,11 +118,54 @@
     "actions": {
       "add": "Əlavə et",
       "cancel": "Ləğv et",
+      "close": "Bağla",
       "confirm": "Təsdiq et",
       "edit": "Redaktə et",
       "export": "İxrac et",
       "import": "İdxal et",
+      "remove": "Sil",
       "reset": "Sıfırla"
+    },
+    "alt_text": {
+      "location": "Yer",
+      "preview": "Önizləmə"
+    },
+    "appearance": {
+      "font": {
+        "style": {
+          "italic": "İtalik",
+          "oblique": "Maili",
+          "title": "Üslub"
+        },
+        "title": "Şrift",
+        "weight": {
+          "bold": "Qalın",
+          "extra_light": "Əlavə Yüngül",
+          "light": "Yüngül",
+          "medium": "Orta",
+          "thin": "Nazik"
+        }
+      },
+      "title": "Görünüş"
+    },
+    "navigation": {
+      "back": "Geri"
+    }
+  },
+  "countdown": {
+    "settings": {
+      "date": {
+        "title": "Tarix"
+      },
+      "style": {
+        "options": {
+          "plain": "Mətn"
+        },
+        "title": "Üslub"
+      },
+      "time": {
+        "title": "Vaxt"
+      }
     }
   },
   "date": {
@@ -135,6 +195,11 @@
     },
     "widget": {
       "week": "Həftə"
+    }
+  },
+  "embed": {
+    "settings": {
+      "name": "Ad"
     }
   },
   "greeting": {
@@ -169,6 +234,14 @@
       "halloween": "Xellouin Bayramınız Mübarək",
       "morning": "Sabahınız Xeyir",
       "newyear": "Yeni İliniz Mübarək"
+    }
+  },
+  "group": {
+    "settings": {
+      "background": {
+        "none": "Heç biri"
+      },
+      "description": "Təsvir"
     }
   },
   "marketplace": {
@@ -235,14 +308,22 @@
       "title": "Qeydlər"
     },
     "widget": {
+      "pin": "Sancaqla",
       "placeholder": "Buraya yazın"
     }
   },
   "quicklinks": {
     "settings": {
       "add_link": "Keçid əlavə et",
+      "appearance": {
+        "title": "Görünüş"
+      },
       "description": "Tez keçidlərin görünüşü və funksiyaları üçün əlavə parametrlər",
       "empty": "Tez keçid yoxdur",
+      "grid": {
+        "auto": "Avto"
+      },
+      "links": "Keçidlər",
       "open_new": "Yeni vərəqdə aç",
       "style": {
         "options": {
@@ -284,6 +365,14 @@
     "widget": {
       "copy": "Kopyala",
       "favourite": "Sevimli",
+      "info": {
+        "source": {
+          "options": {
+            "custom": "Xüsusi sitat"
+          },
+          "title": "Mənbə"
+        }
+      },
       "share": "Paylaş",
       "unfavourite": "Sevimlidən çıxar"
     }
@@ -291,7 +380,8 @@
   "quote_info": {
     "settings": {
       "image": "Müəllif şəkli göstər",
-      "link": "Müəllif linki"
+      "link": "Müəllif linki",
+      "quote": "Sitat"
     }
   },
   "refresh": {
@@ -310,7 +400,8 @@
       "voice_search": "Səsli axtarış"
     },
     "widget": {
-      "label": "Axtar"
+      "label": "Axtar",
+      "voice": "Səsli axtarış"
     }
   },
   "settings": {
@@ -320,6 +411,9 @@
       },
       "resources_used": {
         "bg_images": "Oflayn fon şəkilləri"
+      },
+      "social": {
+        "email": "E-poçt"
       },
       "support": {
         "donate": "İanə et"
@@ -382,6 +476,9 @@
         "toast_duration": "Toast Müddəti",
         "widget_zoom": "Vidjet Zoomu"
       },
+      "settings_font": {
+        "title": "Parametrlər"
+      },
       "style": {
         "description": "İki üslub arasında seçim edin, miras (7.0-dan əvvəlki istifadəçilər üçün aktivdir) və yeni müasir üslubumuz.",
         "options": {
@@ -411,7 +508,13 @@
     },
     "header": {
       "more_info": "Daha çox məlumat",
+      "preview": "Önizləmə",
       "report_issue": "Problemi Bildir"
+    },
+    "keybinds": {
+      "actions": {
+        "search": "Axtar"
+      }
     },
     "language": {
       "quote": "Sitat dili",
@@ -421,8 +524,21 @@
       "title": "XƏBƏRDARLIQ"
     }
   },
+  "setups": {
+    "share": {
+      "button": "Paylaş",
+      "copy": "Keçidi kopyala",
+      "name": "Ad"
+    },
+    "use": {
+      "changes": "Dəyişikliklər"
+    }
+  },
   "share": {
-    "copy_link": "Keçidi kopyala"
+    "copy_link": "Keçidi kopyala",
+    "social": {
+      "email": "E-poçt"
+    }
   },
   "stats": {
     "settings": {
@@ -438,6 +554,11 @@
         "quicklinks_added": "Əlavə edilən tez keçidlər",
         "quotes_favourited": "Sevimlilərə əlavə edilən sitatlar",
         "tabs_opened": "Açılan vərəqlər"
+      },
+      "range": {
+        "options": {
+          "month": "Ay"
+        }
       },
       "title": "Statistika"
     }
@@ -544,6 +665,9 @@
     "buttons": {
       "close": "Bağla"
     },
+    "intro": {
+      "name_placeholder": "Ad"
+    },
     "preview": {
       "continue": "Quraşdırmaya davam et",
       "description": "Hal-hazırda önizləmə rejimindəsiniz. Bu vərəqi bağladıqda parametrlər sıfırlanacaq."
@@ -553,7 +677,17 @@
     }
   },
   "widgets": {
+    "editor": {
+      "automatic": "Avtomatik"
+    },
     "settings": {
+      "added": "Əlavə edildi",
+      "filters": {
+        "all": "Hamısı",
+        "search_links": "Keçidlər",
+        "text": "Mətn",
+        "time_weather": "Vaxt"
+      },
       "hover": "Yalnız üzərində dayandıqda göstər"
     }
   }

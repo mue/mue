@@ -18,6 +18,11 @@
   },
   "background": {
     "settings": {
+      "colour": {
+        "type": {
+          "title": "Stil"
+        }
+      },
       "display": {
         "title": "Görüntüleme"
       },
@@ -39,6 +44,9 @@
         "title": "Görsel Efektler"
       },
       "photo_information": "Fotoğraf bilgilerini göster.",
+      "photo_pack": {
+        "refresh": "Yenile"
+      },
       "show_map": "Varsa fotoğraf bilgilerinde konum bilgisini göster.",
       "source": {
         "add_background": "Arka Plan Ekle",
@@ -57,6 +65,9 @@
         "formats": "Kullanılabilir formatlar: {list}",
         "loop_video": "Tekrarlayan video",
         "mute_video": "Videonun sesini kapat",
+        "photo_api": {
+          "name": "İsim"
+        },
         "quality": {
           "options": {
             "datasaver": "Veri Tasarrufu",
@@ -68,6 +79,11 @@
         },
         "remove": "Görseli Kaldır",
         "select": "Veya Seç",
+        "sort": {
+          "options": {
+            "name_asc": "Alfabetik (A-Z)"
+          }
+        },
         "title": "Kaynak",
         "upload": "Yükle"
       },
@@ -77,6 +93,7 @@
         "options": {
           "custom_colour": "Özel renk/gradyan",
           "custom_image": "Özel görsel",
+          "photo_pack": "Fotoğraf Paketleri",
           "random_colour": "Özel renk",
           "random_gradient": "Özel gradyan"
         },
@@ -102,11 +119,54 @@
     "actions": {
       "add": "Ekle",
       "cancel": "İptal",
+      "close": "Kapat",
       "confirm": "Onayla",
       "edit": "Düzenleme",
       "export": "Dışarı Aktar",
       "import": "İçeri Aktar",
+      "remove": "Kaldır",
       "reset": "Sıfırla"
+    },
+    "alt_text": {
+      "location": "Konum",
+      "preview": "Ön İzleme"
+    },
+    "appearance": {
+      "font": {
+        "style": {
+          "italic": "İtalik",
+          "oblique": "Eğik",
+          "title": "Stil"
+        },
+        "title": "Yazı tipi",
+        "weight": {
+          "bold": "Kalın",
+          "extra_light": "İnce",
+          "light": "Hafif İnce",
+          "medium": "Orta",
+          "thin": "Ekstra İnce"
+        }
+      },
+      "title": "Görünüm"
+    },
+    "navigation": {
+      "back": "Geri"
+    }
+  },
+  "countdown": {
+    "settings": {
+      "date": {
+        "title": "Tarih"
+      },
+      "style": {
+        "options": {
+          "plain": "Metin"
+        },
+        "title": "Stil"
+      },
+      "time": {
+        "title": "Saat"
+      }
     }
   },
   "date": {
@@ -136,6 +196,11 @@
     },
     "widget": {
       "week": "{number}. Hafta"
+    }
+  },
+  "embed": {
+    "settings": {
+      "name": "İsim"
     }
   },
   "greeting": {
@@ -170,6 +235,14 @@
       "halloween": "Cadılar Bayramınız Kutlu Olsun",
       "morning": "Günaydın",
       "newyear": "Yeni Yılınız Kutlu Olsun"
+    }
+  },
+  "group": {
+    "settings": {
+      "background": {
+        "none": "Hiçbiri"
+      },
+      "description": "Açıklama"
     }
   },
   "marketplace": {
@@ -236,14 +309,22 @@
       "title": "Notlar"
     },
     "widget": {
+      "pin": "Tuttur",
       "placeholder": "Buraya yaz"
     }
   },
   "quicklinks": {
     "settings": {
       "add_link": "Link Ekle",
+      "appearance": {
+        "title": "Görünüm"
+      },
       "description": "Hızlı bağlantıların açılış ekranı ve işlevleri için ek ayarlarınızı belirleyin.",
       "empty": "Hızlı bağlantı yok",
+      "grid": {
+        "auto": "Otomatik"
+      },
+      "links": "Bağlantılar",
       "open_new": "Yeni Sekmede Aç",
       "style": {
         "options": {
@@ -285,6 +366,14 @@
     "widget": {
       "copy": "Kopyala",
       "favourite": "Favorilere Ekle",
+      "info": {
+        "source": {
+          "options": {
+            "custom": "Özel Alıntı"
+          },
+          "title": "Kaynak"
+        }
+      },
       "share": "Paylaş",
       "unfavourite": "Favorilerden Çıkar"
     }
@@ -292,7 +381,8 @@
   "quote_info": {
     "settings": {
       "image": "Yazar resmini göster.",
-      "link": "Yazara dair bilgilendirme bağlantısı göster."
+      "link": "Yazara dair bilgilendirme bağlantısı göster.",
+      "quote": "Alıntı"
     }
   },
   "refresh": {
@@ -311,7 +401,8 @@
       "voice_search": "Sesli Arama"
     },
     "widget": {
-      "label": "Arama"
+      "label": "Arama",
+      "voice": "Sesli Arama"
     }
   },
   "settings": {
@@ -321,6 +412,9 @@
       },
       "resources_used": {
         "bg_images": "Çevrimdışı Arka Plan Resim İçerikleri"
+      },
+      "social": {
+        "email": "E-posta"
       },
       "support": {
         "donate": "Bağış Yap"
@@ -383,6 +477,9 @@
         "toast_duration": "Bildirim süresi",
         "widget_zoom": "Araç Ölçeği"
       },
+      "settings_font": {
+        "title": "Ayarlar"
+      },
       "style": {
         "description": "Eski (7.0 öncesi kullanıcılar için etkin) ve şık modern stilimiz olmak üzere iki stil arasından seçim yapın.",
         "options": {
@@ -412,7 +509,13 @@
     },
     "header": {
       "more_info": "Daha fazla bilgi",
+      "preview": "Ön İzleme",
       "report_issue": "Hata Bildir"
+    },
+    "keybinds": {
+      "actions": {
+        "search": "Arama"
+      }
     },
     "language": {
       "quote": "Alıntı dili",
@@ -422,8 +525,21 @@
       "title": "BİLDİRİM"
     }
   },
+  "setups": {
+    "share": {
+      "button": "Paylaş",
+      "copy": "Bağlantıyı kopyala",
+      "name": "İsim"
+    },
+    "use": {
+      "changes": "Değişiklikler"
+    }
+  },
   "share": {
-    "copy_link": "Bağlantıyı kopyala"
+    "copy_link": "Bağlantıyı kopyala",
+    "social": {
+      "email": "E-posta"
+    }
   },
   "stats": {
     "settings": {
@@ -439,6 +555,11 @@
         "quicklinks_added": "Hızlı bağlantılar eklendi",
         "quotes_favourited": "Alıntı favorilere eklendi",
         "tabs_opened": "Sekme açıldı"
+      },
+      "range": {
+        "options": {
+          "month": "Ay"
+        }
       },
       "title": "İstatistikler"
     }
@@ -545,6 +666,9 @@
     "buttons": {
       "close": "Kapat"
     },
+    "intro": {
+      "name_placeholder": "İsim"
+    },
     "preview": {
       "continue": "Kuruluma devam et",
       "description": "Şu anda önizleme modundasınız. Bu sekme kapatıldığında ayarlar sıfırlanacak."
@@ -554,7 +678,16 @@
     }
   },
   "widgets": {
+    "editor": {
+      "automatic": "Otomatik"
+    },
     "settings": {
+      "filters": {
+        "all": "Tümü",
+        "search_links": "Bağlantılar",
+        "text": "Metin",
+        "time_weather": "Saat"
+      },
       "hover": "Yalnızca fareyle üzerine gelindiğinde göster."
     }
   }

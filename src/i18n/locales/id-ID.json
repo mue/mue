@@ -30,6 +30,9 @@
         "title": "Efek"
       },
       "photo_information": "Tampilkan informasi foto",
+      "photo_pack": {
+        "refresh": "Muat Ulang"
+      },
       "show_map": "Tampilkan informasi lokasi foto jika ada",
       "source": {
         "add_background": "Tambah background",
@@ -39,8 +42,16 @@
         "disabled": "Nonaktif",
         "loop_video": "Ulang video",
         "mute_video": "Bisukan video",
+        "photo_api": {
+          "name": "Nama"
+        },
         "quality": {
           "title": "Kualitas"
+        },
+        "sort": {
+          "options": {
+            "name_asc": "Abjad (A-Z)"
+          }
         },
         "title": "Sumber",
         "upload": "Unggah"
@@ -75,9 +86,33 @@
     "actions": {
       "add": "Tambah",
       "cancel": "Batal",
+      "close": "Tutup",
       "confirm": "Konfirmasi",
       "export": "Ekspor",
-      "import": "Impor"
+      "import": "Impor",
+      "remove": "Hapus"
+    },
+    "alt_text": {
+      "location": "Lokasi",
+      "preview": "Pratinjau"
+    },
+    "appearance": {
+      "title": "Antarmuka"
+    }
+  },
+  "countdown": {
+    "settings": {
+      "date": {
+        "title": "Tanggal"
+      },
+      "style": {
+        "options": {
+          "plain": "Teks"
+        }
+      },
+      "time": {
+        "title": "Waktu"
+      }
     }
   },
   "date": {
@@ -107,6 +142,11 @@
     },
     "widget": {
       "week": "Pekan"
+    }
+  },
+  "embed": {
+    "settings": {
+      "name": "Nama"
     }
   },
   "greeting": {
@@ -172,12 +212,20 @@
       "title": "Catatan"
     },
     "widget": {
+      "pin": "Sematkan",
       "placeholder": "Ketik di sini"
     }
   },
   "quicklinks": {
     "settings": {
+      "appearance": {
+        "title": "Antarmuka"
+      },
       "empty": "No quicklinks",
+      "grid": {
+        "auto": "Otomatis"
+      },
+      "links": "Pranala",
       "open_new": "Buka di tab baru",
       "styling": {
         "title": "Quick Links Styling"
@@ -206,6 +254,14 @@
     "widget": {
       "copy": "Salin",
       "favourite": "Favorit",
+      "info": {
+        "source": {
+          "options": {
+            "custom": "Kutipan kustom"
+          },
+          "title": "Sumber"
+        }
+      },
       "share": "Bagikan",
       "unfavourite": "Copot favorit"
     }
@@ -213,7 +269,8 @@
   "quote_info": {
     "settings": {
       "image": "Tampilkan pemilik gambar",
-      "link": "Pranala penulis"
+      "link": "Pranala penulis",
+      "quote": "Kutipan"
     }
   },
   "refresh": {
@@ -230,7 +287,8 @@
       "voice_search": "Pencarian suara"
     },
     "widget": {
-      "label": "Cari"
+      "label": "Cari",
+      "voice": "Pencarian suara"
     }
   },
   "settings": {
@@ -275,6 +333,9 @@
         "title": "Aksesibilitas",
         "toast_duration": "Durasi toast"
       },
+      "settings_font": {
+        "title": "Pengaturan"
+      },
       "theme": {
         "options": {
           "auto": "Otomatis"
@@ -292,7 +353,13 @@
     },
     "header": {
       "more_info": "Info lebih lanjut",
+      "preview": "Pratinjau",
       "report_issue": "Laporkan Masalah"
+    },
+    "keybinds": {
+      "actions": {
+        "search": "Cari"
+      }
     },
     "language": {
       "quote": "Bahasa untuk kutipan",
@@ -300,6 +367,15 @@
     },
     "reminder": {
       "title": "PERHATIAN"
+    }
+  },
+  "setups": {
+    "share": {
+      "button": "Bagikan",
+      "name": "Nama"
+    },
+    "use": {
+      "changes": "Perubahan"
     }
   },
   "stats": {
@@ -395,6 +471,9 @@
     "buttons": {
       "close": "Tutup"
     },
+    "intro": {
+      "name_placeholder": "Nama"
+    },
     "preview": {
       "continue": "Lanjutkan setup",
       "description": "Kamu dalam mode Pratinjau. Pengaturan akan direset ketika tab ini ditutup."
@@ -404,7 +483,15 @@
     }
   },
   "widgets": {
+    "editor": {
+      "automatic": "Otomatis"
+    },
     "settings": {
+      "filters": {
+        "search_links": "Pranala",
+        "text": "Teks",
+        "time_weather": "Waktu"
+      },
       "hover": "Tampilkan ketika hover"
     }
   }

@@ -31,6 +31,9 @@
         "title": "Efectos"
       },
       "photo_information": "Ver información de la foto",
+      "photo_pack": {
+        "refresh": "Recargar"
+      },
       "show_map": "Mostrar el mapa de la ubicación en la información de la foto si está disponible",
       "source": {
         "add_background": "Añadir fondo",
@@ -43,6 +46,9 @@
         "disabled": "Desactivado",
         "loop_video": "Vídeo en bucle",
         "mute_video": "Silenciar video",
+        "photo_api": {
+          "name": "Nombre"
+        },
         "quality": {
           "options": {
             "datasaver": "Ahorro de datos",
@@ -50,6 +56,11 @@
             "normal": "Calidad normal"
           },
           "title": "Calidad"
+        },
+        "sort": {
+          "options": {
+            "name_asc": "Alfabético (A-Z)"
+          }
         },
         "title": "Fuente",
         "upload": "Subir"
@@ -60,6 +71,7 @@
         "options": {
           "custom_colour": "Color/degradado personalizado",
           "custom_image": "Imagen personalizada",
+          "photo_pack": "Paquetes de fotos",
           "random_colour": "Color aleatorio",
           "random_gradient": "Degradado aleatorio"
         },
@@ -70,6 +82,8 @@
       "credit": "Foto por",
       "download": "Descargar",
       "downloads": "Descargas",
+      "location": "Ubicación",
+      "source": "Fuente",
       "views": "Vistas"
     }
   },
@@ -77,9 +91,42 @@
     "actions": {
       "add": "Añadir",
       "cancel": "Cancelar",
+      "close": "Cerrar",
       "export": "Exportar",
       "import": "Importar",
       "reset": "Reiniciar"
+    },
+    "alt_text": {
+      "preview": "Vista previa"
+    },
+    "appearance": {
+      "font": {
+        "style": {
+          "italic": "Cursiva",
+          "oblique": "Oblicua"
+        },
+        "title": "Fuente",
+        "weight": {
+          "bold": "Negrita",
+          "extra_light": "Extra fino",
+          "light": "Fino",
+          "medium": "Mediano",
+          "thin": "Delgado"
+        }
+      },
+      "title": "Apariencia"
+    }
+  },
+  "countdown": {
+    "settings": {
+      "style": {
+        "options": {
+          "plain": "Texto"
+        }
+      },
+      "time": {
+        "title": "Tiempo"
+      }
     }
   },
   "date": {
@@ -107,6 +154,11 @@
     },
     "widget": {
       "week": "Semana"
+    }
+  },
+  "embed": {
+    "settings": {
+      "name": "Nombre"
     }
   },
   "greeting": {
@@ -193,7 +245,14 @@
   },
   "quicklinks": {
     "settings": {
+      "appearance": {
+        "title": "Apariencia"
+      },
       "empty": "No quicklinks",
+      "grid": {
+        "auto": "Automática"
+      },
+      "links": "Enlaces",
       "open_new": "Abrir en una nueva pestaña",
       "styling": {
         "title": "Quick Links Styling"
@@ -215,11 +274,21 @@
         "title": "Citación personalizada"
       },
       "title": "Citación"
+    },
+    "widget": {
+      "info": {
+        "source": {
+          "options": {
+            "custom": "Citación personalizada"
+          }
+        }
+      }
     }
   },
   "quote_info": {
     "settings": {
-      "link": "Enlace del autor"
+      "link": "Enlace del autor",
+      "quote": "Citación"
     }
   },
   "refresh": {
@@ -236,7 +305,8 @@
       "voice_search": "Búsqueda por voz"
     },
     "widget": {
-      "label": "Buscar"
+      "label": "Buscar",
+      "voice": "Búsqueda por voz"
     }
   },
   "settings": {
@@ -289,6 +359,9 @@
         "toast_duration": "Duración de la notificación",
         "widget_zoom": "Zoom del widget"
       },
+      "settings_font": {
+        "title": "Ajustes"
+      },
       "theme": {
         "options": {
           "auto": "Automática",
@@ -306,12 +379,28 @@
     "controls": {
       "enabled": "Activado"
     },
+    "header": {
+      "preview": "Vista previa"
+    },
+    "keybinds": {
+      "actions": {
+        "search": "Buscar"
+      }
+    },
     "language": {
       "quote": "Idioma de las citaciones",
       "title": "Idioma"
     },
     "reminder": {
       "title": "AVISO"
+    }
+  },
+  "setups": {
+    "share": {
+      "name": "Nombre"
+    },
+    "use": {
+      "changes": "Cambios"
     }
   },
   "stats": {
@@ -384,12 +473,16 @@
       "title": "Clima"
     },
     "widget": {
+      "extra_information": "Información extra",
       "not_found": "No encontrado"
     }
   },
   "welcome": {
     "buttons": {
       "close": "Cerrar"
+    },
+    "intro": {
+      "name_placeholder": "Nombre"
     },
     "preview": {
       "continue": "Continuar con la configuración",
@@ -400,7 +493,15 @@
     }
   },
   "widgets": {
+    "editor": {
+      "automatic": "Automático"
+    },
     "settings": {
+      "filters": {
+        "search_links": "Enlaces",
+        "text": "Texto",
+        "time_weather": "Tiempo"
+      },
       "hover": "Solo mostrar al pasar el cursor"
     }
   }

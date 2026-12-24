@@ -17,6 +17,11 @@
   },
   "background": {
     "settings": {
+      "colour": {
+        "type": {
+          "title": "Üslub"
+        }
+      },
       "display": {
         "title": "Göstərmə"
       },
@@ -38,6 +43,9 @@
         "title": "Effektlər"
       },
       "photo_information": "Foto məlumatını göstər",
+      "photo_pack": {
+        "refresh": "Yenilə"
+      },
       "show_map": "Mövcuddursa, foto məlumatında yerləşmə xəritəsini göstərin",
       "source": {
         "add_background": "Arxa fon əlavə et",
@@ -56,6 +64,9 @@
         "formats": "Mövcud formatlar: {list}",
         "loop_video": "Videonu dövr et",
         "mute_video": "Videonu səssiz et",
+        "photo_api": {
+          "name": "Ad"
+        },
         "quality": {
           "options": {
             "datasaver": "Data Yaddaşı",
@@ -67,6 +78,11 @@
         },
         "remove": "Şəkili Sil",
         "select": "Yaxud Seçin",
+        "sort": {
+          "options": {
+            "name_asc": "Əlifba sırası (A-Z)"
+          }
+        },
         "title": "Mənbə",
         "upload": "Yüklə"
       },
@@ -76,6 +92,7 @@
         "options": {
           "custom_colour": "Xüsusi rəng/qradiyent",
           "custom_image": "Xüsusi şəkil",
+          "photo_pack": "Foto Paketləri",
           "random_colour": "Təsadüfi rəng",
           "random_gradient": "Təsadüfi qradiyent"
         },
@@ -101,11 +118,54 @@
     "actions": {
       "add": "Əlavə et",
       "cancel": "Ləğv et",
+      "close": "Bağla",
       "confirm": "Təsdiqlə",
       "edit": "Redaktə et",
       "export": "İxrac et",
       "import": "İdxal et",
+      "remove": "Sil",
       "reset": "Sıfırla"
+    },
+    "alt_text": {
+      "location": "Yer",
+      "preview": "Ön Baxış"
+    },
+    "appearance": {
+      "font": {
+        "style": {
+          "italic": "İtalik",
+          "oblique": "Oblik",
+          "title": "Üslub"
+        },
+        "title": "Şrift",
+        "weight": {
+          "bold": "Qalın",
+          "extra_light": "Çox Yüngül",
+          "light": "Yüngül",
+          "medium": "Orta",
+          "thin": "Nazik"
+        }
+      },
+      "title": "Görünüş"
+    },
+    "navigation": {
+      "back": "Geri"
+    }
+  },
+  "countdown": {
+    "settings": {
+      "date": {
+        "title": "Tarix"
+      },
+      "style": {
+        "options": {
+          "plain": "Mətn"
+        },
+        "title": "Üslub"
+      },
+      "time": {
+        "title": "Vaxt"
+      }
     }
   },
   "date": {
@@ -135,6 +195,11 @@
     },
     "widget": {
       "week": "Həftə"
+    }
+  },
+  "embed": {
+    "settings": {
+      "name": "Ad"
     }
   },
   "greeting": {
@@ -169,6 +234,14 @@
       "halloween": "Halloween bayramınız mübarək",
       "morning": "Sabahınız xeyir",
       "newyear": "Yeni iliniz mübarək"
+    }
+  },
+  "group": {
+    "settings": {
+      "background": {
+        "none": "Heç biri"
+      },
+      "description": "Təsvir"
     }
   },
   "marketplace": {
@@ -235,14 +308,22 @@
       "title": "Qeydlər"
     },
     "widget": {
+      "pin": "Sanca",
       "placeholder": "Buraya yazın"
     }
   },
   "quicklinks": {
     "settings": {
       "add_link": "Link əlavə et",
+      "appearance": {
+        "title": "Görünüş"
+      },
       "description": "Sürətli linklərin görüntüsü və funksiyaları üçün əlavə parametrlər",
       "empty": "Sürətli link yoxdur",
+      "grid": {
+        "auto": "Avtomatik"
+      },
+      "links": "Linklər",
       "open_new": "Yeni tabda aç",
       "style": {
         "options": {
@@ -284,6 +365,14 @@
     "widget": {
       "copy": "Kopyala",
       "favourite": "Sevimli",
+      "info": {
+        "source": {
+          "options": {
+            "custom": "Xüsusi sitat"
+          },
+          "title": "Mənbə"
+        }
+      },
       "share": "Paylaş",
       "unfavourite": "Sevimlilərdən çıxar"
     }
@@ -291,7 +380,8 @@
   "quote_info": {
     "settings": {
       "image": "Müəllif şəklini göstər",
-      "link": "Müəllif linki"
+      "link": "Müəllif linki",
+      "quote": "Sitat"
     }
   },
   "refresh": {
@@ -310,7 +400,8 @@
       "voice_search": "Səsli axtarış"
     },
     "widget": {
-      "label": "Axtarış"
+      "label": "Axtarış",
+      "voice": "Səsli axtarış"
     }
   },
   "settings": {
@@ -382,6 +473,9 @@
         "toast_duration": "Bildiriş müddəti",
         "widget_zoom": "Vidjet Zoom"
       },
+      "settings_font": {
+        "title": "Parametrlər"
+      },
       "style": {
         "description": "İki üslubdan birini seçin, köhnə (7.0-dan əvvəlki istifadəçilər üçün aktivdir) və səliqəli müasir üslubumuz.",
         "options": {
@@ -411,7 +505,13 @@
     },
     "header": {
       "more_info": "Daha çox məlumat",
+      "preview": "Ön Baxış",
       "report_issue": "Problemi Bildir"
+    },
+    "keybinds": {
+      "actions": {
+        "search": "Axtarış"
+      }
     },
     "language": {
       "quote": "Sitat dili",
@@ -419,6 +519,16 @@
     },
     "reminder": {
       "title": "XƏBƏRDARLIQ"
+    }
+  },
+  "setups": {
+    "share": {
+      "button": "Paylaş",
+      "copy": "Linki kopyala",
+      "name": "Ad"
+    },
+    "use": {
+      "changes": "Dəyişikliklər"
     }
   },
   "share": {
@@ -438,6 +548,11 @@
         "quicklinks_added": "Əlavə edilən sürətli linklər",
         "quotes_favourited": "Sevimlilərə əlavə edilən sitatlar",
         "tabs_opened": "Açılan tablar"
+      },
+      "range": {
+        "options": {
+          "month": "Ay"
+        }
       },
       "title": "Statistika"
     }
@@ -544,6 +659,9 @@
     "buttons": {
       "close": "Bağla"
     },
+    "intro": {
+      "name_placeholder": "Ad"
+    },
     "preview": {
       "continue": "Quraşdırmaya davam et",
       "description": "Siz hazırda ön baxış rejimindəsiniz. Bu tabı bağladıqda parametrlər sıfırlanacaq."
@@ -553,7 +671,17 @@
     }
   },
   "widgets": {
+    "editor": {
+      "automatic": "Avtomatik"
+    },
     "settings": {
+      "added": "Əlavə edildi",
+      "filters": {
+        "all": "Hamısı",
+        "search_links": "Linklər",
+        "text": "Mətn",
+        "time_weather": "Vaxt"
+      },
       "hover": "Yalnız hover zamanı göstər"
     }
   }

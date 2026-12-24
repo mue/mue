@@ -17,6 +17,11 @@
   },
   "background": {
     "settings": {
+      "colour": {
+        "type": {
+          "title": "Estilo"
+        }
+      },
       "display": {
         "title": "Tela"
       },
@@ -38,6 +43,9 @@
         "title": "efeitos"
       },
       "photo_information": "Mostrar informações da foto",
+      "photo_pack": {
+        "refresh": "Atualizar"
+      },
       "show_map": "Mostrar mapa de localização nas informações da foto, se disponível",
       "source": {
         "add_background": "Adicionar plano de fundo",
@@ -56,6 +64,9 @@
         "formats": "Formatos disponíveis: {list}",
         "loop_video": "Vídeo em loop",
         "mute_video": "mutar vídeo",
+        "photo_api": {
+          "name": "Nome"
+        },
         "quality": {
           "options": {
             "datasaver": "Economizar dados",
@@ -66,6 +77,11 @@
         },
         "remove": "Remover imagem",
         "select": "Ou selecione",
+        "sort": {
+          "options": {
+            "name_asc": "Alfabética (A-Z)"
+          }
+        },
         "title": "Fonte",
         "upload": "Carregar"
       },
@@ -75,6 +91,7 @@
         "options": {
           "custom_colour": "Cor/gradiente personalizados",
           "custom_image": "Imagem personalizada",
+          "photo_pack": "Pacotes de fotos",
           "random_colour": "cor aleatória",
           "random_gradient": "Gradiente aleatório"
         },
@@ -100,11 +117,54 @@
     "actions": {
       "add": "Adicionar",
       "cancel": "Cancelar",
+      "close": "Fechar",
       "confirm": "Confirmar",
       "edit": "Editar",
       "export": "Exportar",
       "import": "Importar",
+      "remove": "Remover",
       "reset": "Redefinir"
+    },
+    "alt_text": {
+      "location": "Localização",
+      "preview": "Pré-visualizar"
+    },
+    "appearance": {
+      "font": {
+        "style": {
+          "italic": "itálico",
+          "oblique": "Oblíquo",
+          "title": "Estilo"
+        },
+        "title": "Fonte",
+        "weight": {
+          "bold": "Negrito",
+          "extra_light": "Extra Leve",
+          "light": "Leve",
+          "medium": "Médio",
+          "thin": "Fina"
+        }
+      },
+      "title": "Aparência"
+    },
+    "navigation": {
+      "back": "Voltar"
+    }
+  },
+  "countdown": {
+    "settings": {
+      "date": {
+        "title": "Data"
+      },
+      "style": {
+        "options": {
+          "plain": "Texto"
+        },
+        "title": "Estilo"
+      },
+      "time": {
+        "title": "Hora"
+      }
     }
   },
   "date": {
@@ -136,6 +196,11 @@
       "week": "Semana"
     }
   },
+  "embed": {
+    "settings": {
+      "name": "Nome"
+    }
+  },
   "greeting": {
     "settings": {
       "birthday": {
@@ -165,6 +230,14 @@
       "halloween": "Feliz Dia das Bruxas",
       "morning": "Bom Dia",
       "newyear": "Feliz Ano Novo"
+    }
+  },
+  "group": {
+    "settings": {
+      "background": {
+        "none": "Nenhum"
+      },
+      "description": "Descrição"
     }
   },
   "marketplace": {
@@ -231,12 +304,16 @@
       "title": "Notas"
     },
     "widget": {
+      "pin": "Fixar",
       "placeholder": "Digite aqui"
     }
   },
   "quicklinks": {
     "settings": {
       "add_link": "Adicionar link",
+      "appearance": {
+        "title": "Aparência"
+      },
       "description": "Configurações adicionais para exibição e funções de links rápidos",
       "empty": "Sem links rápidos",
       "open_new": "Abrir em nova guia",
@@ -280,6 +357,14 @@
     "widget": {
       "copy": "Copiar",
       "favourite": "Favorito",
+      "info": {
+        "source": {
+          "options": {
+            "custom": "Citação personalizada"
+          },
+          "title": "Fonte"
+        }
+      },
       "share": "Compartilhar",
       "unfavourite": "Não favorito"
     }
@@ -306,7 +391,8 @@
       "voice_search": "Pesquisa por voz"
     },
     "widget": {
-      "label": "Pesquisar"
+      "label": "Pesquisar",
+      "voice": "Pesquisa por voz"
     }
   },
   "settings": {
@@ -378,6 +464,9 @@
         "toast_duration": "Duração do Toast de notificação",
         "widget_zoom": "Zoom do widget"
       },
+      "settings_font": {
+        "title": "Configurações"
+      },
       "style": {
         "description": "Escolha entre os dois estilos, legado (ativado para usuários pré 7.0) e nosso estilo moderno e elegante.",
         "options": {
@@ -406,7 +495,13 @@
     },
     "header": {
       "more_info": "Mais informações",
+      "preview": "Pré-visualizar",
       "report_issue": "Relatório De Problema"
+    },
+    "keybinds": {
+      "actions": {
+        "search": "Pesquisar"
+      }
     },
     "language": {
       "quote": "Idioma das citações",
@@ -414,6 +509,16 @@
     },
     "reminder": {
       "title": "AVISO"
+    }
+  },
+  "setups": {
+    "share": {
+      "button": "Compartilhar",
+      "copy": "Copiar link",
+      "name": "Nome"
+    },
+    "use": {
+      "changes": "Mudanças"
     }
   },
   "share": {
@@ -433,6 +538,11 @@
         "quicklinks_added": "Links rápidos adicionados",
         "quotes_favourited": "Citações favoritas",
         "tabs_opened": "Abas abertas"
+      },
+      "range": {
+        "options": {
+          "month": "Mês"
+        }
       },
       "title": "Estatísticas"
     }
@@ -533,6 +643,9 @@
     "buttons": {
       "close": "Fechar"
     },
+    "intro": {
+      "name_placeholder": "Nome"
+    },
     "preview": {
       "continue": "Continuar configuração",
       "description": "Você está atualmente no modo de visualização. As configurações serão redefinidas ao fechar esta guia."
@@ -542,7 +655,16 @@
     }
   },
   "widgets": {
+    "editor": {
+      "automatic": "Automático"
+    },
     "settings": {
+      "added": "Adicionado",
+      "filters": {
+        "all": "Todos",
+        "text": "Texto",
+        "time_weather": "Hora"
+      },
       "hover": "Exibir apenas ao passar o mouse"
     }
   }
