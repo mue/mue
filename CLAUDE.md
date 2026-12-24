@@ -75,6 +75,7 @@ Each feature declares its settings and defaults in `features/<feature>/settings.
 - `src/app/app.tsx` reapplies theme, fonts and custom CSS (`features/settings/api/load.ts`) when those settings change
 - `useSetting` and the controls follow the nearest `<WidgetScope value={id}>`: inside a copy of a widget, paths of its own section (`time.*`) read and write the copy's settings. In components inside a widget, write with `useSettingActions()`; elsewhere pass the widget id as the last argument of `getSetting` / `setSetting`
 - Sync (`sync/`) copies settings to `browser.storage.sync`, except `app.sync`. See Sync below
+- `former.ts` converts settings that were renamed or merged, wherever they come from: storage, copies, backups, exports, sync, 7.x and shared links. Give a setting whose shape changes a new name and add it there. Under the same name, a device with an older version would keep syncing the old shape back
 
 ### Storage (`src/lib/storage/`)
 
@@ -187,12 +188,17 @@ feature/
 - Browsers hide whether an embed was refused, so `api/embed-check.ts` asks muetab.com/embed-check when an address is saved and keeps the answer in `embed.refusedUrl`. Local addresses are never sent
 - `editor/move-handle.tsx` is the pill that appears when the pointer is near a widget's top edge outside the editor. It and the editor share the dragging in `editor/use-move.ts` On button widgets it appears a little later and clear of the button (`pillLift`), and tooltips and the quick links popup leave a gap for it (`use-pill-room.ts`)
 - Quick links can be shown on the page or behind a button (`quicklinks.show`). `features/quicklinks/components/links-popup.tsx` opens the same links, with the same appearance settings, in a popup. It replaced the navbar's Apps: `lib/settings/navbar.ts` turns Apps that were on into a copy where they were, and keeps the links of Apps that were off in `quicklinks.appLinks`, which quick links settings offer to add
+- Bookmark sync (`features/quicklinks/api/bookmark-sync.ts`) follows the bookmarks bar in every open tab. `state:bookmarks` keeps which bookmark became which link on this device, because bookmark ids differ between devices. `match-bookmarks.ts` never changes a link someone edited or brings back one they removed; only syncing by hand does that
 - Notes and todos can be behind a button too (`show`, `keepOpen`, `hover`). `components/button-popup.tsx` is the button and popup all three share; what is inside can offer `<PopupPin />`. People upgrading from 7.x get their notes and todos this way, in the corner where they were, so nothing private appears on the page. New ones start on the page
 - The world clock is a `time` widget with `type: 'world'`, offered as its own choice in `WIDGET_CHOICES`
 - News feeds are read through muetab.com/news-feed (most can't be read by a page) and kept in `state:news` for 30 minutes, so new tabs don't fetch again
 - Notes keeps the open note in `notes.id`, `text` and `pinned`, and the rest in `notes.others`. Change them through `features/notes/api/notes.ts`
 - The pomodoro timer is kept in `state:pomodoro` as the time it ends, one per widget, so it carries on across tabs and reloads. `timer.ts` holds the pure steps
 - Widgets must not position themselves. `in-data-sized:` applies when the user has set a width
+
+### Welcome and tour (`src/features/welcome/`)
+
+`welcome.tsx` is two short steps for new people. `tour.tsx` then highlights parts of the page one at a time, with Skip. `tour` in `state:app` says which one is waiting: `new` after the welcome, `upgrade` after coming from 7.x, `null` once finished or skipped. It waits while settings, the editor or a dialog is open, and leaves out steps whose widget isn't on the page. Add a step in `STEPS`, with its target in `useTargets` and its text in `welcome.tour`.
 
 ### Styling
 

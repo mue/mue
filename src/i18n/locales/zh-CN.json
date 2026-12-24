@@ -158,9 +158,7 @@
   "date": {
     "settings": {
       "day_of_week": "星期n",
-      "long_format": "长格式",
       "ordinal": "添加th后缀",
-      "short_format": "简写格式",
       "short_separator": {
         "options": {
           "dash": "横杠",
@@ -470,10 +468,6 @@
     "settings": {
       "analogue": {
         "description": "选择模拟时钟的样式",
-        "hour_hand": "时针",
-        "hour_marks": "时钟刻度",
-        "minute_hand": "分针",
-        "minute_marks": "分钟刻度",
         "second_hand": "秒针",
         "title": "模拟时钟"
       },
@@ -524,10 +518,8 @@
         "max_temp": "最高温度",
         "min_temp": "最低温度",
         "show_description": "显示描述",
-        "show_location": "显示位置",
         "title": "更多信息",
         "visibility": "能见度",
-        "wind_direction": "风向",
         "wind_speed": "风速"
       },
       "location": {

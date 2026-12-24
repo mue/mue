@@ -4,7 +4,6 @@ import { Suspense, useLayoutEffect, useRef, useState, type ReactNode } from 'rea
 import { useT } from '@/lib/i18n';
 import { SampleSettings, WidgetScope } from '@/lib/settings';
 
-import { Photo } from '@/features/background/components/photo';
 import { findRecipePack } from '@/features/custom/api/packs';
 import { recipeOf } from '@/features/custom/api/recipe';
 import { RecipeIcon } from '@/features/custom/components/recipe-icon';
@@ -61,10 +60,8 @@ export function PictureStage({ children }: { children: ReactNode }) {
       ref={stage}
       inert
       aria-hidden
-      className="relative isolate h-24 overflow-hidden rounded-[8px] text-center text-[24px] leading-normal text-white [text-shadow:0_0_20px_rgb(0_0_0/30%)] **:animate-none!"
+      className="relative isolate h-24 overflow-hidden rounded-[8px] bg-[#2e2e2e] text-center text-[24px] leading-normal text-white [text-shadow:0_0_20px_rgb(0_0_0/30%)] **:animate-none!"
     >
-      <Photo />
-
       <div
         ref={content}
         className={cn(

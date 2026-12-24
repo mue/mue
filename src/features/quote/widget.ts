@@ -8,7 +8,6 @@ import { defineWidget } from '@/features/widgets/define';
 export const quoteWidget = defineWidget({
   icon: QuoteIcon,
   title: 'quote.settings.title',
-  about: 'quote.settings.about',
   sample: (t) => ({
     custom: [{ quote: t('quote.settings.sample.text'), author: t('quote.settings.sample.author') }],
   }),
@@ -40,7 +39,6 @@ export const quoteWidget = defineWidget({
 export const quoteInfoWidget = defineWidget({
   icon: UserRoundIcon,
   title: 'quote_info.settings.title',
-  about: 'quote_info.settings.about',
   category: 'text',
   defaults: quoteInfoSettings,
   sharing: {

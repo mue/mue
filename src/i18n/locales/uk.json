@@ -168,9 +168,7 @@
   "date": {
     "settings": {
       "day_of_week": "День тижня",
-      "long_format": "Довгий формат",
       "ordinal": "Дата n-та",
-      "short_format": "Короткий формат",
       "short_separator": {
         "options": {
           "dash": "Тире",
@@ -554,10 +552,6 @@
     "settings": {
       "analogue": {
         "description": "Змініть вигляд аналогового годинника",
-        "hour_hand": "Годинникова стрілка",
-        "hour_marks": "Годинникові мітки",
-        "minute_hand": "Хвилинна стрілка",
-        "minute_marks": "Хвилинні мітки",
         "round_clock": "Закруглений фон",
         "second_hand": "Секундна стрілка",
         "title": "Аналоговий"
@@ -603,7 +597,6 @@
   },
   "weather": {
     "settings": {
-      "custom_settings": "Користувацькі налаштування",
       "extra_info": {
         "atmospheric_pressure": "Атмосферний тиск",
         "cloudiness": "Хмарність",
@@ -611,11 +604,9 @@
         "max_temp": "Максимальна температура",
         "min_temp": "Мінімальна температура",
         "show_description": "Показати опис",
-        "show_location": "Показати розташування",
         "title": "Додаткова інформація",
         "visibility": "Видимість",
         "weather_description": "Опис погоди",
-        "wind_direction": "Напрямок вітру",
         "wind_speed": "Швидкість вітру"
       },
       "location": {
@@ -633,7 +624,6 @@
       "widget_type": {
         "options": {
           "basic": "Базовий",
-          "custom": "Свій",
           "expanded": "Розширений",
           "standard": "Стандартний"
         },

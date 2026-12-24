@@ -172,9 +172,7 @@
   "date": {
     "settings": {
       "day_of_week": "Nädalapäev",
-      "long_format": "Pikk formaat",
       "ordinal": "Kuupäev järgarvu vormis",
-      "short_format": "Lühike formaat",
       "short_separator": {
         "options": {
           "dash": "Kriips",
@@ -568,10 +566,6 @@
     "settings": {
       "analogue": {
         "description": "Muuda analoogkella välimust",
-        "hour_hand": "Tunniosuti",
-        "hour_marks": "Tunnimärgid",
-        "minute_hand": "Minutiosuti",
-        "minute_marks": "Minutimärgid",
         "round_clock": "Ümmargune taust",
         "second_hand": "Sekundiosuti",
         "title": "Analoog"
@@ -620,7 +614,6 @@
   },
   "weather": {
     "settings": {
-      "custom_settings": "Kohandatud seaded",
       "extra_info": {
         "atmospheric_pressure": "Õhurõhk",
         "cloudiness": "Pilvisus",
@@ -628,11 +621,9 @@
         "max_temp": "Maksimumtemperatuur",
         "min_temp": "Miinimumtemperatuur",
         "show_description": "Näita kirjeldust",
-        "show_location": "Näita asukohta",
         "title": "Lisateave",
         "visibility": "Nähtavus",
         "weather_description": "Ilma kirjeldus",
-        "wind_direction": "Tuule suund",
         "wind_speed": "Tuule kiirus"
       },
       "location": {
@@ -645,7 +636,6 @@
       "widget_type": {
         "options": {
           "basic": "Põhiline",
-          "custom": "Kohandatud",
           "expanded": "Laiendatud",
           "standard": "Standardne"
         },

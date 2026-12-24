@@ -14,11 +14,11 @@ import {
 } from '@/features/stats/api/achievements';
 import { statsStore } from '@/features/stats/api/store';
 
-function Progress({ name, count, total }: { name: string; count: number; total: number }) {
+function Progress({ label, count, total }: { label: string; count: number; total: number }) {
   const t = useT();
   const locale = useNumberLocale();
 
-  const label = t('stats.settings.achievement_progress', {
+  const progress = t('stats.settings.achievement_progress', {
     current: formatNumber(count, locale),
     total: formatNumber(total, locale),
   });
@@ -27,21 +27,21 @@ function Progress({ name, count, total }: { name: string; count: number; total: 
     <div className="mt-1.5 flex items-center gap-3">
       <div
         role="progressbar"
-        aria-label={name}
+        aria-label={label}
         aria-valuemin={0}
         aria-valuemax={total}
         aria-valuenow={count}
-        aria-valuetext={label}
-        className="h-2 flex-1 overflow-hidden rounded-full bg-secondary"
+        aria-valuetext={progress}
+        className="h-2 flex-1 overflow-hidden rounded-full bg-border"
       >
         <div
-          className="h-full rounded-full bg-brand"
+          className="h-full rounded-full bg-muted-foreground"
           style={{ width: `${(count / total) * 100}%` }}
         />
       </div>
 
       <span aria-hidden className="text-[13px] text-muted-foreground tabular-nums">
-        {label}
+        {progress}
       </span>
     </div>
   );
@@ -55,18 +55,22 @@ function Achievement({ id, condition, achieved, timestamp, count }: CheckedAchie
   const Icon = achieved ? TrophyIcon : LockIcon;
 
   return (
-    <li className="flex gap-3.5 bg-card p-4">
+    <li className={cn('flex gap-3.5 p-4', achieved ? 'bg-card' : 'bg-muted dark:bg-background')}>
       <span
         className={cn(
-          'grid size-10 shrink-0 place-items-center rounded-full bg-secondary text-[18px]',
-          achieved ? 'text-brand-ink' : 'text-muted-foreground',
+          'grid size-10 shrink-0 place-items-center rounded-full text-[18px]',
+          achieved
+            ? 'bg-brand/15 text-brand-ink'
+            : 'border border-dashed border-muted-foreground/50 text-muted-foreground',
         )}
       >
         <Icon aria-hidden />
       </span>
 
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="text-[14px] font-medium">{name}</span>
+        <span className={cn('text-[14px] font-medium', !achieved && 'text-muted-foreground')}>
+          {achieved ? name : t('stats.settings.locked_name')}
+        </span>
         <span className="text-[13px] text-muted-foreground">{description}</span>
 
         {achieved ? (
@@ -78,7 +82,7 @@ function Achievement({ id, condition, achieved, timestamp, count }: CheckedAchie
               : t('stats.settings.achieved')}
           </span>
         ) : (
-          <Progress name={name} count={count} total={condition.amount} />
+          <Progress label={description} count={count} total={condition.amount} />
         )}
       </div>
     </li>

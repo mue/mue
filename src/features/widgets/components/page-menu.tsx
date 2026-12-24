@@ -18,6 +18,7 @@ import { settingsStore, useSetting } from '@/lib/settings';
 import { setKeybindHelp, setSetupDialog } from '@/lib/ui';
 
 import { KeyHint } from '@/features/keybinds/key-hint';
+import { shiftForBrowserMenu } from '@/features/widgets/api/browser-menu';
 import { findWidget } from '@/features/widgets/api/items';
 import { menuContent, menuEntry, menuSeparator } from '@/features/widgets/components/menu-classes';
 import { WIDGETS, type WidgetType } from '@/features/widgets/definitions';
@@ -59,9 +60,15 @@ export function PageMenu({ onAdd, children }: Props) {
   return (
     <ContextMenu.Root modal={false}>
       {children ? (
-        <ContextMenu.Trigger asChild>{children}</ContextMenu.Trigger>
+        <ContextMenu.Trigger asChild onContextMenuCapture={shiftForBrowserMenu}>
+          {children}
+        </ContextMenu.Trigger>
       ) : (
-        <ContextMenu.Trigger data-page className="absolute inset-0" />
+        <ContextMenu.Trigger
+          data-page
+          className="absolute inset-0"
+          onContextMenuCapture={shiftForBrowserMenu}
+        />
       )}
 
       <ContextMenu.Portal>

@@ -1,6 +1,7 @@
 import { recipeDefinition } from '@mue/widget-kit/recipe';
 import type { Definitions, WidgetDefinition } from '@mue/widget-kit/setup';
 
+import { FORMER_SETTINGS } from '@/lib/settings/former';
 import { schema } from '@/lib/settings/schema';
 
 import { findRecipePack } from '@/features/custom/api/packs';
@@ -42,6 +43,25 @@ const quoteInfoDefinition: WidgetDefinition = {
   sharing: { ...quoteInfo.sharing, quote: 'look' },
 };
 
+type FormerType = keyof typeof FORMER_SETTINGS;
+
+function withFormer(type: FormerType, choices: WidgetDefinition['choices'] = {}): WidgetDefinition {
+  const former = FORMER_SETTINGS[type];
+  const current = definitionOf(type);
+
+  return {
+    ...current,
+    defaults: { ...current.defaults, ...former },
+    sharing: {
+      ...current.sharing,
+      ...Object.fromEntries(Object.keys(former).map((key) => [key, 'look' as const])),
+    },
+    choices: { ...current.choices, ...choices },
+  };
+}
+
+const dateFormats = ['DMY', 'MDY', 'YMD'];
+
 const { photo } = schema.widgets.controls;
 
 export const setupDefinitions: Definitions = {
@@ -49,6 +69,10 @@ export const setupDefinitions: Definitions = {
   controls: { photo: [photo.anchor, photo.x, photo.y] },
   widgets: {
     ...Object.fromEntries(WIDGET_TYPES.map((type) => [type, definitionOf(type)])),
+    time: withFormer('time'),
+    date: withFormer('date', { shortFormat: dateFormats, longFormat: dateFormats }),
+    weather: withFormer('weather', { type: ['basic', 'standard', 'expanded', 'custom'] }),
+    quicklinks: withFormer('quicklinks'),
     quote: quoteDefinition,
     quoteInfo: quoteInfoDefinition,
     custom: customDefinition,

@@ -1,11 +1,10 @@
 import { Dialog } from 'radix-ui';
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useEffectEvent, useState } from 'react';
 import { navigate, useHashLocation } from 'wouter/use-hash-location';
 import { useStore } from 'zustand';
 
 import { Modal } from '@/components/ui/modal';
-import { getAppState, setAppState } from '@/lib/app-state';
-import { shouldAutoOpenModal } from '@/lib/deep-linking';
+import { appState, getAppState, setAppState } from '@/lib/app-state';
 import { useT } from '@/lib/i18n';
 import { lazyPage } from '@/lib/lazy-page';
 import { requestNewBackground, setSetupDialog, setWelcomeStatus, uiStore } from '@/lib/ui';
@@ -17,6 +16,7 @@ import { KeybindHelp } from '@/features/keybinds/keybind-help';
 import { postEvent } from '@/features/stats/api/stats';
 import { Preview } from '@/features/welcome/preview';
 
+const Tour = lazyPage(() => import('@/features/welcome/tour').then((m) => m.Tour));
 const Welcome = lazyPage(() => import('@/features/welcome/welcome').then((m) => m.default));
 const SetupDialogs = lazyPage(() =>
   import('@/features/setups/setup-dialogs').then((m) => m.SetupDialogs),
@@ -27,7 +27,7 @@ const closeDuration = 400;
 const SETUP_LINK = /^\/(setup|share)\//;
 
 const noIntro = () => window.location.search === '?nointro=true';
-const startsWithWelcome = () => getAppState().showWelcome && (shouldAutoOpenModal() || !noIntro());
+const startsWithWelcome = () => getAppState().showWelcome && !noIntro();
 
 export function Modals() {
   const t = useT();
@@ -51,6 +51,8 @@ export function Modals() {
   const [path] = useHashLocation();
   const setupLink = SETUP_LINK.test(path) && !welcomeModal ? path : null;
   const setupsUsed = useStore(uiStore, (state) => state.setupsUsed);
+  const setupOpen = useStore(uiStore, (state) => state.setupDialog !== null);
+  const tour = useStore(appState, (state) => state.tour);
 
   useEffect(() => {
     if (setupLink) {
@@ -61,6 +63,7 @@ export function Modals() {
 
   const routed = deepLinkData !== null;
   const linkedTab = deepLinkData?.tab;
+  const busy = path !== '/' || mainModal || welcomeModal || setupOpen;
 
   useEffect(() => {
     if (closing || welcomeModal) {
@@ -82,29 +85,35 @@ export function Modals() {
     return () => clearTimeout(timer);
   }, [routed, mainModal, linkedTab, closing, welcomeModal]);
 
-  useEffect(() => {
-    const welcomePending = getAppState().showWelcome;
-    const skipIntro = noIntro();
-
-    if (welcomePending && shouldAutoOpenModal()) {
-      navigate('/');
+  const startWelcome = useEffectEvent(() => {
+    if (!getAppState().showWelcome) {
       return;
     }
 
-    if (welcomePending && !skipIntro) {
-      postEvent('modal', 'Opened welcome');
-    }
-
-    if (skipIntro && welcomePending) {
+    if (noIntro()) {
       setAppState({ showWelcome: false });
       requestNewBackground();
+      return;
     }
-  }, []);
+
+    postEvent('modal', 'Opened welcome');
+
+    if (routed) {
+      navigate('/', { replace: true });
+    }
+  });
+
+  useEffect(() => startWelcome(), []);
 
   const closeWelcome = () => {
     setAppState({ showWelcome: false });
     setWelcomeModal(false);
     setWelcomeStatus('done');
+  };
+
+  const startTour = () => {
+    closeWelcome();
+    setAppState({ tour: 'new' });
   };
 
   const previewWelcome = () => {
@@ -160,11 +169,11 @@ export function Modals() {
         onClose={() => closeWelcome()}
         title={t('app.name')}
         className="welcomemodal bg-background data-[state=open]:zoom-in-100"
-        overlayClassName="bg-black/90 duration-300"
+        overlayClassName="bg-black/60 duration-300"
         dismissible={false}
       >
         <Suspense fallback={<div />}>
-          <Welcome modalClose={() => closeWelcome()} modalSkip={() => previewWelcome()} />
+          <Welcome modalClose={startTour} modalSkip={() => previewWelcome()} />
         </Suspense>
       </Modal>
 
@@ -175,6 +184,13 @@ export function Modals() {
       )}
 
       <KeybindHelp />
+
+      {tour && !busy && (
+        <Suspense fallback={null}>
+          <Tour kind={tour} />
+        </Suspense>
+      )}
+
       {preview && <Preview setup={() => window.location.reload()} />}
     </>
   );

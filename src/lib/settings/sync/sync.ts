@@ -1,6 +1,7 @@
 import { browser, type Browser } from 'wxt/browser';
 
 import { read, schema, settingsStore, type Settings } from '@/lib/settings';
+import { currentItems, withCurrentPaths } from '@/lib/settings/former';
 import { withSyncedInfo } from '@/lib/settings/quote-info';
 import { documents, settingKeys, writeSetting, type Document } from '@/lib/settings/sync/documents';
 import {
@@ -114,9 +115,9 @@ function receive(document: Document, items: Items, local: unknown) {
 }
 
 function pull(given: Items) {
-  const items = withSyncedInfo(given);
+  const items = withCurrentPaths(withSyncedInfo(given), PREFIX);
   const before = settingsStore.getState();
-  const { settings: agreed } = syncState.getState();
+  const agreed = withCurrentPaths(syncState.getState().settings);
 
   const agreedSettings: Record<string, unknown> = {};
   const agreedDocuments: Record<string, Agreed> = {};
@@ -156,6 +157,12 @@ function pull(given: Items) {
     if (received.folded) {
       folded[name] = received.folded;
     }
+  }
+
+  const widgets = currentItems(state.widgets.items);
+
+  if (widgets !== state.widgets.items) {
+    state = { ...state, widgets: { ...state.widgets, items: widgets } };
   }
 
   if (state !== before) {

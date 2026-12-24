@@ -168,7 +168,7 @@ export function quickLinkAt(index: number) {
   const links = inShownOrder(
     getSetting('quicklinks.links', id),
     getSetting('quicklinks.groups', id),
-    getSetting('quicklinks.grouping', id).enabled,
+    getSetting('quicklinks.grouped', id),
   );
 
   const link = links[index];

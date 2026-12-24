@@ -5,6 +5,7 @@ import {
   type SetupWidget,
 } from '@mue/widget-kit/setup';
 
+import { currentSettings } from '@/lib/settings/former';
 import { schema } from '@/lib/settings/schema';
 
 import { separateInfo } from '@/features/setups/api/quote-info';
@@ -90,8 +91,19 @@ const isStuck = ({ type, place }: SetupWidget) => {
   return type === 'settingsButton' && !Array.isArray(place);
 };
 
+const withCurrent = <T extends GroupMember>(widget: T): T => {
+  return widget.settings
+    ? { ...widget, settings: currentSettings(widget.type, widget.settings) }
+    : widget;
+};
+
 export function cleanWidgets(given: SetupWidget[], legacy = false): Cleaned<SetupWidget[]> {
-  const widgets = separateInfo(given, legacy);
+  const current = given.map((widget) => ({
+    ...withCurrent(widget),
+    ...(widget.items && { items: widget.items.map(withCurrent) }),
+  }));
+
+  const widgets = separateInfo(current, legacy);
   const { value, lost } = cleanAll(widgets.filter((widget) => !isStuck(widget)));
 
   const groups = value.map((widget) => {

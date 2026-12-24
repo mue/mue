@@ -6,7 +6,6 @@ import { defineWidget } from '@/features/widgets/define';
 export const notesWidget = defineWidget({
   icon: StickyNoteIcon,
   title: 'notes.settings.title',
-  about: 'notes.settings.about',
   sample: (t) => ({ text: t('notes.settings.sample') }),
   category: 'text',
   kind: 'card',

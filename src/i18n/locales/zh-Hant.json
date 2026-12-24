@@ -183,10 +183,6 @@
     "settings": {
       "analogue": {
         "description": "變更類比時鐘的外觀",
-        "hour_hand": "時針",
-        "hour_marks": "小時刻度",
-        "minute_hand": "分針",
-        "minute_marks": "分鐘刻度",
         "round_clock": "圓形背景",
         "second_hand": "秒針",
         "title": "類比"

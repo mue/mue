@@ -46,7 +46,6 @@ const short: DateSettings = {
   shortFormat: 'dots',
   datenth: false,
   dayofweek: false,
-  longFormat: 'DMY',
 };
 
 describe('date', () => {
@@ -76,8 +75,8 @@ describe('date', () => {
       '7th March 2026, Saturday',
     );
 
-    expect(dateText(day, { ...long, longFormat: 'MDY' }, 'en-GB')).toBe('March 7, 2026');
-    expect(dateText(day, { ...long, longFormat: 'YMD' }, 'en-GB')).toBe('2026 March 7');
+    expect(dateText(day, { ...long, dateFormat: 'MDY' }, 'en-GB')).toBe('March 7, 2026');
+    expect(dateText(day, { ...long, dateFormat: 'YMD' }, 'en-GB')).toBe('2026 March 7');
   });
 
   it('numbers ISO weeks', () => {

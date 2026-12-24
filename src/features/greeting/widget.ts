@@ -6,7 +6,6 @@ import { defineWidget } from '@/features/widgets/define';
 export const greetingWidget = defineWidget({
   icon: HandIcon,
   title: 'greeting.settings.title',
-  about: 'greeting.settings.about',
   category: 'text',
   resizableWidth: true,
   defaults: greetingSettings,

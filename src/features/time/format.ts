@@ -54,7 +54,6 @@ export type DateSettings = {
   shortFormat: string;
   datenth: boolean;
   dayofweek: boolean;
-  longFormat: string;
 };
 
 const separators: Record<string, string> = {
@@ -97,11 +96,11 @@ export function dateText(now: Date, settings: DateSettings, language: string) {
   const month = now.toLocaleDateString(lang, { month: 'long' });
   const year = now.getFullYear();
 
-  if (settings.longFormat === 'MDY') {
+  if (settings.dateFormat === 'MDY') {
     return `${month} ${day}, ${year}${weekday}`;
   }
 
-  if (settings.longFormat === 'YMD') {
+  if (settings.dateFormat === 'YMD') {
     return `${year} ${month} ${day}${weekday}`;
   }
 

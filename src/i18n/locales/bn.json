@@ -345,10 +345,6 @@
     "settings": {
       "analogue": {
         "description": "অ্যানালগ ঘড়িটি কেমন দেখায় তা পরিবর্তন করুন",
-        "hour_hand": "ঘণ্টার কাঁটা",
-        "hour_marks": "ঘণ্টার চিহ্ন",
-        "minute_hand": "মিনিটের কাঁটা",
-        "minute_marks": "মিনিটের চিহ্ন",
         "round_clock": "গোলাকার পটভূমি",
         "second_hand": "সেকেন্ডের কাঁটা",
         "title": "অ্যানালগ"
@@ -384,7 +380,6 @@
   },
   "weather": {
     "settings": {
-      "custom_settings": "কাস্টম সেটিংস",
       "extra_info": {
         "atmospheric_pressure": "বায়ুমণ্ডলীয় চাপ",
         "cloudiness": "মেঘলা",
@@ -392,11 +387,9 @@
         "max_temp": "সর্বোচ্চ তাপমাত্রা",
         "min_temp": "সর্বনিম্ন তাপমাত্রা",
         "show_description": "বিবরণ দেখান",
-        "show_location": "অবস্থান দেখান",
         "title": "অতিরিক্ত তথ্য",
         "visibility": "দৃশ্যমানতা",
         "weather_description": "আবহাওয়ার বিবরণ",
-        "wind_direction": "বাতাসের দিক",
         "wind_speed": "বাতাসের গতি"
       },
       "location": {
@@ -414,7 +407,6 @@
       "widget_type": {
         "options": {
           "basic": "মৌলিক",
-          "custom": "কাস্টম",
           "expanded": "প্রসারিত",
           "standard": "স্ট্যান্ডার্ড"
         },

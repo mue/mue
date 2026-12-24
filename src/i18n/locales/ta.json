@@ -174,9 +174,7 @@
   "date": {
     "settings": {
       "day_of_week": "வாரத்தின் நாள்",
-      "long_format": "நீண்ட வடிவம்",
       "ordinal": "தேதி nth",
-      "short_format": "குறுகிய வடிவம்",
       "short_separator": {
         "options": {
           "dash": "கோடு",
@@ -572,10 +570,6 @@
     "settings": {
       "analogue": {
         "description": "அனலாக் கடிகாரம் எப்படி இருக்கும் என்பதை மாற்றவும்",
-        "hour_hand": "மணிநேர கை",
-        "hour_marks": "மணிநேர மதிப்பெண்கள்",
-        "minute_hand": "நிமிடங்கள் கை",
-        "minute_marks": "நிமிட மதிப்பெண்கள்",
         "round_clock": "வட்டமான பின்னணி",
         "second_hand": "விநாடிகள் கை",
         "title": "அனலாக்"
@@ -624,7 +618,6 @@
   },
   "weather": {
     "settings": {
-      "custom_settings": "தனிப்பயன் அமைப்புகள்",
       "extra_info": {
         "atmospheric_pressure": "வளிமண்டல அழுத்தம்",
         "cloudiness": "மேகமூட்டம்",
@@ -632,11 +625,9 @@
         "max_temp": "அதிகபட்ச வெப்பநிலை",
         "min_temp": "குறைந்தபட்ச வெப்பநிலை",
         "show_description": "விளக்கத்தைக் காட்டு",
-        "show_location": "இருப்பிடத்தைக் காட்டு",
         "title": "கூடுதல் செய்தி",
         "visibility": "விழிமை",
         "weather_description": "வானிலை விளக்கம்",
-        "wind_direction": "காற்று திசை",
         "wind_speed": "காற்றின் விரைவு"
       },
       "location": {
@@ -654,7 +645,6 @@
       "widget_type": {
         "options": {
           "basic": "அடிப்படை",
-          "custom": "தனிப்பயன்",
           "expanded": "விரிவாக்கப்பட்டது",
           "standard": "தரநிலை"
         },

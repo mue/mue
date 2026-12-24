@@ -274,9 +274,16 @@ describe('damaged data', () => {
     }
   });
 
-  it('only shows the welcome screen when 7.x would have', () => {
-    expect(fromLegacy({ greetingName: 'Ada' })['state:app']).toMatchObject({ showWelcome: false });
-    expect(fromLegacy({ showWelcome: 'true' })['state:app']).toMatchObject({ showWelcome: true });
+  it('shows the welcome when 7.x would have, and a tour to everyone else', () => {
+    expect(fromLegacy({ greetingName: 'Ada' })['state:app']).toMatchObject({
+      showWelcome: false,
+      tour: 'upgrade',
+    });
+
+    expect(fromLegacy({ showWelcome: 'true' })['state:app']).toMatchObject({
+      showWelcome: true,
+      tour: null,
+    });
   });
 
   it('keeps an uploaded photo saved as a single address', () => {

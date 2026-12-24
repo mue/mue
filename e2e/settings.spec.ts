@@ -52,7 +52,7 @@ test('resets settings to their defaults without showing the welcome again', asyn
     .poll(() => stored(page, 'settings:greeting').catch(() => null))
     .toMatchObject({ name: '' });
   await expect(page.locator('.greeting')).toBeVisible();
-  await expect(page.getByLabel('So, what should we call you?')).toHaveCount(0);
+  await expect(page.getByLabel('Your name')).toHaveCount(0);
 });
 
 test('picks a birthday with the keyboard', async ({ page }) => {

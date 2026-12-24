@@ -326,7 +326,6 @@
   },
   "countdown": {
     "settings": {
-      "about": "Days until something",
       "after": {
         "options": {
           "count": "Count up",
@@ -385,7 +384,6 @@
       "about": "About this widget",
       "no_sites": "It works without the internet",
       "sites": "It gets its information from {sites}",
-      "summary": "A widget from the marketplace",
       "title": "Custom widget"
     },
     "toasts": {
@@ -407,12 +405,10 @@
   },
   "date": {
     "settings": {
-      "about": "Today's date",
       "day_of_week": "Day of week",
       "display": {},
-      "long_format": "Long format",
+      "format": "Format",
       "ordinal": "Ordinal suffix (1st, 2nd)",
-      "short_format": "Short format",
       "short_separator": {
         "options": {
           "dash": "Dash",
@@ -442,7 +438,7 @@
   },
   "embed": {
     "settings": {
-      "about": "Another website on your page",
+      "about": "Another website",
       "check": "Check this site",
       "check_hint": "Mue checks the address you enter to see if the site can be shown. It is not stored.",
       "checking": "Checking that this site can be shown…",
@@ -462,7 +458,6 @@
   },
   "greeting": {
     "settings": {
-      "about": "Says hello, and knows special days",
       "birthday": {
         "age": "Birthday age",
         "date": "Birthday date",
@@ -497,7 +492,7 @@
   },
   "group": {
     "settings": {
-      "about": "Keeps widgets together",
+      "about": "Holds other widgets",
       "background": {
         "colour": "Colour",
         "glass": "Glass",
@@ -592,7 +587,7 @@
   },
   "maximise": {
     "settings": {
-      "about": "Hides everything but the photo",
+      "about": "Just the photo",
       "title": "Maximise"
     }
   },
@@ -612,7 +607,6 @@
   },
   "news": {
     "settings": {
-      "about": "Headlines from sites you pick",
       "add": {
         "checking": "Checking…",
         "description": "Paste the address of a news site or an RSS feed",
@@ -645,7 +639,6 @@
   },
   "notes": {
     "settings": {
-      "about": "A place to jot things down",
       "sample": "Ring the dentist\nBuy tape",
       "title": "Notes"
     },
@@ -667,7 +660,7 @@
   },
   "pomodoro": {
     "settings": {
-      "about": "A focus timer with breaks",
+      "about": "Focus timer",
       "auto_start": {
         "description": "Start the next break or focus session without pressing start",
         "title": "Carry on automatically"
@@ -714,7 +707,6 @@
       "title": "Icon type"
     },
     "settings": {
-      "about": "Your favourite sites",
       "add_link": "Add link",
       "app_links": {
         "description_one": "Apps is now part of quick links. Add your {count} saved link to this widget.",
@@ -727,25 +719,19 @@
       },
       "bookmark_sync": {
         "automatic": {
-          "description": "Automatically sync browser bookmarks to quick links",
+          "description": "Keep links up to date with your bookmarks bar",
           "title": "Automatic sync"
         },
         "button": "Sync bookmarks",
         "description": "Import and sync browser bookmarks",
-        "direction": {
-          "options": {
-            "import_only": "Import only",
-            "two_way": "Two-way sync"
-          },
-          "title": "Sync direction"
-        },
         "enable": "Enable bookmark sync",
         "error": "Error: {message}",
         "manual": {
-          "description": "Manually sync bookmarks now",
+          "description": "Sync now, and bring back links you removed",
           "title": "Manual sync"
         },
         "permission_denied": "Permission denied",
+        "permission_needed": "Mue can't read your bookmarks on this device yet. Choose Sync bookmarks to allow it.",
         "success": "Synced: {imported} imported, {updated} updated, {removed} removed",
         "sync_now": "Sync now",
         "syncing": "Syncing...",
@@ -763,13 +749,11 @@
         "rows": "Grid rows"
       },
       "grouping": {
-        "collapsible": "Collapsible groups",
         "description": "Organise quick links into groups",
         "enable": "Enable grouping",
         "group": "Group",
         "manage": "Manage groups",
         "none": "No group",
-        "show_headers": "Show group headers",
         "title": "Groups"
       },
       "icon_settings": {
@@ -837,7 +821,6 @@
   },
   "quote": {
     "settings": {
-      "about": "A new quote as often as you like",
       "add": "Add quote",
       "author": "Author",
       "custom": {
@@ -892,7 +875,6 @@
   },
   "quote_info": {
     "settings": {
-      "about": "Who said the quote, and more about them",
       "beneath": "Keep under the quote",
       "image": "Show author image",
       "link": "Author link",
@@ -902,7 +884,7 @@
   },
   "refresh": {
     "settings": {
-      "about": "A new photo, quote or page",
+      "about": "New photo or quote",
       "description": "Choose what is refreshed when you click the refresh button",
       "options": {
         "page": "Page"
@@ -918,7 +900,6 @@
   },
   "search": {
     "settings": {
-      "about": "Search the web",
       "focus": "Focus on tab open",
       "title": "Search",
       "voice_search": "Voice search"
@@ -1125,6 +1106,10 @@
         "todo": "Add a todo"
       },
       "browser_key": "{keys} is used by your browser",
+      "browser_menu": {
+        "keys": "Shift + right-click",
+        "title": "Open the browser’s own menu"
+      },
       "change": "Change keybinds",
       "clash": "Also used for {name}",
       "enabled": {
@@ -1324,6 +1309,7 @@
         "searches": "Searches made",
         "tabs_opened": "Tabs opened"
       },
+      "locked_name": "???",
       "range": {
         "options": {
           "month": "Month",
@@ -1337,13 +1323,16 @@
   },
   "time": {
     "settings": {
-      "about": "The time, digital or analogue",
       "analogue": {
         "description": "Change how the analogue clock looks",
-        "hour_hand": "Hours hand",
-        "hour_marks": "Hour marks",
-        "minute_hand": "Minutes hand",
-        "minute_marks": "Minute marks",
+        "marks": {
+          "options": {
+            "all": "Hours and minutes",
+            "hours": "Hours",
+            "none": "None"
+          },
+          "title": "Marks"
+        },
         "round_clock": "Rounded background",
         "second_hand": "Seconds hand",
         "title": "Analogue"
@@ -1375,7 +1364,6 @@
         "title": "Vertical clock"
       },
       "world": {
-        "about": "The time in other cities",
         "add": "Add a city",
         "cities": "Cities",
         "city_name": "Name for {city}",
@@ -1434,7 +1422,6 @@
   },
   "todo": {
     "settings": {
-      "about": "A list you can tick off",
       "sample": {
         "first": "Book the train",
         "second": "Wrap presents",
@@ -1455,8 +1442,6 @@
   },
   "weather": {
     "settings": {
-      "about": "The weather where you are",
-      "custom_settings": "Custom settings",
       "extra_info": {
         "atmospheric_pressure": "Atmospheric pressure",
         "cloudiness": "Cloudiness",
@@ -1464,11 +1449,9 @@
         "max_temp": "Maximum temperature",
         "min_temp": "Minimum temperature",
         "show_description": "Show description",
-        "show_location": "Show location",
         "title": "Extra information",
         "visibility": "Visibility",
         "weather_description": "Weather description",
-        "wind_direction": "Wind direction",
         "wind_speed": "Wind speed"
       },
       "location": {
@@ -1491,7 +1474,6 @@
       "widget_type": {
         "options": {
           "basic": "Basic",
-          "custom": "Custom",
           "expanded": "Expanded",
           "standard": "Standard"
         },
@@ -1507,14 +1489,26 @@
   },
   "welcome": {
     "buttons": {
+      "back": "Back",
       "close": "Close",
       "continue": "Continue",
+      "done": "Done",
+      "finish": "Start using Mue",
+      "next": "Next",
+      "preview": "Preview",
       "skip": "Skip"
     },
     "intro": {
-      "menu_hint": "Right-click the page to add widgets or open settings.",
-      "name_label": "So, what should we call you?",
-      "name_placeholder": "Name"
+      "description": "Set up the basics. You can change them later.",
+      "import_description": "Bring your settings from an exported file",
+      "import_title": "Used Mue before?",
+      "name_label": "Your name",
+      "name_placeholder": "Name",
+      "title": "Welcome to Mue"
+    },
+    "look": {
+      "description": "Pick a starting point, then make it yours.",
+      "title": "Choose your look"
     },
     "preview": {
       "continue": "Continue setup",
@@ -1522,6 +1516,33 @@
     },
     "privacy": {
       "policy_link": "Privacy policy"
+    },
+    "tour": {
+      "buttons": {
+        "description": "Move or delete each one like any other widget. Settings is still here.",
+        "title": "The navbar is now buttons"
+      },
+      "page": {
+        "description": "Right-click the page to add widgets, or a widget to edit, copy or delete it.",
+        "title": "Right-click anywhere"
+      },
+      "photo": {
+        "description": "See where it was taken and who took it.",
+        "title": "About the photo"
+      },
+      "progress": "{step} of {total}",
+      "settings": {
+        "description": "Change anything here, and open Discover for more photos, quotes and widgets.",
+        "title": "Settings and more"
+      },
+      "upgrade": {
+        "description": "Your settings came with you, but a few things work differently now.",
+        "title": "Welcome to Mue 8"
+      },
+      "widget": {
+        "description": "Drag one by the handle that appears above it. Double-click it to change how it looks.",
+        "title": "Everything is a widget"
+      }
     }
   },
   "widgets": {
@@ -1569,7 +1590,6 @@
       "width": "Width"
     },
     "settings": {
-      "about_settings_button": "Opens settings",
       "add": "Add a widget",
       "add_name": "Add {name}",
       "added": "Added",
@@ -1577,7 +1597,7 @@
       "duplicate": "Duplicate",
       "edit_page": "Edit on the page",
       "empty": {
-        "description": "Add one below to get started",
+        "description": "Pick some in Add a widget",
         "title": "No widgets on your page"
       },
       "fewer": "Show fewer",

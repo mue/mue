@@ -127,7 +127,7 @@ export function moveNavbar(values: StoredValues, { settingsInCorner = false } = 
             ...schema.quicklinks,
             enabled: true,
             show: 'button',
-            pinned: apps.pinned ?? false,
+            keepOpen: apps.pinned ?? false,
             hover: navbar.hover ?? false,
             links,
             style: 'card',

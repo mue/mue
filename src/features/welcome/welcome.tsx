@@ -1,107 +1,240 @@
-import { useState, type ChangeEvent } from 'react';
-import { siDiscord, siGithub, siX } from 'simple-icons';
+import { cn } from 'cn';
+import { UploadIcon } from 'lucide-react';
+import { useState } from 'react';
+import { siDiscord, siGithub } from 'simple-icons';
+import { toast } from 'sonner';
 
 import logo from '@/assets/icons/mue_about.png';
+import { linkStyle, subtitleStyle, titleStyle } from '@/components/classes';
+import { Dropdown } from '@/components/settings/controls/dropdown';
+import { FileUpload } from '@/components/settings/controls/file-upload';
+import { Segmented } from '@/components/settings/controls/segmented';
+import { Text } from '@/components/settings/controls/text';
+import { Group } from '@/components/settings/group';
+import { Row, SwitchRow } from '@/components/settings/row';
 import { BrandIcon } from '@/components/ui/brand-icon';
 import { Button } from '@/components/ui/button';
-import { DISCORD_SERVER, ORG_NAME, TWITTER_HANDLE } from '@/config/constants';
+import { DISCORD_SERVER, ORG_NAME, PRIVACY_URL } from '@/config/constants';
 import { useT } from '@/lib/i18n';
-import { setSetting } from '@/lib/settings';
+import { requestNewBackground, requestNewQuote } from '@/lib/ui';
 
-const continueStyle = {
-  minWidth: 120,
-  padding: '0.75rem 2rem',
-  fontSize: '1rem',
-  borderRadius: 10,
-};
+import { importSettings } from '@/features/settings/api/import';
+import { allLanguages } from '@/features/settings/api/languages';
+import { applyLayout, LAYOUT_NAMES, type LayoutName } from '@/features/widgets/api/layouts';
+import { LayoutSketch } from '@/features/widgets/gallery/layout-ideas';
+
+const STEPS = ['intro', 'look'] as const;
+const LAST = STEPS.length - 1;
+
+const LANGUAGES = allLanguages.map(({ code, native }) => ({ value: code, text: native }));
+
+const LINKS = [
+  [`https://discord.gg/${DISCORD_SERVER}`, siDiscord, 'Discord'],
+  [`https://github.com/${ORG_NAME}`, siGithub, 'GitHub'],
+] as const;
+
+function Intro({ onImport }: { onImport: (json: string) => void }) {
+  const t = useT();
+
+  const name = t('welcome.intro.name_label');
+  const language = t('settings.language.title');
+
+  return (
+    <>
+      <Group>
+        <Row title={name}>
+          <Text
+            name="greeting.name"
+            label={name}
+            placeholder={t('welcome.intro.name_placeholder')}
+          />
+        </Row>
+
+        <Row title={language}>
+          <Dropdown name="app.language" label={language} items={LANGUAGES} />
+        </Row>
+
+        <Row
+          title={t('welcome.intro.import_title')}
+          description={t('welcome.intro.import_description')}
+        >
+          <Button
+            onClick={() => document.getElementById('welcome-import')?.click()}
+            icon={<UploadIcon />}
+            label={t('common.actions.import')}
+          />
+        </Row>
+
+        <SwitchRow
+          name="app.offlineMode"
+          title={t('settings.advanced.offline_mode.title')}
+          description={t('settings.advanced.offline_mode.description')}
+          onChange={() => {
+            requestNewBackground();
+            requestNewQuote();
+          }}
+        />
+      </Group>
+
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        {LINKS.map(([href, icon, label]) => (
+          <a
+            key={label}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(linkStyle, 'flex items-center gap-1.5')}
+          >
+            <BrandIcon icon={icon} />
+            {label}
+          </a>
+        ))}
+
+        <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer" className={linkStyle}>
+          {t('welcome.privacy.policy_link')}
+        </a>
+      </div>
+
+      <FileUpload id="welcome-import" accept="application/json" onLoad={onImport} />
+    </>
+  );
+}
+
+type LookProps = { layout: LayoutName | null; onLayout: (name: LayoutName) => void };
+
+function Look({ layout, onLayout }: LookProps) {
+  const t = useT();
+
+  const theme = t('settings.appearance.theme.title');
+  const style = t('settings.appearance.style.title');
+
+  return (
+    <>
+      <div
+        role="group"
+        aria-label={t('widgets.settings.layouts.title')}
+        className="grid grid-cols-5 gap-2 max-sm:grid-cols-3"
+      >
+        {LAYOUT_NAMES.map((name) => (
+          <button
+            key={name}
+            type="button"
+            aria-pressed={layout === name}
+            onClick={() => onLayout(name)}
+            className="group flex cursor-pointer flex-col gap-2 rounded-[8px] border-0 bg-transparent p-0 text-center text-[12px] font-medium text-foreground ring-offset-4 ring-offset-background [font-family:inherit] focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <span
+              className={cn(
+                'block w-full rounded-[8px] ring-brand transition-shadow duration-150',
+                layout === name ? 'ring-2' : 'group-hover:ring-2 group-hover:ring-input',
+              )}
+            >
+              <LayoutSketch name={name} />
+            </span>
+
+            {t(`widgets.settings.layouts.options.${name}`)}
+          </button>
+        ))}
+      </div>
+
+      <Group>
+        <Row title={theme}>
+          <Segmented
+            name="app.theme"
+            label={theme}
+            options={(['auto', 'light', 'dark'] as const).map((value) => ({
+              value,
+              label: t(`settings.appearance.theme.options.${value}`),
+            }))}
+          />
+        </Row>
+
+        <Row title={style}>
+          <Segmented
+            name="app.widgetStyle"
+            label={style}
+            options={(['new', 'legacy'] as const).map((value) => ({
+              value,
+              label: t(`settings.appearance.style.options.${value}`),
+            }))}
+          />
+        </Row>
+      </Group>
+    </>
+  );
+}
 
 type Props = { modalClose: () => void; modalSkip: () => void };
 
-const links = [
-  [`https://discord.gg/${DISCORD_SERVER}`, siDiscord, 'Discord'],
-  [`https://github.com/${ORG_NAME}`, siGithub, 'GitHub'],
-  [`https://x.com/${TWITTER_HANDLE}`, siX, 'X'],
-] as const;
-
 function Welcome({ modalClose, modalSkip }: Props) {
   const t = useT();
-  const [name, setName] = useState('');
 
-  const changeName = (event: ChangeEvent<HTMLInputElement>) => {
-    const value = event.target.value;
+  const [step, setStep] = useState(0);
+  const [layout, setLayout] = useState<LayoutName | null>('default');
 
-    setName(value);
-    setSetting('greeting.name', value.trim());
+  const name = STEPS[step] ?? 'intro';
+
+  const next = () => (step === LAST ? modalClose() : setStep(step + 1));
+
+  const importFile = (json: string) => {
+    try {
+      importSettings(json, true);
+      setLayout(null);
+      setStep(LAST);
+    } catch (error) {
+      console.error('Failed to import settings:', error);
+      toast(t('toasts.error'));
+    }
+  };
+
+  const chooseLayout = (chosen: LayoutName) => {
+    applyLayout(chosen);
+    setLayout(chosen);
   };
 
   return (
-    <div className="relative box-border flex h-[80vh] w-[clamp(60vw,1200px,90vw)] px-6 flex-col items-center justify-center bg-background text-glass-foreground">
-      <div className="mb-12">
-        <img
-          src={logo}
-          alt={t('common.alt_text.logo')}
-          className="absolute top-[50px] left-1/2 h-auto w-[50px] -translate-x-1/2"
-          draggable={false}
-        />
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        next();
+      }}
+      className="welcome box-border flex max-h-[calc(100dvh-32px)] w-[460px] max-w-[calc(100vw-32px)] flex-col gap-5 overflow-y-auto p-6"
+    >
+      <div className="flex items-center gap-3" aria-live="polite">
+        <img src={logo} alt="" className="size-10 shrink-0" draggable={false} />
+
+        <div className="min-w-0">
+          <h1 className={cn(titleStyle, 'm-0')}>{t(`welcome.${name}.title`)}</h1>
+          <p className={cn(subtitleStyle, 'm-0')}>{t(`welcome.${name}.description`)}</p>
+        </div>
       </div>
 
-      <div className="mb-12 flex w-full max-w-[400px] flex-col items-center gap-4">
-        <label htmlFor="welcome-name" className="text-[1rem] font-normal opacity-70">
-          {t('welcome.intro.name_label')}
-        </label>
+      {name === 'intro' && <Intro onImport={importFile} />}
+      {name === 'look' && <Look layout={layout} onLayout={chooseLayout} />}
 
-        <input
-          id="welcome-name"
-          type="text"
-          value={name}
-          onChange={changeName}
-          onKeyDown={(event) => event.key === 'Enter' && modalClose()}
-          placeholder={t('welcome.intro.name_placeholder')}
-          autoFocus
-          className="box-border w-full rounded-[12px] border border-solid border-white/10 bg-white/3 px-6 py-4 text-center text-[1.1rem] text-inherit transition-all duration-200 [font-family:inherit] placeholder:opacity-40 focus:border-[rgba(210,26,17,0.5)] focus:bg-white/5 focus:shadow-[0_0_0_3px_rgba(210,26,17,0.1)] focus:outline-none"
-        />
-      </div>
+      <div className="flex items-center justify-between gap-2">
+        {step === 0 ? (
+          <Button onClick={modalSkip} label={t('welcome.buttons.preview')} />
+        ) : (
+          <Button onClick={() => setStep(step - 1)} label={t('welcome.buttons.back')} />
+        )}
 
-      <div className="flex items-center gap-8">
-        <button
-          type="button"
-          onClick={modalSkip}
-          className="cursor-pointer border-0 bg-transparent px-4 py-3 text-[1rem] text-inherit opacity-60 transition-opacity duration-200 [font-family:inherit] hover:opacity-100"
-        >
-          {t('welcome.buttons.skip')}
-        </button>
-
-        <Button
-          type="primary"
-          label={t('welcome.buttons.continue')}
-          onClick={modalClose}
-          style={continueStyle}
-        />
-      </div>
-
-      <p className="mt-10 mb-0 text-center text-[1rem] opacity-70">
-        {t('welcome.intro.menu_hint')}
-      </p>
-
-      <div className="absolute bottom-8 flex flex-col items-center gap-1 text-[1rem] font-light opacity-40">
-        <div className="flex gap-2">
-          {links.map(([href, icon, label]) => (
-            <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={label}
-              className="font-medium text-glass-foreground no-underline transition-all duration-200 hover:scale-110 hover:text-[#ff5c25]"
-            >
-              <BrandIcon icon={icon} />
-            </a>
+        <div aria-hidden className="flex gap-1.5">
+          {STEPS.map((item, index) => (
+            <span
+              key={item}
+              className={cn('size-1.5 rounded-full', index === step ? 'bg-brand' : 'bg-input')}
+            />
           ))}
         </div>
 
-        <span>© {t('app.author')}</span>
+        <Button
+          type="primary"
+          onClick={next}
+          label={t(step === LAST ? 'welcome.buttons.finish' : 'welcome.buttons.continue')}
+        />
       </div>
-    </div>
+    </form>
   );
 }
 

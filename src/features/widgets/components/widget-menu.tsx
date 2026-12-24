@@ -8,6 +8,7 @@ import { useStore } from 'zustand';
 import { useT } from '@/lib/i18n';
 import { setSetupDialog, uiStore } from '@/lib/ui';
 
+import { shiftForBrowserMenu } from '@/features/widgets/api/browser-menu';
 import { findWidget } from '@/features/widgets/api/items';
 import { menuContent, menuEntry, menuSeparator } from '@/features/widgets/components/menu-classes';
 import { isButton } from '@/features/widgets/definitions';
@@ -42,7 +43,9 @@ export function WidgetMenu({ id, onEdit, actions, children }: Props) {
 
   return (
     <ContextMenu.Root modal={false}>
-      <ContextMenu.Trigger asChild>{children}</ContextMenu.Trigger>
+      <ContextMenu.Trigger asChild onContextMenuCapture={shiftForBrowserMenu}>
+        {children}
+      </ContextMenu.Trigger>
 
       <ContextMenu.Portal>
         <ContextMenu.Content

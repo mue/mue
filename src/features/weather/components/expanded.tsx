@@ -58,11 +58,11 @@ const items: Item[] = [
   { setting: 'humidity', key: 'humidity', title: 'humidity', icon: DropletsIcon, unit: '%' },
 ];
 
-export function Expanded({ weather, type }: { weather: WeatherData; type: number }) {
+export function Expanded({ weather }: { weather: WeatherData }) {
   const t = useT();
-  const chosen = useSetting('weather.extraInfo');
+  const chosen = useSetting('weather.details');
 
-  const shown = items.filter((item) => type === 3 || (type > 3 && chosen[item.setting]));
+  const shown = items.filter(({ setting }) => chosen[setting]);
 
   if (!shown.length) {
     return null;

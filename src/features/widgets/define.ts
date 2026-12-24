@@ -12,7 +12,7 @@ type Values = Record<string, unknown>;
 type Choice = {
   icon: LucideIcon;
   title: TranslationKey;
-  about: TranslationKey;
+  about?: TranslationKey;
   category: (typeof WIDGET_CATEGORIES)[number];
 };
 

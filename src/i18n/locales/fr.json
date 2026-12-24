@@ -156,9 +156,7 @@
   "date": {
     "settings": {
       "day_of_week": "Jour de la semaine",
-      "long_format": "Format long",
       "ordinal": "Date avec ordinal",
-      "short_format": "Format court",
       "short_separator": {
         "options": {
           "dash": "Tiret",
@@ -533,10 +531,6 @@
     "settings": {
       "analogue": {
         "description": "Modifier l'apparence de l'horloge analogique",
-        "hour_hand": "Aiguille des heures",
-        "hour_marks": "Repères d'heures",
-        "minute_hand": "Aiguille des minutes",
-        "minute_marks": "Repères de minutes",
         "round_clock": "Fond arrondi",
         "second_hand": "Aiguille des secondes",
         "title": "Analogique"
@@ -582,7 +576,6 @@
   },
   "weather": {
     "settings": {
-      "custom_settings": "Paramètres personnalisés",
       "extra_info": {
         "atmospheric_pressure": "Pression atmosphérique",
         "cloudiness": "Nuageux",
@@ -590,11 +583,9 @@
         "max_temp": "Température maximale",
         "min_temp": "Température minimale",
         "show_description": "Afficher la description",
-        "show_location": "Afficher l'emplacement",
         "title": "Informations supplémentaires",
         "visibility": "Visibilité",
         "weather_description": "Descriptif météo",
-        "wind_direction": "Direction du vent",
         "wind_speed": "Vitesse du vent"
       },
       "location": {
@@ -607,7 +598,6 @@
       "widget_type": {
         "options": {
           "basic": "Basique",
-          "custom": "Personnalisé",
           "expanded": "Étendu"
         },
         "title": "Type de widget"

@@ -26,6 +26,11 @@ function KeybindList() {
     rows.unshift({ name: t('settings.keybinds.quick_links.title'), keys: '1 - 9' });
   }
 
+  rows.push({
+    name: t('settings.keybinds.browser_menu.title'),
+    keys: t('settings.keybinds.browser_menu.keys'),
+  });
+
   return (
     <dl className="m-0 flex max-h-[60vh] flex-col gap-2.5 overflow-y-auto">
       {rows.map(({ name, keys }) => (

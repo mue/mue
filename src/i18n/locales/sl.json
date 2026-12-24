@@ -173,9 +173,7 @@
   "date": {
     "settings": {
       "day_of_week": "Dan v tednu",
-      "long_format": "Dolga oblika",
       "ordinal": "Datum nth",
-      "short_format": "Kratka oblika",
       "short_separator": {
         "options": {
           "dash": "Vejica",
@@ -568,10 +566,6 @@
     "settings": {
       "analogue": {
         "description": "Spremenite videz analogne ure",
-        "hour_hand": "Kazalec ur",
-        "hour_marks": "Oznake ur",
-        "minute_hand": "Kazalec minut",
-        "minute_marks": "Oznake minut",
         "round_clock": "Zaobljeno ozadje",
         "second_hand": "Kazalec sekund",
         "title": "Analogno"
@@ -620,7 +614,6 @@
   },
   "weather": {
     "settings": {
-      "custom_settings": "Nastavitve po meri",
       "extra_info": {
         "atmospheric_pressure": "Atmosferski tlak",
         "cloudiness": "Oblačnost",
@@ -628,11 +621,9 @@
         "max_temp": "Maksimalna temperatura",
         "min_temp": "Minimalna temperatura",
         "show_description": "Prikaži opis",
-        "show_location": "Prikaži lokacijo",
         "title": "Dodatne informacije",
         "visibility": "Vidljivost",
         "weather_description": "Opis vremena",
-        "wind_direction": "Smer vetra",
         "wind_speed": "Hitrost vetra"
       },
       "location": {
@@ -648,7 +639,6 @@
       "widget_type": {
         "options": {
           "basic": "Osnovno",
-          "custom": "Po meri",
           "expanded": "Razširjeno",
           "standard": "Standardno"
         },

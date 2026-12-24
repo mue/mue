@@ -43,7 +43,7 @@ export function LinksPopup() {
   const layout = useSetting('quicklinks.layout');
   const columns = useSetting('quicklinks.gridColumns');
   const zoom = useSetting('quicklinks.zoom');
-  const pinned = useSetting('quicklinks.pinned');
+  const pinned = useSetting('quicklinks.keepOpen');
   const hidden = useSetting('quicklinks.hover');
 
   const fixedColumns = layout === 'grid' && columns !== 'auto';
@@ -51,7 +51,7 @@ export function LinksPopup() {
 
   const pin = (next: boolean) => {
     postEvent('feature', 'Quicklinks pin');
-    setSetting('quicklinks.pinned', next);
+    setSetting('quicklinks.keepOpen', next);
   };
 
   return (

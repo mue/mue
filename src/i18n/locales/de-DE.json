@@ -155,9 +155,7 @@
   "date": {
     "settings": {
       "day_of_week": "Wochentag",
-      "long_format": "Langes Format",
       "ordinal": "Mit nullen füllen",
-      "short_format": "Kurzes Format",
       "short_separator": {
         "options": {
           "dash": "Bindestrich",
@@ -510,10 +508,6 @@
     "settings": {
       "analogue": {
         "description": "Ändern Sie das Aussehen der Analoguhr",
-        "hour_hand": "Stundenzeiger",
-        "hour_marks": "Stunden-Markierungen",
-        "minute_hand": "Minutenzeiger",
-        "minute_marks": "Minuten-Markierungen",
         "round_clock": "Gerundeter Hintergrund",
         "second_hand": "Sekundenzeiger",
         "title": "Analog"
@@ -558,7 +552,6 @@
   },
   "weather": {
     "settings": {
-      "custom_settings": "Benutzerdefinierte Einstellungen",
       "extra_info": {
         "atmospheric_pressure": "Atmosphärischer Druck",
         "cloudiness": "Bewölkungsgrad",
@@ -566,11 +559,9 @@
         "max_temp": "Höchsttemperatur",
         "min_temp": "Mindesttemperatur",
         "show_description": "Beschreibung anzeigen",
-        "show_location": "Standort anzeigen",
         "title": "Zusätzliche informationen",
         "visibility": "Sichtbarkeit",
         "weather_description": "Wetterbeschreibung",
-        "wind_direction": "Windrichtung",
         "wind_speed": "Windgeschwindigkeit"
       },
       "location": {
@@ -583,7 +574,6 @@
       "widget_type": {
         "options": {
           "basic": "Allgemein",
-          "custom": "Benutzerdefiniert",
           "expanded": "Erweitert"
         },
         "title": "Widget-Typ"

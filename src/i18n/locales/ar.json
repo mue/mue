@@ -175,9 +175,7 @@
   "date": {
     "settings": {
       "day_of_week": "يوم الأسبوع",
-      "long_format": "تنسيق طويل",
       "ordinal": "ترتيب التاريخ",
-      "short_format": "تنسيق قصير",
       "short_separator": {
         "options": {
           "dash": "شرطة",
@@ -573,10 +571,6 @@
     "settings": {
       "analogue": {
         "description": "تغيير مظهر الساعة التناظرية",
-        "hour_hand": "عقرب الساعات",
-        "hour_marks": "علامات الساعات",
-        "minute_hand": "عقرب الدقائق",
-        "minute_marks": "علامات الدقائق",
         "round_clock": "خلفية دائرية",
         "second_hand": "عقرب الثواني",
         "title": "تناظري"
@@ -625,7 +619,6 @@
   },
   "weather": {
     "settings": {
-      "custom_settings": "إعدادات مخصصة",
       "extra_info": {
         "atmospheric_pressure": "الضغط الجوي",
         "cloudiness": "الغيوم",
@@ -633,11 +626,9 @@
         "max_temp": "الحد الأقصى لدرجة الحرارة",
         "min_temp": "الحد الأدنى لدرجة الحرارة",
         "show_description": "إظهار الوصف",
-        "show_location": "إظهار الموقع",
         "title": "معلومات إضافية",
         "visibility": "الرؤية",
         "weather_description": "وصف الطقس",
-        "wind_direction": "اتجاه الرياح",
         "wind_speed": "سرعة الرياح"
       },
       "location": {
@@ -655,7 +646,6 @@
       "widget_type": {
         "options": {
           "basic": "أساسي",
-          "custom": "مخصص",
           "expanded": "موسع",
           "standard": "قياسي"
         },

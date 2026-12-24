@@ -67,17 +67,11 @@ function WeekStartRow() {
 
 function FormatRow() {
   const t = useT();
-  const long = useSetting('date.type') === 'long';
-  const title = long ? t('date.settings.long_format') : t('date.settings.short_format');
+  const title = t('date.settings.format');
 
   return (
     <Row title={title}>
-      <Dropdown
-        key={title}
-        label={title}
-        name={long ? 'date.longFormat' : 'date.shortFormat'}
-        items={formats}
-      />
+      <Dropdown label={title} name="date.format" items={formats} />
     </Row>
   );
 }
@@ -119,28 +113,24 @@ export function DateOptions() {
         </Group>
 
         <Group title={t('background.settings.display.title')}>
+          <FormatRow />
+
           {long ? (
             <>
-              <FormatRow />
-
               <SwitchRow name="date.dayOfWeek" title={t('date.settings.day_of_week')} />
               <SwitchRow name="date.ordinal" title={t('date.settings.ordinal')} />
             </>
           ) : (
-            <>
-              <FormatRow />
-
-              <Row title={separator}>
-                <Dropdown
-                  label={separator}
-                  name="date.shortSeparator"
-                  items={(['dash', 'dots', 'gaps', 'slashes'] as const).map((value) => ({
-                    value,
-                    text: t(`date.settings.short_separator.options.${value}`),
-                  }))}
-                />
-              </Row>
-            </>
+            <Row title={separator}>
+              <Dropdown
+                label={separator}
+                name="date.shortSeparator"
+                items={(['dash', 'dots', 'gaps', 'slashes'] as const).map((value) => ({
+                  value,
+                  text: t(`date.settings.short_separator.options.${value}`),
+                }))}
+              />
+            </Row>
           )}
 
           <SwitchRow name="date.weekNumber" title={t('date.settings.week_number')} />

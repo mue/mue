@@ -8,6 +8,7 @@ import { Modals } from '@/app/modals';
 import { Toaster } from '@/app/toaster';
 import Background from '@/features/background/background';
 import { startKeybinds } from '@/features/keybinds/listen';
+import { startBookmarkSync } from '@/features/quicklinks/api/bookmark-sync';
 import { applySettings, loadSettings } from '@/features/settings/api/load';
 import { tabLoad } from '@/features/stats/api/stats';
 import { Widgets } from '@/features/widgets/widgets';
@@ -18,6 +19,8 @@ function useAppSetup() {
   useEffect(() => startFrameNavigation(), []);
 
   useEffect(() => startKeybinds(), []);
+
+  useEffect(() => startBookmarkSync(), []);
 
   useEffect(() => {
     if (getAppState().defaultPacksPending) {

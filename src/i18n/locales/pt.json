@@ -170,9 +170,7 @@
   "date": {
     "settings": {
       "day_of_week": "Dia da semana",
-      "long_format": "formato longo",
       "ordinal": "Data nth",
-      "short_format": "formato curto",
       "short_separator": {
         "options": {
           "dash": "Traço",
@@ -532,10 +530,6 @@
     "settings": {
       "analogue": {
         "description": "Alterar a aparência do relógio analógico",
-        "hour_hand": "Ponteiro das horas",
-        "hour_marks": "Marcas de horas",
-        "minute_hand": "ponteiro dos minutos",
-        "minute_marks": "Marcas de minutos",
         "round_clock": "Fundo arredondado",
         "second_hand": "Ponteiro dos segundos",
         "title": "Analógico"
@@ -580,7 +574,6 @@
   },
   "weather": {
     "settings": {
-      "custom_settings": "Configurações personalizadas",
       "extra_info": {
         "atmospheric_pressure": "Pressão atmosférica",
         "cloudiness": "Nebulosidade",
@@ -588,11 +581,9 @@
         "max_temp": "Temperatura máxima",
         "min_temp": "Temperatura mínima",
         "show_description": "Mostrar descrição",
-        "show_location": "Mostrar localização",
         "title": "Informação extra",
         "visibility": "Visibilidade",
         "weather_description": "Descrição do clima",
-        "wind_direction": "Direção do vento",
         "wind_speed": "Velocidade do vento"
       },
       "location": {
@@ -605,7 +596,6 @@
       "widget_type": {
         "options": {
           "basic": "básico",
-          "custom": "Personalizado",
           "expanded": "expandido",
           "standard": "Padrão"
         },

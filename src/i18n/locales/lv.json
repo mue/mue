@@ -173,9 +173,7 @@
   "date": {
     "settings": {
       "day_of_week": "Nedēļas diena",
-      "long_format": "Garais formāts",
       "ordinal": "Datums ar kārtas skaitli",
-      "short_format": "Īsais formāts",
       "short_separator": {
         "options": {
           "dash": "Svītra",
@@ -569,10 +567,6 @@
     "settings": {
       "analogue": {
         "description": "Mainīt analogā pulksteņa izskatu",
-        "hour_hand": "Stundu rādītājs",
-        "hour_marks": "Stundu atzīmes",
-        "minute_hand": "Minūšu rādītājs",
-        "minute_marks": "Minūšu atzīmes",
         "round_clock": "Apaļš fons",
         "second_hand": "Sekunžu rādītājs",
         "title": "Analogais"
@@ -621,7 +615,6 @@
   },
   "weather": {
     "settings": {
-      "custom_settings": "Pielāgoti iestatījumi",
       "extra_info": {
         "atmospheric_pressure": "Atmosfēras spiediens",
         "cloudiness": "Mākoņainums",
@@ -629,11 +622,9 @@
         "max_temp": "Maksimālā temperatūra",
         "min_temp": "Minimālā temperatūra",
         "show_description": "Rādīt aprakstu",
-        "show_location": "Rādīt atrašanās vietu",
         "title": "Papildu informācija",
         "visibility": "Redzamība",
         "weather_description": "Laikapstākļu apraksts",
-        "wind_direction": "Vēja virziens",
         "wind_speed": "Vēja ātrums"
       },
       "location": {
@@ -651,7 +642,6 @@
       "widget_type": {
         "options": {
           "basic": "Pamata",
-          "custom": "Pielāgots",
           "expanded": "Paplašināts",
           "standard": "Standarta"
         },

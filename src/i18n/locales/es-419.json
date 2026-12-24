@@ -133,7 +133,6 @@
     "settings": {
       "day_of_week": "Día de la semana",
       "ordinal": "Fecha nth",
-      "short_format": "Formato corto",
       "short_separator": {
         "options": {
           "dash": "Guiones",
@@ -419,10 +418,6 @@
   "time": {
     "settings": {
       "analogue": {
-        "hour_hand": "Manecilla de las horas",
-        "hour_marks": "Marcas de las horas",
-        "minute_hand": "Manecilla de los minutos",
-        "minute_marks": "Marcas de los minutos",
         "second_hand": "Manecilla de los segundos",
         "title": "Analógico"
       },
@@ -458,10 +453,8 @@
         "max_temp": "Temperatura máxima",
         "min_temp": "Temperatura mínima",
         "show_description": "Mostrar descripción",
-        "show_location": "Mostrar ubicación",
         "title": "Información extra",
         "visibility": "Visibilidad",
-        "wind_direction": "Dirección del viento",
         "wind_speed": "Velocidad del viento"
       },
       "location": {

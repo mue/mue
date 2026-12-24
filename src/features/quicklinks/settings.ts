@@ -5,7 +5,7 @@ export const quicklinksSettings = {
   enabled: false,
   zoom: 100,
   show: 'page' as 'page' | 'button',
-  pinned: false,
+  keepOpen: false,
   hover: false,
   links: [] as QuickLink[],
   appLinks: [] as QuickLink[],
@@ -16,11 +16,6 @@ export const quicklinksSettings = {
   layout: 'flex',
   gridColumns: 'auto',
   gridRows: 'auto',
-  grouping: { enabled: false, showHeaders: true, collapsible: true },
-  bookmarkSync: {
-    enabled: false,
-    folderId: null as string | null,
-    direction: 'import_only' as 'import_only' | 'two_way',
-    lastSync: null as number | null,
-  },
+  grouped: false,
+  syncBookmarks: false,
 };

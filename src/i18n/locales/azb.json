@@ -171,9 +171,7 @@
   "date": {
     "settings": {
       "day_of_week": "Həftənin günü",
-      "long_format": "Uzun format",
       "ordinal": "Tarix nth",
-      "short_format": "Qısa format",
       "short_separator": {
         "options": {
           "dash": "Tire",
@@ -561,10 +559,6 @@
     "settings": {
       "analogue": {
         "description": "Analoq saatın görünüşünü dəyişdirin",
-        "hour_hand": "Saat əqrəbi",
-        "hour_marks": "Saat işarələri",
-        "minute_hand": "Dəqiqə əqrəbi",
-        "minute_marks": "Dəqiqə işarələri",
         "round_clock": "Dairəvi fon",
         "second_hand": "Saniyə əqrəbi",
         "title": "Analoq"
@@ -613,7 +607,6 @@
   },
   "weather": {
     "settings": {
-      "custom_settings": "Xüsusi Parametrlər",
       "extra_info": {
         "atmospheric_pressure": "Atmosfer təzyiqi",
         "cloudiness": "Buludluluq",
@@ -621,11 +614,9 @@
         "max_temp": "Maksimum temperatur",
         "min_temp": "Minimum temperatur",
         "show_description": "Təsviri göstər",
-        "show_location": "Yeri göstər",
         "title": "Əlavə məlumat",
         "visibility": "Görünüş",
         "weather_description": "Hava təsviri",
-        "wind_direction": "Külək istiqaməti",
         "wind_speed": "Külək sürəti"
       },
       "location": {
@@ -642,7 +633,6 @@
       "widget_type": {
         "options": {
           "basic": "Əsas",
-          "custom": "Xüsusi",
           "expanded": "Genişləndirilmiş",
           "standard": "Standart"
         },

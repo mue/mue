@@ -1,6 +1,6 @@
 export type WeatherLocation = { name: string; displayName?: string; lat?: number; lon?: number };
 
-export type WeatherType = 'basic' | 'standard' | 'expanded' | 'custom';
+export type WeatherType = 'basic' | 'standard' | 'expanded';
 
 export const weatherSettings = {
   enabled: false,
@@ -8,14 +8,12 @@ export const weatherSettings = {
   type: 'standard' as WeatherType,
   location: null as WeatherLocation | null,
   tempFormat: 'celsius' as 'celsius' | 'fahrenheit' | 'kelvin',
-  extraInfo: {
-    showLocation: true,
-    description: false,
-    cloudiness: false,
-    humidity: false,
-    visibility: false,
-    windSpeed: false,
-    windDirection: false,
-    atmosphericPressure: false,
+  details: {
+    description: true,
+    cloudiness: true,
+    humidity: true,
+    visibility: true,
+    windSpeed: true,
+    atmosphericPressure: true,
   },
 };

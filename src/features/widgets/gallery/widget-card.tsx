@@ -45,7 +45,7 @@ export function GalleryCard({ name, about, picture, add }: GalleryEntry) {
                 </button>
               </span>
             ) : (
-              <span className="line-clamp-2">{about}</span>
+              about && <span className="block truncate">{about}</span>
             )}
           </div>
         </div>

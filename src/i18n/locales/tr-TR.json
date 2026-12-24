@@ -172,9 +172,7 @@
   "date": {
     "settings": {
       "day_of_week": "Haftanın Günü",
-      "long_format": "Uzun biçim",
       "ordinal": "Gün Vurgusu",
-      "short_format": "Kısa biçim",
       "short_separator": {
         "options": {
           "dash": "Kısa çizgi",
@@ -568,10 +566,6 @@
     "settings": {
       "analogue": {
         "description": "Analog saatin nasıl görüntüleneceğini belirleyin",
-        "hour_hand": "Akrep (saat) ibresi",
-        "hour_marks": "Saat çizgileri",
-        "minute_hand": "Yelkovan (dakika) ibresi",
-        "minute_marks": "Dakika çizgileri",
         "round_clock": "Yuvarlatılmış arka plan",
         "second_hand": "Saniye ibresi",
         "title": "Analog"
@@ -620,7 +614,6 @@
   },
   "weather": {
     "settings": {
-      "custom_settings": "Özel Ayarlar",
       "extra_info": {
         "atmospheric_pressure": "Atmosferik Basınç",
         "cloudiness": "Bulutlanma",
@@ -628,11 +621,9 @@
         "max_temp": "Maksimum Sıcaklık",
         "min_temp": "Minimum Sıcaklık",
         "show_description": "Açıklama Göster",
-        "show_location": "Lokasyonu Göster",
         "title": "Ekstra Bilgilendirme",
         "visibility": "Görüş Mesafesi",
         "weather_description": "Hava durumu açıklaması",
-        "wind_direction": "Rüzgar Yönü",
         "wind_speed": "Rüzgar Hızı"
       },
       "location": {
@@ -649,7 +640,6 @@
       "widget_type": {
         "options": {
           "basic": "Temel",
-          "custom": "Özelleştirilmiş",
           "expanded": "Genişletilmiş",
           "standard": "Standart"
         },

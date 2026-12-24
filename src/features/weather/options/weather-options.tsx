@@ -9,14 +9,13 @@ import { useSetting } from '@/lib/settings';
 
 import { WidgetHeader } from '@/features/widgets/options/widget-header';
 
-const extras = [
-  ['weather.extraInfo.description', 'show_description'],
-  ['weather.extraInfo.cloudiness', 'cloudiness'],
-  ['weather.extraInfo.humidity', 'humidity'],
-  ['weather.extraInfo.visibility', 'visibility'],
-  ['weather.extraInfo.windSpeed', 'wind_speed'],
-  ['weather.extraInfo.windDirection', 'wind_direction'],
-  ['weather.extraInfo.atmosphericPressure', 'atmospheric_pressure'],
+const details = [
+  ['weather.details.description', 'show_description'],
+  ['weather.details.cloudiness', 'cloudiness'],
+  ['weather.details.humidity', 'humidity'],
+  ['weather.details.visibility', 'visibility'],
+  ['weather.details.windSpeed', 'wind_speed'],
+  ['weather.details.atmosphericPressure', 'atmospheric_pressure'],
 ] as const;
 
 const units = [
@@ -60,7 +59,7 @@ export function WeatherQuick() {
         <Dropdown
           label={type}
           name="weather.type"
-          items={(['basic', 'standard', 'expanded', 'custom'] as const).map((key) => ({
+          items={(['basic', 'standard', 'expanded'] as const).map((key) => ({
             value: key,
             text: t(`weather.settings.widget_type.options.${key}`),
           }))}
@@ -73,8 +72,7 @@ export function WeatherQuick() {
 export function WeatherOptions() {
   const t = useT();
 
-  const custom = useSetting('weather.type') === 'custom';
-  const windSpeedOff = !useSetting('weather.extraInfo.windSpeed');
+  const expanded = useSetting('weather.type') === 'expanded';
 
   return (
     <>
@@ -87,15 +85,10 @@ export function WeatherOptions() {
           <ZoomRow name="weather.zoom" />
         </Group>
 
-        {custom && (
-          <Group title={t('weather.settings.custom_settings')}>
-            {extras.map(([name, key]) => (
-              <SwitchRow
-                key={name}
-                name={name}
-                title={t(`weather.settings.extra_info.${key}`)}
-                disabled={name === 'weather.extraInfo.windDirection' && windSpeedOff}
-              />
+        {expanded && (
+          <Group title={t('weather.settings.extra_info.title')}>
+            {details.map(([name, key]) => (
+              <SwitchRow key={name} name={name} title={t(`weather.settings.extra_info.${key}`)} />
             ))}
           </Group>
         )}

@@ -108,7 +108,6 @@
   },
   "date": {
     "settings": {
-      "long_format": "Lang formaat",
       "type": {
         "description": "Of de datum in lange of korte vorm weergegeven moet worden"
       }
@@ -392,7 +391,6 @@
   },
   "weather": {
     "settings": {
-      "custom_settings": "Aangepaste Instellingen",
       "extra_info": {
         "title": "Extra Informatie",
         "weather_description": "Weer beschrijving"
@@ -403,7 +401,6 @@
       "widget_type": {
         "options": {
           "basic": "Basis",
-          "custom": "Aangepast",
           "expanded": "Uitgebreid",
           "standard": "Standaard"
         },

@@ -153,9 +153,7 @@
   "date": {
     "settings": {
       "day_of_week": "День недели",
-      "long_format": "Длинный формат",
       "ordinal": "Дата n-ая",
-      "short_format": "Короткий формат",
       "short_separator": {
         "options": {
           "dash": "Тире",
@@ -484,10 +482,6 @@
     "settings": {
       "analogue": {
         "description": "Измените внешний вид аналоговых часов",
-        "hour_hand": "Часовая стрелка",
-        "hour_marks": "Часовые метки",
-        "minute_hand": "Минутная стрелка",
-        "minute_marks": "Минутные метки",
         "round_clock": "Округлый фон",
         "second_hand": "Секундная стрелка",
         "title": "Аналоговые"
@@ -529,7 +523,6 @@
   },
   "weather": {
     "settings": {
-      "custom_settings": "Пользовательские настройки",
       "extra_info": {
         "atmospheric_pressure": "Атмосферное давление",
         "cloudiness": "Облачность",
@@ -537,11 +530,9 @@
         "max_temp": "Максимальная температура",
         "min_temp": "Минимальная температура",
         "show_description": "Показать описание",
-        "show_location": "Показать расположение",
         "title": "Дополнительная информация",
         "visibility": "Видимость",
         "weather_description": "Описание погоды",
-        "wind_direction": "Направление ветра",
         "wind_speed": "Сила ветра"
       },
       "location": {
@@ -559,7 +550,6 @@
       "widget_type": {
         "options": {
           "basic": "Базовый",
-          "custom": "Свой",
           "expanded": "Расширенный",
           "standard": "Стандарт"
         },

@@ -86,7 +86,7 @@ it('turns shown apps into a quick links button beside the navbar', () => {
   expect(buttonOf(moved)).toMatchObject({
     type: 'quicklinks',
     position: { anchor: 'top-right', x: 67, y: 16 },
-    settings: { show: 'button', pinned: true, enabled: true, style: 'card', gridColumns: '4' },
+    settings: { show: 'button', keepOpen: true, enabled: true, style: 'card', gridColumns: '4' },
   });
 
   expect(buttonOf(moved)?.settings?.links).toMatchObject(upgraded);
@@ -141,7 +141,7 @@ it('converts apps from 7.x', () => {
   const hidden = fromLegacy({ ...flat, appsEnabled: 'false' });
 
   expect(shown).toHaveProperty('settings:navbar', undefined);
-  expect(buttonOf(shown)?.settings).toMatchObject({ pinned: true, zoom: 150, links: upgraded });
+  expect(buttonOf(shown)?.settings).toMatchObject({ keepOpen: true, zoom: 150, links: upgraded });
   expect(itemsOf(shown)[0]?.id).toBe('quote');
 
   expect(buttonOf(hidden)).toBeUndefined();

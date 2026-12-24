@@ -9,7 +9,7 @@ import { isRecipePack, recipeName } from '@/features/custom/api/packs';
 import { packId, packName, useLibrary } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { useShownWidgets } from '@/features/widgets/api/items';
-import { WIDGET_CATEGORIES } from '@/features/widgets/define';
+import { WIDGET_CATEGORIES, type Definition } from '@/features/widgets/define';
 import { WIDGET_TYPES, WIDGETS, type WidgetType } from '@/features/widgets/definitions';
 import type { WidgetItem } from '@/features/widgets/settings';
 
@@ -21,14 +21,15 @@ export type WidgetChoice = {
   icon: LucideIcon;
   recipeIcon?: string;
   title: TranslationKey;
-  about: TranslationKey;
+  about?: TranslationKey;
   name?: string;
   description?: string;
   category: (typeof WIDGET_CATEGORIES)[number];
 };
 
 const CHOICES = WIDGET_TYPES.flatMap((type): WidgetChoice[] => {
-  const { icon, title, about, category, needsRecipe, variants = {} } = WIDGETS[type];
+  const definition: Definition = WIDGETS[type];
+  const { icon, title, about, category, needsRecipe, variants = {} } = definition;
 
   if (needsRecipe) {
     return [];
@@ -60,7 +61,6 @@ const recipeChoice = (pack: MarketplaceItem): WidgetChoice => ({
   icon: WIDGETS.custom.icon,
   recipeIcon: pack.icon,
   title: WIDGETS.custom.title,
-  about: WIDGETS.custom.about,
   name: packName(pack),
   description: pack.description,
   category: WIDGETS.custom.category,

@@ -6,7 +6,6 @@ import { defineWidget } from '@/features/widgets/define';
 export const todoWidget = defineWidget({
   icon: ListChecksIcon,
   title: 'todo.settings.title',
-  about: 'todo.settings.about',
   sample: (t) => ({
     items: [
       { id: '1', value: t('todo.settings.sample.first'), done: false },

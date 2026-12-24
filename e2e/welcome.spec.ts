@@ -1,30 +1,72 @@
 import { expect, test } from '@playwright/test';
 
-import { mockNetwork, stored } from './helpers';
+import { mockNetwork, ready, stored } from './helpers';
 
-test.beforeEach(async ({ page }) => {
-  await mockNetwork(page);
+const NAME = 'Your name';
+
+test.beforeEach(({ page }) => mockNetwork(page));
+
+test('sets up a name and layout on first run and shows the dashboard after', async ({ page }) => {
   await page.goto('/');
-});
 
-test('asks for a name on first run and shows the dashboard after', async ({ page }) => {
-  const name = page.getByLabel('So, what should we call you?');
+  const name = page.getByLabel(NAME);
 
-  await expect(name).toBeVisible();
   await name.fill('Grace');
   await expect(page.locator('.greeting')).toContainText('Grace');
-  await page.getByRole('button', { name: 'Continue' }).click();
+  await name.press('Enter');
 
-  await expect(name).toBeHidden();
+  await page.getByRole('button', { name: 'Just the clock' }).click();
+  await expect(page.locator('.greeting')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Default' }).click();
+  await expect(page.locator('.greeting')).toContainText('Grace');
+  await page.getByRole('button', { name: 'Start using Mue' }).click();
+
+  const tour = page.getByRole('dialog');
+
+  await expect(tour).toContainText('Everything is a widget');
+  await tour.getByRole('button', { name: 'Next' }).click();
+  await expect(tour).toContainText('Right-click anywhere');
+  await tour.getByRole('button', { name: 'Skip' }).click();
+  await expect(tour).toHaveCount(0);
+
   await expect(page.locator('#widgets')).toHaveClass(/fade-in-widgets/);
   await expect.poll(() => stored(page, 'state:app')).toMatchObject({ showWelcome: false });
 
   await page.reload();
   await expect(page.locator('.greeting')).toContainText('Grace');
-  await expect(page.getByLabel('So, what should we call you?')).toHaveCount(0);
+  await expect(page.getByLabel(NAME)).toHaveCount(0);
 });
 
-test('skipping opens preview mode', async ({ page }) => {
-  await page.getByRole('button', { name: 'Skip' }).click();
+for (const hash of ['#settings', '#/settings/appearance']) {
+  test(`starts on the page after the welcome when opened at ${hash}`, async ({ page }) => {
+    await page.goto(`/${hash}`);
+    await expect(page.getByLabel(NAME)).toBeVisible();
+    await expect(page).toHaveURL(/#\/$/);
+  });
+}
+
+test('offers a preview', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Preview' }).click();
   await expect(page.getByRole('button', { name: 'Continue setup' })).toBeVisible();
+});
+
+test('tells people coming from 7.x what changed, once', async ({ page }) => {
+  await page.addInitScript((seed) => {
+    if (!localStorage.getItem('state:app')) {
+      Object.entries(seed).forEach(([key, value]) => localStorage.setItem(key, value));
+    }
+  }, ready);
+
+  await page.goto('/');
+
+  const tour = page.getByRole('dialog', { name: 'Welcome to Mue 8' });
+
+  await tour.getByRole('button', { name: 'Skip' }).click();
+  await expect(tour).toHaveCount(0);
+  await expect.poll(() => stored(page, 'state:app')).toMatchObject({ tour: null });
+
+  await page.reload();
+  await expect(page.locator('#widgets')).toBeVisible();
+  await expect(tour).toHaveCount(0);
 });

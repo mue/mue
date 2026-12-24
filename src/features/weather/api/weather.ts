@@ -7,7 +7,6 @@ export const WEATHER_LEVELS: Record<WeatherType, number> = {
   basic: 1,
   standard: 2,
   expanded: 3,
-  custom: 4,
 };
 
 export type WeatherData = {

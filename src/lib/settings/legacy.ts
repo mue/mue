@@ -1,6 +1,7 @@
 import { FREQUENCY_INTERVALS, type Frequency } from '@/lib/frequency-manager';
 import { normalizeLanguage } from '@/lib/i18n';
 import { read, schema, type Settings } from '@/lib/settings';
+import { FORMER_SETTINGS, withCurrentSettings } from '@/lib/settings/former';
 import { moveNavbar, withoutButtons, type Navbar } from '@/lib/settings/navbar';
 import { separateQuoteInfo } from '@/lib/settings/quote-info';
 import { isExtension, type StoredValues } from '@/lib/storage/backend';
@@ -47,9 +48,6 @@ const SETTING_KEYS: Record<string, string> = {
   backgroundVideoMute: 'background.videoMute',
   quicklinkstooltip: 'quicklinks.tooltip',
   notesEnabled: 'notes.enabled',
-  showlocation: 'weather.extraInfo.showLocation',
-  minuteHand: 'time.analogue.minuteHand',
-  hourHand: 'time.analogue.hourHand',
   datezero: 'date.zeroPadded',
   backgroundFrequency: 'background.frequency',
   quoteFrequency: 'quote.frequency',
@@ -80,10 +78,10 @@ const SETTING_KEYS: Record<string, string> = {
   birthdayage: 'greeting.birthday.showAge',
   seconds: 'time.seconds',
   zoomClock: 'time.zoom',
-  roundClock: 'time.analogue.round',
+  roundClock: 'time.round',
   minuteMarks: 'time.analogue.minuteMarks',
   hourMarks: 'time.analogue.hourMarks',
-  secondHand: 'time.analogue.secondHand',
+  secondHand: 'time.secondHand',
   hourColour: 'time.verticalColours.hour',
   minuteColour: 'time.verticalColours.minute',
   secondColour: 'time.verticalColours.second',
@@ -96,7 +94,6 @@ const SETTING_KEYS: Record<string, string> = {
   zoomWeather: 'weather.zoom',
   cloudiness: 'weather.extraInfo.cloudiness',
   windspeed: 'weather.extraInfo.windSpeed',
-  windDirection: 'weather.extraInfo.windDirection',
   atmosphericpressure: 'weather.extraInfo.atmosphericPressure',
   weatherdescription: 'weather.extraInfo.description',
   visibility: 'weather.extraInfo.visibility',
@@ -141,8 +138,8 @@ const SETTING_KEYS: Record<string, string> = {
   quicklinks_layoutMode: 'quicklinks.layout',
   quicklinks_gridColumns: 'quicklinks.gridColumns',
   quicklinks_gridRows: 'quicklinks.gridRows',
-  quicklinks_groupingEnabled: 'quicklinks.grouping.enabled',
-  quicklinks_bookmarkSyncEnabled: 'quicklinks.bookmarkSync.enabled',
+  quicklinks_groupingEnabled: 'quicklinks.grouped',
+  quicklinks_bookmarkSyncEnabled: 'quicklinks.syncBookmarks',
 };
 
 const WEATHER_TYPES = ['basic', 'standard', 'expanded', 'custom'] as const;
@@ -279,7 +276,7 @@ export function legacySettings(flat: Flat): Settings & { navbar?: Navbar } {
     const raw = flat[key];
 
     if (raw !== undefined) {
-      assign(settings, path, decode(read(schema, path), raw));
+      assign(settings, path, decode(read(schema, path) ?? read(FORMER_SETTINGS, path), raw));
     }
   }
 
@@ -296,13 +293,8 @@ export function legacySettings(flat: Flat): Settings & { navbar?: Navbar } {
     layoutMode: 'quicklinks.layout',
     gridColumns: 'quicklinks.gridColumns',
     gridRows: 'quicklinks.gridRows',
-    groupingEnabled: 'quicklinks.grouping.enabled',
-    showGroupHeaders: 'quicklinks.grouping.showHeaders',
-    collapsibleGroups: 'quicklinks.grouping.collapsible',
-    bookmarkSyncEnabled: 'quicklinks.bookmarkSync.enabled',
-    bookmarkFolderId: 'quicklinks.bookmarkSync.folderId',
-    syncDirection: 'quicklinks.bookmarkSync.direction',
-    lastSyncTimestamp: 'quicklinks.bookmarkSync.lastSync',
+    groupingEnabled: 'quicklinks.grouped',
+    bookmarkSyncEnabled: 'quicklinks.syncBookmarks',
   };
 
   for (const [key, path] of Object.entries(fromConfig)) {
@@ -388,7 +380,7 @@ export function legacySettings(flat: Flat): Settings & { navbar?: Navbar } {
     assign(settings, 'weather.location', weatherLocation(flat.location));
   }
 
-  return settings as ReturnType<typeof legacySettings>;
+  return withCurrentSettings(settings) as ReturnType<typeof legacySettings>;
 }
 
 function presetBackup(flat: Flat) {
@@ -461,6 +453,7 @@ export function fromLegacy(flat: Flat): StoredValues {
     'stats:achievementTimestamps': parseRecord(flat.achievementTimestamps),
     'state:app': {
       showWelcome: flat.showWelcome === 'true',
+      tour: flat.showWelcome === 'true' ? null : 'upgrade',
       defaultPacksPending: true,
       librarySort: flat.sortAddons || 'newest',
       libraryView: flat.addonsViewType === 'list' ? 'list' : 'grid',

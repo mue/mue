@@ -3,6 +3,7 @@ import { toast } from 'sonner';
 import { setAppState } from '@/lib/app-state';
 import { t } from '@/lib/i18n';
 import { settingsStore } from '@/lib/settings';
+import { withCurrentSettings } from '@/lib/settings/former';
 import { customBackgrounds, fromLegacy, isLegacyExport, stringify } from '@/lib/settings/legacy';
 import { withoutNavbar } from '@/lib/settings/navbar';
 import { withQuoteInfo } from '@/lib/settings/quote-info';
@@ -67,7 +68,7 @@ export function importSettings(json: string, initial = false) {
   const backup: Backup = legacy ? fromLegacyExport(legacy) : content;
 
   if (backup.settings) {
-    const upgraded = withQuoteInfo(withoutNavbar(backup.settings));
+    const upgraded = withCurrentSettings(withQuoteInfo(withoutNavbar(backup.settings)));
 
     if ('settingsButton' in upgraded && !('settingsButton' in backup.settings)) {
       setPlacing('settingsButton');

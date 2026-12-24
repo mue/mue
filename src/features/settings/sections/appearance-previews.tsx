@@ -3,6 +3,15 @@ import { ClipboardListIcon, RefreshCwIcon, SettingsIcon } from 'lucide-react';
 
 import { Photo } from '@/features/background/components/photo';
 
+function Backdrop() {
+  return (
+    <>
+      <Photo />
+      <span className="absolute inset-0 bg-black/35" />
+    </>
+  );
+}
+
 function MiniWindow({ dark, className }: { dark?: boolean; className?: string }) {
   const line = cn('h-1 rounded-full', dark ? 'bg-paper/25' : 'bg-ink/20');
 
@@ -37,7 +46,7 @@ function MiniWindow({ dark, className }: { dark?: boolean; className?: string })
 export function ThemePreview({ theme }: { theme: 'auto' | 'light' | 'dark' }) {
   return (
     <>
-      <Photo />
+      <Backdrop />
       <MiniWindow dark={theme === 'dark'} />
 
       {theme === 'auto' && (
@@ -52,7 +61,7 @@ export function StylePreview({ legacy }: { legacy: boolean }) {
 
   return (
     <>
-      <Photo />
+      <Backdrop />
 
       <span className="relative flex gap-2">
         {[ClipboardListIcon, RefreshCwIcon, SettingsIcon].map((Icon, index) => (
@@ -74,7 +83,7 @@ const shadows = {
 export function ShadowPreview({ shadow }: { shadow: keyof typeof shadows }) {
   return (
     <>
-      <Photo />
+      <Backdrop />
 
       <span className={cn('relative text-[36px] font-semibold text-white', shadows[shadow])}>
         12:34

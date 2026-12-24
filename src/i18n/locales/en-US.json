@@ -155,13 +155,6 @@
           "title": "Bookmark Sync"
         },
         "button": "Sync Bookmarks",
-        "direction": {
-          "options": {
-            "import_only": "Import Only",
-            "two_way": "Two-Way Sync"
-          },
-          "title": "Sync Direction"
-        },
         "enable": "Enable Bookmark Sync",
         "manual": {
           "title": "Manual Sync"
@@ -178,12 +171,10 @@
         "rows": "Grid Rows"
       },
       "grouping": {
-        "collapsible": "Collapsible Groups",
         "description": "Organize quick links into groups",
         "enable": "Enable Grouping",
         "manage": "Manage Groups",
-        "none": "No Group",
-        "show_headers": "Show Group Headers"
+        "none": "No Group"
       },
       "icon_settings": {
         "allow_uploads": "Allow Custom Icon Uploads",
@@ -339,7 +330,6 @@
   },
   "weather": {
     "settings": {
-      "custom_settings": "Custom Settings",
       "widget_type": {
         "title": "Widget Type"
       }

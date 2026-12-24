@@ -36,8 +36,8 @@ test('keeps settings in extension storage and syncs them when asked', async () =
   const page = await context.newPage();
 
   await page.goto(url);
-  await expect(page.getByLabel('So, what should we call you?')).toBeVisible();
-  await page.getByLabel('So, what should we call you?').fill('Ext');
+  await expect(page.getByLabel('Your name')).toBeVisible();
+  await page.getByLabel('Your name').fill('Ext');
   await page.getByRole('button', { name: 'Continue' }).click();
 
   await expect
@@ -224,7 +224,7 @@ test('upgrades 7.x once when several tabs open together, and keeps the old setti
   const seeding = await context.newPage();
 
   await seeding.goto(url);
-  await expect(seeding.getByLabel('So, what should we call you?')).toBeVisible();
+  await expect(seeding.getByLabel('Your name')).toBeVisible();
   await seeding.goto(url.replace('newtab.html', 'manifest.json'));
 
   await seeding.evaluate(async () => {

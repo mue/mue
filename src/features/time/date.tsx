@@ -15,11 +15,10 @@ export function DateWidget({ preview = false }: { preview?: boolean }) {
   const settings = {
     dateType: useSetting('date.type'),
     datezero: useSetting('date.zeroPadded'),
-    dateFormat: useSetting('date.shortFormat'),
+    dateFormat: useSetting('date.format'),
     shortFormat: useSetting('date.shortSeparator'),
     datenth: useSetting('date.ordinal'),
     dayofweek: useSetting('date.dayOfWeek'),
-    longFormat: useSetting('date.longFormat'),
   };
 
   const now = useZonedNow(60_000);

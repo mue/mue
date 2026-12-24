@@ -118,7 +118,7 @@ function WeatherWidget({ preview = false }: { preview?: boolean }) {
         )}
       </div>
 
-      {type >= 3 && <Expanded weather={weather} type={type} />}
+      {type >= 3 && <Expanded weather={weather} />}
     </div>
   );
 }

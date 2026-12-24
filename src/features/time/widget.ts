@@ -9,7 +9,6 @@ const WORLD_TITLE = 'time.settings.world.title';
 export const timeWidget = defineWidget({
   icon: AlarmClockIcon,
   title: 'time.settings.title',
-  about: 'time.settings.about',
   category: 'time_weather',
   defaults: timeSettings,
   sharing: {
@@ -20,7 +19,9 @@ export const timeWidget = defineWidget({
     timezone: 'private',
     seconds: 'look',
     zeroPadded: 'look',
-    analogue: 'look',
+    secondHand: 'look',
+    marks: 'look',
+    round: 'look',
     cities: 'content',
     worldLayout: 'look',
     verticalColours: 'look',
@@ -30,6 +31,7 @@ export const timeWidget = defineWidget({
   choices: {
     type: ['digital', 'analogue', 'percentageComplete', 'verticalClock', 'world'],
     format: ['twentyfourhour', 'twelvehour'],
+    marks: ['none', 'hours', 'all'],
     worldLayout: ['list', 'row'],
   },
   complete: (settings) => ({
@@ -42,7 +44,6 @@ export const timeWidget = defineWidget({
     world_clock: {
       icon: GlobeIcon,
       title: WORLD_TITLE,
-      about: 'time.settings.world.about',
       category: 'time_weather',
       place: { anchor: 'left', x: 16, y: 0 },
       settings: { type: 'world' },
@@ -55,16 +56,14 @@ export const timeWidget = defineWidget({
 export const dateWidget = defineWidget({
   icon: CalendarDaysIcon,
   title: 'date.settings.title',
-  about: 'date.settings.about',
   sample: () => ({ dayOfWeek: true }),
   category: 'time_weather',
   defaults: dateSettings,
   sharing: {
     zoom: 'look',
     type: 'look',
-    shortFormat: 'look',
+    format: 'look',
     shortSeparator: 'look',
-    longFormat: 'look',
     dayOfWeek: 'look',
     weekNumber: 'look',
     weekStart: 'look',
@@ -73,9 +72,8 @@ export const dateWidget = defineWidget({
   },
   choices: {
     type: ['long', 'short'],
-    shortFormat: ['DMY', 'MDY', 'YMD'],
+    format: ['DMY', 'MDY', 'YMD'],
     shortSeparator: ['dash', 'dots', 'gaps', 'slashes'],
-    longFormat: ['DMY', 'MDY', 'YMD'],
     weekStart: ['monday', 'sunday', 'saturday'],
   },
 });

@@ -173,9 +173,7 @@
   "date": {
     "settings": {
       "day_of_week": "Savaitės diena",
-      "long_format": "Ilgas formatas",
       "ordinal": "Data su galūne",
-      "short_format": "Trumpas formatas",
       "short_separator": {
         "options": {
           "dash": "Brūkšnys",
@@ -569,10 +567,6 @@
     "settings": {
       "analogue": {
         "description": "Keisti analoginio laikrodžio išvaizdą",
-        "hour_hand": "Valandų rodyklė",
-        "hour_marks": "Valandų žymės",
-        "minute_hand": "Minučių rodyklė",
-        "minute_marks": "Minučių žymės",
         "round_clock": "Apvalus fonas",
         "second_hand": "Sekundžių rodyklė",
         "title": "Analoginis"
@@ -621,7 +615,6 @@
   },
   "weather": {
     "settings": {
-      "custom_settings": "Pasirinktiniai nustatymai",
       "extra_info": {
         "atmospheric_pressure": "Atmosferos slėgis",
         "cloudiness": "Debesuotumas",
@@ -629,11 +622,9 @@
         "max_temp": "Maksimali temperatūra",
         "min_temp": "Minimali temperatūra",
         "show_description": "Rodyti aprašymą",
-        "show_location": "Rodyti vietą",
         "title": "Papildoma informacija",
         "visibility": "Matomumas",
         "weather_description": "Orų aprašymas",
-        "wind_direction": "Vėjo kryptis",
         "wind_speed": "Vėjo greitis"
       },
       "location": {
@@ -651,7 +642,6 @@
       "widget_type": {
         "options": {
           "basic": "Paprasta",
-          "custom": "Pasirinktinė",
           "expanded": "Išplėstinė",
           "standard": "Standartinė"
         },

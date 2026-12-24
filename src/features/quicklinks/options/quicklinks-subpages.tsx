@@ -1,5 +1,5 @@
 import { RefreshCwIcon } from 'lucide-react';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Segmented } from '@/components/settings/controls/segmented';
@@ -9,9 +9,10 @@ import { PreferencesWrapper, ZoomRow } from '@/components/settings/preferences-w
 import { Row, SwitchRow } from '@/components/settings/row';
 import { Button } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
-import { useSettingActions, useWidgetScope } from '@/lib/settings';
+import { useSetting, useSettingActions, useWidgetScope } from '@/lib/settings';
 
 import { BookmarkService } from '@/features/quicklinks/api/bookmark-service';
+import { syncBookmarks } from '@/features/quicklinks/api/bookmark-sync';
 
 type SubPageProps = {
   section: 'appearance' | 'display' | 'organisation' | 'bookmark_sync';
@@ -33,9 +34,22 @@ function SyncSection() {
   const t = useT();
   const scope = useWidgetScope();
   const { setSetting } = useSettingActions();
+  const enabled = useSetting('quicklinks.syncBookmarks');
 
   const [status, setStatus] = useState('');
   const [syncing, setSyncing] = useState(false);
+
+  useEffect(() => {
+    if (!enabled) {
+      return;
+    }
+
+    void BookmarkService.checkPermissions().then((allowed) => {
+      if (!allowed) {
+        setStatus((current) => current || t('quicklinks.settings.bookmark_sync.permission_needed'));
+      }
+    });
+  }, [enabled, t]);
 
   const sync = async () => {
     setSyncing(true);
@@ -43,21 +57,16 @@ function SyncSection() {
 
     try {
       if (!(await BookmarkService.requestPermissions())) {
+        setSetting('quicklinks.syncBookmarks', enabled);
         setStatus(t('quicklinks.settings.bookmark_sync.permission_denied'));
         setSyncing(false);
         return;
       }
 
-      setSetting('quicklinks.bookmarkSync.enabled', true);
-      const result = await BookmarkService.syncBookmarks(scope);
+      setSetting('quicklinks.syncBookmarks', true);
+      const result = await syncBookmarks(scope ?? 'quicklinks');
 
-      setStatus(
-        t('quicklinks.settings.bookmark_sync.success', {
-          imported: result.imported,
-          updated: result.updated,
-          removed: result.removed,
-        }),
-      );
+      setStatus(t('quicklinks.settings.bookmark_sync.success', result));
     } catch (error) {
       setStatus(
         t('quicklinks.settings.bookmark_sync.error', {
@@ -72,9 +81,10 @@ function SyncSection() {
   return (
     <Group>
       <SwitchRow
-        name="quicklinks.bookmarkSync.enabled"
+        name="quicklinks.syncBookmarks"
         title={t('quicklinks.settings.bookmark_sync.automatic.title')}
         description={t('quicklinks.settings.bookmark_sync.automatic.description')}
+        onChange={(next: boolean) => (next ? void sync() : setStatus(''))}
       />
 
       <Row
@@ -98,6 +108,8 @@ function SyncSection() {
 
 function AppearancePage() {
   const t = useT();
+  const grid = useSetting('quicklinks.layout') === 'grid';
+
   const numbers = (values: string[]) => [
     { value: 'auto', text: t('quicklinks.settings.grid.auto') },
     ...values.map((value) => ({ value, text: value })),
@@ -139,17 +151,21 @@ function AppearancePage() {
           />
         </Row>
 
-        <Row title={columns}>
-          <Dropdown
-            label={columns}
-            name="quicklinks.gridColumns"
-            items={numbers(['2', '3', '4', '5', '6'])}
-          />
-        </Row>
+        {grid && (
+          <>
+            <Row title={columns}>
+              <Dropdown
+                label={columns}
+                name="quicklinks.gridColumns"
+                items={numbers(['2', '3', '4', '5', '6'])}
+              />
+            </Row>
 
-        <Row title={rows}>
-          <Dropdown label={rows} name="quicklinks.gridRows" items={numbers(['2', '3', '4'])} />
-        </Row>
+            <Row title={rows}>
+              <Dropdown label={rows} name="quicklinks.gridRows" items={numbers(['2', '3', '4'])} />
+            </Row>
+          </>
+        )}
       </Group>
     </SubPage>
   );
@@ -170,16 +186,14 @@ function DisplayPage() {
 
 function OrganisationPage() {
   const t = useT();
-  const { setSetting } = useSettingActions();
 
   return (
     <SubPage section="organisation">
       <Group>
         <SwitchRow
-          name="quicklinks.grouping.enabled"
+          name="quicklinks.grouped"
           title={t('quicklinks.settings.grouping.title')}
           description={t('quicklinks.settings.grouping.description')}
-          onChange={(value: boolean) => setSetting('quicklinks.grouping.showHeaders', value)}
         />
       </Group>
     </SubPage>

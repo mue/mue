@@ -123,7 +123,7 @@ export function LinkList({ popup = false }: { popup?: boolean }) {
   const layout = useSetting('quicklinks.layout');
   const gridColumns = useSetting('quicklinks.gridColumns');
   const gridRows = useSetting('quicklinks.gridRows');
-  const grouping = useSetting('quicklinks.grouping');
+  const inGroups = useSetting('quicklinks.grouped');
   const style = useSetting('quicklinks.style');
   const zoom = useSetting('quicklinks.zoom');
   const newTab = useSetting('quicklinks.newTab');
@@ -155,7 +155,7 @@ export function LinkList({ popup = false }: { popup?: boolean }) {
     );
   };
 
-  const grouped = grouping.enabled ? (
+  const grouped = inGroups ? (
     <>
       {items
         .filter((item) => !item.groupId)
@@ -170,16 +170,12 @@ export function LinkList({ popup = false }: { popup?: boolean }) {
 
         return (
           <div key={group.id} className="col-span-full mt-4 first:mt-0">
-            {grouping.showHeaders && (
-              <div className="mb-3 flex cursor-pointer items-center gap-2 rounded-lg bg-current/5 px-3 py-2 select-none">
-                {typeof group.icon === 'string' && (
-                  <span className="text-[20px]">{group.icon}</span>
-                )}
+            <div className="mb-3 flex cursor-pointer items-center gap-2 rounded-lg bg-current/5 px-3 py-2 select-none">
+              {typeof group.icon === 'string' && <span className="text-[20px]">{group.icon}</span>}
 
-                <span className="flex-1 text-[16px] font-semibold opacity-90">{group.name}</span>
-                <span className="text-[14px] opacity-50">{members.length}</span>
-              </div>
-            )}
+              <span className="flex-1 text-[16px] font-semibold opacity-90">{group.name}</span>
+              <span className="text-[14px] opacity-50">{members.length}</span>
+            </div>
 
             <div
               className={cn(

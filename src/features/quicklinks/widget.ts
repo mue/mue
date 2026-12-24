@@ -27,7 +27,6 @@ function cleanIcon({ icon = '', iconType }: Partial<QuickLink>) {
 export const quicklinksWidget = defineWidget({
   icon: LinkIcon,
   title: 'quicklinks.settings.title',
-  about: 'quicklinks.settings.about',
   sample: () => ({
     zoom: 130,
     links: ['Mail', 'Books', 'Recipes', 'Football'].map((name) => ({
@@ -43,7 +42,7 @@ export const quicklinksWidget = defineWidget({
   sharing: {
     zoom: 'look',
     show: 'look',
-    pinned: 'look',
+    keepOpen: 'look',
     hover: 'look',
     links: 'content',
     appLinks: 'private',
@@ -54,8 +53,8 @@ export const quicklinksWidget = defineWidget({
     layout: 'look',
     gridColumns: 'look',
     gridRows: 'look',
-    grouping: 'look',
-    bookmarkSync: 'private',
+    grouped: 'look',
+    syncBookmarks: 'private',
   },
   choices: {
     show: ['page', 'button'],

@@ -18,15 +18,6 @@ import { CityOptions } from '@/features/time/options/city-options';
 import timezones from '@/features/time/timezones.json';
 import { WidgetHeader } from '@/features/widgets/options/widget-header';
 
-const analogue = [
-  ['time.analogue.secondHand', 'second_hand'],
-  ['time.analogue.minuteHand', 'minute_hand'],
-  ['time.analogue.hourHand', 'hour_hand'],
-  ['time.analogue.hourMarks', 'hour_marks'],
-  ['time.analogue.minuteMarks', 'minute_marks'],
-  ['time.analogue.round', 'round_clock'],
-] as const;
-
 const verticalColours = [
   ['time.verticalColours.hour', 'hour_colour'],
   ['time.verticalColours.minute', 'minute_colour'],
@@ -102,10 +93,7 @@ export function TimeQuick({ onSubSectionChange, sectionName }: SectionProps) {
       )}
 
       {type === 'analogue' && (
-        <SwitchRow
-          name="time.analogue.secondHand"
-          title={t('time.settings.analogue.second_hand')}
-        />
+        <SwitchRow name="time.secondHand" title={t('time.settings.analogue.second_hand')} />
       )}
     </>
   );
@@ -119,6 +107,7 @@ export function TimeOptions({ currentSubSection }: SectionProps) {
   const world = timeType === 'world';
   const nameTitle = t('embed.settings.name');
   const layoutTitle = t('time.settings.world.layout.title');
+  const marksTitle = t('time.settings.analogue.marks.title');
   const vertical = timeType === 'verticalClock';
   const digital = t('time.settings.digital.title');
 
@@ -197,9 +186,20 @@ export function TimeOptions({ currentSubSection }: SectionProps) {
 
         {timeType === 'analogue' && (
           <Group title={t('time.settings.analogue.title')}>
-            {analogue.map(([name, key]) => (
-              <SwitchRow key={name} name={name} title={t(`time.settings.analogue.${key}`)} />
-            ))}
+            <SwitchRow name="time.secondHand" title={t('time.settings.analogue.second_hand')} />
+
+            <Row title={marksTitle}>
+              <Segmented
+                name="time.marks"
+                label={marksTitle}
+                options={(['none', 'hours', 'all'] as const).map((value) => ({
+                  value,
+                  label: t(`time.settings.analogue.marks.options.${value}`),
+                }))}
+              />
+            </Row>
+
+            <SwitchRow name="time.round" title={t('time.settings.analogue.round_clock')} />
           </Group>
         )}
 
