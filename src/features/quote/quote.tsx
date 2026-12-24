@@ -38,7 +38,7 @@ const holder =
   'quotediv flex flex-col items-center in-data-[column=left]:items-start in-data-[column=right]:items-end animate-in fade-in [animation-duration:1s] data-[hidden=true]:hidden';
 
 const line =
-  'quote block rounded-[4px] outline-offset-4 focus-visible:outline-2! focus-visible:outline-white! max-w-[45vw] max-sm:max-w-[85vw] cursor-[initial] text-[0.8em] font-bold in-data-sized:max-w-none wrap-break-word select-none [text-shadow:0_0_10px_rgb(0_0_0/30%)]';
+  'quote block [unicode-bidi:plaintext] rounded-[4px] outline-offset-4 focus-visible:outline-2! focus-visible:outline-white! max-w-[45vw] max-sm:max-w-[85vw] cursor-[initial] text-[0.8em] font-bold in-data-sized:max-w-none wrap-break-word select-none [text-shadow:0_0_10px_rgb(0_0_0/30%)]';
 
 function QuotePreview() {
   const [quote] = useSetting('quote.custom');

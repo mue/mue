@@ -29,6 +29,10 @@ export function normalizeLanguage(code: string | null | undefined) {
 
 const RTL_LANGUAGES = ['ar', 'arz', 'azb', 'fa', 'peo'];
 
+const directionOf = (language: string) => {
+  return RTL_LANGUAGES.includes(language.split('-')[0] ?? '') ? 'rtl' : 'ltr';
+};
+
 const i18n = i18next.createInstance();
 
 void i18n.init({
@@ -64,9 +68,7 @@ async function apply(language: string) {
   await i18n.changeLanguage(language);
   document.documentElement.lang = language;
 
-  document.documentElement.dir = RTL_LANGUAGES.includes(language.split('-')[0] ?? '')
-    ? 'rtl'
-    : 'ltr';
+  document.documentElement.dir = directionOf(language);
 }
 
 export async function initI18n() {
@@ -98,6 +100,8 @@ const subscribe = (onChange: () => void) => {
 export function useLanguage() {
   return useSyncExternalStore(subscribe, getLanguage);
 }
+
+export const useDirection = () => directionOf(useLanguage());
 
 export function useT() {
   return useSyncExternalStore(subscribe, () => bound);

@@ -71,7 +71,7 @@ export function LayoutSection({ item }: { item: WidgetItem }) {
 
   return (
     <Group>
-      <div className="flex p-2">
+      <div dir="ltr" className="flex p-2">
         <Segmented
           label={t('widgets.editor.position')}
           value={position || pair ? 'free' : isSide(side) ? side : 'group'}

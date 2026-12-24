@@ -100,7 +100,7 @@ function TodoRow({
       <GrowingTextarea
         aria-label={t('todo.settings.title')}
         className={cn(
-          'min-w-0 flex-1 resize-none border-0 bg-transparent px-1 py-1.5 text-[14px] leading-5 line-through transition-[color,text-decoration-color] duration-300 ease-out motion-reduce:transition-none',
+          'min-w-0 flex-1 resize-none [unicode-bidi:plaintext] border-0 bg-transparent px-1 py-1.5 text-[14px] leading-5 line-through transition-[color,text-decoration-color] duration-300 ease-out motion-reduce:transition-none',
           todo.done
             ? 'text-glass-muted decoration-glass-muted'
             : 'text-glass-foreground decoration-transparent',

@@ -160,6 +160,7 @@ export function ColourPanel({ value, label, onChange }: Props) {
           <div className="flex gap-2">
             <input
               type="text"
+              dir="ltr"
               spellCheck={false}
               aria-label={t('settings.controls.colour.code', { label })}
               value={draft ?? value.toUpperCase()}

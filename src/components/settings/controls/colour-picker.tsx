@@ -23,7 +23,9 @@ export function ColourPicker({ name, label, unset = '#ffffff' }: Props) {
           className="size-5 shrink-0 rounded-full ring-1 ring-border"
           style={{ backgroundColor: value }}
         />
-        <span className="tabular-nums uppercase">{value}</span>
+        <span dir="ltr" className="tabular-nums uppercase">
+          {value}
+        </span>
         <ChevronDownIcon className={menuChevron} />
       </Popover.Trigger>
 
@@ -33,7 +35,10 @@ export function ColourPicker({ name, label, unset = '#ffffff' }: Props) {
           sideOffset={4}
           collisionPadding={8}
           aria-label={label}
-          className={cn(menuContent, 'w-[248px] bg-card p-3')}
+          className={cn(
+            menuContent,
+            'max-h-(--radix-popover-content-available-height) w-[248px] overflow-y-auto bg-card p-3',
+          )}
         >
           <ColourPanel value={value} label={label} onChange={(next) => writeControl(name, next)} />
         </Popover.Content>

@@ -1,7 +1,9 @@
+import { Direction } from 'radix-ui';
 import { useEffect, useLayoutEffect } from 'react';
 
 import { getAppState } from '@/lib/app-state';
 import { startFrameNavigation } from '@/lib/frame-navigation';
+import { useDirection } from '@/lib/i18n';
 import { settingsStore, useSetting } from '@/lib/settings';
 
 import { Modals } from '@/app/modals';
@@ -46,12 +48,13 @@ function useAppSetup() {
 }
 
 export function App() {
+  const direction = useDirection();
   const showBackground = useSetting('background.enabled');
 
   useAppSetup();
 
   return (
-    <>
+    <Direction.Provider dir={direction}>
       {showBackground && <Background />}
 
       <Toaster />
@@ -60,6 +63,6 @@ export function App() {
         <Widgets />
         <Modals />
       </div>
-    </>
+    </Direction.Provider>
   );
 }

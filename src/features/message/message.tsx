@@ -29,7 +29,7 @@ export function Message() {
   return (
     <h2
       data-part="text"
-      className="message m-0 cursor-default select-none"
+      className="message m-0 [unicode-bidi:plaintext] cursor-default select-none"
       style={{ fontSize: `${zoom / 100}em` }}
     >
       {text.split('\\n').map((line) => (
