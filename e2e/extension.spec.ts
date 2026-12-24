@@ -39,6 +39,8 @@ test('keeps settings in extension storage and syncs them when asked', async () =
   await expect(page.getByLabel('Your name')).toBeVisible();
   await page.getByLabel('Your name').fill('Ext');
   await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByRole('button', { name: 'Start using Mue' }).click();
+  await page.getByRole('button', { name: 'Skip' }).click();
 
   await expect
     .poll(() => page.evaluate(() => chrome.storage.local.get(['settings:greeting', 'state:app'])))
@@ -73,6 +75,7 @@ test('keeps long notes when syncing, and says what is too big to sync', async ()
   });
 
   await page.goto(url);
+  await expect(page.getByLabel('Your name')).toBeVisible();
 
   await page.evaluate(async () => {
     await chrome.storage.local.set({

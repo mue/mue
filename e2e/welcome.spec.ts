@@ -21,13 +21,13 @@ test('sets up a name and layout on first run and shows the dashboard after', asy
   await expect(page.locator('.greeting')).toContainText('Grace');
   await page.getByRole('button', { name: 'Start using Mue' }).click();
 
-  const tour = page.getByRole('dialog');
+  const tour = page.locator('[data-tour]');
 
   await expect(tour).toContainText('Everything is a widget');
   await tour.getByRole('button', { name: 'Next' }).click();
   await expect(tour).toContainText('Right-click anywhere');
   await tour.getByRole('button', { name: 'Skip' }).click();
-  await expect(tour).toHaveCount(0);
+  await expect(page.getByRole('dialog')).toHaveCount(0);
 
   await expect(page.locator('#widgets')).toHaveClass(/fade-in-widgets/);
   await expect.poll(() => stored(page, 'state:app')).toMatchObject({ showWelcome: false });
