@@ -38,7 +38,6 @@
         },
         "title": "背景特效"
       },
-      "photo_information": "显示图片信息",
       "photo_pack": {
         "refresh": "刷新"
       },
@@ -46,16 +45,12 @@
       "source": {
         "add_url": "添加 URL",
         "custom": {
-          "description": "从你的计算机本地选择图片",
           "title": "自定义图片"
         },
         "drop_to_upload": "拖拽到此处上传",
         "formats": "支持的格式: {list}",
         "loop_video": "循环播放",
         "mute_video": "静音",
-        "photo_api": {
-          "name": "名称"
-        },
         "remove": "删除图片",
         "select": "或者选择文件",
         "sort": {
@@ -153,7 +148,6 @@
       },
       "title": "显示日期",
       "type": {
-        "description": "选择日期显示格式（短格式或长格式）",
         "options": {
           "long": "长格式",
           "short": "短格式"
@@ -175,19 +169,11 @@
       "birthday": {
         "age": "显示年龄",
         "date": "生日日期",
-        "description": "在您的生日时祝您生日快了",
         "title": "生日"
       },
       "default_message": "常规问候",
       "events": {
         "add": "添加事件",
-        "custom": "自定义事件",
-        "description": "设定 Mue 上的时间，如生日",
-        "empty": {
-          "description": "试着添加一些事件",
-          "title": "没有事件"
-        },
-        "enable": "在特定的事件显示节日问候",
         "name": "时间名",
         "title": "节日问候"
       },
@@ -213,7 +199,6 @@
     "library": {
       "added": "已添加",
       "empty": {
-        "description": "请访问插件市场来添加插件。",
         "title": "这里空空如也"
       },
       "sideload": {
@@ -280,12 +265,7 @@
       "add": "继续添加名言",
       "author": "作者",
       "custom": {
-        "description": "自定义名言",
         "title": "自定义名言"
-      },
-      "empty": "没有名言",
-      "source": {
-        "description": "选择名言来源"
       },
       "title": "名言警句"
     },
@@ -393,9 +373,6 @@
     "changelog": {
       "title": "更新日志"
     },
-    "header": {
-      "report_issue": "报告 Issue"
-    },
     "keybinds": {
       "actions": {
         "search": "搜索"
@@ -409,9 +386,6 @@
     "share": {
       "button": "分享",
       "name": "名称"
-    },
-    "use": {
-      "changes": "更改的设置"
     }
   },
   "stats": {
@@ -482,10 +456,7 @@
         "atmospheric_pressure": "大气压",
         "cloudiness": "云量",
         "humidity": "湿度",
-        "max_temp": "最高温度",
-        "min_temp": "最低温度",
         "show_description": "显示描述",
-        "title": "更多信息",
         "visibility": "能见度",
         "wind_speed": "风速"
       },
@@ -503,7 +474,6 @@
       "title": "天气"
     },
     "widget": {
-      "extra_information": "更多信息",
       "feels_like": "体感温度 {amount}",
       "not_found": "未找到"
     }
@@ -511,9 +481,6 @@
   "welcome": {
     "buttons": {
       "close": "关闭"
-    },
-    "intro": {
-      "name_placeholder": "名称"
     },
     "privacy": {
       "policy_link": "隐私政策"

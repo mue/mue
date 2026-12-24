@@ -133,7 +133,7 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
             <IconButton
               variant="ghost"
               size="sm"
-              label={t('common.navigation.navigate_back')}
+              label={t('common.navigation.back')}
               onClick={back}
               className="group/icon -ms-2 rtl:-scale-x-100"
             >
@@ -148,9 +148,8 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
             size="sm"
             label={t('welcome.buttons.close')}
             onClick={modalClose}
-            className="group/icon"
           >
-            <XIcon className="transition-[rotate] duration-300 ease-out-expo group-hover/icon:rotate-90 motion-reduce:transition-none" />
+            <XIcon />
           </IconButton>
         </div>
 

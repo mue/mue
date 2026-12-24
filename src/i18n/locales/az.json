@@ -42,7 +42,6 @@
         },
         "title": "Effektlər"
       },
-      "photo_information": "Foto məlumatını göstər",
       "photo_pack": {
         "refresh": "Yenilə"
       },
@@ -50,16 +49,12 @@
       "source": {
         "add_url": "URL əlavə et",
         "custom": {
-          "description": "Kompüterinizdən şəkillər seçin",
           "title": "Xüsusi Şəkillər"
         },
         "drop_to_upload": "Yükləmək üçün atın",
         "formats": "Mövcud formatlar: {list}",
         "loop_video": "Videonu dövr et",
         "mute_video": "Videonu səssizləşdir",
-        "photo_api": {
-          "name": "Ad"
-        },
         "remove": "Şəkli Sil",
         "select": "Yaxud Seçin",
         "sort": {
@@ -110,8 +105,7 @@
       "reset": "Sıfırla"
     },
     "alt_text": {
-      "location": "Yer",
-      "preview": "Önizləmə"
+      "location": "Yer"
     },
     "appearance": {
       "font": {
@@ -166,7 +160,6 @@
       },
       "title": "Tarix",
       "type": {
-        "description": "Tarixin uzun və ya qısa formatda göstərilməsi",
         "options": {
           "long": "Uzun",
           "short": "Qısa"
@@ -188,19 +181,11 @@
       "birthday": {
         "age": "Ad günü yaşı",
         "date": "Ad günü tarixi",
-        "description": "Ad gününüz olanda 'Ad Gününüz Mübarək' mesajını göstərin",
         "title": "Ad günü"
       },
       "default_message": "Varsayılan salamlaşma mesajı",
       "events": {
         "add": "Hadisə əlavə et",
-        "custom": "Xüsusi hadisələr",
-        "description": "Ad günləri kimi Mue-da hadisələri idarə edin.",
-        "empty": {
-          "description": "Bəzi hadisələr əlavə edin",
-          "title": "Hadisə yoxdur"
-        },
-        "enable": "Xüsusi günlərdə mesajları göstər",
         "name": "Hadisə adı",
         "title": "Hadisələr"
       },
@@ -238,7 +223,6 @@
       "added": "Əlavə edildi",
       "check_updates": "Yeniləmələri yoxla",
       "empty": {
-        "description": "Heç bir əlavə quraşdırılmayıb",
         "title": "Boşdur"
       },
       "no_updates": "Yeniləmə mövcud deyil",
@@ -274,10 +258,8 @@
   "message": {
     "settings": {
       "add": "Mesaj əlavə et",
-      "content": "Mesaj Məzmunu",
       "empty": {
-        "description": "Əlavə etməyə başlayın.",
-        "title": "Mesaj yoxdur"
+        "description": "Əlavə etməyə başlayın."
       },
       "messages": "Mesajlar",
       "title": "Mesaj"
@@ -311,9 +293,6 @@
         },
         "title": "Üslub"
       },
-      "styling": {
-        "description": "Tez keçidlərin görünüşünü fərdiləşdirin"
-      },
       "title": "Tez Keçidlər",
       "tooltip": "İpucu"
     },
@@ -330,12 +309,7 @@
       "add": "Sitat əlavə et",
       "author": "Müəllif",
       "custom": {
-        "description": "Öz xüsusi sitatlarınızı təyin edin",
         "title": "Xüsusi sitat"
-      },
-      "empty": "Sitat yoxdur",
-      "source": {
-        "description": "Sitatları haradan almaq istədiyinizi seçin"
       },
       "title": "Sitat"
     },
@@ -363,7 +337,6 @@
   },
   "refresh": {
     "settings": {
-      "description": "Yenilə düyməsinə kliklədiyiniz zaman nəyi yeniləmək istədiyinizi seçin",
       "options": {
         "page": "Səhifə"
       },
@@ -408,7 +381,6 @@
     },
     "advanced": {
       "custom_css": {
-        "description": "Cascading Style Sheets (CSS) ilə Mue-nun üslubunu fərdiləşdirin.",
         "title": "Xüsusi CSS"
       },
       "customisation": "Fərdiləşdirmə",
@@ -416,7 +388,6 @@
         "title": "Məlumat"
       },
       "offline_mode": {
-        "description": "Aktiv olduqda, bütün onlayn xidmətlərə sorğular dayandırılacaq.",
         "title": "Oflayn rejim"
       },
       "preview_data_disabled": {
@@ -427,12 +398,10 @@
         "title": "XƏBƏRDARLIQ"
       },
       "tab_name": {
-        "description": "Brauzerinizdə görünən vərəqin adını dəyişdirin",
         "title": "Vərəq adı"
       },
       "timezone": {
         "automatic": "Avtomatik",
-        "description": "Kompüterinizdən avtomatik alınan saat qurşağı əvəzinə siyahıdan birini seçin",
         "title": "Saat Qurşağı"
       }
     },
@@ -455,7 +424,6 @@
         "title": "Parametrlər"
       },
       "style": {
-        "description": "İki üslub arasında seçim edin, miras (7.0-dan əvvəlki istifadəçilər üçün aktivdir) və yeni müasir üslubumuz.",
         "options": {
           "legacy": "Miras",
           "new": "Yeni"
@@ -463,7 +431,6 @@
         "title": "Vidjet Üslubu"
       },
       "theme": {
-        "description": "Mue vidjetlərinin və modallarının mövzusunu dəyişdirin",
         "options": {
           "auto": "Avto",
           "dark": "Tünd",
@@ -477,8 +444,7 @@
       "title": "Dəyişikliklər Siyahısı"
     },
     "header": {
-      "preview": "Önizləmə",
-      "report_issue": "Problemi Bildir"
+      "preview": "Önizləmə"
     },
     "keybinds": {
       "actions": {
@@ -494,9 +460,6 @@
       "button": "Paylaş",
       "copy": "Keçidi kopyala",
       "name": "Ad"
-    },
-    "use": {
-      "changes": "Dəyişikliklər"
     }
   },
   "share": {
@@ -583,12 +546,8 @@
         "atmospheric_pressure": "Atmosfer təzyiqi",
         "cloudiness": "Buludluluq",
         "humidity": "Rütubət",
-        "max_temp": "Maksimum temperatur",
-        "min_temp": "Minimum temperatur",
         "show_description": "Təsviri göstər",
-        "title": "Əlavə məlumat",
         "visibility": "Görünürlük",
-        "weather_description": "Hava təsviri",
         "wind_speed": "Küləyin sürəti"
       },
       "location": {
@@ -601,18 +560,9 @@
         },
         "title": "Temperatur formatı"
       },
-      "title": "Hava",
-      "widget_type": {
-        "options": {
-          "basic": "Əsas",
-          "expanded": "Genişlənmiş",
-          "standard": "Standart"
-        },
-        "title": "Vidjet Növü"
-      }
+      "title": "Hava"
     },
     "widget": {
-      "extra_information": "Əlavə Məlumat",
       "feels_like": "Hiss Olunan {amount}",
       "not_found": "Tapılmadı"
     }
@@ -620,9 +570,6 @@
   "welcome": {
     "buttons": {
       "close": "Bağla"
-    },
-    "intro": {
-      "name_placeholder": "Ad"
     },
     "preview": {
       "continue": "Quraşdırmaya davam et",

@@ -1,5 +1,3 @@
-import { Field } from '@mue/ui/field';
-
 import { ColourPicker } from '@/components/settings/controls/colour-picker';
 import { CssEditor } from '@/components/settings/controls/css-editor';
 import { Dropdown } from '@/components/settings/controls/dropdown';
@@ -10,10 +8,10 @@ import googleFonts from '@/config/google-fonts.json';
 import { useT } from '@/lib/i18n';
 import { read, schema } from '@/lib/settings';
 
-import type { StyledType } from '@/features/widgets/definitions';
+import type { StyledSection } from '@/features/widgets/definitions';
 import { PARTS } from '@/features/widgets/parts';
 
-type Font = `${StyledType}.font` | 'app.widgetFont' | 'app.settingsFont';
+type Font = `${StyledSection}.font` | 'app.widgetFont' | 'app.settingsFont';
 
 const fonts = googleFonts.map((font) => ({ value: font, text: font }));
 const weights = [
@@ -32,7 +30,10 @@ const styles = ['normal', 'italic', 'oblique'] as const;
 export function FontRow({ font, title }: { font: Font; title: string }) {
   const t = useT();
   const unset = read(schema, `${font}.weight`) === '';
-  const inherit = unset ? [{ value: '', text: t('common.actions.default') }] : [];
+
+  const inherit = (text: string) => {
+    return unset ? [{ value: '', text, note: t('common.actions.default') }] : [];
+  };
 
   const fields = [
     { part: 'family', label: t('common.appearance.font.family'), items: fonts },
@@ -40,7 +41,7 @@ export function FontRow({ font, title }: { font: Font; title: string }) {
       part: 'weight',
       label: t('common.appearance.font.weight.title'),
       items: [
-        ...inherit,
+        ...inherit(t('common.appearance.font.weight.title')),
         ...weights.map(([value, key]) => ({
           value: value as string,
           text: t(`common.appearance.font.weight.${key}`),
@@ -51,7 +52,7 @@ export function FontRow({ font, title }: { font: Font; title: string }) {
       part: 'style',
       label: t('common.appearance.font.style.title'),
       items: [
-        ...inherit,
+        ...inherit(t('common.appearance.font.style.title')),
         ...styles.map((value) => ({
           value: value as string,
           text: t(`common.appearance.font.style.${value}`),
@@ -61,58 +62,51 @@ export function FontRow({ font, title }: { font: Font; title: string }) {
   ] as const;
 
   return (
-    <Row stacked title={title} reset={font}>
-      <div className="grid grid-cols-[2fr_1fr_1fr] gap-3 pb-1.5 in-data-compact:grid-cols-2 in-data-compact:[&>:first-child]:col-span-2 max-sm:grid-cols-2 max-sm:[&>:first-child]:col-span-2">
+    <Row title={title} reset={font}>
+      <div className="grid grid-cols-[180px_140px_130px] gap-2 in-data-compact:grid-cols-[repeat(2,116px)] in-data-compact:[&>:first-child]:col-span-2 max-md:grid-cols-[repeat(2,130px)] max-md:[&>:first-child]:col-span-2">
         {fields.map(({ part, label, items }) => (
-          <Field key={part} label={label}>
-            <Dropdown
-              fullWidth
-              label={`${title}: ${label}`}
-              name={`${font}.${part}`}
-              searchable={part === 'family'}
-              items={[...items]}
-            />
-          </Field>
+          <Dropdown
+            key={part}
+            fullWidth
+            label={`${title}: ${label}`}
+            name={`${font}.${part}`}
+            searchable={part === 'family'}
+            items={[...items]}
+          />
         ))}
       </div>
     </Row>
   );
 }
 
-type Props = { widget: StyledType; title?: string };
+type Props = { widget: StyledSection; title?: string; boxed?: boolean };
 
-export function FontAndColour({ widget, title }: Props) {
+export function FontAndColour({ widget, title, boxed = true }: Props) {
   const t = useT();
   const colour = t('common.appearance.color.title');
 
   return (
     <Group title={title}>
+      {boxed && <WidgetSurface widget={widget} />}
       <FontRow font={`${widget}.font`} title={t('common.appearance.font.title')} />
 
       <Row title={colour} reset={`${widget}.colour`}>
         <ColourPicker name={`${widget}.colour`} label={colour} />
       </Row>
-
-      <WidgetSurface widget={widget} />
     </Group>
   );
 }
 
-export function WidgetAppearance({ widget }: { widget: StyledType }) {
+export function WidgetAppearance({ widget, boxed }: Omit<Props, 'title'>) {
   const t = useT();
-
-  const css = t('common.appearance.css.title');
+  const css = t('settings.advanced.custom_css.title');
 
   return (
     <>
-      <FontAndColour widget={widget} title={t('common.appearance.title')} />
+      <FontAndColour widget={widget} title={t('common.appearance.title')} boxed={boxed} />
 
       <Group title={css}>
-        <div className="flex flex-col gap-2 p-3">
-          <span className="text-[13px] text-muted-foreground">
-            {t('common.appearance.css.description')}
-          </span>
-
+        <div className="p-3">
           <CssEditor
             name={`${widget}.css`}
             label={css}

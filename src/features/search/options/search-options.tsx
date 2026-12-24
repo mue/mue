@@ -53,11 +53,7 @@ export function SearchOptions() {
 
           <SwitchRow name="search.button" title={t('search.settings.button')} />
 
-          <SwitchRow
-            name="search.sums"
-            title={t('search.settings.sums.title')}
-            description={t('search.settings.sums.description')}
-          />
+          <SwitchRow name="search.sums" title={t('search.settings.sums.title')} />
 
           <ZoomRow name="search.zoom" />
         </Group>

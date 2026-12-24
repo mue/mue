@@ -55,26 +55,27 @@ test('resets settings to their defaults without showing the welcome again', asyn
   await expect(page.getByLabel('Your name')).toHaveCount(0);
 });
 
-test('picks a birthday with the keyboard', async ({ page }) => {
+test('keeps the birthday someone picks', async ({ page }) => {
   await openWith(
     page,
     { ...ready, birthdayenabled: 'true', birthday: new Date(2000, 4, 17).toString() },
     '#/settings/greeting/events',
   );
 
-  await page.getByRole('button', { name: '17/05/2000' }).press('Enter');
-  await expect(page.getByRole('grid').locator('th').first()).toHaveText('Mon');
-  await expect(page.getByRole('button', { name: 'Wednesday, 17 May 2000' })).toBeFocused();
-  await page.keyboard.press('ArrowRight');
-  await page.keyboard.press('ArrowDown');
-  await page.keyboard.press('Enter');
-  await expect(page.getByRole('button', { name: '25/05/2000' })).toBeVisible();
+  const date = page.getByLabel('Date', { exact: true });
+
+  await expect(date).toHaveValue('2000-05-17');
+  await date.fill('2000-05-25');
+  await date.blur();
+
+  await page.reload();
+  await expect(date).toHaveValue('2000-05-25');
 });
 
 test('offers a reset only for settings that have changed', async ({ page }) => {
   await openWith(page, ready, '#/settings/widgets/time');
 
-  const zoom = page.getByRole('slider', { name: 'Widget zoom' });
+  const zoom = page.getByRole('slider', { name: 'Size' });
   const reset = page.getByRole('button', { name: 'Reset' });
 
   await expect(zoom).toHaveValue('100');
@@ -100,7 +101,7 @@ test('applies the theme and text shadow straight away', async ({ page }) => {
 test('opens links to sections that have moved', async ({ page }) => {
   await openWith(page, ready, '#/settings/language');
   await expect(page.getByRole('heading', { name: 'Language', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Navigate back' }).click();
+  await page.getByRole('button', { name: 'Back' }).click();
   await expect(page).toHaveURL(/#\/settings\/general$/);
   await expect(page.getByRole('heading', { name: 'General', exact: true })).toBeVisible();
 });

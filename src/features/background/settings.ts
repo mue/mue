@@ -1,6 +1,7 @@
 import type { Frequency } from '@/lib/frequency-manager';
 
 import type { Texture } from '@/features/background/media/texture';
+import { widgetAppearance } from '@/features/widgets/appearance';
 
 export type BackgroundType =
   | 'photo_pack'
@@ -8,6 +9,8 @@ export type BackgroundType =
   | 'colour'
   | 'random_colour'
   | 'random_gradient';
+
+export type MovingSpeed = 'slow' | 'medium' | 'fast';
 
 export const backgroundSettings = {
   enabled: true,
@@ -30,6 +33,14 @@ export const backgroundSettings = {
   texture: 'none' as Texture,
   textureAmount: 20,
   moving: false,
+  movingSpeed: 'slow' as MovingSpeed,
   dayPhotos: false,
   dayFolders: { morning: '', afternoon: '', evening: '', night: '' },
+};
+
+export const photoInfoSettings = {
+  zoom: 100,
+  layout: 'card' as 'card' | 'compact' | 'text',
+  title: true,
+  ...widgetAppearance,
 };

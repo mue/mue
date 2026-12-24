@@ -71,17 +71,17 @@ test('keeps the keyboard’s place between pages, and gives it back on closing',
   await page.keyboard.press('Enter');
   await expect(page.locator('#modal')).toBeFocused();
 
-  await page.getByRole('button', { name: 'Appearance', exact: true }).click();
+  await page.getByRole('button', { name: 'General', exact: true }).click();
 
-  const themes = page.getByRole('button', { name: 'Themes', exact: true });
+  const shortcuts = page.getByRole('button', { name: 'Keyboard shortcuts', exact: true });
 
-  await themes.focus();
+  await shortcuts.focus();
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('heading', { name: 'Themes', level: 1 })).toBeFocused();
+  await expect(page.getByRole('heading', { name: 'Keyboard shortcuts', level: 1 })).toBeFocused();
 
-  await page.getByRole('button', { name: 'Navigate back' }).focus();
+  await page.getByRole('button', { name: 'Back' }).focus();
   await page.keyboard.press('Enter');
-  await expect(themes).toBeFocused();
+  await expect(shortcuts).toBeFocused();
 
   await page.keyboard.press('Escape');
   await expect(page.locator('#modal')).toHaveCount(0);
@@ -91,13 +91,14 @@ test('keeps the keyboard’s place between pages, and gives it back on closing',
 test('moves on to the next pack when one is removed', async ({ page }) => {
   await openLibrary(page, 'en_GB');
 
-  const remove = page.getByRole('button', { name: 'Remove', exact: true });
+  const more = page.getByRole('button', { name: /^More: / });
 
-  await expect(remove).toHaveCount(3);
-  await remove.first().focus();
+  await expect(more).toHaveCount(3);
+  await more.first().focus();
   await page.keyboard.press('Enter');
-  await expect(remove).toHaveCount(2);
-  await expect(remove.first()).toBeFocused();
+  await page.getByRole('menuitem', { name: 'Remove' }).press('Enter');
+  await expect(more).toHaveCount(2);
+  await expect(page.locator('#modal li button:focus')).toHaveCount(1);
 });
 
 test('names a dialog after what it is about, and returns to the card', async ({ page }) => {

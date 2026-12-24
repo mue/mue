@@ -16,6 +16,7 @@ import { postEvent } from '@/features/stats/api/stats';
 type SpeechRecognitionResultEvent = { results: { 0: { 0: { transcript: string } } } };
 type SpeechRecognition = {
   start(): void;
+  stop(): void;
   onresult: (event: SpeechRecognitionResultEvent) => void;
   onend: () => void;
 };
@@ -33,7 +34,10 @@ export function Search({ preview = false }: { preview?: boolean }) {
 
   const [answer, setAnswer] = useState<number | null>(null);
 
+  const [listening, setListening] = useState(false);
+
   const input = useRef<HTMLInputElement>(null);
+  const recogniser = useRef<SpeechRecognition>(null);
 
   useEffect(() => {
     if (searchFocus && !preview) {
@@ -52,14 +56,22 @@ export function Search({ preview = false }: { preview?: boolean }) {
     }
   };
 
-  const startVoiceSearch = () => {
+  const toggleVoiceSearch = () => {
+    if (listening) {
+      recogniser.current?.stop();
+      return;
+    }
+
     const Recognition = (
       window as unknown as { webkitSpeechRecognition: new () => SpeechRecognition }
     ).webkitSpeechRecognition;
 
     const recognition = new Recognition();
+    let heard = false;
 
     recognition.onresult = (event) => {
+      heard = true;
+
       if (input.current) {
         input.current.value = event.results[0][0].transcript;
       }
@@ -68,7 +80,9 @@ export function Search({ preview = false }: { preview?: boolean }) {
     recognition.onend = () => {
       const text = input.current?.value;
 
-      if (!text) {
+      setListening(false);
+
+      if (!heard || !text) {
         return;
       }
 
@@ -78,10 +92,13 @@ export function Search({ preview = false }: { preview?: boolean }) {
       }, 1000);
     };
 
+    recogniser.current = recognition;
     recognition.start();
+    setListening(true);
   };
 
   const label = t('search.widget.label');
+  const voice = t(listening ? 'search.widget.stop' : 'search.widget.voice');
 
   return (
     <div
@@ -108,7 +125,7 @@ export function Search({ preview = false }: { preview?: boolean }) {
           data-widget-menu
           id={!preview && scope === 'search' ? 'searchtext' : undefined}
           aria-label={label}
-          placeholder={placeholder || label}
+          placeholder={listening ? t('search.widget.listening') : placeholder || label}
           onChange={sums ? (event) => setAnswer(sumOf(event.target.value)) : undefined}
           className={cn(
             'h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-start text-[16px] text-glass-foreground placeholder:text-glass-muted',
@@ -117,12 +134,16 @@ export function Search({ preview = false }: { preview?: boolean }) {
         />
 
         {voiceSearch && (
-          <Hint label={t('search.settings.voice_search')}>
+          <Hint label={voice}>
             <button
               type="button"
-              aria-label={t('search.widget.voice')}
-              className={glassIconButton}
-              onClick={startVoiceSearch}
+              aria-label={voice}
+              className={cn(
+                glassIconButton,
+                listening &&
+                  'animate-pulse bg-glass-foreground! text-glass-foreground motion-reduce:animate-none [&>svg]:invert',
+              )}
+              onClick={toggleVoiceSearch}
             >
               <MicIcon />
             </button>

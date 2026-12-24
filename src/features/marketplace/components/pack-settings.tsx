@@ -37,7 +37,6 @@ import type { MarketplaceItem, SettingsField } from '@/features/marketplace/type
 type Category = { name: string; count?: number };
 
 const INSTANT = ['dropdown', 'switch', 'slider', 'chipselect'];
-const WIDE = ['chipselect', 'text', 'slider'];
 
 export function PackSettings({ id }: { id: string }) {
   const t = useT();
@@ -74,13 +73,6 @@ function Settings({ pack }: { pack: MarketplaceItem }) {
   const id = packId(pack);
   const name = packName(pack);
   const fields = pack.settings_schema ?? [];
-
-  const about = [
-    pack.author && t('marketplace.by', { author: pack.author }),
-    pack.version && `v${pack.version}`,
-  ]
-    .filter(Boolean)
-    .join(' · ');
 
   const [values, setValues] = useState<Values>(() => getLibrary().packSettings[id] ?? {});
   const [refreshing, setRefreshing] = useState(false);
@@ -157,7 +149,7 @@ function Settings({ pack }: { pack: MarketplaceItem }) {
             value={String(value ?? '')}
             onChange={(event) => change(field, event.target.value)}
             placeholder={field.placeholder || ''}
-            className={cn(fieldStyle, 'w-full')}
+            className={cn(fieldStyle, 'w-[260px] max-w-full')}
           />
         );
       case 'switch':
@@ -191,7 +183,7 @@ function Settings({ pack }: { pack: MarketplaceItem }) {
       <Group>
         <Row
           title={t('marketplace.pack_settings.use')}
-          description={about}
+          description={pack.author && t('marketplace.by', { author: pack.author })}
           picture={<PackTile item={pack} dimmed={!enabled} />}
         >
           <Switch
@@ -202,7 +194,7 @@ function Settings({ pack }: { pack: MarketplaceItem }) {
         </Row>
       </Group>
 
-      <Group title={t('app.tabs.settings')}>
+      <Group>
         {!ready && (
           <div
             role="status"
@@ -220,18 +212,15 @@ function Settings({ pack }: { pack: MarketplaceItem }) {
           <Row
             key={field.key}
             title={field.label}
-            description={field.help_text}
-            stacked={WIDE.includes(field.type)}
+            description={field.type === 'text' && field.help_text}
+            stacked={field.type === 'chipselect'}
           >
             {render(field)}
           </Row>
         ))}
 
         {pack.api_enabled && (
-          <Row
-            title={t('background.settings.photo_pack.refresh_photos')}
-            description={t('background.settings.photo_pack.refresh_description')}
-          >
+          <Row title={t('background.settings.photo_pack.refresh_photos')}>
             <Button
               onClick={refresh}
               icon={<RefreshCwIcon className={cn(refreshing && 'animate-spin')} />}

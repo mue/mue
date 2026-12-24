@@ -1,16 +1,21 @@
+import { Segmented as SegmentedButtons } from '@mue/ui/segmented';
+import { cn } from 'cn';
+import { ChevronDownIcon } from 'lucide-react';
+import { useState } from 'react';
+
 import { ColourPicker } from '@/components/settings/controls/colour-picker';
 import { Segmented } from '@/components/settings/controls/segmented';
 import { Slider } from '@/components/settings/controls/slider';
-import { Row, SwitchRow } from '@/components/settings/row';
+import { Row } from '@/components/settings/row';
 import { useT } from '@/lib/i18n';
 import { useSetting, useSettingActions } from '@/lib/settings';
 import { same } from '@/utils/same';
 
 import { pageSurface } from '@/features/settings/surface';
 import { SURFACE_RANGES } from '@/features/widgets/appearance';
-import type { StyledType } from '@/features/widgets/definitions';
+import type { StyledSection } from '@/features/widgets/definitions';
 
-type Base = 'app.surface' | `${StyledType}.surface`;
+type Base = 'app.surface' | `${StyledSection}.surface`;
 type Amount = keyof typeof SURFACE_RANGES;
 
 function AmountRow({ base, part }: { base: Base; part: Amount }) {
@@ -42,13 +47,11 @@ function ColourRow({ base, part }: { base: Base; part: 'colour' | 'borderColour'
   );
 }
 
-export function SurfaceRows({ base, padded = false }: { base: Base; padded?: boolean }) {
-  const t = useT();
-  const background = useSetting(`${base}.background`);
-  const border = useSetting(`${base}.border`);
+const BACKGROUNDS = ['glass', 'solid', 'none'] as const;
 
+export function SurfaceRows({ base }: { base: Base }) {
+  const t = useT();
   const title = t('common.appearance.surface.background.title');
-  const shadow = t('common.appearance.surface.shadow.title');
 
   return (
     <>
@@ -56,70 +59,116 @@ export function SurfaceRows({ base, padded = false }: { base: Base; padded?: boo
         <Segmented
           name={`${base}.background`}
           label={title}
-          options={(['glass', 'solid', 'none'] as const).map((value) => ({
+          options={BACKGROUNDS.map((value) => ({
             value,
             label: t(`common.appearance.surface.background.options.${value}`),
           }))}
         />
       </Row>
 
+      <SurfaceDetails base={base} />
+    </>
+  );
+}
+
+function SurfaceDetails({ base, padded = false }: { base: Base; padded?: boolean }) {
+  const t = useT();
+  const background = useSetting(`${base}.background`);
+  const border = useSetting(`${base}.border`);
+  const [more, setMore] = useState(false);
+
+  const shadow = t('common.appearance.surface.shadow.title');
+
+  return (
+    <>
       {background !== 'none' && (
         <>
           <ColourRow base={base} part="colour" />
 
-          {background === 'glass' && (
+          {background === 'glass' && <AmountRow base={base} part="opacity" />}
+
+          {more && (
             <>
-              <AmountRow base={base} part="opacity" />
-              <AmountRow base={base} part="blur" />
+              {background === 'glass' && <AmountRow base={base} part="blur" />}
+              <AmountRow base={base} part="radius" />
+              {padded && <AmountRow base={base} part="padding" />}
+              <AmountRow base={base} part="border" />
+              {border > 0 && <ColourRow base={base} part="borderColour" />}
+
+              <Row title={shadow}>
+                <Segmented
+                  name={`${base}.shadow`}
+                  label={shadow}
+                  options={(['none', 'soft', 'strong'] as const).map((value) => ({
+                    value,
+                    label: t(`common.appearance.surface.shadow.options.${value}`),
+                  }))}
+                />
+              </Row>
             </>
           )}
 
-          <AmountRow base={base} part="radius" />
-          {padded && <AmountRow base={base} part="padding" />}
-          <AmountRow base={base} part="border" />
-          {border > 0 && <ColourRow base={base} part="borderColour" />}
-
-          <Row title={shadow}>
-            <Segmented
-              name={`${base}.shadow`}
-              label={shadow}
-              options={(['none', 'soft', 'strong'] as const).map((value) => ({
-                value,
-                label: t(`common.appearance.surface.shadow.options.${value}`),
-              }))}
-            />
-          </Row>
+          <button
+            type="button"
+            aria-expanded={more}
+            onClick={() => setMore(!more)}
+            className="flex min-h-11 w-full cursor-pointer items-center gap-1.5 border-0 bg-transparent px-4 text-[13px] font-medium text-muted-foreground transition-colors duration-150 [font-family:inherit] last:rounded-b-[12px] hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset in-data-compact:px-3"
+          >
+            {t(more ? 'common.appearance.surface.less' : 'common.appearance.surface.more')}
+            <ChevronDownIcon className={cn('text-[16px]', more && 'rotate-180')} />
+          </button>
         </>
       )}
     </>
   );
 }
 
-export function WidgetSurface({ widget }: { widget: StyledType }) {
+export function WidgetBackgroundRow({ widget }: { widget: StyledSection }) {
   const t = useT();
   const surface = useSetting(`${widget}.surface`);
-  const { custom } = surface;
   const page = useSetting('app.surface');
   const { setSetting } = useSettingActions();
 
-  const start = (on: boolean) => {
-    const { custom: _custom, ...own } = surface;
+  const title = t('background.settings.title');
+  const { custom, ...own } = surface;
 
-    if (on && same(own, pageSurface)) {
-      setSetting(`${widget}.surface`, { ...page, custom: true });
+  const choose = (next: 'default' | (typeof BACKGROUNDS)[number]) => {
+    if (next === 'default') {
+      setSetting(`${widget}.surface`, { ...surface, custom: false });
+      return;
     }
+
+    const start = same({ ...own, background: pageSurface.background }, pageSurface) ? page : own;
+
+    setSetting(`${widget}.surface`, { ...start, background: next, custom: true });
   };
 
   return (
-    <>
-      <SwitchRow
-        name={`${widget}.surface.custom`}
-        onChange={start}
-        title={t('common.appearance.surface.custom.title')}
-        description={t('common.appearance.surface.custom.description')}
+    <Row title={title}>
+      <SegmentedButtons
+        label={title}
+        value={custom ? own.background : 'default'}
+        onChange={choose}
+        options={[
+          { value: 'default', label: t('common.actions.default') },
+          ...BACKGROUNDS.map((value) => ({
+            value,
+            label: t(`common.appearance.surface.background.options.${value}`),
+          })),
+        ]}
       />
+    </Row>
+  );
+}
 
-      {custom && <SurfaceRows base={`${widget}.surface`} padded />}
+export function WidgetSurface({ widget }: { widget: StyledSection }) {
+  const custom = useSetting(`${widget}.surface.custom`);
+
+  return (
+    <>
+      <WidgetBackgroundRow widget={widget} />
+
+      {custom && <SurfaceDetails base={`${widget}.surface`} padded={widget !== 'photoInfo'} />}
     </>
   );
 }

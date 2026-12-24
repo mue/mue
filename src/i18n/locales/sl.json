@@ -42,7 +42,6 @@
         },
         "title": "Učinki"
       },
-      "photo_information": "Prikaži informacije o fotografiji",
       "photo_pack": {
         "refresh": "Osveži"
       },
@@ -50,16 +49,12 @@
       "source": {
         "add_url": "Dodaj URL",
         "custom": {
-          "description": "Izberite slike iz svojega računalnika",
           "title": "Lastne slike"
         },
         "drop_to_upload": "Spustite za nalaganje",
         "formats": "Razpoložljivi formati: {list}",
         "loop_video": "Ponovi video",
         "mute_video": "Utišaj video",
-        "photo_api": {
-          "name": "Ime"
-        },
         "remove": "Odstrani sliko",
         "select": "Ali izberite",
         "sort": {
@@ -110,8 +105,7 @@
       "reset": "Ponastavi"
     },
     "alt_text": {
-      "location": "Lokacija",
-      "preview": "Predogled"
+      "location": "Lokacija"
     },
     "appearance": {
       "font": {
@@ -168,7 +162,6 @@
       },
       "title": "Datum",
       "type": {
-        "description": "Ali želite prikazati datum v dolgi ali kratki obliki",
         "options": {
           "long": "Dolgo",
           "short": "Kratko"
@@ -190,19 +183,11 @@
       "birthday": {
         "age": "Starost na rojstni dan",
         "date": "Datum rojstnega dne",
-        "description": "Prikaži sporočilo Vse najboljše, ko je tvoj rojstni dan",
         "title": "Rojstni dan"
       },
       "default_message": "Privzeto pozdravno sporočilo",
       "events": {
         "add": "Dodaj dogodek",
-        "custom": "Lastni dogodki",
-        "description": "Nadzorujte dogodke na Mue, kot so rojstni dnevi.",
-        "empty": {
-          "description": "Dodajte nekaj dogodkov",
-          "title": "Ni dogodkov"
-        },
-        "enable": "Prikaži sporočila na posebne dneve",
         "name": "Ime dogodka",
         "title": "Dogodki"
       },
@@ -240,7 +225,6 @@
       "added": "Dodano",
       "check_updates": "Preveri posodobitve",
       "empty": {
-        "description": "Ni nameščenih dodatkov",
         "title": "Prazno"
       },
       "no_updates": "Ni na voljo posodobitev",
@@ -276,10 +260,8 @@
   "message": {
     "settings": {
       "add": "Dodaj sporočilo",
-      "content": "Vsebina sporočila",
       "empty": {
-        "description": "Dodajte jih.",
-        "title": "Ni sporočil"
+        "description": "Dodajte jih."
       },
       "messages": "Sporočila",
       "title": "Sporočilo"
@@ -313,9 +295,6 @@
         },
         "title": "Slog"
       },
-      "styling": {
-        "description": "Prilagodite videz hitrih povezav"
-      },
       "title": "Hitre povezave",
       "tooltip": "Orodna vrstica"
     },
@@ -332,12 +311,7 @@
       "add": "Dodaj citat",
       "author": "Avtor",
       "custom": {
-        "description": "Nastavite svoje lastne citate",
         "title": "Lastni citat"
-      },
-      "empty": "Brez citatov",
-      "source": {
-        "description": "Izberite, od kod želite pridobiti citate"
       },
       "title": "Citati"
     },
@@ -364,7 +338,6 @@
   },
   "refresh": {
     "settings": {
-      "description": "Izberite, kaj se osveži, ko kliknete gumb za osvežitev",
       "options": {
         "page": "Stran"
       },
@@ -409,7 +382,6 @@
     },
     "advanced": {
       "custom_css": {
-        "description": "Naredite Mue stil prilagojen vam s kaskadnimi slogi (CSS).",
         "title": "Lastni CSS"
       },
       "customisation": "Prilagajanje",
@@ -417,7 +389,6 @@
         "title": "Podatki"
       },
       "offline_mode": {
-        "description": "Ko je omogočen, bodo vse zahteve do spletnih storitev onemogočene.",
         "title": "Način brez povezave"
       },
       "preview_data_disabled": {
@@ -428,12 +399,10 @@
         "title": "OPOZORILO"
       },
       "tab_name": {
-        "description": "Spremenite ime zavihka, ki se prikaže v vašem brskalniku",
         "title": "Ime zavihka"
       },
       "timezone": {
         "automatic": "Samodejno",
-        "description": "Izberite časovni pas s seznama namesto samodejnega privzetega iz vašega računalnika",
         "title": "Časovni pas"
       }
     },
@@ -456,7 +425,6 @@
         "title": "Nastavitve"
       },
       "style": {
-        "description": "Izberite med dvema slogoma, zapuščena (omogočena za uporabnike pred 7.0) in naša moderna elegantna oblika.",
         "options": {
           "legacy": "Zapuščena",
           "new": "Nova"
@@ -464,7 +432,6 @@
         "title": "Slog pripomočka"
       },
       "theme": {
-        "description": "Spremenite temo pripomočkov in modala Mue",
         "options": {
           "auto": "Samodejno",
           "dark": "Temna",
@@ -478,8 +445,7 @@
       "title": "Dnevnik sprememb"
     },
     "header": {
-      "preview": "Predogled",
-      "report_issue": "Prijavi težavo"
+      "preview": "Predogled"
     },
     "keybinds": {
       "actions": {
@@ -495,9 +461,6 @@
       "button": "Deli",
       "copy": "Kopiraj povezavo",
       "name": "Ime"
-    },
-    "use": {
-      "changes": "Spremembe"
     }
   },
   "share": {
@@ -584,12 +547,8 @@
         "atmospheric_pressure": "Atmosferski tlak",
         "cloudiness": "Oblačnost",
         "humidity": "Vlažnost",
-        "max_temp": "Maksimalna temperatura",
-        "min_temp": "Minimalna temperatura",
         "show_description": "Prikaži opis",
-        "title": "Dodatne informacije",
         "visibility": "Vidljivost",
-        "weather_description": "Opis vremena",
         "wind_speed": "Hitrost vetra"
       },
       "location": {
@@ -601,18 +560,9 @@
         },
         "title": "Oblika temperature"
       },
-      "title": "Vreme",
-      "widget_type": {
-        "options": {
-          "basic": "Osnovno",
-          "expanded": "Razširjeno",
-          "standard": "Standardno"
-        },
-        "title": "Tip pripomočka"
-      }
+      "title": "Vreme"
     },
     "widget": {
-      "extra_information": "Dodatne informacije",
       "feels_like": "Občutek kot {amount}",
       "not_found": "Ni najdeno"
     }
@@ -620,9 +570,6 @@
   "welcome": {
     "buttons": {
       "close": "Zapri"
-    },
-    "intro": {
-      "name_placeholder": "Ime"
     },
     "preview": {
       "continue": "Nadaljuj z nastavitvijo",

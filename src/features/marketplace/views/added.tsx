@@ -1,12 +1,17 @@
+import { Button as UIButton, IconButton } from '@mue/ui/button';
+import { Menu } from '@mue/ui/menu';
 import { Segmented } from '@mue/ui/segmented';
 import { TabPanel, Tabs } from '@mue/ui/tabs';
+import { cn } from 'cn';
 import {
   CompassIcon,
+  EllipsisIcon,
   Grid3x3Icon,
   LinkIcon,
   ListIcon,
   PackageOpenIcon,
   PackagePlusIcon,
+  PlusIcon,
   RefreshCwIcon,
   Share2Icon,
   Trash2Icon,
@@ -111,7 +116,9 @@ const problem = (input: Sideload) => {
 
 const types = ['widgets', 'photo_packs', 'quote_packs', 'preset_settings'] as const;
 
-const headerLabel = 'max-md:sr-only';
+const FULL_TURN = 1000;
+
+const wait = (time: number) => new Promise((resolve) => setTimeout(resolve, time));
 
 type Filter = 'all' | (typeof types)[number];
 
@@ -125,6 +132,7 @@ export function Added() {
   const waiting = useWaitingUpdates();
 
   const [failure, setFailure] = useState<string | null>(null);
+  const [checking, setChecking] = useState(false);
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
 
@@ -144,8 +152,6 @@ export function Added() {
   const current = filter !== 'all' && present.includes(filter) ? filter : 'all';
 
   const shown = current === 'all' ? found : found.filter((item) => typeKeys[item.type] === current);
-
-  const everything = current === 'all' && !query.trim();
 
   const sideload = async (text: string) => {
     let input: Sideload;
@@ -190,8 +196,10 @@ export function Added() {
   };
 
   const checkUpdates = async () => {
+    setChecking(true);
+
     try {
-      const { updated, waiting, failed } = await updatePacks();
+      const [{ updated, waiting, failed }] = await Promise.all([updatePacks(), wait(FULL_TURN)]);
 
       if (updated) {
         toast(t('marketplace.library.updated', { count: updated }));
@@ -202,6 +210,8 @@ export function Added() {
       }
     } catch {
       toast(t('marketplace.library.updates_failed'));
+    } finally {
+      setChecking(false);
     }
   };
 
@@ -219,32 +229,9 @@ export function Added() {
 
   const switchView = (type: 'grid' | 'list') => setAppState({ libraryView: type });
 
-  const shareRows = (
-    <Group>
-      <Row title={t('setups.share.setup')} description={t('setups.share.settings_description')}>
-        <Button
-          onClick={() => setSetupDialog({ kind: 'share' })}
-          icon={<Share2Icon />}
-          label={t('setups.share.button')}
-        />
-      </Row>
-
-      <Row title={t('setups.link.title')} description={t('setups.link.description')}>
-        <Button
-          onClick={() => setSetupDialog({ kind: 'link' })}
-          icon={<LinkIcon />}
-          label={t('setups.link.paste')}
-        />
-      </Row>
-    </Group>
-  );
-
   const waitingRow = waiting > 0 && (
     <Group>
-      <Row
-        title={t('marketplace.library.waiting.title', { count: waiting })}
-        description={t('marketplace.library.waiting.description')}
-      >
+      <Row title={t('marketplace.library.waiting.title', { count: waiting })}>
         <Button
           type="primary"
           onClick={checkUpdates}
@@ -256,25 +243,65 @@ export function Added() {
 
   const header = (
     <>
-      <Header
-        title={t('app.tabs.library')}
-        description={
-          present.length === 1 &&
-          t('background.settings.source.pack_count', { count: installed.length })
-        }
-      >
+      <Header title={t('app.tabs.library')}>
         {installed.length > 0 && (
           <Button
-            onClick={checkUpdates}
-            icon={<RefreshCwIcon />}
-            label={<span className={headerLabel}>{t('marketplace.library.check_updates')}</span>}
+            type="icon"
+            onClick={() => void checkUpdates()}
+            disabled={checking}
+            icon={
+              <RefreshCwIcon
+                className={cn(checking && 'animate-spin motion-reduce:animate-none')}
+              />
+            }
+            tooltipTitle={t('marketplace.library.check_updates')}
           />
         )}
 
-        <Button
-          onClick={() => document.getElementById('file-input')?.click()}
-          icon={<PackagePlusIcon />}
-          label={<span className={headerLabel}>{t('marketplace.library.sideload.title')}</span>}
+        <Menu
+          trigger={
+            <IconButton label={t('marketplace.library.more')}>
+              <EllipsisIcon />
+            </IconButton>
+          }
+          items={[
+            {
+              label: t('setups.share.setup'),
+              icon: <Share2Icon />,
+              onSelect: () => setSetupDialog({ kind: 'share' }),
+            },
+            ...(installed.length > 0
+              ? [
+                  {
+                    label: t('marketplace.library.remove_all_button'),
+                    icon: <Trash2Icon />,
+                    destructive: true,
+                    onSelect: removeAll,
+                  },
+                ]
+              : []),
+          ]}
+        />
+
+        <Menu
+          trigger={
+            <UIButton>
+              <PlusIcon />
+              {t('marketplace.library.add')}
+            </UIButton>
+          }
+          items={[
+            {
+              label: t('marketplace.library.sideload.title'),
+              icon: <PackagePlusIcon />,
+              onSelect: () => document.getElementById('file-input')?.click(),
+            },
+            {
+              label: t('setups.link.title'),
+              icon: <LinkIcon />,
+              onSelect: () => setSetupDialog({ kind: 'link' }),
+            },
+          ]}
         />
       </Header>
 
@@ -303,7 +330,6 @@ export function Added() {
           className={emptyItems}
           icon={<PackageOpenIcon />}
           title={t('marketplace.library.empty.title')}
-          description={t('marketplace.library.empty.description')}
         >
           <Button
             type="primary"
@@ -312,8 +338,6 @@ export function Added() {
             label={t('marketplace.library.get_some')}
           />
         </EmptyState>
-
-        {shareRows}
       </>
     );
   }
@@ -407,25 +431,6 @@ export function Added() {
           {controls}
           {results}
         </>
-      )}
-
-      {shareRows}
-
-      {everything && installed.length > 1 && (
-        <div className="mt-auto pt-6">
-          <Group>
-            <Row
-              title={t('marketplace.library.remove_all')}
-              description={t('marketplace.library.remove_all_description')}
-            >
-              <Button
-                onClick={removeAll}
-                icon={<Trash2Icon />}
-                label={t('marketplace.library.remove_all_button')}
-              />
-            </Row>
-          </Group>
-        </div>
       )}
     </>
   );

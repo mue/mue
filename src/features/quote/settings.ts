@@ -10,6 +10,7 @@ export const quoteSettings = {
   type: 'quote_pack' as 'quote_pack' | 'custom',
   frequency: 'refresh' as Frequency,
   custom: [] as CustomQuote[],
+  exclude: [] as string[],
   ...widgetAppearance,
 };
 

@@ -1,4 +1,5 @@
-import { Dropdown } from '@/components/settings/controls/dropdown';
+import { Segmented as SegmentedButtons } from '@mue/ui/segmented';
+
 import { LocationSearch } from '@/components/settings/controls/location-search';
 import { Segmented } from '@/components/settings/controls/segmented';
 import { Group } from '@/components/settings/group';
@@ -6,8 +7,9 @@ import { PreferencesWrapper, ZoomRow } from '@/components/settings/preferences-w
 import { Row, SwitchRow } from '@/components/settings/row';
 import { WidgetAppearance } from '@/components/settings/widget-appearance';
 import { useT } from '@/lib/i18n';
-import { useSetting } from '@/lib/settings';
+import { useSetting, useSettingActions } from '@/lib/settings';
 
+import { layoutOf } from '@/features/weather/api/weather';
 import { WidgetHeader } from '@/features/widgets/options/widget-header';
 
 const details = [
@@ -25,12 +27,18 @@ const units = [
   ['kelvin', 'K'],
 ] as const;
 
+const TYPES = { text: 'sentence', small: 'compact', card: 'standard' } as const;
+
+const useLayout = () => layoutOf(useSetting('weather.type'), useSetting('weather.forecast'));
+
 export function WeatherQuick() {
   const t = useT();
+  const layout = useLayout();
+  const { setSetting } = useSettingActions();
 
   const location = t('weather.settings.location.title');
   const format = t('weather.settings.temp_format.title');
-  const type = t('weather.settings.widget_type.title');
+  const layoutTitle = t('weather.settings.layout.title');
 
   return (
     <>
@@ -56,16 +64,21 @@ export function WeatherQuick() {
         />
       </Row>
 
-      <Row title={type}>
-        <Dropdown
-          label={type}
-          name="weather.type"
-          items={(['sentence', 'compact', 'basic', 'standard', 'expanded'] as const).map((key) => ({
-            value: key,
-            text: t(`weather.settings.widget_type.options.${key}`),
+      <Row title={layoutTitle}>
+        <SegmentedButtons
+          label={layoutTitle}
+          value={layout}
+          onChange={(next) => setSetting('weather.type', TYPES[next])}
+          options={(['text', 'small', 'card'] as const).map((value) => ({
+            value,
+            label: t(`weather.settings.layout.options.${value}`),
           }))}
         />
       </Row>
+
+      {layout === 'card' && (
+        <SwitchRow name="weather.forecast" title={t('weather.settings.forecast.title')} />
+      )}
     </>
   );
 }
@@ -73,10 +86,9 @@ export function WeatherQuick() {
 export function WeatherOptions() {
   const t = useT();
 
-  const type = useSetting('weather.type');
-
-  const expanded = type === 'expanded';
-  const card = type !== 'sentence' && type !== 'compact';
+  const { setSetting } = useSettingActions();
+  const expanded = useSetting('weather.type') === 'expanded';
+  const card = useLayout() === 'card';
 
   return (
     <>
@@ -86,22 +98,21 @@ export function WeatherOptions() {
         <Group>
           <WeatherQuick />
 
-          {card && (
-            <SwitchRow
-              name="weather.forecast"
-              title={t('weather.settings.forecast.title')}
-              description={t('weather.settings.forecast.description')}
-            />
-          )}
-
           <ZoomRow name="weather.zoom" />
         </Group>
 
-        {expanded && (
-          <Group title={t('weather.settings.extra_info.title')}>
-            {details.map(([name, key]) => (
-              <SwitchRow key={name} name={name} title={t(`weather.settings.extra_info.${key}`)} />
-            ))}
+        {card && (
+          <Group>
+            <SwitchRow
+              value={expanded}
+              onChange={(on) => setSetting('weather.type', on ? 'expanded' : 'standard')}
+              title={t('weather.settings.details')}
+            />
+
+            {expanded &&
+              details.map(([name, key]) => (
+                <SwitchRow key={name} name={name} title={t(`weather.settings.extra_info.${key}`)} />
+              ))}
           </Group>
         )}
 

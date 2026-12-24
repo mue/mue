@@ -139,26 +139,10 @@ test('checks for updates once settings open, and waits with one that adds a site
   await expect(page.getByRole('dialog').last()).toContainText('other.example.net');
 });
 
-test('says when more looks can’t be loaded, and tries again', async ({ page }) => {
+test('leads from the looks to the setups in Discover', async ({ page }) => {
   await open(page, '#/settings/widgets');
-  await page.getByRole('button', { name: 'More from the marketplace' }).click();
-  await expect(page.getByText('Couldn’t load more looks')).toBeVisible();
-
-  await page.route('**/shelf/setups.json', (route) => {
-    const setup = { v: 1, look: { theme: 'dark' } };
-    const item = {
-      id: 'dddddddddddd',
-      name: 'dusk',
-      display_name: 'Dusk',
-      type: 'settings',
-      setup,
-    };
-
-    return route.fulfill({ json: [{ item }, {}, null] });
-  });
-
-  await page.getByRole('button', { name: 'Try again' }).click();
-  await expect(page.getByRole('button', { name: 'Dusk' })).toBeVisible();
+  await page.getByRole('button', { name: 'Browse setups' }).click();
+  await expect(page).toHaveURL(/#\/discover\/preset_settings$/);
 });
 
 test('keeps Mue’s own widgets when the list makes no sense', async ({ page }) => {

@@ -43,7 +43,6 @@
         },
         "title": "التأثيرات"
       },
-      "photo_information": "إظهار معلومات الصورة",
       "photo_pack": {
         "refresh": "تحديث"
       },
@@ -51,16 +50,12 @@
       "source": {
         "add_url": "إضافة رابط",
         "custom": {
-          "description": "اختر الصور من جهازك المحلي",
           "title": "الصور المخصصة"
         },
         "drop_to_upload": "اسحب للرفع",
         "formats": "الصيغ المتاحة: {list}",
         "loop_video": "تكرار الفيديو",
         "mute_video": "كتم الفيديو",
-        "photo_api": {
-          "name": "الاسم"
-        },
         "remove": "إزالة الصورة",
         "select": "أو اختر",
         "sort": {
@@ -111,8 +106,7 @@
       "reset": "إعادة تعيين"
     },
     "alt_text": {
-      "location": "الموقع",
-      "preview": "معاينة"
+      "location": "الموقع"
     },
     "appearance": {
       "font": {
@@ -169,7 +163,6 @@
       },
       "title": "التاريخ",
       "type": {
-        "description": "اختر عرض التاريخ بصيغة طويلة أو قصيرة",
         "options": {
           "long": "طويل",
           "short": "قصير"
@@ -191,19 +184,11 @@
       "birthday": {
         "age": "عمر عيد الميلاد",
         "date": "تاريخ عيد الميلاد",
-        "description": "إظهار رسالة عيد ميلاد سعيد في عيد ميلادك",
         "title": "عيد الميلاد"
       },
       "default_message": "رسالة التحية الافتراضية",
       "events": {
         "add": "إضافة حدث",
-        "custom": "أحداث مخصصة",
-        "description": "التحكم في أحداث Mue مثل أعياد الميلاد.",
-        "empty": {
-          "description": "أضف بعض الأحداث",
-          "title": "لا توجد أحداث"
-        },
-        "enable": "إظهار رسائل في الأيام الخاصة",
         "name": "اسم الحدث",
         "title": "الأحداث"
       },
@@ -241,7 +226,6 @@
       "added": "تمت الإضافة",
       "check_updates": "التحقق من التحديثات",
       "empty": {
-        "description": "لم يتم تثبيت أي إضافات",
         "title": "فارغ"
       },
       "no_updates": "لا توجد تحديثات متاحة",
@@ -277,10 +261,8 @@
   "message": {
     "settings": {
       "add": "إضافة رسالة",
-      "content": "محتوى الرسالة",
       "empty": {
-        "description": "أضف بعض الرسائل.",
-        "title": "لا توجد رسائل"
+        "description": "أضف بعض الرسائل."
       },
       "messages": "الرسائل",
       "title": "الرسالة"
@@ -315,9 +297,6 @@
         },
         "title": "النمط"
       },
-      "styling": {
-        "description": "تخصيص مظهر الروابط السريعة"
-      },
       "title": "الروابط السريعة",
       "tooltip": "تلميح"
     },
@@ -335,12 +314,7 @@
       "add": "إضافة اقتباس",
       "author": "المؤلف",
       "custom": {
-        "description": "قم بتعيين اقتباساتك المخصصة",
         "title": "اقتباس مخصص"
-      },
-      "empty": "لا توجد اقتباسات",
-      "source": {
-        "description": "اختر مصدر الاقتباسات"
       },
       "title": "الاقتباس"
     },
@@ -368,7 +342,6 @@
   },
   "refresh": {
     "settings": {
-      "description": "اختر ما يتم تحديثه عند النقر على زر التحديث",
       "options": {
         "page": "الصفحة"
       },
@@ -413,7 +386,6 @@
     },
     "advanced": {
       "custom_css": {
-        "description": "تخصيص تصميم Mue باستخدام أوراق الأنماط المتتالية (CSS).",
         "title": "CSS مخصص"
       },
       "customisation": "التخصيص",
@@ -421,7 +393,6 @@
         "title": "البيانات"
       },
       "offline_mode": {
-        "description": "عند التفعيل، سيتم تعطيل جميع الطلبات إلى الخدمات عبر الإنترنت.",
         "title": "وضع عدم الاتصال"
       },
       "preview_data_disabled": {
@@ -432,12 +403,10 @@
         "title": "تحذير"
       },
       "tab_name": {
-        "description": "تغيير اسم علامة التبويب التي تظهر في متصفحك",
         "title": "اسم علامة التبويب"
       },
       "timezone": {
         "automatic": "تلقائي",
-        "description": "اختر منطقة زمنية من القائمة بدلاً من الافتراضي التلقائي من جهازك",
         "title": "المنطقة الزمنية"
       }
     },
@@ -460,7 +429,6 @@
         "title": "الإعدادات"
       },
       "style": {
-        "description": "اختر بين النمطين، القديم (مفعل لمستخدمي ما قبل الإصدار 7.0) أو التصميم الحديث الأنيق.",
         "options": {
           "legacy": "قديم",
           "new": "جديد"
@@ -468,7 +436,6 @@
         "title": "نمط العنصر"
       },
       "theme": {
-        "description": "تغيير سمة عناصر ونوافذ Mue",
         "options": {
           "auto": "تلقائي",
           "dark": "داكن",
@@ -482,8 +449,7 @@
       "title": "سجل التغييرات"
     },
     "header": {
-      "preview": "معاينة",
-      "report_issue": "الإبلاغ عن مشكلة"
+      "preview": "معاينة"
     },
     "keybinds": {
       "actions": {
@@ -499,9 +465,6 @@
       "button": "مشاركة",
       "copy": "نسخ الرابط",
       "name": "الاسم"
-    },
-    "use": {
-      "changes": "التغييرات"
     }
   },
   "share": {
@@ -588,12 +551,8 @@
         "atmospheric_pressure": "الضغط الجوي",
         "cloudiness": "الغيوم",
         "humidity": "الرطوبة",
-        "max_temp": "الحد الأقصى لدرجة الحرارة",
-        "min_temp": "الحد الأدنى لدرجة الحرارة",
         "show_description": "إظهار الوصف",
-        "title": "معلومات إضافية",
         "visibility": "الرؤية",
-        "weather_description": "وصف الطقس",
         "wind_speed": "سرعة الرياح"
       },
       "location": {
@@ -607,18 +566,9 @@
         },
         "title": "تنسيق درجة الحرارة"
       },
-      "title": "الطقس",
-      "widget_type": {
-        "options": {
-          "basic": "أساسي",
-          "expanded": "موسع",
-          "standard": "قياسي"
-        },
-        "title": "نوع العنصر"
-      }
+      "title": "الطقس"
     },
     "widget": {
-      "extra_information": "معلومات إضافية",
       "feels_like": "الإحساس بدرجة حرارة {amount}",
       "not_found": "غير موجود"
     }
@@ -626,9 +576,6 @@
   "welcome": {
     "buttons": {
       "close": "إغلاق"
-    },
-    "intro": {
-      "name_placeholder": "الاسم"
     },
     "preview": {
       "continue": "متابعة الإعداد",

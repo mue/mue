@@ -1,6 +1,14 @@
 import { cn } from 'cn';
 import { InfoIcon } from 'lucide-react';
-import { lazy, Suspense, useEffect, useRef, useState, type PointerEvent } from 'react';
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type PointerEvent,
+} from 'react';
 import { useStore } from 'zustand';
 
 import { ShareModal } from '@/components/modals/share-modal';
@@ -16,7 +24,9 @@ import { linkTo, type Info } from '@/features/background/components/photo-info';
 import { PhotoMenu } from '@/features/background/components/photo-menu';
 import { Metadata } from '@/features/background/components/photo-metadata';
 import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
+import { widgetVars } from '@/features/widgets/appearance';
 import { ControlFrame } from '@/features/widgets/components/control-frame';
+import { usePageLook } from '@/features/widgets/components/use-widget-look';
 
 const LocationMap = lazy(() => import('@/features/background/components/location-map'));
 
@@ -74,6 +84,108 @@ function PhotoMap({ latitude, longitude, compact = false, ready = true }: MapPro
   return compact ? <div className={thumbnail}>{map}</div> : map;
 }
 
+function coordinatesOf(info: Info) {
+  const latitude = Number(info.latitude);
+  const longitude = Number(info.longitude);
+
+  const located =
+    info.latitude != null &&
+    info.longitude != null &&
+    Number.isFinite(latitude) &&
+    Number.isFinite(longitude);
+
+  return located ? { latitude, longitude } : null;
+}
+
+export function usePhotoLayout() {
+  const layout = useSetting('photoInfo.layout');
+  const legacy = useSetting('app.widgetStyle') === 'legacy';
+
+  return legacy ? 'text' : layout;
+}
+
+export function usePhotoLook() {
+  const page = usePageLook();
+  const colour = useSetting('photoInfo.colour');
+  const surface = useSetting('photoInfo.surface');
+  const own = widgetVars({ colour, surface });
+
+  return { ...page, ...own, ...(own.color && { '--page-text': own.color }) } as CSSProperties;
+}
+
+export const photoCard =
+  'photoInformation glass z-99 flex max-w-[min(400px,var(--photo-room))] flex-col overflow-hidden page-fade';
+
+export const photoZoom = (zoom: number) => {
+  return {
+    zoom: zoom / 100,
+    '--photo-room': `calc((100vw - 32px) / ${zoom / 100})`,
+  } as CSSProperties;
+};
+
+export function PhotoText({ info }: { info: Info }) {
+  const zoom = useSetting('photoInfo.zoom');
+
+  return (
+    <div
+      style={{ fontSize: `${1.36 * (zoom / 100)}em` }}
+      className="photoInformation-legacy z-99 flex cursor-[initial] items-center gap-[15px] [font-weight:bolder] text-(--page-text,#fff) select-none [text-shadow:0_0_10px_rgb(0_0_0/30%)] [&_a]:text-inherit [&_a]:no-underline [&_a:hover]:underline [&_svg]:text-[1.36em]"
+    >
+      <InfoIcon />
+
+      <span className="title">
+        <span id="credit" data-part="credit">
+          <Credit info={info} />
+        </span>
+      </span>
+    </div>
+  );
+}
+
+type SummaryProps = {
+  info: Info;
+  coordinates?: ReturnType<typeof coordinatesOf>;
+  opensDown?: boolean;
+};
+
+export function PhotoSummary({ info, coordinates, opensDown = false }: SummaryProps) {
+  const titled = useSetting('photoInfo.title');
+  const text = titled && primaryText(info);
+
+  return (
+    <div
+      className={cn(
+        'flex items-center border-0 border-solid border-transparent px-4 py-3 photo-open:border-glass-foreground/12',
+        timing,
+        'transition-[border-color]',
+        opensDown ? 'border-b' : 'border-t',
+      )}
+    >
+      {coordinates && <PhotoMap {...coordinates} compact />}
+
+      <div className="flex min-w-0 flex-1 flex-col gap-1">
+        {text && (
+          <span
+            data-part="title"
+            className="title truncate text-[17px] leading-snug font-medium text-glass-foreground"
+            title={info.description}
+          >
+            {text}
+          </span>
+        )}
+
+        <span
+          data-part="credit"
+          className="subtitle attribution text-[13px] leading-snug text-glass-muted"
+          id="credit"
+        >
+          <Credit info={info} />
+        </span>
+      </div>
+    </div>
+  );
+}
+
 function PhotoInformation({ info }: { info: Info }) {
   const t = useT();
   const enabled = useSetting('background.photoInformation');
@@ -84,7 +196,9 @@ function PhotoInformation({ info }: { info: Info }) {
   const [mapReady, setMapReady] = useState(false);
   const card = useRef<HTMLDivElement>(null);
 
-  const legacy = useSetting('app.widgetStyle') === 'legacy';
+  const layout = usePhotoLayout();
+  const zoom = useSetting('photoInfo.zoom');
+  const look = usePhotoLook();
 
   const opensDown = useSetting('widgets.controls.photo').anchor.startsWith('top');
 
@@ -107,13 +221,7 @@ function PhotoInformation({ info }: { info: Info }) {
     return null;
   }
 
-  const latitude = Number(info.latitude);
-  const longitude = Number(info.longitude);
-  const located =
-    info.latitude != null &&
-    info.longitude != null &&
-    Number.isFinite(latitude) &&
-    Number.isFinite(longitude);
+  const coordinates = coordinatesOf(info);
 
   const text = primaryText(info);
 
@@ -122,7 +230,7 @@ function PhotoInformation({ info }: { info: Info }) {
   const toggle = (event: PointerEvent<HTMLDivElement>) => {
     const pressed = event.target as Element;
 
-    if (event.pointerType === 'touch' && !pressed.closest('a, button')) {
+    if (layout === 'card' && event.pointerType === 'touch' && !pressed.closest('a, button')) {
       setPhotoOpen(!open);
     }
   };
@@ -131,6 +239,7 @@ function PhotoInformation({ info }: { info: Info }) {
     <ControlFrame
       id="photo"
       open={open}
+      look={look}
       className={cn(
         'photoInformationHolder group/photo z-10 flex flex-col-reverse',
         maximised && 'hidden',
@@ -144,78 +253,44 @@ function PhotoInformation({ info }: { info: Info }) {
         />
       </Modal>
 
-      <PhotoMenu
-        info={info}
-        coordinates={located ? { latitude, longitude } : null}
-        onShare={() => setSharing(true)}
-      >
-        {legacy ? (
-          <div className="photoInformation-legacy z-99 flex cursor-[initial] items-center gap-[15px] text-[1.36em] [font-weight:bolder] text-(--page-text,#fff) select-none [text-shadow:0_0_10px_rgb(0_0_0/30%)] [&_a]:text-inherit [&_a]:no-underline [&_a:hover]:underline [&_svg]:text-[1.36em]">
-            <InfoIcon />
-
-            <span className="title">
-              <span id="credit">
-                <Credit info={info} />
-              </span>
-            </span>
-          </div>
+      <PhotoMenu info={info} coordinates={coordinates} onShare={() => setSharing(true)}>
+        {layout === 'text' ? (
+          <PhotoText info={info} />
         ) : (
           <div
             ref={card}
             className={cn(
-              'photoInformation glass z-99 flex max-w-[min(400px,calc(100vw-32px))] min-w-[min(320px,calc(100vw-32px))] flex-col overflow-hidden page-fade',
+              photoCard,
+              layout === 'card' && 'min-w-[min(320px,var(--photo-room))]',
               opensDown && 'flex-col-reverse',
             )}
+            data-part="card"
+            style={photoZoom(zoom)}
             onPointerEnter={() => setMapReady(true)}
             onPointerUp={toggle}
             onFocus={() => setMapReady(true)}
           >
-            <div className={panel}>
-              <div className="min-h-0 overflow-hidden">
-                {located && <PhotoMap latitude={latitude} longitude={longitude} ready={mapReady} />}
+            {layout === 'card' && (
+              <div className={panel}>
+                <div className="min-h-0 overflow-hidden">
+                  {coordinates && <PhotoMap {...coordinates} ready={mapReady} />}
 
-                <div className="flex flex-col gap-3 p-4">
-                  {info.description && info.description.length > 40 && (
-                    <p className="m-0 text-[13px] leading-normal text-glass-foreground">
-                      {info.description}
-                    </p>
-                  )}
+                  <div className="flex flex-col gap-3 p-4">
+                    {info.description && info.description.length > 40 && (
+                      <p className="m-0 text-[13px] leading-normal text-glass-foreground">
+                        {info.description}
+                      </p>
+                    )}
 
-                  <Metadata info={info} title={text} />
+                    <Metadata info={info} title={text} />
 
-                  <Actions info={info} onShare={() => setSharing(true)} />
+                    <Actions info={info} onShare={() => setSharing(true)} />
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
 
-            <div
-              className={cn(
-                'flex items-center border-0 border-solid border-transparent px-4 py-3 photo-open:border-glass-foreground/12',
-                timing,
-                'transition-[border-color]',
-                opensDown ? 'border-b' : 'border-t',
-              )}
-            >
-              {located && <PhotoMap latitude={latitude} longitude={longitude} compact />}
-
-              <div className="flex min-w-0 flex-1 flex-col gap-1">
-                {text && (
-                  <span
-                    className="title truncate text-[17px] leading-snug font-medium text-glass-foreground"
-                    title={info.description}
-                  >
-                    {text}
-                  </span>
-                )}
-
-                <span
-                  className="subtitle attribution text-[13px] leading-snug text-glass-muted"
-                  id="credit"
-                >
-                  <Credit info={info} />
-                </span>
-              </div>
-            </div>
+            <PhotoSummary info={info} coordinates={coordinates} opensDown={opensDown} />
           </div>
         )}
       </PhotoMenu>

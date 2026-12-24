@@ -42,13 +42,14 @@ export function Widgets() {
   const offline = useSetting('app.offlineMode');
   const beneath = useSetting('quoteInfo.beneath');
   const pageLook = usePageLook();
-  const showWelcome = useStore(appState, (state) => state.showWelcome);
-  const status = useStore(uiStore, (state) => state.welcome);
+  const [startedWithWelcome] = useState(() => appState.getState().showWelcome);
   const covered = useStore(uiStore, (state) => state.dialogs > 0);
+
+  const maximisedBy = useStore(uiStore, (state) => state.maximisedBy);
 
   const maximised = useMaximised(
     editing,
-    shown.some(({ type }) => type === 'maximise'),
+    shown.some(({ id, type }) => type === 'maximise' && (maximisedBy ?? id) === id),
   );
 
   const placing = useStore(uiStore, (state) => state.placing);
@@ -180,7 +181,7 @@ export function Widgets() {
         className={cn(
           'pointer-events-none',
           maximised && 'invisible **:transition-none!',
-          showWelcome && status === null ? 'behind-welcome' : fadeIn && 'fade-in-widgets',
+          fadeIn ? 'fade-in-widgets' : startedWithWelcome && 'behind-welcome',
         )}
       >
         {shown.filter((item) => !stacked.has(item)).map(renderWidget)}

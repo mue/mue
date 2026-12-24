@@ -93,7 +93,10 @@ export default function MoveHandle() {
   const waitingFor = useRef<string | null>(null);
   const restingAt = useRef({ x: 0, y: 0 });
 
-  const { drag, startMove } = useMove({ onClick: (id) => navigate(editorPath(id)) });
+  const { drag, startMove } = useMove({
+    onClick: (id) => navigate(editorPath(id)),
+    onDrop: (landed) => setTarget((current) => current && { ...current, rect: landed }),
+  });
 
   const item = shown.find(({ id }) => id === target?.id);
   const rect = drag?.rect ?? target?.rect;
@@ -153,6 +156,13 @@ export default function MoveHandle() {
       setLeaving(true);
       timer.current = setTimeout(() => setTarget(null), FADE);
     }, delay);
+  };
+
+  const drop = () => {
+    const landed = target && measureWidget(target.id);
+
+    setTarget(landed ? { ...target, rect: landed } : null);
+    schedule(null, 0);
   };
 
   const stay = () => {
@@ -259,7 +269,7 @@ export default function MoveHandle() {
           aria-label={t('widgets.editor.move', { name: nameOf(item.id) })}
           onMouseDown={(event) => event.preventDefault()}
           onPointerDown={(event) => startMove(event, { id: item.id, item })}
-          onLostPointerCapture={() => schedule(null, 0)}
+          onLostPointerCapture={drop}
           className={cn(
             'pointer-events-auto relative grid h-[22px] w-11 touch-none place-items-center rounded-full border-0 bg-white p-0 text-[13px] text-neutral-900 shadow-[0_2px_8px_rgb(0_0_0/30%),0_0_0_1px_rgb(0_0_0/8%)] transition-[opacity,scale,translate] duration-250 ease-out starting:translate-y-1 starting:scale-75 starting:opacity-0 before:absolute before:-inset-2 before:content-[""] motion-reduce:transition-none',
             isSmallButton(item) && 'before:-inset-y-1',

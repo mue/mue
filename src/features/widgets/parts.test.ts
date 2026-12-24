@@ -11,6 +11,7 @@ const sources = globSync('src/features/**/*.tsx')
 
 const FOLDERS: Record<string, string[]> = {
   date: ['time'],
+  photoInfo: ['background'],
   quoteInfo: ['quote'],
   notes: ['notes', 'widgets/components'],
   todo: ['todo', 'widgets/components'],

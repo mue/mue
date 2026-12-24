@@ -13,7 +13,7 @@ const FONT_WEIGHTS =
 
 const FALLBACK = "'Lexend Deca', sans-serif";
 
-function loadGoogleFont(family: string, id: string) {
+export function loadGoogleFont(family: string, id: string) {
   const href = `https://fonts.googleapis.com/css2?family=${family.replace(/ /g, '+')}:${FONT_WEIGHTS}&display=swap`;
   const existing = document.getElementById(id) as HTMLLinkElement | null;
 
@@ -116,7 +116,7 @@ const targetsOf = (type: StyledType, id: string) => {
 };
 
 export const widgetStylesChanged = (state: Settings, previous: Settings) => {
-  return WIDGET_TYPES.filter(isStyled).some((type) => {
+  return [...WIDGET_TYPES.filter(isStyled), 'photoInfo' as const].some((type) => {
     return (['font', 'colour', 'css'] as const).some((key) => {
       return state[type][key] !== previous[type][key];
     });
@@ -140,12 +140,18 @@ function widgetFontRules(state: Settings) {
   });
 }
 
+const PHOTO = '[data-control="photo"]';
+
 function widgetCss(state: Settings) {
-  return state.widgets.items.flatMap(({ id, type }) => {
+  const photo = state.photoInfo.css.trim();
+
+  const widgets = state.widgets.items.flatMap(({ id, type }) => {
     const css = isStyled(type) && (readScoped(state, `${type}.css`, id) as string).trim();
 
     return css ? [`[data-widget='${id}'], [data-widget-popup='${id}'] {\n${css}\n}`] : [];
   });
+
+  return photo ? [...widgets, `${PHOTO} {\n${photo}\n}`] : widgets;
 }
 
 export function applySettings(state: Settings = settingsStore.getState()) {
@@ -166,7 +172,7 @@ export function applySettings(state: Settings = settingsStore.getState()) {
   applyGlobalFont(
     'customwidgetfont',
     app.widgetFont,
-    '.greeting, .clock, .quote, .quoteauthor, .date, .weather, #center',
+    '.greeting, .clock, .quote, .quoteauthor, .date, .weather, .photoInformationHolder, #center',
   );
 
   applyGlobalFont(
@@ -175,7 +181,9 @@ export function applySettings(state: Settings = settingsStore.getState()) {
     '.modal-content, .settings, .preferences, .marketplace, .welcome',
   );
 
-  setStyle('customwidgetfonts', widgetFontRules(state).join('\n'));
+  const photoFont = widgetFontRule(state.photoInfo.font, '', `${PHOTO} *, [data-photo-preview] *`);
+
+  setStyle('customwidgetfonts', [...widgetFontRules(state), photoFont].join('\n'));
 }
 
 export function loadSettings() {

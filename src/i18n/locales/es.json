@@ -40,7 +40,6 @@
         },
         "title": "Efectos"
       },
-      "photo_information": "Ver información de la foto",
       "photo_pack": {
         "refresh": "Recargar"
       },
@@ -48,16 +47,12 @@
       "source": {
         "add_url": "Añadir URL",
         "custom": {
-          "description": "Selecciona imágenes de tu ordenador",
           "title": "Imágenes personalizadas"
         },
         "drop_to_upload": "Soltar para subir",
         "formats": "Formatos disponibles: {list}",
         "loop_video": "Vídeo en bucle",
         "mute_video": "Silenciar video",
-        "photo_api": {
-          "name": "Nombre"
-        },
         "remove": "Eliminar imagen",
         "select": "O seleccionar",
         "sort": {
@@ -107,8 +102,7 @@
       "reset": "Reiniciar"
     },
     "alt_text": {
-      "location": "Ubicación",
-      "preview": "Vista previa"
+      "location": "Ubicación"
     },
     "appearance": {
       "font": {
@@ -151,7 +145,6 @@
       "ordinal": "Fecha nth",
       "title": "Apariencia",
       "type": {
-        "description": "Visualización de la fecha en formato largo o corto",
         "options": {
           "long": "Largo",
           "short": "Corto"
@@ -173,7 +166,6 @@
       "birthday": {
         "age": "Edad de cumpleaños",
         "date": "Fecha de cumpleaños",
-        "description": "Mostrar un mensaje de Feliz Cumpleaños cuando sea su cumpleaños",
         "title": "Cumpleaños"
       },
       "default_message": "Mensaje del saludo por defecto",
@@ -211,7 +203,6 @@
       "added": "Añadidos",
       "check_updates": "Comprobar actualizaciones",
       "empty": {
-        "description": "No hay addons instalados",
         "title": "Vacío"
       },
       "no_updates": "No hay actualizaciones disponibles",
@@ -247,10 +238,8 @@
   "message": {
     "settings": {
       "add": "Añadir mensaje",
-      "content": "Contenido del mensaje",
       "empty": {
-        "description": "Continúe y agregue un poco.",
-        "title": "Sin mensajes"
+        "description": "Continúe y agregue un poco."
       },
       "messages": "Mensajes",
       "title": "Mensaje"
@@ -280,9 +269,6 @@
         },
         "title": "Estilo"
       },
-      "styling": {
-        "description": "Personalizar el aspecto de los enlaces rápidos"
-      },
       "title": "Enlaces rápidos",
       "tooltip": "Descripción emergente"
     },
@@ -298,12 +284,7 @@
       "add": "Añadir cita",
       "author": "Autor",
       "custom": {
-        "description": "Establece tus propias cotizaciones personalizados",
         "title": "Cita personalizada"
-      },
-      "empty": "Sin comillas",
-      "source": {
-        "description": "Elija de dónde obtener las cotizaciones"
       },
       "title": "Cita"
     },
@@ -331,7 +312,6 @@
   },
   "refresh": {
     "settings": {
-      "description": "Elija qué se actualiza al pulsar el botón de actualización",
       "options": {
         "page": "Página"
       },
@@ -376,7 +356,6 @@
     },
     "advanced": {
       "custom_css": {
-        "description": "Personaliza el estilo de Mue con hojas de estilo en cascada (CSS).",
         "title": "CSS personalizado"
       },
       "customisation": "Personalización",
@@ -384,19 +363,16 @@
         "title": "Datos"
       },
       "offline_mode": {
-        "description": "Cuando esté activada, se desactivarán todas las solicitudes a los servicios en línea.",
         "title": "Modo sin conexión"
       },
       "reset": {
         "title": "ADVERTENCIA"
       },
       "tab_name": {
-        "description": "Cambiar el nombre de la pestaña que aparece en el navegador",
         "title": "Nombre de la pestaña"
       },
       "timezone": {
         "automatic": "Automático",
-        "description": "Elija una zona horaria de la lista en lugar de la predeterminada automáticamente de su ordenador",
         "title": "Zona horaria"
       }
     },
@@ -411,7 +387,6 @@
         "title": "Ajustes"
       },
       "style": {
-        "description": "Elige entre dos estilos, el antiguo (habilitado para usuarios anteriores a la versión 7.0) y nuestro elegante estilo moderno.",
         "options": {
           "legacy": "Legado",
           "new": "Nuevo"
@@ -419,7 +394,6 @@
         "title": "Estilo del widget"
       },
       "theme": {
-        "description": "Cambiar el tema de los widgets y formas de Mue",
         "options": {
           "dark": "Oscuro",
           "light": "Claro"
@@ -432,8 +406,7 @@
       "title": "Registro de cambios"
     },
     "header": {
-      "preview": "Vista previa",
-      "report_issue": "Informar del problema"
+      "preview": "Vista previa"
     },
     "keybinds": {
       "actions": {
@@ -449,9 +422,6 @@
       "button": "Compartir",
       "copy": "Copiar enlace",
       "name": "Nombre"
-    },
-    "use": {
-      "changes": "Cambios"
     }
   },
   "share": {
@@ -525,12 +495,8 @@
         "atmospheric_pressure": "Presión atmosférica",
         "cloudiness": "Nubosidad",
         "humidity": "Humedad",
-        "max_temp": "Temperatura máxima",
-        "min_temp": "Temperatura mínima",
         "show_description": "Mostrar descripción",
-        "title": "Información extra",
         "visibility": "Visibilidad",
-        "weather_description": "Descripción del tiempo",
         "wind_speed": "Velocidad del viento"
       },
       "location": {
@@ -539,18 +505,9 @@
       "temp_format": {
         "title": "Formato de la temperatura"
       },
-      "title": "Clima",
-      "widget_type": {
-        "options": {
-          "basic": "Básico",
-          "expanded": "Ampliado",
-          "standard": "Estándar"
-        },
-        "title": "Tipo de widget"
-      }
+      "title": "Clima"
     },
     "widget": {
-      "extra_information": "Información adicional",
       "feels_like": "Parece que {amount}",
       "not_found": "No encontrado"
     }
@@ -558,9 +515,6 @@
   "welcome": {
     "buttons": {
       "close": "Cerrar"
-    },
-    "intro": {
-      "name_placeholder": "Nombre"
     },
     "preview": {
       "continue": "Continuar con la configuración",

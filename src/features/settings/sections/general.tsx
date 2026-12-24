@@ -23,7 +23,6 @@ import { allLanguages } from '@/features/settings/api/languages';
 import { SyncRows } from '@/features/settings/sections/sync-rows';
 import type { SectionProps } from '@/features/settings/settings';
 import timezones from '@/features/time/timezones.json';
-import { WIDGETS, type WidgetType } from '@/features/widgets/definitions';
 import { PARTS } from '@/features/widgets/parts';
 
 function DataGroup() {
@@ -58,7 +57,7 @@ function DataGroup() {
           />
         </Row>
 
-        <Row title={t('setups.share.setup')} description={t('setups.share.settings_description')}>
+        <Row title={t('setups.share.setup')}>
           <Button
             onClick={() => setSetupDialog({ kind: 'share' })}
             icon={<Share2Icon />}
@@ -66,11 +65,7 @@ function DataGroup() {
           />
         </Row>
 
-        <Row
-          title={t('settings.advanced.data.reset.title')}
-          description={t('settings.advanced.data.reset.description')}
-          inactive={preview}
-        >
+        <Row title={t('settings.advanced.data.reset.title')} inactive={preview}>
           <Button
             type="destructive"
             onClick={() => setResetting(true)}
@@ -105,18 +100,14 @@ export function GeneralOptions({
   const tabName = t('settings.advanced.tab_name.title');
   const timezone = t('settings.advanced.timezone.title');
   const customCss = t('settings.advanced.custom_css.title');
-  const customCssDescription = t('settings.advanced.custom_css.description');
 
   if (currentSubSection === 'custom-css') {
     return (
       <>
-        <Header title={customCss} description={customCssDescription} />
+        <Header title={customCss} />
         {styles && (
           <Group>
-            <Row
-              title={t('settings.advanced.setup_styles.title')}
-              description={t('settings.advanced.setup_styles.description')}
-            >
+            <Row title={t('settings.advanced.setup_styles.title')}>
               <Button
                 onClick={() => setSetting('app.styles', '')}
                 label={t('common.actions.remove')}
@@ -131,18 +122,22 @@ export function GeneralOptions({
           placeholder={'[data-widget-type="time"] [data-part="clock"] {\n  letter-spacing: 4px;\n}'}
         />
 
-        <Group title={t('settings.advanced.custom_css.parts')}>
-          {Object.entries(PARTS).map(([type, parts]) => (
-            <Row
-              key={type}
-              title={t(WIDGETS[type as WidgetType].title)}
-              description={
-                <code className="font-mono! select-text">
-                  {`[data-widget-type="${type}"]`} {parts.join(', ')}
-                </code>
-              }
-            />
-          ))}
+        <Group
+          title={t('settings.advanced.custom_css.parts')}
+          description={
+            <code className="font-mono! select-text">
+              {'[data-widget-type="time"] [data-part="clock"]'}
+            </code>
+          }
+        >
+          <dl className="m-0 grid grid-cols-2 gap-x-6 gap-y-1.5 px-4 py-3 text-[12px] leading-[1.5] select-text *:font-mono! max-md:grid-cols-1 [&_*]:font-mono!">
+            {Object.entries(PARTS).map(([type, parts]) => (
+              <div key={type} className="flex gap-3">
+                <dt className="w-20 shrink-0 text-foreground">{type}</dt>
+                <dd className="m-0 min-w-0 text-muted-foreground">{parts.join(', ')}</dd>
+              </div>
+            ))}
+          </dl>
         </Group>
       </>
     );
@@ -161,23 +156,14 @@ export function GeneralOptions({
 
         <Row
           title={t('settings.keybinds.title')}
-          description={t('settings.keybinds.summary')}
           onClick={() => onSubSectionChange('keybinds', sectionName)}
         />
 
-        <Row
-          title={tabName}
-          description={t('settings.advanced.tab_name.description')}
-          reset="app.tabName"
-        >
+        <Row title={tabName} reset="app.tabName">
           <Text name="app.tabName" label={tabName} placeholder={t('app.tab_name')} />
         </Row>
 
-        <Row
-          title={timezone}
-          description={t('settings.advanced.timezone.description')}
-          reset="app.timezone"
-        >
+        <Row title={timezone} reset="app.timezone">
           <Dropdown
             label={timezone}
             name="app.timezone"
@@ -194,7 +180,6 @@ export function GeneralOptions({
         <SwitchRow
           name="app.offlineMode"
           title={t('settings.advanced.offline_mode.title')}
-          description={t('settings.advanced.offline_mode.description')}
           onChange={() => {
             requestNewBackground();
             requestNewQuote();
@@ -204,7 +189,6 @@ export function GeneralOptions({
         <SwitchRow
           name="app.imageProxy"
           title={t('settings.advanced.marketplace_img_proxy.title')}
-          description={t('settings.advanced.marketplace_img_proxy.description')}
         />
       </Group>
 
@@ -213,7 +197,7 @@ export function GeneralOptions({
       <Group title={t('settings.advanced.customisation')}>
         <Row
           title={customCss}
-          description={customCssDescription}
+
           onClick={() => onSubSectionChange('custom-css', sectionName)}
         />
       </Group>

@@ -1,21 +1,18 @@
+import { Field } from '@mue/ui/field';
 import { cn } from 'cn';
-import { UploadIcon } from 'lucide-react';
 import { useLayoutEffect, useRef, useState } from 'react';
-import { siDiscord, siGithub } from 'simple-icons';
 
 import logo from '@/assets/icons/mue_about.png';
-import { linkStyle, subtitleStyle, titleStyle } from '@/components/classes';
+import { linkStyle } from '@/components/classes';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { FileUpload } from '@/components/settings/controls/file-upload';
 import { Segmented } from '@/components/settings/controls/segmented';
 import { Text } from '@/components/settings/controls/text';
 import { Group } from '@/components/settings/group';
-import { Row, SwitchRow } from '@/components/settings/row';
-import { BrandIcon } from '@/components/ui/brand-icon';
+import { Row } from '@/components/settings/row';
 import { Button } from '@/components/ui/button';
-import { DISCORD_SERVER, ORG_NAME, PRIVACY_URL } from '@/config/constants';
+import { PRIVACY_URL } from '@/config/constants';
 import { useLanguage, useT } from '@/lib/i18n';
-import { requestNewBackground, requestNewQuote } from '@/lib/ui';
 
 import { importSettings } from '@/features/settings/api/import';
 import {
@@ -25,7 +22,7 @@ import {
   translatedName,
 } from '@/features/settings/api/languages';
 import { applyLayout, LAYOUT_NAMES, type LayoutName } from '@/features/widgets/api/layouts';
-import { LayoutSketch } from '@/features/widgets/gallery/layout-ideas';
+import { LayoutPicture } from '@/features/widgets/gallery/layout-ideas';
 
 const STEPS = ['intro', 'look'] as const;
 const LAST = STEPS.length - 1;
@@ -33,11 +30,6 @@ const LAST = STEPS.length - 1;
 const SUGGESTED = suggestedLanguages(navigator.languages);
 
 const LANGUAGES = [...new Set([...SUGGESTED, ...allLanguages])];
-
-const LINKS = [
-  [`https://discord.gg/${DISCORD_SERVER}`, siDiscord, 'Discord'],
-  [`https://github.com/${ORG_NAME}`, siGithub, 'GitHub'],
-] as const;
 
 function Intro({ onImport }: { onImport: (json: string) => void }) {
   const t = useT();
@@ -48,18 +40,15 @@ function Intro({ onImport }: { onImport: (json: string) => void }) {
 
   return (
     <>
-      <Group>
-        <Row title={name}>
-          <Text
-            name="greeting.name"
-            label={name}
-            placeholder={t('welcome.intro.name_placeholder')}
-          />
-        </Row>
+      <div className="flex flex-col gap-4">
+        <Field label={name}>
+          <Text name="greeting.name" label={name} fullWidth />
+        </Field>
 
-        <Row title={language}>
+        <Field label={language}>
           <Dropdown
             searchable
+            fullWidth
             name="app.language"
             label={language}
             items={LANGUAGES.map(({ code, native }) => ({
@@ -69,43 +58,20 @@ function Intro({ onImport }: { onImport: (json: string) => void }) {
               alsoCalled: translatedName(code, 'en'),
             }))}
           />
-        </Row>
+        </Field>
+      </div>
 
-        <Row
-          title={t('welcome.intro.import_title')}
-          description={t('welcome.intro.import_description')}
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[14px]">
+        <button
+          type="button"
+          onClick={() => document.getElementById('welcome-import')?.click()}
+          className={cn(
+            linkStyle,
+            'cursor-pointer border-0 bg-transparent p-0 [font-family:inherit]',
+          )}
         >
-          <Button
-            onClick={() => document.getElementById('welcome-import')?.click()}
-            icon={<UploadIcon />}
-            label={t('common.actions.import')}
-          />
-        </Row>
-
-        <SwitchRow
-          name="app.offlineMode"
-          title={t('settings.advanced.offline_mode.title')}
-          description={t('settings.advanced.offline_mode.description')}
-          onChange={() => {
-            requestNewBackground();
-            requestNewQuote();
-          }}
-        />
-      </Group>
-
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        {LINKS.map(([href, icon, label]) => (
-          <a
-            key={label}
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={cn(linkStyle, 'flex items-center gap-1.5')}
-          >
-            <BrandIcon icon={icon} />
-            {label}
-          </a>
-        ))}
+          {t('welcome.intro.import')}
+        </button>
 
         <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer" className={linkStyle}>
           {t('welcome.privacy.policy_link')}
@@ -123,14 +89,13 @@ function Look({ layout, onLayout }: LookProps) {
   const t = useT();
 
   const theme = t('settings.appearance.theme.title');
-  const style = t('settings.appearance.style.title');
 
   return (
     <>
       <div
         role="group"
         aria-label={t('widgets.settings.layouts.title')}
-        className="grid grid-cols-5 gap-2 max-sm:grid-cols-3"
+        className="flex flex-wrap justify-center gap-x-4 gap-y-5"
       >
         {LAYOUT_NAMES.map((name) => (
           <button
@@ -138,7 +103,7 @@ function Look({ layout, onLayout }: LookProps) {
             type="button"
             aria-pressed={layout === name}
             onClick={() => onLayout(name)}
-            className="group flex cursor-pointer flex-col gap-2 rounded-[8px] border-0 bg-transparent p-0 text-center text-[12px] font-medium text-foreground ring-offset-4 ring-offset-background [font-family:inherit] focus-visible:ring-2 focus-visible:ring-ring"
+            className="group flex w-[calc((100%-2rem)/3)] cursor-pointer flex-col gap-2 rounded-[8px] border-0 bg-transparent p-0 text-center text-[13px] font-medium text-foreground ring-offset-4 ring-offset-background [font-family:inherit] focus-visible:ring-2 focus-visible:ring-ring"
           >
             <span
               className={cn(
@@ -146,7 +111,7 @@ function Look({ layout, onLayout }: LookProps) {
                 layout === name ? 'ring-2' : 'group-hover:ring-2 group-hover:ring-input',
               )}
             >
-              <LayoutSketch name={name} />
+              <LayoutPicture name={name} />
             </span>
 
             {t(`widgets.settings.layouts.options.${name}`)}
@@ -162,17 +127,6 @@ function Look({ layout, onLayout }: LookProps) {
             options={(['auto', 'light', 'dark'] as const).map((value) => ({
               value,
               label: t(`settings.appearance.theme.options.${value}`),
-            }))}
-          />
-        </Row>
-
-        <Row title={style}>
-          <Segmented
-            name="app.widgetStyle"
-            label={style}
-            options={(['new', 'legacy'] as const).map((value) => ({
-              value,
-              label: t(`settings.appearance.style.options.${value}`),
             }))}
           />
         </Row>
@@ -217,15 +171,14 @@ function Welcome({ modalClose, modalSkip }: Props) {
         event.preventDefault();
         next();
       }}
-      className="welcome box-border flex max-h-[calc(100dvh-32px)] w-[460px] max-w-[calc(100vw-32px)] flex-col gap-5 overflow-y-auto p-6"
+      className="welcome box-border flex max-h-[calc(100dvh-32px)] w-[500px] max-w-[calc(100vw-32px)] flex-col gap-7 overflow-y-auto p-8 max-sm:p-5"
     >
-      <div className="flex items-center gap-3" aria-live="polite">
-        <img src={logo} alt="" className="size-10 shrink-0" draggable={false} />
+      <div className="flex items-center gap-3.5" aria-live="polite">
+        <img src={logo} alt="" className="size-11 shrink-0" draggable={false} />
 
-        <div className="min-w-0">
-          <h1 className={cn(titleStyle, 'm-0')}>{t(`welcome.${name}.title`)}</h1>
-          <p className={cn(subtitleStyle, 'm-0')}>{t(`welcome.${name}.description`)}</p>
-        </div>
+        <h1 className="m-0 text-[24px] leading-tight font-bold tracking-[-0.02em]">
+          {t(`welcome.${name}.title`)}
+        </h1>
       </div>
 
       {name === 'intro' && <Intro onImport={importFile} />}

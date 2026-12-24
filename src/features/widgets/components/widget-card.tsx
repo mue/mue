@@ -44,7 +44,7 @@ export function WidgetCard({
       <div className={cn('flex min-h-8 items-center gap-0.5 py-2 ps-4', actions ? 'pe-2' : 'pe-4')}>
         <div
           className={cn(
-            'me-auto flex min-w-0 flex-1 cursor-default items-center gap-3 select-none',
+            'me-auto flex min-w-0 flex-1 cursor-default items-baseline gap-3 select-none',
             actions && 'pe-1.5',
           )}
         >

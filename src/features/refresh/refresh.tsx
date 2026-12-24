@@ -1,4 +1,3 @@
-import { cn } from 'cn';
 import { useState } from 'react';
 
 import { useT } from '@/lib/i18n';
@@ -8,7 +7,7 @@ import { requestNewBackground, requestNewQuote } from '@/lib/ui';
 import { REFRESH_LABELS } from '@/features/refresh/labels';
 import { RefreshIcon } from '@/features/refresh/refresh-icon';
 import type { RefreshTarget } from '@/features/refresh/settings';
-import { ButtonWidget, buttonIcon } from '@/features/widgets/components/button-widget';
+import { ButtonWidget } from '@/features/widgets/components/button-widget';
 
 function refresh(target: RefreshTarget) {
   if (target === 'page') {
@@ -41,7 +40,7 @@ export function Refresh() {
     <ButtonWidget label={t(REFRESH_LABELS[target])} zoom={zoom} hover={hover} onClick={run}>
       <RefreshIcon
         target={target}
-        className={cn('refreshicon', buttonIcon)}
+        className="refreshicon topicons transition-[rotate] duration-500 ease-out-expo motion-reduce:transition-none"
         style={{ rotate: `${turns * 360}deg` }}
       />
     </ButtonWidget>

@@ -94,7 +94,7 @@ function entryFor({ item, gallery, sample }: ShelfEntry): GalleryEntry[] {
 }
 
 export function useShelfEntries() {
-  const { entries, loading } = useShelf('widgets');
+  const { entries, loading } = useShelf();
   const shown = useDeferredValue(entries);
 
   return { entries: shown.flatMap(entryFor), loading: loading || shown !== entries };

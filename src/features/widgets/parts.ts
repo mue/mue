@@ -1,8 +1,8 @@
-import type { StyledType } from '@/features/widgets/definitions';
+import type { StyledSection } from '@/features/widgets/definitions';
 
-export const PARTS: Record<StyledType, readonly string[]> = {
+export const PARTS: Record<StyledSection, readonly string[]> = {
   greeting: ['text'],
-  time: ['clock', 'period', 'face', 'name'],
+  time: ['clock', 'period', 'face', 'name', 'difference'],
   date: ['text'],
   message: ['text'],
   quote: ['text'],
@@ -16,4 +16,5 @@ export const PARTS: Record<StyledType, readonly string[]> = {
   pomodoro: ['card', 'title', 'time'],
   news: ['card', 'title', 'story'],
   custom: ['card', 'title'],
+  photoInfo: ['card', 'title', 'credit'],
 };

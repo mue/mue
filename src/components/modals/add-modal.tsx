@@ -1,16 +1,19 @@
 import { Field } from '@mue/ui/field';
 import { cn } from 'cn';
-import { Link2Icon } from 'lucide-react';
-import { useState, type ChangeEvent, type KeyboardEvent } from 'react';
+import { ImageIcon } from 'lucide-react';
+import { useEffect, useRef, useState, type ChangeEvent, type KeyboardEvent } from 'react';
 
 import { modalFooter, smallModal } from '@/components/classes';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Text } from '@/components/settings/controls/text';
 import { Button } from '@/components/ui/button';
 import { ModalHeader } from '@/components/ui/modal-header';
+import { SmartIcon } from '@/components/ui/smart-icon';
 import { useT } from '@/lib/i18n';
+import { withProtocol } from '@/utils/with-protocol';
 
 import { IconService } from '@/features/quicklinks/api/icon-service';
+import { suggestName } from '@/features/quicklinks/api/suggest-name';
 
 type Editable = {
   name: string;
@@ -37,24 +40,6 @@ type Props<T extends Editable> = {
   closeModal: () => void;
 };
 
-const withProtocol = (value: string) => {
-  return value && !value.startsWith('http://') && !value.startsWith('https://')
-    ? `https://${value}`
-    : value;
-};
-
-const suggest = (url: string) => {
-  try {
-    const parts = new URL(withProtocol(url)).hostname.replace(/^www\./, '').split('.');
-
-    return parts.length > 2 && parts[parts.length - 2] === 'co'
-      ? (parts[parts.length - 3] ?? '')
-      : (parts[0] ?? '');
-  } catch {
-    return '';
-  }
-};
-
 export function AddModal<T extends Editable>({
   urlError,
   iconError,
@@ -77,8 +62,11 @@ export function AddModal<T extends Editable>({
   );
 
   const [iconData, setIconData] = useState<unknown>(current?.iconData ?? null);
-  const [preview, setPreview] = useState<string | null>(null);
+  const [settledUrl, setSettledUrl] = useState(url);
   const [uploadError, setUploadError] = useState('');
+
+  const address = useRef<HTMLDivElement>(null);
+  const file = useRef<HTMLInputElement>(null);
 
   const urlLabel = t('quicklinks.widget.url');
   const nameLabel = t('quicklinks.widget.name');
@@ -89,20 +77,19 @@ export function AddModal<T extends Editable>({
       : 'quicklinks.icon_type.options.custom_url',
   );
 
-  const suggested = !name && url ? suggest(url) : '';
+  const suggested = suggestName(url);
 
   const upload = async (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
+    const chosen = event.target.files?.[0];
 
-    if (!file) {
+    if (!chosen) {
       return;
     }
 
     try {
-      const data: string = await IconService.uploadCustomIcon(file);
+      const data: string = await IconService.uploadCustomIcon(chosen);
 
       setIconData(data);
-      setPreview(data);
       setUploadError('');
     } catch (error) {
       setUploadError((error as Error).message);
@@ -110,7 +97,7 @@ export function AddModal<T extends Editable>({
   };
 
   const submit = () => {
-    const finalName = name || suggested || '';
+    const finalName = name.trim() || suggested;
 
     if (edit && editData) {
       editLink(editData, finalName, url, icon, iconType, iconData);
@@ -126,6 +113,12 @@ export function AddModal<T extends Editable>({
     }
   };
 
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => address.current?.querySelector('input')?.focus());
+
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
   return (
     <div className={cn(smallModal, 'w-[480px]')} onKeyDown={keyDown}>
       <ModalHeader
@@ -133,20 +126,19 @@ export function AddModal<T extends Editable>({
         onClose={closeModal}
       />
 
-      <Field label={urlLabel} error={urlError}>
-        <Text
-          label={urlLabel}
-          value={url}
-          fullWidth
-          onChange={(value) => setUrl(withProtocol(value))}
-          placeholder={t('quicklinks.widget.url_placeholder')}
-        />
-      </Field>
+      <div ref={address} onBlur={() => setSettledUrl(url.trim())}>
+        <Field label={urlLabel} error={urlError}>
+          <Text
+            label={urlLabel}
+            value={url}
+            fullWidth
+            onChange={setUrl}
+            placeholder={t('quicklinks.widget.url_placeholder')}
+          />
+        </Field>
+      </div>
 
-      <Field
-        label={nameLabel}
-        hint={suggested && t('quicklinks.widget.suggested', { name: suggested })}
-      >
+      <Field label={nameLabel}>
         <Text
           label={nameLabel}
           value={name}
@@ -157,33 +149,49 @@ export function AddModal<T extends Editable>({
       </Field>
 
       <Field label={typeLabel} error={uploadError}>
-        <Dropdown
-          label={typeLabel}
-          value={iconType}
-          fullWidth
-          onChange={setIconType}
-          items={[
-            { value: 'auto', text: t('quicklinks.icon_type.options.auto') },
-            { value: 'custom_url', text: t('quicklinks.icon_type.options.custom_url') },
-            { value: 'custom_upload', text: t('quicklinks.icon_type.options.upload') },
-            { value: 'emoji', text: t('quicklinks.icon_type.options.emoji') },
-            { value: 'letter', text: t('quicklinks.icon_type.options.letter') },
-          ]}
-        />
+        <div className="flex items-center gap-3">
+          <span className="grid size-9 shrink-0 place-items-center">
+            <SmartIcon
+              key={settledUrl}
+              item={{
+                name: name || suggested || '?',
+                url: settledUrl && withProtocol(settledUrl),
+                icon,
+                iconType,
+                iconData,
+              }}
+              size={28}
+            />
+          </span>
 
-        {iconType === 'custom_upload' && (
-          <div className="flex items-center gap-3 text-[14px]">
-            <input type="file" accept="image/*" onChange={upload} className="min-w-0 flex-1" />
-
-            {preview && (
-              <img
-                src={preview}
-                alt={t('common.alt_text.preview')}
-                className="size-9 rounded-[8px] object-contain"
-              />
-            )}
+          <div className="min-w-0 flex-1">
+            <Dropdown
+              label={typeLabel}
+              value={iconType}
+              fullWidth
+              onChange={setIconType}
+              items={[
+                { value: 'auto', text: t('quicklinks.icon_type.options.auto') },
+                { value: 'letter', text: t('quicklinks.icon_type.options.letter') },
+                { value: 'emoji', text: t('quicklinks.icon_type.options.emoji') },
+                { value: 'custom_upload', text: t('quicklinks.icon_type.options.upload') },
+                { value: 'custom_url', text: t('quicklinks.icon_type.options.custom_url') },
+              ]}
+            />
           </div>
-        )}
+
+          {iconType === 'custom_upload' && (
+            <>
+              <input ref={file} type="file" accept="image/*" onChange={upload} hidden />
+
+              <Button
+                onClick={() => file.current?.click()}
+                icon={<ImageIcon />}
+                label={t('quicklinks.widget.choose_image')}
+              />
+            </>
+          )}
+        </div>
       </Field>
 
       {(iconType === 'custom_url' || iconType === 'emoji') && (
@@ -206,8 +214,7 @@ export function AddModal<T extends Editable>({
         <Button
           type="primary"
           onClick={submit}
-          icon={<Link2Icon />}
-          label={edit ? t('common.actions.edit') : t('common.actions.add')}
+          label={edit ? t('quicklinks.widget.save') : t('common.actions.add')}
         />
       </div>
     </div>

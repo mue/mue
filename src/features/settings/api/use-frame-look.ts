@@ -12,6 +12,10 @@ export function useFrameLook() {
   return useMemo(() => {
     const app = { theme, palette, accent };
 
-    return { theme: shadeOf(app), colours: themeColours(app) };
+    return {
+      theme: shadeOf(app),
+      colours: themeColours(app),
+      palette: theme === 'custom' ? palette : null,
+    };
   }, [theme, palette, accent]);
 }

@@ -246,21 +246,21 @@
   }
 
   &::-webkit-slider-runnable-track {
-    height: 4px;
+    height: 6px;
     border-radius: 999px;
     background: var(--slider-track);
   }
 
   &::-moz-range-track {
-    height: 4px;
+    height: 6px;
     border-radius: 999px;
     background: var(--slider-track);
   }
 
   &::-webkit-slider-thumb {
     box-sizing: border-box;
-    width: 14px;
-    height: 14px;
+    width: 16px;
+    height: 16px;
     margin-top: -5px;
     appearance: none;
     border: 0;
@@ -278,8 +278,8 @@
 
   &::-moz-range-thumb {
     box-sizing: border-box;
-    width: 14px;
-    height: 14px;
+    width: 16px;
+    height: 16px;
     border: 0;
     border-radius: 50%;
     background: #ffffff;

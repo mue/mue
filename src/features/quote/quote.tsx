@@ -54,7 +54,7 @@ function QuotePreview() {
         <span className={line}>{quote.quote}</span>
       </div>
 
-      {legacy ? <AuthorInfoLegacy quote={quote} /> : <AuthorInfo quote={quote} />}
+      {quote.author && (legacy ? <AuthorInfoLegacy quote={quote} /> : <AuthorInfo quote={quote} />)}
     </div>
   );
 }

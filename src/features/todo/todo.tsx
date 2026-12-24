@@ -1,5 +1,4 @@
-import { cn } from 'cn';
-import { ChevronDownIcon, ListChecksIcon, ListXIcon, PlusIcon } from 'lucide-react';
+import { ListChecksIcon, ListXIcon, PlusIcon } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 
 import { GlassAction } from '@/components/ui/glass-action';
@@ -18,18 +17,17 @@ function TodoCard() {
   const t = useT();
   const zoom = useSetting('todo.zoom');
   const inPopup = useInPopup();
-  const collapsed = useSetting('todo.hideCompleted');
-  const { setSetting } = useSettingActions();
+  const hidden = useSetting('todo.hideCompleted');
   const { active, completed, change, toggle, add, remove, reorder, clearCompleted } = useTodo();
 
   const [draft, setDraft] = useState('');
 
   const empty = active.length + completed.length === 0;
   const remaining = active.filter(({ done }) => !done).length;
-  const shown = collapsed ? [] : completed;
+  const shown = hidden ? [] : completed;
   const addLabel = t('todo.widget.add');
 
-  const order = [...active, '|', ...shown, completed.length > 0]
+  const order = [...active, '|', ...shown]
     .map((row) => (typeof row === 'object' ? row.id : row))
     .join();
 
@@ -67,7 +65,19 @@ function TodoCard() {
     <WidgetCard
       type="todo"
       zoom={inPopup ? 100 : zoom}
-      actions={inPopup && <PopupPin />}
+      actions={
+        (completed.length > 0 || inPopup) && (
+          <>
+            {completed.length > 0 && (
+              <GlassAction label={t('todo.widget.clear_completed')} onClick={clearCompleted}>
+                <ListXIcon />
+              </GlassAction>
+            )}
+
+            {inPopup && <PopupPin />}
+          </>
+        )
+      }
       className="notesContainer todoContainer"
       subtitle={empty ? undefined : t('todo.widget.remaining', { count: remaining })}
     >
@@ -87,34 +97,6 @@ function TodoCard() {
               <ActiveRow key={item.id} {...rowProps(item)} />
             ))}
           </Sortable>
-
-          {completed.length > 0 && (
-            <div data-row="completed" className="group/completed flex items-center pt-1">
-              <button
-                type="button"
-                aria-expanded={!collapsed}
-                onClick={() => setSetting('todo.hideCompleted', !collapsed)}
-                className="flex h-8 flex-1 cursor-pointer items-center gap-1.5 rounded-(--radius-control) border-0 bg-transparent px-2 text-start text-[13px] font-medium text-glass-muted transition-colors duration-150 [font-family:inherit] hover:text-glass-foreground focus-visible:ring-2 focus-visible:ring-glass-foreground"
-              >
-                <ChevronDownIcon
-                  className={cn(
-                    'mx-0.5 text-[14px] transition-transform duration-200 ease-out-expo motion-reduce:transition-none',
-                    collapsed && '-rotate-90 rtl:rotate-90',
-                  )}
-                />
-                {t('todo.widget.completed')}
-                <span className="tabular-nums">{completed.length}</span>
-              </button>
-
-              <GlassAction
-                label={t('todo.widget.clear_completed')}
-                onClick={clearCompleted}
-                className="opacity-0 transition-[color,background-color,opacity] group-focus-within/completed:opacity-100 group-hover/completed:opacity-100 pointer-coarse:opacity-100"
-              >
-                <ListXIcon />
-              </GlassAction>
-            </div>
-          )}
 
           {shown.map((item) => (
             <CompletedRow key={item.id} {...rowProps(item)} />

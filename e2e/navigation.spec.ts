@@ -66,7 +66,7 @@ test('switches settings sections from the sidebar and leaves a page with the bac
 
   await page.locator('.modalTabContent').getByRole('button', { name: 'Refresh' }).first().click();
   await expect(page.getByRole('heading', { name: 'Refresh', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Navigate back' }).click();
+  await page.getByRole('button', { name: 'Back' }).click();
   await expect(page).toHaveURL(/#\/settings\/widgets$/);
 });
 
@@ -184,16 +184,17 @@ test("opens a pack's settings from its page and from the library", async ({ page
   await expect(page.getByRole('heading', { name: 'Live photos' })).toBeVisible();
   await page.getByRole('textbox', { name: 'Access token' }).fill('mine');
 
-  await page.getByRole('button', { name: 'Navigate back' }).click();
+  await page.getByRole('button', { name: 'Back' }).click();
   await expect(page).toHaveURL(/#\/discover\/item\/abc$/);
   await expect(page.frameLocator('iframe').getByRole('button', { name: 'Settings' })).toBeVisible();
   expect(loads).toBe(1);
 
   await page.evaluate(() => (location.hash = '#/library/added'));
-  await page.locator('.modalTabContent').getByRole('button', { name: 'Settings' }).click();
+  await page.getByRole('button', { name: /^More: / }).click();
+  await page.getByRole('menuitem', { name: 'Settings' }).click();
   await expect(page).toHaveURL(/#\/library\/added\/abc$/);
   await expect(page.getByRole('textbox', { name: 'Access token' })).toHaveValue('mine');
-  await page.getByRole('button', { name: 'Navigate back' }).click();
+  await page.getByRole('button', { name: 'Back' }).click();
   await expect(page).toHaveURL(/#\/library\/added$/);
 
   await page.evaluate(() => (location.hash = '#/library/added/gone'));
@@ -210,7 +211,8 @@ test('removes every pack from the library and puts them back', async ({ page }) 
   );
 
   await page.getByRole('switch', { name: 'Fjords' }).click();
-  await page.getByRole('button', { name: 'Remove all' }).click();
+  await page.getByRole('button', { name: 'More', exact: true }).click();
+  await page.getByRole('menuitem', { name: 'Remove all' }).click();
   await expect(page.getByText('No packs yet')).toBeVisible();
   await page.getByRole('button', { name: 'Undo' }).click();
   await expect(page.getByRole('switch', { name: 'Harbours' })).toBeChecked();

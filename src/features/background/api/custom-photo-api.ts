@@ -141,14 +141,3 @@ const loads = (url: string) => {
     image.src = url;
   });
 };
-
-export async function givesPhotos(endpoint: string) {
-  try {
-    const [photo] = await fetchCustomPhotos(endpoint);
-
-    return photo !== undefined && (await loads(urlOf(photo)));
-  } catch (error) {
-    console.error('Could not read the photo API:', error);
-    return false;
-  }
-}

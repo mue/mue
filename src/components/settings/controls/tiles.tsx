@@ -6,15 +6,14 @@ import { useChoice } from '@/components/settings/controls/choice';
 import type { ControlProps } from '@/components/settings/controls/control';
 import { crossFade } from '@/utils/cross-fade';
 
-type Option = { value: string; label: string; hint?: string; preview: ReactNode };
+type Option = { value: string; label: string; preview: ReactNode };
 type Props = Omit<ControlProps<string>, 'disabled'> & {
   label: string;
   options: Option[];
-  large?: boolean;
   blend?: boolean;
 };
 
-export function Tiles({ label, options, large, blend, ...control }: Props) {
+export function Tiles({ label, options, blend, ...control }: Props) {
   const [value, select] = useChoice(control);
   const glide = useGlide();
   const [pressed, setPressed] = useState<string | null>(null);
@@ -37,12 +36,7 @@ export function Tiles({ label, options, large, blend, ...control }: Props) {
     <div
       role="radiogroup"
       aria-label={label}
-      className={cn(
-        'grid gap-3 pb-1.5',
-        large
-          ? 'grid-cols-[repeat(auto-fit,minmax(180px,1fr))] max-md:grid-cols-[repeat(auto-fit,minmax(100px,1fr))]'
-          : 'grid-cols-[repeat(auto-fit,minmax(116px,1fr))]',
-      )}
+      className="grid grid-cols-[repeat(auto-fit,minmax(116px,1fr))] gap-3 pb-1.5"
     >
       {options.map((option) => {
         const selected = value === option.value;
@@ -64,10 +58,9 @@ export function Tiles({ label, options, large, blend, ...control }: Props) {
             <span
               aria-hidden
               className={cn(
-                large ? 'h-32 max-md:h-24' : 'h-24',
-                'relative isolate grid place-items-center overflow-hidden rounded-[10px] bg-muted transition-shadow duration-150',
-                'ring-1 ring-border',
-                !selected && 'group-hover:ring-2 group-hover:ring-input',
+                'relative isolate grid h-24 place-items-center overflow-hidden rounded-[10px] bg-muted ring-1 ring-border transition-shadow duration-150',
+                'after:absolute after:inset-0 after:bg-foreground after:opacity-0 after:transition-opacity after:duration-150 after:content-[""] group-hover:after:opacity-15',
+                !selected && 'group-hover:ring-2 group-hover:ring-foreground/50',
               )}
             >
               {option.preview}
@@ -78,27 +71,14 @@ export function Tiles({ label, options, large, blend, ...control }: Props) {
                 ref={glide}
                 data-glide
                 aria-hidden
-                className={cn(
-                  glideStyles,
-                  large ? 'h-32 max-md:h-24' : 'h-24',
-                  'inset-x-0 top-0 rounded-[10px] ring-2 ring-brand',
-                )}
+                className={cn(glideStyles, 'inset-x-0 top-0 h-24 rounded-[10px] ring-2 ring-brand')}
               />
             )}
 
             <span
-              className={cn(
-                large ? 'text-[16px] leading-tight font-semibold' : 'font-medium',
-                selected || large ? 'text-foreground' : 'text-muted-foreground',
-              )}
+              className={cn('font-medium', selected ? 'text-foreground' : 'text-muted-foreground')}
             >
               {option.label}
-
-              {option.hint && (
-                <span className="mt-1 block text-[13px] font-normal text-muted-foreground">
-                  {option.hint}
-                </span>
-              )}
             </span>
           </label>
         );

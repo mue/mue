@@ -15,11 +15,7 @@ export function KeybindOptions() {
       <Header title={t('settings.keybinds.title')} />
 
       <Group>
-        <SwitchRow
-          name="keybinds.enabled"
-          title={t('settings.keybinds.enabled.title')}
-          description={t('settings.keybinds.enabled.description')}
-        />
+        <SwitchRow name="keybinds.enabled" title={t('settings.keybinds.enabled.title')} />
       </Group>
 
       <PreferencesWrapper setting="keybinds.enabled">

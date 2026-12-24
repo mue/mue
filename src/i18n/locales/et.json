@@ -42,7 +42,6 @@
         },
         "title": "Efektid"
       },
-      "photo_information": "Näita foto teavet",
       "photo_pack": {
         "refresh": "Värskenda"
       },
@@ -50,16 +49,12 @@
       "source": {
         "add_url": "Lisa URL",
         "custom": {
-          "description": "Vali pildid oma arvutist",
           "title": "Kohandatud pildid"
         },
         "drop_to_upload": "Lohista üleslaadimiseks",
         "formats": "Saadaolevad formaadid: {list}",
         "loop_video": "Korda videot",
         "mute_video": "Vaigista video",
-        "photo_api": {
-          "name": "Nimi"
-        },
         "remove": "Eemalda pilt",
         "select": "Või vali",
         "sort": {
@@ -110,8 +105,7 @@
       "reset": "Lähtesta"
     },
     "alt_text": {
-      "location": "Asukoht",
-      "preview": "Eelvaade"
+      "location": "Asukoht"
     },
     "appearance": {
       "font": {
@@ -167,7 +161,6 @@
       },
       "title": "Kuupäev",
       "type": {
-        "description": "Kas kuvada kuupäeva lühikeses või pikas vormis",
         "options": {
           "long": "Pikk",
           "short": "Lühike"
@@ -189,19 +182,11 @@
       "birthday": {
         "age": "Sünnipäeva vanus",
         "date": "Sünnipäeva kuupäev",
-        "description": "Näita sünnipäeva õnnitlust sinu sünnipäeval",
         "title": "Sünnipäev"
       },
       "default_message": "Vaikimisi tervitussõnum",
       "events": {
         "add": "Lisa sündmus",
-        "custom": "Kohandatud sündmused",
-        "description": "Halda Mue sündmusi, nagu sünnipäevad.",
-        "empty": {
-          "description": "Lisa mõned sündmused",
-          "title": "Sündmusi pole"
-        },
-        "enable": "Näita sõnumeid erilistel päevadel",
         "name": "Sündmuse nimi",
         "title": "Sündmused"
       },
@@ -239,7 +224,6 @@
       "added": "Lisatud",
       "check_updates": "Kontrolli uuendusi",
       "empty": {
-        "description": "Lisasid pole installitud",
         "title": "Tühi"
       },
       "no_updates": "Uuendusi pole saadaval",
@@ -275,10 +259,8 @@
   "message": {
     "settings": {
       "add": "Lisa sõnum",
-      "content": "Sõnumi sisu",
       "empty": {
-        "description": "Lisa mõned.",
-        "title": "Sõnumeid pole"
+        "description": "Lisa mõned."
       },
       "messages": "Sõnumid",
       "title": "Sõnum"
@@ -312,9 +294,6 @@
         },
         "title": "Stiil"
       },
-      "styling": {
-        "description": "Kohanda kiirlinkide välimust"
-      },
       "title": "Kiirlingid",
       "tooltip": "Kohtspikker"
     },
@@ -331,12 +310,7 @@
       "add": "Lisa tsitaat",
       "author": "Autor",
       "custom": {
-        "description": "Määra oma kohandatud tsitaadid",
         "title": "Kohandatud tsitaat"
-      },
-      "empty": "Tsitaate pole",
-      "source": {
-        "description": "Vali, kust tsitaate võtta"
       },
       "title": "Tsitaat"
     },
@@ -364,7 +338,6 @@
   },
   "refresh": {
     "settings": {
-      "description": "Vali, mida värskendatakse, kui klõpsad värskendamisnuppu",
       "options": {
         "page": "Leht"
       },
@@ -409,7 +382,6 @@
     },
     "advanced": {
       "custom_css": {
-        "description": "Kohanda Mue stiili kaskaadlaadistiku (CSS) abil.",
         "title": "Kohandatud CSS"
       },
       "customisation": "Kohandamine",
@@ -417,7 +389,6 @@
         "title": "Andmed"
       },
       "offline_mode": {
-        "description": "Kui see on lubatud, keelatakse kõik päringud veebiteenustele.",
         "title": "Võrguühenduseta režiim"
       },
       "preview_data_disabled": {
@@ -428,12 +399,10 @@
         "title": "HOIATUS"
       },
       "tab_name": {
-        "description": "Muuda brauseris kuvatava vahekaardi nime",
         "title": "Vahekaardi nimi"
       },
       "timezone": {
         "automatic": "Automaatne",
-        "description": "Vali loendist ajavöönd arvuti automaatse vaikeväärtuse asemel",
         "title": "Ajavöönd"
       }
     },
@@ -456,7 +425,6 @@
         "title": "Seaded"
       },
       "style": {
-        "description": "Vali kahe stiili vahel: pärand (lubatud enne 7.0 versiooni kasutajatele) ja meie uus moodne kujundus.",
         "options": {
           "legacy": "Pärand",
           "new": "Uus"
@@ -464,7 +432,6 @@
         "title": "Vidina stiil"
       },
       "theme": {
-        "description": "Muuda Mue vidinatee ja modaalakende teemat",
         "options": {
           "auto": "Automaatne",
           "dark": "Tume",
@@ -478,8 +445,7 @@
       "title": "Muudatuste logi"
     },
     "header": {
-      "preview": "Eelvaade",
-      "report_issue": "Teata probleemist"
+      "preview": "Eelvaade"
     },
     "keybinds": {
       "actions": {
@@ -495,9 +461,6 @@
       "button": "Jaga",
       "copy": "Kopeeri link",
       "name": "Nimi"
-    },
-    "use": {
-      "changes": "Muudatused"
     }
   },
   "share": {
@@ -584,12 +547,8 @@
         "atmospheric_pressure": "Õhurõhk",
         "cloudiness": "Pilvisus",
         "humidity": "Niiskus",
-        "max_temp": "Maksimumtemperatuur",
-        "min_temp": "Miinimumtemperatuur",
         "show_description": "Näita kirjeldust",
-        "title": "Lisateave",
         "visibility": "Nähtavus",
-        "weather_description": "Ilma kirjeldus",
         "wind_speed": "Tuule kiirus"
       },
       "location": {
@@ -598,18 +557,9 @@
       "temp_format": {
         "title": "Temperatuuri formaat"
       },
-      "title": "Ilm",
-      "widget_type": {
-        "options": {
-          "basic": "Põhiline",
-          "expanded": "Laiendatud",
-          "standard": "Standardne"
-        },
-        "title": "Vidina tüüp"
-      }
+      "title": "Ilm"
     },
     "widget": {
-      "extra_information": "Lisateave",
       "feels_like": "Tundub nagu {amount}",
       "not_found": "Ei leitud"
     }
@@ -617,9 +567,6 @@
   "welcome": {
     "buttons": {
       "close": "Sulge"
-    },
-    "intro": {
-      "name_placeholder": "Nimi"
     },
     "preview": {
       "continue": "Jätka seadistamist",

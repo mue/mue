@@ -1,11 +1,13 @@
-import { CopyIcon, ShareIcon, StarIcon } from 'lucide-react';
+import { CopyIcon, EyeOffIcon, ShareIcon, StarIcon } from 'lucide-react';
 import { ContextMenu } from 'radix-ui';
 import { useStore } from 'zustand';
 
 import { useT } from '@/lib/i18n';
+import { getSetting } from '@/lib/settings';
 import { setSharedQuote } from '@/lib/ui';
 
 import { KeyHint } from '@/features/keybinds/key-hint';
+import { hideQuote } from '@/features/quote/api/hidden-quotes';
 import { copyQuote, toggleFavouriteQuote } from '@/features/quote/api/quote-actions';
 import { useFollowedQuote } from '@/features/quote/hooks/use-followed-quote';
 import { quoteSlot, quoteState } from '@/features/quote/state';
@@ -41,6 +43,13 @@ export function QuoteMenu() {
         <ShareIcon />
         {t('quote.widget.share')}
       </ContextMenu.Item>
+
+      {getSetting('quote.type', scope) === 'quote_pack' && (
+        <ContextMenu.Item className={menuEntry} onSelect={() => hideQuote(scope)}>
+          <EyeOffIcon />
+          {t('background.widget.exclude.title')}
+        </ContextMenu.Item>
+      )}
 
       <ContextMenu.Separator className={menuSeparator} />
     </>

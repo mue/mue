@@ -14,7 +14,7 @@ type Props = Omit<ControlProps<number>, 'name'> & {
   unit?: string;
 };
 
-const THUMB = 14;
+const THUMB = 16;
 
 const setSliding = (sliding: boolean) => {
   document.documentElement.toggleAttribute('data-sliding', sliding);

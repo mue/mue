@@ -4,13 +4,11 @@
     "critical_error": {
       "copied": "Copied",
       "copy": "Copy details",
-      "details": "Error details",
       "leave_setup": "Go back to before this setup",
       "message": "Reloading usually fixes this, and it won't remove anything.",
       "reload": "Reload",
       "report": "Send report",
       "report_failed": "Couldn't send the report. Check your connection, or copy the details and share them with us.",
-      "reset": "If it keeps happening, you can start again. Save a backup first.",
       "save": "Save backup",
       "saved": "Backup saved",
       "sent": "Report sent",
@@ -55,7 +53,6 @@
         }
       },
       "custom_order": {
-        "description": "In order follows how your images are sorted",
         "options": {
           "random": "Random",
           "sorted": "In order"
@@ -65,7 +62,6 @@
       "day_photos": {
         "afternoon": "Afternoon, from 12:00",
         "all": "All images",
-        "description": "Choose a folder for each part of the day",
         "evening": "Evening, from 18:00",
         "morning": "Morning, from 5:00",
         "night": "Night, from 22:00",
@@ -92,7 +88,6 @@
         "title": "Effects"
       },
       "frequency": {
-        "description": "How often the background changes",
         "title": "Update frequency"
       },
       "hidden": {
@@ -103,7 +98,6 @@
         "category": "Photos in “{category}”",
         "count_one": "{count} hidden",
         "count_other": "{count} hidden",
-        "description": "Photos you choose not to see again are kept here",
         "empty": {
           "description": "Choose \"Don't show again\" on a photo's information to hide it.",
           "title": "No hidden photos"
@@ -117,24 +111,41 @@
         "unnamed": "Photo"
       },
       "installed_packs": "Your photo packs",
-      "map_crosshair": "Use crosshair marker on location map",
+      "map_crosshair": "Crosshair marker",
       "moving": {
-        "description": "The colours drift slowly. It uses a little more battery.",
-        "title": "Moving gradient"
+        "speed": {
+          "options": {
+            "fast": "Fast",
+            "medium": "Medium",
+            "slow": "Slow"
+          },
+          "title": "Speed"
+        },
+        "title": "Animate gradient"
       },
-      "photo_information": "Show photo information",
+      "photo": {
+        "heading": "Title",
+        "layout": {
+          "options": {
+            "card": "Card",
+            "compact": "Compact",
+            "text": "Text"
+          },
+          "title": "Layout"
+        },
+        "show": "Show photo information",
+        "title": "Photo information"
+      },
       "photo_pack": {
         "incomplete": "Fill in {fields} to see photos from this pack.",
         "refresh": "Refresh",
-        "refresh_description": "Fetch a new set with these settings.",
         "refresh_photos": "Refresh photos"
       },
       "show_another": "Show another background",
-      "show_map": "Show location map on photo information if available",
+      "show_map": "Location map",
       "source": {
         "add_url": "Add URL",
         "custom": {
-          "description": "Add images from your computer",
           "manage": "Add, sort and remove your images",
           "title": "Custom images"
         },
@@ -154,16 +165,6 @@
           "error": "Couldn't ask your browser to keep your images",
           "granted": "Your browser will keep your images",
           "tooltip": "Ask your browser to keep your images, even when space is low"
-        },
-        "photo_api": {
-          "add": "Add API",
-          "checking": "Checking…",
-          "description": "An address that gives a photo, or JSON with links to photos. Put any key it needs in the address.",
-          "duplicate": "You already have a pack with this name",
-          "failed": "Couldn't get a photo from this address",
-          "name": "Name",
-          "title": "Add a photo API",
-          "url": "API address"
         },
         "photo_count_one": "{count} photo",
         "photo_count_other": "{count} photos",
@@ -233,8 +234,7 @@
       "location": "Location",
       "menu": {
         "map": "View on map",
-        "next": "Next photo",
-        "settings": "Background settings"
+        "next": "Next photo"
       },
       "no_images": {
         "button": "Add images",
@@ -263,16 +263,11 @@
     "alt_text": {
       "location": "Location",
       "logo": "Logo",
-      "preview": "Preview",
       "screenshot": "Screenshot"
     },
     "appearance": {
       "color": {
         "title": "Text colour"
-      },
-      "css": {
-        "description": "Only changes this widget. It isn't included when you share",
-        "title": "CSS for this widget"
       },
       "font": {
         "family": "Typeface",
@@ -289,7 +284,7 @@
           "extra_light": "Extra light",
           "light": "Light",
           "medium": "Medium",
-          "normal": "Normal",
+          "normal": "Regular",
           "semi_bold": "Semi bold",
           "thin": "Thin",
           "title": "Weight"
@@ -302,16 +297,14 @@
             "none": "None",
             "solid": "Solid"
           },
-          "title": "Background"
+          "title": "Style"
         },
         "blur": "Blur",
         "border": "Border",
         "borderColour": "Border colour",
-        "colour": "Background colour",
-        "custom": {
-          "description": "Use something other than the style in Appearance",
-          "title": "Its own background"
-        },
+        "colour": "Colour",
+        "less": "Fewer options",
+        "more": "More options",
         "opacity": "Opacity",
         "padding": "Space inside",
         "radius": "Rounded corners",
@@ -336,8 +329,7 @@
       }
     },
     "navigation": {
-      "back": "Back",
-      "navigate_back": "Navigate back"
+      "back": "Back"
     },
     "view_mode": {
       "options": {
@@ -369,12 +361,10 @@
         "title": "Style"
       },
       "time": {
-        "description": "Leave empty to count down to the start of the day",
         "title": "Time"
       },
       "title": "Countdown",
       "yearly": {
-        "description": "For birthdays and other yearly events",
         "title": "Repeat every year"
       }
     },
@@ -447,16 +437,15 @@
       },
       "title": "Date",
       "type": {
-        "description": "Whether to display the date in long form or short form",
         "options": {
           "custom": "Custom",
           "long": "Long",
           "short": "Short"
-        }
+        },
+        "title": "Date style"
       },
       "week_number": "Week number",
       "week_start": {
-        "description": "Weeks from Monday follow the ISO standard. For the others, week 1 is the one with 1 January.",
         "title": "Week starts on"
       }
     },
@@ -487,23 +476,18 @@
   "greeting": {
     "settings": {
       "birthday": {
-        "age": "Birthday age",
-        "date": "Birthday date",
-        "description": "Show a Happy Birthday message when it is your birthday",
+        "age": "Show age",
+        "date": "Date",
         "title": "Birthday"
       },
       "default_message": "Default greeting message",
       "events": {
-        "add": "Add event",
-        "custom": "Custom events",
-        "description": "Greetings for birthdays and other special days",
-        "empty": {
-          "description": "Add some events",
-          "title": "No events"
-        },
-        "enable": "Show messages on special days",
-        "name": "Event name",
-        "title": "Events"
+        "add": "Add a day",
+        "day": "Day",
+        "month": "Month",
+        "name": "Greeting",
+        "page": "Birthday and special days",
+        "title": "Special days"
       },
       "messages": {
         "afternoon": "Afternoon",
@@ -529,7 +513,7 @@
     "settings": {
       "about": "Holds other widgets",
       "background": {
-        "colour": "Colour",
+        "colour": "Solid",
         "glass": "Glass",
         "none": "None"
       },
@@ -559,22 +543,20 @@
     },
     "create": "Create an add-on",
     "library": {
+      "add": "Add",
       "added": "Added",
       "check_updates": "Check for updates",
       "empty": {
-        "description": "Add widgets, photos, quotes and setups from the marketplace.",
         "title": "No packs yet"
       },
       "get_some": "Open Discover",
+      "more": "More",
       "no_results": {
-        "description": "Try a pack name or an author.",
         "title": "No packs found"
       },
       "no_updates": "No updates available",
       "recently_updated": "Recently updated",
-      "remove_all": "Remove all packs",
       "remove_all_button": "Remove all",
-      "remove_all_description": "Clears your library. You can undo it straight after.",
       "search": "Search packs or authors",
       "sideload": {
         "errors": {
@@ -602,7 +584,6 @@
       "updated_other": "{count} items updated",
       "updates_failed": "Couldn’t check for updates. Check your connection, then try again.",
       "waiting": {
-        "description": "The new version contacts another site, so Mue asks you first.",
         "review": "Review",
         "title_one": "{count} update to look at",
         "title_other": "{count} updates to look at"
@@ -626,14 +607,11 @@
       "add_failed": "Couldn’t add {name}. Check your connection, then try again.",
       "check_connection": "Check your connection, then try again.",
       "live_photos": "New photos come straight from their source, so there’s nothing to show until you add it.",
-      "looks_failed": "Couldn’t load more looks",
-      "more_looks": "More from the marketplace",
       "no_matches": "Nothing called “{query}”",
       "pack_failed": "Couldn’t load what’s inside",
       "photo_packs": "More photo packs",
       "quote_packs": "More quote packs",
       "search_packs": "Search packs",
-      "themes_failed": "Couldn’t load the themes",
       "title": "From the marketplace"
     },
     "title": "Marketplace",
@@ -654,10 +632,8 @@
     "settings": {
       "about": "Your own words",
       "add": "Add message",
-      "content": "Message content",
       "empty": {
-        "description": "Go ahead and add some.",
-        "title": "No messages"
+        "description": "Go ahead and add some."
       },
       "messages": "Messages",
       "sample": "Be kind to yourself",
@@ -675,7 +651,7 @@
       },
       "count": "Headlines",
       "images": {
-        "description": "Pictures load straight from the news sites, so they can see that you opened a tab",
+        "description": "News sites can see when you open a tab",
         "title": "Show pictures"
       },
       "sample": {
@@ -684,7 +660,7 @@
         "source": "Local news"
       },
       "sources": {
-        "description": "Mue reads feeds through muetab.com, because most news sites only allow that. Which ones you pick is not stored there.",
+        "description": "Loaded through muetab.com, which doesn't store your sources",
         "title": "Sources"
       },
       "title": "News"
@@ -721,17 +697,14 @@
     "settings": {
       "about": "Focus timer",
       "auto_start": {
-        "description": "Start the next break or focus session without pressing start",
         "title": "Carry on automatically"
       },
       "long_break": "Long break",
       "rounds": {
-        "description": "How many before a long break",
-        "title": "Focus sessions"
+        "title": "Focus sessions before a long break"
       },
       "short_break": "Short break",
       "sound": {
-        "description": "When a break or focus session ends",
         "title": "Play a sound"
       },
       "title": "Pomodoro",
@@ -757,13 +730,13 @@
   "quicklinks": {
     "icon_type": {
       "options": {
-        "auto": "Auto-detect",
-        "custom_url": "Custom URL",
+        "auto": "Automatic",
+        "custom_url": "From an address",
         "emoji": "Emoji",
-        "letter": "Letter avatar",
-        "upload": "Upload image"
+        "letter": "Letter",
+        "upload": "My own image"
       },
-      "title": "Icon type"
+      "title": "Icon"
     },
     "settings": {
       "add_link": "Add link",
@@ -773,16 +746,13 @@
         "title": "Links from Apps"
       },
       "appearance": {
-        "description": "Style and layout",
         "title": "Appearance"
       },
       "bookmark_sync": {
         "automatic": {
-          "description": "Keep links up to date with your bookmarks bar",
           "title": "Automatic sync"
         },
         "button": "Sync bookmarks",
-        "description": "Import and sync browser bookmarks",
         "error": "Couldn't sync: {message}",
         "manual": {
           "description": "Sync now, and bring back links you removed",
@@ -795,7 +765,6 @@
         "title": "Bookmark sync"
       },
       "display": {
-        "description": "New tabs and tooltips",
         "title": "Display"
       },
       "empty": "No quick links",
@@ -812,7 +781,6 @@
         "title": "Show groups as"
       },
       "grouping": {
-        "description": "Organise quick links into groups",
         "title": "Groups"
       },
       "layout": {
@@ -830,7 +798,6 @@
       "links": "Links",
       "open_new": "Open in new tab",
       "organisation": {
-        "description": "Organise links into groups",
         "title": "Organisation"
       },
       "show": {
@@ -864,23 +831,22 @@
         },
         "title": "Style"
       },
-      "styling": {
-        "description": "Customise how quick links look"
-      },
+      "styling": {},
       "title": "Quick links",
       "tooltip": "Tooltip"
     },
     "widget": {
       "allow": "Allow Mue to show these links",
+      "choose_image": "Choose image",
       "edit": "Edit link",
       "icon_error": "Enter a full address for the icon",
       "icon_url_placeholder": "https://example.com/icon.png",
       "name": "Name",
-      "name_placeholder": "Enter link name (optional)",
+      "name_placeholder": "Optional",
       "new": "New link",
       "pin": "Pin",
-      "suggested": "Suggested: {name}",
-      "url": "URL",
+      "save": "Save",
+      "url": "Address",
       "url_error": "Enter an address",
       "url_placeholder": "example.com"
     }
@@ -890,13 +856,16 @@
       "add": "Add quote",
       "author": "Author",
       "custom": {
-        "description": "Set your own custom quotes",
-        "title": "Custom quote"
+        "title": "My own quotes"
       },
-      "empty": "No quotes",
       "frequency": {
-        "description": "How often the quote changes",
         "title": "Update frequency"
+      },
+      "hidden": {
+        "count_one": "{count} quote",
+        "count_other": "{count} quotes",
+        "empty": "No hidden quotes",
+        "title": "Hidden quotes"
       },
       "installed_packs": "Your quote packs",
       "no_packs": {
@@ -909,9 +878,7 @@
         "author": "Robert Frost",
         "text": "The best way out is always through."
       },
-      "source": {
-        "description": "Choose where to get quotes from"
-      },
+      "source": {},
       "title": "Quote"
     },
     "widget": {
@@ -949,7 +916,6 @@
   "refresh": {
     "settings": {
       "about": "New photo or quote",
-      "description": "Choose what is refreshed when you click the refresh button",
       "options": {
         "page": "Page"
       },
@@ -968,7 +934,6 @@
       "focus": "Focus on tab open",
       "placeholder": "Text in the box",
       "sums": {
-        "description": "Shows the answer when you type a sum, such as 12 * 4",
         "title": "Work out sums"
       },
       "title": "Search",
@@ -976,8 +941,10 @@
     },
     "widget": {
       "label": "Search",
+      "listening": "Listening…",
       "paste": "Paste",
       "paste_and_search": "Paste and search",
+      "stop": "Stop listening",
       "voice": "Voice search"
     }
   },
@@ -988,13 +955,14 @@
       },
       "copyright": "Copyright {startYear}-{currentYear}",
       "license": "Licensed under the BSD-3-Clause License",
+      "report": "Report an issue",
       "resources_used": {
         "bg_images": "Offline background images"
       },
       "social": {
         "discord": "Discord",
         "email": "Email",
-        "twitter": "X"
+        "twitter": "X (Twitter)"
       },
       "support": {
         "donate": "Donate"
@@ -1013,28 +981,24 @@
     },
     "advanced": {
       "custom_css": {
-        "description": "Style Mue with your own CSS.",
-        "parts": "Names you can use",
+        "parts": "Selectors",
         "title": "Custom CSS"
       },
       "customisation": "Customisation",
       "data": {
         "backup": {
-          "description": "Save your settings, packs and stats to a file, or load them from one. Importing replaces what's here. You can also import a file from Tabliss, Bonjourr or Renewed Tab.",
+          "description": "Importing replaces what's here. Files from Tabliss, Bonjourr and Renewed Tab work too.",
           "title": "Backup"
         },
         "reset": {
-          "description": "Set everything back to how Mue started.",
           "title": "Reset Mue"
         },
         "title": "Data"
       },
       "marketplace_img_proxy": {
-        "description": "Load all marketplace and photo pack pictures through DuckDuckGo, so the sites that host them don't see you.",
-        "title": "Use DuckDuckGo image proxy"
+        "title": "Load images through DuckDuckGo"
       },
       "offline_mode": {
-        "description": "Stops all requests to online services.",
         "title": "Offline mode"
       },
       "preview_data_disabled": {
@@ -1043,29 +1007,15 @@
       },
       "privacy": "Privacy",
       "reset": {
-        "kept": {
-          "sync": "The copy of your settings synced to your browser account",
-          "title": "This stays",
-          "uploads": "Photos you uploaded"
-        },
-        "lost": {
-          "packs": "Installed packs and favourites",
-          "settings": "All your settings",
-          "stats": "Stats and achievements",
-          "title": "This removes",
-          "widgets": "Your widgets and layout, with their notes, todos and links"
-        },
-        "save": "Save backup",
-        "save_first": "A backup lets you bring it all back later.",
-        "saved": "Backup saved to your downloads.",
+        "message": "This removes your settings, widgets, packs and stats. Photos you uploaded stay.",
+        "message_synced": "This removes your settings, widgets, packs and stats. Photos you uploaded stay, and so does the copy synced to your browser account.",
         "title": "Reset Mue?"
       },
       "setup_styles": {
-        "description": "The setup you use changes how widgets look with its own CSS",
         "title": "Styles from a setup"
       },
       "sync": {
-        "description": "Keep your preferences the same in every browser signed in to your account. If settings have already been synced from another device, they replace the ones here. Notes, todos, links and other lists from both are kept.",
+        "description": "Synced settings replace the ones here. Lists such as notes and links are merged.",
         "title": "Sync settings",
         "too_big": {
           "description": "Browsers only sync a small amount of data. This stays safe on this device, but won't appear on your others until it's shorter.",
@@ -1077,12 +1027,10 @@
         }
       },
       "tab_name": {
-        "description": "The name shown on the browser tab.",
         "title": "Tab name"
       },
       "timezone": {
         "automatic": "Automatic",
-        "description": "Set a time zone instead of using your computer's.",
         "title": "Time zone"
       }
     },
@@ -1100,7 +1048,7 @@
         },
         "title": "Accessibility",
         "toast_duration": "Notification time",
-        "widget_zoom": "Widget zoom"
+        "widget_zoom": "Size"
       },
       "cards": "Widget background",
       "fonts": "Fonts",
@@ -1108,21 +1056,17 @@
         "title": "Settings"
       },
       "style": {
-        "description": "Show widgets on cards, or straight on the background",
         "options": {
-          "legacy": "Plain",
-          "new": "Cards"
+          "legacy": "Transparent",
+          "new": "Filled"
         },
-        "title": "Style"
+        "title": "Visual style"
       },
       "theme": {
-        "description": "Used for widgets, settings and windows",
         "gallery": {
           "applied": "{name} applied",
-          "description": "Ready-made colours from the marketplace",
           "title": "Themes"
         },
-        "match_device": "Follows your device",
         "options": {
           "auto": "Auto",
           "custom": "Custom",
@@ -1165,8 +1109,7 @@
       "general": "General"
     },
     "header": {
-      "preview": "Preview",
-      "report_issue": "Report issue"
+      "preview": "Preview"
     },
     "keybinds": {
       "actions": {
@@ -1193,7 +1136,6 @@
       "change": "Change keyboard shortcuts",
       "clash": "Also used for {name}",
       "enabled": {
-        "description": "They only work after you click on the page, and never while you type",
         "title": "Use keyboard shortcuts"
       },
       "quick_links": {
@@ -1202,7 +1144,6 @@
       },
       "recording": "Press keys...",
       "remove": "Remove the key for {name}",
-      "summary": "Keys for search, new backgrounds and more",
       "title": "Keyboard shortcuts",
       "unset": "Not set"
     },
@@ -1219,8 +1160,7 @@
       "no_results_description": "Check the spelling, or add a translation for it.",
       "partial": "{percent} translated. The rest shows in English.",
       "search_placeholder": "Search languages...",
-      "starting": "Just getting started",
-      "starting_description": "Most of Mue will still show in English.",
+      "starting": "Incomplete",
       "suggested": "From your browser",
       "title": "Language"
     }
@@ -1246,12 +1186,11 @@
       },
       "label": "Link",
       "nothing": "There is nothing to add in this link.",
-      "paste": "Paste a link",
       "placeholder": "https://share.muetab.com/#…",
       "title": "Add from a link"
     },
     "ready": {
-      "description": "A whole page with its background and widgets. You see what changes first, and you can go back. Some use free widgets from the marketplace.",
+      "browse": "Browse setups",
       "options": {
         "desk": "Busy desk",
         "midnight": "Midnight",
@@ -1269,40 +1208,28 @@
       "copied": "Copied",
       "copy": "Copy link",
       "copy_failed": "Couldn’t copy it. Select the link and copy it yourself.",
-      "css_partly": "Only the parts that change how widgets look",
-      "css_whole": "All of it",
-      "description": "Anyone with the link can use your layout and look. Nothing you’ve written is included unless you tick it.",
+      "css_partly": "Only the parts that style widgets",
       "include": "Also include",
       "link": "Link",
-      "look_only": "Only the look: colours, fonts and background",
+      "look_only": "Only the look",
       "name": "Name",
-      "name_hint": "People see it when they open the link. You can leave it empty.",
-      "nothing_written": "Anyone with the link can use it. Nothing you’ve written is included.",
-      "own_recipes": "Not included: {names}. You added it from a file, so other people don’t have it.",
+      "own_recipes": "Can't be shared: {names}",
       "preview": "How it looks",
-      "settings_description": "Make a link with your layout and look, and nothing you’ve written.",
       "setup": "Share my setup",
-      "widget": "Share this widget",
-      "widget_description": "Anyone with the link can add this widget. Nothing you’ve written is included unless you tick it."
+      "widget": "Share this widget"
     },
     "shared_setup": "Shared setup",
     "use": {
       "again": "Use",
       "brings": "Comes with",
       "button": "Use this setup",
-      "changes": "Changes",
       "contacts": "Contacts",
       "go_back": "Go back",
-      "hides": "Hides",
-      "kept": "Your notes, links and everything else you’ve written stay. Hidden widgets come back when you add them again.",
       "left_out": "Something was left out, because Mue can’t add it from here.",
       "pack_switch": "Add the packs it uses",
-      "shows": "Shows",
       "styles": {
-        "description": "CSS that only changes how widgets look. You can remove it later",
         "title": "Use its styles"
       },
-      "title": "Use “{name}”?",
       "title_unnamed": "Use this setup?",
       "used": "Now using “{name}”",
       "used_unnamed": "Now using this setup",
@@ -1459,10 +1386,8 @@
         "title": "Digital",
         "zero": "Leading zero"
       },
-      "name_description": "Shown under the clock, such as a city",
       "percentage_complete": "Percentage complete",
       "timezone": {
-        "description": "Show the time somewhere else in the world",
         "same": "Same as Mue"
       },
       "title": "Time",
@@ -1479,7 +1404,6 @@
         "add": "Add a city",
         "cities": "Cities",
         "city_name": "Name for {city}",
-        "description": "Rename a city to anything you like, such as who lives there",
         "empty": "No cities yet",
         "layout": {
           "options": {
@@ -1524,6 +1448,7 @@
     "photo_hidden": "Photo hidden. You can bring it back in the background settings.",
     "quote_copied": "Quote copied",
     "quote_favourited": "Quote favourited. It stays until you unfavourite it.",
+    "quote_hidden": "Quote hidden",
     "quote_pinned": "Unfavourite this quote to see a new one",
     "quote_unfavourited": "Quote unfavourited",
     "region": "Notifications",
@@ -1539,6 +1464,7 @@
   },
   "todo": {
     "settings": {
+      "hide_completed": "Hide completed",
       "sample": {
         "first": "Book the train",
         "second": "Wrap presents",
@@ -1549,7 +1475,6 @@
     "widget": {
       "add": "Add a todo",
       "clear_completed": "Clear completed",
-      "completed": "Completed",
       "done": "Done",
       "empty": "No todos",
       "remaining_one": "{count} left",
@@ -1559,21 +1484,25 @@
   },
   "weather": {
     "settings": {
+      "details": "Details",
       "extra_info": {
-        "atmospheric_pressure": "Atmospheric pressure",
+        "atmospheric_pressure": "Pressure",
         "cloudiness": "Cloudiness",
         "humidity": "Humidity",
-        "max_temp": "Maximum temperature",
-        "min_temp": "Minimum temperature",
-        "show_description": "Show description",
-        "title": "Extra information",
+        "show_description": "Description",
         "visibility": "Visibility",
-        "weather_description": "Weather description",
         "wind_speed": "Wind speed"
       },
       "forecast": {
-        "description": "The weather for the four days after today",
-        "title": "Show the next days"
+        "title": "Forecast"
+      },
+      "layout": {
+        "options": {
+          "card": "Card",
+          "small": "Small",
+          "text": "Text"
+        },
+        "title": "Layout"
       },
       "location": {
         "failed": "Couldn't find your location. Check that your browser allows it.",
@@ -1589,22 +1518,11 @@
           "fahrenheit": "Fahrenheit",
           "kelvin": "Kelvin"
         },
-        "title": "Temperature format"
+        "title": "Units"
       },
-      "title": "Weather",
-      "widget_type": {
-        "options": {
-          "basic": "Basic",
-          "compact": "Compact",
-          "expanded": "Expanded",
-          "sentence": "Sentence",
-          "standard": "Standard"
-        },
-        "title": "Widget type"
-      }
+      "title": "Weather"
     },
     "widget": {
-      "extra_information": "Extra information",
       "feels_like": "Feels like {amount}",
       "fetch_error": "Weather unavailable",
       "not_found": "Not found",
@@ -1624,15 +1542,11 @@
       "skip": "Skip"
     },
     "intro": {
-      "description": "Set up the basics. You can change them later.",
-      "import_description": "Bring your settings from an exported file. Files from Tabliss, Bonjourr and Renewed Tab work too.",
-      "import_title": "Used Mue before?",
+      "import": "Import my settings",
       "name_label": "Your name",
-      "name_placeholder": "Name",
       "title": "Welcome to Mue"
     },
     "look": {
-      "description": "Pick a starting point, then make it yours.",
       "title": "Choose your look"
     },
     "preview": {
@@ -1674,7 +1588,6 @@
   "widgets": {
     "broken": "This widget couldn’t be shown. Remove it, or right-click it to change its settings.",
     "editor": {
-      "all_settings": "All {name} settings",
       "anchor": "Pinned to",
       "anchors": {
         "bottom": "Bottom",
@@ -1697,6 +1610,7 @@
       "height": "Height",
       "in_group": "In {name}",
       "more": "More",
+      "more_settings": "More settings",
       "move": "Move {name}",
       "move_down": "Move down",
       "move_up": "Move up",
@@ -1735,7 +1649,6 @@
       "hover": "Only display on hover",
       "layouts": {
         "applied": "Layout changed",
-        "description": "Choosing one changes which widgets are shown and where. Widgets you added yourself are kept.",
         "options": {
           "clock": "Just the clock",
           "default": "Default",

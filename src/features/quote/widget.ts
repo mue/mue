@@ -21,6 +21,7 @@ export const quoteWidget = defineWidget({
     type: 'content',
     frequency: 'look',
     custom: 'content',
+    exclude: 'private',
     ...appearanceSharing,
   },
   choices: {

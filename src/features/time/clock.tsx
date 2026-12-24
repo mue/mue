@@ -1,13 +1,11 @@
-import { Suspense, lazy } from 'react';
-
 import { useNumberLocale } from '@/hooks/use-number-locale';
 import { useZonedNow } from '@/hooks/use-zoned-now';
 import { useSetting } from '@/lib/settings';
 
+import { AnalogClock } from '@/features/time/components/analog-clock';
+import { SteadyDigits } from '@/features/time/components/steady-digits';
 import { clockParts, clockText, dayPercentage } from '@/features/time/format';
 import { WorldClock } from '@/features/time/world-clock';
-
-const AnalogClock = lazy(() => import('@/features/time/components/analog-clock'));
 
 function ClockFace({ preview }: { preview: boolean }) {
   const enabled = useSetting('time.enabled');
@@ -40,11 +38,7 @@ function ClockFace({ preview }: { preview: boolean }) {
   }
 
   if (type === 'analogue') {
-    return (
-      <Suspense fallback={null}>
-        <AnalogClock now={now} />
-      </Suspense>
-    );
+    return <AnalogClock now={now} />;
   }
 
   const parts = clockParts(now, settings);
@@ -64,21 +58,18 @@ function ClockFace({ preview }: { preview: boolean }) {
           {parts.minute}
         </div>
 
-        <div
-          className="seconds leading-0"
-          style={{
-            color: colours.second,
-            fontSize: `${7 * (zoom / 100)}rem`,
-            margin: `${50 * (zoom / 100)}px`,
-          }}
-        >
-          {parts.second}
-        </div>
+        {settings.seconds && (
+          <div className="seconds" style={{ color: colours.second }}>
+            <SteadyDigits text={parts.second} />
+          </div>
+        )}
       </span>
     );
   }
 
   const percentage = type === 'percentageComplete';
+  const text = percentage ? dayPercentage(now, locale) : clockText(parts);
+  const ticking = settings.seconds && !percentage;
 
   return (
     <span
@@ -86,7 +77,7 @@ function ClockFace({ preview }: { preview: boolean }) {
       className="clock clock-container m-0 cursor-[initial] font-bold select-none animate-in fade-in [animation-duration:1s]"
       style={{ fontSize: `${4 * (zoom / 100)}em`, ['--shadow-shift' as string]: '0.4rem' }}
     >
-      {percentage ? dayPercentage(now, locale) : clockText(parts)}
+      {ticking ? <SteadyDigits text={text} /> : text}
       <span data-part="period" className="ampm text-[0.5em]">
         {percentage ? '' : parts.ampm}
       </span>

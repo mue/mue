@@ -41,7 +41,6 @@
         },
         "title": "Effekte"
       },
-      "photo_information": "Foto-Informationen anzeigen",
       "photo_pack": {
         "refresh": "Neuladen"
       },
@@ -49,7 +48,6 @@
       "source": {
         "add_url": "URL hinzufügen",
         "custom": {
-          "description": "Wählen Sie Bilder von Ihrem lokalen Computer",
           "title": "Eigene Bilder"
         },
         "drop_to_upload": "Zum Hochladen ablegen",
@@ -103,8 +101,7 @@
       "reset": "Zurücksetzen"
     },
     "alt_text": {
-      "location": "Standort",
-      "preview": "Vorschau"
+      "location": "Standort"
     },
     "appearance": {
       "font": {
@@ -151,7 +148,6 @@
       },
       "title": "Datum",
       "type": {
-        "description": "Anzeige des Datums in Lang- oder Kurzform",
         "options": {
           "long": "Lang",
           "short": "Kurz"
@@ -168,7 +164,6 @@
       "birthday": {
         "age": "Alter",
         "date": "Datum",
-        "description": "Zeigen Sie eine Geburtstagsnachricht an, wenn Sie Geburtstag haben",
         "title": "Geburtstag"
       },
       "default_message": "Standard-Begrüßungsnachricht",
@@ -205,7 +200,6 @@
       "added": "Hinzugefügt",
       "check_updates": "Nach Aktualisierungen suchen",
       "empty": {
-        "description": "Gehen Sie zum Marktplatz, um einige hinzuzufügen",
         "title": "Hier ist es leer"
       },
       "no_updates": "Keine Updates verfügbar",
@@ -241,10 +235,8 @@
   "message": {
     "settings": {
       "add": "Mitteilung hinzufügen",
-      "content": "Mitteilungs Inhalt",
       "empty": {
-        "description": "Fügen Sie ruhig etwas hinzu.",
-        "title": "Keine Mitteilungen"
+        "description": "Fügen Sie ruhig etwas hinzu."
       },
       "messages": "Mitteilungen",
       "title": "Mitteilung"
@@ -273,9 +265,6 @@
         },
         "title": "Stil"
       },
-      "styling": {
-        "description": "Aussehen der Schnellzugriffe anpassen"
-      },
       "title": "Schnellzugriff",
       "tooltip": "Kurzinfo"
     },
@@ -290,12 +279,7 @@
       "add": "Zitat hinzufügen",
       "author": "Autor",
       "custom": {
-        "description": "Legen Sie Ihre eigenen Zitate fest",
         "title": "Benutzerdefiniertes Zitat"
-      },
-      "empty": "Keine Zitate",
-      "source": {
-        "description": "Wählen Sie aus, woher die Zitate kommen sollen"
       },
       "title": "Zitat"
     },
@@ -323,7 +307,6 @@
   },
   "refresh": {
     "settings": {
-      "description": "Wählen Sie aus, was aktualisiert werden soll, wenn Sie auf die Schaltfläche \"Aktualisieren\" klicken",
       "options": {
         "page": "Seite"
       },
@@ -368,7 +351,6 @@
     },
     "advanced": {
       "custom_css": {
-        "description": "Passen Sie das Styling von Mue mit Cascading Style Sheets (CSS) an Ihre Bedürfnisse an.",
         "title": "Benutzerdefiniertes CSS"
       },
       "customisation": "Anpassung",
@@ -376,19 +358,16 @@
         "title": "Daten"
       },
       "offline_mode": {
-        "description": "Wenn diese Option aktiviert ist, werden alle Anfragen an Online-Dienste deaktiviert.",
         "title": "Offline Modus"
       },
       "reset": {
         "title": "ACHTUNG"
       },
       "tab_name": {
-        "description": "Ändern Sie den Namen der Tabs, die in Ihrem Browser angezeigt werden",
         "title": "Tab Name"
       },
       "timezone": {
         "automatic": "Automatisch",
-        "description": "Wählen Sie eine Zeitzone aus der Liste anstelle der automatischen Vorgabe Ihres Computers",
         "title": "Zeitzone"
       }
     },
@@ -411,7 +390,6 @@
         "title": "Einstellungen"
       },
       "style": {
-        "description": "Wählen Sie zwischen zwei Stilen: Dem alten (aktiviert für Benutzer vor Version 7.0) und dem modernen Stil.",
         "options": {
           "legacy": "Legendär",
           "new": "Modern"
@@ -419,7 +397,6 @@
         "title": "Widget Stil"
       },
       "theme": {
-        "description": "Ändern Sie das Thema der Mue-Widgets und -Modale",
         "options": {
           "dark": "Dunkel",
           "light": "Hell"
@@ -432,8 +409,7 @@
       "title": "Änderungen"
     },
     "header": {
-      "preview": "Vorschau",
-      "report_issue": "Fehler Melden"
+      "preview": "Vorschau"
     },
     "keybinds": {
       "actions": {
@@ -448,9 +424,6 @@
     "share": {
       "button": "Teilen",
       "copy": "Link kopieren"
-    },
-    "use": {
-      "changes": "Änderungen"
     }
   },
   "share": {
@@ -524,12 +497,8 @@
         "atmospheric_pressure": "Atmosphärischer Druck",
         "cloudiness": "Bewölkungsgrad",
         "humidity": "Luftfeuchtigkeit",
-        "max_temp": "Höchsttemperatur",
-        "min_temp": "Mindesttemperatur",
         "show_description": "Beschreibung anzeigen",
-        "title": "Zusätzliche informationen",
         "visibility": "Sichtbarkeit",
-        "weather_description": "Wetterbeschreibung",
         "wind_speed": "Windgeschwindigkeit"
       },
       "location": {
@@ -538,17 +507,9 @@
       "temp_format": {
         "title": "Temperatur Format"
       },
-      "title": "Wetter",
-      "widget_type": {
-        "options": {
-          "basic": "Allgemein",
-          "expanded": "Erweitert"
-        },
-        "title": "Widget-Typ"
-      }
+      "title": "Wetter"
     },
     "widget": {
-      "extra_information": "Zusätzliche informationen",
       "feels_like": "Bei gefühlten {amount}",
       "not_found": "Nicht gefunden"
     }

@@ -118,8 +118,8 @@ export function discoverPath(href: string, category = 'all', collection?: string
     return `/discover/${CATEGORY_ALIASES[type] ?? type}`;
   }
 
-  if (kind === 'collections') {
-    return '/discover/collections';
+  if (kind === 'collections' || kind === 'themes') {
+    return `/discover/${kind}`;
   }
 
   if (kind === 'collection' && id) {

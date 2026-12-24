@@ -135,7 +135,7 @@ export function TimeOptions({ currentSubSection }: SectionProps) {
           <TypeRow />
 
           {!world && (
-            <Row title={timezone} description={t('time.settings.timezone.description')}>
+            <Row title={timezone}>
               <Dropdown
                 label={timezone}
                 name="time.timezone"
@@ -161,10 +161,7 @@ export function TimeOptions({ currentSubSection }: SectionProps) {
             </Row>
           )}
 
-          <Row
-            title={nameTitle}
-            description={world ? undefined : t('time.settings.name_description')}
-          >
+          <Row title={nameTitle}>
             <Text
               label={nameTitle}
               name="time.name"

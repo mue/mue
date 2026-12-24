@@ -300,7 +300,6 @@ export function CustomSettings() {
 
         <Group
           title={t('background.settings.source.custom.title')}
-          description={t('background.settings.source.custom.description')}
           action={
             <div className="flex gap-2">
               <Button

@@ -71,8 +71,8 @@ test('picks a text colour from the popover and remembers it', async ({ page }) =
 test('names reset, shows it on demand and moves nothing', async ({ page }) => {
   await openWith(page, ready, '#/settings/widgets/time');
 
-  const zoom = page.getByRole('slider', { name: 'Widget zoom' });
-  const reset = page.getByRole('button', { name: 'Reset Widget zoom' });
+  const zoom = page.getByRole('slider', { name: 'Size' });
+  const reset = page.getByRole('button', { name: 'Reset Size' });
 
   await expect(zoom).toBeVisible();
   await settled(page.locator('#modal'));
@@ -85,7 +85,7 @@ test('names reset, shows it on demand and moves nothing', async ({ page }) => {
   expect(await zoom.boundingBox()).toEqual(before);
 
   await reset.hover();
-  await expect(page.getByRole('tooltip', { name: 'Reset Widget zoom' })).toBeVisible();
+  await expect(page.getByRole('tooltip', { name: 'Reset Size' })).toBeVisible();
   await reset.press('Enter');
   await expect(zoom).toHaveValue('100');
   await expect(zoom).toBeFocused();
@@ -103,7 +103,7 @@ test('says what a reset removes and offers a backup', async ({ page }) => {
 
   await dialog.getByRole('button', { name: 'Save backup' }).click();
   await download;
-  await expect(dialog.getByRole('status')).toHaveText('Backup saved to your downloads.');
+  await expect(dialog.getByRole('button', { name: 'Backup saved' })).toBeVisible();
 });
 
 test('explains a crash and lets people start again', async ({ page }) => {
@@ -125,8 +125,8 @@ test('explains a crash and lets people start again', async ({ page }) => {
 
   await page.getByRole('button', { name: 'Save backup' }).click();
   await download;
-  await page.getByText('Error details').click();
-  await expect(page.getByText(/Broken on purpose/)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Backup saved' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Copy details' })).toBeVisible();
   await page.getByRole('button', { name: 'Reset Mue' }).click();
   await expect(page.getByRole('dialog', { name: 'Reset Mue?' })).toBeVisible();
   await page.getByRole('button', { name: 'Cancel' }).click();

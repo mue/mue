@@ -31,7 +31,6 @@ const groups = [
   { title: 'settings.language.all', languages: others.filter(({ started }) => started) },
   {
     title: 'settings.language.starting',
-    description: 'settings.language.starting_description',
     languages: others.filter(({ started }) => !started),
   },
 ] as const;
@@ -220,10 +219,7 @@ export function LanguageOptions() {
           (group) =>
             group.languages.length > 0 && (
               <div key={group.title} className="flex flex-col gap-2.5">
-                <Group
-                  title={t(group.title)}
-                  description={'description' in group && t(group.description)}
-                />
+                <Group title={t(group.title)} />
 
                 <LanguageList label={t(group.title)} languages={group.languages} />
               </div>

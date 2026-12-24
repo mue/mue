@@ -117,6 +117,7 @@ export const KEYBINDS: Record<KeybindAction, Action> = {
         hasPhoto() &&
         getSetting('background.photoInformation') &&
         getSetting('app.widgetStyle') !== 'legacy' &&
+        getSetting('photoInfo.layout') === 'card' &&
         Boolean(shownBackground.getState().data?.photoInfo?.credit)
       );
     },
@@ -128,7 +129,7 @@ export const KEYBINDS: Record<KeybindAction, Action> = {
       const { maximised } = uiStore.getState();
 
       postEvent('feature', maximised ? 'Background unmaximise' : 'Background maximise');
-      setMaximised(!maximised);
+      setMaximised(!maximised, targetWidget('maximise') ?? null);
     },
   },
   newQuote: {

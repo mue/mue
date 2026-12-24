@@ -39,6 +39,8 @@ export function suggestedLanguages(preferred: readonly string[]) {
   return [...new Set(matches)].filter((language) => language !== undefined);
 }
 
+const KNOWN_AS: Record<string, string> = { arz: 'ar-EG', azb: 'az-Arab' };
+
 export function translatedName(code: string, displayLanguage: string) {
   const base = baseOf(code);
   const variants = allLanguages.filter((language) => baseOf(language.code) === base);
@@ -49,7 +51,9 @@ export function translatedName(code: string, displayLanguage: string) {
       fallback: 'none',
     });
 
-    return names.of(variants.length > 1 ? code : base) ?? '';
+    const known = KNOWN_AS[code];
+
+    return names.of(variants.length > 1 ? code : base) ?? (known && names.of(known)) ?? '';
   } catch {
     return '';
   }
