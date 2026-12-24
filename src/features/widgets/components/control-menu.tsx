@@ -1,10 +1,10 @@
 import { EyeOffIcon, LayoutDashboardIcon, SettingsIcon, type LucideIcon } from 'lucide-react';
 import { ContextMenu } from 'radix-ui';
 import { useRef, type ReactNode } from 'react';
-import { toast } from 'sonner';
 import { navigate } from 'wouter/use-hash-location';
 
 import { useT } from '@/lib/i18n';
+import { undoToast } from '@/lib/undo-toast';
 
 import { KeyHint } from '@/features/keybinds/key-hint';
 import type { KeybindAction } from '@/features/keybinds/settings';
@@ -55,9 +55,7 @@ export function ControlMenu({ id, name, settings, setShown, actions, children }:
   const hide = (setVisible: (shown: boolean) => void) => {
     setVisible(false);
 
-    toast(t('toasts.hidden', { name }), {
-      action: { label: t('widgets.editor.undo'), onClick: () => setVisible(true) },
-    });
+    undoToast(t('toasts.hidden', { name }), () => setVisible(true));
   };
 
   return (

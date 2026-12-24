@@ -2,6 +2,7 @@ import { toast } from 'sonner';
 
 import { useT } from '@/lib/i18n';
 import { useSetting, useSettingActions } from '@/lib/settings';
+import { undoToast } from '@/lib/undo-toast';
 import { saveFile } from '@/utils/save-file';
 
 import { postEvent } from '@/features/stats/api/stats';
@@ -27,9 +28,7 @@ export function useNotes() {
   const clear = () => {
     change('');
 
-    toast(t('toasts.notes_cleared'), {
-      action: { label: t('widgets.editor.undo'), onClick: () => change(text) },
-    });
+    undoToast(t('toasts.notes_cleared'), () => change(text));
   };
 
   return { text, change, copy, download, clear };

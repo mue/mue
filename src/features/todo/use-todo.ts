@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { toast } from 'sonner';
 
 import { useT } from '@/lib/i18n';
 import { getSetting, useSetting, useSettingActions, useWidgetScope } from '@/lib/settings';
+import { undoToast } from '@/lib/undo-toast';
 
 import type { TodoItem } from '@/features/todo/settings';
 
@@ -85,9 +85,7 @@ export function useTodo() {
   const clearCompleted = () => {
     save(items.filter(({ done }) => !done));
 
-    toast(t('toasts.todo_cleared'), {
-      action: { label: t('widgets.editor.undo'), onClick: () => save(items) },
-    });
+    undoToast(t('toasts.todo_cleared'), () => save(items));
   };
 
   useEffect(() => {

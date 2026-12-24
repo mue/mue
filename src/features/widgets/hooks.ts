@@ -1,6 +1,5 @@
-import { toast } from 'sonner';
-
 import { useT } from '@/lib/i18n';
+import { undoToast } from '@/lib/undo-toast';
 
 import { addRecipe } from '@/features/custom/api/packs';
 import { postEvent } from '@/features/stats/api/stats';
@@ -48,9 +47,7 @@ export function useWidgetActions() {
 
     postEvent('setting', `${type}.enabled disabled`);
 
-    toast(t('widgets.editor.removed', { name }), {
-      action: { label: t('widgets.editor.undo'), onClick: undo },
-    });
+    undoToast(t('widgets.editor.removed', { name }), undo);
   };
 
   return { add, duplicate, remove };

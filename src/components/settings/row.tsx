@@ -22,6 +22,7 @@ type Props = {
   title: ReactNode;
   description?: ReactNode;
   icon?: ReactNode;
+  picture?: ReactNode;
   reset?: SettingPath | SettingPath[];
   onReset?: () => void;
   onClick?: () => void;
@@ -75,6 +76,7 @@ export function Row({
   title,
   description,
   icon,
+  picture,
   reset,
   onReset,
   onClick,
@@ -121,6 +123,7 @@ export function Row({
       )}
     >
       {icon && <span className={rowIcon}>{icon}</span>}
+      {picture && <span className="flex shrink-0">{picture}</span>}
 
       {stacked ? <div className="flex items-center gap-4">{heading}</div> : heading}
 

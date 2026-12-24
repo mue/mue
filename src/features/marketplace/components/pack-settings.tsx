@@ -189,23 +189,17 @@ function Settings({ pack }: { pack: MarketplaceItem }) {
       <Header title={name} />
 
       <Group>
-        <div className="flex items-center gap-3.5 px-4 py-3">
-          <PackTile item={pack} dimmed={!enabled} />
-
-          <div className="min-w-0 flex-1">
-            <div className="text-[14px] font-medium text-foreground">
-              {t('marketplace.pack_settings.use')}
-            </div>
-
-            <div className="mt-0.5 truncate text-[13px] text-muted-foreground">{about}</div>
-          </div>
-
+        <Row
+          title={t('marketplace.pack_settings.use')}
+          description={about}
+          picture={<PackTile item={pack} dimmed={!enabled} />}
+        >
           <Switch
             label={t('marketplace.pack_settings.use')}
             value={enabled}
             onChange={(next) => void setPackEnabled(pack, next)}
           />
-        </div>
+        </Row>
       </Group>
 
       <Group title={t('app.tabs.settings')}>
