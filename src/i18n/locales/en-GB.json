@@ -1232,6 +1232,10 @@
   },
   "stats": {
     "achievements": {
+      "727": {
+        "description": "Open 727 tabs",
+        "name": "When You See It"
+      },
       "1337": {
         "description": "Open 1337 tabs",
         "name": "MU3T4B"
@@ -1239,10 +1243,6 @@
       "21addons": {
         "description": "Install 21 add-ons",
         "name": "They installed 21 add-ons? Whaaat?"
-      },
-      "727": {
-        "description": "Open 727 tabs",
-        "name": "When You See It"
       },
       "808s": {
         "description": "Open 808 tabs",
