@@ -3,6 +3,7 @@ import {
   ChevronRightIcon,
   KeyboardIcon,
   LayoutDashboardIcon,
+  LayoutGridIcon,
   PlusIcon,
   SettingsIcon,
   Share2Icon,
@@ -17,6 +18,7 @@ import { useT } from '@/lib/i18n';
 import { settingsStore, useSetting } from '@/lib/settings';
 import { setKeybindHelp, setSetupDialog } from '@/lib/ui';
 
+import { NamedIcon } from '@/features/custom/components/recipe-icon';
 import { KeyHint } from '@/features/keybinds/key-hint';
 import { shiftForBrowserMenu } from '@/features/widgets/api/browser-menu';
 import { findWidget } from '@/features/widgets/api/items';
@@ -92,12 +94,24 @@ export function PageMenu({ onAdd, children }: Props) {
                         className={menuEntry}
                         onSelect={() => addToPage(choice)}
                       >
-                        {createElement(choice.icon)}
+                        {choice.recipe ? (
+                          <NamedIcon name={choice.recipeIcon} />
+                        ) : (
+                          createElement(choice.icon)
+                        )}
                         {choice.name ?? t(choice.title)}
                       </ContextMenu.Item>
                     ))}
                   </Fragment>
                 ))}
+
+                <ContextMenu.Item
+                  className={menuEntry}
+                  onSelect={() => navigate('/settings/widgets/add')}
+                >
+                  <LayoutGridIcon />
+                  {t('widgets.settings.more')}
+                </ContextMenu.Item>
               </ContextMenu.SubContent>
             </ContextMenu.Portal>
           </ContextMenu.Sub>

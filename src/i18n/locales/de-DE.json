@@ -242,8 +242,7 @@
           "newest": "Installiert (Neueste)"
         },
         "title": "Sortieren"
-      },
-      "updates_available": "Updates verfügbar {amount}"
+      }
     },
     "offline": {
       "description": "Bitte stellen Sie eine Verbindung zum Internet her",

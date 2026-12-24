@@ -1,4 +1,5 @@
 import { imageSitesOf, newSites, sitesOf, type Problem, type Recipe } from '@mue/widget-kit/recipe';
+import { useQuery } from '@tanstack/react-query';
 import { cn } from 'cn';
 import { EyeIcon, PlusIcon } from 'lucide-react';
 import { useState } from 'react';
@@ -7,8 +8,10 @@ import { navigate } from 'wouter/use-hash-location';
 import { modalFooter, smallModal, subtitleStyle } from '@/components/classes';
 import { Button } from '@/components/ui/button';
 import { ModalHeader } from '@/components/ui/modal-header';
+import { MARKETPLACE_DATA_URL } from '@/config/constants';
 import { useOffline } from '@/hooks/use-offline';
 import { useT } from '@/lib/i18n';
+import { fetchJSON } from '@/lib/query';
 import { undoToast } from '@/lib/undo-toast';
 
 import { Photo } from '@/features/background/components/photo';
@@ -16,6 +19,7 @@ import { addRecipe, countUses, replacePack } from '@/features/custom/api/packs';
 import { ProblemList } from '@/features/custom/components/problems-dialog';
 import { NamedIcon } from '@/features/custom/components/recipe-icon';
 import { RecipeWidget } from '@/features/custom/components/recipe-widget';
+import { SampleWidget, type RecipeSample } from '@/features/custom/components/sample-widget';
 import { install } from '@/features/marketplace/api/install';
 import { removePacks } from '@/features/marketplace/api/uninstall';
 import { getLibrary, packId, packName } from '@/features/marketplace/library';
@@ -34,10 +38,19 @@ type Props = {
   before?: Recipe;
   notes?: Problem[];
   toLibrary?: boolean;
+  onAdded?: (id: string) => void;
   onClose: () => void;
 };
 
-export function WidgetDialog({ pack, recipe, before, notes = [], toLibrary, onClose }: Props) {
+export function WidgetDialog({
+  pack,
+  recipe,
+  before,
+  notes = [],
+  toLibrary,
+  onAdded,
+  onClose,
+}: Props) {
   const t = useT();
   const offline = useOffline();
 
@@ -47,7 +60,22 @@ export function WidgetDialog({ pack, recipe, before, notes = [], toLibrary, onCl
   const added = before ? newSites(before, recipe) : [];
   const quiet = sitesOf(recipe).length === 0;
 
-  const [preview, setPreview] = useState(quiet);
+  const [preview, setPreview] = useState(false);
+
+  const { data: sample } = useQuery({
+    queryKey: ['widget-sample', pack.name],
+    queryFn: ({ signal }) => {
+      return fetchJSON<RecipeSample>(
+        `${MARKETPLACE_DATA_URL}/widget_samples/${encodeURIComponent(pack.name)}.json`,
+        { signal },
+      );
+    },
+    enabled: !quiet && !offline && !pack.sideload,
+    retry: false,
+    staleTime: Infinity,
+  });
+
+  const drawn = !preview && (quiet || sample);
 
   const facts = [
     { label: t('custom.dialog.data'), value: data.join(', ') },
@@ -72,8 +100,12 @@ export function WidgetDialog({ pack, recipe, before, notes = [], toLibrary, onCl
 
     const id = widgetUndo.run(() => addRecipe(packId(pack)));
 
-    findSpace(id);
-    navigate(recipe.options?.length ? editorPath(id) : '/');
+    if (onAdded) {
+      onAdded(id);
+    } else {
+      findSpace(id);
+      navigate(recipe.options?.length ? editorPath(id) : '/');
+    }
 
     undoToast(t('custom.toasts.added', { name }), () => {
       removeWidget(id);
@@ -99,7 +131,11 @@ export function WidgetDialog({ pack, recipe, before, notes = [], toLibrary, onCl
       >
         <Photo />
 
-        {preview ? (
+        {drawn ? (
+          <div inert className="relative max-w-full">
+            <SampleWidget recipe={recipe} title={name} sample={sample} />
+          </div>
+        ) : preview ? (
           <div inert className="relative max-w-full">
             <RecipeWidget recipe={recipe} title={name} options={NO_OPTIONS} />
           </div>

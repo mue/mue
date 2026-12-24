@@ -44,7 +44,7 @@ export function Message({ text, action, plain }: MessageProps) {
   );
 }
 
-function NoPicture({ alt, className }: WidgetImageProps) {
+export function NoPicture({ alt, className }: WidgetImageProps) {
   return (
     <span role="img" aria-label={alt} className={cn(className, 'grid place-items-center')}>
       <ImageOffIcon aria-hidden className="size-6 opacity-60" />

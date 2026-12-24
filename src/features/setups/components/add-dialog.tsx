@@ -8,7 +8,7 @@ import { modalFooter, smallModal, subtitleStyle } from '@/components/classes';
 import { Button } from '@/components/ui/button';
 import { ModalHeader } from '@/components/ui/modal-header';
 import { useLanguage, useT } from '@/lib/i18n';
-import { settingsStore } from '@/lib/settings';
+import { getSetting, settingsStore } from '@/lib/settings';
 import { undoToast } from '@/lib/undo-toast';
 
 import { countUses, replacePack } from '@/features/custom/api/packs';
@@ -25,6 +25,8 @@ import { Facts } from '@/features/setups/components/facts';
 import { SetupPreview } from '@/features/setups/components/setup-preview';
 import { postEvent } from '@/features/stats/api/stats';
 
+const widgetIds = () => getSetting('widgets.items').map(({ id }) => id);
+
 type Props = {
   widgets: SetupWidget[];
   name?: string;
@@ -32,6 +34,7 @@ type Props = {
   dropped?: Dropped[];
   from?: MarketplaceItem;
   updating?: boolean;
+  onAdded?: (id: string) => void;
   onClose: () => void;
 };
 
@@ -42,6 +45,7 @@ export function AddDialog({
   dropped,
   from,
   updating,
+  onAdded,
   onClose,
 }: Props) {
   const t = useT();
@@ -81,10 +85,17 @@ export function AddDialog({
     });
 
     const packs = getLibrary().installed.filter((pack) => !had.has(packId(pack)));
+    const before = new Set(widgetIds());
     const undo = addWidgets(widgets);
 
     onClose();
-    navigate('/');
+
+    if (onAdded) {
+      onAdded(widgetIds().find((id) => !before.has(id)) ?? '');
+    } else {
+      navigate('/');
+    }
+
     postEvent('marketplace', 'Shared widget added');
     undoToast(t('setups.add.added', { count }), () => {
       undo();

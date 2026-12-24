@@ -276,8 +276,7 @@
           "newest": "Quraşdırılmış (Ən Yeni)"
         },
         "title": "Sırala"
-      },
-      "updates_available": "Yeniləmələr mövcuddur {amount}"
+      }
     },
     "offline": {
       "description": "Zəhmət olmasa internetə qoşulun",

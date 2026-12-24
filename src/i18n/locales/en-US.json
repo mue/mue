@@ -18,7 +18,6 @@
           }
         }
       },
-      "explore_all": "Explore All",
       "frequency": {
         "title": "Update Frequency"
       },
@@ -32,7 +31,6 @@
           "title": "Custom Images"
         },
         "delete_selected": "Delete {count} Selected",
-        "get_more": "Get More",
         "quality": {
           "options": {
             "datasaver": "Data Saver",
@@ -57,9 +55,6 @@
           "folder_name": "Folder Name",
           "title": "Tag Images"
         }
-      },
-      "suggested_packs": {
-        "title": "Suggested Photo Packs"
       },
       "type": {
         "options": {
@@ -211,15 +206,10 @@
   },
   "quote": {
     "settings": {
-      "explore_all": "Explore All",
       "frequency": {
         "title": "Update Frequency"
       },
-      "get_more": "Get More",
-      "installed_packs": "Installed Quote Packs",
-      "suggested_packs": {
-        "title": "Suggested Quote Packs"
-      }
+      "installed_packs": "Installed Quote Packs"
     },
     "widget": {
       "info": {

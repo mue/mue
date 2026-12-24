@@ -7,7 +7,14 @@ export type SetupDialog =
   | { kind: 'link'; text?: string }
   | { kind: 'use'; pack: MarketplaceItem; setup?: Setup; dropped?: Dropped[] }
   | { kind: 'add'; widgets: SetupWidget[]; name?: string; dropped?: Dropped[] }
-  | { kind: 'widget'; pack: MarketplaceItem; before?: MarketplaceItem; notes?: Problem[] }
+  | {
+      kind: 'widget';
+      pack: MarketplaceItem;
+      before?: MarketplaceItem;
+      notes?: Problem[];
+      onAdded?: (id: string) => void;
+    }
+  | { kind: 'pack'; item: MarketplaceItem }
   | { kind: 'problems'; name: string; problems: Problem[] }
   | { kind: 'find'; id: string }
   | { kind: 'share'; widget?: string };

@@ -13,7 +13,7 @@ import { SamplePicture } from '@/features/widgets/gallery/widget-picture';
 
 const widgetIds = () => getSetting('widgets.items').map(({ id }) => id);
 
-function addToPage(widgets: SetupWidget[]) {
+export function addToPage(widgets: SetupWidget[]) {
   const before = new Set(widgetIds());
 
   widgetUndo.run(() => addWidgets(widgets));
@@ -42,7 +42,7 @@ function entryFor(item: MarketplaceItem & { items?: unknown }): GalleryEntry[] {
       about: item.description,
       category: 'custom',
       picture: <SamplePicture type={typeOf(first)} settings={completeSettings(first)} />,
-      add: () => addToPage(items),
+      add: (added) => added(addToPage(items)),
     },
   ];
 }

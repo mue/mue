@@ -1,6 +1,6 @@
 import { TabPanel, Tabs } from '@mue/ui/tabs';
 import { MoveIcon } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { navigate } from 'wouter/use-hash-location';
 
 import { stickyPageTabs } from '@/components/classes';
@@ -28,11 +28,10 @@ export function WidgetsSection({
   const t = useT();
   const shown = useShownWidgets();
 
-  const [tab, setTab] = useState<Tab>('page');
-
   const [id, subSection = null] = currentSubSection?.split('/') ?? [];
   const current = shown.find((item) => item.id === id);
-  const missing = Boolean(id) && !current;
+  const tab: Tab = id === 'add' ? 'add' : 'page';
+  const missing = Boolean(id) && !current && tab === 'page';
 
   useEffect(() => {
     if (missing) {
@@ -67,7 +66,9 @@ export function WidgetsSection({
       <Tabs<Tab>
         label={t('widgets.settings.title')}
         value={tab}
-        onChange={setTab}
+        onChange={(next) => {
+          navigate(`/settings/widgets${next === 'add' ? '/add' : ''}`, { replace: true });
+        }}
         className={stickyPageTabs}
         tabs={[
           { value: 'page', label: t('widgets.settings.on_page') },

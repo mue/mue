@@ -257,8 +257,7 @@
           "newest": "Installé (plus récent)"
         },
         "title": "Trier"
-      },
-      "updates_available": "Mises à jour disponibles {amount}"
+      }
     },
     "offline": {
       "description": "Veuillez vous connecter à Internet",

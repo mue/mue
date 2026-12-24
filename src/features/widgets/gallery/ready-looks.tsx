@@ -1,10 +1,20 @@
+import { Skeleton } from '@mue/ui/skeleton';
+import { readSetup, type Setup } from '@mue/widget-kit/setup';
+import { useState } from 'react';
+
 import { Group } from '@/components/settings/group';
+import { Button } from '@/components/ui/button';
+import { useOffline } from '@/hooks/use-offline';
 import { useT } from '@/lib/i18n';
 import { setSetupDialog } from '@/lib/ui';
 
+import { useShelf } from '@/features/marketplace/hooks/use-shelf';
+import { packId, packName } from '@/features/marketplace/library';
 import { loadGoogleFont } from '@/features/settings/api/load';
 import { SetupPreview } from '@/features/setups/components/setup-preview';
 import { READY_NAMES, READY_SETUPS, type ReadyName } from '@/features/setups/ready';
+
+const PLACEHOLDERS = 4;
 
 const showInFont = (label: HTMLElement | null, family: string) => {
   if (label) {
@@ -13,8 +23,67 @@ const showInFont = (label: HTMLElement | null, family: string) => {
   }
 };
 
+type LookProps = { setup: Setup; name: string; author?: string; onOpen: () => void };
+
+function Look({ setup, name, author, onOpen }: LookProps) {
+  const t = useT();
+  const family = setup.look?.widgetFont?.family;
+
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      className="flex min-w-0 cursor-pointer flex-col gap-2 rounded-[10px] border-0 bg-transparent p-2 text-center text-[13px] font-medium text-foreground transition-colors duration-150 [font-family:inherit] hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      <span aria-hidden className="block w-full">
+        <SetupPreview setup={setup} label="" className="rounded-[8px]" />
+      </span>
+
+      <span className="w-full min-w-0">
+        <span
+          ref={(label) => (family && !author ? showInFont(label, family) : undefined)}
+          className="block truncate"
+        >
+          {name}
+        </span>
+
+        {author && (
+          <span className="block truncate text-[12px] font-normal text-muted-foreground">
+            {t('marketplace.by', { author })}
+          </span>
+        )}
+      </span>
+    </button>
+  );
+}
+
+function ShelfLooks() {
+  const { entries, loading } = useShelf('setups');
+
+  if (loading) {
+    return Array.from({ length: PLACEHOLDERS }, (_, index) => (
+      <div key={index} aria-hidden className="flex flex-col items-center gap-2 p-2">
+        <Skeleton className="aspect-[16/10] w-full" />
+        <Skeleton className="h-3.5 w-1/2" />
+      </div>
+    ));
+  }
+
+  return entries.map(({ item }) => (
+    <Look
+      key={packId(item)}
+      setup={readSetup(item.setup).setup}
+      name={packName(item)}
+      author={item.author}
+      onOpen={() => setSetupDialog({ kind: 'use', pack: item })}
+    />
+  ));
+}
+
 export function ReadyLooks() {
   const t = useT();
+  const offline = useOffline();
+  const [more, setMore] = useState(false);
 
   const open = (id: ReadyName) => {
     const name = t(`setups.ready.options.${id}`);
@@ -29,25 +98,28 @@ export function ReadyLooks() {
 
   return (
     <section className="flex flex-col gap-3">
-      <Group title={t('setups.ready.title')} description={t('setups.ready.description')} />
+      <Group
+        title={t('setups.ready.title')}
+        description={t('setups.ready.description')}
+        action={
+          !more &&
+          !offline && (
+            <Button onClick={() => setMore(true)} label={t('marketplace.shelf.more_looks')} />
+          )
+        }
+      />
 
       <div className="-mx-2 grid grid-cols-4 gap-1 max-md:grid-cols-2">
         {READY_NAMES.map((id) => (
-          <button
+          <Look
             key={id}
-            type="button"
-            onClick={() => open(id)}
-            className="flex cursor-pointer flex-col gap-2 rounded-[10px] border-0 bg-transparent p-2 text-center text-[13px] font-medium text-foreground transition-colors duration-150 [font-family:inherit] hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <span aria-hidden className="block">
-              <SetupPreview setup={READY_SETUPS[id]} label="" className="rounded-[8px]" />
-            </span>
-
-            <span ref={(label) => showInFont(label, READY_SETUPS[id].look.widgetFont.family)}>
-              {t(`setups.ready.options.${id}`)}
-            </span>
-          </button>
+            setup={READY_SETUPS[id]}
+            name={t(`setups.ready.options.${id}`)}
+            onOpen={() => open(id)}
+          />
         ))}
+
+        {more && <ShelfLooks />}
       </div>
     </section>
   );

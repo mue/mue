@@ -14,7 +14,8 @@ export type GalleryEntry = {
   about?: string;
   category: (typeof WIDGET_CATEGORIES)[number];
   picture: ReactNode;
-  add: () => string;
+  author?: string;
+  add: (added: (id: string) => void) => void;
 };
 
 export function useBuiltInEntries(): GalleryEntry[] {
@@ -28,6 +29,6 @@ export function useBuiltInEntries(): GalleryEntry[] {
     about: choice.about ? t(choice.about) : choice.description,
     category: choice.category,
     picture: <WidgetPicture {...choice} />,
-    add: () => widgetUndo.run(() => add(choice)),
+    add: (added) => added(widgetUndo.run(() => add(choice))),
   }));
 }

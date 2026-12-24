@@ -1,3 +1,4 @@
+import type { Recipe } from '@mue/widget-kit/recipe';
 import { cn } from 'cn';
 import { Suspense, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 
@@ -7,6 +8,7 @@ import { SampleSettings, WidgetScope } from '@/lib/settings';
 import { findRecipePack } from '@/features/custom/api/packs';
 import { recipeOf } from '@/features/custom/api/recipe';
 import { RecipeIcon } from '@/features/custom/components/recipe-icon';
+import { SampleWidget, type RecipeSample } from '@/features/custom/components/sample-widget';
 import { useLibrary } from '@/features/marketplace/library';
 import { DateWidget } from '@/features/time/date';
 import { WidgetGroup } from '@/features/widgets/components/widget-group';
@@ -16,11 +18,14 @@ import type { WidgetChoice } from '@/features/widgets/widget-types';
 
 const ROOM = { width: 28, height: 24 };
 
-function useScale() {
+const LEAST = 0.5;
+
+function useScale(crop: boolean) {
   const stage = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
 
   const [scale, setScale] = useState(0);
+  const [tall, setTall] = useState(false);
 
   useLayoutEffect(() => {
     const outer = stage.current;
@@ -32,13 +37,12 @@ function useScale() {
 
     const fit = () => {
       if (inner.offsetWidth && inner.offsetHeight) {
-        setScale(
-          Math.min(
-            1,
-            (outer.clientWidth - ROOM.width) / inner.offsetWidth,
-            (outer.clientHeight - ROOM.height) / inner.offsetHeight,
-          ),
-        );
+        const across = (outer.clientWidth - ROOM.width) / inner.offsetWidth;
+        const down = (outer.clientHeight - ROOM.height) / inner.offsetHeight;
+        const cropped = crop && down < LEAST;
+
+        setTall(cropped);
+        setScale(Math.min(1, across, cropped ? LEAST : down));
       }
     };
 
@@ -47,13 +51,15 @@ function useScale() {
     observer.observe(outer);
     observer.observe(inner);
     return () => observer.disconnect();
-  }, []);
+  }, [crop]);
 
-  return { stage, content, scale };
+  return { stage, content, scale, tall };
 }
 
-export function PictureStage({ children }: { children: ReactNode }) {
-  const { stage, content, scale } = useScale();
+type StageProps = { crop?: boolean; children: ReactNode };
+
+export function PictureStage({ crop = false, children }: StageProps) {
+  const { stage, content, scale, tall } = useScale(crop);
 
   return (
     <div
@@ -65,13 +71,18 @@ export function PictureStage({ children }: { children: ReactNode }) {
       <div
         ref={content}
         className={cn(
-          'absolute top-1/2 left-1/2 flex w-max flex-col items-center',
+          'absolute left-1/2 flex w-max origin-top flex-col items-center',
+          tall ? 'top-3' : 'top-1/2 origin-center',
           !scale && 'opacity-0',
         )}
-        style={{ transform: `translate(-50%, -50%) scale(${scale || 1})` }}
+        style={{ transform: `translate(-50%, ${tall ? 0 : -50}%) scale(${scale || 1})` }}
       >
         <Suspense fallback={null}>{children}</Suspense>
       </div>
+
+      {tall && (
+        <span className="absolute inset-x-0 bottom-0 h-8 bg-linear-to-t from-[#2e2e2e] to-transparent" />
+      )}
     </div>
   );
 }
@@ -126,6 +137,18 @@ function RecipePicture({ id }: { id: string }) {
     <Sample type="custom" settings={{ recipe: id }}>
       <Custom preview />
     </Sample>
+  );
+}
+
+type RecipePictureProps = { recipe: Recipe; title: string; sample?: RecipeSample };
+
+export function RecipeSamplePicture(props: RecipePictureProps) {
+  return (
+    <PictureStage crop>
+      <Sample type="custom" settings={{ name: props.title }}>
+        <SampleWidget {...props} />
+      </Sample>
+    </PictureStage>
   );
 }
 

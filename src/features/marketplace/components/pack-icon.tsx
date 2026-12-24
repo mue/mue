@@ -3,8 +3,11 @@ import { cn } from 'cn';
 
 import { NamedIcon } from '@/features/custom/components/recipe-icon';
 import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
+import { smallImage } from '@/features/marketplace/api/small-image';
 import { packName } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
+
+const ICON_WIDTH = 192;
 
 type Props = { item: MarketplaceItem; className?: string; dimmed?: boolean };
 
@@ -27,7 +30,7 @@ export function packArt(item: MarketplaceItem) {
 
   return !item.icon_url && item.icon
     ? { ...art, src: item.icon, image: IconArt }
-    : { ...art, src: item.icon_url && getProxiedImageUrl(item.icon_url) };
+    : { ...art, src: item.icon_url && getProxiedImageUrl(smallImage(item.icon_url, ICON_WIDTH)) };
 }
 
 export function PackTile({ item, className, dimmed }: Props) {

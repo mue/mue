@@ -186,8 +186,7 @@
           "newest": "Terinstal (Terbaru)"
         },
         "title": "Urutkan"
-      },
-      "updates_available": "Terdapat {amount} pembaruan"
+      }
     },
     "offline": {
       "description": "Harap periksa kembali koneksi Anda dan coba lagi nanti",

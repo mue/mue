@@ -1,85 +1,86 @@
-import { CompassIcon } from 'lucide-react';
+import { Skeleton } from '@mue/ui/skeleton';
 import { useState } from 'react';
-import { navigate } from 'wouter/use-hash-location';
 
+import { cardGrid } from '@/components/classes';
+import { SearchInput } from '@/components/settings/controls/search-input';
 import { Group } from '@/components/settings/group';
 import { Button } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
+import { setSetupDialog } from '@/lib/ui';
 
-import { fetchMarketplaceItem } from '@/features/marketplace/api/item';
 import { Items } from '@/features/marketplace/components/items';
-import { useMarketplaceInstall } from '@/features/marketplace/hooks/use-marketplace-install';
+import { useAddPack } from '@/features/marketplace/hooks/use-add-pack';
 import { useSuggestedPacks } from '@/features/marketplace/hooks/use-suggested-packs';
-import type { MarketplaceItem } from '@/features/marketplace/types';
+import { packName } from '@/features/marketplace/library';
 
-type Props = { category: 'quote_packs' | 'photo_packs'; limit?: number; minToShow?: number };
+const FEW = 4;
 
-export function SuggestedPacks({ category, limit = 4, minToShow = 2 }: Props) {
+function Placeholders() {
+  return (
+    <div aria-hidden className={cardGrid}>
+      {Array.from({ length: FEW }, (_, index) => (
+        <div key={index} className="overflow-hidden rounded-[12px] ring-1 ring-border">
+          <Skeleton className="aspect-[4/3] rounded-none" />
+
+          <div className="flex flex-col gap-2 p-4">
+            <Skeleton className="h-4 w-3/4" />
+            <Skeleton className="h-3.5 w-1/2" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function SuggestedPacks({ category }: { category: 'quote_packs' | 'photo_packs' }) {
   const t = useT();
-  const suggestions = useSuggestedPacks(category, limit, minToShow);
-  const { installItem } = useMarketplaceInstall();
+  const addPack = useAddPack();
 
-  const [installing, setInstalling] = useState<Set<string>>(new Set());
+  const [all, setAll] = useState(false);
+  const [query, setQuery] = useState('');
 
-  if (!suggestions?.length) {
+  const { packs, loading } = useSuggestedPacks(category, all);
+
+  if (!packs.length && !loading) {
     return null;
   }
 
-  const quotes = category === 'quote_packs';
+  const needle = query.trim().toLowerCase();
 
-  const install = async (item: MarketplaceItem) => {
-    const id = item.id || item.name;
-
-    if (installing.has(id)) {
-      return;
-    }
-
-    setInstalling((current) => new Set(current).add(id));
-
-    try {
-      const data = await fetchMarketplaceItem(id);
-
-      installItem(data.type, data);
-    } catch (error) {
-      console.error('Failed to fetch full item details, installing with trending data:', error);
-      installItem(item.type, item);
-    } finally {
-      setInstalling((current) => {
-        const next = new Set(current);
-
-        next.delete(id);
-        return next;
-      });
-    }
-  };
+  const found = packs.filter((item) => {
+    return [packName(item), item.author].join(' ').toLowerCase().includes(needle);
+  });
 
   return (
     <>
       <Group
-        title={
-          quotes
-            ? t('quote.settings.suggested_packs.title')
-            : t('background.settings.suggested_packs.title')
-        }
-        description={
-          quotes
-            ? t('quote.settings.suggested_packs.description')
-            : t('background.settings.suggested_packs.description')
-        }
+        title={t(`marketplace.shelf.${category}`)}
+        description={t('marketplace.shelf.title')}
         action={
-          <Button
-            onClick={() => navigate(`/discover/${category}`)}
-            icon={<CompassIcon />}
-            label={quotes ? t('quote.settings.explore_all') : t('background.settings.explore_all')}
-          />
+          !all &&
+          packs.length > FEW && (
+            <Button onClick={() => setAll(true)} label={t('marketplace.shelf.show_all')} />
+          )
         }
       />
 
-      <Items
-        items={suggestions}
-        onOpen={(item) => navigate(`/discover/item/${item.id || item.name}`)}
-        onInstall={install}
-      />
+      {all && (
+        <SearchInput
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder={t('marketplace.shelf.search_packs')}
+        />
+      )}
+
+      {loading ? (
+        <Placeholders />
+      ) : (
+        <Items
+          items={all ? found : packs.slice(0, FEW)}
+          onOpen={(item) => setSetupDialog({ kind: 'pack', item })}
+          onInstall={addPack}
+        />
+      )}
     </>
   );
 }

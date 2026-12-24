@@ -38,7 +38,7 @@ const sameWidget = (a: MarketplaceItem, b: MarketplaceItem) => {
   return JSON.stringify(itemFields(a)) === JSON.stringify(itemFields(b));
 };
 
-const contactsOf = (pack: MarketplaceItem) => {
+export const contactsOf = (pack: MarketplaceItem) => {
   const recipe = recipeOf(pack);
 
   if (recipe) {

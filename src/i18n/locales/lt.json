@@ -278,8 +278,7 @@
           "newest": "Įdiegta (Naujausi)"
         },
         "title": "Rūšiuoti"
-      },
-      "updates_available": "Yra atnaujinimų: {amount}"
+      }
     },
     "offline": {
       "description": "Prisijunkite prie interneto",

@@ -60,7 +60,11 @@ function Settings({ section, subSection }: Props) {
   const Section = subPages[path] ?? sections[section] ?? WidgetsSection;
 
   return (
-    <Page key={section} path={subSection} className={path === 'about/changelog' ? fullPage : page}>
+    <Page
+      key={section}
+      path={path === 'widgets/add' ? null : subSection}
+      className={path === 'about/changelog' ? fullPage : page}
+    >
       <Section
         currentSubSection={subSection}
         onSubSectionChange={openSubSection}

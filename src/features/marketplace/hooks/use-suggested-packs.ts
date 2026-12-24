@@ -1,40 +1,46 @@
 import { useQuery } from '@tanstack/react-query';
 
 import { API_URL } from '@/config/constants';
+import { useOffline } from '@/hooks/use-offline';
 import { useLanguage } from '@/lib/i18n';
 import { fetchJSON } from '@/lib/query';
-import { useSetting } from '@/lib/settings';
 
 import { useInstalled } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 
 const POOL = 50;
+const HOUR = 60 * 60 * 1000;
+const NOTHING: MarketplaceItem[] = [];
 
-export function useSuggestedPacks(category: string, limit = 4, minToShow = 2) {
-  const offline = useSetting('app.offlineMode');
-  const installed = useInstalled();
-  const language = useLanguage().split('-')[0];
-  const { data: trending } = useQuery({
-    queryKey: ['marketplace', 'trending', category],
+function usePackList(path: string, enabled: boolean) {
+  const { data, isPending } = useQuery({
+    queryKey: ['marketplace', 'packs', path],
     queryFn: ({ signal }) =>
-      fetchJSON<{ data?: MarketplaceItem[] }>(
-        `${API_URL}/marketplace/trending?limit=${POOL}&category=${category}`,
-        { signal },
-      ).then((response) => response.data ?? []),
-    staleTime: 60 * 60 * 1000,
-    enabled: !offline,
+      fetchJSON<{ data?: MarketplaceItem[] }>(`${API_URL}/marketplace/${path}`, { signal }).then(
+        (response) => response.data ?? [],
+      ),
+    staleTime: HOUR,
+    enabled,
   });
 
-  if (!trending) {
-    return null;
-  }
+  return { packs: data ?? NOTHING, loading: enabled && isPending };
+}
+
+export function useSuggestedPacks(category: 'quote_packs' | 'photo_packs', all: boolean) {
+  const offline = useOffline();
+  const installed = useInstalled();
+  const language = useLanguage().split('-')[0];
+
+  const popular = usePackList(`trending?limit=${POOL}&category=${category}`, !offline);
+  const every = usePackList(`items/${category}`, !offline && all);
 
   const ids = new Set(installed.map((item) => item.id));
   const inLanguage = (item: MarketplaceItem) => Number(item.language === language);
 
-  const available = trending
+  const packs = [...popular.packs, ...every.packs]
+    .filter((item, index, list) => list.findIndex(({ id }) => id === item.id) === index)
     .filter((item) => !ids.has(item.id))
     .toSorted((a, b) => inLanguage(b) - inLanguage(a));
 
-  return available.length >= minToShow ? available.slice(0, limit) : null;
+  return { packs: offline ? NOTHING : packs, loading: popular.loading };
 }

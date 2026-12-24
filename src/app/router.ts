@@ -145,12 +145,16 @@ export function discoverPath(href: string, category = 'all', collection?: string
 
 export const packSettingsPath = (path: string) => `${path}/${PACK_SETTINGS}`;
 
+export const isTab = (link: DeepLink) => {
+  return link?.section === 'widgets' && link.subSection === 'add';
+};
+
 export function parentPath(link: DeepLink) {
   if (link?.tab === TAB_TYPES.LIBRARY && link.subSection) {
     return `/library/${link.section}`;
   }
 
-  if (link?.tab === TAB_TYPES.SETTINGS && link.subSection) {
+  if (link?.tab === TAB_TYPES.SETTINGS && link.subSection && !isTab(link)) {
     return ['/settings', link.section, ...link.subSection.split('/').slice(0, -1)].join('/');
   }
 

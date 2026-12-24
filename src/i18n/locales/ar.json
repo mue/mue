@@ -280,8 +280,7 @@
           "newest": "المثبتة (الأحدث)"
         },
         "title": "ترتيب"
-      },
-      "updates_available": "تحديثات متاحة {amount}"
+      }
     },
     "offline": {
       "description": "يرجى الاتصال بالإنترنت",

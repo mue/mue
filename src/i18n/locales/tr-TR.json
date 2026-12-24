@@ -277,8 +277,7 @@
           "newest": "Kurulanlar (En Yeni)"
         },
         "title": "Sırala"
-      },
-      "updates_available": "Güncellemeler mevcut {amount}"
+      }
     },
     "offline": {
       "description": "Lütfen internete bağlanın",

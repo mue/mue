@@ -278,8 +278,7 @@
           "newest": "Instalēts (Jaunākais)"
         },
         "title": "Kārtot"
-      },
-      "updates_available": "Pieejami atjauninājumi {amount}"
+      }
     },
     "offline": {
       "description": "Lūdzu, izveidojiet savienojumu ar internetu",

@@ -1,11 +1,12 @@
 import { Skeleton } from '@mue/ui/skeleton';
 import { useQuery } from '@tanstack/react-query';
 import { cn } from 'cn';
-import { WifiOffIcon } from 'lucide-react';
+import { CircleAlertIcon, WifiOffIcon } from 'lucide-react';
 
 import { emptyItems } from '@/components/classes';
 import { Group } from '@/components/settings/group';
 import { Header } from '@/components/settings/header';
+import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { THEMES_URL } from '@/config/constants';
 import { useOffline } from '@/hooks/use-offline';
@@ -61,6 +62,7 @@ export function ThemeList() {
     data: themes = [],
     isError,
     isPending,
+    refetch,
   } = useQuery({
     queryKey: ['themes'],
     queryFn: ({ signal }) => fetchThemes(signal),
@@ -74,7 +76,20 @@ export function ThemeList() {
     updateSetting('app', (app) => ({ ...app, theme: 'custom' as const, palette: next }));
   };
 
-  if (offline || isError) {
+  if (isError && !offline) {
+    return (
+      <EmptyState
+        className={emptyItems}
+        icon={<CircleAlertIcon />}
+        title={t('marketplace.shelf.failed')}
+        description={t('marketplace.shelf.failed_description')}
+      >
+        <Button onClick={() => void refetch()} label={t('news.widget.try_again')} />
+      </EmptyState>
+    );
+  }
+
+  if (offline) {
     return (
       <EmptyState
         className={emptyItems}

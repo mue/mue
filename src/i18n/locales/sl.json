@@ -278,8 +278,7 @@
           "newest": "Nameščeno (najnovejše)"
         },
         "title": "Razvrsti"
-      },
-      "updates_available": "Posodobitve na voljo {amount}"
+      }
     },
     "offline": {
       "description": "Prosimo, povežite se z internetom",

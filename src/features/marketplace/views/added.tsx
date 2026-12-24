@@ -35,8 +35,8 @@ import { undoToast } from '@/lib/undo-toast';
 import { countUses } from '@/features/custom/api/packs';
 import { install } from '@/features/marketplace/api/install';
 import { installedToast } from '@/features/marketplace/api/installed-toast';
-import { fetchMarketplaceItem } from '@/features/marketplace/api/item';
 import { removePacks, uninstallWithUndo } from '@/features/marketplace/api/uninstall';
+import { updatePacks } from '@/features/marketplace/api/update-packs';
 import { Items } from '@/features/marketplace/components/items';
 import { SideloadFailedModal } from '@/features/marketplace/components/sideload-failed-modal';
 import { packId, packName, useInstalled } from '@/features/marketplace/library';
@@ -182,36 +182,10 @@ export function Added() {
   };
 
   const checkUpdates = async () => {
-    const results = await Promise.all(
-      installed
-        .filter((item) => item.id && !item.sideload)
-        .map(async (item) => {
-          try {
-            const latest = await fetchMarketplaceItem(item.id!);
-
-            if (latest.version === item.version) {
-              return false;
-            }
-
-            if (item.type === 'widget') {
-              const { receiveWidget } = await import('@/features/custom/api/receive');
-
-              receiveWidget(latest);
-            }
-
-            return true;
-          } catch {
-            return false;
-          }
-        }),
-    );
-
-    const updates = results.filter(Boolean).length;
+    const count = await updatePacks();
 
     toast(
-      updates > 0
-        ? t('marketplace.library.updates_available', { amount: updates })
-        : t('marketplace.library.no_updates'),
+      count ? t('marketplace.library.updated', { count }) : t('marketplace.library.no_updates'),
     );
   };
 

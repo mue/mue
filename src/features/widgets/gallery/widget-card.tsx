@@ -10,7 +10,7 @@ import { useShownWidgets } from '@/features/widgets/api/items';
 import { editorPath } from '@/features/widgets/editor/route';
 import type { GalleryEntry } from '@/features/widgets/gallery/entries';
 
-export function GalleryCard({ name, about, picture, add }: GalleryEntry) {
+export function GalleryCard({ name, about, author, picture, add }: GalleryEntry) {
   const t = useT();
   const shown = useShownWidgets();
 
@@ -45,7 +45,13 @@ export function GalleryCard({ name, about, picture, add }: GalleryEntry) {
                 </button>
               </span>
             ) : (
-              about && <span className="block truncate">{about}</span>
+              <>
+                {about && <span className="block truncate">{about}</span>}
+
+                {author && (
+                  <span className="block truncate">{t('marketplace.by', { author })}</span>
+                )}
+              </>
             )}
           </div>
         </div>
@@ -54,7 +60,7 @@ export function GalleryCard({ name, about, picture, add }: GalleryEntry) {
           type="icon"
           icon={<PlusIcon />}
           tooltipTitle={t('widgets.settings.add_name', { name })}
-          onClick={() => setAdded(add())}
+          onClick={() => add(setAdded)}
         />
       </div>
     </li>

@@ -1,6 +1,5 @@
 import { cn } from 'cn';
-import { CompassIcon, PlusIcon, QuoteIcon, Trash2Icon } from 'lucide-react';
-import { toast } from 'sonner';
+import { PlusIcon, QuoteIcon, Trash2Icon } from 'lucide-react';
 import { navigate } from 'wouter/use-hash-location';
 
 import { field } from '@/components/classes';
@@ -99,33 +98,25 @@ function QuotePacks() {
   const totalQuotes = quotePacks.reduce((total, pack) => total + (pack.quotes?.length || 0), 0);
 
   const removePack = (pack: MarketplaceItem) => {
-    if (quotePacks.length === 1) {
-      toast(t('toasts.last_quote_pack'));
-      return;
-    }
-
     uninstallWithUndo(pack);
     postEvent('marketplace-item', `${pack.name} uninstalled`);
     postEvent('marketplace', 'Uninstall');
   };
-
-  if (quotePacks.length === 0) {
-    return null;
-  }
 
   return (
     <>
       <Group
         title={t('quote.settings.installed_packs')}
         description={`${t('background.settings.source.pack_count', { count: quotePacks.length })} • ${t('quote.settings.quote_count', { count: totalQuotes })}`}
-        action={
-          <Button
-            onClick={() => navigate('/discover/quote_packs')}
-            icon={<CompassIcon />}
-            label={t('quote.settings.get_more')}
+      >
+        {quotePacks.length === 0 && (
+          <EmptyState
+            icon={<QuoteIcon />}
+            title={t('quote.settings.no_packs.title')}
+            description={t('quote.settings.no_packs.description')}
           />
-        }
-      />
+        )}
+      </Group>
 
       <Items
         items={quotePacks}

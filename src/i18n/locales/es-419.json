@@ -215,8 +215,7 @@
           "newest": "Instalados (Nuevos)"
         },
         "title": "Ordenar"
-      },
-      "updates_available": "Actualizaciones disponibles {amount}"
+      }
     },
     "offline": {
       "description": "Por favor conéctate a Internet",

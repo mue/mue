@@ -92,7 +92,6 @@ export function BackgroundOptions({
             photoCount={photoCount()}
             onUninstall={removePack}
             onSettings={(pack) => navigate(packPath('/settings/background/source', packId(pack)))}
-            onGetMore={() => navigate('/discover/photo_packs')}
             onOpen={(pack) => {
               navigate(`/discover/item/${pack.id || pack.name}`);
               postEvent('marketplace', 'ItemPage viewed');

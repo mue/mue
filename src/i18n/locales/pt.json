@@ -266,8 +266,7 @@
           "newest": "Instalado (mais recente)"
         },
         "title": "Organizar"
-      },
-      "updates_available": "Atualizações disponíveis {amount}"
+      }
     },
     "offline": {
       "description": "Conecte-se à Internet",

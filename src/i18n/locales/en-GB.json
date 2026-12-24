@@ -91,7 +91,6 @@
         },
         "title": "Effects"
       },
-      "explore_all": "Explore all",
       "frequency": {
         "description": "How often the background changes",
         "title": "Update frequency"
@@ -157,7 +156,6 @@
         "disabled": "Disabled",
         "drop_to_upload": "Drop to upload",
         "formats": "Available formats: {list}",
-        "get_more": "Get more",
         "image_count_one": "{count} image",
         "image_count_other": "{count} images",
         "image_url": "Image URL",
@@ -224,10 +222,6 @@
         "unnamed": "Unnamed",
         "upload": "Upload",
         "uploading": "Uploading {current} of {total}..."
-      },
-      "suggested_packs": {
-        "description": "Trending packs you might like",
-        "title": "Suggested photo packs"
       },
       "texture": {
         "amount": "Strength",
@@ -632,7 +626,8 @@
         },
         "title": "Sort"
       },
-      "updates_available": "Updates available {amount}"
+      "updated_one": "{count} item updated",
+      "updated_other": "{count} items updated"
     },
     "live": "Live feed",
     "offline": {
@@ -647,6 +642,16 @@
       },
       "title": "Pack settings",
       "use": "Show photos from this pack"
+    },
+    "shelf": {
+      "failed": "Couldn’t load this",
+      "failed_description": "Check your connection, or try again in a moment.",
+      "more_looks": "More from the marketplace",
+      "photo_packs": "More photo packs",
+      "quote_packs": "More quote packs",
+      "search_packs": "Search packs",
+      "show_all": "Show all",
+      "title": "From the marketplace"
     },
     "title": "Marketplace",
     "types": {
@@ -923,13 +928,15 @@
         "title": "Custom quote"
       },
       "empty": "No quotes",
-      "explore_all": "Explore all",
       "frequency": {
         "description": "How often the quote changes",
         "title": "Update frequency"
       },
-      "get_more": "Get more",
       "installed_packs": "Your quote packs",
+      "no_packs": {
+        "description": "Add one from below, or write your own quotes.",
+        "title": "No quote packs"
+      },
       "quote_count_one": "{count} quote",
       "quote_count_other": "{count} quotes",
       "sample": {
@@ -938,10 +945,6 @@
       },
       "source": {
         "description": "Choose where to get quotes from"
-      },
-      "suggested_packs": {
-        "description": "Trending packs you might like",
-        "title": "Suggested quote packs"
       },
       "title": "Quote"
     },
@@ -1555,7 +1558,6 @@
     "imported_from_some_other": "Imported from {name}, except {count} widgets that Mue doesn't have",
     "installed": "Added to Mue",
     "installed_next_tab": "Added to Mue. You'll see it the next time you open a tab.",
-    "last_quote_pack": "Cannot remove the only remaining quote pack",
     "link_copied": "Link copied",
     "no_storage": "Not enough storage",
     "notes_cleared": "Notes cleared",
@@ -1758,7 +1760,6 @@
       "add": "Add a widget",
       "add_name": "Add {name}",
       "added": "Added",
-      "discover": "More in Discover",
       "duplicate": "Duplicate",
       "edit_page": "Edit on the page",
       "empty": {
@@ -1788,9 +1789,11 @@
         "title": "Start from a layout",
         "was_reset": "Layout reset"
       },
+      "more": "More widgets…",
       "more_chips": "{count} more",
       "on_page": "On your page",
       "rename": "Rename",
+      "search": "Search widgets",
       "show": "Go to it",
       "title": "Widgets"
     }

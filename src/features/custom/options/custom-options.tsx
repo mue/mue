@@ -1,4 +1,5 @@
 import { readOptions, sitesOf, type Recipe } from '@mue/widget-kit/recipe';
+import { navigate } from 'wouter/use-hash-location';
 
 import { Segmented } from '@/components/settings/controls/segmented';
 import { Text } from '@/components/settings/controls/text';
@@ -12,7 +13,7 @@ import { useSetting, useSettingActions } from '@/lib/settings';
 import { findRecipePack } from '@/features/custom/api/packs';
 import { recipeOf } from '@/features/custom/api/recipe';
 import { OptionRow } from '@/features/custom/components/option-row';
-import { packName, useLibrary } from '@/features/marketplace/library';
+import { packId, packName, useLibrary } from '@/features/marketplace/library';
 import { WidgetHeader } from '@/features/widgets/options/widget-header';
 
 function useRecipePack() {
@@ -100,6 +101,7 @@ export function CustomOptions() {
         <Group>
           <Row
             title={t('custom.settings.about')}
+            onClick={pack.sideload ? undefined : () => navigate(`/discover/item/${packId(pack)}`)}
             description={[
               pack.author && t('marketplace.by', { author: pack.author }),
               sites.length

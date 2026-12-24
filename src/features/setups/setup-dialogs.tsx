@@ -8,6 +8,7 @@ import { closeSetupDialog as close, uiStore } from '@/lib/ui';
 import { FindDialog } from '@/features/custom/components/find-dialog';
 import { ProblemsDialog } from '@/features/custom/components/problems-dialog';
 import { WidgetPackDialog } from '@/features/custom/components/widget-pack-dialog';
+import { PackDialog } from '@/features/marketplace/components/pack-dialog';
 import { AddDialog } from '@/features/setups/components/add-dialog';
 import { LinkDialog, readLink } from '@/features/setups/components/link-dialog';
 import { ShareDialog } from '@/features/setups/components/share-dialog';
@@ -33,6 +34,8 @@ function Content({ dialog }: { dialog: SetupDialog }) {
       return <AddDialog {...dialog} onClose={close} />;
     case 'widget':
       return <WidgetPackDialog {...dialog} onClose={close} />;
+    case 'pack':
+      return <PackDialog item={dialog.item} onClose={close} />;
     case 'problems':
       return <ProblemsDialog {...dialog} onClose={close} />;
     case 'find':
@@ -47,6 +50,7 @@ const titles = {
   use: 'setups.use.button',
   add: 'setups.add.button',
   widget: 'setups.add.button',
+  pack: 'common.actions.add',
   problems: 'custom.problems.title_unnamed',
   find: 'custom.settings.title',
   share: 'setups.share.button',

@@ -1,4 +1,4 @@
-import { CompassIcon, PlugIcon } from 'lucide-react';
+import { PlugIcon } from 'lucide-react';
 import { useState } from 'react';
 
 import { Group } from '@/components/settings/group';
@@ -16,18 +16,10 @@ type Props = {
   photoCount: number;
   onUninstall: (pack: MarketplaceItem) => void;
   onSettings: (pack: MarketplaceItem) => void;
-  onGetMore: () => void;
   onOpen: (pack: MarketplaceItem) => void;
 };
 
-export function SourceSection({
-  packs,
-  photoCount,
-  onUninstall,
-  onSettings,
-  onGetMore,
-  onOpen,
-}: Props) {
+export function SourceSection({ packs, photoCount, onUninstall, onSettings, onOpen }: Props) {
   const t = useT();
 
   const [adding, setAdding] = useState(false);
@@ -38,19 +30,11 @@ export function SourceSection({
         title={t('background.settings.installed_packs')}
         description={`${t('background.settings.source.pack_count', { count: packs.length })} • ${t('background.settings.source.photo_count', { count: photoCount })}`}
         action={
-          <div className="flex gap-2">
-            <Button
-              onClick={() => setAdding(true)}
-              icon={<PlugIcon />}
-              label={t('background.settings.source.photo_api.add')}
-            />
-
-            <Button
-              onClick={onGetMore}
-              icon={<CompassIcon />}
-              label={t('background.settings.source.get_more')}
-            />
-          </div>
+          <Button
+            onClick={() => setAdding(true)}
+            icon={<PlugIcon />}
+            label={t('background.settings.source.photo_api.add')}
+          />
         }
       />
 

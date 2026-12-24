@@ -13,10 +13,11 @@ type Props = {
   pack: MarketplaceItem;
   before?: MarketplaceItem;
   notes?: Problem[];
+  onAdded?: (id: string) => void;
   onClose: () => void;
 };
 
-export function WidgetPackDialog({ pack, before, notes, onClose }: Props) {
+export function WidgetPackDialog({ pack, before, notes, onAdded, onClose }: Props) {
   const recipe = recipeOf(pack);
 
   if (recipe) {
@@ -26,6 +27,7 @@ export function WidgetPackDialog({ pack, before, notes, onClose }: Props) {
         recipe={recipe}
         before={recipeOf(before) ?? undefined}
         notes={notes}
+        onAdded={onAdded}
         onClose={onClose}
       />
     );
@@ -42,6 +44,7 @@ export function WidgetPackDialog({ pack, before, notes, onClose }: Props) {
       description={pack.description}
       from={pack}
       updating={before !== undefined}
+      onAdded={onAdded}
       onClose={onClose}
     />
   );

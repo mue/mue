@@ -277,8 +277,7 @@
           "newest": "Installitud (uusimad)"
         },
         "title": "Sorteeri"
-      },
-      "updates_available": "Uuendusi saadaval: {amount}"
+      }
     },
     "offline": {
       "description": "Palun loo internetiühendus",
