@@ -12,6 +12,7 @@ import { Pomodoro } from '@/features/pomodoro/pomodoro';
 import { QuickLinks } from '@/features/quicklinks/quicklinks';
 import { QuoteMenu } from '@/features/quote/components/quote-menu';
 import { Quote } from '@/features/quote/quote';
+import { QuoteInfo } from '@/features/quote/quote-info';
 import { Refresh } from '@/features/refresh/refresh';
 import { RefreshMenu } from '@/features/refresh/refresh-menu';
 import { Search } from '@/features/search/search';
@@ -83,6 +84,16 @@ export const VIEWS: Record<WidgetType, View> = {
     ),
     quick: lazyPage(() =>
       import('@/features/quote/options/quote-options').then((m) => m.QuoteQuick),
+    ),
+  },
+  quoteInfo: {
+    component: QuoteInfo,
+    menu: <QuoteMenu />,
+    options: lazyPage(() =>
+      import('@/features/quote/options/quote-info-options').then((m) => m.QuoteInfoOptions),
+    ),
+    quick: lazyPage(() =>
+      import('@/features/quote/options/quote-info-options').then((m) => m.QuoteInfoQuick),
     ),
   },
   countdown: {

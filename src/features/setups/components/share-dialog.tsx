@@ -20,6 +20,7 @@ import { settingsStore, type Settings } from '@/lib/settings';
 
 import { findRecipePack } from '@/features/custom/api/packs';
 import { getLibrary, isPackEnabled, packId } from '@/features/marketplace/library';
+import { followersOf } from '@/features/quote/api/links';
 import { setupDefinitions } from '@/features/setups/api/definitions';
 import { describeContent } from '@/features/setups/api/describe';
 import { pickLook } from '@/features/setups/api/look';
@@ -92,8 +93,10 @@ export function ShareDialog({ widget, onClose }: { widget?: string; onClose: () 
   const [failed, setFailed] = useState(false);
   const input = useRef<HTMLInputElement>(null);
 
+  const followers = widget ? followersOf(settings, widget).map(({ id }) => id) : [];
+
   const include = widget
-    ? { look: false, packs: false, places: false, widgets: [widget] }
+    ? { look: false, packs: false, places: false, widgets: [widget, ...followers] }
     : undefined;
 
   const offers = offersOf(findContent(state, setupDefinitions, include), language);

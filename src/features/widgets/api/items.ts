@@ -11,7 +11,9 @@ import {
   type Settings,
 } from '@/lib/settings';
 
+import { followersOf, quoteWithoutInfo } from '@/features/quote/api/links';
 import { BUTTON_GAP, buttonSize, type PinnedButton } from '@/features/widgets/api/geometry';
+import { pairGroup, pairOf, pairUp, siblingIn, splitPair } from '@/features/widgets/api/pairs';
 import {
   isButton,
   isPrimary,
@@ -154,7 +156,58 @@ function showAgain({ id, type }: WidgetItem) {
   return id;
 }
 
+const infoCopy = (quote: string): WidgetItem => {
+  return createCopy('quoteInfo', { ...schema.quoteInfo, quote });
+};
+
+function pairPinned(quote: string, info: string) {
+  const follower = findWidget(info);
+
+  if (follower?.position === null && columnOf(follower) === 'center') {
+    save(pairUp(items(), quote, info, { ...pairGroup(quote), id: createId('group') }));
+  }
+}
+
+function bringInfo(quote: string) {
+  const state = settingsStore.getState();
+
+  if (followersOf(state, quote).length) {
+    return;
+  }
+
+  const primary = items().find(({ id }) => id === 'quoteInfo');
+
+  if (quote === 'quote' && primary && !isShown(state, primary)) {
+    setSetting('quoteInfo.quote', quote);
+    setEnabled('quoteInfo', true);
+    pairPinned(quote, primary.id);
+    return;
+  }
+
+  const index = items().findIndex(({ id }) => id === quote);
+  const info = { ...infoCopy(quote), column: items()[index]?.column };
+
+  save(items().toSpliced(index + 1, 0, info));
+  pairPinned(quote, info.id);
+}
+
 export function addWidget(type: WidgetType) {
+  const link = quoteWithoutInfo(settingsStore.getState());
+  const id = addOne(type);
+
+  if (type === 'quote') {
+    bringInfo(id);
+  }
+
+  if (type === 'quoteInfo') {
+    setSetting('quoteInfo.quote', link, id);
+    pairPinned(link, id);
+  }
+
+  return id;
+}
+
+function addOne(type: WidgetType) {
   const primary = items().find((item) => item.id === type);
 
   if (!primary && isPrimary(type)) {
@@ -186,7 +239,55 @@ export function addWidget(type: WidgetType) {
   return copy.id;
 }
 
+function relink(copies: Map<string, string>) {
+  const isCopy = new Set(copies.values());
+
+  save(
+    items().map((item) => {
+      const link = copies.get(String(item.settings?.quote));
+
+      return link && item.type === 'quoteInfo' && isCopy.has(item.id)
+        ? { ...item, settings: { ...item.settings, quote: link } }
+        : item;
+    }),
+  );
+}
+
 export function duplicateWidget(id: string) {
+  const all = items();
+  const pair = pairOf(all, id);
+  const copies = new Map<string, string>();
+
+  if (findWidget(id)?.type !== 'quote') {
+    const copy = duplicateOne(id, copies);
+
+    relink(copies);
+    return copy;
+  }
+
+  if (pair) {
+    duplicateOne(pair.id, copies);
+    relink(copies);
+    return copies.get(id) ?? null;
+  }
+
+  const [follower] = followersOf(settingsStore.getState(), id);
+  const beside = follower && all.indexOf(follower) === all.findIndex((item) => item.id === id) + 1;
+  const copy = duplicateOne(id, copies);
+  const info = follower && duplicateOne(follower.id, copies);
+
+  if (copy && info && beside) {
+    const moved = findWidget(info)!;
+    const rest = items().filter((item) => item !== moved);
+
+    save(rest.toSpliced(rest.findIndex((item) => item.id === copy) + 1, 0, moved));
+  }
+
+  relink(copies);
+  return copy;
+}
+
+function duplicateOne(id: string, copies: Map<string, string>) {
   const all = items();
   const index = all.findIndex((item) => item.id === id);
   const original = all[index];
@@ -218,18 +319,50 @@ export function duplicateWidget(id: string) {
 
   const members = inColumn(all, id)
     .filter((item) => type === 'group' && isShown(state, item))
-    .map((item) => ({
-      ...createCopy(item.type, item.settings ?? state[item.type]),
-      column: copy.id,
-      width: item.width,
-      height: item.height,
-    }));
+    .map((item) => {
+      const member = {
+        ...createCopy(item.type, item.settings ?? state[item.type]),
+        column: copy.id,
+        width: item.width,
+        height: item.height,
+      };
 
+      copies.set(item.id, member.id);
+      return member;
+    });
+
+  copies.set(id, copy.id);
   save(all.toSpliced(index + 1, 0, copy, ...members));
   return copy.id;
 }
 
 export function removeWidget(id: string) {
+  const before = items();
+  const pair = pairOf(before, id);
+  const isQuote = findWidget(id)?.type === 'quote';
+
+  const followers = isQuote ? followersOf(settingsStore.getState(), id).map((item) => item.id) : [];
+  const stays = pair && (isQuote ? id : siblingIn(before, pair, id)?.id);
+
+  if (pair && stays) {
+    save(splitPair(before, pair.id, { [stays]: pair.position }));
+  }
+
+  const steps = [...followers, id].map(removeOne);
+  const after = items();
+
+  return () => {
+    const untouched = items() === after;
+
+    steps.toReversed().forEach((undo) => undo());
+
+    if (untouched) {
+      save(before);
+    }
+  };
+}
+
+function removeOne(id: string) {
   const all = items();
   const index = all.findIndex((item) => item.id === id);
   const item = all[index];

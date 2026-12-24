@@ -6,6 +6,7 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { useT } from '@/lib/i18n';
 
 import { useShownWidgets } from '@/features/widgets/api/items';
+import { isPair } from '@/features/widgets/api/pairs';
 import { WidgetIcon } from '@/features/widgets/components/widget-icon';
 import { WIDGET_CATEGORIES } from '@/features/widgets/define';
 import { WIDGETS } from '@/features/widgets/definitions';
@@ -24,7 +25,7 @@ export function OnPage({ onOpen }: { onOpen: (id: string) => void }) {
   const [expanded, setExpanded] = useState(false);
 
   const items = WIDGET_CATEGORIES.flatMap((category) => {
-    return shown.filter(({ type }) => WIDGETS[type].category === category);
+    return shown.filter((item) => WIDGETS[item.type].category === category && !isPair(shown, item));
   });
 
   const collapses = items.length > MOST;

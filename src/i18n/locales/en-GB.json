@@ -840,9 +840,6 @@
       "about": "A new quote as often as you like",
       "add": "Add quote",
       "author": "Author",
-      "author_details": "Author details",
-      "author_img": "Show author image",
-      "author_link": "Author link",
       "custom": {
         "description": "Set your own custom quotes",
         "title": "Custom quote"
@@ -891,6 +888,16 @@
       },
       "share": "Share",
       "unfavourite": "Unfavourite"
+    }
+  },
+  "quote_info": {
+    "settings": {
+      "about": "Who said the quote, and more about them",
+      "beneath": "Keep under the quote",
+      "image": "Show author image",
+      "link": "Author link",
+      "quote": "Quote",
+      "title": "Quote author"
     }
   },
   "refresh": {

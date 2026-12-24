@@ -271,9 +271,6 @@
     "settings": {
       "add": "Dodaj citat",
       "author": "Avtor",
-      "author_details": "Podrobnosti avtorja",
-      "author_img": "Prikaži sliko avtorja",
-      "author_link": "Povezava avtorja",
       "custom": {
         "description": "Nastavite svoje lastne citate",
         "title": "Lastni citat"
@@ -289,6 +286,12 @@
       "favourite": "Priljubljeno",
       "share": "Deli",
       "unfavourite": "Odstrani iz priljubljenih"
+    }
+  },
+  "quote_info": {
+    "settings": {
+      "image": "Prikaži sliko avtorja",
+      "link": "Povezava avtorja"
     }
   },
   "refresh": {

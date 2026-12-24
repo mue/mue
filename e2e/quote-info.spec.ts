@@ -114,15 +114,18 @@ for (const [anchor, x, y] of [
   ['bottom-right', 0, 0],
 ] as const) {
   test(`stays on screen with the quote pinned ${anchor}`, async ({ page }) => {
+    const place = { position: null, width: null, height: null, settings: null };
+
     const answer = await openQuote(page, [
       {
-        id: 'quote',
-        type: 'quote',
+        ...place,
+        id: 'group-quote',
+        type: 'group',
         position: { anchor, x, y },
-        width: null,
-        height: null,
-        settings: null,
+        settings: { background: 'none' },
       },
+      { ...place, id: 'quote', type: 'quote', column: 'group-quote' },
+      { ...place, id: 'quoteInfo', type: 'quoteInfo', column: 'group-quote' },
     ]);
 
     answer();
@@ -165,6 +168,15 @@ test.describe('on a touch screen', () => {
         {
           id: 'quote',
           type: 'quote',
+          column: 'group-1',
+          position: null,
+          width: null,
+          height: null,
+          settings: null,
+        },
+        {
+          id: 'quoteInfo',
+          type: 'quoteInfo',
           column: 'group-1',
           position: null,
           width: null,

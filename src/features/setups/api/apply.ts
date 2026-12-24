@@ -10,6 +10,7 @@ import { schema, type Settings } from '@/lib/settings';
 
 import { cleanSetup, completeSettings, typeOf } from '@/features/setups/api/clean';
 import { pick, pickLook } from '@/features/setups/api/look';
+import { linkInfo } from '@/features/setups/api/quote-info';
 import { keepOnScreen } from '@/features/setups/api/reachable';
 import { keysOf, same, type Added } from '@/features/setups/api/snapshot';
 import { createCopy, isShown } from '@/features/widgets/api/items';
@@ -151,6 +152,33 @@ function applyWidgets(state: Settings, widgets: SetupWidget[]): Applied {
     };
   });
 
+  const links = linkInfo(
+    parts.map(({ widget }) => widget),
+    items,
+    'quote',
+  );
+
+  const linked = items.map((item) => {
+    const quote = links.get(item.id);
+
+    if (!quote) {
+      return item;
+    }
+
+    if (item.settings === null) {
+      sections[item.type] = { ...sections[item.type], quote };
+      return item;
+    }
+
+    const settings = { ...item.settings, quote };
+
+    if (item.id in added) {
+      added[item.id] = settings;
+    }
+
+    return { ...item, settings };
+  });
+
   const used = new Set(items.map(({ id }) => id));
 
   const others = state.widgets.items
@@ -174,7 +202,7 @@ function applyWidgets(state: Settings, widgets: SetupWidget[]): Applied {
     state: {
       ...state,
       ...sections,
-      widgets: { ...state.widgets, items: [...items, ...others] },
+      widgets: { ...state.widgets, items: [...linked, ...others] },
     },
     added,
   };

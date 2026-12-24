@@ -69,7 +69,7 @@ function WeatherWidget({ preview = false }: { preview?: boolean }) {
   };
 
   const shell =
-    'weather glass flex cursor-[initial] flex-col select-none animate-in fade-in duration-1000';
+    'weather glass flex cursor-[initial] flex-col select-none animate-in fade-in [animation-duration:1s]';
 
   if (value.status !== 'ok') {
     return (

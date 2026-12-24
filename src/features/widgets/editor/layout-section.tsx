@@ -18,7 +18,9 @@ import {
   useShownAsButton,
   useShownWidgets,
 } from '@/features/widgets/api/items';
+import { isPair, pairOf } from '@/features/widgets/api/pairs';
 import { WIDGETS } from '@/features/widgets/definitions';
+import { leavePair } from '@/features/widgets/editor/leave-pair';
 import { measureWidget, screenSize } from '@/features/widgets/editor/measure';
 import { NumberField } from '@/features/widgets/editor/number-field';
 import { PositionRows } from '@/features/widgets/editor/position-rows';
@@ -37,19 +39,25 @@ export function LayoutSection({ item }: { item: WidgetItem }) {
   const side = columnOf(item);
   const column = inColumn(shown, side);
   const index = column.findIndex((other) => other.id === id);
+  const pair = pairOf(shown, id);
   const grouped = !position && !isSide(side);
-  const groups = type === 'group' ? [] : shown.filter((other) => other.type === 'group');
+  const groups =
+    type === 'group'
+      ? []
+      : shown.filter((other) => other.type === 'group' && !isPair(shown, other));
 
   const free = () => {
     const rect = measureWidget(id);
 
     if (rect) {
+      leavePair(id);
       updateWidget(id, { position: positionOf(rect, screenSize()) });
       settle(id);
     }
   };
 
   const move = (at: number, to: string) => {
+    leavePair(id);
     moveToColumn(id, at, to);
     settle(id);
   };
@@ -59,7 +67,7 @@ export function LayoutSection({ item }: { item: WidgetItem }) {
       <div className="flex p-2">
         <Segmented
           label={t('widgets.editor.position')}
-          value={position ? 'free' : isSide(side) ? side : 'group'}
+          value={position || pair ? 'free' : isSide(side) ? side : 'group'}
           onChange={(mode) => (mode === 'free' ? free() : move(Infinity, mode))}
           options={[
             ...COLUMNS.map((value) => ({ value, label: t(`widgets.editor.anchors.${value}`) })),
@@ -74,7 +82,7 @@ export function LayoutSection({ item }: { item: WidgetItem }) {
           <Dropdown
             key={grouped ? side : ''}
             label={t('group.settings.title')}
-            value={grouped ? side : 'center'}
+            value={grouped && !pair ? side : 'center'}
             onChange={(next) => move(Infinity, next)}
             items={[
               { value: 'center', text: t('group.settings.background.none') },
@@ -84,7 +92,7 @@ export function LayoutSection({ item }: { item: WidgetItem }) {
         </Row>
       )}
 
-      {!position && column.length > 1 && (
+      {!position && !pair && column.length > 1 && (
         <Row title={t('widgets.editor.order')}>
           <Button
             type="icon"

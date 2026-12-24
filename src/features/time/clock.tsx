@@ -81,7 +81,7 @@ function ClockFace({ preview }: { preview: boolean }) {
 
   return (
     <span
-      className="clock clock-container m-0 cursor-[initial] font-bold select-none animate-in fade-in duration-1000"
+      className="clock clock-container m-0 cursor-[initial] font-bold select-none animate-in fade-in [animation-duration:1s]"
       style={{ fontSize: `${4 * (zoom / 100)}em`, ['--shadow-shift' as string]: '0.4rem' }}
     >
       {percentage ? dayPercentage(now, locale) : clockText(parts)}

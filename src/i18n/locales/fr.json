@@ -259,9 +259,6 @@
     "settings": {
       "add": "Ajouter une citation",
       "author": "Auteur",
-      "author_details": "Détails de l'auteur",
-      "author_img": "Afficher l'image de l'auteur",
-      "author_link": "Lien de l'auteur",
       "custom": {
         "description": "Définir vos propres citations",
         "title": "Citation personnalisée"
@@ -277,6 +274,12 @@
       "favourite": "Favori",
       "share": "Partager",
       "unfavourite": "Défavorisé"
+    }
+  },
+  "quote_info": {
+    "settings": {
+      "image": "Afficher l'image de l'auteur",
+      "link": "Lien de l'auteur"
     }
   },
   "refresh": {

@@ -1,8 +1,11 @@
 import type { SetupWidget } from '@mue/widget-kit/setup';
 
-import { getSetting, schema, setSetting } from '@/lib/settings';
+import { getSetting, schema, setSetting, settingsStore } from '@/lib/settings';
 
+import { shownQuotes } from '@/features/quote/api/links';
+import { partsOf } from '@/features/setups/api/apply';
 import { cleanWidgets, completeSettings, typeOf } from '@/features/setups/api/clean';
+import { linkInfo } from '@/features/setups/api/quote-info';
 import { createCopy, stagger } from '@/features/widgets/api/items';
 import { WIDGETS } from '@/features/widgets/definitions';
 import { findSpace } from '@/features/widgets/editor/push';
@@ -39,9 +42,10 @@ function placeOf({ place, ...widget }: SetupWidget) {
 }
 
 export function addWidgets(given: SetupWidget[]) {
-  const { value: widgets } = cleanWidgets(given);
+  const legacy = getSetting('app.widgetStyle') === 'legacy';
+  const { value: widgets } = cleanWidgets(given, legacy);
 
-  const added = widgets.flatMap((widget) => {
+  const created = widgets.flatMap((widget) => {
     const item = createItem(widget, placeOf(widget));
 
     const members = (widget.items ?? []).map((member) => {
@@ -49,6 +53,20 @@ export function addWidgets(given: SetupWidget[]) {
     });
 
     return [item, ...members];
+  });
+
+  const [shown = 'quote'] = shownQuotes(settingsStore.getState());
+
+  const links = linkInfo(
+    partsOf(widgets).map(({ widget }) => widget),
+    created,
+    shown,
+  );
+
+  const added = created.map((item) => {
+    const quote = links.get(item.id);
+
+    return quote ? { ...item, settings: { ...item.settings, quote } } : item;
   });
 
   const ids = new Set(added.map(({ id }) => id));

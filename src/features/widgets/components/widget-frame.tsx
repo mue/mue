@@ -27,6 +27,7 @@ export function WidgetFrame({ item, editing, children }: Props) {
   const photo = useSetting('widgets.controls.photo');
   const buttons = usePinnedButtons();
   const linksButton = useShownAsButton(item);
+  const legacy = useSetting('app.widgetStyle') === 'legacy';
   const asButton = isButton(type) || linksButton;
   const width = linksButton ? null : item.width;
 
@@ -68,9 +69,14 @@ export function WidgetFrame({ item, editing, children }: Props) {
             grouped
               ? 'max-w-[calc(var(--group-room,100vw)-72px)] min-w-min'
               : type !== 'group' && 'max-w-full',
+            position &&
+              type === 'group' &&
+              settings?.background === 'none' &&
+              '[--group-room:calc(100vw+40px)]',
             dragOffset,
             layer,
             type === 'maximise' && 'visible',
+            type === 'quoteInfo' && !position && (legacy ? '-mt-2.5' : 'mx-2.5 mb-2.5'),
             moved &&
               '[&_.animate-in]:[animation-duration:0s]! [&_.page-fade]:[animation-duration:0s]!',
             width === null ? 'items-center' : 'items-stretch',

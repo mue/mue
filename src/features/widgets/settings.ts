@@ -47,6 +47,7 @@ const FIRST_ITEMS: PrimaryType[] = [
   'time',
   'quicklinks',
   'quote',
+  'quoteInfo',
   'date',
   'message',
   'weather',

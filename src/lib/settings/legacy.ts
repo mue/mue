@@ -1,6 +1,7 @@
 import { normalizeLanguage } from '@/lib/i18n';
 import { read, schema, type Settings } from '@/lib/settings';
 import { moveNavbar, withoutButtons, type Navbar } from '@/lib/settings/navbar';
+import { separateQuoteInfo } from '@/lib/settings/quote-info';
 import type { StoredValues } from '@/lib/storage/backend';
 
 import { importBackgrounds } from '@/features/background/api/custom-background-db';
@@ -423,7 +424,9 @@ export function fromLegacy(flat: Flat): StoredValues {
     'state:quote:favourite': favouriteQuote(flat.favouriteQuote),
   });
 
-  return { ...values, ...moveNavbar(values) };
+  const complete = { ...values, ...moveNavbar(values) };
+
+  return { ...complete, ...separateQuoteInfo(complete) };
 }
 
 export const stringify = (values: Record<string, unknown>): Flat => {

@@ -31,6 +31,7 @@ export type Definition = Choice & {
   choices?: Record<string, readonly string[]>;
   ranges?: Record<string, readonly [number, number]>;
   lists?: Values;
+  links?: readonly string[];
   variants?: Record<string, Variant>;
   nameOf?: (settings: Values) => unknown;
   sample?: (t: Translate) => Values;

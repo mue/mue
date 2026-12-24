@@ -242,9 +242,6 @@
     "settings": {
       "add": "继续添加名言",
       "author": "作者",
-      "author_details": "作者详情",
-      "author_img": "显示作者图片",
-      "author_link": "出处链接",
       "custom": {
         "description": "自定义名言",
         "title": "自定义名言"
@@ -260,6 +257,12 @@
       "favourite": "收藏",
       "share": "分享",
       "unfavourite": "不感兴趣"
+    }
+  },
+  "quote_info": {
+    "settings": {
+      "image": "显示作者图片",
+      "link": "出处链接"
     }
   },
   "refresh": {

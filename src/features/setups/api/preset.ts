@@ -3,6 +3,7 @@ import { createSetup, readSetup, withDefaults, type Setup } from '@mue/widget-ki
 import { schema, type Settings } from '@/lib/settings';
 import { legacySettings, stringify } from '@/lib/settings/legacy';
 import { buttonSettings, withoutNavbar } from '@/lib/settings/navbar';
+import { withoutAuthor, withQuoteInfo, type OldQuote } from '@/lib/settings/quote-info';
 
 import { packId, type Library } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
@@ -22,11 +23,39 @@ import type { WidgetItem } from '@/features/widgets/settings';
 type Values = Record<string, unknown>;
 type Sections = Record<string, Values>;
 
+function withPresetInfo(sections: Partial<Settings>): Partial<Settings> {
+  const old = sections.quote as unknown as OldQuote | undefined;
+
+  if (!old) {
+    return sections;
+  }
+
+  const { authorDetails: enabled, authorImage: image, authorLink: link } = old;
+
+  const info = Object.fromEntries(
+    Object.entries({ enabled, image, link }).filter(([, value]) => value !== undefined),
+  );
+
+  return {
+    ...sections,
+    quote: withoutAuthor(old) as Settings['quote'],
+    quoteInfo: info as unknown as Settings['quoteInfo'],
+  };
+}
+
+function besideQuote(items: WidgetItem[]) {
+  const infos = items.filter(({ type }) => type === 'quoteInfo');
+
+  return items.flatMap((item) => {
+    return infos.includes(item) ? [] : item.id === 'quote' ? [item, ...infos] : [item];
+  });
+}
+
 function presetSections({ settings }: MarketplaceItem) {
   const { navbar = {}, ...sections } = legacySettings(stringify(settings ?? {}));
   const { refresh, maximise } = buttonSettings(navbar);
 
-  return { ...sections, refresh, maximise } as Partial<Settings>;
+  return withPresetInfo({ ...sections, refresh, maximise } as Partial<Settings>);
 }
 
 const merge = (state: Settings, sections: Partial<Settings>) => {
@@ -43,12 +72,16 @@ function presetItems(state: Settings, items: WidgetItem[] | undefined) {
 
   const buttons = state.widgets.items.filter(({ type }) => isButton(type));
 
-  return [...items.filter(({ type }) => type !== 'embed'), ...buttons];
+  return besideQuote([...items.filter(({ type }) => type !== 'embed'), ...buttons]);
 }
 
 export function setupFromPreset(preset: MarketplaceItem, state: Settings): Setup {
   const { widgets, ...sections } = presetSections(preset);
   const merged = merge(state, sections);
+
+  if (!merged.quote.enabled) {
+    merged.quoteInfo = { ...merged.quoteInfo, enabled: false };
+  }
 
   return createSetup(
     setupState({
@@ -94,7 +127,7 @@ function restorePersonal(state: Settings, old: Settings, preset: Partial<Setting
 }
 
 function restoreOldBackup(state: Settings, backup: Settings, pack: MarketplaceItem | undefined) {
-  const old = merge(schema, withoutNavbar(backup) as Partial<Settings>);
+  const old = merge(schema, withQuoteInfo(withoutNavbar(backup)) as Partial<Settings>);
   const preset = pack ? presetSections(pack) : {};
   const kept = new Set(state.widgets.items.map(({ id }) => id));
   const lost = old.widgets.items.filter(({ id }) => !kept.has(id));

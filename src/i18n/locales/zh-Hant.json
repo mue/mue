@@ -95,9 +95,6 @@
     }
   },
   "quote": {
-    "settings": {
-      "author_details": "作者詳細資訊"
-    },
     "widget": {
       "copy": "複製",
       "favourite": "收藏",

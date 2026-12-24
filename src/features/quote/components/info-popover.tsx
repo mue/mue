@@ -8,12 +8,13 @@ import { useStore } from 'zustand';
 import { glassAction } from '@/components/classes';
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
-import { useSetting, useWidgetScope } from '@/lib/settings';
+import { useSetting } from '@/lib/settings';
 import { setSharedQuote } from '@/lib/ui';
 
 import { copyQuote, toggleFavouriteQuote } from '@/features/quote/api/quote-actions';
 import type { QuoteData } from '@/features/quote/api/quote-loader';
 import { AuthorImage } from '@/features/quote/components/author-image';
+import { useSettingOf } from '@/features/quote/hooks/use-followed-quote';
 import { quoteSlot, quoteState } from '@/features/quote/state';
 
 const link =
@@ -56,9 +57,8 @@ function Detail({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-function Actions() {
+function Actions({ scope }: { scope: string }) {
   const t = useT();
-  const scope = useWidgetScope();
 
   const favourited = useStore(quoteState, (state) => {
     const { current, favourite } = quoteSlot(state, scope);
@@ -89,11 +89,13 @@ function Actions() {
   );
 }
 
-export function QuoteInfo({ quote, loading }: { quote: QuoteData; loading: boolean }) {
+type Props = { id: string; quote: QuoteData; loading: boolean };
+
+export function InfoPopover({ id, quote, loading }: Props) {
   const t = useT();
-  const showImage = useSetting('quote.authorImage');
-  const linked = useSetting('quote.authorLink');
-  const type = useSetting('quote.type');
+  const showImage = useSetting('quoteInfo.image');
+  const linked = useSetting('quoteInfo.link');
+  const type = useSettingOf('quote.type', id);
   const offline = useSetting('app.offlineMode');
 
   const { author, realAuthor, authorOccupation, authorDescription, authorlink, packId } = quote;
@@ -175,7 +177,7 @@ export function QuoteInfo({ quote, loading }: { quote: QuoteData; loading: boole
           </Reveal>
         </dl>
 
-        <Actions />
+        <Actions scope={id} />
 
         <Reveal shown={loading || looked}>
           <p className="m-0 pt-3 text-[12px] leading-[1.4] text-pretty text-glass-muted">

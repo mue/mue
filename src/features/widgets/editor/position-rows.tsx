@@ -6,6 +6,7 @@ import { useT } from '@/lib/i18n';
 import { ANCHOR_NAMES, pinTo } from '@/features/widgets/api/geometry';
 import { placeAll } from '@/features/widgets/api/items';
 import { ANCHOR_KEYS } from '@/features/widgets/editor/anchor-keys';
+import { leavePair } from '@/features/widgets/editor/leave-pair';
 import { measureWidget, screenSize } from '@/features/widgets/editor/measure';
 import { NumberField } from '@/features/widgets/editor/number-field';
 import { measureBodies, settle } from '@/features/widgets/editor/push';
@@ -18,7 +19,9 @@ export function PositionRows({ id, position }: { id: string; position: Position 
     const rect = measureWidget(id);
 
     if (rect) {
-      const obstacles = measureBodies().filter((body) => body.id !== id);
+      const obstacles = measureBodies(id).filter((body) => body.id !== id);
+
+      leavePair(id);
 
       placeAll({
         [id]: pinTo(

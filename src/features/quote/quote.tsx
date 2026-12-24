@@ -1,6 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
-import { useCallback, useEffect, useState, type KeyboardEvent } from 'react';
-import { useDebounce } from 'use-debounce';
+import { useCallback, useEffect, type KeyboardEvent } from 'react';
 import { useStore } from 'zustand';
 
 import { ShareModal } from '@/components/modals/share-modal';
@@ -11,16 +9,9 @@ import { useT } from '@/lib/i18n';
 import { getSetting, useSetting, useWidgetScope } from '@/lib/settings';
 import { setSharedQuote, uiStore } from '@/lib/ui';
 
-import {
-  getAuthorData,
-  loadQuote,
-  quoteText,
-  shouldReplaceQuoteOnOpen,
-  withAuthor,
-} from '@/features/quote/api/quote-loader';
+import { loadQuote, quoteText, shouldReplaceQuoteOnOpen } from '@/features/quote/api/quote-loader';
 import { AuthorInfo, AuthorInfoLegacy } from '@/features/quote/components/author-info';
 import { quoteSlot, quoteState } from '@/features/quote/state';
-import { useEditorRoute } from '@/features/widgets/editor/route';
 
 const opened = new Set<string | null>();
 
@@ -44,10 +35,10 @@ const openMenu = (event: KeyboardEvent<HTMLElement>) => {
 };
 
 const holder =
-  'quotediv flex flex-col items-center gap-2.5 in-data-[column=left]:items-start in-data-[column=right]:items-end animate-in fade-in duration-1000 data-[hidden=true]:hidden';
+  'quotediv flex flex-col items-center in-data-[column=left]:items-start in-data-[column=right]:items-end animate-in fade-in [animation-duration:1s] data-[hidden=true]:hidden';
 
 const line =
-  'quote block rounded-[4px] outline-offset-4 focus-visible:outline-2! focus-visible:outline-white! max-w-[45vw] max-sm:max-w-[85vw] cursor-[initial] text-[0.8em] font-bold text-white in-data-sized:max-w-none select-none [text-shadow:0_0_10px_rgb(0_0_0/30%)]';
+  'quote block rounded-[4px] outline-offset-4 focus-visible:outline-2! focus-visible:outline-white! max-w-[45vw] max-sm:max-w-[85vw] cursor-[initial] text-[0.8em] font-bold text-white in-data-sized:max-w-none wrap-break-word select-none [text-shadow:0_0_10px_rgb(0_0_0/30%)]';
 
 function QuotePreview() {
   const [quote] = useSetting('quote.custom');
@@ -58,14 +49,12 @@ function QuotePreview() {
   }
 
   return (
-    <div className={holder} style={{ fontSize: '1.2em' }}>
-      <span className={line}>{quote.quote}</span>
+    <div className="flex flex-col items-center gap-5">
+      <div className={holder} style={{ fontSize: '1.2em' }}>
+        <span className={line}>{quote.quote}</span>
+      </div>
 
-      {legacy ? (
-        <AuthorInfoLegacy quote={quote} />
-      ) : (
-        <AuthorInfo quote={quote} loading={false} open={false} onOpenChange={() => {}} />
-      )}
+      {legacy ? <AuthorInfoLegacy quote={quote} /> : <AuthorInfo quote={quote} />}
     </div>
   );
 }
@@ -78,40 +67,13 @@ function LiveQuote() {
   const t = useT();
   const scope = useWidgetScope();
 
-  const current = useStore(quoteState, (state) => quoteSlot(state, scope).current) ?? {};
-  const authorImage = useSetting('quote.authorImage');
-  const authorLink = useSetting('quote.authorLink');
+  const quote = useStore(quoteState, (state) => quoteSlot(state, scope).current) ?? {};
   const frequency = useSetting('quote.frequency');
-
-  const authorName = current.realAuthor || current.author || '';
-  const [lookupName] = useDebounce(authorName, 500);
-  const { open: editing } = useEditorRoute();
-  const maximised = useStore(uiStore, (state) => state.maximised);
-
-  const [infoOpen, setInfoOpen] = useState(false);
-
-  const wanted = Boolean(current.needsAuthorData && (authorImage || infoOpen));
-
-  const { data: author, isPaused } = useQuery({
-    queryKey: ['quote', 'author', lookupName],
-    queryFn: () => getAuthorData(lookupName),
-    enabled: Boolean(wanted && lookupName),
-    staleTime: Infinity,
-  });
-
-  const found = lookupName === authorName ? author : undefined;
-  const loading = wanted && Boolean(authorName) && !found && !isPaused;
-
-  const details = withAuthor(current, found);
-  const quote = authorLink ? details : { ...details, authorlink: null };
 
   const enabled = useSetting('quote.enabled');
   const zoom = useSetting('quote.zoom');
-  const authorDetails = useSetting('quote.authorDetails');
 
   const sharing = useStore(uiStore, ({ sharedQuote }) => scope !== null && sharedQuote === scope);
-
-  const legacy = useSetting('app.widgetStyle') === 'legacy';
 
   const due = useCallback(() => {
     const slot = quoteSlot(quoteState.getState(), scope);
@@ -161,19 +123,6 @@ function LiveQuote() {
       >
         {quote.quote}
       </span>
-
-      {authorDetails &&
-        quote.author &&
-        (legacy ? (
-          <AuthorInfoLegacy quote={quote} />
-        ) : (
-          <AuthorInfo
-            quote={quote}
-            loading={loading}
-            open={infoOpen && !editing && !maximised}
-            onOpenChange={setInfoOpen}
-          />
-        ))}
     </div>
   );
 }

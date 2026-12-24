@@ -35,7 +35,9 @@ function useAppSetup() {
         state.time.font !== previous.time.font ||
         state.time.colour !== previous.time.colour ||
         state.quote.font !== previous.quote.font ||
-        state.quote.colour !== previous.quote.colour
+        state.quote.colour !== previous.quote.colour ||
+        state.quoteInfo.font !== previous.quoteInfo.font ||
+        state.quoteInfo.colour !== previous.quoteInfo.colour
       ) {
         applySettings(state);
       }

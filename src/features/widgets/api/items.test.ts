@@ -34,7 +34,7 @@ describe('adding widgets', () => {
     const copy = addWidget('date');
 
     expect(copy).not.toBe('date');
-    expect(column()).toEqual(['greeting', 'time', 'quote', 'date', copy]);
+    expect(column()).toEqual(['greeting', 'time', 'quote', 'quoteInfo', 'date', copy]);
   });
 
   it('always makes a new embed', () => {
@@ -171,13 +171,13 @@ describe('ordering', () => {
 
   it('moves widgets within and into the column', () => {
     moveToColumn('quote', 0);
-    expect(column()).toEqual(['quote', 'greeting', 'time']);
+    expect(column()).toEqual(['quote', 'greeting', 'time', 'quoteInfo']);
 
     moveToColumn('search', 1);
-    expect(column()).toEqual(['quote', 'search', 'greeting', 'time']);
+    expect(column()).toEqual(['quote', 'search', 'greeting', 'time', 'quoteInfo']);
 
     moveToColumn('quote', 3);
-    expect(column()).toEqual(['search', 'greeting', 'time', 'quote']);
+    expect(column()).toEqual(['search', 'greeting', 'time', 'quote', 'quoteInfo']);
   });
 
   it('keeps a separate order for each column', () => {
@@ -192,7 +192,7 @@ describe('ordering', () => {
     };
 
     expect(ids('left')).toEqual(['time', 'quote']);
-    expect(ids('center')).toEqual(['greeting']);
+    expect(ids('center')).toEqual(['greeting', 'quoteInfo']);
     expect(findWidget(duplicateWidget('time'))?.column).toBe('left');
   });
 });

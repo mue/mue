@@ -8,20 +8,28 @@ import {
   type Rect,
 } from '@/features/widgets/api/geometry';
 import { findWidget, isShown, placeAll } from '@/features/widgets/api/items';
+import { isPair, pairOf, siblingIn } from '@/features/widgets/api/pairs';
 import { measureWidget, screenSize, widgetElement } from '@/features/widgets/editor/measure';
 import { widgetUndo } from '@/features/widgets/editor/undo';
 import { CONTROL_IDS, isControl, type Position } from '@/features/widgets/settings';
 
 type Body = Pushed & { fixed: boolean; group: boolean };
 
-export function measureBodies(): Body[] {
+export function measureBodies(moving?: string): Body[] {
   const state = settingsStore.getState();
   const shown = state.widgets.items.filter((item) => isShown(state, item));
   const groups = new Set(shown.filter(({ type }) => type === 'group').map(({ id }) => id));
 
   const outside = shown
     .filter(({ position, column }) => position || !groups.has(column ?? ''))
-    .map(({ id, type, position }) => ({ id, fixed: position === null, group: type === 'group' }));
+    .map((item) => {
+      const pair = isPair(state.widgets.items, item);
+      const sibling = pair && moving ? siblingIn(state.widgets.items, item, moving) : undefined;
+
+      return pair && sibling && pairOf(state.widgets.items, moving!) === item
+        ? { id: sibling.id, fixed: true, group: false }
+        : { id: item.id, fixed: item.position === null, group: item.type === 'group' && !pair };
+    });
 
   const controls = CONTROL_IDS.map((id) => ({ id, fixed: false, group: false }));
 
@@ -90,7 +98,7 @@ export function findSpace(id: string, always = false, tries = 60) {
 
 export function startPush(id: string, ignoreGroups = false) {
   const solid = (body: Body) => body.id !== id && !(ignoreGroups && body.group);
-  const others = measureBodies().filter((body) => solid(body) && !body.fixed);
+  const others = measureBodies(id).filter((body) => solid(body) && !body.fixed);
 
   let pushed: Pushed[] = [];
   let ended = false;
@@ -114,7 +122,7 @@ export function startPush(id: string, ignoreGroups = false) {
         return mover;
       }
 
-      const fixed = measureBodies().filter((body) => solid(body) && body.fixed);
+      const fixed = measureBodies(id).filter((body) => solid(body) && body.fixed);
 
       const result = pushAway(
         mover,

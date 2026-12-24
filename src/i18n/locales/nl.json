@@ -176,7 +176,6 @@
   "quote": {
     "settings": {
       "author": "Auteur",
-      "author_img": "Laat auteur van foto's zien",
       "custom": {
         "description": "Schrijf je eigen citaten"
       },
@@ -191,6 +190,11 @@
       "favourite": "Favoriet",
       "share": "Deel",
       "unfavourite": "Verwijder als favoriet"
+    }
+  },
+  "quote_info": {
+    "settings": {
+      "image": "Laat auteur van foto's zien"
     }
   },
   "refresh": {

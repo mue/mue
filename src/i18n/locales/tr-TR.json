@@ -272,9 +272,6 @@
     "settings": {
       "add": "Alıntı Ekle",
       "author": "Yazar",
-      "author_details": "Yazar hakkında daha fazla bilgi göster",
-      "author_img": "Yazar resmini göster.",
-      "author_link": "Yazara dair bilgilendirme bağlantısı göster.",
       "custom": {
         "description": "Kendi özel alıntınızı belirleyin, ekleyin.",
         "title": "Özel Alıntı"
@@ -290,6 +287,12 @@
       "favourite": "Favorilere Ekle",
       "share": "Paylaş",
       "unfavourite": "Favorilerden Çıkar"
+    }
+  },
+  "quote_info": {
+    "settings": {
+      "image": "Yazar resmini göster.",
+      "link": "Yazara dair bilgilendirme bağlantısı göster."
     }
   },
   "refresh": {

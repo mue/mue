@@ -10,9 +10,17 @@ export const quoteSettings = {
   type: 'quote_pack' as 'quote_pack' | 'custom',
   frequency: 'refresh' as Frequency,
   custom: [] as CustomQuote[],
-  authorImage: true,
-  authorLink: true,
-  authorDetails: true,
+  font: unsetFont,
+  colour: '',
+};
+
+export const quoteInfoSettings = {
+  enabled: true,
+  zoom: 100,
+  quote: 'quote',
+  image: true,
+  link: true,
+  beneath: true,
   font: unsetFont,
   colour: '',
 };

@@ -271,9 +271,6 @@
     "settings": {
       "add": "Pievienot citātu",
       "author": "Autors",
-      "author_details": "Rādīt autora detaļas",
-      "author_img": "Rādīt autora attēlu",
-      "author_link": "Autora saite",
       "custom": {
         "description": "Iestatiet savus pielāgotos citātus",
         "title": "Pielāgots citāts"
@@ -289,6 +286,12 @@
       "favourite": "Pievienot izlasei",
       "share": "Dalīties",
       "unfavourite": "Noņemt no izlases"
+    }
+  },
+  "quote_info": {
+    "settings": {
+      "image": "Rādīt autora attēlu",
+      "link": "Autora saite"
     }
   },
   "refresh": {

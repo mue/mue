@@ -8,7 +8,7 @@ import { resetStorage } from '@/lib/storage/persisted';
 import { setPlacing, uiStore } from '@/lib/ui';
 
 import { useMaximised } from '@/features/maximise/use-maximised';
-import { inColumn, useShownWidgets } from '@/features/widgets/api/items';
+import { columnOf, inColumn, useShownWidgets } from '@/features/widgets/api/items';
 import { PageMenu } from '@/features/widgets/components/page-menu';
 import { WidgetBoundary } from '@/features/widgets/components/widget-boundary';
 import { WidgetFrame } from '@/features/widgets/components/widget-frame';
@@ -37,6 +37,7 @@ export function Widgets() {
   const shown = useShownWidgets();
   const { open: editing, selected } = useEditorRoute();
   const offline = useSetting('app.offlineMode');
+  const beneath = useSetting('quoteInfo.beneath');
   const showWelcome = useStore(appState, (state) => state.showWelcome);
   const status = useStore(uiStore, (state) => state.welcome);
 
@@ -92,7 +93,42 @@ export function Widgets() {
     }
   }, [selectedType]);
 
-  const renderWidget = (item: WidgetItem) => {
+  const rowsOf = (group: WidgetItem, members: WidgetItem[]) => {
+    const inRow = group.settings?.direction === 'row';
+    const onSide = !group.position && columnOf(group) !== 'center';
+
+    if (!inRow && !onSide) {
+      return members.map(renderWidget);
+    }
+
+    const isBeneath = (quote: WidgetItem | undefined, info: WidgetItem | undefined) => {
+      const keep = (info?.settings?.beneath as boolean | undefined) ?? beneath;
+
+      return quote?.type === 'quote' && info?.type === 'quoteInfo' && (keep || !inRow);
+    };
+
+    return members.map((member, index) => {
+      const next = members[index + 1];
+
+      if (isBeneath(members[index - 1], member)) {
+        return null;
+      }
+
+      return isBeneath(member, next) ? (
+        <div
+          key={member.id}
+          className="flex flex-col items-center gap-5 in-data-[column=left]:items-start in-data-[column=right]:items-end"
+        >
+          {renderWidget(member)}
+          {next && renderWidget(next)}
+        </div>
+      ) : (
+        renderWidget(member)
+      );
+    });
+  };
+
+  function renderWidget(item: WidgetItem) {
     if (item.type === 'group') {
       const members = inColumn(shown, item.id);
 
@@ -101,7 +137,7 @@ export function Widgets() {
           <WidgetFrame item={item} editing={editing}>
             {(members.length > 0 || editing) && (
               <WidgetGroup position={item.position} empty={members.length === 0}>
-                {members.map(renderWidget)}
+                {rowsOf(item, members)}
               </WidgetGroup>
             )}
           </WidgetFrame>
@@ -120,7 +156,7 @@ export function Widgets() {
         </WidgetFrame>
       </WidgetBoundary>
     );
-  };
+  }
 
   const sides = SIDE_NAMES.map((side) => ({ side, items: inColumn(shown, side) }));
   const groups = shown.filter(({ type }) => type === 'group');

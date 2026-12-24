@@ -271,9 +271,6 @@
     "settings": {
       "add": "Lisa tsitaat",
       "author": "Autor",
-      "author_details": "Näita autori üksikasju",
-      "author_img": "Näita autori pilti",
-      "author_link": "Autori link",
       "custom": {
         "description": "Määra oma kohandatud tsitaadid",
         "title": "Kohandatud tsitaat"
@@ -289,6 +286,12 @@
       "favourite": "Lisa lemmikuks",
       "share": "Jaga",
       "unfavourite": "Eemalda lemmikutest"
+    }
+  },
+  "quote_info": {
+    "settings": {
+      "image": "Näita autori pilti",
+      "link": "Autori link"
     }
   },
   "refresh": {

@@ -211,12 +211,15 @@
   "quote": {
     "settings": {
       "add": "Añadir cita",
-      "author_details": "Detalles del autor",
-      "author_link": "Enlace del autor",
       "custom": {
         "title": "Citación personalizada"
       },
       "title": "Citación"
+    }
+  },
+  "quote_info": {
+    "settings": {
+      "link": "Enlace del autor"
     }
   },
   "refresh": {

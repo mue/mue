@@ -1,6 +1,7 @@
 import { browser } from 'wxt/browser';
 
 import { read, schema, settingsStore, type Settings } from '@/lib/settings';
+import { withSyncedInfo } from '@/lib/settings/quote-info';
 import { documents, settingKeys, writeSetting, type Document } from '@/lib/settings/sync/documents';
 import {
   headKey,
@@ -112,7 +113,8 @@ function receive(document: Document, items: Items, local: unknown) {
   return { value, agreed: next, folded: sum ?? folded[name] };
 }
 
-function pull(items: Items) {
+function pull(given: Items) {
+  const items = withSyncedInfo(given);
   const before = settingsStore.getState();
   const { settings: agreed } = syncState.getState();
 

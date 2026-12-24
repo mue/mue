@@ -37,6 +37,7 @@ export const keysOf = (type: WidgetType, kinds: string[]) => {
 
 const lookKeys = (type: WidgetType) => [
   ...keysOf(type, ['look']),
+  ...(WIDGETS[type].links ?? []),
   ...(isPrimary(type) ? ['enabled'] : []),
 ];
 

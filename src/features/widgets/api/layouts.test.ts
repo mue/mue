@@ -109,6 +109,7 @@ describe('ready-made layouts', () => {
     expect(shownIds().toSorted()).toEqual(
       [
         ...Object.keys(LAYOUTS[name]),
+        ...(typeof LAYOUTS[name].quote === 'object' ? ['group-quote'] : []),
         'settingsButton',
         'refresh',
         'maximise',

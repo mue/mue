@@ -2,7 +2,7 @@ import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Group } from '@/components/settings/group';
 import { PageRow } from '@/components/settings/page-row';
 import { PreferencesWrapper, ZoomRow } from '@/components/settings/preferences-wrapper';
-import { Row, SwitchRow } from '@/components/settings/row';
+import { Row } from '@/components/settings/row';
 import { WidgetAppearance } from '@/components/settings/widget-appearance';
 import { FREQUENCY_OPTIONS } from '@/lib/frequency-manager';
 import { useT } from '@/lib/i18n';
@@ -63,7 +63,6 @@ export function QuoteQuick({ onSubSectionChange, sectionName }: SectionProps) {
 
 export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionName }: SectionProps) {
   const t = useT();
-  const authorDetails = useSetting('quote.authorDetails');
 
   if (currentSubSection === 'source') {
     return <QuoteSource />;
@@ -89,22 +88,6 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
         </Group>
 
         <WidgetAppearance widget="quote" />
-
-        <Group title={t('quote.settings.author')}>
-          <SwitchRow name="quote.authorDetails" title={t('quote.settings.author_details')} />
-
-          <SwitchRow
-            name="quote.authorLink"
-            title={t('quote.settings.author_link')}
-            disabled={!authorDetails}
-          />
-
-          <SwitchRow
-            name="quote.authorImage"
-            title={t('quote.settings.author_img')}
-            disabled={!authorDetails}
-          />
-        </Group>
       </PreferencesWrapper>
     </>
   );

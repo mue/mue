@@ -86,7 +86,8 @@ function widgetFontRule(font: Font, colour: string, selectors: string) {
 const FONT_TARGETS = {
   greeting: ['.greeting'],
   time: ['.clock'],
-  quote: ['.quote', '.quoteauthor'],
+  quote: ['.quote'],
+  quoteInfo: ['.quoteauthor', '.author-content .title', '.author-content .subtitle'],
 } as const;
 
 const hasFont = (type: WidgetType): type is keyof typeof FONT_TARGETS => type in FONT_TARGETS;

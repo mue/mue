@@ -3,17 +3,17 @@ import { ContextMenu } from 'radix-ui';
 import { useStore } from 'zustand';
 
 import { useT } from '@/lib/i18n';
-import { useWidgetScope } from '@/lib/settings';
 import { setSharedQuote } from '@/lib/ui';
 
 import { KeyHint } from '@/features/keybinds/key-hint';
 import { copyQuote, toggleFavouriteQuote } from '@/features/quote/api/quote-actions';
+import { useFollowedQuote } from '@/features/quote/hooks/use-followed-quote';
 import { quoteSlot, quoteState } from '@/features/quote/state';
 import { menuEntry, menuSeparator } from '@/features/widgets/components/menu-classes';
 
 export function QuoteMenu() {
   const t = useT();
-  const scope = useWidgetScope();
+  const scope = useFollowedQuote();
   const current = useStore(quoteState, (state) => quoteSlot(state, scope).current);
   const favourite = useStore(quoteState, (state) => quoteSlot(state, scope).favourite);
 

@@ -1,7 +1,9 @@
 import { getSetting, resetSetting, schema, setSetting, settingsStore } from '@/lib/settings';
 
+import { followersOf } from '@/features/quote/api/links';
 import { placeInRow } from '@/features/widgets/api/geometry';
 import { columnOf, isPinnedButton, isSide } from '@/features/widgets/api/items';
+import { isPair, pairGroup, pairOf, pairUp } from '@/features/widgets/api/pairs';
 import { isButton, isZoomable, PRIMARY_TYPES, WIDGETS } from '@/features/widgets/definitions';
 import type { Column, Position, PrimaryType, WidgetItem } from '@/features/widgets/settings';
 
@@ -17,19 +19,22 @@ export const LAYOUTS: Record<LayoutName, Layout> = {
     greeting: 'center',
     time: 'center',
     quote: 'center',
+    quoteInfo: 'center',
   },
   clock: { time: 'center' },
   search: {
     time: 'center',
     search: 'center',
     quote: { anchor: 'bottom', x: 0, y: 16 },
+    quoteInfo: 'center',
   },
-  side: { greeting: 'left', time: 'left', date: 'left', quote: 'left' },
+  side: { greeting: 'left', time: 'left', date: 'left', quote: 'left', quoteInfo: 'left' },
   spread: {
     greeting: { anchor: 'top-left', x: 16, y: 16 },
     time: 'center',
     date: 'center',
     quote: { anchor: 'bottom', x: 0, y: 16 },
+    quoteInfo: 'center',
   },
 };
 
@@ -55,8 +60,8 @@ const resetItem = (item: WidgetItem): WidgetItem => {
   };
 };
 
-function putBack(before: WidgetItem[]) {
-  const current = getSetting('widgets.items');
+function putBack(before: WidgetItem[], created: string) {
+  const current = getSetting('widgets.items').filter(({ id }) => id !== created);
   const known = new Set(before.map(({ id }) => id));
 
   const restored = before.map((item) => {
@@ -75,6 +80,10 @@ function putBack(before: WidgetItem[]) {
   setSetting('widgets.items', [...restored, ...current.filter(({ id }) => !known.has(id))]);
 }
 
+const holdsMain = (items: WidgetItem[], group: WidgetItem) => {
+  return isPair(items, group) && pairOf(items, 'quote') === group;
+};
+
 function arrange(layout: Layout) {
   const items = getSetting('widgets.items');
   const controls = getSetting('widgets.controls');
@@ -90,7 +99,7 @@ function arrange(layout: Layout) {
 
   const others = defaults.filter(({ id }) => !(id in layout));
   const state = settingsStore.getState();
-  const added = items.filter(({ settings }) => settings !== null);
+  const added = items.filter((item) => item.settings !== null && !holdsMain(items, item));
   const buttons = added.filter((item) => isPinnedButton(state, item)).map(({ id }) => id);
   const places = placeInRow(
     [...buttons.toReversed(), 'maximise', 'refresh', 'settingsButton'],
@@ -101,12 +110,15 @@ function arrange(layout: Layout) {
     return { ...resetItem(item), position: (buttons.includes(item.id) && places[item.id]) || null };
   });
 
-  setSetting('widgets.items', [...placed, ...others, ...rearranged]);
+  const arranged = [...placed, ...others, ...rearranged];
+  const group = pairGroup('quote');
+
+  setSetting('widgets.items', pairUp(arranged, 'quote', 'quoteInfo', group));
   resetSetting('widgets.controls');
   PRIMARY_TYPES.forEach((type) => resetSetting(`${type}.zoom`));
 
   return () => {
-    putBack(items);
+    putBack(items, group.id);
     setSetting('widgets.controls', controls);
     zooms.forEach(([type, zoom]) => setSetting(`${type}.zoom`, zoom));
   };
@@ -116,11 +128,13 @@ export const resetLayout = () => arrange({});
 
 export function applyLayout(name: LayoutName) {
   const layout = LAYOUTS[name];
+  const state = settingsStore.getState();
+  const withoutInfo = state.quote.enabled && !followersOf(state, 'quote').length;
   const enabled = PRIMARY_TYPES.map((type) => [type, getSetting(`${type}.enabled`)] as const);
   const undoArrange = arrange(layout);
 
   PRIMARY_TYPES.filter((type) => !isButton(type)).forEach((type) => {
-    setSetting(`${type}.enabled`, type in layout);
+    setSetting(`${type}.enabled`, type in layout && !(type === 'quoteInfo' && withoutInfo));
   });
 
   return () => {

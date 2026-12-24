@@ -201,6 +201,20 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
       "type": "quote_pack",
       "zoom": 100,
     },
+    "quoteInfo": {
+      "beneath": true,
+      "colour": "",
+      "enabled": true,
+      "font": {
+        "family": "",
+        "style": "",
+        "weight": "",
+      },
+      "image": true,
+      "link": true,
+      "quote": 0,
+      "zoom": 100,
+    },
     "refresh": {
       "enabled": true,
       "hover": false,

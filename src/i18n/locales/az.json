@@ -271,9 +271,6 @@
     "settings": {
       "add": "Sitat əlavə et",
       "author": "Müəllif",
-      "author_details": "Müəllif məlumatlarını",
-      "author_img": "Müəllif şəkli göstər",
-      "author_link": "Müəllif linki",
       "custom": {
         "description": "Öz xüsusi sitatlarınızı təyin edin",
         "title": "Xüsusi sitat"
@@ -289,6 +286,12 @@
       "favourite": "Sevimli",
       "share": "Paylaş",
       "unfavourite": "Sevimlidən çıxar"
+    }
+  },
+  "quote_info": {
+    "settings": {
+      "image": "Müəllif şəkli göstər",
+      "link": "Müəllif linki"
     }
   },
   "refresh": {

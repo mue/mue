@@ -27,6 +27,7 @@ it('keeps the order and places of the first widgets', () => {
     'time',
     'quicklinks',
     'quote',
+    'quoteInfo',
     'date',
     'message',
     'weather bottom-right 16 16',

@@ -52,6 +52,7 @@ test('follows the pointer inside a scaled down group', async ({ page }) => {
     },
     { ...place, id: 'time', type: 'time', column: 'group-1', settings: null },
     { ...place, id: 'quote', type: 'quote', column: 'group-1', settings: null },
+    { ...place, id: 'quoteInfo', type: 'quoteInfo', column: 'group-1', settings: null },
   ]);
   await page.evaluate(() => (location.hash = '#/edit'));
 

@@ -7,7 +7,7 @@ import { newsWidget } from '@/features/news/widget';
 import { notesWidget } from '@/features/notes/widget';
 import { pomodoroWidget } from '@/features/pomodoro/widget';
 import { quicklinksWidget } from '@/features/quicklinks/widget';
-import { quoteWidget } from '@/features/quote/widget';
+import { quoteInfoWidget, quoteWidget } from '@/features/quote/widget';
 import { refreshWidget } from '@/features/refresh/widget';
 import { searchWidget } from '@/features/search/widget';
 import { settingsButtonWidget } from '@/features/settings-button/widget';
@@ -24,6 +24,7 @@ const widgets = {
   greeting: greetingWidget,
   message: messageWidget,
   quote: quoteWidget,
+  quoteInfo: quoteInfoWidget,
   countdown: countdownWidget,
   pomodoro: pomodoroWidget,
   news: newsWidget,

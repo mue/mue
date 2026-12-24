@@ -271,9 +271,6 @@
     "settings": {
       "add": "Pridėti citatą",
       "author": "Autorius",
-      "author_details": "Rodyti autoriaus informaciją",
-      "author_img": "Rodyti autoriaus nuotrauką",
-      "author_link": "Autoriaus nuoroda",
       "custom": {
         "description": "Nustatykite savo pasirinktines citatas",
         "title": "Pasirinktinė citata"
@@ -289,6 +286,12 @@
       "favourite": "Įtraukti į mėgstamus",
       "share": "Dalintis",
       "unfavourite": "Pašalinti iš mėgstamų"
+    }
+  },
+  "quote_info": {
+    "settings": {
+      "image": "Rodyti autoriaus nuotrauką",
+      "link": "Autoriaus nuoroda"
     }
   },
   "refresh": {

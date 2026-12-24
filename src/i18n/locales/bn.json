@@ -201,16 +201,19 @@
   "quote": {
     "settings": {
       "add": "উদ্ধৃতি যোগ করুন",
-      "author": "লেখক",
-      "author_details": "লেখকের বিস্তারিত তথ্য",
-      "author_img": "লেখকের ছবি দেখান",
-      "author_link": "লেখকের লিঙ্ক"
+      "author": "লেখক"
     },
     "widget": {
       "copy": "কপি করুন",
       "favourite": "প্রিয়",
       "share": "শেয়ার করুন",
       "unfavourite": "অপছন্দ"
+    }
+  },
+  "quote_info": {
+    "settings": {
+      "image": "লেখকের ছবি দেখান",
+      "link": "লেখকের লিঙ্ক"
     }
   },
   "refresh": {

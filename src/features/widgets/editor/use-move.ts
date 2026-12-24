@@ -22,6 +22,8 @@ import {
   placeAll,
   useShownWidgets,
 } from '@/features/widgets/api/items';
+import { isPair } from '@/features/widgets/api/pairs';
+import { leavePair } from '@/features/widgets/editor/leave-pair';
 import { measureWidget, screenSize, widgetElement } from '@/features/widgets/editor/measure';
 import { settle, startPush } from '@/features/widgets/editor/push';
 import { trackPointer } from '@/features/widgets/editor/track-pointer';
@@ -108,7 +110,8 @@ export function useMove({ onStart, onClick }: Options) {
     }));
 
     const groups = shown.flatMap((group) => {
-      const area = joinsGroups && group.type === 'group' ? measureWidget(group.id) : null;
+      const joinable = group.type === 'group' && !isPair(getSetting('widgets.items'), group);
+      const area = joinsGroups && joinable ? measureWidget(group.id) : null;
 
       return area ? [{ id: group.id, area, members: rectsOf(inColumn(shown, group.id), id) }] : [];
     });
@@ -195,6 +198,7 @@ export function useMove({ onStart, onClick }: Options) {
         const { slot, rect } = result;
 
         widgetUndo.run(() => {
+          leavePair(id);
           push.end(true);
 
           if (slot) {

@@ -7,6 +7,7 @@ import {
 
 import { schema } from '@/lib/settings/schema';
 
+import { separateInfo } from '@/features/setups/api/quote-info';
 import { WIDGETS, type WidgetType } from '@/features/widgets/definitions';
 
 type Values = Record<string, unknown>;
@@ -61,7 +62,7 @@ function cleanMember<T extends GroupMember>(widget: T): Cleaned<T> | null {
   const settings = Object.fromEntries(
     Object.keys(given)
       .filter((key) => !isEmptied(given[key], complete[key]))
-      .map((key) => [key, complete[key]]),
+      .map((key) => [key, key in complete ? complete[key] : given[key]]),
   );
   const most = widget.type === 'embed' ? LARGEST_EMBED : LARGEST;
 
@@ -89,7 +90,8 @@ const isStuck = ({ type, place }: SetupWidget) => {
   return type === 'settingsButton' && !Array.isArray(place);
 };
 
-export function cleanWidgets(widgets: SetupWidget[]): Cleaned<SetupWidget[]> {
+export function cleanWidgets(given: SetupWidget[], legacy = false): Cleaned<SetupWidget[]> {
+  const widgets = separateInfo(given, legacy);
   const { value, lost } = cleanAll(widgets.filter((widget) => !isStuck(widget)));
 
   const groups = value.map((widget) => {
@@ -113,7 +115,7 @@ export function cleanSetup(setup: Setup): Cleaned<Setup> {
     return { value: setup, lost: false };
   }
 
-  const { value, lost } = cleanWidgets(setup.widgets);
+  const { value, lost } = cleanWidgets(setup.widgets, setup.look?.widgetStyle === 'legacy');
 
   return { value: { ...setup, widgets: value }, lost };
 }

@@ -41,8 +41,10 @@ import {
   useShownWidgets,
   widgetZoom,
 } from '@/features/widgets/api/items';
+import { isPair } from '@/features/widgets/api/pairs';
 import { PageMenu } from '@/features/widgets/components/page-menu';
 import { ControlPanel } from '@/features/widgets/editor/control-panel';
+import { leavePair } from '@/features/widgets/editor/leave-pair';
 import {
   measureWidget,
   screenSize,
@@ -81,6 +83,22 @@ const clamp = (value: number, min: number, max: number) => {
 };
 
 const select = (id: string | null) => navigate(editorPath(id), { replace: true });
+
+function wrappedWidth(id: string, width: number) {
+  const text = widgetElement(id)?.querySelector('.quote');
+
+  if (!text) {
+    return null;
+  }
+
+  const range = document.createRange();
+
+  range.selectNodeContents(text);
+
+  const lines = new Set([...range.getClientRects()].map(({ top }) => Math.round(top)));
+
+  return lines.size > 1 ? width : null;
+}
 
 export default function Editor({ selected }: { selected: string | null }) {
   const t = useT();
@@ -208,7 +226,7 @@ export default function Editor({ selected }: { selected: string | null }) {
       return;
     }
 
-    const { id, type, width } = item;
+    const { id, type } = item;
     const anchor = anchorOf(item);
     const [horizontal, vertical] = edgesOf(anchor);
     const screen = screenSize();
@@ -217,6 +235,7 @@ export default function Editor({ selected }: { selected: string | null }) {
     const zoom = widgetZoom(id, type);
     const push = startPush(id);
     const scale = zoomOf(widgetElement(id));
+    const width = item.width ?? (type === 'quote' ? wrappedWidth(id, start.width / scale) : null);
 
     const pushOthers = () => {
       requestAnimationFrame(() => push.preview(item.position && measureWidget(id)));
@@ -309,8 +328,10 @@ export default function Editor({ selected }: { selected: string | null }) {
     event.preventDefault();
     const [x, y] = direction as [number, number];
 
-    if (position) {
-      placeAll({ [id]: moveBy(position, x * step, y * step) });
+    const start = position ?? leavePair(id);
+
+    if (start) {
+      placeAll({ [id]: moveBy(start, x * step, y * step) });
       settle(id);
       return;
     }
@@ -337,7 +358,9 @@ export default function Editor({ selected }: { selected: string | null }) {
 
   const movables: EditorItem[] = [
     ...CONTROL_IDS.map((id) => ({ id, name: controlNames[id], position: controls[id] })),
-    ...shown.map((item) => ({ id: item.id, name: nameOf(item.id), position: item.position, item })),
+    ...shown
+      .filter((item) => !isPair(shown, item))
+      .map((item) => ({ id: item.id, name: nameOf(item.id), position: item.position, item })),
   ];
 
   return createPortal(

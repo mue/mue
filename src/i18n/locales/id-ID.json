@@ -196,9 +196,6 @@
     "settings": {
       "add": "Tambahkan kutipan",
       "author": "Kreator",
-      "author_details": "Tampilkan detail penulis",
-      "author_img": "Tampilkan pemilik gambar",
-      "author_link": "Pranala penulis",
       "custom": {
         "description": "Tetapkan kutipan khusus Anda sendiri",
         "title": "Kutipan kustom"
@@ -211,6 +208,12 @@
       "favourite": "Favorit",
       "share": "Bagikan",
       "unfavourite": "Copot favorit"
+    }
+  },
+  "quote_info": {
+    "settings": {
+      "image": "Tampilkan pemilik gambar",
+      "link": "Pranala penulis"
     }
   },
   "refresh": {

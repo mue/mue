@@ -253,9 +253,6 @@
     "settings": {
       "add": "Zitat hinzufügen",
       "author": "Autor",
-      "author_details": "Autor Details",
-      "author_img": "Bild des Autors anzeigen",
-      "author_link": "Autor Link",
       "custom": {
         "description": "Legen Sie Ihre eigenen Zitate fest",
         "title": "Benutzerdefiniertes Zitat"
@@ -271,6 +268,12 @@
       "favourite": "Favorit",
       "share": "Teilen",
       "unfavourite": "Unfavorit"
+    }
+  },
+  "quote_info": {
+    "settings": {
+      "image": "Bild des Autors anzeigen",
+      "link": "Autor Link"
     }
   },
   "refresh": {

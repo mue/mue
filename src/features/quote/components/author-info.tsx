@@ -1,89 +1,109 @@
 import { cn } from 'cn';
 import { Popover } from 'radix-ui';
-import { useRef, useState, type RefObject } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 
 import { useT } from '@/lib/i18n';
-import { useSetting } from '@/lib/settings';
+import { settingsStore, useSetting } from '@/lib/settings';
 
+import { quoteFor } from '@/features/quote/api/links';
 import type { QuoteData } from '@/features/quote/api/quote-loader';
 import { AuthorImage } from '@/features/quote/components/author-image';
-import { QuoteInfo } from '@/features/quote/components/quote-info';
+import { widgetElement } from '@/features/widgets/editor/measure';
+
+const NEAR = 48;
+
+function besideQuote(element: HTMLElement | null) {
+  if (!element) {
+    return new DOMRect();
+  }
+
+  const card = element.getBoundingClientRect();
+  const info = element.closest<HTMLElement>('[data-widget]')?.dataset.widget ?? null;
+  const id = quoteFor(settingsStore.getState(), info);
+
+  const quote = id === null ? undefined : widgetElement(id)?.getBoundingClientRect();
+  const gap = quote && card.top - quote.bottom;
+
+  const above =
+    quote?.height &&
+    gap !== undefined &&
+    gap >= -1 &&
+    gap <= NEAR &&
+    quote.left < card.right &&
+    card.left < quote.right;
+
+  const top = above ? quote.top : card.top;
+
+  return new DOMRect(card.x, top, card.width, card.bottom - top);
+}
 
 type Props = {
   quote: QuoteData;
-  loading: boolean;
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
+  zoom?: number;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  children?: ReactNode;
 };
 
-function anchorOf(card: RefObject<HTMLElement | null>) {
-  return {
-    getBoundingClientRect: () => {
-      const { x, width, bottom } = card.current?.getBoundingClientRect() ?? new DOMRect();
-      const { top } = card.current?.closest('.quotediv')?.getBoundingClientRect() ?? new DOMRect();
-
-      return new DOMRect(x, top, width, bottom - top);
-    },
-  };
-}
-
-export function AuthorInfo({ quote, loading, open, onOpenChange }: Props) {
-  const showImage = useSetting('quote.authorImage');
+export function AuthorInfo({ quote, zoom = 100, open = false, onOpenChange, children }: Props) {
+  const showImage = useSetting('quoteInfo.image');
 
   const card = useRef<HTMLDivElement>(null);
-  const [anchor] = useState(() => ({ current: anchorOf(card) }));
+
+  const [anchor] = useState(() => ({
+    current: { getBoundingClientRect: () => besideQuote(card.current) },
+  }));
 
   const known = Boolean(quote.authorOccupation && quote.authorOccupation !== 'Unknown');
 
   return (
-    <div className="author-holder flex max-w-full flex-col items-center justify-center animate-in fade-in duration-1000">
-      <Popover.Root open={open} onOpenChange={onOpenChange}>
-        <Popover.Anchor virtualRef={anchor} />
+    <Popover.Root open={open} onOpenChange={onOpenChange}>
+      <Popover.Anchor virtualRef={anchor} />
 
-        <div
-          ref={card}
-          className="author glass m-2.5 box-border flex max-w-[calc(100%-1.25rem)] items-center gap-1 p-1.5 [text-shadow:none] in-data-column:mx-0"
-        >
-          {showImage && <AuthorImage quote={quote} />}
+      <div
+        ref={card}
+        style={{ zoom: zoom / 100 }}
+        className="author-holder author glass box-border flex max-w-full items-center gap-1 p-1.5 [text-shadow:none] animate-in fade-in [animation-duration:1s]"
+      >
+        {showImage && <AuthorImage quote={quote} />}
 
-          <Popover.Trigger asChild>
-            <button
-              type="button"
-              className="author-content flex min-h-11 max-w-[320px] min-w-0 cursor-pointer flex-col items-start justify-center rounded-[8px] border-0 bg-transparent px-2.5 py-0 text-start text-inherit capitalize transition-colors duration-150 hover:bg-glass-foreground/10 focus-visible:ring-2 focus-visible:ring-glass-foreground aria-expanded:bg-glass-foreground/10"
+        <Popover.Trigger asChild>
+          <button
+            type="button"
+            className="author-content flex min-h-11 max-w-[320px] min-w-0 cursor-pointer flex-col items-start justify-center rounded-[8px] border-0 bg-transparent px-2.5 py-0 text-start text-inherit capitalize transition-colors duration-150 hover:bg-glass-foreground/10 focus-visible:ring-2 focus-visible:ring-glass-foreground aria-expanded:bg-glass-foreground/10"
+          >
+            <span className="title max-w-full truncate text-[15px] leading-tight font-medium text-glass-foreground">
+              {quote.author}
+            </span>
+
+            <span
+              className={cn(
+                'grid max-w-full transition-[grid-template-columns,grid-template-rows,opacity] duration-450 ease-out-expo motion-reduce:transition-none',
+                known
+                  ? 'grid-cols-[minmax(0,1fr)] grid-rows-[1fr]'
+                  : 'grid-cols-[minmax(0,0fr)] grid-rows-[0fr] opacity-0',
+              )}
             >
-              <span className="title max-w-full truncate text-[15px] leading-tight font-medium text-glass-foreground">
-                {quote.author}
-              </span>
-
-              <span
-                className={cn(
-                  'grid max-w-full transition-[grid-template-columns,grid-template-rows,opacity] duration-450 ease-out-expo motion-reduce:transition-none',
-                  known
-                    ? 'grid-cols-[minmax(0,1fr)] grid-rows-[1fr]'
-                    : 'grid-cols-[minmax(0,0fr)] grid-rows-[0fr] opacity-0',
-                )}
-              >
-                <span className="min-h-0 min-w-0 overflow-hidden">
-                  <span className="subtitle block truncate pt-0.5 text-[13px] leading-tight text-glass-muted">
-                    {known && quote.authorOccupation}
-                  </span>
+              <span className="min-h-0 min-w-0 overflow-hidden">
+                <span className="subtitle block truncate pt-0.5 text-[13px] leading-tight text-glass-muted">
+                  {known && quote.authorOccupation}
                 </span>
               </span>
-            </button>
-          </Popover.Trigger>
-        </div>
+            </span>
+          </button>
+        </Popover.Trigger>
+      </div>
 
-        <QuoteInfo quote={quote} loading={loading} />
-      </Popover.Root>
-    </div>
+      {children}
+    </Popover.Root>
   );
 }
 
-export function AuthorInfoLegacy({ quote }: { quote: QuoteData }) {
+export function AuthorInfoLegacy({ quote, zoom = 100 }: { quote: QuoteData; zoom?: number }) {
   const t = useT();
 
   return (
-    <div>
+    <div style={{ fontSize: `${1.2 * (zoom / 100)}em` }}>
       <h1 className="quoteauthor inline text-[0.9em] tracking-[0.5px] select-none">
         {quote.authorlink ? (
           <a

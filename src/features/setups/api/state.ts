@@ -2,7 +2,9 @@ import type { Place, SetupState, StateWidget } from '@mue/widget-kit/setup';
 
 import type { Settings } from '@/lib/settings';
 
+import { followedQuote } from '@/features/quote/api/links';
 import { pickLook } from '@/features/setups/api/look';
+import { numberQuotes } from '@/features/setups/api/quote-info';
 import { columnOf, inColumn, isShown, isSide } from '@/features/widgets/api/items';
 import type { WidgetItem } from '@/features/widgets/settings';
 
@@ -28,7 +30,7 @@ export function setupState(state: Settings, packs: string[] = []): SetupState {
   const groups = shown.filter(({ type }) => type === 'group').map(({ id }) => id);
   const { photo } = state.widgets.controls;
 
-  const widgets = shown
+  const described = shown
     .filter((item) => item.position || !groups.includes(columnOf(item)))
     .map((item) => ({
       ...describeWidget(state, item),
@@ -37,6 +39,21 @@ export function setupState(state: Settings, packs: string[] = []): SetupState {
         items: inColumn(shown, item.id).map((member) => describeWidget(state, member)),
       }),
     }));
+
+  const members = described.flatMap((widget) => [widget, ...(widget.items ?? [])]);
+
+  const followed = new Map(
+    members
+      .filter(({ type }) => type === 'quoteInfo')
+      .map(({ id }) => [id, followedQuote(state, id)]),
+  );
+
+  const numbered = numberQuotes<StateWidget>(members, followed);
+
+  const widgets = described.map((widget) => ({
+    ...numbered(widget),
+    ...(widget.items && { items: widget.items.map(numbered) }),
+  }));
 
   return {
     look: pickLook(state),

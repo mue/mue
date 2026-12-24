@@ -17,6 +17,7 @@ import { backgroundState, shownBackground } from '@/features/background/state';
 import type { KeybindAction } from '@/features/keybinds/settings';
 import { toggleTimer } from '@/features/pomodoro/state';
 import { inShownOrder } from '@/features/quicklinks/api/shown-order';
+import { followedQuote } from '@/features/quote/api/links';
 import { copyQuote, currentQuote, toggleFavouriteQuote } from '@/features/quote/api/quote-actions';
 import { quoteSlot, quoteState } from '@/features/quote/state';
 import { postEvent } from '@/features/stats/api/stats';
@@ -44,13 +45,23 @@ const focusIn = (type: WidgetType, field: string) => {
   return onWidget(type, (id) => widgetElement(id)?.querySelector<HTMLElement>(field)?.focus());
 };
 
+function targetQuote() {
+  const state = settingsStore.getState();
+
+  const info = state.widgets.items.find(({ id, type }) => {
+    return type === 'quoteInfo' && widgetElement(id)?.matches(':hover');
+  });
+
+  return (info && followedQuote(state, info.id)) ?? targetWidget('quote');
+}
+
 const onQuote = (run: (id: string) => void): Action => ({
   available: () => {
-    const id = targetWidget('quote');
+    const id = targetQuote();
 
     return id !== undefined && currentQuote(id) !== null;
   },
-  run: () => run(targetWidget('quote')!),
+  run: () => run(targetQuote()!),
 });
 
 const hasPhoto = () => {
@@ -108,13 +119,16 @@ export const KEYBINDS: Record<KeybindAction, Action> = {
       setMaximised(!maximised);
     },
   },
-  newQuote: onWidget('quote', (id) => {
-    if (quoteSlot(quoteState.getState(), id).favourite) {
-      toast(t('toasts.quote_pinned'));
-    } else {
-      requestNewQuote();
-    }
-  }),
+  newQuote: {
+    available: () => targetQuote() !== undefined,
+    run: () => {
+      if (quoteSlot(quoteState.getState(), targetQuote()!).favourite) {
+        toast(t('toasts.quote_pinned'));
+      } else {
+        requestNewQuote();
+      }
+    },
+  },
   copyQuote: onQuote(copyQuote),
   favouriteQuote: onQuote((id) => {
     toggleFavouriteQuote(id);

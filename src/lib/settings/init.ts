@@ -1,6 +1,7 @@
 import languages from '@/i18n/languages.json';
 import { upgradeLegacy } from '@/lib/settings/legacy';
 import { moveNavbar } from '@/lib/settings/navbar';
+import { separateQuoteInfo } from '@/lib/settings/quote-info';
 import { schema } from '@/lib/settings/schema';
 import type { StoredValues } from '@/lib/storage/backend';
 import { initStorage } from '@/lib/storage/persisted';
@@ -34,12 +35,15 @@ async function upgradeSettings(values: StoredValues): Promise<StoredValues> {
   }
 
   if (Object.keys(values).some((key) => key.startsWith('settings:'))) {
-    return placed(moveNavbar(values));
+    const moved = moveNavbar(values);
+
+    return placed({ ...moved, ...separateQuoteInfo({ ...values, ...moved }) });
   }
 
   return {
     'settings:app': { ...schema.app, language: browserLanguage() },
     'settings:widgets': schema.widgets,
+    'settings:quoteInfo': schema.quoteInfo,
     'state:app': { defaultPacksPending: true },
   };
 }

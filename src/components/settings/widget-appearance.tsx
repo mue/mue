@@ -8,7 +8,7 @@ import googleFonts from '@/config/google-fonts.json';
 import { useT } from '@/lib/i18n';
 import { read, schema } from '@/lib/settings';
 
-export type StyledWidget = 'greeting' | 'quote' | 'time';
+export type StyledWidget = 'greeting' | 'quote' | 'quoteInfo' | 'time';
 type Font = `${StyledWidget}.font` | 'app.widgetFont' | 'app.settingsFont';
 
 const fonts = googleFonts.map((font) => ({ value: font, text: font }));

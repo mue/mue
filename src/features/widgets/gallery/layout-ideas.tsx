@@ -34,7 +34,7 @@ const SHAPES: Record<string, string> = {
 };
 
 function LayoutSketch({ name }: { name: LayoutName }) {
-  const places = Object.entries(LAYOUTS[name]);
+  const places = Object.entries(LAYOUTS[name]).filter(([type]) => type in SHAPES);
 
   return (
     <span

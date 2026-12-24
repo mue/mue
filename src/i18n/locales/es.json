@@ -247,9 +247,6 @@
     "settings": {
       "add": "Añadir cita",
       "author": "Autor",
-      "author_details": "Detalles del autor",
-      "author_img": "Mostrar la imagen del autor",
-      "author_link": "Enlace del autor",
       "custom": {
         "description": "Establece tus propias cotizaciones personalizados",
         "title": "Cita personalizada"
@@ -265,6 +262,12 @@
       "favourite": "Favorito",
       "share": "Compartir",
       "unfavourite": "No favorito"
+    }
+  },
+  "quote_info": {
+    "settings": {
+      "image": "Mostrar la imagen del autor",
+      "link": "Enlace del autor"
     }
   },
   "refresh": {

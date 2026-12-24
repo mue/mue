@@ -9,6 +9,7 @@ import { settingsStore } from '@/lib/settings';
 
 import { pillLift, type Rect } from '@/features/widgets/api/geometry';
 import { isShownAsButton, useShownWidgets } from '@/features/widgets/api/items';
+import { isPair } from '@/features/widgets/api/pairs';
 import { isButton } from '@/features/widgets/definitions';
 import { measureWidget, screenSize, widgetElement } from '@/features/widgets/editor/measure';
 import { MoveGuides } from '@/features/widgets/editor/move-guides';
@@ -38,6 +39,7 @@ const PLAIN_TEXT = new Set<WidgetType>([
   'greeting',
   'message',
   'quote',
+  'quoteInfo',
   'time',
 ]);
 
@@ -91,6 +93,11 @@ export default function MoveHandle() {
   const targetAt = (x: number, y: number): Target | null => {
     const near = shown.flatMap((widget) => {
       const { id } = widget;
+
+      if (isPair(shown, widget)) {
+        return [];
+      }
+
       const box = measureWidget(id);
       const whole = isPlainText(widget) || isSmallButton(widget);
       const reach = !box ? 0 : whole ? box.height : Math.min(INSIDE, box.height / 2);

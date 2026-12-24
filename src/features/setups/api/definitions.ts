@@ -27,6 +27,21 @@ function customDefinition({ recipe }: Record<string, unknown>): WidgetDefinition
   };
 }
 
+const quote = definitionOf('quote');
+const quoteInfo = definitionOf('quoteInfo');
+
+const quoteDefinition: WidgetDefinition = {
+  ...quote,
+  defaults: { ...quote.defaults, authorDetails: true, authorImage: true, authorLink: true },
+  sharing: { ...quote.sharing, authorDetails: 'look', authorImage: 'look', authorLink: 'look' },
+};
+
+const quoteInfoDefinition: WidgetDefinition = {
+  ...quoteInfo,
+  defaults: { ...quoteInfo.defaults, quote: 0 },
+  sharing: { ...quoteInfo.sharing, quote: 'look' },
+};
+
 const { photo } = schema.widgets.controls;
 
 export const setupDefinitions: Definitions = {
@@ -34,6 +49,8 @@ export const setupDefinitions: Definitions = {
   controls: { photo: [photo.anchor, photo.x, photo.y] },
   widgets: {
     ...Object.fromEntries(WIDGET_TYPES.map((type) => [type, definitionOf(type)])),
+    quote: quoteDefinition,
+    quoteInfo: quoteInfoDefinition,
     custom: customDefinition,
   },
 };

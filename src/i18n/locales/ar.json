@@ -274,9 +274,6 @@
     "settings": {
       "add": "إضافة اقتباس",
       "author": "المؤلف",
-      "author_details": "تفاصيل المؤلف",
-      "author_img": "إظهار صورة المؤلف",
-      "author_link": "رابط المؤلف",
       "custom": {
         "description": "قم بتعيين اقتباساتك المخصصة",
         "title": "اقتباس مخصص"
@@ -292,6 +289,12 @@
       "favourite": "إضافة إلى المفضلة",
       "share": "مشاركة",
       "unfavourite": "إزالة من المفضلة"
+    }
+  },
+  "quote_info": {
+    "settings": {
+      "image": "إظهار صورة المؤلف",
+      "link": "رابط المؤلف"
     }
   },
   "refresh": {
