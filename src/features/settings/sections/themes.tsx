@@ -1,3 +1,4 @@
+import { Skeleton } from '@mue/ui/skeleton';
 import { useQuery } from '@tanstack/react-query';
 import { cn } from 'cn';
 import { WifiOffIcon } from 'lucide-react';
@@ -38,13 +39,29 @@ const idOf = ({ background, text, accent }: Palette) => {
   return [background, text, accent].join().toLowerCase();
 };
 
-export function Themes() {
+const grid = 'grid grid-cols-[repeat(auto-fill,minmax(132px,1fr))] gap-x-3 gap-y-4 p-4';
+
+function TileSkeletons() {
+  return Array.from({ length: 10 }, (_, index) => (
+    <div key={index} className="flex flex-col gap-2">
+      <Skeleton className="h-22 rounded-[10px]" />
+      <Skeleton className="h-3.5 w-2/3" />
+      <Skeleton className="h-3 w-1/3" />
+    </div>
+  ));
+}
+
+export function ThemeList() {
   const t = useT();
   const offline = useOffline();
   const theme = useSetting('app.theme');
   const palette = useSetting('app.palette');
 
-  const { data: themes = [], isError } = useQuery({
+  const {
+    data: themes = [],
+    isError,
+    isPending,
+  } = useQuery({
     queryKey: ['themes'],
     queryFn: ({ signal }) => fetchThemes(signal),
     enabled: !offline,
@@ -57,30 +74,24 @@ export function Themes() {
     updateSetting('app', (app) => ({ ...app, theme: 'custom' as const, palette: next }));
   };
 
-  const header = <Header title={t('settings.appearance.theme.gallery.title')} />;
-
   if (offline || isError) {
     return (
-      <>
-        {header}
-
-        <EmptyState
-          className={emptyItems}
-          icon={<WifiOffIcon />}
-          title={t('marketplace.offline.title')}
-          description={t('marketplace.offline.description')}
-        />
-      </>
+      <EmptyState
+        className={emptyItems}
+        icon={<WifiOffIcon />}
+        title={t('marketplace.offline.title')}
+        description={t('marketplace.offline.description')}
+      />
     );
   }
 
   return (
     <>
-      {header}
-
       {(['dark', 'light'] as const).map((shade) => (
         <Group key={shade} title={t(`settings.appearance.theme.options.${shade}`)}>
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(132px,1fr))] gap-x-3 gap-y-4 p-4">
+          <div className={grid} aria-busy={isPending}>
+            {isPending && <TileSkeletons />}
+
             {themes
               .map((item) => ({ ...item, colours: paletteOf(item) }))
               .filter(({ colours }) => shadeOf({ theme: 'custom', palette: colours }) === shade)
@@ -124,6 +135,17 @@ export function Themes() {
           </div>
         </Group>
       ))}
+    </>
+  );
+}
+
+export function Themes() {
+  const t = useT();
+
+  return (
+    <>
+      <Header title={t('settings.appearance.theme.gallery.title')} />
+      <ThemeList />
     </>
   );
 }

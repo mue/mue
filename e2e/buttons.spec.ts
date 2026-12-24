@@ -422,6 +422,7 @@ test('keeps notes and todos from 7.x behind buttons until they are opened', asyn
   await page.keyboard.press('Enter');
   await expect(page.locator('.todoContainer')).toContainText('2 left');
 
+  await page.waitForTimeout(400);
   await page.mouse.click(400, 600);
   await expect(page.locator('.todoContainer')).toHaveCount(0);
 

@@ -5,7 +5,7 @@ import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { navigate, useHashLocation } from 'wouter/use-hash-location';
 import { useStore } from 'zustand';
 
-import { emptyItems, pageScroll, pageTabs, subtitleStyle } from '@/components/classes';
+import { emptyItems, pageScroll, pageTabs } from '@/components/classes';
 import { Header } from '@/components/settings/header';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -17,6 +17,7 @@ import { useT, type TranslationKey } from '@/lib/i18n';
 import { discoverPath, packSettingsPath, parseLocation, type DeepLink } from '@/app/router';
 import { Page } from '@/features/main-modal/components/page';
 import { fetchMarketplaceItem } from '@/features/marketplace/api/item';
+import { DiscoverSkeleton } from '@/features/marketplace/components/discover-skeleton';
 import { Lightbox } from '@/features/marketplace/components/lightbox';
 import { PackSettings } from '@/features/marketplace/components/pack-settings';
 import { useMarketplaceInstall } from '@/features/marketplace/hooks/use-marketplace-install';
@@ -30,6 +31,7 @@ import {
 import { packFromPath } from '@/features/marketplace/pack-path';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { useFrameLook } from '@/features/settings/api/use-frame-look';
+import { ThemeList } from '@/features/settings/sections/themes';
 
 type FrameCrumb = { label: string };
 
@@ -71,7 +73,15 @@ const crumbKeys: Record<string, TranslationKey> = {
 };
 
 const sections = (
-  ['all', 'widgets', 'photo_packs', 'quote_packs', 'preset_settings', 'collections'] as const
+  [
+    'all',
+    'widgets',
+    'photo_packs',
+    'quote_packs',
+    'preset_settings',
+    'themes',
+    'collections',
+  ] as const
 ).map((name) => ({ name, label: `marketplace.categories.${name}` as const }));
 
 const itemPath = (deep: NonNullable<DeepLink>) => {
@@ -350,10 +360,7 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
       <Lightbox img={lightbox} onClose={() => setLightbox(null)} />
 
       {loading && !settingsId && (
-        <div className="flex flex-col items-center gap-[15px] absolute top-[20%] left-1/2 z-10 -translate-1/2">
-          <div className="spinner" />
-          <span className={subtitleStyle}>{t('app.loading')}</span>
-        </div>
+        <DiscoverSkeleton item={Boolean(deepLinkData?.itemId)} featured={category === 'all'} />
       )}
 
       <iframe
@@ -429,7 +436,15 @@ function Discover({ deepLinkData }: Pick<ContentProps, 'deepLinkData'>) {
         })}
       </nav>
 
-      <DiscoverContent category={category} onTitleChange={setTitle} deepLinkData={deepLinkData} />
+      {category === 'themes' && !nested ? (
+        <div className={pageScroll}>
+          <div className="box-border flex w-full max-w-[860px] flex-col gap-6">
+            <ThemeList />
+          </div>
+        </div>
+      ) : (
+        <DiscoverContent category={category} onTitleChange={setTitle} deepLinkData={deepLinkData} />
+      )}
     </>
   );
 }
