@@ -11,7 +11,12 @@ import { Toaster } from '@/app/toaster';
 import Background from '@/features/background/background';
 import { startKeybinds } from '@/features/keybinds/listen';
 import { startBookmarkSync } from '@/features/quicklinks/api/bookmark-sync';
-import { applySettings, widgetStylesChanged, loadSettings } from '@/features/settings/api/load';
+import {
+  applySettings,
+  followDeviceTheme,
+  loadSettings,
+  widgetStylesChanged,
+} from '@/features/settings/api/load';
 import { tabLoad } from '@/features/stats/api/stats';
 import { Widgets } from '@/features/widgets/widgets';
 
@@ -19,6 +24,8 @@ function useAppSetup() {
   useLayoutEffect(() => loadSettings(), []);
 
   useEffect(() => startFrameNavigation(), []);
+
+  useEffect(() => followDeviceTheme(), []);
 
   useEffect(() => startKeybinds(), []);
 
@@ -52,6 +59,10 @@ export function App() {
   const showBackground = useSetting('background.enabled');
 
   useAppSetup();
+
+  useLayoutEffect(() => {
+    document.body.classList.toggle('no-background', !showBackground);
+  }, [showBackground]);
 
   return (
     <Direction.Provider dir={direction}>

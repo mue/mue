@@ -342,8 +342,16 @@ a:not([class*='focus-visible:ring']):focus-visible {
 }
 
 @media (prefers-color-scheme: light) {
-  body {
+  body:not(.dark) {
     background-color: #fff;
+  }
+}
+
+body.no-background {
+  background: var(--background);
+
+  #root {
+    --page-text: var(--foreground);
   }
 }
 
@@ -383,22 +391,25 @@ h5 {
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
-  border-radius: 12px;
-  background: var(--modal);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
   border-radius: 25px;
-  background: var(--modal-active);
+  background: color-mix(in srgb, currentcolor 25%, transparent);
 
   &:hover,
   &:active {
-    background: var(--glass-button-hover);
+    background: color-mix(in srgb, currentcolor 45%, transparent);
   }
 }
 
 @supports not selector(::-webkit-scrollbar) {
-  html {
-    scrollbar-color: var(--modal-active) transparent;
+  * {
+    scrollbar-color: color-mix(in srgb, currentcolor 25%, transparent) transparent;
   }
+}
+
+iframe {
+  color-scheme: normal;
 }

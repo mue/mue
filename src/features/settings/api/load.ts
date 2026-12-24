@@ -51,6 +51,14 @@ function setStyle(id: string, css: string) {
   style.textContent = css;
 }
 
+export function followDeviceTheme() {
+  const device = window.matchMedia('(prefers-color-scheme: dark)');
+  const follow = () => applyTheme(settingsStore.getState().app);
+
+  device.addEventListener('change', follow);
+  return () => device.removeEventListener('change', follow);
+}
+
 export function applyTheme(app: Settings['app']) {
   const { classList } = document.body;
   const dark = shadeOf(app) === 'dark';

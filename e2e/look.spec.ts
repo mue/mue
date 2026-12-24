@@ -137,3 +137,32 @@ test('gives back colours someone chose, after trying a theme', async ({ page }) 
   await page.getByRole('button', { name: 'Undo' }).click();
   await expect.poll(() => colourOf(page, '--card')).toBe('rgb(32 48 64)');
 });
+
+test('a page without a background follows the theme, whatever the device prefers', async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await openWith(page, { ...ready, background: 'false' }, '#/settings/appearance');
+
+  const body = page.locator('body');
+  const greeting = page.locator('#widgets .greeting');
+
+  await expect(body).toHaveCSS('background-color', 'rgb(10, 10, 10)');
+  await expect(greeting).toHaveCSS('color', 'rgb(245, 243, 241)');
+
+  await page.getByRole('radio', { name: 'Light' }).check({ force: true });
+  await expect(body).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await expect(greeting).toHaveCSS('color', 'rgb(20, 17, 15)');
+});
+
+test('the automatic theme follows the device while a tab is open', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await openWith(page, { ...ready, theme: 'auto' });
+
+  await expect(page.locator('body')).toHaveClass(/light/);
+  await expect(page.locator('body')).toHaveCSS('color-scheme', 'light');
+
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect(page.locator('body')).toHaveClass(/dark/);
+  await expect(page.locator('body')).toHaveCSS('color-scheme', 'dark');
+});
