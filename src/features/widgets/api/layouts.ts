@@ -55,6 +55,26 @@ const resetItem = (item: WidgetItem): WidgetItem => {
   };
 };
 
+function putBack(before: WidgetItem[]) {
+  const current = getSetting('widgets.items');
+  const known = new Set(before.map(({ id }) => id));
+
+  const restored = before.map((item) => {
+    const settings = current.find(({ id }) => id === item.id)?.settings;
+
+    if (!settings || !item.settings) {
+      return item;
+    }
+
+    return {
+      ...item,
+      settings: isZoomable(item.type) ? { ...settings, zoom: item.settings.zoom } : settings,
+    };
+  });
+
+  setSetting('widgets.items', [...restored, ...current.filter(({ id }) => !known.has(id))]);
+}
+
 function arrange(layout: Layout) {
   const items = getSetting('widgets.items');
   const controls = getSetting('widgets.controls');
@@ -86,7 +106,7 @@ function arrange(layout: Layout) {
   PRIMARY_TYPES.forEach((type) => resetSetting(`${type}.zoom`));
 
   return () => {
-    setSetting('widgets.items', items);
+    putBack(items);
     setSetting('widgets.controls', controls);
     zooms.forEach(([type, zoom]) => setSetting(`${type}.zoom`, zoom));
   };

@@ -91,3 +91,27 @@ export function removeNote(note: Note, scope: Scope) {
     }
   };
 }
+
+export function clearNote(scope: Scope) {
+  const { open: cleared } = readNotes(scope);
+
+  const combine = ({ text }: Note) => {
+    return hasText({ ...cleared, text }) ? `${cleared.text}\n\n${text}` : cleared.text;
+  };
+
+  setSetting('notes.text', '', scope);
+
+  return () => {
+    const { open, others } = readNotes(scope);
+
+    if (open.id === cleared.id) {
+      setSetting('notes.text', combine(open), scope);
+      return;
+    }
+
+    const existing = others.find(({ id }) => id === cleared.id);
+    const restored = existing ? { ...existing, text: combine(existing) } : cleared;
+
+    setSetting('notes.others', [...others.filter((note) => note !== existing), restored], scope);
+  };
+}
