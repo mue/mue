@@ -20,6 +20,7 @@ export type MarketplaceItem = {
   name: string;
   display_name?: string;
   author?: string;
+  language?: string;
   type: string;
   version?: string;
   description?: string;
