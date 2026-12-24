@@ -58,7 +58,7 @@ const isPlainText = ({ id, type }: WidgetItem) => {
 function liftOf(item: WidgetItem, rect: Rect) {
   if (isSmallButton(item)) {
     const popup = document.querySelector<HTMLElement>(
-      `[data-links-popup='${CSS.escape(item.id)}']`,
+      `[data-widget-popup='${CSS.escape(item.id)}']`,
     );
 
     return pillLift(rect, screenSize(), popup && (popup.dataset.side === 'top' ? 'top' : 'bottom'));

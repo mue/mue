@@ -4,6 +4,7 @@ import { PreferencesWrapper, ZoomRow } from '@/components/settings/preferences-w
 import { Row } from '@/components/settings/row';
 import { useT } from '@/lib/i18n';
 
+import { ShowRow } from '@/features/widgets/options/show-row';
 import { WidgetHeader } from '@/features/widgets/options/widget-header';
 
 export function NotesQuick() {
@@ -11,9 +12,13 @@ export function NotesQuick() {
   const name = t('embed.settings.name');
 
   return (
-    <Row title={name}>
-      <Text label={name} name="notes.name" placeholder={t('notes.settings.title')} />
-    </Row>
+    <>
+      <Row title={name}>
+        <Text label={name} name="notes.name" placeholder={t('notes.settings.title')} />
+      </Row>
+
+      <ShowRow type="notes" />
+    </>
   );
 }
 

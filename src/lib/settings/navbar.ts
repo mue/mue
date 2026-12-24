@@ -15,6 +15,7 @@ export type Navbar = {
   refreshOption?: string;
   notes?: { enabled?: boolean; text?: string };
   todo?: { enabled?: boolean; items?: unknown[] };
+  keepOpen?: { notes: boolean; todo: boolean };
   apps?: { enabled?: boolean; pinned?: boolean; links?: QuickLink[] };
 };
 
@@ -68,7 +69,7 @@ export function moveNavbar(values: StoredValues, { settingsInCorner = false } = 
     return {};
   }
 
-  const { notes, todo, apps, ...navbar } = stored ?? {};
+  const { notes, todo, apps, keepOpen, ...navbar } = stored ?? {};
   const moved: StoredValues = { 'settings:navbar': undefined };
 
   if (notes?.text?.trim() && !('settings:notes' in values)) {
@@ -78,6 +79,20 @@ export function moveNavbar(values: StoredValues, { settingsInCorner = false } = 
   if (todo?.items?.length && !('settings:todo' in values)) {
     moved['settings:todo'] = { items: todo.items, enabled: todo.enabled ?? false };
   }
+
+  const zoomed = defined({ zoom: navbar.zoom, hover: navbar.hover });
+
+  const cards = (['notes', 'todo'] as const).filter((id) => {
+    const key = `settings:${id}`;
+    const section = (moved[key] ?? (keepOpen && values[key])) as { enabled?: boolean } | undefined;
+
+    if (!section?.enabled) {
+      return false;
+    }
+
+    moved[key] = { ...section, ...zoomed, show: 'button', keepOpen: keepOpen?.[id] ?? false };
+    return true;
+  });
 
   const background = values['settings:background'] as Partial<Settings['background']> | undefined;
   const converted = buttonSettings(navbar);
@@ -132,13 +147,12 @@ export function moveNavbar(values: StoredValues, { settingsInCorner = false } = 
     maximise: maximise.enabled && (background?.enabled ?? true),
     refresh: refresh.enabled,
     [APPS_ID]: true,
+    ...Object.fromEntries(cards.map((id) => [id, true])),
     settingsButton: settingsInCorner,
   };
 
-  const appsButton = button ? [APPS_ID] : [];
-  const order = fresh
-    ? ['maximise', ...appsButton, 'refresh']
-    : [...appsButton, 'maximise', 'refresh'];
+  const popups = [...cards, ...(button ? [APPS_ID] : [])];
+  const order = fresh ? ['maximise', ...popups, 'refresh'] : [...popups, 'maximise', 'refresh'];
 
   const corner = settingsInCorner ? ['settingsButton'] : [];
 
@@ -148,7 +162,7 @@ export function moveNavbar(values: StoredValues, { settingsInCorner = false } = 
     zoom,
   );
 
-  const placed = [...appsButton, ...(fresh ? ['maximise', 'refresh'] : []), ...corner];
+  const placed = [...popups, ...(fresh ? ['maximise', 'refresh'] : []), ...corner];
 
   const next = [
     ...items.filter(({ id }) => !button || id !== APPS_ID),

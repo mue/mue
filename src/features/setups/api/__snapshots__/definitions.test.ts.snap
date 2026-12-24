@@ -140,10 +140,13 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
     },
     "notes": {
       "enabled": false,
+      "hover": false,
       "id": "",
+      "keepOpen": false,
       "name": "",
       "others": [],
       "pinned": false,
+      "show": "page",
       "text": "",
       "zoom": 100,
     },
@@ -282,8 +285,11 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
     "todo": {
       "enabled": false,
       "hideCompleted": false,
+      "hover": false,
       "items": [],
+      "keepOpen": false,
       "name": "",
+      "show": "page",
       "zoom": 100,
     },
     "weather": {

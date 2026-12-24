@@ -3,12 +3,11 @@ import { useState } from 'react';
 
 import { panelRows } from '@/components/classes';
 import { AddModal } from '@/components/modals/add-modal';
-import { Segmented } from '@/components/settings/controls/segmented';
 import { Group } from '@/components/settings/group';
 import { Header } from '@/components/settings/header';
 import { PageRow } from '@/components/settings/page-row';
 import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
-import { Row, SwitchRow } from '@/components/settings/row';
+import { Row } from '@/components/settings/row';
 import { SortableRow } from '@/components/settings/sortable-row';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -25,6 +24,7 @@ import { AppLinks } from '@/features/quicklinks/options/app-links';
 import { subPages } from '@/features/quicklinks/options/quicklinks-subpages';
 import type { SectionProps } from '@/features/settings/settings';
 import { postEvent } from '@/features/stats/api/stats';
+import { ShowRow } from '@/features/widgets/options/show-row';
 import { WidgetHeader } from '@/features/widgets/options/widget-header';
 
 type Link = {
@@ -206,31 +206,6 @@ function Links({ titled = true }: { titled?: boolean }) {
   );
 }
 
-function ShowRow() {
-  const t = useT();
-  const show = useSetting('quicklinks.show');
-  const showTitle = t('quicklinks.settings.show.title');
-
-  return (
-    <>
-      <Row title={showTitle}>
-        <Segmented
-          label={showTitle}
-          name="quicklinks.show"
-          options={(['page', 'button'] as const).map((value) => ({
-            value,
-            label: t(`quicklinks.settings.show.options.${value}`),
-          }))}
-        />
-      </Row>
-
-      {show === 'button' && (
-        <SwitchRow name="quicklinks.hover" title={t('widgets.settings.hover')} />
-      )}
-    </>
-  );
-}
-
 export function QuickLinksQuick({ onSubSectionChange, sectionName }: SectionProps) {
   const t = useT();
   const links = useSetting('quicklinks.links');
@@ -243,7 +218,7 @@ export function QuickLinksQuick({ onSubSectionChange, sectionName }: SectionProp
         onClick={() => onSubSectionChange('links', sectionName)}
       />
 
-      <ShowRow />
+      <ShowRow type="quicklinks" />
     </>
   );
 }
@@ -279,7 +254,7 @@ export function QuickLinksOptions({
         <AppLinks />
 
         <Group>
-          <ShowRow />
+          <ShowRow type="quicklinks" />
 
           {(
             [

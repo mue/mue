@@ -26,10 +26,10 @@ export function WidgetFrame({ item, editing, children }: Props) {
   const { id, type, position, height, settings } = item;
   const photo = useSetting('widgets.controls.photo');
   const buttons = usePinnedButtons();
-  const linksButton = useShownAsButton(item);
+  const popupButton = useShownAsButton(item);
   const legacy = useSetting('app.widgetStyle') === 'legacy';
-  const asButton = isButton(type) || linksButton;
-  const width = linksButton ? null : item.width;
+  const asButton = isButton(type) || popupButton;
+  const width = popupButton ? null : item.width;
 
   const [moved] = useState(() => seen.has(id));
 

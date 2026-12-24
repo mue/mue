@@ -1,5 +1,5 @@
 import { cn } from 'cn';
-import { ChevronDownIcon, ListXIcon, PlusIcon } from 'lucide-react';
+import { ChevronDownIcon, ListChecksIcon, ListXIcon, PlusIcon } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 
 import { GlassAction } from '@/components/ui/glass-action';
@@ -11,11 +11,13 @@ import { prefersLessMotion } from '@/utils/less-motion';
 
 import { ActiveRow, CompletedRow } from '@/features/todo/todo-row';
 import { useTodo, type Todo as Item } from '@/features/todo/use-todo';
+import { ButtonPopup, PopupPin, useInPopup } from '@/features/widgets/components/button-popup';
 import { WidgetCard } from '@/features/widgets/components/widget-card';
 
-export function Todo() {
+function TodoCard() {
   const t = useT();
   const zoom = useSetting('todo.zoom');
+  const inPopup = useInPopup();
   const collapsed = useSetting('todo.hideCompleted');
   const { setSetting } = useSettingActions();
   const { active, completed, change, toggle, add, remove, reorder, clearCompleted } = useTodo();
@@ -64,7 +66,8 @@ export function Todo() {
   return (
     <WidgetCard
       type="todo"
-      zoom={zoom}
+      zoom={inPopup ? 100 : zoom}
+      actions={inPopup && <PopupPin />}
       className="notesContainer todoContainer"
       subtitle={empty ? undefined : t('todo.widget.remaining', { count: remaining })}
     >
@@ -137,5 +140,33 @@ export function Todo() {
         </GlassAction>
       </form>
     </WidgetCard>
+  );
+}
+
+export function Todo() {
+  const { setSetting } = useSettingActions();
+
+  const show = useSetting('todo.show');
+  const zoom = useSetting('todo.zoom');
+  const pinned = useSetting('todo.keepOpen');
+  const hidden = useSetting('todo.hover');
+
+  if (show === 'page') {
+    return <TodoCard />;
+  }
+
+  return (
+    <ButtonPopup
+      type="todo"
+      icon={ListChecksIcon}
+      zoom={zoom}
+      hidden={hidden}
+      pinned={pinned}
+      onPin={(next) => setSetting('todo.keepOpen', next)}
+      focusOn="form input"
+      typing
+    >
+      <TodoCard />
+    </ButtonPopup>
   );
 }

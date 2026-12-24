@@ -60,8 +60,10 @@ export function useShownWidgets() {
   );
 }
 
+const HIDES_BEHIND_BUTTON = new Set<WidgetType>(['notes', 'todo', 'quicklinks']);
+
 export const isShownAsButton = (state: Settings, { id, type }: WidgetItem) => {
-  return type === 'quicklinks' && readScoped(state, 'quicklinks.show', id) === 'button';
+  return HIDES_BEHIND_BUTTON.has(type) && readScoped(state, `${type}.show`, id) === 'button';
 };
 
 export const isPinnedButton = (state: Settings, item: WidgetItem) => {

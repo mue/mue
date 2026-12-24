@@ -389,3 +389,48 @@ test('hides a converted quick links button along with the others', async ({ page
   await page.goto('/#/settings/widgets/quicklinks-apps');
   await expect(page.getByRole('switch', { name: 'Only display on hover' })).toBeChecked();
 });
+
+test('keeps notes and todos from 7.x behind buttons until they are opened', async ({ page }) => {
+  await openWith(page, {
+    ...ready,
+    notes: 'Private note',
+    notesEnabled: 'true',
+    todo: '[{"value":"Milk","done":false}]',
+    todoEnabled: 'true',
+  });
+
+  const trigger = page.getByRole('button', { name: 'Notes', exact: true });
+  const popup = page.getByRole('dialog', { name: 'Notes', exact: true });
+  const text = popup.getByRole('textbox', { name: 'Notes' });
+
+  await expect(trigger).toBeVisible();
+  await expect(page.locator('.notesContainer')).toHaveCount(0);
+
+  await trigger.click();
+  await expect(text).toBeFocused();
+  await text.fill('Changed');
+  await page.mouse.move(400, 600);
+  await page.waitForTimeout(400);
+  await expect(text).toHaveValue('Changed');
+
+  await page.keyboard.press('Escape');
+  await expect(popup).toHaveCount(0);
+
+  await page.keyboard.press('t');
+  await expect(page.getByRole('textbox', { name: 'Add a todo' })).toBeFocused();
+  await page.keyboard.type('Bread');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.todoContainer')).toContainText('2 left');
+
+  await page.mouse.click(400, 600);
+  await expect(page.locator('.todoContainer')).toHaveCount(0);
+
+  await trigger.click();
+  await popup.getByRole('button', { name: 'Pin' }).click();
+  await page.reload();
+  await expect(text).toHaveValue('Changed');
+
+  await page.goto('/#/settings/widgets/notes');
+  await page.locator('#modal').getByText('On the page').click();
+  await expect(page.locator('#widgets .notesContainer')).toHaveCount(1);
+});

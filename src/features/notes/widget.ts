@@ -15,11 +15,15 @@ export const notesWidget = defineWidget({
   defaults: notesSettings,
   sharing: {
     zoom: 'look',
+    show: 'look',
+    keepOpen: 'look',
+    hover: 'look',
     name: 'content',
     id: 'private',
     text: 'private',
     pinned: 'private',
     others: 'private',
   },
+  choices: { show: ['page', 'button'] },
   nameOf: ({ name }) => name,
 });

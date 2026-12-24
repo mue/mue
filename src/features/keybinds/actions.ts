@@ -42,7 +42,17 @@ const onWidget = (type: WidgetType, run: (id: string) => void): Action => ({
 });
 
 const focusIn = (type: WidgetType, field: string) => {
-  return onWidget(type, (id) => widgetElement(id)?.querySelector<HTMLElement>(field)?.focus());
+  return onWidget(type, (id) => {
+    const popup = document.querySelector(`[data-widget-popup='${CSS.escape(id)}']`);
+    const element = popup ?? widgetElement(id);
+    const target = element?.querySelector<HTMLElement>(field);
+
+    if (target) {
+      target.focus();
+    } else {
+      element?.querySelector<HTMLElement>('[aria-haspopup="dialog"]')?.click();
+    }
+  });
 };
 
 function targetQuote() {

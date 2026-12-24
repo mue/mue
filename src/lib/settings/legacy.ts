@@ -359,6 +359,13 @@ export function legacySettings(flat: Flat): Settings & { navbar?: Navbar } {
     assign(settings, 'notes.enabled', flat.notesEnabled !== 'false' && Boolean(flat.notes?.trim()));
   }
 
+  if (flat.notesEnabled !== undefined || flat.todoEnabled !== undefined || flat.notes) {
+    assign(settings, 'navbar.keepOpen', {
+      notes: flat.notesPinned === 'true',
+      todo: flat.todoPinned === 'true',
+    });
+  }
+
   if (flat.backgroundType) {
     assign(
       settings,

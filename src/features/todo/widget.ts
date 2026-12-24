@@ -19,6 +19,15 @@ export const todoWidget = defineWidget({
   place: { anchor: 'top-left', x: 16, y: 80 },
   resizableWidth: true,
   defaults: todoSettings,
-  sharing: { zoom: 'look', name: 'content', items: 'private', hideCompleted: 'look' },
+  sharing: {
+    zoom: 'look',
+    show: 'look',
+    keepOpen: 'look',
+    hover: 'look',
+    name: 'content',
+    items: 'private',
+    hideCompleted: 'look',
+  },
+  choices: { show: ['page', 'button'] },
   nameOf: ({ name }) => name,
 });

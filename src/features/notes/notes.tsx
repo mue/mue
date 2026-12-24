@@ -12,20 +12,22 @@ import { lazy, Suspense, useState, type KeyboardEvent } from 'react';
 import { GlassAction } from '@/components/ui/glass-action';
 import { GrowingTextarea } from '@/components/ui/growing-textarea';
 import { useT } from '@/lib/i18n';
-import { useSetting } from '@/lib/settings';
+import { useSetting, useSettingActions } from '@/lib/settings';
 
 import { NoteList } from '@/features/notes/components/note-list';
 import { useNotes } from '@/features/notes/use-notes';
+import { ButtonPopup, PopupPin, useInPopup } from '@/features/widgets/components/button-popup';
 import { WidgetCard } from '@/features/widgets/components/widget-card';
 
 const NotePreview = lazy(() => import('@/features/notes/components/note-preview'));
 
 type View = 'edit' | 'preview' | 'list';
 
-export function Notes() {
+function NotesCard() {
   const t = useT();
   const name = useSetting('notes.name');
   const zoom = useSetting('notes.zoom');
+  const inPopup = useInPopup();
   const { id, text, notes, change, copy, download, add, open, remove, togglePin } = useNotes();
 
   const [chosen, setView] = useState<View>('edit');
@@ -64,7 +66,7 @@ export function Notes() {
   return (
     <WidgetCard
       type="notes"
-      zoom={zoom}
+      zoom={inPopup ? 100 : zoom}
       className="notesContainer"
       actions={
         <>
@@ -102,6 +104,8 @@ export function Notes() {
               </GlassAction>
             </>
           )}
+
+          <PopupPin />
         </>
       }
     >
@@ -139,5 +143,33 @@ export function Notes() {
         )}
       </div>
     </WidgetCard>
+  );
+}
+
+export function Notes() {
+  const { setSetting } = useSettingActions();
+
+  const show = useSetting('notes.show');
+  const zoom = useSetting('notes.zoom');
+  const pinned = useSetting('notes.keepOpen');
+  const hidden = useSetting('notes.hover');
+
+  if (show === 'page') {
+    return <NotesCard />;
+  }
+
+  return (
+    <ButtonPopup
+      type="notes"
+      icon={StickyNoteIcon}
+      zoom={zoom}
+      hidden={hidden}
+      pinned={pinned}
+      onPin={(next) => setSetting('notes.keepOpen', next)}
+      focusOn="textarea"
+      typing
+    >
+      <NotesCard />
+    </ButtonPopup>
   );
 }

@@ -46,6 +46,8 @@ it('shows notes from 7.x only when there is something in them', () => {
   expect(fromLegacy({ notes: 'Remember' })['settings:notes']).toEqual({
     enabled: true,
     text: 'Remember',
+    show: 'button',
+    keepOpen: false,
   });
 
   expect(fromLegacy({ notesEnabled: 'true' })['settings:notes']).toEqual({ enabled: false });
@@ -279,8 +281,50 @@ it('converts notes, todos, apps and buttons together, in their old order', () =>
 
   expect(placeOf(moved, 'refresh')).toMatchObject({ x: 16 });
   expect(placeOf(moved, 'quicklinks-apps')).toMatchObject({ x: 67 });
-  expect(placeOf(moved, 'maximise')).toMatchObject({ x: 118 });
+  expect(placeOf(moved, 'todo')).toMatchObject({ x: 118 });
+  expect(placeOf(moved, 'notes')).toMatchObject({ x: 170 });
+  expect(placeOf(moved, 'maximise')).toMatchObject({ x: 221 });
   expect(new Set(itemsOf(moved).map(({ id }) => id)).size).toBe(itemsOf(moved).length);
+});
+
+it('keeps notes and todos from 7.x behind buttons in the corner', () => {
+  const flat = {
+    notes: 'Remember',
+    notesEnabled: 'true',
+    todo: JSON.stringify(todo),
+    todoEnabled: 'true',
+    todoPinned: 'true',
+    zoomNavbar: '150',
+    navbarHover: 'true',
+  };
+
+  const values = fromLegacy(flat);
+  const look = { show: 'button', zoom: 150, hover: true };
+
+  expect(values['settings:notes']).toMatchObject({ ...look, keepOpen: false, text: 'Remember' });
+  expect(values['settings:todo']).toMatchObject({ ...look, keepOpen: true });
+
+  const xs = ['settingsButton', 'refresh', 'todo', 'notes', 'maximise'].map((id) => {
+    return placeOf(values, id)!.x;
+  });
+
+  expect(xs).toEqual(xs.toSorted((a, b) => a - b));
+  expect(new Set(xs).size).toBe(xs.length);
+
+  const hidden = fromLegacy({ ...flat, todoEnabled: 'false' });
+
+  expect(hidden['settings:todo']).not.toHaveProperty('show');
+  expect(placeOf(hidden, 'todo')).toEqual({ anchor: 'top-left', x: 16, y: 80 });
+});
+
+it('leaves notes that were already on the page alone', () => {
+  const values = {
+    'settings:navbar': { hover: true },
+    'settings:notes': { enabled: true, text: 'Remember' },
+    'settings:widgets': { items: schema.widgets.items },
+  };
+
+  expect(moveNavbar(values)).not.toHaveProperty('settings:notes');
 });
 
 it('leaves buttons that have been moved alone', () => {
