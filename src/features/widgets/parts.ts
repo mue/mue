@@ -7,7 +7,7 @@ export const PARTS: Record<StyledType, readonly string[]> = {
   message: ['text'],
   quote: ['text'],
   quoteInfo: ['card', 'name', 'title'],
-  weather: ['card', 'icon', 'temperature', 'feels-like', 'place', 'details'],
+  weather: ['card', 'icon', 'temperature', 'feels-like', 'place', 'details', 'forecast'],
   search: ['box', 'input', 'button', 'answer'],
   quicklinks: ['links', 'link', 'name', 'folder', 'group'],
   notes: ['card', 'title', 'input'],

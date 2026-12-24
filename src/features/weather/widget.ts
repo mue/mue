@@ -17,6 +17,7 @@ export const weatherWidget = defineWidget({
     type: 'look',
     location: 'private',
     tempFormat: 'look',
+    forecast: 'look',
     details: 'look',
     ...appearanceSharing,
   },

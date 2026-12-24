@@ -16,6 +16,7 @@ import {
   type WeatherResult,
 } from '@/features/weather/api/weather';
 import { Expanded } from '@/features/weather/components/expanded';
+import { Forecast } from '@/features/weather/components/forecast';
 import { WeatherIcon } from '@/features/weather/components/weather-icon';
 import { WeatherSkeleton } from '@/features/weather/components/weather-skeleton';
 
@@ -45,6 +46,7 @@ function WeatherWidget({ preview = false }: { preview?: boolean }) {
   const location = resolveLocation(useSetting('weather.location'));
 
   const format = useSetting('weather.tempFormat');
+  const forecast = useSetting('weather.forecast');
 
   const kind = useSetting('weather.type');
   const type = WEATHER_LEVELS[kind];
@@ -157,6 +159,8 @@ function WeatherWidget({ preview = false }: { preview?: boolean }) {
       </div>
 
       {type >= 3 && <Expanded weather={weather} />}
+
+      {forecast && <Forecast location={location} temperature={temperature} preview={preview} />}
     </div>
   );
 }

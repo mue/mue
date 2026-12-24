@@ -592,6 +592,7 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
         "style": "",
         "weight": "",
       },
+      "forecast": false,
       "location": null,
       "surface": {
         "background": "glass",

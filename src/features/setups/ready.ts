@@ -1,5 +1,12 @@
 import { SETUP_VERSION, type Setup } from '@mue/widget-kit/setup';
 
+export const MARKETPLACE_WIDGETS = {
+  focus: '3e197ac5dce6',
+  habit: '9c0b79a8ba0d',
+  water: 'd6354530d86f',
+  checklist: '8400ee43d6bd',
+} as const;
+
 export const READY_NAMES = [
   'stage',
   'quiet',
@@ -23,7 +30,11 @@ export const READY_SETUPS: Record<ReadyName, Setup> = {
       { type: 'search', place: ['top-left', 16, 16] },
       { type: 'time', place: 'center', settings: { zoom: 170 } },
       { type: 'greeting', place: 'center', settings: { zoom: 125 } },
-      { type: 'custom', place: 'center', settings: { recipe: 'mue-focus', zoom: 125 } },
+      {
+        type: 'custom',
+        place: 'center',
+        settings: { recipe: MARKETPLACE_WIDGETS.focus, zoom: 125 },
+      },
       { type: 'weather', place: ['top-right', 16, 72], settings: { type: 'compact' } },
       { type: 'quote', place: ['bottom', 0, 24], settings: { zoom: 70 } },
       {
@@ -120,8 +131,12 @@ export const READY_SETUPS: Record<ReadyName, Setup> = {
       },
       { type: 'search', place: 'center', settings: { zoom: 120 } },
       { type: 'quicklinks', place: 'center', settings: { style: 'tile' } },
-      { type: 'weather', place: ['bottom-right', 24, 24] },
-      { type: 'custom', place: ['bottom-left', 24, 24], settings: { recipe: 'mue-habit' } },
+      { type: 'weather', place: ['bottom-right', 24, 24], settings: { forecast: true } },
+      {
+        type: 'custom',
+        place: ['bottom-left', 24, 24],
+        settings: { recipe: MARKETPLACE_WIDGETS.habit },
+      },
     ],
   },
   desk: {
@@ -135,8 +150,8 @@ export const READY_SETUPS: Record<ReadyName, Setup> = {
       { type: 'search', place: 'center' },
       { type: 'quicklinks', place: 'center' },
       { type: 'weather', place: 'left', settings: { type: 'expanded' } },
-      { type: 'custom', place: 'left', settings: { recipe: 'mue-checklist' } },
-      { type: 'custom', place: 'left', settings: { recipe: 'mue-water' } },
+      { type: 'custom', place: 'left', settings: { recipe: MARKETPLACE_WIDGETS.checklist } },
+      { type: 'custom', place: 'left', settings: { recipe: MARKETPLACE_WIDGETS.water } },
       { type: 'todo', place: 'right' },
       { type: 'notes', place: 'right' },
     ],

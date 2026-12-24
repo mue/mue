@@ -10,6 +10,7 @@ export const weatherSettings = {
   type: 'standard' as WeatherType,
   location: null as WeatherLocation | null,
   tempFormat: 'celsius' as 'celsius' | 'fahrenheit' | 'kelvin',
+  forecast: false,
   details: {
     description: true,
     cloudiness: true,

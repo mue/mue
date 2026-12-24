@@ -26,6 +26,14 @@ export type WeatherData = {
   pressure: number;
 };
 
+export type ForecastDay = {
+  date: string;
+  icon: string;
+  description: string;
+  temp_min: number;
+  temp_max: number;
+};
+
 export type WeatherResult = { status: 'ok'; data: WeatherData } | { status: 'not_found' | 'error' };
 
 type ApiResponse = {
@@ -52,12 +60,21 @@ export const locationName = (location: WeatherLocation) => {
   return (location.displayName || location.name).split(',')[0];
 };
 
-function weatherUrl(location: WeatherLocation) {
+function placeQuery(location: WeatherLocation) {
   if (location.lat && location.lon) {
-    return `${API_URL}/weather?lat=${location.lat}&lon=${location.lon}`;
+    return `lat=${location.lat}&lon=${location.lon}`;
   }
 
-  return `${API_URL}/weather?city=${encodeURIComponent(location.displayName || location.name)}`;
+  return `city=${encodeURIComponent(location.displayName || location.name)}`;
+}
+
+export async function fetchForecast(location: WeatherLocation, signal?: AbortSignal) {
+  const { days } = await fetchJSON<{ days: ForecastDay[] }>(
+    `${API_URL}/forecast?${placeQuery(location)}`,
+    { signal },
+  );
+
+  return days;
 }
 
 export async function fetchWeather(
@@ -65,7 +82,9 @@ export async function fetchWeather(
   signal?: AbortSignal,
 ): Promise<WeatherResult> {
   try {
-    const body = await fetchJSON<ApiResponse>(weatherUrl(location), { signal });
+    const body = await fetchJSON<ApiResponse>(`${API_URL}/weather?${placeQuery(location)}`, {
+      signal,
+    });
 
     if (body.status === 404) {
       return { status: 'not_found' };

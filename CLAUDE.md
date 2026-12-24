@@ -119,7 +119,7 @@ A custom widget is a recipe: JSON without code, from the marketplace (`type: 'wi
 - `api/load-answer.ts` keeps answers per address in IndexedDB (`api/answers.ts`), because they can be large. It asks again only when the recipe says so, waits after an error, and never in offline mode
 - Nothing is fetched before people agree: the dialog names every site, and an update that adds one asks again (`api/receive.ts`)
 - A recipe can remember things (`saved`). They are in `custom.saved`, which is `private`: never in a setup, a shared widget or an address. `WidgetView` calls `onSave`, and a preview leaves it out, so its controls do nothing
-- `api/bundled.ts` holds the recipes that come with Mue (Daily focus, Habit tracker, Water counter, Daily checklist). They are translated and work offline, and `findRecipePack` finds them without being installed. Their ids are in people's settings, so never change one. Write a new widget as a recipe when its blocks are enough. Widgets that already exist stay as they are: their settings, sync, shared links and translations depend on it
+- Mue ships no recipes of its own. Ours (Daily focus, Habit tracker, Water counter, Daily checklist...) are in the marketplace. Write a new widget as a recipe there when its blocks are enough. Widgets that already exist stay as they are: their settings, sync, shared links and translations depend on it
 - Options pages are generated from the recipe's option types in `components/option-row.tsx`. A new option type in the kit needs a control there
 - `useWidgetChoices()` lists what can be added, including installed custom widgets. `packs.ts` adds, counts and removes the widgets that use a pack
 
@@ -217,7 +217,7 @@ Every widget with text can have its own font, colour, background and CSS (`font`
 
 ### Ready-made looks (`src/features/setups/ready.ts`)
 
-Whole pages offered under Widgets, opened in the same preview as any setup. They may only use what ships with Mue: no other site, no pack to download, and no name, picture or code from another project. A test checks each one, and that nothing in it is dropped when it is read.
+Whole pages offered under Widgets, opened in the same preview as any setup. They may only use what ships with Mue and our own marketplace widgets, named by id in `MARKETPLACE_WIDGETS` and left out of the page when they can't be fetched: no other site, and no name, picture or code from another project. A test checks each one, and that nothing in it is dropped when it is read.
 
 ### Styling
 

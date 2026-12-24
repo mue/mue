@@ -1,6 +1,5 @@
 import { getSetting, setSetting } from '@/lib/settings';
 
-import { bundledPacks } from '@/features/custom/api/bundled';
 import { markAdded } from '@/features/custom/state';
 import {
   getLibrary,
@@ -19,9 +18,7 @@ export const isRecipePack = ({ type, recipe }: MarketplaceItem) => {
 };
 
 export const findRecipePack = (id: unknown, { installed }: Library = getLibrary()) => {
-  const matches = (pack: MarketplaceItem) => isRecipePack(pack) && packId(pack) === id;
-
-  return installed.find(matches) ?? bundledPacks().find(matches);
+  return installed.find((pack) => isRecipePack(pack) && packId(pack) === id);
 };
 
 export const recipeName = (id: unknown, library?: Library) => {

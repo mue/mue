@@ -73,7 +73,10 @@ export function WeatherQuick() {
 export function WeatherOptions() {
   const t = useT();
 
-  const expanded = useSetting('weather.type') === 'expanded';
+  const type = useSetting('weather.type');
+
+  const expanded = type === 'expanded';
+  const card = type !== 'sentence' && type !== 'compact';
 
   return (
     <>
@@ -82,6 +85,14 @@ export function WeatherOptions() {
       <PreferencesWrapper setting="weather.enabled">
         <Group>
           <WeatherQuick />
+
+          {card && (
+            <SwitchRow
+              name="weather.forecast"
+              title={t('weather.settings.forecast.title')}
+              description={t('weather.settings.forecast.description')}
+            />
+          )}
 
           <ZoomRow name="weather.zoom" />
         </Group>
