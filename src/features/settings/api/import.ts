@@ -8,6 +8,8 @@ import { customBackgrounds, fromLegacy, isLegacyExport, stringify } from '@/lib/
 import { withoutNavbar } from '@/lib/settings/navbar';
 import { withQuoteInfo } from '@/lib/settings/quote-info';
 import { requestNewBackground, requestNewQuote, setPlacing } from '@/lib/ui';
+import { undoToast } from '@/lib/undo-toast';
+import { isRecord } from '@/utils/is-record';
 
 import { importBackgrounds } from '@/features/background/api/custom-background-db';
 import { backgroundState, type Favourite } from '@/features/background/state';
@@ -26,6 +28,43 @@ type Backup = {
   library?: { installed?: MarketplaceItem[] };
   stats?: unknown;
 };
+
+const BACKUP_PARTS = ['settings', 'library', 'stats'];
+
+export const isBackup = (content: Record<string, unknown>) => {
+  return (
+    !('type' in content) &&
+    (isLegacyExport(content) || BACKUP_PARTS.some((part) => isRecord(content[part])))
+  );
+};
+
+function read(json: string) {
+  try {
+    const content: unknown = JSON.parse(json);
+
+    return isRecord(content) ? content : null;
+  } catch {
+    return null;
+  }
+}
+
+function snapshot() {
+  const settings = settingsStore.getState();
+  const library = libraryStore.getState();
+  const stats = statsStore.getState();
+  const background = backgroundState.getState().favourite;
+  const quote = quoteState.getState().favourite;
+
+  return () => {
+    settingsStore.replace(settings);
+    libraryStore.replace(library);
+    statsStore.replace(stats);
+    backgroundState.setState({ favourite: background });
+    quoteState.setState({ favourite: quote });
+    requestNewBackground();
+    requestNewQuote();
+  };
+}
 
 const group = (values: Record<string, unknown>, prefix: string) => {
   return Object.fromEntries(
@@ -64,16 +103,22 @@ async function addLegacyExtras(flat: Record<string, string>) {
 }
 
 export function importSettings(json: string, initial = false) {
-  const content = JSON.parse(json) as Record<string, unknown>;
+  const content = read(json);
 
-  if (importFromExtension(content)) {
+  if (content && importFromExtension(content)) {
     if (!initial) {
       postEvent('tab', 'Settings imported');
     }
 
-    return;
+    return true;
   }
 
+  if (!content || !isBackup(content)) {
+    toast(t('toasts.import_failed'));
+    return false;
+  }
+
+  const restore = snapshot();
   const legacy = isLegacyExport(content) ? stringify(content) : null;
   const backup: Backup = legacy ? fromLegacyExport(legacy) : content;
 
@@ -97,16 +142,21 @@ export function importSettings(json: string, initial = false) {
     statsStore.replace(backup.stats);
   }
 
-  if (legacy) {
-    void addLegacyExtras(legacy);
-  } else {
+  const extras = legacy ? addLegacyExtras(legacy) : null;
+
+  if (!extras) {
     requestNewBackground();
     requestNewQuote();
   }
 
-  toast(t('toasts.imported'));
+  undoToast(t('toasts.imported'), () => {
+    restore();
+    void extras?.then(restore);
+  });
 
   if (!initial) {
     postEvent('tab', 'Settings imported');
   }
+
+  return true;
 }

@@ -30,6 +30,7 @@ import { appState, setAppState } from '@/lib/app-state';
 import { useT } from '@/lib/i18n';
 import { setSetupDialog } from '@/lib/ui';
 import { undoToast } from '@/lib/undo-toast';
+import { isRecord } from '@/utils/is-record';
 import { matchesText } from '@/utils/matches-text';
 
 import { countUses } from '@/features/custom/api/packs';
@@ -44,6 +45,7 @@ import { useWaitingUpdates } from '@/features/marketplace/hooks/use-waiting-upda
 import { packId, packName, useInstalled } from '@/features/marketplace/library';
 import { packPath } from '@/features/marketplace/pack-path';
 import { typeKeys, type MarketplaceItem } from '@/features/marketplace/types';
+import { isBackup } from '@/features/settings/api/import';
 import { postEvent } from '@/features/stats/api/stats';
 
 type Sideload = MarketplaceItem & {
@@ -72,6 +74,10 @@ const sorted = (installed: MarketplaceItem[], value: string) => {
 };
 
 const problem = (input: Sideload) => {
+  if (isBackup(input)) {
+    return 'marketplace.library.sideload.errors.backup';
+  }
+
   if (!input.name) {
     return 'marketplace.library.sideload.errors.no_name';
   }
@@ -80,7 +86,7 @@ const problem = (input: Sideload) => {
     return 'marketplace.library.sideload.errors.no_author';
   }
 
-  if (!input.type) {
+  if (!(input.type in typeKeys)) {
     return 'marketplace.library.sideload.errors.no_type';
   }
 
@@ -145,7 +151,9 @@ export function Added() {
     let input: Sideload;
 
     try {
-      input = JSON.parse(text) as Sideload;
+      const parsed: unknown = JSON.parse(text);
+
+      input = (isRecord(parsed) ? parsed : {}) as Sideload;
     } catch (error) {
       const line = /line (\d+)/.exec(String(error))?.[1];
 
@@ -157,7 +165,7 @@ export function Added() {
       return;
     }
 
-    if (input?.type === 'widget') {
+    if (input.type === 'widget') {
       const { receiveWidget } = await import('@/features/custom/api/receive');
 
       receiveWidget(input, true);

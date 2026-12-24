@@ -224,6 +224,6 @@ it('never changes what someone wrote, and undo puts the page back', () => {
 it('leaves files made by Mue to the normal import', () => {
   load({ settings: { greeting: { name: 'Ada' } } });
 
-  expect(toasts).toHaveLength(0);
+  expect(toasts.map(({ message }) => message)).toEqual(['Settings imported']);
   expect(getSetting('greeting.name')).toBe('Ada');
 });

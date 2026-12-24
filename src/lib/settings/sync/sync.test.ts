@@ -130,6 +130,22 @@ describe('settings sync', () => {
     expect(synced).not.toHaveProperty(['sync:app.sync']);
   });
 
+  it('keeps its own colours when a beta without themes has synced', async () => {
+    const palette = { background: '#101820', text: '#ffffff', accent: '#88ccff' };
+
+    const settings = await start(
+      { 'settings:app': { theme: 'custom', palette } },
+      { 'sync:app.theme': 'light', 'sync:app.tabName': 'Home' },
+    );
+
+    settings.setSetting('app.sync', true);
+    await settle();
+
+    expect(settings.getSetting('app.tabName')).toBe('Home');
+    expect(settings.getSetting('app.theme')).toBe('light');
+    expect(settings.getSetting('app.palette')).toEqual(palette);
+  });
+
   it('adopts settings synced from another device when turned on', async () => {
     const settings = await start(
       { 'settings:app': { theme: 'dark' } },

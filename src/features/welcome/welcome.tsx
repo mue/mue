@@ -2,7 +2,6 @@ import { cn } from 'cn';
 import { UploadIcon } from 'lucide-react';
 import { useState } from 'react';
 import { siDiscord, siGithub } from 'simple-icons';
-import { toast } from 'sonner';
 
 import logo from '@/assets/icons/mue_about.png';
 import { linkStyle, subtitleStyle, titleStyle } from '@/components/classes';
@@ -195,13 +194,9 @@ function Welcome({ modalClose, modalSkip }: Props) {
   const next = () => (step === LAST ? modalClose() : setStep(step + 1));
 
   const importFile = (json: string) => {
-    try {
-      importSettings(json, true);
+    if (importSettings(json, true)) {
       setLayout(null);
       setStep(LAST);
-    } catch (error) {
-      console.error('Failed to import settings:', error);
-      toast(t('toasts.error'));
     }
   };
 

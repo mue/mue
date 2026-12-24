@@ -13,8 +13,7 @@ export function SideloadFailedModal({
 
   return (
     <div className={smallModal}>
-      <ModalHeader title={t('app.tab_error.title')} onClose={modalClose} />
-      <span>{t('marketplace.library.sideload.failed')}</span>
+      <ModalHeader title={t('marketplace.library.sideload.failed')} onClose={modalClose} />
       <span className={subtitleStyle}>{reason}</span>
     </div>
   );

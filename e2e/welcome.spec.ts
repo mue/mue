@@ -52,10 +52,44 @@ for (const hash of ['#settings', '#/settings/appearance']) {
   });
 }
 
-test('offers a preview', async ({ page }) => {
+test('keeps what was typed when setup continues after a preview', async ({ page }) => {
   await page.goto('/');
+  await page.getByLabel(NAME).fill('Grace');
+  await page.getByRole('button', { name: 'Preview' }).click();
+  await expect(page.getByLabel(NAME)).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Continue setup' }).click();
+  await expect(page.getByLabel(NAME)).toHaveValue('Grace');
+  await expect(page.getByRole('button', { name: 'Continue setup' })).toHaveCount(0);
+});
+
+test('starts again in the browser language after a preview is closed', async ({ page }) => {
+  await page.goto('/');
+  await page.getByLabel(NAME).fill('Grace');
   await page.getByRole('button', { name: 'Preview' }).click();
   await expect(page.getByRole('button', { name: 'Continue setup' })).toBeVisible();
+
+  await page.reload();
+  await expect(page.getByLabel(NAME)).toHaveValue('');
+  await expect
+    .poll(() => stored(page, 'state:app'))
+    .toMatchObject({ showWelcome: true, defaultPacksPending: true });
+  await expect
+    .poll(async () => (await stored(page, 'settings:app')).language)
+    .toBe(await page.evaluate(() => navigator.language));
+});
+
+test('says what to do about a file that is not a backup', async ({ page }) => {
+  await page.goto('/');
+
+  await page.locator('#welcome-import').setInputFiles({
+    name: 'notes.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from('{"a":1}'),
+  });
+
+  await expect(page.getByText("Mue can't read this file")).toBeVisible();
+  await expect(page.getByLabel(NAME)).toBeVisible();
 });
 
 test('tells people coming from 7.x what changed, once', async ({ page }) => {

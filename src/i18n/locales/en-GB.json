@@ -577,17 +577,18 @@
       "search": "Search packs or authors",
       "sideload": {
         "errors": {
-          "invalid_photos": "Invalid photos object",
-          "invalid_quotes": "Invalid quotes object",
-          "no_author": "No author provided",
-          "no_name": "No name provided",
-          "no_type": "No type provided",
-          "no_version": "No version provided",
+          "backup": "It's a backup of your settings. Import it under General in Settings.",
+          "invalid_photos": "Every photo needs an address, a photographer and a location.",
+          "invalid_quotes": "Every quote needs its text and an author.",
+          "no_author": "It doesn't say who made it.",
+          "no_name": "It doesn't have a name.",
+          "no_type": "It doesn't say whether it's a widget, photos, quotes or a setup.",
+          "no_version": "It doesn't have a version number.",
           "not_json": "The file isn’t written properly. Look for a missing comma, quote mark or bracket.",
           "not_json_line": "The file isn’t written properly. Look for a missing comma, quote mark or bracket on or just before line {line}."
         },
-        "failed": "Failed to sideload addon",
-        "title": "Sideload"
+        "failed": "This file can't be added",
+        "title": "Add a file"
       },
       "sort": {
         "options": {
@@ -1505,7 +1506,8 @@
     "deleted": "Successfully deleted",
     "error": "Something went wrong",
     "hidden": "{name} hidden",
-    "imported": "Successfully imported",
+    "import_failed": "Mue can't read this file. Choose one exported from Mue, Tabliss, Bonjourr or Renewed Tab.",
+    "imported": "Settings imported",
     "imported_from": "Imported from {name}",
     "imported_from_some_one": "Imported from {name}, except {count} widget that Mue doesn't have",
     "imported_from_some_other": "Imported from {name}, except {count} widgets that Mue doesn't have",
