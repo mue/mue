@@ -11,7 +11,7 @@ const safariProject = 'safari/Mue.xcodeproj/project.pbxproj';
 
 const permissions: Record<string, string[]> = {
   chrome: ['storage', 'search'],
-  firefox: ['storage'],
+  firefox: ['storage', 'search'],
   safari: ['storage', 'search'],
 };
 
