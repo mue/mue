@@ -1,6 +1,8 @@
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { cn } from 'cn';
 import { useState } from 'react';
 
+import { forgetIcon, iconQuery, originOf } from '@/features/quicklinks/api/find-icon';
 import { IconService } from '@/features/quicklinks/api/icon-service';
 
 type IconItem = {
@@ -11,17 +13,80 @@ type IconItem = {
   iconData?: unknown;
 };
 
-type Props = { item: IconItem; size?: number; fallbackChain?: string[]; className?: string };
+type Props = { item: IconItem; size?: number; className?: string };
+type PictureProps = { url: string; name: string; size: number; className?: string };
 
 const base = 'inline-flex shrink-0 items-center justify-center select-none';
 
-export function SmartIcon({ item, size = 32, fallbackChain, className }: Props) {
-  const identity = `${item.url}|${item.icon}|${item.iconType}|${String(item.iconData ?? '')}`;
+function Letter({ name, size, className }: Omit<PictureProps, 'url'>) {
+  const avatar = IconService.generateLetterAvatar(name);
 
-  const [failed, setFailed] = useState({ identity, count: 0 });
+  return (
+    <div
+      className={cn(
+        base,
+        'flex rounded-full leading-none font-semibold text-white uppercase',
+        className,
+      )}
+      style={{
+        width: size,
+        height: size,
+        backgroundColor: avatar.backgroundColor,
+        fontSize: size * 0.5,
+      }}
+    >
+      {avatar.letter}
+    </div>
+  );
+}
 
-  const index = failed.identity === identity ? failed.count : 0;
+function Picture({ url, name, size, className, onFail }: PictureProps & { onFail?: () => void }) {
+  const [failed, setFailed] = useState<string | null>(null);
 
+  if (failed === url) {
+    return <Letter name={name} size={size} className={className} />;
+  }
+
+  return (
+    <img
+      src={url}
+      alt={name}
+      className={cn(base, className)}
+      style={{ width: size, height: size, objectFit: 'contain' }}
+      referrerPolicy="no-referrer"
+      onError={() => {
+        setFailed(url);
+        onFail?.();
+      }}
+      draggable={false}
+      loading="lazy"
+    />
+  );
+}
+
+function FoundIcon({ url, name, size, className }: PictureProps) {
+  const client = useQueryClient();
+  const { data, isPending } = useQuery(iconQuery(url));
+
+  if (isPending && originOf(url)) {
+    return <div className={cn(base, className)} style={{ width: size, height: size }} />;
+  }
+
+  if (!data) {
+    return <Letter name={name} size={size} className={className} />;
+  }
+
+  const findAgain = () => {
+    if (navigator.onLine) {
+      forgetIcon(url);
+      void client.invalidateQueries({ queryKey: iconQuery(url).queryKey });
+    }
+  };
+
+  return <Picture url={data} name={name} size={size} className={className} onFail={findAgain} />;
+}
+
+export function SmartIcon({ item, size = 32, className }: Props) {
   if (item.iconType === 'emoji' && item.icon) {
     return (
       <div className={cn(base, 'leading-none', className)} style={{ fontSize: size }}>
@@ -30,41 +95,15 @@ export function SmartIcon({ item, size = 32, fallbackChain, className }: Props) 
     );
   }
 
-  const found = IconService.getIconUrl(item, fallbackChain);
-  const urls = found === null ? [] : Array.isArray(found) ? found : [found];
-  const url = item.iconType === 'letter' ? undefined : urls[index];
-
-  if (!url) {
-    const avatar = IconService.generateLetterAvatar(item.name);
-
-    return (
-      <div
-        className={cn(
-          base,
-          'flex rounded-full leading-none font-semibold text-white uppercase',
-          className,
-        )}
-        style={{
-          width: size,
-          height: size,
-          backgroundColor: avatar.backgroundColor,
-          fontSize: size * 0.5,
-        }}
-      >
-        {avatar.letter}
-      </div>
-    );
+  if (item.iconType === 'letter') {
+    return <Letter name={item.name} size={size} className={className} />;
   }
 
-  return (
-    <img
-      src={url}
-      alt={item.name}
-      className={cn(base, className)}
-      style={{ width: size, height: size }}
-      onError={() => setFailed({ identity, count: index + 1 })}
-      draggable={false}
-      loading="lazy"
-    />
-  );
+  const chosen = IconService.getChosenIcon(item);
+
+  if (chosen) {
+    return <Picture url={chosen} name={item.name} size={size} className={className} />;
+  }
+
+  return <FoundIcon url={item.url ?? ''} name={item.name} size={size} className={className} />;
 }

@@ -4,14 +4,18 @@ import type { QuickLink } from '@/features/quicklinks/api/types';
 import { completeSettings } from '@/features/setups/api/clean';
 import { membersOf } from '@/features/setups/api/describe';
 
-const ICON_FINDER = 'icon.horse';
+const ICON_FINDER = 'gstatic.com';
 
 export const siteOf = (address: unknown) => {
   return publicSiteOf(String(address ?? ''))?.replace(/^www\./, '');
 };
 
-const iconSite = ({ icon, iconType }: QuickLink) => {
-  return iconType === 'auto' ? ICON_FINDER : iconType === 'custom_url' ? siteOf(icon) : undefined;
+const iconSites = ({ url, icon, iconType }: QuickLink) => {
+  if (iconType === 'auto') {
+    return [siteOf(url), ICON_FINDER];
+  }
+
+  return iconType === 'custom_url' ? [siteOf(icon)] : [];
 };
 
 export function sitesIn(widgets: SetupWidget[]) {
@@ -22,7 +26,7 @@ export function sitesIn(widgets: SetupWidget[]) {
       case 'embed':
         return [siteOf(settings.url)];
       case 'quicklinks':
-        return ((settings.links ?? []) as QuickLink[]).map(iconSite);
+        return ((settings.links ?? []) as QuickLink[]).flatMap(iconSites);
       default:
         return [];
     }

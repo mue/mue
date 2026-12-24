@@ -1,13 +1,25 @@
-export async function getTitleFromUrl(url: string) {
+const TITLE_TIMEOUT = 3000;
+
+const siteName = (url: string) => {
   try {
-    let response = await fetch(url);
-
-    if (response.redirected) {
-      response = await fetch(response.url);
-    }
-
-    return new DOMParser().parseFromString(await response.text(), 'text/html').title;
+    return new URL(url).hostname.replace(/^www\./, '');
   } catch {
     return url;
+  }
+};
+
+export async function getTitleFromUrl(url: string) {
+  try {
+    const response = await fetch(url, { signal: AbortSignal.timeout(TITLE_TIMEOUT) });
+
+    if (!response.ok) {
+      return siteName(url);
+    }
+
+    const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+
+    return page.title.trim() || siteName(url);
+  } catch {
+    return siteName(url);
   }
 }
