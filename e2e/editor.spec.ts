@@ -28,7 +28,7 @@ test('opens on the few settings people change, with the rest one step in', async
 
   await panel.getByRole('button', { name: 'Font and colour' }).click();
   await expect(panel.getByRole('combobox', { name: 'Font: Weight' })).toBeVisible();
-  await expect.poll(async () => (await panel.boundingBox())!.height).toBeLessThan(tall - 100);
+  await expect.poll(async () => (await panel.boundingBox())!.height).toBe(tall);
 
   await panel.getByRole('button', { name: 'Back' }).click();
   await panel.getByRole('switch', { name: 'Seconds' }).click();

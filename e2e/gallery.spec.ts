@@ -47,6 +47,7 @@ test('adds a widget from its picture and goes to it only when asked', async ({ p
   await expect(page).toHaveURL(/#\/edit\/notes$/);
 
   await page.goto('/#/settings/widgets');
+  await gallery(page).getByRole('tab', { name: 'On your page' }).click();
   await expect(chips(page).filter({ hasText: 'Notes' })).toHaveCount(1);
   await expect(gallery(page).getByRole('button', { name: 'Reset layout' })).toBeVisible();
 });
