@@ -45,7 +45,7 @@ const withProtocol = (value: string) => {
 
 const suggest = (url: string) => {
   try {
-    const parts = new URL(withProtocol(url)).hostname.split('.');
+    const parts = new URL(withProtocol(url)).hostname.replace(/^www\./, '').split('.');
 
     return parts.length > 2 && parts[parts.length - 2] === 'co'
       ? (parts[parts.length - 3] ?? '')
