@@ -22,16 +22,18 @@ function List({ featured }: { featured: boolean }) {
         </div>
       )}
 
-      <div className="flex flex-col gap-3">
-        <Skeleton className="h-11 rounded-[10px]" />
+      <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-3">
+          <Skeleton className="h-11 rounded-[10px]" />
 
-        <div className="flex justify-between">
-          <Skeleton className="h-9 w-44 rounded-[10px]" />
-          <Skeleton className="h-9 w-40 rounded-[10px]" />
+          <div className="flex justify-between">
+            <Skeleton className="h-9 w-44 rounded-[10px]" />
+            <Skeleton className="h-9 w-40 rounded-[10px]" />
+          </div>
         </div>
-      </div>
 
-      <PackSkeletons count={6} className={cards} />
+        <PackSkeletons count={6} className={cards} />
+      </div>
     </>
   );
 }
@@ -63,7 +65,7 @@ export function DiscoverSkeleton({ item, featured }: { item: boolean; featured: 
     <div
       role="status"
       aria-label={t('app.loading')}
-      className="pointer-events-none absolute inset-0 flex flex-col gap-4 overflow-hidden py-6 pe-4 md:ps-8"
+      className="pointer-events-none absolute inset-0 flex flex-col gap-8 overflow-hidden py-6 pe-4 md:ps-8"
     >
       {item ? <Item /> : <List featured={featured} />}
     </div>
