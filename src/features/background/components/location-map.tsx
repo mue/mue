@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
-import maplibregl, { type LngLatBoundsLike } from 'maplibre-gl';
+import { Map as MapView, Marker, setWorkerUrl, type LngLatBoundsLike } from 'maplibre-gl';
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import { useEffect, useRef, useState } from 'react';
 
 import { OPENSTREETMAP_URL } from '@/config/constants';
@@ -10,6 +11,8 @@ import { getSetting, useSetting } from '@/lib/settings';
 import { mapContainer, mapSection } from '@/features/background/components/map-classes';
 
 import 'maplibre-gl/dist/maplibre-gl.css';
+
+setWorkerUrl(workerUrl);
 
 type Theme = 'light' | 'dark';
 type NominatimResult = { address?: { country_code?: string }; boundingbox?: unknown };
@@ -60,7 +63,7 @@ function createMarker(theme: Theme, compact: boolean) {
   return marker;
 }
 
-function hideLabels(map: maplibregl.Map) {
+function hideLabels(map: MapView) {
   for (const layer of map.getStyle()?.layers ?? []) {
     if (layer.type === 'symbol') {
       map.setLayoutProperty(layer.id, 'visibility', 'none');
@@ -166,7 +169,7 @@ function LocationMap({ latitude, longitude, compact = false }: Props) {
 
     const center: [number, number] = [longitude, latitude];
     const zoom = compact ? COMPACT_ZOOM : STANDARD_ZOOM;
-    const map = new maplibregl.Map({
+    const map = new MapView({
       container: container.current,
       style: MAP_STYLES[theme],
       center,
@@ -188,7 +191,7 @@ function LocationMap({ latitude, longitude, compact = false }: Props) {
       map.jumpTo({ center, zoom: typeof camera?.zoom === 'number' ? camera.zoom : zoom });
     });
 
-    new maplibregl.Marker({ element: createMarker(theme, compact), anchor: 'center' })
+    new Marker({ element: createMarker(theme, compact), anchor: 'center' })
       .setLngLat(center)
       .addTo(map);
 
