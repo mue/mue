@@ -69,7 +69,29 @@ describe('a custom photo API', () => {
   it('uses the address itself when it answers with an image', async () => {
     respond('', 'image/jpeg');
 
-    expect(await fetchCustomPhotos(BASE)).toEqual([{ url: { default: BASE } }]);
+    expect(await fetchCustomPhotos(BASE)).toEqual([{ url: { default: BASE }, private: true }]);
+  });
+
+  it('keeps an address that may hold a key to itself', async () => {
+    const endpoint = `${BASE}?key=s3cret-key`;
+
+    vi.stubGlobal('fetch', () => Promise.reject(new TypeError('Failed to fetch')));
+    expect(await fetchCustomPhotos(endpoint)).toEqual([
+      { url: { default: endpoint }, private: true },
+    ]);
+
+    respond(
+      JSON.stringify([
+        { url: 'https://a.test/1.jpg?key=s3cret-key', author: 'Ada' },
+        { url: 'https://a.test/2.jpg', author: 'Ada' },
+      ]),
+      'application/json',
+    );
+
+    expect((await fetchCustomPhotos(endpoint)).map((photo) => photo.private)).toEqual([
+      true,
+      undefined,
+    ]);
   });
 
   it('is added as a pack and asked with its own address', async () => {

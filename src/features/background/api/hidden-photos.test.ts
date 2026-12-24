@@ -7,10 +7,11 @@ import { loadBackground } from '@/features/background/api/background-loader';
 import {
   describeHidden,
   hidePhoto,
+  isHidden,
   photoKey,
   showPhotosAgain,
 } from '@/features/background/api/hidden-photos';
-import type { Info } from '@/features/background/components/photo-info';
+import { linkTo, type Info } from '@/features/background/components/photo-info';
 import { backgroundState, shownBackground } from '@/features/background/state';
 import { install } from '@/features/marketplace/api/install';
 
@@ -87,6 +88,48 @@ describe('hiding a photo', () => {
     undo?.();
     expect(backgroundState.getState().favourite).toEqual(favourite);
     expect(getSetting('background.exclude')).toEqual([]);
+  });
+});
+
+describe('a photo whose address holds a key', () => {
+  const address = 'https://api.test/photo?key=s3cret-key';
+
+  beforeEach(() => {
+    resetStorage();
+
+    install('photos', {
+      id: 'mine',
+      name: 'mine',
+      type: 'photos',
+      photos: [photo('Secret', { url: { default: address }, private: true })],
+    });
+  });
+
+  it('is hidden without its address being kept, and offers no link', async () => {
+    setSetting('app.imageProxy', true);
+
+    const data = await loadBackground();
+    const info = data!.photoInfo as Info;
+
+    expect(data!.url).toBe(address);
+    expect(linkTo(info)).toBeUndefined();
+    hidePhoto(info);
+
+    const [key] = getSetting('background.exclude');
+    const kept = JSON.stringify([
+      getSetting('background.exclude'),
+      backgroundState.getState().hidden,
+    ]);
+
+    expect(kept).not.toContain('s3cret-key');
+    expect(isHidden({ url: address, private: true })).toBe(true);
+    expect(describeHidden(key!)).toMatchObject({ kind: 'photo', title: 'Secret', url: undefined });
+  });
+
+  it('has the same key as a favourite', () => {
+    const original = photoKey({ url: address, private: true });
+
+    expect(photoKey({ original, url: 'data:image/png', private: true })).toBe(original);
   });
 });
 

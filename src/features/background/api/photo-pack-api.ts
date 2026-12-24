@@ -20,6 +20,7 @@ export type Photo = {
   likes?: number;
   description?: string;
   pun?: string;
+  private?: boolean;
 };
 
 export type PoolPhoto = Photo & {

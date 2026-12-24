@@ -74,13 +74,39 @@ export function photosIn(data: unknown, base: string): Photo[] {
     : [];
 }
 
+const MIN_SECRET = 6;
+
+const secretsIn = (endpoint: string) => {
+  if (!URL.canParse(endpoint)) {
+    return [];
+  }
+
+  const { searchParams, username, password } = new URL(endpoint);
+
+  return [...searchParams.values(), username, password].filter(
+    (value) => value.length >= MIN_SECRET,
+  );
+};
+
+export function holdsSecret(url: string, endpoint: string) {
+  if (url === endpoint) {
+    return true;
+  }
+
+  return secretsIn(endpoint).some((secret) => {
+    return url.includes(secret) || url.includes(encodeURIComponent(secret));
+  });
+}
+
+const urlOf = ({ url }: Photo) => (typeof url === 'string' ? url : (url.default ?? ''));
+
 export async function fetchCustomPhotos(endpoint: string): Promise<Photo[]> {
   let response: Response;
 
   try {
     response = await fetch(endpoint, { cache: 'no-store' });
   } catch {
-    return [{ url: { default: endpoint } }];
+    return [{ url: { default: endpoint }, private: true }];
   }
 
   if (!response.ok) {
@@ -92,10 +118,14 @@ export async function fetchCustomPhotos(endpoint: string): Promise<Photo[]> {
   if (response.headers.get('content-type')?.startsWith('image/')) {
     await response.body?.cancel();
 
-    return [{ url: { default: base } }];
+    return [{ url: { default: base }, private: true }];
   }
 
-  return photosIn(await response.json(), base).slice(0, MAX_PHOTOS);
+  return photosIn(await response.json(), base)
+    .slice(0, MAX_PHOTOS)
+    .map((photo) => {
+      return holdsSecret(urlOf(photo), endpoint) ? { ...photo, private: true } : photo;
+    });
 }
 
 const loads = (url: string) => {
@@ -117,9 +147,8 @@ const loads = (url: string) => {
 export async function givesPhotos(endpoint: string) {
   try {
     const [photo] = await fetchCustomPhotos(endpoint);
-    const url = typeof photo?.url === 'string' ? photo.url : photo?.url.default;
 
-    return url !== undefined && (await loads(url));
+    return photo !== undefined && (await loads(urlOf(photo)));
   } catch (error) {
     console.error('Could not read the photo API:', error);
     return false;
