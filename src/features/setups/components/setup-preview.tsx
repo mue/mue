@@ -7,7 +7,7 @@ import type { CSSProperties } from 'react';
 import { schema } from '@/lib/settings/schema';
 
 import { Photo } from '@/features/background/components/photo';
-import { shadeOf } from '@/features/settings/api/theme';
+import { ORANGE, shadeOf, themeColours } from '@/features/settings/api/theme';
 import { pickLook } from '@/features/setups/api/look';
 
 const DARK = { '--card': 'rgb(0 0 0 / 70%)', '--border': '#484848' };
@@ -29,6 +29,15 @@ function screenFor(setup: Setup): Screen {
   return { width: height * 1.6, height };
 }
 
+type Look = Parameters<typeof themeColours>[0];
+
+const coloursOf = (look: Look) => {
+  const colours: Record<string, string> = { '--brand': ORANGE, ...themeColours(look) };
+  const card = shadeOf(look) === 'dark' ? DARK : LIGHT;
+
+  return { ...card, ...colours, ...(colours['--glass'] && { '--card': colours['--glass'] }) };
+};
+
 type Props = {
   setup: Setup;
   look?: ReturnType<typeof pickLook>;
@@ -49,7 +58,7 @@ export function SetupPreview({ setup, look, label, className }: Props) {
         'relative isolate overflow-hidden rounded-[12px] bg-[#2e2e2e] ring-1 ring-border',
         className,
       )}
-      style={(shadeOf(app) === 'dark' ? DARK : LIGHT) as CSSProperties}
+      style={coloursOf(app) as CSSProperties}
     >
       {photo && <Photo filters={{ blur, brightness, filter, amount: filterAmount }} />}
 

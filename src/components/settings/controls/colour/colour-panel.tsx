@@ -193,7 +193,7 @@ export function ColourPanel({ value, label, onChange }: Props) {
                   style={{ backgroundColor: suggestion }}
                   className={cn(
                     'size-6 cursor-pointer rounded-full border-0 p-0 ring-offset-2 ring-offset-card focus-visible:ring-2 focus-visible:ring-ring',
-                    suggestion === value ? 'ring-2 ring-foreground' : 'ring-1 ring-border',
+                    suggestion === value ? 'ring-2 ring-foreground' : 'ring-1 ring-foreground/25',
                   )}
                 />
               </Hint>

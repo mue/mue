@@ -5,7 +5,7 @@ import { useSetting } from '@/lib/settings';
 
 import { Photo } from '@/features/background/components/photo';
 import { readableOn } from '@/features/settings/api/contrast';
-import type { Theme } from '@/features/settings/api/theme';
+import { ORANGE, type Theme } from '@/features/settings/api/theme';
 
 function Backdrop() {
   return (
@@ -18,8 +18,8 @@ function Backdrop() {
 
 type WindowColours = { background: string; text?: string; accent: string };
 
-const LIGHT = { background: '#ffffff', text: '#14110f', accent: 'var(--brand)' };
-const DARK = { background: '#14110f', text: '#ffffff', accent: 'var(--brand)' };
+const LIGHT = { background: '#ffffff', text: '#14110f' };
+const DARK = { background: '#14110f', text: '#ffffff' };
 
 type MiniWindowProps = { colours: WindowColours; className?: string };
 
@@ -58,7 +58,11 @@ export function MiniWindow({ colours, className }: MiniWindowProps) {
 
 export function ThemePreview({ theme }: { theme: Theme }) {
   const palette = useSetting('app.palette');
-  const colours = { auto: LIGHT, light: LIGHT, dark: DARK, custom: palette }[theme];
+  const accent = useSetting('app.accent') || ORANGE;
+
+  const light = { ...LIGHT, accent };
+  const dark = { ...DARK, accent };
+  const colours = { auto: light, light, dark, custom: palette }[theme];
 
   return (
     <>
@@ -67,7 +71,7 @@ export function ThemePreview({ theme }: { theme: Theme }) {
 
       {theme === 'auto' && (
         <MiniWindow
-          colours={DARK}
+          colours={dark}
           className="[clip-path:polygon(60%_0,100%_0,100%_100%,40%_100%)]"
         />
       )}

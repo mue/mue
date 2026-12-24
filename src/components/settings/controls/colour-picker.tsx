@@ -20,7 +20,7 @@ export function ColourPicker({ name, label, unset = '#ffffff' }: Props) {
     <Popover.Root>
       <Popover.Trigger aria-label={`${label}: ${value}`} className={menuField}>
         <span
-          className="size-5 shrink-0 rounded-full ring-1 ring-border"
+          className="size-5 shrink-0 rounded-full ring-1 ring-foreground/25"
           style={{ backgroundColor: value }}
         />
         <span dir="ltr" className="tabular-nums uppercase">

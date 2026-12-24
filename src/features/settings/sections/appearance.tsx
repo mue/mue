@@ -10,6 +10,7 @@ import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
 import { readableOn } from '@/features/settings/api/contrast';
+import { ORANGE } from '@/features/settings/api/theme';
 import {
   ShadowPreview,
   StylePreview,
@@ -65,7 +66,7 @@ export function AppearanceOptions({ sectionName, onSubSectionChange }: SectionPr
           ))
         ) : (
           <Row title={accent} reset="app.accent">
-            <ColourPicker name="app.accent" label={accent} unset="#ff5c25" />
+            <ColourPicker name="app.accent" label={accent} unset={ORANGE} />
           </Row>
         )}
 
