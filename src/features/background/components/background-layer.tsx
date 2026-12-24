@@ -3,7 +3,11 @@ import { useEffect, useRef, useState } from 'react';
 
 import { useSetting } from '@/lib/settings';
 
+import type { MovingSpeed } from '@/features/background/settings';
+
 const FADE = 700;
+
+const DRIFT: Record<MovingSpeed, string> = { slow: '40s', medium: '20s', fast: '8s' };
 
 export type Layer = {
   key: number;
@@ -25,6 +29,7 @@ export function BackgroundLayer({ layer, top, onSettled }: Props) {
   const loop = useSetting('background.videoLoop');
 
   const moving = useSetting('background.moving');
+  const speed = useSetting('background.movingSpeed');
 
   const [ready, setReady] = useState(!layer.video);
   const [settled, setSettled] = useState(false);
@@ -83,7 +88,10 @@ export function BackgroundLayer({ layer, top, onSettled }: Props) {
         id={top && !layer.placeholder ? 'backgroundImage' : undefined}
         className={cn(className, 'overflow-hidden')}
       >
-        <div className="drifting absolute -inset-1/2" style={{ background: layer.paint }} />
+        <div
+          className="drifting absolute -inset-1/2"
+          style={{ background: layer.paint, animationDuration: DRIFT[speed] }}
+        />
       </div>
     );
   }

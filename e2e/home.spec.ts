@@ -80,27 +80,23 @@ const addTodos = async (page: Page, items: string[]) => {
   return { todo, labels };
 };
 
-test('moves finished todos into their own section and clears them', async ({ page }) => {
+test('moves finished todos below the others and clears them', async ({ page }) => {
   const { todo, labels } = await addTodos(page, ['Milk', 'Bread', 'Eggs']);
-  const completed = todo.getByRole('button', { name: /^Completed/ });
+  const clear = todo.getByRole('button', { name: 'Clear completed' });
 
   await todo.getByRole('checkbox', { name: 'Milk' }).click();
   await expect(todo).toContainText('2 left');
   await expect.poll(labels).toEqual(['Bread', 'Eggs', 'Milk']);
 
-  await completed.click();
-  await expect.poll(labels).toEqual(['Bread', 'Eggs']);
   await page.reload();
-  await expect.poll(labels).toEqual(['Bread', 'Eggs']);
-  await completed.click();
+  await expect.poll(labels).toEqual(['Bread', 'Eggs', 'Milk']);
 
   await todo.getByRole('checkbox', { name: 'Milk' }).click();
   await expect.poll(labels).toEqual(['Bread', 'Eggs', 'Milk']);
-  await expect(completed).toHaveCount(0);
+  await expect(clear).toHaveCount(0);
 
   await todo.getByRole('checkbox', { name: 'Bread' }).click();
-  await expect(completed).toBeVisible();
-  await todo.getByRole('button', { name: 'Clear completed' }).click();
+  await clear.click();
   await expect.poll(labels).toEqual(['Eggs', 'Milk']);
 });
 

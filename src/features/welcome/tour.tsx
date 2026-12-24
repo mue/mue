@@ -22,6 +22,9 @@ type Step = (typeof STEPS)[TourKind][number];
 
 const WIDTH = 320;
 const HALO = 8;
+const CLOSE_DURATION = 250;
+
+const fadeAway = 'animate-out! fade-out! fill-mode-forwards! duration-250!';
 
 const around = ({ x, y, width, height }: Rect): Rect => ({
   x: x - HALO,
@@ -96,6 +99,7 @@ export function Tour({ kind }: { kind: TourKind }) {
 
   const [index, setIndex] = useState(0);
   const [height, setHeight] = useState(0);
+  const [closing, setClosing] = useState(false);
 
   const visible = (name: Step) => {
     return (targets[name] ?? []).flatMap((id) => {
@@ -116,7 +120,10 @@ export function Tour({ kind }: { kind: TourKind }) {
 
   useLayoutEffect(() => setHeight(box.current?.offsetHeight ?? 0), [step, t]);
 
-  const close = () => setAppState({ tour: null });
+  const close = () => {
+    setClosing(true);
+    setTimeout(() => setAppState({ tour: null }), CLOSE_DURATION);
+  };
 
   return (
     <Dialog.Root open onOpenChange={close}>
@@ -126,6 +133,7 @@ export function Tour({ kind }: { kind: TourKind }) {
           className={cn(
             'pointer-events-none fixed z-100 rounded-[14px] shadow-[0_0_0_200vmax_rgb(0_0_0/55%)] transition-[left,top,width,height] duration-300 ease-out animate-in fade-in motion-reduce:transition-none',
             target && 'ring-2 ring-white/80',
+            closing && fadeAway,
           )}
           style={
             target
@@ -143,7 +151,10 @@ export function Tour({ kind }: { kind: TourKind }) {
             box.current?.focus();
           }}
           style={boxPosition(target, height)}
-          className="fixed z-101 box-border flex flex-col gap-4 rounded-[12px] bg-background p-4 text-start text-foreground shadow-[0_24px_60px_-20px_rgb(0_0_0/60%)] ring-1 ring-border outline-none select-none transition-[left,top] duration-300 ease-out animate-in fade-in motion-reduce:transition-none"
+          className={cn(
+            'fixed z-101 box-border flex flex-col gap-4 rounded-[12px] bg-background p-4 text-start text-foreground shadow-[0_24px_60px_-20px_rgb(0_0_0/60%)] ring-1 ring-border outline-none select-none transition-[left,top] duration-300 ease-out animate-in fade-in motion-reduce:transition-none',
+            closing && fadeAway,
+          )}
         >
           <div aria-live="polite">
             <Dialog.Title className={cn(titleStyle, 'm-0 text-[16px]!')}>

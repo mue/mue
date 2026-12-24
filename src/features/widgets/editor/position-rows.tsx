@@ -83,19 +83,17 @@ export function PositionRows({ id, position }: { id: string; position: Position 
 
       {position && (
         <>
-          <div className="flex gap-2 px-3 py-2">
-            <NumberField
-              label={t('widgets.editor.offset_x')}
-              value={position.x}
-              onChange={(x) => placeAll({ [id]: { ...position, x: x ?? 0 } })}
-            />
+          <NumberField
+            label={t('widgets.editor.offset_x')}
+            value={position.x}
+            onChange={(x) => placeAll({ [id]: { ...position, x: x ?? 0 } })}
+          />
 
-            <NumberField
-              label={t('widgets.editor.offset_y')}
-              value={position.y}
-              onChange={(y) => placeAll({ [id]: { ...position, y: y ?? 0 } })}
-            />
-          </div>
+          <NumberField
+            label={t('widgets.editor.offset_y')}
+            value={position.y}
+            onChange={(y) => placeAll({ [id]: { ...position, y: y ?? 0 } })}
+          />
 
           <SwitchRow
             name="widgets.push"

@@ -7,9 +7,15 @@ import { placementStyle } from '@/features/widgets/api/geometry';
 import { dragOffset } from '@/features/widgets/components/drag-offset';
 import type { ControlId } from '@/features/widgets/settings';
 
-type Props = { id: ControlId; className?: string; open?: boolean; children: ReactNode };
+type Props = {
+  id: ControlId;
+  className?: string;
+  open?: boolean;
+  look?: CSSProperties;
+  children: ReactNode;
+};
 
-export function ControlFrame({ id, className, open, children }: Props) {
+export function ControlFrame({ id, className, open, look, children }: Props) {
   const position = useSetting(`widgets.controls.${id}`);
 
   return (
@@ -17,7 +23,7 @@ export function ControlFrame({ id, className, open, children }: Props) {
       data-control={id}
       data-open={open}
       className={cn('absolute w-max', dragOffset, className)}
-      style={placementStyle(position) as CSSProperties}
+      style={{ ...look, ...placementStyle(position) } as CSSProperties}
     >
       {children}
     </div>

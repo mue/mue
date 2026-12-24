@@ -22,9 +22,6 @@
         "refresh": "重新整理"
       },
       "source": {
-        "photo_api": {
-          "name": "名稱"
-        },
         "title": "來源"
       },
       "type": {
@@ -155,9 +152,6 @@
         "title": "設定"
       }
     },
-    "header": {
-      "report_issue": "報告問題"
-    },
     "keybinds": {
       "actions": {
         "search": "搜尋"
@@ -208,22 +202,13 @@
   },
   "weather": {
     "settings": {
-      "extra_info": {
-        "title": "額外資訊"
-      },
       "location": {
         "title": "地點"
       }
     },
     "widget": {
-      "extra_information": "額外資訊",
       "feels_like": "感覺像 {amount}",
       "not_found": "找不到"
-    }
-  },
-  "welcome": {
-    "intro": {
-      "name_placeholder": "名稱"
     }
   },
   "widgets": {

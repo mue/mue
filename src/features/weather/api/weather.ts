@@ -3,13 +3,15 @@ import { fetchJSON } from '@/lib/query';
 
 import type { WeatherLocation, WeatherType } from '@/features/weather/settings';
 
-export const WEATHER_LEVELS: Record<WeatherType, number> = {
-  sentence: 0,
-  compact: 0,
-  basic: 1,
-  standard: 2,
-  expanded: 3,
-};
+export type WeatherLayout = 'text' | 'small' | 'card';
+
+export function layoutOf(type: WeatherType, forecast: boolean): WeatherLayout {
+  if (type === 'sentence') {
+    return 'text';
+  }
+
+  return type === 'compact' || (type === 'basic' && !forecast) ? 'small' : 'card';
+}
 
 export type WeatherData = {
   icon: string;

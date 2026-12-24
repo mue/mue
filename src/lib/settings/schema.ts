@@ -1,4 +1,4 @@
-import { backgroundSettings } from '@/features/background/settings';
+import { backgroundSettings, photoInfoSettings } from '@/features/background/settings';
 import { keybindSettings } from '@/features/keybinds/settings';
 import { appSettings } from '@/features/settings/app-settings';
 import { statsSettings } from '@/features/stats/settings';
@@ -8,6 +8,7 @@ import { widgetSettings } from '@/features/widgets/settings';
 export const schema = {
   app: appSettings,
   background: backgroundSettings,
+  photoInfo: photoInfoSettings,
   keybinds: keybindSettings,
   stats: statsSettings,
   widgets: widgetSettings,

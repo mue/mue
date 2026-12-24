@@ -16,15 +16,10 @@ const formats = ['DMY', 'MDY', 'YMD'].map((format) => ({ value: format, text: fo
 
 function TypeRow() {
   const t = useT();
-  const type = t('time.settings.type.title');
+  const type = t('date.settings.type.title');
 
   return (
-    <Row
-      title={type}
-      description={
-        <span className="in-data-compact:hidden">{t('date.settings.type.description')}</span>
-      }
-    >
+    <Row title={type}>
       <Segmented
         name="date.type"
         label={type}
@@ -57,7 +52,7 @@ function WeekStartRow() {
   };
 
   return (
-    <Row title={title} description={t('date.settings.week_start.description')}>
+    <Row title={title}>
       <Dropdown
         label={title}
         name="date.weekStart"

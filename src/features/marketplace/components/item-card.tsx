@@ -1,7 +1,8 @@
 import { IconButton } from '@mue/ui/button';
+import { Menu } from '@mue/ui/menu';
 import { packActionStyles, PackCard, packTitleStyles } from '@mue/ui/pack-card';
 import { cn } from 'cn';
-import { FileUpIcon, PlusIcon, SettingsIcon, Trash2Icon } from 'lucide-react';
+import { EllipsisIcon, FileUpIcon, PlusIcon, SettingsIcon, Trash2Icon } from 'lucide-react';
 
 import { Switch } from '@/components/settings/controls/switch';
 import { Hint } from '@/components/ui/hint';
@@ -68,9 +69,7 @@ export function ItemCard({
   const hasSettings = !!onSettings && hasPackSettings(item);
 
   const author = item.author && t('marketplace.by', { author: item.author });
-  const caption = [type && t(`marketplace.types.${type}`), describeContents(t, item)]
-    .filter(Boolean)
-    .join(' · ');
+  const caption = describeContents(t, item) ?? (type && t(`marketplace.types.${type}`));
 
   const toggle = (next: boolean) => {
     void setPackEnabled(item, next);
@@ -83,7 +82,9 @@ export function ItemCard({
     ) : type === 'widgets' ? (
       <WidgetControl pack={item} />
     ) : (
-      <Switch label={name} value={enabled} onChange={toggle} />
+      <span className={cn('flex', !list && 'h-9 items-center rounded-full bg-background/90 px-2')}>
+        <Switch label={name} value={enabled} onChange={toggle} />
+      </span>
     );
 
   const title = item.sideload ? (
@@ -163,29 +164,54 @@ export function ItemCard({
         {...packArt(item)}
         title={title}
         byline={author}
-        caption={caption}
+        caption={[type && t(`marketplace.types.${type}`), describeContents(t, item)]
+          .filter(Boolean)
+          .join(' · ')}
         dimmed={dimmed}
+        mark={onUninstall && control}
         action={
-          onInstall && (
+          onInstall ? (
             <Hint label={t('common.actions.add')}>
               <button
                 type="button"
                 aria-label={addLabel}
                 onClick={() => onInstall(item)}
-                className={cn(packActionStyles, 'group/add')}
+                className={packActionStyles}
               >
-                <PlusIcon className="transition-[rotate] duration-300 ease-out-expo group-hover/add:rotate-90 motion-reduce:transition-none" />
+                <PlusIcon />
               </button>
             </Hint>
-          )
-        }
-        footer={
-          actions && (
-            <>
-              <span className="me-auto flex">{control}</span>
-
-              {actions}
-            </>
+          ) : (
+            onUninstall && (
+              <Menu
+                trigger={
+                  <IconButton
+                    variant="ghost"
+                    label={`${t('marketplace.library.more')}: ${name}`}
+                    className={packActionStyles}
+                  >
+                    <EllipsisIcon />
+                  </IconButton>
+                }
+                items={[
+                  ...(hasSettings
+                    ? [
+                        {
+                          label: t('app.tabs.settings'),
+                          icon: <SettingsIcon />,
+                          onSelect: () => onSettings(item),
+                        },
+                      ]
+                    : []),
+                  {
+                    label: t('common.actions.remove'),
+                    icon: <Trash2Icon />,
+                    destructive: true,
+                    onSelect: () => onUninstall(item),
+                  },
+                ]}
+              />
+            )
           )
         }
       />

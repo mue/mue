@@ -1,17 +1,12 @@
 import type { Dropped, GroupMember, Setup } from '@mue/widget-kit/setup';
 
 import type { TranslationKey } from '@/lib/i18n';
-import type { Settings } from '@/lib/settings';
 
-import { applySetup, partsOf } from '@/features/setups/api/apply';
+import { partsOf } from '@/features/setups/api/apply';
 import { completeSettings, typeOf } from '@/features/setups/api/clean';
-import { pickLook } from '@/features/setups/api/look';
-import { keysOf, same } from '@/features/setups/api/snapshot';
+import { keysOf } from '@/features/setups/api/snapshot';
 import { cityName } from '@/features/time/cities';
-import { isShown } from '@/features/widgets/api/items';
 import { WIDGETS } from '@/features/widgets/definitions';
-
-type Values = Record<string, unknown>;
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -70,41 +65,6 @@ export const titleOf = (widget: GroupMember): TranslationKey => {
 export const membersOf = (widgets: Setup['widgets'] = []) => {
   return partsOf(widgets).map(({ widget }) => widget);
 };
-
-const LOOKS = {
-  theme: 'settings.appearance.theme.title',
-  palette: 'settings.appearance.theme.title',
-  accent: 'settings.appearance.accent',
-  widgetStyle: 'settings.appearance.style.title',
-  textShadow: 'settings.appearance.accessibility.text_shadow.title',
-  widgetFont: 'common.appearance.font.title',
-  widgetColour: 'common.appearance.color.title',
-  surface: 'settings.appearance.cards',
-  styles: 'settings.advanced.setup_styles.title',
-  animations: 'settings.appearance.accessibility.animations',
-  background: 'background.settings.title',
-} as const;
-
-export function changesOf(state: Settings, setup: Setup) {
-  const { state: next } = applySetup(state, setup);
-
-  const before = pickLook(state) as Values;
-  const after = pickLook(next) as Values;
-
-  const changed = Object.entries(LOOKS)
-    .filter(([key]) => !same(before[key], after[key]))
-    .map(([, title]) => title);
-
-  const looks = [...new Set(changed)];
-
-  const hidden = state.widgets.items.filter((item) => {
-    const other = next.widgets.items.find(({ id }) => id === item.id);
-
-    return isShown(state, item) && !(other && isShown(next, other));
-  });
-
-  return { looks, hidden: hidden.map(({ id }) => id) };
-}
 
 const LEFT_OUT = ['unknown-widget', 'recipe', 'unsafe'];
 

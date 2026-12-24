@@ -11,6 +11,7 @@ type UiState = {
   sharedQuote: string | null;
   welcome: 'preview' | 'done' | null;
   maximised: boolean;
+  maximisedBy: string | null;
   renaming: string | null;
   placing: string | null;
   dialogs: number;
@@ -27,6 +28,7 @@ export const uiStore = createStore<UiState>()(() => ({
   sharedQuote: null,
   welcome: null,
   maximised: false,
+  maximisedBy: null,
   renaming: null,
   placing: null,
   dialogs: 0,
@@ -68,7 +70,9 @@ export const setRenaming = (renaming: string | null) => uiStore.setState({ renam
 
 export const setPlacing = (placing: string | null) => uiStore.setState({ placing });
 
-export const setMaximised = (maximised: boolean) => uiStore.setState({ maximised });
+export const setMaximised = (maximised: boolean, by: string | null = null) => {
+  uiStore.setState({ maximised, maximisedBy: maximised ? by : null });
+};
 
 export const setPhotoOpen = (photoOpen: boolean) => uiStore.setState({ photoOpen });
 

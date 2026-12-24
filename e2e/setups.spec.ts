@@ -66,7 +66,7 @@ test('shares a setup, adds only what is ticked and opens it again', async ({ pag
 
 test('uses a setup from a link and goes back without losing what was written', async ({ page }) => {
   await openWith(page, mine, `#/share/${CLASSIC}`);
-  await expect(page.getByRole('dialog')).toContainText('Use “Classic”?');
+  await expect(page.getByRole('dialog', { name: 'Classic' })).toBeVisible();
   await expect(page.locator('#widgets .quicklinkscontainer')).toBeVisible();
 
   await page.getByRole('button', { name: 'Use this setup' }).click();
@@ -85,7 +85,8 @@ test('uses a setup from a link and goes back without losing what was written', a
 
 test('adds shared widgets from a pasted link and undoes it', async ({ page }) => {
   await openWith(page, mine, '#/library/added');
-  await page.getByRole('button', { name: 'Paste a link' }).click();
+  await page.getByRole('button', { name: 'Add', exact: true }).click();
+  await page.getByRole('menuitem', { name: 'Add from a link' }).click();
 
   const link = page.getByRole('textbox', { name: 'Link' });
 

@@ -2,9 +2,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { resetStorage } from '@/lib/storage/persisted';
 
-import { addPhotoAPI } from '@/features/background/api/add-photo-api';
 import { fetchCustomPhotos, photosIn } from '@/features/background/api/custom-photo-api';
 import { buildPhotoPool, refreshAPIPackCache } from '@/features/background/api/photo-pack-api';
+import { install } from '@/features/marketplace/api/install';
 import { getLibrary } from '@/features/marketplace/library';
 
 const BASE = 'https://api.test/v1/random';
@@ -91,10 +91,21 @@ describe('a custom photo API', () => {
     ]);
   });
 
-  it('is added as a pack and asked with its own address', async () => {
+  it('is asked at its own address', async () => {
     const fetch = respond('{"url":"https://a/1.jpg"}', 'application/json');
 
-    addPhotoAPI('Mine', `${BASE}?key=1`);
+    install(
+      'photos',
+      {
+        id: 'mine',
+        name: 'Mine',
+        type: 'photos',
+        api_enabled: true,
+        api_provider: 'custom',
+        api_endpoint: `${BASE}?key=1`,
+      },
+      { sideload: true },
+    );
 
     const { id } = getLibrary().installed[0]!;
 

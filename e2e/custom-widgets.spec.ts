@@ -57,7 +57,8 @@ test('adds a widget from a file, keeps its data and removes it with its pack', a
   await pick(page, { ...crypto, recipe: { ...crypto.recipe, view: { text: 'A new version' } } });
   await expect(card).toContainText('A new version');
 
-  await page.locator('#modal').getByRole('button', { name: 'Remove', exact: true }).first().click();
+  await page.getByRole('button', { name: 'More: Crypto price' }).click();
+  await page.getByRole('menuitem', { name: 'Remove' }).click();
   await expect(page.getByText('Crypto price removed, and 1 widget from your page')).toBeVisible();
   await expect(card).toHaveCount(0);
   await page.getByRole('button', { name: 'Undo' }).click();

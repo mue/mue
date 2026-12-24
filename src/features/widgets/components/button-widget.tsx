@@ -18,9 +18,6 @@ export function useGlassButton(zoom: number) {
   };
 }
 
-export const buttonIcon =
-  'topicons transition-[rotate,scale] duration-500 ease-out-expo motion-reduce:transition-none';
-
 type Props = {
   label: string;
   zoom: number;
@@ -54,7 +51,7 @@ export function ButtonWidget({ label, zoom, hover, keybind, ...props }: Props) {
           <button
             type="button"
             aria-label={label}
-            className={cn('navbarButton group/button pointer-events-auto', button.className)}
+            className={cn('navbarButton pointer-events-auto', button.className)}
             style={button.style}
             {...props}
           />

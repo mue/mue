@@ -6,7 +6,7 @@ import { emptyNewMessage, subtitleStyle } from '@/components/classes';
 type Props = {
   icon: ReactNode;
   title: string;
-  description: string;
+  description?: string;
   className?: string;
   role?: 'alert' | 'status';
   children?: ReactNode;
@@ -21,7 +21,7 @@ export function EmptyState({ icon, title, description, className, role, children
       <div className={emptyNewMessage}>
         {icon}
         <span className="text-[15px] font-semibold text-foreground">{title}</span>
-        <span className={subtitleStyle}>{description}</span>
+        {description && <span className={subtitleStyle}>{description}</span>}
         {children && <div className="mt-4 flex justify-center">{children}</div>}
       </div>
     </div>

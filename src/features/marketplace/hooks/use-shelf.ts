@@ -12,9 +12,9 @@ export type ShelfEntry = { item: MarketplaceItem; gallery?: string; sample?: Rec
 const HOUR = 60 * 60 * 1000;
 const NOTHING: ShelfEntry[] = [];
 
-export function useShelf(name: 'widgets' | 'setups', wanted = true) {
+export function useShelf() {
   const offline = useOffline();
-  const enabled = wanted && !offline;
+  const enabled = !offline;
 
   const {
     data = NOTHING,
@@ -22,9 +22,9 @@ export function useShelf(name: 'widgets' | 'setups', wanted = true) {
     isError,
     refetch,
   } = useQuery({
-    queryKey: ['shelf', name],
+    queryKey: ['shelf', 'widgets'],
     queryFn: async ({ signal }) => {
-      const url = `${MARKETPLACE_DATA_URL}/shelf/${name}.json`;
+      const url = `${MARKETPLACE_DATA_URL}/shelf/widgets.json`;
       const entries = await fetchJSON<ShelfEntry[]>(url, { signal });
 
       return entries.filter((entry) => entry?.item?.id && entry.item.name);

@@ -1,13 +1,4 @@
-import {
-  CheckIcon,
-  CopyIcon,
-  DownloadIcon,
-  LifeBuoyIcon,
-  RefreshCwIcon,
-  RotateCcwIcon,
-  SendIcon,
-  Undo2Icon,
-} from 'lucide-react';
+import { CheckIcon, DownloadIcon, RefreshCwIcon, Undo2Icon } from 'lucide-react';
 import { useLayoutEffect, useState } from 'react';
 
 import logo from '@/assets/icons/mue_about.png';
@@ -23,6 +14,9 @@ import { flushStorage, storageLoaded } from '@/lib/storage/persisted';
 import { getLibrary } from '@/features/marketplace/library';
 import { exportSettings } from '@/features/settings/api/export';
 import { applyTheme } from '@/features/settings/api/load';
+
+const quiet =
+  'cursor-pointer rounded-[4px] border-0 bg-transparent p-0 text-muted-foreground no-underline transition-colors duration-150 [font:inherit] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default';
 
 const describe = (error: unknown) => {
   const message = String(error);
@@ -78,7 +72,7 @@ export function CriticalError({ error }: { error: unknown }) {
 
   return (
     <main className="criticalError fixed inset-0 z-50 box-border grid place-items-center overflow-y-auto bg-background p-6 text-foreground">
-      <div className="flex w-full max-w-[520px] flex-col gap-6">
+      <div className="flex w-full max-w-[460px] flex-col gap-5">
         <img src={logo} alt="" draggable={false} className="size-14" />
 
         <div className="flex flex-col gap-2">
@@ -114,58 +108,42 @@ export function CriticalError({ error }: { error: unknown }) {
               onClick={backUp}
             />
           )}
+        </div>
 
-          <Button
-            icon={reported ? <CheckIcon /> : <SendIcon />}
-            label={t(`app.critical_error.${reported ? 'sent' : 'report'}`)}
+        <div className="flex flex-wrap gap-x-5 gap-y-2 text-[14px]">
+          <button
+            type="button"
+            className={quiet}
             disabled={report === 'sending' || reported}
             onClick={send}
-          />
+          >
+            {t(`app.critical_error.${reported ? 'sent' : 'report'}`)}
+          </button>
 
-          <Button
-            type="linkButton"
-            icon={<LifeBuoyIcon />}
-            label={t('app.critical_error.support_discord')}
+          <button type="button" className={quiet} onClick={copy}>
+            {t(`app.critical_error.${copied ? 'copied' : 'copy'}`)}
+          </button>
+
+          <a
+            className={quiet}
             href={`https://discord.gg/${DISCORD_SERVER}`}
-          />
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t('app.critical_error.support_discord')}
+          </a>
+
+          {loaded && (
+            <button type="button" className={quiet} onClick={() => setResetting(true)}>
+              {t('settings.advanced.data.reset.title')}
+            </button>
+          )}
         </div>
 
         {report === 'failed' && (
           <p role="alert" className="m-0 text-[14px] text-destructive">
             {t('app.critical_error.report_failed')}
           </p>
-        )}
-
-        <details className="rounded-(--radius-panel) bg-card text-[14px] ring-1 ring-border">
-          <summary className="cursor-pointer rounded-[inherit] px-4 py-3 font-medium focus-visible:ring-2 focus-visible:ring-ring">
-            {t('app.critical_error.details')}
-          </summary>
-
-          <div className="flex flex-col items-start gap-3 px-4 pb-4">
-            <pre className="m-0 box-border max-h-[200px] w-full overflow-auto rounded-[8px] bg-muted p-3 font-mono! text-[12px] leading-normal wrap-anywhere whitespace-pre-wrap select-text">
-              {details}
-            </pre>
-
-            <Button
-              icon={copied ? <CheckIcon /> : <CopyIcon />}
-              label={t(`app.critical_error.${copied ? 'copied' : 'copy'}`)}
-              onClick={copy}
-            />
-          </div>
-        </details>
-
-        {loaded && (
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="m-0 min-w-0 flex-1 basis-60 text-[14px] text-pretty text-muted-foreground">
-              {t('app.critical_error.reset')}
-            </p>
-
-            <Button
-              icon={<RotateCcwIcon />}
-              label={t('settings.advanced.data.reset.title')}
-              onClick={() => setResetting(true)}
-            />
-          </div>
         )}
       </div>
 

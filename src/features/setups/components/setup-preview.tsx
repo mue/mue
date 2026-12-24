@@ -31,12 +31,24 @@ function screenFor(setup: Setup): Screen {
 
 type Look = Parameters<typeof themeColours>[0];
 
-const coloursOf = (look: Look) => {
+export const coloursOf = (look: Look) => {
   const colours: Record<string, string> = { '--brand': ORANGE, ...themeColours(look) };
   const card = shadeOf(look) === 'dark' ? DARK : LIGHT;
 
   return { ...card, ...colours, ...(colours['--glass'] && { '--card': colours['--glass'] }) };
 };
+
+type Background = ReturnType<typeof pickLook>['background'];
+
+export function backdropOf(background: Background) {
+  const { enabled, type, colour, blur, brightness, filter, filterAmount } = background;
+
+  return {
+    photo: enabled && (type === 'photo_pack' || type === 'custom'),
+    plain: !enabled ? '#2e2e2e' : type === 'colour' ? colour : GRADIENT,
+    filters: { blur, brightness, filter, amount: filterAmount },
+  };
+}
 
 type Props = {
   setup: Setup;
@@ -47,10 +59,7 @@ type Props = {
 
 export function SetupPreview({ setup, look, label, className }: Props) {
   const { background, ...app } = look ?? withDefaults(pickLook(schema), setup.look);
-  const { enabled, type, colour, blur, brightness, filter, filterAmount } = background;
-
-  const photo = enabled && (type === 'photo_pack' || type === 'custom');
-  const plain = !enabled ? '#2e2e2e' : type === 'colour' ? colour : GRADIENT;
+  const { photo, plain, filters } = backdropOf(background);
 
   return (
     <div
@@ -60,7 +69,7 @@ export function SetupPreview({ setup, look, label, className }: Props) {
       )}
       style={coloursOf(app) as CSSProperties}
     >
-      {photo && <Photo filters={{ blur, brightness, filter, amount: filterAmount }} />}
+      {photo && <Photo filters={filters} />}
 
       <SetupSketch
         setup={setup}

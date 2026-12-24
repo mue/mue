@@ -9,7 +9,7 @@ import { PanelFrame, type PanelProps } from '@/features/widgets/editor/panel-fra
 import { PositionRows } from '@/features/widgets/editor/position-rows';
 import type { ControlId } from '@/features/widgets/settings';
 
-const SETTINGS = { photo: '/settings/background' };
+const SETTINGS = { photo: '/settings/background/photo' };
 
 export function ControlPanel({
   id,

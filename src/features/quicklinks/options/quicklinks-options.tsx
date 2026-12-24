@@ -68,6 +68,17 @@ function Links({ titled = true }: { titled?: boolean }) {
     postEvent('feature', 'Quicklink delete');
   };
 
+  const checked = (url: string, icon: string, iconType: string) => {
+    const full = withProtocol(url.trim());
+    const badAddress = !url.trim() || !isValidUrl(full);
+    const badIcon = iconType === 'custom_url' && icon.length > 0 && !isValidUrl(icon);
+
+    setUrlError(badAddress ? t('quicklinks.widget.url_error') : '');
+    setIconError(badIcon ? t('quicklinks.widget.icon_error') : '');
+
+    return badAddress || badIcon ? null : full;
+  };
+
   const addLink = async (
     name: string,
     url: string,
@@ -75,15 +86,9 @@ function Links({ titled = true }: { titled?: boolean }) {
     iconType = 'auto',
     iconData: unknown = null,
   ) => {
-    const full = withProtocol(url);
+    const full = checked(url, icon, iconType);
 
-    if (!isValidUrl(full)) {
-      setUrlError(t('quicklinks.widget.url_error'));
-      return;
-    }
-
-    if (iconType === 'custom_url' && icon.length > 0 && !isValidUrl(icon)) {
-      setIconError(t('quicklinks.widget.icon_error'));
+    if (!full) {
       return;
     }
 
@@ -130,7 +135,13 @@ function Links({ titled = true }: { titled?: boolean }) {
       return;
     }
 
-    const title = name || (await getTitleFromUrl(url));
+    const full = checked(url, icon, iconType);
+
+    if (!full) {
+      return;
+    }
+
+    const title = name || (await getTitleFromUrl(full));
 
     save(
       links.map((link) =>
@@ -138,7 +149,7 @@ function Links({ titled = true }: { titled?: boolean }) {
           ? {
               ...link,
               name: title,
-              url,
+              url: full,
               icon: icon || '',
               iconType: iconType || 'auto',
               iconData: iconData || null,
@@ -273,7 +284,6 @@ export function QuickLinksOptions({
             <Row
               key={page}
               title={t(`quicklinks.settings.${key}.title`)}
-              description={t(`quicklinks.settings.${key}.description`)}
               onClick={() => onSubSectionChange(page, sectionName)}
             />
           ))}

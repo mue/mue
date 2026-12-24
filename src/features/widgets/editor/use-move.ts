@@ -75,7 +75,11 @@ function groupSlot(id: string, area: Rect, members: Rect[], point: { x: number; 
   return { column: id, index, line };
 }
 
-type Options = { onStart?: (id: string) => void; onClick: (id: string) => void };
+type Options = {
+  onStart?: (id: string) => void;
+  onClick: (id: string) => void;
+  onDrop?: (rect: Rect) => void;
+};
 
 export const rectsOf = (items: WidgetItem[], except: string) => {
   return items.flatMap((item) => {
@@ -85,7 +89,7 @@ export const rectsOf = (items: WidgetItem[], except: string) => {
   });
 };
 
-export function useMove({ onStart, onClick }: Options) {
+export function useMove({ onStart, onClick, onDrop }: Options) {
   const shown = useShownWidgets();
 
   const [drag, setDrag] = useState<Drag | null>(null);
@@ -196,6 +200,8 @@ export function useMove({ onStart, onClick }: Options) {
         }
 
         const { slot, rect } = result;
+
+        onDrop?.(rect);
 
         widgetUndo.run(() => {
           leavePair(id);

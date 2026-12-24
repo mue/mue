@@ -1,3 +1,5 @@
+import { navigate } from 'wouter/use-hash-location';
+
 import { ColourPicker } from '@/components/settings/controls/colour-picker';
 import { Slider } from '@/components/settings/controls/slider';
 import { Tiles } from '@/components/settings/controls/tiles';
@@ -16,9 +18,8 @@ import {
   StylePreview,
   ThemePreview,
 } from '@/features/settings/sections/appearance-previews';
-import type { SectionProps } from '@/features/settings/settings';
 
-export function AppearanceOptions({ sectionName, onSubSectionChange }: SectionProps) {
+export function AppearanceOptions() {
   const t = useT();
   const custom = useSetting('app.theme') === 'custom';
   const { background } = useSetting('app.palette');
@@ -35,16 +36,14 @@ export function AppearanceOptions({ sectionName, onSubSectionChange }: SectionPr
       <Header title={t('settings.appearance.title')} />
 
       <Group>
-        <Row stacked title={theme} description={t('settings.appearance.theme.description')}>
+        <Row stacked title={theme}>
           <Tiles
-            large
             blend
             name="app.theme"
             label={theme}
             options={(['auto', 'light', 'dark', 'custom'] as const).map((value) => ({
               value,
               label: t(`settings.appearance.theme.options.${value}`),
-              hint: value === 'auto' ? t('settings.appearance.theme.match_device') : undefined,
               preview: <ThemePreview theme={value} />,
             }))}
           />
@@ -72,13 +71,12 @@ export function AppearanceOptions({ sectionName, onSubSectionChange }: SectionPr
 
         <Row
           title={t('settings.appearance.theme.gallery.title')}
-          description={t('settings.appearance.theme.gallery.description')}
-          onClick={() => onSubSectionChange('themes', sectionName)}
+          onClick={() => navigate('/discover/themes')}
         />
       </Group>
 
       <Group title={t('widgets.settings.title')}>
-        <Row stacked title={style} description={t('settings.appearance.style.description')}>
+        <Row stacked title={style}>
           <Tiles
             name="app.widgetStyle"
             label={style}
@@ -101,6 +99,10 @@ export function AppearanceOptions({ sectionName, onSubSectionChange }: SectionPr
             }))}
           />
         </Row>
+
+        <Row title={colour} reset="app.widgetColour">
+          <ColourPicker name="app.widgetColour" label={colour} />
+        </Row>
       </Group>
 
       <Group title={t('settings.appearance.cards')}>
@@ -109,9 +111,6 @@ export function AppearanceOptions({ sectionName, onSubSectionChange }: SectionPr
 
       <Group title={t('settings.appearance.fonts')}>
         <FontRow font="app.widgetFont" title={t('settings.appearance.widget_font.title')} />
-        <Row title={colour} reset="app.widgetColour">
-          <ColourPicker name="app.widgetColour" label={colour} />
-        </Row>
         <FontRow font="app.settingsFont" title={t('settings.appearance.settings_font.title')} />
       </Group>
 

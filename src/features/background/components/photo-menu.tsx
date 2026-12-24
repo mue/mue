@@ -110,7 +110,7 @@ export function PhotoMenu({ info, coordinates, onShare, children }: Props) {
     <ControlMenu
       id="photo"
       name={t('widgets.editor.photo')}
-      settings={{ label: t('background.widget.menu.settings'), path: '/settings/background' }}
+      settings={{ label: t('app.tabs.settings'), path: '/settings/background/photo' }}
       setShown={(shown) => setSetting('background.photoInformation', shown)}
       actions={actions}
     >

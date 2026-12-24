@@ -1,4 +1,3 @@
-import { ChevronRightIcon } from 'lucide-react';
 import { Suspense, useState } from 'react';
 import { navigate } from 'wouter/use-hash-location';
 
@@ -6,6 +5,7 @@ import { Slider } from '@/components/settings/controls/slider';
 import { Group } from '@/components/settings/group';
 import { PageRow } from '@/components/settings/page-row';
 import { Row } from '@/components/settings/row';
+import { WidgetBackgroundRow } from '@/components/settings/surface-rows';
 import { FontAndColour } from '@/components/settings/widget-appearance';
 import { useT } from '@/lib/i18n';
 import { useSetting, WidgetScope, type PathOf } from '@/lib/settings';
@@ -68,13 +68,25 @@ function MainPage({ item, onOpen }: { item: WidgetItem; onOpen: OpenPage }) {
       </Group>
 
       <Group>
-        {isStyled(type) && <FontPageRow widget={type} onOpen={onOpen} />}
+        {isStyled(type) && (
+          <>
+            <WidgetBackgroundRow widget={type} />
+            <FontPageRow widget={type} onOpen={onOpen} />
+          </>
+        )}
 
         <PageRow
           title={t('widgets.editor.position')}
           value={placement}
           onClick={() => onOpen('position')}
         />
+
+        {!isButton(type) && (
+          <Row
+            title={t('widgets.editor.more_settings')}
+            onClick={() => navigate(`/settings/widgets/${item.id}`)}
+          />
+        )}
       </Group>
     </>
   );
@@ -142,19 +154,6 @@ export function EditorPanel({ item, onSelect, ...panel }: Props) {
               onShare={button ? undefined : () => setSetupDialog({ kind: 'share', widget: id })}
               onDelete={() => remove(id)}
             />
-          )
-        }
-        footer={
-          !page &&
-          !button && (
-            <button
-              type="button"
-              onClick={() => navigate(`/settings/widgets/${id}`)}
-              className="flex h-10 w-full shrink-0 cursor-pointer items-center justify-between gap-2 border-0 border-t border-solid border-border bg-transparent px-4 text-[13px] font-medium text-muted-foreground transition-colors duration-150 [font-family:inherit] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
-            >
-              <span className="truncate">{t('widgets.editor.all_settings', { name })}</span>
-              <ChevronRightIcon className="shrink-0 text-[16px] rtl:rotate-180" />
-            </button>
           )
         }
       >

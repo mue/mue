@@ -96,11 +96,7 @@ export function CountdownOptions() {
         <Group>
           <NameAndDate />
 
-          <Row
-            title={timeTitle}
-            description={t('countdown.settings.time.description')}
-            reset="countdown.time"
-          >
+          <Row title={timeTitle} reset="countdown.time">
             <input
               type="time"
               value={time}
@@ -110,11 +106,7 @@ export function CountdownOptions() {
             />
           </Row>
 
-          <SwitchRow
-            name="countdown.yearly"
-            title={t('countdown.settings.yearly.title')}
-            description={t('countdown.settings.yearly.description')}
-          />
+          <SwitchRow name="countdown.yearly" title={t('countdown.settings.yearly.title')} />
 
           {!yearly && date && (
             <Row title={afterTitle}>

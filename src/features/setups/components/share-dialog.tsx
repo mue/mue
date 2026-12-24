@@ -13,7 +13,7 @@ import { cn } from 'cn';
 import { CheckIcon, CopyIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
-import { field, fieldLabel, smallModal, subtitleStyle } from '@/components/classes';
+import { field, fieldLabel, smallModal } from '@/components/classes';
 import { Text } from '@/components/settings/controls/text';
 import { Button } from '@/components/ui/button';
 import { ModalHeader } from '@/components/ui/modal-header';
@@ -28,6 +28,7 @@ import { describeContent } from '@/features/setups/api/describe';
 import { pickLook } from '@/features/setups/api/look';
 import { setupState } from '@/features/setups/api/state';
 import { shareErrorKey } from '@/features/setups/components/link-dialog';
+import { PagePicture } from '@/features/setups/components/page-picture';
 import { SetupPreview } from '@/features/setups/components/setup-preview';
 import { postEvent } from '@/features/stats/api/stats';
 import { WIDGETS, type WidgetType } from '@/features/widgets/definitions';
@@ -176,23 +177,15 @@ export function ShareDialog({ widget, onClose }: { widget?: string; onClose: () 
         onClose={onClose}
       />
 
-      <SetupPreview
-        setup={setup}
-        look={pickLook(settings)}
-        label={t('setups.share.preview')}
-        className="shrink-0"
-      />
-
-      {!nothing && (
-        <span className={subtitleStyle}>
-          {t(
-            !offers.length
-              ? 'setups.share.nothing_written'
-              : widget
-                ? 'setups.share.widget_description'
-                : 'setups.share.description',
-          )}
-        </span>
+      {widget ? (
+        <SetupPreview
+          setup={setup}
+          look={pickLook(settings)}
+          label={t('setups.share.preview')}
+          className="shrink-0"
+        />
+      ) : (
+        <PagePicture setup={setup} look={pickLook(settings)} label={t('setups.share.preview')} />
       )}
 
       {kept.length > 0 && (
@@ -212,9 +205,7 @@ export function ShareDialog({ widget, onClose }: { widget?: string; onClose: () 
                   {
                     widget: CUSTOM_CSS,
                     title: t('settings.advanced.custom_css.title'),
-                    summary: t(
-                      own.dropped.length ? 'setups.share.css_partly' : 'setups.share.css_whole',
-                    ),
+                    summary: own.dropped.length ? t('setups.share.css_partly') : '',
                   },
                 ]
               : []),
@@ -232,9 +223,11 @@ export function ShareDialog({ widget, onClose }: { widget?: string; onClose: () 
 
               <span className="min-w-0">
                 <span className="block">{title}</span>
-                <span className="line-clamp-2 text-[13px] text-muted-foreground wrap-anywhere">
-                  {summary}
-                </span>
+                {summary && (
+                  <span className="block truncate text-[13px] text-muted-foreground">
+                    {summary}
+                  </span>
+                )}
               </span>
             </label>
           ))}
@@ -254,9 +247,10 @@ export function ShareDialog({ widget, onClose }: { widget?: string; onClose: () 
       )}
 
       {!widget && (
-        <Field label={nameLabel} hint={t('setups.share.name_hint')}>
+        <Field label={nameLabel}>
           <Text
             label={nameLabel}
+            placeholder={t('quicklinks.widget.name_placeholder')}
             fullWidth
             onChange={(value) => {
               setName(value);

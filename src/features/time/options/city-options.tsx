@@ -80,7 +80,6 @@ export function CityOptions({ titled = true }: { titled?: boolean }) {
   return (
     <Group
       title={titled && t('time.settings.world.cities')}
-      description={t('time.settings.world.description')}
       action={
         <Combobox
           label={addLabel}

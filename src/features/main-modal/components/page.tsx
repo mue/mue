@@ -4,8 +4,6 @@ import { prefersLessMotion } from '@/utils/less-motion';
 
 type Props = { path?: string | null; className?: string; children: ReactNode };
 
-const depthOf = (path: string) => path.split('/').filter(Boolean).length;
-
 export function Page({ path, className, children }: Props) {
   const element = useRef<HTMLDivElement>(null);
   const previous = useRef<string | null>(null);
@@ -28,13 +26,7 @@ export function Page({ path, className, children }: Props) {
       return;
     }
 
-    const direction = last === null ? 0 : Math.sign(depthOf(current) - depthOf(last));
-    const side = document.documentElement.dir === 'rtl' ? -1 : 1;
-
-    page.animate(
-      [{ opacity: 0, transform: `translateX(${direction * side * 16}px)` }, { opacity: 1 }],
-      { duration: 300, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
-    );
+    page.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: 'ease-out' });
   }, [current]);
 
   return (

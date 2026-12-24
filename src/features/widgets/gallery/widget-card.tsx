@@ -73,7 +73,7 @@ export function GalleryCard({ name, about, author, picture, add }: GalleryEntry)
           onClick={() => add(setAdded)}
           className={cn(!present && wholeCard)}
         >
-          <PlusIcon className="transition-[rotate] duration-300 ease-out-expo [button:hover>&]:rotate-90 motion-reduce:transition-none" />
+          <PlusIcon />
         </IconButton>
       </div>
     </li>

@@ -15,12 +15,7 @@ export function RefreshQuick() {
 
   return (
     <>
-      <Row
-        title={title}
-        description={
-          <span className="in-data-compact:hidden">{t('refresh.settings.description')}</span>
-        }
-      >
+      <Row title={title}>
         <Dropdown
           label={title}
           name="refresh.target"

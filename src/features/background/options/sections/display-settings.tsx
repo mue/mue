@@ -13,7 +13,7 @@ export function FrequencyRow() {
   const title = t('background.settings.frequency.title');
 
   return (
-    <Row title={title} description={t('background.settings.frequency.description')}>
+    <Row title={title}>
       <Dropdown
         label={title}
         name="background.frequency"
@@ -27,12 +27,37 @@ export function FrequencyRow() {
   );
 }
 
+export function MovingRows() {
+  const t = useT();
+  const moving = useSetting('background.moving');
+  const title = t('background.settings.moving.speed.title');
+
+  return (
+    <>
+      <SwitchRow name="background.moving" title={t('background.settings.moving.title')} />
+
+      {moving && (
+        <Row title={title}>
+          <Segmented
+            name="background.movingSpeed"
+            label={title}
+            options={(['slow', 'medium', 'fast'] as const).map((value) => ({
+              value,
+              label: t(`background.settings.moving.speed.options.${value}`),
+            }))}
+          />
+        </Row>
+      )}
+    </>
+  );
+}
+
 export function CustomOrderRow() {
   const t = useT();
   const title = t('background.settings.custom_order.title');
 
   return (
-    <Row title={title} description={t('background.settings.custom_order.description')}>
+    <Row title={title}>
       <Segmented
         name="background.customOrder"
         label={title}
@@ -45,31 +70,13 @@ export function CustomOrderRow() {
   );
 }
 
-export function DisplaySettings() {
+export function DisplaySettings({ onPhoto }: { onPhoto: () => void }) {
   const t = useT();
-  const information = useSetting('background.photoInformation');
-  const map = useSetting('background.photoMap');
 
   return (
     <Group title={t('background.settings.display.title')}>
       <SwitchRow name="background.transition" title={t('background.settings.transition')} />
-
-      <SwitchRow
-        name="background.photoInformation"
-        title={t('background.settings.photo_information')}
-      />
-
-      <SwitchRow
-        name="background.photoMap"
-        title={t('background.settings.show_map')}
-        disabled={!information}
-      />
-
-      <SwitchRow
-        name="background.mapCrosshair"
-        title={t('background.settings.map_crosshair')}
-        disabled={!information || !map}
-      />
+      <Row title={t('background.settings.photo.title')} onClick={onPhoto} />
     </Group>
   );
 }

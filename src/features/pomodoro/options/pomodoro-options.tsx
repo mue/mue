@@ -56,27 +56,15 @@ export function PomodoroOptions() {
         <Group>
           <Lengths />
 
-          <Row
-            title={rounds}
-            description={t('pomodoro.settings.rounds.description')}
-            reset="pomodoro.rounds"
-          >
+          <Row title={rounds} reset="pomodoro.rounds">
             <Slider name="pomodoro.rounds" title={rounds} min={1} max={10} />
           </Row>
         </Group>
 
         <Group>
-          <SwitchRow
-            name="pomodoro.autoStart"
-            title={t('pomodoro.settings.auto_start.title')}
-            description={t('pomodoro.settings.auto_start.description')}
-          />
+          <SwitchRow name="pomodoro.autoStart" title={t('pomodoro.settings.auto_start.title')} />
 
-          <SwitchRow
-            name="pomodoro.sound"
-            title={t('pomodoro.settings.sound.title')}
-            description={t('pomodoro.settings.sound.description')}
-          />
+          <SwitchRow name="pomodoro.sound" title={t('pomodoro.settings.sound.title')} />
         </Group>
 
         <Group title={t('common.appearance.title')}>

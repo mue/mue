@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { cn } from 'cn';
 
 import { useLanguage } from '@/lib/i18n';
 
@@ -6,7 +7,7 @@ import { fetchForecast, type ForecastDay } from '@/features/weather/api/weather'
 import { WeatherIcon } from '@/features/weather/components/weather-icon';
 import type { WeatherLocation } from '@/features/weather/settings';
 
-const SAMPLE: ForecastDay[] = [
+const SAMPLE_DAYS: ForecastDay[] = [
   { date: '2027-01-04', icon: '01d', description: '', temp_min: 280, temp_max: 287 },
   { date: '2027-01-05', icon: '02d', description: '', temp_min: 279, temp_max: 285 },
   { date: '2027-01-06', icon: '10d', description: '', temp_min: 278, temp_max: 283 },
@@ -22,7 +23,7 @@ type Props = {
 export function Forecast({ location, temperature, preview }: Props) {
   const language = useLanguage();
 
-  const { data } = useQuery({
+  const { data, isPending } = useQuery({
     enabled: !preview,
     queryKey: ['weather', 'forecast', location],
     queryFn: ({ signal }) => fetchForecast(location, signal),
@@ -30,7 +31,8 @@ export function Forecast({ location, temperature, preview }: Props) {
     refetchInterval: 60 * 60 * 1000,
   });
 
-  const days = preview ? SAMPLE : data;
+  const loading = !preview && isPending;
+  const days = preview || loading ? SAMPLE_DAYS : data;
 
   if (!days?.length) {
     return null;
@@ -43,14 +45,20 @@ export function Forecast({ location, temperature, preview }: Props) {
   return (
     <ul
       data-part="forecast"
-      className="m-0 flex list-none justify-between gap-4 border-t border-glass-foreground/12 px-[25px] py-4 text-[14px]"
+      className="m-0 flex list-none justify-between gap-3 border-0 border-t border-solid border-glass-foreground/12 px-5 py-4 text-[14px]"
     >
       {days.map(({ date, icon, description, temp_min, temp_max }) => (
-        <li key={date} className="flex flex-col items-center gap-1 whitespace-nowrap">
-          <span className="text-glass-muted">{weekday(date)}</span>
-          <WeatherIcon name={icon} className="size-6" />
+        <li
+          key={date}
+          className={cn(
+            'flex flex-col items-center gap-1 whitespace-nowrap',
+            loading && 'invisible',
+          )}
+        >
+          <span className="text-[12px] text-glass-muted">{weekday(date)}</span>
+          <WeatherIcon name={icon} className="my-1 size-5" />
           <span className="sr-only">{description}</span>
-          <span>{temperature(temp_max)}</span>
+          <span className="font-medium">{temperature(temp_max)}</span>
           <span className="text-glass-muted">{temperature(temp_min)}</span>
         </li>
       ))}

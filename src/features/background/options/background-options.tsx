@@ -4,20 +4,21 @@ import { useStore } from 'zustand';
 
 import { Group } from '@/components/settings/group';
 import { Header } from '@/components/settings/header';
-import { ReportButton } from '@/components/settings/report-button';
-import { Row, SwitchRow } from '@/components/settings/row';
+import { Row } from '@/components/settings/row';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
 import { ColourSettings } from '@/features/background/options/colour';
 import { CustomSettings } from '@/features/background/options/custom';
 import { HiddenPhotos } from '@/features/background/options/hidden-photos';
+import { PhotoSettings } from '@/features/background/options/photo-settings';
 import { BackgroundPreview } from '@/features/background/options/sections/background-preview';
 import { DayPhotos } from '@/features/background/options/sections/day-photos';
 import {
   CustomOrderRow,
   DisplaySettings,
   FrequencyRow,
+  MovingRows,
 } from '@/features/background/options/sections/display-settings';
 import { EffectsSettings } from '@/features/background/options/sections/effects-settings';
 import { SourceSection } from '@/features/background/options/sections/source-section';
@@ -79,6 +80,10 @@ export function BackgroundOptions({
     return <HiddenPhotos />;
   }
 
+  if (currentSubSection === 'photo') {
+    return <PhotoSettings />;
+  }
+
   if (managing && usingImage) {
     return (
       <>
@@ -89,7 +94,6 @@ export function BackgroundOptions({
         ) : (
           <SourceSection
             packs={packs}
-            photoCount={photoCount()}
             onUninstall={removePack}
             onSettings={(pack) => navigate(packPath('/settings/background/source', packId(pack)))}
             onOpen={(pack) => {
@@ -106,14 +110,11 @@ export function BackgroundOptions({
     backgroundType === 'random_gradient' ||
     (backgroundType === 'colour' && colour.includes('gradient('));
 
-  const title = t('background.settings.title');
   const manage = () => onSubSectionChange('source', sectionName);
 
   return (
     <>
-      <Header title={title}>
-        <ReportButton title={title} />
-      </Header>
+      <Header title={t('background.settings.title')} />
 
       <BackgroundPreview />
 
@@ -133,11 +134,7 @@ export function BackgroundOptions({
         {backgroundType === 'photo_pack' && (
           <Row
             title={t('background.settings.hidden.title')}
-            description={
-              hidden > 0
-                ? t('background.settings.hidden.count', { count: hidden })
-                : t('background.settings.hidden.description')
-            }
+            description={hidden > 0 && t('background.settings.hidden.count', { count: hidden })}
             onClick={() => onSubSectionChange('hidden', sectionName)}
           />
         )}
@@ -152,13 +149,7 @@ export function BackgroundOptions({
 
         {backgroundType === 'custom' && <CustomOrderRow />}
         {backgroundType === 'custom' && <DayPhotos />}
-        {gradient && (
-          <SwitchRow
-            name="background.moving"
-            title={t('background.settings.moving.title')}
-            description={t('background.settings.moving.description')}
-          />
-        )}
+        {gradient && <MovingRows />}
         {backgroundType !== 'colour' && <FrequencyRow />}
       </Group>
 
@@ -167,7 +158,7 @@ export function BackgroundOptions({
       {usingImage && (
         <>
           <EffectsSettings />
-          <DisplaySettings />
+          <DisplaySettings onPhoto={() => onSubSectionChange('photo', sectionName)} />
         </>
       )}
 

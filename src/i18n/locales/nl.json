@@ -33,14 +33,10 @@
       },
       "source": {
         "custom": {
-          "description": "Selecteer afbeeldingen van je lokale bestanden",
           "title": "Aangepaste Afbeeldingen"
         },
         "drop_to_upload": "Sleep om up te loaden",
         "formats": "Beschikbare formaten: {list}",
-        "photo_api": {
-          "name": "Naam"
-        },
         "remove": "Verwijder Afbeelding",
         "select": "Of Selecteer",
         "title": "Bron",
@@ -99,13 +95,6 @@
       }
     }
   },
-  "date": {
-    "settings": {
-      "type": {
-        "description": "Of de datum in lange of korte vorm weergegeven moet worden"
-      }
-    }
-  },
   "embed": {
     "settings": {
       "name": "Naam"
@@ -113,9 +102,6 @@
   },
   "greeting": {
     "settings": {
-      "birthday": {
-        "description": "Laat een felicitatie zien wanneer het je verjaardag is"
-      },
       "default_message": "Standaard begroetingsnaam",
       "events": {
         "title": "Gebeurtenissen"
@@ -150,7 +136,6 @@
     "library": {
       "added": "Toegevoegd",
       "empty": {
-        "description": "Ga naar de marktplaats om een paar extensies toe te voegen",
         "title": "Het is hier erg leeg"
       },
       "sideload": {
@@ -175,10 +160,8 @@
   },
   "message": {
     "settings": {
-      "content": "Berichtinhoud",
       "empty": {
-        "description": "Ga je gang en voeg wat toe.",
-        "title": "Geen berichten"
+        "description": "Ga je gang en voeg wat toe."
       },
       "messages": "Berichten"
     }
@@ -202,9 +185,6 @@
           "text_only": "Alleen Tekst"
         },
         "title": "Stijl"
-      },
-      "styling": {
-        "description": "Bewerk het uiterlijk van snelkoppelingen"
       }
     },
     "widget": {
@@ -218,13 +198,6 @@
   "quote": {
     "settings": {
       "author": "Auteur",
-      "custom": {
-        "description": "Schrijf je eigen citaten"
-      },
-      "empty": "Geen citaten",
-      "source": {
-        "description": "Kies waar citaten vandaan gehaald moeten worden"
-      },
       "title": "Citaat"
     },
     "widget": {
@@ -247,7 +220,6 @@
   },
   "refresh": {
     "settings": {
-      "description": "Kies wat vernieuwd wordt als je op de vernieuw knop klikt",
       "title": "Vernieuw"
     }
   },
@@ -271,18 +243,8 @@
       }
     },
     "advanced": {
-      "custom_css": {
-        "description": "Maak Mue je eigen door middel van Cascading Style Sheets (CSS)."
-      },
       "offline_mode": {
-        "description": "Indien ingeschakeld worden alle verzoeken naar online diensten uitgeschakeld.",
         "title": "Offline-modus"
-      },
-      "tab_name": {
-        "description": "Verander de naam van het tabblad dat in je browser tevoorschijn komt"
-      },
-      "timezone": {
-        "description": "Kies een tijdzone van de lijst in plaats van de automatische standaard van je computer"
       }
     },
     "appearance": {
@@ -290,18 +252,11 @@
         "title": "Instellingen"
       },
       "style": {
-        "description": "Kies tussen de twee stijlen: legacy (ingeschakeld voor gebruikers vóór 7.0) en onze strakke moderne stijl.",
         "options": {
           "new": "Nieuw"
         },
         "title": "Widgetstijl"
-      },
-      "theme": {
-        "description": "Wijzig het thema van de Mue-widgets en modals"
       }
-    },
-    "header": {
-      "report_issue": "Rapporteer Probleem"
     },
     "keybinds": {
       "actions": {
@@ -370,31 +325,13 @@
   },
   "weather": {
     "settings": {
-      "extra_info": {
-        "title": "Extra Informatie",
-        "weather_description": "Weer beschrijving"
-      },
       "location": {
         "title": "Locatie"
-      },
-      "widget_type": {
-        "options": {
-          "basic": "Basis",
-          "expanded": "Uitgebreid",
-          "standard": "Standaard"
-        },
-        "title": "Widgettype"
       }
     },
     "widget": {
-      "extra_information": "Extra Informatie",
       "feels_like": "Voelt als {amount}",
       "not_found": "Niet Gevonden"
-    }
-  },
-  "welcome": {
-    "intro": {
-      "name_placeholder": "Naam"
     }
   },
   "widgets": {

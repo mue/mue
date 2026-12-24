@@ -32,8 +32,8 @@ import {
 } from '@/features/marketplace/library';
 import { packFromPath } from '@/features/marketplace/pack-path';
 import type { MarketplaceItem } from '@/features/marketplace/types';
+import { tryTheme } from '@/features/settings/api/try-theme';
 import { useFrameLook } from '@/features/settings/api/use-frame-look';
-import { ThemeList } from '@/features/settings/sections/themes';
 
 type FrameCrumb = { label: string };
 
@@ -70,6 +70,7 @@ const crumbKeys: Record<string, TranslationKey> = {
   'preset settings': 'marketplace.categories.preset_settings',
   settings: 'marketplace.categories.preset_settings',
   widgets: 'marketplace.categories.widgets',
+  themes: 'marketplace.categories.themes',
   collections: 'marketplace.categories.collections',
   all: 'marketplace.categories.all',
 };
@@ -109,8 +110,8 @@ const frameUrl = (category: string, deep: DeepLink | undefined, query: string) =
     return `${MARKETPLACE_URL}/${itemPath(deep)}/${deep.itemId}?embed=true${query}`;
   }
 
-  if (category === 'collections') {
-    return `${MARKETPLACE_URL}/collections?embed=true${query}`;
+  if (category === 'collections' || category === 'themes') {
+    return `${MARKETPLACE_URL}/${category}?embed=true${query}`;
   }
 
   return `${MARKETPLACE_URL}?embed=true&type=${category}${query}`;
@@ -140,7 +141,7 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
   const settingsId =
     deepLinkData?.packSettings && deepLinkData.itemId ? packFromPath(deepLinkData.itemId) : null;
 
-  const query = `${preview ? '&preview=true' : ''}&theme=${look.theme}&features=widgets`;
+  const query = `${preview ? '&preview=true' : ''}&theme=${look.theme}&features=widgets,themes`;
 
   const [path] = useHashLocation();
 
@@ -311,6 +312,9 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
           }
 
           break;
+        case 'marketplace:theme:apply':
+          tryTheme(payload?.theme);
+          break;
         case 'marketplace:item:settings':
           if (payload?.id) {
             openSettings();
@@ -386,6 +390,7 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
       {loading && !settingsId && (
         <DiscoverSkeleton
           item={Boolean(deepLinkData?.itemId)}
+          themes={category === 'themes'}
           featured={['all', 'photo_packs'].includes(category)}
         />
       )}
@@ -473,15 +478,7 @@ function Discover({ deepLinkData }: Pick<ContentProps, 'deepLinkData'>) {
         })}
       </nav>
 
-      {category === 'themes' && !nested ? (
-        <div className={pageScroll}>
-          <div className="box-border flex w-full max-w-[860px] flex-col gap-6">
-            <ThemeList />
-          </div>
-        </div>
-      ) : (
-        <DiscoverContent category={category} onTitleChange={setTitle} deepLinkData={deepLinkData} />
-      )}
+      <DiscoverContent category={category} onTitleChange={setTitle} deepLinkData={deepLinkData} />
     </>
   );
 }

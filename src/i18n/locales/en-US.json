@@ -84,10 +84,6 @@
     "settings": {
       "events": {
         "add": "Add Event",
-        "empty": {
-          "description": "Add Some Events",
-          "title": "No Events"
-        },
         "name": "Event Name"
       }
     }
@@ -116,7 +112,6 @@
   },
   "message": {
     "settings": {
-      "content": "Message Content",
       "messages": "Message"
     }
   },
@@ -130,9 +125,6 @@
     },
     "settings": {
       "add_link": "Add Link",
-      "appearance": {
-        "description": "Customize style and layout of quick links"
-      },
       "bookmark_sync": {
         "automatic": {
           "title": "Bookmark Sync"
@@ -143,31 +135,21 @@
         },
         "title": "Bookmark Sync"
       },
-      "display": {
-        "description": "Configure tooltips and tab behavior"
-      },
       "empty": "No quicklinks",
       "grid": {
         "columns": "Grid Columns",
         "rows": "Grid Rows"
       },
-      "grouping": {
-        "description": "Organize quick links into groups"
-      },
       "layout_mode": {
         "title": "Layout Mode"
       },
       "organisation": {
-        "description": "Organize links into groups",
         "title": "Organization"
       },
       "style": {
         "options": {
           "text_only": "Text Only"
         }
-      },
-      "styling": {
-        "description": "Customise Quick Links appearance"
       },
       "title": "Quick Links"
     },
@@ -212,9 +194,6 @@
     "about": {
       "contact": {
         "title": "Contact Us"
-      },
-      "social": {
-        "twitter": "X (Twitter)"
       }
     },
     "advanced": {
@@ -248,9 +227,6 @@
     },
     "controls": {
       "select_date": "Select Date"
-    },
-    "header": {
-      "report_issue": "Report Issue"
     }
   },
   "share": {
@@ -287,11 +263,6 @@
     }
   },
   "weather": {
-    "settings": {
-      "widget_type": {
-        "title": "Widget Type"
-      }
-    },
     "widget": {
       "not_found": "Not Found"
     }

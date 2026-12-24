@@ -42,7 +42,6 @@
         },
         "title": "Efekti"
       },
-      "photo_information": "Rādīt fotogrāfijas informāciju",
       "photo_pack": {
         "refresh": "Atsvaidzināt"
       },
@@ -50,16 +49,12 @@
       "source": {
         "add_url": "Pievienot URL",
         "custom": {
-          "description": "Izvēlieties attēlus no sava datora",
           "title": "Pielāgoti attēli"
         },
         "drop_to_upload": "Nometiet, lai augšupielādētu",
         "formats": "Pieejamie formāti: {list}",
         "loop_video": "Atkārtot video",
         "mute_video": "Izslēgt video skaņu",
-        "photo_api": {
-          "name": "Nosaukums"
-        },
         "remove": "Noņemt attēlu",
         "select": "Vai izvēlieties",
         "sort": {
@@ -110,8 +105,7 @@
       "reset": "Atiestatīt"
     },
     "alt_text": {
-      "location": "Atrašanās vieta",
-      "preview": "Priekšskatīt"
+      "location": "Atrašanās vieta"
     },
     "appearance": {
       "font": {
@@ -168,7 +162,6 @@
       },
       "title": "Datums",
       "type": {
-        "description": "Vai rādīt datumu garā vai īsā formā",
         "options": {
           "long": "Garš",
           "short": "Īss"
@@ -190,19 +183,11 @@
       "birthday": {
         "age": "Dzimšanas dienas vecums",
         "date": "Dzimšanas dienas datums",
-        "description": "Rādīt apsveikumu dzimšanas dienā, kad tā pienāk",
         "title": "Dzimšanas diena"
       },
       "default_message": "Noklusējuma sveiciena ziņojums",
       "events": {
         "add": "Pievienot notikumu",
-        "custom": "Pielāgoti notikumi",
-        "description": "Kontrolējiet notikumus Mue, piemēram, dzimšanas dienas.",
-        "empty": {
-          "description": "Pievienojiet dažus notikumus",
-          "title": "Nav notikumu"
-        },
-        "enable": "Rādīt ziņojumus īpašās dienās",
         "name": "Notikuma nosaukums",
         "title": "Notikumi"
       },
@@ -240,7 +225,6 @@
       "added": "Pievienots",
       "check_updates": "Pārbaudīt atjauninājumus",
       "empty": {
-        "description": "Nav instalētu paplašinājumu",
         "title": "Tukšs"
       },
       "no_updates": "Nav pieejamu atjauninājumu",
@@ -276,10 +260,8 @@
   "message": {
     "settings": {
       "add": "Pievienot ziņojumu",
-      "content": "Ziņojuma saturs",
       "empty": {
-        "description": "Turpiniet un pievienojiet dažus.",
-        "title": "Nav ziņojumu"
+        "description": "Turpiniet un pievienojiet dažus."
       },
       "messages": "Ziņojumi",
       "title": "Ziņojums"
@@ -313,9 +295,6 @@
         },
         "title": "Stils"
       },
-      "styling": {
-        "description": "Pielāgot ātro saišu izskatu"
-      },
       "title": "Ātrās saites",
       "tooltip": "Rīka padoms"
     },
@@ -332,12 +311,7 @@
       "add": "Pievienot citātu",
       "author": "Autors",
       "custom": {
-        "description": "Iestatiet savus pielāgotos citātus",
         "title": "Pielāgots citāts"
-      },
-      "empty": "Nav citātu",
-      "source": {
-        "description": "Izvēlieties, no kurienes iegūt citātus"
       },
       "title": "Citāts"
     },
@@ -365,7 +339,6 @@
   },
   "refresh": {
     "settings": {
-      "description": "Izvēlieties, kas tiek atsvaidzināts, kad noklikšķināt uz atsvaidzināšanas pogas",
       "options": {
         "page": "Lapa"
       },
@@ -410,7 +383,6 @@
     },
     "advanced": {
       "custom_css": {
-        "description": "Pielāgojiet Mue stilu sev ar kaskādes stila lapām (CSS).",
         "title": "Pielāgots CSS"
       },
       "customisation": "Pielāgošana",
@@ -418,7 +390,6 @@
         "title": "Dati"
       },
       "offline_mode": {
-        "description": "Kad iespējots, visi pieprasījumi tiešsaistes pakalpojumiem tiks atspējoti.",
         "title": "Bezsaistes režīms"
       },
       "preview_data_disabled": {
@@ -429,12 +400,10 @@
         "title": "BRĪDINĀJUMS"
       },
       "tab_name": {
-        "description": "Mainīt cilnes nosaukumu, kas parādās pārlūkprogrammā",
         "title": "Cilnes nosaukums"
       },
       "timezone": {
         "automatic": "Automātiski",
-        "description": "Izvēlieties laika joslu no saraksta, nevis automātisko noklusējumu no jūsu datora",
         "title": "Laika josla"
       }
     },
@@ -457,7 +426,6 @@
         "title": "Iestatījumi"
       },
       "style": {
-        "description": "Izvēlieties starp diviem stiliem, mantoto (iespējots lietotājiem pirms 7.0 versijas) un mūsu gludo moderno stilu.",
         "options": {
           "legacy": "Mantotais",
           "new": "Jaunais"
@@ -465,7 +433,6 @@
         "title": "Logrīku stils"
       },
       "theme": {
-        "description": "Mainīt Mue logrīku un modālo logu tēmu",
         "options": {
           "auto": "Automātiski",
           "dark": "Tumša",
@@ -479,8 +446,7 @@
       "title": "Izmaiņu žurnāls"
     },
     "header": {
-      "preview": "Priekšskatīt",
-      "report_issue": "Ziņot par problēmu"
+      "preview": "Priekšskatīt"
     },
     "keybinds": {
       "actions": {
@@ -496,9 +462,6 @@
       "button": "Dalīties",
       "copy": "Kopēt saiti",
       "name": "Nosaukums"
-    },
-    "use": {
-      "changes": "Izmaiņas"
     }
   },
   "share": {
@@ -585,12 +548,8 @@
         "atmospheric_pressure": "Atmosfēras spiediens",
         "cloudiness": "Mākoņainums",
         "humidity": "Mitrums",
-        "max_temp": "Maksimālā temperatūra",
-        "min_temp": "Minimālā temperatūra",
         "show_description": "Rādīt aprakstu",
-        "title": "Papildu informācija",
         "visibility": "Redzamība",
-        "weather_description": "Laikapstākļu apraksts",
         "wind_speed": "Vēja ātrums"
       },
       "location": {
@@ -604,18 +563,9 @@
         },
         "title": "Temperatūras formāts"
       },
-      "title": "Laikapstākļi",
-      "widget_type": {
-        "options": {
-          "basic": "Pamata",
-          "expanded": "Paplašināts",
-          "standard": "Standarta"
-        },
-        "title": "Logrīka veids"
-      }
+      "title": "Laikapstākļi"
     },
     "widget": {
-      "extra_information": "Papildu informācija",
       "feels_like": "Pēc sajūtām {amount}",
       "not_found": "Nav atrasts"
     }
@@ -623,9 +573,6 @@
   "welcome": {
     "buttons": {
       "close": "Aizvērt"
-    },
-    "intro": {
-      "name_placeholder": "Nosaukums"
     },
     "preview": {
       "continue": "Turpināt iestatīšanu",

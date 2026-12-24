@@ -9,7 +9,7 @@ const builtInEvents = {
   'widgets.greeting.halloween': ['Happy Halloween', 'greeting.widget.halloween'],
 } as const;
 
-function eventName(event: CustomEvent, t: Translate) {
+export function eventName(event: CustomEvent, t: Translate) {
   const builtIn = builtInEvents[event.id as keyof typeof builtInEvents];
 
   return builtIn && event.name === builtIn[0] ? t(builtIn[1]) : event.name;

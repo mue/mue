@@ -122,7 +122,7 @@ export function LayoutSection({ item }: { item: WidgetItem }) {
       <PositionRows id={id} position={position} />
 
       {WIDGETS[type].resizableWidth && !button && (
-        <div className="flex gap-2 px-3 py-2">
+        <>
           <NumberField
             label={t('widgets.editor.width')}
             value={width}
@@ -140,7 +140,7 @@ export function LayoutSection({ item }: { item: WidgetItem }) {
               onChange={(next) => updateWidget(id, { height: next })}
             />
           )}
-        </div>
+        </>
       )}
     </Group>
   );

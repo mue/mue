@@ -30,7 +30,6 @@
         },
         "title": "Efectos"
       },
-      "photo_information": "Ver información de la foto",
       "photo_pack": {
         "refresh": "Recargar"
       },
@@ -39,9 +38,6 @@
         "add_url": "Añadir URL",
         "loop_video": "Vídeo en bucle",
         "mute_video": "Silenciar video",
-        "photo_api": {
-          "name": "Nombre"
-        },
         "sort": {
           "options": {
             "name_asc": "Alfabético (A-Z)"
@@ -80,9 +76,6 @@
       "export": "Exportar",
       "import": "Importar",
       "reset": "Reiniciar"
-    },
-    "alt_text": {
-      "preview": "Vista previa"
     },
     "appearance": {
       "font": {
@@ -179,7 +172,6 @@
       "added": "Añadidos",
       "check_updates": "Comprobar actualizaciones",
       "empty": {
-        "description": "Ve a la tienda para agregar algunos.",
         "title": "Vacío"
       },
       "no_updates": "No hay actualizaciones disponibles",
@@ -367,9 +359,6 @@
   "setups": {
     "share": {
       "name": "Nombre"
-    },
-    "use": {
-      "changes": "Cambios"
     }
   },
   "stats": {
@@ -420,10 +409,7 @@
         "atmospheric_pressure": "Presión atmosférica",
         "cloudiness": "Nubosidad",
         "humidity": "Humedad",
-        "max_temp": "Temperatura máxima",
-        "min_temp": "Temperatura mínima",
         "show_description": "Mostrar descripción",
-        "title": "Información extra",
         "visibility": "Visibilidad",
         "wind_speed": "Velocidad del viento"
       },
@@ -436,16 +422,12 @@
       "title": "Clima"
     },
     "widget": {
-      "extra_information": "Información extra",
       "not_found": "No encontrado"
     }
   },
   "welcome": {
     "buttons": {
       "close": "Cerrar"
-    },
-    "intro": {
-      "name_placeholder": "Nombre"
     },
     "preview": {
       "continue": "Continuar con la configuración",

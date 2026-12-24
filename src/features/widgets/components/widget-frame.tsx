@@ -1,8 +1,10 @@
 import { cn } from 'cn';
 import { useEffect, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { navigate } from 'wouter/use-hash-location';
+import { useStore } from 'zustand';
 
 import { useSetting, WidgetScope } from '@/lib/settings';
+import { uiStore } from '@/lib/ui';
 
 import { keepsBrowserMenu } from '@/features/widgets/api/browser-menu';
 import { besideButtons, clearOfEdges, placementStyle } from '@/features/widgets/api/geometry';
@@ -32,6 +34,8 @@ export function WidgetFrame({ item, editing, children }: Props) {
   const asButton = isButton(type) || popupButton;
   const width = popupButton ? null : item.width;
   const look = useWidgetLook(item);
+
+  const maximisedBy = useStore(uiStore, (state) => state.maximisedBy);
 
   const [moved] = useState(() => seen.has(id));
 
@@ -79,7 +83,7 @@ export function WidgetFrame({ item, editing, children }: Props) {
             dragOffset,
             look.boxed && !popupButton && 'glass box-border',
             layer,
-            type === 'maximise' && 'visible',
+            type === 'maximise' && (maximisedBy ?? id) === id && 'visible',
             type === 'quoteInfo' && !position && (legacy ? '-mt-2.5' : 'mx-2.5 mb-2.5'),
             moved &&
               '[&_.animate-in]:[animation-duration:0s]! [&_.page-fade]:[animation-duration:0s]!',

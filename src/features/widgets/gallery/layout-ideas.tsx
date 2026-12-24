@@ -1,12 +1,15 @@
 import { SETUP_VERSION, type Place, type Setup } from '@mue/widget-kit/setup';
-import { SetupSketch } from '@mue/widget-kit/sketch-view';
 import { RotateCcwIcon } from 'lucide-react';
+import { useStore } from 'zustand';
 
 import { Group } from '@/components/settings/group';
 import { Button } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
+import { settingsStore } from '@/lib/settings';
 import { undoToast } from '@/lib/undo-toast';
 
+import { pickLook } from '@/features/setups/api/look';
+import { PagePicture } from '@/features/setups/components/page-picture';
 import {
   applyLayout,
   LAYOUT_NAMES,
@@ -28,13 +31,17 @@ const setupFor = (name: LayoutName): Setup => ({
     .map(([type, place]) => ({ type, place: placeOf(place) })),
 });
 
-export function LayoutSketch({ name }: { name: LayoutName }) {
+export function LayoutPicture({ name }: { name: LayoutName }) {
+  const { app, background } = useStore(settingsStore);
+
   return (
-    <span
-      aria-hidden
-      className="block overflow-hidden rounded-[8px] ring-1 ring-border [--card:color-mix(in_oklab,var(--foreground)_40%,transparent)]"
-    >
-      <SetupSketch setup={setupFor(name)} label="" style={{ borderRadius: 0 }} />
+    <span aria-hidden className="block w-full">
+      <PagePicture
+        setup={setupFor(name)}
+        look={pickLook({ app, background })}
+        label=""
+        className="rounded-[8px]"
+      />
     </span>
   );
 }
@@ -52,7 +59,6 @@ export function LayoutIdeas() {
     <section className="flex flex-col gap-3">
       <Group
         title={t('widgets.settings.layouts.title')}
-        description={t('widgets.settings.layouts.description')}
         action={
           <Button
             onClick={() => change(t('widgets.settings.layouts.was_reset'), resetLayout)}
@@ -72,7 +78,7 @@ export function LayoutIdeas() {
             }}
             className="flex cursor-pointer flex-col gap-2 rounded-[10px] border-0 bg-transparent p-2 text-center text-[13px] font-medium text-foreground transition-colors duration-150 [font-family:inherit] hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <LayoutSketch name={name} />
+            <LayoutPicture name={name} />
             {t(`widgets.settings.layouts.options.${name}`)}
           </button>
         ))}

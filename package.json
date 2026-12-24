@@ -35,7 +35,6 @@
     "maplibre-gl": "^6.23.0",
     "radix-ui": "^1.9.1",
     "react": "^19.3.1",
-    "react-clock": "6.0.0",
     "react-day-picker": "^10.0.3",
     "react-dom": "^19.3.1",
     "react-dropzone": "^20.2.3",

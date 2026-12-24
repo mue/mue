@@ -6,7 +6,6 @@ import { schema, type Settings } from '@/lib/settings';
 import { widgetStylesChanged } from '@/features/settings/api/load';
 import { applySetup } from '@/features/setups/api/apply';
 import { setupDefinitions } from '@/features/setups/api/definitions';
-import { changesOf } from '@/features/setups/api/describe';
 import { restoreSnapshot, takeSnapshot } from '@/features/setups/api/snapshot';
 import { setupState } from '@/features/setups/api/state';
 
@@ -21,11 +20,7 @@ describe('styles in a setup', () => {
     expect(used.app.customCss).toBe('body { color: blue }');
   });
 
-  it('are named before the setup is used, and go when it is left', () => {
-    expect(changesOf(mine, { v: 1, look: { styles: STYLES } }).looks).toContain(
-      'settings.advanced.setup_styles.title',
-    );
-
+  it('go when the setup is left', () => {
     expect(restoreSnapshot(used, takeSnapshot(mine), { added: {} }).app.styles).toBe('');
   });
 

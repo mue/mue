@@ -391,6 +391,7 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
       "css": "",
       "custom": [],
       "enabled": true,
+      "exclude": [],
       "font": {
         "family": "",
         "style": "",

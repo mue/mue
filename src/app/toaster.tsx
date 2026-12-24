@@ -34,7 +34,7 @@ export function Toaster() {
         classNames: {
           toast:
             'box-border flex min-h-12 w-full items-center gap-3 rounded-(--radius-panel) bg-popover py-2 ps-4 pe-2 text-[14px] text-popover-foreground shadow-(--shadow-dialog) ring-1 ring-border',
-          content: 'min-w-0 flex-1 py-1 leading-snug wrap-anywhere',
+          content: 'min-w-0 flex-1 py-1 leading-5 wrap-anywhere',
           description: 'text-[13px] text-muted-foreground',
           icon: 'flex shrink-0 text-[18px]',
           actionButton: cn(buttonStyles({ size: 'sm' }), 'font-semibold'),

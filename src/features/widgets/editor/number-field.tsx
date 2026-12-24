@@ -2,7 +2,8 @@ import { cn } from 'cn';
 import { ChevronDownIcon, ChevronUpIcon } from 'lucide-react';
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 
-import { field, fieldLabel } from '@/components/classes';
+import { field } from '@/components/classes';
+import { Row } from '@/components/settings/row';
 
 const REPEAT_DELAY = 400;
 const REPEAT_INTERVAL = 50;
@@ -76,14 +77,13 @@ export function NumberField({ label, value, placeholder, min, startFrom, onChang
   useEffect(() => () => window.clearTimeout(repeat.current), []);
 
   return (
-    <label className="flex min-w-0 flex-1 flex-col gap-1">
-      <span className={fieldLabel}>{label}</span>
-
-      <span className="relative flex">
+    <Row title={label}>
+      <span className="relative flex w-28">
         <input
           ref={input}
           type="number"
           value={draft ?? value ?? ''}
+          aria-label={label}
           placeholder={placeholder}
           min={min}
           onChange={(event) => change(event.target.value)}
@@ -112,6 +112,6 @@ export function NumberField({ label, value, placeholder, min, startFrom, onChang
           ))}
         </span>
       </span>
-    </label>
+    </Row>
   );
 }

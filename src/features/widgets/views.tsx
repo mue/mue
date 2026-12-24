@@ -73,7 +73,7 @@ export const VIEWS: Record<WidgetType, View> = {
       import('@/features/message/options/message-options').then((m) => m.MessageOptions),
     ),
     quick: lazyPage(() =>
-      import('@/features/message/options/message-options').then((m) => m.MessageQuick),
+      import('@/features/message/options/message-options').then((m) => m.Messages),
     ),
   },
   quote: {

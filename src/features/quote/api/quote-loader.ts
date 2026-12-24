@@ -56,8 +56,16 @@ function pickFresh<T extends { quote?: string }>(items: T[]) {
   return selected;
 }
 
+const isHiddenQuote = (quote: string) => getSetting('quote.exclude').includes(quote);
+
+function shownOnly<T extends { quote: string }>(quotes: T[]) {
+  const shown = quotes.filter(({ quote }) => !isHiddenQuote(quote));
+
+  return shown.length ? shown : quotes;
+}
+
 function offlineQuote(): QuoteData {
-  const { quote, author } = random(offlineQuotes);
+  const { quote, author } = random(shownOnly(offlineQuotes));
 
   return { quote: `"${quote}"`, author, needsAuthorData: false };
 }
@@ -125,13 +133,15 @@ export function selectQuote(scope: string | null = null): QuoteData {
   const waiting = packs.filter((item) => item.quotes?.length && packId(item) === waitingPack?.id);
 
   const pool = (waiting.length ? waiting : packs).flatMap((item) =>
-    ((item.quotes ?? []) as PackQuote[]).map((quote) => ({
-      ...quote,
-      fallbackauthorimg: item.icon_url,
-      packName: item.display_name || item.name,
-      packId: item.id ?? null,
-      noAuthorImg: item.noAuthorImg || quote.noAuthorImg,
-    })),
+    ((item.quotes ?? []) as PackQuote[])
+      .filter(({ quote }) => !isHiddenQuote(quote))
+      .map((quote) => ({
+        ...quote,
+        fallbackauthorimg: item.icon_url,
+        packName: item.display_name || item.name,
+        packId: item.id ?? null,
+        noAuthorImg: item.noAuthorImg || quote.noAuthorImg,
+      })),
   );
 
   if (!pool.length) {

@@ -16,7 +16,6 @@ export function NoMatches({ query }: { query: string }) {
           ? t('marketplace.shelf.no_matches', { query: typed })
           : t('marketplace.library.no_results.title')
       }
-      description={t('marketplace.library.no_results.description')}
     />
   );
 }

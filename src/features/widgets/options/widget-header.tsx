@@ -2,7 +2,6 @@ import { CopyPlusIcon, MoveIcon, Trash2Icon } from 'lucide-react';
 import { navigate } from 'wouter/use-hash-location';
 
 import { Header } from '@/components/settings/header';
-import { ReportButton } from '@/components/settings/report-button';
 import { Button } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
 import { useWidgetScope } from '@/lib/settings';
@@ -29,8 +28,6 @@ export function WidgetHeader() {
   return (
     <div className="contents in-data-compact:hidden">
       <Header title={nameOf(id)}>
-        <ReportButton title={nameOf(id)} />
-
         <Button
           type="icon"
           onClick={duplicate}

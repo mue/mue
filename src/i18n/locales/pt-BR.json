@@ -42,7 +42,6 @@
         },
         "title": "efeitos"
       },
-      "photo_information": "Mostrar informações da foto",
       "photo_pack": {
         "refresh": "Atualizar"
       },
@@ -50,16 +49,12 @@
       "source": {
         "add_url": "Adicione URL",
         "custom": {
-          "description": "Selecione imagens do seu computador",
           "title": "Imagens personalizadas"
         },
         "drop_to_upload": "Solte para carregar",
         "formats": "Formatos disponíveis: {list}",
         "loop_video": "Vídeo em loop",
         "mute_video": "mutar vídeo",
-        "photo_api": {
-          "name": "Nome"
-        },
         "remove": "Remover imagem",
         "select": "Ou selecione",
         "sort": {
@@ -110,8 +105,7 @@
       "reset": "Redefinir"
     },
     "alt_text": {
-      "location": "Localização",
-      "preview": "Pré-visualizar"
+      "location": "Localização"
     },
     "appearance": {
       "font": {
@@ -166,7 +160,6 @@
       },
       "title": "Data",
       "type": {
-        "description": "Se a data deve ser exibida em forma longa ou abreviada",
         "options": {
           "long": "Longo",
           "short": "Curto"
@@ -188,17 +181,10 @@
       "birthday": {
         "age": "idade de aniversário",
         "date": "Data de nascimento",
-        "description": "Mostrar uma mensagem de feliz aniversário quando for seu aniversário",
         "title": "Aniversário"
       },
       "default_message": "Mensagem de saudação padrão",
       "events": {
-        "custom": "Eventos customizados",
-        "description": "Controle eventos no Mue como aniversários.",
-        "empty": {
-          "description": "Adicionar Alguns Eventos"
-        },
-        "enable": "Mostrar mensagens em dias especiais",
         "title": "Eventos"
       },
       "name": "Nome para saudação",
@@ -235,7 +221,6 @@
       "added": "Adicionado",
       "check_updates": "Verifique se há atualizações",
       "empty": {
-        "description": "Nenhum complemento está instalado",
         "title": "Vazio"
       },
       "no_updates": "Nenhuma atualização disponível",
@@ -271,10 +256,8 @@
   "message": {
     "settings": {
       "add": "Adicionar mensagem",
-      "content": "Conteúdo da mensagem",
       "empty": {
-        "description": "Vá em frente e adicione alguns.",
-        "title": "Sem mensagens"
+        "description": "Vá em frente e adicione alguns."
       },
       "messages": "Mensagens",
       "title": "Mensagem"
@@ -304,9 +287,6 @@
         },
         "title": "Estilo"
       },
-      "styling": {
-        "description": "Personalizar a aparência dos Links rápidos"
-      },
       "title": "Links Rápidos",
       "tooltip": "Dica de ferramenta"
     },
@@ -323,12 +303,7 @@
       "add": "Adicionar citação",
       "author": "Autor",
       "custom": {
-        "description": "Defina suas próprias citações personalizadas",
         "title": "Citação personalizada"
-      },
-      "empty": "sem aspas",
-      "source": {
-        "description": "Escolha de onde obter citações"
       },
       "title": "Citações"
     },
@@ -355,7 +330,6 @@
   },
   "refresh": {
     "settings": {
-      "description": "Escolha o que é atualizado quando você clica no botão de atualização",
       "options": {
         "page": "Página"
       },
@@ -397,7 +371,6 @@
     },
     "advanced": {
       "custom_css": {
-        "description": "Faça o estilo de Mue personalizado para você com Cascading Style Sheets (CSS).",
         "title": "CSS customizado"
       },
       "customisation": "Customização",
@@ -405,7 +378,6 @@
         "title": "Dados"
       },
       "offline_mode": {
-        "description": "Quando ativado, todos os pedidos de serviços online serão desativados.",
         "title": "Modo offline"
       },
       "preview_data_disabled": {
@@ -416,12 +388,10 @@
         "title": "AVISO"
       },
       "tab_name": {
-        "description": "Mude o nome da aba que aparece no seu navegador",
         "title": "Nome da guia"
       },
       "timezone": {
         "automatic": "Automático",
-        "description": "Escolha um fuso horário na lista em vez do padrão automático do seu computador",
         "title": "Fuso horário"
       }
     },
@@ -444,7 +414,6 @@
         "title": "Configurações"
       },
       "style": {
-        "description": "Escolha entre os dois estilos, legado (ativado para usuários pré 7.0) e nosso estilo moderno e elegante.",
         "options": {
           "legacy": "Legado",
           "new": "Novo"
@@ -452,7 +421,6 @@
         "title": "Estilo do widget"
       },
       "theme": {
-        "description": "Alterar o tema dos widgets e modais do Mue",
         "options": {
           "dark": "Escuro",
           "light": "Claro"
@@ -465,8 +433,7 @@
       "title": "Registo de alterações"
     },
     "header": {
-      "preview": "Pré-visualizar",
-      "report_issue": "Relatório De Problema"
+      "preview": "Pré-visualizar"
     },
     "keybinds": {
       "actions": {
@@ -482,9 +449,6 @@
       "button": "Compartilhar",
       "copy": "Copiar link",
       "name": "Nome"
-    },
-    "use": {
-      "changes": "Mudanças"
     }
   },
   "share": {
@@ -566,12 +530,8 @@
         "atmospheric_pressure": "Pressão atmosférica",
         "cloudiness": "Nebulosidade",
         "humidity": "Umidade",
-        "max_temp": "Temperatura máxima",
-        "min_temp": "Temperatura mínima",
         "show_description": "Mostrar descrição",
-        "title": "Informação extra",
         "visibility": "Visibilidade",
-        "weather_description": "Descrição do tempo",
         "wind_speed": "Velocidade do vento"
       },
       "location": {
@@ -580,18 +540,9 @@
       "temp_format": {
         "title": "Unidade de temperatura"
       },
-      "title": "Tempo",
-      "widget_type": {
-        "options": {
-          "basic": "básico",
-          "expanded": "expandido",
-          "standard": "Padrão"
-        },
-        "title": "Tipo de widget"
-      }
+      "title": "Tempo"
     },
     "widget": {
-      "extra_information": "Informação extra",
       "feels_like": "Parece {amount}",
       "not_found": "Não encontrado"
     }
@@ -599,9 +550,6 @@
   "welcome": {
     "buttons": {
       "close": "Fechar"
-    },
-    "intro": {
-      "name_placeholder": "Nome"
     },
     "preview": {
       "continue": "Continuar configuração",

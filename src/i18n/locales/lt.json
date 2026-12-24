@@ -42,7 +42,6 @@
         },
         "title": "Efektai"
       },
-      "photo_information": "Rodyti nuotraukos informaciją",
       "photo_pack": {
         "refresh": "Atnaujinti"
       },
@@ -50,16 +49,12 @@
       "source": {
         "add_url": "Pridėti URL",
         "custom": {
-          "description": "Pasirinkite paveikslėlius iš savo kompiuterio",
           "title": "Pasirinktiniai paveikslėliai"
         },
         "drop_to_upload": "Nutempkite, kad įkeltumėte",
         "formats": "Galimi formatai: {list}",
         "loop_video": "Kartoti vaizdo įrašą",
         "mute_video": "Nutildyti vaizdo įrašą",
-        "photo_api": {
-          "name": "Pavadinimas"
-        },
         "remove": "Pašalinti paveikslėlį",
         "select": "Arba pasirinkite",
         "sort": {
@@ -110,8 +105,7 @@
       "reset": "Atstatyti"
     },
     "alt_text": {
-      "location": "Vieta",
-      "preview": "Peržiūra"
+      "location": "Vieta"
     },
     "appearance": {
       "font": {
@@ -168,7 +162,6 @@
       },
       "title": "Data",
       "type": {
-        "description": "Ar rodyti datą trumpuoju, ar ilguoju formatu",
         "options": {
           "long": "Ilga",
           "short": "Trumpa"
@@ -190,19 +183,11 @@
       "birthday": {
         "age": "Gimtadienio amžius",
         "date": "Gimtadienio data",
-        "description": "Rodyti „Su gimtadieniu",
         "title": "Gimtadienis"
       },
       "default_message": "Numatytasis pasisveikinimo pranešimas",
       "events": {
         "add": "Pridėti įvykį",
-        "custom": "Pasirinktiniai įvykiai",
-        "description": "Valdykite Mue įvykius, pvz., gimtadienius.",
-        "empty": {
-          "description": "Pridėkite įvykių",
-          "title": "Nėra įvykių"
-        },
-        "enable": "Rodyti pranešimus specialiomis dienomis",
         "name": "Įvykio pavadinimas",
         "title": "Įvykiai"
       },
@@ -240,7 +225,6 @@
       "added": "Pridėta",
       "check_updates": "Tikrinti atnaujinimus",
       "empty": {
-        "description": "Nėra įdiegtų priedų",
         "title": "Tuščia"
       },
       "no_updates": "Nėra atnaujinimų",
@@ -276,10 +260,8 @@
   "message": {
     "settings": {
       "add": "Pridėti pranešimą",
-      "content": "Pranešimo turinys",
       "empty": {
-        "description": "Eikite ir pridėkite keletą.",
-        "title": "Nėra pranešimų"
+        "description": "Eikite ir pridėkite keletą."
       },
       "messages": "Pranešimai",
       "title": "Pranešimas"
@@ -313,9 +295,6 @@
         },
         "title": "Stilius"
       },
-      "styling": {
-        "description": "Pritaikykite greitųjų nuorodų išvaizdą"
-      },
       "title": "Greitos nuorodos",
       "tooltip": "Paaiškinimas"
     },
@@ -332,12 +311,7 @@
       "add": "Pridėti citatą",
       "author": "Autorius",
       "custom": {
-        "description": "Nustatykite savo pasirinktines citatas",
         "title": "Pasirinktinė citata"
-      },
-      "empty": "Nėra citatų",
-      "source": {
-        "description": "Pasirinkite, iš kur gauti citatas"
       },
       "title": "Citata"
     },
@@ -365,7 +339,6 @@
   },
   "refresh": {
     "settings": {
-      "description": "Pasirinkite, kas atnaujinama, kai spaudžiate atnaujinimo mygtuką",
       "options": {
         "page": "Puslapis"
       },
@@ -410,7 +383,6 @@
     },
     "advanced": {
       "custom_css": {
-        "description": "Pritaikykite Mue stilių sau naudodami kaskadines stilių lenteles (CSS).",
         "title": "Pasirinktinis CSS"
       },
       "customisation": "Pritaikymas",
@@ -418,7 +390,6 @@
         "title": "Duomenys"
       },
       "offline_mode": {
-        "description": "Kai įjungta, visi prašymai į internetines paslaugas bus išjungti.",
         "title": "Autonominis režimas"
       },
       "preview_data_disabled": {
@@ -429,12 +400,10 @@
         "title": "ĮSPĖJIMAS"
       },
       "tab_name": {
-        "description": "Keiskite skirtuko, kuris rodomas naršyklėje, pavadinimą",
         "title": "Skirtuko pavadinimas"
       },
       "timezone": {
         "automatic": "Automatiškai",
-        "description": "Pasirinkite laiko juostą iš sąrašo vietoj automatinio nustatymo iš jūsų kompiuterio",
         "title": "Laiko juosta"
       }
     },
@@ -457,7 +426,6 @@
         "title": "Nustatymai"
       },
       "style": {
-        "description": "Pasirinkite vieną iš dviejų stilių: senąjį (įjungtas naudotojams iki 7.0 versijos) arba mūsų dailų modernų stilių.",
         "options": {
           "legacy": "Senasis",
           "new": "Naujasis"
@@ -465,7 +433,6 @@
         "title": "Valdiklių stilius"
       },
       "theme": {
-        "description": "Keiskite Mue valdiklių ir modalinių langų temą",
         "options": {
           "auto": "Automatiškai",
           "dark": "Tamsi",
@@ -479,8 +446,7 @@
       "title": "Pakeitimų žurnalas"
     },
     "header": {
-      "preview": "Peržiūra",
-      "report_issue": "Pranešti apie problemą"
+      "preview": "Peržiūra"
     },
     "keybinds": {
       "actions": {
@@ -496,9 +462,6 @@
       "button": "Dalintis",
       "copy": "Kopijuoti nuorodą",
       "name": "Pavadinimas"
-    },
-    "use": {
-      "changes": "Pakeitimai"
     }
   },
   "share": {
@@ -585,12 +548,8 @@
         "atmospheric_pressure": "Atmosferos slėgis",
         "cloudiness": "Debesuotumas",
         "humidity": "Drėgmė",
-        "max_temp": "Maksimali temperatūra",
-        "min_temp": "Minimali temperatūra",
         "show_description": "Rodyti aprašymą",
-        "title": "Papildoma informacija",
         "visibility": "Matomumas",
-        "weather_description": "Orų aprašymas",
         "wind_speed": "Vėjo greitis"
       },
       "location": {
@@ -604,18 +563,9 @@
         },
         "title": "Temperatūros formatas"
       },
-      "title": "Orai",
-      "widget_type": {
-        "options": {
-          "basic": "Paprasta",
-          "expanded": "Išplėstinė",
-          "standard": "Standartinė"
-        },
-        "title": "Valdiklio tipas"
-      }
+      "title": "Orai"
     },
     "widget": {
-      "extra_information": "Papildoma informacija",
       "feels_like": "Jaučiasi kaip {amount}",
       "not_found": "Nerasta"
     }
@@ -623,9 +573,6 @@
   "welcome": {
     "buttons": {
       "close": "Uždaryti"
-    },
-    "intro": {
-      "name_placeholder": "Pavadinimas"
     },
     "preview": {
       "continue": "Tęsti sąranką",

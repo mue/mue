@@ -1,7 +1,7 @@
 import { Skeleton } from '@mue/ui/skeleton';
 import { useQuery } from '@tanstack/react-query';
 import { cn } from 'cn';
-import { ContactIcon, HandHeartIcon, HistoryIcon, MailIcon } from 'lucide-react';
+import { ContactIcon, FlagIcon, HandHeartIcon, HistoryIcon, MailIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { siDiscord, siX } from 'simple-icons';
 
@@ -11,6 +11,7 @@ import { Header } from '@/components/settings/header';
 import { BrandIcon } from '@/components/ui/brand-icon';
 import { Button } from '@/components/ui/button';
 import {
+  BUG_REPORT,
   DISCORD_SERVER,
   EMAIL,
   GITHUB_URL,
@@ -29,6 +30,31 @@ import type { SectionProps } from '@/features/settings/settings';
 
 const repo = `${ORG_NAME}/${REPO_NAME}`;
 const year = new Date().getFullYear();
+
+const links = [
+  { href: BUG_REPORT, icon: <FlagIcon />, label: 'settings.about.report' },
+  {
+    href: 'https://muetab.com/contact',
+    icon: <ContactIcon />,
+    label: 'settings.about.contact.title',
+  },
+  { href: `mailto:${EMAIL}`, icon: <MailIcon />, label: 'settings.about.social.email' },
+  {
+    href: `https://discord.gg/${DISCORD_SERVER}`,
+    icon: <BrandIcon icon={siDiscord} />,
+    label: 'settings.about.social.discord',
+  },
+  {
+    href: `https://x.com/${TWITTER_HANDLE}`,
+    icon: <BrandIcon icon={siX} />,
+    label: 'settings.about.social.twitter',
+  },
+  {
+    href: `https://github.com/sponsors/${ORG_NAME}`,
+    icon: <HandHeartIcon />,
+    label: 'settings.about.support.donate',
+  },
+] as const;
 
 const retry =
   'cursor-pointer rounded-[4px] border-0 bg-transparent p-0 text-[14px] text-brand-ink [font-family:inherit] hover:underline focus-visible:ring-2 focus-visible:ring-ring';
@@ -140,41 +166,10 @@ export function About({ onSubSectionChange, sectionName }: SectionProps) {
         label={t('settings.changelog.title')}
       />
 
-      <div className="flex flex-wrap justify-center gap-3">
-        <Button
-          type="linkButton"
-          href={`https://github.com/sponsors/${ORG_NAME}`}
-          icon={<HandHeartIcon />}
-          label={t('settings.about.support.donate')}
-        />
-
-        <Button
-          type="linkIconButton"
-          href="https://muetab.com/contact"
-          icon={<ContactIcon />}
-          tooltipTitle={t('settings.about.contact.title')}
-        />
-
-        <Button
-          type="linkIconButton"
-          href={`mailto:${EMAIL}`}
-          icon={<MailIcon />}
-          tooltipTitle={t('settings.about.social.email')}
-        />
-
-        <Button
-          type="linkIconButton"
-          href={`https://x.com/${TWITTER_HANDLE}`}
-          icon={<BrandIcon icon={siX} />}
-          tooltipTitle={t('settings.about.social.twitter')}
-        />
-
-        <Button
-          type="linkIconButton"
-          href={`https://discord.gg/${DISCORD_SERVER}`}
-          icon={<BrandIcon icon={siDiscord} />}
-          tooltipTitle={t('settings.about.social.discord')}
-        />
+      <div className="grid grid-cols-3 gap-3 max-md:grid-cols-2">
+        {links.map(({ href, icon, label }) => (
+          <Button key={href} type="linkButton" href={href} icon={icon} label={t(label)} />
+        ))}
       </div>
 
       <div className="flex flex-col gap-2.5 text-[13px] text-muted-foreground">

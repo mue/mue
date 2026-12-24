@@ -91,7 +91,7 @@ export function PictureStage({ crop = false, children }: StageProps) {
 
 type SampleProps = { type: WidgetType; settings?: Record<string, unknown>; children: ReactNode };
 
-function Sample({ type, settings, children }: SampleProps) {
+export function Sample({ type, settings, children }: SampleProps) {
   const t = useT();
   const { defaults, sample } = WIDGETS[type];
 

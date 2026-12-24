@@ -27,7 +27,6 @@ type Props = PanelProps & {
   title: string;
   page?: string | null;
   menu?: ReactNode;
-  footer?: ReactNode;
   onBack?: () => void;
   children: ReactNode;
 };
@@ -96,16 +95,7 @@ function useMovingFocus(page: string | null) {
   return { body, remember };
 }
 
-export function PanelFrame({
-  title,
-  page = null,
-  menu,
-  footer,
-  place,
-  hidden,
-  onBack,
-  children,
-}: Props) {
+export function PanelFrame({ title, page = null, menu, place, hidden, onBack, children }: Props) {
   const t = useT();
   const { height, setContent } = usePanelHeight();
   const { body, remember } = useMovingFocus(page);
@@ -201,8 +191,6 @@ export function PanelFrame({
             {children}
           </div>
         </HeaderSlot>
-
-        {footer}
       </div>
     </aside>
   );

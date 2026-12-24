@@ -4,6 +4,7 @@ import { useSetting } from '@/lib/settings';
 import { dayName } from '@/utils/units';
 
 import { cityName, cityTime, differenceText } from '@/features/time/cities';
+import { SteadyDigits } from '@/features/time/components/steady-digits';
 import { clockParts, clockText, type ClockSettings } from '@/features/time/format';
 import { WidgetCard } from '@/features/widgets/components/widget-card';
 
@@ -44,8 +45,8 @@ export function WorldClock({ settings, zoom }: Props) {
       >
         {rows.map(({ id, name, text, ampm }) => (
           <li key={id} className="flex flex-col items-center leading-[1.2]">
-            <span className="clock text-[1.5em] font-bold tabular-nums">
-              {text}
+            <span className="clock text-[1.5em] font-bold">
+              {settings.seconds ? <SteadyDigits text={text} /> : text}
               <span className="ampm ms-[0.15em] text-[0.5em]">{ampm}</span>
             </span>
 
@@ -68,11 +69,13 @@ export function WorldClock({ settings, zoom }: Props) {
           <li key={id} className="flex items-center gap-3 py-1.5">
             <span className="min-w-0 flex-1">
               <span className="block truncate text-[14px] font-medium">{name}</span>
-              <span className="block truncate text-[13px] text-glass-muted">{detail}</span>
+              <span data-part="difference" className="block truncate text-[13px] text-glass-muted">
+                {detail}
+              </span>
             </span>
 
-            <span className="clock shrink-0 text-[24px] leading-tight font-semibold tabular-nums">
-              {text}
+            <span className="clock shrink-0 text-[24px] leading-tight font-semibold">
+              {settings.seconds ? <SteadyDigits text={text} /> : text}
               <span className="ampm ms-1 text-[13px] font-medium">{ampm}</span>
             </span>
           </li>

@@ -35,7 +35,7 @@ test('opens on the few settings people change, with the rest one step in', async
   await panel.getByRole('button', { name: 'Undo' }).click();
   await expect(panel.getByRole('switch', { name: 'Seconds' })).not.toBeChecked();
 
-  await panel.getByRole('button', { name: 'All Time settings' }).click();
+  await panel.getByRole('button', { name: 'More settings' }).click();
   await expect(page).toHaveURL(/#\/settings\/widgets\/time$/);
 });
 

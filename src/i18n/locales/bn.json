@@ -41,7 +41,6 @@
         },
         "title": "প্রভাব"
       },
-      "photo_information": "ছবির তথ্য দেখান",
       "photo_pack": {
         "refresh": "রিফ্রেশ"
       },
@@ -49,16 +48,12 @@
       "source": {
         "add_url": "URL যোগ করুন",
         "custom": {
-          "description": "আপনার স্থানীয় কম্পিউটার থেকে ছবি নির্বাচন করুন",
           "title": "কাস্টম ছবি"
         },
         "drop_to_upload": "আপলোড করতে ড্রপ করুন",
         "formats": "উপলব্ধ ফরম্যাট: {list}",
         "loop_video": "ভিডিও পুনরায় চালান",
         "mute_video": "ভিডিও নিঃশব্দ করুন",
-        "photo_api": {
-          "name": "নাম"
-        },
         "remove": "ছবি সরান",
         "select": "অথবা নির্বাচন করুন",
         "title": "উৎস",
@@ -136,7 +131,6 @@
       "birthday": {
         "age": "জন্মদিনের বয়স",
         "date": "জন্মদিনের তারিখ",
-        "description": "আপনার জন্মদিন হলে একটি শুভ জন্মদিনের বার্তা দেখান",
         "title": "জন্মদিন"
       },
       "default_message": "ডিফল্ট শুভেচ্ছা বার্তা",
@@ -174,10 +168,8 @@
   "message": {
     "settings": {
       "add": "বার্তা যোগ করুন",
-      "content": "বার্তার বিষয়বস্তু",
       "empty": {
-        "description": "এগিয়ে যান এবং কিছু যোগ করুন।",
-        "title": "কোন বার্তা নেই"
+        "description": "এগিয়ে যান এবং কিছু যোগ করুন।"
       },
       "messages": "বার্তাগুলি",
       "title": "বার্তা"
@@ -204,9 +196,6 @@
           "text_only": "শুধুমাত্র পাঠ্য"
         },
         "title": "স্টাইল"
-      },
-      "styling": {
-        "description": "দ্রুত লিঙ্কের চেহারা কাস্টমাইজ করুন"
       },
       "title": "দ্রুতগামী লিঙ্ক",
       "tooltip": "টুলটিপ"
@@ -254,7 +243,6 @@
   "settings": {
     "advanced": {
       "custom_css": {
-        "description": "ক্যাসকেডিং স্টাইল শীট (CSS) দিয়ে আপনার জন্য Mue-এর স্টাইলিং কাস্টমাইজ করুন।",
         "title": "মনের মতো CSS"
       },
       "customisation": "কাস্টমাইজেশন",
@@ -262,18 +250,13 @@
         "title": "ডেটা"
       },
       "offline_mode": {
-        "description": "সক্রিয় করা হলে, অনলাইন পরিষেবাগুলির সমস্ত অনুরোধ অক্ষম করা হবে।",
         "title": "নীরব কার্যপদ্ধতি"
       },
       "reset": {
         "title": "সতর্কতা"
       },
-      "tab_name": {
-        "description": "আপনার ব্রাউজারে প্রদর্শিত ট্যাবের নাম পরিবর্তন করুন"
-      },
       "timezone": {
         "automatic": "স্বয়ংক্রিয়",
-        "description": "আপনার কম্পিউটার থেকে স্বয়ংক্রিয় ডিফল্টের পরিবর্তে তালিকা থেকে একটি টাইমজোন বেছে নিন",
         "title": "টাইম জোন"
       }
     },
@@ -284,9 +267,6 @@
       "style": {
         "title": "স্টাইল"
       }
-    },
-    "header": {
-      "report_issue": "সমস্যা দাখিল করুন"
     },
     "keybinds": {
       "actions": {
@@ -355,12 +335,8 @@
         "atmospheric_pressure": "বায়ুমণ্ডলীয় চাপ",
         "cloudiness": "মেঘলা",
         "humidity": "আর্দ্রতা",
-        "max_temp": "সর্বোচ্চ তাপমাত্রা",
-        "min_temp": "সর্বনিম্ন তাপমাত্রা",
         "show_description": "বিবরণ দেখান",
-        "title": "অতিরিক্ত তথ্য",
         "visibility": "দৃশ্যমানতা",
-        "weather_description": "আবহাওয়ার বিবরণ",
         "wind_speed": "বাতাসের গতি"
       },
       "location": {
@@ -374,25 +350,11 @@
         },
         "title": "তাপমাত্রা বিন্যাস"
       },
-      "title": "আবহাওয়া",
-      "widget_type": {
-        "options": {
-          "basic": "মৌলিক",
-          "expanded": "প্রসারিত",
-          "standard": "স্ট্যান্ডার্ড"
-        },
-        "title": "উইজেটের ধরণ"
-      }
+      "title": "আবহাওয়া"
     },
     "widget": {
-      "extra_information": "অতিরিক্ত তথ্য",
       "feels_like": "মনে হচ্ছে {amount}",
       "not_found": "পাওয়া যায়নি"
-    }
-  },
-  "welcome": {
-    "intro": {
-      "name_placeholder": "নাম"
     }
   },
   "widgets": {

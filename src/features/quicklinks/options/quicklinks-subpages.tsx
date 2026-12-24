@@ -83,7 +83,6 @@ function SyncSection() {
       <SwitchRow
         name="quicklinks.syncBookmarks"
         title={t('quicklinks.settings.bookmark_sync.automatic.title')}
-        description={t('quicklinks.settings.bookmark_sync.automatic.description')}
         onChange={(next: boolean) => (next ? void sync() : setStatus(''))}
       />
 
@@ -123,7 +122,7 @@ function AppearancePage() {
   return (
     <SubPage section="appearance">
       <Group>
-        <Row title={style} description={t('quicklinks.settings.styling.description')}>
+        <Row title={style}>
           <Dropdown
             label={style}
             name="quicklinks.style"
@@ -194,11 +193,7 @@ function OrganisationPage() {
   return (
     <SubPage section="organisation">
       <Group>
-        <SwitchRow
-          name="quicklinks.grouped"
-          title={t('quicklinks.settings.grouping.title')}
-          description={t('quicklinks.settings.grouping.description')}
-        />
+        <SwitchRow name="quicklinks.grouped" title={t('quicklinks.settings.grouping.title')} />
 
         {grouped && (
           <Row title={title}>

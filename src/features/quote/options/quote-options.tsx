@@ -1,3 +1,5 @@
+import { useStore } from 'zustand';
+
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Group } from '@/components/settings/group';
 import { PageRow } from '@/components/settings/page-row';
@@ -6,8 +8,9 @@ import { Row } from '@/components/settings/row';
 import { WidgetAppearance } from '@/components/settings/widget-appearance';
 import { FREQUENCY_OPTIONS } from '@/lib/frequency-manager';
 import { useT } from '@/lib/i18n';
-import { useSetting, useWidgetScope } from '@/lib/settings';
+import { settingsStore, useSetting, useWidgetScope, WidgetScope } from '@/lib/settings';
 
+import { HiddenQuotes } from '@/features/quote/options/hidden-quotes';
 import { QuoteSourceDropdown, useQuotePacks } from '@/features/quote/options/quote-controls';
 import { QuoteSource } from '@/features/quote/options/quote-source';
 import { setQuoteSlot } from '@/features/quote/state';
@@ -20,12 +23,7 @@ function FrequencyRow() {
   const frequency = t('quote.settings.frequency.title');
 
   return (
-    <Row
-      title={frequency}
-      description={
-        <span className="in-data-compact:hidden">{t('quote.settings.frequency.description')}</span>
-      }
-    >
+    <Row title={frequency}>
       <Dropdown
         label={frequency}
         name="quote.frequency"
@@ -63,9 +61,19 @@ export function QuoteQuick({ onSubSectionChange, sectionName }: SectionProps) {
 
 export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionName }: SectionProps) {
   const t = useT();
+  const packs = useSetting('quote.type') === 'quote_pack';
+  const hidden = useStore(settingsStore, (state) => state.quote.exclude.length);
 
   if (currentSubSection === 'source') {
     return <QuoteSource />;
+  }
+
+  if (currentSubSection === 'hidden') {
+    return (
+      <WidgetScope value={null}>
+        <HiddenQuotes />
+      </WidgetScope>
+    );
   }
 
   return (
@@ -76,13 +84,20 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
         <Group>
           <Row
             title={t('background.settings.source.title')}
-            description={t('quote.settings.source.description')}
             onClick={() => onSubSectionChange('source', sectionName)}
           >
             <QuoteSourceDropdown />
           </Row>
 
           <FrequencyRow />
+
+          {packs && (
+            <Row
+              title={t('quote.settings.hidden.title')}
+              description={hidden > 0 && t('quote.settings.hidden.count', { count: hidden })}
+              onClick={() => onSubSectionChange('hidden', sectionName)}
+            />
+          )}
 
           <ZoomRow name="quote.zoom" />
         </Group>

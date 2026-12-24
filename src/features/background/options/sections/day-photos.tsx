@@ -26,7 +26,6 @@ export function DayPhotos() {
       <SwitchRow
         name="background.dayPhotos"
         title={t('background.settings.day_photos.title')}
-        description={t('background.settings.day_photos.description')}
         onChange={requestNewBackground}
       />
 

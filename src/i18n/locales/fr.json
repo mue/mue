@@ -37,7 +37,6 @@
         },
         "title": "Effets"
       },
-      "photo_information": "Afficher les informations de la photo",
       "photo_pack": {
         "refresh": "Rafraîchir"
       },
@@ -45,16 +44,12 @@
       "source": {
         "add_url": "Ajouter une URL",
         "custom": {
-          "description": "Sélectionnez des images depuis votre ordinateur local",
           "title": "Images personnalisées"
         },
         "drop_to_upload": "Déposez pour télécharger",
         "formats": "Formats disponibles : {list}",
         "loop_video": "Vidéo en boucle",
         "mute_video": "Muet",
-        "photo_api": {
-          "name": "Nom"
-        },
         "remove": "Supprimer l'image",
         "select": "Ou sélectionnez",
         "sort": {
@@ -102,8 +97,7 @@
       "reset": "Réinitialiser"
     },
     "alt_text": {
-      "location": "Emplacement",
-      "preview": "Aperçu"
+      "location": "Emplacement"
     },
     "appearance": {
       "font": {
@@ -151,7 +145,6 @@
         "title": "Séparateur court"
       },
       "type": {
-        "description": "Afficher ou non la date sous forme longue ou courte",
         "options": {
           "short": "Court"
         }
@@ -172,19 +165,11 @@
       "birthday": {
         "age": "Âge d'anniversaire",
         "date": "Date d'anniversaire",
-        "description": "Afficher un message de joyeux anniversaire quand c'est votre anniversaire",
         "title": "Anniversaire"
       },
       "default_message": "Message de salutation par défaut",
       "events": {
         "add": "Ajouter un événement",
-        "custom": "Événements personnalisés",
-        "description": "Contrôler les événements sur Mue tels que les anniversaires.",
-        "empty": {
-          "description": "Ajouter des événements",
-          "title": "Pas d'événements"
-        },
-        "enable": "Afficher les messages les jours spéciaux",
         "name": "Nom de l'événement",
         "title": "Événements"
       },
@@ -220,7 +205,6 @@
       "added": "Ajouté",
       "check_updates": "Vérifier les mises à jour",
       "empty": {
-        "description": "Aucun add-on n'est installé",
         "title": "Vide"
       },
       "no_updates": "Aucune mise à jour disponible",
@@ -256,10 +240,8 @@
   "message": {
     "settings": {
       "add": "Ajouter un message",
-      "content": "Contenu du message",
       "empty": {
-        "description": "Allez-y et ajoutez-en.",
-        "title": "Pas de messages"
+        "description": "Allez-y et ajoutez-en."
       }
     }
   },
@@ -285,9 +267,6 @@
           "text_only": "Texte seulement"
         }
       },
-      "styling": {
-        "description": "Personnaliser l'apparence des liens rapides"
-      },
       "title": "Liens rapides",
       "tooltip": "Info-bulle"
     },
@@ -304,12 +283,7 @@
       "add": "Ajouter une citation",
       "author": "Auteur",
       "custom": {
-        "description": "Définir vos propres citations",
         "title": "Citation personnalisée"
-      },
-      "empty": "Pas de citations",
-      "source": {
-        "description": "Choisir la source des citations"
       },
       "title": "Citation"
     },
@@ -336,7 +310,6 @@
   },
   "refresh": {
     "settings": {
-      "description": "Choisissez ce qui est actualisé lorsque vous cliquez sur le bouton d'actualisation",
       "title": "Rafraîchir"
     }
   },
@@ -378,7 +351,6 @@
     },
     "advanced": {
       "custom_css": {
-        "description": "Personnalisez le style de Mue avec des feuilles de style en cascade (CSS).",
         "title": "CSS personnalisé"
       },
       "customisation": "Personnalisation",
@@ -386,7 +358,6 @@
         "title": "Données"
       },
       "offline_mode": {
-        "description": "Lorsqu'il est activé, toutes les requêtes vers les services en ligne seront désactivées.",
         "title": "Mode hors ligne"
       },
       "preview_data_disabled": {
@@ -397,12 +368,10 @@
         "title": "AVERTISSEMENT"
       },
       "tab_name": {
-        "description": "Modifier le nom de l'onglet qui apparaît dans votre navigateur",
         "title": "Nom de l'onglet"
       },
       "timezone": {
         "automatic": "Automatique",
-        "description": "Choisissez un fuseau horaire dans la liste au lieu de la valeur par défaut automatique de votre ordinateur",
         "title": "Fuseau horaire"
       }
     },
@@ -424,7 +393,6 @@
         "title": "Paramètres"
       },
       "style": {
-        "description": "Choisissez entre les deux styles, hérité (activé pour les utilisateurs antérieurs à la version 7.0) et notre style moderne et élégant.",
         "options": {
           "legacy": "Héritage",
           "new": "Nouveau"
@@ -432,7 +400,6 @@
         "title": "Style du widget"
       },
       "theme": {
-        "description": "Changer le thème des widgets et modaux Mue",
         "options": {
           "dark": "Sombre",
           "light": "Clair"
@@ -445,8 +412,7 @@
       "title": "Journal des modifications"
     },
     "header": {
-      "preview": "Aperçu",
-      "report_issue": "Signaler un problème"
+      "preview": "Aperçu"
     },
     "keybinds": {
       "actions": {
@@ -462,9 +428,6 @@
       "button": "Partager",
       "copy": "Copier le lien",
       "name": "Nom"
-    },
-    "use": {
-      "changes": "Modifications"
     }
   },
   "share": {
@@ -548,12 +511,8 @@
         "atmospheric_pressure": "Pression atmosphérique",
         "cloudiness": "Nuageux",
         "humidity": "Humidité",
-        "max_temp": "Température maximale",
-        "min_temp": "Température minimale",
         "show_description": "Afficher la description",
-        "title": "Informations supplémentaires",
         "visibility": "Visibilité",
-        "weather_description": "Descriptif météo",
         "wind_speed": "Vitesse du vent"
       },
       "location": {
@@ -562,17 +521,9 @@
       "temp_format": {
         "title": "Format de température"
       },
-      "title": "Météo",
-      "widget_type": {
-        "options": {
-          "basic": "Basique",
-          "expanded": "Étendu"
-        },
-        "title": "Type de widget"
-      }
+      "title": "Météo"
     },
     "widget": {
-      "extra_information": "Informations supplémentaires",
       "feels_like": "Ressenti {amount}",
       "not_found": "Non trouvé"
     }
@@ -580,9 +531,6 @@
   "welcome": {
     "buttons": {
       "close": "Fermer"
-    },
-    "intro": {
-      "name_placeholder": "Nom"
     },
     "preview": {
       "continue": "Continuer la configuration",

@@ -53,6 +53,7 @@ export type ZoomableType = TypesWith<{ defaults: { zoom: number } }>;
 export type ButtonType = TypesWith<{ kind: 'button' }>;
 
 export type StyledType = TypesWith<{ defaults: { surface: object } }>;
+export type StyledSection = StyledType | 'photoInfo';
 
 export type WidgetSections = { [Type in WidgetType]: Widgets[Type]['defaults'] };
 

@@ -29,7 +29,6 @@
         },
         "title": "Efek"
       },
-      "photo_information": "Tampilkan informasi foto",
       "photo_pack": {
         "refresh": "Muat Ulang"
       },
@@ -38,9 +37,6 @@
         "add_url": "Tambah URL",
         "loop_video": "Ulang video",
         "mute_video": "Bisukan video",
-        "photo_api": {
-          "name": "Nama"
-        },
         "sort": {
           "options": {
             "name_asc": "Abjad (A-Z)"
@@ -85,8 +81,7 @@
       "remove": "Hapus"
     },
     "alt_text": {
-      "location": "Lokasi",
-      "preview": "Pratinjau"
+      "location": "Lokasi"
     },
     "appearance": {
       "title": "Antarmuka"
@@ -122,7 +117,6 @@
       },
       "title": "Tanggal",
       "type": {
-        "description": "Apakah akan menampilkan tanggal dalam bentuk panjang atau bentuk pendek",
         "options": {
           "long": "Lengkap",
           "short": "Ringkas"
@@ -168,7 +162,6 @@
       "added": "Terinstal",
       "check_updates": "Periksa pembaruan",
       "empty": {
-        "description": "Belum ada addons yang terinstal",
         "title": "Kosong"
       },
       "no_updates": "Tidak ada pembaruan",
@@ -230,10 +223,8 @@
       "add": "Tambahkan kutipan",
       "author": "Kreator",
       "custom": {
-        "description": "Tetapkan kutipan khusus Anda sendiri",
         "title": "Kutipan kustom"
       },
-      "empty": "Tidak ada kutipan",
       "title": "Kutipan"
     },
     "widget": {
@@ -329,8 +320,7 @@
       "title": "Antarmuka"
     },
     "header": {
-      "preview": "Pratinjau",
-      "report_issue": "Laporkan Masalah"
+      "preview": "Pratinjau"
     },
     "keybinds": {
       "actions": {
@@ -345,9 +335,6 @@
     "share": {
       "button": "Bagikan",
       "name": "Nama"
-    },
-    "use": {
-      "changes": "Perubahan"
     }
   },
   "stats": {
@@ -411,10 +398,7 @@
         "atmospheric_pressure": "Tekanan atmosfer",
         "cloudiness": "Kondisi awan",
         "humidity": "Kelembapan",
-        "max_temp": "Temperatur maksimal",
-        "min_temp": "Temperatur minimal",
         "show_description": "Tampilkan deskripsi",
-        "title": "Informasi Tambahan",
         "visibility": "Jarak pandang",
         "wind_speed": "Kecepatan angin"
       },
@@ -427,7 +411,6 @@
       "title": "Cuaca"
     },
     "widget": {
-      "extra_information": "Informasi Tambahan",
       "feels_like": "Terasa seperti {jumlah}",
       "not_found": "Tidak Ditemukan"
     }
@@ -435,9 +418,6 @@
   "welcome": {
     "buttons": {
       "close": "Tutup"
-    },
-    "intro": {
-      "name_placeholder": "Nama"
     },
     "preview": {
       "continue": "Lanjutkan setup",
