@@ -12,26 +12,27 @@ import { times } from '@/utils/times';
 import { LoadFailed } from '@/features/marketplace/components/load-failed';
 import { useShelf } from '@/features/marketplace/hooks/use-shelf';
 import { packId, packName } from '@/features/marketplace/library';
-import { loadGoogleFont } from '@/features/settings/api/load';
 import { SetupPreview } from '@/features/setups/components/setup-preview';
 import { READY_NAMES, READY_SETUPS, type ReadyName } from '@/features/setups/ready';
+import { lookFont, LookFonts } from '@/features/widgets/gallery/look-fonts';
 
 const PLACEHOLDERS = 4;
 
 const grid = '-mx-2 grid grid-cols-4 gap-1 max-md:grid-cols-2';
 
+const familyOf = (setup: Setup) => setup.look?.widgetFont?.family;
+
+const FAMILIES = READY_NAMES.flatMap((id) => familyOf(READY_SETUPS[id]) ?? []);
+
 const showInFont = (label: HTMLElement | null, family: string) => {
-  if (label) {
-    loadGoogleFont(family, `lookfont-${family}`);
-    label.style.setProperty('font-family', `'${family}', 'Lexend Deca', sans-serif`, 'important');
-  }
+  label?.style.setProperty('font-family', lookFont(family), 'important');
 };
 
 type LookProps = { setup: Setup; name: string; author?: string; onOpen: () => void };
 
 function Look({ setup, name, author, onOpen }: LookProps) {
   const t = useT();
-  const family = setup.look?.widgetFont?.family;
+  const family = familyOf(setup);
 
   return (
     <button
@@ -123,6 +124,11 @@ export function ReadyLooks() {
             <Button onClick={() => setMore(true)} label={t('marketplace.shelf.more_looks')} />
           )
         }
+      />
+
+      <LookFonts
+        families={FAMILIES}
+        names={READY_NAMES.map((id) => t(`setups.ready.options.${id}`))}
       />
 
       <div className={grid}>

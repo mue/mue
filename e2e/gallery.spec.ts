@@ -78,3 +78,38 @@ test('adds a widget when its card is clicked anywhere, once', async ({ page }) =
   await card.getByRole('button', { name: 'Go to it' }).click();
   await expect(page).toHaveURL(/#\/edit\/pomodoro/);
 });
+
+test('writes the names of looks in small fonts that leave the fonts of the page alone', async ({
+  page,
+}) => {
+  const requests: string[] = [];
+
+  await openWith(page, { ...ready, offlineMode: 'false' });
+
+  await page.route('**/fonts.googleapis.com/**', (route) => {
+    requests.push(route.request().url());
+
+    return route.fulfill({
+      contentType: 'text/css',
+      headers: { 'access-control-allow-origin': '*' },
+      body: "@font-face { font-family: 'Anton'; src: local('Arial'); }",
+    });
+  });
+
+  await page.goto('/#/settings/widgets');
+
+  const name = gallery(page).getByText('Big numbers', { exact: true });
+
+  await expect(name).toHaveCSS('font-family', /^"Look Anton"/);
+
+  await expect
+    .poll(() => page.evaluate(() => [...document.fonts].map(({ family }) => family)))
+    .toContainEqual(expect.stringContaining('Look Anton'));
+
+  expect(await page.evaluate(() => [...document.fonts].map(({ family }) => family))).not.toContain(
+    'Anton',
+  );
+
+  expect(requests).toHaveLength(1);
+  expect(requests[0]).toContain('text=');
+});

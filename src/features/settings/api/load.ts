@@ -13,7 +13,7 @@ const FONT_WEIGHTS =
 
 const FALLBACK = "'Lexend Deca', sans-serif";
 
-export function loadGoogleFont(family: string, id: string) {
+function loadGoogleFont(family: string, id: string) {
   const href = `https://fonts.googleapis.com/css2?family=${family.replace(/ /g, '+')}:${FONT_WEIGHTS}&display=swap`;
   const existing = document.getElementById(id) as HTMLLinkElement | null;
 
