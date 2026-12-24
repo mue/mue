@@ -64,7 +64,7 @@ async function apiImage(): Promise<BackgroundData | null> {
         camera: data.camera,
         url: data.file,
         photographerURL: data.photographer
-          ? `https://mue.photos/${mueSlug(data.photographer)}`
+          ? `https://mue.photos/@${mueSlug(data.photographer)}`
           : undefined,
         photoURL: data.id ? `https://mue.photos/p/${data.id}` : undefined,
         latitude: data.location?.latitude,

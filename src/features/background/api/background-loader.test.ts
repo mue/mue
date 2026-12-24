@@ -107,7 +107,7 @@ describe('loadBackground', () => {
     const data = await loadBackground();
 
     expect(data?.url).toBe('https://img/i0');
-    expect(data?.photoInfo?.photographerURL).toBe('https://mue.photos/jane-doe');
+    expect(data?.photoInfo?.photographerURL).toBe('https://mue.photos/@jane-doe');
     expect(data?.photoInfo?.photoURL).toBe('https://mue.photos/p/i0');
     expect(data?.photoInfo?.pun).toBe('116');
   });

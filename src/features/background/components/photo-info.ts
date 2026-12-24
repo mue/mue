@@ -20,8 +20,16 @@ export type Info = PhotoInfo & {
   likes?: number;
 };
 
+const MUE_PHOTO = /^https:\/\/cdn\.muetab\.com\/img\/[^/]+\/([^/.?]+)\./;
+
+const muePage = (url = '') => {
+  const id = MUE_PHOTO.exec(url)?.[1];
+
+  return id && `https://mue.photos/p/${id}`;
+};
+
 export const linkTo = (info: Info) => {
-  return info.photoURL || (info.private ? undefined : info.url);
+  return info.photoURL || (info.private ? undefined : muePage(info.url) || info.url);
 };
 
 export const locationName = (location: Info['location']) => {

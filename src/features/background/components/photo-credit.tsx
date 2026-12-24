@@ -18,7 +18,7 @@ export function Credit({ info }: { info: Info }) {
   const photographer =
     info.photographerURL ||
     (info.source === 'mue' && info.credit
-      ? `https://mue.photos/${info.credit.toLowerCase().replace(/\s+/g, '-')}`
+      ? `https://mue.photos/@${info.credit.toLowerCase().replace(/\s+/g, '-')}`
       : null);
 
   if (config.photographer_link && photographer) {
