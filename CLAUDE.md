@@ -74,7 +74,7 @@ Each feature declares its settings and defaults in `features/<feature>/settings.
 - Components re-render when a setting they read changes, so there is nothing to broadcast after a write. Every setting must apply without a page refresh
 - `src/app/app.tsx` reapplies theme, fonts and custom CSS (`features/settings/api/load.ts`) when those settings change
 - `useSetting` and the controls follow the nearest `<WidgetScope value={id}>`: inside a copy of a widget, paths of its own section (`time.*`) read and write the copy's settings. In components inside a widget, write with `useSettingActions()`; elsewhere pass the widget id as the last argument of `getSetting` / `setSetting`
-- Sync (`sync.ts`) copies each `section.field` to `browser.storage.sync`, except `experimental` and `app.sync`
+- Sync (`sync/`) copies settings to `browser.storage.sync`, except `app.sync`. See Sync below
 
 ### Storage (`src/lib/storage/`)
 
@@ -87,6 +87,17 @@ Every persisted store is made with `createPersistedStore(name, defaults, { split
 - `state:background:*` and `state:quote:*`: the current item, when it was shown, recently shown items, the favourite and the API pack cache
 
 `initSettings()` (`lib/settings/init.ts`) loads everything before the first render. A 7.x install (flat keys in `localStorage`) is converted once by `lib/settings/legacy.ts`, which also reads 7.x export files and preset packs. Only 7.x to 8.0 is supported.
+
+### Sync (`src/lib/settings/sync/`)
+
+`state:sync` keeps what this device and `browser.storage.sync` last agreed on. A local value that differs from it hasn't been sent, so a synced value never replaces it.
+
+- Lists, custom CSS and notes are documents (`documents.ts`); everything else is one `sync:<section>.<field>` item, where the last change wins. A new setting whose default is a list becomes a document by itself; give it a shape in `merge.ts` when its entries have an id
+- A document is split into parts under 8 KB with a checksum in its head item (`remote.ts`), so half-arrived values are ignored. The head counts each device's writes, which shows when the browser replaced a change nobody else had seen
+- `merge.ts` merges entry by entry. When two devices change the same text, both versions are kept. Which note is open isn't synced
+- Each round reads storage again under a lock (`catchUp`), so several open tabs act as one
+- What didn't fit or couldn't be sent is in `syncState.unsent`, and the Sync setting names it
+- Lists synced by the 8.0 betas (`sync:notes.others`) are still read, then removed
 
 ### Setups (`src/features/setups/`)
 
@@ -119,7 +130,7 @@ Pack settings are a page (`components/pack-settings.tsx`), under wherever it was
 
 ### Photo APIs people add
 
-"Add API" on the photo packs page (`options/photo-api-modal.tsx`) installs a sideloaded pack with `api_provider: 'custom'`. `api/custom-photo-api.ts` finds the photos in whatever the address answers with: an image, or JSON in most shapes.
+"Add API" on the photo packs page (`options/photo-api-modal.tsx`) installs a sideloaded pack with `api_provider: 'custom'`. `api/custom-photo-api.ts` finds the photos in whatever the address answers with: an image, or JSON in most shapes. Addresses people enter can hold a key, so photos whose address may hold it are `private`: no copy, share or image proxy, and hidden by a hash.
 
 ### Hidden photos
 

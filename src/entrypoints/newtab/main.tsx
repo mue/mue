@@ -8,7 +8,7 @@ import { initI18n } from '@/lib/i18n';
 import { isReloading, reloadWhenOutdated } from '@/lib/outdated';
 import { queryClient } from '@/lib/query';
 import { initSettings } from '@/lib/settings/init';
-import { startSync } from '@/lib/settings/sync';
+import { startSync } from '@/lib/settings/sync/sync';
 
 import { App } from '@/app/app';
 import { CriticalError } from '@/app/critical-error';
