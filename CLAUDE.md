@@ -139,6 +139,10 @@ Pack settings are a page (`components/pack-settings.tsx`), under wherever it was
 
 "Add API" on the photo packs page (`options/photo-api-modal.tsx`) installs a sideloaded pack with `api_provider: 'custom'`. `api/custom-photo-api.ts` finds the photos in whatever the address answers with: an image, or JSON in most shapes. Addresses people enter can hold a key, so photos whose address may hold it are `private`: no copy, share or image proxy, and hidden by a hash.
 
+### Photo packs that ask another site
+
+A photo pack in the marketplace can ask any site that allows it, without code here or in the Mue API. `photo_map` in its JSON says where things are in the answer: `list` is the path to the photos (or the tag, in a feed), `take` limits them, and `url`, `photographer`, `description` and `photo_page` are texts with `{paths}` in them. `{date}` in `api_endpoint` is today, and the pack's settings are added to the address. `api/mapped-photos.ts` reads it. Add a new source this way rather than as another provider in `photo-pack-api.ts`.
+
 ### Textures, time of day and videos
 
 `TextureLayer` draws `background.texture` above the effects, so blur leaves it alone. `background.moving` makes gradients drift, unless animations are off or motion is reduced. With `background.dayPhotos`, own photos come from the folder chosen for that part of the day (`utils/day-part.ts`), and a new part counts as due. Photo packs can hold videos, which skip the image proxy.

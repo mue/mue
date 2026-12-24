@@ -15,6 +15,15 @@ export type SettingsField = {
   step?: number;
 };
 
+export type PhotoMap = {
+  list: string;
+  take?: number;
+  url: string;
+  photographer: string;
+  description?: string;
+  photo_page?: string;
+};
+
 export type MarketplaceItem = {
   id?: string;
   name: string;
@@ -31,6 +40,7 @@ export type MarketplaceItem = {
   requires_api_key?: boolean;
   api_endpoint?: string;
   api_provider?: string;
+  photo_map?: PhotoMap;
   direct_api?: boolean;
   cache_refresh_interval?: number;
   attribution?: unknown;

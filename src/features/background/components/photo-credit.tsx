@@ -46,6 +46,16 @@ export function Credit({ info }: { info: Info }) {
     );
   }
 
+  if (config.format === 'custom' && config.custom_text) {
+    return info.photoURL ? (
+      <a href={addUTMParams(info.photoURL, config)} {...external}>
+        {config.custom_text}
+      </a>
+    ) : (
+      config.custom_text
+    );
+  }
+
   const label = t('background.widget.credit');
   const photo =
     config.photo_page_link && info.photoURL ? (

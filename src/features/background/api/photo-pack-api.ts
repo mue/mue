@@ -1,4 +1,5 @@
 import { fetchCustomPhotos } from '@/features/background/api/custom-photo-api';
+import { fetchMappedPhotos } from '@/features/background/api/mapped-photos';
 import { backgroundState } from '@/features/background/state';
 import { getLibrary, isPackEnabled, packId } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
@@ -289,9 +290,16 @@ const photoUrl = (photo: Photo) => {
   return typeof photo.url === 'string' ? photo.url : (photo.url?.default ?? '');
 };
 
-async function customPhotos(pack: MarketplaceItem) {
+async function listedPhotos(pack: MarketplaceItem, settings: Settings) {
   try {
-    return await fetchCustomPhotos(pack.api_endpoint ?? '');
+    if (!pack.photo_map) {
+      return await fetchCustomPhotos(pack.api_endpoint ?? '');
+    }
+
+    const params = new URLSearchParams();
+
+    schemaParams(pack, settings, params);
+    return await fetchMappedPhotos(pack, params);
   } catch (error) {
     console.error(`Fetch from ${pack.name} failed:`, error);
     return null;
@@ -311,12 +319,12 @@ export async function refreshAPIPackCache(id: string) {
 
   try {
     const settings = getLibrary().packSettings[id] ?? {};
-    const custom = pack.api_provider === 'custom';
+    const listed = pack.api_provider === 'custom' || pack.photo_map !== undefined;
 
     const results = (
       await Promise.all(
-        Array.from({ length: 5 }, () => {
-          return custom ? customPhotos(pack) : fetchFromProvider(id, pack, settings);
+        Array.from({ length: pack.photo_map ? 1 : 5 }, () => {
+          return listed ? listedPhotos(pack, settings) : fetchFromProvider(id, pack, settings);
         }),
       )
     ).flat();
@@ -369,7 +377,7 @@ export function refreshStaleAPIPacks() {
     const cached = packCache[pack.id];
     const interval = (pack.cache_refresh_interval ?? 0) * 1000 || DEFAULT_CACHE_REFRESH_INTERVAL;
 
-    const enough = pack.api_provider === 'custom' ? 1 : 5;
+    const enough = pack.photo_map || pack.api_provider === 'custom' ? 1 : 5;
 
     if (!cached || Date.now() - cached.fetchedAt > interval || cached.photos.length < enough) {
       refreshAPIPackCache(pack.id).catch((error) =>

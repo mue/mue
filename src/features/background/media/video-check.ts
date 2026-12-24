@@ -6,8 +6,10 @@ export default function videoCheck(urlOrMimeType?: string | null) {
     return false;
   }
 
+  const [address = ''] = urlOrMimeType.split('?');
+
   return (
     VIDEO_PREFIXES.some((prefix) => urlOrMimeType.startsWith(prefix)) ||
-    VIDEO_EXTENSIONS.some((extension) => urlOrMimeType.endsWith(extension))
+    VIDEO_EXTENSIONS.some((extension) => address.endsWith(extension))
   );
 }

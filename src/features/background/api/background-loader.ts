@@ -104,6 +104,7 @@ function toPackImage(photo: PoolPhoto): BackgroundData {
       hidden: false,
       credit: photo.photographer,
       location: photo.location,
+      description: photo.description,
       blur_hash: photo.blur_hash || null,
       url,
       source: photo.source,
