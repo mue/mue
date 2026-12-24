@@ -79,7 +79,7 @@ test('keeps the keyboard’s place between pages, and gives it back on closing',
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { name: 'Keyboard shortcuts', level: 1 })).toBeFocused();
 
-  await page.getByRole('button', { name: 'Back' }).focus();
+  await page.getByRole('button', { name: 'Back', exact: true }).focus();
   await page.keyboard.press('Enter');
   await expect(shortcuts).toBeFocused();
 

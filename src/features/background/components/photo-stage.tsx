@@ -1,11 +1,13 @@
 import { cn } from 'cn';
-import type { ReactNode } from 'react';
+import type { ComponentProps } from 'react';
 
 import { useT } from '@/lib/i18n';
 
 import { Photo } from '@/features/background/components/photo';
 
-export function PhotoStage({ className, children }: { className?: string; children?: ReactNode }) {
+type Props = Pick<ComponentProps<'figure'>, 'className' | 'style' | 'children'>;
+
+export function PhotoStage({ className, style, children }: Props) {
   const t = useT();
 
   return (
@@ -15,6 +17,7 @@ export function PhotoStage({ className, children }: { className?: string; childr
         'relative isolate m-0 h-[240px] shrink-0 overflow-hidden rounded-[12px] ring-1 ring-border',
         className,
       )}
+      style={style}
     >
       <Photo />
       {children}

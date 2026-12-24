@@ -60,8 +60,7 @@ function entryFor({ item, gallery, sample }: ShelfEntry): GalleryEntry[] {
 
   const about = {
     name,
-    about: item.description,
-    author: item.author,
+    keywords: `${item.description ?? ''} ${item.author ?? ''}`,
     category: categoryOf(gallery),
   };
 

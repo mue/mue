@@ -7,6 +7,8 @@ import { navigate } from 'wouter/use-hash-location';
 import { useT } from '@/lib/i18n';
 import { settingsStore } from '@/lib/settings';
 
+import { KeyHint } from '@/features/keybinds/key-hint';
+import type { KeybindAction } from '@/features/keybinds/settings';
 import { dockRoom } from '@/features/quicklinks/components/dock';
 import { pillLift, type Rect } from '@/features/widgets/api/geometry';
 import { isShownAsButton, useShownWidgets } from '@/features/widgets/api/items';
@@ -44,6 +46,11 @@ const PLAIN_TEXT = new Set<WidgetType>([
   'quoteInfo',
   'time',
 ]);
+
+const KEYBINDS: Partial<Record<WidgetType, KeybindAction>> = {
+  maximise: 'maximise',
+  settingsButton: 'settings',
+};
 
 type Target = { id: string; rect: Rect; lift: number; button: boolean };
 
@@ -245,6 +252,11 @@ export default function MoveHandle() {
   }
 
   const lift = target?.lift ?? HALF_HEIGHT;
+  const keybind = KEYBINDS[item.type];
+
+  const label = isButton(item.type)
+    ? widgetElement(item.id)?.querySelector('button')?.getAttribute('aria-label')
+    : null;
 
   return createPortal(
     <div
@@ -258,7 +270,7 @@ export default function MoveHandle() {
       <div
         className="absolute top-0 left-0"
         style={{
-          translate: `calc(${rect.x + rect.width / 2}px - 50%) ${Math.max(4, rect.y - lift)}px`,
+          translate: `clamp(4px, ${rect.x + rect.width / 2}px - 50%, 100vw - 100% - 4px) ${Math.max(4, rect.y - lift)}px`,
         }}
       >
         <button
@@ -271,13 +283,21 @@ export default function MoveHandle() {
           onPointerDown={(event) => startMove(event, { id: item.id, item })}
           onLostPointerCapture={drop}
           className={cn(
-            'pointer-events-auto relative grid h-[22px] w-11 touch-none place-items-center rounded-full border-0 bg-white p-0 text-[13px] text-neutral-900 shadow-[0_2px_8px_rgb(0_0_0/30%),0_0_0_1px_rgb(0_0_0/8%)] transition-[opacity,scale,translate] duration-250 ease-out starting:translate-y-1 starting:scale-75 starting:opacity-0 before:absolute before:-inset-2 before:content-[""] motion-reduce:transition-none',
+            'pointer-events-auto relative flex h-[22px] touch-none items-center justify-center gap-1.5 rounded-full border-0 bg-white text-[13px] whitespace-nowrap [font-family:inherit] text-neutral-900 shadow-[0_2px_8px_rgb(0_0_0/30%),0_0_0_1px_rgb(0_0_0/8%)] transition-[opacity,scale,translate] duration-250 ease-out starting:translate-y-1 starting:scale-75 starting:opacity-0 before:absolute before:-inset-2 before:content-[""] motion-reduce:transition-none',
+            label ? 'px-2.5' : 'w-11 p-0',
             isSmallButton(item) && 'before:-inset-y-1',
             drag ? 'cursor-grabbing' : 'cursor-grab',
             leaving && !drag && 'pointer-events-none translate-y-1 scale-75 opacity-0 duration-200',
           )}
         >
           <MoveIcon aria-hidden />
+
+          {label && (
+            <span className="text-[12px] font-medium">
+              {label}
+              {keybind && <KeyHint action={keybind} className="ps-2 text-neutral-500" />}
+            </span>
+          )}
         </button>
       </div>
     </div>,

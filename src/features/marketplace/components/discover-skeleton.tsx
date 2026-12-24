@@ -5,18 +5,18 @@ import { times } from '@/utils/times';
 
 import { PackSkeletons } from '@/features/marketplace/components/pack-skeletons';
 
-const cards = 'grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4';
+const cards = 'grid grid-cols-2 gap-3 @min-[640px]:gap-4 @min-[768px]:grid-cols-4';
 
 function Toolbar({ controls }: { controls: boolean }) {
   return (
-    <div className="flex gap-2">
-      <Skeleton className="h-9 flex-1 rounded-[10px]" />
+    <div className="flex flex-wrap gap-2">
+      <Skeleton className="h-9 flex-1 basis-60 rounded-[10px]" />
 
       {controls && (
-        <>
-          <Skeleton className="h-9 w-48 rounded-[10px]" />
+        <div className="flex gap-2">
+          <Skeleton className="h-9 w-40 rounded-[10px] @min-[640px]:w-48" />
           <Skeleton className="h-9 w-36 rounded-[10px]" />
-        </>
+        </div>
       )}
     </div>
   );
@@ -30,7 +30,7 @@ function Themes() {
       <div className="flex flex-col gap-3">
         <Skeleton className="h-5 w-16" />
 
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 @min-[640px]:grid-cols-3 @min-[768px]:grid-cols-4">
           {times(12).map((index) => (
             <div key={index} className="flex flex-col gap-2">
               <Skeleton className="h-28 rounded-[12px]" />
@@ -50,9 +50,9 @@ function List({ featured }: { featured: boolean }) {
         <div className="flex flex-col gap-3">
           <Skeleton className="h-5 w-44" />
 
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid gap-2 @min-[640px]:grid-cols-3 @min-[640px]:gap-3">
             {times(3).map((index) => (
-              <Skeleton key={index} className="h-28 rounded-[12px]" />
+              <Skeleton key={index} className="h-24 rounded-[12px] @min-[640px]:h-28" />
             ))}
           </div>
         </div>
@@ -69,20 +69,22 @@ function List({ featured }: { featured: boolean }) {
 function Item() {
   return (
     <>
-      <div className="flex items-center gap-4">
-        <Skeleton className="size-14 shrink-0 rounded-[12px]" />
+      <div className="flex flex-col gap-6 @min-[768px]:flex-row @min-[768px]:items-center">
+        <div className="flex flex-1 items-center gap-5">
+          <Skeleton className="size-14 shrink-0 rounded-[12px]" />
 
-        <div className="flex flex-1 flex-col gap-2">
-          <Skeleton className="h-4 w-32" />
-          <Skeleton className="h-3.5 w-44" />
+          <div className="flex flex-1 flex-col gap-2">
+            <Skeleton className="h-4 w-32" />
+            <Skeleton className="h-3.5 w-44 max-w-full" />
+          </div>
         </div>
 
-        <Skeleton className="h-11 w-60 rounded-[10px]" />
+        <Skeleton className="h-11 rounded-[10px] @min-[640px]:w-60" />
       </div>
 
-      <Skeleton className="aspect-[21/9] shrink-0 rounded-[16px]" />
+      <Skeleton className="aspect-[16/9] shrink-0 rounded-[16px] @min-[640px]:aspect-[21/9]" />
 
-      <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_15rem]">
+      <div className="grid gap-8 @min-[768px]:grid-cols-[minmax(0,1fr)_15rem]">
         <div className="flex flex-col gap-3">
           <Skeleton className="h-3.5" />
           <Skeleton className="h-3.5 w-5/6" />
@@ -104,11 +106,15 @@ export function DiscoverSkeleton({ item, themes, featured }: Props) {
     <div
       role="status"
       aria-label={t('app.loading')}
-      className="pointer-events-none absolute inset-0 flex flex-col gap-8 overflow-hidden py-6 pe-7 ps-4 md:ps-8"
+      className="pointer-events-none absolute inset-0 overflow-hidden md:ps-4"
     >
-      {item && <Item />}
-      {!item && themes && <Themes />}
-      {!item && !themes && <List featured={featured} />}
+      <div className="@container">
+        <div className="flex flex-col gap-8 py-6 ps-4 pe-[22px]">
+          {item && <Item />}
+          {!item && themes && <Themes />}
+          {!item && !themes && <List featured={featured} />}
+        </div>
+      </div>
     </div>
   );
 }

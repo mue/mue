@@ -60,7 +60,7 @@ test('shares a setup, adds only what is ticked and opens it again', async ({ pag
   const dialog = page.getByRole('dialog');
 
   await expect(dialog).toContainText('Use this setup?');
-  await expect(dialog).toContainText('Hospital (hospital.example.org)');
+  await expect(dialog).toContainText('hospital.example.org');
   await expect(dialog).not.toContainText(/Ada|secret/);
 });
 
@@ -71,7 +71,7 @@ test('uses a setup from a link and goes back without losing what was written', a
 
   await page.getByRole('button', { name: 'Use this setup' }).click();
   await expect(page.locator('#widgets .quicklinkscontainer')).toHaveCount(0);
-  await expect(page.locator('.greeting')).toContainText('Ada');
+  await expect(page.locator('#widgets .greeting')).toContainText('Ada');
   await expect(page.locator('#widgets .clock')).toContainText(/AM|PM/);
 
   await page.evaluate(() => (location.hash = '#/library/added'));

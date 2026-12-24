@@ -2,6 +2,7 @@ import { withDefaults, type GroupMember, type Setup } from '@mue/widget-kit/setu
 import { cn } from 'cn';
 import { Suspense, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 
+import { useOffline } from '@/hooks/use-offline';
 import { useT } from '@/lib/i18n';
 import type { Settings } from '@/lib/settings';
 import { schema } from '@/lib/settings/schema';
@@ -28,6 +29,16 @@ import { VIEWS } from '@/features/widgets/views';
 
 const SCREEN = { width: 1280, height: 800 };
 const TEXT_SIZE = 26;
+
+function usePictureFont(family?: string) {
+  const offline = useOffline();
+
+  useEffect(() => {
+    if (family && !offline) {
+      loadGoogleFont(family, `widgetfont-${family}`);
+    }
+  }, [family, offline]);
+}
 
 const COLUMNS = {
   left: 'left-4 items-start text-left',
@@ -98,11 +109,7 @@ function Piece({ widget, packs, authors }: PieceProps) {
   const inBox = typeof boxed === 'function' ? boxed(settings) : boxed;
   const box = inBox && surface?.custom && surface.background !== 'none';
 
-  useEffect(() => {
-    if (font?.family) {
-      loadGoogleFont(font.family, `widgetfont-${font.family}`);
-    }
-  }, [font?.family]);
+  usePictureFont(font?.family);
 
   return (
     <div
@@ -143,17 +150,12 @@ export function PagePicture({ setup, packs = NO_PACKS, look, label, className }:
 
   const { background, ...app } = look ?? withDefaults(pickLook(schema), setup.look);
   const { photo, plain, filters } = backdropOf(background);
-  const { family } = app.widgetFont;
 
   const widgets = setup.widgets ?? [];
   const authors = membersOf(widgets).some(({ type }) => type === 'quoteInfo');
   const columns = ['left', 'center', 'right'] as const;
 
-  useEffect(() => {
-    if (family) {
-      loadGoogleFont(family, `widgetfont-${family}`);
-    }
-  }, [family]);
+  usePictureFont(app.widgetFont.family);
 
   useLayoutEffect(() => {
     const element = stage.current!;

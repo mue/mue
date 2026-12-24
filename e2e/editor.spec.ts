@@ -64,12 +64,12 @@ test('duplicates and deletes from its menu', async ({ page }) => {
   const panel = panelOf(page);
   const clocks = page.locator('#widgets .clock');
 
-  await panel.getByRole('button', { name: 'More' }).click();
+  await panel.getByRole('button', { name: 'More', exact: true }).click();
   await page.getByRole('menuitem', { name: 'Duplicate' }).click();
   await expect(clocks).toHaveCount(2);
   await expect(panel.getByRole('heading', { name: 'Time 2' })).toBeVisible();
 
-  await panel.getByRole('button', { name: 'More' }).click();
+  await panel.getByRole('button', { name: 'More', exact: true }).click();
   await page.getByRole('menuitem', { name: 'Delete' }).click();
   await expect(clocks).toHaveCount(1);
 });

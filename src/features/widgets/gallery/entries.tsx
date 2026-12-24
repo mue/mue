@@ -14,7 +14,7 @@ export type GalleryEntry = {
   about?: string;
   category: (typeof WIDGET_CATEGORIES)[number];
   picture: ReactNode;
-  author?: string;
+  keywords?: string;
   add: (added: (id: string) => void) => void;
 };
 
@@ -26,7 +26,8 @@ export function useBuiltInEntries(): GalleryEntry[] {
   return choices.map((choice) => ({
     id: choice.id,
     name: choice.name ?? t(choice.title),
-    about: choice.about ? t(choice.about) : choice.description,
+    about: choice.about && t(choice.about),
+    keywords: choice.description,
     category: choice.category,
     picture: <WidgetPicture {...choice} />,
     add: (added) => added(widgetUndo.run(() => add(choice))),

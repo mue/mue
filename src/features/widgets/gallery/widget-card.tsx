@@ -15,7 +15,7 @@ import type { GalleryEntry } from '@/features/widgets/gallery/entries';
 const wholeCard =
   'scale-none! after:absolute after:inset-0 after:rounded-[12px] after:content-[""] focus-visible:ring-1 focus-visible:ring-border focus-visible:after:ring-2 focus-visible:after:ring-ring group-hover/card:bg-primary! group-hover/card:text-primary-foreground group-hover/card:ring-primary';
 
-export function GalleryCard({ name, about, author, picture, add }: GalleryEntry) {
+export function GalleryCard({ name, about, picture, add }: GalleryEntry) {
   const t = useT();
   const shown = useShownWidgets();
 
@@ -56,13 +56,7 @@ export function GalleryCard({ name, about, author, picture, add }: GalleryEntry)
                 </button>
               </span>
             ) : (
-              <>
-                {about && <span className="line-clamp-2">{about}</span>}
-
-                {author && (
-                  <span className="block truncate">{t('marketplace.by', { author })}</span>
-                )}
-              </>
+              about && <span className="line-clamp-2">{about}</span>
             )}
           </div>
         </div>
