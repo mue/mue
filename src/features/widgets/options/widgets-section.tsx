@@ -75,7 +75,11 @@ export function WidgetsSection({
           { value: 'add', label: t('widgets.settings.add') },
         ]}
       >
-        <TabPanel value="page" className="flex flex-col gap-8 pt-6 data-[state=inactive]:hidden">
+        <TabPanel
+          tabIndex={-1}
+          value="page"
+          className="flex flex-col gap-8 pt-6 data-[state=inactive]:hidden"
+        >
           <div className="grid grid-cols-[3fr_2fr] items-start gap-5 max-md:grid-cols-1">
             <PagePreview onOpen={openWidget} />
             <OnPage onOpen={openWidget} />
@@ -85,7 +89,7 @@ export function WidgetsSection({
           <LayoutIdeas />
         </TabPanel>
 
-        <TabPanel value="add" className="pt-6">
+        <TabPanel tabIndex={-1} value="add" className="pt-6">
           <Gallery />
         </TabPanel>
       </Tabs>

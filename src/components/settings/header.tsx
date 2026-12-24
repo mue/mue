@@ -13,6 +13,7 @@ export function Header({ title, description, children }: Props) {
     <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
       <div className="min-w-0">
         <h1
+          tabIndex={-1}
           className={cn(
             'm-0 leading-[1.2] font-bold text-foreground',
             slot

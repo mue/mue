@@ -397,7 +397,7 @@ export function Added() {
             count: countOf(found, type),
           }))}
         >
-          <TabPanel value={current} className="flex flex-col gap-6 pt-6">
+          <TabPanel tabIndex={-1} value={current} className="flex flex-col gap-6 pt-6">
             {controls}
             {results}
           </TabPanel>

@@ -7,6 +7,7 @@ import { useSetting } from '@/lib/settings';
 import { startAgain } from '@/lib/settings/init';
 import { setPlacing, uiStore } from '@/lib/ui';
 
+import { useDeepLink } from '@/app/router';
 import { useMaximised } from '@/features/maximise/use-maximised';
 import { columnOf, inColumn, useShownWidgets } from '@/features/widgets/api/items';
 import { PageMenu } from '@/features/widgets/components/page-menu';
@@ -37,6 +38,7 @@ const SIDE_NAMES = ['left', 'right'] as const;
 export function Widgets() {
   const shown = useShownWidgets();
   const { open: editing, selected } = useEditorRoute();
+  const behindSettings = useDeepLink() !== null;
   const offline = useSetting('app.offlineMode');
   const beneath = useSetting('quoteInfo.beneath');
   const pageLook = usePageLook();
@@ -174,6 +176,7 @@ export function Widgets() {
         id="widgets"
         style={pageLook}
         inert={editing}
+        aria-hidden={behindSettings || undefined}
         className={cn(
           'pointer-events-none',
           maximised && 'invisible **:transition-none!',

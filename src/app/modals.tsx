@@ -1,5 +1,5 @@
 import { Dialog } from 'radix-ui';
-import { Suspense, useEffect, useEffectEvent, useState } from 'react';
+import { Suspense, useEffect, useEffectEvent, useRef, useState } from 'react';
 import { navigate, useHashLocation } from 'wouter/use-hash-location';
 import { useStore } from 'zustand';
 
@@ -34,6 +34,7 @@ export function Modals() {
   const deepLinkData = useDeepLink();
 
   const [mainModal, setMainModal] = useState(false);
+  const opener = useRef<Element | null>(null);
 
   useEffect(() => {
     whenIdle(() => {
@@ -145,15 +146,23 @@ export function Modals() {
             aria-hidden="true"
             data-state={mainModal ? 'open' : 'closed'}
             onClick={closeMain}
-            className="fixed inset-0 z-99 duration-400 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] data-[state=closed]:pointer-events-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0"
+            className="fixed inset-0 z-99 duration-400 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] motion-reduce:animate-none data-[state=closed]:pointer-events-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0"
           />
 
           <Dialog.Content
             id="modal"
             aria-describedby={undefined}
             onOpenAutoFocus={(event) => {
+              opener.current = document.activeElement;
               event.preventDefault();
               (event.currentTarget as HTMLElement).focus();
+            }}
+            onCloseAutoFocus={(event) => {
+              event.preventDefault();
+
+              if (opener.current instanceof HTMLElement) {
+                opener.current.focus({ preventScroll: true });
+              }
             }}
             onInteractOutside={(event) => event.preventDefault()}
             onEscapeKeyDown={(event) => {
@@ -161,7 +170,7 @@ export function Modals() {
                 event.preventDefault();
               }
             }}
-            className="mainModal fixed top-1/2 flex items-start left-1/2 z-99 h-[min(80vh,860px)] w-[min(1120px,90vw)] -translate-1/2 overflow-hidden rounded-[12px] max-md:h-dvh max-md:w-screen max-md:rounded-none [@media(max-height:500px)]:h-dvh bg-background text-glass-foreground shadow-[0_0_20px_rgb(0_0_0/30%)] outline-none select-none duration-400 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] data-[state=closed]:pointer-events-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95"
+            className="mainModal fixed top-1/2 flex items-start left-1/2 z-99 h-[min(80vh,860px)] w-[min(1120px,90vw)] -translate-1/2 overflow-hidden rounded-[12px] max-md:h-dvh max-md:w-screen max-md:rounded-none [@media(max-height:500px)]:h-dvh bg-background text-glass-foreground shadow-[0_0_20px_rgb(0_0_0/30%)] outline-none select-none duration-400 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] motion-reduce:animate-none data-[state=closed]:pointer-events-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95"
           >
             <Dialog.Title className="sr-only">{t('app.tabs.settings')}</Dialog.Title>
 

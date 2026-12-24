@@ -16,6 +16,7 @@ import { parentPath, useDeepLink, type DeepLink } from '@/app/router';
 import { Sidebar } from '@/features/main-modal/components/sidebar';
 import { TabError } from '@/features/main-modal/components/tab-error';
 import { TAB_TYPES } from '@/features/main-modal/tab-config';
+import { useKeptFocus } from '@/features/main-modal/use-kept-focus';
 import { WidgetsSection } from '@/features/settings/section-pages';
 import { SettingsLoader } from '@/features/settings/settings-loader';
 
@@ -63,6 +64,8 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
     shown?.tab === TAB_TYPES.DISCOVER ||
     (shownName === 'about' && shown?.subSection === 'changelog');
   const parent = parentPath(shown) ?? (shown?.tab === TAB_TYPES.DISCOVER ? origin : null);
+
+  const { content, remember } = useKeptFocus(JSON.stringify(shown), slot);
 
   useEffect(() => preloadPages([Settings, Library, Discover]), []);
 
@@ -152,6 +155,8 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
         </div>
 
         <div
+          ref={content}
+          onFocus={remember}
           className={cn(
             'modalTabContent box-border flex min-h-0 min-w-0 flex-1 flex-col overflow-x-hidden',
             framed ? 'overflow-y-hidden' : pageScroll,
