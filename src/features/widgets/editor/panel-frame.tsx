@@ -140,7 +140,11 @@ export function PanelFrame({
         hidden && 'opacity-0',
       )}
     >
-      <div ref={setContent} className="flex flex-col" style={{ maxHeight: place.maxHeight }}>
+      <div
+        ref={setContent}
+        className="flex flex-col"
+        style={{ minHeight: height === null ? undefined : shown, maxHeight: place.maxHeight }}
+      >
         <header className="flex h-11 shrink-0 items-center gap-0.5 border-0 border-b border-solid border-border ps-3 pe-1.5">
           {onBack && (
             <IconButton
@@ -178,7 +182,7 @@ export function PanelFrame({
             ref={body}
             tabIndex={-1}
             onFocus={remember}
-            className="flex min-h-0 flex-col gap-3 overflow-x-hidden overflow-y-auto p-3 outline-none duration-200 animate-in fade-in motion-reduce:animate-none"
+            className="flex min-h-0 flex-1 flex-col gap-3 overflow-x-hidden overflow-y-auto p-3 outline-none duration-200 animate-in fade-in motion-reduce:animate-none"
           >
             {children}
           </div>

@@ -1,6 +1,5 @@
 import { Segmented } from '@mue/ui/segmented';
 import { TabPanel, Tabs } from '@mue/ui/tabs';
-import { cn } from 'cn';
 import {
   CompassIcon,
   Grid3x3Icon,
@@ -18,7 +17,7 @@ import { toast } from 'sonner';
 import { navigate } from 'wouter/use-hash-location';
 import { useStore } from 'zustand';
 
-import { emptyItems, pageTabs } from '@/components/classes';
+import { emptyItems, stickyPageTabs } from '@/components/classes';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { FileUpload } from '@/components/settings/controls/file-upload';
 import { SearchInput } from '@/components/settings/controls/search-input';
@@ -389,7 +388,7 @@ export function Added() {
           label={t('marketplace.library.added')}
           value={current}
           onChange={setFilter}
-          className={cn(pageTabs, 'sticky -top-6 z-2 -mt-6 -ms-8 -me-6 bg-background max-md:-mx-4')}
+          className={stickyPageTabs}
           tabs={(['all', ...present] as const).map((type) => ({
             value: type,
             label: t(`marketplace.categories.${type}`),

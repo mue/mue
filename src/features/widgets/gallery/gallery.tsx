@@ -21,30 +21,25 @@ export function Gallery() {
 
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>('all');
 
-  const title = t('widgets.settings.add');
-
   const entries = [...builtIn, ...library].filter(({ category }) => {
     return filter === 'all' || category === filter;
   });
 
   return (
     <section className="flex flex-col gap-3">
-      <Group
-        title={title}
-        action={
-          <Segmented
-            label={title}
-            value={filter}
-            onChange={setFilter}
-            options={FILTERS.map((value) => ({
-              value,
-              label: t(`widgets.settings.filters.${value}`),
-            }))}
-          />
-        }
-      />
+      <div className="flex">
+        <Segmented
+          label={t('widgets.settings.add')}
+          value={filter}
+          onChange={setFilter}
+          options={FILTERS.map((value) => ({
+            value,
+            label: t(`widgets.settings.filters.${value}`),
+          }))}
+        />
+      </div>
 
-      <ul className="m-0 grid list-none grid-cols-3 max-md:grid-cols-2 gap-3 p-0">
+      <ul className="m-0 grid list-none grid-cols-4 max-md:grid-cols-2 gap-2 p-0">
         {entries.map((entry) => (
           <GalleryCard key={entry.id} {...entry} />
         ))}

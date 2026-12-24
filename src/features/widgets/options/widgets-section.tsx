@@ -1,7 +1,9 @@
+import { TabPanel, Tabs } from '@mue/ui/tabs';
 import { MoveIcon } from 'lucide-react';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { navigate } from 'wouter/use-hash-location';
 
+import { stickyPageTabs } from '@/components/classes';
 import { Header } from '@/components/settings/header';
 import { Button } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
@@ -12,7 +14,10 @@ import { editorPath } from '@/features/widgets/editor/route';
 import { Gallery } from '@/features/widgets/gallery/gallery';
 import { LayoutIdeas } from '@/features/widgets/gallery/layout-ideas';
 import { OnPage } from '@/features/widgets/gallery/on-page';
+import { PagePreview } from '@/features/widgets/gallery/page-preview';
 import { WidgetOptions } from '@/features/widgets/options/widget-options';
+
+type Tab = 'page' | 'add';
 
 export function WidgetsSection({
   currentSubSection,
@@ -21,6 +26,8 @@ export function WidgetsSection({
 }: SectionProps) {
   const t = useT();
   const shown = useShownWidgets();
+
+  const [tab, setTab] = useState<Tab>('page');
 
   const [id, subSection = null] = currentSubSection?.split('/') ?? [];
   const current = shown.find((item) => item.id === id);
@@ -31,6 +38,8 @@ export function WidgetsSection({
       navigate('/settings/widgets', { replace: true });
     }
   }, [missing]);
+
+  const openWidget = (widget: string) => onSubSectionChange(widget, sectionName);
 
   if (current) {
     return (
@@ -54,9 +63,29 @@ export function WidgetsSection({
         />
       </Header>
 
-      <OnPage onOpen={(widget) => onSubSectionChange(widget, sectionName)} />
-      <Gallery />
-      <LayoutIdeas />
+      <Tabs<Tab>
+        label={t('widgets.settings.title')}
+        value={tab}
+        onChange={setTab}
+        className={stickyPageTabs}
+        tabs={[
+          { value: 'page', label: t('widgets.settings.on_page') },
+          { value: 'add', label: t('widgets.settings.add') },
+        ]}
+      >
+        <TabPanel value="page" className="flex flex-col gap-8 pt-6 data-[state=inactive]:hidden">
+          <div className="grid grid-cols-[3fr_2fr] items-start gap-5 max-md:grid-cols-1">
+            <PagePreview onOpen={openWidget} />
+            <OnPage onOpen={openWidget} />
+          </div>
+
+          <LayoutIdeas />
+        </TabPanel>
+
+        <TabPanel value="add" className="pt-6">
+          <Gallery />
+        </TabPanel>
+      </Tabs>
     </>
   );
 }

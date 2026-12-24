@@ -61,7 +61,7 @@ export function PictureStage({ children }: { children: ReactNode }) {
       ref={stage}
       inert
       aria-hidden
-      className="relative isolate h-32 overflow-hidden rounded-[8px] text-center text-[24px] leading-normal text-white [text-shadow:0_0_20px_rgb(0_0_0/30%)] **:animate-none!"
+      className="relative isolate h-24 overflow-hidden rounded-[8px] text-center text-[24px] leading-normal text-white [text-shadow:0_0_20px_rgb(0_0_0/30%)] **:animate-none!"
     >
       <Photo />
 

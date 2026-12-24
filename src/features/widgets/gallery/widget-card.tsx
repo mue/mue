@@ -19,7 +19,7 @@ export function GalleryCard({ name, about, picture, add }: GalleryEntry) {
   const present = shown.some(({ id }) => id === added);
 
   return (
-    <li className="flex min-w-0 flex-col gap-2 rounded-[12px] bg-card p-2 ring-1 ring-border [content-visibility:auto] [contain-intrinsic-size:auto_180px]">
+    <li className="flex min-w-0 flex-col gap-2 rounded-[12px] bg-card p-2 ring-1 ring-border [content-visibility:auto] [contain-intrinsic-size:auto_156px]">
       {picture}
 
       <div className="flex min-h-11 items-center gap-2 ps-1.5">

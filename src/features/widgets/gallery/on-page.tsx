@@ -1,7 +1,6 @@
 import { LayoutDashboardIcon } from 'lucide-react';
 import { useState } from 'react';
 
-import { Group } from '@/components/settings/group';
 import { EmptyState } from '@/components/ui/empty-state';
 import { useT } from '@/lib/i18n';
 
@@ -32,9 +31,7 @@ export function OnPage({ onOpen }: { onOpen: (id: string) => void }) {
   const visible = collapses && !expanded ? items.slice(0, MOST - 1) : items;
 
   return (
-    <section className="flex flex-col gap-2.5">
-      <Group title={t('widgets.settings.on_page')} />
-
+    <>
       {items.length === 0 ? (
         <EmptyState
           icon={<LayoutDashboardIcon />}
@@ -68,6 +65,6 @@ export function OnPage({ onOpen }: { onOpen: (id: string) => void }) {
           )}
         </ul>
       )}
-    </section>
+    </>
   );
 }
