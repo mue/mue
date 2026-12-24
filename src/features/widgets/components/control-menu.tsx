@@ -10,6 +10,7 @@ import { KeyHint } from '@/features/keybinds/key-hint';
 import type { KeybindAction } from '@/features/keybinds/settings';
 import { keepsBrowserMenu, shiftForBrowserMenu } from '@/features/widgets/api/browser-menu';
 import { menuContent, menuEntry, menuSeparator } from '@/features/widgets/components/menu-classes';
+import { MenuTrail } from '@/features/widgets/components/menu-trail';
 import { editorPath } from '@/features/widgets/editor/route';
 import type { ControlId } from '@/features/widgets/settings';
 
@@ -91,6 +92,7 @@ export function ControlMenu({ id, name, settings, setShown, actions, children }:
             usedKeyboard.current = false;
           }}
         >
+          <MenuTrail />
           {actions && (
             <>
               {actions}

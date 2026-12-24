@@ -1,4 +1,5 @@
 import { Field } from '@mue/ui/field';
+import { popStyles } from '@mue/ui/motion';
 import { encodeSetup, shareUrl } from '@mue/widget-kit/link';
 import {
   cleanStyles,
@@ -280,7 +281,7 @@ export function ShareDialog({ widget, onClose }: { widget?: string; onClose: () 
           type="primary"
           disabled={!link}
           onClick={copy}
-          icon={copied ? <CheckIcon /> : <CopyIcon />}
+          icon={copied ? <CheckIcon className={popStyles} /> : <CopyIcon />}
           label={t(copied ? 'setups.share.copied' : 'setups.share.copy')}
         />
       </div>

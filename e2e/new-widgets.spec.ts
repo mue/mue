@@ -123,3 +123,28 @@ test('shows headlines, remembers them and adds a feed', async ({ page }) => {
   await expect(page.locator('#modal').getByText('Local News')).toBeVisible();
   await expect(card).toContainText('Local headline');
 });
+
+test('shows every widget to add at once, and arrow keys follow the grid', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await openWith(page, ready);
+  await page.locator('[data-page]').click({ button: 'right', position: { x: 500, y: 60 } });
+
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowRight');
+
+  const item = (name: string) => page.getByRole('menuitem', { name, exact: true });
+
+  await expect(item('Time')).toBeFocused();
+  await expect(item('More widgets…')).toBeInViewport({ ratio: 1 });
+
+  await page.keyboard.press('ArrowRight');
+  await expect(item('World clock')).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await expect(item('Weather')).toBeFocused();
+  await page.keyboard.press('ArrowLeft');
+  await expect(item('Pomodoro')).toBeFocused();
+
+  await page.keyboard.press('ArrowLeft');
+  await expect(item('Pomodoro')).toHaveCount(0);
+  await expect(item('Add a widget')).toBeFocused();
+});

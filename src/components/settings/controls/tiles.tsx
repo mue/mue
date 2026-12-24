@@ -1,3 +1,4 @@
+import { glideStyles, useGlide } from '@mue/ui/motion';
 import { cn } from 'cn';
 import type { ReactNode } from 'react';
 
@@ -13,6 +14,7 @@ type Props = Omit<ControlProps<string>, 'disabled'> & {
 
 export function Tiles({ label, options, large, ...control }: Props) {
   const [value, select] = useChoice(control);
+  const glide = useGlide();
 
   return (
     <div
@@ -47,13 +49,25 @@ export function Tiles({ label, options, large, ...control }: Props) {
               className={cn(
                 large ? 'h-32 max-md:h-24' : 'h-24',
                 'relative isolate grid place-items-center overflow-hidden rounded-[10px] bg-muted transition-shadow duration-150',
-                selected
-                  ? 'ring-2 ring-brand'
-                  : 'ring-1 ring-border group-hover:ring-2 group-hover:ring-input',
+                'ring-1 ring-border',
+                !selected && 'group-hover:ring-2 group-hover:ring-input',
               )}
             >
               {option.preview}
             </span>
+
+            {selected && (
+              <span
+                ref={glide}
+                data-glide
+                aria-hidden
+                className={cn(
+                  glideStyles,
+                  large ? 'h-32 max-md:h-24' : 'h-24',
+                  'inset-x-0 top-0 rounded-[10px] ring-2 ring-brand',
+                )}
+              />
+            )}
 
             <span
               className={cn(

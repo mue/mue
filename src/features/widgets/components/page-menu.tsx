@@ -1,16 +1,12 @@
-import { cn } from 'cn';
 import {
-  ChevronRightIcon,
   KeyboardIcon,
   LayoutDashboardIcon,
-  LayoutGridIcon,
-  PlusIcon,
   SettingsIcon,
   Share2Icon,
   Undo2Icon,
 } from 'lucide-react';
 import { ContextMenu } from 'radix-ui';
-import { createElement, Fragment, type ReactElement } from 'react';
+import type { ReactElement } from 'react';
 import { navigate } from 'wouter/use-hash-location';
 import { useStore } from 'zustand';
 
@@ -18,17 +14,18 @@ import { useT } from '@/lib/i18n';
 import { settingsStore, useSetting } from '@/lib/settings';
 import { setKeybindHelp, setSetupDialog } from '@/lib/ui';
 
-import { NamedIcon } from '@/features/custom/components/recipe-icon';
 import { KeyHint } from '@/features/keybinds/key-hint';
 import { shiftForBrowserMenu } from '@/features/widgets/api/browser-menu';
 import { findWidget } from '@/features/widgets/api/items';
+import { AddMenu } from '@/features/widgets/components/add-menu';
 import { menuContent, menuEntry, menuSeparator } from '@/features/widgets/components/menu-classes';
+import { MenuTrail } from '@/features/widgets/components/menu-trail';
 import { WIDGETS, type WidgetType } from '@/features/widgets/definitions';
 import { findSpace } from '@/features/widgets/editor/push';
 import { editorPath } from '@/features/widgets/editor/route';
 import { widgetUndo } from '@/features/widgets/editor/undo';
 import { useWidgetActions } from '@/features/widgets/hooks';
-import { useWidgetChoices, type WidgetChoice } from '@/features/widgets/widget-types';
+import type { WidgetChoice } from '@/features/widgets/widget-types';
 
 const startsEmpty = (id: string, type: WidgetType) => {
   const settings = findWidget(id)?.settings ?? settingsStore.getState()[type];
@@ -41,7 +38,6 @@ type Props = { onAdd?: (id: string) => void; children?: ReactElement };
 export function PageMenu({ onAdd, children }: Props) {
   const t = useT();
   const { add } = useWidgetActions();
-  const groups = useWidgetChoices();
   const keybinds = useSetting('keybinds.enabled');
   const canUndo = useStore(widgetUndo.steps, ({ recent }) => recent > 0);
 
@@ -75,46 +71,8 @@ export function PageMenu({ onAdd, children }: Props) {
 
       <ContextMenu.Portal>
         <ContextMenu.Content className={menuContent}>
-          <ContextMenu.Sub>
-            <ContextMenu.SubTrigger className={cn(menuEntry, 'data-[state=open]:bg-secondary')}>
-              <PlusIcon />
-              {t('widgets.settings.add')}
-              <ChevronRightIcon className="ms-auto text-muted-foreground rtl:rotate-180" />
-            </ContextMenu.SubTrigger>
-
-            <ContextMenu.Portal>
-              <ContextMenu.SubContent className={menuContent} collisionPadding={8}>
-                {groups.map(({ category, choices }, index) => (
-                  <Fragment key={category}>
-                    {index > 0 && <ContextMenu.Separator className={menuSeparator} />}
-
-                    {choices.map((choice) => (
-                      <ContextMenu.Item
-                        key={choice.id}
-                        className={menuEntry}
-                        onSelect={() => addToPage(choice)}
-                      >
-                        {choice.recipe ? (
-                          <NamedIcon name={choice.recipeIcon} />
-                        ) : (
-                          createElement(choice.icon)
-                        )}
-                        {choice.name ?? t(choice.title)}
-                      </ContextMenu.Item>
-                    ))}
-                  </Fragment>
-                ))}
-
-                <ContextMenu.Item
-                  className={menuEntry}
-                  onSelect={() => navigate('/settings/widgets/add')}
-                >
-                  <LayoutGridIcon />
-                  {t('widgets.settings.more')}
-                </ContextMenu.Item>
-              </ContextMenu.SubContent>
-            </ContextMenu.Portal>
-          </ContextMenu.Sub>
+          <MenuTrail />
+          <AddMenu onAdd={addToPage} />
 
           {!children && (
             <ContextMenu.Item className={menuEntry} onSelect={() => navigate(editorPath())}>

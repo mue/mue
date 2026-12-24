@@ -1,3 +1,4 @@
+import { glideStyles, popStyles, useGlide } from '@mue/ui/motion';
 import { TabCount } from '@mue/ui/tabs';
 import { cn } from 'cn';
 import { navigate } from 'wouter/use-hash-location';
@@ -11,6 +12,7 @@ import { postEvent } from '@/features/stats/api/stats';
 
 export function Sidebar({ current }: { current: string }) {
   const t = useT();
+  const glide = useGlide();
   const installed = useLibrary((library) => library.installed.length);
 
   const waiting = useWaitingUpdates();
@@ -26,7 +28,7 @@ export function Sidebar({ current }: { current: string }) {
   return (
     <nav
       aria-label={t('app.tabs.settings')}
-      className="modalSidebar box-border flex h-full w-[200px] shrink-0 flex-col gap-6 overflow-x-hidden overflow-y-auto border-0 border-e border-solid border-border p-3 max-md:h-auto max-md:w-full max-md:flex-row max-md:justify-around max-md:gap-0 max-md:border-e-0 max-md:border-t max-md:px-2 max-md:py-1.5"
+      className="modalSidebar isolate box-border flex h-full w-[200px] shrink-0 flex-col gap-6 overflow-x-hidden overflow-y-auto border-0 border-e border-solid border-border p-3 max-md:h-auto max-md:w-full max-md:flex-row max-md:justify-around max-md:gap-0 max-md:border-e-0 max-md:border-t max-md:px-2 max-md:py-1.5"
     >
       {SIDEBAR_GROUPS.map((items, index) => (
         <div
@@ -47,12 +49,19 @@ export function Sidebar({ current }: { current: string }) {
                 aria-current={active ? 'page' : undefined}
                 onClick={() => open(name, path)}
                 className={cn(
-                  'box-border flex h-9 w-full shrink-0 max-md:h-10 max-md:max-w-10 max-md:min-w-0 max-md:shrink max-md:justify-center max-md:px-0 cursor-pointer items-center gap-3 rounded-[8px] border-0 px-2.5 text-start text-[14px] font-medium transition-colors duration-150 [font-family:inherit] focus-visible:ring-2 focus-visible:ring-ring',
-                  active
-                    ? 'bg-secondary text-foreground'
-                    : 'bg-transparent text-muted-foreground hover:text-foreground',
+                  'relative box-border flex h-9 w-full shrink-0 max-md:h-10 max-md:max-w-10 max-md:min-w-0 max-md:shrink max-md:justify-center max-md:px-0 cursor-pointer items-center gap-3 rounded-[8px] border-0 bg-transparent px-2.5 text-start text-[14px] font-medium transition-colors duration-150 [font-family:inherit] focus-visible:ring-2 focus-visible:ring-ring',
+                  active ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
                 )}
               >
+                {active && (
+                  <span
+                    ref={glide}
+                    data-glide
+                    aria-hidden
+                    className={cn(glideStyles, 'inset-0 -z-1 rounded-[8px] bg-secondary')}
+                  />
+                )}
+
                 <Icon className={cn('shrink-0 text-[17px]', active && 'text-brand-ink')} />
                 <span className="min-w-0 flex-1 truncate max-md:sr-only">{t(label)}</span>
 
@@ -60,12 +69,12 @@ export function Sidebar({ current }: { current: string }) {
                   <span
                     role="img"
                     aria-label={t('marketplace.library.waiting.title', { count: waiting })}
-                    className="size-2 shrink-0 rounded-full bg-brand"
+                    className={cn(popStyles, 'size-2 shrink-0 rounded-full bg-brand')}
                   />
                 )}
 
                 {name === 'library' && installed > 0 && (
-                  <span aria-hidden className="max-md:hidden">
+                  <span key={installed} aria-hidden className={cn(popStyles, 'max-md:hidden')}>
                     <TabCount>{installed}</TabCount>
                   </span>
                 )}

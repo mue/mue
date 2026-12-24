@@ -1,3 +1,5 @@
+import { popStyles } from '@mue/ui/motion';
+import { cn } from 'cn';
 import { DownloadIcon, EyeOffIcon, ShareIcon, StarIcon } from 'lucide-react';
 
 import { glassAction } from '@/components/classes';
@@ -59,7 +61,11 @@ export function Actions({ info, onShare }: { info: Info; onShare: () => void }) 
             aria-label={favourite.label}
             onClick={favourite.toggle}
           >
-            <StarIcon fill={favourite.favourited ? 'currentColor' : 'none'} />
+            <StarIcon
+              key={String(favourite.favourited)}
+              fill={favourite.favourited ? 'currentColor' : 'none'}
+              className={cn(favourite.favourited && popStyles)}
+            />
           </button>
         </Hint>
       )}

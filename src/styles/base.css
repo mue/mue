@@ -154,6 +154,7 @@ a:not([class*='focus-visible:ring']):focus-visible {
 
   #backgroundFilterOverlay,
   [role='dialog'],
+  [data-glide],
   button,
   svg,
   input[type='text'],

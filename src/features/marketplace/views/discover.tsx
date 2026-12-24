@@ -1,4 +1,5 @@
-import { tabStateStyles, tabStyles } from '@mue/ui/tabs';
+import { useGlide } from '@mue/ui/motion';
+import { TabLine, tabStateStyles, tabStyles } from '@mue/ui/tabs';
 import { cn } from 'cn';
 import { PlusIcon, WifiOffIcon } from 'lucide-react';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
@@ -392,6 +393,7 @@ function DiscoverContent({ category, deepLinkData, onTitleChange }: ContentProps
 
 function Discover({ deepLinkData }: Pick<ContentProps, 'deepLinkData'>) {
   const t = useT();
+  const glide = useGlide();
   const [title, setTitle] = useState('');
 
   const category = sections.find(({ name }) => name === deepLinkData?.category)?.name ?? 'all';
@@ -434,6 +436,7 @@ function Discover({ deepLinkData }: Pick<ContentProps, 'deepLinkData'>) {
               className={cn(tabStyles, tabStateStyles(active))}
             >
               {t(label)}
+              {active && <TabLine glide={glide} />}
             </button>
           );
         })}

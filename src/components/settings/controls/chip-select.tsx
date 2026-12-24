@@ -1,3 +1,4 @@
+import { popStyles } from '@mue/ui/motion';
 import { cn } from 'cn';
 import { CheckIcon, XIcon } from 'lucide-react';
 import { useState } from 'react';
@@ -80,7 +81,7 @@ export function ChipSelect({ label, options, value, onChange }: Props) {
                     active ? 'border-brand bg-brand text-primary-foreground' : 'border-input',
                   )}
                 >
-                  {active && <CheckIcon />}
+                  {active && <CheckIcon className={popStyles} />}
                 </span>
 
                 <span className="flex-1 first-letter:uppercase">

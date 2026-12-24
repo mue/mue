@@ -10,6 +10,7 @@ import {
   menuEntry,
   menuSeparator,
 } from '@/features/widgets/components/menu-classes';
+import { MenuTrail } from '@/features/widgets/components/menu-trail';
 
 type Props = { onDuplicate: () => void; onShare?: () => void; onDelete: () => void };
 
@@ -27,6 +28,7 @@ export function PanelMenu({ onDuplicate, onShare, onDelete }: Props) {
 
       <DropdownMenu.Portal>
         <DropdownMenu.Content align="end" sideOffset={6} className={cn(dropdownContent, 'z-110')}>
+          <MenuTrail />
           <DropdownMenu.Item className={menuEntry} onSelect={onDuplicate}>
             <CopyPlusIcon />
             {t('widgets.settings.duplicate')}

@@ -11,6 +11,7 @@ import { setSetupDialog, uiStore } from '@/lib/ui';
 import { shiftForBrowserMenu } from '@/features/widgets/api/browser-menu';
 import { findWidget } from '@/features/widgets/api/items';
 import { menuContent, menuEntry, menuSeparator } from '@/features/widgets/components/menu-classes';
+import { MenuTrail } from '@/features/widgets/components/menu-trail';
 import { isButton } from '@/features/widgets/definitions';
 import { editorPath, isEditorPath } from '@/features/widgets/editor/route';
 import { widgetUndo } from '@/features/widgets/editor/undo';
@@ -58,6 +59,7 @@ export function WidgetMenu({ id, onEdit, actions, children }: Props) {
           }}
           onCloseAutoFocus={keepFocus}
         >
+          <MenuTrail />
           {actions}
 
           {onEdit && (

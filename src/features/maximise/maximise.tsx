@@ -1,3 +1,4 @@
+import { cn } from 'cn';
 import { MaximizeIcon } from 'lucide-react';
 import { useStore } from 'zustand';
 
@@ -6,7 +7,7 @@ import { useSetting } from '@/lib/settings';
 import { setMaximised, uiStore } from '@/lib/ui';
 
 import { postEvent } from '@/features/stats/api/stats';
-import { ButtonWidget } from '@/features/widgets/components/button-widget';
+import { ButtonWidget, buttonIcon } from '@/features/widgets/components/button-widget';
 
 export function Maximise() {
   const t = useT();
@@ -33,7 +34,7 @@ export function Maximise() {
       hover={hover && !maximised}
       onClick={toggle}
     >
-      <MaximizeIcon className="topicons" />
+      <MaximizeIcon className={cn(buttonIcon, 'group-hover/button:scale-115')} />
     </ButtonWidget>
   );
 }

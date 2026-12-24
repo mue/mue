@@ -1,3 +1,5 @@
+import { popStyles } from '@mue/ui/motion';
+import { cn } from 'cn';
 import { CheckIcon, PlusIcon } from 'lucide-react';
 import { useState } from 'react';
 import { navigate } from 'wouter/use-hash-location';
@@ -32,7 +34,7 @@ export function GalleryCard({ name, about, author, picture, add }: GalleryEntry)
             {present ? (
               <span className="flex flex-wrap items-center gap-x-2">
                 <span className="flex items-center gap-1 text-foreground">
-                  <CheckIcon aria-hidden className="text-brand-ink" />
+                  <CheckIcon aria-hidden className={cn(popStyles, 'text-brand-ink')} />
                   {t('widgets.settings.added')}
                 </span>
 
