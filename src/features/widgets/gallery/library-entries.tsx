@@ -5,10 +5,11 @@ import { getSetting } from '@/lib/settings';
 import { packId, packName, useInstalled } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { addWidgets } from '@/features/setups/api/add-widgets';
+import { completeSettings, typeOf } from '@/features/setups/api/apply';
 import { setupDefinitions } from '@/features/setups/api/definitions';
-import { SetupPreview } from '@/features/setups/components/setup-preview';
 import { widgetUndo } from '@/features/widgets/editor/undo';
 import type { GalleryEntry } from '@/features/widgets/gallery/entries';
+import { SamplePicture } from '@/features/widgets/gallery/widget-picture';
 
 const widgetIds = () => getSetting('widgets.items').map(({ id }) => id);
 
@@ -26,7 +27,9 @@ function entryFor(item: MarketplaceItem & { items?: unknown }): GalleryEntry[] {
 
   const { items } = readItems(item.items, setupDefinitions);
 
-  if (!items.length) {
+  const [first] = items;
+
+  if (!first) {
     return [];
   }
 
@@ -38,7 +41,7 @@ function entryFor(item: MarketplaceItem & { items?: unknown }): GalleryEntry[] {
       name,
       about: item.description ?? '',
       category: 'custom',
-      picture: <SetupPreview setup={{ v: 1, widgets: items }} label={name} className="h-32" />,
+      picture: <SamplePicture type={typeOf(first)} settings={completeSettings(first)} />,
       add: () => addToPage(items),
     },
   ];
