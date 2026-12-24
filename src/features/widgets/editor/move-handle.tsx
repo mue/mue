@@ -1,0 +1,261 @@
+import { cn } from 'cn';
+import { MoveIcon } from 'lucide-react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { navigate } from 'wouter/use-hash-location';
+
+import { useT } from '@/lib/i18n';
+import { settingsStore } from '@/lib/settings';
+
+import { pillLift, type Rect } from '@/features/widgets/api/geometry';
+import { isShownAsButton, useShownWidgets } from '@/features/widgets/api/items';
+import { isButton } from '@/features/widgets/definitions';
+import { measureWidget, screenSize, widgetElement } from '@/features/widgets/editor/measure';
+import { MoveGuides } from '@/features/widgets/editor/move-guides';
+import { editorPath } from '@/features/widgets/editor/route';
+import { textTop } from '@/features/widgets/editor/text-top';
+import { useMove } from '@/features/widgets/editor/use-move';
+import type { WidgetItem, WidgetType } from '@/features/widgets/settings';
+import { useWidgetNames } from '@/features/widgets/widget-types';
+
+const SHOW_DELAY = 350;
+const SWITCH_DELAY = 120;
+const REST_RADIUS = 12;
+const BUTTON_SHOW_DELAY = 450;
+const FADE = 200;
+const HIDE_DELAY = 250;
+const IFRAME_HIDE_DELAY = 1500;
+
+const ABOVE = 16;
+const INSIDE = 28;
+const HALF_HEIGHT = 11;
+const ABOVE_TEXT = 28;
+
+const PLAIN_TEXT = new Set<WidgetType>([
+  'countdown',
+  'custom',
+  'date',
+  'greeting',
+  'message',
+  'quote',
+  'time',
+]);
+
+type Target = { id: string; rect: Rect; lift: number; button: boolean };
+
+const isSmallButton = (item: WidgetItem) => {
+  return isButton(item.type) || isShownAsButton(settingsStore.getState(), item);
+};
+
+const isPlainText = ({ id, type }: WidgetItem) => {
+  return PLAIN_TEXT.has(type) && !widgetElement(id)?.firstElementChild?.matches('.glass');
+};
+
+function liftOf(item: WidgetItem, rect: Rect) {
+  if (isSmallButton(item)) {
+    const popup = document.querySelector<HTMLElement>(
+      `[data-links-popup='${CSS.escape(item.id)}']`,
+    );
+
+    return pillLift(rect, screenSize(), popup && (popup.dataset.side === 'top' ? 'top' : 'bottom'));
+  }
+
+  if (!isPlainText(item)) {
+    return HALF_HEIGHT;
+  }
+
+  const element = widgetElement(item.id);
+  const top = (element && textTop(element)) ?? rect.y;
+
+  return ABOVE_TEXT - (top - rect.y);
+}
+
+export default function MoveHandle() {
+  const t = useT();
+  const shown = useShownWidgets();
+  const nameOf = useWidgetNames();
+
+  const [target, setTarget] = useState<Target | null>(null);
+  const [leaving, setLeaving] = useState(false);
+
+  const handle = useRef<HTMLButtonElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const waitingFor = useRef<string | null>(null);
+  const restingAt = useRef({ x: 0, y: 0 });
+
+  const { drag, startMove } = useMove({ onClick: (id) => navigate(editorPath(id)) });
+
+  const item = shown.find(({ id }) => id === target?.id);
+  const rect = drag?.rect ?? target?.rect;
+
+  const targetAt = (x: number, y: number): Target | null => {
+    const near = shown.flatMap((widget) => {
+      const { id } = widget;
+      const box = measureWidget(id);
+      const whole = isPlainText(widget) || isSmallButton(widget);
+      const reach = !box ? 0 : whole ? box.height : Math.min(INSIDE, box.height / 2);
+
+      const inside =
+        box?.width &&
+        x >= box.x &&
+        x <= box.x + box.width &&
+        y >= box.y - ABOVE &&
+        y <= box.y + reach;
+
+      return inside ? [{ widget, rect: box }] : [];
+    });
+
+    const [closest] = near.toSorted((a, b) => Math.abs(y - a.rect.y) - Math.abs(y - b.rect.y));
+
+    if (!closest) {
+      return null;
+    }
+
+    const { widget, rect: box } = closest;
+
+    return { id: widget.id, rect: box, lift: liftOf(widget, box), button: isSmallButton(widget) };
+  };
+
+  const schedule = (next: Target | null, delay: number) => {
+    const id = next?.id ?? '';
+
+    if (waitingFor.current === id) {
+      return;
+    }
+
+    clearTimeout(timer.current);
+    waitingFor.current = id;
+
+    timer.current = setTimeout(() => {
+      waitingFor.current = null;
+
+      if (next) {
+        setTarget(next);
+        setLeaving(false);
+        return;
+      }
+
+      setLeaving(true);
+      timer.current = setTimeout(() => setTarget(null), FADE);
+    }, delay);
+  };
+
+  const stay = () => {
+    clearTimeout(timer.current);
+    waitingFor.current = null;
+    setLeaving(false);
+  };
+
+  const track = useEffectEvent((event: PointerEvent) => {
+    const { target: element, clientX, clientY, buttons, pointerType } = event;
+
+    if (drag || pointerType === 'touch' || !(element instanceof Element)) {
+      return;
+    }
+
+    if (handle.current?.contains(element)) {
+      stay();
+      return;
+    }
+
+    const onPage = buttons === 0 && element.closest('#widgets, [data-page]');
+    const next = onPage ? targetAt(clientX, clientY) : null;
+
+    if (element.tagName === 'IFRAME') {
+      schedule(null, IFRAME_HIDE_DELAY);
+    } else if (next && next.id === target?.id) {
+      stay();
+    } else if (next) {
+      const { x, y } = restingAt.current;
+
+      if (!target && Math.hypot(clientX - x, clientY - y) > REST_RADIUS) {
+        restingAt.current = { x: clientX, y: clientY };
+        waitingFor.current = null;
+      }
+
+      schedule(next, target ? SWITCH_DELAY : next.button ? BUTTON_SHOW_DELAY : SHOW_DELAY);
+    } else if (target) {
+      if (!leaving || waitingFor.current) {
+        schedule(null, leaving ? 0 : HIDE_DELAY);
+      }
+    } else {
+      clearTimeout(timer.current);
+      waitingFor.current = null;
+    }
+  });
+
+  const press = useEffectEvent(({ target: element }: PointerEvent) => {
+    if (!drag && !target && !handle.current?.contains(element as Node)) {
+      clearTimeout(timer.current);
+      waitingFor.current = null;
+    }
+  });
+
+  const hide = useEffectEvent(() => {
+    if (!drag && target && !leaving) {
+      schedule(null, HIDE_DELAY);
+    }
+  });
+
+  useEffect(() => {
+    const listeners = new AbortController();
+    const options = { signal: listeners.signal, passive: true };
+    const onMove = (event: PointerEvent) => track(event);
+    const onPress = (event: PointerEvent) => press(event);
+    const onLeave = () => hide();
+
+    document.addEventListener('pointermove', onMove, options);
+    document.addEventListener('pointerover', onMove, options);
+    document.addEventListener('pointerdown', onPress, options);
+    document.documentElement.addEventListener('pointerleave', onLeave, options);
+
+    return () => {
+      listeners.abort();
+      clearTimeout(timer.current);
+    };
+  }, []);
+
+  if (!item || !rect) {
+    return null;
+  }
+
+  const lift = target?.lift ?? HALF_HEIGHT;
+
+  return createPortal(
+    <div
+      className={cn(
+        'fixed inset-0 z-40 overflow-hidden select-none',
+        drag ? 'cursor-grabbing' : 'pointer-events-none',
+      )}
+    >
+      <MoveGuides guides={drag?.guides ?? []} slot={drag?.slot} />
+
+      <div
+        className="absolute top-0 left-0"
+        style={{
+          translate: `calc(${rect.x + rect.width / 2}px - 50%) ${Math.max(4, rect.y - lift)}px`,
+        }}
+      >
+        <button
+          key={item.id}
+          ref={handle}
+          type="button"
+          tabIndex={-1}
+          aria-label={t('widgets.editor.move', { name: nameOf(item.id) })}
+          onMouseDown={(event) => event.preventDefault()}
+          onPointerDown={(event) => startMove(event, { id: item.id, item })}
+          onLostPointerCapture={() => schedule(null, 0)}
+          className={cn(
+            'pointer-events-auto relative grid h-[22px] w-11 touch-none place-items-center rounded-full border-0 bg-white p-0 text-[13px] text-neutral-900 shadow-[0_2px_8px_rgb(0_0_0/30%),0_0_0_1px_rgb(0_0_0/8%)] transition-[opacity,scale,translate] duration-250 ease-out starting:translate-y-1 starting:scale-75 starting:opacity-0 before:absolute before:-inset-2 before:content-[""] motion-reduce:transition-none',
+            isSmallButton(item) && 'before:-inset-y-1',
+            drag ? 'cursor-grabbing' : 'cursor-grab',
+            leaving && !drag && 'pointer-events-none translate-y-1 scale-75 opacity-0 duration-200',
+          )}
+        >
+          <MoveIcon aria-hidden />
+        </button>
+      </div>
+    </div>,
+    document.body,
+  );
+}

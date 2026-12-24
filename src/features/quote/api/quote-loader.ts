@@ -1,0 +1,201 @@
+import { isDue } from '@/lib/frequency-manager';
+import { getLanguage } from '@/lib/i18n';
+import { getSetting } from '@/lib/settings';
+
+import { getLibrary, isPackActive, isPackEnabled, packId } from '@/features/marketplace/library';
+import { fetchAuthorFromWikidata } from '@/features/quote/api/wikidata-author-fetcher';
+import offlineQuotes from '@/features/quote/offline-quotes.json';
+import type { CustomQuote } from '@/features/quote/settings';
+import { quoteSlot, quoteState, setQuoteSlot } from '@/features/quote/state';
+
+export type AuthorData = {
+  authorimg: string | null;
+  authorimglicense: string | null;
+  authorOccupation: string | null;
+  authorDescription: string | null;
+  authorlink: string | null;
+};
+
+export type QuoteData = Partial<AuthorData> & {
+  quote?: string;
+  author?: string;
+  realAuthor?: string | null;
+  packName?: string | null;
+  packId?: string | null;
+  fallbackauthorimg?: string;
+  needsAuthorData?: boolean;
+  noQuote?: boolean;
+};
+
+type PackQuote = { quote: string; author?: string; noAuthorImg?: boolean };
+
+const RECENT_LIMIT = 20;
+
+const noAuthor: AuthorData = {
+  authorimg: null,
+  authorimglicense: null,
+  authorOccupation: null,
+  authorDescription: null,
+  authorlink: null,
+};
+
+const random = <T>(items: T[]) => items[Math.floor(Math.random() * items.length)]!;
+
+function pickFresh<T extends { quote?: string }>(items: T[]) {
+  const { recent } = quoteState.getState();
+  const fresh = items.filter((item) => !recent.includes(item.quote ?? ''));
+  const selected = random(fresh.length ? fresh : items);
+
+  quoteState.setState((state) => ({
+    recent: [selected.quote ?? '', ...state.recent.filter((item) => item !== selected.quote)].slice(
+      0,
+      RECENT_LIMIT,
+    ),
+  }));
+
+  return selected;
+}
+
+function offlineQuote(): QuoteData {
+  const { quote, author } = random(offlineQuotes);
+
+  return { quote: `"${quote}"`, author, needsAuthorData: false };
+}
+
+export async function getAuthorData(author: string): Promise<AuthorData> {
+  if (!author || author === 'Unknown') {
+    return noAuthor;
+  }
+
+  const result = await fetchAuthorFromWikidata(author, getLanguage().split('-')[0]);
+
+  if (!result) {
+    return noAuthor;
+  }
+
+  return {
+    authorimg: result.imageUrl || null,
+    authorimglicense: result.imageLicense || null,
+    authorOccupation: result.occupation || null,
+    authorDescription: result.description || null,
+    authorlink: result.wikipediaLink || null,
+  };
+}
+
+export function withAuthor(quote: QuoteData, author: AuthorData | undefined): QuoteData {
+  if (!author) {
+    return { ...quote, authorimg: quote.authorimg ?? quote.fallbackauthorimg ?? null };
+  }
+
+  if (author.authorimg || !quote.fallbackauthorimg) {
+    return { ...quote, ...author };
+  }
+
+  return { ...quote, ...author, authorimg: quote.fallbackauthorimg, authorimglicense: null };
+}
+
+export const quoteText = ({ quote, author }: QuoteData) => `${quote} - ${author}`;
+
+const toCustomQuote = ({ quote, author }: CustomQuote): QuoteData => ({
+  quote: `"${quote}"`,
+  author: author || 'Unknown',
+  needsAuthorData: true,
+});
+
+export function selectQuote(scope: string | null = null): QuoteData {
+  if (getSetting('quote.type', scope) === 'custom') {
+    const valid = getSetting('quote.custom', scope).filter((quote) => quote.quote.trim() !== '');
+
+    if (!valid.length) {
+      return { noQuote: true };
+    }
+
+    return toCustomQuote(pickFresh(valid));
+  }
+
+  if (getSetting('app.offlineMode')) {
+    return offlineQuote();
+  }
+
+  const packs = getLibrary().installed.filter(
+    (item) => item.type === 'quotes' && isPackEnabled(item),
+  );
+
+  const { waitingPack } = quoteState.getState();
+  const waiting = packs.filter((item) => item.quotes?.length && packId(item) === waitingPack?.id);
+
+  const pool = (waiting.length ? waiting : packs).flatMap((item) =>
+    ((item.quotes ?? []) as PackQuote[]).map((quote) => ({
+      ...quote,
+      fallbackauthorimg: item.icon_url,
+      packName: item.display_name || item.name,
+      packId: item.id ?? null,
+      noAuthorImg: item.noAuthorImg || quote.noAuthorImg,
+    })),
+  );
+
+  if (!pool.length) {
+    return offlineQuote();
+  }
+
+  const data = pickFresh(pool);
+  const hasAuthor = Boolean(data.author?.trim());
+
+  return {
+    quote: `"${data.quote}"`,
+    author: hasAuthor ? data.author : data.packName,
+    realAuthor: hasAuthor ? data.author : null,
+    fallbackauthorimg: data.fallbackauthorimg,
+    packName: data.packName,
+    packId: data.packId,
+    needsAuthorData: hasAuthor && !data.noAuthorImg,
+  };
+}
+
+export function loadQuote(scope: string | null = null) {
+  const quote = quoteSlot(quoteState.getState(), scope).favourite ?? selectQuote(scope);
+
+  setQuoteSlot(scope, { current: quote, startTime: Date.now() });
+
+  if (getSetting('quote.type', scope) === 'quote_pack') {
+    quoteState.setState({ waitingPack: null });
+  }
+
+  return quote;
+}
+
+export function editShownQuote(scope: string | null, previous: CustomQuote, next: CustomQuote) {
+  const { current, favourite } = quoteSlot(quoteState.getState(), scope);
+
+  if (favourite) {
+    return;
+  }
+
+  const shown = toCustomQuote(previous);
+
+  if (current?.quote !== shown.quote || current?.author !== shown.author) {
+    if (current?.noQuote) {
+      loadQuote(scope);
+    }
+
+    return;
+  }
+
+  if (next.quote.trim()) {
+    setQuoteSlot(scope, { current: toCustomQuote(next) });
+  } else {
+    loadQuote(scope);
+  }
+}
+
+export function shouldReplaceQuoteOnOpen(scope: string | null = null) {
+  const state = quoteState.getState();
+  const { current, startTime } = quoteSlot(state, scope);
+
+  return (
+    !current ||
+    isDue(getSetting('quote.frequency', scope), startTime) ||
+    (state.waitingPack !== null && getSetting('quote.type', scope) === 'quote_pack') ||
+    Boolean(current.packId && !isPackActive(current.packId))
+  );
+}

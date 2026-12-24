@@ -1,0 +1,39 @@
+import { recipeDefinition } from '@mue/widget-kit/recipe';
+import type { Definitions, WidgetDefinition } from '@mue/widget-kit/setup';
+
+import { schema } from '@/lib/settings/schema';
+
+import { findRecipePack } from '@/features/custom/api/packs';
+import { recipeOf } from '@/features/custom/api/recipe';
+import { customSettings } from '@/features/custom/settings';
+import { pickLook } from '@/features/setups/api/look';
+import { WIDGET_TYPES, WIDGETS, type WidgetType } from '@/features/widgets/definitions';
+
+const definitionOf = (type: WidgetType): WidgetDefinition => {
+  const { defaults, sharing, choices, lists } = WIDGETS[type];
+
+  return { defaults, sharing, choices, lists };
+};
+
+function customDefinition({ recipe }: Record<string, unknown>): WidgetDefinition {
+  const known = recipeDefinition(recipeOf(findRecipePack(recipe)));
+  const { name, card, zoom } = customSettings;
+
+  return {
+    ...known,
+    defaults: { ...known.defaults, name, card, zoom },
+    sharing: { ...known.sharing, name: 'content', card: 'look', zoom: 'look' },
+    choices: { ...known.choices, card: ['auto', 'glass', 'plain'] },
+  };
+}
+
+const { photo } = schema.widgets.controls;
+
+export const setupDefinitions: Definitions = {
+  look: pickLook(schema),
+  controls: { photo: [photo.anchor, photo.x, photo.y] },
+  widgets: {
+    ...Object.fromEntries(WIDGET_TYPES.map((type) => [type, definitionOf(type)])),
+    custom: customDefinition,
+  },
+};

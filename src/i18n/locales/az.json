@@ -1,729 +1,557 @@
 {
-  "tabname": "Yeni Vərəq",
-  "widgets": {
-    "greeting": {
-      "morning": "Sabahınız Xeyir",
-      "afternoon": "Günortanız Xeyir",
-      "evening": "Axşamınız Xeyir",
-      "christmas": "Milad Bayramınız Mübarək",
-      "newyear": "Yeni İliniz Mübarək",
-      "halloween": "Xellouin Bayramınız Mübarək",
-      "birthday": "Ad Gününüz Mübarək"
+  "app": {
+    "loading": "Yüklənir...",
+    "tab_error": {
+      "message": "Mue-nun bu komponentini yükləmək alınmadı",
+      "refresh": "Yenilə",
+      "report": "Xətanı Bildir",
+      "sent": "Göndərildi!",
+      "title": "Xəta"
     },
-    "background": {
-      "credit": "Fotoşəkil müəllifi",
-      "unsplash": "Unsplash-da",
-      "information": "Məlumat",
-      "download": "Yüklə",
-      "downloads": "Yükləmələr",
-      "views": "Baxışlar",
-      "likes": "Bəyənmələr",
-      "location": "Yer",
-      "camera": "Kamera",
-      "resolution": "Həllolma",
-      "source": "Mənbə",
-      "category": "Kateqoriya",
-      "exclude": "Bir daha göstərmə",
-      "exclude_confirm": "Bu şəkli bir daha görmək istədiyinizə əminsiniz?\nQeyd: əgər \"{category}\" şəkillərini bəyənmirsinizsə, fon mənbə parametrlərində kateqoriyanı seçməyə bilərsiniz.",
-      "confirm": "Təsdiq et"
-    },
-    "search": "Axtar",
-    "quicklinks": {
-      "new": "Yeni Keçid",
-      "edit": "Keçidi Redaktə et",
-      "name": "Ad",
-      "url": "URL",
-      "icon": "İkon (istəyə bağlı)",
-      "add": "Əlavə et",
-      "name_error": "Ad göstərilməlidir",
-      "url_error": "URL göstərilməlidir"
-    },
-    "date": {
-      "week": "Həftə"
-    },
-    "weather": {
-      "not_found": "Tapılmadı",
-      "meters": "{amount} metr",
-      "extra_information": "Əlavə Məlumat",
-      "feels_like": "Hiss Olunan {amount}"
-    },
-    "quote": {
-      "link_tooltip": "Vikipediyada aç",
-      "share": "Paylaş",
-      "copy": "Kopyala",
-      "favourite": "Sevimli",
-      "unfavourite": "Sevimlidən çıxar"
-    },
-    "navbar": {
-      "tooltips": {
-        "refresh": "Yenilə"
-      },
-      "notes": {
-        "title": "Qeydlər",
-        "placeholder": "Buraya yazın"
-      },
-      "todo": {
-        "title": "Ediləcək",
-        "pin": "Sancaqla",
-        "add": "Əlavə et",
-        "no_todos": "Ediləcək tapşırıq yoxdur"
-      },
-      "apps": {
-        "title": "Tətbiqlər",
-        "no_apps": "Tətbiq keçidləri tapılmadı"
-      }
+    "tab_name": "Yeni Vərəq",
+    "tabs": {
+      "discover": "Bazarı",
+      "library": "Əlavələr",
+      "settings": "Parametrlər"
     }
   },
-  "modals": {
-    "main": {
-      "title": "Seçimlər",
-      "loading": "Yüklənir...",
-      "file_upload_error": "Fayl 2MB-dan böyükdür",
-      "navbar": {
-        "settings": "Parametrlər",
-        "library": "Əlavələr",
-        "discover": "Bazarı"
+  "background": {
+    "settings": {
+      "display": {
+        "title": "Ekran"
       },
-      "error_boundary": {
-        "title": "Xəta",
-        "message": "Mue-nun bu komponentini yükləmək alınmadı",
-        "report_error": "Xətanı Bildir",
-        "sent": "Göndərildi!",
-        "refresh": "Yenilə"
+      "effects": {
+        "blur": "Bulanıqlığı tənzimləyin",
+        "brightness": "Parlaqlığı tənzimləyin",
+        "filters": {
+          "amount": "Filtr miqdarı",
+          "options": {
+            "contrast": "Kontrast",
+            "grayscale": "Boz rəng",
+            "invert": "Tərs çevir",
+            "none": "Heç biri",
+            "saturate": "Doyma",
+            "sepia": "Sepiya"
+          },
+          "title": "Fon filtri"
+        },
+        "title": "Effektlər"
       },
-      "settings": {
-        "enabled": "Aktivdir",
-        "open_knowledgebase": "Bilik Bazası Aç",
-        "additional_settings": "Əlavə Parametrlər",
-        "reminder": {
-          "title": "XƏBƏRDARLIQ",
-          "message": "Bütün dəyişikliklərin qüvvəyə minməsi üçün səhifə yenilənməlidir."
+      "photo_information": "Foto məlumatını göstər",
+      "show_map": "Mövcud olduqda foto məlumatında yer xəritəsini göstər",
+      "source": {
+        "add_background": "Fon əlavə et",
+        "add_colour": "Rəng əlavə et",
+        "add_url": "URL əlavə et",
+        "api": {
+          "title": "Fon API"
         },
-        "sections": {
-          "header": {
-            "more_info": "Daha çox məlumat",
-            "report_issue": "Problemi Bildir",
-            "enabled": "Bu vidjeti göstərmək və ya göstərməmək seçimi",
-            "size": "Vidjetin ölçüsünü tənzimləmək üçün sürgü"
-          },
-          "time": {
-            "title": "Vaxt",
-            "format": "Format",
-            "type": "Növ",
-            "type_subtitle": "Saatın rəqəmsal, analoq və ya günün faiz tamamlanma formatında göstərilməsi",
-            "digital": {
-              "title": "Rəqəmsal",
-              "subtitle": "Rəqəmsal saatın görünüşünü dəyişdirin",
-              "seconds": "Saniyələr",
-              "twentyfourhour": "24 Saat",
-              "twelvehour": "12 Saat",
-              "zero": "Sıfır doldurmalı"
-            },
-            "analogue": {
-              "title": "Analoq",
-              "subtitle": "Analoq saatın görünüşünü dəyişdirin",
-              "second_hand": "Saniyə əqrəbi",
-              "minute_hand": "Dəqiqə əqrəbi",
-              "hour_hand": "Saat əqrəbi",
-              "hour_marks": "Saat işarələri",
-              "minute_marks": "Dəqiqə işarələri",
-              "round_clock": "Dairəvi fon"
-            },
-            "percentage_complete": "Faiz tamamlandı",
-            "vertical_clock": {
-              "title": "Şaquli Saat",
-              "change_hour_colour": "Saat rəngini dəyişdir",
-              "change_minute_colour": "Dəqiqə rəngini dəyişdir",
-              "change_second_colour": "Saniyə rəngini dəyişdir"
-            }
-          },
-          "date": {
-            "title": "Tarix",
-            "week_number": "Həftə nömrəsi",
-            "day_of_week": "Həftənin günü",
-            "datenth": "Tarix nth",
-            "type": {
-              "short": "Qısa",
-              "long": "Uzun",
-              "subtitle": "Tarixin uzun və ya qısa formatda göstərilməsi"
-            },
-            "type_settings": "Seçilmiş tarix növü üçün ekran parametrləri və formatı",
-            "short_date": "Qısa tarix",
-            "short_format": "Qısa format",
-            "long_format": "Uzun format",
-            "short_separator": {
-              "title": "Qısa ayrıcı",
-              "dots": "Nöqtələr",
-              "dash": "Tire",
-              "gaps": "Boşluqlar",
-              "slashes": "Sləşlər"
-            }
-          },
-          "quote": {
-            "title": "Sitat",
-            "additional": "Sitat vidjetinin üslubunu fərdiləşdirmək üçün digər parametrlər",
-            "author_link": "Müəllif linki",
-            "author_details": "Müəllif məlumatlarını",
-            "custom": "Xüsusi sitat",
-            "custom_subtitle": "Öz xüsusi sitatlarınızı təyin edin",
-            "no_quotes": "Sitat yoxdur",
-            "author": "Müəllif",
-            "custom_buttons": "Düymələr",
-            "custom_author": "Xüsusi müəllif",
-            "author_img": "Müəllif şəkli göstər",
-            "add": "Sitat əlavə et",
-            "source_subtitle": "Sitatları haradan almaq istədiyinizi seçin",
-            "buttons": {
-              "title": "Düymələr",
-              "subtitle": "Sitatda hansı düymələri göstərmək istədiyinizi seçin",
-              "copy": "Kopyala",
-              "tweet": "Tvitter",
-              "favourite": "Sevimli"
-            }
-          },
-          "greeting": {
-            "title": "Salamlaşma",
-            "events": "Hadisələr",
-            "events_description": "Ad günləri kimi Mue-da hadisələri idarə edin.",
-            "enable_events": "Xüsusi günlərdə mesajları göstər",
-            "default": "Varsayılan salamlaşma mesajı",
-            "name": "Salamlaşma üçün ad",
-            "birthday": "Ad günü",
-            "birthday_subtitle": "Ad gününüz olanda 'Ad Gününüz Mübarək' mesajını göstərin",
-            "birthday_age": "Ad günü yaşı",
-            "birthday_date": "Ad günü tarixi",
-            "additional": "Salamlaşma ekranı üçün parametrlər",
-            "custom": "Xüsusi hadisələr",
-            "event_name": "Hadisə adı",
-            "day": "Gün",
-            "month": "Ay",
-            "no_events": "Hadisə yoxdur",
-            "no_events_description": "Bəzi hadisələr əlavə edin",
-            "add_event": "Hadisə əlavə et"
-          },
-          "background": {
-            "title": "Fon",
-            "transition": "Solğunlaşma keçidi",
-            "photo_information": "Foto məlumatını göstər",
-            "show_map": "Mövcud olduqda foto məlumatında yer xəritəsini göstər",
-            "categories": "Kateqoriyalar",
-            "buttons": {
-              "title": "Düymələr",
-              "view": "Maksimallaşdır",
-              "favourite": "Sevimli",
-              "download": "Yüklə"
-            },
-            "effects": {
-              "title": "Effektlər",
-              "subtitle": "Fon şəkillərinə effektlər əlavə edin",
-              "blur": "Bulanıqlığı tənzimləyin",
-              "brightness": "Parlaqlığı tənzimləyin",
-              "filters": {
-                "title": "Fon filtri",
-                "amount": "Filtr miqdarı",
-                "grayscale": "Boz rəng",
-                "sepia": "Sepiya",
-                "invert": "Tərs çevir",
-                "saturate": "Doyma",
-                "contrast": "Kontrast"
-              }
-            },
-            "type": {
-              "title": "Növ",
-              "api": "API",
-              "custom_image": "Xüsusi şəkil",
-              "custom_colour": "Xüsusi rəng/qradiyent",
-              "random_colour": "Təsadüfi rəng",
-              "random_gradient": "Təsadüfi qradiyent"
-            },
-            "unsplash": {
-              "title": "Unsplash Kolleksiyası",
-              "subtitle": "Fon üçün istifadə etmək istədiyiniz kolleksiyanı seçin",
-              "id": "Kolleksiya ID-ləri",
-              "id_subtitle": "Vergüllə ayrılmış Unsplash ID-ləri daxil edin"
-            },
-            "source": {
-              "title": "Mənbə",
-              "subtitle": "Fon şəkillərini haradan əldə etməyi seçin",
-              "api": "Fon API",
-              "custom_background": "Xüsusi fon",
-              "custom_colour": "Xüsusi fon rəngi",
-              "upload": "Yüklə",
-              "add_colour": "Rəng əlavə et",
-              "add_background": "Fon əlavə et",
-              "drop_to_upload": "Yükləmək üçün atın",
-              "formats": "Mövcud formatlar: {list}",
-              "select": "Yaxud Seçin",
-              "add_url": "URL əlavə et",
-              "disabled": "Deaktiv",
-              "loop_video": "Videonu dövr et",
-              "mute_video": "Videonu səssizləşdir",
-              "quality": {
-                "title": "Keyfiyyət",
-                "original": "Orijinal",
-                "high": "Yüksək Keyfiyyət",
-                "normal": "Normal Keyfiyyət",
-                "datasaver": "Data Qənaəti"
-              },
-              "custom_title": "Xüsusi Şəkillər",
-              "custom_description": "Kompüterinizdən şəkillər seçin",
-              "remove": "Şəkli Sil",
-              "delete_selected": "Delete {count} Selected",
-              "uploading": "Uploading {current} of {total}...",
-              "images": "images",
-              "tag_images": "Tag Images",
-              "tag_description": "Add {count} images to a folder (optional)",
-              "folder_name": "Folder Name",
-              "folder_placeholder": "Leave empty for no folder",
-              "storage_info": "Storage Information",
-              "storage_description": "Mue uses browser storage to save your custom images. The current limit is approximately 4.85MB for all settings and images combined.",
-              "storage_current": "Current usage: {used} of {total} ({percent}%)",
-              "sort": {
-                "date_newest": "Date Added (Newest)",
-                "date_oldest": "Date Added (Oldest)",
-                "name_asc": "Name (A-Z)",
-                "name_desc": "Name (Z-A)",
-                "size_small": "File Size (Smallest)",
-                "size_large": "File Size (Largest)"
-              }
-            },
-            "display": "Ekran",
-            "display_subtitle": "Fon və foto məlumatlarının necə yüklənəcəyini dəyişdirin",
-            "api": "API Parametrləri",
-            "api_subtitle": "Xarici xidmətdən (API) şəkil almaq üçün seçimlər"
-          },
-          "search": {
-            "title": "Axtarış",
-            "additional": "Axtarış vidjeti ekranı və funksionallığı üçün əlavə seçimlər",
-            "search_engine": "Axtarış Motoru",
-            "search_engine_subtitle": "Axtarış çubuğunda istifadə ediləcək axtarış motorunu seçin",
-            "custom": "Xüsusi Axtarış URL-i",
-            "autocomplete": "Avtomatik tamamlama",
-            "autocomplete_provider": "Avtomatik Tamamlama Təchizatçısı",
-            "autocomplete_provider_subtitle": "Avtomatik tamamlama açılan nəticələr üçün istifadə ediləcək axtarış motoru",
-            "voice_search": "Səsli axtarış",
-            "dropdown": "Axtarış Açılan Siyahısı",
-            "focus": "Vərəqi açarkən fokusla",
-            "chrome_policy_warning": "In version 7.2, the ability to choose your search engine within Mue was removed to comply with new Chrome Web Store guidelines. Mue now uses your browser's default search engine. You can change this in Chrome Settings."
-          },
-          "weather": {
-            "title": "Hava",
-            "location": "Yer",
-            "auto": "Avtomatik",
-            "widget_type": "Vidjet Növü",
-            "temp_format": {
-              "title": "Temperatur formatı",
-              "celsius": "Selsi",
-              "fahrenheit": "Farenhayt",
-              "kelvin": "Kelvin"
-            },
-            "extra_info": {
-              "title": "Əlavə məlumat",
-              "show_location": "Yeri göstər",
-              "show_description": "Təsviri göstər",
-              "weather_description": "Hava təsviri",
-              "cloudiness": "Buludluluq",
-              "humidity": "Rütubət",
-              "visibility": "Görünürlük",
-              "wind_speed": "Küləyin sürəti",
-              "wind_direction": "Küləyin istiqaməti",
-              "min_temp": "Minimum temperatur",
-              "max_temp": "Maksimum temperatur",
-              "atmospheric_pressure": "Atmosfer təzyiqi"
-            },
-            "options": {
-              "basic": "Əsas",
-              "standard": "Standart",
-              "expanded": "Genişlənmiş",
-              "custom": "Xüsusi"
-            },
-            "custom_settings": "Xüsusi Parametrlər"
-          },
-          "quicklinks": {
-            "title": "Tez Keçidlər",
-            "additional": "Tez keçidlərin görünüşü və funksiyaları üçün əlavə parametrlər",
-            "open_new": "Yeni vərəqdə aç",
-            "tooltip": "İpucu",
-            "text_only": "Yalnız mətn göstər",
-            "add_link": "Keçid əlavə et",
-            "no_quicklinks": "Tez keçid yoxdur",
-            "edit": "Redaktə et",
-            "style": "Üslub",
-            "options": {
-              "icon": "İkon",
-              "text_only": "Yalnız Mətn",
-              "metro": "Metro"
-            },
-            "styling": "Üslublaşdırma",
-            "styling_description": "Tez keçidlərin görünüşünü fərdiləşdirin"
-          },
-          "message": {
-            "title": "Mesaj",
-            "add": "Mesaj əlavə et",
-            "messages": "Mesajlar",
-            "text": "Mətn",
-            "no_messages": "Mesaj yoxdur",
-            "add_some": "Əlavə etməyə başlayın.",
-            "content": "Mesaj Məzmunu"
-          },
-          "appearance": {
-            "title": "Görünüş",
-            "style": {
-              "title": "Vidjet Üslubu",
-              "description": "İki üslub arasında seçim edin, miras (7.0-dan əvvəlki istifadəçilər üçün aktivdir) və yeni müasir üslubumuz.",
-              "legacy": "Miras",
-              "new": "Yeni"
-            },
-            "theme": {
-              "title": "Tema",
-              "description": "Mue vidjetlərinin və modallarının mövzusunu dəyişdirin",
-              "auto": "Avto",
-              "light": "Açıq",
-              "dark": "Tünd"
-            },
-            "navbar": {
-              "title": "Naviqasiya Çubuğu",
-              "widgets": "Naviqasiya Vidjetləri",
-              "notes": "Qeydlər",
-              "refresh": "Yenilə",
-              "refresh_subtitle": "Yenilə düyməsinə kliklədiyiniz zaman nəyi yeniləmək istədiyinizi seçin",
-              "hover": "Yalnız üzərində dayandıqda göstər",
-              "additional": "Naviqasiya çubuğunun üslubunu və göstərmək istədiyiniz düymələri dəyişdirin",
-              "refresh_options": {
-                "none": "Heç biri",
-                "page": "Səhifə"
-              },
-              "apps_subtitle": "Digər tez-tez istifadə etdiyiniz veb saytların qısayolunu yaradın."
-            },
-            "font": {
-              "title": "Şrift",
-              "description": "Mue-da istifadə edilən şrifti dəyişdirin",
-              "custom": "Xüsusi şrift",
-              "google": "Google Şriftlərdən idxal edin",
-              "weight": {
-                "title": "Şrift qalınlığı",
-                "thin": "Nazik",
-                "extra_light": "Əlavə Yüngül",
-                "light": "Yüngül",
-                "normal": "Normal",
-                "medium": "Orta",
-                "semi_bold": "Yarı Qalın",
-                "bold": "Qalın",
-                "extra_bold": "Əlavə Qalın"
-              },
-              "style": {
-                "title": "Şrift üslubu",
-                "normal": "Normal",
-                "italic": "İtalik",
-                "oblique": "Maili"
-              }
-            },
-            "accessibility": {
-              "title": "Əlçatanlıq",
-              "description": "Mue-nu rahat və əlçatan edin",
-              "animations": "Animasiyalar",
-              "text_shadow": {
-                "title": "Vidjet mətn kölgəsi",
-                "new": "Yeni",
-                "old": "Köhnə",
-                "none": "Heç biri"
-              },
-              "widget_zoom": "Vidjet Zoomu",
-              "toast_duration": "Toast Müddəti",
-              "milliseconds": "millisaniyə"
-            }
-          },
-          "order": {
-            "title": "Vidjet Sırası"
-          },
-          "advanced": {
-            "title": "Ətraflı",
-            "offline_mode": "Oflayn rejim",
-            "offline_subtitle": "Aktiv olduqda, bütün onlayn xidmətlərə sorğular dayandırılacaq.",
-            "data": "Məlumat",
-            "data_description": "Mue parametrlərinizi kompüterinizə ixrac etməyi, mövcud bir parametrlər faylını idxal etməyi və ya parametrlərinizi varsayılan dəyərlərinə sıfırlamağı seçin",
-            "data_subtitle": "Mue-da məlumatlarınızı idarə edin.",
-            "reset_modal": {
-              "title": "XƏBƏRDARLIQ",
-              "question": "Mue-nu sıfırlamaq istəyirsinizmi?",
-              "information": "Bu, bütün məlumatları siləcək. Məlumatlarınızı və seçimlərinizi saxlamaq istəyirsinizsə, əvvəlcə onları ixrac edin.",
-              "cancel": "Ləğv et"
-            },
-            "customisation": "Fərdiləşdirmə",
-            "custom_css": "Xüsusi CSS",
-            "custom_css_subtitle": "Cascading Style Sheets (CSS) ilə Mue-nun üslubunu fərdiləşdirin.",
-            "custom_js": "Xüsusi JS",
-            "tab_name": "Vərəq adı",
-            "tab_name_subtitle": "Brauzerinizdə görünən vərəqin adını dəyişdirin",
-            "timezone": {
-              "title": "Saat Qurşağı",
-              "subtitle": "Kompüterinizdən avtomatik alınan saat qurşağı əvəzinə siyahıdan birini seçin",
-              "automatic": "Avtomatik"
-            },
-            "experimental_warning": "Zəhmət olmasa qeyd edin ki, Mue komandası eksperimental rejim aktiv olduqda dəstək göstərə bilmir. Zəhmət olmasa, dəstək ilə əlaqə saxlamazdan əvvəl onu söndürün və problemin davam edib-etmədiyini yoxlayın.",
-            "preview_data_disabled": {
-              "title": "Məlumat Parametrləri Deaktivdir",
-              "description": "Məlumat parametrləri önizləmə rejimində deaktivdir. Bu xüsusiyyəti istifadə etmək üçün önizləmə rejimindən çıxın."
-            }
-          },
-          "stats": {
-            "title": "Statistika",
-            "sections": {
-              "tabs_opened": "Açılan vərəqlər",
-              "backgrounds_favourited": "Sevimlilərə əlavə edilən fonlar",
-              "backgrounds_downloaded": "Yüklənən fonlar",
-              "quotes_favourited": "Sevimlilərə əlavə edilən sitatlar",
-              "quicklinks_added": "Əlavə edilən tez keçidlər",
-              "settings_changed": "Dəyişdirilən parametrlər",
-              "addons_installed": "Quraşdırılan əlavələr"
-            },
-            "usage": "İstifadə Statistikası",
-            "achievements": "Nailiyyətlər",
-            "achievement_unlocked": "Nailiyyət Açıldı: {name}",
-            "unlocked": "{count} Açıldı",
-            "locked": "Kilidlənib",
-            "clear_modal": {
-              "question": "Statistikanızı təmizləmək istəyirsinizmi?",
-              "information": "Bu, bütün nailiyyətləri və istifadə statistikalarını təmizləyəcək."
-            }
-          },
-          "experimental": {
-            "title": "Eksperimental",
-            "warning": "Bu parametrlər tam sınaqdan keçirilməyib/tətbiq edilməyib və düzgün işləməyə bilər!",
-            "developer": "Yaradıcı"
-          },
-          "language": {
-            "title": "Dil",
-            "quote": "Sitat dili",
-            "search": "Search languages...",
-            "current": "Current",
-            "use_system": "Use system language",
-            "locale_formatting": "Format numbers for your language"
-          },
-          "changelog": {
-            "title": "Dəyişikliklər Siyahısı",
-            "by": "{author} tərəfindən"
-          },
-          "about": {
-            "title": "Haqqında",
-            "version": {
-              "title": "Versiya",
-              "checking_update": "Yeniləmə yoxlanılır",
-              "update_available": "Yeniləmə mövcuddur",
-              "no_update": "Yeniləmə mövcud deyil",
-              "offline_mode": "Oflayn rejimdə yeniləməni yoxlamaq mümkün deyil",
-              "error": {
-                "title": "Yeniləmə məlumatını almaq alınmadı",
-                "description": "Bir xəta baş verdi"
-              }
-            },
-            "contact_us": "Bizimlə əlaqə",
-            "support_mue": "Mue-u Dəstəklə",
-            "support_subtitle": "Mue tamamilə pulsuz olduğundan, biz server xərclərini ödəmək və inkişafı maliyyələşdirmək üçün ianələrə güvənirik",
-            "support_donate": "İanə et",
-            "form_button": "Form",
-            "resources_used": {
-              "title": "İstifadə edilən resurslar",
-              "bg_images": "Oflayn fon şəkilləri"
-            },
-            "contributors": "Töhfə verənlər",
-            "supporters": "Dəstəkləyənlər",
-            "no_supporters": "Hazırda Mue-u dəstəkləyənlər yoxdur",
-            "photographers": "Fotoqraflar",
-            "curators": "Əlavə yaradanlar"
-          }
+        "custom": {
+          "description": "Kompüterinizdən şəkillər seçin",
+          "title": "Xüsusi Şəkillər"
         },
-        "buttons": {
-          "reset": "Sıfırla",
-          "import": "İdxal et",
-          "export": "İxrac et",
-          "cancel": "Cancel",
-          "continue": "Continue",
-          "close": "Close"
+        "custom_background": "Xüsusi fon",
+        "disabled": "Deaktiv",
+        "drop_to_upload": "Yükləmək üçün atın",
+        "formats": "Mövcud formatlar: {list}",
+        "loop_video": "Videonu dövr et",
+        "mute_video": "Videonu səssizləşdir",
+        "quality": {
+          "options": {
+            "datasaver": "Data Qənaəti",
+            "high": "Yüksək Keyfiyyət",
+            "normal": "Normal Keyfiyyət",
+            "original": "Orijinal"
+          },
+          "title": "Keyfiyyət"
+        },
+        "remove": "Şəkli Sil",
+        "select": "Yaxud Seçin",
+        "title": "Mənbə",
+        "upload": "Yüklə"
+      },
+      "title": "Fon",
+      "transition": "Solğunlaşma keçidi",
+      "type": {
+        "options": {
+          "custom_colour": "Xüsusi rəng/qradiyent",
+          "custom_image": "Xüsusi şəkil",
+          "random_colour": "Təsadüfi rəng",
+          "random_gradient": "Təsadüfi qradiyent"
+        },
+        "title": "Növ"
+      }
+    },
+    "widget": {
+      "camera": "Kamera",
+      "category": "Kateqoriya",
+      "credit": "Fotoşəkil müəllifi",
+      "download": "Yüklə",
+      "downloads": "Yükləmələr",
+      "exclude": {
+        "title": "Bir daha göstərmə"
+      },
+      "likes": "Bəyənmələr",
+      "location": "Yer",
+      "source": "Mənbə",
+      "views": "Baxışlar"
+    }
+  },
+  "common": {
+    "actions": {
+      "add": "Əlavə et",
+      "cancel": "Ləğv et",
+      "confirm": "Təsdiq et",
+      "edit": "Redaktə et",
+      "export": "İxrac et",
+      "import": "İdxal et",
+      "reset": "Sıfırla"
+    }
+  },
+  "date": {
+    "settings": {
+      "day_of_week": "Həftənin günü",
+      "long_format": "Uzun format",
+      "ordinal": "Tarix nth",
+      "short_format": "Qısa format",
+      "short_separator": {
+        "options": {
+          "dash": "Tire",
+          "dots": "Nöqtələr",
+          "gaps": "Boşluqlar",
+          "slashes": "Sləşlər"
+        },
+        "title": "Qısa ayrıcı"
+      },
+      "title": "Tarix",
+      "type": {
+        "description": "Tarixin uzun və ya qısa formatda göstərilməsi",
+        "options": {
+          "long": "Uzun",
+          "short": "Qısa"
         }
       },
-      "marketplace": {
-        "title": "Marketplace",
-        "by": "{author} tərəfindən",
-        "all": "Hamısı",
-        "learn_more": "Daha çox öyrən",
-        "photo_packs": "Foto Paketləri",
-        "quote_packs": "Sitat Paketləri",
-        "preset_settings": "Hazır Parametrlər",
-        "no_items": "Bu kateqoriyada heç bir maddə yoxdur",
-        "collection": "Kolleksiya",
-        "explore_collection": "Kolleksiyanı Kəşf et",
-        "add_all": "Hamısını Mue-ya Əlavə et",
-        "collections": "Kolleksiyalar",
-        "cant_find": "Axtardığınızı tapa bilmirsiniz?",
-        "knowledgebase_one": "Ziyarət edin",
-        "knowledgebase_two": "bilik bazası",
-        "knowledgebase_three": "özünüz yaratmaq üçün.",
-        "installing": "Quraşdırılır",
-        "product": {
-          "overview": "Ümumi Baxış",
-          "information": "Məlumat",
-          "last_updated": "Son Yenilənmə",
-          "description": "Təsvir",
-          "details": "Detallar",
-          "more_from_curator": "{name} tərəfindən buna bənzər daha çox",
-          "show_more": "Daha çox göstər",
-          "show_less": "Daha az göstər",
-          "show_all": "Hamısını göstər",
-          "showing": "Göstərilir",
-          "no_images": "Şəkil sayı",
-          "no_quotes": "Sitat sayı",
-          "version": "Versiya",
-          "created_by": "Yaradıcı",
-          "updated_at": "Yeniləmə tarixi",
-          "part_of": "Bir hissəsi",
-          "explore": "Kəşf et",
-          "buttons": {
-            "addtomue": "Mue-ya Əlavə et",
-            "remove": "Sil",
-            "update_addon": "Əlavəni Yenilə",
-            "back": "Geri",
-            "report": "Bildir",
-            "not_available_preview": "Önizləmədə Mövcud Deyil"
-          },
-          "not_in_language": "Bu əlavə sizin dilinizdə deyil",
-          "third_party_api": "Bu əlavə üçüncü tərəf API istifadə edir",
-          "sideload_warning": "Bu əlavə yan tərəfdən yüklənmişdir.",
-          "setting": "Parametr",
-          "value": "Dəyər"
-        },
-        "offline": {
-          "title": "Görünür, oflaynsınız",
-          "description": "Zəhmət olmasa internetə qoşulun"
-        }
+      "week_number": "Həftə nömrəsi"
+    },
+    "widget": {
+      "week": "Həftə"
+    }
+  },
+  "greeting": {
+    "settings": {
+      "birthday": {
+        "age": "Ad günü yaşı",
+        "date": "Ad günü tarixi",
+        "description": "Ad gününüz olanda 'Ad Gününüz Mübarək' mesajını göstərin",
+        "title": "Ad günü"
       },
-      "addons": {
-        "added": "Əlavə edildi",
-        "check_updates": "Yeniləmələri yoxla",
-        "no_updates": "Yeniləmə mövcud deyil",
-        "updates_available": "Mövcud yeniləmələr {amount}",
+      "default_message": "Varsayılan salamlaşma mesajı",
+      "events": {
+        "add": "Hadisə əlavə et",
+        "custom": "Xüsusi hadisələr",
+        "description": "Ad günləri kimi Mue-da hadisələri idarə edin.",
         "empty": {
-          "title": "Boşdur",
-          "description": "Heç bir əlavə quraşdırılmayıb"
+          "description": "Bəzi hadisələr əlavə edin",
+          "title": "Hadisə yoxdur"
         },
-        "sideload": {
-          "title": "Yan Yükləmə",
-          "description": "Kompüterinizdən bazarda olmayan bir Mue əlavəsini quraşdırın",
-          "failed": "Əlavəni yan yükləmək alınmadı",
-          "errors": {
-            "no_name": "Ad verilmir",
-            "no_author": "Müəllif verilmir",
-            "no_type": "Növ verilmir",
-            "invalid_photos": "Yanlış foto obyekt",
-            "invalid_quotes": "Yanlış sitat obyekt"
-          }
-        },
-        "sort": {
-          "title": "Sıralama",
-          "newest": "Quraşdırılmış (Ən yeni)",
-          "a_z": "Əlifba sırası (A-Z)",
-          "recently_updated": "Recently Updated"
-        },
-        "create": {
-          "title": "Yarat",
-          "moved_title": "Əlavə yaratma yeri dəyişdirildi!",
-          "moved_description": "7.1 yeniləməsindən sonra əlavələrin yaradılması indi veb UI-ya köçürülüb",
-          "moved_button": "Tezliklə..."
-        }
-      }
-    },
-    "update": {
-      "title": "Yeniləmə",
-      "offline": {
-        "title": "Oflayn",
-        "description": "Oflayn rejimdə yeniləmə qeydlərini əldə etmək mümkün deyil"
+        "enable": "Xüsusi günlərdə mesajları göstər",
+        "name": "Hadisə adı",
+        "title": "Hadisələr"
       },
-      "error": {
-        "title": "Xəta",
-        "description": "Serverə qoşulmaq alınmadı"
+      "name": "Salamlaşma üçün ad",
+      "title": "Salamlaşma"
+    },
+    "widget": {
+      "afternoon": "Günortanız Xeyir",
+      "birthday": "Ad Gününüz Mübarək",
+      "christmas": "Milad Bayramınız Mübarək",
+      "evening": "Axşamınız Xeyir",
+      "halloween": "Xellouin Bayramınız Mübarək",
+      "morning": "Sabahınız Xeyir",
+      "newyear": "Yeni İliniz Mübarək"
+    }
+  },
+  "marketplace": {
+    "by": "{author} tərəfindən",
+    "categories": {
+      "all": "Hamısı",
+      "collections": "Kolleksiyalar",
+      "photo_packs": "Foto Paketləri",
+      "preset_settings": "Hazır Parametrlər",
+      "quote_packs": "Sitat Paketləri"
+    },
+    "library": {
+      "added": "Əlavə edildi",
+      "check_updates": "Yeniləmələri yoxla",
+      "empty": {
+        "description": "Heç bir əlavə quraşdırılmayıb",
+        "title": "Boşdur"
+      },
+      "no_updates": "Yeniləmə mövcud deyil",
+      "sideload": {
+        "errors": {
+          "invalid_photos": "Yanlış foto obyekt",
+          "invalid_quotes": "Yanlış sitat obyekt",
+          "no_author": "Müəllif verilmir",
+          "no_name": "Ad verilmir",
+          "no_type": "Növ verilmir"
+        },
+        "failed": "Əlavəni yan yükləmək alınmadı",
+        "title": "Yan Yükləmə"
+      },
+      "sort": {
+        "options": {
+          "name_asc": "Əlifba sırası (A-Z)",
+          "newest": "Quraşdırılmış (Ən yeni)"
+        },
+        "title": "Sıralama"
+      },
+      "updates_available": "Mövcud yeniləmələr {amount}"
+    },
+    "offline": {
+      "description": "Zəhmət olmasa internetə qoşulun",
+      "title": "Görünür, oflaynsınız"
+    }
+  },
+  "maximise": {
+    "settings": {
+      "title": "Maksimallaşdır"
+    }
+  },
+  "message": {
+    "settings": {
+      "add": "Mesaj əlavə et",
+      "content": "Mesaj Məzmunu",
+      "empty": {
+        "description": "Əlavə etməyə başlayın.",
+        "title": "Mesaj yoxdur"
+      },
+      "messages": "Mesajlar",
+      "title": "Mesaj"
+    }
+  },
+  "notes": {
+    "settings": {
+      "title": "Qeydlər"
+    },
+    "widget": {
+      "placeholder": "Buraya yazın"
+    }
+  },
+  "quicklinks": {
+    "settings": {
+      "add_link": "Keçid əlavə et",
+      "description": "Tez keçidlərin görünüşü və funksiyaları üçün əlavə parametrlər",
+      "empty": "Tez keçid yoxdur",
+      "open_new": "Yeni vərəqdə aç",
+      "style": {
+        "options": {
+          "icon": "İkon",
+          "text_only": "Yalnız Mətn"
+        },
+        "title": "Üslub"
+      },
+      "styling": {
+        "description": "Tez keçidlərin görünüşünü fərdiləşdirin",
+        "title": "Üslublaşdırma"
+      },
+      "text_only": "Yalnız mətn göstər",
+      "title": "Tez Keçidlər",
+      "tooltip": "İpucu"
+    },
+    "widget": {
+      "edit": "Keçidi Redaktə et",
+      "name": "Ad",
+      "new": "Yeni Keçid",
+      "pin": "Sancaqla",
+      "url_error": "URL göstərilməlidir"
+    }
+  },
+  "quote": {
+    "settings": {
+      "add": "Sitat əlavə et",
+      "author": "Müəllif",
+      "author_details": "Müəllif məlumatlarını",
+      "author_img": "Müəllif şəkli göstər",
+      "author_link": "Müəllif linki",
+      "custom": {
+        "description": "Öz xüsusi sitatlarınızı təyin edin",
+        "title": "Xüsusi sitat"
+      },
+      "empty": "Sitat yoxdur",
+      "source": {
+        "description": "Sitatları haradan almaq istədiyinizi seçin"
+      },
+      "title": "Sitat"
+    },
+    "widget": {
+      "copy": "Kopyala",
+      "favourite": "Sevimli",
+      "share": "Paylaş",
+      "unfavourite": "Sevimlidən çıxar"
+    }
+  },
+  "refresh": {
+    "settings": {
+      "description": "Yenilə düyməsinə kliklədiyiniz zaman nəyi yeniləmək istədiyinizi seçin",
+      "options": {
+        "page": "Səhifə"
+      },
+      "title": "Yenilə"
+    }
+  },
+  "search": {
+    "settings": {
+      "focus": "Vərəqi açarkən fokusla",
+      "title": "Axtarış",
+      "voice_search": "Səsli axtarış"
+    },
+    "widget": {
+      "label": "Axtar"
+    }
+  },
+  "settings": {
+    "about": {
+      "contact": {
+        "title": "Bizimlə əlaqə"
+      },
+      "resources_used": {
+        "bg_images": "Oflayn fon şəkilləri"
+      },
+      "support": {
+        "donate": "İanə et"
+      },
+      "title": "Haqqında",
+      "version": {
+        "checking_update": "Yeniləmə yoxlanılır",
+        "error": {
+          "title": "Yeniləmə məlumatını almaq alınmadı"
+        },
+        "no_update": "Yeniləmə mövcud deyil",
+        "offline_mode": "Oflayn rejimdə yeniləməni yoxlamaq mümkün deyil",
+        "title": "Versiya",
+        "update_available": "Yeniləmə mövcuddur"
       }
     },
-    "welcome": {
-      "tip": "Sürətli İpucu",
-      "sections": {
-        "intro": {
-          "title": "Mue Tab-a xoş gəlmisiniz",
-          "description": "Mue-nu quraşdırdığınız üçün təşəkkür edirik, uzantımızla vaxtınızdan zövq alacağınızı ümid edirik.",
-          "notices": {
-            "discord_title": "Discord-a qoşulun",
-            "discord_description": "Mue icması və inkişaf etdiriciləri ilə danışın",
-            "discord_join": "Qoşul",
-            "github_title": "GitHub-da töhfə verin",
-            "github_description": "Xətaları bildirin, xüsusiyyətlər əlavə edin və ya ianə edin",
-            "github_open": "Aç"
-          }
+    "advanced": {
+      "custom_css": {
+        "description": "Cascading Style Sheets (CSS) ilə Mue-nun üslubunu fərdiləşdirin.",
+        "title": "Xüsusi CSS"
+      },
+      "customisation": "Fərdiləşdirmə",
+      "data": {
+        "title": "Məlumat"
+      },
+      "offline_mode": {
+        "description": "Aktiv olduqda, bütün onlayn xidmətlərə sorğular dayandırılacaq.",
+        "title": "Oflayn rejim"
+      },
+      "preview_data_disabled": {
+        "description": "Məlumat parametrləri önizləmə rejimində deaktivdir. Bu xüsusiyyəti istifadə etmək üçün önizləmə rejimindən çıxın.",
+        "title": "Məlumat Parametrləri Deaktivdir"
+      },
+      "reset": {
+        "title": "XƏBƏRDARLIQ"
+      },
+      "tab_name": {
+        "description": "Brauzerinizdə görünən vərəqin adını dəyişdirin",
+        "title": "Vərəq adı"
+      },
+      "timezone": {
+        "automatic": "Avtomatik",
+        "description": "Kompüterinizdən avtomatik alınan saat qurşağı əvəzinə siyahıdan birini seçin",
+        "title": "Saat Qurşağı"
+      }
+    },
+    "appearance": {
+      "accessibility": {
+        "animations": "Animasiyalar",
+        "milliseconds": "millisaniyə",
+        "text_shadow": {
+          "options": {
+            "new": "Yeni",
+            "none": "Heç biri",
+            "old": "Köhnə"
+          },
+          "title": "Vidjet mətn kölgəsi"
         },
-        "language": {
-          "title": "Dil seçin",
-          "description": "Mue aşağıda sadalanan dillərdə göstərilə bilər. Həmçinin bizim üzərimizdən yeni tərcümələr əlavə edə bilərsiniz"
-        },
-        "theme": {
-          "title": "Bir tema seçin",
-          "description": "Mue həm açıq, həm də tünd temada mövcuddur və ya bu, sistem temanızdan asılı olaraq avtomatik təyin edilə bilər.",
-          "tip": "Avto parametrlərindən istifadə etmək kompüterinizdəki temadan istifadə edəcək. Bu parametr modallara və ekranda göstərilən bəzi vidjetlərə, məsələn, hava və qeydlərə təsir edəcək."
-        },
-        "style": {
-          "title": "Üslub seçin",
-          "description": "Mue hazırda miras üslubu və yeni buraxılmış müasir üslub arasında seçim təklif edir.",
+        "title": "Əlçatanlıq",
+        "toast_duration": "Toast Müddəti",
+        "widget_zoom": "Vidjet Zoomu"
+      },
+      "style": {
+        "description": "İki üslub arasında seçim edin, miras (7.0-dan əvvəlki istifadəçilər üçün aktivdir) və yeni müasir üslubumuz.",
+        "options": {
           "legacy": "Miras",
-          "modern": "Müasir"
+          "new": "Yeni"
         },
-        "settings": {
-          "title": "Parametrləri İdxal et",
-          "description": "Mue-nu yeni bir cihazda quraşdırırsınız? Köhnə parametrlərinizi idxal edə bilərsiniz!",
-          "tip": "Köhnə parametrlərinizi köhnə Mue quraşdırmanızda Ətraflı sekmesine keçərək ixrac edə bilərsiniz. Sonra JSON faylını yükləyəcək ixrac düyməsini klikləməlisiniz. Bu faylı buraya yükləyərək əvvəlki Mue quraşdırmanızdakı parametrləri və seçimləri keçirə bilərsiniz."
-        },
-        "privacy": {
-          "title": "Gizlilik Seçimləri",
-          "description": "Mue ilə məxfiliyinizi daha da qorumaq üçün parametrləri aktiv edin.",
-          "offline_mode_description": "Oflayn rejimi aktivləşdirmək hər hansı bir xidmətə bütün sorğuları dayandıracaq. Bu, onlayn fonların, onlayn sitatların, bazarın, havanın, tez keçidlərin, dəyişikliklər siyahısının və bəzi haqqında sekmesi məlumatlarının deaktiv olmasına səbəb olacaq.",
-          "links": {
-            "title": "Keçidlər",
-            "privacy_policy": "Gizlilik Siyasəti",
-            "source_code": "Mənbə Kodu"
-          }
-        },
-        "final": {
-          "title": "Son addım",
-          "description": "Mue Tab təcrübəniz başlamaq üzrədir.",
-          "changes": "Dəyişikliklər",
-          "changes_description": "Sonradan parametrləri dəyişdirmək üçün vərəqinizin sağ üst küncündəki parametrlər ikonuna klikləyin.",
-          "imported": "{amount} parametrlər idxal edildi"
-        }
+        "title": "Vidjet Üslubu"
       },
-      "buttons": {
-        "next": "Növbəti",
-        "preview": "Önizləmə",
-        "previous": "Əvvəlki",
-        "close": "Bağla",
-        "finish": "Bitir"
+      "theme": {
+        "description": "Mue vidjetlərinin və modallarının mövzusunu dəyişdirin",
+        "options": {
+          "auto": "Avto",
+          "dark": "Tünd",
+          "light": "Açıq"
+        },
+        "title": "Tema"
       },
-      "preview": {
-        "description": "Hal-hazırda önizləmə rejimindəsiniz. Bu vərəqi bağladıqda parametrlər sıfırlanacaq.",
-        "continue": "Quraşdırmaya davam et"
-      }
+      "title": "Görünüş"
     },
-    "share": {
-      "copy_link": "Keçidi kopyala",
-      "email": "E-poçt"
+    "changelog": {
+      "by": "{author} tərəfindən",
+      "title": "Dəyişikliklər Siyahısı"
+    },
+    "controls": {
+      "additional_settings": "Əlavə Parametrlər",
+      "enabled": "Aktivdir"
+    },
+    "header": {
+      "more_info": "Daha çox məlumat",
+      "report_issue": "Problemi Bildir"
+    },
+    "language": {
+      "quote": "Sitat dili",
+      "title": "Dil"
+    },
+    "reminder": {
+      "title": "XƏBƏRDARLIQ"
+    }
+  },
+  "share": {
+    "copy_link": "Keçidi kopyala"
+  },
+  "stats": {
+    "settings": {
+      "achievements": "Nailiyyətlər",
+      "clear": {
+        "information": "Bu, bütün nailiyyətləri və istifadə statistikalarını təmizləyəcək.",
+        "question": "Statistikanızı təmizləmək istəyirsinizmi?"
+      },
+      "counters": {
+        "addons_installed": "Quraşdırılan əlavələr",
+        "backgrounds_downloaded": "Yüklənən fonlar",
+        "backgrounds_favourited": "Sevimlilərə əlavə edilən fonlar",
+        "quicklinks_added": "Əlavə edilən tez keçidlər",
+        "quotes_favourited": "Sevimlilərə əlavə edilən sitatlar",
+        "tabs_opened": "Açılan vərəqlər"
+      },
+      "title": "Statistika"
+    }
+  },
+  "time": {
+    "settings": {
+      "analogue": {
+        "description": "Analoq saatın görünüşünü dəyişdirin",
+        "hour_hand": "Saat əqrəbi",
+        "hour_marks": "Saat işarələri",
+        "minute_hand": "Dəqiqə əqrəbi",
+        "minute_marks": "Dəqiqə işarələri",
+        "round_clock": "Dairəvi fon",
+        "second_hand": "Saniyə əqrəbi",
+        "title": "Analoq"
+      },
+      "digital": {
+        "options": {
+          "twelve_hour": "12 Saat",
+          "twenty_four_hour": "24 Saat"
+        },
+        "seconds": "Saniyələr",
+        "title": "Rəqəmsal",
+        "zero": "Sıfır doldurmalı"
+      },
+      "percentage_complete": "Faiz tamamlandı",
+      "title": "Vaxt",
+      "type": {
+        "title": "Növ"
+      },
+      "vertical_clock": {
+        "hour_colour": "Saat rəngini dəyişdir",
+        "minute_colour": "Dəqiqə rəngini dəyişdir",
+        "second_colour": "Saniyə rəngini dəyişdir",
+        "title": "Şaquli Saat"
+      }
     }
   },
   "toasts": {
-    "quote": "Sitat kopyalandı",
-    "notes": "Qeydlər kopyalandı",
-    "reset": "Uğurla sıfırlandı",
-    "installed": "Uğurla quraşdırıldı",
-    "uninstalled": "Uğurla silindi",
-    "updated": "Uğurla yeniləndi",
+    "achievement_unlocked": "Nailiyyət Açıldı: {name}",
     "error": "Bir şey səhv getdi",
     "imported": "Uğurla idxal edildi",
-    "no_storage": "Kifayət qədər yaddaş yoxdur",
+    "installed": "Uğurla quraşdırıldı",
     "link_copied": "Keçid kopyalandı",
-    "stats_reset": "Statistikalar sıfırlandı"
+    "no_storage": "Kifayət qədər yaddaş yoxdur",
+    "notes_copied": "Qeydlər kopyalandı",
+    "quote_copied": "Sitat kopyalandı",
+    "stats_reset": "Statistikalar sıfırlandı",
+    "uninstalled": "Uğurla silindi"
+  },
+  "todo": {
+    "settings": {
+      "title": "Ediləcək"
+    },
+    "widget": {
+      "empty": "Ediləcək tapşırıq yoxdur"
+    }
+  },
+  "weather": {
+    "settings": {
+      "custom_settings": "Xüsusi Parametrlər",
+      "extra_info": {
+        "atmospheric_pressure": "Atmosfer təzyiqi",
+        "cloudiness": "Buludluluq",
+        "humidity": "Rütubət",
+        "max_temp": "Maksimum temperatur",
+        "min_temp": "Minimum temperatur",
+        "show_description": "Təsviri göstər",
+        "show_location": "Yeri göstər",
+        "title": "Əlavə məlumat",
+        "visibility": "Görünürlük",
+        "weather_description": "Hava təsviri",
+        "wind_direction": "Küləyin istiqaməti",
+        "wind_speed": "Küləyin sürəti"
+      },
+      "location": {
+        "title": "Yer"
+      },
+      "temp_format": {
+        "options": {
+          "celsius": "Selsi",
+          "fahrenheit": "Farenhayt"
+        },
+        "title": "Temperatur formatı"
+      },
+      "title": "Hava",
+      "widget_type": {
+        "options": {
+          "basic": "Əsas",
+          "custom": "Xüsusi",
+          "expanded": "Genişlənmiş",
+          "standard": "Standart"
+        },
+        "title": "Vidjet Növü"
+      }
+    },
+    "widget": {
+      "extra_information": "Əlavə Məlumat",
+      "feels_like": "Hiss Olunan {amount}",
+      "not_found": "Tapılmadı"
+    }
+  },
+  "welcome": {
+    "buttons": {
+      "close": "Bağla"
+    },
+    "preview": {
+      "continue": "Quraşdırmaya davam et",
+      "description": "Hal-hazırda önizləmə rejimindəsiniz. Bu vərəqi bağladıqda parametrlər sıfırlanacaq."
+    },
+    "privacy": {
+      "policy_link": "Gizlilik Siyasəti"
+    }
+  },
+  "widgets": {
+    "settings": {
+      "hover": "Yalnız üzərində dayandıqda göstər"
+    }
   }
 }

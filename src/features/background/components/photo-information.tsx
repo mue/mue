@@ -1,0 +1,221 @@
+import { cn } from 'cn';
+import { InfoIcon } from 'lucide-react';
+import { lazy, Suspense, useEffect, useRef, useState, type PointerEvent } from 'react';
+import { useStore } from 'zustand';
+
+import { ShareModal } from '@/components/modals/share-modal';
+import { Modal } from '@/components/ui/modal';
+import { useT } from '@/lib/i18n';
+import { useSetting } from '@/lib/settings';
+import { setPhotoOpen, uiStore } from '@/lib/ui';
+
+import { mapContainer, mapSection } from '@/features/background/components/map-classes';
+import { Actions } from '@/features/background/components/photo-actions';
+import { Credit } from '@/features/background/components/photo-credit';
+import type { Info } from '@/features/background/components/photo-info';
+import { PhotoMenu } from '@/features/background/components/photo-menu';
+import { Metadata } from '@/features/background/components/photo-metadata';
+import { ControlFrame } from '@/features/widgets/components/control-frame';
+
+const LocationMap = lazy(() => import('@/features/background/components/location-map'));
+
+function primaryText(info: Info) {
+  if (info.description) {
+    return info.description;
+  }
+
+  if (typeof info.location === 'string') {
+    return info.location
+      .split(',')
+      .slice(-2)
+      .map((part) => part.trim())
+      .join(', ');
+  }
+
+  return info.location?.name || null;
+}
+
+const timing = 'delay-120 duration-450 ease-out-expo motion-reduce:transition-none';
+
+const panel = cn(
+  'invisible grid w-0 min-w-full grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity,visibility] photo-open:visible photo-open:grid-rows-[1fr] photo-open:opacity-100',
+  timing,
+);
+
+const thumbnail = cn(
+  'me-3 w-[46px] shrink-0 overflow-hidden transition-[width,margin,opacity] photo-open:me-0 photo-open:w-0 photo-open:opacity-0',
+  timing,
+);
+
+type MapProps = { latitude: number; longitude: number; compact?: boolean; ready?: boolean };
+
+function PhotoMap({ latitude, longitude, compact = false, ready = true }: MapProps) {
+  const shown = useSetting('background.photoMap');
+
+  if (!shown) {
+    return null;
+  }
+
+  const placeholder = (
+    <div className={mapSection(compact)}>
+      <div className={mapContainer(compact)} />
+    </div>
+  );
+
+  const map = ready ? (
+    <Suspense fallback={placeholder}>
+      <LocationMap latitude={latitude} longitude={longitude} compact={compact} />
+    </Suspense>
+  ) : (
+    placeholder
+  );
+
+  return compact ? <div className={thumbnail}>{map}</div> : map;
+}
+
+function PhotoInformation({ info }: { info: Info }) {
+  const t = useT();
+  const enabled = useSetting('background.photoInformation');
+  const maximised = useStore(uiStore, (state) => state.maximised);
+  const open = useStore(uiStore, (state) => state.photoOpen);
+
+  const [sharing, setSharing] = useState(false);
+  const [mapReady, setMapReady] = useState(false);
+  const card = useRef<HTMLDivElement>(null);
+
+  const legacy = useSetting('app.widgetStyle') === 'legacy';
+
+  const opensDown = useSetting('widgets.controls.photo').anchor.startsWith('top');
+
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+
+    const closeOutside = (event: Event) => {
+      if (!card.current?.contains(event.target as Node)) {
+        setPhotoOpen(false);
+      }
+    };
+
+    document.addEventListener('pointerdown', closeOutside);
+    return () => document.removeEventListener('pointerdown', closeOutside);
+  }, [open]);
+
+  if (info.hidden === true || !info.credit || !enabled) {
+    return null;
+  }
+
+  const latitude = Number(info.latitude);
+  const longitude = Number(info.longitude);
+  const located =
+    info.latitude != null &&
+    info.longitude != null &&
+    Number.isFinite(latitude) &&
+    Number.isFinite(longitude);
+
+  const text = primaryText(info);
+
+  const close = () => setSharing(false);
+
+  const toggle = (event: PointerEvent<HTMLDivElement>) => {
+    const pressed = event.target as Element;
+
+    if (event.pointerType === 'touch' && !pressed.closest('a, button')) {
+      setPhotoOpen(!open);
+    }
+  };
+
+  return (
+    <ControlFrame
+      id="photo"
+      open={open}
+      className={cn(
+        'photoInformationHolder group/photo z-10 flex flex-col-reverse',
+        maximised && 'hidden',
+      )}
+    >
+      <Modal open={sharing} onClose={close} title={t('quote.widget.share')}>
+        <ShareModal data={info.photoURL || info.url || ''} image={info.url} modalClose={close} />
+      </Modal>
+
+      <PhotoMenu
+        info={info}
+        coordinates={located ? { latitude, longitude } : null}
+        onShare={() => setSharing(true)}
+      >
+        {legacy ? (
+          <div className="photoInformation-legacy z-99 flex cursor-[initial] items-center gap-[15px] text-[1.36em] [font-weight:bolder] text-white select-none [text-shadow:0_0_10px_rgb(0_0_0/30%)] [&_a]:text-white [&_a]:no-underline [&_a:hover]:underline [&_svg]:text-[1.36em]">
+            <InfoIcon />
+
+            <span className="title">
+              <span id="credit">
+                <Credit info={info} />
+              </span>
+            </span>
+          </div>
+        ) : (
+          <div
+            ref={card}
+            className={cn(
+              'photoInformation glass z-99 flex max-w-[min(400px,calc(100vw-32px))] min-w-[min(320px,calc(100vw-32px))] flex-col overflow-hidden page-fade',
+              opensDown && 'flex-col-reverse',
+            )}
+            onPointerEnter={() => setMapReady(true)}
+            onPointerUp={toggle}
+            onFocus={() => setMapReady(true)}
+          >
+            <div className={panel}>
+              <div className="min-h-0 overflow-hidden">
+                {located && <PhotoMap latitude={latitude} longitude={longitude} ready={mapReady} />}
+
+                <div className="flex flex-col gap-3 p-4">
+                  {info.description && info.description.length > 40 && (
+                    <p className="m-0 text-[13px] leading-normal text-glass-foreground">
+                      {info.description}
+                    </p>
+                  )}
+
+                  <Metadata info={info} title={text} />
+
+                  <Actions info={info} onShare={() => setSharing(true)} />
+                </div>
+              </div>
+            </div>
+
+            <div
+              className={cn(
+                'flex items-center border-0 border-solid border-transparent px-4 py-3 photo-open:border-glass-foreground/12',
+                timing,
+                'transition-[border-color]',
+                opensDown ? 'border-b' : 'border-t',
+              )}
+            >
+              {located && <PhotoMap latitude={latitude} longitude={longitude} compact />}
+
+              <div className="flex min-w-0 flex-1 flex-col gap-1">
+                {text && (
+                  <span
+                    className="title truncate text-[17px] leading-snug font-medium text-glass-foreground"
+                    title={info.description}
+                  >
+                    {text}
+                  </span>
+                )}
+
+                <span
+                  className="subtitle attribution text-[13px] leading-snug text-glass-muted"
+                  id="credit"
+                >
+                  <Credit info={info} />
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
+      </PhotoMenu>
+    </ControlFrame>
+  );
+}
+
+export default PhotoInformation;

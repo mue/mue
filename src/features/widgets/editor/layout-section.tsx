@@ -1,0 +1,131 @@
+import { Segmented } from '@mue/ui/segmented';
+import { ArrowDownIcon, ArrowUpIcon } from 'lucide-react';
+
+import { Dropdown } from '@/components/settings/controls/dropdown';
+import { Group } from '@/components/settings/group';
+import { Row } from '@/components/settings/row';
+import { Button } from '@/components/ui/button';
+import { useT } from '@/lib/i18n';
+
+import { positionOf } from '@/features/widgets/api/geometry';
+import {
+  COLUMNS,
+  columnOf,
+  inColumn,
+  isSide,
+  moveToColumn,
+  updateWidget,
+  useShownAsButton,
+  useShownWidgets,
+} from '@/features/widgets/api/items';
+import { WIDGETS } from '@/features/widgets/definitions';
+import { measureWidget, screenSize } from '@/features/widgets/editor/measure';
+import { NumberField } from '@/features/widgets/editor/number-field';
+import { PositionRows } from '@/features/widgets/editor/position-rows';
+import { settle } from '@/features/widgets/editor/push';
+import { MIN_HEIGHT, MIN_WIDTH } from '@/features/widgets/editor/size-limits';
+import type { WidgetItem } from '@/features/widgets/settings';
+import { useWidgetNames } from '@/features/widgets/widget-types';
+
+export function LayoutSection({ item }: { item: WidgetItem }) {
+  const t = useT();
+  const shown = useShownWidgets();
+  const nameOf = useWidgetNames();
+  const button = useShownAsButton(item);
+  const { id, type, position, width, height } = item;
+
+  const side = columnOf(item);
+  const column = inColumn(shown, side);
+  const index = column.findIndex((other) => other.id === id);
+  const grouped = !position && !isSide(side);
+  const groups = type === 'group' ? [] : shown.filter((other) => other.type === 'group');
+
+  const free = () => {
+    const rect = measureWidget(id);
+
+    if (rect) {
+      updateWidget(id, { position: positionOf(rect, screenSize()) });
+      settle(id);
+    }
+  };
+
+  const move = (at: number, to: string) => {
+    moveToColumn(id, at, to);
+    settle(id);
+  };
+
+  return (
+    <Group>
+      <div className="flex p-2">
+        <Segmented
+          label={t('widgets.editor.position')}
+          value={position ? 'free' : isSide(side) ? side : 'group'}
+          onChange={(mode) => (mode === 'free' ? free() : move(Infinity, mode))}
+          options={[
+            ...COLUMNS.map((value) => ({ value, label: t(`widgets.editor.anchors.${value}`) })),
+            { value: 'free' as const, label: t('widgets.editor.free') },
+          ]}
+          className="w-full [&_label]:px-1.5"
+        />
+      </div>
+
+      {groups.length > 0 && (
+        <Row title={t('group.settings.title')}>
+          <Dropdown
+            key={grouped ? side : ''}
+            label={t('group.settings.title')}
+            value={grouped ? side : 'center'}
+            onChange={(next) => move(Infinity, next)}
+            items={[
+              { value: 'center', text: t('group.settings.background.none') },
+              ...groups.map((group) => ({ value: group.id, text: nameOf(group.id) })),
+            ]}
+          />
+        </Row>
+      )}
+
+      {!position && column.length > 1 && (
+        <Row title={t('widgets.editor.order')}>
+          <Button
+            type="icon"
+            disabled={index <= 0}
+            onClick={() => move(index - 1, side)}
+            icon={<ArrowUpIcon />}
+            tooltipTitle={t('widgets.editor.move_up')}
+          />
+
+          <Button
+            type="icon"
+            disabled={index === column.length - 1}
+            onClick={() => move(index + 1, side)}
+            icon={<ArrowDownIcon />}
+            tooltipTitle={t('widgets.editor.move_down')}
+          />
+        </Row>
+      )}
+
+      <PositionRows id={id} position={position} />
+
+      {WIDGETS[type].resizableWidth && !button && (
+        <div className="flex gap-2 px-3 py-2">
+          <NumberField
+            label={t('widgets.editor.width')}
+            value={width}
+            min={MIN_WIDTH}
+            placeholder={WIDGETS[type].size ? undefined : t('widgets.editor.automatic')}
+            onChange={(next) => updateWidget(id, { width: next })}
+          />
+
+          {WIDGETS[type].resizableHeight && (
+            <NumberField
+              label={t('widgets.editor.height')}
+              value={height}
+              min={MIN_HEIGHT}
+              onChange={(next) => updateWidget(id, { height: next })}
+            />
+          )}
+        </div>
+      )}
+    </Group>
+  );
+}

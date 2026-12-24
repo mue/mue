@@ -1,0 +1,93 @@
+import { Slider } from '@/components/settings/controls/slider';
+import { Tiles } from '@/components/settings/controls/tiles';
+import { Group } from '@/components/settings/group';
+import { Header } from '@/components/settings/header';
+import { Row, SwitchRow } from '@/components/settings/row';
+import { FontRow } from '@/components/settings/widget-appearance';
+import { useT } from '@/lib/i18n';
+
+import {
+  ShadowPreview,
+  StylePreview,
+  ThemePreview,
+} from '@/features/settings/sections/appearance-previews';
+
+export function AppearanceOptions() {
+  const t = useT();
+
+  const theme = t('settings.appearance.theme.title');
+  const style = t('settings.appearance.style.title');
+  const shadow = t('settings.appearance.accessibility.text_shadow.title');
+  const toast = t('settings.appearance.accessibility.toast_duration');
+
+  return (
+    <>
+      <Header title={t('settings.appearance.title')} />
+
+      <Group>
+        <Row stacked title={theme} description={t('settings.appearance.theme.description')}>
+          <Tiles
+            large
+            name="app.theme"
+            label={theme}
+            options={(['auto', 'light', 'dark'] as const).map((value) => ({
+              value,
+              label: t(`settings.appearance.theme.options.${value}`),
+              hint: value === 'auto' ? t('settings.appearance.theme.match_device') : undefined,
+              preview: <ThemePreview theme={value} />,
+            }))}
+          />
+        </Row>
+      </Group>
+
+      <Group title={t('widgets.settings.title')}>
+        <Row stacked title={style} description={t('settings.appearance.style.description')}>
+          <Tiles
+            name="app.widgetStyle"
+            label={style}
+            options={(['new', 'legacy'] as const).map((value) => ({
+              value,
+              label: t(`settings.appearance.style.options.${value}`),
+              preview: <StylePreview legacy={value === 'legacy'} />,
+            }))}
+          />
+        </Row>
+
+        <Row stacked title={shadow}>
+          <Tiles
+            name="app.textShadow"
+            label={shadow}
+            options={(['new', 'old', 'none'] as const).map((value) => ({
+              value,
+              label: t(`settings.appearance.accessibility.text_shadow.options.${value}`),
+              preview: <ShadowPreview shadow={value} />,
+            }))}
+          />
+        </Row>
+      </Group>
+
+      <Group title={t('settings.appearance.fonts')}>
+        <FontRow font="app.widgetFont" title={t('settings.appearance.widget_font.title')} />
+        <FontRow font="app.settingsFont" title={t('settings.appearance.settings_font.title')} />
+      </Group>
+
+      <Group title={t('settings.appearance.accessibility.title')}>
+        <SwitchRow
+          name="app.animations"
+          title={t('settings.appearance.accessibility.animations')}
+        />
+
+        <Row title={toast} reset="app.toastDuration">
+          <Slider
+            title={toast}
+            name="app.toastDuration"
+            step={100}
+            min={500}
+            max={5000}
+            unit="ms"
+          />
+        </Row>
+      </Group>
+    </>
+  );
+}

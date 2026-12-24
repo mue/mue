@@ -1,0 +1,48 @@
+import { TooltipProvider } from '@mue/ui/tooltip';
+import { QueryClientProvider } from '@tanstack/react-query';
+import { LucideProvider } from 'lucide-react';
+import { createRoot } from 'react-dom/client';
+import { ErrorBoundary } from 'react-error-boundary';
+
+import { initI18n } from '@/lib/i18n';
+import { isReloading, reloadWhenOutdated } from '@/lib/outdated';
+import { queryClient } from '@/lib/query';
+import { initSettings } from '@/lib/settings/init';
+import { startSync } from '@/lib/settings/sync';
+
+import { App } from '@/app/app';
+import { CriticalError } from '@/app/critical-error';
+import { applySettings } from '@/features/settings/api/load';
+
+import '@/styles/tailwind.css';
+import '@/styles/base.css';
+
+reloadWhenOutdated();
+
+const root = createRoot(document.getElementById('root')!);
+
+(async () => {
+  try {
+    await initSettings();
+    await startSync();
+    await initI18n();
+
+    root.render(
+      <ErrorBoundary
+        fallbackRender={({ error }) => (isReloading() ? null : <CriticalError error={error} />)}
+      >
+        <QueryClientProvider client={queryClient}>
+          <LucideProvider size="1em">
+            <TooltipProvider delayDuration={300}>
+              <App />
+            </TooltipProvider>
+          </LucideProvider>
+        </QueryClientProvider>
+      </ErrorBoundary>,
+    );
+  } catch (error) {
+    console.error('Failed to start Mue:', error);
+    applySettings();
+    root.render(<CriticalError error={error} />);
+  }
+})();

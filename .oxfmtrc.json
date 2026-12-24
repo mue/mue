@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "trailingComma": "all",
+  "tabWidth": 2,
+  "semi": true,
+  "singleQuote": true,
+  "sortPackageJson": false,
+  "sortImports": {
+    "customGroups": [
+      { "groupName": "features", "elementNamePattern": ["@/app/**", "@/features/**"] }
+    ],
+    "groups": [
+      "builtin",
+      "external",
+      "internal",
+      "features",
+      ["parent", "sibling", "index"],
+      "unknown"
+    ]
+  },
+  "ignorePatterns": ["build/**", "dist/**", ".wxt/**", "safari/**", "src/i18n/locales/**"]
+}

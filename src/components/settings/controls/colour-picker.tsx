@@ -1,0 +1,43 @@
+import { cn } from 'cn';
+import { ChevronDownIcon } from 'lucide-react';
+import { Popover } from 'radix-ui';
+
+import { ColourPanel } from '@/components/settings/controls/colour/colour-panel';
+import {
+  useControlValue,
+  useWriteControl,
+  type ControlProps,
+} from '@/components/settings/controls/control';
+import { menuChevron, menuContent, menuField } from '@/components/settings/controls/menu-classes';
+
+type Props = { name: ControlProps<string>['name']; label: string };
+
+export function ColourPicker({ name, label }: Props) {
+  const value = useControlValue<string>(name) || '#ffffff';
+  const writeControl = useWriteControl();
+
+  return (
+    <Popover.Root>
+      <Popover.Trigger aria-label={`${label}: ${value}`} className={menuField}>
+        <span
+          className="size-5 shrink-0 rounded-full ring-1 ring-border"
+          style={{ backgroundColor: value }}
+        />
+        <span className="tabular-nums uppercase">{value}</span>
+        <ChevronDownIcon className={menuChevron} />
+      </Popover.Trigger>
+
+      <Popover.Portal>
+        <Popover.Content
+          align="end"
+          sideOffset={4}
+          collisionPadding={8}
+          aria-label={label}
+          className={cn(menuContent, 'w-[248px] bg-card p-3')}
+        >
+          <ColourPanel value={value} label={label} onChange={(next) => writeControl(name, next)} />
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
+  );
+}

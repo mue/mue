@@ -1,0 +1,41 @@
+import { useZonedNow } from '@/hooks/use-zoned-now';
+import { useLanguage, useT } from '@/lib/i18n';
+import { useSetting } from '@/lib/settings';
+
+import { dateText, weekNumber, weekText } from '@/features/time/format';
+
+export function DateWidget({ preview = false }: { preview?: boolean }) {
+  const t = useT();
+  const language = useLanguage();
+  const enabled = useSetting('date.enabled');
+  const zoom = useSetting('date.zoom');
+  const showWeek = useSetting('date.weekNumber');
+  const weekStart = useSetting('date.weekStart');
+
+  const settings = {
+    dateType: useSetting('date.type'),
+    datezero: useSetting('date.zeroPadded'),
+    dateFormat: useSetting('date.shortFormat'),
+    shortFormat: useSetting('date.shortSeparator'),
+    datenth: useSetting('date.ordinal'),
+    dayofweek: useSetting('date.dayOfWeek'),
+    longFormat: useSetting('date.longFormat'),
+  };
+
+  const now = useZonedNow(60_000);
+
+  if (!enabled && !preview) {
+    return null;
+  }
+
+  return (
+    <span
+      className="date cursor-[initial] font-bold capitalize select-none"
+      style={{ fontSize: `${zoom / 100}em`, ['--shadow-shift' as string]: '0.125rem' }}
+    >
+      {dateText(now, settings, language)}
+      <br />
+      {showWeek && weekText(t('date.widget.week'), weekNumber(now, weekStart))}
+    </span>
+  );
+}

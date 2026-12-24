@@ -1,729 +1,493 @@
 {
-  "tabname": "Новая вкладка",
-  "widgets": {
-    "greeting": {
-      "morning": "Доброе утро",
-      "afternoon": "Добрый день",
-      "evening": "Добрый вечер",
-      "christmas": "С Рождеством",
-      "newyear": "С Новым Годом",
-      "halloween": "Счастливого Хэллоуина",
-      "birthday": "С Днём рождения"
+  "app": {
+    "loading": "Загрузка...",
+    "name": "Мю",
+    "tab_error": {
+      "message": "Не удалось загрузить этот компонент Mue",
+      "refresh": "Обновить",
+      "report": "Отправить сообщение об ошибке",
+      "sent": "Отправил!",
+      "title": "Ошибка"
     },
-    "background": {
+    "tab_name": "Новая вкладка",
+    "tabs": {
+      "discover": "Магазин",
+      "library": "Аддоны",
+      "settings": "Настройки"
+    }
+  },
+  "background": {
+    "settings": {
+      "display": {
+        "title": "Отображать"
+      },
+      "effects": {
+        "blur": "Размытие",
+        "brightness": "Яркость",
+        "filters": {
+          "amount": "Количество фильтров",
+          "options": {
+            "contrast": "Контраст",
+            "grayscale": "Градации серого",
+            "invert": "Негатив",
+            "saturate": "Насыщенность",
+            "sepia": "Сепия"
+          },
+          "title": "Фильтр фона"
+        },
+        "title": "Эффекты"
+      },
+      "photo_information": "Показать информацию о фотографии",
+      "show_map": "Показывать карту местоположения на фотографии, если она доступна",
+      "source": {
+        "add_background": "Добавить фон",
+        "add_colour": "Добавить цвет",
+        "api": {
+          "title": "API для фона"
+        },
+        "custom": {
+          "description": "Выберите изображения с вашего локального компьютера",
+          "title": "Пользовательские изображения"
+        },
+        "custom_background": "Пользовательский фон",
+        "disabled": "Выключен",
+        "drop_to_upload": "Перетащите, чтобы загрузить",
+        "formats": "Доступные форматы: {list}",
+        "loop_video": "Зацикленное видео",
+        "mute_video": "Отключить звук видео",
+        "quality": {
+          "options": {
+            "high": "Высокое качество",
+            "normal": "Нормальное качество"
+          },
+          "title": "Качество"
+        },
+        "remove": "Удалить изображение",
+        "select": "Или выберите",
+        "upload": "Загрузить"
+      },
+      "title": "Фон",
+      "transition": "Затухающий переход",
+      "type": {
+        "options": {
+          "custom_colour": "Пользовательский цвет/градиент",
+          "custom_image": "Пользовательское изображение",
+          "random_colour": "Случайный цвет",
+          "random_gradient": "Случайный градиент"
+        }
+      }
+    },
+    "widget": {
+      "camera": "Камера",
+      "category": "Категория",
       "credit": "Фото",
-      "unsplash": "на Unsplash",
-      "information": "Information",
-      "download": "Download",
       "downloads": "Загрузки",
-      "views": "Просмотры",
+      "exclude": {
+        "title": "Больше не показывать"
+      },
       "likes": "Нравится",
       "location": "Локация",
-      "camera": "Камера",
-      "resolution": "Разрешение",
       "source": "Источник",
-      "category": "Категория",
-      "exclude": "Больше не показывать",
-      "exclude_confirm": "Вы уверены, что больше не хотите видеть это изображение?\nПримечание: если вам не нравятся изображения \"{category}\", вы можете отменить выбор категории в настройках источника фона.",
-      "confirm": "Подтверждаю"
+      "views": "Просмотры"
+    }
+  },
+  "common": {
+    "actions": {
+      "add": "Добавить",
+      "cancel": "Отменить",
+      "confirm": "Подтверждаю",
+      "edit": "Редактировать",
+      "export": "Экспорт",
+      "import": "Импорт",
+      "reset": "Сбросить"
+    }
+  },
+  "date": {
+    "settings": {
+      "day_of_week": "День недели",
+      "long_format": "Длинный формат",
+      "ordinal": "Дата n-ая",
+      "short_format": "Короткий формат",
+      "short_separator": {
+        "options": {
+          "dash": "Тире",
+          "dots": "Точки",
+          "gaps": "Пробелы",
+          "slashes": "Слэшы"
+        },
+        "title": "Короткий разделитель"
+      },
+      "type": {
+        "description": "Отображать ли дату в длинной или короткой форме",
+        "options": {
+          "long": "Длинная",
+          "short": "Короткая"
+        }
+      },
+      "week_number": "Число недели"
     },
-    "search": "Поиск",
-    "quicklinks": {
-      "new": "Новая ссылка",
-      "edit": "Изменить ссылку",
-      "name": "Name",
-      "url": "URL",
-      "icon": "Значок (необязательно)",
-      "add": "Add",
-      "name_error": "Должно содержать имя",
-      "url_error": "Должно содержать URL"
-    },
-    "date": {
+    "widget": {
       "week": "Неделя"
+    }
+  },
+  "greeting": {
+    "settings": {
+      "birthday": {
+        "age": "Возраст рождения",
+        "date": "Дата рождения",
+        "description": "Показать сообщение с днем рождения, когда это ваш день рождения",
+        "title": "День рождения"
+      },
+      "default_message": "Сообщение с приветствием по-умолчанию",
+      "events": {
+        "title": "События"
+      },
+      "name": "Имя для приветствия",
+      "title": "Приветствие"
     },
-    "weather": {
-      "not_found": "Не найдено",
-      "meters": "{amount} метры",
-      "extra_information": "Дополнительная информация",
-      "feels_like": "По ощущениям {amount}"
+    "widget": {
+      "afternoon": "Добрый день",
+      "birthday": "С Днём рождения",
+      "christmas": "С Рождеством",
+      "evening": "Добрый вечер",
+      "halloween": "Счастливого Хэллоуина",
+      "morning": "Доброе утро",
+      "newyear": "С Новым Годом"
+    }
+  },
+  "marketplace": {
+    "by": "от {author}",
+    "categories": {
+      "all": "Все",
+      "collections": "Коллекции",
+      "photo_packs": "Наборы фото",
+      "preset_settings": "Пресеты настроек",
+      "quote_packs": "Наборы цитат"
     },
-    "quote": {
-      "link_tooltip": "Открыть в Википедии",
-      "share": "Поделиться",
+    "library": {
+      "added": "Добавлен",
+      "check_updates": "Проверка обновлений",
+      "empty": {
+        "description": "Зайдите в магазин, чтобы найти что-то интересное",
+        "title": "Здесь пусто"
+      },
+      "no_updates": "Обновления отсутствуют",
+      "sideload": {
+        "errors": {
+          "invalid_photos": "Недопустимый объект фотографии",
+          "invalid_quotes": "Неправильный объект цитаты",
+          "no_author": "Автор не указан",
+          "no_name": "Название не указано",
+          "no_type": "Тип не указан"
+        },
+        "failed": "Не удалось загрузить аддоны",
+        "title": "Загрузить"
+      },
+      "sort": {
+        "options": {
+          "name_asc": "Алфавитный (A-Z)",
+          "newest": "Установлено (Новое)"
+        },
+        "title": "Сортировка"
+      },
+      "updates_available": "Доступны обновления {amount}"
+    },
+    "offline": {
+      "description": "Пожалуйста, подключитесь к интернету",
+      "title": "Похоже, что вы офлайн"
+    }
+  },
+  "maximise": {
+    "settings": {
+      "title": "Просмотр"
+    }
+  },
+  "message": {
+    "settings": {
+      "content": "Содержание сообщения",
+      "empty": {
+        "description": "Идем дальше и добавить некоторые.",
+        "title": "Нет сообщений"
+      },
+      "messages": "Сообщения"
+    }
+  },
+  "notes": {
+    "widget": {
+      "placeholder": "Напишите здесь"
+    }
+  },
+  "quicklinks": {
+    "settings": {
+      "add_link": "Добавить ссылку",
+      "description": "Дополнительные настройки отображения и функций быстрых ссылок",
+      "empty": "Нет быстрых ссылок",
+      "open_new": "Открывать в новой вкладке",
+      "style": {
+        "options": {
+          "icon": "Иконка",
+          "metro": "Метро",
+          "text_only": "Только текст"
+        },
+        "title": "Стиль"
+      },
+      "styling": {
+        "description": "Настройка внешнего вида быстрых ссылок",
+        "title": "Стиль быстрых ссылок"
+      },
+      "text_only": "Показывать только текст",
+      "title": "Быстрые ссылки",
+      "tooltip": "Всплывающая подсказка"
+    },
+    "widget": {
+      "edit": "Изменить ссылку",
+      "new": "Новая ссылка",
+      "pin": "Прикрепить",
+      "url_error": "Должно содержать URL"
+    }
+  },
+  "quote": {
+    "settings": {
+      "add": "Добавить цитату",
+      "author": "Автор",
+      "author_details": "Авторские сведения",
+      "author_img": "Показать изображение автора",
+      "author_link": "Ссылка на автора",
+      "custom": {
+        "description": "Установите свои собственные пользовательские цитаты",
+        "title": "Пользовательская цитата"
+      },
+      "empty": "Без кавычек",
+      "source": {
+        "description": "Выберите, откуда брать цитаты"
+      },
+      "title": "Цитата"
+    },
+    "widget": {
       "copy": "Копировать",
       "favourite": "Избранное",
+      "share": "Поделиться",
       "unfavourite": "Не нравится"
+    }
+  },
+  "refresh": {
+    "settings": {
+      "description": "Выберите, что будет обновляться при нажатии кнопки обновления",
+      "title": "Перезагрузить"
+    }
+  },
+  "search": {
+    "settings": {
+      "focus": "Фокус на открытой вкладке",
+      "title": "Панель поиска",
+      "voice_search": "Поиск голосом"
     },
-    "navbar": {
-      "tooltips": {
-        "refresh": "Перезагрузить"
+    "widget": {
+      "label": "Поиск"
+    }
+  },
+  "settings": {
+    "about": {
+      "resources_used": {
+        "bg_images": "Фоновые изображения в оффлайне"
       },
-      "notes": {
-        "title": "Notes",
-        "placeholder": "Напишите здесь"
+      "support": {
+        "donate": "Пожертвовать"
       },
-      "todo": {
-        "title": "Задачи",
-        "pin": "Прикрепить",
-        "add": "Добавить",
-        "no_todos": "Нет задач"
+      "title": "О программе",
+      "version": {
+        "checking_update": "Проверяю обновления",
+        "error": {
+          "title": "Не удалось получить информацию об обновлении"
+        },
+        "no_update": "Нет доступных обновлений",
+        "offline_mode": "Невозможно проверить наличие обновления в автономном режиме",
+        "update_available": "Обновление доступно"
+      }
+    },
+    "advanced": {
+      "custom_css": {
+        "description": "Настройте стиль Mue под себя с помощью каскадных таблиц стилей (CSS).",
+        "title": "Пользовательский CSS"
       },
-      "apps": {
-        "title": "Приложения",
-        "no_apps": "Не найдено ссылок приложений"
+      "customisation": "Кастомизация",
+      "offline_mode": {
+        "description": "При включении все запросы к онлайн-сервисам будут отключены.",
+        "title": "Офлайн режим"
+      },
+      "tab_name": {
+        "description": "Измените название вкладки, которая появляется в вашем браузере"
+      },
+      "timezone": {
+        "automatic": "Автоматически",
+        "description": "Выберите часовой пояс из списка вместо автоматического по умолчанию с вашего компьютера",
+        "title": "Часовой пояс"
+      }
+    },
+    "appearance": {
+      "accessibility": {
+        "animations": "Анимации",
+        "milliseconds": "миллисекунды",
+        "text_shadow": {
+          "options": {
+            "new": "Новое"
+          },
+          "title": "Тень текста виджета"
+        },
+        "title": "Доступность",
+        "toast_duration": "Продолжительность подсказки"
+      },
+      "style": {
+        "description": "Выберите один из двух стилей: устаревший (доступен для пользователей, предшествующих версии 7.0) и наш стильный современный стиль.",
+        "options": {
+          "legacy": "Устаревшее",
+          "new": "Новый"
+        },
+        "title": "Стиль виджета"
+      },
+      "theme": {
+        "description": "Измените тему виджетов и модальных окон Mue",
+        "options": {
+          "dark": "Тёмная",
+          "light": "Светлая"
+        }
+      },
+      "title": "Оформление"
+    },
+    "changelog": {
+      "title": "Журнал изменений"
+    },
+    "controls": {
+      "additional_settings": "Дополнительные настройки",
+      "enabled": "Включено"
+    },
+    "header": {
+      "more_info": "Больше информации",
+      "report_issue": "Сообщить о проблеме"
+    },
+    "language": {
+      "quote": "Язык цитат",
+      "title": "Язык"
+    }
+  },
+  "share": {
+    "copy_link": "Копировать ссылку"
+  },
+  "stats": {
+    "settings": {
+      "achievements": "Достижения",
+      "counters": {
+        "addons_installed": "Установленные аддоны",
+        "backgrounds_downloaded": "Загруженные фоны",
+        "backgrounds_favourited": "Избранные фоны",
+        "quicklinks_added": "Добавлены быстрые ссылки",
+        "quotes_favourited": "Избранные цитаты",
+        "tabs_opened": "Открытые вкладки"
       }
     }
   },
-  "modals": {
-    "main": {
-      "title": "Options",
-      "loading": "Загрузка...",
-      "file_upload_error": "Файл больше 2 МБ",
-      "navbar": {
-        "settings": "Настройки",
-        "library": "Аддоны",
-        "discover": "Магазин"
+  "time": {
+    "settings": {
+      "analogue": {
+        "description": "Измените внешний вид аналоговых часов",
+        "hour_hand": "Часовая стрелка",
+        "hour_marks": "Часовые метки",
+        "minute_hand": "Минутная стрелка",
+        "minute_marks": "Минутные метки",
+        "round_clock": "Округлый фон",
+        "second_hand": "Секундная стрелка",
+        "title": "Аналоговые"
       },
-      "error_boundary": {
-        "title": "Ошибка",
-        "message": "Не удалось загрузить этот компонент Mue",
-        "report_error": "Отправить сообщение об ошибке",
-        "sent": "Отправил!",
-        "refresh": "Обновить"
+      "digital": {
+        "options": {
+          "twelve_hour": "12 часов",
+          "twenty_four_hour": "24 Часа"
+        },
+        "seconds": "Секунды",
+        "title": "Цифровые",
+        "zero": "Дополнительный ноль"
       },
-      "settings": {
-        "enabled": "Включено",
-        "open_knowledgebase": "Открытая база знаний",
-        "additional_settings": "Дополнительные настройки",
-        "reminder": {
-          "title": "NOTICE",
-          "message": "Для того чтобы все изменения произошли, необходимо обновить страницу."
-        },
-        "sections": {
-          "header": {
-            "more_info": "Больше информации",
-            "report_issue": "Сообщить о проблеме",
-            "enabled": "Выберите, показывать ли этот виджет",
-            "size": "Ползунок для управления размером виджета"
-          },
-          "time": {
-            "title": "Время",
-            "format": "Format",
-            "type": "Type",
-            "type_subtitle": "Выберите, в каком формате будет отображаться время: в цифровом, аналоговом или в процентах завершения дня",
-            "digital": {
-              "title": "Цифровые",
-              "subtitle": "Измените внешний вид цифровых часов",
-              "seconds": "Секунды",
-              "twentyfourhour": "24 Часа",
-              "twelvehour": "12 часов",
-              "zero": "Дополнительный ноль"
-            },
-            "analogue": {
-              "title": "Аналоговые",
-              "subtitle": "Измените внешний вид аналоговых часов",
-              "second_hand": "Секундная стрелка",
-              "minute_hand": "Минутная стрелка",
-              "hour_hand": "Часовая стрелка",
-              "hour_marks": "Часовые метки",
-              "minute_marks": "Минутные метки",
-              "round_clock": "Округлый фон"
-            },
-            "percentage_complete": "Процент завершения",
-            "vertical_clock": {
-              "title": "Вертикальные часы",
-              "change_hour_colour": "Изменить цвет текста часа",
-              "change_minute_colour": "Изменить цвет текста минут",
-              "change_second_colour": "Change second text colour"
-            }
-          },
-          "date": {
-            "title": "Date",
-            "week_number": "Число недели",
-            "day_of_week": "День недели",
-            "datenth": "Дата n-ая",
-            "type": {
-              "short": "Короткая",
-              "long": "Длинная",
-              "subtitle": "Отображать ли дату в длинной или короткой форме"
-            },
-            "type_settings": "Настройки отображения и формат для выбранного типа даты",
-            "short_date": "Короткая дата",
-            "short_format": "Короткий формат",
-            "long_format": "Длинный формат",
-            "short_separator": {
-              "title": "Короткий разделитель",
-              "dots": "Точки",
-              "dash": "Тире",
-              "gaps": "Пробелы",
-              "slashes": "Слэшы"
-            }
-          },
-          "quote": {
-            "title": "Цитата",
-            "additional": "Другие настройки для настройки стиля виджета котировок",
-            "author_link": "Ссылка на автора",
-            "author_details": "Авторские сведения",
-            "custom": "Пользовательская цитата",
-            "custom_subtitle": "Установите свои собственные пользовательские цитаты",
-            "no_quotes": "Без кавычек",
-            "author": "Автор",
-            "custom_buttons": "Кнопки",
-            "custom_author": "Пользовательский автор",
-            "author_img": "Показать изображение автора",
-            "add": "Добавить цитату",
-            "source_subtitle": "Выберите, откуда брать цитаты",
-            "buttons": {
-              "title": "Кнопки",
-              "subtitle": "Выберите, какие кнопки отображать в котировке",
-              "copy": "Кнопка копирования",
-              "tweet": "Кнопка твита",
-              "favourite": "Кнопка для оценки"
-            }
-          },
-          "greeting": {
-            "title": "Приветствие",
-            "events": "События",
-            "events_description": "Control events on Mue such as birthdays.",
-            "enable_events": "Show messages on special days",
-            "default": "Сообщение с приветствием по-умолчанию",
-            "name": "Имя для приветствия",
-            "birthday": "День рождения",
-            "birthday_subtitle": "Показать сообщение с днем рождения, когда это ваш день рождения",
-            "birthday_age": "Возраст рождения",
-            "birthday_date": "Дата рождения",
-            "additional": "Настройки отображения приветствия",
-            "custom": "Custom events",
-            "event_name": "Event Name",
-            "day": "Day",
-            "month": "Month",
-            "no_events": "No Events",
-            "no_events_description": "Add Some Events",
-            "add_event": "Add Event"
-          },
-          "background": {
-            "title": "Фон",
-            "transition": "Затухающий переход",
-            "photo_information": "Показать информацию о фотографии",
-            "show_map": "Показывать карту местоположения на фотографии, если она доступна",
-            "categories": "Категории",
-            "buttons": {
-              "title": "Кнопки",
-              "view": "Просмотр",
-              "favourite": "Любимые",
-              "download": "Download"
-            },
-            "effects": {
-              "title": "Эффекты",
-              "subtitle": "Добавляйте эффекты к фоновым изображениям",
-              "blur": "Размытие",
-              "brightness": "Яркость",
-              "filters": {
-                "title": "Фильтр фона",
-                "amount": "Количество фильтров",
-                "grayscale": "Градации серого",
-                "sepia": "Сепия",
-                "invert": "Негатив",
-                "saturate": "Насыщенность",
-                "contrast": "Контраст"
-              }
-            },
-            "type": {
-              "title": "Type",
-              "api": "API",
-              "custom_image": "Пользовательское изображение",
-              "custom_colour": "Пользовательский цвет/градиент",
-              "random_colour": "Случайный цвет",
-              "random_gradient": "Случайный градиент"
-            },
-            "unsplash": {
-              "title": "Unsplash Collection(s)",
-              "subtitle": "Select the collection(s) you want to use for your background",
-              "id": "Collection ID(s)",
-              "id_subtitle": "Enter a comma separated list of Unsplash IDs"
-            },
-            "source": {
-              "title": "Source",
-              "subtitle": "Выберите, откуда брать фоновые изображения",
-              "api": "API для фона",
-              "custom_background": "Пользовательский фон",
-              "custom_colour": "Пользовательский цвет фон",
-              "upload": "Загрузить",
-              "add_colour": "Добавить цвет",
-              "add_background": "Добавить фон",
-              "drop_to_upload": "Перетащите, чтобы загрузить",
-              "formats": "Доступные форматы: {list}",
-              "select": "Или выберите",
-              "add_url": "Add URL",
-              "disabled": "Выключен",
-              "loop_video": "Зацикленное видео",
-              "mute_video": "Отключить звук видео",
-              "quality": {
-                "title": "Качество",
-                "original": "Original",
-                "high": "Высокое качество",
-                "normal": "Нормальное качество",
-                "datasaver": "Data Saver"
-              },
-              "custom_title": "Пользовательские изображения",
-              "custom_description": "Выберите изображения с вашего локального компьютера",
-              "remove": "Удалить изображение",
-              "delete_selected": "Delete {count} Selected",
-              "uploading": "Uploading {current} of {total}...",
-              "images": "images",
-              "tag_images": "Tag Images",
-              "tag_description": "Add {count} images to a folder (optional)",
-              "folder_name": "Folder Name",
-              "folder_placeholder": "Leave empty for no folder",
-              "storage_info": "Storage Information",
-              "storage_description": "Mue uses browser storage to save your custom images. The current limit is approximately 4.85MB for all settings and images combined.",
-              "storage_current": "Current usage: {used} of {total} ({percent}%)",
-              "sort": {
-                "date_newest": "Date Added (Newest)",
-                "date_oldest": "Date Added (Oldest)",
-                "name_asc": "Name (A-Z)",
-                "name_desc": "Name (Z-A)",
-                "size_small": "File Size (Smallest)",
-                "size_large": "File Size (Largest)"
-              }
-            },
-            "display": "Отображать",
-            "display_subtitle": "Изменение способа загрузки фона и информации о фотографии",
-            "api": "Настройки API",
-            "api_subtitle": "Варианты получения изображения из внешнего сервиса (API)"
-          },
-          "search": {
-            "title": "Панель поиска",
-            "additional": "Дополнительные параметры отображения и функциональности поискового виджета",
-            "search_engine": "Поисковый движок",
-            "search_engine_subtitle": "Выберите поисковую систему для использования в строке поиска",
-            "custom": "Пользовательский поисковый движок",
-            "autocomplete": "Автозаполнение",
-            "autocomplete_provider": "Поставщик автозаполнения",
-            "autocomplete_provider_subtitle": "Поисковая система, используемая для выпадающих результатов автозаполнения",
-            "voice_search": "Поиск голосом",
-            "dropdown": "Выпадающий список поиска",
-            "focus": "Фокус на открытой вкладке",
-            "chrome_policy_warning": "In version 7.2, the ability to choose your search engine within Mue was removed to comply with new Chrome Web Store guidelines. Mue now uses your browser's default search engine. You can change this in Chrome Settings."
-          },
-          "weather": {
-            "title": "Погода",
-            "location": "Локация",
-            "auto": "Auto",
-            "widget_type": "Тип виджета",
-            "temp_format": {
-              "title": "Формат температуры",
-              "celsius": "Цельсии",
-              "fahrenheit": "Фаренгейт",
-              "kelvin": "Кельвин"
-            },
-            "extra_info": {
-              "title": "Extra information",
-              "show_location": "Показать расположение",
-              "show_description": "Показать описание",
-              "weather_description": "Описание погоды",
-              "cloudiness": "Облачность",
-              "humidity": "Влажность",
-              "visibility": "Видимость",
-              "wind_speed": "Сила ветра",
-              "wind_direction": "Направление ветра",
-              "min_temp": "Минимальная температура",
-              "max_temp": "Максимальная температура",
-              "atmospheric_pressure": "Атмосферное давление"
-            },
-            "options": {
-              "basic": "Базовый",
-              "standard": "Стандарт",
-              "expanded": "Расширенный",
-              "custom": "Свой"
-            },
-            "custom_settings": "Пользовательские настройки"
-          },
-          "quicklinks": {
-            "title": "Быстрые ссылки",
-            "additional": "Дополнительные настройки отображения и функций быстрых ссылок",
-            "open_new": "Открывать в новой вкладке",
-            "tooltip": "Всплывающая подсказка",
-            "text_only": "Показывать только текст",
-            "add_link": "Добавить ссылку",
-            "no_quicklinks": "Нет быстрых ссылок",
-            "edit": "Редактировать",
-            "style": "Стиль",
-            "options": {
-              "icon": "Иконка",
-              "text_only": "Только текст",
-              "metro": "Метро"
-            },
-            "styling": "Стиль быстрых ссылок",
-            "styling_description": "Настройка внешнего вида быстрых ссылок"
-          },
-          "message": {
-            "title": "Message",
-            "add": "Add message",
-            "messages": "Сообщения",
-            "text": "Text",
-            "no_messages": "Нет сообщений",
-            "add_some": "Идем дальше и добавить некоторые.",
-            "content": "Содержание сообщения"
-          },
-          "appearance": {
-            "title": "Оформление",
-            "style": {
-              "title": "Стиль виджета",
-              "description": "Выберите один из двух стилей: устаревший (доступен для пользователей, предшествующих версии 7.0) и наш стильный современный стиль.",
-              "legacy": "Устаревшее",
-              "new": "Новый"
-            },
-            "theme": {
-              "title": "Theme",
-              "description": "Измените тему виджетов и модальных окон Mue",
-              "auto": "Auto",
-              "light": "Светлая",
-              "dark": "Тёмная"
-            },
-            "navbar": {
-              "title": "Навбар",
-              "widgets": "Navbar Widgets",
-              "notes": "Notes",
-              "refresh": "Кнопка перезагрузки",
-              "refresh_subtitle": "Выберите, что будет обновляться при нажатии кнопки обновления",
-              "hover": "Отображение только при наведении",
-              "additional": "Измените стиль панели навигации и какие кнопки вы хотите отображать",
-              "refresh_options": {
-                "none": "None",
-                "page": "Page"
-              },
-              "apps_subtitle": "Создайте ярлык других широко используемых веб-сайтов."
-            },
-            "font": {
-              "title": "Font",
-              "description": "Измените шрифт, используемый в Mue",
-              "custom": "Пользовательский шрифт",
-              "google": "Импортировать из Google Fonts",
-              "weight": {
-                "title": "Толщина шрифта",
-                "thin": "Тонкий",
-                "extra_light": "Очень тонкий",
-                "light": "Лёгкий",
-                "normal": "Normal",
-                "medium": "Medium",
-                "semi_bold": "Полужирный",
-                "bold": "Жирный",
-                "extra_bold": "Сверхжирный"
-              },
-              "style": {
-                "title": "Font style",
-                "normal": "Normal",
-                "italic": "Italic",
-                "oblique": "Курсив"
-              }
-            },
-            "accessibility": {
-              "title": "Доступность",
-              "description": "Настройки специальных возможностей для Mue",
-              "animations": "Анимации",
-              "text_shadow": {
-                "title": "Тень текста виджета",
-                "new": "Новое",
-                "old": "Old",
-                "none": "None"
-              },
-              "widget_zoom": "Widget zoom",
-              "toast_duration": "Продолжительность подсказки",
-              "milliseconds": "миллисекунды"
-            }
-          },
-          "order": {
-            "title": "Порядок виджетов"
-          },
-          "advanced": {
-            "title": "Дополнительно",
-            "offline_mode": "Офлайн режим",
-            "offline_subtitle": "При включении все запросы к онлайн-сервисам будут отключены.",
-            "data": "Data",
-            "data_description": "Choose whether to export your Mue settings to your computer, import an existing settings file, or reset your settings to their default values",
-            "data_subtitle": "Выберите, следует ли экспортировать настройки Mue на компьютер, импортировать существующий файл настроек или сбросить настройки до значений по умолчанию",
-            "reset_modal": {
-              "title": "WARNING",
-              "question": "Вы хотите сбросить Mue?",
-              "information": "Это приведет к удалению всех данных. Если вы хотите сохранить свои данные и предпочтения, сначала экспортируйте их.",
-              "cancel": "Отменить"
-            },
-            "customisation": "Кастомизация",
-            "custom_css": "Пользовательский CSS",
-            "custom_css_subtitle": "Настройте стиль Mue под себя с помощью каскадных таблиц стилей (CSS).",
-            "custom_js": "Пользовательский JS",
-            "tab_name": "Tab name",
-            "tab_name_subtitle": "Измените название вкладки, которая появляется в вашем браузере",
-            "timezone": {
-              "title": "Часовой пояс",
-              "subtitle": "Выберите часовой пояс из списка вместо автоматического по умолчанию с вашего компьютера",
-              "automatic": "Автоматически"
-            },
-            "experimental_warning": "Обратите внимание, что команда Mue не может оказать поддержку, если у вас включен экспериментальный режим. Пожалуйста, сначала отключите его и посмотрите, сохранится ли проблема, прежде чем обращаться в службу поддержки.",
-            "preview_data_disabled": {
-              "title": "Data Settings Disabled",
-              "description": "Data settings are disabled in preview mode. Please exit preview mode to use this feature."
-            }
-          },
-          "stats": {
-            "title": "Stats",
-            "sections": {
-              "tabs_opened": "Открытые вкладки",
-              "backgrounds_favourited": "Избранные фоны",
-              "backgrounds_downloaded": "Загруженные фоны",
-              "quotes_favourited": "Избранные цитаты",
-              "quicklinks_added": "Добавлены быстрые ссылки",
-              "settings_changed": "Изменены настройки",
-              "addons_installed": "Установленные аддоны"
-            },
-            "usage": "Статистика использования",
-            "achievements": "Достижения",
-            "achievement_unlocked": "Achievement Unlocked: {name}",
-            "unlocked": "{count} разблокировано",
-            "locked": "Locked",
-            "clear_modal": {
-              "question": "Do you want to clear your stats?",
-              "information": "This will clear all achievements and usage statistics."
-            }
-          },
-          "experimental": {
-            "title": "Экспериментальные настройки",
-            "warning": "Данные настройки не были полностью протестированы/реализованы и могут работать некорректно!",
-            "developer": "Developer"
-          },
-          "language": {
-            "title": "Язык",
-            "quote": "Язык цитат",
-            "search": "Search languages...",
-            "current": "Current",
-            "use_system": "Use system language",
-            "locale_formatting": "Format numbers for your language"
-          },
-          "changelog": {
-            "title": "Журнал изменений",
-            "by": "By {author}"
-          },
-          "about": {
-            "title": "О программе",
-            "version": {
-              "title": "Version",
-              "checking_update": "Проверяю обновления",
-              "update_available": "Обновление доступно",
-              "no_update": "Нет доступных обновлений",
-              "offline_mode": "Невозможно проверить наличие обновления в автономном режиме",
-              "error": {
-                "title": "Не удалось получить информацию об обновлении",
-                "description": "Обнаружена ошибка"
-              }
-            },
-            "contact_us": "Contact Us",
-            "support_mue": "Support Mue",
-            "support_subtitle": "Поскольку Mue полностью бесплатен, мы полагаемся на пожертвования для покрытия счетов за сервер и финансирования развития",
-            "support_donate": "Пожертвовать",
-            "form_button": "Форма",
-            "resources_used": {
-              "title": "Используемые ресурсы",
-              "bg_images": "Фоновые изображения в оффлайне"
-            },
-            "contributors": "Участники",
-            "supporters": "Поддержка",
-            "no_supporters": "В настоящее время нет поддержки Mue",
-            "photographers": "Фотографы",
-            "curators": "Add-on creators"
-          }
-        },
-        "buttons": {
-          "reset": "Сбросить",
-          "import": "Импорт",
-          "export": "Экспорт",
-          "cancel": "Cancel",
-          "continue": "Continue",
-          "close": "Close"
-        }
-      },
-      "marketplace": {
-        "title": "Marketplace",
-        "by": "от {author}",
-        "all": "Все",
-        "learn_more": "Узнать больше",
-        "photo_packs": "Наборы фото",
-        "quote_packs": "Наборы цитат",
-        "preset_settings": "Пресеты настроек",
-        "no_items": "Нет элементов в этой категории",
-        "collection": "Коллекция",
-        "explore_collection": "Исследуйте коллекцию",
-        "add_all": "Добавить все в Mue",
-        "collections": "Коллекции",
-        "cant_find": "Не можете найти то, что ищете?",
-        "knowledgebase_one": "Посетить",
-        "knowledgebase_two": "база знаний",
-        "knowledgebase_three": "чтобы создать свой собственный.",
-        "installing": "Installing",
-        "product": {
-          "overview": "Обзор",
-          "information": "Информация",
-          "last_updated": "Последнее обновление",
-          "description": "Описание",
-          "details": "Details",
-          "more_from_curator": "More like this from {name}",
-          "show_more": "Показать больше",
-          "show_less": "Показать меньше",
-          "show_all": "Показать все",
-          "showing": "Показаны",
-          "no_images": "№ Изображения",
-          "no_quotes": "Цитаты",
-          "version": "Версия",
-          "created_by": "Created by",
-          "updated_at": "Updated on",
-          "part_of": "Часть",
-          "explore": "Обзор",
-          "buttons": {
-            "addtomue": "Добавить в Mue",
-            "remove": "Удалить",
-            "update_addon": "Update Add-on",
-            "back": "Назад",
-            "report": "Жалоба",
-            "not_available_preview": "Unavailable on Preview"
-          },
-          "not_in_language": "This add-on is not in your language",
-          "third_party_api": "This add-on uses a third-party API",
-          "sideload_warning": "This add-on has been sideloaded.",
-          "setting": "Параметр",
-          "value": "Цена"
-        },
-        "offline": {
-          "title": "Похоже, что вы офлайн",
-          "description": "Пожалуйста, подключитесь к интернету"
-        }
-      },
-      "addons": {
-        "added": "Добавлен",
-        "check_updates": "Проверка обновлений",
-        "no_updates": "Обновления отсутствуют",
-        "updates_available": "Доступны обновления {amount}",
-        "empty": {
-          "title": "Здесь пусто",
-          "description": "Зайдите в магазин, чтобы найти что-то интересное"
-        },
-        "sideload": {
-          "title": "Загрузить",
-          "description": "Установить аддон Mue, не представленную на торговой площадке, со своего компьютера",
-          "failed": "Не удалось загрузить аддоны",
-          "errors": {
-            "no_name": "Название не указано",
-            "no_author": "Автор не указан",
-            "no_type": "Тип не указан",
-            "invalid_photos": "Недопустимый объект фотографии",
-            "invalid_quotes": "Неправильный объект цитаты"
-          }
-        },
-        "sort": {
-          "title": "Сортировка",
-          "newest": "Установлено (Новое)",
-          "a_z": "Алфавитный (A-Z)",
-          "recently_updated": "Recently Updated"
-        },
-        "create": {
-          "title": "Создать",
-          "moved_title": "Создание аддонов переместилось!",
-          "moved_description": "После обновления 7.1, создание дополнений теперь переместилось в веб-UI",
-          "moved_button": "Начните"
-        }
+      "percentage_complete": "Процент завершения",
+      "title": "Время",
+      "vertical_clock": {
+        "hour_colour": "Изменить цвет текста часа",
+        "minute_colour": "Изменить цвет текста минут",
+        "title": "Вертикальные часы"
       }
-    },
-    "update": {
-      "title": "Обновление",
-      "offline": {
-        "title": "Офлайн",
-        "description": "Не удалось получить журнал обновления в офлайн режиме"
-      },
-      "error": {
-        "title": "Ошибка",
-        "description": "Невозможно подключиться к серверу"
-      }
-    },
-    "welcome": {
-      "tip": "Быстрый совет",
-      "sections": {
-        "intro": {
-          "title": "Добро пожаловать в Mue Tab",
-          "description": "Спасибо за установку Mue, мы надеемся, что вам понравится ваше время с нашим расширением.",
-          "notices": {
-            "discord_title": "Присоединяйтесь к нашему дискорду",
-            "discord_description": "Поговорите с сообществом Mue и разработчиками",
-            "discord_join": "Присоединиться",
-            "github_title": "Внесите свой вклад в GitHub",
-            "github_description": "Сообщайте об ошибках, добавляйте функции или пожертвуйте",
-            "github_open": "Открыть"
-          }
-        },
-        "language": {
-          "title": "Выберите свой язык",
-          "description": "Mue может отображаться на языках, перечисленных ниже. Вы также можете добавить новые переводы на свой"
-        },
-        "theme": {
-          "title": "Выберите тему",
-          "description": "Mue доступен как в светлой, так и в темной теме, или это может быть автоматически установлено в зависимости от темы вашей системы.",
-          "tip": "С помощью настроек авто будет использоваться тема на вашем компьютере. Эта настройка повлияет на модалы и некоторые виджеты, отображаемые на экране, такие как погода и заметки."
-        },
-        "style": {
-          "title": "Выберите стиль",
-          "description": "В настоящее время Mue предлагает выбор между устаревшим стилем и недавно выпущенным современным стилем.",
-          "legacy": "Устаревший",
-          "modern": "Современное"
-        },
-        "settings": {
-          "title": "Импортировать настройки",
-          "description": "Установили Мue на новом устройстве? Не стесняйтесь импортировать свои старые настройки!",
-          "tip": "You can export your old settings by navigating to the Advanced tab in your old Mue setup. Then you need to click the export button which will download the JSON file. You can upload this file here to carry across your settings and preferences from your previous Mue installation."
-        },
-        "privacy": {
-          "title": "Privacy Options",
-          "description": "Enable settings to further protect your privacy with Mue.",
-          "offline_mode_description": "Enabling offline mode will disable all requests to any service. This will result in online backgrounds, online quotes, marketplace, weather, quick links, change log and some about tab information to be disabled.",
-          "links": {
-            "title": "Links",
-            "privacy_policy": "Privacy Policy",
-            "source_code": "Source Code"
-          }
-        },
-        "final": {
-          "title": "Последний шаг",
-          "description": "Your Mue Tab experience is about to begin.",
-          "changes": "Изменения",
-          "changes_description": "To change settings later click on the settings icon in the top right corner of your tab.",
-          "imported": "Imported {amount} settings"
-        }
-      },
-      "buttons": {
-        "next": "Next",
-        "preview": "Preview",
-        "previous": "Previous",
-        "close": "Закрыть",
-        "finish": "Завершить"
-      },
-      "preview": {
-        "description": "You are currently in preview mode. Settings will be reset on closing this tab.",
-        "continue": "Продолжить установку"
-      }
-    },
-    "share": {
-      "copy_link": "Копировать ссылку",
-      "email": "Эл. адрес"
     }
   },
   "toasts": {
-    "quote": "Цитата скопирована",
-    "notes": "Notes copied",
-    "reset": "Сброшено",
-    "installed": "Успешно установлено",
-    "uninstalled": "Успешно удалено",
-    "updated": "Successfully updated",
     "error": "Что-то пошло не так",
     "imported": "Успешно импортировано",
-    "no_storage": "Недостаточно места",
+    "installed": "Успешно установлено",
     "link_copied": "Ссылка скопирована",
-    "stats_reset": "Stats reset"
+    "no_storage": "Недостаточно места",
+    "quote_copied": "Цитата скопирована",
+    "uninstalled": "Успешно удалено"
+  },
+  "todo": {
+    "settings": {
+      "title": "Задачи"
+    },
+    "widget": {
+      "empty": "Нет задач"
+    }
+  },
+  "weather": {
+    "settings": {
+      "custom_settings": "Пользовательские настройки",
+      "extra_info": {
+        "atmospheric_pressure": "Атмосферное давление",
+        "cloudiness": "Облачность",
+        "humidity": "Влажность",
+        "max_temp": "Максимальная температура",
+        "min_temp": "Минимальная температура",
+        "show_description": "Показать описание",
+        "show_location": "Показать расположение",
+        "visibility": "Видимость",
+        "weather_description": "Описание погоды",
+        "wind_direction": "Направление ветра",
+        "wind_speed": "Сила ветра"
+      },
+      "location": {
+        "title": "Локация"
+      },
+      "temp_format": {
+        "options": {
+          "celsius": "Цельсии",
+          "fahrenheit": "Фаренгейт",
+          "kelvin": "Кельвин"
+        },
+        "title": "Формат температуры"
+      },
+      "title": "Погода",
+      "widget_type": {
+        "options": {
+          "basic": "Базовый",
+          "custom": "Свой",
+          "expanded": "Расширенный",
+          "standard": "Стандарт"
+        },
+        "title": "Тип виджета"
+      }
+    },
+    "widget": {
+      "extra_information": "Дополнительная информация",
+      "feels_like": "По ощущениям {amount}",
+      "not_found": "Не найдено"
+    }
+  },
+  "welcome": {
+    "buttons": {
+      "close": "Закрыть"
+    },
+    "preview": {
+      "continue": "Продолжить установку"
+    }
+  },
+  "widgets": {
+    "settings": {
+      "hover": "Отображение только при наведении"
+    }
   }
 }

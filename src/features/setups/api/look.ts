@@ -1,0 +1,26 @@
+import type { Settings } from '@/lib/settings';
+
+const LOOK_FIELDS = ['theme', 'widgetStyle', 'textShadow', 'animations', 'widgetFont'] as const;
+
+const BACKGROUND_FIELDS = [
+  'enabled',
+  'type',
+  'colour',
+  'blur',
+  'brightness',
+  'filter',
+  'filterAmount',
+  'transition',
+  'photoInformation',
+] as const;
+
+export const pick = <T extends object, Key extends keyof T>(values: T, keys: readonly Key[]) => {
+  return Object.fromEntries(
+    keys.filter((key) => key in values).map((key) => [key, values[key]]),
+  ) as Pick<T, Key>;
+};
+
+export const pickLook = ({ app, background }: Pick<Settings, 'app' | 'background'>) => ({
+  ...pick(app, LOOK_FIELDS),
+  background: pick(background, BACKGROUND_FIELDS),
+});

@@ -1,0 +1,292 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What is Mue?
+
+Mue is a browser extension (Chrome, Firefox, Safari) that replaces the new tab page with a customizable dashboard featuring widgets like clock, weather, quotes, greetings, quick links, and backgrounds. Built with React 19, WXT (Vite 8), TypeScript and Manifest V3.
+
+## Commands
+
+```bash
+bun install              # Install dependencies (always use bun, never npm/yarn)
+bun run dev              # WXT dev build, launches Chrome with the extension loaded
+bun run dev:firefox      # Same, in Firefox
+bun run dev:web          # Web build dev server (no extension APIs)
+bun run dev:host         # Web dev server exposed on network
+bun run build            # Web build (dist/) plus Chrome, Firefox and Safari extension builds
+bun run typecheck        # tsc --noEmit
+bun run lint             # oxlint
+bun run lint:fix         # Auto-fix lint issues
+bun run format           # Format with oxfmt (format:check in CI)
+bun run translations     # Prune and sort locale files, update completion percentages, list unused keys
+```
+
+Build outputs: `build/chrome-mv3/`, `build/firefox-mv3/`, `build/safari-mv3/` (copied into `safari/Mue Extension/Resources/`, which is not tracked, by a hook in `wxt.config.ts`), the zips `build/chrome-<version>.zip` and `build/firefox-<version>.zip`, and `dist/` for the web build. `wxt.config.ts` generates each browser's manifest, taking the version from `package.json`. `vite.config.ts` is only the web build. Extension icons are generated from `src/assets/icon.png`; files in `public/` are copied as they are into every build.
+
+E2E tests use Playwright against a preview of the web build (port 4173, started for you unless one is already running; set `E2E_PORT` to change it):
+
+```bash
+bun run test:e2e          # Run headlessly
+bun run test:e2e:ui       # Open the Playwright UI
+bun run test              # Unit tests (Vitest)
+```
+
+Tests live in `e2e/` and run in Chromium, Firefox and WebKit (`bunx playwright install firefox webkit` once; `--project=chromium` for one browser). `e2e/extension.spec.ts` is Chromium only and loads `build/chrome-mv3`, so run `bun run build` first or it is skipped.
+
+## Architecture
+
+### Project Layout
+
+```
+src/
+├── app/           # App shell: app.tsx, router.ts, modals.tsx and critical error screen
+├── entrypoints/   # WXT entrypoints (newtab page, background worker)
+├── features/      # One folder per feature (see below)
+├── components/
+│   ├── ui/        # Generic UI: button, tooltip, hint, modal, smart icon, empty state, sortable
+│   ├── modals/    # Shared modals: add, reset, share
+│   ├── settings/  # Settings page layout (group, row, header, preview, sortable rows, widget appearance) and controls/
+│   └── classes.ts # Tailwind class strings reused across components
+├── lib/           # Infrastructure: settings store, UI store, i18n, migrations, frequency manager
+├── hooks/         # Shared React hooks
+├── utils/         # Small pure helpers (dates, numbers, links, file saving)
+├── config/        # Constants and shared JSON data
+├── i18n/          # Locale files (locales/), language list, translation percentages
+├── assets/        # Images and icons
+└── styles/        # tailwind.css, base.css
+```
+
+Files and folders are kebab-case (`settings-item.tsx`, `use-frequency-interval.ts`). Import by path with the `@/` alias (`@/features/quote/quote`, `@/lib/settings`); there are no barrel `index.ts` files apart from modules with their own code (`lib/settings`). Tests sit next to the code they cover as `*.test.ts`.
+
+### Bootstrap Flow
+
+1. `src/entrypoints/newtab/main.tsx` - Loads settings, initializes i18n (`initI18n()`), runs data migrations, renders `<App />`
+2. `src/app/router.ts` - `useDeepLink()` turns the URL hash into the open tab, section and item (hash routing is required for extension compatibility). Navigate with `navigate('/settings/quote')` from `wouter/use-hash-location`.
+3. `src/app/app.tsx` - Checks first-run state, calls `loadSettings()` (which applies theme, fonts and custom CSS to the DOM) and reapplies it when those settings change. Renders `<Background>` + `<Widgets>` + `<Modals>`
+
+### Settings (`src/lib/settings/`)
+
+Each feature declares its settings and defaults in `features/<feature>/settings.ts` (`app` and `experimental` live in `features/settings/app-settings.ts`). `schema.ts` combines them into one object, one section per feature, and derives typed dot paths from it.
+
+- `useSetting('quote.font.weight')` in components, `getSetting` / `setSetting` / `updateSetting` / `resetSetting(path)` / `resetSection(section)` elsewhere. Paths and values are type checked
+- Controls take a path: `<Dropdown name="time.type" />`. Without `name` they hold local state from `value`
+- Components re-render when a setting they read changes, so there is nothing to broadcast after a write. Every setting must apply without a page refresh
+- `src/app/app.tsx` reapplies theme, fonts and custom CSS (`features/settings/api/load.ts`) when those settings change
+- `useSetting` and the controls follow the nearest `<WidgetScope value={id}>`: inside a copy of a widget, paths of its own section (`time.*`) read and write the copy's settings. In components inside a widget, write with `useSettingActions()`; elsewhere pass the widget id as the last argument of `getSetting` / `setSetting`
+- Sync (`sync.ts`) copies each `section.field` to `browser.storage.sync`, except `experimental` and `app.sync`
+
+### Storage (`src/lib/storage/`)
+
+Every persisted store is made with `createPersistedStore(name, defaults, { split })` from `persisted.ts`, saved to `browser.storage.local` in the extension and `localStorage` on the web. Stored values are checked against the defaults, and changes from other tabs arrive automatically. Never touch `localStorage` or `browser.storage` directly.
+
+- `settings:<section>`: the settings
+- `library:*` (`features/marketplace/library.ts`): installed packs, which are enabled, pack settings and the preset backup
+- `stats:*` (`features/stats/api/store.ts`)
+- `state:app` (`lib/app-state.ts`): welcome, default packs, sidebar and library view
+- `state:background:*` and `state:quote:*`: the current item, when it was shown, recently shown items, the favourite and the API pack cache
+
+`initSettings()` (`lib/settings/init.ts`) loads everything before the first render. A 7.x install (flat keys in `localStorage`) is converted once by `lib/settings/legacy.ts`, which also reads 7.x export files and preset packs. Only 7.x to 8.0 is supported.
+
+### Setups (`src/features/setups/`)
+
+A setup is a look and layout without anything personal. Marketplace items of type `settings`, share links and shared widgets all use the format in [`@mue/widget-kit`](https://github.com/mue/widget-kit) (read its `llms.txt`). Change the format, links or recipes there, not here.
+
+- `api/apply.ts` applies one. It never writes to anything a person wrote: a widget that brings its own content is always a new copy, and widgets without a place are hidden, never deleted. The settings button always stays
+- `api/start-setup.ts` keeps a snapshot of the look and layout in `library.presetBackup`. `goBack` restores that and keeps everything written since. `api/preset.ts` reduces flat 7.x presets to a setup, and also understands backups made before setups
+- Dialogs open with `setSetupDialog` from `lib/ui.ts` and load on demand: `use`, `add` (shared widgets), `share` and `link`. `#/setup/<code>` (or `#/share/<code>`, which the website uses) opens a link. Nothing is applied without the preview
+- In Chrome and Edge muetab.com can ask the background worker to open that preview (`externally_connectable`, `api/open-from-site.ts`). It can do nothing else
+
+### Custom widgets (`src/features/custom/`)
+
+A custom widget is a recipe: JSON without code, from the marketplace (`type: 'widget'`) or a sideloaded file. It is stored as an installed pack, and the widget on the page has `type: 'custom'` with `{ recipe: <pack id>, options }`. Ready-made widgets are packs with `items` instead, which add ordinary widgets.
+
+- `api/recipe.ts` checks a recipe before every use. `components/recipe-widget.tsx` draws it with `WidgetView` from the kit, on a `WidgetCard` or as plain text. Changes to how blocks look or what a recipe can do belong in the kit, so the website matches
+- `api/load-answer.ts` keeps answers per address in IndexedDB (`api/answers.ts`), because they can be large. It asks again only when the recipe says so, waits after an error, and never in offline mode
+- Nothing is fetched before people agree: the dialog names every site, and an update that adds one asks again (`api/receive.ts`)
+- Options pages are generated from the recipe's option types in `components/option-row.tsx`. A new option type in the kit needs a control there
+- `useWidgetChoices()` lists what can be added, including installed custom widgets. `packs.ts` adds, counts and removes the widgets that use a pack
+
+### Installing packs
+
+Installing or removing a pack never changes what is on the page. `install()` marks a photo or quote pack as `waitingPack` in `state:background` or `state:quote`, and the next tab or refresh shows it once, whatever the update frequency. It returns a function that shows it straight away, for the message's Show now button, or nothing when it would have no effect (a favourite is pinned, offline mode, the widget is off, or the pack needs an API key). Default packs pass `now: true`.
+
+Removing packs (`removePacks`) returns a function that puts them back with their order, on or off state and settings; use `uninstallWithUndo` for one pack. Look packs up with `findPack(key)`, which knows ids, names and former names (`api/renamed-packs.ts`).
+
+Pack settings are a page (`components/pack-settings.tsx`), under wherever it was opened from: `#/library/added/<id>`, `#/settings/background/source/<id>` and `#/discover/item/<id>/settings`. In Discover it covers the frame, which stays loaded underneath.
+
+### Photo APIs people add
+
+"Add API" on the photo packs page (`options/photo-api-modal.tsx`) installs a sideloaded pack with `api_provider: 'custom'`. `api/custom-photo-api.ts` finds the photos in whatever the address answers with: an image, or JSON in most shapes.
+
+### Hidden photos
+
+"Don't show again" adds a photo's pun or address to `background.exclude`, which syncs, and what is needed to show it in the list (`#/settings/background/hidden`) to `state:background:hidden`, which doesn't. `api/hidden-photos.ts` holds all of it. Hiding a favourite stops it being the favourite.
+
+### Data fetching
+
+Use TanStack Query (`useQuery`, the client and `fetchJSON` are in `src/lib/query.ts`) for server data such as weather, geocoding and marketplace lists. Don't cache responses in storage by hand.
+
+### UI requests (`src/lib/ui.ts`)
+
+A second Zustand store, not persisted, for one-off requests between components: `requestNewBackground()`, `requestNewQuote()` and the welcome status. Listeners subscribe with `uiStore.subscribe`.
+
+### Keybinds (`src/features/keybinds/`)
+
+One listener (`listen.ts`) runs the actions in `actions.ts`. They work through the stores rather than in components, so none depends on a button being on the page; widget actions use the widget under the pointer, or the first one. Keys are ignored while typing, in menus, in dialogs (`Modal` counts open ones in `uiStore.dialogs`) and in the layout editor. A new action needs a default key and group in `settings.ts`, an entry in `actions.ts` and a name in `settings.keybinds.actions`. Show its key with `<KeyHint action>` wherever a menu offers the same thing.
+
+### Features (`src/features/`)
+
+Widgets: background, countdown, greeting, maximise, message, news, notes, pomodoro, quicklinks, quote, refresh, search, settings-button, time, todo, weather. App features: keybinds, main-modal (the modal shell and sidebar), settings (the settings view, its sections and import/export), marketplace (discover, library, pack install), stats, welcome, widgets (widget layout, copies, embeds and the layout editor).
+
+```
+feature/
+├── feature.tsx   # Main component (widgets)
+├── options/      # Settings panel UI
+├── components/   # Subcomponents
+├── hooks/        # Feature-specific hooks
+└── api/          # Data fetching and logic
+```
+
+### Widgets (`src/features/widgets/`)
+
+`widgets.items` lists every widget: `position` is `null` when stacked in a `column` (`left`, `center`, `right` or the id of a `group` widget, centre when missing; array order) or `{ anchor, x, y }` with offsets measured inwards from one of nine anchors. The first widget of a type has the type as its id, `settings: null`, and uses the normal section with its `enabled` flag. Copies and embeds carry their own `settings`.
+
+- `api/layouts.ts` holds the ready-made layouts and Reset layout. Both keep copies, embeds and groups, and return a function that undoes them
+- `api/items.ts` adds, duplicates, removes and moves widgets; `api/geometry.ts` holds the pure anchor, snapping and scaling maths
+- `editor/` is the on-page layout editor at `#/edit/<id>`, loaded on demand. It draws boxes over the live widgets rather than wrapping them
+- The editor shows a small bar with undo and redo in the bottom corner. Clicking a widget selects it and shows `panel.tsx` beside it instead, with undo and redo in its header. The panel opens on a widget's few most used settings (`quick` in `views.tsx`, which every widget must bring), its size, and rows that open Font and colour, Position or another page. Everything else is on the full settings page, linked at the bottom. `placePanel` in `api/geometry.ts` puts it beside, below or above the widget so it never covers it. Dragging doesn't select, and shows the bar rather than the panel. Clicking away or Escape closes the editor. Right-clicking opens only the menu, which is also how widgets are added in the editor. `undo.ts` records changes to the widget settings, one step per gesture. It is shared with the right-click menu (`components/widget-menu.tsx`, and `page-menu.tsx` for the empty page, which adds widgets and is the way into settings) where Undo only shows until the next click elsewhere (`recent`), and forgets its steps when widgets change outside the editor
+- Everything that can be dragged also has a button in `layout-section.tsx`, the panel's Position page; `pinTo` in `api/geometry.ts` keeps pinned widgets clear of each other
+- `widgets.controls` holds the position of the photo information, which renders in a `ControlFrame` and can be moved in the editor like a widget
+- There is no navbar. Settings (`settingsButton`), Refresh and Maximise are button widgets (`isButton` in `api/items.ts`, `components/button-widget.tsx`), side by side at the top right by default. Layout ideas keep them there. On small screens `clearOfEdges` and `besideButtons` in `api/geometry.ts` keep other widgets clear of pinned buttons
+- Maximise hides `#widgets` with `visibility`, so its own button stays visible wherever it is, including in a group. `useMaximised` ends it on Escape, when the last maximise button is removed, when the editor opens and when the background is off
+- `lib/settings/navbar.ts` converts the old navbar (7.x and earlier 8.0 versions), including its notes, todos and apps. It also adds the settings button once for people who had Mue before it existed; `uiStore.placing` then moves it off anything it covers
+- `editor/push.ts` moves other free widgets out of the way (`widgets.push`), live while dragging. Stacked widgets stay put. Call `settle(id)` after anything that moves or resizes a widget in the editor
+- A group sizes itself to its widgets and `components/use-fit.ts` scales it down with CSS `zoom` when it is too big for the screen or column. Divide on-screen distances by `zoomOf(element)` before writing them to a widget's styles
+- Every widget is described once, in `features/<name>/widget.ts` with `defineWidget`: icon, title, category, first place, kind (`card` or `button`), resizing, defaults, and for every setting whether it can be shared. List it in `definitions.ts`, and its component, menu, options page and `quick` settings in `views.tsx`. Types, menus, undo, router sections and the settings schema follow. `widget.ts` files must not import components, because the settings store reads them
+- A setting's `sharing` is `look` (always shared), `content` (only when ticked) or `private` (never leaves the device). A test fails when one is missing. Changing a default changes how links people already shared look, so a snapshot pins them
+- `gallery/` is the Widgets tab, the place to add widgets. Each picture is the real component with `preview`, given its defaults and the definition's `sample` through `SampleSettings`, so it never reads or changes what the person wrote. A widget that loads data must show something of its own when `preview` is set, without a request. `library-entries.tsx` adds ready-made widgets from the Library
+- A copy with `hidden` is kept but not shown. Setups use it, and adding a widget of that type brings it back
+- Option pages render both in settings (`#/settings/widgets/<id>/<page>`) and in the editor panel, where `in-data-compact:` classes apply
+- Browsers hide whether an embed was refused, so `api/embed-check.ts` asks muetab.com/embed-check when an address is saved and keeps the answer in `embed.refusedUrl`. Local addresses are never sent
+- `editor/move-handle.tsx` is the pill that appears when the pointer is near a widget's top edge outside the editor. It and the editor share the dragging in `editor/use-move.ts` On button widgets it appears a little later and clear of the button (`pillLift`), and tooltips and the quick links popup leave a gap for it (`use-pill-room.ts`)
+- Quick links can be shown on the page or behind a button (`quicklinks.show`). `components/links-popup.tsx` opens the same links, with the same appearance settings, in a popup. It replaced the navbar's Apps: `lib/settings/navbar.ts` turns Apps that were on into a copy where they were, and keeps the links of Apps that were off in `quicklinks.appLinks`, which quick links settings offer to add
+- The world clock is a `time` widget with `type: 'world'`, offered as its own choice in `WIDGET_CHOICES`
+- News feeds are read through muetab.com/news-feed (most can't be read by a page) and kept in `state:news` for 30 minutes, so new tabs don't fetch again
+- Notes keeps the open note in `notes.id`, `text` and `pinned`, and the rest in `notes.others`. Change them through `features/notes/api/notes.ts`
+- The pomodoro timer is kept in `state:pomodoro` as the time it ends, one per widget, so it carries on across tabs and reloads. `timer.ts` holds the pure steps
+- Widgets must not position themselves. `in-data-sized:` applies when the user has set a width
+
+### Styling
+
+Components are styled with Tailwind utilities in their markup (preflight is off, so native buttons need `border-0 bg-transparent text-inherit`). Shared theme colours come from `@mue/ui/theme.css`; `src/styles/tailwind.css` adds the extension's own and defines the shared `glass`, `glass-button` and `spinner` utilities. Class strings reused across components (settings titles and subtitles, empty states, small and add modals) are exported from `@/components/classes`. Plain CSS in `src/styles/` covers what markup can't: `base.css` (global elements, fonts, keyframes). That CSS is unlayered, so it beats utilities; use `!` to override it.
+
+Class names such as `greeting`, `clock` and `quotediv` carry no styles but stay in the markup: users target them from the Custom CSS setting.
+
+### Settings pages
+
+Pages are built from `Header`, `Group` (a titled card) and `Row` (label on the left, control on the right) in `src/components/settings/`. Sizes and colours follow muetab.com.
+
+- `<SwitchRow name="time.seconds" title={...} />` for every on/off setting; the whole row is clickable
+- `<Row title reset="time.zoom">` shows Reset only once that setting differs from its default
+- `<Row title onClick>` opens a sub-page. Prefer more rows on one page over a sub-page
+- `Tiles` for choices people judge by eye (theme, filters): each option has a `preview`, usually drawn on `<Photo />`, the current background
+- `PhotoStage` shows the current background with the user's effects at the top of a page. Put a live preview of what the page changes on it
+- `Segmented` for two to five short options, `Dropdown` for more, `Radio` for long lists
+- Controls take a `label` for screen readers and show no label of their own; in dialogs wrap them in `Field`
+- Content lines up with the title: `pageScroll` on the scrolling area, and `ps-4` around Discover's frame because muetab.com adds 16px itself. Tabs for a whole page use `pageTabs` and sit straight under the title bar, which then drops its own line
+- Draw a line only between rows of a list, or where scrolling content passes under something fixed. Spacing separates everything else
+- Tokens and shared components come from [`@mue/ui`](https://github.com/mue/ui), pinned to a tag in `package.json`. Read `node_modules/@mue/ui/llms.txt` and a component's page before using it. Change shared parts there, not here, and record design decisions in its `docs/patterns/`; `src/components/ui/` is for pieces only the extension needs
+- In new markup use the website's tokens (`bg-card`, `bg-muted`, `text-muted-foreground`, `ring-border`), not `glass-*` or `modal-*`, which are for widgets on the photo
+
+### Modal & Settings System
+
+`src/app/modals.tsx` orchestrates the main modal, welcome and preview. Dialogs use `Modal` from `@/components/ui/modal` (Radix Dialog), which needs a `title` for screen readers. The main modal (`features/main-modal`) has one sidebar (`SIDEBAR_GROUPS` in `tab-config.ts`) for the settings sections, Library and Discover (marketplace). Smaller pages are sub-pages of a section (`subPages` in `settings.tsx`, such as `general/language`), and `MOVED_SECTIONS` in `router.ts` keeps old links working. `Header` renders into the bar at the top of the modal, where sub-pages get a back arrow (`parentPath`). Deep-linking via URL hash: `#/settings/general/language`, `#/discover/quote_packs`.
+
+### i18n (`src/lib/i18n/`)
+
+One i18next instance. English (`en-GB.json`) is bundled and is the fallback for every missing string; other locales load on demand. Locale codes are BCP 47 (`en-GB`, `zh-Hant`); `scripts/extension-locales.ts` turns them into the browser's `_locales` folders at build time, translating the manifest description from `app.extension_description`.
+
+- `useT()` in components, `t()` everywhere else; `useLanguage()` for the current code
+- Keys are grouped by feature: `<feature>.widget.*` for the new tab, `<feature>.settings.*` for its settings section, `settings.*` for settings-only sections (appearance, advanced, about...), `app.*` for the shell, `common.*` for shared words, `toasts.*`. Achievements live under `stats.achievements.<id>`
+- A setting row is `{ title, description }`; dropdown and radio choices go under `options`
+- Keys are typed from `en-GB.json` (`i18next.d.ts`), so an unknown key fails the typecheck. Write keys literally, or build them from typed unions; `TranslationKey` types a key held in data
+- Placeholders are `{name}`; plurals use `_one` / `_other` keys with `t(key, { count })`
+- `changeLanguage(code)` switches language; the saved `language` setting is followed too, so imports and sync apply
+
+### Hooks
+
+- `useFrequencyInterval(frequency, due, update)` - checks `isDue` on an interval, pausing while the tab is hidden
+
+## Code Rules
+
+### Do not add comments
+
+Keep code self-explanatory. Use descriptive names instead of comments.
+
+### Space code out
+
+Split code into small groups with blank lines. Never leave a dense block.
+
+- Always use `{}` with `if`, `else`, `for` and `while`, even for a single statement (oxlint `curly`)
+- A `const` arrow function that doesn't fit on one line uses `{}` and `return`
+- Always leave a blank line after a group of `const`s, before the code that uses them
+- Group `const`s by kind, with a blank line between groups: hooks that read data (`useT`, `useSetting`), then `useState` and `useRef`, then derived values, then functions. Dependencies between them come first. Split a long group by what it is about
+- Leave a blank line before and after every multi-line statement, and between groups of related single-line statements
+
+```ts
+const [root, section] = pathname.split('/').filter(Boolean);
+const tab = root === 'marketplace' ? TAB_TYPES.DISCOVER : root;
+
+if (!tab || !TABS.includes(tab)) {
+  return null;
+}
+
+const category = section ? (CATEGORY_ALIASES[section] ?? section) : null;
+
+return { tab, section: category };
+```
+
+JSX follows the same rule: leave a blank line before and after every multi-line element or `{...}` block (conditions, `.map()`) that has siblings. Single-line siblings stay together.
+
+```tsx
+<div className={smallModal}>
+  <h1>{title}</h1>
+  <p>{description}</p>
+
+  {items.map((item) => (
+    <Item key={item.id} item={item} />
+  ))}
+
+  {error && <p role="alert">{error}</p>}
+  <Button onClick={save}>{t('common.save')}</Button>
+</div>
+```
+
+### Organise imports
+
+Imports are sorted into groups with a blank line between them: Node built-ins, packages, shared code (`@/components`, `@/hooks`, `@/lib`, `@/utils`, `@/config`...), then `@/app` and `@/features`, then relative imports. `bun run format` does this. It doesn't move side-effect imports such as CSS, so put those last in their own group, unless they have to run first.
+
+### Do not use emojis in code strings
+
+No emojis in console logs, placeholders, or code strings. Exception: user-facing toast notifications may include emojis.
+
+### All user-visible strings must use i18n
+
+Never hardcode user-facing text. Use `const t = useT(); t('greeting.widget.morning')` in components, or `t()` from `@/lib/i18n` elsewhere. Console logs don't need i18n.
+
+### Translation workflow
+
+Add or change strings in `src/i18n/locales/en-GB.json` (the base file) only; other locales come from Weblate. Locale files hold only real translations, never copied English. Run `bun run translations` after adding, removing or renaming keys: it keeps every file sorted alphabetically and reports keys nothing uses.
+
+### Naming conventions
+
+Concise names without redundant prefixes. `const [open, setOpen] = useState(false)` not `const [isOpen, setIsOpen]`. Exception: `is` prefix is fine for boolean-returning functions (`isValid()`), `has` prefix for boolean properties.
+
+### Branch strategy
+
+`main` is the only long-lived branch and all PRs target it. Betas and releases are `v*` tags that match `version` in `package.json`; pushing one runs `.github/workflows/release.yml`, and stable versions go to the stores.
+
+### Conventional commits
+
+Use `feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `test:`, `style:`, `perf:`. Scopes encouraged: `feat(weather): add hourly forecast`.

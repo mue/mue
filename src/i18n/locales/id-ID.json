@@ -1,0 +1,408 @@
+{
+  "app": {
+    "loading": "Sedang memuat...",
+    "tab_error": {
+      "message": "Gagal memuat komponen Mue",
+      "refresh": "Muat Ulang",
+      "report": "Kirim Laporan Galat",
+      "sent": "Terkirim!",
+      "title": "Galat"
+    },
+    "tab_name": "Tab Baru",
+    "tabs": {
+      "discover": "Marketplace",
+      "library": "Pengaya",
+      "settings": "Pengaturan"
+    }
+  },
+  "background": {
+    "settings": {
+      "effects": {
+        "blur": "Sesuaikan blur",
+        "brightness": "Sesuaikan kecerahan",
+        "filters": {
+          "amount": "Sesuaikan filter",
+          "options": {
+            "none": "Nonaktif"
+          },
+          "title": "Filter background"
+        },
+        "title": "Efek"
+      },
+      "photo_information": "Tampilkan informasi foto",
+      "show_map": "Tampilkan informasi lokasi foto jika ada",
+      "source": {
+        "add_background": "Tambah background",
+        "add_colour": "Tambah warna",
+        "add_url": "Tambah URL",
+        "custom_background": "Background kustom",
+        "disabled": "Nonaktif",
+        "loop_video": "Ulang video",
+        "mute_video": "Bisukan video",
+        "quality": {
+          "title": "Kualitas"
+        },
+        "title": "Sumber",
+        "upload": "Unggah"
+      },
+      "transition": "Transisi Fade-in",
+      "type": {
+        "options": {
+          "custom_colour": "Warna/gradasi kustom",
+          "custom_image": "Gambar kustom",
+          "random_colour": "Warna acak",
+          "random_gradient": "Gradasi acak"
+        },
+        "title": "Tipe"
+      }
+    },
+    "widget": {
+      "camera": "Kamera",
+      "category": "Kategori",
+      "credit": "Foto oleh",
+      "download": "Unduh",
+      "downloads": "Unduhan",
+      "exclude": {
+        "title": "Jangan tampilkan lagi"
+      },
+      "likes": "Suka",
+      "location": "Lokasi",
+      "source": "Sumber",
+      "views": "Tayangan"
+    }
+  },
+  "common": {
+    "actions": {
+      "add": "Tambah",
+      "cancel": "Batal",
+      "confirm": "Konfirmasi",
+      "export": "Ekspor",
+      "import": "Impor"
+    }
+  },
+  "date": {
+    "settings": {
+      "day_of_week": "Hari",
+      "long_format": "Format panjang",
+      "ordinal": "Imbuhan nth",
+      "short_format": "Format Ringkas",
+      "short_separator": {
+        "options": {
+          "dash": "Setrip",
+          "dots": "Titik",
+          "gaps": "Spasi",
+          "slashes": "Garis Miring"
+        },
+        "title": "Pemisah"
+      },
+      "title": "Tanggal",
+      "type": {
+        "description": "Apakah akan menampilkan tanggal dalam bentuk panjang atau bentuk pendek",
+        "options": {
+          "long": "Lengkap",
+          "short": "Ringkas"
+        }
+      },
+      "week_number": "Nomor Urut Pekan"
+    },
+    "widget": {
+      "week": "Pekan"
+    }
+  },
+  "greeting": {
+    "settings": {
+      "birthday": {
+        "age": "Usia",
+        "date": "Tanggal Ulang Tahun",
+        "title": "Hari Ulang Tahun"
+      },
+      "default_message": "Sapaan bawaan",
+      "events": {
+        "title": "Hari Besar"
+      },
+      "name": "Nama",
+      "title": "Sapaan"
+    },
+    "widget": {
+      "afternoon": "Selamat Siang",
+      "birthday": "Selamat Ulang Tahun",
+      "christmas": "Selamat Natal",
+      "evening": "Selamat Malam",
+      "halloween": "Selamat Hari Halloween",
+      "morning": "Selamat Pagi",
+      "newyear": "Selamat Tahun Baru"
+    }
+  },
+  "marketplace": {
+    "library": {
+      "added": "Terinstal",
+      "check_updates": "Periksa pembaruan",
+      "empty": {
+        "description": "Belum ada addons yang terinstal",
+        "title": "Kosong"
+      },
+      "no_updates": "Tidak ada pembaruan",
+      "sort": {
+        "options": {
+          "name_asc": "Abjad (A-Z)",
+          "newest": "Terinstal (Terbaru)"
+        },
+        "title": "Urutkan"
+      },
+      "updates_available": "Terdapat {amount} pembaruan"
+    },
+    "offline": {
+      "description": "Harap periksa kembali koneksi Anda dan coba lagi nanti",
+      "title": "Sepertinya Anda sedang dalam mode luring"
+    }
+  },
+  "maximise": {
+    "settings": {
+      "title": "Layar Penuh"
+    }
+  },
+  "message": {
+    "settings": {
+      "add": "Tambahkan pesan",
+      "title": "Pesan"
+    }
+  },
+  "notes": {
+    "settings": {
+      "title": "Catatan"
+    },
+    "widget": {
+      "placeholder": "Ketik di sini"
+    }
+  },
+  "quicklinks": {
+    "settings": {
+      "empty": "No quicklinks",
+      "open_new": "Buka di tab baru",
+      "styling": {
+        "title": "Quick Links Styling"
+      },
+      "text_only": "Hanya teks",
+      "title": "Pranala cepat"
+    },
+    "widget": {
+      "name": "Nama",
+      "new": "Pranala Baru",
+      "pin": "Sematkan",
+      "url_error": "Harap cantumkan URL"
+    }
+  },
+  "quote": {
+    "settings": {
+      "add": "Tambahkan kutipan",
+      "author": "Kreator",
+      "author_details": "Tampilkan detail penulis",
+      "author_img": "Tampilkan pemilik gambar",
+      "author_link": "Pranala penulis",
+      "custom": {
+        "description": "Tetapkan kutipan khusus Anda sendiri",
+        "title": "Kutipan kustom"
+      },
+      "empty": "Tidak ada kutipan",
+      "title": "Kutipan"
+    },
+    "widget": {
+      "copy": "Salin",
+      "favourite": "Favorit",
+      "share": "Bagikan",
+      "unfavourite": "Copot favorit"
+    }
+  },
+  "refresh": {
+    "settings": {
+      "options": {
+        "page": "Halaman"
+      },
+      "title": "Muat Ulang"
+    }
+  },
+  "search": {
+    "settings": {
+      "title": "Cari",
+      "voice_search": "Pencarian suara"
+    },
+    "widget": {
+      "label": "Cari"
+    }
+  },
+  "settings": {
+    "about": {
+      "contact": {
+        "title": "Hubungi Kami"
+      },
+      "title": "Tentang Mue",
+      "version": {
+        "checking_update": "Periksa pembaruan",
+        "error": {
+          "title": "Gagal mendapatkan informasi pembaruan"
+        },
+        "no_update": "Tidak ada pembaruan",
+        "offline_mode": "Periksa pembaruan tidak dapat dilakukan pada mode luring",
+        "title": "Versi",
+        "update_available": "Pembaruan tersedia"
+      }
+    },
+    "advanced": {
+      "custom_css": {
+        "title": "CSS Kustom"
+      },
+      "customisation": "Kustomisasi",
+      "offline_mode": {
+        "title": "Mode Luring"
+      },
+      "reset": {
+        "title": "PERINGATAN"
+      },
+      "tab_name": {
+        "title": "Nama tab"
+      },
+      "timezone": {
+        "automatic": "Otomatis",
+        "title": "Zona Waktu"
+      }
+    },
+    "appearance": {
+      "accessibility": {
+        "animations": "Animasi",
+        "title": "Aksesibilitas",
+        "toast_duration": "Durasi toast"
+      },
+      "theme": {
+        "options": {
+          "auto": "Otomatis"
+        },
+        "title": "Tema"
+      },
+      "title": "Antarmuka"
+    },
+    "changelog": {
+      "by": "Oleh {author}"
+    },
+    "controls": {
+      "additional_settings": "Pengaturan Tambahan",
+      "enabled": "Aktif"
+    },
+    "header": {
+      "more_info": "Info lebih lanjut",
+      "report_issue": "Laporkan Masalah"
+    },
+    "language": {
+      "quote": "Bahasa untuk kutipan",
+      "title": "Bahasa"
+    },
+    "reminder": {
+      "title": "PERHATIAN"
+    }
+  },
+  "stats": {
+    "settings": {
+      "counters": {
+        "addons_installed": "Add-ons ditambahkan",
+        "backgrounds_downloaded": "Backgrounds terunduh",
+        "backgrounds_favourited": "Backgrounds favorit",
+        "quicklinks_added": "Pranala cepat ditambahkan",
+        "quotes_favourited": "Kutipan favorit",
+        "tabs_opened": "Riwayat tab terbuka"
+      },
+      "title": "Statistik"
+    }
+  },
+  "time": {
+    "settings": {
+      "analogue": {
+        "description": "Mengubah tampilan jam analog",
+        "hour_hand": "Jarum Jam",
+        "hour_marks": "Penanda Jam",
+        "minute_hand": "Jarum Menit",
+        "minute_marks": "Penanda Menit",
+        "round_clock": "Latar belakang berbentuk bulat",
+        "second_hand": "Jarum Detik",
+        "title": "Analog"
+      },
+      "digital": {
+        "options": {
+          "twelve_hour": "12 (AM/PM)",
+          "twenty_four_hour": "24"
+        },
+        "seconds": "Detik"
+      },
+      "percentage_complete": "Persentase",
+      "title": "Waktu",
+      "type": {
+        "title": "Tipe"
+      },
+      "vertical_clock": {
+        "hour_colour": "Ubah warna teks jam",
+        "minute_colour": "Ubah warna teks menit",
+        "title": "Jam Vertikal"
+      }
+    }
+  },
+  "toasts": {
+    "error": "Terdapat kesalahan",
+    "imported": "Berhasil mengimpor",
+    "installed": "Berhasil menginstal",
+    "notes_copied": "Berhasil menyalin catatan",
+    "quote_copied": "Berhasil menyalin kutipan",
+    "uninstalled": "Berhasil menghapus"
+  },
+  "todo": {
+    "settings": {
+      "title": "Tugas"
+    },
+    "widget": {
+      "empty": "Tidak ada Tugas"
+    }
+  },
+  "weather": {
+    "settings": {
+      "extra_info": {
+        "atmospheric_pressure": "Tekanan atmosfer",
+        "cloudiness": "Kondisi awan",
+        "humidity": "Kelembapan",
+        "max_temp": "Temperatur maksimal",
+        "min_temp": "Temperatur minimal",
+        "show_description": "Tampilkan deskripsi",
+        "show_location": "Tampilkan lokasi",
+        "title": "Informasi Tambahan",
+        "visibility": "Jarak pandang",
+        "wind_direction": "Arah angin",
+        "wind_speed": "Kecepatan angin"
+      },
+      "location": {
+        "title": "Lokasi"
+      },
+      "temp_format": {
+        "title": "Format suhu"
+      },
+      "title": "Cuaca"
+    },
+    "widget": {
+      "extra_information": "Informasi Tambahan",
+      "feels_like": "Terasa seperti {jumlah}",
+      "not_found": "Tidak Ditemukan"
+    }
+  },
+  "welcome": {
+    "buttons": {
+      "close": "Tutup"
+    },
+    "preview": {
+      "continue": "Lanjutkan setup",
+      "description": "Kamu dalam mode Pratinjau. Pengaturan akan direset ketika tab ini ditutup."
+    },
+    "privacy": {
+      "policy_link": "Kebijakan Privasi"
+    }
+  },
+  "widgets": {
+    "settings": {
+      "hover": "Tampilkan ketika hover"
+    }
+  }
+}

@@ -1,0 +1,89 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - name: Check the tag matches package.json
+        if: github.event_name == 'push'
+        run: test "$GITHUB_REF_NAME" = "v$(jq -r .version package.json)"
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
+      - run: bun run typecheck
+      - run: bun run test
+      - run: bun run build:ext
+      - uses: actions/upload-artifact@v7
+        with:
+          name: extension
+          path: build/*.zip
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: extension
+          path: build
+      - uses: actions/attest@v4
+        with:
+          subject-path: build/*.zip
+      - name: Create the GitHub release
+        run: |
+          gh release create "$GITHUB_REF_NAME" build/*.zip \
+            --verify-tag --generate-notes \
+            --prerelease=${{ contains(github.ref_name, '-') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+
+  submit:
+    name: ${{ github.event_name == 'push' && 'Submit to stores' || 'Check store credentials' }}
+    if: ${{ !cancelled() && needs.build.result == 'success' && (github.event_name == 'workflow_dispatch' || (needs.release.result == 'success' && !contains(github.ref_name, '-'))) }}
+    needs: [build, release]
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - uses: actions/download-artifact@v8
+        with:
+          name: extension
+          path: build
+      - name: Submit to Chrome, Firefox and Edge
+        run: |
+          bunx wxt submit \
+            --chrome-zip build/chrome-*.zip \
+            --firefox-zip build/firefox-*.zip \
+            --firefox-sources-zip build/mue-*-sources.zip \
+            --edge-zip build/chrome-*.zip
+        env:
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' }}
+          CHROME_API_VERSION: v2
+          CHROME_EXTENSION_ID: bngmbednanpcfochchhgbkookpiaiaid
+          CHROME_PUBLISHER_ID: ${{ secrets.CHROME_PUBLISHER_ID }}
+          CHROME_SERVICE_ACCOUNT_CLIENT_EMAIL: ${{ secrets.CHROME_SERVICE_ACCOUNT_CLIENT_EMAIL }}
+          CHROME_SERVICE_ACCOUNT_PRIVATE_KEY: ${{ secrets.CHROME_SERVICE_ACCOUNT_PRIVATE_KEY }}
+          FIREFOX_EXTENSION_ID: '{ac143a20-4b61-4c81-abdd-4bff77032972}'
+          FIREFOX_JWT_ISSUER: ${{ secrets.FIREFOX_JWT_ISSUER }}
+          FIREFOX_JWT_SECRET: ${{ secrets.FIREFOX_JWT_SECRET }}
+          EDGE_PRODUCT_ID: ${{ secrets.EDGE_PRODUCT_ID }}
+          EDGE_CLIENT_ID: ${{ secrets.EDGE_CLIENT_ID }}
+          EDGE_API_KEY: ${{ secrets.EDGE_API_KEY }}

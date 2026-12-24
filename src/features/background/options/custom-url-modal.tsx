@@ -1,0 +1,81 @@
+import { Link2Icon } from 'lucide-react';
+import { useState } from 'react';
+
+import { field, fieldLabel, modalFooter, smallModal } from '@/components/classes';
+import { Button } from '@/components/ui/button';
+import { ModalHeader } from '@/components/ui/modal-header';
+import { useT } from '@/lib/i18n';
+
+function isImageURL(value: string) {
+  try {
+    const url = new URL(value.trim());
+
+    return url.protocol === 'https:' || url.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
+type Props = { onAdd: (url: string) => void; onCancel: () => void };
+
+export function CustomURLModal({ onAdd, onCancel }: Props) {
+  const t = useT();
+
+  const [url, setURL] = useState('');
+  const [error, setError] = useState(false);
+
+  const submit = (event: { preventDefault(): void }) => {
+    event.preventDefault();
+
+    if (!isImageURL(url)) {
+      return setError(true);
+    }
+
+    onAdd(url.trim());
+  };
+
+  return (
+    <form className={smallModal} onSubmit={submit} noValidate>
+      <ModalHeader title={t('background.settings.source.add_url')} onClose={onCancel} />
+
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor="background-url" className={fieldLabel}>
+          {t('background.settings.source.image_url')}
+        </label>
+
+        <input
+          id="background-url"
+          type="url"
+          inputMode="url"
+          placeholder="https://"
+          value={url}
+          aria-invalid={error}
+          aria-describedby={error ? 'background-url-error' : undefined}
+          onChange={(event) => {
+            setURL(event.target.value);
+            setError(false);
+          }}
+          autoFocus
+          className={field}
+        />
+
+        {error && (
+          <span id="background-url-error" role="alert" className="text-[13px] text-destructive">
+            {t('quicklinks.widget.url_error')}
+          </span>
+        )}
+      </div>
+
+      <div className={modalFooter}>
+        <Button type="settings" onClick={onCancel} label={t('common.actions.cancel')} />
+
+        <Button
+          type="primary"
+          onClick={submit}
+          icon={<Link2Icon />}
+          label={t('background.settings.source.add_url')}
+        />
+      </div>
+    </form>
+  );
+}

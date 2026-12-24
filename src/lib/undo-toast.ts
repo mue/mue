@@ -1,0 +1,12 @@
+import { toast } from 'sonner';
+
+import { t } from '@/lib/i18n';
+
+const UNDO_DURATION = 10_000;
+
+export function undoToast(message: string, undo: () => void) {
+  toast(message, {
+    duration: UNDO_DURATION,
+    action: { label: t('widgets.editor.undo'), onClick: undo },
+  });
+}

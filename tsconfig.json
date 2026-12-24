@@ -1,0 +1,18 @@
+{
+  "extends": "./.wxt/tsconfig.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "allowJs": true,
+    "checkJs": false,
+    "resolveJsonModule": true,
+    "types": ["node"]
+  },
+  "include": [
+    ".wxt/wxt.d.ts",
+    "src",
+    "scripts",
+    "wxt.config.ts",
+    "vite.config.ts",
+    "vitest.config.ts"
+  ]
+}

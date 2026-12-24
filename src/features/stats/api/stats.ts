@@ -1,0 +1,45 @@
+import { toast } from 'sonner';
+
+import { getAppState } from '@/lib/app-state';
+import { t } from '@/lib/i18n';
+
+import { achievementText, newAchievements } from '@/features/stats/api/achievements';
+import { logEvent } from '@/features/stats/api/history';
+import { statsStore, type StatsData } from '@/features/stats/api/store';
+
+const quiet = { icon: false, closeButton: false } as const;
+
+function announceAchievements(stats: StatsData) {
+  if (getAppState().showWelcome) {
+    return;
+  }
+
+  for (const achievement of newAchievements(stats)) {
+    const { name } = achievementText(achievement.id);
+
+    toast.info(`🏆 ${t('toasts.achievement_unlocked', { name })}`, quiet);
+  }
+}
+
+function record(type: string, name: string, stats: StatsData) {
+  statsStore.setState({ data: stats });
+  announceAchievements(stats);
+
+  logEvent({ type, name, timestamp: Date.now() }).catch((error) =>
+    console.error('Failed to log stats event', error),
+  );
+}
+
+export function postEvent(type: string, name: string) {
+  const value = name.toLowerCase().replaceAll(' ', '-');
+  const stats = statsStore.getState().data;
+  const events = typeof stats[type] === 'object' ? stats[type] : {};
+
+  record(type, value, { ...stats, [type]: { ...events, [value]: (events[value] ?? 0) + 1 } });
+}
+
+export function tabLoad() {
+  const stats = statsStore.getState().data;
+
+  record('tab-load', 'new-tab', { ...stats, 'tabs-opened': (stats['tabs-opened'] ?? 0) + 1 });
+}

@@ -1,0 +1,28 @@
+name: Request a feature
+description: Suggest something for the extension.
+labels: ['enhancement']
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What would you like Mue to do? If a problem gave you the idea, tell us about it.
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: Design
+      description: Pictures or examples of how it could look, if you have any.
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Code of Conduct
+      description: By submitting this request, you agree to follow our [Code of Conduct](https://github.com/mue/.github/blob/main/CODE_OF_CONDUCT.md).
+      options:
+        - label: I agree to follow this project's Code of Conduct
+          required: true

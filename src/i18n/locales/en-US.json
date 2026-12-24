@@ -1,0 +1,373 @@
+{
+  "app": {
+    "critical_error": {
+      "report": "Report Issue",
+      "sent": "Sent Successfully"
+    },
+    "tab_error": {
+      "report": "Send Error Report"
+    },
+    "tab_name": "New Tab",
+    "tabs": {
+      "discover": "Marketplace"
+    }
+  },
+  "background": {
+    "settings": {
+      "effects": {
+        "filters": {
+          "options": {
+            "grayscale": "Grayscale"
+          }
+        }
+      },
+      "explore_all": "Explore All",
+      "frequency": {
+        "title": "Update Frequency"
+      },
+      "installed_packs": "Installed Photo Packs",
+      "photo_pack": {
+        "refresh_photos": "Refresh Photos"
+      },
+      "source": {
+        "add_colour": "Add color",
+        "custom": {
+          "title": "Custom Images"
+        },
+        "delete_selected": "Delete {count} Selected",
+        "get_more": "Get More",
+        "quality": {
+          "options": {
+            "datasaver": "Data Saver",
+            "high": "High Quality",
+            "normal": "Normal Quality"
+          }
+        },
+        "remove": "Remove Image",
+        "select": "Or Select",
+        "sort": {
+          "options": {
+            "date_newest": "Date Added (Newest)",
+            "date_oldest": "Date Added (Oldest)",
+            "size_large": "File Size (Largest)",
+            "size_small": "File Size (Smallest)"
+          }
+        },
+        "storage": {
+          "title": "Storage Information"
+        },
+        "tag": {
+          "folder_name": "Folder Name",
+          "title": "Tag Images"
+        }
+      },
+      "suggested_packs": {
+        "title": "Suggested Photo Packs"
+      },
+      "type": {
+        "options": {
+          "custom_colour": "Custom color/gradient"
+        }
+      }
+    }
+  },
+  "common": {
+    "appearance": {
+      "color": {
+        "title": "Text Colour"
+      },
+      "font": {
+        "style": {
+          "title": "Font Style"
+        },
+        "weight": {
+          "extra_bold": "Extra-Bold",
+          "extra_light": "Extra Light",
+          "semi_bold": "Semi-Bold",
+          "title": "Font Weight"
+        }
+      }
+    }
+  },
+  "date": {
+    "settings": {
+      "ordinal": "Date nth"
+    }
+  },
+  "embed": {
+    "settings": {
+      "name": "Widget Name",
+      "title": "Custom Widget"
+    }
+  },
+  "greeting": {
+    "settings": {
+      "events": {
+        "add": "Add Event",
+        "empty": {
+          "description": "Add Some Events",
+          "title": "No Events"
+        },
+        "name": "Event Name"
+      }
+    }
+  },
+  "marketplace": {
+    "by": "By {author}",
+    "categories": {
+      "photo_packs": "Photo Packs",
+      "preset_settings": "Preset Settings",
+      "quote_packs": "Quote Packs"
+    },
+    "library": {
+      "get_some": "Get Some",
+      "recently_updated": "Recently Updated",
+      "sort": {
+        "options": {
+          "name_asc": "Alphabetical (A-Z)",
+          "newest": "Installed (Newest)"
+        }
+      }
+    }
+  },
+  "maximise": {
+    "settings": {
+      "title": "Maximize"
+    }
+  },
+  "message": {
+    "settings": {
+      "content": "Message Content",
+      "messages": "Message"
+    }
+  },
+  "quicklinks": {
+    "icon_type": {
+      "options": {
+        "letter": "Letter Avatar",
+        "upload": "Upload Image"
+      },
+      "title": "Icon Type"
+    },
+    "settings": {
+      "add_link": "Add Link",
+      "appearance": {
+        "description": "Customize style and layout of quick links"
+      },
+      "bookmark_sync": {
+        "automatic": {
+          "title": "Bookmark Sync"
+        },
+        "button": "Sync Bookmarks",
+        "direction": {
+          "options": {
+            "import_only": "Import Only",
+            "two_way": "Two-Way Sync"
+          },
+          "title": "Sync Direction"
+        },
+        "enable": "Enable Bookmark Sync",
+        "manual": {
+          "title": "Manual Sync"
+        },
+        "sync_now": "Sync Now",
+        "title": "Bookmark Sync"
+      },
+      "display": {
+        "description": "Configure tooltips and tab behavior"
+      },
+      "empty": "No quicklinks",
+      "grid": {
+        "columns": "Grid Columns",
+        "rows": "Grid Rows"
+      },
+      "grouping": {
+        "collapsible": "Collapsible Groups",
+        "description": "Organize quick links into groups",
+        "enable": "Enable Grouping",
+        "manage": "Manage Groups",
+        "none": "No Group",
+        "show_headers": "Show Group Headers"
+      },
+      "icon_settings": {
+        "allow_uploads": "Allow Custom Icon Uploads",
+        "description": "Configure icon behavior and fallbacks",
+        "primary_source": "Primary Icon Source",
+        "title": "Icon Settings",
+        "upload": "Upload Icon"
+      },
+      "layout": {
+        "description": "Configure grid layout and organization"
+      },
+      "layout_mode": {
+        "title": "Layout Mode"
+      },
+      "organisation": {
+        "description": "Organize links into groups",
+        "title": "Organization"
+      },
+      "style": {
+        "options": {
+          "text_only": "Text Only"
+        }
+      },
+      "styling": {
+        "description": "Customise Quick Links appearance",
+        "title": "Quick Links Styling"
+      },
+      "title": "Quick Links"
+    },
+    "widget": {
+      "edit": "Edit Link",
+      "new": "New Link"
+    }
+  },
+  "quote": {
+    "settings": {
+      "explore_all": "Explore All",
+      "frequency": {
+        "title": "Update Frequency"
+      },
+      "get_more": "Get More",
+      "installed_packs": "Installed Quote Packs",
+      "suggested_packs": {
+        "title": "Suggested Quote Packs"
+      }
+    },
+    "widget": {
+      "info": {
+        "original_author": "Original Author",
+        "source": {
+          "options": {
+            "custom": "Custom Quote",
+            "offline": "Offline Mode",
+            "pack": "Quote Pack"
+          }
+        },
+        "title": "Quote Information",
+        "view_article": "View Article"
+      }
+    }
+  },
+  "refresh": {
+    "settings": {
+      "title": "Refresh button"
+    }
+  },
+  "search": {
+    "widget": {
+      "voice": "Microphone Search"
+    }
+  },
+  "settings": {
+    "about": {
+      "contact": {
+        "title": "Contact Us"
+      },
+      "social": {
+        "twitter": "X (Twitter)"
+      }
+    },
+    "advanced": {
+      "customisation": "Customization",
+      "marketplace_img_proxy": {
+        "title": "Use DuckDuckGo Image Proxy"
+      },
+      "preview_data_disabled": {
+        "title": "Data Settings Disabled"
+      },
+      "reset": {
+        "title": "WARNING"
+      },
+      "timezone": {
+        "title": "Time Zone"
+      }
+    },
+    "appearance": {
+      "settings_font": {
+        "title": "Settings Font"
+      },
+      "style": {
+        "title": "Widget Style"
+      },
+      "widget_font": {
+        "title": "Widget Font"
+      }
+    },
+    "changelog": {
+      "title": "Change Log"
+    },
+    "controls": {
+      "additional_settings": "Additional Settings",
+      "select_date": "Select Date"
+    },
+    "header": {
+      "report_issue": "Report Issue"
+    },
+    "reminder": {
+      "title": "NOTICE"
+    }
+  },
+  "share": {
+    "social": {
+      "twitter": "X (Twitter)"
+    }
+  },
+  "time": {
+    "settings": {
+      "analogue": {
+        "title": "Analog"
+      },
+      "digital": {
+        "options": {
+          "twenty_four_hour": "24 Hour"
+        }
+      },
+      "vertical_clock": {
+        "hour_colour": "Change hour text color",
+        "minute_colour": "Change minute text color",
+        "title": "Vertical Clock"
+      }
+    }
+  },
+  "toasts": {
+    "achievement_unlocked": "Achievement Unlocked: {name}"
+  },
+  "todo": {
+    "settings": {
+      "title": "To-do"
+    },
+    "widget": {
+      "empty": "No To-dos"
+    }
+  },
+  "weather": {
+    "settings": {
+      "custom_settings": "Custom Settings",
+      "widget_type": {
+        "title": "Widget Type"
+      }
+    },
+    "widget": {
+      "not_found": "Not Found"
+    }
+  },
+  "welcome": {
+    "privacy": {
+      "policy_link": "Privacy Policy"
+    }
+  },
+  "widgets": {
+    "editor": {
+      "anchors": {
+        "bottom_left": "Bottom Left",
+        "bottom_right": "Bottom Right",
+        "top_left": "Top Left",
+        "top_right": "Top Right"
+      }
+    },
+    "settings": {
+      "add": "Add Widget"
+    }
+  }
+}

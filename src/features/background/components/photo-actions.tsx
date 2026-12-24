@@ -1,0 +1,91 @@
+import { DownloadIcon, EyeOffIcon, ShareIcon, StarIcon } from 'lucide-react';
+
+import { glassAction } from '@/components/classes';
+import { Hint } from '@/components/ui/hint';
+import { API_URL } from '@/config/constants';
+import { useT } from '@/lib/i18n';
+
+import { hideWithUndo, photoKey } from '@/features/background/api/hidden-photos';
+import { useFavourite } from '@/features/background/components/favourite';
+import { locationName, type Info } from '@/features/background/components/photo-info';
+import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
+import { postEvent } from '@/features/stats/api/stats';
+
+const slug = (text: string) => text.toLowerCase().replaceAll(',', '').replaceAll(' ', '-');
+
+export async function download(info: Info) {
+  const response = await fetch(getProxiedImageUrl(info.url ?? ''));
+  const link = document.createElement('a');
+
+  link.href = URL.createObjectURL(await response.blob());
+  link.download = `mue-${slug(info.credit ?? '')}-${slug(locationName(info.location) || 'unknown')}.jpg`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  postEvent('feature', 'Background download');
+
+  if (info.source === 'mue' && info.id) {
+    fetch(`${API_URL}/images/${info.id}/download`, { method: 'POST' }).catch(() => {});
+  }
+}
+
+export function Actions({ info, onShare }: { info: Info; onShare: () => void }) {
+  const t = useT();
+  const favourite = useFavourite(info);
+
+  return (
+    <div className="flex gap-2">
+      {!info.offline && (
+        <Hint label={t('quote.widget.share')} side="top">
+          <button
+            type="button"
+            className={glassAction}
+            aria-label={t('quote.widget.share')}
+            onClick={onShare}
+          >
+            <ShareIcon />
+          </button>
+        </Hint>
+      )}
+
+      {!favourite.hidden && (
+        <Hint label={favourite.label} side="top">
+          <button
+            type="button"
+            className={glassAction}
+            aria-label={favourite.label}
+            onClick={favourite.toggle}
+          >
+            <StarIcon fill={favourite.favourited ? 'currentColor' : 'none'} />
+          </button>
+        </Hint>
+      )}
+
+      {!info.offline && (
+        <Hint label={t('background.widget.download')} side="top">
+          <button
+            type="button"
+            className={glassAction}
+            aria-label={t('background.widget.download')}
+            onClick={() => download(info)}
+          >
+            <DownloadIcon />
+          </button>
+        </Hint>
+      )}
+
+      {!info.offline && photoKey(info) && (
+        <Hint label={t('background.widget.exclude.title')} side="top">
+          <button
+            type="button"
+            className={glassAction}
+            aria-label={t('background.widget.exclude.title')}
+            onClick={() => hideWithUndo(info)}
+          >
+            <EyeOffIcon />
+          </button>
+        </Hint>
+      )}
+    </div>
+  );
+}

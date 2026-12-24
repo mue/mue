@@ -1,0 +1,190 @@
+import { act, createElement } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { setSetting } from '@/lib/settings';
+import { resetStorage } from '@/lib/storage/persisted';
+import { requestNewBackground } from '@/lib/ui';
+
+import type { CustomBackground } from '@/features/background/api/custom-background-db';
+import Background from '@/features/background/background';
+import { prepareImage } from '@/features/background/media/transition';
+import { SourceTiles } from '@/features/background/options/sections/source-tiles';
+import { backgroundState, shownBackground } from '@/features/background/state';
+import { install } from '@/features/marketplace/api/install';
+import { uninstall } from '@/features/marketplace/api/uninstall';
+
+const custom = vi.hoisted(() => ({ list: [] as CustomBackground[] }));
+
+vi.mock('@/features/background/api/custom-background-db', () => ({
+  getAllBackgroundsWithMetadata: () => Promise.resolve(custom.list),
+  getBackground: (id: number) => Promise.resolve(custom.list.find((item) => item.id === id)),
+}));
+
+vi.mock('@/features/background/media/avif-support', () => ({
+  supportsAVIF: () => Promise.resolve(false),
+}));
+
+vi.mock('@/features/background/media/transition', () => ({ prepareImage: vi.fn() }));
+vi.mock('@/features/background/components/photo-information', () => ({ default: () => null }));
+
+const prepare = vi.mocked(prepareImage);
+
+let root: Root;
+
+const wait = (ms = 0) => act(() => vi.advanceTimersByTimeAsync(ms));
+const layers = () => [...document.querySelectorAll<HTMLElement>('.fixed.-z-2 > *')];
+const image = () => document.getElementById('backgroundImage')?.style.backgroundImage ?? '';
+
+const change = async (action: () => void) => {
+  act(action);
+  await wait();
+};
+
+beforeEach(async () => {
+  vi.useFakeTimers();
+  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+
+  vi.stubGlobal('fetch', () =>
+    Promise.resolve(new Response(JSON.stringify({ file: 'https://img/api', photographer: 'J' }))),
+  );
+
+  resetStorage();
+  custom.list = [];
+  prepare.mockReset();
+  prepare.mockImplementation((url) => Promise.resolve(url));
+
+  document.body.innerHTML = '<div id="root"></div>';
+  root = createRoot(document.getElementById('root')!);
+
+  act(() => root.render(createElement(Background)));
+  await wait(1000);
+});
+
+afterEach(() => {
+  act(() => root.unmount());
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
+
+describe('Background', () => {
+  it('fades from an API photo to a custom image, then drops the photo', async () => {
+    expect(image()).toContain('https://img/api');
+
+    custom.list = [{ id: 1, url: 'https://img/custom' }];
+    await change(() => setSetting('background.type', 'custom'));
+
+    expect(layers()).toHaveLength(2);
+    expect(image()).toContain('https://img/custom');
+    expect(layers()[1]?.className).toContain('page-fade');
+
+    await wait(1000);
+    expect(layers()).toHaveLength(1);
+    expect(image()).toContain('https://img/custom');
+  });
+
+  it('keeps the old photo and its preview until the next one is ready', async () => {
+    const before = shownBackground.getState().data;
+    let finish = (_url: string) => {};
+
+    prepare.mockImplementationOnce(() => new Promise((resolve) => (finish = resolve)));
+    await change(requestNewBackground);
+    await wait(2000);
+    expect(image()).toContain('https://img/api');
+    expect(shownBackground.getState().data).toBe(before);
+
+    await change(() => finish('https://img/next'));
+    expect(image()).toContain('https://img/next');
+    expect(shownBackground.getState().data).not.toBe(before);
+  });
+
+  it('ignores a slow photo once another source was picked', async () => {
+    let finish = (_url: string) => {};
+
+    prepare.mockImplementationOnce(() => new Promise((resolve) => (finish = resolve)));
+    await change(requestNewBackground);
+    await change(() => setSetting('background.type', 'colour'));
+    await change(() => finish('https://img/late'));
+    await wait(1000);
+
+    expect(layers()).toHaveLength(1);
+    expect(image()).not.toContain('https://img');
+    expect(backgroundState.getState().current?.source).toBe('colour');
+  });
+
+  it('recolours in place while the colour is being picked', async () => {
+    await change(() => setSetting('background.type', 'colour'));
+    await wait(1000);
+
+    const [layer] = layers();
+
+    await change(() => setSetting('background.colour', 'rgb(1, 2, 3)'));
+    expect(layers()).toEqual([layer]);
+    expect(layer?.style.background).toBe('rgb(1, 2, 3)');
+  });
+
+  it('asks for images when there are none, and shows the first one added', async () => {
+    await change(() => setSetting('background.type', 'custom'));
+    expect(document.querySelector('#root > .glass')).not.toBeNull();
+
+    custom.list = [{ id: 1, url: 'https://img/custom' }];
+    await change(requestNewBackground);
+    expect(document.querySelector('#root > .glass')).toBeNull();
+    expect(image()).toContain('https://img/custom');
+  });
+
+  it('replaces the video element for each video', async () => {
+    custom.list = [{ id: 1, url: 'https://img/1.mp4' }];
+    await change(() => setSetting('background.type', 'custom'));
+
+    const first = document.getElementById('backgroundVideo');
+
+    custom.list = [{ id: 2, url: 'https://img/2.mp4' }];
+    await change(requestNewBackground);
+
+    const second = document.getElementById('backgroundVideo');
+
+    expect(second).not.toBe(first);
+    expect(second?.className).toContain('opacity-0');
+
+    act(() => void second?.dispatchEvent(new Event('loadeddata')));
+    await wait(1000);
+    expect(layers()).toEqual([second]);
+  });
+
+  it('drops the favourite when another source is picked', async () => {
+    const favourite = { type: 'photo_pack', url: 'https://img/favourite' };
+
+    backgroundState.setState({ favourite });
+    await change(requestNewBackground);
+    expect(image()).toContain('https://img/favourite');
+
+    await change(() =>
+      root.render([createElement(Background, { key: 1 }), createElement(SourceTiles, { key: 2 })]),
+    );
+    await change(() => document.querySelector<HTMLInputElement>('[value=random_colour]')?.click());
+
+    expect(backgroundState.getState().favourite).toBeNull();
+    expect(shownBackground.getState().data?.type).toBe('colour');
+
+    await change(() => document.querySelector<HTMLInputElement>('[value=photo_pack]')?.click());
+    expect(image()).toContain('https://img/api');
+  });
+
+  it('leaves the page alone when a photo pack is installed and removed', async () => {
+    await change(() => setSetting('background.type', 'colour'));
+    await wait(1000);
+
+    const before = layers();
+    const pack = { id: 'p', name: 'p', type: 'photos', photos: [{ url: 'https://img/pack' }] };
+
+    await change(() => void install('photos', pack));
+    await change(() => uninstall('p'));
+    expect(layers()).toEqual(before);
+
+    await change(() => void install('photos', pack));
+    await change(() => setSetting('background.type', 'random_colour'));
+    await change(() => setSetting('background.type', 'photo_pack'));
+    expect(image()).toContain('https://img/pack');
+  });
+});

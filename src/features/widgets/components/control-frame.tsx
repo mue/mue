@@ -1,0 +1,25 @@
+import { cn } from 'cn';
+import type { CSSProperties, ReactNode } from 'react';
+
+import { useSetting } from '@/lib/settings';
+
+import { placementStyle } from '@/features/widgets/api/geometry';
+import { dragOffset } from '@/features/widgets/components/drag-offset';
+import type { ControlId } from '@/features/widgets/settings';
+
+type Props = { id: ControlId; className?: string; open?: boolean; children: ReactNode };
+
+export function ControlFrame({ id, className, open, children }: Props) {
+  const position = useSetting(`widgets.controls.${id}`);
+
+  return (
+    <div
+      data-control={id}
+      data-open={open}
+      className={cn('absolute w-max', dragOffset, className)}
+      style={placementStyle(position) as CSSProperties}
+    >
+      {children}
+    </div>
+  );
+}

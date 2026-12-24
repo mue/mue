@@ -42,44 +42,21 @@ A fully-featured demo of the tab extension is available in-browser at [demo.muet
 
 Install dependencies with `bun install`, and then you can run any of the following scripts as needed:
 
-- `bun run dev[:host]` - start development server
+- `bun run dev[:firefox]` - launch Chrome or Firefox with the extension loaded
+- `bun run dev:web` - run Mue as a web page
 - `bun run build` - build production copy of Mue
+- `bun run test` - run unit tests
 - `bun run lint[:fix]` - run linter
-- `bun run pretty` - run prettier
-- `bun run translations` - migrate old translation format to new
-- `bun run translations:percentages` - update translation completion percentages from Weblate
+- `bun run format` - format code with oxfmt
+- `bun run translations` - prune and sort locale files, update completion percentages and list unused keys
 
 ### Contributing
 
-We welcome contributions! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on:
-- Development workflow
-- Branch strategy (dev → beta → main)
-- Commit message format
-- Pull request process
-
-For maintainers, see [docs/RELEASE_PROCESS.md](docs/RELEASE_PROCESS.md) for release procedures.
-
-## 🐳 Docker development
-
-Hot reload is available while coding.
-
-- `docker build -t mue-app .` - build the image
-
-- `docker volume create dev-bun-app` - create a volume for the app
-
-- `docker run -p 5173:5173 mue-app` - run the container
-
-- `docker run -p 5173:5173 \
-  -v $(pwd):/app \
-  -v dev-bun-app:/app/node_modules \
-  mue-app
-` - run the container
-
-Navigate to http://localhost:5173
+We welcome contributions! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow, commit format and release process, [DEVELOPER.md](DEVELOPER.md) to find your way around the code, and our [Code of Conduct](https://github.com/mue/.github/blob/main/CODE_OF_CONDUCT.md).
 
 ## 🌍 Translations
 
-We use [Weblate](https://weblate.org) for translations. To get started, please visit the [project](https://hosted.weblate.org/projects/mue/) and look for the latest version to start translating Mue into your langauge.
+We use [Weblate](https://weblate.org) for translations. To get started, please visit the [project](https://hosted.weblate.org/projects/mue/) and look for the latest version to start translating Mue into your language.
 
 ## Attribution
 

@@ -1,0 +1,26 @@
+import { TimerIcon } from 'lucide-react';
+
+import { pomodoroSettings } from '@/features/pomodoro/settings';
+import { defineWidget } from '@/features/widgets/define';
+
+export const pomodoroWidget = defineWidget({
+  icon: TimerIcon,
+  title: 'pomodoro.settings.title',
+  about: 'pomodoro.settings.about',
+  category: 'time_weather',
+  kind: 'card',
+  place: { anchor: 'bottom', x: 0, y: 16 },
+  resizableWidth: true,
+  defaults: pomodoroSettings,
+  sharing: {
+    zoom: 'look',
+    name: 'content',
+    work: 'look',
+    shortBreak: 'look',
+    longBreak: 'look',
+    rounds: 'look',
+    autoStart: 'look',
+    sound: 'look',
+  },
+  nameOf: ({ name }) => name,
+});
