@@ -52,7 +52,7 @@ Install dependencies with `bun install`, and then you can run any of the followi
 
 ### Contributing
 
-We welcome contributions! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow, commit format and release process.
+We welcome contributions! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow, commit format and release process, [DEVELOPER.md](DEVELOPER.md) to find your way around the code, and our [Code of Conduct](https://github.com/mue/.github/blob/main/CODE_OF_CONDUCT.md).
 
 ## 🐳 Docker development
 

@@ -15,7 +15,7 @@ Thanks for your interest in contributing to Mue! We welcome contributions from t
 
 ## Code of Conduct
 
-Please be respectful and constructive in your interactions with the community.
+Please be respectful and constructive in your interactions with the community. Everyone taking part agrees to follow our [Code of Conduct](https://github.com/mue/.github/blob/main/CODE_OF_CONDUCT.md).
 
 ## Getting Started
 
@@ -47,6 +47,8 @@ Please be respectful and constructive in your interactions with the community.
    ```
 
 ## Development Workflow
+
+[DEVELOPER.md](DEVELOPER.md) covers the code structure, checks and debugging.
 
 ### Scripts
 
@@ -194,7 +196,7 @@ If `main` has changes that aren't ready to ship, branch from the last release ta
 ## Questions?
 
 - 💬 Join our [Discord](https://discord.gg/zv8C9F8) (if available)
-- 📧 Email: [contact info]
+- 📧 Email: hello@muetab.com
 - 🐛 Report bugs: [GitHub Issues](https://github.com/mue/mue/issues)
 
 ## License
