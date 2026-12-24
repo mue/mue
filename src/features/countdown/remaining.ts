@@ -34,6 +34,12 @@ export const formatDate = (date: Date) => {
   ].join('-');
 };
 
+export function isRealDate(date: string) {
+  const parsed = /^[1-9]\d{3}-\d{2}-\d{2}$/.test(date) ? parseDate(date) : null;
+
+  return parsed !== null && formatDate(parsed) === date;
+}
+
 function inYear(date: Date, year: number) {
   const lastDay = new Date(year, date.getMonth() + 1, 0).getDate();
 

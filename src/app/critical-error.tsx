@@ -6,6 +6,7 @@ import {
   RefreshCwIcon,
   RotateCcwIcon,
   SendIcon,
+  Undo2Icon,
 } from 'lucide-react';
 import { useLayoutEffect, useState } from 'react';
 
@@ -17,8 +18,9 @@ import { DISCORD_SERVER, VERSION } from '@/config/constants';
 import { useT } from '@/lib/i18n';
 import { reportError } from '@/lib/report-error';
 import { getSetting } from '@/lib/settings';
-import { storageLoaded } from '@/lib/storage/persisted';
+import { flushStorage, storageLoaded } from '@/lib/storage/persisted';
 
+import { getLibrary } from '@/features/marketplace/library';
 import { exportSettings } from '@/features/settings/api/export';
 import { applyTheme } from '@/features/settings/api/load';
 
@@ -46,6 +48,14 @@ export function CriticalError({ error }: { error: unknown }) {
   const backUp = () => {
     exportSettings();
     setSaved(true);
+  };
+
+  const leave = async () => {
+    const { leaveSetup } = await import('@/features/setups/api/start-setup');
+
+    leaveSetup();
+    await flushStorage();
+    window.location.reload();
   };
 
   const copy = async () => {
@@ -88,6 +98,14 @@ export function CriticalError({ error }: { error: unknown }) {
             label={t('app.critical_error.reload')}
             onClick={() => window.location.reload()}
           />
+
+          {loaded && getLibrary().presetBackup && (
+            <Button
+              icon={<Undo2Icon />}
+              label={t('app.critical_error.leave_setup')}
+              onClick={leave}
+            />
+          )}
 
           {loaded && (
             <Button

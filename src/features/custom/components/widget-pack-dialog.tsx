@@ -3,9 +3,9 @@ import { readItems } from '@mue/widget-kit/setup';
 
 import { recipeOf } from '@/features/custom/api/recipe';
 import { WidgetDialog } from '@/features/custom/components/widget-dialog';
-import { install } from '@/features/marketplace/api/install';
 import { packName } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
+import { cleanWidgets } from '@/features/setups/api/clean';
 import { setupDefinitions } from '@/features/setups/api/definitions';
 import { AddDialog } from '@/features/setups/components/add-dialog';
 
@@ -31,15 +31,17 @@ export function WidgetPackDialog({ pack, before, notes, onClose }: Props) {
     );
   }
 
-  const { items, dropped } = readItems(pack.items, setupDefinitions);
+  const read = readItems(pack.items, setupDefinitions);
+  const { value: items } = cleanWidgets(read.items);
 
   return (
     <AddDialog
       widgets={items}
-      dropped={dropped}
+      dropped={read.dropped}
       name={packName(pack)}
       description={pack.description}
-      onAdded={() => install('widget', pack, { sideload: pack.sideload })}
+      from={pack}
+      updating={before !== undefined}
       onClose={onClose}
     />
   );

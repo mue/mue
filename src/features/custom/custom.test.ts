@@ -8,14 +8,15 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getSetting, settingsStore } from '@/lib/settings';
 import { resetStorage } from '@/lib/storage/persisted';
-import { uiStore } from '@/lib/ui';
+import { closeSetupDialog, uiStore } from '@/lib/ui';
 
 import { forgetAnswers, readAnswer } from '@/features/custom/api/answers';
 import { loadAnswer } from '@/features/custom/api/load-answer';
 import { addRecipe, countUses } from '@/features/custom/api/packs';
 import { receiveWidget } from '@/features/custom/api/receive';
+import { install } from '@/features/marketplace/api/install';
 import { removePacks } from '@/features/marketplace/api/uninstall';
-import { getLibrary, updateLibrary } from '@/features/marketplace/library';
+import { getLibrary, packId, updateLibrary } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { setupDefinitions } from '@/features/setups/api/definitions';
 import { startSetup } from '@/features/setups/api/start-setup';
@@ -33,7 +34,7 @@ const request = vi.fn((..._: unknown[]) => answer());
 
 beforeEach(async () => {
   resetStorage();
-  uiStore.setState({ setupDialog: null });
+  uiStore.setState({ setupDialog: null, waitingDialogs: [] });
   await forgetAnswers();
 
   answer = () => Promise.resolve(new Response('{"n":1}'));
@@ -119,6 +120,7 @@ describe('packs', () => {
     expect(dialog()).toMatchObject({ kind: 'widget', pack: { sideload: true } });
     expect(getLibrary().installed).toEqual([]);
 
+    closeSetupDialog();
     const broken = { ...crypto, recipe: { v: 1 } };
 
     expect(receiveWidget(broken as MarketplaceItem, true)).toBe('refused');
@@ -149,6 +151,58 @@ describe('packs', () => {
     receiveWidget({ ...crypto, recipe: { ...crypto.recipe, images } } as MarketplaceItem, true);
     expect(dialog()).toMatchObject({ kind: 'widget', before: { name: 'Crypto price' } });
     expect(getLibrary().installed).toBe(current);
+  });
+});
+
+describe('packs with the same name', () => {
+  it('installs a marketplace widget next to a file with its name', () => {
+    install('widget', { ...crypto } as MarketplaceItem, { sideload: true });
+    install('widget', pack(crypto, 'crypto'));
+    expect(getLibrary().installed.map(packId)).toEqual(['Crypto price', 'crypto']);
+  });
+
+  it('gives a file its own id when a pack already uses its name', () => {
+    install('quotes', { name: 'Crypto price', type: 'quotes', quotes: [] }, { sideload: true });
+    receiveWidget(crypto as MarketplaceItem, true);
+
+    const shown = dialog();
+
+    expect(shown).toMatchObject({ kind: 'widget', pack: { id: expect.stringMatching(/^file-/) } });
+  });
+});
+
+describe('updating several widgets', () => {
+  const newer = (item: typeof crypto | typeof dog, id: string) => {
+    return pack({ ...item, recipe: { ...item.recipe, images: ['new.example.com'] } }, id);
+  };
+
+  it('asks about each of them in turn', () => {
+    updateLibrary({ installed: [pack(crypto, 'crypto'), pack(dog, 'dog')] });
+    receiveWidget(newer(crypto, 'crypto'));
+    receiveWidget(newer(dog, 'dog'));
+
+    expect(dialog()).toMatchObject({ pack: { id: 'crypto' } });
+    closeSetupDialog();
+    expect(dialog()).toMatchObject({ pack: { id: 'dog' } });
+    closeSetupDialog();
+    expect(dialog()).toBeNull();
+  });
+
+  it('stores a new version of a ready-made widget, and asks when it adds a site', () => {
+    const ready = (version: string, items: object[]) => {
+      return { id: 'ready', name: 'Ready', type: 'widget', version, items };
+    };
+
+    const embed = (url: string) => ({ type: 'embed', settings: { url } });
+
+    updateLibrary({ installed: [ready('1', [{ type: 'time' }])] });
+    receiveWidget(ready('2', [{ type: 'date' }]));
+    expect(getLibrary().installed[0]).toMatchObject({ version: '2' });
+    expect(dialog()).toBeNull();
+
+    receiveWidget(ready('3', [embed('https://example.com')]));
+    expect(dialog()).toMatchObject({ kind: 'widget', before: { version: '2' } });
+    expect(getLibrary().installed[0]).toMatchObject({ version: '2' });
   });
 });
 

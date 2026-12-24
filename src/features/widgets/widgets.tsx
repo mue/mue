@@ -10,6 +10,7 @@ import { setPlacing, uiStore } from '@/lib/ui';
 import { useMaximised } from '@/features/maximise/use-maximised';
 import { inColumn, useShownWidgets } from '@/features/widgets/api/items';
 import { PageMenu } from '@/features/widgets/components/page-menu';
+import { WidgetBoundary } from '@/features/widgets/components/widget-boundary';
 import { WidgetFrame } from '@/features/widgets/components/widget-frame';
 import { WidgetGroup } from '@/features/widgets/components/widget-group';
 import { WIDGETS } from '@/features/widgets/definitions';
@@ -96,24 +97,28 @@ export function Widgets() {
       const members = inColumn(shown, item.id);
 
       return (
-        <WidgetFrame key={item.id} item={item} editing={editing}>
-          {(members.length > 0 || editing) && (
-            <WidgetGroup position={item.position} empty={members.length === 0}>
-              {members.map(renderWidget)}
-            </WidgetGroup>
-          )}
-        </WidgetFrame>
+        <WidgetBoundary key={item.id} item={item} quiet>
+          <WidgetFrame item={item} editing={editing}>
+            {(members.length > 0 || editing) && (
+              <WidgetGroup position={item.position} empty={members.length === 0}>
+                {members.map(renderWidget)}
+              </WidgetGroup>
+            )}
+          </WidgetFrame>
+        </WidgetBoundary>
       );
     }
 
     const { component: Component } = VIEWS[item.type];
 
     return (
-      <WidgetFrame key={item.id} item={item} editing={editing}>
-        <Suspense fallback={null}>
-          {Component && !(WIDGETS[item.type].needsInternet && offline) && <Component />}
-        </Suspense>
-      </WidgetFrame>
+      <WidgetBoundary key={item.id} item={item} quiet>
+        <WidgetFrame item={item} editing={editing}>
+          <Suspense fallback={null}>
+            {Component && !(WIDGETS[item.type].needsInternet && offline) && <Component />}
+          </Suspense>
+        </WidgetFrame>
+      </WidgetBoundary>
     );
   };
 

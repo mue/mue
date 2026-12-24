@@ -8,7 +8,9 @@ import {
 
 import { schema, type Settings } from '@/lib/settings';
 
+import { cleanSetup, completeSettings, typeOf } from '@/features/setups/api/clean';
 import { pick, pickLook } from '@/features/setups/api/look';
+import { keepOnScreen } from '@/features/setups/api/reachable';
 import { keysOf, same, type Added } from '@/features/setups/api/snapshot';
 import { createCopy, isShown } from '@/features/widgets/api/items';
 import { isPrimary, WIDGETS, type WidgetType } from '@/features/widgets/definitions';
@@ -19,28 +21,11 @@ type Part = { widget: GroupMember; place?: Place; group?: GroupMember };
 
 export type Applied = { state: Settings; added: Added };
 
-const ZOOM = [10, 400] as const;
 const ALWAYS_THERE = 'settingsButton';
-
-export const typeOf = ({ type }: GroupMember) => type as WidgetType;
 
 const settingsOf = (state: Settings, { type, settings }: WidgetItem): Values => {
   return { ...schema[type], ...(settings ?? state[type]) };
 };
-
-export function completeSettings(widget: GroupMember): Values {
-  const type = typeOf(widget);
-  const { complete, ranges } = WIDGETS[type];
-  const settings = withDefaults(schema[type] as Values, widget.settings);
-
-  for (const [key, [min, max]] of Object.entries({ zoom: ZOOM, ...ranges })) {
-    if (typeof settings[key] === 'number') {
-      settings[key] = Math.min(max, Math.max(min, settings[key]));
-    }
-  }
-
-  return complete?.(settings) ?? settings;
-}
 
 const titleOf = (type: WidgetType, settings: Values) => {
   return WIDGETS[type].titleOf?.(settings) ?? WIDGETS[type].title;
@@ -103,7 +88,7 @@ function matchItems(state: Settings, parts: Part[]) {
   return matches;
 }
 
-function positionFor({ place, group }: Part, ids: Map<GroupMember, string>) {
+function positionFor({ widget, place, group }: Part, ids: Map<GroupMember, string>) {
   if (group) {
     return { position: null, column: ids.get(group) };
   }
@@ -113,8 +98,13 @@ function positionFor({ place, group }: Part, ids: Map<GroupMember, string>) {
   }
 
   const [anchor, x, y] = place!;
+  const position = { anchor, x, y };
+  const isButton = widget.type === ALWAYS_THERE;
 
-  return { position: { anchor, x, y }, column: undefined };
+  return {
+    position: isButton ? keepOnScreen(position, completeSettings(widget).zoom as number) : position,
+    column: undefined,
+  };
 }
 
 const sizeFor = ({ widget }: Part) => {
@@ -208,7 +198,8 @@ function applyLook(state: Settings, { look, controls }: Setup): Settings {
   };
 }
 
-export function applySetup(state: Settings, setup: Setup): Applied {
+export function applySetup(state: Settings, given: Setup): Applied {
+  const { value: setup } = cleanSetup(given);
   const looks = applyLook(state, setup);
 
   return setup.widgets ? applyWidgets(looks, setup.widgets) : { state: looks, added: {} };

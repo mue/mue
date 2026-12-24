@@ -11,17 +11,16 @@ import { useLanguage, useT } from '@/lib/i18n';
 import { settingsStore } from '@/lib/settings';
 import { undoToast } from '@/lib/undo-toast';
 
+import { countUses, replacePack } from '@/features/custom/api/packs';
 import { useNeededRecipes } from '@/features/custom/api/use-needed-recipes';
 import { install } from '@/features/marketplace/api/install';
+import { removePacks } from '@/features/marketplace/api/uninstall';
+import { getLibrary, packId } from '@/features/marketplace/library';
+import type { MarketplaceItem } from '@/features/marketplace/types';
 import { addWidgets } from '@/features/setups/api/add-widgets';
-import {
-  contentOf,
-  describeContent,
-  leftOut,
-  membersOf,
-  titleOf,
-} from '@/features/setups/api/describe';
+import { contentOf, leftOut, membersOf, titleOf } from '@/features/setups/api/describe';
 import { pickLook } from '@/features/setups/api/look';
+import { sitesIn } from '@/features/setups/api/sites';
 import { Facts } from '@/features/setups/components/facts';
 import { SetupPreview } from '@/features/setups/components/setup-preview';
 import { postEvent } from '@/features/stats/api/stats';
@@ -31,11 +30,20 @@ type Props = {
   name?: string;
   description?: string;
   dropped?: Dropped[];
-  onAdded?: () => void;
+  from?: MarketplaceItem;
+  updating?: boolean;
   onClose: () => void;
 };
 
-export function AddDialog({ widgets: given, name, description, dropped, onAdded, onClose }: Props) {
+export function AddDialog({
+  widgets: given,
+  name,
+  description,
+  dropped,
+  from,
+  updating,
+  onClose,
+}: Props) {
   const t = useT();
   const language = useLanguage();
 
@@ -48,34 +56,52 @@ export function AddDialog({ widgets: given, name, description, dropped, onAdded,
   const count = members.length;
   const list = (values: string[]) => [...new Set(values)].join(', ');
 
-  const sites = members
-    .filter(({ type, settings }) => type === 'embed' && settings?.url)
-    .flatMap(({ settings }) => describeContent(settings!.url, language));
-
   const facts = [
     { label: t('setups.add.widgets'), value: list(members.map((widget) => t(titleOf(widget)))) },
     {
       label: t('setups.use.brings'),
       value: list(members.flatMap((widget) => contentOf(widget, language))),
     },
-    { label: t('setups.use.contacts'), value: list([...recipes.sites, ...sites]) },
+    { label: t('setups.use.contacts'), value: list([...recipes.sites, ...sitesIn(widgets)]) },
   ].filter(({ value }) => value);
 
-  const add = () => {
-    recipes.packs.forEach((pack) => install('widget', pack));
+  const update = () => {
+    if (from) {
+      replacePack(from);
+    }
 
+    onClose();
+  };
+
+  const add = () => {
+    const had = new Set(getLibrary().installed.map(packId));
+
+    [...recipes.packs, ...(from ? [from] : [])].forEach((pack) => {
+      install('widget', pack, { sideload: pack.sideload });
+    });
+
+    const packs = getLibrary().installed.filter((pack) => !had.has(packId(pack)));
     const undo = addWidgets(widgets);
 
-    onAdded?.();
     onClose();
     navigate('/');
     postEvent('marketplace', 'Shared widget added');
-    undoToast(t('setups.add.added', { count }), undo);
+    undoToast(t('setups.add.added', { count }), () => {
+      undo();
+      removePacks(packs.filter((pack) => countUses([pack]) === 0));
+    });
   };
 
   return (
     <div className={cn(smallModal, 'max-h-[90dvh] w-[440px] overflow-y-auto')}>
-      <ModalHeader title={name ?? t('setups.add.title', { count })} onClose={onClose} />
+      <ModalHeader
+        title={
+          updating && name
+            ? t('custom.dialog.update_title', { name })
+            : (name ?? t('setups.add.title', { count }))
+        }
+        onClose={onClose}
+      />
 
       {description && <span className={subtitleStyle}>{description}</span>}
 
@@ -97,9 +123,9 @@ export function AddDialog({ widgets: given, name, description, dropped, onAdded,
         <Button
           type="primary"
           disabled={recipes.loading || widgets.length === 0}
-          onClick={add}
-          icon={<PlusIcon />}
-          label={t('setups.add.button')}
+          onClick={updating ? update : add}
+          icon={updating ? undefined : <PlusIcon />}
+          label={t(updating ? 'custom.dialog.update' : 'setups.add.button')}
         />
       </div>
     </div>

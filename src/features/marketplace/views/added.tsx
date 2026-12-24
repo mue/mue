@@ -174,7 +174,7 @@ export function Added() {
     }
 
     if (input.type === 'settings') {
-      setSetupDialog({ kind: 'use', pack: { ...input, sideload: true } });
+      setSetupDialog({ kind: 'use', pack: { ...input, id: undefined, sideload: true } });
       return;
     }
 
@@ -185,7 +185,7 @@ export function Added() {
   const checkUpdates = async () => {
     const results = await Promise.all(
       installed
-        .filter((item) => item.id)
+        .filter((item) => item.id && !item.sideload)
         .map(async (item) => {
           try {
             const latest = await fetchMarketplaceItem(item.id!);

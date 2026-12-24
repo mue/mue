@@ -11,5 +11,6 @@ export const settingsButtonWidget = defineWidget({
   kind: 'button',
   place: { anchor: 'top-right', x: 16, y: 16 },
   defaults: settingsButtonSettings,
+  ranges: { zoom: [50, 400] },
   sharing: { zoom: 'look', hover: 'look' },
 });

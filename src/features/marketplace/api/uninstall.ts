@@ -58,7 +58,12 @@ export function removePacks(packs: Pack[]) {
     uninstalled: [...new Set([...before.uninstalled, ...marketplaceIds])],
   });
 
-  const restorers = packs.map((pack) => ({
+  const setupsLast = [
+    ...packs.filter(({ type }) => type !== 'settings'),
+    ...packs.filter(({ type }) => type === 'settings'),
+  ];
+
+  const restorers = setupsLast.map((pack) => ({
     pack,
     restore: getHandler(pack.type)?.uninstall(pack),
   }));

@@ -3,7 +3,13 @@ import { API_URL } from '@/config/constants';
 import { getHandler } from '@/features/marketplace/api/handler-registry';
 import { withCurrentName } from '@/features/marketplace/api/renamed-packs';
 import type { Pack } from '@/features/marketplace/api/types';
-import { getLibrary, packId, updateLibrary } from '@/features/marketplace/library';
+import {
+  getLibrary,
+  isSamePack,
+  packId,
+  updateLibrary,
+  withFreeId,
+} from '@/features/marketplace/library';
 
 export async function trackDownload(id: string) {
   try {
@@ -23,15 +29,11 @@ export function install(
 ) {
   const { installed, enabled: enabledPacks } = getLibrary();
 
-  const duplicate = (item: Pack) => {
-    return (input.id !== undefined && item.id === input.id) || item.name === input.name;
-  };
-
-  if (installed.some(duplicate)) {
+  if (installed.some((item) => isSamePack(item, input))) {
     return;
   }
 
-  const pack = withCurrentName(sideload ? { ...input, sideload: true } : input);
+  const pack = withCurrentName(sideload ? withFreeId({ ...input, sideload: true }) : input);
 
   updateLibrary({
     installed: [...installed, pack],

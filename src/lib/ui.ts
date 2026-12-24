@@ -4,6 +4,7 @@ import type { SetupDialog } from '@/features/setups/dialog';
 
 type UiState = {
   setupDialog: SetupDialog | null;
+  waitingDialogs: SetupDialog[];
   setupsUsed: boolean;
   backgroundRequest: number;
   quoteRequest: number;
@@ -19,6 +20,7 @@ type UiState = {
 
 export const uiStore = createStore<UiState>()(() => ({
   setupDialog: null,
+  waitingDialogs: [],
   setupsUsed: false,
   backgroundRequest: 0,
   quoteRequest: 0,
@@ -46,6 +48,20 @@ export const setWelcomeStatus = (welcome: UiState['welcome']) => uiStore.setStat
 
 export const setSetupDialog = (setupDialog: SetupDialog | null) => {
   return uiStore.setState({ setupDialog, setupsUsed: true });
+};
+
+export const queueSetupDialog = (dialog: SetupDialog) => {
+  return uiStore.setState(({ setupDialog, waitingDialogs }) => {
+    return setupDialog
+      ? { waitingDialogs: [...waitingDialogs, dialog] }
+      : { setupDialog: dialog, setupsUsed: true };
+  });
+};
+
+export const closeSetupDialog = () => {
+  return uiStore.setState(({ waitingDialogs: [next = null, ...rest] }) => {
+    return { setupDialog: next, waitingDialogs: rest };
+  });
 };
 
 export const setRenaming = (renaming: string | null) => uiStore.setState({ renaming });

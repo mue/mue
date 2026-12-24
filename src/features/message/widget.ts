@@ -17,5 +17,9 @@ export const messageWidget = defineWidget({
   defaults: messageSettings,
   sharing: { zoom: 'look', messages: 'content' },
   lists: { messages: '' },
+  complete: (settings) => ({
+    ...settings,
+    messages: (settings.messages as string[]).filter((message) => message.trim()),
+  }),
   startsEmpty: ({ messages }) => !hasMessage(messages),
 });

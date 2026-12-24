@@ -3,13 +3,24 @@ import type { Setup } from '@mue/widget-kit/setup';
 import { settingsStore, type Settings } from '@/lib/settings';
 import { requestNewBackground, requestNewQuote, setPlacing } from '@/lib/ui';
 
+import { countUses } from '@/features/custom/api/packs';
 import { install, trackDownload } from '@/features/marketplace/api/install';
+import { removePacks } from '@/features/marketplace/api/uninstall';
 import { getLibrary, packId, updateLibrary, type Library } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { applySetup } from '@/features/setups/api/apply';
 import { readBackup, restoreBackup } from '@/features/setups/api/preset';
-import { restoreSnapshot, takeSnapshot, type SetupBackup } from '@/features/setups/api/snapshot';
+import {
+  restoreSnapshot,
+  same,
+  shownIds,
+  takeSnapshot,
+  withAddedSince,
+  type SetupBackup,
+} from '@/features/setups/api/snapshot';
 import { isShown } from '@/features/widgets/api/items';
+
+const isSetup = ({ type }: MarketplaceItem) => type === 'settings';
 
 const refresh = () => {
   requestNewBackground();
@@ -43,7 +54,52 @@ function makeRoomForSettings(setup: Setup, state: Settings) {
   }
 }
 
-export function startSetup(pack: MarketplaceItem, setup: Setup, missing: MarketplaceItem[]) {
+function withOwnId(pack: MarketplaceItem): MarketplaceItem {
+  if (pack.id || !pack.sideload) {
+    return pack;
+  }
+
+  const known = getLibrary().installed.find((item) => {
+    const isSame = same([item.setup, item.settings], [pack.setup, pack.settings]);
+
+    return isSetup(item) && item.sideload && item.name === pack.name && isSame;
+  });
+
+  return known ?? { ...pack, id: `setup-${crypto.randomUUID()}` };
+}
+
+const packsById = (ids: string[]) => {
+  return getLibrary().installed.filter((pack) => ids.includes(packId(pack)));
+};
+
+function goBackTo(restore: (state: Settings) => Settings, packs: string[]) {
+  const shared = packsById(packs).filter(({ type }) => type !== 'widget');
+  const putBackShared = removePacks(shared);
+
+  const before = settingsStore.getState();
+
+  settingsStore.setState(restore(before), true);
+  const after = settingsStore.getState();
+
+  const unused = packsById(packs).filter((pack) => countUses([pack]) === 0);
+  const putBackUnused = removePacks(unused);
+
+  return () => {
+    putBackUnused();
+
+    const current = settingsStore.getState();
+    const sections = Object.keys(current) as (keyof Settings)[];
+    const untouched = sections.filter((section) => current[section] === after[section]);
+
+    settingsStore.setState(
+      Object.fromEntries(untouched.map((section) => [section, before[section]])),
+    );
+
+    putBackShared();
+  };
+}
+
+export function startSetup(given: MarketplaceItem, setup: Setup, missing: MarketplaceItem[]) {
   const library = getLibrary();
   const { presetBackup, enabled } = library;
 
@@ -51,43 +107,57 @@ export function startSetup(pack: MarketplaceItem, setup: Setup, missing: Marketp
   const snapshot = takeSnapshot(start);
   const previous = readBackup(presetBackup);
 
-  const owner = library.installed.findLast(({ type }) => type === 'settings');
+  const owner = library.installed.findLast(isSetup);
   const base = presetBackup && !previous ? restoreBackup(start, presetBackup, owner) : start;
 
   missing.forEach((item) => install(item.type, item, { now: true }));
 
+  const had = new Set(library.installed.map(packId));
+  const packs = getLibrary()
+    .installed.map(packId)
+    .filter((other) => !had.has(other));
+
   const { state, added } = applySetup(base, setup);
+  const pack = withOwnId(given);
   const id = packId(pack);
+  const changes = { added, shown: shownIds(state) };
 
   const backup: SetupBackup = {
+    ...changes,
     setup: id,
-    before: previous?.before ?? takeSnapshot(base),
+    before: previous ? withAddedSince(previous.before, start, previous) : takeSnapshot(base),
     added: { ...previous?.added, ...added },
     enabled: previous?.enabled ?? enabled,
+    packs: [...(previous?.packs ?? []), ...packs],
   };
 
   settingsStore.setState(state, true);
   makeRoomForSettings(setup, state);
 
+  const isThis = (item: MarketplaceItem) => isSetup(item) && packId(item) === id;
+  const isNew = !library.installed.some(isThis);
+
   updateLibrary({
-    installed: [...getLibrary().installed.filter((item) => packId(item) !== id), pack],
+    installed: [...getLibrary().installed.filter((item) => !isThis(item)), pack],
     enabled: enabledWith(getLibrary(), setup.packs ?? []),
     presetBackup: backup,
   });
 
   refresh();
 
-  const isNew = !library.installed.some((item) => packId(item) === id);
-
   if (isNew && pack.id && !pack.sideload) {
     void trackDownload(pack.id);
   }
 
   return () => {
-    settingsStore.setState(restoreSnapshot(settingsStore.getState(), snapshot, added), true);
+    goBackTo((current) => restoreSnapshot(current, snapshot, changes), packs);
+
+    const { installed } = getLibrary();
+    const kept = library.installed.filter((item) => isThis(item) || installed.includes(item));
+    const since = installed.filter((item) => !isThis(item) && !library.installed.includes(item));
 
     updateLibrary({
-      installed: getLibrary().installed.filter((item) => !isNew || packId(item) !== id),
+      installed: [...kept, ...since],
       enabled: { ...getLibrary().enabled, ...enabled },
       presetBackup,
     });
@@ -104,24 +174,32 @@ export function goBack(pack: MarketplaceItem) {
     return undefined;
   }
 
-  const before = settingsStore.getState();
+  const undo = goBackTo(
+    (current) => restoreBackup(current, presetBackup, pack),
+    backup?.packs ?? [],
+  );
 
-  settingsStore.setState(restoreBackup(before, presetBackup, pack), true);
-  updateLibrary({ presetBackup: null, enabled: { ...enabled, ...backup?.enabled } });
+  updateLibrary({
+    presetBackup: null,
+    enabled: { ...getLibrary().enabled, ...backup?.enabled },
+  });
+
   refresh();
 
-  const after = settingsStore.getState();
-
   return () => {
-    const current = settingsStore.getState();
-    const sections = Object.keys(current) as (keyof Settings)[];
-    const untouched = sections.filter((section) => current[section] === after[section]);
-
-    settingsStore.setState(
-      Object.fromEntries(untouched.map((section) => [section, before[section]])),
-    );
-
+    undo();
     updateLibrary({ presetBackup, enabled: { ...getLibrary().enabled, ...enabled } });
     refresh();
   };
+}
+
+export function leaveSetup() {
+  const { presetBackup, installed } = getLibrary();
+  const id = readBackup(presetBackup)?.setup;
+
+  const owner = id
+    ? (installed.find((pack) => isSetup(pack) && packId(pack) === id) ?? { id })
+    : (installed.findLast(isSetup) ?? {});
+
+  return goBack({ name: '', type: 'settings', ...owner });
 }

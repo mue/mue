@@ -1,15 +1,18 @@
 import { checkWidgetItem } from '@mue/widget-kit/item';
-import { checkRecipe, newSites } from '@mue/widget-kit/recipe';
+import { checkRecipe, sitesOf } from '@mue/widget-kit/recipe';
+import { readItems } from '@mue/widget-kit/setup';
 import { toast } from 'sonner';
 
 import { t } from '@/lib/i18n';
-import { setSetupDialog } from '@/lib/ui';
+import { queueSetupDialog } from '@/lib/ui';
 
 import { replacePack } from '@/features/custom/api/packs';
 import { recipeOf } from '@/features/custom/api/recipe';
-import { getLibrary, packId, packName } from '@/features/marketplace/library';
+import { getLibrary, packId, packName, withFreeId } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
+import { cleanWidgets } from '@/features/setups/api/clean';
 import { setupDefinitions } from '@/features/setups/api/definitions';
+import { feedsIn, sitesIn } from '@/features/setups/api/sites';
 
 const FIELDS = [
   '$schema',
@@ -35,6 +38,24 @@ const sameWidget = (a: MarketplaceItem, b: MarketplaceItem) => {
   return JSON.stringify(itemFields(a)) === JSON.stringify(itemFields(b));
 };
 
+const contactsOf = (pack: MarketplaceItem) => {
+  const recipe = recipeOf(pack);
+
+  if (recipe) {
+    return sitesOf(recipe);
+  }
+
+  const { value: items } = cleanWidgets(readItems(pack.items, setupDefinitions).items);
+
+  return [...sitesIn(items), ...feedsIn(items)];
+};
+
+const addsSites = (before: MarketplaceItem, after: MarketplaceItem) => {
+  const known = contactsOf(before);
+
+  return contactsOf(after).some((site) => !known.includes(site));
+};
+
 export type Received = 'updated' | 'asking' | 'refused';
 
 export function receiveWidget(input: MarketplaceItem, sideload = false): Received {
@@ -48,32 +69,30 @@ export function receiveWidget(input: MarketplaceItem, sideload = false): Receive
   const errors = problems.filter(({ level }) => level === 'error');
 
   if (errors.length) {
-    setSetupDialog({ kind: 'problems', name, problems: errors });
+    queueSetupDialog({ kind: 'problems', name, problems: errors });
     return 'refused';
   }
 
-  const pack: MarketplaceItem = sideload
-    ? { ...input, id: undefined, sideload: true }
-    : { ...input, type: 'widget' };
-
-  const before = getLibrary().installed.find((item) => {
-    return item.type === 'widget' && packId(item) === packId(pack);
+  const known = getLibrary().installed.find((item) => {
+    return sideload
+      ? item.type === 'widget' && item.sideload && item.name === input.name
+      : item.type === 'widget' && packId(item) === packId(input);
   });
 
-  const [old, next] = [recipeOf(before), recipeOf(pack)];
+  const pack: MarketplaceItem = sideload
+    ? { ...input, id: known?.id, sideload: true }
+    : { ...input, type: 'widget' };
 
-  if (before && !sameWidget(before, pack) && old && next && !newSites(old, next).length) {
-    replacePack(pack);
-    toast(t('custom.toasts.updated', { name: packName(pack) }));
+  const named = sideload && !known ? withFreeId(pack) : pack;
+  const before = known && !sameWidget(known, named) ? known : undefined;
+
+  if (before && !addsSites(before, named)) {
+    replacePack(named);
+    toast(t('custom.toasts.updated', { name: packName(named) }));
     return 'updated';
   }
 
-  setSetupDialog({
-    kind: 'widget',
-    pack,
-    before: before && !sameWidget(before, pack) ? before : undefined,
-    notes: sideload ? problems : [],
-  });
+  queueSetupDialog({ kind: 'widget', pack: named, before, notes: sideload ? problems : [] });
 
   return 'asking';
 }

@@ -5,7 +5,7 @@ import { getSetting } from '@/lib/settings';
 import { packId, packName, useInstalled } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { addWidgets } from '@/features/setups/api/add-widgets';
-import { completeSettings, typeOf } from '@/features/setups/api/apply';
+import { cleanWidgets, completeSettings, typeOf } from '@/features/setups/api/clean';
 import { setupDefinitions } from '@/features/setups/api/definitions';
 import { widgetUndo } from '@/features/widgets/editor/undo';
 import type { GalleryEntry } from '@/features/widgets/gallery/entries';
@@ -25,7 +25,7 @@ function entryFor(item: MarketplaceItem & { items?: unknown }): GalleryEntry[] {
     return [];
   }
 
-  const { items } = readItems(item.items, setupDefinitions);
+  const { value: items } = cleanWidgets(readItems(item.items, setupDefinitions).items);
 
   const [first] = items;
 

@@ -1,9 +1,28 @@
+import { publicSiteOf } from '@mue/widget-kit/setup';
 import { LinkIcon } from 'lucide-react';
 
 import type { QuickLinkGroup } from '@/features/quicklinks/api/groups-utils';
 import type { QuickLink } from '@/features/quicklinks/api/types';
 import { quicklinksSettings } from '@/features/quicklinks/settings';
 import { defineWidget } from '@/features/widgets/define';
+
+const LONGEST_EMOJI = 16;
+
+const siteName = (url: string) => new URL(url).hostname.replace(/^www\./, '');
+
+function cleanIcon({ icon = '', iconType }: Partial<QuickLink>) {
+  if (iconType === 'letter') {
+    return { icon: '', iconType };
+  }
+
+  if (iconType === 'emoji' && icon && icon.length <= LONGEST_EMOJI) {
+    return { icon, iconType };
+  }
+
+  return iconType !== 'emoji' && publicSiteOf(icon.trim())
+    ? { icon: icon.trim(), iconType: 'custom_url' }
+    : { icon: '', iconType: 'auto' };
+}
 
 export const quicklinksWidget = defineWidget({
   icon: LinkIcon,
@@ -50,17 +69,22 @@ export const quicklinksWidget = defineWidget({
     groups: { id: '', name: '' },
   },
   complete: (settings) => {
-    const groups = (settings.groups as QuickLinkGroup[]).map(({ id }) => id);
+    const groups = (settings.groups as Partial<QuickLinkGroup>[])
+      .filter(({ id }) => id)
+      .map(({ name = '', ...group }) => ({ ...group, name }));
 
-    const links = (settings.links as QuickLink[]).map((link, index) => ({
-      iconType: link.icon ? 'custom_url' : 'auto',
-      ...link,
-      groupId: link.groupId && groups.includes(link.groupId) ? link.groupId : null,
-      key: link.key ?? `link-${index}`,
-      order: index,
-    }));
+    const links = (settings.links as Partial<QuickLink>[])
+      .filter(({ url }) => url && publicSiteOf(url))
+      .map((link, index) => ({
+        ...link,
+        ...cleanIcon(link),
+        name: link.name?.trim() || siteName(link.url!),
+        groupId: groups.some(({ id }) => id === link.groupId) ? link.groupId : null,
+        key: link.key ?? `link-${index}`,
+        order: index,
+      }));
 
-    return { ...settings, links };
+    return { ...settings, groups, links };
   },
   startsEmpty: ({ links }) => !Array.isArray(links) || links.length === 0,
 });
