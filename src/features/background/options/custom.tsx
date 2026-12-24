@@ -22,6 +22,7 @@ import {
   getAllBackgroundsWithMetadata,
   updateBackgroundMetadata,
 } from '@/features/background/api/custom-background-db';
+import { sortBackgrounds } from '@/features/background/api/custom-order';
 import { generateBlurHash, getImageDimensions } from '@/features/background/media/image-metadata';
 import { prepareUpload, sizeOf } from '@/features/background/media/prepare-upload';
 import videoCheck from '@/features/background/media/video-check';
@@ -45,15 +46,6 @@ const sorts = [
   ['size_asc', 'size_small'],
   ['size_desc', 'size_large'],
 ] as const;
-
-const compare: Record<string, (a: Background, b: Background) => number> = {
-  date_asc: (a, b) => (a.uploadDate || 0) - (b.uploadDate || 0) || (a.id ?? 0) - (b.id ?? 0),
-  date_desc: (a, b) => (b.uploadDate || 0) - (a.uploadDate || 0) || (b.id ?? 0) - (a.id ?? 0),
-  name_asc: (a, b) => (a.name || '').localeCompare(b.name || ''),
-  name_desc: (a, b) => (b.name || '').localeCompare(a.name || ''),
-  size_asc: (a, b) => (a.fileSize || 0) - (b.fileSize || 0),
-  size_desc: (a, b) => (b.fileSize || 0) - (a.fileSize || 0),
-};
 
 const loader = (lines: ReactNode[]) => {
   return (
@@ -289,7 +281,7 @@ export function CustomSettings() {
     ]);
   }
 
-  const sorted = [...backgrounds].sort(compare[sort] || (() => 0));
+  const sorted = sortBackgrounds(backgrounds, sort);
   const hasVideo = backgrounds.some((bg) => videoCheck(bg.url));
 
   return (

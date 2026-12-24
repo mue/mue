@@ -53,6 +53,14 @@
           "title": "Style"
         }
       },
+      "custom_order": {
+        "description": "In order follows how your images are sorted",
+        "options": {
+          "random": "Random",
+          "sorted": "In order"
+        },
+        "title": "Order"
+      },
       "display": {
         "title": "Display"
       },

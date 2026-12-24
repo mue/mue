@@ -23,5 +23,6 @@ export const backgroundSettings = {
   mapCrosshair: false,
   colour: 'rgb(0,0,0)',
   customSort: 'date_desc',
+  customOrder: 'random' as 'random' | 'sorted',
   exclude: [] as string[],
 };

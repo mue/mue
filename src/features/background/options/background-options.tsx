@@ -14,6 +14,7 @@ import { CustomSettings } from '@/features/background/options/custom';
 import { HiddenPhotos } from '@/features/background/options/hidden-photos';
 import { BackgroundPreview } from '@/features/background/options/sections/background-preview';
 import {
+  CustomOrderRow,
   DisplaySettings,
   FrequencyRow,
 } from '@/features/background/options/sections/display-settings';
@@ -143,6 +144,7 @@ export function BackgroundOptions({
           />
         )}
 
+        {backgroundType === 'custom' && <CustomOrderRow />}
         {backgroundType !== 'colour' && <FrequencyRow />}
       </Group>
 

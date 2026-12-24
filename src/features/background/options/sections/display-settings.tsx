@@ -1,4 +1,5 @@
 import { Dropdown } from '@/components/settings/controls/dropdown';
+import { Segmented } from '@/components/settings/controls/segmented';
 import { Group } from '@/components/settings/group';
 import { Row, SwitchRow } from '@/components/settings/row';
 import { FREQUENCY_OPTIONS } from '@/lib/frequency-manager';
@@ -21,6 +22,24 @@ export function FrequencyRow() {
           value: option.value,
           text: t(option.text),
         }))}
+      />
+    </Row>
+  );
+}
+
+export function CustomOrderRow() {
+  const t = useT();
+  const title = t('background.settings.custom_order.title');
+
+  return (
+    <Row title={title} description={t('background.settings.custom_order.description')}>
+      <Segmented
+        name="background.customOrder"
+        label={title}
+        options={[
+          { value: 'random', label: t('background.settings.custom_order.options.random') },
+          { value: 'sorted', label: t('background.settings.custom_order.options.sorted') },
+        ]}
       />
     </Row>
   );

@@ -6,6 +6,7 @@ import {
   getAllBackgroundsWithMetadata,
   getBackground,
 } from '@/features/background/api/custom-background-db';
+import { nextInOrder } from '@/features/background/api/custom-order';
 import { isHidden } from '@/features/background/api/hidden-photos';
 import { getOfflineImage } from '@/features/background/api/offline-image';
 import {
@@ -152,11 +153,15 @@ async function customImage(): Promise<BackgroundData | null> {
     return null;
   }
 
-  const { next } = backgroundState.getState();
+  const { next, current } = backgroundState.getState();
 
-  const selected =
-    backgrounds.find((background) => background.id === next) ??
-    pickFresh(backgrounds, (background) => String(background.id));
+  const following = () => {
+    return getSetting('background.customOrder') === 'sorted'
+      ? nextInOrder(backgrounds, getSetting('background.customSort'), current?.id)
+      : pickFresh(backgrounds, (background) => String(background.id));
+  };
+
+  const selected = backgrounds.find((background) => background.id === next) ?? following();
 
   remember(String(selected.id));
 
