@@ -96,7 +96,7 @@ test('only shows on hover when asked, and always for the keyboard and editor', a
   await openWith(page, { ...ready, navbarHover: 'true' });
 
   const button = page.getByRole('button', { name: 'Reload page' });
-  const fade = button.locator('../..');
+  const fade = button.locator('..');
 
   await page.mouse.move(400, 500);
   await expect(fade).toHaveCSS('opacity', '0');
