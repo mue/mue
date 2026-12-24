@@ -19,11 +19,12 @@ jobs:
       - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
-      - run: bun run lint
-      - run: bunx oxfmt --check src scripts
-      - run: bun run typecheck
-      - run: bun run test
-      - run: bun run build
+      - parallel:
+          - run: bun run lint
+          - run: bunx oxfmt --check src scripts
+          - run: bun run typecheck
+          - run: bun run test
+          - run: bun run build
       - uses: actions/upload-artifact@v7
         with:
           name: extension
