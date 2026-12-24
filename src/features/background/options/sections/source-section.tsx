@@ -1,4 +1,9 @@
+import { ImagesIcon } from 'lucide-react';
+
 import { Group } from '@/components/settings/group';
+import { Header } from '@/components/settings/header';
+import { EmptyState } from '@/components/ui/empty-state';
+import { useOffline } from '@/hooks/use-offline';
 import { useT } from '@/lib/i18n';
 
 import { Items } from '@/features/marketplace/components/items';
@@ -14,12 +19,27 @@ type Props = {
 
 export function SourceSection({ packs, onUninstall, onSettings, onOpen }: Props) {
   const t = useT();
+  const offline = useOffline();
 
   return (
     <>
-      <Group title={t('background.settings.installed_packs')} />
+      <Header title={t('background.settings.installed_packs')} />
 
-      <Items items={packs} onOpen={onOpen} onUninstall={onUninstall} onSettings={onSettings} />
+      {packs.length > 0 ? (
+        <Items items={packs} onOpen={onOpen} onUninstall={onUninstall} onSettings={onSettings} />
+      ) : (
+        <Group>
+          <EmptyState
+            icon={<ImagesIcon />}
+            title={t('background.settings.no_packs.title')}
+            description={t(
+              offline
+                ? 'marketplace.offline.description'
+                : 'background.settings.no_packs.description',
+            )}
+          />
+        </Group>
+      )}
 
       <SuggestedPacks category="photo_packs" />
     </>

@@ -36,9 +36,6 @@
           "title": "Aangepaste Afbeeldingen"
         },
         "drop_to_upload": "Sleep om up te loaden",
-        "formats": "Beschikbare formaten: {list}",
-        "remove": "Verwijder Afbeelding",
-        "select": "Of Selecteer",
         "title": "Bron",
         "upload": "Uploaden"
       },

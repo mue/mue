@@ -29,8 +29,6 @@
         "custom": {
           "title": "Custom Images"
         },
-        "remove": "Remove Image",
-        "select": "Or Select",
         "sort": {
           "options": {
             "date_newest": "Date Added (Newest)",

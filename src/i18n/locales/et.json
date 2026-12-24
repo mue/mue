@@ -52,11 +52,8 @@
           "title": "Kohandatud pildid"
         },
         "drop_to_upload": "Lohista üleslaadimiseks",
-        "formats": "Saadaolevad formaadid: {list}",
         "loop_video": "Korda videot",
         "mute_video": "Vaigista video",
-        "remove": "Eemalda pilt",
-        "select": "Või vali",
         "sort": {
           "options": {
             "name_asc": "Tähestikuline (A-Z)"

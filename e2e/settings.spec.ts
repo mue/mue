@@ -321,23 +321,31 @@ test('picks a font from the searchable list', async ({ page }) => {
   await expect(content.getByText('Roboto', { exact: true })).toBeVisible();
 });
 
-test('brings back an image that was removed', async ({ page }) => {
-  await openWith(page, { ...ready, backgroundType: 'custom' }, '#/settings/background/source');
-
-  const remove = page.getByRole('button', { name: 'Remove image' });
-
-  await page.locator('input[type="file"][multiple]').setInputFiles({
-    name: 'dot.png',
+const dot = (name: string) => {
+  return {
+    name,
     mimeType: 'image/png',
     buffer: Buffer.from(
       'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
       'base64',
     ),
-  });
+  };
+};
 
-  await expect(remove).toHaveCount(1);
-  await remove.click();
-  await expect(remove).toHaveCount(0);
+const customImages = { ...ready, backgroundType: 'custom' };
+
+test('brings back an image that was removed', async ({ page }) => {
+  await openWith(page, customImages, '#/settings/background/source');
+
+  const image = page.getByRole('button', { name: 'dot.png', exact: true });
+
+  await expect(page.getByText('No custom images')).toBeVisible();
+  await page.locator('input[type="file"][multiple]').setInputFiles(dot('dot.png'));
+
+  await expect(image).toHaveAttribute('aria-current', 'true');
+  await page.getByRole('button', { name: 'More: dot.png' }).click();
+  await page.getByRole('menuitem', { name: 'Remove' }).click();
+  await expect(image).toHaveCount(0);
 
   await page
     .getByRole('listitem')
@@ -345,5 +353,53 @@ test('brings back an image that was removed', async ({ page }) => {
     .getByRole('button', { name: 'Undo' })
     .click();
 
-  await expect(remove).toHaveCount(1);
+  await expect(image).toHaveCount(1);
+});
+
+test('shows a custom image when it is chosen, and removes several at once', async ({ page }) => {
+  await openWith(page, customImages, '#/settings/background/source');
+
+  await page
+    .locator('input[type="file"][multiple]')
+    .setInputFiles([dot('one.png'), dot('two.png'), dot('three.png')]);
+
+  const dialog = page.getByRole('dialog', { name: 'Tag images' });
+
+  await dialog.getByRole('textbox', { name: 'Folder name' }).fill('Dots');
+  await dialog.getByRole('button', { name: 'Continue' }).click();
+
+  const one = page.getByRole('button', { name: 'one.png', exact: true });
+  const three = page.getByRole('button', { name: 'three.png', exact: true });
+
+  await expect(three).toHaveAttribute('aria-current', 'true');
+  await expect(page.getByText(/^Dots · 1 × 1/)).toHaveCount(3);
+
+  await one.click();
+  await expect(one).toHaveAttribute('aria-current', 'true');
+  await expect(three).not.toHaveAttribute('aria-current');
+
+  await page.getByRole('checkbox', { name: 'Select one.png' }).check();
+  await three.click();
+  await expect(page.getByText('2 selected')).toBeVisible();
+  await expect(one).toHaveAttribute('aria-current', 'true');
+
+  await page.getByRole('button', { name: 'Remove', exact: true }).click();
+  await expect(page.getByRole('checkbox')).toHaveCount(1);
+  await expect(page.getByText(/^1 image ·/)).toBeVisible();
+});
+
+test('names a page of packs after what is on it, also when there are none', async ({ page }) => {
+  await openWith(page, ready, '#/settings/background/source');
+
+  await expect(page.getByRole('heading', { name: 'Your photo packs' })).toHaveCount(1);
+  await expect(page.getByText('No photo packs')).toBeVisible();
+  await expect(page.getByText('turn off offline mode')).toBeVisible();
+
+  await page.evaluate(() => (location.hash = '#/settings/widgets/quote/source'));
+  await expect(page.getByRole('heading', { name: 'Your quote packs' })).toHaveCount(1);
+  await expect(page.getByText('No quote packs')).toBeVisible();
+
+  await page.getByRole('combobox', { name: 'Type' }).click();
+  await page.getByRole('option', { name: 'My own quotes' }).click();
+  await expect(page.getByRole('heading', { name: 'My own quotes' })).toHaveCount(1);
 });

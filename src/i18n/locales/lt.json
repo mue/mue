@@ -52,11 +52,8 @@
           "title": "Pasirinktiniai paveikslėliai"
         },
         "drop_to_upload": "Nutempkite, kad įkeltumėte",
-        "formats": "Galimi formatai: {list}",
         "loop_video": "Kartoti vaizdo įrašą",
         "mute_video": "Nutildyti vaizdo įrašą",
-        "remove": "Pašalinti paveikslėlį",
-        "select": "Arba pasirinkite",
         "sort": {
           "options": {
             "name_asc": "Abėcėlės tvarka (A-Ž)"

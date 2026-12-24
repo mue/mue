@@ -51,11 +51,8 @@
           "title": "Eigene Bilder"
         },
         "drop_to_upload": "Zum Hochladen ablegen",
-        "formats": "Verfügbare Formate: {list}",
         "loop_video": "Video schleife",
         "mute_video": "Video stumm",
-        "remove": "Bild entfernen",
-        "select": "Auswählen",
         "sort": {
           "options": {
             "name_asc": "Alphabetisch (A-Z)"

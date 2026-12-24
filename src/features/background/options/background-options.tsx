@@ -85,24 +85,18 @@ export function BackgroundOptions({
   }
 
   if (managing && usingImage) {
-    return (
-      <>
-        <Header title={t('background.settings.source.title')} />
-
-        {backgroundType === 'custom' ? (
-          <CustomSettings />
-        ) : (
-          <SourceSection
-            packs={packs}
-            onUninstall={removePack}
-            onSettings={(pack) => navigate(packPath('/settings/background/source', packId(pack)))}
-            onOpen={(pack) => {
-              navigate(`/discover/item/${pack.id || pack.name}`);
-              postEvent('marketplace', 'ItemPage viewed');
-            }}
-          />
-        )}
-      </>
+    return backgroundType === 'custom' ? (
+      <CustomSettings />
+    ) : (
+      <SourceSection
+        packs={packs}
+        onUninstall={removePack}
+        onSettings={(pack) => navigate(packPath('/settings/background/source', packId(pack)))}
+        onOpen={(pack) => {
+          navigate(`/discover/item/${pack.id || pack.name}`);
+          postEvent('marketplace', 'ItemPage viewed');
+        }}
+      />
     );
   }
 

@@ -1,8 +1,9 @@
+import { Skeleton } from '@mue/ui/skeleton';
 import { cn } from 'cn';
 import { WifiOffIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
-import { emptyItems, subtitleStyle } from '@/components/classes';
+import { emptyItems, lateFade } from '@/components/classes';
 import { Header } from '@/components/settings/header';
 import { EmptyState } from '@/components/ui/empty-state';
 import { CHANGELOG_URL } from '@/config/constants';
@@ -13,6 +14,22 @@ import { useFrameLook } from '@/features/settings/api/use-frame-look';
 
 const origin = new URL(CHANGELOG_URL).origin;
 const readyTimeout = 1000;
+
+function ChangelogSkeleton() {
+  return (
+    <div className={cn('mx-auto flex max-w-3xl flex-col gap-8 px-6 pt-10', lateFade)}>
+      <Skeleton className="h-15 w-2/3" />
+
+      <div className="flex flex-col gap-3">
+        <Skeleton className="h-6" />
+        <Skeleton className="h-6 w-3/5" />
+      </div>
+
+      <Skeleton className="h-4 w-64 max-w-full" />
+      <Skeleton className="mt-4 aspect-[16/9]" />
+    </div>
+  );
+}
 
 export function Changelog() {
   const t = useT();
@@ -81,15 +98,14 @@ export function Changelog() {
       {header}
 
       <div
+        role="status"
+        aria-label={t('app.loading')}
         className={cn(
-          'pointer-events-none absolute inset-0 grid place-items-center transition-[opacity,visibility] duration-300 ease-out',
+          'pointer-events-none absolute inset-0 overflow-hidden transition-[opacity,visibility] duration-300 ease-out',
           ready && 'invisible opacity-0',
         )}
       >
-        <div className="flex flex-col items-center gap-[15px]">
-          <div className="spinner" />
-          <span className={subtitleStyle}>{t('app.loading')}</span>
-        </div>
+        <ChangelogSkeleton />
       </div>
 
       <iframe

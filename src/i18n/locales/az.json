@@ -52,11 +52,8 @@
           "title": "Xüsusi Şəkillər"
         },
         "drop_to_upload": "Yükləmək üçün atın",
-        "formats": "Mövcud formatlar: {list}",
         "loop_video": "Videonu dövr et",
         "mute_video": "Videonu səssizləşdir",
-        "remove": "Şəkli Sil",
-        "select": "Yaxud Seçin",
         "sort": {
           "options": {
             "name_asc": "Əlifba sırası (A-Z)"

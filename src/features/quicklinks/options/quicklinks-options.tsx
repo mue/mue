@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { panelRows } from '@/components/classes';
 import { AddModal } from '@/components/modals/add-modal';
 import { Group } from '@/components/settings/group';
-import { Header } from '@/components/settings/header';
+import { Header, useInEditorPanel } from '@/components/settings/header';
 import { PageRow } from '@/components/settings/page-row';
 import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
 import { Row } from '@/components/settings/row';
@@ -38,8 +38,9 @@ type Link = {
   [field: string]: unknown;
 };
 
-function Links({ titled = true }: { titled?: boolean }) {
+function Links({ page = false }: { page?: boolean }) {
   const t = useT();
+  const inHeader = !useInEditorPanel() && page;
   const { setSetting } = useSettingActions();
   const stored = useSetting('quicklinks.links');
 
@@ -162,26 +163,29 @@ function Links({ titled = true }: { titled?: boolean }) {
     close();
   };
 
+  const addButton = (
+    <Button
+      onClick={() => setOpen(true)}
+      icon={<PlusIcon />}
+      label={t('quicklinks.settings.add_link')}
+    />
+  );
+
   return (
     <div className="flex flex-col gap-2.5">
-      <Group
-        title={titled && t('quicklinks.settings.title')}
-        action={
-          <Button
-            onClick={() => setOpen(true)}
-            icon={<PlusIcon />}
-            label={t('quicklinks.settings.add_link')}
-          />
-        }
-      >
-        {links.length === 0 && (
-          <EmptyState
-            icon={<UnlinkIcon />}
-            title={t('quicklinks.settings.empty')}
-            description={t('message.settings.empty.description')}
-          />
-        )}
-      </Group>
+      {page && <Header title={t('quicklinks.settings.links')}>{inHeader && addButton}</Header>}
+
+      {(!inHeader || links.length === 0) && (
+        <Group title={!page && t('quicklinks.settings.title')} action={!inHeader && addButton}>
+          {links.length === 0 && (
+            <EmptyState
+              icon={<UnlinkIcon />}
+              title={t('quicklinks.settings.empty')}
+              description={t('message.settings.empty.description')}
+            />
+          )}
+        </Group>
+      )}
 
       {links.length > 0 && (
         <Sortable items={links} getId={(link) => link.key} onChange={save}>
@@ -247,12 +251,7 @@ export function QuickLinksOptions({
   const own = useSetting('quicklinks.source') === 'links' || !canAskBrowser();
 
   if (currentSubSection === 'links') {
-    return (
-      <>
-        <Header title={t('quicklinks.settings.links')} />
-        <Links titled={false} />
-      </>
-    );
+    return <Links page />;
   }
 
   if (currentSubSection && currentSubSection in subPages) {

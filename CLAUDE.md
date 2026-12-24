@@ -253,7 +253,7 @@ Whole pages offered under Widgets, opened in the same preview as any setup. Look
 
 ### Styling
 
-Components are styled with Tailwind utilities in their markup (preflight is off, so native buttons need `border-0 bg-transparent text-inherit`). Shared theme colours come from `@mue/ui/theme.css`; `src/styles/tailwind.css` adds the extension's own and defines the shared `glass`, `glass-button` and `spinner` utilities. Class strings reused across components (settings titles and subtitles, empty states, small and add modals) are exported from `@/components/classes`. Plain CSS in `src/styles/` covers what markup can't: `base.css` (global elements, fonts, keyframes). That CSS is unlayered, so it beats utilities; use `!` to override it.
+Components are styled with Tailwind utilities in their markup (preflight is off, so native buttons need `border-0 bg-transparent text-inherit`). Shared theme colours come from `@mue/ui/theme.css`; `src/styles/tailwind.css` adds the extension's own and defines the shared `glass` and `glass-button` utilities. Class strings reused across components (settings titles and subtitles, empty states, small and add modals) are exported from `@/components/classes`. Plain CSS in `src/styles/` covers what markup can't: `base.css` (global elements, fonts, keyframes). That CSS is unlayered, so it beats utilities; use `!` to override it.
 
 Class names such as `greeting`, `clock` and `quotediv` carry no styles but stay in the markup: users target them from the Custom CSS setting.
 

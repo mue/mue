@@ -1,8 +1,7 @@
+import { Input } from '@mue/ui/input';
 import { useMutation } from '@tanstack/react-query';
-import { cn } from 'cn';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 
-import { field } from '@/components/classes';
 import { Text } from '@/components/settings/controls/text';
 import { Group } from '@/components/settings/group';
 import { Row, SwitchRow } from '@/components/settings/row';
@@ -23,6 +22,7 @@ function UrlField() {
   const { setSetting } = useSettingActions();
   const check = useMutation({ mutationFn: () => checkEmbed(scope) });
 
+  const errorId = useId();
   const [draft, setDraft] = useState<string | null>(null);
 
   const typed = draft?.trim() ?? '';
@@ -63,12 +63,13 @@ function UrlField() {
 
   return (
     <div className="flex w-[300px] max-w-full flex-col gap-1.5">
-      <input
+      <Input
         type="url"
         value={draft ?? url}
         placeholder="https://"
         aria-label={t('embed.settings.url')}
         aria-invalid={invalid}
+        aria-describedby={invalid ? errorId : undefined}
         onChange={(event) => setDraft(event.target.value)}
         onBlur={commit}
         onKeyDown={(event) => {
@@ -76,11 +77,10 @@ function UrlField() {
             commit();
           }
         }}
-        className={cn(field, 'w-full')}
       />
 
       {invalid && (
-        <span role="alert" className="text-[13px] text-destructive">
+        <span id={errorId} role="alert" className="text-[13px] text-destructive">
           {t('quicklinks.widget.url_error')}
         </span>
       )}

@@ -52,11 +52,8 @@
           "title": "Pielāgoti attēli"
         },
         "drop_to_upload": "Nometiet, lai augšupielādētu",
-        "formats": "Pieejamie formāti: {list}",
         "loop_video": "Atkārtot video",
         "mute_video": "Izslēgt video skaņu",
-        "remove": "Noņemt attēlu",
-        "select": "Vai izvēlieties",
         "sort": {
           "options": {
             "name_asc": "Alfabētiski (A-Z)"

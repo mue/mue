@@ -123,6 +123,10 @@
         },
         "title": "Animate gradient"
       },
+      "no_packs": {
+        "description": "Add one from below.",
+        "title": "No photo packs"
+      },
       "photo": {
         "heading": "Title",
         "layout": {
@@ -146,13 +150,12 @@
       "source": {
         "add_url": "Add URL",
         "custom": {
+          "empty": "Drop images or videos here, or upload them.",
           "manage": "Add, sort and remove your images",
           "title": "Custom images"
         },
-        "delete": "Delete",
         "deselect_all": "Deselect all",
         "drop_to_upload": "Drop to upload",
-        "formats": "Available formats: {list}",
         "image_count_one": "{count} image",
         "image_count_other": "{count} images",
         "image_url": "Image URL",
@@ -169,12 +172,9 @@
         "photo_count_one": "{count} photo",
         "photo_count_other": "{count} photos",
         "protect_images": "Protect images",
-        "remove": "Remove image",
-        "select": "Or select",
         "select_all": "Select all",
+        "select_image": "Select {name}",
         "selected": "{count} selected",
-        "show_next": "Show the next image",
-        "show_previous": "Show the previous image",
         "sort": {
           "options": {
             "date_newest": "Date added (newest)",

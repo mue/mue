@@ -1,6 +1,8 @@
+import { Field } from '@mue/ui/field';
+import { Input } from '@mue/ui/input';
 import { useState } from 'react';
 
-import { field, fieldLabel, modalFooter, smallModal, subtitleStyle } from '@/components/classes';
+import { modalFooter, smallModal, subtitleStyle } from '@/components/classes';
 import { Button } from '@/components/ui/button';
 import { ModalHeader } from '@/components/ui/modal-header';
 import { useT } from '@/lib/i18n';
@@ -22,13 +24,8 @@ export function FolderTaggingModal({ files, onConfirm, onCancel }: Props) {
         {t('background.settings.source.tag.description', { count: files.length })}
       </span>
 
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="folder-name" className={fieldLabel}>
-          {t('background.settings.source.tag.folder_name')}
-        </label>
-
-        <input
-          id="folder-name"
+      <Field label={t('background.settings.source.tag.folder_name')}>
+        <Input
           type="text"
           placeholder={t('background.settings.source.tag.folder_placeholder')}
           value={folder}
@@ -39,12 +36,11 @@ export function FolderTaggingModal({ files, onConfirm, onCancel }: Props) {
             }
           }}
           autoFocus
-          className={field}
         />
-      </div>
+      </Field>
 
       <div className={modalFooter}>
-        <Button type="settings" onClick={onCancel} label={t('common.actions.cancel')} />
+        <Button onClick={onCancel} label={t('common.actions.cancel')} />
         <Button type="primary" onClick={confirm} label={t('common.actions.continue')} />
       </div>
     </div>

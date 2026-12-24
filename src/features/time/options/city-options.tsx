@@ -1,11 +1,14 @@
+import { buttonStyles } from '@mue/ui/button';
 import { cn } from 'cn';
-import { GripVerticalIcon, PlusIcon, Trash2Icon } from 'lucide-react';
+import { GlobeIcon, GripVerticalIcon, PlusIcon, Trash2Icon } from 'lucide-react';
 import { useState } from 'react';
 
 import { field, panelRows } from '@/components/classes';
 import { Combobox, ComboboxOption } from '@/components/settings/controls/combobox';
 import { Group } from '@/components/settings/group';
+import { Header, useInEditorPanel } from '@/components/settings/header';
 import { Button } from '@/components/ui/button';
+import { EmptyState } from '@/components/ui/empty-state';
 import { Hint } from '@/components/ui/hint';
 import { Sortable, useSortableItem } from '@/components/ui/sortable';
 import { useT } from '@/lib/i18n';
@@ -61,14 +64,16 @@ function CityRow({ city, onRename, onRemove }: RowProps) {
   );
 }
 
-export function CityOptions({ titled = true }: { titled?: boolean }) {
+export function CityOptions({ page = false }: { page?: boolean }) {
   const t = useT();
+  const inHeader = !useInEditorPanel() && page;
   const cities = useSetting('time.cities');
   const { setSetting } = useSettingActions();
 
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
 
+  const title = t('time.settings.world.cities');
   const addLabel = t('time.settings.world.add');
   const save = (next: City[]) => setSetting('time.cities', next);
 
@@ -77,53 +82,59 @@ export function CityOptions({ titled = true }: { titled?: boolean }) {
     setOpen(false);
   };
 
-  return (
-    <Group
-      title={titled && t('time.settings.world.cities')}
-      action={
-        <Combobox
-          label={addLabel}
-          open={open}
-          onOpenChange={setOpen}
-          query={query}
-          onQueryChange={setQuery}
-          text={
-            <span className="flex items-center gap-2">
-              <PlusIcon className="text-[16px]" />
-              {addLabel}
-            </span>
-          }
-        >
-          {timezones
-            .filter((zone) => searchable(zone).includes(query.trim().toLowerCase()))
-            .map((zone) => (
-              <ComboboxOption key={zone} value={zone} onSelect={() => add(zone)}>
-                <span className="flex-1 truncate">{cityName({ zone, name: '' })}</span>
-
-                <span className="truncate text-[12px] text-muted-foreground">
-                  {zone.split('/').slice(0, -1).join(', ').replaceAll('_', ' ')}
-                </span>
-              </ComboboxOption>
-            ))}
-        </Combobox>
+  const addCity = (
+    <Combobox
+      label={addLabel}
+      className={cn(inHeader && buttonStyles())}
+      open={open}
+      onOpenChange={setOpen}
+      query={query}
+      onQueryChange={setQuery}
+      text={
+        <span className="flex items-center gap-2">
+          <PlusIcon className="text-[16px]" />
+          {addLabel}
+        </span>
       }
     >
-      {cities.length > 0 && (
-        <ul className={cn(panelRows, 'ring-0')}>
-          <Sortable items={cities} getId={({ id }) => id} onChange={save}>
-            {cities.map((city) => (
-              <CityRow
-                key={city.id}
-                city={city}
-                onRename={(name) =>
-                  save(cities.map((other) => (other.id === city.id ? { ...other, name } : other)))
-                }
-                onRemove={() => save(cities.filter(({ id }) => id !== city.id))}
-              />
-            ))}
-          </Sortable>
-        </ul>
-      )}
-    </Group>
+      {timezones
+        .filter((zone) => searchable(zone).includes(query.trim().toLowerCase()))
+        .map((zone) => (
+          <ComboboxOption key={zone} value={zone} onSelect={() => add(zone)}>
+            <span className="flex-1 truncate">{cityName({ zone, name: '' })}</span>
+
+            <span className="truncate text-[12px] text-muted-foreground">
+              {zone.split('/').slice(0, -1).join(', ').replaceAll('_', ' ')}
+            </span>
+          </ComboboxOption>
+        ))}
+    </Combobox>
+  );
+
+  return (
+    <>
+      {page && <Header title={title}>{inHeader && addCity}</Header>}
+
+      <Group title={!page && title} action={!inHeader && addCity}>
+        {cities.length > 0 ? (
+          <ul className={cn(panelRows, 'ring-0')}>
+            <Sortable items={cities} getId={({ id }) => id} onChange={save}>
+              {cities.map((city) => (
+                <CityRow
+                  key={city.id}
+                  city={city}
+                  onRename={(name) =>
+                    save(cities.map((other) => (other.id === city.id ? { ...other, name } : other)))
+                  }
+                  onRemove={() => save(cities.filter(({ id }) => id !== city.id))}
+                />
+              ))}
+            </Sortable>
+          </ul>
+        ) : (
+          <EmptyState icon={<GlobeIcon />} title={t('time.settings.world.empty')} />
+        )}
+      </Group>
+    </>
   );
 }

@@ -52,11 +52,8 @@
           "title": "Lastne slike"
         },
         "drop_to_upload": "Spustite za nalaganje",
-        "formats": "Razpoložljivi formati: {list}",
         "loop_video": "Ponovi video",
         "mute_video": "Utišaj video",
-        "remove": "Odstrani sliko",
-        "select": "Ali izberite",
         "sort": {
           "options": {
             "name_asc": "Abecedno (A-Ž)"

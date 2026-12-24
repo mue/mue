@@ -3,7 +3,6 @@ import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Segmented } from '@/components/settings/controls/segmented';
 import { Text } from '@/components/settings/controls/text';
 import { Group } from '@/components/settings/group';
-import { Header } from '@/components/settings/header';
 import { PageRow } from '@/components/settings/page-row';
 import { PreferencesWrapper, ZoomRow } from '@/components/settings/preferences-wrapper';
 import { WidgetPreview } from '@/components/settings/preview';
@@ -114,12 +113,7 @@ export function TimeOptions({ currentSubSection }: SectionProps) {
   const digital = t('time.settings.digital.title');
 
   if (currentSubSection === 'cities') {
-    return (
-      <>
-        <Header title={t('time.settings.world.cities')} />
-        <CityOptions titled={false} />
-      </>
-    );
+    return <CityOptions page />;
   }
 
   return (
