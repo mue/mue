@@ -19,8 +19,20 @@ const rightClickPage = (page: Page) => {
   return page.locator('[data-page]').click({ button: 'right', position: { x: 640, y: 40 } });
 };
 
-test('shares a setup, adds only what is ticked and opens it again', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+test('shares a setup, adds only what is ticked and opens it again', async ({ page }) => {
+  await page.addInitScript(() => {
+    let copied = '';
+
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        readText: async () => copied,
+        writeText: async (text: string) => {
+          copied = text;
+        },
+      },
+    });
+  });
+
   await openWith(page, mine);
   await rightClickPage(page);
   await page.getByRole('menuitem', { name: 'Share my setup' }).click();
