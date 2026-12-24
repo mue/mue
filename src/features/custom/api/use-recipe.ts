@@ -1,8 +1,12 @@
 import {
   buildRequests,
   evaluateRecipe,
+  saveValue,
+  usesSeconds,
   type Recipe,
   type RecipeRequest,
+  type SavedEntries,
+  type SavedValue,
 } from '@mue/widget-kit/recipe';
 import { useQueries } from '@tanstack/react-query';
 
@@ -16,19 +20,26 @@ import type { Answer } from '@/features/custom/api/answers';
 import { dueAt, loadAnswer } from '@/features/custom/api/load-answer';
 
 const MINUTE = 60_000;
+const SECOND = 1000;
 const SOONEST = 1000;
+const VISIT = Math.floor(Math.random() * 1_000_000);
+const NOTHING_SAVED: SavedEntries = {};
 
 const siteOf = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 
-export function useRecipe(recipe: Recipe, options: Record<string, unknown>) {
+export function useRecipe(
+  recipe: Recipe,
+  options: Record<string, unknown>,
+  saved: SavedEntries = NOTHING_SAVED,
+) {
   const offline = useOffline();
   const language = useLanguage();
   const zone = useSetting('app.timezone');
   const hour12 = useSetting('time.format') === 'twelvehour';
-  const now = useAlignedNow(MINUTE).getTime();
+  const now = useAlignedNow(usesSeconds(recipe) ? SECOND : MINUTE).getTime();
 
   const timeZone = zone === 'auto' ? undefined : zone;
-  const surroundings = { options, now, language, timeZone, hour12 };
+  const surroundings = { options, now, language, timeZone, hour12, seed: VISIT };
   const built = buildRequests(recipe, surroundings);
 
   const requests = built.filter((request): request is RecipeRequest => 'url' in request);
@@ -73,9 +84,14 @@ export function useRecipe(recipe: Recipe, options: Record<string, unknown>) {
   const loading = empty && answers.some(({ isFetching }) => isFetching);
   const failed = requests.find((_, index) => answers[index]?.data?.error);
 
-  const { card, view } = evaluateRecipe(recipe, { ...surroundings, data });
+  const { card, view } = evaluateRecipe(recipe, { ...surroundings, data, saved });
+
+  const save = (current: SavedEntries, key: string, value: SavedValue) => {
+    return saveValue(recipe, current, key, value, { now: Date.now(), timeZone });
+  };
 
   return {
+    save,
     card,
     view: empty ? null : view,
     loading,

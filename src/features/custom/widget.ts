@@ -17,6 +17,7 @@ export const customWidget = defineWidget({
   sharing: {
     recipe: 'content',
     options: 'content',
+    saved: 'private',
     name: 'content',
     card: 'look',
     zoom: 'look',
