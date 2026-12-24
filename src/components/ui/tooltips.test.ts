@@ -17,7 +17,7 @@ const WITHOUT_TOOLTIP = new Set([
 ]);
 
 const files = globSync('src/**/*.tsx').map((file) => ({
-  file,
+  file: file.replaceAll('\\', '/'),
   source: readFileSync(file, 'utf8'),
 }));
 
