@@ -106,7 +106,7 @@ export function CountdownOptions() {
               value={time}
               aria-label={timeTitle}
               onChange={(event) => setSetting('countdown.time', event.target.value)}
-              className={cn(field, 'w-[130px] [color-scheme:light] in-[.dark]:[color-scheme:dark]')}
+              className={cn(field, 'w-[130px]')}
             />
           </Row>
 

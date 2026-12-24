@@ -17,7 +17,7 @@ function Photo({ url }: { url: string }) {
 
   return (
     <>
-      {!loaded && <div className="spinner absolute" />}
+      {!loaded && <div className="spinner absolute text-white" />}
 
       <img
         src={getProxiedImageUrl(url)}

@@ -8,9 +8,9 @@ const TOKENS =
 
 const COLOURS: Record<string, string> = {
   comment: 'text-muted-foreground italic',
-  text: 'text-emerald-700 dark:text-emerald-300',
-  property: 'text-sky-700 dark:text-sky-300',
-  number: 'text-amber-700 dark:text-amber-300',
+  text: 'text-syntax-text',
+  property: 'text-syntax-property',
+  number: 'text-syntax-number',
   rule: 'text-brand-ink',
 };
 

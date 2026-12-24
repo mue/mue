@@ -12,6 +12,8 @@ import {
   type Channels,
 } from '@/features/settings/api/contrast';
 
+export const ORANGE = '#ff5c25';
+
 function accentOn(accent: string, card: Channels, quiet: Channels) {
   const colour = channelsOf(accent);
 
@@ -24,6 +26,7 @@ function accentOn(accent: string, card: Channels, quiet: Channels) {
     '--primary-foreground': readable(fill),
     '--brand-ink': ink,
     '--ring': ink,
+    '--knob': contrast(fill, WHITE) < 1.5 ? '#000000' : '#ffffff',
   };
 }
 
@@ -58,7 +61,12 @@ export function paletteColours({ background, text, accent }: Palette) {
 
   const strong = visibleOn(chosen, behind, 4.5);
   const soft = visibleOn(mix(strong, card, 32), behind, 4.5);
-  const danger = visibleOn(channelsOf(dark ? '#ef5350' : '#c62a2a'), behind, 4.5);
+
+  const seen = (onDark: string, onLight: string) => {
+    return visibleOn(channelsOf(dark ? onDark : onLight), behind, 4.5);
+  };
+
+  const danger = seen('#ef5350', '#c62a2a');
 
   const page = rgb(dark ? mix(card, BLACK, 24) : card);
   const panel = rgb(card);
@@ -68,7 +76,7 @@ export function paletteColours({ background, text, accent }: Palette) {
   const line = rgb(mix(card, strong, 14));
 
   return {
-    ...accentOn(isHex(accent) ? accent : '#ff5c25', card, behind),
+    ...accentOn(isHex(accent) ? accent : ORANGE, card, behind),
     '--background': page,
     '--sidebar': page,
     '--card': panel,
@@ -93,6 +101,10 @@ export function paletteColours({ background, text, accent }: Palette) {
     '--input': rgb(mix(card, strong, 26)),
     '--destructive': rgb(danger),
     '--destructive-foreground': readable(danger),
+    '--success': rgb(seen('#2ed573', '#1f8a4c')),
+    '--syntax-text': rgb(seen('#5ee9b5', '#007a55')),
+    '--syntax-property': rgb(seen('#74d4ff', '#0069a8')),
+    '--syntax-number': rgb(seen('#ffd230', '#a34700')),
     '--glass': `rgb(${card.join(' ')} / 70%)`,
     '--glass-tint': panel,
     '--glass-ink': words,

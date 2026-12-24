@@ -50,6 +50,11 @@ describe('an accent', () => {
     }
   });
 
+  it('keeps the handle of a switch apart from a pale colour', () => {
+    expect(accentColours('#ffffff', 'dark')?.['--knob']).toBe('#000000');
+    expect(accentColours('#ff5c25', 'dark')?.['--knob']).toBe('#ffffff');
+  });
+
   it('stays exactly as chosen when it can be seen', () => {
     expect(accentColours('#5a4fcf', 'light')?.['--brand']).toBe('rgb(90 79 207)');
   });
@@ -82,6 +87,17 @@ describe('a theme of your own', () => {
 
       expect(between(colours['--brand'], colours['--card'])).toBeGreaterThanOrEqual(3);
       expect(between(colours['--brand-ink'], colours['--muted'])).toBeGreaterThanOrEqual(4.5);
+
+      for (const name of [
+        '--success',
+        '--destructive',
+        '--syntax-text',
+        '--syntax-property',
+        '--syntax-number',
+      ] as const) {
+        expect(between(colours[name], colours['--card'])).toBeGreaterThanOrEqual(4.5);
+        expect(between(colours[name], colours['--muted'])).toBeGreaterThanOrEqual(4.5);
+      }
     }
   });
 

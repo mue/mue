@@ -23,10 +23,10 @@ export function Switch({ checked, onChange, className, ...props }: Props) {
       <span
         data-glide
         className={cn(
-          'absolute top-[3px] h-[18px] w-[18px] rounded-full bg-white shadow-[0_1px_3px_rgb(0_0_0/35%)] transition-[inset-inline-start,width] duration-200 ease-out-expo group-active/switch:w-[22px] group-disabled/switch:w-[18px] motion-reduce:transition-none',
+          'absolute top-[3px] h-[18px] w-[18px] rounded-full shadow-[0_1px_3px_rgb(0_0_0/35%)] transition-[inset-inline-start,width] duration-200 ease-out-expo group-active/switch:w-[22px] group-disabled/switch:w-[18px] motion-reduce:transition-none',
           checked
-            ? 'start-[19px] group-active/switch:start-[15px] group-disabled/switch:start-[19px]'
-            : 'start-[3px]',
+            ? 'start-[19px] bg-knob group-active/switch:start-[15px] group-disabled/switch:start-[19px]'
+            : 'start-[3px] bg-white',
         )}
       />
     </button>

@@ -37,6 +37,10 @@
   --color-glass-ring: var(--glass-ring);
   --blur-glass: var(--glass-blur);
   --color-success: var(--success);
+  --color-syntax-text: var(--syntax-text);
+  --color-syntax-property: var(--syntax-property);
+  --color-syntax-number: var(--syntax-number);
+  --color-knob: var(--knob);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-accent: var(--sidebar-accent);
@@ -49,6 +53,8 @@
 }
 
 :root {
+  color-scheme: light;
+
   --radius: 0.75rem;
 
   --glass: rgb(255 255 255 / 70%);
@@ -68,7 +74,11 @@
   --modal-active: #e7e3e9;
   --modal-secondary: #ffffff;
 
-  --success: #2ed573;
+  --success: #1f8a4c;
+  --syntax-text: #007a55;
+  --syntax-property: #0069a8;
+  --syntax-number: #a34700;
+  --knob: #ffffff;
   --sidebar: #ffffff;
   --sidebar-foreground: #14110f;
   --sidebar-accent: #f0f0f0;
@@ -77,6 +87,8 @@
 }
 
 .dark {
+  color-scheme: dark;
+
   --glass: rgb(0 0 0 / 70%);
   --glass-tint: #000000;
   --glass-ink: #ffffff;
@@ -92,6 +104,11 @@
   --modal: #151515;
   --modal-active: #262626;
   --modal-secondary: #151515;
+
+  --success: #2ed573;
+  --syntax-text: #5ee9b5;
+  --syntax-property: #74d4ff;
+  --syntax-number: #ffd230;
 
   --sidebar: #0a0a0a;
   --sidebar-foreground: #f5f3f1;
@@ -140,6 +157,12 @@
   }
 }
 
+@utility glass-hover {
+  &:hover {
+    background: color-mix(in srgb, var(--glass-foreground) 16%, var(--glass));
+  }
+}
+
 @utility glass-button-plain {
   display: grid;
   place-items: center;
@@ -153,7 +176,7 @@
     background-color 0.15s,
     box-shadow 0.15s;
   background: none;
-  color: #ffffff;
+  color: var(--page-text, #ffffff);
   box-shadow: none;
 
   &:hover,
@@ -163,20 +186,12 @@
   }
 
   &:focus-visible {
-    box-shadow: 0 0 0 2px #ffffff;
+    box-shadow: 0 0 0 2px currentcolor;
   }
 }
 
 @utility drifting {
   animation: drift 40s ease-in-out infinite alternate;
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-}
-
-@utility page-fade {
-  animation: fadeIn 0.6s ease-out backwards;
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;
@@ -304,9 +319,9 @@
   display: inline-block;
   width: 50px;
   height: 50px;
-  border: 3px solid var(--modal);
+  border: 3px solid color-mix(in srgb, currentcolor 20%, transparent);
   border-radius: 50%;
-  border-top-color: var(--modal-active);
+  border-top-color: currentcolor;
   animation: spinner 1s ease-in-out infinite;
 }
 
