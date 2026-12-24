@@ -21,11 +21,11 @@
     "loading": "Loading...",
     "name": "Mue",
     "tab_error": {
-      "message": "Failed to load this component of Mue",
+      "message": "This part of Mue couldn't be shown",
       "refresh": "Refresh",
-      "report": "Send error report",
-      "sent": "Sent!",
-      "title": "Error"
+      "report": "Send report",
+      "sent": "Report sent",
+      "title": "Something went wrong"
     },
     "tab_name": "New tab",
     "tabs": {
@@ -134,7 +134,7 @@
       "source": {
         "add_url": "Add URL",
         "custom": {
-          "description": "Select images from your local computer",
+          "description": "Add images from your computer",
           "manage": "Add, sort and remove your images",
           "title": "Custom images"
         },
@@ -150,10 +150,10 @@
         "pack_count_one": "{count} pack",
         "pack_count_other": "{count} packs",
         "persistent_storage": {
-          "denied": "Persistent storage denied - images may be cleared if storage is low",
-          "error": "Could not request persistent storage",
-          "granted": "Persistent storage granted - your images are protected from eviction",
-          "tooltip": "Request persistent storage to prevent browser from automatically clearing your images"
+          "denied": "Your browser may still clear your images if it runs out of space",
+          "error": "Couldn't ask your browser to keep your images",
+          "granted": "Your browser will keep your images",
+          "tooltip": "Ask your browser to keep your images, even when space is low"
         },
         "photo_api": {
           "add": "Add API",
@@ -429,6 +429,7 @@
   "date": {
     "settings": {
       "day_of_week": "Day of week",
+      "display": {},
       "format": "Format",
       "ordinal": "Ordinal suffix (1st, 2nd)",
       "pattern": {
@@ -470,7 +471,7 @@
       "check_hint": "Mue checks the address you enter to see if the site can be shown. It is not stored.",
       "checking": "Checking that this site can be shown…",
       "name": "Name",
-      "render_above": "Render above other widgets",
+      "render_above": "Show above other widgets",
       "title": "Embed",
       "unknown": "Couldn't tell if this site can be shown",
       "url": "Website address",
@@ -495,7 +496,7 @@
       "events": {
         "add": "Add event",
         "custom": "Custom events",
-        "description": "Control events on Mue such as birthdays.",
+        "description": "Greetings for birthdays and other special days",
         "empty": {
           "description": "Add some events",
           "title": "No events"
@@ -556,7 +557,7 @@
       "themes": "Themes",
       "widgets": "Widgets"
     },
-    "create": "Create an addon",
+    "create": "Create an add-on",
     "library": {
       "added": "Added",
       "check_updates": "Check for updates",
@@ -564,7 +565,7 @@
         "description": "Add widgets, photos, quotes and setups from the marketplace.",
         "title": "No packs yet"
       },
-      "get_some": "Browse the marketplace",
+      "get_some": "Open Discover",
       "no_results": {
         "description": "Try a pack name or an author.",
         "title": "No packs found"
@@ -609,7 +610,7 @@
     },
     "live": "Live feed",
     "offline": {
-      "description": "Please connect to the internet",
+      "description": "Connect to the internet, or turn off offline mode.",
       "title": "Looks like you're offline"
     },
     "pack_settings": {
@@ -773,7 +774,7 @@
         "title": "Links from Apps"
       },
       "appearance": {
-        "description": "Customise style and layout of quick links",
+        "description": "Style and layout",
         "title": "Appearance"
       },
       "bookmark_sync": {
@@ -783,19 +784,19 @@
         },
         "button": "Sync bookmarks",
         "description": "Import and sync browser bookmarks",
-        "error": "Error: {message}",
+        "error": "Couldn't sync: {message}",
         "manual": {
           "description": "Sync now, and bring back links you removed",
           "title": "Manual sync"
         },
-        "permission_denied": "Permission denied",
+        "permission_denied": "Mue needs your permission to read bookmarks",
         "permission_needed": "Mue can't read your bookmarks on this device yet. Choose Sync bookmarks to allow it.",
         "success": "Synced: {imported} imported, {updated} updated, {removed} removed",
         "syncing": "Syncing...",
         "title": "Bookmark sync"
       },
       "display": {
-        "description": "Configure tooltips and tab behaviour",
+        "description": "New tabs and tooltips",
         "title": "Display"
       },
       "empty": "No quick links",
@@ -873,7 +874,7 @@
     "widget": {
       "allow": "Allow Mue to show these links",
       "edit": "Edit link",
-      "icon_error": "Icon must be a valid URL",
+      "icon_error": "Enter a full address for the icon",
       "icon_url_placeholder": "https://example.com/icon.png",
       "name": "Name",
       "name_placeholder": "Enter link name (optional)",
@@ -881,7 +882,7 @@
       "pin": "Pin",
       "suggested": "Suggested: {name}",
       "url": "URL",
-      "url_error": "Must provide URL",
+      "url_error": "Enter an address",
       "url_placeholder": "example.com"
     }
   },
@@ -1053,7 +1054,7 @@
           "settings": "All your settings",
           "stats": "Stats and achievements",
           "title": "This removes",
-          "widgets": "Your widgets and layout, with their notes, to-dos and links"
+          "widgets": "Your widgets and layout, with their notes, todos and links"
         },
         "save": "Save backup",
         "save_first": "A backup lets you bring it all back later.",
@@ -1065,7 +1066,7 @@
         "title": "Styles from a setup"
       },
       "sync": {
-        "description": "Keep your preferences the same in every browser signed in to your account. If settings have already been synced from another device, they replace the ones here. Notes, to-dos, links and other lists from both are kept.",
+        "description": "Keep your preferences the same in every browser signed in to your account. If settings have already been synced from another device, they replace the ones here. Notes, todos, links and other lists from both are kept.",
         "title": "Sync settings",
         "too_big": {
           "description": "Browsers only sync a small amount of data. This stays safe on this device, but won't appear on your others until it's shorter.",
@@ -1330,6 +1331,10 @@
   },
   "stats": {
     "achievements": {
+      "727": {
+        "description": "Open 727 tabs",
+        "name": "When You See It"
+      },
       "1337": {
         "description": "Open 1337 tabs",
         "name": "MU3T4B"
@@ -1337,10 +1342,6 @@
       "21addons": {
         "description": "Install 21 add-ons",
         "name": "They installed 21 add-ons? Whaaat?"
-      },
-      "727": {
-        "description": "Open 727 tabs",
-        "name": "When You See It"
       },
       "808s": {
         "description": "Open 808 tabs",
@@ -1401,7 +1402,7 @@
         "addons_installed": "Add-ons installed",
         "backgrounds_downloaded": "Backgrounds downloaded",
         "backgrounds_favourited": "Backgrounds favourited",
-        "quicklinks_added": "Quicklinks added",
+        "quicklinks_added": "Quick links added",
         "quotes_favourited": "Quotes favourited",
         "searches": "Searches made",
         "tabs_opened": "Tabs opened"
@@ -1457,7 +1458,7 @@
         },
         "seconds": "Seconds",
         "title": "Digital",
-        "zero": "Zero-padded"
+        "zero": "Leading zero"
       },
       "name_description": "Shown under the clock, such as a city",
       "percentage_complete": "Percentage complete",
