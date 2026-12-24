@@ -1,40 +1,34 @@
-# Directories
+# Dependencies
 node_modules/
-.history/
-.vscode/
-build/
-.idea/
-dist/
-.claude/worktrees/
-
-# Safari Extension Build Files
-safari/Mue Extension/Resources/
-
-# Xcode User Data
-safari/Mue.xcodeproj/xcuserdata/
-safari/Mue.xcodeproj/project.xcworkspace/xcuserdata/
-*.xcuserstate
-*.xcbkptlist
-*.mode1v3
-*.mode2v3
-*.perspectivev3
-*.pbxuser
-safari/DerivedData/
-safari/build/
-
-# Files
-unused-translations.txt
 package-lock.json
-.stylelintcache
-yarn-error.log
-.eslintcache
-stats.json
 yarn.lock
-keys.json
-.DS_Store
+yarn-error.log
+
+# Builds
+.wxt/
+build/
+dist/
 *.zip
 
-# WXT
-.wxt/
-test-results/
+# Tests
 playwright-report/
+test-results/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Safari
+safari/Mue Extension/Resources/
+safari/DerivedData/
+safari/build/
+xcuserdata/
+*.xcuserstate
+
+# Editors and systems
+.claude/worktrees/
+.history/
+.idea/
+.vscode/
+.DS_Store
