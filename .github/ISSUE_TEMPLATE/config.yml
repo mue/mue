@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask a question
+    url: https://discord.gg/zv8C9F8
+    about: Get help from the Mue team and community on Discord.
+  - name: Help translate Mue
+    url: https://hosted.weblate.org/projects/mue/
+    about: Add or correct translations on Weblate.
+  - name: Report a security problem
+    url: https://github.com/mue/mue/security/advisories/new
+    about: Tell us privately instead of opening an issue.

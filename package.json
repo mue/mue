@@ -7,7 +7,7 @@
     "url": "github:mue/mue"
   },
   "homepage": "https://muetab.com",
-  "bugs": "https://github.com/mue/mue/issues/new?assignees=&labels=bug&projects=&template=issue_report.yml&title=%5BBug%5D+Insert+issue+name+here",
+  "bugs": "https://github.com/mue/mue/issues/new?assignees=&labels=bug&projects=&template=issue_report.yml",
   "license": "BSD-3-Clause",
   "version": "7.6.1",
   "type": "module",

@@ -10,7 +10,9 @@ export function ReportButton({ title }: { title: string }) {
   return (
     <Button
       type="icon"
-      onClick={() => window.open(BUG_REPORT + title.split(' ').join('+'), '_blank')}
+      onClick={() =>
+        window.open(`${BUG_REPORT}&title=${encodeURIComponent(`${title}: `)}`, '_blank')
+      }
       icon={<FlagIcon />}
       tooltipTitle={t('settings.header.report_issue')}
     />

@@ -1,6 +1,5 @@
 name: Report a bug
 description: Report an issue with the extension.
-title: '[Bug] Insert issue name here'
 labels: ['bug']
 body:
   - type: markdown
@@ -15,27 +14,12 @@ body:
       placeholder: e.g. It does not save my settings upon editing the Greeting widget
     validations:
       required: true
-  - type: dropdown
+  - type: input
     id: version
     attributes:
       label: Version
-      description: What version of Mue are you running?
-      options:
-        - 7.6.1
-        - 7.6.0
-        - 7.5.0
-        - 7.1.2
-        - 7.1.1
-        - 7.1.0
-        - 7.0.0
-        - 6.0.6
-        - 6.0.5
-        - 6.0.4
-        - 6.0.3
-        - 6.0.2
-        - 6.0.1
-        - 6.0.0
-      default: 0
+      description: You can find this in Mue's settings, under About.
+      placeholder: e.g. 7.6.1
     validations:
       required: true
   - type: dropdown
@@ -44,10 +28,16 @@ body:
       label: What browser(s) are you seeing the problem on?
       multiple: true
       options:
-        - Mozilla Firefox
         - Google Chrome
-        - Naver Whale
         - Microsoft Edge
+        - Mozilla Firefox
+        - Safari
+        - Brave
+        - Opera
+        - Naver Whale
+        - Another browser
+    validations:
+      required: true
   - type: textarea
     id: logs
     attributes:
