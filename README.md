@@ -54,24 +54,6 @@ Install dependencies with `bun install`, and then you can run any of the followi
 
 We welcome contributions! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow, commit format and release process, [DEVELOPER.md](DEVELOPER.md) to find your way around the code, and our [Code of Conduct](https://github.com/mue/.github/blob/main/CODE_OF_CONDUCT.md).
 
-## 🐳 Docker development
-
-Hot reload is available while coding.
-
-- `docker build -t mue-app .` - build the image
-
-- `docker volume create dev-bun-app` - create a volume for the app
-
-- `docker run -p 5173:5173 mue-app` - run the container
-
-- `docker run -p 5173:5173 \
-  -v $(pwd):/app \
-  -v dev-bun-app:/app/node_modules \
-  mue-app
-  ` - run the container
-
-Navigate to http://localhost:5173
-
 ## 🌍 Translations
 
 We use [Weblate](https://weblate.org) for translations. To get started, please visit the [project](https://hosted.weblate.org/projects/mue/) and look for the latest version to start translating Mue into your langauge.
