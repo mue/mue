@@ -8,14 +8,14 @@ import { modalFooter, smallModal, subtitleStyle } from '@/components/classes';
 import { Button } from '@/components/ui/button';
 import { ModalHeader } from '@/components/ui/modal-header';
 import { useLanguage, useT } from '@/lib/i18n';
-import { getSetting, settingsStore } from '@/lib/settings';
+import { settingsStore } from '@/lib/settings';
 import { undoToast } from '@/lib/undo-toast';
 
-import { countUses, replacePack } from '@/features/custom/api/packs';
+import { countUses } from '@/features/custom/api/packs';
 import { useNeededRecipes } from '@/features/custom/api/use-needed-recipes';
 import { install } from '@/features/marketplace/api/install';
 import { removePacks } from '@/features/marketplace/api/uninstall';
-import { getLibrary, packId } from '@/features/marketplace/library';
+import { getLibrary, packId, replacePack } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { addWidgets } from '@/features/setups/api/add-widgets';
 import { contentOf, leftOut, membersOf, titleOf } from '@/features/setups/api/describe';
@@ -24,8 +24,6 @@ import { sitesIn } from '@/features/setups/api/sites';
 import { Facts } from '@/features/setups/components/facts';
 import { SetupPreview } from '@/features/setups/components/setup-preview';
 import { postEvent } from '@/features/stats/api/stats';
-
-const widgetIds = () => getSetting('widgets.items').map(({ id }) => id);
 
 type Props = {
   widgets: SetupWidget[];
@@ -85,13 +83,12 @@ export function AddDialog({
     });
 
     const packs = getLibrary().installed.filter((pack) => !had.has(packId(pack)));
-    const before = new Set(widgetIds());
-    const undo = addWidgets(widgets);
+    const { id, undo } = addWidgets(widgets);
 
     onClose();
 
     if (onAdded) {
-      onAdded(widgetIds().find((id) => !before.has(id)) ?? '');
+      onAdded(id);
     } else {
       navigate('/');
     }

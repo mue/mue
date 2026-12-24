@@ -7,8 +7,9 @@ import { SampleSettings, WidgetScope } from '@/lib/settings';
 
 import { findRecipePack } from '@/features/custom/api/packs';
 import { recipeOf } from '@/features/custom/api/recipe';
+import type { RecipeSample } from '@/features/custom/api/recipe';
 import { RecipeIcon } from '@/features/custom/components/recipe-icon';
-import { SampleWidget, type RecipeSample } from '@/features/custom/components/sample-widget';
+import { SampleWidget } from '@/features/custom/components/sample-widget';
 import { useLibrary } from '@/features/marketplace/library';
 import { DateWidget } from '@/features/time/date';
 import { WidgetGroup } from '@/features/widgets/components/widget-group';

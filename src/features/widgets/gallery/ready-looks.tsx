@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { useOffline } from '@/hooks/use-offline';
 import { useT } from '@/lib/i18n';
 import { setSetupDialog } from '@/lib/ui';
+import { times } from '@/utils/times';
 
 import { useShelf } from '@/features/marketplace/hooks/use-shelf';
 import { packId, packName } from '@/features/marketplace/library';
@@ -61,7 +62,7 @@ function ShelfLooks() {
   const { entries, loading } = useShelf('setups');
 
   if (loading) {
-    return Array.from({ length: PLACEHOLDERS }, (_, index) => (
+    return times(PLACEHOLDERS).map((index) => (
       <div key={index} aria-hidden className="flex flex-col items-center gap-2 p-2">
         <Skeleton className="aspect-[16/10] w-full" />
         <Skeleton className="h-3.5 w-1/2" />

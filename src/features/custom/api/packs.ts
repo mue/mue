@@ -76,11 +76,3 @@ export function removeUses(pack: MarketplaceItem) {
     setSetting('widgets.items', restored);
   };
 }
-
-export function replacePack(pack: MarketplaceItem) {
-  const id = packId(pack);
-
-  updateLibrary({
-    installed: getLibrary().installed.map((item) => (packId(item) === id ? pack : item)),
-  });
-}

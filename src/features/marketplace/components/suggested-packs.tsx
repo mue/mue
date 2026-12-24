@@ -1,4 +1,3 @@
-import { Skeleton } from '@mue/ui/skeleton';
 import { useState } from 'react';
 
 import { cardGrid } from '@/components/classes';
@@ -7,30 +6,16 @@ import { Group } from '@/components/settings/group';
 import { Button } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
 import { setSetupDialog } from '@/lib/ui';
+import { matchesText } from '@/utils/matches-text';
 
 import { Items } from '@/features/marketplace/components/items';
+import { NoMatches } from '@/features/marketplace/components/no-matches';
+import { PackSkeletons } from '@/features/marketplace/components/pack-skeletons';
 import { useAddPack } from '@/features/marketplace/hooks/use-add-pack';
 import { useSuggestedPacks } from '@/features/marketplace/hooks/use-suggested-packs';
 import { packName } from '@/features/marketplace/library';
 
 const FEW = 4;
-
-function Placeholders() {
-  return (
-    <div aria-hidden className={cardGrid}>
-      {Array.from({ length: FEW }, (_, index) => (
-        <div key={index} className="overflow-hidden rounded-[12px] ring-1 ring-border">
-          <Skeleton className="aspect-[4/3] rounded-none" />
-
-          <div className="flex flex-col gap-2 p-4">
-            <Skeleton className="h-4 w-3/4" />
-            <Skeleton className="h-3.5 w-1/2" />
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
 
 export function SuggestedPacks({ category }: { category: 'quote_packs' | 'photo_packs' }) {
   const t = useT();
@@ -45,11 +30,7 @@ export function SuggestedPacks({ category }: { category: 'quote_packs' | 'photo_
     return null;
   }
 
-  const needle = query.trim().toLowerCase();
-
-  const found = packs.filter((item) => {
-    return [packName(item), item.author].join(' ').toLowerCase().includes(needle);
-  });
+  const found = packs.filter((item) => matchesText(query, packName(item), item.author));
 
   return (
     <>
@@ -73,7 +54,7 @@ export function SuggestedPacks({ category }: { category: 'quote_packs' | 'photo_
       )}
 
       {loading ? (
-        <Placeholders />
+        <PackSkeletons count={FEW} className={cardGrid} />
       ) : (
         <Items
           items={all ? found : packs.slice(0, FEW)}
@@ -81,6 +62,8 @@ export function SuggestedPacks({ category }: { category: 'quote_packs' | 'photo_
           onInstall={addPack}
         />
       )}
+
+      {all && found.length === 0 && <NoMatches query={query} />}
     </>
   );
 }

@@ -4,7 +4,7 @@ import { MARKETPLACE_DATA_URL } from '@/config/constants';
 import { useOffline } from '@/hooks/use-offline';
 import { fetchJSON } from '@/lib/query';
 
-import type { RecipeSample } from '@/features/custom/components/sample-widget';
+import type { RecipeSample } from '@/features/custom/api/recipe';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 
 export type ShelfEntry = { item: MarketplaceItem; gallery?: string; sample?: RecipeSample };

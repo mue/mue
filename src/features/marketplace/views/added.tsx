@@ -8,7 +8,6 @@ import {
   PackageOpenIcon,
   PackagePlusIcon,
   RefreshCwIcon,
-  SearchIcon,
   Share2Icon,
   Trash2Icon,
 } from 'lucide-react';
@@ -31,6 +30,7 @@ import { appState, setAppState } from '@/lib/app-state';
 import { useT } from '@/lib/i18n';
 import { setSetupDialog } from '@/lib/ui';
 import { undoToast } from '@/lib/undo-toast';
+import { matchesText } from '@/utils/matches-text';
 
 import { countUses } from '@/features/custom/api/packs';
 import { install } from '@/features/marketplace/api/install';
@@ -38,6 +38,7 @@ import { installedToast } from '@/features/marketplace/api/installed-toast';
 import { removePacks, uninstallWithUndo } from '@/features/marketplace/api/uninstall';
 import { updatePacks } from '@/features/marketplace/api/update-packs';
 import { Items } from '@/features/marketplace/components/items';
+import { NoMatches } from '@/features/marketplace/components/no-matches';
 import { SideloadFailedModal } from '@/features/marketplace/components/sideload-failed-modal';
 import { useWaitingUpdates } from '@/features/marketplace/hooks/use-waiting-updates';
 import { packId, packName, useInstalled } from '@/features/marketplace/library';
@@ -108,14 +109,6 @@ const headerLabel = 'max-md:sr-only';
 
 type Filter = 'all' | (typeof types)[number];
 
-const matches = (item: MarketplaceItem, query: string) => {
-  const needle = query.trim().toLowerCase();
-
-  return [item.display_name, item.name, item.author].some((text) =>
-    text?.toLowerCase().includes(needle),
-  );
-};
-
 export function Added() {
   const t = useT();
   const library = useInstalled();
@@ -129,7 +122,11 @@ export function Added() {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
 
-  const found = query.trim() ? installed.filter((item) => matches(item, query)) : installed;
+  const found = query.trim()
+    ? installed.filter((item) => {
+        return matchesText(query, item.display_name, item.name, item.author);
+      })
+    : installed;
 
   const countOf = (items: MarketplaceItem[], type: Filter) => {
     return type === 'all'
@@ -327,11 +324,7 @@ export function Added() {
         }
       />
     ) : (
-      <EmptyState
-        icon={<SearchIcon />}
-        title={t('marketplace.library.no_results.title')}
-        description={t('marketplace.library.no_results.description')}
-      />
+      <NoMatches query={query} />
     );
 
   const controls = (

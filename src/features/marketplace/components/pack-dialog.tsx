@@ -7,10 +7,11 @@ import { modalFooter, smallModal, subtitleStyle } from '@/components/classes';
 import { Button } from '@/components/ui/button';
 import { ModalHeader } from '@/components/ui/modal-header';
 import { useT } from '@/lib/i18n';
+import { times } from '@/utils/times';
 
 import videoCheck from '@/features/background/media/video-check';
 import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
-import { fetchMarketplaceItem } from '@/features/marketplace/api/item';
+import { itemQuery } from '@/features/marketplace/api/item';
 import { smallImage } from '@/features/marketplace/api/small-image';
 import { useAddPack } from '@/features/marketplace/hooks/use-add-pack';
 import { packId, packName } from '@/features/marketplace/library';
@@ -31,8 +32,6 @@ const addressOf = (photo: Photo) => {
 
   return (typeof url === 'string' ? url : url?.default) ?? '';
 };
-
-const times = (count: number) => Array.from({ length: count }, (_, index) => index);
 
 function Photos({ pack }: { pack: MarketplaceItem }) {
   const addresses = ((pack.photos ?? []) as Photo[])
@@ -92,10 +91,7 @@ export function PackDialog({ item, onClose }: { item: MarketplaceItem; onClose: 
   const t = useT();
   const addPack = useAddPack();
 
-  const { data: pack = item, isPending } = useQuery({
-    queryKey: ['marketplace', 'inside', packId(item)],
-    queryFn: () => fetchMarketplaceItem(packId(item)),
-  });
+  const { data: pack = item, isPending } = useQuery(itemQuery(packId(item)));
 
   const photos = typeKeys[item.type] === 'photo_packs';
 

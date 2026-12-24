@@ -1,12 +1,11 @@
 import { VERSIONS_URL } from '@/config/constants';
+import { isOffline } from '@/hooks/use-offline';
 import { getAppState, setAppState } from '@/lib/app-state';
 import { fetchJSON } from '@/lib/query';
-import { getSetting } from '@/lib/settings';
 
 import { refreshAPIPackCache } from '@/features/background/api/photo-pack-api';
-import { replacePack } from '@/features/custom/api/packs';
-import { fetchMarketplaceItem } from '@/features/marketplace/api/item';
-import { getLibrary, packId } from '@/features/marketplace/library';
+import { fetchLatestItem } from '@/features/marketplace/api/item';
+import { getLibrary, packId, replacePack } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 
 type Dates = Record<string, string>;
@@ -40,7 +39,7 @@ async function updateWidget(
 
 async function update(item: MarketplaceItem, quiet: boolean): Promise<Outcome> {
   const id = packId(item);
-  const latest = await fetchMarketplaceItem(id, true);
+  const latest = await fetchLatestItem(id);
 
   if (latest.updated_at === item.updated_at) {
     return 'same';
@@ -85,9 +84,8 @@ export async function updatePacks({ quiet = false } = {}) {
 
 export async function updateDaily() {
   const checkedAgo = Date.now() - getAppState().updatesCheckedAt;
-  const offline = getSetting('app.offlineMode') || !navigator.onLine;
 
-  if (offline || (checkedAgo >= 0 && checkedAgo < DAY)) {
+  if (isOffline() || (checkedAgo >= 0 && checkedAgo < DAY)) {
     return;
   }
 

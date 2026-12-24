@@ -1,5 +1,4 @@
-import type { Palette } from '@/features/settings/api/contrast';
-import type { Theme } from '@/features/settings/api/theme';
+import type { Palette, Theme } from '@/features/settings/api/theme';
 import { pageSurface } from '@/features/settings/surface';
 
 export type Font = { family: string; weight: string; style: string };

@@ -1,13 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import {
-  accentColours,
-  channelsOf,
-  contrast,
-  paletteColours,
-  readableOn,
-} from '@/features/settings/api/contrast';
-import { shadeOf, themeStyles } from '@/features/settings/api/theme';
+import { channelsOf, contrast, readableOn } from '@/features/settings/api/contrast';
+import { accentColours, paletteColours, shadeOf, themeStyles } from '@/features/settings/api/theme';
 import { appSettings } from '@/features/settings/app-settings';
 
 const STEPS = [0, 51, 102, 153, 204, 255];

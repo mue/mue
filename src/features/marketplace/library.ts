@@ -74,3 +74,11 @@ export const isPackEnabled = (item: MarketplaceItem, library = getLibrary()) => 
 export const isPackActive = (id: string, library = getLibrary()) => {
   return library.installed.some((item) => packId(item) === id && isPackEnabled(item, library));
 };
+
+export function replacePack(pack: MarketplaceItem) {
+  const id = packId(pack);
+
+  updateLibrary({
+    installed: getLibrary().installed.map((item) => (packId(item) === id ? pack : item)),
+  });
+}

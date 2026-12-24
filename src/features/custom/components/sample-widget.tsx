@@ -4,9 +4,8 @@ import { useState } from 'react';
 
 import { useLanguage } from '@/lib/i18n';
 
+import type { RecipeSample } from '@/features/custom/api/recipe';
 import { NoPicture, Surface } from '@/features/custom/components/recipe-widget';
-
-export type RecipeSample = { now: string; data: Record<string, unknown> };
 
 type Props = { recipe: Recipe; title: string; sample?: RecipeSample };
 

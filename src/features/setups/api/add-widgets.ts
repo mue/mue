@@ -74,10 +74,12 @@ export function addWidgets(given: SetupWidget[]) {
   setSetting('widgets.items', [...getSetting('widgets.items'), ...added]);
   added.filter(({ position }) => position).forEach(({ id }) => findSpace(id, true));
 
-  return () => {
+  const undo = () => {
     setSetting(
       'widgets.items',
       getSetting('widgets.items').filter(({ id }) => !ids.has(id)),
     );
   };
+
+  return { id: added[0]?.id ?? '', undo };
 }

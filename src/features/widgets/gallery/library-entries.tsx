@@ -1,7 +1,5 @@
 import { readItems, type SetupWidget } from '@mue/widget-kit/setup';
 
-import { getSetting } from '@/lib/settings';
-
 import { packId, packName, useInstalled } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { addWidgets } from '@/features/setups/api/add-widgets';
@@ -11,14 +9,9 @@ import { widgetUndo } from '@/features/widgets/editor/undo';
 import type { GalleryEntry } from '@/features/widgets/gallery/entries';
 import { SamplePicture } from '@/features/widgets/gallery/widget-picture';
 
-const widgetIds = () => getSetting('widgets.items').map(({ id }) => id);
-
-export function addToPage(widgets: SetupWidget[]) {
-  const before = new Set(widgetIds());
-
-  widgetUndo.run(() => addWidgets(widgets));
-  return widgetIds().find((id) => !before.has(id)) ?? '';
-}
+export const addToPage = (widgets: SetupWidget[]) => {
+  return widgetUndo.run(() => addWidgets(widgets).id);
+};
 
 function entryFor(item: MarketplaceItem & { items?: unknown }): GalleryEntry[] {
   if (item.type !== 'widget') {

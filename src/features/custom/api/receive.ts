@@ -6,9 +6,14 @@ import { toast } from 'sonner';
 import { t } from '@/lib/i18n';
 import { queueSetupDialog } from '@/lib/ui';
 
-import { replacePack } from '@/features/custom/api/packs';
 import { recipeOf } from '@/features/custom/api/recipe';
-import { getLibrary, packId, packName, withFreeId } from '@/features/marketplace/library';
+import {
+  getLibrary,
+  packId,
+  packName,
+  replacePack,
+  withFreeId,
+} from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { cleanWidgets } from '@/features/setups/api/clean';
 import { setupDefinitions } from '@/features/setups/api/definitions';

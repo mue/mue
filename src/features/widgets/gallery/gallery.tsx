@@ -1,15 +1,17 @@
 import { Segmented } from '@mue/ui/segmented';
 import { Skeleton } from '@mue/ui/skeleton';
-import { CompassIcon, SearchIcon } from 'lucide-react';
+import { CompassIcon } from 'lucide-react';
 import { useState } from 'react';
 import { navigate } from 'wouter/use-hash-location';
 
 import { SearchInput } from '@/components/settings/controls/search-input';
 import { Group } from '@/components/settings/group';
 import { Button } from '@/components/ui/button';
-import { EmptyState } from '@/components/ui/empty-state';
 import { useT } from '@/lib/i18n';
+import { matchesText } from '@/utils/matches-text';
+import { times } from '@/utils/times';
 
+import { NoMatches } from '@/features/marketplace/components/no-matches';
 import { WIDGET_CATEGORIES } from '@/features/widgets/define';
 import { useBuiltInEntries, type GalleryEntry } from '@/features/widgets/gallery/entries';
 import { useLibraryEntries } from '@/features/widgets/gallery/library-entries';
@@ -34,7 +36,7 @@ function Cards({ entries }: { entries: GalleryEntry[] }) {
 function Placeholders() {
   return (
     <div aria-hidden className={grid}>
-      {Array.from({ length: PLACEHOLDERS }, (_, index) => (
+      {times(PLACEHOLDERS).map((index) => (
         <div
           key={index}
           className="flex flex-col gap-3 rounded-[12px] bg-card p-2 ring-1 ring-border"
@@ -57,13 +59,11 @@ export function Gallery() {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>('all');
   const [query, setQuery] = useState('');
 
-  const needle = query.trim().toLowerCase();
-
   const matching = (entries: GalleryEntry[]) => {
     return entries.filter(({ name, about, author, category }) => {
-      const words = [name, about, author].join(' ').toLowerCase();
+      const inFilter = filter === 'all' || category === filter;
 
-      return (filter === 'all' || category === filter) && words.includes(needle);
+      return inFilter && matchesText(query, name, about, author);
     });
   };
 
@@ -112,13 +112,7 @@ export function Gallery() {
         </div>
       )}
 
-      {own.length + shelved.length === 0 && !shelf.loading && (
-        <EmptyState
-          icon={<SearchIcon />}
-          title={t('marketplace.library.no_results.title')}
-          description={t('marketplace.library.no_results.description')}
-        />
-      )}
+      {own.length + shelved.length === 0 && !shelf.loading && <NoMatches query={query} />}
     </section>
   );
 }

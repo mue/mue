@@ -70,7 +70,7 @@ describe('setups made before the author was a widget', () => {
   });
 
   it('add it with a shared quote', () => {
-    const undo = addWidgets(read({ widgets: [{ type: 'quote' }] }).widgets!);
+    const { undo } = addWidgets(read({ widgets: [{ type: 'quote' }] }).widgets!);
     const added = quotes().at(-1)!;
 
     expect(added.id).not.toBe('quote');

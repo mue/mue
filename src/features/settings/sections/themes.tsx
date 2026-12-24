@@ -13,9 +13,10 @@ import { useOffline } from '@/hooks/use-offline';
 import { useT } from '@/lib/i18n';
 import { fetchJSON } from '@/lib/query';
 import { updateSetting, useSetting } from '@/lib/settings';
+import { times } from '@/utils/times';
 
-import { isHex, type Palette } from '@/features/settings/api/contrast';
-import { shadeOf } from '@/features/settings/api/theme';
+import { isHex } from '@/features/settings/api/contrast';
+import { shadeOf, type Palette } from '@/features/settings/api/theme';
 import { MiniWindow } from '@/features/settings/sections/appearance-previews';
 
 type MarketplaceTheme = { name: string; author?: string } & Omit<Palette, 'text'> & {
@@ -43,7 +44,7 @@ const idOf = ({ background, text, accent }: Palette) => {
 const grid = 'grid grid-cols-[repeat(auto-fill,minmax(132px,1fr))] gap-x-3 gap-y-4 p-4';
 
 function TileSkeletons() {
-  return Array.from({ length: 10 }, (_, index) => (
+  return times(10).map((index) => (
     <div key={index} className="flex flex-col gap-2">
       <Skeleton className="h-22 rounded-[10px]" />
       <Skeleton className="h-3.5 w-2/3" />
