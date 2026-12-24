@@ -215,7 +215,7 @@ test.describe('zoomed to 200%', () => {
 
     await page.locator('body').press('?');
 
-    const change = page.getByRole('button', { name: 'Change keybinds' });
+    const change = page.getByRole('button', { name: 'Change keyboard shortcuts' });
 
     await change.scrollIntoViewIfNeeded();
     await expect(change).toBeInViewport({ ratio: 1 });
