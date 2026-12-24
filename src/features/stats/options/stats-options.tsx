@@ -5,7 +5,9 @@ import { useStore } from 'zustand';
 
 import { emptyItems } from '@/components/classes';
 import { ConfirmModal } from '@/components/modals/confirm-modal';
+import { Group } from '@/components/settings/group';
 import { Header } from '@/components/settings/header';
+import { SwitchRow } from '@/components/settings/row';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Modal } from '@/components/ui/modal';
@@ -93,6 +95,14 @@ export function Stats() {
 
       <Activity />
       <Achievements />
+
+      <Group>
+        <SwitchRow
+          name="stats.recording"
+          title={t('stats.settings.recording.title')}
+          description={t('stats.settings.recording.description')}
+        />
+      </Group>
     </>
   );
 }

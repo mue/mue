@@ -1332,6 +1332,10 @@
           "year": "Year"
         }
       },
+      "recording": {
+        "description": "They stay on this device",
+        "title": "Keep stats"
+      },
       "title": "Stats"
     }
   },

@@ -2,6 +2,7 @@ import { toast } from 'sonner';
 
 import { getAppState } from '@/lib/app-state';
 import { t } from '@/lib/i18n';
+import { getSetting } from '@/lib/settings';
 
 import { achievementText, newAchievements } from '@/features/stats/api/achievements';
 import { logEvent } from '@/features/stats/api/history';
@@ -22,6 +23,10 @@ function announceAchievements(stats: StatsData) {
 }
 
 function record(type: string, name: string, stats: StatsData) {
+  if (!getSetting('stats.recording')) {
+    return;
+  }
+
   statsStore.setState({ data: stats });
   announceAchievements(stats);
 

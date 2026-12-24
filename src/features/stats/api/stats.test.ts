@@ -42,6 +42,24 @@ describe('stats', () => {
     });
   });
 
+  it('records nothing when stats are off', async () => {
+    const { postEvent, tabLoad, statsStore } = await load();
+    const { setSetting } = await import('@/lib/settings');
+
+    setSetting('stats.recording', false);
+    postEvent('feature', 'Voice search');
+    tabLoad();
+
+    expect(statsStore.getState().data).toEqual({});
+  });
+
+  it('keeps recording for people from 7.x, where stats was off by default', async () => {
+    const { tabLoad, statsStore } = await load({ showWelcome: 'false', stats: 'false' });
+
+    tabLoad();
+    expect(statsStore.getState().data).toEqual({ 'tabs-opened': 1 });
+  });
+
   it('keeps counts from existing 7.x data', async () => {
     const { tabLoad, statsStore } = await load({
       showWelcome: 'false',
