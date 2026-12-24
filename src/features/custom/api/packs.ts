@@ -1,13 +1,7 @@
 import { getSetting, setSetting } from '@/lib/settings';
 
 import { markAdded } from '@/features/custom/state';
-import {
-  getLibrary,
-  packId,
-  packName,
-  updateLibrary,
-  type Library,
-} from '@/features/marketplace/library';
+import { getLibrary, packId, packName, type Library } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { createCopy, stagger } from '@/features/widgets/api/items';
 import { WIDGETS } from '@/features/widgets/definitions';
