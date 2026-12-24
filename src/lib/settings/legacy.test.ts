@@ -56,6 +56,17 @@ describe('legacySettings', () => {
     expect(settings.quote.custom).toEqual([{ quote: 'Hello', author: 'Ada' }]);
   });
 
+  it('keeps every quote switch an export mentions', () => {
+    const off = { quote: 'false', authorLink: 'false', authorImg: 'false', authorDetails: 'false' };
+
+    expect(legacySettings(off).quote).toEqual({
+      enabled: false,
+      authorLink: false,
+      authorImage: false,
+      authorDetails: false,
+    });
+  });
+
   it('upgrades version 1 quick links', () => {
     const settings = legacySettings({ quicklinks: '[{"name":"A","url":"a.com","key":"1"}]' });
 
