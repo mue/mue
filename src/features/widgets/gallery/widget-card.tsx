@@ -1,3 +1,4 @@
+import { IconButton } from '@mue/ui/button';
 import { popStyles } from '@mue/ui/motion';
 import { cn } from 'cn';
 import { CheckIcon, PlusIcon } from 'lucide-react';
@@ -5,12 +6,14 @@ import { useState } from 'react';
 import { navigate } from 'wouter/use-hash-location';
 
 import { linkStyle } from '@/components/classes';
-import { Button } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
 
 import { useShownWidgets } from '@/features/widgets/api/items';
 import { editorPath } from '@/features/widgets/editor/route';
 import type { GalleryEntry } from '@/features/widgets/gallery/entries';
+
+const wholeCard =
+  'scale-none! after:absolute after:inset-0 after:rounded-[12px] after:content-[""] focus-visible:ring-1 focus-visible:ring-border focus-visible:after:ring-2 focus-visible:after:ring-ring group-hover/card:bg-primary! group-hover/card:text-primary-foreground group-hover/card:ring-primary';
 
 export function GalleryCard({ name, about, author, picture, add }: GalleryEntry) {
   const t = useT();
@@ -21,7 +24,13 @@ export function GalleryCard({ name, about, author, picture, add }: GalleryEntry)
   const present = shown.some(({ id }) => id === added);
 
   return (
-    <li className="group/card flex min-w-0 flex-col gap-2 rounded-[12px] bg-card p-2 ring-1 ring-border [content-visibility:auto] [contain-intrinsic-size:auto_156px]">
+    <li
+      data-glide
+      className={cn(
+        'group/card relative flex min-w-0 flex-col gap-2 rounded-[12px] bg-card p-2 ring-1 ring-border transition-[background-color,box-shadow,scale] duration-200 ease-out-expo [content-visibility:auto] [contain-intrinsic-size:auto_156px] motion-reduce:transition-none',
+        !present && 'hover:ring-2 hover:ring-brand has-[button:active]:scale-98',
+      )}
+    >
       {picture}
 
       <div className="flex min-h-11 items-center gap-2 ps-1.5">
@@ -58,14 +67,14 @@ export function GalleryCard({ name, about, author, picture, add }: GalleryEntry)
           </div>
         </div>
 
-        <Button
-          type="icon"
-          icon={
-            <PlusIcon className="transition-[rotate] duration-300 ease-out-expo [button:hover>&]:rotate-90 motion-reduce:transition-none" />
-          }
-          tooltipTitle={t('widgets.settings.add_name', { name })}
+        <IconButton
+          label={t('widgets.settings.add_name', { name })}
+          tooltip={present}
           onClick={() => add(setAdded)}
-        />
+          className={cn(!present && wholeCard)}
+        >
+          <PlusIcon className="transition-[rotate] duration-300 ease-out-expo [button:hover>&]:rotate-90 motion-reduce:transition-none" />
+        </IconButton>
       </div>
     </li>
   );

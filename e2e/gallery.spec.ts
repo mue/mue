@@ -59,3 +59,22 @@ test('shows the real widgets in the preview, which only opens their settings', a
   await expect(preview.locator('.greeting')).toContainText('Ada');
   await expect(preview.locator('.clock')).toHaveText(/\d/);
 });
+
+test('adds a widget when its card is clicked anywhere, once', async ({ page }) => {
+  await openWith(page, ready, '#/settings/widgets/add');
+
+  const card = page
+    .getByRole('listitem')
+    .filter({ has: page.getByRole('heading', { name: 'Pomodoro', exact: true }) });
+
+  await card.click({ position: { x: 40, y: 40 } });
+  await expect(card.getByText('Added')).toBeVisible();
+  await card.click({ position: { x: 40, y: 40 } });
+  await expect(page.locator('#widgets [data-widget-type="pomodoro"]')).toHaveCount(1);
+
+  await card.getByRole('button', { name: /^Add/ }).click();
+  await expect(page.locator('#widgets [data-widget-type="pomodoro"]')).toHaveCount(2);
+
+  await card.getByRole('button', { name: 'Go to it' }).click();
+  await expect(page).toHaveURL(/#\/edit\/pomodoro/);
+});

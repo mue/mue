@@ -67,7 +67,7 @@ export function PictureStage({ crop = false, children }: StageProps) {
       ref={stage}
       inert
       aria-hidden
-      className="relative isolate h-24 overflow-hidden rounded-[8px] bg-[#2e2e2e] text-center text-[24px] leading-normal text-white [text-shadow:0_0_20px_rgb(0_0_0/30%)] **:animate-none!"
+      className="relative isolate h-24 overflow-hidden rounded-[8px] bg-(--stage) text-center [--stage:#2e2e2e] dark:[--stage:var(--muted)] text-[24px] leading-normal text-white [text-shadow:0_0_20px_rgb(0_0_0/30%)] **:animate-none!"
     >
       <div
         ref={content}
@@ -83,7 +83,7 @@ export function PictureStage({ crop = false, children }: StageProps) {
       </div>
 
       {tall && (
-        <span className="absolute inset-x-0 bottom-0 h-8 bg-linear-to-t from-[#2e2e2e] to-transparent" />
+        <span className="absolute inset-x-0 bottom-0 h-8 bg-linear-to-t from-(--stage) to-transparent" />
       )}
     </div>
   );
