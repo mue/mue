@@ -277,9 +277,6 @@
   "quicklinks": {
     "settings": {
       "add_link": "Keçid əlavə et",
-      "appearance": {
-        "title": "Görünüş"
-      },
       "empty": "Tez keçid yoxdur",
       "grid": {
         "auto": "Avto"
@@ -417,7 +414,6 @@
           "title": "Vidjet mətn kölgəsi"
         },
         "title": "Əlçatanlıq",
-        "toast_duration": "Toast Müddəti",
         "widget_zoom": "Vidjet Zoomu"
       },
       "settings_font": {

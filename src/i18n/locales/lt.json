@@ -279,9 +279,6 @@
   "quicklinks": {
     "settings": {
       "add_link": "Pridėti nuorodą",
-      "appearance": {
-        "title": "Išvaizda"
-      },
       "empty": "Nėra greitųjų nuorodų",
       "grid": {
         "auto": "Automatiškai"
@@ -419,7 +416,6 @@
           "title": "Valdiklių teksto šešėlis"
         },
         "title": "Prieinamumas",
-        "toast_duration": "Pranešimų trukmė",
         "widget_zoom": "Valdiklių mastelis"
       },
       "settings_font": {

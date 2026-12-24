@@ -200,9 +200,6 @@
   },
   "quicklinks": {
     "settings": {
-      "appearance": {
-        "title": "Antarmuka"
-      },
       "empty": "No quicklinks",
       "grid": {
         "auto": "Otomatis"
@@ -305,8 +302,7 @@
     "appearance": {
       "accessibility": {
         "animations": "Animasi",
-        "title": "Aksesibilitas",
-        "toast_duration": "Durasi toast"
+        "title": "Aksesibilitas"
       },
       "settings_font": {
         "title": "Pengaturan"

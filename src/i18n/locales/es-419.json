@@ -220,9 +220,6 @@
   },
   "quicklinks": {
     "settings": {
-      "appearance": {
-        "title": "Apariencia"
-      },
       "empty": "No quicklinks",
       "grid": {
         "auto": "Automática"
@@ -325,7 +322,6 @@
       "accessibility": {
         "animations": "Animaciones",
         "title": "Accesibilidad",
-        "toast_duration": "Duración de la notificación",
         "widget_zoom": "Zoom del widget"
       },
       "settings_font": {

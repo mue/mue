@@ -4,7 +4,8 @@ import { CircleAlertIcon, CircleCheckIcon, InfoIcon, TriangleAlertIcon, XIcon } 
 import { Toaster as Sonner } from 'sonner';
 
 import { useT } from '@/lib/i18n';
-import { useSetting } from '@/lib/settings';
+
+const DURATION = 5000;
 
 const icons = {
   success: <CircleCheckIcon className="text-success" />,
@@ -16,7 +17,6 @@ const icons = {
 
 export function Toaster() {
   const t = useT();
-  const duration = useSetting('app.toastDuration');
 
   return (
     <Sonner
@@ -28,7 +28,7 @@ export function Toaster() {
       icons={icons}
       containerAriaLabel={t('toasts.region')}
       toastOptions={{
-        duration,
+        duration: DURATION,
         unstyled: true,
         closeButtonAriaLabel: t('common.actions.close'),
         classNames: {

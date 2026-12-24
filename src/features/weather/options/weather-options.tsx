@@ -1,5 +1,6 @@
 import { Segmented as SegmentedButtons } from '@mue/ui/segmented';
 
+import { ChipSelect } from '@/components/settings/controls/chip-select';
 import { LocationSearch } from '@/components/settings/controls/location-search';
 import { Segmented } from '@/components/settings/controls/segmented';
 import { Group } from '@/components/settings/group';
@@ -12,13 +13,13 @@ import { useSetting, useSettingActions } from '@/lib/settings';
 import { layoutOf } from '@/features/weather/api/weather';
 import { WidgetHeader } from '@/features/widgets/options/widget-header';
 
-const details = [
-  ['weather.details.description', 'show_description'],
-  ['weather.details.cloudiness', 'cloudiness'],
-  ['weather.details.humidity', 'humidity'],
-  ['weather.details.visibility', 'visibility'],
-  ['weather.details.windSpeed', 'wind_speed'],
-  ['weather.details.atmosphericPressure', 'atmospheric_pressure'],
+const DETAILS = [
+  ['description', 'show_description'],
+  ['cloudiness', 'cloudiness'],
+  ['humidity', 'humidity'],
+  ['visibility', 'visibility'],
+  ['windSpeed', 'wind_speed'],
+  ['atmosphericPressure', 'atmospheric_pressure'],
 ] as const;
 
 const units = [
@@ -83,6 +84,35 @@ export function WeatherQuick() {
   );
 }
 
+function DetailsRow() {
+  const t = useT();
+  const details = useSetting('weather.details');
+  const { setSetting } = useSettingActions();
+
+  const title = t('weather.settings.shown_details');
+  const named = DETAILS.map(([key, name]) => ({
+    key,
+    name: t(`weather.settings.extra_info.${name}`),
+  }));
+
+  const choose = (selected: string[]) => {
+    const next = named.map(({ key, name }) => [key, selected.includes(name)]);
+
+    setSetting('weather.details', Object.fromEntries(next) as typeof details);
+  };
+
+  return (
+    <Row stacked title={title}>
+      <ChipSelect
+        label={title}
+        options={named}
+        value={named.filter(({ key }) => details[key]).map(({ name }) => name)}
+        onChange={choose}
+      />
+    </Row>
+  );
+}
+
 export function WeatherOptions() {
   const t = useT();
 
@@ -109,10 +139,7 @@ export function WeatherOptions() {
               title={t('weather.settings.details')}
             />
 
-            {expanded &&
-              details.map(([name, key]) => (
-                <SwitchRow key={name} name={name} title={t(`weather.settings.extra_info.${key}`)} />
-              ))}
+            {expanded && <DetailsRow />}
           </Group>
         )}
 

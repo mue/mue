@@ -279,9 +279,6 @@
   "quicklinks": {
     "settings": {
       "add_link": "Pievienot saiti",
-      "appearance": {
-        "title": "Izskats"
-      },
       "empty": "Nav ātro saišu",
       "grid": {
         "auto": "Automātiski"
@@ -419,7 +416,6 @@
           "title": "Logrīku teksta ēna"
         },
         "title": "Pieejamība",
-        "toast_duration": "Paziņojuma ilgums",
         "widget_zoom": "Logrīku tālummaiņa"
       },
       "settings_font": {

@@ -278,9 +278,6 @@
   "quicklinks": {
     "settings": {
       "add_link": "Lisa link",
-      "appearance": {
-        "title": "Välimus"
-      },
       "empty": "Kiirlinke pole",
       "grid": {
         "auto": "Automaatne"
@@ -418,7 +415,6 @@
           "title": "Vidina teksti vari"
         },
         "title": "Ligipääsetavus",
-        "toast_duration": "Teate kestus",
         "widget_zoom": "Vidina suum"
       },
       "settings_font": {

@@ -1,7 +1,6 @@
 import { navigate } from 'wouter/use-hash-location';
 
 import { ColourPicker } from '@/components/settings/controls/colour-picker';
-import { Slider } from '@/components/settings/controls/slider';
 import { Tiles } from '@/components/settings/controls/tiles';
 import { Group } from '@/components/settings/group';
 import { Header } from '@/components/settings/header';
@@ -29,7 +28,6 @@ export function AppearanceOptions() {
   const colour = t('common.appearance.color.title');
   const style = t('settings.appearance.style.title');
   const shadow = t('settings.appearance.accessibility.text_shadow.title');
-  const toast = t('settings.appearance.accessibility.toast_duration');
 
   return (
     <>
@@ -119,17 +117,6 @@ export function AppearanceOptions() {
           name="app.animations"
           title={t('settings.appearance.accessibility.animations')}
         />
-
-        <Row title={toast} reset="app.toastDuration">
-          <Slider
-            title={toast}
-            name="app.toastDuration"
-            step={100}
-            min={500}
-            max={5000}
-            unit="ms"
-          />
-        </Row>
       </Group>
     </>
   );

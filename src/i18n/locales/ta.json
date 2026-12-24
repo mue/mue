@@ -279,9 +279,6 @@
   "quicklinks": {
     "settings": {
       "add_link": "இணைப்பைச் சேர்க்கவும்",
-      "appearance": {
-        "title": "தோற்றம்"
-      },
       "empty": "விரைவான இணைப்புகள் இல்லை",
       "grid": {
         "auto": "தானி"
@@ -421,7 +418,6 @@
           "title": "விட்செட் உரை நிழல்"
         },
         "title": "அணுகல்",
-        "toast_duration": "சிற்றுண்டி காலம்",
         "widget_zoom": "விட்செட் சூம்"
       },
       "settings_font": {

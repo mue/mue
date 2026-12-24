@@ -18,7 +18,6 @@ export const appSettings = {
   animations: true,
   textShadow: 'new' as 'new' | 'old' | 'none',
   widgetStyle: 'new' as 'new' | 'legacy',
-  toastDuration: 2500,
   customCss: '',
   styles: '',
   widgetFont: { family: '', weight: '400', style: 'normal' } as Font,

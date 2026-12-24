@@ -277,9 +277,6 @@
   "quicklinks": {
     "settings": {
       "add_link": "Link əlavə et",
-      "appearance": {
-        "title": "Görünüş"
-      },
       "empty": "Sürətli link yoxdur",
       "grid": {
         "auto": "Avtomatik"
@@ -414,7 +411,6 @@
           "title": "Vidjet mətn kölgəsi"
         },
         "title": "Əlçatanlıq",
-        "toast_duration": "Bildiriş müddəti",
         "widget_zoom": "Vidjet Zoom"
       },
       "settings_font": {

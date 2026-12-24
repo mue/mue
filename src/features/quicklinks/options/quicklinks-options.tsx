@@ -7,7 +7,7 @@ import { Group } from '@/components/settings/group';
 import { Header } from '@/components/settings/header';
 import { PageRow } from '@/components/settings/page-row';
 import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
-import { Row } from '@/components/settings/row';
+import { Row, SwitchRow } from '@/components/settings/row';
 import { SortableRow } from '@/components/settings/sortable-row';
 import { WidgetAppearance } from '@/components/settings/widget-appearance';
 import { Button } from '@/components/ui/button';
@@ -23,8 +23,9 @@ import { withProtocol } from '@/utils/with-protocol';
 
 import { canAskBrowser } from '@/features/quicklinks/api/browser-links';
 import { AppLinks } from '@/features/quicklinks/options/app-links';
-import { subPages } from '@/features/quicklinks/options/quicklinks-subpages';
+import { LookRows } from '@/features/quicklinks/options/look-rows';
 import { SourceRows } from '@/features/quicklinks/options/source-rows';
+import { SyncPage } from '@/features/quicklinks/options/sync-page';
 import type { SectionProps } from '@/features/settings/settings';
 import { postEvent } from '@/features/stats/api/stats';
 import { ShowRow } from '@/features/widgets/options/show-row';
@@ -255,10 +256,8 @@ export function QuickLinksOptions({
     );
   }
 
-  if (currentSubSection && currentSubSection in subPages) {
-    const SubPage = subPages[currentSubSection as keyof typeof subPages];
-
-    return <SubPage />;
+  if (currentSubSection === 'sync') {
+    return <SyncPage />;
   }
 
   return (
@@ -273,20 +272,16 @@ export function QuickLinksOptions({
           <SourceRows />
           <ShowRow type="quicklinks" />
 
-          {(
-            [
-              ['appearance', 'appearance'],
-              ['display', 'display'],
-              ['organisation', 'organisation'],
-              ['sync', 'bookmark_sync'],
-            ] as const
-          ).map(([page, key]) => (
-            <Row
-              key={page}
-              title={t(`quicklinks.settings.${key}.title`)}
-              onClick={() => onSubSectionChange(page, sectionName)}
-            />
-          ))}
+          <SwitchRow name="quicklinks.newTab" title={t('quicklinks.settings.open_new')} />
+
+          <Row
+            title={t('quicklinks.settings.bookmark_sync.title')}
+            onClick={() => onSubSectionChange('sync', sectionName)}
+          />
+        </Group>
+
+        <Group title={t('common.appearance.title')}>
+          <LookRows />
         </Group>
 
         <WidgetAppearance widget="quicklinks" />

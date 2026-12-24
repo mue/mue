@@ -35,7 +35,6 @@ const SETTING_KEYS: Record<string, string> = {
   timeType: 'time.type',
   dateFormat: 'date.shortFormat',
   shortFormat: 'date.shortSeparator',
-  toastDisplayTime: 'app.toastDuration',
   theme: 'app.theme',
   timeformat: 'time.format',
   quicklinksenabled: 'quicklinks.enabled',

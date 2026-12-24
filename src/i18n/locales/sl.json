@@ -279,9 +279,6 @@
   "quicklinks": {
     "settings": {
       "add_link": "Dodaj povezavo",
-      "appearance": {
-        "title": "Videz"
-      },
       "empty": "Ni hitrih povezav",
       "grid": {
         "auto": "Samodejno"
@@ -418,7 +415,6 @@
           "title": "Senca besedila pripomočka"
         },
         "title": "Dostopnost",
-        "toast_duration": "Trajanje obvestila",
         "widget_zoom": "Povečava pripomočka"
       },
       "settings_font": {

@@ -253,9 +253,6 @@
   "quicklinks": {
     "settings": {
       "add_link": "Link einfügen",
-      "appearance": {
-        "title": "Erscheinungsbild"
-      },
       "empty": "Keine Schnellzugriffe",
       "open_new": "In neuen Tab öffnen",
       "style": {
@@ -383,7 +380,6 @@
           "title": "Textschatten des Widgets"
         },
         "title": "Barrierefreiheit",
-        "toast_duration": "Toast Dauer",
         "widget_zoom": "Widget größe"
       },
       "settings_font": {

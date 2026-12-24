@@ -447,8 +447,9 @@
         "title": "Date style"
       },
       "week_number": "Week number",
-      "week_start": {
-        "title": "Week starts on"
+      "week_options": {
+        "none": "None",
+        "starting": "Weeks start on {day}"
       }
     },
     "widget": {
@@ -747,9 +748,6 @@
         "description_other": "Apps is now part of quick links. Add your {count} saved links to this widget.",
         "title": "Links from Apps"
       },
-      "appearance": {
-        "title": "Appearance"
-      },
       "bookmark_sync": {
         "automatic": {
           "title": "Automatic sync"
@@ -766,9 +764,6 @@
         "syncing": "Syncing...",
         "title": "Bookmark sync"
       },
-      "display": {
-        "title": "Display"
-      },
       "empty": "No quick links",
       "grid": {
         "auto": "Auto",
@@ -778,15 +773,12 @@
       "group_style": {
         "options": {
           "folders": "Folders",
-          "headings": "Headings"
-        },
-        "title": "Show groups as"
+          "headings": "Headings",
+          "none": "None"
+        }
       },
       "grouping": {
         "title": "Groups"
-      },
-      "layout": {
-        "title": "Layout"
       },
       "layout_mode": {
         "options": {
@@ -799,9 +791,6 @@
       },
       "links": "Links",
       "open_new": "Open in new tab",
-      "organisation": {
-        "title": "Organisation"
-      },
       "show": {
         "options": {
           "button": "Behind a button",
@@ -1049,7 +1038,6 @@
           "title": "Text shadow"
         },
         "title": "Accessibility",
-        "toast_duration": "Notification time",
         "widget_zoom": "Size"
       },
       "cards": "Widget background",
@@ -1517,6 +1505,7 @@
         "title": "Location",
         "use_mine": "Use my location"
       },
+      "shown_details": "Shown details",
       "temp_format": {
         "options": {
           "celsius": "Celsius",

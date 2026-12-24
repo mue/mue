@@ -254,9 +254,6 @@
   "quicklinks": {
     "settings": {
       "add_link": "Ajouter un lien",
-      "appearance": {
-        "title": "Apparence"
-      },
       "empty": "Aucun lien rapide",
       "links": "Liens",
       "open_new": "Ouvrir dans un nouvel onglet",
@@ -386,7 +383,6 @@
           "title": "Ombre du texte des widgets"
         },
         "title": "Accessibilité",
-        "toast_duration": "Durée des notifications",
         "widget_zoom": "Zoom des widgets"
       },
       "settings_font": {
