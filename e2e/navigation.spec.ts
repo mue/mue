@@ -70,6 +70,30 @@ test('switches settings sections from the sidebar and leaves a page with the bac
   await expect(page).toHaveURL(/#\/settings\/widgets$/);
 });
 
+test('opens settings again as they finish closing', async ({ page }) => {
+  await openWith(page, ready, '#/settings/background');
+
+  const dialog = page.getByRole('dialog', { name: 'Settings' });
+
+  await expect(page.getByRole('heading', { name: 'Background', exact: true })).toBeVisible();
+
+  await page.evaluate(() => {
+    window.addEventListener(
+      'animationend',
+      ({ target }) => {
+        if (target instanceof Element && target.matches('#modal[data-state="closed"]')) {
+          location.hash = '#/settings/general';
+        }
+      },
+      { capture: true },
+    );
+  });
+
+  await dialog.getByRole('button', { name: 'Close', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'General', exact: true })).toBeVisible();
+  await expect(page).toHaveURL(/#\/settings\/general$/);
+});
+
 test('goes back through the marketplace one page at a time', async ({ page }) => {
   await openDiscover(page);
   const heading = page.frameLocator('iframe').locator('h1');
