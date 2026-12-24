@@ -52,6 +52,24 @@ test('shows cities around the world and renames them', async ({ page }) => {
   await expect(card).toContainText('Sydney');
 });
 
+test('keeps the same space either side of a title being renamed', async ({ page }) => {
+  await openWith(page, ready);
+  await add(page, 'World clock');
+  await page.keyboard.press('Escape');
+
+  const card = page.locator('#widgets .world-clock');
+
+  await card.getByRole('button', { name: 'World clock' }).click();
+
+  const outer = (await card.boundingBox())!;
+  const field = (await card.getByRole('textbox', { name: 'Rename' }).boundingBox())!;
+
+  const start = field.x - outer.x;
+  const end = outer.x + outer.width - field.x - field.width;
+
+  expect(Math.abs(start - end)).toBeLessThanOrEqual(1);
+});
+
 test('shows headlines, remembers them and adds a feed', async ({ page }) => {
   let requests = 0;
 
