@@ -13,6 +13,18 @@ const watchSource: Plugin = {
   configureServer: ({ watcher }) => void watcher.add(path.resolve(import.meta.dirname, 'src')),
 };
 
+const demoHead: Plugin = {
+  name: 'demo-head',
+  transformIndexHtml: (html) => {
+    return html.replace(
+      '<title>New Tab</title>',
+      `<title>Mue demo: try the new tab page in your browser</title>
+    <meta name="description" content="The Mue new tab page, running in a normal tab. Change the photo, clock and widgets, then add it to Chrome, Edge or Firefox if you like it." />
+    <link rel="canonical" href="https://demo.muetab.com/" />`,
+    );
+  },
+};
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
 
@@ -25,6 +37,7 @@ export default defineConfig(({ mode }) => {
       react({ compiler: true, include: /\.tsx$/, exclude: outsideMue }),
       tailwindcss(),
       watchSource,
+      demoHead,
     ],
     server: { open: true, hmr: { protocol: 'ws', host: 'localhost' } },
     build: {

@@ -1,5 +1,6 @@
 import { t } from '@/lib/i18n';
 import { readScoped, settingsStore, type Settings } from '@/lib/settings';
+import { isExtension } from '@/lib/storage/backend';
 
 import { unsetFont, type Font } from '@/features/settings/app-settings';
 import type { WidgetType } from '@/features/widgets/settings';
@@ -83,6 +84,8 @@ function widgetFontRule(font: Font, colour: string, selectors: string) {
   return rules.length ? `${selectors} {${rules.join('')}}` : '';
 }
 
+const DEMO_TITLE = document.title;
+
 const FONT_TARGETS = {
   greeting: ['.greeting'],
   time: ['.clock'],
@@ -112,7 +115,7 @@ export function applySettings(state: Settings = settingsStore.getState()) {
   const { app } = state;
 
   applyTheme(app.theme);
-  document.title = app.tabName || t('app.tab_name');
+  document.title = app.tabName || (isExtension ? t('app.tab_name') : DEMO_TITLE);
   document.body.classList.toggle('no-animations', !app.animations);
 
   const center = document.getElementById('center');

@@ -33,8 +33,13 @@ export function Search({ preview = false }: { preview?: boolean }) {
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    postEvent('feature', 'Search');
-    search(input.current?.value || 'mue fast');
+
+    const text = input.current?.value.trim();
+
+    if (text) {
+      postEvent('feature', 'Search');
+      search(text);
+    }
   };
 
   const startVoiceSearch = () => {
