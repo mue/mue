@@ -16,6 +16,7 @@ import { isButton, WIDGETS } from '@/features/widgets/definitions';
 import { LayoutSection } from '@/features/widgets/editor/layout-section';
 import { PanelFrame, type PanelProps } from '@/features/widgets/editor/panel-frame';
 import { PanelMenu } from '@/features/widgets/editor/panel-menu';
+import { QuickLoader } from '@/features/widgets/editor/quick-loader';
 import { usePlacement } from '@/features/widgets/editor/use-placement';
 import { useWidgetActions } from '@/features/widgets/hooks';
 import { WidgetOptions } from '@/features/widgets/options/widget-options';
@@ -51,13 +52,15 @@ function MainPage({ item, onOpen }: { item: WidgetItem; onOpen: OpenPage }) {
   const zoom = `${type}.zoom` as PathOf<number>;
 
   return (
-    <Suspense fallback={<SettingsLoader />}>
+    <>
       <Group>
-        <Quick
-          currentSubSection={null}
-          onSubSectionChange={(page) => page && onOpen(page)}
-          sectionName={type}
-        />
+        <Suspense fallback={<QuickLoader />}>
+          <Quick
+            currentSubSection={null}
+            onSubSectionChange={(page) => page && onOpen(page)}
+            sectionName={type}
+          />
+        </Suspense>
 
         {'zoom' in WIDGETS[type].defaults && (
           <Row title={size} reset={zoom}>
@@ -75,7 +78,7 @@ function MainPage({ item, onOpen }: { item: WidgetItem; onOpen: OpenPage }) {
           onClick={() => onOpen('position')}
         />
       </Group>
-    </Suspense>
+    </>
   );
 }
 

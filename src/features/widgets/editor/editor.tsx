@@ -12,6 +12,7 @@ import { navigate } from 'wouter/use-hash-location';
 
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
+import { whenIdle } from '@/utils/when-idle';
 
 import {
   edgesOf,
@@ -70,6 +71,7 @@ import {
   type Position,
   type WidgetItem,
 } from '@/features/widgets/settings';
+import { VIEWS } from '@/features/widgets/views';
 import { useWidgetNames } from '@/features/widgets/widget-types';
 
 type EditorItem = Movable & { name: string; position: Position | null };
@@ -104,6 +106,14 @@ export default function Editor({ selected }: { selected: string | null }) {
   });
 
   useUndo();
+
+  const preloadPages = useEffectEvent(() => {
+    whenIdle(() => {
+      new Set(shown.map(({ type }) => type)).forEach((type) => void VIEWS[type].quick.preload());
+    });
+  });
+
+  useEffect(() => preloadPages(), []);
 
   const current = shown.find((item) => item.id === selected);
   const control = isControl(selected) ? selected : null;

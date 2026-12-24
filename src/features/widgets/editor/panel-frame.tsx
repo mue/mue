@@ -64,18 +64,16 @@ function usePanelHeight() {
   return { height, setContent };
 }
 
-const FOCUSABLE = 'a[href], button, input, textarea, [tabindex="0"]';
+const labelOf = (element: Element) => element.textContent || element.ariaLabel;
 
 function useMovingFocus(page: string | null) {
   const body = useRef<HTMLDivElement>(null);
   const previous = useRef(page);
-  const opener = useRef(-1);
-
-  const targets = () => [...(body.current?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? [])];
+  const opener = useRef<string | null>(null);
 
   const remember = (event: FocusEvent<HTMLElement>) => {
     if (!page) {
-      opener.current = targets().indexOf(event.target);
+      opener.current = labelOf(event.target);
     }
   };
 
@@ -83,7 +81,9 @@ function useMovingFocus(page: string | null) {
     if (page) {
       body.current?.focus();
     } else {
-      targets()[opener.current]?.focus();
+      const buttons = [...(body.current?.querySelectorAll('button') ?? [])];
+
+      buttons.find((button) => labelOf(button) === opener.current)?.focus();
     }
   });
 
