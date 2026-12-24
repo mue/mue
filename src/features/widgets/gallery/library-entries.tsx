@@ -32,7 +32,7 @@ function entryFor(item: MarketplaceItem & { items?: unknown }): GalleryEntry[] {
     {
       id: packId(item),
       name,
-      about: item.description,
+      keywords: item.description,
       category: 'custom',
       picture: <SamplePicture type={typeOf(first)} settings={completeSettings(first)} />,
       add: (added) => added(addToPage(items)),

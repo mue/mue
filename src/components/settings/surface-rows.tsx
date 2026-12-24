@@ -149,6 +149,7 @@ export function WidgetBackgroundRow({ widget }: { widget: StyledSection }) {
         label={title}
         value={custom ? own.background : 'default'}
         onChange={choose}
+        className="in-data-compact:[&_label]:px-2"
         options={[
           { value: 'default', label: t('common.actions.default') },
           ...BACKGROUNDS.map((value) => ({

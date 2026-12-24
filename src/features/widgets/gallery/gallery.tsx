@@ -19,7 +19,7 @@ import { useShelfEntries } from '@/features/widgets/gallery/shelf-entries';
 import { GalleryCard } from '@/features/widgets/gallery/widget-card';
 
 const FILTERS = ['all', ...WIDGET_CATEGORIES] as const;
-const PLACEHOLDERS = 8;
+const SHOWN = 8;
 
 const grid =
   'm-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(170px,calc(50%-4px)),1fr))] gap-2 p-0';
@@ -37,14 +37,13 @@ function Cards({ entries }: { entries: GalleryEntry[] }) {
 function Placeholders() {
   return (
     <div aria-hidden className={grid}>
-      {times(PLACEHOLDERS).map((index) => (
+      {times(SHOWN).map((index) => (
         <div
           key={index}
           className="flex flex-col gap-3 rounded-[12px] bg-card p-2 ring-1 ring-border"
         >
           <Skeleton className="h-24" />
-          <Skeleton className="ms-1.5 h-3.5 w-1/2" />
-          <Skeleton className="ms-1.5 mb-1.5 h-3 w-3/4" />
+          <Skeleton className="ms-1.5 mb-3 h-3.5 w-1/2" />
         </div>
       ))}
     </div>
@@ -59,18 +58,23 @@ export function Gallery() {
 
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>('all');
   const [query, setQuery] = useState('');
+  const [expanded, setExpanded] = useState(false);
 
   const matching = (entries: GalleryEntry[]) => {
-    return entries.filter(({ name, about, author, category }) => {
+    return entries.filter(({ name, about, keywords, category }) => {
       const inFilter = filter === 'all' || category === filter;
 
-      return inFilter && matchesText(query, name, about, author);
+      return inFilter && matchesText(query, name, about, keywords);
     });
   };
 
   const onShelf = new Set(shelf.entries.map(({ id }) => id));
   const own = matching([...builtIn, ...library].filter(({ id }) => !onShelf.has(id)));
   const shelved = matching(shelf.entries);
+
+  const browsing = filter === 'all' && !query.trim();
+  const collapses = browsing && shelved.length > SHOWN;
+  const visible = collapses && !expanded ? shelved.slice(0, SHOWN) : shelved;
 
   return (
     <section className="flex flex-col gap-3">
@@ -111,7 +115,20 @@ export function Gallery() {
             }
           />
 
-          {shelved.length > 0 ? <Cards entries={shelved} /> : <Placeholders />}
+          {shelved.length > 0 ? <Cards entries={visible} /> : <Placeholders />}
+
+          {collapses && (
+            <div className="flex justify-center">
+              <Button
+                onClick={() => setExpanded(!expanded)}
+                label={
+                  expanded
+                    ? t('widgets.settings.fewer')
+                    : t('widgets.settings.more_chips', { count: shelved.length - SHOWN })
+                }
+              />
+            </div>
+          )}
         </div>
       )}
 

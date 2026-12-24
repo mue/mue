@@ -9,7 +9,6 @@ const WITHOUT_TOOLTIP = new Set([
   'src/features/background/options/gradient-bar.tsx',
   'src/features/todo/todo-row.tsx',
   'src/features/widgets/components/button-popup.tsx',
-  'src/features/widgets/components/button-widget.tsx',
   'src/features/widgets/editor/editor.tsx',
   'src/features/widgets/editor/move-handle.tsx',
   'src/features/widgets/editor/position-rows.tsx',

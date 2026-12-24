@@ -9,6 +9,7 @@ import type { WidgetItem } from '@/features/widgets/settings';
 import { useWidgetNames } from '@/features/widgets/widget-types';
 
 const MEASURE_GAP = 100;
+const TALLEST = '45dvh';
 
 const percent = (length: number, total: number) => `${(length / total) * 100}%`;
 
@@ -70,7 +71,10 @@ export function PagePreview({ onOpen }: { onOpen: (id: string) => void }) {
   ];
 
   return (
-    <PhotoStage className="h-auto">
+    <PhotoStage
+      className="mx-auto h-auto w-full"
+      style={{ maxWidth: `calc(${TALLEST} * ${screen.width / screen.height})` }}
+    >
       <div className="relative" style={{ aspectRatio: `${screen.width} / ${screen.height}` }}>
         <Miniature changed={rects} />
 

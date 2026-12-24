@@ -1,13 +1,14 @@
 import { cn } from 'cn';
-import type { ComponentProps } from 'react';
+import type { ComponentProps, PointerEvent } from 'react';
+import { useStore } from 'zustand';
 
 import { Hint } from '@/components/ui/hint';
 import { useSetting } from '@/lib/settings';
+import { uiStore } from '@/lib/ui';
 
 import { KeyHint } from '@/features/keybinds/key-hint';
 import type { KeybindAction } from '@/features/keybinds/settings';
 import { Reveal } from '@/features/widgets/components/reveal';
-import { usePillRoom } from '@/features/widgets/components/use-pill-room';
 
 export function useGlassButton(zoom: number) {
   const plain = useSetting('app.widgetStyle') === 'legacy';
@@ -27,7 +28,7 @@ type Props = {
 
 export function ButtonWidget({ label, zoom, hover, keybind, ...props }: Props) {
   const button = useGlassButton(zoom);
-  const { room, measure } = usePillRoom();
+  const maximised = useStore(uiStore, (state) => state.maximised);
 
   const hint = keybind ? (
     <>
@@ -38,24 +39,23 @@ export function ButtonWidget({ label, zoom, hover, keybind, ...props }: Props) {
     label
   );
 
+  const leaveToPill = (event: PointerEvent) => {
+    if (!maximised) {
+      event.preventDefault();
+    }
+  };
+
   return (
     <Reveal hover={hover}>
       <Hint label={hint}>
-        <div
-          onPointerEnter={(event) => measure(event.currentTarget.querySelector('button'))}
-          className={cn(
-            'pointer-events-none',
-            room.above ? '-mt-[30px] pt-[30px]' : '-mb-[30px] pb-[30px]',
-          )}
-        >
-          <button
-            type="button"
-            aria-label={label}
-            className={cn('navbarButton pointer-events-auto', button.className)}
-            style={button.style}
-            {...props}
-          />
-        </div>
+        <button
+          type="button"
+          aria-label={label}
+          className={cn('navbarButton', button.className)}
+          style={button.style}
+          onPointerMove={leaveToPill}
+          {...props}
+        />
       </Hint>
     </Reveal>
   );
