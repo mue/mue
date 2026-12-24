@@ -6,6 +6,7 @@ import { Group } from '@/components/settings/group';
 import { Row } from '@/components/settings/row';
 import { Button } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
+import { zoomOf } from '@/utils/zoom-of';
 
 import { positionOf } from '@/features/widgets/api/geometry';
 import {
@@ -21,7 +22,7 @@ import {
 import { isPair, pairOf } from '@/features/widgets/api/pairs';
 import { WIDGETS } from '@/features/widgets/definitions';
 import { leavePair } from '@/features/widgets/editor/leave-pair';
-import { measureWidget, screenSize } from '@/features/widgets/editor/measure';
+import { measureWidget, screenSize, widgetElement } from '@/features/widgets/editor/measure';
 import { NumberField } from '@/features/widgets/editor/number-field';
 import { PositionRows } from '@/features/widgets/editor/position-rows';
 import { settle } from '@/features/widgets/editor/push';
@@ -54,6 +55,12 @@ export function LayoutSection({ item }: { item: WidgetItem }) {
       updateWidget(id, { position: positionOf(rect, screenSize()) });
       settle(id);
     }
+  };
+
+  const currentWidth = () => {
+    const rect = measureWidget(id);
+
+    return rect ? Math.round(rect.width / zoomOf(widgetElement(id))) : MIN_WIDTH;
   };
 
   const move = (at: number, to: string) => {
@@ -120,6 +127,7 @@ export function LayoutSection({ item }: { item: WidgetItem }) {
             label={t('widgets.editor.width')}
             value={width}
             min={MIN_WIDTH}
+            startFrom={currentWidth}
             placeholder={WIDGETS[type].size ? undefined : t('widgets.editor.automatic')}
             onChange={(next) => updateWidget(id, { width: next })}
           />
