@@ -3,6 +3,7 @@ import { Suspense, lazy, useEffect, useState } from 'react';
 import { useStore } from 'zustand';
 
 import { appState } from '@/lib/app-state';
+import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import { startAgain } from '@/lib/settings/init';
 import { setPlacing, uiStore } from '@/lib/ui';
@@ -37,6 +38,7 @@ const SIDES = {
 const SIDE_NAMES = ['left', 'right'] as const;
 
 export function Widgets() {
+  const t = useT();
   const shown = useShownWidgets();
   const { open: editing, selected } = useEditorRoute();
   const behindSettings = useDeepLink() !== null;
@@ -212,6 +214,8 @@ export function Widgets() {
               </div>
             ),
         )}
+
+        <h1 className="sr-only">{t('app.tab_name')}</h1>
       </main>
 
       <Suspense fallback={null}>

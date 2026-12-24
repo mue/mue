@@ -27,9 +27,9 @@ export function Message() {
   }
 
   return (
-    <h2
+    <div
       data-part="text"
-      className="message m-0 [unicode-bidi:plaintext] cursor-default select-none"
+      className="message font-bold [unicode-bidi:plaintext] cursor-default select-none"
       style={{ fontSize: `${zoom / 100}em` }}
     >
       {text.split('\\n').map((line) => (
@@ -38,6 +38,6 @@ export function Message() {
           <br />
         </span>
       ))}
-    </h2>
+    </div>
   );
 }

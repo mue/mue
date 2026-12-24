@@ -15,6 +15,8 @@ const rowAction =
 
 type RowProps = {
   todo: Todo;
+  number: number;
+  total: number;
   onToggle: () => void;
   onEdit: (value: string) => void;
   onRemove: () => void;
@@ -66,6 +68,8 @@ function Checkbox({
 
 function TodoRow({
   todo,
+  number,
+  total,
   onToggle,
   onEdit,
   onRemove,
@@ -98,7 +102,7 @@ function TodoRow({
       />
 
       <GrowingTextarea
-        aria-label={t('todo.settings.title')}
+        aria-label={t('todo.widget.item', { number, total })}
         className={cn(
           'min-w-0 flex-1 resize-none [unicode-bidi:plaintext] border-0 bg-transparent px-1 py-1.5 text-[14px] leading-5 line-through transition-[color,text-decoration-color] duration-300 ease-out motion-reduce:transition-none',
           todo.done
@@ -112,7 +116,12 @@ function TodoRow({
         minRows={1}
       />
 
-      <GlassAction label={t('common.actions.remove')} className={rowAction} onClick={onRemove}>
+      <GlassAction
+        label={t('common.actions.remove')}
+        aria-label={t('todo.widget.remove_item', { item: todo.value })}
+        className={rowAction}
+        onClick={onRemove}
+      >
         <Trash2Icon />
       </GlassAction>
 
@@ -140,7 +149,7 @@ export function ActiveRow(props: RowProps) {
         <button
           type="button"
           {...handle}
-          aria-label={t('todo.widget.reorder')}
+          aria-label={t('todo.widget.reorder_item', { item: props.todo.value })}
           data-part="item"
           className={cn(
             'todo-drag-handle grid h-8 w-6 shrink-0 cursor-grab touch-none place-items-center rounded-(--radius-control) border-0 bg-transparent p-0 text-[16px] text-glass-muted focus-visible:ring-2 focus-visible:ring-glass-foreground active:cursor-grabbing',

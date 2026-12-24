@@ -251,7 +251,9 @@
       "location": "Location",
       "menu": {
         "map": "View on map",
-        "next": "Next photo"
+        "next": "Next photo",
+        "pause": "Pause video",
+        "play": "Play video"
       },
       "no_images": {
         "button": "Add images",
@@ -1550,9 +1552,12 @@
       "clear_completed": "Clear completed",
       "done": "Done",
       "empty": "No todos",
+      "item": "Todo {number} of {total}",
       "remaining_one": "{count} left",
       "remaining_other": "{count} left",
-      "reorder": "Reorder"
+      "remove_item": "Remove {item}",
+      "reorder": "Reorder",
+      "reorder_item": "Reorder {item}"
     }
   },
   "weather": {
@@ -1598,9 +1603,21 @@
     "widget": {
       "feels_like": "Feels like {amount}",
       "fetch_error": "Weather unavailable",
+      "high": "High",
+      "low": "Low",
       "not_found": "Not found",
       "sentence": "{description}, {temperature} with a high of {high} today",
-      "sentence_short": "{temperature} with a high of {high} today"
+      "sentence_short": "{temperature} with a high of {high} today",
+      "wind_from": {
+        "east": "From the east",
+        "north": "From the north",
+        "north_east": "From the north-east",
+        "north_west": "From the north-west",
+        "south": "From the south",
+        "south_east": "From the south-east",
+        "south_west": "From the south-west",
+        "west": "From the west"
+      }
     }
   },
   "welcome": {

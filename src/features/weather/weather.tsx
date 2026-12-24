@@ -171,11 +171,13 @@ function WeatherWidget({ preview = false }: { preview?: boolean }) {
             <span className="flex gap-2 whitespace-nowrap tabular-nums">
               <span className="flex items-center gap-0.5">
                 <ArrowUpIcon className="size-3.5" />
+                <span className="sr-only">{t('weather.widget.high')}</span>
                 {short(weather.temp_max)}
               </span>
 
               <span className="flex items-center gap-0.5">
                 <ArrowDownIcon className="size-3.5" />
+                <span className="sr-only">{t('weather.widget.low')}</span>
                 {short(weather.temp_min)}
               </span>
             </span>

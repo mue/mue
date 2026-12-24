@@ -167,7 +167,7 @@ Imgur answers some countries with a picture saying it isn't available, which loo
 
 ### Textures, time of day and videos
 
-`TextureLayer` draws `background.texture` above the effects, so blur leaves it alone. `background.moving` makes gradients drift, at `background.movingSpeed`, unless animations are off or motion is reduced. Photo packs can hold videos, which skip the image proxy.
+`TextureLayer` draws `background.texture` above the effects, so blur leaves it alone. `background.moving` makes gradients drift, at `background.movingSpeed`, unless animations are off or motion is reduced. Photo packs can hold videos, which skip the image proxy. Videos start paused when animations are off or motion is reduced (`media/use-video-paused.ts`), and the page menu pauses and plays them.
 
 `background.match` picks photos for the part of the day (`utils/day-part.ts`) or for light and dark (`shadeOf(app)`): from a folder for own photos (`dayFolders`, `themeFolders`), from an installed pack for photo packs (`dayPacks`, `themePacks`). `api/photo-slots.ts` holds all of it. A slot that is empty or has nothing to show means every photo. The background remembers what it was chosen for (`chosenFor` in `state:background:current`), and counts as due when that no longer matches; an open tab follows a theme change straight away. A favourite, a waiting pack and a photo chosen by hand still win.
 

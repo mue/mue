@@ -55,8 +55,12 @@ function TodoCard() {
     });
   };
 
+  const rows = [...active, ...shown];
+
   const rowProps = (item: Item) => ({
     todo: item,
+    number: rows.indexOf(item) + 1,
+    total: rows.length,
     onToggle: () => toggle(item),
     onEdit: (value: string) => change(item.id, { value }),
     onRemove: () => remove(item.id),

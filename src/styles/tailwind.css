@@ -92,7 +92,7 @@
   --glass: rgb(0 0 0 / 70%);
   --glass-tint: #000000;
   --glass-ink: #ffffff;
-  --glass-ink-muted: #a0a0a0;
+  --glass-ink-muted: #bdbdbd;
   --glass-ink-soft: #e7e7e7;
   --glass-edge: #484848;
   --glass-foreground: var(--glass-ink);

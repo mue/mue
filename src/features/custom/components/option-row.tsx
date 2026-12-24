@@ -125,6 +125,7 @@ function Control({ option, value, onChange }: Props) {
     case 'date':
       return (
         <DatePicker
+          label={label}
           value={parseDate(String(value ?? '')) ?? undefined}
           onChange={(date) => onChange(formatDate(date))}
         />

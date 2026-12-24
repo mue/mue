@@ -247,3 +247,16 @@ test.describe('on a phone', () => {
     await expectAccessible(page, 'body', OVER_A_PHOTO);
   });
 });
+
+test('reads out the analogue clock and the name of an icon', async ({ page }) => {
+  await openWith(page, {
+    ...ready,
+    time: 'true',
+    timeType: 'analogue',
+    quicklinksenabled: 'true',
+    quicklinks: JSON.stringify([{ name: 'Example', url: 'https://example.com', key: '1' }]),
+  });
+
+  await expect(page.getByRole('img', { name: /^\d{1,2}:\d{2}/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Example', exact: true })).toBeVisible();
+});

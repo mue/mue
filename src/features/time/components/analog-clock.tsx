@@ -1,6 +1,9 @@
 import { cn } from 'cn';
 
+import { useNumberLocale } from '@/hooks/use-number-locale';
 import { useSetting, useZoom } from '@/lib/settings';
+
+import { clockParts, clockText } from '@/features/time/format';
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
 
@@ -35,6 +38,8 @@ function Hand({ turn, length, width, tail = 0, className }: HandProps) {
 }
 
 export function AnalogClock({ now }: { now: Date }) {
+  const locale = useNumberLocale();
+  const timeformat = useSetting('time.format');
   const zoom = useZoom('time.zoom');
   const round = useSetting('time.round');
   const marks = useSetting('time.marks');
@@ -43,6 +48,9 @@ export function AnalogClock({ now }: { now: Date }) {
   const secondHand = useSetting('time.secondHand');
 
   const { hour, minute } = HANDS[hands];
+
+  const parts = clockParts(now, { timeformat, zero: false, seconds: false, locale });
+  const label = `${clockText(parts)} ${parts.ampm}`.trim();
 
   const seconds = now.getSeconds() / 60;
   const minutes = (now.getMinutes() + seconds) / 60;
@@ -54,6 +62,8 @@ export function AnalogClock({ now }: { now: Date }) {
 
   return (
     <div
+      role="img"
+      aria-label={label}
       data-part="face"
       className={cn(
         'analogclock clock-container glass animate-in p-3 text-glass-foreground fade-in select-none [animation-duration:1s]',

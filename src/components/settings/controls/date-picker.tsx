@@ -9,6 +9,7 @@ import { Hint } from '@/components/ui/hint';
 import { useLanguage, useT } from '@/lib/i18n';
 
 type Props = {
+  label: string;
   value?: Date;
   onChange?: (date: Date) => void;
   hideYear?: boolean;
@@ -33,7 +34,7 @@ function MonthButton(props: ComponentProps<'button'>) {
   );
 }
 
-export function DatePicker({ value, onChange, hideYear, className }: Props) {
+export function DatePicker({ label, value, onChange, hideYear, className }: Props) {
   const t = useT();
   const locale = useLanguage();
 
@@ -47,7 +48,7 @@ export function DatePicker({ value, onChange, hideYear, className }: Props) {
 
   const year = hideYear ? undefined : 'numeric';
   const month = format({ month: 'long', year });
-  const label = value
+  const text = value
     ? format({ day: '2-digit', month: '2-digit', year })(value)
     : t('settings.controls.select_date');
 
@@ -58,6 +59,7 @@ export function DatePicker({ value, onChange, hideYear, className }: Props) {
           <div
             role="button"
             tabIndex={0}
+            aria-label={`${label}: ${text}`}
             aria-haspopup="dialog"
             aria-expanded={open}
             onKeyDown={(event) => {
@@ -68,7 +70,7 @@ export function DatePicker({ value, onChange, hideYear, className }: Props) {
             }}
             className={menuField}
           >
-            <span className="flex-1 overflow-hidden text-ellipsis whitespace-nowrap">{label}</span>
+            <span className="flex-1 overflow-hidden text-ellipsis whitespace-nowrap">{text}</span>
 
             <ChevronDownIcon
               className={cn(menuChevron, 'transition-transform duration-200', open && 'rotate-180')}

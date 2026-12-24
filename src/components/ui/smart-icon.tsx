@@ -24,6 +24,7 @@ function Letter({ name, size, className }: Omit<PictureProps, 'url'>) {
 
   return (
     <div
+      aria-hidden
       className={cn(base, 'flex rounded-full leading-none font-semibold uppercase', className)}
       style={{
         width: size,
@@ -48,7 +49,7 @@ function Picture({ url, name, size, className, onFail }: PictureProps & { onFail
   return (
     <img
       src={url}
-      alt={name}
+      alt=""
       className={cn(base, className)}
       style={{ width: size, height: size, objectFit: 'contain' }}
       referrerPolicy="no-referrer"
@@ -87,7 +88,7 @@ function FoundIcon({ url, name, size, className }: PictureProps) {
 export function SmartIcon({ item, size = 32, className }: Props) {
   if (item.iconType === 'emoji' && item.icon) {
     return (
-      <div className={cn(base, 'leading-none', className)} style={{ fontSize: size }}>
+      <div aria-hidden className={cn(base, 'leading-none', className)} style={{ fontSize: size }}>
         {item.icon}
       </div>
     );

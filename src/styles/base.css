@@ -13,10 +13,39 @@ body {
   outline: none;
 }
 
-a:not([class*='focus-visible:ring']):focus-visible {
+:is(a, button, [role='button'], [type='checkbox']):not(
+    [class*='focus-visible:'],
+    .glass-button,
+    .glass-button-plain
+  ):focus-visible {
   outline: 2px solid currentcolor;
   outline-offset: 3px;
+}
+
+a:not([class*='focus-visible:']):focus-visible {
   border-radius: 4px;
+}
+
+@media (forced-colors: active) {
+  .glass,
+  .glass-button,
+  [role='dialog'],
+  [role='menu'],
+  [role='listbox'],
+  [role='switch'] {
+    outline: 1px solid CanvasText;
+  }
+
+  [role='switch'],
+  [data-glide] {
+    forced-color-adjust: none;
+  }
+
+  :focus-visible:not([tabindex='-1']),
+  label:has(:focus-visible) {
+    outline: 3px solid Highlight !important;
+    outline-offset: 2px;
+  }
 }
 
 :is(#center, .page-copy) {

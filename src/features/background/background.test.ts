@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { setSetting } from '@/lib/settings';
 import { resetStorage } from '@/lib/storage/persisted';
-import { requestNewBackground } from '@/lib/ui';
+import { requestNewBackground, setVideoPaused, uiStore } from '@/lib/ui';
 
 import type { CustomBackground } from '@/features/background/api/custom-background-db';
 import Background from '@/features/background/background';
@@ -30,6 +30,9 @@ vi.mock('@/features/background/components/photo-information', () => ({ default: 
 
 const prepare = vi.mocked(prepareImage);
 
+const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue();
+const pause = vi.spyOn(HTMLMediaElement.prototype, 'pause').mockReturnValue();
+
 let root: Root;
 
 const wait = (ms = 0) => act(() => vi.advanceTimersByTimeAsync(ms));
@@ -50,6 +53,7 @@ beforeEach(async () => {
   );
 
   resetStorage();
+  uiStore.setState({ videoPaused: null });
   custom.list = [];
   prepare.mockReset();
   prepare.mockImplementation((url) => Promise.resolve(url));
@@ -150,6 +154,25 @@ describe('Background', () => {
     act(() => void second?.dispatchEvent(new Event('loadeddata')));
     await wait(1000);
     expect(layers()).toEqual([second]);
+  });
+
+  it('keeps a video still without animations until it is played', async () => {
+    custom.list = [{ id: 1, url: 'https://img/1.mp4' }];
+    setSetting('app.animations', false);
+    play.mockClear();
+    pause.mockClear();
+    await change(() => setSetting('background.type', 'custom'));
+
+    expect(document.querySelector('video')?.autoplay).toBe(false);
+    expect(pause).toHaveBeenCalled();
+    expect(play).not.toHaveBeenCalled();
+
+    await change(() => setVideoPaused(false));
+    expect(play).toHaveBeenCalled();
+
+    pause.mockClear();
+    await change(() => setVideoPaused(true));
+    expect(pause).toHaveBeenCalled();
   });
 
   it('drops the favourite when another source is picked', async () => {

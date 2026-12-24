@@ -5,6 +5,7 @@ import { useSetting } from '@/lib/settings';
 
 import { backdropOf } from '@/features/background/media/placeholder';
 import type { PhotoInfo } from '@/features/background/media/transition';
+import { useVideoPaused } from '@/features/background/media/use-video-paused';
 import type { MovingSpeed } from '@/features/background/settings';
 
 const FADE = 700;
@@ -31,6 +32,7 @@ export function BackgroundLayer({ layer, top, onSettled }: Props) {
   const muted = useSetting('background.videoMute');
   const loop = useSetting('background.videoLoop');
   const fit = useSetting('background.fit') === 'fit';
+  const paused = useVideoPaused();
 
   const moving = useSetting('background.moving');
   const speed = useSetting('background.movingSpeed');
@@ -66,10 +68,14 @@ export function BackgroundLayer({ layer, top, onSettled }: Props) {
   }, [ready, key, fade, onSettled]);
 
   useEffect(() => {
-    if (loop && video.current?.ended) {
-      video.current.play().catch(() => {});
+    const element = video.current;
+
+    if (paused) {
+      element?.pause();
+    } else if (loop || !element?.ended) {
+      element?.play().catch(() => {});
     }
-  }, [loop]);
+  }, [loop, paused]);
 
   if (layer.video) {
     return (
@@ -79,7 +85,8 @@ export function BackgroundLayer({ layer, top, onSettled }: Props) {
         src={layer.video}
         className={cn(className, whole ? 'object-contain' : 'object-cover')}
         style={backdrop}
-        autoPlay
+        autoPlay={!paused}
+        preload="auto"
         playsInline
         muted={muted}
         loop={loop}

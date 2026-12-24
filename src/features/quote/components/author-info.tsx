@@ -111,7 +111,10 @@ export function AuthorInfoLegacy({ quote, zoom = 100 }: { quote: QuoteData; zoom
 
   return (
     <div style={{ fontSize: `${1.2 * (zoom / 100)}em` }}>
-      <h1 data-part="name" className="quoteauthor inline text-[0.9em] tracking-[0.5px] select-none">
+      <span
+        data-part="name"
+        className="quoteauthor font-bold text-[0.9em] tracking-[0.5px] select-none"
+      >
         {quote.authorlink ? (
           <a
             href={quote.authorlink}
@@ -125,7 +128,7 @@ export function AuthorInfoLegacy({ quote, zoom = 100 }: { quote: QuoteData; zoom
         ) : (
           <span>{quote.author}</span>
         )}
-      </h1>
+      </span>
     </div>
   );
 }
