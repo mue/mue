@@ -385,5 +385,5 @@ test('does nothing when an empty search is submitted', async ({ page }) => {
   await page.getByRole('textbox', { name: 'Search' }).press('Enter');
   await page.waitForTimeout(300);
   await expect(page).toHaveURL(/^http:\/\/localhost/);
-  await expect(page).toHaveTitle('Mue demo: try the new tab page in your browser');
+  await expect(page).toHaveTitle('Mue Demo');
 });

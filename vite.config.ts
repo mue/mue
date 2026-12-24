@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 
-import { aliases, outsideMue } from './scripts/aliases';
+import { aliases, outsideMue } from './scripts/aliases.ts';
 
 const outDir = path.resolve(import.meta.dirname, 'dist');
 
@@ -18,7 +18,7 @@ const demoHead: Plugin = {
   transformIndexHtml: (html) => {
     return html.replace(
       '<title>New Tab</title>',
-      `<title>Mue demo: try the new tab page in your browser</title>
+      `<title>Mue Demo</title>
     <meta name="description" content="The Mue new tab page, running in a normal tab. Change the photo, clock and widgets, then add it to Chrome, Edge or Firefox if you like it." />
     <link rel="canonical" href="https://demo.muetab.com/" />`,
     );
