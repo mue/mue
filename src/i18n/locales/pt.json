@@ -48,32 +48,17 @@
       },
       "show_map": "Mostrar mapa de localização nas informações da foto, se disponível",
       "source": {
-        "add_background": "Adicionar plano de fundo",
-        "add_colour": "Adicionar cor",
         "add_url": "Adicione URL",
-        "api": {
-          "title": "API de Planos de fundo"
-        },
         "custom": {
           "description": "Selecione imagens do seu computador",
           "title": "Imagens personalizadas"
         },
-        "custom_background": "Plano de fundo personalizado",
-        "disabled": "Desativado",
         "drop_to_upload": "Solte para carregar",
         "formats": "Formatos disponíveis: {lista}",
         "loop_video": "Vídeo em loop",
         "mute_video": "mutar vídeo",
         "photo_api": {
           "name": "Nome"
-        },
-        "quality": {
-          "options": {
-            "datasaver": "Economizar dados",
-            "high": "Alta qualidade",
-            "normal": "qualidade normal"
-          },
-          "title": "Qualidade"
         },
         "remove": "Remover imagem",
         "select": "Ou selecione",
@@ -118,7 +103,6 @@
       "add": "Adicionar",
       "cancel": "Cancelar",
       "close": "Fechar",
-      "confirm": "Confirmar",
       "edit": "Editar",
       "export": "Exportar",
       "import": "Importar",
@@ -305,7 +289,6 @@
       "appearance": {
         "title": "Aparência"
       },
-      "description": "Configurações adicionais para exibição e funções de ligações rápidas",
       "empty": "Sem links rápidos",
       "links": "Ligações",
       "open_new": "Abrir em nova guia",
@@ -317,10 +300,8 @@
         "title": "Estilo"
       },
       "styling": {
-        "description": "Personalizar a aparência de Ligações Rápidas",
-        "title": "Estilo de Ligações Rápidas"
+        "description": "Personalizar a aparência de Ligações Rápidas"
       },
-      "text_only": "Mostrar apenas texto",
       "title": "Ligações Rápidas",
       "tooltip": "Dica de ferramenta"
     },
@@ -405,7 +386,6 @@
         },
         "no_update": "Nenhuma atualização disponível",
         "offline_mode": "Não é possível verificar por atualizações no modo offline",
-        "title": "Versão",
         "update_available": "Atualização disponível"
       }
     },
@@ -438,7 +418,6 @@
     "appearance": {
       "accessibility": {
         "animations": "Animações",
-        "milliseconds": "milissegundos",
         "text_shadow": {
           "options": {
             "new": "Novo",
@@ -473,15 +452,9 @@
       "title": "Aparência"
     },
     "changelog": {
-      "by": "Por {author}",
       "title": "Registo de alterações"
     },
-    "controls": {
-      "additional_settings": "Configurações adicionais",
-      "enabled": "Ativado"
-    },
     "header": {
-      "more_info": "Mais informações",
       "preview": "Pré-visualizar",
       "report_issue": "Relatório De Problema"
     },
@@ -491,11 +464,7 @@
       }
     },
     "language": {
-      "quote": "Idioma das citações",
       "title": "Idioma"
-    },
-    "reminder": {
-      "title": "AVISO"
     }
   },
   "setups": {
@@ -528,7 +497,6 @@
   "time": {
     "settings": {
       "analogue": {
-        "description": "Alterar a aparência do relógio analógico",
         "round_clock": "Fundo arredondado",
         "second_hand": "Ponteiro dos segundos",
         "title": "Analógico"

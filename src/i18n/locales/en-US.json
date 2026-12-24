@@ -26,17 +26,8 @@
         "refresh_photos": "Refresh Photos"
       },
       "source": {
-        "add_colour": "Add color",
         "custom": {
           "title": "Custom Images"
-        },
-        "delete_selected": "Delete {count} Selected",
-        "quality": {
-          "options": {
-            "datasaver": "Data Saver",
-            "high": "High Quality",
-            "normal": "Normal Quality"
-          }
         },
         "remove": "Remove Image",
         "select": "Or Select",
@@ -47,9 +38,6 @@
             "size_large": "File Size (Largest)",
             "size_small": "File Size (Smallest)"
           }
-        },
-        "storage": {
-          "title": "Storage Information"
         },
         "tag": {
           "folder_name": "Folder Name",
@@ -150,11 +138,9 @@
           "title": "Bookmark Sync"
         },
         "button": "Sync Bookmarks",
-        "enable": "Enable Bookmark Sync",
         "manual": {
           "title": "Manual Sync"
         },
-        "sync_now": "Sync Now",
         "title": "Bookmark Sync"
       },
       "display": {
@@ -166,20 +152,7 @@
         "rows": "Grid Rows"
       },
       "grouping": {
-        "description": "Organize quick links into groups",
-        "enable": "Enable Grouping",
-        "manage": "Manage Groups",
-        "none": "No Group"
-      },
-      "icon_settings": {
-        "allow_uploads": "Allow Custom Icon Uploads",
-        "description": "Configure icon behavior and fallbacks",
-        "primary_source": "Primary Icon Source",
-        "title": "Icon Settings",
-        "upload": "Upload Icon"
-      },
-      "layout": {
-        "description": "Configure grid layout and organization"
+        "description": "Organize quick links into groups"
       },
       "layout_mode": {
         "title": "Layout Mode"
@@ -194,8 +167,7 @@
         }
       },
       "styling": {
-        "description": "Customise Quick Links appearance",
-        "title": "Quick Links Styling"
+        "description": "Customise Quick Links appearance"
       },
       "title": "Quick Links"
     },
@@ -275,14 +247,10 @@
       "title": "Change Log"
     },
     "controls": {
-      "additional_settings": "Additional Settings",
       "select_date": "Select Date"
     },
     "header": {
       "report_issue": "Report Issue"
-    },
-    "reminder": {
-      "title": "NOTICE"
     }
   },
   "share": {

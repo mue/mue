@@ -36,26 +36,11 @@
       },
       "show_map": "Mostrar el mapa de la ubicación en la información de la foto si está disponible",
       "source": {
-        "add_background": "Añadir fondo",
-        "add_colour": "Añadir color",
         "add_url": "Añadir URL",
-        "api": {
-          "title": "API de fondos"
-        },
-        "custom_background": "Fondo personalizado",
-        "disabled": "Desactivado",
         "loop_video": "Vídeo en bucle",
         "mute_video": "Silenciar video",
         "photo_api": {
           "name": "Nombre"
-        },
-        "quality": {
-          "options": {
-            "datasaver": "Ahorro de datos",
-            "high": "Calidad alta",
-            "normal": "Calidad normal"
-          },
-          "title": "Calidad"
         },
         "sort": {
           "options": {
@@ -252,10 +237,6 @@
       },
       "links": "Enlaces",
       "open_new": "Abrir en una nueva pestaña",
-      "styling": {
-        "title": "Quick Links Styling"
-      },
-      "text_only": "Mostrar solo texto",
       "title": "Enlaces rápidos",
       "tooltip": "Descripción emergente"
     },
@@ -323,7 +304,6 @@
         },
         "no_update": "No hay actualizaciones disponibles",
         "offline_mode": "No se puede comprobar la actualización en modo sin conexión",
-        "title": "Versión",
         "update_available": "Actualización disponible"
       }
     },
@@ -352,7 +332,6 @@
     "appearance": {
       "accessibility": {
         "animations": "Animaciones",
-        "milliseconds": "milisegundos",
         "title": "Accesibilidad",
         "toast_duration": "Duración de la notificación",
         "widget_zoom": "Zoom del widget"
@@ -371,11 +350,7 @@
       "title": "Apariencia"
     },
     "changelog": {
-      "by": "Por {author}",
       "title": "Registro de cambios"
-    },
-    "controls": {
-      "enabled": "Activado"
     },
     "header": {
       "preview": "Vista previa"
@@ -386,11 +361,7 @@
       }
     },
     "language": {
-      "quote": "Idioma de las citaciones",
       "title": "Idioma"
-    },
-    "reminder": {
-      "title": "AVISO"
     }
   },
   "setups": {

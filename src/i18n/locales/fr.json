@@ -43,32 +43,17 @@
       },
       "show_map": "Afficher la carte de localisation sur les informations de la photo si disponible",
       "source": {
-        "add_background": "Ajouter un fond d'écran",
-        "add_colour": "Ajouter une couleur",
         "add_url": "Ajouter une URL",
-        "api": {
-          "title": "API de fond d'écran"
-        },
         "custom": {
           "description": "Sélectionnez des images depuis votre ordinateur local",
           "title": "Images personnalisées"
         },
-        "custom_background": "Fond d'écran personnalisé",
-        "disabled": "Désactivé",
         "drop_to_upload": "Déposez pour télécharger",
         "formats": "Formats disponibles : {list}",
         "loop_video": "Vidéo en boucle",
         "mute_video": "Muet",
         "photo_api": {
           "name": "Nom"
-        },
-        "quality": {
-          "options": {
-            "datasaver": "Économiseur de données",
-            "high": "Haute qualité",
-            "normal": "Qualité normale"
-          },
-          "title": "Qualité"
         },
         "remove": "Supprimer l'image",
         "select": "Ou sélectionnez",
@@ -110,7 +95,6 @@
       "add": "Ajouter",
       "cancel": "Annuler",
       "close": "Fermer",
-      "confirm": "Confirmer",
       "edit": "Éditer",
       "export": "Exporter",
       "import": "Importer",
@@ -291,7 +275,6 @@
       "appearance": {
         "title": "Apparence"
       },
-      "description": "Paramètres supplémentaires pour l'affichage et les fonctions des liens rapides",
       "empty": "Aucun lien rapide",
       "links": "Liens",
       "open_new": "Ouvrir dans un nouvel onglet",
@@ -303,10 +286,8 @@
         }
       },
       "styling": {
-        "description": "Personnaliser l'apparence des liens rapides",
-        "title": "Style"
+        "description": "Personnaliser l'apparence des liens rapides"
       },
-      "text_only": "Afficher uniquement le texte",
       "title": "Liens rapides",
       "tooltip": "Info-bulle"
     },
@@ -427,7 +408,6 @@
     },
     "appearance": {
       "accessibility": {
-        "milliseconds": "millisecondes",
         "text_shadow": {
           "options": {
             "new": "Nouveau",
@@ -462,15 +442,9 @@
       "title": "Apparence"
     },
     "changelog": {
-      "by": "Par {author}",
       "title": "Journal des modifications"
     },
-    "controls": {
-      "additional_settings": "Paramètres additionnels",
-      "enabled": "Activé"
-    },
     "header": {
-      "more_info": "Plus d'informations",
       "preview": "Aperçu",
       "report_issue": "Signaler un problème"
     },
@@ -480,11 +454,7 @@
       }
     },
     "language": {
-      "quote": "Langue des citations",
       "title": "Langue"
-    },
-    "reminder": {
-      "title": "AVIS"
     }
   },
   "setups": {
@@ -529,7 +499,6 @@
   "time": {
     "settings": {
       "analogue": {
-        "description": "Modifier l'apparence de l'horloge analogique",
         "round_clock": "Fond arrondi",
         "second_hand": "Aiguille des secondes",
         "title": "Analogique"

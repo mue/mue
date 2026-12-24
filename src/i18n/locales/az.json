@@ -48,33 +48,17 @@
       },
       "show_map": "Mövcud olduqda foto məlumatında yer xəritəsini göstər",
       "source": {
-        "add_background": "Fon əlavə et",
-        "add_colour": "Rəng əlavə et",
         "add_url": "URL əlavə et",
-        "api": {
-          "title": "Fon API"
-        },
         "custom": {
           "description": "Kompüterinizdən şəkillər seçin",
           "title": "Xüsusi Şəkillər"
         },
-        "custom_background": "Xüsusi fon",
-        "disabled": "Deaktiv",
         "drop_to_upload": "Yükləmək üçün atın",
         "formats": "Mövcud formatlar: {list}",
         "loop_video": "Videonu dövr et",
         "mute_video": "Videonu səssizləşdir",
         "photo_api": {
           "name": "Ad"
-        },
-        "quality": {
-          "options": {
-            "datasaver": "Data Qənaəti",
-            "high": "Yüksək Keyfiyyət",
-            "normal": "Normal Keyfiyyət",
-            "original": "Orijinal"
-          },
-          "title": "Keyfiyyət"
         },
         "remove": "Şəkli Sil",
         "select": "Yaxud Seçin",
@@ -119,7 +103,6 @@
       "add": "Əlavə et",
       "cancel": "Ləğv et",
       "close": "Bağla",
-      "confirm": "Təsdiq et",
       "edit": "Redaktə et",
       "export": "İxrac et",
       "import": "İdxal et",
@@ -315,7 +298,6 @@
       "appearance": {
         "title": "Görünüş"
       },
-      "description": "Tez keçidlərin görünüşü və funksiyaları üçün əlavə parametrlər",
       "empty": "Tez keçid yoxdur",
       "grid": {
         "auto": "Avto"
@@ -330,10 +312,8 @@
         "title": "Üslub"
       },
       "styling": {
-        "description": "Tez keçidlərin görünüşünü fərdiləşdirin",
-        "title": "Üslublaşdırma"
+        "description": "Tez keçidlərin görünüşünü fərdiləşdirin"
       },
-      "text_only": "Yalnız mətn göstər",
       "title": "Tez Keçidlər",
       "tooltip": "İpucu"
     },
@@ -423,7 +403,6 @@
         },
         "no_update": "Yeniləmə mövcud deyil",
         "offline_mode": "Oflayn rejimdə yeniləməni yoxlamaq mümkün deyil",
-        "title": "Versiya",
         "update_available": "Yeniləmə mövcuddur"
       }
     },
@@ -460,7 +439,6 @@
     "appearance": {
       "accessibility": {
         "animations": "Animasiyalar",
-        "milliseconds": "millisaniyə",
         "text_shadow": {
           "options": {
             "new": "Yeni",
@@ -496,15 +474,9 @@
       "title": "Görünüş"
     },
     "changelog": {
-      "by": "{author} tərəfindən",
       "title": "Dəyişikliklər Siyahısı"
     },
-    "controls": {
-      "additional_settings": "Əlavə Parametrlər",
-      "enabled": "Aktivdir"
-    },
     "header": {
-      "more_info": "Daha çox məlumat",
       "preview": "Önizləmə",
       "report_issue": "Problemi Bildir"
     },
@@ -514,11 +486,7 @@
       }
     },
     "language": {
-      "quote": "Sitat dili",
       "title": "Dil"
-    },
-    "reminder": {
-      "title": "XƏBƏRDARLIQ"
     }
   },
   "setups": {
@@ -563,7 +531,6 @@
   "time": {
     "settings": {
       "analogue": {
-        "description": "Analoq saatın görünüşünü dəyişdirin",
         "round_clock": "Dairəvi fon",
         "second_hand": "Saniyə əqrəbi",
         "title": "Analoq"

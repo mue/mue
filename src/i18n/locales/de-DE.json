@@ -47,30 +47,15 @@
       },
       "show_map": "Standortkarte auf dem Foto anzeigen, falls verfügbar",
       "source": {
-        "add_background": "Hintergrund hinzufügen",
-        "add_colour": "Farbe hinzufügen",
         "add_url": "URL hinzufügen",
-        "api": {
-          "title": "Hintergrund API"
-        },
         "custom": {
           "description": "Wählen Sie Bilder von Ihrem lokalen Computer",
           "title": "Eigene Bilder"
         },
-        "custom_background": "Benutzerdefinierter Hintergrund",
-        "disabled": "Deaktiviert",
         "drop_to_upload": "Zum Hochladen ablegen",
         "formats": "Verfügbare Formate: {list}",
         "loop_video": "Video schleife",
         "mute_video": "Video stumm",
-        "quality": {
-          "options": {
-            "datasaver": "Datensparer",
-            "high": "Hohe Qualität",
-            "normal": "Normale Qualität"
-          },
-          "title": "Qualität"
-        },
         "remove": "Bild entfernen",
         "select": "Auswählen",
         "sort": {
@@ -111,7 +96,6 @@
       "add": "Hinzufügen",
       "cancel": "Abbrechen",
       "close": "Schließen",
-      "confirm": "Bestätigen",
       "edit": "Bearbeiten",
       "export": "Exportieren",
       "import": "Importieren",
@@ -280,7 +264,6 @@
       "appearance": {
         "title": "Erscheinungsbild"
       },
-      "description": "Zusätzliche Einstellungen für die Anzeige von Schnellzugriffen und Funktionen",
       "empty": "Keine Schnellzugriffe",
       "open_new": "In neuen Tab öffnen",
       "style": {
@@ -291,10 +274,8 @@
         "title": "Stil"
       },
       "styling": {
-        "description": "Aussehen der Schnellzugriffe anpassen",
-        "title": "Schnellzugriff Stile"
+        "description": "Aussehen der Schnellzugriffe anpassen"
       },
-      "text_only": "Nur Text anzeigen",
       "title": "Schnellzugriff",
       "tooltip": "Kurzinfo"
     },
@@ -414,7 +395,6 @@
     "appearance": {
       "accessibility": {
         "animations": "Animationen",
-        "milliseconds": "ms",
         "text_shadow": {
           "options": {
             "new": "Neu",
@@ -449,15 +429,9 @@
       "title": "Erscheinungsbild"
     },
     "changelog": {
-      "by": "Von {author}",
       "title": "Änderungen"
     },
-    "controls": {
-      "additional_settings": "Zusätzliche Einstellungen",
-      "enabled": "Aktivieren"
-    },
     "header": {
-      "more_info": "Mehr Information",
       "preview": "Vorschau",
       "report_issue": "Fehler Melden"
     },
@@ -467,11 +441,7 @@
       }
     },
     "language": {
-      "quote": "Zitat-Sprache",
       "title": "Sprache"
-    },
-    "reminder": {
-      "title": "HINWEIS"
     }
   },
   "setups": {
@@ -506,7 +476,6 @@
   "time": {
     "settings": {
       "analogue": {
-        "description": "Ändern Sie das Aussehen der Analoguhr",
         "round_clock": "Gerundeter Hintergrund",
         "second_hand": "Sekundenzeiger",
         "title": "Analog"

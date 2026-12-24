@@ -48,33 +48,17 @@
       },
       "show_map": "Mövcuddursa, foto məlumatında yerləşmə xəritəsini göstərin",
       "source": {
-        "add_background": "Arxa fon əlavə et",
-        "add_colour": "Rəng əlavə et",
         "add_url": "URL əlavə et",
-        "api": {
-          "title": "Arxa fon API-si"
-        },
         "custom": {
           "description": "Yerel kompüterinizdən şəkilləri seçin",
           "title": "Xüsusi Şəkillər"
         },
-        "custom_background": "Xüsusi arxa fon",
-        "disabled": "Deaktivdir",
         "drop_to_upload": "Yükləmək üçün buraxın",
         "formats": "Mövcud formatlar: {list}",
         "loop_video": "Videonu dövr et",
         "mute_video": "Videonu səssiz et",
         "photo_api": {
           "name": "Ad"
-        },
-        "quality": {
-          "options": {
-            "datasaver": "Data Yaddaşı",
-            "high": "Yüksək Keyfiyyət",
-            "normal": "Normal Keyfiyyət",
-            "original": "Orijinal"
-          },
-          "title": "Keyfiyyət"
         },
         "remove": "Şəkili Sil",
         "select": "Yaxud Seçin",
@@ -119,7 +103,6 @@
       "add": "Əlavə et",
       "cancel": "Ləğv et",
       "close": "Bağla",
-      "confirm": "Təsdiqlə",
       "edit": "Redaktə et",
       "export": "İxrac et",
       "import": "İdxal et",
@@ -315,7 +298,6 @@
       "appearance": {
         "title": "Görünüş"
       },
-      "description": "Sürətli linklərin görüntüsü və funksiyaları üçün əlavə parametrlər",
       "empty": "Sürətli link yoxdur",
       "grid": {
         "auto": "Avtomatik"
@@ -330,10 +312,8 @@
         "title": "Üslub"
       },
       "styling": {
-        "description": "Sürətli Linklərin görünüşünü fərdiləşdirin",
-        "title": "Stil"
+        "description": "Sürətli Linklərin görünüşünü fərdiləşdirin"
       },
-      "text_only": "Yalnız mətn göstər",
       "title": "Sürətli Linklər",
       "tooltip": "İpucu"
     },
@@ -420,7 +400,6 @@
         },
         "no_update": "Yeniləmə mövcud deyil",
         "offline_mode": "Offline rejimdə yeniləmə yoxlanıla bilməz",
-        "title": "Versiya",
         "update_available": "Yeniləmə mövcuddur"
       }
     },
@@ -457,7 +436,6 @@
     "appearance": {
       "accessibility": {
         "animations": "Animasiyalar",
-        "milliseconds": "millisaniyə",
         "text_shadow": {
           "options": {
             "new": "Yeni",
@@ -493,15 +471,9 @@
       "title": "Görünüş"
     },
     "changelog": {
-      "by": "{author} tərəfindən",
       "title": "Dəyişikliklər Siyahısı"
     },
-    "controls": {
-      "additional_settings": "Əlavə Parametrlər",
-      "enabled": "Aktivdir"
-    },
     "header": {
-      "more_info": "Daha çox məlumat",
       "preview": "Ön Baxış",
       "report_issue": "Problemi Bildir"
     },
@@ -511,11 +483,7 @@
       }
     },
     "language": {
-      "quote": "Sitat dili",
       "title": "Dil"
-    },
-    "reminder": {
-      "title": "XƏBƏRDARLIQ"
     }
   },
   "setups": {
@@ -557,7 +525,6 @@
   "time": {
     "settings": {
       "analogue": {
-        "description": "Analoq saatın görünüşünü dəyişdirin",
         "round_clock": "Dairəvi fon",
         "second_hand": "Saniyə əqrəbi",
         "title": "Analoq"

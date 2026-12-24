@@ -48,33 +48,17 @@
       },
       "show_map": "Rodyti vietos žemėlapį nuotraukos informacijoje, jei įmanoma",
       "source": {
-        "add_background": "Pridėti foną",
-        "add_colour": "Pridėti spalvą",
         "add_url": "Pridėti URL",
-        "api": {
-          "title": "Fono API"
-        },
         "custom": {
           "description": "Pasirinkite paveikslėlius iš savo kompiuterio",
           "title": "Pasirinktiniai paveikslėliai"
         },
-        "custom_background": "Pasirinktinis fonas",
-        "disabled": "Išjungta",
         "drop_to_upload": "Nutempkite, kad įkeltumėte",
         "formats": "Galimi formatai: {list}",
         "loop_video": "Kartoti vaizdo įrašą",
         "mute_video": "Nutildyti vaizdo įrašą",
         "photo_api": {
           "name": "Pavadinimas"
-        },
-        "quality": {
-          "options": {
-            "datasaver": "Duomenų taupymas",
-            "high": "Aukšta kokybė",
-            "normal": "Normali kokybė",
-            "original": "Originali"
-          },
-          "title": "Kokybė"
         },
         "remove": "Pašalinti paveikslėlį",
         "select": "Arba pasirinkite",
@@ -119,7 +103,6 @@
       "add": "Pridėti",
       "cancel": "Atšaukti",
       "close": "Uždaryti",
-      "confirm": "Patvirtinti",
       "edit": "Redaguoti",
       "export": "Eksportuoti",
       "import": "Importuoti",
@@ -317,7 +300,6 @@
       "appearance": {
         "title": "Išvaizda"
       },
-      "description": "Papildomi greitųjų nuorodų rodymo ir funkcijų nustatymai",
       "empty": "Nėra greitųjų nuorodų",
       "grid": {
         "auto": "Automatiškai"
@@ -332,10 +314,8 @@
         "title": "Stilius"
       },
       "styling": {
-        "description": "Pritaikykite greitųjų nuorodų išvaizdą",
-        "title": "Stilizavimas"
+        "description": "Pritaikykite greitųjų nuorodų išvaizdą"
       },
-      "text_only": "Rodyti tik tekstą",
       "title": "Greitos nuorodos",
       "tooltip": "Paaiškinimas"
     },
@@ -425,7 +405,6 @@
         },
         "no_update": "Nėra atnaujinimų",
         "offline_mode": "Negalima patikrinti atnaujinimų autonominiame režime",
-        "title": "Versija",
         "update_available": "Yra atnaujinimas"
       }
     },
@@ -462,7 +441,6 @@
     "appearance": {
       "accessibility": {
         "animations": "Animacijos",
-        "milliseconds": "milisekundžių",
         "text_shadow": {
           "options": {
             "new": "Naujas",
@@ -498,15 +476,9 @@
       "title": "Išvaizda"
     },
     "changelog": {
-      "by": "Autorius: {author}",
       "title": "Pakeitimų žurnalas"
     },
-    "controls": {
-      "additional_settings": "Papildomi nustatymai",
-      "enabled": "Įjungta"
-    },
     "header": {
-      "more_info": "Daugiau informacijos",
       "preview": "Peržiūra",
       "report_issue": "Pranešti apie problemą"
     },
@@ -516,11 +488,7 @@
       }
     },
     "language": {
-      "quote": "Citatų kalba",
       "title": "Kalba"
-    },
-    "reminder": {
-      "title": "PASTABA"
     }
   },
   "setups": {
@@ -565,7 +533,6 @@
   "time": {
     "settings": {
       "analogue": {
-        "description": "Keisti analoginio laikrodžio išvaizdą",
         "round_clock": "Apvalus fonas",
         "second_hand": "Sekundžių rodyklė",
         "title": "Analoginis"

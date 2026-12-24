@@ -48,33 +48,17 @@
       },
       "show_map": "Näita asukoha kaarti foto teabes, kui saadaval",
       "source": {
-        "add_background": "Lisa taust",
-        "add_colour": "Lisa värv",
         "add_url": "Lisa URL",
-        "api": {
-          "title": "Tausta API"
-        },
         "custom": {
           "description": "Vali pildid oma arvutist",
           "title": "Kohandatud pildid"
         },
-        "custom_background": "Kohandatud taust",
-        "disabled": "Keelatud",
         "drop_to_upload": "Lohista üleslaadimiseks",
         "formats": "Saadaolevad formaadid: {list}",
         "loop_video": "Korda videot",
         "mute_video": "Vaigista video",
         "photo_api": {
           "name": "Nimi"
-        },
-        "quality": {
-          "options": {
-            "datasaver": "Andmesäästja",
-            "high": "Kõrge kvaliteet",
-            "normal": "Tavaline kvaliteet",
-            "original": "Originaal"
-          },
-          "title": "Kvaliteet"
         },
         "remove": "Eemalda pilt",
         "select": "Või vali",
@@ -119,7 +103,6 @@
       "add": "Lisa",
       "cancel": "Tühista",
       "close": "Sulge",
-      "confirm": "Kinnita",
       "edit": "Muuda",
       "export": "Ekspordi",
       "import": "Impordi",
@@ -316,7 +299,6 @@
       "appearance": {
         "title": "Välimus"
       },
-      "description": "Lisaseaded kiirlinkide kuvamiseks ja funktsioonideks",
       "empty": "Kiirlinke pole",
       "grid": {
         "auto": "Automaatne"
@@ -331,10 +313,8 @@
         "title": "Stiil"
       },
       "styling": {
-        "description": "Kohanda kiirlinkide välimust",
-        "title": "Kujundus"
+        "description": "Kohanda kiirlinkide välimust"
       },
-      "text_only": "Näita ainult teksti",
       "title": "Kiirlingid",
       "tooltip": "Kohtspikker"
     },
@@ -424,7 +404,6 @@
         },
         "no_update": "Uuendusi pole saadaval",
         "offline_mode": "Võrguühenduseta režiimis ei saa uuendusi kontrollida",
-        "title": "Versioon",
         "update_available": "Uuendus on saadaval"
       }
     },
@@ -461,7 +440,6 @@
     "appearance": {
       "accessibility": {
         "animations": "Animatsioonid",
-        "milliseconds": "millisekundit",
         "text_shadow": {
           "options": {
             "new": "Uus",
@@ -497,15 +475,9 @@
       "title": "Välimus"
     },
     "changelog": {
-      "by": "Autor: {author}",
       "title": "Muudatuste logi"
     },
-    "controls": {
-      "additional_settings": "Lisaseaded",
-      "enabled": "Lubatud"
-    },
     "header": {
-      "more_info": "Lisateave",
       "preview": "Eelvaade",
       "report_issue": "Teata probleemist"
     },
@@ -515,11 +487,7 @@
       }
     },
     "language": {
-      "quote": "Tsitaadi keel",
       "title": "Keel"
-    },
-    "reminder": {
-      "title": "MÄRKUS"
     }
   },
   "setups": {
@@ -564,7 +532,6 @@
   "time": {
     "settings": {
       "analogue": {
-        "description": "Muuda analoogkella välimust",
         "round_clock": "Ümmargune taust",
         "second_hand": "Sekundiosuti",
         "title": "Analoog"

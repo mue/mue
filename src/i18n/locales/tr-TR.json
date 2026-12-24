@@ -49,33 +49,17 @@
       },
       "show_map": "Varsa fotoğraf bilgilerinde konum bilgisini göster.",
       "source": {
-        "add_background": "Arka Plan Ekle",
-        "add_colour": "Renk Ekle",
         "add_url": "URL ekle",
-        "api": {
-          "title": "Arka plan API"
-        },
         "custom": {
           "description": "Bilgisayarınızdan görseli seçin",
           "title": "Özel Arka Plan"
         },
-        "custom_background": "Özel arka plan görseli",
-        "disabled": "Kullanılamaz",
         "drop_to_upload": "Yüklemek için bırakın",
         "formats": "Kullanılabilir formatlar: {list}",
         "loop_video": "Tekrarlayan video",
         "mute_video": "Videonun sesini kapat",
         "photo_api": {
           "name": "İsim"
-        },
-        "quality": {
-          "options": {
-            "datasaver": "Veri Tasarrufu",
-            "high": "Yüksek Kalite",
-            "normal": "Normal Kalite",
-            "original": "Orjinal"
-          },
-          "title": "Kalite"
         },
         "remove": "Görseli Kaldır",
         "select": "Veya Seç",
@@ -120,7 +104,6 @@
       "add": "Ekle",
       "cancel": "İptal",
       "close": "Kapat",
-      "confirm": "Onayla",
       "edit": "Düzenleme",
       "export": "Dışarı Aktar",
       "import": "İçeri Aktar",
@@ -316,7 +299,6 @@
       "appearance": {
         "title": "Görünüm"
       },
-      "description": "Hızlı bağlantıların açılış ekranı ve işlevleri için ek ayarlarınızı belirleyin.",
       "empty": "Hızlı bağlantı yok",
       "grid": {
         "auto": "Otomatik"
@@ -331,10 +313,8 @@
         "title": "Stil"
       },
       "styling": {
-        "description": "Bağlantıların görünümünü özelleştirin.",
-        "title": "Hızlı Bağlantı Görünümü"
+        "description": "Bağlantıların görünümünü özelleştirin."
       },
-      "text_only": "Yalnızca Metni Göster",
       "title": "Hızlı Bağlantılar",
       "tooltip": "İpucu"
     },
@@ -424,7 +404,6 @@
         },
         "no_update": "En Güncel Sürümdesiniz",
         "offline_mode": "Çevrimdışı modda güncelleme kontrol edilemiyor",
-        "title": "Versiyon",
         "update_available": "Güncelleme Mevcut"
       }
     },
@@ -461,7 +440,6 @@
     "appearance": {
       "accessibility": {
         "animations": "Animasyonlar",
-        "milliseconds": "Milisaniye",
         "text_shadow": {
           "options": {
             "new": "Yeni",
@@ -497,15 +475,9 @@
       "title": "Görünüm"
     },
     "changelog": {
-      "by": "{author}",
       "title": "Değişiklik Günlüğü"
     },
-    "controls": {
-      "additional_settings": "Ek Ayarlar",
-      "enabled": "Etkinleştir"
-    },
     "header": {
-      "more_info": "Daha fazla bilgi",
       "preview": "Ön İzleme",
       "report_issue": "Hata Bildir"
     },
@@ -515,11 +487,7 @@
       }
     },
     "language": {
-      "quote": "Alıntı dili",
       "title": "Dil"
-    },
-    "reminder": {
-      "title": "BİLDİRİM"
     }
   },
   "setups": {
@@ -564,7 +532,6 @@
   "time": {
     "settings": {
       "analogue": {
-        "description": "Analog saatin nasıl görüntüleneceğini belirleyin",
         "round_clock": "Yuvarlatılmış arka plan",
         "second_hand": "Saniye ibresi",
         "title": "Analog"

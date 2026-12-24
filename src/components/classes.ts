@@ -17,9 +17,6 @@ export const cardGrid = 'grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] ga
 export const lateFade = '[animation:fadeIn_0.2s_ease-out_0.3s_backwards]';
 
 export const emptyItems = 'grid size-full place-items-center';
-export const emptyMessage =
-  'grid place-items-center gap-[5px] p-[50px] [&_button]:flex [&_button]:flex-row [&_svg]:m-[10px] [&_svg]:text-[70px]';
-
 export const emptyNewMessage =
   'flex max-w-[360px] flex-col items-center gap-1.5 text-center select-none [&>svg]:mb-2 [&>svg]:text-[32px] [&>svg]:text-muted-foreground';
 

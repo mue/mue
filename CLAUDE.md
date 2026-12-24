@@ -259,7 +259,7 @@ Pages are built from `Header`, `Group` (a titled card) and `Row` (label on the l
 - `<Row title onClick>` opens a sub-page. Prefer more rows on one page over a sub-page
 - `Tiles` for choices people judge by eye (theme, filters): each option has a `preview`, usually drawn on `<Photo />`, the current background
 - `PhotoStage` shows the current background with the user's effects at the top of a page. Put a live preview of what the page changes on it
-- `Segmented` for two to five short options, `Dropdown` for more, `Radio` for long lists
+- `Segmented` for two to five short options, `Dropdown` for more
 - Controls take a `label` for screen readers and show no label of their own; in dialogs wrap them in `Field`
 - Content lines up with the title: `pageScroll` on the scrolling area, and `ps-4` around Discover's frame because muetab.com adds 16px itself. Tabs for a whole page use `pageTabs` and sit straight under the title bar, which then drops its own line
 - Draw a line only between rows of a list, or where scrolling content passes under something fixed. Spacing separates everything else
@@ -276,7 +276,7 @@ One i18next instance. English (`en-GB.json`) is bundled and is the fallback for 
 
 - `useT()` in components, `t()` everywhere else; `useLanguage()` for the current code
 - Keys are grouped by feature: `<feature>.widget.*` for the new tab, `<feature>.settings.*` for its settings section, `settings.*` for settings-only sections (appearance, advanced, about...), `app.*` for the shell, `common.*` for shared words, `toasts.*`. Achievements live under `stats.achievements.<id>`
-- A setting row is `{ title, description }`; dropdown and radio choices go under `options`
+- A setting row is `{ title, description }`; dropdown choices go under `options`
 - Keys are typed from `en-GB.json` (`i18next.d.ts`), so an unknown key fails the typecheck. Write keys literally, or build them from typed unions; `TranslationKey` types a key held in data
 - Placeholders are `{name}`; plurals use `_one` / `_other` keys with `t(key, { count })`
 - `changeLanguage(code)` switches language; the saved `language` setting is followed too, so imports and sync apply

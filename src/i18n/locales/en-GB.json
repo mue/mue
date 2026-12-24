@@ -132,28 +132,14 @@
       "show_another": "Show another background",
       "show_map": "Show location map on photo information if available",
       "source": {
-        "add_background": "Add background",
-        "add_colour": "Add colour",
         "add_url": "Add URL",
-        "api": {
-          "label": "API",
-          "options": {
-            "mue": "Mue",
-            "unsplash": "Unsplash"
-          },
-          "title": "Background API"
-        },
-        "collection_placeholder": "e.g. 123456, 654321",
         "custom": {
           "description": "Select images from your local computer",
           "manage": "Add, sort and remove your images",
           "title": "Custom images"
         },
-        "custom_background": "Custom background",
         "delete": "Delete",
-        "delete_selected": "Delete {count} selected",
         "deselect_all": "Deselect all",
-        "disabled": "Disabled",
         "drop_to_upload": "Drop to upload",
         "formats": "Available formats: {list}",
         "image_count_one": "{count} image",
@@ -182,15 +168,6 @@
         "photo_count_one": "{count} photo",
         "photo_count_other": "{count} photos",
         "protect_images": "Protect images",
-        "quality": {
-          "options": {
-            "datasaver": "Data saver",
-            "high": "High quality",
-            "normal": "Normal quality",
-            "original": "Original"
-          },
-          "title": "Quality"
-        },
         "remove": "Remove image",
         "select": "Or select",
         "select_all": "Select all",
@@ -206,11 +183,6 @@
             "size_large": "File size (largest)",
             "size_small": "File size (smallest)"
           }
-        },
-        "storage": {
-          "current": "Current usage: {used} of {total} ({percent}%)",
-          "description": "Mue uses browser storage to save your custom images. The current limit is approximately 4.85MB for all settings and images combined.",
-          "title": "Storage information"
         },
         "tag": {
           "description": "Add {count} images to a folder (optional)",
@@ -278,7 +250,6 @@
       "add": "Add",
       "cancel": "Cancel",
       "close": "Close",
-      "confirm": "Confirm",
       "continue": "Continue",
       "default": "Default",
       "delete": "Delete",
@@ -458,7 +429,6 @@
   "date": {
     "settings": {
       "day_of_week": "Day of week",
-      "display": {},
       "format": "Format",
       "ordinal": "Ordinal suffix (1st, 2nd)",
       "pattern": {
@@ -812,7 +782,6 @@
         },
         "button": "Sync bookmarks",
         "description": "Import and sync browser bookmarks",
-        "enable": "Enable bookmark sync",
         "error": "Error: {message}",
         "manual": {
           "description": "Sync now, and bring back links you removed",
@@ -821,11 +790,9 @@
         "permission_denied": "Permission denied",
         "permission_needed": "Mue can't read your bookmarks on this device yet. Choose Sync bookmarks to allow it.",
         "success": "Synced: {imported} imported, {updated} updated, {removed} removed",
-        "sync_now": "Sync now",
         "syncing": "Syncing...",
         "title": "Bookmark sync"
       },
-      "description": "Additional settings for quick links display and functions",
       "display": {
         "description": "Configure tooltips and tab behaviour",
         "title": "Display"
@@ -845,21 +812,9 @@
       },
       "grouping": {
         "description": "Organise quick links into groups",
-        "enable": "Enable grouping",
-        "group": "Group",
-        "manage": "Manage groups",
-        "none": "No group",
         "title": "Groups"
       },
-      "icon_settings": {
-        "allow_uploads": "Allow custom icon uploads",
-        "description": "Configure icon behaviour and fallbacks",
-        "primary_source": "Primary icon source",
-        "title": "Icon settings",
-        "upload": "Upload icon"
-      },
       "layout": {
-        "description": "Configure grid layout and organisation",
         "title": "Layout"
       },
       "layout_mode": {
@@ -909,10 +864,8 @@
         "title": "Style"
       },
       "styling": {
-        "description": "Customise how quick links look",
-        "title": "Styling"
+        "description": "Customise how quick links look"
       },
-      "text_only": "Show text only",
       "title": "Quick links",
       "tooltip": "Tooltip"
     },
@@ -1054,7 +1007,6 @@
         },
         "no_update": "You're up to date",
         "offline_mode": "Updates can't be checked while offline",
-        "title": "Version",
         "update_available": "Update available"
       }
     },
@@ -1137,7 +1089,6 @@
       "accent": "Accent colour",
       "accessibility": {
         "animations": "Animations",
-        "milliseconds": "milliseconds",
         "text_shadow": {
           "options": {
             "new": "New",
@@ -1190,12 +1141,10 @@
       }
     },
     "changelog": {
-      "by": "By {author}",
       "frame_title": "Changelog",
       "title": "Changelog"
     },
     "controls": {
-      "additional_settings": "Additional settings",
       "colour": {
         "code": "{label}: colour code",
         "eyedropper": "Pick a colour from the screen",
@@ -1205,7 +1154,6 @@
         "suggested": "Suggested colours"
       },
       "edit_value": "Edit value for {title}",
-      "enabled": "Enabled",
       "next_month": "Next month",
       "previous_month": "Previous month",
       "reset": "Reset {setting}",
@@ -1216,11 +1164,8 @@
       "general": "General"
     },
     "header": {
-      "hide": "Hide",
-      "more_info": "More info",
       "preview": "Preview",
-      "report_issue": "Report issue",
-      "show": "Show"
+      "report_issue": "Report issue"
     },
     "keybinds": {
       "actions": {
@@ -1272,7 +1217,6 @@
       "no_results": "No languages found",
       "no_results_description": "Check the spelling, or add a translation for it.",
       "partial": "{percent} translated. The rest shows in English.",
-      "quote": "Quote language",
       "search_placeholder": "Search languages...",
       "starting": "Just getting started",
       "starting_description": "Most of Mue will still show in English.",
@@ -1388,10 +1332,6 @@
   },
   "stats": {
     "achievements": {
-      "727": {
-        "description": "Open 727 tabs",
-        "name": "When You See It"
-      },
       "1337": {
         "description": "Open 1337 tabs",
         "name": "MU3T4B"
@@ -1399,6 +1339,10 @@
       "21addons": {
         "description": "Install 21 add-ons",
         "name": "They installed 21 add-ons? Whaaat?"
+      },
+      "727": {
+        "description": "Open 727 tabs",
+        "name": "When You See It"
       },
       "808s": {
         "description": "Open 808 tabs",
@@ -1479,7 +1423,6 @@
   "time": {
     "settings": {
       "analogue": {
-        "description": "Change how the analogue clock looks",
         "hands": {
           "options": {
             "bold": "Bold",

@@ -316,16 +316,6 @@
   }
 }
 
-@keyframes shimmer {
-  from {
-    transform: translateX(-100%);
-  }
-
-  to {
-    transform: translateX(100%);
-  }
-}
-
 @utility hue-range {
   height: 20px;
   margin: 0;

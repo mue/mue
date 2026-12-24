@@ -32,16 +32,10 @@
         "refresh": "Vernieuw"
       },
       "source": {
-        "add_colour": "Kleur toevoegen",
-        "api": {
-          "title": "Achtergrond-api"
-        },
         "custom": {
           "description": "Selecteer afbeeldingen van je lokale bestanden",
           "title": "Aangepaste Afbeeldingen"
         },
-        "custom_background": "Aangepaste achtergrond",
-        "disabled": "Uitgeschakeld",
         "drop_to_upload": "Sleep om up te loaden",
         "formats": "Beschikbare formaten: {list}",
         "photo_api": {
@@ -75,7 +69,6 @@
   "common": {
     "actions": {
       "add": "Toevoegen",
-      "confirm": "Bevestigen",
       "edit": "Bewerk",
       "export": "Exporteren",
       "import": "Importeren",
@@ -202,7 +195,6 @@
   "quicklinks": {
     "settings": {
       "add_link": "Voeg Koppeling toe",
-      "description": "Extra Instellingen voor snelkoppeling uiterlijk en functies",
       "empty": "Geen snelkoppelingen",
       "style": {
         "options": {
@@ -212,8 +204,7 @@
         "title": "Stijl"
       },
       "styling": {
-        "description": "Bewerk het uiterlijk van snelkoppelingen",
-        "title": "Uiterlijk Van Snelkoppelingen"
+        "description": "Bewerk het uiterlijk van snelkoppelingen"
       }
     },
     "widget": {
@@ -277,9 +268,6 @@
       },
       "support": {
         "donate": "Doneer"
-      },
-      "version": {
-        "title": "Versie"
       }
     },
     "advanced": {
@@ -312,12 +300,7 @@
         "description": "Wijzig het thema van de Mue-widgets en modals"
       }
     },
-    "controls": {
-      "additional_settings": "Aanvullende Instellingen",
-      "enabled": "Ingeschakeld"
-    },
     "header": {
-      "more_info": "Meer informatie",
       "report_issue": "Rapporteer Probleem"
     },
     "keybinds": {
@@ -327,9 +310,6 @@
     },
     "language": {
       "title": "Taal"
-    },
-    "reminder": {
-      "title": "AANKONDIGING"
     }
   },
   "setups": {
@@ -353,7 +333,6 @@
   "time": {
     "settings": {
       "analogue": {
-        "description": "Verander het uiterlijk van de analoge klok",
         "round_clock": "Afgeronde achtergrond"
       },
       "digital": {

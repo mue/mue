@@ -48,8 +48,7 @@
   },
   "common": {
     "actions": {
-      "add": "增加",
-      "confirm": "確認"
+      "add": "增加"
     },
     "alt_text": {
       "location": "地點"
@@ -156,21 +155,13 @@
         "title": "設定"
       }
     },
-    "controls": {
-      "additional_settings": "附加設定",
-      "enabled": "已啟用"
-    },
     "header": {
-      "more_info": "更多資訊",
       "report_issue": "報告問題"
     },
     "keybinds": {
       "actions": {
         "search": "搜尋"
       }
-    },
-    "reminder": {
-      "title": "注意"
     }
   },
   "setups": {
@@ -182,7 +173,6 @@
   "time": {
     "settings": {
       "analogue": {
-        "description": "變更類比時鐘的外觀",
         "round_clock": "圓形背景",
         "second_hand": "秒針",
         "title": "類比"

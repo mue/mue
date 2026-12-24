@@ -52,10 +52,6 @@ export const t = ((...args: unknown[]) =>
 
 export const getLanguage = () => i18n.language;
 
-export function translationExists(key: string) {
-  return i18n.exists(key);
-}
-
 async function apply(language: string) {
   if (!i18n.hasResourceBundle(language, 'translation')) {
     const loader = loaders[fileFor(language)];

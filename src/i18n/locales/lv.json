@@ -48,33 +48,17 @@
       },
       "show_map": "Rādīt atrašanās vietas karti fotogrāfijas informācijā, ja pieejama",
       "source": {
-        "add_background": "Pievienot fonu",
-        "add_colour": "Pievienot krāsu",
         "add_url": "Pievienot URL",
-        "api": {
-          "title": "Fona API"
-        },
         "custom": {
           "description": "Izvēlieties attēlus no sava datora",
           "title": "Pielāgoti attēli"
         },
-        "custom_background": "Pielāgots fons",
-        "disabled": "Atspējots",
         "drop_to_upload": "Nometiet, lai augšupielādētu",
         "formats": "Pieejamie formāti: {list}",
         "loop_video": "Atkārtot video",
         "mute_video": "Izslēgt video skaņu",
         "photo_api": {
           "name": "Nosaukums"
-        },
-        "quality": {
-          "options": {
-            "datasaver": "Datu taupītājs",
-            "high": "Augsta kvalitāte",
-            "normal": "Normāla kvalitāte",
-            "original": "Oriģinālā"
-          },
-          "title": "Kvalitāte"
         },
         "remove": "Noņemt attēlu",
         "select": "Vai izvēlieties",
@@ -119,7 +103,6 @@
       "add": "Pievienot",
       "cancel": "Atcelt",
       "close": "Aizvērt",
-      "confirm": "Apstiprināt",
       "edit": "Rediģēt",
       "export": "Eksportēt",
       "import": "Importēt",
@@ -317,7 +300,6 @@
       "appearance": {
         "title": "Izskats"
       },
-      "description": "Papildu iestatījumi ātro saišu attēlošanai un funkcijām",
       "empty": "Nav ātro saišu",
       "grid": {
         "auto": "Automātiski"
@@ -332,10 +314,8 @@
         "title": "Stils"
       },
       "styling": {
-        "description": "Pielāgot ātro saišu izskatu",
-        "title": "Stils"
+        "description": "Pielāgot ātro saišu izskatu"
       },
-      "text_only": "Rādīt tikai tekstu",
       "title": "Ātrās saites",
       "tooltip": "Rīka padoms"
     },
@@ -425,7 +405,6 @@
         },
         "no_update": "Nav pieejamu atjauninājumu",
         "offline_mode": "Nevar pārbaudīt atjauninājumus bezsaistes režīmā",
-        "title": "Versija",
         "update_available": "Pieejams atjauninājums"
       }
     },
@@ -462,7 +441,6 @@
     "appearance": {
       "accessibility": {
         "animations": "Animācijas",
-        "milliseconds": "milisekundes",
         "text_shadow": {
           "options": {
             "new": "Jauna",
@@ -498,15 +476,9 @@
       "title": "Izskats"
     },
     "changelog": {
-      "by": "Autors {author}",
       "title": "Izmaiņu žurnāls"
     },
-    "controls": {
-      "additional_settings": "Papildu iestatījumi",
-      "enabled": "Iespējots"
-    },
     "header": {
-      "more_info": "Vairāk informācijas",
       "preview": "Priekšskatīt",
       "report_issue": "Ziņot par problēmu"
     },
@@ -516,11 +488,7 @@
       }
     },
     "language": {
-      "quote": "Citātu valoda",
       "title": "Valoda"
-    },
-    "reminder": {
-      "title": "PAZIŅOJUMS"
     }
   },
   "setups": {
@@ -565,7 +533,6 @@
   "time": {
     "settings": {
       "analogue": {
-        "description": "Mainīt analogā pulksteņa izskatu",
         "round_clock": "Apaļš fons",
         "second_hand": "Sekunžu rādītājs",
         "title": "Analogais"

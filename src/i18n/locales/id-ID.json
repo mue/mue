@@ -35,18 +35,11 @@
       },
       "show_map": "Tampilkan informasi lokasi foto jika ada",
       "source": {
-        "add_background": "Tambah background",
-        "add_colour": "Tambah warna",
         "add_url": "Tambah URL",
-        "custom_background": "Background kustom",
-        "disabled": "Nonaktif",
         "loop_video": "Ulang video",
         "mute_video": "Bisukan video",
         "photo_api": {
           "name": "Nama"
-        },
-        "quality": {
-          "title": "Kualitas"
         },
         "sort": {
           "options": {
@@ -87,7 +80,6 @@
       "add": "Tambah",
       "cancel": "Batal",
       "close": "Tutup",
-      "confirm": "Konfirmasi",
       "export": "Ekspor",
       "import": "Impor",
       "remove": "Hapus"
@@ -224,10 +216,6 @@
       },
       "links": "Pranala",
       "open_new": "Buka di tab baru",
-      "styling": {
-        "title": "Quick Links Styling"
-      },
-      "text_only": "Hanya teks",
       "title": "Pranala cepat"
     },
     "widget": {
@@ -301,7 +289,6 @@
         },
         "no_update": "Tidak ada pembaruan",
         "offline_mode": "Periksa pembaruan tidak dapat dilakukan pada mode luring",
-        "title": "Versi",
         "update_available": "Pembaruan tersedia"
       }
     },
@@ -341,15 +328,7 @@
       },
       "title": "Antarmuka"
     },
-    "changelog": {
-      "by": "Oleh {author}"
-    },
-    "controls": {
-      "additional_settings": "Pengaturan Tambahan",
-      "enabled": "Aktif"
-    },
     "header": {
-      "more_info": "Info lebih lanjut",
       "preview": "Pratinjau",
       "report_issue": "Laporkan Masalah"
     },
@@ -359,11 +338,7 @@
       }
     },
     "language": {
-      "quote": "Bahasa untuk kutipan",
       "title": "Bahasa"
-    },
-    "reminder": {
-      "title": "PERHATIAN"
     }
   },
   "setups": {
@@ -391,7 +366,6 @@
   "time": {
     "settings": {
       "analogue": {
-        "description": "Mengubah tampilan jam analog",
         "round_clock": "Latar belakang berbentuk bulat",
         "second_hand": "Jarum Detik",
         "title": "Analog"

@@ -49,34 +49,17 @@
       },
       "show_map": "إظهار خريطة الموقع في معلومات الصورة إذا كانت متاحة",
       "source": {
-        "add_background": "إضافة خلفية",
-        "add_colour": "إضافة لون",
         "add_url": "إضافة رابط",
-        "api": {
-          "label": "واجهة برمجية",
-          "title": "واجهة برمجية للخلفية"
-        },
         "custom": {
           "description": "اختر الصور من جهازك المحلي",
           "title": "الصور المخصصة"
         },
-        "custom_background": "خلفية مخصصة",
-        "disabled": "معطل",
         "drop_to_upload": "اسحب للرفع",
         "formats": "الصيغ المتاحة: {list}",
         "loop_video": "تكرار الفيديو",
         "mute_video": "كتم الفيديو",
         "photo_api": {
           "name": "الاسم"
-        },
-        "quality": {
-          "options": {
-            "datasaver": "توفير البيانات",
-            "high": "جودة عالية",
-            "normal": "جودة عادية",
-            "original": "الأصلية"
-          },
-          "title": "الجودة"
         },
         "remove": "إزالة الصورة",
         "select": "أو اختر",
@@ -121,7 +104,6 @@
       "add": "إضافة",
       "cancel": "إلغاء",
       "close": "إغلاق",
-      "confirm": "تأكيد",
       "edit": "تعديل",
       "export": "تصدير",
       "import": "استيراد",
@@ -319,7 +301,6 @@
       "appearance": {
         "title": "المظهر"
       },
-      "description": "إعدادات إضافية لعرض ووظائف الروابط السريعة",
       "empty": "لا توجد روابط سريعة",
       "grid": {
         "auto": "تلقائي"
@@ -335,10 +316,8 @@
         "title": "النمط"
       },
       "styling": {
-        "description": "تخصيص مظهر الروابط السريعة",
-        "title": "التصميم"
+        "description": "تخصيص مظهر الروابط السريعة"
       },
-      "text_only": "إظهار النص فقط",
       "title": "الروابط السريعة",
       "tooltip": "تلميح"
     },
@@ -429,7 +408,6 @@
         },
         "no_update": "لا توجد تحديثات متاحة",
         "offline_mode": "لا يمكن التحقق من التحديث في وضع عدم الاتصال",
-        "title": "الإصدار",
         "update_available": "تحديث متاح"
       }
     },
@@ -466,7 +444,6 @@
     "appearance": {
       "accessibility": {
         "animations": "الرسوم المتحركة",
-        "milliseconds": "ميلي ثانية",
         "text_shadow": {
           "options": {
             "new": "جديد",
@@ -502,15 +479,9 @@
       "title": "المظهر"
     },
     "changelog": {
-      "by": "بواسطة {author}",
       "title": "سجل التغييرات"
     },
-    "controls": {
-      "additional_settings": "إعدادات إضافية",
-      "enabled": "مفعّل"
-    },
     "header": {
-      "more_info": "معلومات إضافية",
       "preview": "معاينة",
       "report_issue": "الإبلاغ عن مشكلة"
     },
@@ -520,11 +491,7 @@
       }
     },
     "language": {
-      "quote": "لغة الاقتباس",
       "title": "اللغة"
-    },
-    "reminder": {
-      "title": "تنبيه"
     }
   },
   "setups": {
@@ -569,7 +536,6 @@
   "time": {
     "settings": {
       "analogue": {
-        "description": "تغيير مظهر الساعة التناظرية",
         "round_clock": "خلفية دائرية",
         "second_hand": "عقرب الثواني",
         "title": "تناظري"

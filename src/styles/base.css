@@ -168,8 +168,7 @@ a:not([class*='focus-visible:ring']):focus-visible {
   [data-glide],
   button,
   svg,
-  input[type='text'],
-  .quicklinks-container img {
+  input[type='text'] {
     transition: none !important;
   }
 }

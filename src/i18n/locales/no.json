@@ -12,13 +12,6 @@
       "effects": {
         "blur": "Juster Blur"
       },
-      "source": {
-        "add_colour": "Legg til farge",
-        "api": {
-          "title": "Bakgrunn API"
-        },
-        "custom_background": "Personlig bakgrunn"
-      },
       "title": "Bakgrunn",
       "type": {
         "options": {
@@ -90,10 +83,7 @@
   },
   "quicklinks": {
     "settings": {
-      "empty": "No quicklinks",
-      "styling": {
-        "title": "Quick Links Styling"
-      }
+      "empty": "No quicklinks"
     }
   },
   "quote": {
@@ -120,11 +110,6 @@
     }
   },
   "settings": {
-    "about": {
-      "version": {
-        "title": "Versjon"
-      }
-    },
     "advanced": {
       "offline_mode": {
         "title": "Frakoblet Modus"

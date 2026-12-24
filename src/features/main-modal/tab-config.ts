@@ -18,8 +18,6 @@ export const TAB_TYPES = {
   DISCOVER: 'discover',
 } as const;
 
-export type TabType = (typeof TAB_TYPES)[keyof typeof TAB_TYPES];
-
 type SidebarItem = { name: string; path: string; label: TranslationKey; icon: LucideIcon };
 
 export const SIDEBAR_GROUPS: SidebarItem[][] = [

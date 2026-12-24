@@ -48,33 +48,17 @@
       },
       "show_map": "Prikaži zemljevid lokacije na informacijah o fotografiji, če je na voljo",
       "source": {
-        "add_background": "Dodaj ozadje",
-        "add_colour": "Dodaj barvo",
         "add_url": "Dodaj URL",
-        "api": {
-          "title": "API za ozadje"
-        },
         "custom": {
           "description": "Izberite slike iz svojega računalnika",
           "title": "Lastne slike"
         },
-        "custom_background": "Lastno ozadje",
-        "disabled": "Onemogočeno",
         "drop_to_upload": "Spustite za nalaganje",
         "formats": "Razpoložljivi formati: {list}",
         "loop_video": "Ponovi video",
         "mute_video": "Utišaj video",
         "photo_api": {
           "name": "Ime"
-        },
-        "quality": {
-          "options": {
-            "datasaver": "Varčevalec podatkov",
-            "high": "Visoka kakovost",
-            "normal": "Normalna kakovost",
-            "original": "Izvirnik"
-          },
-          "title": "Kakovost"
         },
         "remove": "Odstrani sliko",
         "select": "Ali izberite",
@@ -119,7 +103,6 @@
       "add": "Dodaj",
       "cancel": "Prekliči",
       "close": "Zapri",
-      "confirm": "Potrdi",
       "edit": "Uredi",
       "export": "Izvozi",
       "import": "Uvozi",
@@ -317,7 +300,6 @@
       "appearance": {
         "title": "Videz"
       },
-      "description": "Dodatne nastavitve za prikaz in funkcije hitrih povezav",
       "empty": "Ni hitrih povezav",
       "grid": {
         "auto": "Samodejno"
@@ -332,10 +314,8 @@
         "title": "Slog"
       },
       "styling": {
-        "description": "Prilagodite videz hitrih povezav",
-        "title": "Slog"
+        "description": "Prilagodite videz hitrih povezav"
       },
-      "text_only": "Prikaži samo besedilo",
       "title": "Hitre povezave",
       "tooltip": "Orodna vrstica"
     },
@@ -424,7 +404,6 @@
         },
         "no_update": "Ni na voljo posodobitev",
         "offline_mode": "V načinu brez povezave ni mogoče preveriti posodobitve",
-        "title": "Različica",
         "update_available": "Posodobitev na voljo"
       }
     },
@@ -461,7 +440,6 @@
     "appearance": {
       "accessibility": {
         "animations": "Animacije",
-        "milliseconds": "milisekunde",
         "text_shadow": {
           "options": {
             "new": "Nova",
@@ -497,15 +475,9 @@
       "title": "Videz"
     },
     "changelog": {
-      "by": "Avtor {author}",
       "title": "Dnevnik sprememb"
     },
-    "controls": {
-      "additional_settings": "Dodatne nastavitve",
-      "enabled": "Omogočeno"
-    },
     "header": {
-      "more_info": "Več informacij",
       "preview": "Predogled",
       "report_issue": "Prijavi težavo"
     },
@@ -515,11 +487,7 @@
       }
     },
     "language": {
-      "quote": "Jezik citata",
       "title": "Jezik"
-    },
-    "reminder": {
-      "title": "OPOMNIK"
     }
   },
   "setups": {
@@ -564,7 +532,6 @@
   "time": {
     "settings": {
       "analogue": {
-        "description": "Spremenite videz analogne ure",
         "round_clock": "Zaobljeno ozadje",
         "second_hand": "Kazalec sekund",
         "title": "Analogno"

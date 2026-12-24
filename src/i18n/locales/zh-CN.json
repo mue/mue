@@ -44,33 +44,17 @@
       },
       "show_map": "在图片信息内显示位置信息 (如果可用)",
       "source": {
-        "add_background": "继续添加背景",
-        "add_colour": "添加颜色",
         "add_url": "添加 URL",
-        "api": {
-          "title": "背景来源"
-        },
         "custom": {
           "description": "从你的计算机本地选择图片",
           "title": "自定义图片"
         },
-        "custom_background": "自定义背景 (支持图片/视频)",
-        "disabled": "已禁用",
         "drop_to_upload": "拖拽到此处上传",
         "formats": "支持的格式: {list}",
         "loop_video": "循环播放",
         "mute_video": "静音",
         "photo_api": {
           "name": "名称"
-        },
-        "quality": {
-          "options": {
-            "datasaver": "省流模式",
-            "high": "高画质",
-            "normal": "普通画质",
-            "original": "原画"
-          },
-          "title": "画质"
         },
         "remove": "删除图片",
         "select": "或者选择文件",
@@ -115,7 +99,6 @@
       "add": "添加",
       "cancel": "取消",
       "close": "关闭",
-      "confirm": "确认",
       "export": "导出",
       "import": "导入",
       "reset": "重置"
@@ -280,10 +263,6 @@
       },
       "links": "链接",
       "open_new": "在新标签页打开",
-      "styling": {
-        "title": "Quick Links Styling"
-      },
-      "text_only": "仅显示标题",
       "title": "快捷方式",
       "tooltip": "光标停留时下方显示标题"
     },
@@ -366,7 +345,6 @@
         },
         "no_update": "无可下载更新",
         "offline_mode": "离线模式下不能检查更新",
-        "title": "版本",
         "update_available": "可下载更新"
       }
     },
@@ -395,7 +373,6 @@
     "appearance": {
       "accessibility": {
         "animations": "动画效果",
-        "milliseconds": "毫秒",
         "title": "无障碍设定",
         "toast_duration": "窗口弹出时间长度",
         "widget_zoom": "小部件缩放"
@@ -416,12 +393,7 @@
     "changelog": {
       "title": "更新日志"
     },
-    "controls": {
-      "additional_settings": "更多设置",
-      "enabled": "已启用"
-    },
     "header": {
-      "more_info": "更多信息",
       "report_issue": "报告 Issue"
     },
     "keybinds": {
@@ -430,11 +402,7 @@
       }
     },
     "language": {
-      "quote": "名言语言",
       "title": "语言"
-    },
-    "reminder": {
-      "title": "注意"
     }
   },
   "setups": {
@@ -467,7 +435,6 @@
   "time": {
     "settings": {
       "analogue": {
-        "description": "选择模拟时钟的样式",
         "second_hand": "秒针",
         "title": "模拟时钟"
       },
