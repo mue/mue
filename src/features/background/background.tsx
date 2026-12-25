@@ -13,28 +13,19 @@ import {
   type BackgroundData,
 } from '@/features/background/api/background-loader';
 import { isHidden } from '@/features/background/api/hidden-photos';
+import { followSlot } from '@/features/background/api/photo-slots';
 import { BackgroundLayer, type Layer } from '@/features/background/components/background-layer';
 import { FilterOverlay } from '@/features/background/components/filter-overlay';
 import { NoImages } from '@/features/background/components/no-images';
 import PhotoInformation from '@/features/background/components/photo-information';
-import { generateBlurHashDataUrl } from '@/features/background/media/blur-hash';
 import { paintOf } from '@/features/background/media/paint';
-import { prepareImage, type PhotoInfo } from '@/features/background/media/transition';
+import { placeholderOf } from '@/features/background/media/placeholder';
+import { prepareImage } from '@/features/background/media/transition';
 import { backgroundState, shownBackground } from '@/features/background/state';
 
 const PLACEHOLDER_DELAY = 400;
 
 type Paint = Omit<Layer, 'key' | 'fade'>;
-
-function placeholderOf(info?: PhotoInfo): Pick<Paint, 'image' | 'paint'> | null {
-  const image = info?.blur_hash ? generateBlurHashDataUrl(info.blur_hash) : null;
-
-  if (image) {
-    return { image };
-  }
-
-  return info?.colour ? { paint: info.colour } : null;
-}
 
 export default function Background() {
   const type = useSetting('background.type');
@@ -81,7 +72,8 @@ export default function Background() {
           if (placeholder && !signal.aborted) {
             push({ ...placeholder, placeholder: true });
             shownBackground.setState({
-              data: { url: placeholder.image, style: placeholder.paint },
+              data:
+                'image' in placeholder ? { url: placeholder.image } : { style: placeholder.paint },
             });
           }
         };
@@ -93,9 +85,9 @@ export default function Background() {
           return false;
         }
 
-        push({ image });
+        push({ image, info: data.photoInfo });
       } else if (data?.url) {
-        push({ video: data.url });
+        push({ video: data.url, info: data.photoInfo });
       } else {
         push({ paint: paintOf(data?.style) ?? '#000' }, replace);
       }
@@ -142,6 +134,8 @@ export default function Background() {
     return () => request.current?.abort();
   }, [run]);
 
+  useEffect(() => followSlot(() => void run({ restore: true })), [run]);
+
   useEffect(() => {
     return uiStore.subscribe(({ backgroundRequest }, previous) => {
       if (backgroundRequest !== previous.backgroundRequest) {
@@ -184,14 +178,24 @@ export default function Background() {
   }, [load, run]);
 
   useEffect(() => {
-    const used = layers.flatMap(({ image }) => (image?.startsWith('blob:') ? [image] : []));
+    const used = layers.flatMap(({ image, video }) => {
+      return [image, video].filter((url) => url?.startsWith('blob:')) as string[];
+    });
 
     blobs.current.filter((url) => !used.includes(url)).forEach((url) => URL.revokeObjectURL(url));
     blobs.current = used;
   }, [layers]);
 
   useEffect(() => {
-    return () => blobs.current.forEach((url) => URL.revokeObjectURL(url));
+    return () => {
+      const shown = shownBackground.getState().data?.url;
+
+      blobs.current
+        .filter((url) => url !== shown)
+        .forEach((url) => {
+          URL.revokeObjectURL(url);
+        });
+    };
   }, []);
 
   return (

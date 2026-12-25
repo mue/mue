@@ -21,8 +21,8 @@
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
     "@fontsource/lexend-deca": "5.3.1",
-    "@mue/ui": "github:mue/ui#v0.7.0",
-    "@mue/widget-kit": "github:mue/widget-kit#v0.11.0",
+    "@mue/ui": "github:mue/ui#v0.8.0",
+    "@mue/widget-kit": "github:mue/widget-kit#v0.12.0",
     "@sentry/react": "^11.28.0",
     "@tanstack/react-query": "^5.108.9",
     "blurhash": "^2.0.5",
@@ -30,7 +30,6 @@
     "cn": "^0.5.2",
     "i18next": "^27.2.16",
     "idb": "^8.0.4",
-    "image-conversion": "^2.1.1",
     "lucide-react": "^1.96.0",
     "maplibre-gl": "^6.23.0",
     "radix-ui": "^1.9.1",
@@ -48,12 +47,15 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "@types/selenium-webdriver": "^4.35.7",
     "@vitejs/plugin-react": "^6.3.1",
+    "@vitest/coverage-v8": "^5.1.2",
     "@wxt-dev/auto-icons": "^2.0.0",
     "@wxt-dev/module-react": "^1.2.2",
     "fake-indexeddb": "^6.2.9",
@@ -61,6 +63,7 @@
     "oxc-transform-react": "^0.163.0",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
+    "selenium-webdriver": "^4.55.0",
     "tailwindcss": "^4.3.5",
     "tw-animate-css": "^1.5.0",
     "typescript": "^7.1.2",
@@ -85,6 +88,8 @@
     "typecheck": "tsc --noEmit && tsc -p e2e --noEmit",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:live": "vitest run --config vitest.live.config.ts",
+    "test:coverage": "vitest run --coverage"
   }
 }

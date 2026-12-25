@@ -7,7 +7,7 @@ import { Combobox, ComboboxOption } from '@/components/settings/controls/combobo
 import { menuField } from '@/components/settings/controls/menu-classes';
 import { useT } from '@/lib/i18n';
 
-type Option = { name: string; count?: number };
+type Option = { name: string; label?: string; count?: number };
 type Props = {
   label?: string;
   options: Option[];
@@ -21,6 +21,8 @@ export function ChipSelect({ label, options, value, onChange }: Props) {
   const [selected, setSelected] = useState(value);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
+
+  const labelOf = (name: string) => options.find((option) => option.name === name)?.label ?? name;
 
   const toggle = (option: string) => {
     const next = selected.includes(option)
@@ -50,11 +52,11 @@ export function ChipSelect({ label, options, value, onChange }: Props) {
               <button
                 key={name}
                 type="button"
-                aria-label={`${t('common.actions.remove')} ${name}`}
+                aria-label={`${t('common.actions.remove')} ${labelOf(name)}`}
                 onClick={() => toggle(name)}
                 className="inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] border-0 bg-background px-2 py-1 text-[13px] text-foreground capitalize ring-1 ring-border [font-family:inherit] hover:opacity-80"
               >
-                {name}
+                {labelOf(name)}
                 <XIcon className="text-[0.75rem]! text-muted-foreground" />
               </button>
             ))}
@@ -64,14 +66,14 @@ export function ChipSelect({ label, options, value, onChange }: Props) {
         )}
       >
         {options
-          .filter(({ name }) => name.toLowerCase().includes(query.toLowerCase()))
-          .map(({ name, count }) => {
+          .filter(({ name, label = name }) => label.toLowerCase().includes(query.toLowerCase()))
+          .map(({ name, label = name, count }) => {
             const active = selected.includes(name);
 
             return (
               <ComboboxOption
                 key={name}
-                value={name}
+                value={label}
                 aria-checked={active}
                 onSelect={() => toggle(name)}
               >
@@ -85,7 +87,7 @@ export function ChipSelect({ label, options, value, onChange }: Props) {
                 </span>
 
                 <span className="flex-1 first-letter:uppercase">
-                  {name}
+                  {label}
                   {count ? ` (${count})` : ''}
                 </span>
               </ComboboxOption>

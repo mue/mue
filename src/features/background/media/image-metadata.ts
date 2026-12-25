@@ -2,58 +2,120 @@ import { encode } from 'blurhash';
 
 import type { Dimensions } from '@/features/background/api/custom-background-db';
 
-type Source = string | File;
+const THUMBNAIL_WIDTH = 480;
+const BLUR_SIZE = 64;
 
-function loadImage(source: Source, error: string) {
+export type Description = {
+  dimensions: Dimensions | null;
+  blurHash: string | null;
+  thumbnail: Blob | null;
+};
+
+const UNKNOWN: Description = { dimensions: null, blurHash: null, thumbnail: null };
+
+type Drawable = HTMLImageElement | HTMLVideoElement;
+
+function draw(source: Drawable, { width, height }: Dimensions, longest: number) {
+  const canvas = document.createElement('canvas');
+  const scale = Math.min(1, longest / Math.max(width, height));
+
+  canvas.width = Math.max(1, Math.round(width * scale));
+  canvas.height = Math.max(1, Math.round(height * scale));
+
+  const context = canvas.getContext('2d')!;
+
+  context.imageSmoothingQuality = 'high';
+  context.drawImage(source, 0, 0, canvas.width, canvas.height);
+  return { canvas, context };
+}
+
+function blurHashOf(source: Drawable, dimensions: Dimensions) {
+  const { canvas, context } = draw(source, dimensions, BLUR_SIZE);
+  const { data, width, height } = context.getImageData(0, 0, canvas.width, canvas.height);
+
+  return encode(data, width, height, 4, 3);
+}
+
+function thumbnailOf(source: Drawable, dimensions: Dimensions) {
+  const { canvas } = draw(source, dimensions, THUMBNAIL_WIDTH);
+
+  return new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/webp', 0.8));
+}
+
+async function withAddress<T>(source: string | Blob, read: (address: string) => Promise<T>) {
+  if (typeof source === 'string') {
+    return read(source);
+  }
+
+  const address = URL.createObjectURL(source);
+
+  try {
+    return await read(address);
+  } finally {
+    URL.revokeObjectURL(address);
+  }
+}
+
+function loadImage(address: string) {
   return new Promise<HTMLImageElement>((resolve, reject) => {
-    const img = new Image();
+    const image = new Image();
 
-    img.onload = () => {
-      resolve(img);
-
-      if (typeof source !== 'string') {
-        URL.revokeObjectURL(img.src);
-      }
-    };
-
-    img.onerror = () => reject(new Error(error));
-    img.src = typeof source === 'string' ? source : URL.createObjectURL(source);
+    image.onload = () => resolve(image);
+    image.onerror = () => reject(new Error('Failed to load image'));
+    image.src = address;
   });
 }
 
-export async function getImageDimensions(source: Source): Promise<Dimensions> {
-  const img = await loadImage(source, 'Failed to load image');
+export function describeImage(source: string | Blob): Promise<Description> {
+  return withAddress(source, async (address) => {
+    const image = await loadImage(address);
 
-  return { width: img.width, height: img.height };
+    const dimensions = {
+      width: image.naturalWidth || image.width,
+      height: image.naturalHeight || image.height,
+    };
+
+    try {
+      return {
+        dimensions,
+        blurHash: blurHashOf(image, dimensions),
+        thumbnail: await thumbnailOf(image, dimensions),
+      };
+    } catch {
+      return { ...UNKNOWN, dimensions };
+    }
+  });
 }
 
-export async function generateBlurHash(source: Source, componentX = 4, componentY = 3) {
-  const img = await loadImage(source, 'Failed to load image for blur hash');
-  const canvas = document.createElement('canvas');
-  const context = canvas.getContext('2d') as CanvasRenderingContext2D;
+function loadFrame(address: string) {
+  return new Promise<HTMLVideoElement>((resolve, reject) => {
+    const video = document.createElement('video');
 
-  const maxSize = 64;
-  const scale = Math.min(maxSize / img.width, maxSize / img.height);
+    video.preload = 'metadata';
+    video.muted = true;
+    video.playsInline = true;
 
-  canvas.width = Math.floor(img.width * scale);
-  canvas.height = Math.floor(img.height * scale);
+    video.onloadedmetadata = () => {
+      video.currentTime = 0.1;
+    };
 
-  context.drawImage(img, 0, 0, canvas.width, canvas.height);
-  const { data, width, height } = context.getImageData(0, 0, canvas.width, canvas.height);
-
-  return encode(data, width, height, componentX, componentY);
+    video.onseeked = () => resolve(video);
+    video.onerror = () => reject(new Error('Failed to load video'));
+    video.src = address;
+  });
 }
 
-export function getDataUrlSize(dataUrl: string) {
-  const start = dataUrl.indexOf(',') + 1;
+export async function describeVideo(source: Blob): Promise<Description> {
+  try {
+    return await withAddress(source, async (address) => {
+      const video = await loadFrame(address);
+      const dimensions = { width: video.videoWidth, height: video.videoHeight };
 
-  if (!start) {
-    return 0;
+      return { dimensions, blurHash: null, thumbnail: await thumbnailOf(video, dimensions) };
+    });
+  } catch {
+    return UNKNOWN;
   }
-
-  const padding = dataUrl.endsWith('==') ? 2 : dataUrl.endsWith('=') ? 1 : 0;
-
-  return Math.max(0, Math.floor(((dataUrl.length - start) * 3) / 4 - padding));
 }
 
 export function getFileName(file: File | null | undefined, index: number) {
@@ -74,39 +136,4 @@ export function formatBytes(bytes: number | null | undefined) {
   const i = Math.floor(Math.log(bytes) / Math.log(k));
 
   return `${Math.round((bytes / Math.pow(k, i)) * 10) / 10} ${sizes[i]}`;
-}
-
-export function extractVideoThumbnail(videoDataUrl: string, maxWidth = 320) {
-  return new Promise<{ thumbnail: string; dimensions: Dimensions }>((resolve, reject) => {
-    const video = document.createElement('video');
-
-    video.preload = 'metadata';
-    video.muted = true;
-    video.playsInline = true;
-
-    video.onloadedmetadata = () => {
-      video.currentTime = 0.1;
-    };
-
-    video.onseeked = () => {
-      try {
-        const scale = maxWidth / video.videoWidth;
-        const canvas = document.createElement('canvas');
-
-        canvas.width = Math.floor(video.videoWidth * scale);
-        canvas.height = Math.floor(video.videoHeight * scale);
-        canvas.getContext('2d')?.drawImage(video, 0, 0, canvas.width, canvas.height);
-
-        resolve({
-          thumbnail: canvas.toDataURL('image/jpeg', 0.8),
-          dimensions: { width: video.videoWidth, height: video.videoHeight },
-        });
-      } catch (error) {
-        reject(new Error('Failed to extract video thumbnail: ' + (error as Error).message));
-      }
-    };
-
-    video.onerror = () => reject(new Error('Failed to load video'));
-    video.src = videoDataUrl;
-  });
 }

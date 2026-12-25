@@ -4,7 +4,7 @@ import { ArrowDownIcon, ArrowUpIcon } from 'lucide-react';
 
 import { useNumberLocale } from '@/hooks/use-number-locale';
 import { useLanguage, useT } from '@/lib/i18n';
-import { useSetting } from '@/lib/settings';
+import { useSetting, useZoom } from '@/lib/settings';
 import { formatNumber } from '@/utils/format-number';
 
 import {
@@ -14,6 +14,7 @@ import {
   locationName,
   resolveLocation,
   temperatureSymbol,
+  weatherLanguage,
   type WeatherResult,
 } from '@/features/weather/api/weather';
 import { Expanded } from '@/features/weather/components/expanded';
@@ -53,13 +54,13 @@ function WeatherWidget({ preview = false }: { preview?: boolean }) {
   const layout = layoutOf(type, forecast);
   const expanded = type === 'expanded';
 
-  const zoom = useSetting('weather.zoom');
+  const zoom = useZoom('weather.zoom');
   const style = { zoom: zoom / 100 };
 
   const { data = null } = useQuery({
     enabled: !preview,
-    queryKey: ['weather', location],
-    queryFn: ({ signal }) => fetchWeather(location, signal),
+    queryKey: ['weather', location, weatherLanguage(language)],
+    queryFn: ({ signal }) => fetchWeather(location, language, signal),
     staleTime: 5 * 60 * 1000,
     refetchInterval: 15 * 60 * 1000,
   });

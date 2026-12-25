@@ -3,6 +3,7 @@ import { useStore } from 'zustand';
 
 import {
   schema,
+  type PathOf,
   type PathValue,
   type Section,
   type SettingPath,
@@ -74,6 +75,19 @@ export const useSetting = <P extends SettingPath>(path: P) => {
       ? readCopy(sample, path)
       : readScoped(state, path, scope);
   }) as PathValue<P>;
+};
+
+export const useWidgetSize = () => {
+  const sample = useContext(SampleContext);
+  const size = useSetting('app.widgetSize');
+
+  return sample ? 100 : size;
+};
+
+export const useZoom = (path: PathOf<number>) => {
+  const zoom = useSetting(path);
+
+  return (zoom * useWidgetSize()) / 100;
 };
 
 export function setSetting<P extends SettingPath>(

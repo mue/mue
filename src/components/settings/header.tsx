@@ -6,6 +6,10 @@ type Props = { title: ReactNode; description?: ReactNode; children?: ReactNode }
 
 export const HeaderSlot = createContext<HTMLElement | null>(null);
 
+export function useInEditorPanel() {
+  return Boolean(use(HeaderSlot)?.closest('[data-compact]'));
+}
+
 export function Header({ title, description, children }: Props) {
   const slot = use(HeaderSlot);
 

@@ -6,7 +6,7 @@ import { glassIconButton } from '@/components/classes';
 import { Hint } from '@/components/ui/hint';
 import { useNumberLocale } from '@/hooks/use-number-locale';
 import { useT } from '@/lib/i18n';
-import { useSetting, useWidgetScope } from '@/lib/settings';
+import { useSetting, useWidgetScope, useZoom } from '@/lib/settings';
 import { formatNumber } from '@/utils/format-number';
 
 import { search } from '@/features/search/api';
@@ -24,12 +24,13 @@ type SpeechRecognition = {
 export function Search({ preview = false }: { preview?: boolean }) {
   const t = useT();
   const scope = useWidgetScope();
-  const zoom = useSetting('search.zoom');
+  const zoom = useZoom('search.zoom');
   const voiceSearch = useSetting('search.voice');
   const searchFocus = useSetting('search.focus');
   const placeholder = useSetting('search.placeholder');
   const button = useSetting('search.button');
   const sums = useSetting('search.sums');
+  const newTab = useSetting('search.newTab');
   const locale = useNumberLocale();
 
   const [answer, setAnswer] = useState<number | null>(null);
@@ -52,7 +53,7 @@ export function Search({ preview = false }: { preview?: boolean }) {
 
     if (text) {
       postEvent('feature', 'Search');
-      search(text);
+      search(text, newTab);
     }
   };
 
@@ -88,7 +89,7 @@ export function Search({ preview = false }: { preview?: boolean }) {
 
       setTimeout(() => {
         postEvent('feature', 'Voice search');
-        search(text);
+        search(text, newTab);
       }, 1000);
     };
 

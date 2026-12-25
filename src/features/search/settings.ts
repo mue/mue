@@ -8,5 +8,6 @@ export const searchSettings = {
   placeholder: '',
   button: true,
   sums: false,
+  newTab: false,
   ...widgetAppearance,
 };

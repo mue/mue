@@ -5,6 +5,7 @@ import {
   PointerSensor,
   useSensor,
   useSensors,
+  type Announcements,
   type Modifier,
 } from '@dnd-kit/core';
 import {
@@ -15,8 +16,9 @@ import {
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { useState, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 
+import { useT } from '@/lib/i18n';
 import { zoomOf } from '@/utils/zoom-of';
 
 const withinList: Modifier = ({ transform, draggingNodeRect: row, containerNodeRect: list }) => {
@@ -39,7 +41,26 @@ type Props<T> = {
 };
 
 export function Sortable<T>({ items, getId, onChange, onRelease, children }: Props<T>) {
+  const t = useT();
+
+  const moved = useRef(false);
+
   const ids = items.map(getId);
+
+  const place = (id: Id) => ({ position: ids.indexOf(id) + 1, total: ids.length });
+
+  const announcements: Announcements = {
+    onDragStart: ({ active }) => {
+      moved.current = false;
+      return t('common.sorting.picked_up', place(active.id));
+    },
+    onDragOver: ({ active, over }) => {
+      moved.current ||= over !== null && over.id !== active.id;
+      return over && moved.current ? t('common.sorting.moved', place(over.id)) : undefined;
+    },
+    onDragEnd: ({ active, over }) => t('common.sorting.dropped', place((over ?? active).id)),
+    onDragCancel: () => t('common.sorting.cancelled'),
+  };
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
@@ -48,6 +69,10 @@ export function Sortable<T>({ items, getId, onChange, onRelease, children }: Pro
 
   return (
     <DndContext
+      accessibility={{
+        announcements,
+        screenReaderInstructions: { draggable: t('common.sorting.instructions') },
+      }}
       sensors={sensors}
       collisionDetection={closestCenter}
       modifiers={[withinList]}
@@ -68,6 +93,8 @@ export function Sortable<T>({ items, getId, onChange, onRelease, children }: Pro
 }
 
 export function useSortableItem(id: Id, disabled = false) {
+  const t = useT();
+
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id,
     disabled,
@@ -93,7 +120,12 @@ export function useSortableItem(id: Id, disabled = false) {
         opacity: isDragging ? 0.5 : 1,
       },
     },
-    handle: { ...attributes, ...listeners },
+    handle: {
+      ...attributes,
+      ...listeners,
+      'aria-roledescription': t('common.sorting.item'),
+      'data-dragging': isDragging || undefined,
+    },
     dragging: isDragging,
   };
 }

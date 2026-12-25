@@ -19,7 +19,7 @@ import type { WidgetItem } from '@/features/widgets/settings';
 import { VIEWS } from '@/features/widgets/views';
 
 const HAS_OWN_CLICK =
-  'a, button, input, textarea, select, label, [role="button"], [contenteditable]';
+  'a, button, input, textarea, select, label, [role="button"]:not([aria-haspopup="menu"]), [contenteditable]';
 
 const seen = new Set<string>();
 

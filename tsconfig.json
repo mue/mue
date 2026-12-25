@@ -11,8 +11,10 @@
     ".wxt/wxt.d.ts",
     "src",
     "scripts",
+    "live",
     "wxt.config.ts",
     "vite.config.ts",
-    "vitest.config.ts"
+    "vitest.config.ts",
+    "vitest.live.config.ts"
   ]
 }

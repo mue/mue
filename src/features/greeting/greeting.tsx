@@ -1,6 +1,6 @@
 import { useZonedNow } from '@/hooks/use-zoned-now';
 import { useLanguage, useT } from '@/lib/i18n';
-import { useSetting } from '@/lib/settings';
+import { useSetting, useZoom } from '@/lib/settings';
 
 import { greetingText } from '@/features/greeting/greeting-text';
 
@@ -8,7 +8,7 @@ export function Greeting({ preview = false }: { preview?: boolean }) {
   const t = useT();
   const language = useLanguage();
   const enabled = useSetting('greeting.enabled');
-  const zoom = useSetting('greeting.zoom');
+  const zoom = useZoom('greeting.zoom');
 
   const settings = {
     defaultGreetingMessage: useSetting('greeting.defaultMessage'),

@@ -1,5 +1,7 @@
 import crypto from '@mue/widget-kit/examples/custom/crypto-price.json' with { type: 'json' };
+import github from '@mue/widget-kit/examples/custom/github-contributions.json' with { type: 'json' };
 import answer from '@mue/widget-kit/examples/responses/crypto-price.json' with { type: 'json' };
+import contributions from '@mue/widget-kit/examples/responses/github-contributions.json' with { type: 'json' };
 import { expect, test, type Page } from '@playwright/test';
 
 import { openWith, ready, stored } from './helpers';
@@ -92,6 +94,38 @@ test('shows the last values offline and asks for nothing', async ({ page }) => {
   await page.goto('/');
   await expect(card).toContainText('Bitcoin');
   expect(requests).toBe(1);
+});
+
+test('asks for an option by its name before it contacts a site', async ({ page }) => {
+  let requests = 0;
+
+  await openWith(page, online, '#/library/added');
+
+  await page.route('https://github-contributions-api.jogruber.de/**', (route) => {
+    requests += 1;
+
+    return route.fulfill({
+      json: contributions.data.github,
+      headers: { 'Access-Control-Allow-Origin': '*' },
+    });
+  });
+
+  const options = github.recipe.options.map((option) => ({ ...option, default: '' }));
+
+  await pick(page, { ...github, recipe: { ...github.recipe, options } });
+  await page.getByRole('button', { name: 'Add to my page' }).click();
+
+  const card = page.locator('#widgets .custom');
+
+  await expect(card).toContainText('Fill in Username to see this widget.');
+  expect(requests).toBe(0);
+
+  const field = page.getByRole('textbox', { name: 'Username' });
+
+  await field.fill('octocat');
+  await field.press('Enter');
+  await expect(card.getByRole('img', { name: /Contributions on each day/ })).toBeVisible();
+  await expect(card).toContainText('contributions in the last year');
 });
 
 test('explains what is wrong with a file and adds nothing', async ({ page }) => {

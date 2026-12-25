@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { useSetting, useWidgetScope } from '@/lib/settings';
+import { useSetting, useWidgetScope, useZoom } from '@/lib/settings';
 
 const positions = new Map<string | null, number>();
 
@@ -14,7 +14,7 @@ const positionFor = (scope: string | null) => {
 export function Message() {
   const scope = useWidgetScope();
   const enabled = useSetting('message.enabled');
-  const zoom = useSetting('message.zoom');
+  const zoom = useZoom('message.zoom');
   const messages = useSetting('message.messages');
 
   const [position] = useState(() => positionFor(scope));

@@ -1,6 +1,6 @@
 import {
   DownloadIcon,
-  EyeOffIcon,
+  ImageOffIcon,
   ImagesIcon,
   LinkIcon,
   MapPinIcon,
@@ -98,7 +98,7 @@ export function PhotoMenu({ info, coordinates, onShare, children }: Props) {
 
       {!info.offline && photoKey(info) && (
         <MenuAction
-          icon={EyeOffIcon}
+          icon={ImageOffIcon}
           label={t('background.widget.exclude.title')}
           onSelect={() => hideWithUndo(info)}
         />

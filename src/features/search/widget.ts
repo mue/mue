@@ -19,6 +19,7 @@ export const searchWidget = defineWidget({
     placeholder: 'content',
     button: 'look',
     sums: 'look',
+    newTab: 'look',
     ...appearanceSharing,
   },
 });

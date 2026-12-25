@@ -1,5 +1,5 @@
 import { useT } from '@/lib/i18n';
-import { useSetting, useSettingActions } from '@/lib/settings';
+import { useSetting, useSettingActions, useZoom } from '@/lib/settings';
 import { setSetupDialog } from '@/lib/ui';
 
 import { findRecipePack } from '@/features/custom/api/packs';
@@ -14,7 +14,7 @@ function Custom() {
   const options = useSetting('custom.options');
   const saved = useSetting('custom.saved');
   const card = useSetting('custom.card');
-  const zoom = useSetting('custom.zoom');
+  const zoom = useZoom('custom.zoom');
 
   const pack = useLibrary((library) => findRecipePack(id, library));
   const recipe = recipeOf(pack);

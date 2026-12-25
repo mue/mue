@@ -1,5 +1,6 @@
 import { Text } from '@/components/settings/controls/text';
 import { Group } from '@/components/settings/group';
+import { Notice } from '@/components/settings/notice';
 import { PreferencesWrapper, ZoomRow } from '@/components/settings/preferences-wrapper';
 import { WidgetPreview } from '@/components/settings/preview';
 import { Row, SwitchRow } from '@/components/settings/row';
@@ -8,6 +9,9 @@ import { useT } from '@/lib/i18n';
 
 import { Search } from '@/features/search/search';
 import { WidgetHeader } from '@/features/widgets/options/widget-header';
+
+const SEARCH_RULES =
+  'https://developer.chrome.com/docs/webstore/program-policies/quality-guidelines-faq';
 
 const voiceSearchSupported = () => {
   return navigator.userAgent.includes('Chrome') && !('InstallTrigger' in window);
@@ -39,6 +43,18 @@ export function SearchOptions() {
         <Search preview />
       </WidgetPreview>
 
+      <Notice>
+        {t('search.settings.engine')}{' '}
+        <a
+          href={SEARCH_RULES}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="rounded-[4px] text-foreground underline underline-offset-2 hover:no-underline focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          {t('search.settings.engine_why')}
+        </a>
+      </Notice>
+
       <PreferencesWrapper setting="search.enabled">
         <Group>
           <SearchQuick />
@@ -50,6 +66,8 @@ export function SearchOptions() {
               placeholder={t('search.widget.label')}
             />
           </Row>
+
+          <SwitchRow name="search.newTab" title={t('search.settings.open_new')} />
 
           <SwitchRow name="search.button" title={t('search.settings.button')} />
 

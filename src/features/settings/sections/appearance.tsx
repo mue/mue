@@ -29,6 +29,7 @@ export function AppearanceOptions() {
   const colour = t('common.appearance.color.title');
   const style = t('settings.appearance.style.title');
   const shadow = t('settings.appearance.accessibility.text_shadow.title');
+  const size = t('settings.appearance.accessibility.widgets_size');
   const toast = t('settings.appearance.accessibility.toast_duration');
 
   return (
@@ -119,6 +120,10 @@ export function AppearanceOptions() {
           name="app.animations"
           title={t('settings.appearance.accessibility.animations')}
         />
+
+        <Row title={size} reset="app.widgetSize">
+          <Slider title={size} name="app.widgetSize" step={5} min={50} max={200} unit="%" />
+        </Row>
 
         <Row title={toast} reset="app.toastDuration">
           <Slider

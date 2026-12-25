@@ -334,6 +334,7 @@ for (const id of ['refresh', 'maximise', 'settingsButton', 'quicklinks-apps']) {
 
       if (id === 'quicklinks-apps') {
         await expect(popup).toBeVisible();
+        await button.hover({ position: { x: 14, y: 14 } });
       }
 
       await expect(pill).toBeVisible();
@@ -353,6 +354,7 @@ for (const id of ['refresh', 'maximise', 'settingsButton', 'quicklinks-apps']) {
 
     await place(page, id, EDGES[1]!);
     await button.hover();
+    await button.hover({ position: { x: 14, y: 14 } });
     await pill.hover();
     await expect(popup).toHaveCount(0);
 

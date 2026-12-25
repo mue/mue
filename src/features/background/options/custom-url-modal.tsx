@@ -1,7 +1,9 @@
+import { Field } from '@mue/ui/field';
+import { Input } from '@mue/ui/input';
 import { Link2Icon } from 'lucide-react';
 import { useState } from 'react';
 
-import { field, fieldLabel, modalFooter, smallModal } from '@/components/classes';
+import { modalFooter, smallModal } from '@/components/classes';
 import { Button } from '@/components/ui/button';
 import { ModalHeader } from '@/components/ui/modal-header';
 import { useT } from '@/lib/i18n';
@@ -38,36 +40,25 @@ export function CustomURLModal({ onAdd, onCancel }: Props) {
     <form className={smallModal} onSubmit={submit} noValidate>
       <ModalHeader title={t('background.settings.source.add_url')} onClose={onCancel} />
 
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="background-url" className={fieldLabel}>
-          {t('background.settings.source.image_url')}
-        </label>
-
-        <input
-          id="background-url"
+      <Field
+        label={t('background.settings.source.image_url')}
+        error={error && t('quicklinks.widget.url_error')}
+      >
+        <Input
           type="url"
           inputMode="url"
           placeholder="https://"
           value={url}
-          aria-invalid={error}
-          aria-describedby={error ? 'background-url-error' : undefined}
           onChange={(event) => {
             setURL(event.target.value);
             setError(false);
           }}
           autoFocus
-          className={field}
         />
-
-        {error && (
-          <span id="background-url-error" role="alert" className="text-[13px] text-destructive">
-            {t('quicklinks.widget.url_error')}
-          </span>
-        )}
-      </div>
+      </Field>
 
       <div className={modalFooter}>
-        <Button type="settings" onClick={onCancel} label={t('common.actions.cancel')} />
+        <Button onClick={onCancel} label={t('common.actions.cancel')} />
 
         <Button
           type="primary"

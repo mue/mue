@@ -48,11 +48,8 @@
           "title": "自定义图片"
         },
         "drop_to_upload": "拖拽到此处上传",
-        "formats": "支持的格式: {list}",
         "loop_video": "循环播放",
         "mute_video": "静音",
-        "remove": "删除图片",
-        "select": "或者选择文件",
         "sort": {
           "options": {
             "name_asc": "首字母 (A-Z)"

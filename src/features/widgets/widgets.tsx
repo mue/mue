@@ -26,6 +26,7 @@ const MoveHandle = lazy(() => import('@/features/widgets/editor/move-handle'));
 const Editor = lazy(() => import('@/features/widgets/editor/editor'));
 
 const SMALL_SCREEN = 640;
+const INTRODUCED_AFTER = 2200;
 const SETTLE_DELAY = 600;
 
 const SIDES = {
@@ -55,6 +56,16 @@ export function Widgets() {
   const placing = useStore(uiStore, (state) => state.placing);
 
   const [fadeIn, setFadeIn] = useState(false);
+
+  useEffect(() => {
+    if (!fadeIn) {
+      return;
+    }
+
+    const timer = setTimeout(() => setFadeIn(false), INTRODUCED_AFTER);
+
+    return () => clearTimeout(timer);
+  }, [fadeIn]);
 
   useEffect(() => widgetUndo.watch(), []);
 
@@ -173,7 +184,7 @@ export function Widgets() {
     <>
       <PageMenu />
 
-      <div
+      <main
         id="widgets"
         style={pageLook}
         inert={editing}
@@ -201,7 +212,7 @@ export function Widgets() {
               </div>
             ),
         )}
-      </div>
+      </main>
 
       <Suspense fallback={null}>
         {editing ? <Editor selected={selected} /> : !maximised && !covered && <MoveHandle />}

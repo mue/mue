@@ -1,9 +1,21 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const firefoxExtension = 'firefox-extension.spec.ts';
+
+const chromiumOnly = [
+  'accessibility.spec.ts',
+  'extension.spec.ts',
+  'packages.spec.ts',
+  'screenshots.spec.ts',
+];
+
+const webOnly = [...chromiumOnly, firefoxExtension];
+
 const port = Number(process.env.E2E_PORT ?? 4173);
 
 export default defineConfig({
   testDir: 'e2e',
+  snapshotPathTemplate: '{testDir}/screenshots/{arg}{ext}',
   fullyParallel: true,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? 'github' : 'list',
@@ -15,18 +27,20 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
+      testIgnore: firefoxExtension,
       use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 720 } },
     },
     {
       name: 'firefox',
-      testIgnore: 'extension.spec.ts',
+      testIgnore: webOnly,
       use: { ...devices['Desktop Firefox'], viewport: { width: 1280, height: 720 } },
     },
     {
       name: 'webkit',
-      testIgnore: 'extension.spec.ts',
+      testIgnore: webOnly,
       use: { ...devices['Desktop Safari'], viewport: { width: 1280, height: 720 } },
     },
+    { name: 'firefox-extension', testMatch: firefoxExtension, workers: 1 },
   ],
   webServer: {
     command: `bun run build:web && bunx vite preview --port ${port} --strictPort`,

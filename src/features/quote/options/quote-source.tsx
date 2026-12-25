@@ -9,9 +9,9 @@ import { field } from '@/components/classes';
 import { Textarea } from '@/components/settings/controls/textarea';
 import { Group } from '@/components/settings/group';
 import { Header } from '@/components/settings/header';
-import { Row } from '@/components/settings/row';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
+import { useOffline } from '@/hooks/use-offline';
 import { useT } from '@/lib/i18n';
 import { useSetting, useSettingActions, useWidgetScope } from '@/lib/settings';
 
@@ -20,7 +20,7 @@ import { Items } from '@/features/marketplace/components/items';
 import { SuggestedPacks } from '@/features/marketplace/components/suggested-packs';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { editShownQuote } from '@/features/quote/api/quote-loader';
-import { QuoteSourceDropdown, useQuotePacks } from '@/features/quote/options/quote-controls';
+import { useQuotePacks } from '@/features/quote/options/quote-controls';
 import type { CustomQuote } from '@/features/quote/settings';
 import { postEvent } from '@/features/stats/api/stats';
 
@@ -115,6 +115,7 @@ function CustomQuotes() {
 function QuotePacks() {
   const t = useT();
   const quotePacks = useQuotePacks();
+  const offline = useOffline();
 
   const removePack = (pack: MarketplaceItem) => {
     uninstallWithUndo(pack);
@@ -124,24 +125,26 @@ function QuotePacks() {
 
   return (
     <>
-      <Group title={t('quote.settings.installed_packs')}>
-        {quotePacks.length === 0 && (
+      {quotePacks.length > 0 ? (
+        <Items
+          items={quotePacks}
+          onOpen={(pack) => {
+            navigate(`/discover/item/${pack.id || pack.name}`);
+            postEvent('marketplace', 'ItemPage viewed');
+          }}
+          onUninstall={removePack}
+        />
+      ) : (
+        <Group>
           <EmptyState
             icon={<QuoteIcon />}
             title={t('quote.settings.no_packs.title')}
-            description={t('quote.settings.no_packs.description')}
+            description={t(
+              offline ? 'marketplace.offline.description' : 'quote.settings.no_packs.description',
+            )}
           />
-        )}
-      </Group>
-
-      <Items
-        items={quotePacks}
-        onOpen={(pack) => {
-          navigate(`/discover/item/${pack.id || pack.name}`);
-          postEvent('marketplace', 'ItemPage viewed');
-        }}
-        onUninstall={removePack}
-      />
+        </Group>
+      )}
 
       <SuggestedPacks category="quote_packs" />
     </>
@@ -154,13 +157,11 @@ export function QuoteSource() {
 
   return (
     <>
-      <Header title={t('background.settings.source.title')} />
-
-      <Group>
-        <Row title={t('background.settings.source.title')}>
-          <QuoteSourceDropdown />
-        </Row>
-      </Group>
+      <Header
+        title={t(
+          quoteType === 'custom' ? 'quote.settings.custom.title' : 'quote.settings.installed_packs',
+        )}
+      />
 
       {quoteType === 'custom' && <CustomQuotes />}
       {quoteType === 'quote_pack' && <QuotePacks />}

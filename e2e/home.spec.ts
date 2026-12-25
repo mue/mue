@@ -34,11 +34,6 @@ test('shows every enabled widget', async ({ page }) => {
   await expect(page.locator('.message')).toContainText('Test Message');
 });
 
-test('types into the search bar', async ({ page }) => {
-  await page.locator('#searchtext').fill('Playwright search');
-  await expect(page.locator('#searchtext')).toHaveValue('Playwright search');
-});
-
 test('keeps separate notes across reloads', async ({ page }) => {
   const notes = page.locator('#widgets').getByRole('textbox', { name: 'Notes' });
 
@@ -125,6 +120,24 @@ test('drags todos up and down only', async ({ page }) => {
   expect(dragged.y + dragged.height).toBeLessThanOrEqual(list.y + list.height + 1);
   await page.mouse.up();
   await expect.poll(labels).toEqual(['Bread', 'Eggs', 'Milk']);
+});
+
+test('moves a todo with the keyboard, and says where it is going', async ({ page }) => {
+  const { todo, labels } = await addTodos(page, ['Milk', 'Bread']);
+  const said = page.getByRole('status').filter({ hasText: /position/i });
+
+  await todo.locator('[data-row]').first().getByRole('button', { name: 'Reorder' }).focus();
+  await page.keyboard.press('Space');
+  await expect(said).toHaveText('Picked up from position 1 of 2');
+
+  await expect(async () => {
+    await page.keyboard.press('ArrowDown');
+    await expect(said).toHaveText('Position 2 of 2', { timeout: 500 });
+  }).toPass();
+
+  await page.keyboard.press('Space');
+  await expect(said).toHaveText('Dropped at position 2 of 2');
+  await expect.poll(labels).toEqual(['Bread', 'Milk']);
 });
 
 test('renames a list from its title and its menu', async ({ page }) => {
@@ -382,4 +395,32 @@ test('does nothing when an empty search is submitted', async ({ page }) => {
   await page.waitForTimeout(300);
   await expect(page).toHaveURL(/^http:\/\/localhost/);
   await expect(page).toHaveTitle('Mue Demo');
+});
+
+test('searches for what was typed, whatever is in it', async ({ page }) => {
+  await page.route('https://www.google.com/**', (route) => {
+    return route.fulfill({ contentType: 'text/html', body: '<p>Results</p>' });
+  });
+
+  await page.getByRole('textbox', { name: 'Search' }).fill('cats & dogs #1');
+  await page.keyboard.press('Enter');
+  await page.waitForURL('https://www.google.com/**');
+
+  expect(new URL(page.url()).searchParams.get('q')).toBe('cats & dogs #1');
+});
+
+test('searches while the rest of Mue is still loading', async ({ page }) => {
+  await page.route('https://www.google.com/**', (route) => {
+    return route.fulfill({ contentType: 'text/html', body: '<p>Results</p>' });
+  });
+
+  await page.route(/\/assets\/(?!index-|tour-)[^/]+\.js$/, async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    await route.continue().catch(() => {});
+  });
+
+  await page.reload();
+  await page.getByRole('textbox', { name: 'Search' }).fill('cats');
+  await page.keyboard.press('Enter');
+  await page.waitForURL('https://www.google.com/**');
 });

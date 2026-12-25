@@ -42,7 +42,8 @@ function decodeImage(url: string) {
 }
 
 export async function prepareImage(url: string, signal: AbortSignal) {
-  const blob = isProxied(url) ? null : await blobUrl(url, signal);
+  const local = url.startsWith('blob:') ? url : null;
+  const blob = local ?? (isProxied(url) ? null : await blobUrl(url, signal));
 
   try {
     signal.throwIfAborted();

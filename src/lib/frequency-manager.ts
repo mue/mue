@@ -4,6 +4,7 @@ export const FREQUENCY_INTERVALS = {
   thirty: 30 * 60 * 1000,
   hour: 60 * 60 * 1000,
   day: 24 * 60 * 60 * 1000,
+  week: 7 * 24 * 60 * 60 * 1000,
 };
 
 export type Frequency = keyof typeof FREQUENCY_INTERVALS;
@@ -13,8 +14,6 @@ export const FREQUENCY_OPTIONS = (Object.keys(FREQUENCY_INTERVALS) as Frequency[
   text: `common.frequency.options.${value}` as const,
 }));
 
-const MAX_ELAPSED = 7 * FREQUENCY_INTERVALS.day;
-
 export function isDue(frequency: Frequency, startTime: number, now = Date.now()) {
   if (frequency === 'refresh') {
     return true;
@@ -22,7 +21,7 @@ export function isDue(frequency: Frequency, startTime: number, now = Date.now())
 
   const elapsed = now - startTime;
 
-  if (!startTime || elapsed < 0 || elapsed > MAX_ELAPSED) {
+  if (!startTime || elapsed < 0) {
     return true;
   }
 

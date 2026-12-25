@@ -12,14 +12,19 @@ export type WikidataAuthor = {
 
 type Cached = { timestamp: number; data: WikidataAuthor | null };
 type Claim = { rank?: string; mainsnak?: { datavalue?: { value?: any } } };
+type Claims = Record<string, Claim[]> | undefined;
 type Labels = Record<string, { value?: string } | undefined>;
 
 const WIKIDATA_API = 'https://www.wikidata.org/w/api.php';
 const COMMONS_API = 'https://commons.wikimedia.org/w/api.php';
 const CACHE_EXPIRY = 7 * 24 * 60 * 60 * 1000;
 const MAX_CACHE_ENTRIES = 50;
+const LONGEST_TITLE = 60;
+const COMFORTABLE_TITLE = 40;
+const YEARS = /\s(?:from|between|since|until)\s\d.*$/;
+const PERSON = 'Q5';
 
-const wikidataCache = createPersistedStore('cache:wikidata', {
+const wikidataCache = createPersistedStore('cache:authors', {
   entries: {} as Record<string, Cached>,
 });
 
@@ -60,19 +65,109 @@ function cache(author: string, language: string, data: WikidataAuthor | null) {
   });
 }
 
-async function searchAuthorEntity(author: string, language: string) {
+const isName = (word = '') => /^\p{Lu}/u.test(word);
+
+function beforeAnd(title: string) {
+  const words = title.split(' ');
+
+  const at = words.findIndex((word, index) => {
+    return word === 'and' && index > 1 && !(isName(words[index - 1]) && isName(words[index + 1]));
+  });
+
+  return at === -1 ? title : words.slice(0, at).join(' ');
+}
+
+function shorten(title: string) {
+  if (title.length <= COMFORTABLE_TITLE) {
+    return title;
+  }
+
+  const timeless = title.replace(YEARS, '');
+
+  if (timeless.length <= COMFORTABLE_TITLE) {
+    return timeless;
+  }
+
+  const [first = '', ...others] = timeless.split(/[,;]/);
+
+  return others.length > 0 ? first.trim() : beforeAnd(timeless);
+}
+
+export function titleFrom(description: string | undefined) {
+  const whole = description?.replace(/\s*\([^)]*\)/g, '').trim() ?? '';
+  const title = shorten(whole);
+
+  if (!title || title.length > LONGEST_TITLE) {
+    return null;
+  }
+
+  return title[0]!.toLocaleUpperCase() + title.slice(1);
+}
+
+async function findEntities(author: string, language: string) {
   const data = await query(WIKIDATA_API, {
     action: 'wbsearchentities',
     search: author,
     language,
-    limit: '1',
+    limit: '5',
     type: 'item',
   });
 
-  return (data.search?.[0]?.id as string | undefined) ?? null;
+  return ((data.search ?? []) as { id: string }[]).map(({ id }) => id);
 }
 
-async function topOccupation(claims: Record<string, Claim[]> | undefined, language: string) {
+const isPerson = (claims: Claims) => {
+  return claims?.P31?.some((claim) => claim.mainsnak?.datavalue?.value?.id === PERSON) ?? false;
+};
+
+async function firstPerson(ids: string[]) {
+  for (const id of ids) {
+    const data = await query(WIKIDATA_API, {
+      action: 'wbgetclaims',
+      entity: id,
+      property: 'P31',
+    });
+
+    if (isPerson(data.claims)) {
+      return id;
+    }
+  }
+
+  return null;
+}
+
+async function fetchEntity(id: string, language: string) {
+  const data = await query(WIKIDATA_API, {
+    action: 'wbgetentities',
+    ids: id,
+    props: 'claims|sitelinks/urls|descriptions',
+    languages: `${language}|en`,
+  });
+
+  return data.entities?.[id];
+}
+
+async function findAuthor(author: string, language: string) {
+  const [first, ...others] = await findEntities(author, language);
+
+  if (!first) {
+    return null;
+  }
+
+  const entity = await fetchEntity(first, language);
+
+  if (!entity || isPerson(entity.claims)) {
+    return entity && { id: first, entity };
+  }
+
+  const person = await firstPerson(others);
+
+  return person
+    ? { id: person, entity: await fetchEntity(person, language) }
+    : { id: first, entity };
+}
+
+async function topOccupation(claims: Claims, language: string) {
   const occupations = (claims?.P106 ?? [])
     .filter((claim) => claim.mainsnak?.datavalue?.value?.id)
     .map((claim) => ({
@@ -95,7 +190,7 @@ async function topOccupation(claims: Record<string, Claim[]> | undefined, langua
       languages: `${language}|en`,
     });
 
-    return label(data.entities?.[top.id]?.labels, language) || null;
+    return titleFrom(label(data.entities?.[top.id]?.labels, language));
   } catch (error) {
     console.error('Error extracting occupations:', error);
     return null;
@@ -143,28 +238,17 @@ export async function fetchAuthorFromWikidata(author: string, language = 'en') {
   }
 
   try {
-    const entityId = await searchAuthorEntity(author, language);
+    const found = await findAuthor(author, language);
 
-    if (!entityId) {
+    if (!found?.entity) {
       cache(author, language, null);
       return null;
     }
 
-    const data = await query(WIKIDATA_API, {
-      action: 'wbgetentities',
-      ids: entityId,
-      props: 'claims|sitelinks/urls|descriptions',
-      languages: `${language}|en`,
-    });
+    const { id: entityId, entity } = found;
 
-    const entity = data.entities?.[entityId];
-
-    if (!entity) {
-      cache(author, language, null);
-      return null;
-    }
-
-    const occupation = await topOccupation(entity.claims, language);
+    const described = titleFrom(entity.descriptions?.[language]?.value);
+    const occupation = described ?? (await topOccupation(entity.claims, language));
     const filename = entity.claims.P18?.[0]?.mainsnak?.datavalue?.value;
     const imageUrl = filename ? await commonsImageUrl(filename) : null;
 

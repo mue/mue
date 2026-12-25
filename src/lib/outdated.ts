@@ -9,8 +9,16 @@ export const isReloading = () => reloading;
 export function reloadWhenOutdated() {
   let leftAt = -Infinity;
 
-  window.addEventListener('beforeunload', () => {
+  const leave = () => {
     leftAt = Date.now();
+  };
+
+  window.addEventListener('beforeunload', leave);
+
+  window.navigation?.addEventListener('navigate', ({ destination, downloadRequest }) => {
+    if (!destination.sameDocument && downloadRequest === null) {
+      leave();
+    }
   });
 
   window.addEventListener('vite:preloadError', () => {

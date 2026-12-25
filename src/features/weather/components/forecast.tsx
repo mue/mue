@@ -3,7 +3,7 @@ import { cn } from 'cn';
 
 import { useLanguage } from '@/lib/i18n';
 
-import { fetchForecast, type ForecastDay } from '@/features/weather/api/weather';
+import { fetchForecast, weatherLanguage, type ForecastDay } from '@/features/weather/api/weather';
 import { WeatherIcon } from '@/features/weather/components/weather-icon';
 import type { WeatherLocation } from '@/features/weather/settings';
 
@@ -25,8 +25,8 @@ export function Forecast({ location, temperature, preview }: Props) {
 
   const { data, isPending } = useQuery({
     enabled: !preview,
-    queryKey: ['weather', 'forecast', location],
-    queryFn: ({ signal }) => fetchForecast(location, signal),
+    queryKey: ['weather', 'forecast', location, weatherLanguage(language)],
+    queryFn: ({ signal }) => fetchForecast(location, language, signal),
     staleTime: 30 * 60 * 1000,
     refetchInterval: 60 * 60 * 1000,
   });

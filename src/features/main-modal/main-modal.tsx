@@ -1,7 +1,7 @@
 import { IconButton } from '@mue/ui/button';
 import { cn } from 'cn';
 import { ArrowLeftIcon, XIcon } from 'lucide-react';
-import { Suspense, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import { navigate } from 'wouter/use-hash-location';
 
@@ -15,6 +15,8 @@ import { preloadPages } from '@/lib/preload-pages';
 import { parentPath, useDeepLink, type DeepLink } from '@/app/router';
 import { Sidebar } from '@/features/main-modal/components/sidebar';
 import { TabError } from '@/features/main-modal/components/tab-error';
+import { usePageMotion } from '@/features/main-modal/page-motion';
+import { pageName } from '@/features/main-modal/page-move';
 import { TAB_TYPES } from '@/features/main-modal/tab-config';
 import { useKeptFocus } from '@/features/main-modal/use-kept-focus';
 import { WidgetsSection } from '@/features/settings/section-pages';
@@ -30,10 +32,6 @@ const Discover = lazyPage(() =>
 
 export const preloadFirstPage = () => preloadPages([Settings, WidgetsSection]);
 
-const pageName = (link: DeepLink) => {
-  return link && link.tab !== TAB_TYPES.SETTINGS ? link.tab : (link?.section ?? 'widgets');
-};
-
 export default function MainModal({ modalClose }: { modalClose: () => void }) {
   const t = useT();
   const linkKey = JSON.stringify(useDeepLink());
@@ -43,6 +41,7 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
   const [origin, setOrigin] = useState<string | null>(null);
   const [slot, setSlot] = useState<HTMLElement | null>(null);
   const visited = useRef<string[]>([]);
+  const content = useRef<HTMLDivElement>(null);
 
   if (link && link !== lastLink) {
     setLastLink(link);
@@ -55,7 +54,7 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
   }
 
   const current = link ?? lastLink;
-  const settled = useDeferredValue(current);
+  const settled = usePageMotion(current, content);
 
   const discovering = current?.tab === TAB_TYPES.DISCOVER && settled?.tab === TAB_TYPES.DISCOVER;
   const shown = discovering ? current : settled;
@@ -65,7 +64,7 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
     (shownName === 'about' && shown?.subSection === 'changelog');
   const parent = parentPath(shown) ?? (shown?.tab === TAB_TYPES.DISCOVER ? origin : null);
 
-  const { content, remember } = useKeptFocus(JSON.stringify(shown), slot);
+  const remember = useKeptFocus(content, JSON.stringify(shown), slot);
 
   useEffect(() => preloadPages([Settings, Library, Discover]), []);
 
@@ -135,7 +134,7 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
               size="sm"
               label={t('common.navigation.back')}
               onClick={back}
-              className="group/icon -ms-2 rtl:-scale-x-100"
+              className="group/icon -ms-2 animate-in duration-200 fade-in motion-reduce:animate-none rtl:-scale-x-100"
             >
               <ArrowLeftIcon className="transition-[translate] duration-200 ease-out-expo group-hover/icon:-translate-x-0.5 motion-reduce:transition-none" />
             </IconButton>

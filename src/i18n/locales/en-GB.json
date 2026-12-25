@@ -59,14 +59,6 @@
         },
         "title": "Order"
       },
-      "day_photos": {
-        "afternoon": "Afternoon, from 12:00",
-        "all": "All images",
-        "evening": "Evening, from 18:00",
-        "morning": "Morning, from 5:00",
-        "night": "Night, from 22:00",
-        "title": "Match the time of day"
-      },
       "display": {
         "title": "Display"
       },
@@ -86,6 +78,13 @@
           "title": "Background filter"
         },
         "title": "Effects"
+      },
+      "fit": {
+        "options": {
+          "fill": "Fill",
+          "fit": "Fit"
+        },
+        "title": "Photo size"
       },
       "frequency": {
         "title": "Update frequency"
@@ -112,6 +111,24 @@
       },
       "installed_packs": "Your photo packs",
       "map_crosshair": "Crosshair marker",
+      "match": {
+        "all_images": "All images",
+        "all_packs": "All packs",
+        "options": {
+          "none": "Nothing",
+          "theme": "Light and dark",
+          "time": "Time of day"
+        },
+        "slots": {
+          "afternoon": "Afternoon, from 12:00",
+          "dark": "Dark",
+          "evening": "Evening, from 18:00",
+          "light": "Light",
+          "morning": "Morning, from 5:00",
+          "night": "Night, from 22:00"
+        },
+        "title": "Match photos to"
+      },
       "moving": {
         "speed": {
           "options": {
@@ -122,6 +139,10 @@
           "title": "Speed"
         },
         "title": "Animate gradient"
+      },
+      "no_packs": {
+        "description": "Add one from below.",
+        "title": "No photo packs"
       },
       "photo": {
         "heading": "Title",
@@ -146,13 +167,12 @@
       "source": {
         "add_url": "Add URL",
         "custom": {
+          "empty": "Drop images or videos here, or upload them.",
           "manage": "Add, sort and remove your images",
           "title": "Custom images"
         },
-        "delete": "Delete",
         "deselect_all": "Deselect all",
         "drop_to_upload": "Drop to upload",
-        "formats": "Available formats: {list}",
         "image_count_one": "{count} image",
         "image_count_other": "{count} images",
         "image_url": "Image URL",
@@ -169,12 +189,9 @@
         "photo_count_one": "{count} photo",
         "photo_count_other": "{count} photos",
         "protect_images": "Protect images",
-        "remove": "Remove image",
-        "select": "Or select",
         "select_all": "Select all",
+        "select_image": "Select {name}",
         "selected": "{count} selected",
-        "show_next": "Show the next image",
-        "show_previous": "Show the previous image",
         "sort": {
           "options": {
             "date_newest": "Date added (newest)",
@@ -325,11 +342,20 @@
         "hour": "Once an hour",
         "minute": "Once a minute",
         "refresh": "Every tab",
-        "thirty": "Once every 30 minutes"
+        "thirty": "Once every 30 minutes",
+        "week": "Once a week"
       }
     },
     "navigation": {
       "back": "Back"
+    },
+    "sorting": {
+      "cancelled": "Moving cancelled",
+      "dropped": "Dropped at position {position} of {total}",
+      "instructions": "Press Space to pick up. Move with the arrow keys, press Space again to drop, or Escape to cancel.",
+      "item": "can be moved",
+      "moved": "Position {position} of {total}",
+      "picked_up": "Picked up from position {position} of {total}"
     },
     "view_mode": {
       "options": {
@@ -606,6 +632,7 @@
     "shelf": {
       "add_failed": "Couldn’t add {name}. Check your connection, then try again.",
       "check_connection": "Check your connection, then try again.",
+      "choose_in": "Choose photos in {name}",
       "live_photos": "New photos come straight from their source, so there’s nothing to show until you add it.",
       "no_matches": "Nothing called “{query}”",
       "pack_failed": "Couldn’t load what’s inside",
@@ -620,6 +647,14 @@
       "preset_settings": "Setup",
       "quote_packs": "Quote pack",
       "widgets": "Widget"
+    },
+    "unsplash": {
+      "collections": "Collections",
+      "failed": "Couldn’t search Unsplash. Try again in a moment.",
+      "no_matches": "No collections found for “{query}”",
+      "nothing_chosen": "Until you choose something, you’ll see landscapes, plants, animals and architecture.",
+      "search": "Search collections, or paste a link",
+      "topics": "Topics"
     }
   },
   "maximise": {
@@ -783,6 +818,14 @@
       "grouping": {
         "title": "Groups"
       },
+      "groups": {
+        "deleted": "{name} removed. Its links are still here.",
+        "link_count_one": "{count} link",
+        "link_count_other": "{count} links",
+        "name": "Group name",
+        "new": "New group",
+        "rename": "Rename group"
+      },
       "layout": {
         "title": "Layout"
       },
@@ -839,11 +882,13 @@
       "allow": "Allow Mue to show these links",
       "choose_image": "Choose image",
       "edit": "Edit link",
+      "group": "Group",
       "icon_error": "Enter a full address for the icon",
       "icon_url_placeholder": "https://example.com/icon.png",
       "name": "Name",
       "name_placeholder": "Optional",
       "new": "New link",
+      "no_group": "None",
       "pin": "Pin",
       "save": "Save",
       "url": "Address",
@@ -853,9 +898,11 @@
   },
   "quote": {
     "settings": {
-      "add": "Add quote",
+      "add": "Add another quote",
       "author": "Author",
       "custom": {
+        "count_one": "{count} quote",
+        "count_other": "{count} quotes",
         "title": "My own quotes"
       },
       "frequency": {
@@ -931,7 +978,10 @@
   "search": {
     "settings": {
       "button": "Search button",
+      "engine": "Searches use the engine chosen in your browser's settings. Chrome's rules don't let new tab pages use a different one.",
+      "engine_why": "Why?",
       "focus": "Focus on tab open",
+      "open_new": "Open in new tab",
       "placeholder": "Text in the box",
       "sums": {
         "title": "Work out sums"
@@ -988,7 +1038,12 @@
       "data": {
         "backup": {
           "description": "Importing replaces what's here. Files from Tabliss, Bonjourr and Renewed Tab work too.",
-          "title": "Backup"
+          "export_title": "Export a backup",
+          "include": "Include your images",
+          "include_count_one": "{count} image, {size}",
+          "include_count_other": "{count} images, {size}",
+          "title": "Backup",
+          "too_big": "{size} is too big for Mue to import again."
         },
         "reset": {
           "title": "Reset Mue"
@@ -1012,7 +1067,7 @@
         "title": "Reset Mue?"
       },
       "setup_styles": {
-        "title": "Styles from a setup"
+        "title": "Custom design from a setup"
       },
       "sync": {
         "description": "Synced settings replace the ones here. Lists such as notes and links are merged.",
@@ -1025,6 +1080,23 @@
           "description": "They're safe on this device, and Mue will keep trying.",
           "title": "Some changes haven't synced yet"
         }
+      },
+      "tab_icon": {
+        "custom": "Picture or emoji",
+        "emoji": "Emoji",
+        "options": {
+          "christmas": "Christmas",
+          "classic": "Classic",
+          "custom": "Custom",
+          "dark": "Dark",
+          "halloween": "Halloween",
+          "light": "Light",
+          "mue": "Mue",
+          "original": "Original",
+          "rainbow": "Rainbow",
+          "winter": "Winter"
+        },
+        "title": "Tab icon"
       },
       "tab_name": {
         "title": "Tab name"
@@ -1048,7 +1120,8 @@
         },
         "title": "Accessibility",
         "toast_duration": "Notification time",
-        "widget_zoom": "Size"
+        "widget_zoom": "Size",
+        "widgets_size": "Size of all widgets"
       },
       "cards": "Widget background",
       "fonts": "Fonts",
@@ -1228,7 +1301,7 @@
       "left_out": "Something was left out, because Mue can’t add it from here.",
       "pack_switch": "Add the packs it uses",
       "styles": {
-        "title": "Use its styles"
+        "title": "Include its custom design"
       },
       "title_unnamed": "Use this setup?",
       "used": "Now using “{name}”",
@@ -1550,7 +1623,7 @@
       "title": "Choose your look"
     },
     "preview": {
-      "continue": "Continue setup",
+      "continue": "Finish setting up",
       "description": "Try anything you like. It's all undone when you close this tab, unless you finish setting up.",
       "title": "Preview"
     },
@@ -1567,7 +1640,7 @@
         "title": "Right-click anywhere"
       },
       "photo": {
-        "description": "See where it was taken and who took it.",
+        "description": "See where it was taken, or press the star to keep it. To change photos less often, open Background in settings.",
         "title": "About the photo"
       },
       "progress": "{step} of {total}",
@@ -1575,19 +1648,21 @@
         "description": "Change anything here, and add more widgets, photos and themes.",
         "title": "Settings and more"
       },
+      "shortcuts": "Press {key} to see the keyboard shortcuts.",
       "upgrade": {
         "description": "Your settings came with you, but a few things work differently now.",
         "title": "Welcome to Mue 8"
       },
       "widget": {
-        "description": "Drag one by the handle that appears above it. Double-click it to change how it looks.",
-        "title": "Everything is a widget"
+        "description": "The clock, the quote and the search box are all widgets. Double-click one to change it, or drag it by the small tab above it.",
+        "title": "Everything here is a widget"
       }
     }
   },
   "widgets": {
     "broken": "This widget couldn’t be shown. Remove it, or right-click it to change its settings.",
     "editor": {
+      "added": "{name} added",
       "anchor": "Pinned to",
       "anchors": {
         "bottom": "Bottom",
@@ -1616,6 +1691,7 @@
       "move_up": "Move up",
       "offset_x": "Horizontal offset",
       "offset_y": "Vertical offset",
+      "open_options": "Open options",
       "order": "Order",
       "photo": "Photo information",
       "position": "Position",

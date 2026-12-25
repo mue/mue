@@ -30,9 +30,21 @@ E2E tests use Playwright against a preview of the web build (port 4173, started 
 bun run test:e2e          # Run headlessly
 bun run test:e2e:ui       # Open the Playwright UI
 bun run test              # Unit tests (Vitest)
+bun run test:coverage     # Same, with a report in coverage/
+bun run test:live         # Ask Mue's real services whether they still answer as expected
 ```
 
-Tests live in `e2e/` and run in Chromium, Firefox and WebKit (`bunx playwright install firefox webkit` once; `--project=chromium` for one browser). `e2e/extension.spec.ts` is Chromium only and loads `build/chrome-mv3`, so run `bun run build` first or it is skipped.
+Tests live in `e2e/` and run in Chromium, Firefox and WebKit (`bunx playwright install firefox webkit` once; `--project=chromium` for one browser). `extension.spec.ts`, `packages.spec.ts`, `accessibility.spec.ts` and `screenshots.spec.ts` are Chromium only. `firefox-extension.spec.ts` is its own project (`--project=firefox-extension`). Those that need the built extension read `build/`, so run `bun run build` first or they are skipped.
+
+- Logic is tested with Vitest next to the code, and what people do on the page with Playwright. Don't test the same thing in both, and don't test the inside of a component. Coverage only counts Vitest, so components look untested there
+- `accessibility.spec.ts` checks every settings page, the page, the editor, menus and dialogs with axe, in both themes. Add a new settings page to `PAGES` and a new widget to `WIDGETS`; a test fails when a widget is missing. Contrast isn't checked over a photo
+- `packages.spec.ts` pins the permissions of each browser and the size of the start script. A new permission turns Mue off in Chrome until people agree, so change that list only on purpose
+- `firefox-extension.spec.ts` drives a real Firefox through Selenium, which fetches it the first time. Firefox doesn't let tests open an extension page by address, so they use the tab Mue opens after installing
+- `screenshots.spec.ts` compares a few pages with the pictures in `e2e/screenshots/`, on Linux only. After changing the look on purpose, run `bunx playwright test screenshots --project=chromium --update-snapshots` and look at the new pictures before committing
+- `live/` runs once a day (`.github/workflows/live.yml`), never with the other tests, because it needs the real services. Browser tests must not: give them answers with `page.route`
+- `src/i18n/locales.test.ts` fails when a translation has a placeholder English doesn't
+- Don't put tests in `src/entrypoints/`: WXT builds every file there
+- Before a big release, do the screen reader check in `DEVELOPER.md`
 
 ## Architecture
 
@@ -145,13 +157,25 @@ A sideloaded photo pack can have `api_provider: 'custom'`. There is no dialog fo
 
 A photo pack in the marketplace can ask any site that allows it, without code here or in the Mue API. `photo_map` in its JSON says where things are in the answer: `list` is the path to the photos (or the tag, in a feed), `take` limits them, and `url`, `photographer`, `description` and `photo_page` are texts with `{paths}` in them. `{date}` in `api_endpoint` is today, and the pack's settings are added to the address. `api/mapped-photos.ts` reads it. Add a new source this way rather than as another provider in `photo-pack-api.ts`.
 
+### Unsplash
+
+People choose topics and collections by name on the settings page of the Unsplash pack (`components/unsplash-sources.tsx`), which replaces the pack's own `collections` field. Its `topics` are kept beside it in the pack's settings. Everything goes through the Mue API, which holds the key: one limit is shared by everyone, so ask for several photos at once (`AT_ONCE` in `photo-pack-api.ts`) and never while someone types. Addresses on images.unsplash.com have a different token each time: compare them with `sameEachTime`.
+
 ### Pictures through DuckDuckGo
 
 Imgur answers some countries with a picture saying it isn't available, which looks like any other picture. So `getProxiedImageUrl` (`marketplace/api/image-proxy.ts`) always loads pictures on Imgur through DuckDuckGo, and those on other sites only when `app.imageProxy` is on. Use it wherever a pack's picture is shown, but not for `private` photos. Store, compare, copy and share the original address. The proxy doesn't let a page read its answer, so downloading such a photo opens it in a tab instead.
 
 ### Textures, time of day and videos
 
-`TextureLayer` draws `background.texture` above the effects, so blur leaves it alone. `background.moving` makes gradients drift, at `background.movingSpeed`, unless animations are off or motion is reduced. With `background.dayPhotos`, own photos come from the folder chosen for that part of the day (`utils/day-part.ts`), and a new part counts as due. Photo packs can hold videos, which skip the image proxy.
+`TextureLayer` draws `background.texture` above the effects, so blur leaves it alone. `background.moving` makes gradients drift, at `background.movingSpeed`, unless animations are off or motion is reduced. Photo packs can hold videos, which skip the image proxy.
+
+`background.match` picks photos for the part of the day (`utils/day-part.ts`) or for light and dark (`shadeOf(app)`): from a folder for own photos (`dayFolders`, `themeFolders`), from an installed pack for photo packs (`dayPacks`, `themePacks`). `api/photo-slots.ts` holds all of it. A slot that is empty or has nothing to show means every photo. The background remembers what it was chosen for (`chosenFor` in `state:background:current`), and counts as due when that no longer matches; an open tab follows a theme change straight away. A favourite, a waiting pack and a photo chosen by hand still win.
+
+`background.fit` shows whole photos over `backdropOf` (`media/placeholder.ts`): the blur hash, else the colour, else black. Never blur the photo itself for it.
+
+### Own photos
+
+`api/custom-background-db.ts` keeps them in IndexedDB as files (`Blob`), so reading the whole list to choose one doesn't load any picture. Photos an earlier version stored as text (`url` with a data URL) become files the first time they are read, one at a time. Show one with an object URL, which `background.tsx` revokes. `media/shrink-image.ts` makes photos over 2 MB fit a 4K screen, and leaves animations and smaller files untouched. A backup holds them only when asked (`settings/api/export.ts`), up to a size that can be read again, and importing skips the ones already there.
 
 ### Hidden photos
 
@@ -164,6 +188,12 @@ Use TanStack Query (`useQuery`, the client and `fetchJSON` are in `src/lib/query
 ### Speed
 
 Every new tab loads and runs the start file (`newtab-*.js`), so keep out of it what the first paint doesn't need. Installing packs (`marketplace/api/install.ts`), setups and recipes load on demand: nothing the page itself imports may import them. A clock (`useAlignedNow`) stops in a hidden tab, unless it has to ring (`whileHidden`).
+
+### Tab icon
+
+`app.tabIconStyle` is one of the ready-made icons (`TAB_ICONS` in `settings/api/tab-icon.ts`) or `custom`, which uses `app.tabIcon`. Choosing a ready-made one keeps `app.tabIcon`. The PNGs in `src/assets/tab-icons/` are drawn at 128px from the SVGs in `assets/tab-icons/`; a new one also needs a name in `tab_icon.options`.
+
+`app.tabIcon` is an emoji or short text, or an image as a data URL small enough to sync (`settings/api/shrink-icon.ts`). `settings/api/tab-icon.ts` checks it each time it is applied and ignores anything else.
 
 ### UI requests (`src/lib/ui.ts`)
 
@@ -214,6 +244,7 @@ feature/
 - Browsers hide whether an embed was refused, so `api/embed-check.ts` asks muetab.com/embed-check when an address is saved and keeps the answer in `embed.refusedUrl`. Local addresses are never sent
 - `editor/move-handle.tsx` is the pill that appears when the pointer is near a widget's top edge outside the editor. It and the editor share the dragging in `editor/use-move.ts`, whose `onDrop` tells the pill where the widget landed. On button widgets it appears a little later and clear of the button (`pillLift`), and the quick links popup leaves a gap for it (`use-pill-room.ts`). There it also names the button, so the pointer never gets a tooltip as well; the tooltip is for the keyboard and while maximised
 - Quick links can be shown on the page or behind a button (`quicklinks.show`). `features/quicklinks/components/links-popup.tsx` opens the same links, with the same appearance settings, in a popup. It replaced the navbar's Apps: `lib/settings/navbar.ts` turns Apps that were on into a copy where they were, and keeps the links of Apps that were off in `quicklinks.appLinks`, which quick links settings offer to add
+- Groups of links are made and changed through `features/quicklinks/api/groups.ts`; the first one turns `quicklinks.grouped` on. Read them with `byGroup`, which leaves out empty groups and shows links whose group is gone on their own
 - `quicklinks.source` shows a bookmarks folder or the most visited sites instead of saved links (`api/browser-links.ts`), with an optional permission asked for when it is chosen. Read links through `useLinks()`, not the setting. Nothing from the browser is stored or shared, and most visited sites have letters for icons, because looking up an icon tells another site. The folder is kept by name, since ids differ between devices
 - Bookmark sync (`features/quicklinks/api/bookmark-sync.ts`) follows the bookmarks bar in every open tab. `state:bookmarks` keeps which bookmark became which link on this device, because bookmark ids differ between devices. `match-bookmarks.ts` never changes a link someone edited or brings back one they removed; only syncing by hand does that
 - Notes and todos can be behind a button too (`show`, `keepOpen`, `hover`). `components/button-popup.tsx` is the button and popup all three share; what is inside can offer `<PopupPin />`. People upgrading from 7.x get their notes and todos this way, in the corner where they were, so nothing private appears on the page. New ones start on the page
@@ -235,6 +266,10 @@ Every widget with text can have its own font, colour, background and CSS (`font`
 - Mark the parts people may want to style with `data-part` and list them in `features/widgets/parts.ts`. A test compares the two, and the Custom CSS page shows the list
 - `css` on a widget is `private`. `app.styles` is the CSS a setup brings: it is kept apart from `app.customCss`, cleaned with `cleanStyles` from the kit each time it is applied, and goes when the setup is left
 
+### Size
+
+`app.widgetSize` makes every widget bigger, on top of its own size. Read a widget's size with `useZoom('time.zoom')`, not `useSetting`. Buttons with only an icon keep their size, because they are pinned side by side.
+
 ### Accent and page colours
 
 - `app.accent` replaces Mue orange everywhere: settings, dialogs, widgets, Discover and the changelog. Empty means orange. `features/settings/api/theme.ts` turns it into `--brand`, `--brand-ink`, `--primary`, `--primary-foreground` and `--ring` for both themes, moved towards black or white only as far as needed to be seen. Use those tokens, never a fixed orange, and nothing else is needed
@@ -253,13 +288,13 @@ Whole pages offered under Widgets, opened in the same preview as any setup. Look
 
 ### Styling
 
-Components are styled with Tailwind utilities in their markup (preflight is off, so native buttons need `border-0 bg-transparent text-inherit`). Shared theme colours come from `@mue/ui/theme.css`; `src/styles/tailwind.css` adds the extension's own and defines the shared `glass`, `glass-button` and `spinner` utilities. Class strings reused across components (settings titles and subtitles, empty states, small and add modals) are exported from `@/components/classes`. Plain CSS in `src/styles/` covers what markup can't: `base.css` (global elements, fonts, keyframes). That CSS is unlayered, so it beats utilities; use `!` to override it.
+Components are styled with Tailwind utilities in their markup (preflight is off, so native buttons need `border-0 bg-transparent text-inherit`). Shared theme colours come from `@mue/ui/theme.css`; `src/styles/tailwind.css` adds the extension's own and defines the shared `glass` and `glass-button` utilities. Class strings reused across components (settings titles and subtitles, empty states, small and add modals) are exported from `@/components/classes`. Plain CSS in `src/styles/` covers what markup can't: `base.css` (global elements, fonts, keyframes). That CSS is unlayered, so it beats utilities; use `!` to override it.
 
 Class names such as `greeting`, `clock` and `quotediv` carry no styles but stay in the markup: users target them from the Custom CSS setting.
 
 ### Small movements
 
-Marks that show what is chosen or pointed at slide instead of jumping, with `useGlide` and `Trail` from `@mue/ui/motion` (read its page first). Menus on the page put `<MenuTrail />` first in their content. Buttons on the page use `buttonIcon` for their icon. Anything that moves has `data-glide` or a CSS transition with `motion-reduce:transition-none`, so it stops for people who want less motion and when animations are off in Mue. Nothing may run while it stands still. A change to the whole look, such as choosing a theme, goes through `crossFade` (`utils/cross-fade.ts`), but never one people drag, such as a colour.
+Marks that show what is chosen or pointed at slide instead of jumping, with `useGlide` and `Trail` from `@mue/ui/motion` (read its page first). Menus on the page put `<MenuTrail />` first in their content. Buttons on the page use `buttonIcon` for their icon. Anything that moves has `data-glide` or a CSS transition with `motion-reduce:transition-none`, so it stops for people who want less motion and when animations are off in Mue. Nothing may run while it stands still. A change to the whole look, such as choosing a theme, goes through `crossFade` from `@mue/ui/motion`, but never one people drag, such as a colour.
 
 ### Settings pages
 
@@ -283,6 +318,8 @@ Pages are built from `Header`, `Group` (a titled card) and `Row` (label on the l
 ### Modal & Settings System
 
 `src/app/modals.tsx` orchestrates the main modal, welcome and preview. Dialogs use `Modal` from `@/components/ui/modal` (Radix Dialog), which needs a `title` for screen readers. The main modal (`features/main-modal`) has one sidebar (`SIDEBAR_GROUPS` in `tab-config.ts`) for the settings sections, Library and Discover (marketplace). Smaller pages are sub-pages of a section (`subPages` in `settings.tsx`, such as `general/language`), and `MOVED_SECTIONS` in `router.ts` keeps old links working. `Header` renders into the bar at the top of the modal, where sub-pages get a back arrow (`parentPath`). Deep-linking via URL hash: `#/settings/general/language`, `#/discover/quote_packs`.
+
+`main-modal/page-motion.ts` moves between pages: the mark moves first, the old page leaves, and only then is the new one built and brought in. `page-move.ts` says which way: down or up the sidebar, into a page or back out of it, or to another tab of the same page. The title changes at once and never moves. Going back also restores how far the page was scrolled. Discover's own pages move inside its frame. `current` in `main-modal.tsx` is what was chosen, `shown` what is drawn. The sidebar's words change colour exactly where the mark covers them, with `useCarryingGlide` from `@mue/ui/motion`.
 
 `main-modal/use-kept-focus.ts` keeps the keyboard's place in there: a new page focuses its heading, going back focuses the row that was opened, and when the focused thing is removed the next one gets the focus. Nothing else is needed on a page. `ModalHeader` names its dialog.
 

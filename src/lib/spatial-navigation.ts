@@ -20,7 +20,7 @@ const OWN_KEYS_DIALOG = '[aria-modal="true"]:not([data-state])';
 const FLOATING = 'body > [data-radix-popper-content-wrapper]';
 
 const OWN_ARROWS =
-  '[role="menu"], [role="listbox"], [role="grid"], [cmdk-root], [data-widget-box], [aria-roledescription="sortable"][aria-pressed="true"]';
+  '[role="menu"], [role="listbox"], [role="grid"], [cmdk-root], [data-widget-box], [data-dragging]';
 
 const TEXT_TYPES = ['text', 'search', 'url', 'tel', 'password', 'email', 'number'];
 const CHOICE_TYPES = ['radio', 'checkbox'];

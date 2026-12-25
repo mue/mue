@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import languages from '@/i18n/languages.json';
+
 import {
   convertTemperature,
   fetchForecast,
@@ -7,6 +9,7 @@ import {
   locationName,
   resolveLocation,
   temperatureSymbol,
+  weatherLanguage,
 } from '@/features/weather/api/weather';
 
 const body = {
@@ -51,18 +54,35 @@ describe('locations', () => {
   });
 });
 
+describe('weatherLanguage', () => {
+  const known = ['en', 'de', 'es', 'fr', 'nl', 'no', 'ru', 'zh_cn', 'id', 'tr', 'pt', 'bn'];
+
+  it('only asks for languages the API knows', () => {
+    for (const { value } of languages) {
+      expect(known).toContain(weatherLanguage(value));
+    }
+  });
+
+  it('finds the language of a region, and uses English for the rest', () => {
+    expect(weatherLanguage('es-419')).toBe('es');
+    expect(weatherLanguage('zh-CN')).toBe('zh_cn');
+    expect(weatherLanguage('zh-Hant')).toBe('en');
+    expect(weatherLanguage('uk')).toBe('en');
+  });
+});
+
 describe('fetchWeather', () => {
   it('queries by coordinates, or by name without them', async () => {
     const fetch = respond(body);
 
     vi.stubGlobal('fetch', fetch);
 
-    const result = await fetchWeather({ name: 'Leeds', lat: 53.8, lon: -1.5 });
+    const result = await fetchWeather({ name: 'Leeds', lat: 53.8, lon: -1.5 }, 'en-GB');
 
-    await fetchWeather({ name: 'Rome' });
+    await fetchWeather({ name: 'Rome' }, 'de-DE');
 
-    expect(fetch.mock.calls[0]![0]).toMatch(/\/weather\?lat=53.8&lon=-1.5$/);
-    expect(fetch.mock.calls[1]![0]).toMatch(/city=Rome$/);
+    expect(fetch.mock.calls[0]![0]).toMatch(/\/weather\?lat=53.8&lon=-1.5&language=en$/);
+    expect(fetch.mock.calls[1]![0]).toMatch(/city=Rome&language=de$/);
     expect(result).toMatchObject({ status: 'ok', data: { temp: 283.15, wind_degrees: 220 } });
   });
 
@@ -74,15 +94,15 @@ describe('fetchWeather', () => {
 
     vi.stubGlobal('fetch', fetch);
 
-    expect(await fetchForecast({ name: 'Leeds', lat: 53.8, lon: -1.5 })).toEqual(days);
-    expect(fetch.mock.calls[0]![0]).toMatch(/\/forecast\?lat=53.8&lon=-1.5$/);
+    expect(await fetchForecast({ name: 'Leeds', lat: 53.8, lon: -1.5 }, 'pt-BR')).toEqual(days);
+    expect(fetch.mock.calls[0]![0]).toMatch(/\/forecast\?lat=53.8&lon=-1.5&language=pt$/);
   });
 
   it('reports not found and failures', async () => {
     vi.stubGlobal('fetch', respond({ status: 404 }));
-    expect(await fetchWeather({ name: 'Nowhere' })).toEqual({ status: 'not_found' });
+    expect(await fetchWeather({ name: 'Nowhere' }, 'en-GB')).toEqual({ status: 'not_found' });
     vi.stubGlobal('fetch', respond({}, false));
     vi.spyOn(console, 'error').mockImplementation(() => {});
-    expect(await fetchWeather({ name: 'Elsewhere' })).toEqual({ status: 'error' });
+    expect(await fetchWeather({ name: 'Elsewhere' }, 'en-GB')).toEqual({ status: 'error' });
   });
 });

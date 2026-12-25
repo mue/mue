@@ -132,8 +132,10 @@ export function RecipeWidget({
     return () => observer.disconnect();
   }, [id, settled]);
 
-  const labels = missing.map((key) => {
-    return recipe.options?.find((option) => option.key === key)?.label ?? key;
+  const labels = missing.map((path) => {
+    const [, key] = path.split('.');
+
+    return recipe.options?.find((option) => option.key === key)?.label ?? path;
   });
 
   const state = () => {

@@ -1,5 +1,6 @@
 import { fetchCustomPhotos } from '@/features/background/api/custom-photo-api';
 import { fetchMappedPhotos } from '@/features/background/api/mapped-photos';
+import { sameEachTime } from '@/features/background/api/photo-address';
 import { backgroundState } from '@/features/background/state';
 import { getLibrary, isPackEnabled, packId } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
@@ -40,6 +41,10 @@ type Parser = (
 ) => Photo | null | Promise<Photo | null>;
 
 const DEFAULT_CACHE_REFRESH_INTERVAL = 3600 * 1000;
+const REFILL_INTERVAL = 60 * 1000;
+const REQUESTS = 5;
+const FEW_LEFT = 2;
+const AT_ONCE: Record<string, number> = { mue: 10, unsplash: 20 };
 const FLICKR_LICENSES: Record<string, string> = {
   all: '1,2,3,4,5,6,7,8,9,10',
   cc_by: '4',
@@ -249,6 +254,10 @@ function schemaParams(pack: MarketplaceItem, settings: Settings, params: URLSear
   }
 }
 
+const atOnce = ({ api_provider, direct_api }: MarketplaceItem) => {
+  return direct_api ? undefined : AT_ONCE[api_provider ?? ''];
+};
+
 async function fetchFromProvider(packId: string, pack: MarketplaceItem, settings: Settings) {
   if (!pack.api_endpoint) {
     console.error(`Pack ${packId} has no api_endpoint defined`);
@@ -264,6 +273,14 @@ async function fetchFromProvider(packId: string, pack: MarketplaceItem, settings
       apiKey = directParams(pack, settings, params, headers);
     } else {
       schemaParams(pack, settings, params);
+
+      if (pack.api_provider === 'unsplash' && settings.topics) {
+        params.set('topics', settings.topics);
+      }
+
+      if (atOnce(pack)) {
+        params.set('count', String(atOnce(pack)));
+      }
     }
 
     const response = await fetch(`${pack.api_endpoint}?${params}`, { headers });
@@ -279,7 +296,11 @@ async function fetchFromProvider(packId: string, pack: MarketplaceItem, settings
     const data: Json = await response.json();
     const parser = responseParser[pack.api_provider ?? ''] || (responseParser.default as Parser);
 
-    return await parser(data, params, apiKey ? atob(apiKey) : null);
+    const key = apiKey ? atob(apiKey) : null;
+
+    return Array.isArray(data)
+      ? await Promise.all(data.map((photo: Json) => parser(photo, params, key)))
+      : await parser(data, params, key);
   } catch (error) {
     console.error(`Fetch from ${pack.api_provider} failed:`, error);
     return null;
@@ -306,6 +327,24 @@ async function listedPhotos(pack: MarketplaceItem, settings: Settings) {
   }
 }
 
+async function fetchSeveral(id: string, pack: MarketplaceItem, settings: Settings) {
+  const ask = () => fetchFromProvider(id, pack, settings);
+
+  if (!atOnce(pack)) {
+    return (await Promise.all(Array.from({ length: REQUESTS }, ask))).flat();
+  }
+
+  const first = await ask();
+
+  if (!first || Array.isArray(first)) {
+    return first ?? [];
+  }
+
+  const others = await Promise.all(Array.from({ length: REQUESTS - 1 }, ask));
+
+  return [first, ...others.flat()];
+}
+
 const refreshing = new Set<string>();
 
 export async function refreshAPIPackCache(id: string) {
@@ -321,13 +360,9 @@ export async function refreshAPIPackCache(id: string) {
     const settings = getLibrary().packSettings[id] ?? {};
     const listed = pack.api_provider === 'custom' || pack.photo_map !== undefined;
 
-    const results = (
-      await Promise.all(
-        Array.from({ length: pack.photo_map ? 1 : 5 }, () => {
-          return listed ? listedPhotos(pack, settings) : fetchFromProvider(id, pack, settings);
-        }),
-      )
-    ).flat();
+    const results = listed
+      ? ((await listedPhotos(pack, settings)) ?? [])
+      : await fetchSeveral(id, pack, settings);
 
     const seen = new Set<string>();
     const photos = results.filter((photo): photo is Photo => {
@@ -373,6 +408,13 @@ export function forgetAPIPack(id: string) {
   });
 }
 
+function runningOut(pack: MarketplaceItem, photos: Photo[]) {
+  const { recent } = backgroundState.getState();
+  const unseen = photos.filter((photo) => !recent.includes(sameEachTime(photoUrl(photo))));
+
+  return atOnce(pack) !== undefined && photos.length > REQUESTS && unseen.length < FEW_LEFT;
+}
+
 export function refreshStaleAPIPacks() {
   const library = getLibrary();
   const { packCache } = backgroundState.getState();
@@ -389,9 +431,12 @@ export function refreshStaleAPIPacks() {
     const cached = packCache[pack.id];
     const interval = (pack.cache_refresh_interval ?? 0) * 1000 || DEFAULT_CACHE_REFRESH_INTERVAL;
 
-    const enough = pack.photo_map || pack.api_provider === 'custom' ? 1 : 5;
+    const enough = pack.photo_map || pack.api_provider === 'custom' ? 1 : REQUESTS;
 
-    if (!cached || Date.now() - cached.fetchedAt > interval || cached.photos.length < enough) {
+    const age = Date.now() - (cached?.fetchedAt ?? 0);
+    const short = !cached || cached.photos.length < enough;
+
+    if (short || age > interval || (age > REFILL_INTERVAL && runningOut(pack, cached.photos))) {
       refreshAPIPackCache(pack.id).catch((error) =>
         console.error(`Failed to refresh ${pack.id}:`, error),
       );

@@ -60,12 +60,14 @@ it('moves uploaded photos once, however often it starts over', async () => {
   area.failing = false;
   await start();
 
-  const { getAllBackgroundsWithMetadata } =
-    await import('@/features/background/api/custom-background-db');
+  const { getAllBackgrounds } = await import('@/features/background/api/custom-background-db');
 
-  const urls = (await getAllBackgroundsWithMetadata()).map(({ url }) => url);
+  const stored = await getAllBackgrounds();
 
-  expect(urls).toEqual(['data:image/png;base64,AAAA', 'https://a.com/1.png']);
+  expect(stored.map(({ file, url }) => file?.type ?? url)).toEqual([
+    'image/png',
+    'https://a.com/1.png',
+  ]);
 });
 
 it('keeps the old settings for 30 days, then removes them', async () => {

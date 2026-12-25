@@ -1,3 +1,4 @@
+import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { setSetting } from '@/lib/settings';
@@ -8,8 +9,9 @@ import {
   restoreBackground,
   shouldReplaceOnOpen,
 } from '@/features/background/api/background-loader';
+import { addBackground, deleteBackgrounds } from '@/features/background/api/custom-background-db';
 import { toggleFavourite } from '@/features/background/api/favourite';
-import { backgroundState } from '@/features/background/state';
+import { backgroundState, shownBackground } from '@/features/background/state';
 import { updateLibrary } from '@/features/marketplace/library';
 
 vi.mock('@/features/background/media/avif-support', () => ({
@@ -75,6 +77,19 @@ describe('loadBackground', () => {
     const second = await loadBackground();
 
     expect(first?.photoInfo?.url).not.toBe(second?.photoInfo?.url);
+  });
+
+  it('never shows the same photo twice in a row once all were seen', async () => {
+    updateLibrary({ installed: [pack(['https://a/1.jpg', 'https://a/2.jpg', 'https://a/3.jpg'])] });
+
+    let previous: string | undefined;
+
+    for (let i = 0; i < 20; i++) {
+      const url = (await loadBackground())?.url;
+
+      expect(url).not.toBe(previous);
+      previous = url;
+    }
   });
 
   it('skips excluded pack photos by url or by Mue id', async () => {
@@ -193,4 +208,23 @@ describe('photos on Imgur', () => {
     expect((await loadBackground())?.url).toMatch(/^offline-images\//);
     expect(shouldReplaceOnOpen()).toBe(false);
   });
+});
+
+it('pins an uploaded image without copying it, until it is removed', async () => {
+  vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:picture');
+
+  const id = await addBackground({ file: new Blob(['a'], { type: 'image/png' }), name: 'A' });
+  const other = await addBackground({ file: new Blob(['b'], { type: 'image/png' }), name: 'B' });
+
+  setSetting('background.type', 'custom');
+  shownBackground.setState({ data: { id, type: 'custom' } });
+  await toggleFavourite({});
+  expect(backgroundState.getState().favourite).toEqual({ type: 'custom', url: '', image: id });
+
+  for (let index = 0; index < 5; index++) {
+    expect((await loadBackground())?.id).toBe(id);
+  }
+
+  await deleteBackgrounds([id]);
+  expect((await loadBackground())?.id).toBe(other);
 });

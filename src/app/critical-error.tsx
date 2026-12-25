@@ -40,7 +40,7 @@ export function CriticalError({ error }: { error: unknown }) {
   useLayoutEffect(() => applyTheme(getSetting('app')), []);
 
   const backUp = () => {
-    exportSettings();
+    void exportSettings();
     setSaved(true);
   };
 

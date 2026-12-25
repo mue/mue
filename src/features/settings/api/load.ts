@@ -4,6 +4,7 @@ import { t } from '@/lib/i18n';
 import { readScoped, settingsStore, type Settings } from '@/lib/settings';
 import { isExtension } from '@/lib/storage/backend';
 
+import { applyTabIcon } from '@/features/settings/api/tab-icon';
 import { shadeOf, themeStyles } from '@/features/settings/api/theme';
 import { unsetFont, type Font } from '@/features/settings/app-settings';
 import { isStyled, WIDGET_TYPES, type StyledType } from '@/features/widgets/definitions';
@@ -159,6 +160,7 @@ export function applySettings(state: Settings = settingsStore.getState()) {
 
   applyTheme(app);
   document.title = app.tabName || (isExtension ? t('app.tab_name') : DEMO_TITLE);
+  applyTabIcon(app.tabIconStyle, app.tabIcon);
   document.body.classList.toggle('no-animations', !app.animations);
 
   const center = document.getElementById('center');

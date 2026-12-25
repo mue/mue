@@ -3,7 +3,7 @@ import { readDataUrl } from '@/utils/read-data-url';
 
 import { photoKey } from '@/features/background/api/hidden-photos';
 import type { PhotoInfo } from '@/features/background/media/transition';
-import { backgroundState, type Favourite } from '@/features/background/state';
+import { backgroundState, shownBackground, type Favourite } from '@/features/background/state';
 import { withoutProxy } from '@/features/marketplace/api/image-proxy';
 import { postEvent } from '@/features/stats/api/stats';
 
@@ -30,6 +30,7 @@ function locationText(location: unknown) {
 
 export async function toggleFavourite(info: PhotoInfo) {
   const type = getSetting('background.type');
+  const shown = shownBackground.getState().data;
 
   if (backgroundState.getState().favourite) {
     setFavourite(null);
@@ -46,6 +47,8 @@ export async function toggleFavourite(info: PhotoInfo) {
       type,
       url: document.getElementById('backgroundImage')?.style.background ?? '',
     });
+  } else if (type === 'custom' && shown?.id !== undefined) {
+    setFavourite({ type, url: '', image: shown.id });
   } else {
     const url = await currentImage();
 

@@ -10,13 +10,20 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.useRealTimers();
+  vi.unstubAllGlobals();
 });
 
 async function listen() {
-  const listeners = new Map<string, () => void>();
+  const listeners = new Map<string, (event: object) => void>();
 
   const spy = vi.spyOn(window, 'addEventListener').mockImplementation((type, listener) => {
-    listeners.set(type, listener as () => void);
+    listeners.set(type, listener as (event: object) => void);
+  });
+
+  vi.stubGlobal('navigation', {
+    addEventListener: (type: string, listener: (event: object) => void) => {
+      listeners.set(type, listener);
+    },
   });
 
   const { reloadWhenOutdated } = await import('./outdated');
@@ -24,7 +31,7 @@ async function listen() {
   reloadWhenOutdated();
   spy.mockRestore();
 
-  return (type: string) => listeners.get(type)?.();
+  return (type: string, event = {}) => listeners.get(type)?.(event);
 }
 
 test('reloads when a file has gone', async () => {
@@ -42,6 +49,27 @@ test('leaves a page alone that is already reloading', async () => {
   fire('vite:preloadError');
 
   expect(sessionStorage.getItem(KEY)).toBeNull();
+});
+
+test('leaves a page alone that is on its way to another site', async () => {
+  const fire = await listen();
+
+  fire('navigate', { destination: { sameDocument: false }, downloadRequest: null });
+  fire('vite:preloadError');
+
+  expect(sessionStorage.getItem(KEY)).toBeNull();
+});
+
+test.each([
+  ['opening another part of Mue', { destination: { sameDocument: true }, downloadRequest: null }],
+  ['saving a file', { destination: { sameDocument: false }, downloadRequest: 'backup.json' }],
+])('still reloads after %s', async (_, event) => {
+  const fire = await listen();
+
+  fire('navigate', event);
+  fire('vite:preloadError');
+
+  expect(sessionStorage.getItem(KEY)).not.toBeNull();
 });
 
 test('still reloads later if leaving the page was called off', async () => {

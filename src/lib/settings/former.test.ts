@@ -31,6 +31,17 @@ describe('settings under their former names', () => {
     expect(updateFormer({ 'settings:date': schema.date, 'settings:app': schema.app })).toEqual({});
   });
 
+  it('keeps the tab icon someone chose before there were ready-made ones', () => {
+    expect(currentSettings('app', { tabIcon: '🦊' })).toEqual({
+      tabIcon: '🦊',
+      tabIconStyle: 'custom',
+    });
+
+    for (const settings of [{ tabIcon: '' }, { tabIcon: '🦊', tabIconStyle: 'winter' }]) {
+      expect(currentSettings('app', settings)).toBe(settings);
+    }
+  });
+
   it('keeps the date format that was in use', () => {
     const formats = { shortFormat: 'YMD', longFormat: 'MDY' };
 
@@ -76,6 +87,30 @@ describe('settings under their former names', () => {
       keepOpen: true,
       grouped: true,
       syncBookmarks: true,
+    });
+  });
+});
+
+describe('photos by time of day', () => {
+  it('keeps the choice and its folders under the new name', () => {
+    const dayFolders = { morning: 'Sunrise', afternoon: '', evening: '', night: 'Stars' };
+    const stored = { 'settings:background': { type: 'custom', dayPhotos: true, dayFolders } };
+
+    expect(updateFormer(stored)).toEqual({
+      'settings:background': { type: 'custom', match: 'time', dayFolders },
+    });
+
+    expect(currentSettings('background', { dayPhotos: false })).toEqual({ match: 'none' });
+    expect(currentSettings('background', schema.background)).toBe(schema.background);
+  });
+
+  it('never lets an older device undo a newer choice', () => {
+    const former = { 'sync:background.dayPhotos': true };
+
+    expect(withCurrentPaths(former, 'sync:')).toEqual({ 'sync:background.match': 'time' });
+
+    expect(withCurrentPaths({ ...former, 'sync:background.match': 'theme' }, 'sync:')).toEqual({
+      'sync:background.match': 'theme',
     });
   });
 });

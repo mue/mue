@@ -13,7 +13,6 @@ import { CustomSettings } from '@/features/background/options/custom';
 import { HiddenPhotos } from '@/features/background/options/hidden-photos';
 import { PhotoSettings } from '@/features/background/options/photo-settings';
 import { BackgroundPreview } from '@/features/background/options/sections/background-preview';
-import { DayPhotos } from '@/features/background/options/sections/day-photos';
 import {
   CustomOrderRow,
   DisplaySettings,
@@ -21,6 +20,7 @@ import {
   MovingRows,
 } from '@/features/background/options/sections/display-settings';
 import { EffectsSettings } from '@/features/background/options/sections/effects-settings';
+import { PhotoMatch } from '@/features/background/options/sections/photo-match';
 import { SourceSection } from '@/features/background/options/sections/source-section';
 import { SourceTiles } from '@/features/background/options/sections/source-tiles';
 import { TextureSettings } from '@/features/background/options/sections/texture-settings';
@@ -85,24 +85,18 @@ export function BackgroundOptions({
   }
 
   if (managing && usingImage) {
-    return (
-      <>
-        <Header title={t('background.settings.source.title')} />
-
-        {backgroundType === 'custom' ? (
-          <CustomSettings />
-        ) : (
-          <SourceSection
-            packs={packs}
-            onUninstall={removePack}
-            onSettings={(pack) => navigate(packPath('/settings/background/source', packId(pack)))}
-            onOpen={(pack) => {
-              navigate(`/discover/item/${pack.id || pack.name}`);
-              postEvent('marketplace', 'ItemPage viewed');
-            }}
-          />
-        )}
-      </>
+    return backgroundType === 'custom' ? (
+      <CustomSettings />
+    ) : (
+      <SourceSection
+        packs={packs}
+        onUninstall={removePack}
+        onSettings={(pack) => navigate(packPath('/settings/background/source', packId(pack)))}
+        onOpen={(pack) => {
+          navigate(`/discover/item/${pack.id || pack.name}`);
+          postEvent('marketplace', 'ItemPage viewed');
+        }}
+      />
     );
   }
 
@@ -148,7 +142,7 @@ export function BackgroundOptions({
         )}
 
         {backgroundType === 'custom' && <CustomOrderRow />}
-        {backgroundType === 'custom' && <DayPhotos />}
+        {usingImage && <PhotoMatch />}
         {gradient && <MovingRows />}
         {backgroundType !== 'colour' && <FrequencyRow />}
       </Group>

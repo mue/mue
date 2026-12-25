@@ -7,7 +7,7 @@ import { separateQuoteInfo } from '@/lib/settings/quote-info';
 import { isExtension, type StoredValues } from '@/lib/storage/backend';
 import { parse, parseList, parseRecord } from '@/utils/parse';
 
-import { importBackgrounds } from '@/features/background/api/custom-background-db';
+import { addNewBackgrounds } from '@/features/background/api/custom-background-db';
 import offlineImages from '@/features/background/offline-images.json';
 import { legacyLibrary } from '@/features/marketplace/api/legacy-library';
 import type { QuickLink } from '@/features/quicklinks/api/types';
@@ -544,11 +544,7 @@ export async function upgradeLegacy(values: StoredValues): Promise<StoredValues>
 
   const upgraded = fromLegacy(flat);
 
-  try {
-    await importBackgrounds(customBackgrounds(flat));
-  } catch (error) {
-    console.error('Failed to move custom backgrounds to IndexedDB:', error);
-  }
+  await addNewBackgrounds(customBackgrounds(flat));
 
   return isExtension
     ? { ...upgraded, [UPGRADED_AT]: Date.now() }

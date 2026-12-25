@@ -4,7 +4,7 @@ import { useDebounce } from 'use-debounce';
 import { useStore } from 'zustand';
 
 import { useT } from '@/lib/i18n';
-import { useSetting } from '@/lib/settings';
+import { useSetting, useZoom } from '@/lib/settings';
 import { uiStore } from '@/lib/ui';
 
 import { getAuthorData, withAuthor, type QuoteData } from '@/features/quote/api/quote-loader';
@@ -30,7 +30,7 @@ function LiveInfo({ id }: { id: string }) {
   const current = useStore(quoteState, (state) => quoteSlot(state, id).current) ?? NOTHING;
   const image = useSetting('quoteInfo.image');
   const link = useSetting('quoteInfo.link');
-  const zoom = useSetting('quoteInfo.zoom');
+  const zoom = useZoom('quoteInfo.zoom');
   const legacy = useLegacy();
 
   const { open: editing } = useEditorRoute();

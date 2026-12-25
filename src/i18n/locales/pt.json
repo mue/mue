@@ -52,11 +52,8 @@
           "title": "Imagens personalizadas"
         },
         "drop_to_upload": "Solte para carregar",
-        "formats": "Formatos disponíveis: {lista}",
         "loop_video": "Vídeo em loop",
         "mute_video": "mutar vídeo",
-        "remove": "Remover imagem",
-        "select": "Ou selecione",
         "sort": {
           "options": {
             "name_asc": "Alfabética (A-Z)"

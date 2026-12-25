@@ -195,4 +195,13 @@ describe('inShownOrder', () => {
     expect(inShownOrder(links, groups, true).map(({ id }) => id)).toEqual([2, 3, 1]);
     expect(inShownOrder(links, groups, false)).toBe(links);
   });
+
+  it('puts a link first when its group is gone', () => {
+    const links = [
+      { id: 1, groupId: 'a' },
+      { id: 2, groupId: 'gone' },
+    ];
+
+    expect(inShownOrder(links, [{ id: 'a' }], true).map(({ id }) => id)).toEqual([2, 1]);
+  });
 });

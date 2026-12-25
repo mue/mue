@@ -50,11 +50,8 @@
           "title": "Imágenes personalizadas"
         },
         "drop_to_upload": "Soltar para subir",
-        "formats": "Formatos disponibles: {list}",
         "loop_video": "Vídeo en bucle",
         "mute_video": "Silenciar video",
-        "remove": "Eliminar imagen",
-        "select": "O seleccionar",
         "sort": {
           "options": {
             "name_asc": "Alfabético (A-Z)"

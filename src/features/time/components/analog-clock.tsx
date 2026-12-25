@@ -1,6 +1,6 @@
 import { cn } from 'cn';
 
-import { useSetting } from '@/lib/settings';
+import { useSetting, useZoom } from '@/lib/settings';
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
 
@@ -35,7 +35,7 @@ function Hand({ turn, length, width, tail = 0, className }: HandProps) {
 }
 
 export function AnalogClock({ now }: { now: Date }) {
-  const zoom = useSetting('time.zoom');
+  const zoom = useZoom('time.zoom');
   const round = useSetting('time.round');
   const marks = useSetting('time.marks');
   const numbers = useSetting('time.numbers');

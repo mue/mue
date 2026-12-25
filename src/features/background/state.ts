@@ -14,11 +14,12 @@ export type BackgroundData = {
   source?: string;
   video?: boolean;
   photoInfo?: PhotoInfo;
+  chosenFor?: string;
 };
 
 export const shownBackground = createStore<{ data?: BackgroundData | null }>()(() => ({}));
 
-export type Favourite = { type: string; url: string } & PhotoInfo;
+export type Favourite = { type: string; url: string; image?: number } & PhotoInfo;
 
 type BackgroundType = ReturnType<typeof getSetting<'background.type'>>;
 

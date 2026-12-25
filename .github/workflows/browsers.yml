@@ -7,7 +7,7 @@ on:
 
 concurrency:
   group: browsers-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
   contents: read
@@ -42,8 +42,12 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bunx playwright install ${{ matrix.browser }}
       - if: matrix.browser == 'chromium'
-        run: bunx wxt build -b chrome
+        run: bun run build:ext
+      - if: matrix.browser == 'firefox' && matrix.shard == 1
+        run: bunx wxt zip -b firefox
       - run: bunx playwright test --project=${{ matrix.browser }} --shard=${{ matrix.shard }}/${{ matrix.shards }} --workers=${{ matrix.workers }}
+      - if: matrix.browser == 'firefox' && matrix.shard == 1
+        run: bunx playwright test --project=firefox-extension
       - if: failure()
         uses: actions/upload-artifact@v7
         with:

@@ -53,11 +53,8 @@
           "title": "الصور المخصصة"
         },
         "drop_to_upload": "اسحب للرفع",
-        "formats": "الصيغ المتاحة: {list}",
         "loop_video": "تكرار الفيديو",
         "mute_video": "كتم الفيديو",
-        "remove": "إزالة الصورة",
-        "select": "أو اختر",
         "sort": {
           "options": {
             "name_asc": "أبجدي (أ-ي)"

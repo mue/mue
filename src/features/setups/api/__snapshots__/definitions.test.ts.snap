@@ -457,6 +457,7 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
         "style": "",
         "weight": "",
       },
+      "newTab": false,
       "placeholder": "",
       "sums": false,
       "surface": {

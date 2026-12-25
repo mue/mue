@@ -47,11 +47,8 @@
           "title": "Images personnalisées"
         },
         "drop_to_upload": "Déposez pour télécharger",
-        "formats": "Formats disponibles : {list}",
         "loop_video": "Vidéo en boucle",
         "mute_video": "Muet",
-        "remove": "Supprimer l'image",
-        "select": "Ou sélectionnez",
         "sort": {
           "options": {
             "name_asc": "Alphabétique (A-Z)"

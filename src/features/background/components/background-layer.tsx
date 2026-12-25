@@ -1,8 +1,10 @@
 import { cn } from 'cn';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { useSetting } from '@/lib/settings';
 
+import { backdropOf } from '@/features/background/media/placeholder';
+import type { PhotoInfo } from '@/features/background/media/transition';
 import type { MovingSpeed } from '@/features/background/settings';
 
 const FADE = 700;
@@ -16,6 +18,7 @@ export type Layer = {
   paint?: string;
   video?: string;
   placeholder?: boolean;
+  info?: PhotoInfo;
 };
 
 type Props = {
@@ -27,6 +30,7 @@ type Props = {
 export function BackgroundLayer({ layer, top, onSettled }: Props) {
   const muted = useSetting('background.videoMute');
   const loop = useSetting('background.videoLoop');
+  const fit = useSetting('background.fit') === 'fit';
 
   const moving = useSetting('background.moving');
   const speed = useSetting('background.movingSpeed');
@@ -35,7 +39,9 @@ export function BackgroundLayer({ layer, top, onSettled }: Props) {
   const [settled, setSettled] = useState(false);
   const video = useRef<HTMLVideoElement>(null);
 
-  const { key, fade } = layer;
+  const { key, fade, info } = layer;
+  const whole = fit && !layer.placeholder && !layer.paint;
+  const backdrop = useMemo(() => (whole ? backdropOf(info) : undefined), [whole, info]);
 
   const className = cn(
     'absolute inset-0 size-full',
@@ -71,7 +77,8 @@ export function BackgroundLayer({ layer, top, onSettled }: Props) {
         id={top ? 'backgroundVideo' : undefined}
         ref={video}
         src={layer.video}
-        className={cn(className, 'object-cover')}
+        className={cn(className, whole ? 'object-contain' : 'object-cover')}
+        style={backdrop}
         autoPlay
         playsInline
         muted={muted}
@@ -91,6 +98,18 @@ export function BackgroundLayer({ layer, top, onSettled }: Props) {
         <div
           className="drifting absolute -inset-1/2"
           style={{ background: layer.paint, animationDuration: DRIFT[speed] }}
+        />
+      </div>
+    );
+  }
+
+  if (whole && layer.image) {
+    return (
+      <div className={className} style={backdrop}>
+        <div
+          id={top ? 'backgroundImage' : undefined}
+          className="absolute inset-0 bg-contain bg-center bg-no-repeat"
+          style={{ backgroundImage: `url(${JSON.stringify(layer.image)})` }}
         />
       </div>
     );

@@ -1,4 +1,4 @@
-import { ImageUpIcon, ImagesIcon } from 'lucide-react';
+import { ImageUpIcon } from 'lucide-react';
 
 import { Tiles } from '@/components/settings/controls/tiles';
 import { useT } from '@/lib/i18n';
@@ -6,30 +6,11 @@ import { useSetting } from '@/lib/settings';
 import { requestNewBackground } from '@/lib/ui';
 
 import { backgroundState } from '@/features/background/state';
-import { PackTile } from '@/features/marketplace/components/pack-icon';
-import { packId, useInstalled } from '@/features/marketplace/library';
+import { PackIcons } from '@/features/marketplace/components/pack-icons';
 
 const icon = 'text-[24px] text-muted-foreground';
 
 const swatches = ['bg-[#e4572e]', 'bg-[#2e86ab]', 'bg-[#f3a712]', 'bg-[#669b7c]'];
-
-function PackIcons() {
-  const packs = useInstalled()
-    .filter((item) => item.type === 'photos')
-    .slice(0, 3);
-
-  if (packs.length === 0) {
-    return <ImagesIcon className={icon} />;
-  }
-
-  return (
-    <span className="flex -space-x-2">
-      {packs.map((item) => (
-        <PackTile key={packId(item)} item={item} className="size-10 ring-2 ring-muted" />
-      ))}
-    </span>
-  );
-}
 
 function showSource() {
   if (backgroundState.getState().favourite) {
@@ -51,7 +32,7 @@ export function SourceTiles() {
         {
           value: 'photo_pack',
           label: t('background.settings.type.options.photo_pack'),
-          preview: <PackIcons />,
+          preview: <PackIcons type="photos" />,
         },
         {
           value: 'custom',

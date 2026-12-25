@@ -1,7 +1,7 @@
 import { useNumberLocale } from '@/hooks/use-number-locale';
 import { useZonedNow } from '@/hooks/use-zoned-now';
 import { useLanguage, useT } from '@/lib/i18n';
-import { useSetting } from '@/lib/settings';
+import { useSetting, useZoom } from '@/lib/settings';
 import { formatNumber } from '@/utils/format-number';
 import { unitLabel, unitText } from '@/utils/units';
 
@@ -12,7 +12,7 @@ export function Countdown({ preview = false }: { preview?: boolean }) {
   const t = useT();
   const language = useLanguage();
   const locale = useNumberLocale();
-  const zoom = useSetting('countdown.zoom');
+  const zoom = useZoom('countdown.zoom');
   const date = useSetting('countdown.date');
   const time = useSetting('countdown.time');
   const yearly = useSetting('countdown.yearly');
