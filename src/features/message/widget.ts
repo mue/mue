@@ -11,7 +11,6 @@ const hasMessage = (messages: unknown) => {
 export const messageWidget = defineWidget({
   icon: MessageSquareTextIcon,
   title: 'message.settings.title',
-  about: 'message.settings.about',
   sample: (t) => ({ messages: [t('message.settings.sample')] }),
   category: 'text',
   resizableWidth: true,

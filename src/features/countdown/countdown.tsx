@@ -44,7 +44,7 @@ export function Countdown({ preview = false }: { preview?: boolean }) {
 
     return (
       <div
-        className="countdown flex cursor-default flex-col items-center leading-[1.2] font-bold select-none"
+        className="countdown page-fade flex cursor-default flex-col items-center leading-[1.2] font-bold select-none"
         style={{ fontSize: `${zoom / 100}em` }}
       >
         <span data-part="amount" className="text-[2.2em]">

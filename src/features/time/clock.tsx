@@ -47,7 +47,7 @@ function ClockFace({ preview }: { preview: boolean }) {
     return (
       <span
         data-part="clock"
-        className="vertical-clock clock-container leading-none select-none"
+        className="vertical-clock clock-container page-fade leading-none select-none"
         style={{ fontSize: `${4 * (zoom / 100)}em` }}
       >
         <div className="hour" style={{ color: colours.hour }}>
@@ -74,7 +74,7 @@ function ClockFace({ preview }: { preview: boolean }) {
   return (
     <span
       data-part="clock"
-      className="clock clock-container m-0 cursor-[initial] font-bold select-none animate-in fade-in [animation-duration:1s]"
+      className="clock clock-container m-0 cursor-[initial] font-bold select-none page-fade"
       style={{ fontSize: `${4 * (zoom / 100)}em`, ['--shadow-shift' as string]: '0.4rem' }}
     >
       {ticking ? <SteadyDigits text={text} /> : text}
@@ -100,7 +100,7 @@ export function Clock({ preview = false }: { preview?: boolean }) {
 
       <span
         data-part="name"
-        className="clock-name cursor-default leading-[1.3] font-medium select-none"
+        className="clock-name page-fade cursor-default leading-[1.3] font-medium select-none"
         style={{ fontSize: `${0.8 * (zoom / 100)}em` }}
       >
         {name}

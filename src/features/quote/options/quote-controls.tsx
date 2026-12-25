@@ -1,4 +1,5 @@
 import { PencilLineIcon } from 'lucide-react';
+import { useShallow } from 'zustand/react/shallow';
 
 import { Tiles } from '@/components/settings/controls/tiles';
 import { Row } from '@/components/settings/row';
@@ -7,7 +8,7 @@ import { useSetting } from '@/lib/settings';
 import { requestNewQuote } from '@/lib/ui';
 
 import { PackIcons } from '@/features/marketplace/components/pack-icons';
-import { useInstalled } from '@/features/marketplace/library';
+import { isPackEnabled, packName, useInstalled, useLibrary } from '@/features/marketplace/library';
 
 export const useQuotePacks = () => useInstalled().filter((item) => item.type === 'quotes');
 
@@ -15,7 +16,11 @@ export function QuoteSourceRows({ onManage }: { onManage: () => void }) {
   const t = useT();
   const custom = useSetting('quote.type') === 'custom';
   const own = useSetting('quote.custom').filter(({ quote }) => quote.trim()).length;
-  const packs = useQuotePacks().length;
+  const packs = useQuotePacks();
+
+  const inUse = useLibrary(
+    useShallow((library) => packs.filter((pack) => isPackEnabled(pack, library))),
+  );
 
   const source = t('background.settings.source.title');
 
@@ -46,7 +51,7 @@ export function QuoteSourceRows({ onManage }: { onManage: () => void }) {
         description={
           custom
             ? t('quote.settings.custom.count', { count: own })
-            : t('background.settings.source.pack_count', { count: packs })
+            : inUse.map(packName).join(', ') || t('background.settings.source.no_packs_on')
         }
         onClick={onManage}
       />

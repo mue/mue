@@ -77,6 +77,8 @@ export const useSetting = <P extends SettingPath>(path: P) => {
   }) as PathValue<P>;
 };
 
+export const useIsSample = () => useContext(SampleContext) !== null;
+
 export const useWidgetSize = () => {
   const sample = useContext(SampleContext);
   const size = useSetting('app.widgetSize');

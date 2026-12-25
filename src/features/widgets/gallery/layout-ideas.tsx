@@ -5,7 +5,7 @@ import { useStore } from 'zustand';
 import { Group } from '@/components/settings/group';
 import { Button } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
-import { settingsStore } from '@/lib/settings';
+import { schema, settingsStore } from '@/lib/settings';
 import { undoToast } from '@/lib/undo-toast';
 
 import { pickLook } from '@/features/setups/api/look';
@@ -18,7 +18,10 @@ import {
   type LayoutName,
 } from '@/features/widgets/api/layouts';
 import { widgetUndo } from '@/features/widgets/editor/undo';
+import { InTurn } from '@/features/widgets/gallery/in-turn';
 import type { Column, Position } from '@/features/widgets/settings';
+
+const PLAIN = { ...schema.background, type: 'colour' as const, colour: '#3d434d' };
 
 const placeOf = (place: Column | Position): Place => {
   return typeof place === 'string' ? place : [place.anchor, place.x, place.y];
@@ -32,16 +35,18 @@ const setupFor = (name: LayoutName): Setup => ({
 });
 
 export function LayoutPicture({ name }: { name: LayoutName }) {
-  const { app, background } = useStore(settingsStore);
+  const { app } = useStore(settingsStore);
 
   return (
     <span aria-hidden className="block w-full">
-      <PagePicture
-        setup={setupFor(name)}
-        look={pickLook({ app, background })}
-        label=""
-        className="rounded-[8px]"
-      />
+      <InTurn placeholder={<span className="block aspect-[16/10] rounded-[8px] bg-muted" />}>
+        <PagePicture
+          setup={setupFor(name)}
+          look={pickLook({ app: { ...app, widgetColour: '' }, background: PLAIN })}
+          label=""
+          className="rounded-[8px]"
+        />
+      </InTurn>
     </span>
   );
 }

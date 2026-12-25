@@ -374,10 +374,6 @@
       "offline_mode": {
         "title": "Modo offline"
       },
-      "preview_data_disabled": {
-        "description": "As configurações de dados estão desativadas no modo de visualização. Saia do modo de visualização para usar essa função.",
-        "title": "Configurações de Dados Desativadas"
-      },
       "reset": {
         "title": "AVISO"
       },

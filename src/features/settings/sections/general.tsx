@@ -1,6 +1,5 @@
 import { DownloadIcon, RotateCcwIcon, Share2Icon, UploadIcon } from 'lucide-react';
 import { useState } from 'react';
-import { useStore } from 'zustand';
 
 import { ExportModal } from '@/components/modals/export-modal';
 import { ResetModal } from '@/components/modals/reset-modal';
@@ -16,7 +15,7 @@ import { Modal } from '@/components/ui/modal';
 import { useLanguage, useT } from '@/lib/i18n';
 import { setSetting, useSetting } from '@/lib/settings';
 import { isExtension } from '@/lib/storage/backend';
-import { requestNewBackground, requestNewQuote, setSetupDialog, uiStore } from '@/lib/ui';
+import { requestNewBackground, requestNewQuote, setSetupDialog } from '@/lib/ui';
 
 import { exportSettings, uploadedImages, type Uploaded } from '@/features/settings/api/export';
 import { importSettings } from '@/features/settings/api/import';
@@ -29,7 +28,6 @@ import { PARTS } from '@/features/widgets/parts';
 
 function DataGroup() {
   const t = useT();
-  const preview = useStore(uiStore, (state) => state.welcome === 'preview');
 
   const [resetting, setResetting] = useState(false);
   const [uploaded, setUploaded] = useState<Uploaded | null>(null);
@@ -46,16 +44,12 @@ function DataGroup() {
 
   return (
     <>
-      <Group
-        title={t('settings.advanced.data.title')}
-        description={preview && t('settings.advanced.preview_data_disabled.description')}
-      >
+      <Group title={t('settings.advanced.data.title')}>
         {isExtension && <SyncRows />}
 
         <Row
           title={t('settings.advanced.data.backup.title')}
           description={t('settings.advanced.data.backup.description')}
-          inactive={preview}
         >
           <Button
             onClick={() => document.getElementById('file-input')?.click()}
@@ -78,7 +72,7 @@ function DataGroup() {
           />
         </Row>
 
-        <Row title={t('settings.advanced.data.reset.title')} inactive={preview}>
+        <Row title={t('settings.advanced.data.reset.title')}>
           <Button
             type="destructive"
             onClick={() => setResetting(true)}

@@ -66,7 +66,7 @@ export function AnalogClock({ now }: { now: Date }) {
       aria-label={label}
       data-part="face"
       className={cn(
-        'analogclock clock-container glass animate-in p-3 text-glass-foreground fade-in select-none [animation-duration:1s]',
+        'analogclock clock-container glass page-fade p-3 text-glass-foreground select-none',
         round && 'rounded-full!',
       )}
     >

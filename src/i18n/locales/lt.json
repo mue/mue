@@ -386,10 +386,6 @@
       "offline_mode": {
         "title": "Autonominis režimas"
       },
-      "preview_data_disabled": {
-        "description": "Duomenų nustatymai yra išjungti peržiūros režime. Norėdami naudoti šią funkciją, išeikite iš peržiūros režimo.",
-        "title": "Duomenų nustatymai išjungti"
-      },
       "reset": {
         "title": "ĮSPĖJIMAS"
       },

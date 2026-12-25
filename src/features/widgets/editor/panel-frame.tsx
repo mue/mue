@@ -115,7 +115,10 @@ export function PanelFrame({ title, page = null, menu, place, hidden, onBack, ch
   };
 
   const goBack = (event: KeyboardEvent) => {
-    if (event.key === 'Escape' && onBack && !isTyping(event.target) && !event.defaultPrevented) {
+    const onlyClosedTooltip = document.querySelector('[role="tooltip"]') !== null;
+    const handled = event.defaultPrevented && !onlyClosedTooltip;
+
+    if (event.key === 'Escape' && onBack && !isTyping(event.target) && !handled) {
       event.preventDefault();
       onBack();
     }

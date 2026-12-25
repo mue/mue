@@ -72,10 +72,10 @@ export function QuoteOptions({ currentSubSection, onSubSectionChange, sectionNam
 
           <FrequencyRow />
 
-          {packs && (
+          {packs && hidden > 0 && (
             <Row
               title={t('quote.settings.hidden.title')}
-              description={hidden > 0 && t('quote.settings.hidden.count', { count: hidden })}
+              description={t('quote.settings.hidden.count', { count: hidden })}
               onClick={() => onSubSectionChange('hidden', sectionName)}
             />
           )}

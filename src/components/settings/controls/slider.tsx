@@ -52,7 +52,7 @@ export function Slider({
   const progress = `${((value - min) / (max - min)) * 100}%`;
 
   return (
-    <div className="flex w-[280px] max-w-full items-center gap-3">
+    <div className="flex w-[280px] max-w-full items-center gap-3 in-data-compact:w-[150px] in-data-compact:gap-2">
       <input
         type="range"
         value={value}
@@ -85,6 +85,7 @@ export function Slider({
         unit={unit}
         disabled={disabled}
         onChange={change}
+        className="in-data-compact:w-[64px] in-data-compact:px-2"
       />
     </div>
   );

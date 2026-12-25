@@ -125,6 +125,30 @@ export function pushAway(mover: Rect | null, fixed: Rect[], others: Pushed[], sc
   return { rect, pushed };
 }
 
+export type Pinned = Pushed & { anchor: Anchor };
+
+export function keepApart(fixed: Pinned[], free: Pinned[], screen: Size) {
+  const placed = [...fixed];
+  const moved: Pushed[] = [];
+
+  for (const widget of free) {
+    const covers = (other: Pinned) => {
+      return other.anchor !== widget.anchor && overlaps(other.rect, widget.rect);
+    };
+
+    const obstacles = placed.map(({ rect }) => rect);
+    const rect = placed.some(covers) ? nearestClear(widget.rect, obstacles, screen) : widget.rect;
+
+    placed.push({ ...widget, rect });
+
+    if (rect !== widget.rect) {
+      moved.push({ id: widget.id, rect });
+    }
+  }
+
+  return moved;
+}
+
 export function pinTo(anchor: Anchor, size: Size, screen: Size, obstacles: Rect[]): Position {
   const [horizontal, vertical] = ANCHORS[anchor];
   const { width, height } = size;

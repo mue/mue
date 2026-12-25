@@ -386,10 +386,6 @@
       "offline_mode": {
         "title": "Bezsaistes režīms"
       },
-      "preview_data_disabled": {
-        "description": "Datu iestatījumi ir atspējoti priekšskatījuma režīmā. Lūdzu, izejiet no priekšskatījuma režīma, lai izmantotu šo funkciju.",
-        "title": "Datu iestatījumi atspējoti"
-      },
       "reset": {
         "title": "BRĪDINĀJUMS"
       },

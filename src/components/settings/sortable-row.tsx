@@ -26,7 +26,7 @@ export function SortableRow({ id, icon, title, url, disabled, onEdit, onRemove }
       {...handle}
       role={undefined}
       className={cn(
-        'group flex min-h-15 touch-manipulation items-center gap-3 bg-card px-3 py-2 select-none first:rounded-t-[12px] last:rounded-b-[12px] hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring',
+        'group flex min-h-15 in-data-compact:min-h-12 in-data-compact:gap-2 touch-manipulation items-center gap-3 bg-card px-3 py-2 select-none first:rounded-t-[12px] last:rounded-b-[12px] hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring',
         disabled ? 'cursor-not-allowed opacity-50' : 'cursor-grab active:cursor-grabbing',
       )}
     >
@@ -41,10 +41,12 @@ export function SortableRow({ id, icon, title, url, disabled, onEdit, onRemove }
 
       <div className="min-w-0 flex-1">
         <div className="truncate text-[14px] font-medium text-foreground">{title}</div>
-        <div className="truncate text-[13px] text-muted-foreground">{url}</div>
+        <div className="truncate text-[13px] text-muted-foreground in-data-compact:hidden">
+          {url}
+        </div>
       </div>
 
-      <div className="flex shrink-0 gap-2">
+      <div className="flex shrink-0 gap-2 in-data-compact:gap-1">
         <Button
           type="icon"
           onClick={onEdit}

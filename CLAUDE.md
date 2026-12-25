@@ -179,7 +179,7 @@ Imgur answers some countries with a picture saying it isn't available, which loo
 
 ### Hidden photos
 
-"Don't show again" adds a photo's pun or address to `background.exclude`, which syncs, and what is needed to show it in the list (`#/settings/background/hidden`) to `state:background:hidden`, which doesn't. `api/hidden-photos.ts` holds all of it. Hiding a favourite stops it being the favourite. Quotes work the same way: `quote.exclude`, `features/quote/api/hidden-quotes.ts` and a list under the quote settings.
+"Don't show again" adds a photo's pun or address to `background.exclude`, which syncs, and what is needed to show it in the list (`#/settings/background/hidden`) to `state:background:hidden`, which doesn't. `api/hidden-photos.ts` holds all of it. Hiding a favourite stops it being the favourite. Quotes work the same way: `quote.exclude`, `features/quote/api/hidden-quotes.ts` and a list under the quote settings. The rows that open the lists only show when something is hidden.
 
 ### Data fetching
 
@@ -230,7 +230,10 @@ feature/
 - There is no navbar. Settings (`settingsButton`), Refresh and Maximise are button widgets (`isButton` in `api/items.ts`, `components/button-widget.tsx`), side by side at the top right by default. Layout ideas keep them there. On small screens `clearOfEdges` and `besideButtons` in `api/geometry.ts` keep other widgets clear of pinned buttons
 - Maximise hides `#widgets` with `visibility`, so the button that was used stays visible wherever it is, including in a group, and any others hide. `useMaximised` ends it on Escape, when the last maximise button is removed, when the editor opens and when the background is off
 - `lib/settings/navbar.ts` converts the old navbar (7.x and earlier 8.0 versions), including its notes, todos and apps. It also adds the settings button once for people who had Mue before it existed; `uiStore.placing` then moves it off anything it covers
-- `editor/push.ts` moves other free widgets out of the way (`widgets.push`), live while dragging. Stacked widgets stay put. Call `settle(id)` after anything that moves or resizes a widget in the editor
+- `editor/use-kept-apart.ts` keeps widgets from covering each other when the window gets smaller, with `--clear-x` and `--clear-y` on the page only: saved positions never change. Widgets with the same anchor stay as someone put them, and it is off with `widgets.push`, in the editor and while maximised
+- Every widget appears with `page-fade` on its outermost element, in every style it has
+- Pictures of looks and layouts are built one at a time with `InTurn` (`gallery/in-turn.tsx`), so settings open at once, and clocks in a picture don't tick
+- `editor/push.ts` moves other free widgets out of the way (`widgets.push`), live while dragging. Stacked widgets stay put, and one that grows pushes the free ones. Call `settle(id)` after anything that moves or resizes a widget in the editor
 - A quote and its author are two widgets. `quoteInfo` (`features/quote/quote-info.tsx`) shows the author of one quote, linked by id in `quoteInfo.quote`, and never loads a quote itself: it reads the quote's own slot. `features/quote/api/links.ts` answers which quote an author follows. Adding or copying a quote brings its author, and deleting it takes it along
 - A pinned quote and its author start as a pair (`api/pairs.ts`): a group without a background or description, holding only those two. That keeps the author under text of any length. The editor doesn't show the group; `leavePair(id)` ends it when either is moved, leaving the other where it was. Call it before anything new that moves a widget
 - `lib/settings/quote-info.ts` separates the two for settings, exports and backups from before (8.0 betas and 7.x), once, when `settings:quoteInfo` is missing. `features/setups/api/quote-info.ts` does the same for setups and links. There a quote without an author says `authorDetails: false`, and `quoteInfo.quote` is a number that counts the quotes

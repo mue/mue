@@ -381,10 +381,6 @@
       "offline_mode": {
         "title": "Offline rejim"
       },
-      "preview_data_disabled": {
-        "description": "Məlumat parametrləri ön baxış rejimində deaktivdir. Zəhmət olmasa bu xüsusiyyətdən istifadə etmək üçün ön baxış rejimindən çıxın.",
-        "title": "Məlumat Parametrləri Deaktivdir"
-      },
       "reset": {
         "title": "XƏBƏRDARLIQ"
       },

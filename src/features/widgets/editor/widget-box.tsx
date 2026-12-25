@@ -18,6 +18,7 @@ type Props = {
   selected: boolean;
   dragging: boolean;
   empty: boolean;
+  editing: boolean;
   onMoveStart: (event: PointerEvent<HTMLElement>) => void;
   onResizeStart: (event: PointerEvent<HTMLElement>, handle: Handle) => void;
   onKeyDown: (event: KeyboardEvent<HTMLElement>) => void;
@@ -63,12 +64,14 @@ export function WidgetBox({
   selected,
   dragging,
   empty,
+  editing,
   onMoveStart,
   onResizeStart,
   onKeyDown,
   onSelect,
 }: Props) {
   const t = useT();
+  const marked = empty && !editing;
   const asButton = useShownAsButton(item);
 
   const resizableWidth =
@@ -97,7 +100,7 @@ export function WidgetBox({
         dragging ? 'cursor-grabbing' : 'cursor-grab',
         selected
           ? 'border-solid border-brand shadow-[0_0_0_1px_rgb(0_0_0/25%)]'
-          : empty
+          : marked
             ? 'border-dashed border-white/70 hover:border-white'
             : 'border-solid border-transparent hover:border-white hover:shadow-[0_0_0_1px_rgb(0_0_0/25%)]',
       )}
@@ -129,7 +132,7 @@ export function WidgetBox({
         className={cn(
           'pointer-events-none absolute -left-1.5 rounded-[6px] bg-black/60 px-2 py-0.5 text-[12px] font-medium whitespace-nowrap text-white backdrop-blur-md transition-opacity duration-150',
           rect.y > 32 ? 'bottom-[calc(100%+10px)]' : 'top-[calc(100%+10px)]',
-          selected ? 'opacity-0' : !empty && 'opacity-0 group-hover:opacity-100',
+          selected ? 'opacity-0' : !marked && 'opacity-0 group-hover:opacity-100',
         )}
       >
         {name}

@@ -1,18 +1,15 @@
-import { CircleAlertIcon, DownloadIcon, RotateCcwIcon } from 'lucide-react';
+import { DownloadIcon, RotateCcwIcon } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { useStore } from 'zustand';
 
-import { emptyItems } from '@/components/classes';
 import { ConfirmModal } from '@/components/modals/confirm-modal';
 import { Group } from '@/components/settings/group';
 import { Header } from '@/components/settings/header';
 import { SwitchRow } from '@/components/settings/row';
 import { Button } from '@/components/ui/button';
-import { EmptyState } from '@/components/ui/empty-state';
 import { Modal } from '@/components/ui/modal';
 import { useT } from '@/lib/i18n';
-import { uiStore } from '@/lib/ui';
 import { saveFile } from '@/utils/save-file';
 
 import { clearEventLog } from '@/features/stats/api/history';
@@ -25,8 +22,6 @@ const pad = (value: number) => value.toString().padStart(2, '0');
 export function Stats() {
   const t = useT();
   const stats = useStore(statsStore, (state) => state.data);
-
-  const preview = useStore(uiStore, (state) => state.welcome === 'preview');
 
   const [clearing, setClearing] = useState(false);
 
@@ -48,21 +43,6 @@ export function Stats() {
 
     saveFile(JSON.stringify(stats, null, 2), `mue_stats_${stamp}.json`);
   };
-
-  if (preview) {
-    return (
-      <>
-        <Header title={t('stats.settings.title')} />
-
-        <EmptyState
-          className={emptyItems}
-          icon={<CircleAlertIcon />}
-          title={t('settings.advanced.preview_data_disabled.title')}
-          description={t('settings.advanced.preview_data_disabled.description')}
-        />
-      </>
-    );
-  }
 
   return (
     <>

@@ -109,10 +109,7 @@ function Sources({ titled = true }: { titled?: boolean }) {
   };
 
   return (
-    <Group
-      title={titled && t('news.settings.sources.title')}
-      description={t('news.settings.sources.description')}
-    >
+    <Group title={titled && t('news.settings.sources.title')}>
       {NEWS_SOURCES.map(({ url, title }) => (
         <Row key={url} title={title}>
           <Switch
@@ -168,6 +165,7 @@ export function NewsQuick({ onSubSectionChange, sectionName }: SectionProps) {
       />
 
       <CountRow />
+      <SwitchRow name="news.images" title={t('news.settings.images.title')} />
     </>
   );
 }

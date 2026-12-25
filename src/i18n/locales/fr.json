@@ -354,10 +354,6 @@
       "offline_mode": {
         "title": "Mode hors ligne"
       },
-      "preview_data_disabled": {
-        "description": "Les paramètres de données sont désactivés en mode aperçu. Veuillez quitter le mode aperçu pour utiliser cette fonctionnalité.",
-        "title": "Paramètres des données désactivés"
-      },
       "reset": {
         "title": "AVERTISSEMENT"
       },

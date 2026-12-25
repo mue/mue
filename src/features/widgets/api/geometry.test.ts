@@ -6,6 +6,7 @@ import {
   clearOfEdges,
   columnIndex,
   edgesOf,
+  keepApart,
   keepOnScreen,
   moveBy,
   nearestAnchor,
@@ -339,5 +340,27 @@ describe('keeping clear of buttons', () => {
 
   it('ignores widgets pinned to the middle', () => {
     expect(clearOfEdges({ anchor: 'left', x: 16, y: 0 }, photo, buttons)).toEqual({});
+  });
+});
+
+describe('keepApart', () => {
+  const box = (id: string, anchor: Position['anchor'], x: number, y = 400) => {
+    return { id, anchor, rect: { x, y, width: 200, height: 100 } };
+  };
+
+  it('leaves widgets that are clear of each other alone', () => {
+    expect(keepApart([box('time', 'center', 500)], [box('a', 'left', 20)], screen)).toEqual([]);
+  });
+
+  it('moves a pinned widget off the widgets in the middle', () => {
+    const middle = box('time', 'center', 150);
+    const [moved] = keepApart([middle], [box('a', 'left', 20)], screen);
+
+    expect(moved?.id).toBe('a');
+    expect(overlaps(moved!.rect, middle.rect)).toBe(false);
+  });
+
+  it('keeps widgets with the same anchor where someone put them', () => {
+    expect(keepApart([], [box('a', 'left', 20), box('b', 'left', 60)], screen)).toEqual([]);
   });
 });

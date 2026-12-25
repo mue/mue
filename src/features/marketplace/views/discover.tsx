@@ -455,7 +455,7 @@ function Discover({ deepLinkData }: Pick<ContentProps, 'deepLinkData'>) {
         ref={tabs}
         aria-label={t('app.tabs.discover')}
         className={cn(
-          'flex shrink-0 overflow-x-auto border-0 border-b border-solid border-border [scrollbar-width:none]',
+          'flex shrink-0 overflow-x-auto border-0 border-b border-solid border-border [scrollbar-width:none] max-md:[mask-image:linear-gradient(to_right,transparent,black_24px,black_calc(100%-48px),transparent)]',
           settings ? 'hidden' : pageTabs,
         )}
       >

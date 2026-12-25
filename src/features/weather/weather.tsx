@@ -74,7 +74,7 @@ function WeatherWidget({ preview = false }: { preview?: boolean }) {
   const short = (kelvin: number) => `${degrees(kelvin)}${format === 'kelvin' ? '' : '°'}`;
 
   const shell = cn(
-    'weather glass flex cursor-[initial] flex-col text-start select-none animate-in fade-in [animation-duration:1s]',
+    'weather glass flex cursor-[initial] flex-col text-start select-none page-fade',
     loading && 'skeleton *:invisible',
   );
 
@@ -98,7 +98,7 @@ function WeatherWidget({ preview = false }: { preview?: boolean }) {
     return (
       <p
         className={cn(
-          'weather m-0 cursor-default text-[20px] leading-[1.4] font-medium select-none first-letter:uppercase',
+          'weather page-fade m-0 cursor-default text-[20px] leading-[1.4] font-medium select-none first-letter:uppercase',
           loading && 'invisible',
         )}
         style={style}
@@ -139,23 +139,23 @@ function WeatherWidget({ preview = false }: { preview?: boolean }) {
       style={style}
     >
       <div className="flex flex-col gap-3 p-5">
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex min-w-0 flex-col gap-1">
-            <span data-part="place" className="loc truncate text-[14px] font-medium">
-              {locationName(location)}
-            </span>
+        <div className="flex flex-col gap-1">
+          <span data-part="place" className="loc truncate text-[14px] font-medium">
+            {locationName(location)}
+          </span>
 
+          <div className="flex items-center justify-between gap-4">
             <span
               data-part="temperature"
-              className="text-[44px] leading-none font-medium tracking-[-0.02em]"
+              className="-ms-0.5 text-[44px] leading-none font-medium tracking-[-0.02em]"
             >
               {temperature(weather.temp)}
             </span>
-          </div>
 
-          <span data-part="icon" className="weathericon shrink-0">
-            <WeatherIcon name={weather.icon} className="block size-12 [stroke-width:1.5]" />
-          </span>
+            <span data-part="icon" className="weathericon shrink-0">
+              <WeatherIcon name={weather.icon} className="block size-12 [stroke-width:1.5]" />
+            </span>
+          </div>
         </div>
 
         <div className="flex flex-col gap-0.5 text-[14px] leading-snug">

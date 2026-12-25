@@ -1,3 +1,4 @@
+import { Tooltip } from '@mue/ui/tooltip';
 import { cn } from 'cn';
 import { InfoIcon } from 'lucide-react';
 import {
@@ -171,13 +172,14 @@ export function PhotoSummary({ info, coordinates, opensDown = false }: SummaryPr
 
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         {text && (
-          <span
-            data-part="title"
-            className="title truncate text-[17px] leading-snug font-medium text-glass-foreground"
-            title={info.description}
-          >
-            {text}
-          </span>
+          <Tooltip label={info.description}>
+            <span
+              data-part="title"
+              className="title truncate text-[17px] leading-snug font-medium text-glass-foreground"
+            >
+              {text}
+            </span>
+          </Tooltip>
         )}
 
         <span
@@ -209,7 +211,7 @@ function PhotoInformation({ info }: { info: Info }) {
   const opensDown = useSetting('widgets.controls.photo').anchor.startsWith('top');
 
   useEffect(() => {
-    if (!open) {
+    if (!open || sharing) {
       return;
     }
 
@@ -221,7 +223,7 @@ function PhotoInformation({ info }: { info: Info }) {
 
     document.addEventListener('pointerdown', closeOutside);
     return () => document.removeEventListener('pointerdown', closeOutside);
-  }, [open]);
+  }, [open, sharing]);
 
   if (info.hidden === true || !info.credit || !enabled) {
     return null;
@@ -244,7 +246,7 @@ function PhotoInformation({ info }: { info: Info }) {
   return (
     <ControlFrame
       id="photo"
-      open={open}
+      open={open || sharing}
       look={look}
       className={cn(
         'photoInformationHolder group/photo z-10 flex flex-col-reverse',

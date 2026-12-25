@@ -40,7 +40,7 @@ export function WorldClock({ settings, zoom }: Props) {
   if (layout === 'row') {
     return (
       <ul
-        className="world-clock m-0 flex max-w-[80vw] cursor-default list-none flex-wrap justify-center gap-x-[1.1em] gap-y-[0.5em] p-0 select-none"
+        className="world-clock page-fade m-0 flex max-w-[80vw] cursor-default list-none flex-wrap justify-center gap-x-[1.1em] gap-y-[0.5em] p-0 select-none"
         style={{ fontSize: `${zoom / 100}em` }}
       >
         {rows.map(({ id, name, text, ampm }) => (

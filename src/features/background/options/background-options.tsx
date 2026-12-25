@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { navigate } from 'wouter/use-hash-location';
-import { useStore } from 'zustand';
+import { useShallow } from 'zustand/react/shallow';
 
 import { Group } from '@/components/settings/group';
 import { Header } from '@/components/settings/header';
@@ -24,10 +24,16 @@ import { PhotoMatch } from '@/features/background/options/sections/photo-match';
 import { SourceSection } from '@/features/background/options/sections/source-section';
 import { SourceTiles } from '@/features/background/options/sections/source-tiles';
 import { TextureSettings } from '@/features/background/options/sections/texture-settings';
-import { backgroundState } from '@/features/background/state';
 import { uninstallWithUndo } from '@/features/marketplace/api/uninstall';
+import { PackIcons } from '@/features/marketplace/components/pack-icons';
 import { PackSettings } from '@/features/marketplace/components/pack-settings';
-import { packId, useInstalled } from '@/features/marketplace/library';
+import {
+  isPackEnabled,
+  packId,
+  packName,
+  useInstalled,
+  useLibrary,
+} from '@/features/marketplace/library';
 import { packFromPath, packPath } from '@/features/marketplace/pack-path';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import type { SectionProps } from '@/features/settings/settings';
@@ -44,9 +50,11 @@ export function BackgroundOptions({
   const backgroundType = useSetting('background.type');
   const colour = useSetting('background.colour');
   const hidden = useSetting('background.exclude').length;
-  const packCache = useStore(backgroundState, (state) => state.packCache);
 
   const packs = useInstalled().filter((item) => item.type === 'photos');
+  const inUse = useLibrary(
+    useShallow((library) => packs.filter((pack) => isPackEnabled(pack, library))),
+  );
   const usingImage = !generated.includes(backgroundType);
   const managing = currentSubSection === 'source';
 
@@ -59,17 +67,6 @@ export function BackgroundOptions({
   const removePack = (pack: MarketplaceItem) => {
     uninstallWithUndo(pack);
     postEvent('marketplace-item', `${pack.name} uninstalled`);
-  };
-
-  const photoCount = () => {
-    return packs.reduce(
-      (total, pack) =>
-        total +
-        (pack.api_enabled
-          ? packCache[pack.id ?? '']?.photos.length || 0
-          : pack.photos?.length || 0),
-      0,
-    );
   };
 
   if (currentSubSection?.startsWith('source/')) {
@@ -120,15 +117,18 @@ export function BackgroundOptions({
         {backgroundType === 'photo_pack' && (
           <Row
             title={t('background.settings.installed_packs')}
-            description={`${t('background.settings.source.pack_count', { count: packs.length })}, ${t('background.settings.source.photo_count', { count: photoCount() })}`}
+            picture={<PackIcons type="photos" />}
+            description={
+              inUse.map(packName).join(', ') || t('background.settings.source.no_packs_on')
+            }
             onClick={manage}
           />
         )}
 
-        {backgroundType === 'photo_pack' && (
+        {backgroundType === 'photo_pack' && hidden > 0 && (
           <Row
             title={t('background.settings.hidden.title')}
-            description={hidden > 0 && t('background.settings.hidden.count', { count: hidden })}
+            description={t('background.settings.hidden.count', { count: hidden })}
             onClick={() => onSubSectionChange('hidden', sectionName)}
           />
         )}

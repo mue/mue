@@ -178,6 +178,7 @@
         "image_url": "Image URL",
         "loop_video": "Loop video",
         "mute_video": "Mute video",
+        "no_packs_on": "None are turned on",
         "pack_count_one": "{count} pack",
         "pack_count_other": "{count} packs",
         "persistent_storage": {
@@ -377,7 +378,6 @@
         "title": "Afterwards"
       },
       "date": {
-        "description": "Counts down to New Year until you pick a date",
         "title": "Date"
       },
       "name_example": "Summer holiday",
@@ -486,7 +486,6 @@
     "settings": {
       "about": "Another website",
       "check": "Check this site",
-      "check_hint": "Mue checks the address you enter to see if the site can be shown. It is not stored.",
       "checking": "Checking that this site can be shown…",
       "name": "Name",
       "render_above": "Show above other widgets",
@@ -496,6 +495,7 @@
       "works": "This site can be shown"
     },
     "widget": {
+      "no_address": "Add a website address",
       "open": "Open site",
       "refused": "{site} can't be shown here",
       "refused_reason": "This site doesn't allow embedding",
@@ -618,7 +618,7 @@
         "title_other": "{count} updates to look at"
       }
     },
-    "live": "Live feed",
+    "live": "Always new",
     "offline": {
       "description": "Connect to the internet, or turn off offline mode.",
       "title": "Looks like you're offline"
@@ -642,7 +642,8 @@
       "photo_packs": "More photo packs",
       "quote_packs": "More quote packs",
       "search_packs": "Search packs",
-      "title": "From the marketplace"
+      "title": "From the marketplace",
+      "widgets": "More widgets"
     },
     "title": "Marketplace",
     "types": {
@@ -682,7 +683,7 @@
     "settings": {
       "add": {
         "checking": "Checking…",
-        "description": "Paste the address of a news site or an RSS feed",
+        "description": "Paste a website's address and Mue finds its news feed (RSS or Atom)",
         "not_found": "There's no news feed at this address",
         "title": "Add another source",
         "unreachable": "This site couldn't be read. It may be down or not allow it."
@@ -698,7 +699,6 @@
         "source": "Local news"
       },
       "sources": {
-        "description": "Loaded through muetab.com, which doesn't store your sources",
         "title": "Sources"
       },
       "title": "News"
@@ -733,7 +733,6 @@
   },
   "pomodoro": {
     "settings": {
-      "about": "Focus timer",
       "auto_start": {
         "title": "Carry on automatically"
       },
@@ -794,7 +793,6 @@
           "title": "Manual sync"
         },
         "permission_denied": "Mue needs your permission to read bookmarks",
-        "permission_needed": "Mue can't read your bookmarks on this device yet. Choose Sync bookmarks to allow it.",
         "success": "Synced: {imported} imported, {updated} updated, {removed} removed",
         "syncing": "Syncing...",
         "title": "Bookmark sync"
@@ -956,7 +954,7 @@
   },
   "refresh": {
     "settings": {
-      "about": "New photo or quote",
+      "about": "Get a new photo or quote",
       "options": {
         "page": "Page"
       },
@@ -1049,10 +1047,6 @@
       },
       "offline_mode": {
         "title": "Offline mode"
-      },
-      "preview_data_disabled": {
-        "description": "Finish setting up Mue first.",
-        "title": "Not part of the preview"
       },
       "privacy": "Privacy",
       "reset": {
@@ -1287,13 +1281,14 @@
     },
     "shared_setup": "Shared setup",
     "use": {
-      "again": "Use",
+      "again": "Use setup",
       "brings": "Comes with",
       "button": "Use this setup",
       "contacts": "Contacts",
       "go_back": "Go back",
       "left_out": "Something was left out, because Mue can’t add it from here.",
       "pack_switch": "Add the packs it uses",
+      "stop": "Stop using",
       "styles": {
         "title": "Include its custom design"
       },

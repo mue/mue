@@ -385,10 +385,6 @@
       "offline_mode": {
         "title": "Võrguühenduseta režiim"
       },
-      "preview_data_disabled": {
-        "description": "Andmete seaded on eelvaaterežiimis keelatud. Selle funktsiooni kasutamiseks väljuge palun eelvaaterežiimist.",
-        "title": "Andmete seaded on keelatud"
-      },
       "reset": {
         "title": "HOIATUS"
       },

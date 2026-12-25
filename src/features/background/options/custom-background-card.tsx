@@ -1,6 +1,7 @@
 import { IconButton } from '@mue/ui/button';
 import { Menu } from '@mue/ui/menu';
 import { packActionStyles, packTitleStyles } from '@mue/ui/pack-card';
+import { Tooltip } from '@mue/ui/tooltip';
 import { cn } from 'cn';
 import { EllipsisIcon, FilmIcon, ImageIcon, ImageOffIcon, Trash2Icon } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -151,15 +152,16 @@ export function CustomBackgroundCard({
         )}
 
         <div className="flex min-w-0 flex-1 flex-col p-4">
-          <button
-            type="button"
-            title={name}
-            aria-current={shown || undefined}
-            onClick={selecting ? onToggle : onShow}
-            className={cn(packTitleStyles, 'block max-w-full truncate')}
-          >
-            {name}
-          </button>
+          <Tooltip label={name}>
+            <button
+              type="button"
+              aria-current={shown || undefined}
+              onClick={selecting ? onToggle : onShow}
+              className={cn(packTitleStyles, 'block max-w-full truncate')}
+            >
+              {name}
+            </button>
+          </Tooltip>
 
           {caption && (
             <p className="m-0 mt-1 truncate text-(length:--text-caption) text-muted-foreground tabular-nums">

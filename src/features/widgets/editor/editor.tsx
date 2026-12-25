@@ -419,6 +419,7 @@ export default function Editor({ selected }: { selected: string | null }) {
               selected={id === selected}
               dragging={drag?.id === id}
               empty={rects[id]?.empty ?? false}
+              editing={selected !== null}
               onMoveStart={(event) => startMove(event, movable)}
               onResizeStart={(event, handle) => item && startResize(event, item, handle)}
               onKeyDown={(event) => nudge(event, movable)}

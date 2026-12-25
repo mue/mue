@@ -29,7 +29,7 @@ export function Message() {
   return (
     <div
       data-part="text"
-      className="message font-bold [unicode-bidi:plaintext] cursor-default select-none"
+      className="message page-fade font-bold [unicode-bidi:plaintext] cursor-default select-none"
       style={{ fontSize: `${zoom / 100}em` }}
     >
       {text.split('\\n').map((line) => (

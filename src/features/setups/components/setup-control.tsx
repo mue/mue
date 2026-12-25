@@ -23,7 +23,7 @@ export function SetupControl({ pack }: { pack: MarketplaceItem }) {
   return (
     <span className="relative z-1 flex">
       {inUse ? (
-        <Button onClick={back} label={t('setups.use.go_back')} />
+        <Button onClick={back} label={t('setups.use.stop')} />
       ) : (
         <Button
           onClick={() => setSetupDialog({ kind: 'use', pack })}

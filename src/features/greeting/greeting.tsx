@@ -30,7 +30,7 @@ export function Greeting({ preview = false }: { preview?: boolean }) {
   return (
     <span
       data-part="text"
-      className="greeting m-0 cursor-[initial] font-bold select-none animate-in fade-in [animation-duration:1s]"
+      className="greeting m-0 cursor-[initial] font-bold select-none page-fade"
       style={{ fontSize: `${1.6 * (zoom / 100)}em`, ['--shadow-shift' as string]: '0.2rem' }}
     >
       {greetingText(now, settings, t, language)}

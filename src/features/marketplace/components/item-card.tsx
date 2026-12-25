@@ -82,9 +82,7 @@ export function ItemCard({
     ) : type === 'widgets' ? (
       <WidgetControl pack={item} />
     ) : (
-      <span className={cn('flex', !list && 'h-9 items-center rounded-full bg-background/90 px-2')}>
-        <Switch label={name} value={enabled} onChange={toggle} />
-      </span>
+      <Switch label={name} value={enabled} onChange={toggle} />
     );
 
   const title = item.sideload ? (
@@ -156,6 +154,10 @@ export function ItemCard({
     );
   }
 
+  const contents = [type && t(`marketplace.types.${type}`), describeContents(t, item)]
+    .filter(Boolean)
+    .join(' · ');
+
   const addLabel = `${t('common.actions.add')}: ${name}`;
 
   return (
@@ -164,11 +166,19 @@ export function ItemCard({
         {...packArt(item)}
         title={title}
         byline={author}
-        caption={[type && t(`marketplace.types.${type}`), describeContents(t, item)]
-          .filter(Boolean)
-          .join(' · ')}
+        caption={onUninstall ? undefined : contents}
         dimmed={dimmed}
-        mark={onUninstall && control}
+        footer={
+          onUninstall && (
+            <div className="flex min-h-9 w-full items-center justify-between gap-2 pe-2">
+              <span className="min-w-0 truncate text-(length:--text-caption) text-muted-foreground tabular-nums">
+                {describeContents(t, item)}
+              </span>
+
+              {control}
+            </div>
+          )
+        }
         action={
           onInstall ? (
             <Hint label={t('common.actions.add')}>

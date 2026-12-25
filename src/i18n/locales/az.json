@@ -384,10 +384,6 @@
       "offline_mode": {
         "title": "Oflayn rejim"
       },
-      "preview_data_disabled": {
-        "description": "Məlumat parametrləri önizləmə rejimində deaktivdir. Bu xüsusiyyəti istifadə etmək üçün önizləmə rejimindən çıxın.",
-        "title": "Məlumat Parametrləri Deaktivdir"
-      },
       "reset": {
         "title": "XƏBƏRDARLIQ"
       },

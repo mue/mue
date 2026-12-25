@@ -107,10 +107,12 @@ test('writes the names of looks in small fonts that leave the fonts of the page 
     .toContainEqual(expect.stringContaining('Look Anton'));
 
   const forNames = requests.filter((url) => url.includes('text='));
-  const forPictures = requests.filter((url) => !url.includes('text='));
 
   expect(forNames).toHaveLength(1);
-  expect(forPictures.some((url) => url.includes('Anton'))).toBe(true);
+
+  await expect
+    .poll(() => requests.some((url) => !url.includes('text=') && url.includes('Anton')))
+    .toBe(true);
 });
 
 test('asks for no fonts in offline mode, even for the looks', async ({ page }) => {

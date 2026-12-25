@@ -1,4 +1,5 @@
 import { cn } from 'cn';
+import { useState } from 'react';
 
 import { field } from '@/components/classes';
 import { DatePicker } from '@/components/settings/controls/date-picker';
@@ -22,6 +23,8 @@ function NameAndDate() {
   const date = useSetting('countdown.date');
   const name = t('embed.settings.name');
 
+  const [newYear] = useState(() => new Date(new Date().getFullYear() + 1, 0, 1));
+
   return (
     <>
       <Row title={name}>
@@ -32,14 +35,10 @@ function NameAndDate() {
         />
       </Row>
 
-      <Row
-        title={t('countdown.settings.date.title')}
-        description={date ? undefined : t('countdown.settings.date.description')}
-        reset="countdown.date"
-      >
+      <Row title={t('countdown.settings.date.title')} reset="countdown.date">
         <DatePicker
           label={t('countdown.settings.date.title')}
-          value={parseDate(date) ?? undefined}
+          value={parseDate(date) ?? newYear}
           onChange={(next) => setSetting('countdown.date', formatDate(next))}
         />
       </Row>

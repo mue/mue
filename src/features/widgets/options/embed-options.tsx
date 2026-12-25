@@ -62,7 +62,7 @@ function UrlField() {
   };
 
   return (
-    <div className="flex w-[300px] max-w-full flex-col gap-1.5">
+    <div className="flex w-[260px] max-w-full flex-col gap-1.5">
       <Input
         type="url"
         value={draft ?? url}
@@ -104,12 +104,14 @@ export function EmbedQuick() {
 
   return (
     <>
-      <Row title={t('embed.settings.url')} description={t('embed.settings.check_hint')}>
+      <Row title={t('embed.settings.url')}>
         <UrlField />
       </Row>
 
       <Row title={name}>
-        <Text label={name} name="embed.name" />
+        <div className="w-[260px] max-w-full">
+          <Text fullWidth label={name} name="embed.name" />
+        </div>
       </Row>
     </>
   );

@@ -38,7 +38,6 @@ function TypeRow() {
           { value: 'analogue', text: t('time.settings.analogue.title') },
           { value: 'percentageComplete', text: t('time.settings.percentage_complete') },
           { value: 'verticalClock', text: t('time.settings.vertical_clock.title') },
-          { value: 'world', text: t('time.settings.world.title') },
         ]}
       />
     </Row>
@@ -75,7 +74,7 @@ export function TimeQuick({ onSubSectionChange, sectionName }: SectionProps) {
 
   return (
     <>
-      <TypeRow />
+      {type !== 'world' && <TypeRow />}
 
       {type === 'world' && (
         <PageRow
@@ -126,7 +125,7 @@ export function TimeOptions({ currentSubSection }: SectionProps) {
 
       <PreferencesWrapper setting="time.enabled">
         <Group>
-          <TypeRow />
+          {!world && <TypeRow />}
 
           {!world && (
             <Row title={timezone}>

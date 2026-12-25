@@ -105,7 +105,7 @@ export function Gallery() {
       {(shelved.length > 0 || shelf.loading) && (
         <div className="mt-5 flex flex-col gap-3">
           <Group
-            title={t('marketplace.shelf.title')}
+            title={t('marketplace.shelf.widgets')}
             action={
               <Button
                 onClick={() => navigate('/discover/widgets')}

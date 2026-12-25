@@ -135,9 +135,9 @@ function Look({ layout, onLayout }: LookProps) {
   );
 }
 
-type Props = { modalClose: () => void; modalSkip: () => void };
+type Props = { modalClose: () => void };
 
-function Welcome({ modalClose, modalSkip }: Props) {
+function Welcome({ modalClose }: Props) {
   const t = useT();
 
   const form = useRef<HTMLFormElement>(null);
@@ -171,7 +171,7 @@ function Welcome({ modalClose, modalSkip }: Props) {
         event.preventDefault();
         next();
       }}
-      className="welcome box-border flex max-h-[calc(100dvh-32px)] w-[500px] max-w-[calc(100vw-32px)] flex-col gap-7 overflow-y-auto p-8 max-sm:p-5"
+      className="welcome box-border flex h-[560px] max-h-[calc(100dvh-32px)] w-[500px] max-w-[calc(100vw-32px)] flex-col gap-7 overflow-y-auto p-8 max-sm:p-5"
     >
       <div className="flex items-center gap-3.5" aria-live="polite">
         <img src={logo} alt="" className="size-11 shrink-0" draggable={false} />
@@ -184,12 +184,10 @@ function Welcome({ modalClose, modalSkip }: Props) {
       {name === 'intro' && <Intro onImport={importFile} />}
       {name === 'look' && <Look layout={layout} onLayout={chooseLayout} />}
 
-      <div className="flex items-center justify-between gap-2">
-        {step === 0 ? (
-          <Button onClick={modalSkip} label={t('welcome.buttons.preview')} />
-        ) : (
+      <div className="mt-auto grid shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-2">
+        <span className={cn('flex', step === 0 && 'invisible')}>
           <Button onClick={() => setStep(step - 1)} label={t('welcome.buttons.back')} />
-        )}
+        </span>
 
         <div aria-hidden className="flex gap-1.5">
           {STEPS.map((item, index) => (
@@ -200,11 +198,13 @@ function Welcome({ modalClose, modalSkip }: Props) {
           ))}
         </div>
 
-        <Button
-          type="primary"
-          onClick={next}
-          label={t(step === LAST ? 'welcome.buttons.finish' : 'welcome.buttons.continue')}
-        />
+        <span className="flex justify-end">
+          <Button
+            type="primary"
+            onClick={next}
+            label={t(step === LAST ? 'welcome.buttons.finish' : 'welcome.buttons.continue')}
+          />
+        </span>
       </div>
     </form>
   );

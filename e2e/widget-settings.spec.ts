@@ -40,7 +40,8 @@ test('writes the date in every style', async ({ page }) => {
   await page.getByRole('option', { name: 'Slashes' }).click();
   await expect(date).toContainText(/0?5\/12\/2026/);
 
-  await page.getByRole('switch', { name: 'Week number' }).click();
+  await page.getByRole('combobox', { name: 'Week number' }).click();
+  await page.getByRole('option', { name: /Monday/ }).click();
   await expect(date).toContainText('Week 49');
 
   await pickRadio(page, 'Custom');

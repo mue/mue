@@ -1,3 +1,4 @@
+import { Tooltip } from '@mue/ui/tooltip';
 import { ArrowUpRightIcon, DownloadIcon, EyeIcon, HeartIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { navigate } from 'wouter/use-hash-location';
@@ -70,11 +71,13 @@ export function Metadata({ info, title }: { info: Info; title: string | null }) 
       {stats.length > 0 && (
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-glass-muted">
           {stats.map(({ icon: Icon, label, value }) => (
-            <span key={label} className="inline-flex items-center gap-1.5" title={label}>
-              <Icon className="text-[14px]" />
-              <span className="sr-only">{label}</span>
-              {value?.toLocaleString()}
-            </span>
+            <Tooltip key={label} label={label}>
+              <span className="inline-flex items-center gap-1.5">
+                <Icon className="text-[14px]" />
+                <span className="sr-only">{label}</span>
+                {value?.toLocaleString()}
+              </span>
+            </Tooltip>
           ))}
         </div>
       )}

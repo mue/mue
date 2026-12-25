@@ -122,7 +122,9 @@ export function startPush(id: string, ignoreGroups = false) {
         return mover;
       }
 
-      const fixed = measureBodies(id).filter((body) => solid(body) && body.fixed);
+      const fixed = measureBodies(id).filter((body) => {
+        return body.fixed && (solid(body) || (!mover && body.id === id));
+      });
 
       const result = pushAway(
         mover,

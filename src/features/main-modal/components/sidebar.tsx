@@ -47,7 +47,6 @@ export function Sidebar({ current }: { current: string }) {
               <button
                 key={name}
                 type="button"
-                title={t(label)}
                 aria-current={active ? 'page' : undefined}
                 onClick={() => open(name, path)}
                 className={cn(

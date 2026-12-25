@@ -9,7 +9,7 @@ type UiState = {
   backgroundRequest: number;
   quoteRequest: number;
   sharedQuote: string | null;
-  welcome: 'preview' | 'done' | null;
+  welcome: 'done' | null;
   maximised: boolean;
   maximisedBy: string | null;
   renaming: string | null;

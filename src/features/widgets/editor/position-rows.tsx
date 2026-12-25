@@ -1,4 +1,5 @@
 import { glideStyles, Trail, useGlide } from '@mue/ui/motion';
+import { Tooltip } from '@mue/ui/tooltip';
 import { cn } from 'cn';
 
 import { Row, SwitchRow } from '@/components/settings/row';
@@ -55,27 +56,27 @@ export function PositionRows({ id, position }: { id: string; position: Position 
             const label = t(`widgets.editor.anchors.${ANCHOR_KEYS[anchor]}`);
 
             return (
-              <button
-                key={anchor}
-                type="button"
-                aria-label={label}
-                title={label}
-                aria-pressed={active}
-                onClick={() => pin(anchor)}
-                className={cn(
-                  'relative grid size-6 cursor-pointer place-items-center rounded-[6px] border-0 bg-transparent p-0 before:size-[5px] before:rounded-full before:transition-[background-color,scale] before:duration-200 before:content-[""] hover:before:scale-140 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:before:transition-none',
-                  active ? 'before:bg-primary-foreground' : 'before:bg-muted-foreground',
-                )}
-              >
-                {active && (
-                  <span
-                    ref={glide}
-                    data-glide
-                    aria-hidden
-                    className={cn(glideStyles, 'inset-0 -z-1 rounded-[6px] bg-brand')}
-                  />
-                )}
-              </button>
+              <Tooltip key={anchor} label={label}>
+                <button
+                  type="button"
+                  aria-label={label}
+                  aria-pressed={active}
+                  onClick={() => pin(anchor)}
+                  className={cn(
+                    'relative grid size-6 cursor-pointer place-items-center rounded-[6px] border-0 bg-transparent p-0 before:size-[5px] before:rounded-full before:transition-[background-color,scale] before:duration-200 before:content-[""] hover:before:scale-140 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:before:transition-none',
+                    active ? 'before:bg-primary-foreground' : 'before:bg-muted-foreground',
+                  )}
+                >
+                  {active && (
+                    <span
+                      ref={glide}
+                      data-glide
+                      aria-hidden
+                      className={cn(glideStyles, 'inset-0 -z-1 rounded-[6px] bg-brand')}
+                    />
+                  )}
+                </button>
+              </Tooltip>
             );
           })}
         </div>

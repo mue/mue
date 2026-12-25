@@ -75,7 +75,7 @@ test('uses a setup from a link and goes back without losing what was written', a
   await expect(page.locator('#widgets .clock')).toContainText(/AM|PM/);
 
   await page.evaluate(() => (location.hash = '#/library/added'));
-  await page.locator('#modal').getByRole('button', { name: 'Go back' }).click();
+  await page.locator('#modal').getByRole('button', { name: 'Stop using' }).click();
   await page.evaluate(() => (location.hash = '#/'));
 
   await expect(page.locator('#widgets .quicklinkscontainer')).toBeVisible();
@@ -128,7 +128,7 @@ for (const [name, code] of Object.entries(HOSTILE)) {
     await page.reload();
 
     await page.evaluate(() => (location.hash = '#/library/added'));
-    await page.locator('#modal').getByRole('button', { name: 'Go back' }).click();
+    await page.locator('#modal').getByRole('button', { name: 'Stop using' }).click();
     await page.evaluate(() => (location.hash = '#/'));
     await expect(page.locator('#widgets .quicklinkscontainer')).toBeVisible();
   });

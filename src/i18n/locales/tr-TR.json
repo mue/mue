@@ -385,10 +385,6 @@
       "offline_mode": {
         "title": "Çevrimdışı Mod"
       },
-      "preview_data_disabled": {
-        "description": "Veri ayarları önizleme modunda devre dışıdır. Bu özelliği kullanmak için lütfen önizleme modundan çıkın.",
-        "title": "Veri Ayarları Devre Dışı"
-      },
       "reset": {
         "title": "UYARI"
       },

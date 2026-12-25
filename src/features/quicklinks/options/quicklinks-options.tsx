@@ -63,11 +63,13 @@ function Links({ page = false }: { page?: boolean }) {
     setSetting('quicklinks.links', next);
   };
 
-  const close = () => {
-    setOpen(false);
-    setEditing(null);
+  const close = () => setOpen(false);
+
+  const openFor = (link: Link | null) => {
+    setEditing(link);
     setUrlError('');
     setIconError('');
+    setOpen(true);
   };
 
   const deleteLink = (key: string) => {
@@ -185,7 +187,7 @@ function Links({ page = false }: { page?: boolean }) {
       <AddGroupButton />
 
       <Button
-        onClick={() => setOpen(true)}
+        onClick={() => openFor(null)}
         icon={<PlusIcon />}
         label={t('quicklinks.settings.add_link')}
       />
@@ -219,10 +221,7 @@ function Links({ page = false }: { page?: boolean }) {
                 title={link.name}
                 url={[groupNames.get(link.groupId ?? ''), link.url].filter(Boolean).join(' · ')}
                 disabled={!enabled}
-                onEdit={() => {
-                  setEditing(link);
-                  setOpen(true);
-                }}
+                onEdit={() => openFor(link)}
                 onRemove={() => deleteLink(link.key)}
               />
             ))}

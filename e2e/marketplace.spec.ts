@@ -187,7 +187,7 @@ test('more photo packs can be searched, and lead to Discover', async ({ page }) 
   await search.fill('zzz');
   await expect(page.getByText('Nothing called “zzz”')).toBeVisible();
 
-  await page.getByRole('button', { name: 'Open Discover' }).click();
+  await page.locator('.modalTabContent').getByRole('button', { name: 'Discover' }).click();
   await expect(page).toHaveURL(/#\/discover\/photo_packs/);
 });
 

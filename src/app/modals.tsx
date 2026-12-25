@@ -14,7 +14,6 @@ import { whenIdle } from '@/utils/when-idle';
 import { useDeepLink } from '@/app/router';
 import { KeybindHelp } from '@/features/keybinds/keybind-help';
 import { postEvent } from '@/features/stats/api/stats';
-import { Preview } from '@/features/welcome/preview';
 
 const Tour = lazyPage(() => import('@/features/welcome/tour').then((m) => m.Tour));
 const Welcome = lazyPage(() => import('@/features/welcome/welcome').then((m) => m.default));
@@ -46,7 +45,6 @@ export function Modals() {
   }, []);
 
   const [welcomeModal, setWelcomeModal] = useState(startsWithWelcome);
-  const [preview, setPreview] = useState(false);
   const [closing, setClosing] = useState(false);
 
   const [path] = useHashLocation();
@@ -117,20 +115,6 @@ export function Modals() {
     setAppState({ tour: 'new' });
   };
 
-  const previewWelcome = () => {
-    setWelcomeModal(false);
-    setPreview(true);
-    setWelcomeStatus('preview');
-  };
-
-  const continueWelcome = () => {
-    setPreview(false);
-    setMainModal(false);
-    navigate('/', { replace: true });
-    setWelcomeModal(true);
-    setWelcomeStatus(null);
-  };
-
   const closeMain = () => {
     setMainModal(false);
     setClosing(true);
@@ -190,7 +174,7 @@ export function Modals() {
         dismissible={false}
       >
         <Suspense fallback={<div />}>
-          <Welcome modalClose={startTour} modalSkip={() => previewWelcome()} />
+          <Welcome modalClose={startTour} />
         </Suspense>
       </Modal>
 
@@ -207,8 +191,6 @@ export function Modals() {
           <Tour kind={tour} />
         </Suspense>
       )}
-
-      {preview && <Preview setup={continueWelcome} />}
     </>
   );
 }

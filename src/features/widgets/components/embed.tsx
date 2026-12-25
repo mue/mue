@@ -1,9 +1,12 @@
 import { buttonStyles } from '@mue/ui/button';
 import { cn } from 'cn';
 import { GlobeIcon } from 'lucide-react';
+import { navigate } from 'wouter/use-hash-location';
 
 import { useT } from '@/lib/i18n';
-import { useSetting, useSettingActions } from '@/lib/settings';
+import { useSetting, useSettingActions, useWidgetScope } from '@/lib/settings';
+
+import { editorPath } from '@/features/widgets/editor/route';
 
 function Refused({ url }: { url: string }) {
   const t = useT();
@@ -52,6 +55,22 @@ function EmbedPreview() {
   );
 }
 
+function NoAddress() {
+  const t = useT();
+  const id = useWidgetScope();
+
+  return (
+    <button
+      type="button"
+      onClick={() => navigate(editorPath(id))}
+      className="glass flex size-full cursor-pointer flex-col items-center justify-center gap-2 p-4 text-[14px] font-medium text-glass-foreground [font-family:inherit] focus-visible:ring-2 focus-visible:ring-glass-foreground"
+    >
+      <GlobeIcon aria-hidden className="text-[28px] text-glass-muted" />
+      {t('embed.widget.no_address')}
+    </button>
+  );
+}
+
 export function Embed({ preview = false }: { preview?: boolean }) {
   return preview ? <EmbedPreview /> : <LiveEmbed />;
 }
@@ -64,13 +83,12 @@ function LiveEmbed() {
   const renderAbove = useSetting('embed.renderAbove');
 
   if (!url) {
-    return null;
+    return <NoAddress />;
   }
 
   return (
     <div
       id={elementId || undefined}
-      title={name}
       className={cn(
         'custom-widget-iframe size-full overflow-hidden rounded-[12px] border-solid bg-black/50',
         renderAbove

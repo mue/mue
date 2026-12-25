@@ -5,7 +5,6 @@ import { useStore } from 'zustand';
 import { appState } from '@/lib/app-state';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
-import { startAgain } from '@/lib/settings/init';
 import { setPlacing, uiStore } from '@/lib/ui';
 
 import { useDeepLink } from '@/app/router';
@@ -20,6 +19,7 @@ import { WIDGETS } from '@/features/widgets/definitions';
 import { findSpace } from '@/features/widgets/editor/push';
 import { useEditorRoute } from '@/features/widgets/editor/route';
 import { widgetUndo } from '@/features/widgets/editor/undo';
+import { useKeptApart } from '@/features/widgets/editor/use-kept-apart';
 import type { WidgetItem } from '@/features/widgets/settings';
 import { VIEWS } from '@/features/widgets/views';
 
@@ -57,6 +57,8 @@ export function Widgets() {
 
   const placing = useStore(uiStore, (state) => state.placing);
 
+  useKeptApart(!editing && !maximised);
+
   const [fadeIn, setFadeIn] = useState(false);
 
   useEffect(() => {
@@ -76,8 +78,6 @@ export function Widgets() {
       if (welcome === previous.welcome) {
         return;
       }
-
-      window.onbeforeunload = welcome === 'preview' ? () => startAgain() : null;
 
       if (welcome === 'done') {
         setFadeIn(true);

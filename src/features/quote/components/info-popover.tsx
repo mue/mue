@@ -1,3 +1,4 @@
+import { Tooltip } from '@mue/ui/tooltip';
 import { cn } from 'cn';
 import { ArrowUpRightIcon, CopyIcon, ShareIcon, StarIcon } from 'lucide-react';
 import { Popover } from 'radix-ui';
@@ -119,9 +120,9 @@ export function InfoPopover({ id, quote, loading }: Props) {
           {showImage && <AuthorImage quote={quote} className="size-14" />}
 
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <span className="truncate text-[15px] leading-5 font-medium" title={author}>
-              {author}
-            </span>
+            <Tooltip label={author}>
+              <span className="truncate text-[15px] leading-5 font-medium">{author}</span>
+            </Tooltip>
 
             {loading && <Placeholder className="my-0.5 h-3 w-2/3" />}
 

@@ -64,7 +64,7 @@ export function AuthorInfo({ quote, zoom = 100, open = false, onOpenChange, chil
         ref={card}
         style={{ zoom: zoom / 100 }}
         data-part="card"
-        className="author-holder author glass box-border flex max-w-full items-center gap-1 p-1.5 [text-shadow:none] animate-in fade-in [animation-duration:1s]"
+        className="author-holder author glass box-border flex max-w-full items-center gap-1 p-1.5 [text-shadow:none] page-fade"
       >
         {showImage && <AuthorImage quote={quote} />}
 

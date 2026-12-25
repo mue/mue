@@ -385,10 +385,6 @@
       "offline_mode": {
         "title": "Način brez povezave"
       },
-      "preview_data_disabled": {
-        "description": "Nastavitve podatkov so onemogočene v načinu predogleda. Prosimo, zapustite način predogleda za uporabo te funkcije.",
-        "title": "Nastavitve podatkov onemogočene"
-      },
       "reset": {
         "title": "OPOZORILO"
       },

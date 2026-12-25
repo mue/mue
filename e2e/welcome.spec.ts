@@ -76,33 +76,6 @@ test('shows a widget straight away when it is added after the welcome', async ({
   });
 });
 
-test('keeps what was typed when setup continues after a preview', async ({ page }) => {
-  await page.goto('/');
-  await page.getByLabel(NAME).fill('Grace');
-  await page.getByRole('button', { name: 'Preview' }).click();
-  await expect(page.getByLabel(NAME)).toHaveCount(0);
-
-  await page.getByRole('button', { name: 'Finish setting up' }).click();
-  await expect(page.getByLabel(NAME)).toHaveValue('Grace');
-  await expect(page.getByRole('button', { name: 'Finish setting up' })).toHaveCount(0);
-});
-
-test('starts again in the browser language after a preview is closed', async ({ page }) => {
-  await page.goto('/');
-  await page.getByLabel(NAME).fill('Grace');
-  await page.getByRole('button', { name: 'Preview' }).click();
-  await expect(page.getByRole('button', { name: 'Finish setting up' })).toBeVisible();
-
-  await page.reload();
-  await expect(page.getByLabel(NAME)).toHaveValue('');
-  await expect
-    .poll(() => stored(page, 'state:app'))
-    .toMatchObject({ showWelcome: true, defaultPacksPending: true });
-  await expect
-    .poll(async () => (await stored(page, 'settings:app')).language)
-    .toBe(await page.evaluate(() => navigator.language));
-});
-
 test('says what to do about a file that is not a backup', async ({ page }) => {
   await page.goto('/');
 

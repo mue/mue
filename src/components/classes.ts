@@ -12,7 +12,8 @@ export const panel = panelStyles;
 export const panelRows = `${panelStyles} ${panelRowsStyles}`;
 
 export { cardStyles as card } from '@mue/ui/pack-card';
-export const cardGrid = 'grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-4';
+export const cardGrid =
+  'grid grid-cols-[repeat(auto-fill,minmax(min(200px,calc(50%-6px)),1fr))] gap-4 max-sm:gap-3';
 
 export const lateFade = '[animation:fadeIn_0.2s_ease-out_0.3s_backwards]';
 

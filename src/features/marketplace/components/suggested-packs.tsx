@@ -51,13 +51,20 @@ export function SuggestedPacks({ category }: { category: 'quote_packs' | 'photo_
     <>
       <Group
         title={t(`marketplace.shelf.${category}`)}
-        description={t('marketplace.shelf.title')}
         action={
-          <div className="flex w-60 max-w-full">
-            <SearchInput
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder={t('marketplace.shelf.search_packs')}
+          <div className="flex max-w-full flex-1 justify-end gap-2">
+            <div className="flex min-w-0 flex-1 basis-40 sm:max-w-60">
+              <SearchInput
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder={t('marketplace.shelf.search_packs')}
+              />
+            </div>
+
+            <Button
+              icon={<CompassIcon />}
+              onClick={() => navigate(`/discover/${category}`)}
+              label={t('app.tabs.discover')}
             />
           </div>
         }
@@ -88,14 +95,6 @@ export function SuggestedPacks({ category }: { category: 'quote_packs' | 'photo_
           ))}
         </div>
       )}
-
-      <div className="flex justify-center">
-        <Button
-          icon={<CompassIcon />}
-          onClick={() => navigate(`/discover/${category}`)}
-          label={t('marketplace.library.get_some')}
-        />
-      </div>
     </>
   );
 }

@@ -4,8 +4,9 @@ import { useEffect, useState } from 'react';
 import { Group } from '@/components/settings/group';
 import { Header } from '@/components/settings/header';
 import { PreferencesWrapper } from '@/components/settings/preferences-wrapper';
-import { Row, SwitchRow } from '@/components/settings/row';
+import { Row } from '@/components/settings/row';
 import { Button } from '@/components/ui/button';
+import { Switch } from '@/components/ui/switch';
 import { useT } from '@/lib/i18n';
 import { useSetting, useSettingActions, useWidgetScope } from '@/lib/settings';
 
@@ -18,34 +19,32 @@ function SyncSection() {
   const { setSetting } = useSettingActions();
   const enabled = useSetting('quicklinks.syncBookmarks');
 
+  const [allowed, setAllowed] = useState(true);
+  const [refused, setRefused] = useState(false);
   const [status, setStatus] = useState('');
   const [syncing, setSyncing] = useState(false);
 
   useEffect(() => {
-    if (!enabled) {
+    void BookmarkService.checkPermissions().then(setAllowed);
+  }, []);
+
+  const ask = async () => {
+    const given = await BookmarkService.requestPermissions();
+
+    setAllowed(given);
+    setRefused(!given);
+    return given;
+  };
+
+  const sync = async () => {
+    if (!(await ask())) {
       return;
     }
 
-    void BookmarkService.checkPermissions().then((allowed) => {
-      if (!allowed) {
-        setStatus((current) => current || t('quicklinks.settings.bookmark_sync.permission_needed'));
-      }
-    });
-  }, [enabled, t]);
-
-  const sync = async () => {
     setSyncing(true);
     setStatus(t('quicklinks.settings.bookmark_sync.syncing'));
 
     try {
-      if (!(await BookmarkService.requestPermissions())) {
-        setSetting('quicklinks.syncBookmarks', enabled);
-        setStatus(t('quicklinks.settings.bookmark_sync.permission_denied'));
-        setSyncing(false);
-        return;
-      }
-
-      setSetting('quicklinks.syncBookmarks', true);
       const result = await syncBookmarks(scope ?? 'quicklinks');
 
       setStatus(t('quicklinks.settings.bookmark_sync.success', result));
@@ -60,13 +59,36 @@ function SyncSection() {
     setSyncing(false);
   };
 
+  const setAutomatic = async (on: boolean) => {
+    if (on && !(await ask())) {
+      return;
+    }
+
+    setSetting('quicklinks.syncBookmarks', on);
+
+    if (on) {
+      await sync();
+    }
+  };
+
+  const automatic = t('quicklinks.settings.bookmark_sync.automatic.title');
+
   return (
     <Group>
-      <SwitchRow
-        name="quicklinks.syncBookmarks"
-        title={t('quicklinks.settings.bookmark_sync.automatic.title')}
-        onChange={(next: boolean) => (next ? void sync() : setStatus(''))}
-      />
+      <Row
+        title={automatic}
+        description={
+          refused && (
+            <span role="status">{t('quicklinks.settings.bookmark_sync.permission_denied')}</span>
+          )
+        }
+      >
+        <Switch
+          checked={enabled && allowed}
+          aria-label={automatic}
+          onChange={(on) => void setAutomatic(on)}
+        />
+      </Row>
 
       <Row
         title={t('quicklinks.settings.bookmark_sync.manual.title')}
@@ -77,7 +99,7 @@ function SyncSection() {
         }
       >
         <Button
-          onClick={sync}
+          onClick={() => void sync()}
           icon={<RefreshCwIcon />}
           label={t('quicklinks.settings.bookmark_sync.button')}
           disabled={syncing}

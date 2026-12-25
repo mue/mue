@@ -10,6 +10,7 @@ import { setSetupDialog } from '@/lib/ui';
 
 import { PagePicture } from '@/features/setups/components/page-picture';
 import { READY_NAMES, READY_SETUPS, type ReadyName } from '@/features/setups/ready';
+import { InTurn } from '@/features/widgets/gallery/in-turn';
 import { lookFont, LookFonts } from '@/features/widgets/gallery/look-fonts';
 
 const grid = '-mx-2 grid grid-cols-4 gap-1 max-md:grid-cols-2';
@@ -34,7 +35,9 @@ function Look({ setup, name, onOpen }: LookProps) {
       className="flex min-w-0 cursor-pointer flex-col gap-2 rounded-[10px] border-0 bg-transparent p-2 text-center text-[13px] font-medium text-foreground transition-colors duration-150 [font-family:inherit] hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring"
     >
       <span aria-hidden className="block w-full">
-        <PagePicture setup={setup} label="" className="rounded-[8px]" />
+        <InTurn placeholder={<span className="block aspect-[16/10] rounded-[8px] bg-muted" />}>
+          <PagePicture setup={setup} label="" className="rounded-[8px]" />
+        </InTurn>
       </span>
 
       <span className="w-full min-w-0">
