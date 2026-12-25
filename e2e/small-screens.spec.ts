@@ -95,6 +95,35 @@ test('leaves the column again once a shorter quote gives the widgets room', asyn
   await expect.poll(async () => Math.abs((await top()) - before)).toBeLessThan(2);
 });
 
+test('leaves the column when a quote gets shorter just as it starts', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 });
+  await openWith(page, ready);
+
+  const widgets = page.locator('#widgets');
+  const quote = widgets.locator('[data-widget="quote"]');
+
+  await expect(quote).toBeVisible();
+
+  await quote.evaluate((element) => {
+    const container = document.getElementById('widgets')!;
+
+    return new Promise<void>((resolve) => {
+      const observer = new MutationObserver(() => {
+        if (getComputedStyle(container).overflowY === 'auto') {
+          observer.disconnect();
+          element.style.removeProperty('min-height');
+          resolve();
+        }
+      });
+
+      observer.observe(container, { attributes: true, attributeFilter: ['class'] });
+      element.style.setProperty('min-height', '500px');
+    });
+  });
+
+  await expect(widgets).not.toHaveCSS('overflow-y', 'auto');
+});
+
 test('keeps the tabs of a page out of what scrolls', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 664 });
   await openWith(page, ready, '#/settings/widgets');

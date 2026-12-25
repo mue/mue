@@ -138,20 +138,14 @@ export function useKeptApart(active: boolean) {
         }
       };
 
-      const known = new Map<Element, number>();
+      const known = new Map<HTMLElement, number>();
 
-      const sizes = new ResizeObserver((entries) => {
+      const sizes = new ResizeObserver(() => {
         const page = document.getElementById('widgets');
-
-        const changed = entries.filter(({ target, contentRect }) => {
-          const before = known.get(target);
-
-          known.set(target, contentRect.height);
-
-          return before !== undefined && before !== contentRect.height;
-        });
-
+        const changed = [...known].filter(([element, height]) => element.offsetHeight !== height);
         const roomy = page && page.scrollHeight <= page.clientHeight;
+
+        changed.forEach(([element]) => known.set(element, element.offsetHeight));
 
         if (changed.length > 0 && roomy && !page.contains(document.activeElement)) {
           setStack(null);
@@ -162,6 +156,7 @@ export function useKeptApart(active: boolean) {
         const element = widgetElement(id);
 
         if (element) {
+          known.set(element, element.offsetHeight);
           sizes.observe(element);
         }
       }
