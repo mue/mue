@@ -1,3 +1,4 @@
+import { createElement } from 'react';
 import { toast } from 'sonner';
 
 import { getAppState } from '@/lib/app-state';
@@ -6,18 +7,25 @@ import { t } from '@/lib/i18n';
 import { achievementText, newAchievements } from '@/features/stats/api/achievements';
 import { logEvent } from '@/features/stats/api/history';
 import { statsStore, type StatsData } from '@/features/stats/api/store';
+import { AchievementLink } from '@/features/stats/components/achievement-link';
 
-const quiet = { icon: false, closeButton: false } as const;
+const ANNOUNCED_FOR = 6000;
 
 function announceAchievements(stats: StatsData) {
   if (getAppState().showWelcome) {
     return;
   }
 
-  for (const achievement of newAchievements(stats)) {
-    const { name } = achievementText(achievement.id);
+  for (const { id } of newAchievements(stats)) {
+    const { name } = achievementText(id);
+    const text = `🏆 ${t('toasts.achievement_unlocked', { name })}`;
 
-    toast.info(`🏆 ${t('toasts.achievement_unlocked', { name })}`, quiet);
+    toast.info(createElement(AchievementLink, { id, text }), {
+      id: `achievement-${id}`,
+      duration: ANNOUNCED_FOR,
+      icon: null,
+      closeButton: false,
+    });
   }
 }
 

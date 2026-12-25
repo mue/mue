@@ -433,3 +433,22 @@ test('names a page of packs after what is on it, also when there are none', asyn
   await page.getByRole('option', { name: 'My own quotes' }).click();
   await expect(page.getByRole('heading', { name: 'My own quotes' })).toHaveCount(1);
 });
+
+test('opens an achievement in stats from its message', async ({ page }) => {
+  await openWith(page, { ...ready, stats: 'true', statsData: '{"tabs-opened":9}' });
+
+  const message = page.getByRole('link', { name: /Achievement unlocked: 10\/10 IGN/ });
+
+  await expect(message).toBeVisible();
+  await expect(page.locator('[data-sonner-toast] [data-icon]')).toHaveCount(0);
+
+  const box = (await page.locator('[data-sonner-toast]').boundingBox())!;
+
+  await page.mouse.click(box.x + box.width - 12, box.y + box.height / 2);
+
+  const achievement = page.getByRole('listitem').filter({ hasText: '10/10 IGN' });
+
+  await expect(achievement).toBeInViewport({ ratio: 1 });
+  await expect(achievement).toBeFocused();
+  await expect(message).toBeHidden();
+});

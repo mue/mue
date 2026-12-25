@@ -17,6 +17,7 @@ type UiState = {
   dialogs: number;
   photoOpen: boolean;
   keybindHelp: boolean;
+  achievement: string | null;
 };
 
 export const uiStore = createStore<UiState>()(() => ({
@@ -34,6 +35,7 @@ export const uiStore = createStore<UiState>()(() => ({
   dialogs: 0,
   photoOpen: false,
   keybindHelp: false,
+  achievement: null,
 }));
 
 export const requestNewBackground = () => {
@@ -77,6 +79,8 @@ export const setMaximised = (maximised: boolean, by: string | null = null) => {
 export const setPhotoOpen = (photoOpen: boolean) => uiStore.setState({ photoOpen });
 
 export const setKeybindHelp = (keybindHelp: boolean) => uiStore.setState({ keybindHelp });
+
+export const setAchievement = (achievement: string | null) => uiStore.setState({ achievement });
 
 export function countDialog() {
   const change = (by: number) => uiStore.setState(({ dialogs }) => ({ dialogs: dialogs + by }));

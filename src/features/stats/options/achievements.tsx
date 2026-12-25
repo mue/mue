@@ -1,10 +1,12 @@
 import { cn } from 'cn';
 import { LockIcon, TrophyIcon } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { useStore } from 'zustand';
 
 import { Group } from '@/components/settings/group';
 import { useNumberLocale } from '@/hooks/use-number-locale';
 import { useLanguage, useT } from '@/lib/i18n';
+import { setAchievement, uiStore } from '@/lib/ui';
 import { formatNumber } from '@/utils/format-number';
 
 import {
@@ -13,6 +15,8 @@ import {
   type CheckedAchievement,
 } from '@/features/stats/api/achievements';
 import { statsStore } from '@/features/stats/api/store';
+
+const MARKED_FOR = 2500;
 
 function Progress({ label, count, total }: { label: string; count: number; total: number }) {
   const t = useT();
@@ -50,12 +54,46 @@ function Progress({ label, count, total }: { label: string; count: number; total
 function Achievement({ id, condition, achieved, timestamp, count }: CheckedAchievement) {
   const t = useT();
   const language = useLanguage();
+  const wanted = useStore(uiStore, (state) => state.achievement === id);
+
+  const [marked, setMarked] = useState(false);
+  const row = useRef<HTMLLIElement>(null);
+
   const { name, description } = achievementText(id);
 
   const Icon = achieved ? TrophyIcon : LockIcon;
 
+  useEffect(() => {
+    if (!wanted) {
+      return;
+    }
+
+    row.current?.scrollIntoView({ block: 'center' });
+    row.current?.focus({ preventScroll: true });
+    setMarked(true);
+    setAchievement(null);
+  }, [wanted]);
+
+  useEffect(() => {
+    if (!marked) {
+      return;
+    }
+
+    const timer = setTimeout(() => setMarked(false), MARKED_FOR);
+
+    return () => clearTimeout(timer);
+  }, [marked]);
+
   return (
-    <li className={cn('flex gap-3.5 p-4', achieved ? 'bg-card' : 'bg-muted dark:bg-background')}>
+    <li
+      ref={row}
+      tabIndex={-1}
+      className={cn(
+        'flex gap-3.5 p-4 ring-2 outline-none ring-inset transition-shadow duration-500 motion-reduce:transition-none',
+        achieved ? 'bg-card' : 'bg-muted dark:bg-background',
+        marked ? 'ring-brand' : 'ring-transparent',
+      )}
+    >
       <span
         className={cn(
           'grid size-10 shrink-0 place-items-center rounded-full text-[18px]',
