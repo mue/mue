@@ -77,7 +77,7 @@ export function PictureStage({ crop = false, children }: StageProps) {
           tall ? 'top-3' : 'top-1/2 origin-center',
           !scale && 'opacity-0',
         )}
-        style={{ transform: `translate(-50%, ${tall ? 0 : -50}%) scale(${scale || 1})` }}
+        style={{ translate: `-50% ${tall ? 0 : -50}%`, transform: `scale(${scale || 1})` }}
       >
         <Suspense fallback={null}>{children}</Suspense>
       </div>
