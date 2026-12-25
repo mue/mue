@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { ContextMenu } from 'radix-ui';
 import type { ReactElement } from 'react';
+import { toast } from 'sonner';
 import { navigate } from 'wouter/use-hash-location';
 import { useStore } from 'zustand';
 
@@ -20,12 +21,15 @@ import { findWidget } from '@/features/widgets/api/items';
 import { AddMenu } from '@/features/widgets/components/add-menu';
 import { menuContent, menuEntry, menuSeparator } from '@/features/widgets/components/menu-classes';
 import { MenuTrail } from '@/features/widgets/components/menu-trail';
+import { pointOut } from '@/features/widgets/components/point-out';
 import { WIDGETS, type WidgetType } from '@/features/widgets/definitions';
 import { findSpace } from '@/features/widgets/editor/push';
 import { editorPath, useEditorRoute } from '@/features/widgets/editor/route';
 import { widgetUndo } from '@/features/widgets/editor/undo';
 import { useWidgetActions } from '@/features/widgets/hooks';
 import type { WidgetChoice } from '@/features/widgets/widget-types';
+
+const SHOWN_FOR = 6000;
 
 const startsEmpty = (id: string, type: WidgetType) => {
   const settings = findWidget(id)?.settings ?? settingsStore.getState()[type];
@@ -51,6 +55,18 @@ export function PageMenu({ onAdd, children }: Props) {
       navigate(editorPath(id));
     } else {
       findSpace(id);
+      pointOut(id);
+
+      toast(t('widgets.editor.added', { name: choice.name ?? t(choice.title) }), {
+        duration: SHOWN_FOR,
+        action: { label: t('widgets.editor.open_options'), onClick: () => openOptions(id) },
+      });
+    }
+  };
+
+  const openOptions = (id: string) => {
+    if (findWidget(id)) {
+      navigate(editorPath(id));
     }
   };
 

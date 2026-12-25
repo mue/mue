@@ -20,6 +20,7 @@ test('sets up a name and layout on first run and shows the dashboard after', asy
   await page.getByRole('button', { name: 'Default' }).click();
   await expect(page.locator('#widgets .greeting')).toContainText('Grace');
   await page.getByRole('button', { name: 'Start using Mue' }).click();
+  await expect(page.locator('#widgets')).toHaveClass(/fade-in-widgets/);
 
   const tour = page.locator('[data-tour]');
 
@@ -43,7 +44,6 @@ test('sets up a name and layout on first run and shows the dashboard after', asy
   await tour.getByRole('button', { name: 'Skip' }).click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
 
-  await expect(page.locator('#widgets')).toHaveClass(/fade-in-widgets/);
   await expect.poll(() => stored(page, 'state:app')).toMatchObject({ showWelcome: false });
 
   await page.reload();
@@ -58,6 +58,23 @@ for (const hash of ['#settings', '#/settings/appearance']) {
     await expect(page).toHaveURL(/#\/$/);
   });
 }
+
+test('shows a widget straight away when it is added after the welcome', async ({ page }) => {
+  await mockNetwork(page);
+  await page.goto('/');
+
+  await expect(page.getByLabel('Your name')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#widgets')).not.toHaveClass(/fade-in-widgets/, { timeout: 8000 });
+
+  await page.locator('[data-page]').click({ button: 'right', position: { x: 300, y: 200 } });
+  await page.getByRole('menuitem', { name: /Add (a )?widget/i }).click();
+  await page.getByRole('menuitem', { name: 'Date', exact: true }).click();
+
+  await expect(page.locator('#widgets [data-widget="date"]')).toHaveCSS('opacity', '1', {
+    timeout: 400,
+  });
+});
 
 test('keeps what was typed when setup continues after a preview', async ({ page }) => {
   await page.goto('/');

@@ -98,6 +98,37 @@ test('writes a quote of your own from the first page of its settings', async ({ 
   await expect(page.locator('#widgets').getByText('One stop at a time')).toBeAttached();
 });
 
+test('says where a widget went after adding it, and opens its options', async ({ page }) => {
+  await openWith(page, customQuote);
+
+  await page.locator('[data-page]').click({ button: 'right', position: { x: 300, y: 200 } });
+  await page.getByRole('menuitem', { name: 'Add a widget' }).click();
+  await page.getByRole('menuitem', { name: 'Date', exact: true }).click();
+
+  const date = page.locator('#widgets [data-widget="date"]');
+
+  await expect(date).toHaveCSS('outline-style', 'solid');
+  await expect(page.getByText('Date added')).toBeVisible();
+
+  await expect(date).toHaveCSS('outline-style', 'none');
+  await expect.poll(() => date.evaluate((element) => element.getAnimations().length)).toBe(0);
+
+  await page.getByRole('button', { name: 'Open options' }).click();
+  await expect(page).toHaveURL(/#\/edit\/date/);
+});
+
+test('says which engine search uses, with a link to the reason', async ({ page }) => {
+  await openWith(page, { ...ready, searchBar: 'true' }, '#/settings/widgets/search');
+
+  const notice = page.getByRole('note');
+
+  await expect(notice).toContainText("your browser's settings");
+  await expect(notice.getByRole('link', { name: 'Why?' })).toHaveAttribute(
+    'href',
+    /developer\.chrome\.com/,
+  );
+});
+
 test('makes every widget bigger at once', async ({ page }) => {
   await openWith(page, customQuote, '#/settings/appearance');
 

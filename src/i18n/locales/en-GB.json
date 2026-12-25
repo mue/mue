@@ -978,11 +978,8 @@
   "search": {
     "settings": {
       "button": "Search button",
-      "engine": {
-        "description": "Mue uses the one chosen in your browser's settings. Chrome's rules don't let new tab pages use a different one.",
-        "title": "Search engine",
-        "why": "Why?"
-      },
+      "engine": "Searches use the engine chosen in your browser's settings. Chrome's rules don't let new tab pages use a different one.",
+      "engine_why": "Why?",
       "focus": "Focus on tab open",
       "open_new": "Open in new tab",
       "placeholder": "Text in the box",
@@ -1665,6 +1662,7 @@
   "widgets": {
     "broken": "This widget couldn’t be shown. Remove it, or right-click it to change its settings.",
     "editor": {
+      "added": "{name} added",
       "anchor": "Pinned to",
       "anchors": {
         "bottom": "Bottom",
@@ -1693,6 +1691,7 @@
       "move_up": "Move up",
       "offset_x": "Horizontal offset",
       "offset_y": "Vertical offset",
+      "open_options": "Open options",
       "order": "Order",
       "photo": "Photo information",
       "position": "Position",

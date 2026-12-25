@@ -123,6 +123,22 @@ describe('fetchAuthorFromWikidata', () => {
 it.each([
   ['American basketball coach (1910–2010)', 'American basketball coach'],
   [
+    'member of the British royal family and Princess of Wales (1961–1997)',
+    'Member of the British royal family',
+  ],
+  ['Trinidad and Tobago cricketer', 'Trinidad and Tobago cricketer'],
+  [
+    'Prime Minister of Trinidad and Tobago, historian and politician',
+    'Prime Minister of Trinidad and Tobago',
+  ],
+  [
+    'longest-serving Prime Minister of Trinidad and Tobago',
+    'Longest-serving Prime Minister of Trinidad and Tobago',
+  ],
+  ['British statesman, soldier and writer', 'British statesman, soldier and writer'],
+  ['American author, poet and civil rights activist', 'American author'],
+  ['president of the United States from 1861 to 1865', 'President of the United States'],
+  [
     'British mathematician, considered to be the first computer programmer',
     'British mathematician',
   ],

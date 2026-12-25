@@ -1,5 +1,6 @@
 import { Text } from '@/components/settings/controls/text';
 import { Group } from '@/components/settings/group';
+import { Notice } from '@/components/settings/notice';
 import { PreferencesWrapper, ZoomRow } from '@/components/settings/preferences-wrapper';
 import { WidgetPreview } from '@/components/settings/preview';
 import { Row, SwitchRow } from '@/components/settings/row';
@@ -42,25 +43,20 @@ export function SearchOptions() {
         <Search preview />
       </WidgetPreview>
 
+      <Notice>
+        {t('search.settings.engine')}{' '}
+        <a
+          href={SEARCH_RULES}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="rounded-[4px] text-foreground underline underline-offset-2 hover:no-underline focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          {t('search.settings.engine_why')}
+        </a>
+      </Notice>
+
       <PreferencesWrapper setting="search.enabled">
         <Group>
-          <Row
-            title={t('search.settings.engine.title')}
-            description={
-              <>
-                {t('search.settings.engine.description')}{' '}
-                <a
-                  href={SEARCH_RULES}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-brand-ink underline underline-offset-2 hover:no-underline focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  {t('search.settings.engine.why')}
-                </a>
-              </>
-            }
-          />
-
           <SearchQuick />
 
           <Row title={placeholder} reset="search.placeholder">

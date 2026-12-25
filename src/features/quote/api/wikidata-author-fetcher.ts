@@ -20,6 +20,8 @@ const COMMONS_API = 'https://commons.wikimedia.org/w/api.php';
 const CACHE_EXPIRY = 7 * 24 * 60 * 60 * 1000;
 const MAX_CACHE_ENTRIES = 50;
 const LONGEST_TITLE = 60;
+const COMFORTABLE_TITLE = 40;
+const YEARS = /\s(?:from|between|since|until)\s\d.*$/;
 const PERSON = 'Q5';
 
 const wikidataCache = createPersistedStore('cache:authors', {
@@ -63,9 +65,37 @@ function cache(author: string, language: string, data: WikidataAuthor | null) {
   });
 }
 
+const isName = (word = '') => /^\p{Lu}/u.test(word);
+
+function beforeAnd(title: string) {
+  const words = title.split(' ');
+
+  const at = words.findIndex((word, index) => {
+    return word === 'and' && index > 1 && !(isName(words[index - 1]) && isName(words[index + 1]));
+  });
+
+  return at === -1 ? title : words.slice(0, at).join(' ');
+}
+
+function shorten(title: string) {
+  if (title.length <= COMFORTABLE_TITLE) {
+    return title;
+  }
+
+  const timeless = title.replace(YEARS, '');
+
+  if (timeless.length <= COMFORTABLE_TITLE) {
+    return timeless;
+  }
+
+  const [first = '', ...others] = timeless.split(/[,;]/);
+
+  return others.length > 0 ? first.trim() : beforeAnd(timeless);
+}
+
 export function titleFrom(description: string | undefined) {
   const whole = description?.replace(/\s*\([^)]*\)/g, '').trim() ?? '';
-  const title = whole.length > LONGEST_TITLE ? whole.split(/[,;]/)[0]!.trim() : whole;
+  const title = shorten(whole);
 
   if (!title || title.length > LONGEST_TITLE) {
     return null;
