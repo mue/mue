@@ -442,11 +442,15 @@ test('opens an achievement in stats from its message', async ({ page }) => {
   await expect(message).toBeVisible();
   await expect(page.locator('[data-sonner-toast] [data-icon]')).toHaveCount(0);
 
-  const box = (await page.locator('[data-sonner-toast]').boundingBox())!;
+  const toast = page.locator('[data-sonner-toast]');
+  const { width, height } = (await toast.boundingBox())!;
 
-  await page.mouse.click(box.x + box.width - 12, box.y + box.height / 2);
+  await toast.click({ position: { x: width - 12, y: height / 2 } });
 
-  const achievement = page.getByRole('listitem').filter({ hasText: '10/10 IGN' });
+  const achievement = page
+    .locator('.modalTabContent')
+    .getByRole('listitem')
+    .filter({ hasText: '10/10 IGN' });
 
   await expect(achievement).toBeInViewport({ ratio: 1 });
   await expect(achievement).toBeFocused();
