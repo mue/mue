@@ -8,6 +8,7 @@ import { useOffline } from '@/hooks/use-offline';
 import { useT } from '@/lib/i18n';
 import { setSetupDialog } from '@/lib/ui';
 
+import { readyLookId } from '@/features/marketplace/library';
 import { PagePicture } from '@/features/setups/components/page-picture';
 import { READY_NAMES, READY_SETUPS, type ReadyName } from '@/features/setups/ready';
 import { InTurn } from '@/features/widgets/gallery/in-turn';
@@ -62,7 +63,7 @@ export function ReadyLooks() {
 
     setSetupDialog({
       kind: 'use',
-      pack: { id: `mue-look-${id}`, name, type: 'settings', author: 'Mue', sideload: true, setup },
+      pack: { id: readyLookId(id), name, type: 'settings', author: 'Mue', sideload: true, setup },
       setup,
     });
   };

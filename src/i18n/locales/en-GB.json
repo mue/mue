@@ -588,6 +588,7 @@
       "remove_all_button": "Remove all",
       "search": "Search packs or authors",
       "sideload": {
+        "added": "Added from a file or link",
         "errors": {
           "backup": "It's a backup of your settings. Import it under General in Settings.",
           "invalid_photos": "Every photo needs an address, a photographer and a location.",

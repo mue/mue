@@ -12,6 +12,7 @@ import { WidgetControl } from '@/features/custom/components/widget-control';
 import { setPackEnabled } from '@/features/marketplace/api/pack-enabled';
 import { packArt, PackTile } from '@/features/marketplace/components/pack-icon';
 import {
+  isFromOutside,
   hasPackSettings,
   isPackEnabled,
   packName,
@@ -89,12 +90,14 @@ export function ItemCard({
     <span className="flex min-w-0 items-center gap-1.5 text-[15px] leading-snug font-semibold">
       <span className="truncate">{name}</span>
 
-      <Hint label={t('marketplace.library.sideload.title')}>
-        <span className="relative z-1 grid shrink-0 text-[14px] text-muted-foreground">
-          <FileUpIcon aria-hidden />
-          <span className="sr-only">{t('marketplace.library.sideload.title')}</span>
-        </span>
-      </Hint>
+      {isFromOutside(item) && (
+        <Hint label={t('marketplace.library.sideload.added')}>
+          <span className="relative z-1 grid shrink-0 text-[14px] text-muted-foreground">
+            <FileUpIcon aria-hidden />
+            <span className="sr-only">{t('marketplace.library.sideload.added')}</span>
+          </span>
+        </Hint>
+      )}
     </span>
   ) : (
     <button

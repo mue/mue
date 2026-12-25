@@ -43,6 +43,14 @@ export const packName = (item: MarketplaceItem) => item.display_name || item.nam
 
 export const getLibrary = () => libraryStore.getState();
 
+const READY_LOOK = 'mue-look-';
+
+export const readyLookId = (name: string) => `${READY_LOOK}${name}`;
+
+export const isFromOutside = ({ id, sideload }: MarketplaceItem) => {
+  return Boolean(sideload) && !id?.startsWith(READY_LOOK);
+};
+
 export function withFreeId(pack: MarketplaceItem): MarketplaceItem {
   const taken = getLibrary().installed.some((item) => packId(item) === packId(pack));
 
