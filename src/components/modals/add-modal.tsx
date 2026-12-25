@@ -21,12 +21,22 @@ type Editable = {
   icon?: string;
   iconType?: unknown;
   iconData?: unknown;
+  groupId?: string | null;
 };
+
+export type ChosenGroup = { id: string; name: string };
 
 type Props<T extends Editable> = {
   urlError: string;
   iconError: string;
-  addLink: (name: string, url: string, icon: string, iconType: string, iconData: unknown) => void;
+  addLink: (
+    name: string,
+    url: string,
+    icon: string,
+    iconType: string,
+    iconData: unknown,
+    group: ChosenGroup,
+  ) => void;
   editLink: (
     original: T,
     name: string,
@@ -34,11 +44,15 @@ type Props<T extends Editable> = {
     icon: string,
     iconType: string,
     iconData: unknown,
+    group: ChosenGroup,
   ) => void;
+  groups: ChosenGroup[];
   edit: boolean;
   editData: T | null;
   closeModal: () => void;
 };
+
+const NEW_GROUP = 'new';
 
 export function AddModal<T extends Editable>({
   urlError,
@@ -48,6 +62,7 @@ export function AddModal<T extends Editable>({
   edit,
   editData,
   editLink,
+  groups,
 }: Props<T>) {
   const t = useT();
 
@@ -65,11 +80,19 @@ export function AddModal<T extends Editable>({
   const [settledUrl, setSettledUrl] = useState(url);
   const [uploadError, setUploadError] = useState('');
 
+  const [groupId, setGroupId] = useState(
+    groups.some(({ id }) => id === current?.groupId) ? current!.groupId! : '',
+  );
+
+  const [groupName, setGroupName] = useState('');
+
   const address = useRef<HTMLDivElement>(null);
   const file = useRef<HTMLInputElement>(null);
 
   const urlLabel = t('quicklinks.widget.url');
   const nameLabel = t('quicklinks.widget.name');
+  const groupLabel = t('quicklinks.widget.group');
+  const groupNameLabel = t('quicklinks.settings.groups.name');
   const typeLabel = t('quicklinks.icon_type.title');
   const iconLabel = t(
     iconType === 'emoji'
@@ -98,16 +121,17 @@ export function AddModal<T extends Editable>({
 
   const submit = () => {
     const finalName = name.trim() || suggested;
+    const group = groupId === NEW_GROUP ? { id: '', name: groupName } : { id: groupId, name: '' };
 
     if (edit && editData) {
-      editLink(editData, finalName, url, icon, iconType, iconData);
+      editLink(editData, finalName, url, icon, iconType, iconData, group);
     } else {
-      addLink(finalName, url, icon, iconType, iconData);
+      addLink(finalName, url, icon, iconType, iconData, group);
     }
   };
 
   const keyDown = (event: KeyboardEvent) => {
-    if (event.key === 'Enter' && !event.shiftKey) {
+    if (event.key === 'Enter' && !event.shiftKey && event.target instanceof HTMLInputElement) {
       event.preventDefault();
       submit();
     }
@@ -205,6 +229,26 @@ export function AddModal<T extends Editable>({
               iconType === 'emoji' ? undefined : t('quicklinks.widget.icon_url_placeholder')
             }
           />
+        </Field>
+      )}
+
+      <Field label={groupLabel}>
+        <Dropdown
+          label={groupLabel}
+          value={groupId}
+          fullWidth
+          onChange={setGroupId}
+          items={[
+            { value: '', text: t('quicklinks.widget.no_group') },
+            ...groups.map(({ id, name }) => ({ value: id, text: name })),
+            { value: NEW_GROUP, text: t('quicklinks.settings.groups.new') },
+          ]}
+        />
+      </Field>
+
+      {groupId === NEW_GROUP && (
+        <Field label={groupNameLabel}>
+          <Text label={groupNameLabel} value={groupName} fullWidth onChange={setGroupName} />
         </Field>
       )}
 

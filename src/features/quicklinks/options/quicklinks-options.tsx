@@ -2,7 +2,7 @@ import { PlusIcon, UnlinkIcon } from 'lucide-react';
 import { useState } from 'react';
 
 import { panelRows } from '@/components/classes';
-import { AddModal } from '@/components/modals/add-modal';
+import { AddModal, type ChosenGroup } from '@/components/modals/add-modal';
 import { Group } from '@/components/settings/group';
 import { Header, useInEditorPanel } from '@/components/settings/header';
 import { PageRow } from '@/components/settings/page-row';
@@ -16,13 +16,15 @@ import { Modal } from '@/components/ui/modal';
 import { SmartIcon } from '@/components/ui/smart-icon';
 import { Sortable } from '@/components/ui/sortable';
 import { useT } from '@/lib/i18n';
-import { useSetting, useSettingActions } from '@/lib/settings';
+import { useSetting, useSettingActions, useWidgetScope } from '@/lib/settings';
 import { getTitleFromUrl } from '@/utils/get-title-from-url';
 import { isValidUrl } from '@/utils/is-valid-url';
 import { withProtocol } from '@/utils/with-protocol';
 
 import { canAskBrowser } from '@/features/quicklinks/api/browser-links';
+import { addGroup } from '@/features/quicklinks/api/groups';
 import { AppLinks } from '@/features/quicklinks/options/app-links';
+import { AddGroupButton, LinkGroups } from '@/features/quicklinks/options/link-groups';
 import { subPages } from '@/features/quicklinks/options/quicklinks-subpages';
 import { SourceRows } from '@/features/quicklinks/options/source-rows';
 import type { SectionProps } from '@/features/settings/settings';
@@ -35,6 +37,7 @@ type Link = {
   name: string;
   url: string;
   icon?: string;
+  groupId?: string | null;
   [field: string]: unknown;
 };
 
@@ -42,7 +45,9 @@ function Links({ page = false }: { page?: boolean }) {
   const t = useT();
   const inHeader = !useInEditorPanel() && page;
   const { setSetting } = useSettingActions();
+  const scope = useWidgetScope();
   const stored = useSetting('quicklinks.links');
+  const groups = useSetting('quicklinks.groups');
 
   const links = (Array.isArray(stored) ? stored : []) as Link[];
 
@@ -80,12 +85,17 @@ function Links({ page = false }: { page?: boolean }) {
     return badAddress || badIcon ? null : full;
   };
 
+  const groupIdOf = ({ id, name }: ChosenGroup) => {
+    return name.trim() ? addGroup(name.trim(), scope) : id || null;
+  };
+
   const addLink = async (
     name: string,
     url: string,
     icon: string,
-    iconType = 'auto',
-    iconData: unknown = null,
+    iconType: string,
+    iconData: unknown,
+    group: ChosenGroup,
   ) => {
     const full = checked(url, icon, iconType);
 
@@ -93,18 +103,19 @@ function Links({ page = false }: { page?: boolean }) {
       return;
     }
 
+    const title = name || (await getTitleFromUrl(full));
     const now = Date.now();
 
     save([
       ...links,
       {
-        name: name || (await getTitleFromUrl(full)),
+        name: title,
         url: full,
         icon: icon || '',
         iconType: iconType || 'auto',
         iconData: iconData || null,
         iconFallbacks: [],
-        groupId: null,
+        groupId: groupIdOf(group),
         order: links.length,
         bookmarkId: null,
         bookmarkSource: null,
@@ -129,8 +140,9 @@ function Links({ page = false }: { page?: boolean }) {
     name: string,
     url: string,
     icon: string,
-    iconType = 'auto',
-    iconData: unknown = null,
+    iconType: string,
+    iconData: unknown,
+    group: ChosenGroup,
   ) => {
     if (!links.some((link) => link.key === original.key)) {
       return;
@@ -143,6 +155,7 @@ function Links({ page = false }: { page?: boolean }) {
     }
 
     const title = name || (await getTitleFromUrl(full));
+    const groupId = groupIdOf(group);
 
     save(
       links.map((link) =>
@@ -154,6 +167,7 @@ function Links({ page = false }: { page?: boolean }) {
               icon: icon || '',
               iconType: iconType || 'auto',
               iconData: iconData || null,
+              groupId,
               updatedAt: Date.now(),
             }
           : link,
@@ -163,20 +177,26 @@ function Links({ page = false }: { page?: boolean }) {
     close();
   };
 
-  const addButton = (
-    <Button
-      onClick={() => setOpen(true)}
-      icon={<PlusIcon />}
-      label={t('quicklinks.settings.add_link')}
-    />
+  const groupNames = new Map(groups.map(({ id, name }) => [id, name]));
+
+  const addButtons = (
+    <div className="flex flex-wrap gap-2">
+      <AddGroupButton />
+
+      <Button
+        onClick={() => setOpen(true)}
+        icon={<PlusIcon />}
+        label={t('quicklinks.settings.add_link')}
+      />
+    </div>
   );
 
   return (
     <div className="flex flex-col gap-2.5">
-      {page && <Header title={t('quicklinks.settings.links')}>{inHeader && addButton}</Header>}
+      {page && <Header title={t('quicklinks.settings.links')}>{inHeader && addButtons}</Header>}
 
       {(!inHeader || links.length === 0) && (
-        <Group title={!page && t('quicklinks.settings.title')} action={!inHeader && addButton}>
+        <Group title={!page && t('quicklinks.settings.title')} action={!inHeader && addButtons}>
           {links.length === 0 && (
             <EmptyState
               icon={<UnlinkIcon />}
@@ -196,7 +216,7 @@ function Links({ page = false }: { page?: boolean }) {
                 id={link.key}
                 icon={<SmartIcon item={link} size={24} />}
                 title={link.name}
-                url={link.url}
+                url={[groupNames.get(link.groupId ?? ''), link.url].filter(Boolean).join(' · ')}
                 disabled={!enabled}
                 onEdit={() => {
                   setEditing(link);
@@ -209,6 +229,8 @@ function Links({ page = false }: { page?: boolean }) {
         </Sortable>
       )}
 
+      <LinkGroups disabled={!enabled} />
+
       <Modal open={open} onClose={close} title={t('quicklinks.settings.title')}>
         <AddModal
           urlError={urlError}
@@ -217,6 +239,7 @@ function Links({ page = false }: { page?: boolean }) {
           editLink={editLink}
           edit={editing !== null}
           editData={editing}
+          groups={groups}
           closeModal={close}
         />
       </Modal>

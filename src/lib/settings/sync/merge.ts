@@ -13,7 +13,7 @@ const SHAPES: Record<string, Shape> = {
   'todo.items': { id: 'id', content: 'value' },
   'quicklinks.links': { id: 'key', content: 'url' },
   'quicklinks.appLinks': { id: 'key', content: 'url' },
-  'quicklinks.groups': { id: 'id', content: 'name' },
+  'quicklinks.groups': { id: 'id' },
   'greeting.customEvents': { id: 'id', content: 'name' },
   'time.cities': { id: 'id' },
   'widgets.items': { id: 'id' },

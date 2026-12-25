@@ -59,14 +59,6 @@
         },
         "title": "Order"
       },
-      "day_photos": {
-        "afternoon": "Afternoon, from 12:00",
-        "all": "All images",
-        "evening": "Evening, from 18:00",
-        "morning": "Morning, from 5:00",
-        "night": "Night, from 22:00",
-        "title": "Match the time of day"
-      },
       "display": {
         "title": "Display"
       },
@@ -86,6 +78,13 @@
           "title": "Background filter"
         },
         "title": "Effects"
+      },
+      "fit": {
+        "options": {
+          "fill": "Fill",
+          "fit": "Fit"
+        },
+        "title": "Photo size"
       },
       "frequency": {
         "title": "Update frequency"
@@ -112,6 +111,24 @@
       },
       "installed_packs": "Your photo packs",
       "map_crosshair": "Crosshair marker",
+      "match": {
+        "all_images": "All images",
+        "all_packs": "All packs",
+        "options": {
+          "none": "Nothing",
+          "theme": "Light and dark",
+          "time": "Time of day"
+        },
+        "slots": {
+          "afternoon": "Afternoon, from 12:00",
+          "dark": "Dark",
+          "evening": "Evening, from 18:00",
+          "light": "Light",
+          "morning": "Morning, from 5:00",
+          "night": "Night, from 22:00"
+        },
+        "title": "Match photos to"
+      },
       "moving": {
         "speed": {
           "options": {
@@ -325,7 +342,8 @@
         "hour": "Once an hour",
         "minute": "Once a minute",
         "refresh": "Every tab",
-        "thirty": "Once every 30 minutes"
+        "thirty": "Once every 30 minutes",
+        "week": "Once a week"
       }
     },
     "navigation": {
@@ -791,6 +809,14 @@
       "grouping": {
         "title": "Groups"
       },
+      "groups": {
+        "deleted": "{name} removed. Its links are still here.",
+        "link_count_one": "{count} link",
+        "link_count_other": "{count} links",
+        "name": "Group name",
+        "new": "New group",
+        "rename": "Rename group"
+      },
       "layout": {
         "title": "Layout"
       },
@@ -847,11 +873,13 @@
       "allow": "Allow Mue to show these links",
       "choose_image": "Choose image",
       "edit": "Edit link",
+      "group": "Group",
       "icon_error": "Enter a full address for the icon",
       "icon_url_placeholder": "https://example.com/icon.png",
       "name": "Name",
       "name_placeholder": "Optional",
       "new": "New link",
+      "no_group": "None",
       "pin": "Pin",
       "save": "Save",
       "url": "Address",
@@ -940,6 +968,7 @@
     "settings": {
       "button": "Search button",
       "focus": "Focus on tab open",
+      "open_new": "Open in new tab",
       "placeholder": "Text in the box",
       "sums": {
         "title": "Work out sums"
@@ -996,7 +1025,12 @@
       "data": {
         "backup": {
           "description": "Importing replaces what's here. Files from Tabliss, Bonjourr and Renewed Tab work too.",
-          "title": "Backup"
+          "export_title": "Export a backup",
+          "include": "Include your images",
+          "include_count_one": "{count} image, {size}",
+          "include_count_other": "{count} images, {size}",
+          "title": "Backup",
+          "too_big": "{size} is too big for Mue to import again."
         },
         "reset": {
           "title": "Reset Mue"
@@ -1033,6 +1067,10 @@
           "description": "They're safe on this device, and Mue will keep trying.",
           "title": "Some changes haven't synced yet"
         }
+      },
+      "tab_icon": {
+        "emoji": "Emoji",
+        "title": "Tab icon"
       },
       "tab_name": {
         "title": "Tab name"

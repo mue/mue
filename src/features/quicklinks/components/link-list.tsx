@@ -6,6 +6,7 @@ import { SmartIcon } from '@/components/ui/smart-icon';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
+import { byGroup } from '@/features/quicklinks/api/shown-order';
 import { useLinks } from '@/features/quicklinks/api/use-links';
 import { DOCK_ICON, growNear, settle } from '@/features/quicklinks/components/dock';
 import { Folder } from '@/features/quicklinks/components/folder';
@@ -164,7 +165,6 @@ export function LinkList({ popup = false }: { popup?: boolean }) {
   const tooltip = useSetting('quicklinks.tooltip');
 
   const size = 30 * (zoom / 100);
-  const touching = style === 'icon' && !tooltip;
 
   const arrangement = cn(
     layouts[layout] ?? layouts.flex,
@@ -202,19 +202,13 @@ export function LinkList({ popup = false }: { popup?: boolean }) {
     );
   };
 
+  const { loose, filled } = byGroup(items, groups);
+
   const grouped = inGroups ? (
     <>
-      {items
-        .filter((item) => !item.groupId)
-        .map((item, index) => link(item, `quicklink-${item.key}-${index}`))}
+      {loose.map((item, index) => link(item, `quicklink-${item.key}-${index}`))}
 
-      {groups.map((group) => {
-        const members = items.filter((item) => item.groupId === group.id);
-
-        if (!members.length) {
-          return null;
-        }
-
+      {filled.map(({ group, members }) => {
         if (groupStyle === 'folders') {
           return (
             <Folder key={group.id} name={group.name} items={members} size={size}>
@@ -228,20 +222,15 @@ export function LinkList({ popup = false }: { popup?: boolean }) {
         }
 
         return (
-          <div key={group.id} data-part="group" className="col-span-full mt-4 first:mt-0">
-            <div className="mb-3 flex cursor-pointer items-center gap-2 rounded-lg bg-current/5 px-3 py-2 select-none">
+          <div key={group.id} data-part="group" className="col-span-full mt-4 w-full first:mt-0">
+            <div className="mb-3 flex items-center gap-2 rounded-lg bg-current/5 px-3 py-2 select-none">
               {typeof group.icon === 'string' && <span className="text-[20px]">{group.icon}</span>}
 
               <span className="flex-1 text-[16px] font-semibold opacity-90">{group.name}</span>
               <span className="text-[14px] opacity-50">{members.length}</span>
             </div>
 
-            <div
-              className={cn(
-                popup ? arrangement : 'contents',
-                !popup && touching && '[&_a]:mx-0 [&_a]:px-0',
-              )}
-            >
+            <div className={arrangement}>
               {members.map((item, index) =>
                 link(item, `quicklink-${item.key}-${group.id}-${index}`),
               )}
