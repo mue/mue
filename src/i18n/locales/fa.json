@@ -1,6 +1,7 @@
 {
   "app": {
     "name": "ميو",
+    "tab_name": "برگه جدید",
     "tabs": {
       "discover": "Marketplace",
       "library": "Add-ons"
