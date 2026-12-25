@@ -1,32 +1,14 @@
 import { cn } from 'cn';
 import { UserIcon } from 'lucide-react';
-import { useState } from 'react';
 
 import { Hint } from '@/components/ui/hint';
+import { SmoothImage } from '@/components/ui/smooth-image';
 
 import { PackTile } from '@/features/marketplace/components/pack-icon';
 import { findPack, useLibrary } from '@/features/marketplace/library';
 import type { QuoteData } from '@/features/quote/api/quote-loader';
 
 const layer = 'absolute inset-0 size-full';
-
-function Portrait({ url }: { url: string }) {
-  const [loaded, setLoaded] = useState(false);
-
-  return (
-    <img
-      src={url}
-      alt=""
-      draggable={false}
-      onLoad={() => setLoaded(true)}
-      className={cn(
-        layer,
-        'object-cover transition-opacity duration-500 ease-out motion-reduce:transition-none',
-        !loaded && 'opacity-0',
-      )}
-    />
-  );
-}
 
 export function AuthorImage({ quote, className }: { quote: QuoteData; className?: string }) {
   const { authorimg, authorimglicense, fallbackauthorimg, needsAuthorData, packId } = quote;
@@ -48,7 +30,15 @@ export function AuthorImage({ quote, className }: { quote: QuoteData; className?
         <UserIcon />
       )}
 
-      {portrait && <Portrait key={portrait} url={portrait} />}
+      {portrait && (
+        <SmoothImage
+          key={portrait}
+          src={portrait}
+          alt=""
+          draggable={false}
+          className={cn(layer, 'object-cover')}
+        />
+      )}
     </div>
   );
 

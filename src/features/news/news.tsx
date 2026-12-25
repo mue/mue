@@ -3,6 +3,7 @@ import { RefreshCwIcon } from 'lucide-react';
 import { navigate } from 'wouter/use-hash-location';
 
 import { GlassAction } from '@/components/ui/glass-action';
+import { SmoothImage } from '@/components/ui/smooth-image';
 import { useAlignedNow } from '@/hooks/use-zoned-now';
 import { useLanguage, useT } from '@/lib/i18n';
 import { useSetting, useWidgetScope, useZoom } from '@/lib/settings';
@@ -46,7 +47,7 @@ function HeadlineRow({ story, now, images }: RowProps) {
         </span>
 
         {images && story.image && (
-          <img
+          <SmoothImage
             src={story.image}
             alt=""
             loading="lazy"

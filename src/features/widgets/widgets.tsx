@@ -2,7 +2,6 @@ import { cn } from 'cn';
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { useStore } from 'zustand';
 
-import { appState } from '@/lib/app-state';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import { setPlacing, uiStore } from '@/lib/ui';
@@ -45,7 +44,6 @@ export function Widgets() {
   const offline = useSetting('app.offlineMode');
   const beneath = useSetting('quoteInfo.beneath');
   const pageLook = usePageLook();
-  const [startedWithWelcome] = useState(() => appState.getState().showWelcome);
   const covered = useStore(uiStore, (state) => state.dialogs > 0);
 
   const maximisedBy = useStore(uiStore, (state) => state.maximisedBy);
@@ -57,7 +55,7 @@ export function Widgets() {
 
   const placing = useStore(uiStore, (state) => state.placing);
 
-  useKeptApart(!editing && !maximised);
+  const { stacked, arranged } = useKeptApart(!editing && !maximised);
 
   const [fadeIn, setFadeIn] = useState(false);
 
@@ -144,13 +142,17 @@ export function Widgets() {
     });
   };
 
+  const inGroup = ({ position, column }: WidgetItem) => {
+    return !position && shown.some(({ id, type }) => type === 'group' && id === column);
+  };
+
   function renderWidget(item: WidgetItem) {
     if (item.type === 'group') {
       const members = inColumn(shown, item.id);
 
       return (
         <WidgetBoundary key={item.id} item={item} quiet>
-          <WidgetFrame item={item} editing={editing}>
+          <WidgetFrame item={item} editing={editing} stacked={stacked !== null && !inGroup(item)}>
             {(members.length > 0 || editing) && (
               <WidgetGroup position={item.position} empty={members.length === 0}>
                 {rowsOf(item, members)}
@@ -165,7 +167,7 @@ export function Widgets() {
 
     return (
       <WidgetBoundary key={item.id} item={item} quiet>
-        <WidgetFrame item={item} editing={editing}>
+        <WidgetFrame item={item} editing={editing} stacked={stacked !== null && !inGroup(item)}>
           <Suspense fallback={null}>
             {Component && !(WIDGETS[item.type].needsInternet && offline) && <Component />}
           </Suspense>
@@ -177,7 +179,7 @@ export function Widgets() {
   const sides = SIDE_NAMES.map((side) => ({ side, items: inColumn(shown, side) }));
   const groups = shown.filter(({ type }) => type === 'group');
 
-  const stacked = new Set([
+  const placedInside = new Set([
     ...sides.flatMap(({ items }) => items),
     ...groups.flatMap(({ id }) => inColumn(shown, id)),
   ]);
@@ -188,16 +190,18 @@ export function Widgets() {
 
       <main
         id="widgets"
-        style={pageLook}
+        style={{ ...pageLook, ...(stacked && { top: stacked.top, bottom: stacked.bottom }) }}
         inert={editing}
         aria-hidden={behindSettings || undefined}
         className={cn(
           'pointer-events-none',
           maximised && 'invisible **:transition-none!',
-          fadeIn ? 'fade-in-widgets' : startedWithWelcome && 'behind-welcome',
+          fadeIn && 'fade-in-widgets',
+          stacked &&
+            'absolute inset-x-0 justify-start! gap-3! overflow-x-hidden overflow-y-auto overscroll-contain px-4 pt-0! [scrollbar-width:none]',
         )}
       >
-        {shown.filter((item) => !stacked.has(item)).map(renderWidget)}
+        {shown.filter((item) => !placedInside.has(item)).map(renderWidget)}
 
         {sides.map(
           ({ side, items }) =>
@@ -206,6 +210,7 @@ export function Widgets() {
                 key={side}
                 data-column={side}
                 className={cn(
+                  stacked && 'contents!',
                   'pointer-events-none absolute inset-y-0 flex max-w-1/3 flex-col [--group-room:33.33vw] justify-center gap-5',
                   SIDES[side],
                 )}
@@ -219,7 +224,11 @@ export function Widgets() {
       </main>
 
       <Suspense fallback={null}>
-        {editing ? <Editor selected={selected} /> : !maximised && !covered && <MoveHandle />}
+        {editing ? (
+          <Editor selected={selected} />
+        ) : (
+          !maximised && !covered && !arranged && <MoveHandle />
+        )}
       </Suspense>
     </>
   );

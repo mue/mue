@@ -1,10 +1,17 @@
-import { useEffect } from 'react';
+import { useLayoutEffect, useMemo, useState } from 'react';
 
-import { useSetting } from '@/lib/settings';
+import { settingsStore, useSetting } from '@/lib/settings';
 import { zoomOf } from '@/utils/zoom-of';
 
-import { keepApart, type Pinned, type Rect } from '@/features/widgets/api/geometry';
-import { columnOf, useShownWidgets } from '@/features/widgets/api/items';
+import {
+  fitsTogether,
+  keepApart,
+  middleY,
+  type Pinned,
+  type Rect,
+} from '@/features/widgets/api/geometry';
+import { columnOf, isShownAsButton, useShownWidgets } from '@/features/widgets/api/items';
+import { staysPinned } from '@/features/widgets/components/stack';
 import { isButton } from '@/features/widgets/definitions';
 import { screenSize, widgetElement } from '@/features/widgets/editor/measure';
 import type { Anchor, WidgetItem } from '@/features/widgets/settings';
@@ -12,10 +19,23 @@ import type { Anchor, WidgetItem } from '@/features/widgets/settings';
 const PROPERTIES = ['--clear-x', '--clear-y'];
 const EXPANDED = ':hover, [data-open="true"], :focus-within';
 
+const PHONE = 640;
+const SMALL = { width: 1024, height: 640 };
+const SCALES = [1, 0.9, 0.8, 0.7];
+const TOOLBAR = 150;
+const GAP = 16;
+
+type Body = Pinned & { fixed: boolean; pinned: boolean };
+type Stack = { key: string; width: number; height: number; top: number; bottom: number };
+
 const anchorOf = (item: WidgetItem): Anchor => {
   const column = columnOf(item);
 
   return item.position?.anchor ?? (column === 'left' || column === 'right' ? column : 'center');
+};
+
+const isPinned = (item: WidgetItem) => {
+  return staysPinned(item, isButton(item.type) || isShownAsButton(settingsStore.getState(), item));
 };
 
 const offsetOf = (element: HTMLElement, property: string) => {
@@ -41,64 +61,159 @@ function restingRect(id: string): Rect | null {
   return width && height ? { x: x - left, y: y - top, width, height } : null;
 }
 
+function move(id: string, from: Rect, to: Rect) {
+  const element = widgetElement(id);
+
+  if (element) {
+    const scale = zoomOf(element);
+
+    element.style.setProperty('--clear-x', `${(to.x - from.x) / scale}px`);
+    element.style.setProperty('--clear-y', `${(to.y - from.y) / scale}px`);
+  }
+}
+
+function setScale(scale: number) {
+  const page = document.getElementById('widgets');
+
+  if (scale === 1) {
+    page?.style.removeProperty('zoom');
+  } else {
+    page?.style.setProperty('zoom', String(scale));
+  }
+}
+
+function spaceBetween(bodies: Body[], height: number) {
+  const pinned = bodies.filter((body) => body.pinned).map(({ rect }) => rect);
+  const above = pinned.filter((rect) => middleY(rect) < height / 2);
+  const below = pinned.filter((rect) => middleY(rect) >= height / 2);
+
+  return {
+    top: Math.max(0, ...above.map((rect) => rect.y + rect.height)) + GAP,
+    bottom: Math.max(0, ...below.map((rect) => height - rect.y)) + GAP,
+  };
+}
+
 export function useKeptApart(active: boolean) {
   const shown = useShownWidgets();
   const photo = useSetting('widgets.controls.photo');
   const enabled = useSetting('widgets.push') && active;
 
-  useEffect(() => {
-    const inside = new Set(shown.filter(({ type }) => type === 'group').map(({ id }) => id));
+  const [stack, setStack] = useState<Stack | null>(null);
+  const [scaled, setScaled] = useState(false);
 
-    const outside = shown.filter((item) => {
-      return item.type !== 'embed' && (item.position || !inside.has(item.column ?? ''));
+  const key = useMemo(() => {
+    const places = shown.map(({ id, position, column, width, height }) => {
+      return [id, position, column, width, height];
     });
 
-    const bodies = [
-      ...outside.map((item) => ({
-        id: item.id,
-        anchor: anchorOf(item),
-        fixed: !item.position || isButton(item.type),
-      })),
-      { id: 'photo', anchor: photo.anchor, fixed: false },
-    ];
+    return JSON.stringify([places, photo]);
+  }, [shown, photo]);
+
+  const stacked = enabled && stack?.key === key ? stack : null;
+
+  useLayoutEffect(() => {
+    const groups = new Set(shown.filter(({ type }) => type === 'group').map(({ id }) => id));
+    const outside = shown.filter(({ position, column }) => position || !groups.has(column ?? ''));
+    const ids = [...outside.map(({ id }) => id), 'photo'];
+
+    const reset = () => {
+      ids.forEach(clear);
+      setScale(1);
+    };
 
     if (!enabled) {
-      bodies.forEach(({ id }) => clear(id));
+      reset();
+      setScaled(false);
       return;
     }
 
-    let frame = 0;
+    if (stacked) {
+      reset();
+
+      const leave = () => {
+        const { width, height } = screenSize();
+
+        if (width !== stacked.width || height > stacked.height + TOOLBAR) {
+          setStack(null);
+        }
+      };
+
+      window.addEventListener('resize', leave);
+      return () => window.removeEventListener('resize', leave);
+    }
+
+    const measure = (phone: boolean): Body[] => {
+      const widgets = outside
+        .filter(({ type }) => phone || type !== 'embed')
+        .map((item) => ({
+          id: item.id,
+          anchor: anchorOf(item),
+          fixed: !item.position || isButton(item.type),
+          pinned: isPinned(item),
+        }));
+
+      return [
+        ...widgets,
+        { id: 'photo', anchor: photo.anchor, fixed: false, pinned: true },
+      ].flatMap((body) => {
+        const rect = restingRect(body.id);
+
+        return rect ? [{ ...body, rect }] : [];
+      });
+    };
+
+    const separate = (bodies: Body[]) => {
+      const screen = screenSize();
+      const free = bodies.filter((body) => !body.fixed);
+
+      const moved = new Map(
+        keepApart(
+          bodies.filter((body) => body.fixed),
+          free,
+          screen,
+        ).map(({ id, rect }) => [id, rect]),
+      );
+
+      for (const { id, rect } of free) {
+        const next = moved.get(id);
+
+        if (next) {
+          move(id, rect, next);
+        } else {
+          clear(id);
+        }
+      }
+
+      const placed = bodies.map((body) => ({ ...body, rect: moved.get(body.id) ?? body.rect }));
+
+      return fitsTogether(placed, screen);
+    };
 
     const arrange = () => {
       if (widgetElement('photo')?.matches(EXPANDED)) {
         return;
       }
 
-      const measured = bodies.flatMap(({ id, anchor, fixed }) => {
-        const rect = restingRect(id);
+      const { width, height } = screenSize();
+      const phone = width < PHONE;
+      const small = phone || width < SMALL.width || height < SMALL.height;
+      const scales = phone || !small ? [1] : SCALES;
 
-        return rect ? [{ id, anchor, fixed, rect }] : [];
-      });
+      for (const scale of scales) {
+        setScale(scale);
 
-      const fixed: Pinned[] = measured.filter((body) => body.fixed);
-      const free = measured.filter((body) => !body.fixed);
-      const moved = new Map(keepApart(fixed, free, screenSize()).map(({ id, rect }) => [id, rect]));
-
-      for (const { id, rect } of free) {
-        const element = widgetElement(id);
-        const next = moved.get(id);
-
-        if (!element || !next) {
-          clear(id);
-          continue;
+        if (separate(measure(phone)) || !small) {
+          setScaled(scale !== 1);
+          return;
         }
-
-        const scale = zoomOf(element);
-
-        element.style.setProperty('--clear-x', `${(next.x - rect.x) / scale}px`);
-        element.style.setProperty('--clear-y', `${(next.y - rect.y) / scale}px`);
       }
+
+      reset();
+      setScaled(false);
+      setStack({ key, width, height, ...spaceBetween(measure(phone), height) });
     };
+
+    let frame = 0;
 
     const schedule = () => {
       cancelAnimationFrame(frame);
@@ -111,15 +226,15 @@ export function useKeptApart(active: boolean) {
       }
     });
 
-    for (const { id } of bodies) {
+    for (const { id } of outside) {
       const element = widgetElement(id);
 
-      if (element && id !== 'photo') {
+      if (element) {
         sizes.observe(element);
       }
     }
 
-    schedule();
+    arrange();
     window.addEventListener('resize', schedule);
 
     return () => {
@@ -127,5 +242,7 @@ export function useKeptApart(active: boolean) {
       sizes.disconnect();
       window.removeEventListener('resize', schedule);
     };
-  }, [shown, photo, enabled]);
+  }, [shown, photo, enabled, key, stacked]);
+
+  return { stacked, arranged: scaled || stacked !== null };
 }

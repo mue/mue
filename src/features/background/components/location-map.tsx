@@ -155,6 +155,7 @@ function LocationMap({ latitude, longitude, compact = false }: Props) {
 
   const container = useRef<HTMLDivElement>(null);
   const shown = useRef<MapView>(null);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     if (!container.current) {
@@ -170,9 +171,15 @@ function LocationMap({ latitude, longitude, compact = false }: Props) {
       attributionControl: false,
     });
 
-    if (compact) {
-      map.once('load', () => hideLabels(map));
-    }
+    setLoaded(false);
+
+    map.once('load', () => {
+      if (compact) {
+        hideLabels(map);
+      }
+
+      setLoaded(true);
+    });
 
     new Marker({ element: createMarker(theme, compact), anchor: 'center' })
       .setLngLat([longitude, latitude])
@@ -209,7 +216,11 @@ function LocationMap({ latitude, longitude, compact = false }: Props) {
         aria-label={t('common.alt_text.location')}
         className="block"
       >
-        <div ref={container} className={mapContainer(compact, crosshair)} />
+        <div
+          ref={container}
+          data-loaded={loaded || undefined}
+          className={mapContainer(compact, crosshair)}
+        />
       </a>
 
       {!compact && (

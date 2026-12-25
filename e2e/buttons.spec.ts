@@ -357,6 +357,7 @@ for (const id of ['refresh', 'maximise', 'settingsButton', 'quicklinks-apps']) {
     await button.hover({ position: { x: 14, y: 14 } });
     await pill.hover();
     await expect(popup).toHaveCount(0);
+    await page.waitForTimeout(300);
 
     const before = { pill: await boxOf(pill), button: await boxOf(button) };
 

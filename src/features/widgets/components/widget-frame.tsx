@@ -10,6 +10,7 @@ import { keepsBrowserMenu } from '@/features/widgets/api/browser-menu';
 import { besideButtons, clearOfEdges, placementStyle } from '@/features/widgets/api/geometry';
 import { columnOf, isSide, usePinnedButtons, useShownAsButton } from '@/features/widgets/api/items';
 import { dragOffset } from '@/features/widgets/components/drag-offset';
+import { stackOrder, staysPinned } from '@/features/widgets/components/stack';
 import { useWidgetLook } from '@/features/widgets/components/use-widget-look';
 import { WidgetBoundary } from '@/features/widgets/components/widget-boundary';
 import { WidgetMenu } from '@/features/widgets/components/widget-menu';
@@ -23,23 +24,25 @@ const HAS_OWN_CLICK =
 
 const seen = new Set<string>();
 
-type Props = { item: WidgetItem; editing: boolean; children: ReactNode };
+type Props = { item: WidgetItem; editing: boolean; stacked: boolean; children: ReactNode };
 
-export function WidgetFrame({ item, editing, children }: Props) {
-  const { id, type, position, height, settings } = item;
+export function WidgetFrame({ item, editing, stacked, children }: Props) {
+  const { id, type, height, settings } = item;
   const photo = useSetting('widgets.controls.photo');
   const buttons = usePinnedButtons();
   const popupButton = useShownAsButton(item);
   const legacy = useSetting('app.widgetStyle') === 'legacy';
   const asButton = isButton(type) || popupButton;
   const width = popupButton ? null : item.width;
+  const inStack = stacked && !staysPinned(item, asButton);
+  const position = inStack ? null : item.position;
   const look = useWidgetLook(item);
 
   const maximisedBy = useStore(uiStore, (state) => state.maximisedBy);
 
   const [moved] = useState(() => seen.has(id));
 
-  const grouped = !position && !isSide(columnOf(item));
+  const grouped = !item.position && !isSide(columnOf(item));
   const embedLayer = settings?.renderAbove ? 'z-2' : 'z-0';
   const layer = type === 'settingsButton' ? 'z-11' : type === 'embed' ? embedLayer : 'z-1';
 
@@ -81,14 +84,15 @@ export function WidgetFrame({ item, editing, children }: Props) {
               settings?.background === 'none' &&
               '[--group-room:calc(100vw+40px)]',
             dragOffset,
-            look.boxed && !popupButton && 'glass box-border',
+            look.boxed && !popupButton && 'glass page-fade box-border',
             layer,
             type === 'maximise' && (maximisedBy ?? id) === id && 'visible',
             type === 'quoteInfo' && !position && (legacy ? '-mt-2.5' : 'mx-2.5 mb-2.5'),
             moved &&
-              '[&_.animate-in]:[animation-duration:0s]! [&_.page-fade]:[animation-duration:0s]!',
+              '[&_.animate-in]:[animation-duration:0s]! [&_.page-fade]:[animation-duration:0s]! [&.page-fade]:[animation-duration:0s]!',
             width === null ? 'items-center' : 'items-stretch',
-            position && 'absolute',
+            position && (stacked ? 'fixed' : 'absolute'),
+            inStack && 'relative shrink-0',
             position && '[--control-room:0px] max-sm:[--control-room:var(--room)]',
             position && type === 'search' && 'max-sm:max-w-(--beside,100%)',
             position && width === null && 'w-max',
@@ -103,6 +107,7 @@ export function WidgetFrame({ item, editing, children }: Props) {
           style={
             {
               ...look.style,
+              ...(inStack && { order: stackOrder(item) }),
               ...(position && placementStyle(position)),
               ...(position && !asButton && clearOfEdges(position, photo, buttons)),
               ...(position && type === 'search' && besideButtons(position, photo, buttons)),

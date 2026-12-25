@@ -1139,7 +1139,11 @@
           "background": "Background",
           "text": "Text"
         },
-        "title": "Theme"
+        "title": "Theme",
+        "widgets": {
+          "description": "Colours you choose for a widget are kept",
+          "title": "Apply to widgets"
+        }
       },
       "title": "Appearance",
       "widget_font": {

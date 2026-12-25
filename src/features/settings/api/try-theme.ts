@@ -7,13 +7,17 @@ import { isRecord } from '@/utils/is-record';
 
 import { isHex } from '@/features/settings/api/contrast';
 import type { Palette, Theme } from '@/features/settings/api/theme';
+import type { Surface } from '@/features/settings/surface';
 
-type Colours = { theme: Theme; palette: Palette };
+type Colours = { theme: Theme; palette: Palette; surface: Surface; widgetColour: string };
 
 let lastTry: { tried: string; before: Colours } | null = null;
 
-const idOf = ({ theme, palette: { background, text, accent } }: Colours) => {
-  return [theme, background, text, accent].join().toLowerCase();
+const idOf = ({ theme, palette, surface, widgetColour }: Colours) => {
+  const { background, text, accent } = palette;
+  const { colour, borderColour } = surface;
+
+  return [theme, background, text, accent, colour, borderColour, widgetColour].join().toLowerCase();
 };
 
 const wear = (colours: Colours) => {
@@ -33,12 +37,14 @@ export function tryTheme(value: unknown) {
     return;
   }
 
-  const { theme, palette } = getSetting('app');
-  const current = { theme, palette };
+  const { theme, palette, surface, widgetColour, themeWidgets } = getSetting('app');
+  const current = { theme, palette, surface, widgetColour };
 
   const next: Colours = {
     theme: 'custom',
     palette: { background, accent, text: isColour(text) ? text : '' },
+    surface: themeWidgets ? { ...surface, colour: '', borderColour: '' } : surface,
+    widgetColour: themeWidgets ? '' : widgetColour,
   };
 
   if (idOf(current) === idOf(next)) {

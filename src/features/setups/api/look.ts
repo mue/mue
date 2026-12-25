@@ -8,6 +8,7 @@ const LOOK_FIELDS = [
   'textShadow',
   'animations',
   'widgetFont',
+  'themeWidgets',
   'widgetColour',
   'surface',
   'styles',

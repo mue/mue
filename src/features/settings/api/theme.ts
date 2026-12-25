@@ -43,7 +43,41 @@ export function accentColours(accent: string, theme: keyof typeof BEHIND) {
 
 export type Palette = { background: string; text: string; accent: string };
 
-export function paletteColours({ background, text, accent }: Palette) {
+function widgetColours(card: Channels, words: Channels, accent: Channels) {
+  const dark = readable(card) === '#ffffff';
+
+  const [end, away] = dark ? [WHITE, BLACK] : [BLACK, WHITE];
+  const isClear = (colour: Channels) => contrast(colour, end) >= 4.6;
+
+  const mixed = mix(card, accent, dark ? 18 : 10);
+  const tint = isClear(mixed) ? mixed : card;
+  const lifted = mix(tint, accent, 12);
+  const raised = isClear(lifted) ? lifted : mix(tint, away, 9);
+  const behind = contrast(raised, end) < contrast(tint, end) ? raised : tint;
+
+  const ink = visibleOn(words, behind, 4.5);
+
+  return {
+    '--glass': `rgb(${tint.join(' ')} / 70%)`,
+    '--glass-tint': rgb(tint),
+    '--glass-ink': rgb(ink),
+    '--glass-ink-muted': rgb(visibleOn(mix(ink, tint, 28), behind, 4.5)),
+    '--glass-ink-soft': rgb(visibleOn(mix(ink, tint, 12), behind, 4.5)),
+    '--glass-edge': rgb(mix(tint, accent, 30)),
+    '--glass-button': rgb(tint),
+    '--glass-button-hover': rgb(raised),
+  };
+}
+
+const READABLE_ON_PHOTOS = 12;
+
+const pageText = (chosen: Channels | null, accent: string) => {
+  const tinted = isHex(accent) ? mix(WHITE, channelsOf(accent), 22) : WHITE;
+
+  return rgb(visibleOn(chosen ?? tinted, BLACK, READABLE_ON_PHOTOS));
+};
+
+export function paletteColours({ background, text, accent }: Palette, onWidgets = true) {
   if (!isHex(background)) {
     return null;
   }
@@ -105,19 +139,13 @@ export function paletteColours({ background, text, accent }: Palette) {
     '--syntax-text': rgb(seen('#5ee9b5', '#007a55')),
     '--syntax-property': rgb(seen('#74d4ff', '#0069a8')),
     '--syntax-number': rgb(seen('#ffd230', '#a34700')),
-    '--glass': `rgb(${card.join(' ')} / 70%)`,
-    '--glass-tint': panel,
-    '--glass-ink': words,
-    '--glass-ink-muted': quietWords,
-    '--glass-ink-soft': rgb(mix(strong, card, 12)),
-    '--glass-edge': line,
-    '--glass-button': panel,
-    '--glass-button-hover': fill,
+    ...(onWidgets && widgetColours(card, strong, isHex(accent) ? channelsOf(accent) : card)),
+    ...(onWidgets && dark && { '--page-text': pageText(isHex(text) ? chosen : null, accent) }),
   };
 }
 
 export type Theme = 'auto' | 'light' | 'dark' | 'custom';
-type Themed = { theme: Theme; palette: Palette };
+type Themed = { theme: Theme; palette: Palette; themeWidgets?: boolean };
 
 export function shadeOf({ theme, palette }: Themed): 'light' | 'dark' {
   if (theme === 'custom') {
@@ -133,7 +161,7 @@ export function shadeOf({ theme, palette }: Themed): 'light' | 'dark' {
 
 export const themeColours = (app: Themed & { accent: string }) => {
   return app.theme === 'custom'
-    ? paletteColours(app.palette)
+    ? paletteColours(app.palette, app.themeWidgets)
     : accentColours(app.accent, shadeOf(app));
 };
 
@@ -145,9 +173,9 @@ const rule = (selector: string, colours: Record<string, string> | null) => {
     : '';
 };
 
-export function themeStyles({ theme, palette, accent }: Themed & { accent: string }) {
+export function themeStyles({ theme, palette, accent, themeWidgets }: Themed & { accent: string }) {
   return theme === 'custom'
-    ? rule(':root,.dark', paletteColours(palette))
+    ? rule(':root,.dark', paletteColours(palette, themeWidgets))
     : rule(':where(:root)', accentColours(accent, 'light')) +
         rule(':where(.dark)', accentColours(accent, 'dark'));
 }

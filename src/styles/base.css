@@ -66,19 +66,12 @@ a:not([class*='focus-visible:']):focus-visible {
     align-items: center;
     gap: 20px;
     isolation: isolate;
-    animation: fadeIn 0.6s ease-out backwards;
 
     &.fade-in-widgets {
-      animation: none;
-
       > * {
         opacity: 0;
         animation: fadeInWidget 0.8s ease-out forwards;
       }
-    }
-
-    &.behind-welcome {
-      animation: none;
     }
   }
 
@@ -180,7 +173,6 @@ a:not([class*='focus-visible:']):focus-visible {
 }
 
 .no-animations {
-  #widgets,
   .drifting,
   .page-fade {
     animation: none !important;
@@ -202,7 +194,6 @@ a:not([class*='focus-visible:']):focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #center #widgets,
   #center #widgets.fade-in-widgets > * {
     opacity: 1;
     animation: none;

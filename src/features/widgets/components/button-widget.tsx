@@ -14,7 +14,7 @@ export function useGlassButton(zoom: number) {
   const plain = useSetting('app.widgetStyle') === 'legacy';
 
   return {
-    className: plain ? 'glass-button-plain' : 'glass-button',
+    className: cn('page-fade', plain ? 'glass-button-plain' : 'glass-button'),
     style: { fontSize: `${(zoom / 100) * 1.2}rem` },
   };
 }

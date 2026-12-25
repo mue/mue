@@ -45,6 +45,7 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
     },
     "textShadow": "new",
     "theme": "auto",
+    "themeWidgets": true,
     "widgetColour": "",
     "widgetFont": {
       "family": "",

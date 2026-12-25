@@ -29,7 +29,7 @@ export function Folder({ name, items, size, children }: Props) {
           className="quicklinksfolder flex cursor-pointer flex-col items-center gap-1.5 border-0 bg-transparent p-[5px] text-inherit"
         >
           <span
-            className="glass grid grid-cols-2 place-items-center gap-1 p-2"
+            className="glass page-fade grid grid-cols-2 place-items-center gap-1 p-2"
             style={
               {
                 width: size * 1.7,

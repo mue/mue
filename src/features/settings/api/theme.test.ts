@@ -88,6 +88,13 @@ describe('a theme of your own', () => {
       expect(between(colours['--brand'], colours['--card'])).toBeGreaterThanOrEqual(3);
       expect(between(colours['--brand-ink'], colours['--muted'])).toBeGreaterThanOrEqual(4.5);
 
+      for (const ink of ['--glass-ink', '--glass-ink-muted', '--glass-ink-soft'] as const) {
+        expect(between(colours[ink]!, colours['--glass-tint']!)).toBeGreaterThanOrEqual(4.5);
+        expect(between(colours[ink]!, colours['--glass-button-hover']!)).toBeGreaterThanOrEqual(
+          4.5,
+        );
+      }
+
       for (const name of [
         '--success',
         '--destructive',
@@ -99,6 +106,30 @@ describe('a theme of your own', () => {
         expect(between(colours[name], colours['--muted'])).toBeGreaterThanOrEqual(4.5);
       }
     }
+  });
+
+  it('gives widgets some of its accent', () => {
+    const blue = paletteColours({ background: '#0f1424', text: '', accent: '#8ab4ff' })!;
+    const red = paletteColours({ background: '#0f1424', text: '', accent: '#ff5c5c' })!;
+
+    expect(blue['--glass-tint']).not.toBe(red['--glass-tint']);
+    expect(blue['--glass-edge']).not.toBe(red['--glass-edge']);
+  });
+
+  it('leaves widgets alone when it is only for settings', () => {
+    const colours = paletteColours(appSettings.palette, false)!;
+
+    expect(Object.keys(colours).filter((name) => /glass|page/.test(name))).toEqual([]);
+    expect(colours).toHaveProperty('--card');
+  });
+
+  it('only colours the text on the photo when that text stays pale', () => {
+    const { palette } = appSettings;
+    const dark = paletteColours({ ...palette, background: '#002b36', text: '#93a1a1' })!;
+    const light = paletteColours({ ...palette, background: '#fbf7ee', text: '#2b2723' })!;
+
+    expect(between(dark['--page-text']!, '#000000')).toBeGreaterThanOrEqual(12);
+    expect(light).not.toHaveProperty('--page-text');
   });
 
   it('counts as light or dark by its background', () => {

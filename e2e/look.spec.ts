@@ -123,9 +123,18 @@ test('a theme from Discover colours settings and cards', async ({ page }) => {
   await expect(page.locator('body')).toHaveClass(/dark/);
 
   await page.reload();
-  await expect.poll(() => colourOf(page, '--glass-tint')).toBe('rgb(26 27 38)');
+  await expect.poll(() => colourOf(page, '--glass-tint')).toBe('rgb(43 51 76)');
 
   await page.evaluate(() => (location.hash = '#/settings/appearance'));
+  await page.getByRole('switch', { name: 'Apply to widgets' }).click();
+  await expect
+    .poll(() => {
+      return page.evaluate(() => getComputedStyle(document.body).getPropertyValue('--glass-tint'));
+    })
+    .toMatch(/^#0{3,6}$/);
+
+  await expect.poll(() => colourOf(page, '--card')).toBe('rgb(26 27 38)');
+
   await page.getByRole('radio', { name: 'Light' }).check({ force: true });
   await expect.poll(() => colourOf(page, '--card')).toBe(light);
 });

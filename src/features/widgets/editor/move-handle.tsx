@@ -283,7 +283,7 @@ export default function MoveHandle() {
           onPointerDown={(event) => startMove(event, { id: item.id, item })}
           onLostPointerCapture={drop}
           className={cn(
-            'pointer-events-auto relative flex h-[22px] touch-none items-center justify-center gap-1.5 rounded-full border-0 bg-white text-[13px] whitespace-nowrap [font-family:inherit] text-neutral-900 shadow-[0_2px_8px_rgb(0_0_0/30%),0_0_0_1px_rgb(0_0_0/8%)] transition-[opacity,scale,translate] duration-250 ease-out starting:translate-y-1 starting:scale-75 starting:opacity-0 before:absolute before:-inset-2 before:content-[""] motion-reduce:transition-none',
+            'pointer-events-auto relative flex h-[22px] touch-none items-center justify-center gap-1.5 rounded-full border-0 bg-background text-[13px] whitespace-nowrap [font-family:inherit] text-foreground shadow-[0_2px_8px_rgb(0_0_0/30%)] ring-1 ring-border transition-[opacity,scale,translate] duration-250 ease-out starting:translate-y-1 starting:scale-75 starting:opacity-0 before:absolute before:-inset-2 before:content-[""] motion-reduce:transition-none',
             label ? 'px-2.5' : 'w-11 p-0',
             isSmallButton(item) && 'before:-inset-y-1',
             drag ? 'cursor-grabbing' : 'cursor-grab',
@@ -295,7 +295,7 @@ export default function MoveHandle() {
           {label && (
             <span className="text-[12px] font-medium">
               {label}
-              {keybind && <KeyHint action={keybind} className="ps-2 text-neutral-500" />}
+              {keybind && <KeyHint action={keybind} className="ps-2 text-muted-foreground" />}
             </span>
           )}
         </button>

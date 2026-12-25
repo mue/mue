@@ -9,6 +9,7 @@ export const unsetFont: Font = { family: '', weight: '', style: '' };
 export const appSettings = {
   theme: 'auto' as Theme,
   palette: { background: '#1d2433', text: '', accent: '#8ab4ff' } as Palette,
+  themeWidgets: true,
   accent: '',
   widgetColour: '',
   language: 'en-GB',

@@ -6,6 +6,7 @@ import {
   clearOfEdges,
   columnIndex,
   edgesOf,
+  fitsTogether,
   keepApart,
   keepOnScreen,
   moveBy,
@@ -362,5 +363,20 @@ describe('keepApart', () => {
 
   it('keeps widgets with the same anchor where someone put them', () => {
     expect(keepApart([], [box('a', 'left', 20), box('b', 'left', 60)], screen)).toEqual([]);
+  });
+});
+
+describe('fitsTogether', () => {
+  const at = (anchor: Position['anchor'], x: number) => {
+    return { id: anchor, anchor, rect: { x, y: 400, width: 200, height: 100 } };
+  };
+
+  it('is true when nothing covers anything else', () => {
+    expect(fitsTogether([at('left', 0), at('center', 500)], screen)).toBe(true);
+  });
+
+  it('is false when widgets cover each other or leave the screen', () => {
+    expect(fitsTogether([at('left', 400), at('center', 500)], screen)).toBe(false);
+    expect(fitsTogether([at('right', 1100)], screen)).toBe(false);
   });
 });

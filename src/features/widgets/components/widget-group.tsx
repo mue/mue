@@ -46,6 +46,7 @@ export function WidgetGroup({ position, empty, children }: Props) {
               ? 'max-w-[calc(var(--group-room,100vw)-32px)] min-w-min flex-row flex-wrap'
               : 'flex-col',
             background !== 'none' && 'p-5',
+            background !== 'none' && 'page-fade',
             background === 'glass' && 'glass',
             empty && 'min-h-24 min-w-48 border-2 border-dashed border-white/50',
           )}

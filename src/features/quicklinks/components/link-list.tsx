@@ -60,7 +60,7 @@ function QuickLink({
       <div className="inline-flex items-center align-middle">
         <a
           {...props}
-          className="quicklinkstext text-[0.8em] leading-normal text-inherit no-underline hover:underline"
+          className="quicklinkstext page-fade text-[0.8em] leading-normal text-inherit no-underline hover:underline"
         >
           {item.name}
         </a>
@@ -72,7 +72,7 @@ function QuickLink({
     return (
       <a
         {...props}
-        className="quickLinksMetro glass flex min-w-[100px] flex-col items-center gap-2.5 px-10 py-5 text-left no-underline transition-all duration-800 glass-hover [&_img]:w-auto [&_img]:self-center"
+        className="quickLinksMetro glass page-fade flex min-w-[100px] flex-col items-center gap-2.5 px-10 py-5 text-left no-underline transition-all duration-800 glass-hover [&_img]:w-auto [&_img]:self-center"
       >
         <SmartIcon item={item} size={size} />
         <span data-part="name" className="subtitle text-glass-muted">
@@ -87,7 +87,7 @@ function QuickLink({
       <a
         {...props}
         className={cn(
-          'quickLinksTile glass box-border flex flex-col items-center justify-center gap-1.5 p-2 text-center no-underline transition-colors duration-200 glass-hover focus-visible:ring-2 focus-visible:ring-current',
+          'quickLinksTile glass page-fade box-border flex flex-col items-center justify-center gap-1.5 p-2 text-center no-underline transition-colors duration-200 glass-hover focus-visible:ring-2 focus-visible:ring-current',
           style === 'hexagon' &&
             'rounded-none! [clip-path:polygon(50%_0,100%_25%,100%_75%,50%_100%,0_75%,0_25%)]',
         )}
@@ -110,7 +110,7 @@ function QuickLink({
       <div className="flex items-start justify-center">
         <a
           {...props}
-          className="quickLinksCard group group/link flex flex-col items-center justify-start gap-1.5 rounded-[12px] p-[5px] text-inherit no-underline transition-all duration-200 hover:bg-white/20"
+          className="quickLinksCard page-fade group group/link flex flex-col items-center justify-start gap-1.5 rounded-[12px] p-[5px] text-inherit no-underline transition-all duration-200 hover:bg-white/20"
         >
           <div>
             {' '}
@@ -136,7 +136,7 @@ function QuickLink({
     <a
       {...props}
       aria-label={item.name || item.url}
-      className="group/link -m-[5px] inline-flex contain-layout rounded-[8px] p-[5px] text-inherit focus-visible:ring-2 focus-visible:ring-current"
+      className="group/link -m-[5px] inline-flex contain-layout page-fade rounded-[8px] p-[5px] text-inherit focus-visible:ring-2 focus-visible:ring-current"
     >
       <span data-dock className={DOCK_ICON}>
         <SmartIcon item={item} size={size} />

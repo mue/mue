@@ -149,6 +149,20 @@ export function keepApart(fixed: Pinned[], free: Pinned[], screen: Size) {
   return moved;
 }
 
+export function fitsTogether(widgets: Pinned[], screen: Size) {
+  const inside = ({ x, y, width, height }: Rect) => {
+    return x >= -1 && y >= -1 && x + width <= screen.width + 1 && y + height <= screen.height + 1;
+  };
+
+  return widgets.every((widget, index) => {
+    const covered = widgets.slice(index + 1).some((other) => {
+      return other.anchor !== widget.anchor && overlaps(widget.rect, other.rect);
+    });
+
+    return inside(widget.rect) && !covered;
+  });
+}
+
 export function pinTo(anchor: Anchor, size: Size, screen: Size, obstacles: Rect[]): Position {
   const [horizontal, vertical] = ANCHORS[anchor];
   const { width, height } = size;

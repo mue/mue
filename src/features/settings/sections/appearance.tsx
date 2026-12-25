@@ -70,6 +70,14 @@ export function AppearanceOptions() {
           </Row>
         )}
 
+        {custom && (
+          <SwitchRow
+            name="app.themeWidgets"
+            title={t('settings.appearance.theme.widgets.title')}
+            description={t('settings.appearance.theme.widgets.description')}
+          />
+        )}
+
         <Row
           title={t('settings.appearance.theme.gallery.title')}
           onClick={() => navigate('/discover/themes')}

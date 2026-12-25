@@ -2,6 +2,8 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { cn } from 'cn';
 import { useState } from 'react';
 
+import { SmoothImage } from '@/components/ui/smooth-image';
+
 import { forgetIcon, iconQuery, originOf } from '@/features/quicklinks/api/find-icon';
 import { IconService } from '@/features/quicklinks/api/icon-service';
 import { readableOn } from '@/features/settings/api/contrast';
@@ -47,7 +49,8 @@ function Picture({ url, name, size, className, onFail }: PictureProps & { onFail
   }
 
   return (
-    <img
+    <SmoothImage
+      key={url}
       src={url}
       alt=""
       className={cn(base, className)}
