@@ -1,4 +1,11 @@
-import { useEffect, useEffectEvent, useLayoutEffect, useRef, type FocusEvent } from 'react';
+import {
+  useEffect,
+  useEffectEvent,
+  useLayoutEffect,
+  useRef,
+  type FocusEvent,
+  type RefObject,
+} from 'react';
 
 const REACHABLE =
   ':is(a[href], button, input, select, textarea, [tabindex="0"]):not(:disabled, [tabindex="-1"], [inert] *)';
@@ -23,8 +30,11 @@ function focus(element: HTMLElement | null | undefined) {
   }
 }
 
-export function useKeptFocus(page: string, heading: HTMLElement | null) {
-  const content = useRef<HTMLDivElement>(null);
+export function useKeptFocus(
+  content: RefObject<HTMLElement | null>,
+  page: string,
+  heading: HTMLElement | null,
+) {
   const current = useRef(page);
   const place = useRef<Place | null>(null);
   const openers = useRef(new Map<string, Place>());
@@ -77,5 +87,5 @@ export function useKeptFocus(page: string, heading: HTMLElement | null) {
     return () => observer.disconnect();
   }, []);
 
-  return { content, remember };
+  return remember;
 }

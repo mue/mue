@@ -4,7 +4,6 @@ import { navigate } from 'wouter/use-hash-location';
 import type { LazyPage } from '@/lib/lazy-page';
 import { preloadPages } from '@/lib/preload-pages';
 
-import { Page } from '@/features/main-modal/components/page';
 import {
   About,
   AppearanceOptions,
@@ -58,17 +57,13 @@ function Settings({ section, subSection }: Props) {
   const Section = subPages[path] ?? sections[section] ?? WidgetsSection;
 
   return (
-    <Page
-      key={section}
-      path={path === 'widgets/add' ? null : subSection}
-      className={path === 'about/changelog' ? fullPage : page}
-    >
+    <div key={section} className={path === 'about/changelog' ? fullPage : page}>
       <Section
         currentSubSection={subSection}
         onSubSectionChange={openSubSection}
         sectionName={section}
       />
-    </Page>
+    </div>
   );
 }
 
