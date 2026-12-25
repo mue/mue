@@ -6,7 +6,7 @@ import { ErrorBoundary } from 'react-error-boundary';
 import { navigate } from 'wouter/use-hash-location';
 
 import { pageScroll } from '@/components/classes';
-import { HeaderSlot } from '@/components/settings/header';
+import { HeaderSlot, TabsSlot } from '@/components/settings/header';
 import { useT } from '@/lib/i18n';
 import { lazyPage } from '@/lib/lazy-page';
 import { isReloading } from '@/lib/outdated';
@@ -40,6 +40,7 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
   const [lastLink, setLastLink] = useState(link);
   const [origin, setOrigin] = useState<string | null>(null);
   const [slot, setSlot] = useState<HTMLElement | null>(null);
+  const [tabsSlot, setTabsSlot] = useState<HTMLElement | null>(null);
   const visited = useRef<string[]>([]);
   const content = useRef<HTMLDivElement>(null);
 
@@ -152,6 +153,8 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
           </IconButton>
         </div>
 
+        <div ref={setTabsSlot} className="shrink-0 empty:hidden" />
+
         <div
           ref={content}
           onFocus={remember}
@@ -161,14 +164,18 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
           )}
         >
           <HeaderSlot value={slot}>
-            <Suspense fallback={<SettingsLoader />}>
-              <ErrorBoundary
-                key={shownName}
-                fallbackRender={({ error }) => (isReloading() ? null : <TabError error={error} />)}
-              >
-                {view()}
-              </ErrorBoundary>
-            </Suspense>
+            <TabsSlot value={tabsSlot}>
+              <Suspense fallback={<SettingsLoader />}>
+                <ErrorBoundary
+                  key={shownName}
+                  fallbackRender={({ error }) =>
+                    isReloading() ? null : <TabError error={error} />
+                  }
+                >
+                  {view()}
+                </ErrorBoundary>
+              </Suspense>
+            </TabsSlot>
           </HeaderSlot>
         </div>
       </div>

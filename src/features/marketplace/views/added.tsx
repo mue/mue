@@ -1,7 +1,7 @@
 import { Button as UIButton, IconButton } from '@mue/ui/button';
 import { Menu } from '@mue/ui/menu';
 import { Segmented } from '@mue/ui/segmented';
-import { TabPanel, Tabs } from '@mue/ui/tabs';
+import { TabPanel } from '@mue/ui/tabs';
 import { cn } from 'cn';
 import {
   CompassIcon,
@@ -21,7 +21,7 @@ import { toast } from 'sonner';
 import { navigate } from 'wouter/use-hash-location';
 import { useStore } from 'zustand';
 
-import { emptyItems, stickyPageTabs } from '@/components/classes';
+import { emptyItems } from '@/components/classes';
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { FileUpload } from '@/components/settings/controls/file-upload';
 import { SearchInput } from '@/components/settings/controls/search-input';
@@ -31,6 +31,7 @@ import { Row } from '@/components/settings/row';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Modal } from '@/components/ui/modal';
+import { PageTabs } from '@/components/ui/page-tabs';
 import { appState, setAppState } from '@/lib/app-state';
 import { useT } from '@/lib/i18n';
 import { setSetupDialog } from '@/lib/ui';
@@ -410,22 +411,21 @@ export function Added() {
       {waitingRow}
 
       {present.length > 1 ? (
-        <Tabs
+        <PageTabs
           label={t('marketplace.library.added')}
           value={current}
           onChange={setFilter}
-          className={stickyPageTabs}
           tabs={(['all', ...present] as const).map((type) => ({
             value: type,
             label: t(`marketplace.categories.${type}`),
             count: countOf(found, type),
           }))}
         >
-          <TabPanel tabIndex={-1} value={current} className="flex flex-col gap-6 pt-6">
+          <TabPanel tabIndex={-1} value={current} className="flex flex-col gap-6">
             {controls}
             {results}
           </TabPanel>
-        </Tabs>
+        </PageTabs>
       ) : (
         <>
           {controls}

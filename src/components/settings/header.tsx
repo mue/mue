@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 type Props = { title: ReactNode; description?: ReactNode; children?: ReactNode };
 
 export const HeaderSlot = createContext<HTMLElement | null>(null);
+export const TabsSlot = createContext<HTMLElement | null>(null);
 
 export function useInEditorPanel() {
   return Boolean(use(HeaderSlot)?.closest('[data-compact]'));

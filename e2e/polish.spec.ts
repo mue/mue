@@ -97,7 +97,7 @@ test('says what a reset removes and offers a backup', async ({ page }) => {
 
   const dialog = page.getByRole('dialog', { name: 'Reset Mue?' });
 
-  await expect(dialog).toContainText('Photos you uploaded');
+  await expect(dialog).toContainText('Photos are not removed');
 
   const download = page.waitForEvent('download');
 

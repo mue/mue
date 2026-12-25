@@ -1,6 +1,7 @@
 body {
   background: #000;
   height: 100vh;
+  height: 100dvh;
   margin: 0;
   overflow: hidden;
   text-rendering: optimizelegibility !important;

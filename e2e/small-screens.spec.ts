@@ -73,3 +73,37 @@ test('keeps widgets apart in a small window', async ({ page }) => {
   await page.setViewportSize({ width: 800, height: 600 });
   await expect.poll(() => covered(page)).toBe(false);
 });
+
+test('leaves the column again once a shorter quote gives the widgets room', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 });
+  await openWith(page, ready);
+
+  const widgets = page.locator('#widgets');
+  const quote = widgets.locator('[data-widget="quote"]');
+  const top = async () => (await quote.boundingBox())?.y ?? 0;
+
+  await expect(quote).toBeVisible();
+  await expect(widgets).not.toHaveCSS('overflow-y', 'auto');
+
+  const before = await top();
+
+  await quote.evaluate((element) => element.style.setProperty('min-height', '500px'));
+  await expect(widgets).toHaveCSS('overflow-y', 'auto');
+
+  await quote.evaluate((element) => element.style.removeProperty('min-height'));
+  await expect(widgets).not.toHaveCSS('overflow-y', 'auto');
+  await expect.poll(async () => Math.abs((await top()) - before)).toBeLessThan(2);
+});
+
+test('keeps the tabs of a page out of what scrolls', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 });
+  await openWith(page, ready, '#/settings/widgets');
+
+  const tabs = page.getByRole('tablist');
+
+  await expect(tabs).toBeVisible();
+  await expect(page.locator('.modalTabContent').getByRole('tablist')).toHaveCount(0);
+
+  await page.getByRole('tab', { name: 'Add a widget' }).click();
+  await expect(page.getByRole('tabpanel', { name: 'Add a widget' })).toBeVisible();
+});

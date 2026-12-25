@@ -26,9 +26,8 @@ export const smallModal =
 export const modalHeader = 'flex flex-row items-center justify-between gap-3';
 
 export const pageScroll =
-  'overflow-y-auto ps-8 pe-6 pt-6 pb-8 [scrollbar-gutter:stable] has-[.page-tabs]:scroll-pt-16 max-md:px-4';
+  'overflow-y-auto ps-8 pe-6 pt-6 pb-8 [scrollbar-gutter:stable] max-md:px-4';
 export const pageTabs = 'page-tabs px-5 max-md:px-1';
-export const stickyPageTabs = `${pageTabs} sticky -top-6 z-2 -mt-6 -ms-8 -me-6 bg-background max-md:-mx-4`;
 
 export const modalFooter = 'flex flex-row justify-end gap-2';
 

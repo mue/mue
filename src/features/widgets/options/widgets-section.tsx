@@ -1,11 +1,11 @@
-import { TabPanel, Tabs } from '@mue/ui/tabs';
+import { TabPanel } from '@mue/ui/tabs';
 import { MoveIcon } from 'lucide-react';
 import { useEffect } from 'react';
 import { navigate } from 'wouter/use-hash-location';
 
-import { stickyPageTabs } from '@/components/classes';
 import { Header } from '@/components/settings/header';
 import { Button } from '@/components/ui/button';
+import { PageTabs } from '@/components/ui/page-tabs';
 import { useT } from '@/lib/i18n';
 
 import type { SectionProps } from '@/features/settings/settings';
@@ -63,13 +63,12 @@ export function WidgetsSection({
         />
       </Header>
 
-      <Tabs<Tab>
+      <PageTabs<Tab>
         label={t('widgets.settings.title')}
         value={tab}
         onChange={(next) => {
           navigate(`/settings/widgets${next === 'add' ? '/add' : ''}`, { replace: true });
         }}
-        className={stickyPageTabs}
         tabs={[
           { value: 'page', label: t('widgets.settings.on_page') },
           { value: 'add', label: t('widgets.settings.add') },
@@ -78,7 +77,7 @@ export function WidgetsSection({
         <TabPanel
           tabIndex={-1}
           value="page"
-          className="flex flex-col gap-8 pt-6 data-[state=inactive]:hidden"
+          className="flex flex-col gap-8 data-[state=inactive]:hidden"
         >
           <div className="grid grid-cols-[3fr_2fr] items-start gap-5 max-md:grid-cols-1">
             <PagePreview onOpen={openWidget} />
@@ -89,10 +88,10 @@ export function WidgetsSection({
           <LayoutIdeas />
         </TabPanel>
 
-        <TabPanel tabIndex={-1} value="add" className="pt-6">
+        <TabPanel tabIndex={-1} value="add">
           <Gallery />
         </TabPanel>
-      </Tabs>
+      </PageTabs>
     </>
   );
 }

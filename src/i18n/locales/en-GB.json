@@ -410,7 +410,7 @@
       "new_sites": "New in this version",
       "pictures": "Shows pictures from",
       "show_preview": "Show a preview",
-      "sites_note": "Your browser asks these sites directly, and only after you add the widget or show a preview. They see what any site you visit does, such as your IP address, and the options you pick. Nothing goes through Mue.",
+      "sites_note": "These sites can see your IP address and the options you pick.",
       "title": "Add “{name}”?",
       "update": "Update",
       "update_title": "Update “{name}”?"
@@ -1029,7 +1029,7 @@
       "customisation": "Customisation",
       "data": {
         "backup": {
-          "description": "Importing replaces what's here. Files from Tabliss, Bonjourr and Renewed Tab work too.",
+          "description": "Importing replaces your current settings.",
           "export_title": "Export a backup",
           "include": "Include your images",
           "include_count_one": "{count} image, {size}",
@@ -1050,8 +1050,8 @@
       },
       "privacy": "Privacy",
       "reset": {
-        "message": "This removes your settings, widgets, packs and stats. Photos you uploaded stay.",
-        "message_synced": "This removes your settings, widgets, packs and stats. Photos you uploaded stay, and so does the copy synced to your browser account.",
+        "message": "This removes your settings, widgets, packs and stats. Photos are not removed.",
+        "message_synced": "This removes your settings, widgets, packs and stats. Photos and the copy synced to your browser account are not removed.",
         "title": "Reset Mue?"
       },
       "setup_styles": {
@@ -1204,8 +1204,7 @@
         "title": "Use keyboard shortcuts"
       },
       "quick_links": {
-        "description": "Press 1 to 9 for the first nine",
-        "title": "Open a quick link"
+        "title": "Open quick links with 1 to 9"
       },
       "recording": "Press keys...",
       "remove": "Remove the key for {name}",
@@ -1220,7 +1219,7 @@
       "improve": "Improve translation",
       "locale_formatting": "Format numbers for your language",
       "missing": "Help translate Mue",
-      "missing_description": "Fix a word or add your language on Weblate. Anyone can join in.",
+      "missing_description": "Fix or add translations on Weblate.",
       "no_results": "No languages found",
       "no_results_description": "Check the spelling, or add a translation for it.",
       "partial": "{percent} translated. The rest shows in English.",

@@ -138,8 +138,40 @@ export function useKeptApart(active: boolean) {
         }
       };
 
+      const known = new Map<Element, number>();
+
+      const sizes = new ResizeObserver((entries) => {
+        const page = document.getElementById('widgets');
+
+        const changed = entries.filter(({ target, contentRect }) => {
+          const before = known.get(target);
+
+          known.set(target, contentRect.height);
+
+          return before !== undefined && before !== contentRect.height;
+        });
+
+        const roomy = page && page.scrollHeight <= page.clientHeight;
+
+        if (changed.length > 0 && roomy && !page.contains(document.activeElement)) {
+          setStack(null);
+        }
+      });
+
+      for (const { id } of outside) {
+        const element = widgetElement(id);
+
+        if (element) {
+          sizes.observe(element);
+        }
+      }
+
       window.addEventListener('resize', leave);
-      return () => window.removeEventListener('resize', leave);
+
+      return () => {
+        sizes.disconnect();
+        window.removeEventListener('resize', leave);
+      };
     }
 
     const measure = (phone: boolean): Body[] => {

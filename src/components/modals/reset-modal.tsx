@@ -41,7 +41,7 @@ export function ResetModal({ modalClose }: { modalClose: () => void }) {
         {t(`settings.advanced.reset.${syncing ? 'message_synced' : 'message'}`)}
       </p>
 
-      <div className="flex">
+      <div className="flex flex-wrap gap-2 max-sm:*:flex-1 max-sm:*:first:basis-full sm:*:first:me-auto">
         <Button
           icon={saved ? <CheckIcon /> : <DownloadIcon />}
           label={t(`app.critical_error.${saved ? 'saved' : 'save'}`)}
@@ -50,9 +50,7 @@ export function ResetModal({ modalClose }: { modalClose: () => void }) {
             setSaved(true);
           }}
         />
-      </div>
 
-      <div className="flex justify-end gap-2 border-0 border-t border-solid border-border pt-5">
         <Button onClick={modalClose} label={t('common.actions.cancel')} />
 
         <Button

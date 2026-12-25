@@ -198,7 +198,7 @@ export function Widgets() {
           maximised && 'invisible **:transition-none!',
           fadeIn && 'fade-in-widgets',
           stacked &&
-            'absolute inset-x-0 justify-start! gap-3! overflow-x-hidden overflow-y-auto overscroll-contain px-4 pt-0! [scrollbar-width:none]',
+            'absolute inset-x-0 justify-start! gap-3! overflow-x-hidden overflow-y-auto overscroll-contain px-4 pt-0! [scrollbar-width:none] before:order-first before:mt-auto before:-mb-3 before:content-[""] after:order-last after:-mt-3 after:mb-auto after:content-[""]',
         )}
       >
         {shown.filter((item) => !placedInside.has(item)).map(renderWidget)}

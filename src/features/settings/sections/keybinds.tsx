@@ -25,7 +25,6 @@ export function KeybindOptions() {
               <SwitchRow
                 name="keybinds.quickLinks"
                 title={t('settings.keybinds.quick_links.title')}
-                description={t('settings.keybinds.quick_links.description')}
               />
             )}
 

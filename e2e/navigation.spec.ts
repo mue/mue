@@ -262,7 +262,7 @@ for (const width of [1440, 1280, 900, 390]) {
     expect(await leftOf(content.getByRole('heading').first())).toBe(settings.title);
 
     const library = await visit('/library', 'Library');
-    const libraryTab = await content.getByRole('tab').first().boundingBox();
+    const libraryTab = await page.getByRole('tab').first().boundingBox();
 
     expect(library).toEqual(settings);
     expect(await leftOf(content.getByRole('list').first())).toBe(settings.title);

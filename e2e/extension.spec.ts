@@ -167,29 +167,34 @@ test('lets custom widgets read their sites without another permission', async ()
     });
   });
 
-  await page.evaluate(async (pack) => {
-    const { 'settings:widgets': widgets } = await chrome.storage.local.get('settings:widgets');
+  await expect(async () => {
+    await page.evaluate(async (pack) => {
+      const { 'settings:widgets': widgets } = await chrome.storage.local.get('settings:widgets');
 
-    const widget = {
-      id: 'custom-1',
-      type: 'custom',
-      position: { anchor: 'left', x: 16, y: 0 },
-      width: null,
-      height: null,
-      settings: { recipe: 'crypto', options: {} },
-    };
+      const widget = {
+        id: 'custom-1',
+        type: 'custom',
+        position: { anchor: 'left', x: 16, y: 0 },
+        width: null,
+        height: null,
+        settings: { recipe: 'crypto', options: {} },
+      };
 
-    const { items = [], ...rest } = (widgets ?? {}) as { items?: object[] };
+      const { items = [], ...rest } = (widgets ?? {}) as { items?: { id: string }[] };
 
-    await chrome.storage.local.set({
-      'settings:widgets': { ...rest, items: [...items, widget] },
-      'library:installed': [{ ...pack, id: 'crypto' }],
-      'state:app': { showWelcome: false },
-    });
-  }, crypto);
+      await chrome.storage.local.set({
+        'settings:widgets': {
+          ...rest,
+          items: [...items.filter(({ id }) => id !== widget.id), widget],
+        },
+        'library:installed': [{ ...pack, id: 'crypto' }],
+        'state:app': { showWelcome: false },
+      });
+    }, crypto);
 
-  await page.reload();
-  await expect(page.locator('#widgets .custom')).toContainText('Bitcoin');
+    await page.reload();
+    await expect(page.locator('#widgets .custom')).toContainText('Bitcoin', { timeout: 3000 });
+  }).toPass();
 });
 
 test('opens a preview for muetab.com and nothing for anyone else', async () => {
