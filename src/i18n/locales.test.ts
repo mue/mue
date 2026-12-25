@@ -24,11 +24,6 @@ const englishOf = (key: string) => {
 
 const FILLED_IN_BY_CODE = ['date.widget.week'];
 
-const TO_FIX_IN_WEBLATE = [
-  'id-ID: weather.widget.feels_like {jumlah}',
-  'pt: weather.widget.feels_like {quantia}',
-];
-
 const translations = Object.entries(files).map(([path, tree]) => {
   return { locale: path.slice('./locales/'.length, -'.json'.length), texts: flatten(tree) };
 });
@@ -60,5 +55,5 @@ it('never shows people a placeholder that nothing fills in', () => {
       });
   });
 
-  expect(broken.filter((problem) => !TO_FIX_IN_WEBLATE.includes(problem))).toEqual([]);
+  expect(broken).toEqual([]);
 });

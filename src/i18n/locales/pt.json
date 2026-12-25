@@ -522,7 +522,7 @@
       "title": "Tempo"
     },
     "widget": {
-      "feels_like": "Parece {quantia}",
+      "feels_like": "Parece {amount}",
       "not_found": "Não encontrado"
     }
   },

@@ -408,7 +408,7 @@
       "title": "Cuaca"
     },
     "widget": {
-      "feels_like": "Terasa seperti {jumlah}",
+      "feels_like": "Terasa seperti {amount}",
       "not_found": "Tidak Ditemukan"
     }
   },
