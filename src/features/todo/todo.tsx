@@ -5,7 +5,7 @@ import { GlassAction } from '@/components/ui/glass-action';
 import { Sortable } from '@/components/ui/sortable';
 import { useListMotion } from '@/hooks/use-list-motion';
 import { useT } from '@/lib/i18n';
-import { useSetting, useSettingActions } from '@/lib/settings';
+import { useSetting, useSettingActions, useWidgetSize, useZoom } from '@/lib/settings';
 import { prefersLessMotion } from '@/utils/less-motion';
 
 import { ActiveRow, CompletedRow } from '@/features/todo/todo-row';
@@ -15,7 +15,8 @@ import { WidgetCard } from '@/features/widgets/components/widget-card';
 
 function TodoCard() {
   const t = useT();
-  const zoom = useSetting('todo.zoom');
+  const zoom = useZoom('todo.zoom');
+  const size = useWidgetSize();
   const inPopup = useInPopup();
   const hidden = useSetting('todo.hideCompleted');
   const { active, completed, change, toggle, add, remove, reorder, clearCompleted } = useTodo();
@@ -64,7 +65,7 @@ function TodoCard() {
   return (
     <WidgetCard
       type="todo"
-      zoom={inPopup ? 100 : zoom}
+      zoom={inPopup ? size : zoom}
       actions={
         (completed.length > 0 || inPopup) && (
           <>

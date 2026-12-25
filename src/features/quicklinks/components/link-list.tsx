@@ -4,7 +4,7 @@ import type { CSSProperties } from 'react';
 import { Hint } from '@/components/ui/hint';
 import { SmartIcon } from '@/components/ui/smart-icon';
 import { useT } from '@/lib/i18n';
-import { useSetting } from '@/lib/settings';
+import { useSetting, useZoom } from '@/lib/settings';
 
 import { byGroup } from '@/features/quicklinks/api/shown-order';
 import { useLinks } from '@/features/quicklinks/api/use-links';
@@ -160,7 +160,7 @@ export function LinkList({ popup = false }: { popup?: boolean }) {
   const inGroups = useSetting('quicklinks.grouped');
   const groupStyle = useSetting('quicklinks.groupStyle');
   const style = useSetting('quicklinks.style');
-  const zoom = useSetting('quicklinks.zoom');
+  const zoom = useZoom('quicklinks.zoom');
   const newTab = useSetting('quicklinks.newTab');
   const tooltip = useSetting('quicklinks.tooltip');
 

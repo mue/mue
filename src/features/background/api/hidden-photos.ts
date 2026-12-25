@@ -4,6 +4,7 @@ import { requestNewBackground } from '@/lib/ui';
 import { undoToast } from '@/lib/undo-toast';
 import { hash } from '@/utils/hash';
 
+import { sameEachTime } from '@/features/background/api/photo-address';
 import type { Photo } from '@/features/background/api/photo-pack-api';
 import { locationName, type Info } from '@/features/background/components/photo-info';
 import { backgroundState, shownBackground, type HiddenPhoto } from '@/features/background/state';
@@ -38,9 +39,10 @@ export const photoKey = ({ pun, original, url, private: secret }: Keyed) => {
 
 export const isHidden = (photo: Keyed, hidden = getSetting('background.exclude')) => {
   const { pun, original, url, category, private: secret } = photo;
+  const known = new Set(hidden.map(sameEachTime));
 
   return [pun, original, url, category, addressKey(original, secret), addressKey(url, secret)].some(
-    (key) => isKey(key) && hidden.includes(key),
+    (key) => isKey(key) && known.has(sameEachTime(key)),
   );
 };
 

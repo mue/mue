@@ -36,7 +36,7 @@ export function Tiles({ label, options, blend, ...control }: Props) {
     <div
       role="radiogroup"
       aria-label={label}
-      className="grid grid-cols-[repeat(auto-fit,minmax(116px,1fr))] gap-3 pb-1.5"
+      className="grid grid-cols-[repeat(auto-fit,minmax(116px,1fr))] gap-3 pb-1.5 in-data-compact:grid-cols-[repeat(auto-fit,minmax(90px,1fr))]"
     >
       {options.map((option) => {
         const selected = value === option.value;

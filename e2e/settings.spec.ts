@@ -429,8 +429,9 @@ test('names a page of packs after what is on it, also when there are none', asyn
   await expect(page.getByRole('heading', { name: 'Your quote packs' })).toHaveCount(1);
   await expect(page.getByText('No quote packs')).toBeVisible();
 
-  await page.getByRole('combobox', { name: 'Type' }).click();
-  await page.getByRole('option', { name: 'My own quotes' }).click();
+  await page.evaluate(() => (location.hash = '#/settings/widgets/quote'));
+  await page.getByRole('radio', { name: 'My own quotes' }).check({ force: true });
+  await page.getByRole('button', { name: 'My own quotes', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'My own quotes' })).toHaveCount(1);
 });
 

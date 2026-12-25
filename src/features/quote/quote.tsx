@@ -6,7 +6,7 @@ import { Modal } from '@/components/ui/modal';
 import { useFrequencyInterval } from '@/hooks/use-frequency-interval';
 import { isDue } from '@/lib/frequency-manager';
 import { useT } from '@/lib/i18n';
-import { getSetting, useSetting, useWidgetScope } from '@/lib/settings';
+import { getSetting, useSetting, useWidgetScope, useZoom } from '@/lib/settings';
 import { setSharedQuote, uiStore } from '@/lib/ui';
 
 import { loadQuote, quoteText, shouldReplaceQuoteOnOpen } from '@/features/quote/api/quote-loader';
@@ -71,7 +71,7 @@ function LiveQuote() {
   const frequency = useSetting('quote.frequency');
 
   const enabled = useSetting('quote.enabled');
-  const zoom = useSetting('quote.zoom');
+  const zoom = useZoom('quote.zoom');
 
   const sharing = useStore(uiStore, ({ sharedQuote }) => scope !== null && sharedQuote === scope);
 

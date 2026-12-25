@@ -11,17 +11,20 @@ import { setSetupDialog } from '@/lib/ui';
 import { matchesText } from '@/utils/matches-text';
 
 import { Items } from '@/features/marketplace/components/items';
-import { NoMatches } from '@/features/marketplace/components/no-matches';
 import { PackSkeletons } from '@/features/marketplace/components/pack-skeletons';
 import { useAddPack } from '@/features/marketplace/hooks/use-add-pack';
 import { useSuggestedPacks } from '@/features/marketplace/hooks/use-suggested-packs';
-import { packName } from '@/features/marketplace/library';
+import { packId, packName, useInstalled } from '@/features/marketplace/library';
+import { packPath } from '@/features/marketplace/pack-path';
 
 const SHOWN = 8;
+const CHOOSABLE = ['mue', 'unsplash'];
 
 export function SuggestedPacks({ category }: { category: 'quote_packs' | 'photo_packs' }) {
   const t = useT();
   const addPack = useAddPack();
+
+  const installed = useInstalled();
 
   const [query, setQuery] = useState('');
 
@@ -32,8 +35,16 @@ export function SuggestedPacks({ category }: { category: 'quote_packs' | 'photo_
     return null;
   }
 
+  const choosable = installed.filter(({ type, api_provider }) => {
+    return (
+      category === 'photo_packs' && type === 'photos' && CHOOSABLE.includes(api_provider ?? '')
+    );
+  });
+
   const found = typed
-    ? packs.filter((item) => matchesText(query, packName(item), item.author))
+    ? packs.filter((item) =>
+        matchesText(query, packName(item), item.author, item.search_text, item.keywords?.join(' ')),
+      )
     : packs.slice(0, SHOWN);
 
   return (
@@ -62,7 +73,21 @@ export function SuggestedPacks({ category }: { category: 'quote_packs' | 'photo_
         />
       )}
 
-      {typed && !searching && found.length === 0 && <NoMatches query={query} />}
+      {typed && !searching && found.length === 0 && (
+        <div className="-mt-3 flex flex-wrap items-center gap-2">
+          <p role="status" className="m-0 me-auto text-[14px] font-medium text-foreground">
+            {t('marketplace.shelf.no_matches', { query: query.trim() })}
+          </p>
+
+          {choosable.map((item) => (
+            <Button
+              key={packId(item)}
+              onClick={() => navigate(packPath('/settings/background/source', packId(item)))}
+              label={t('marketplace.shelf.choose_in', { name: packName(item) })}
+            />
+          ))}
+        </div>
+      )}
 
       <div className="flex justify-center">
         <Button

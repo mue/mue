@@ -79,6 +79,19 @@ describe('loadBackground', () => {
     expect(first?.photoInfo?.url).not.toBe(second?.photoInfo?.url);
   });
 
+  it('never shows the same photo twice in a row once all were seen', async () => {
+    updateLibrary({ installed: [pack(['https://a/1.jpg', 'https://a/2.jpg', 'https://a/3.jpg'])] });
+
+    let previous: string | undefined;
+
+    for (let i = 0; i < 20; i++) {
+      const url = (await loadBackground())?.url;
+
+      expect(url).not.toBe(previous);
+      previous = url;
+    }
+  });
+
   it('skips excluded pack photos by url or by Mue id', async () => {
     const photos = [
       { url: 'https://a/excluded.jpg' },

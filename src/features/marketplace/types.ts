@@ -34,6 +34,8 @@ export type MarketplaceItem = {
   version?: string;
   description?: string;
   icon_url?: string;
+  keywords?: string[];
+  search_text?: string;
   colour?: string;
   sideload?: boolean;
   api_enabled?: boolean;

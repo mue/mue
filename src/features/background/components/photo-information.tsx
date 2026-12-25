@@ -15,7 +15,7 @@ import { useStore } from 'zustand';
 import { ShareModal } from '@/components/modals/share-modal';
 import { Modal } from '@/components/ui/modal';
 import { useT } from '@/lib/i18n';
-import { useSetting } from '@/lib/settings';
+import { useSetting, useZoom } from '@/lib/settings';
 import { setPhotoOpen, uiStore } from '@/lib/ui';
 
 import { mapContainer, mapSection } from '@/features/background/components/map-classes';
@@ -130,7 +130,7 @@ export const photoZoom = (zoom: number) => {
 };
 
 export function PhotoText({ info }: { info: Info }) {
-  const zoom = useSetting('photoInfo.zoom');
+  const zoom = useZoom('photoInfo.zoom');
 
   return (
     <div
@@ -203,7 +203,7 @@ function PhotoInformation({ info }: { info: Info }) {
   const card = useRef<HTMLDivElement>(null);
 
   const layout = usePhotoLayout();
-  const zoom = useSetting('photoInfo.zoom');
+  const zoom = useZoom('photoInfo.zoom');
   const look = usePhotoLook();
 
   const opensDown = useSetting('widgets.controls.photo').anchor.startsWith('top');

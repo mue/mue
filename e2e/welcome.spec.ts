@@ -31,6 +31,13 @@ test('sets up a name and layout on first run and shows the dashboard after', asy
   await page.waitForTimeout(700);
   await expect(page.getByRole('button', { name: /^Move / })).toHaveCount(0);
 
+  await expect(tour.getByRole('button', { name: 'Back' })).toHaveCount(0);
+  await page.keyboard.press('Enter');
+  await expect(tour).toContainText('Right-click anywhere');
+
+  await tour.getByRole('button', { name: 'Back' }).click();
+  await expect(tour).toContainText('Everything is a widget');
+
   await tour.getByRole('button', { name: 'Next' }).click();
   await expect(tour).toContainText('Right-click anywhere');
   await tour.getByRole('button', { name: 'Skip' }).click();

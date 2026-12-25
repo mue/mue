@@ -10,6 +10,7 @@ import {
 import { nextInOrder } from '@/features/background/api/custom-order';
 import { isHidden } from '@/features/background/api/hidden-photos';
 import { getOfflineImage } from '@/features/background/api/offline-image';
+import { sameEachTime } from '@/features/background/api/photo-address';
 import {
   buildPhotoPool,
   refreshStaleAPIPacks,
@@ -31,9 +32,16 @@ const pick = <T>(items: T[]) => items[Math.floor(Math.random() * items.length)]!
 
 function pickFresh<T>(items: T[], key: (item: T) => string) {
   const { recent } = backgroundState.getState();
-  const fresh = items.filter((item) => !recent.includes(key(item)));
+  const age = (item: T) => recent.indexOf(key(item));
+  const fresh = items.filter((item) => age(item) === -1);
 
-  return pick(fresh.length ? fresh : items);
+  if (fresh.length) {
+    return pick(fresh);
+  }
+
+  const oldestFirst = items.toSorted((a, b) => age(b) - age(a));
+
+  return pick(oldestFirst.slice(0, Math.ceil(items.length / 2)));
 }
 
 const remember = (key: string) => {
@@ -158,9 +166,10 @@ async function photoPackImage() {
     return (await apiImage()) ?? getOfflineImage('photo_pack');
   }
 
-  const photo = pickFresh(pool, photoUrl);
+  const keyOf = (photo: PoolPhoto) => sameEachTime(photoUrl(photo));
+  const photo = pickFresh(pool, keyOf);
 
-  remember(photoUrl(photo));
+  remember(keyOf(photo));
   return toPackImage(photo);
 }
 

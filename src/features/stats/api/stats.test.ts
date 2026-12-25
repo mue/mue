@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
 
-const toast = vi.hoisted(() => ({ info: vi.fn() }));
+const toast = vi.hoisted(() => ({ info: vi.fn(), getToasts: vi.fn(() => [] as unknown[]) }));
 
 vi.mock('sonner', () => ({ toast }));
 
@@ -53,7 +53,24 @@ describe('stats', () => {
     expect(statsStore.getState().data).toEqual({ 'tabs-opened': 10, feature: { search: 3 } });
     expect(statsStore.getState().achievements).toEqual(['tentabs']);
     expect(statsStore.getState().achievementTimestamps.tentabs).toBeTypeOf('number');
-    await vi.waitFor(() => expect(toast.info).toHaveBeenCalledTimes(1));
+    await vi.waitFor(() => expect(toast.info).toHaveBeenCalledTimes(1), 3000);
+  });
+
+  it('waits for other messages before announcing an achievement', async () => {
+    const { tabLoad } = await load({ showWelcome: 'false', statsData: '{"tabs-opened":9}' });
+
+    vi.useFakeTimers();
+    toast.getToasts.mockReturnValue([{ id: 'added' }]);
+    tabLoad();
+
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(toast.info).not.toHaveBeenCalled();
+
+    toast.getToasts.mockReturnValue([]);
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(toast.info).toHaveBeenCalledTimes(1);
+
+    vi.useRealTimers();
   });
 
   it('unlocks each achievement once', async () => {

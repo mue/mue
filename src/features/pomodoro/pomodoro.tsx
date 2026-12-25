@@ -3,7 +3,7 @@ import { PauseIcon, PlayIcon, RotateCcwIcon, SkipForwardIcon } from 'lucide-reac
 
 import { GlassAction } from '@/components/ui/glass-action';
 import { useT } from '@/lib/i18n';
-import { useSetting } from '@/lib/settings';
+import { useZoom } from '@/lib/settings';
 
 import { clockText } from '@/features/pomodoro/timer';
 import { usePomodoro } from '@/features/pomodoro/use-pomodoro';
@@ -11,7 +11,7 @@ import { WidgetCard } from '@/features/widgets/components/widget-card';
 
 export function Pomodoro({ preview = false }: { preview?: boolean }) {
   const t = useT();
-  const zoom = useSetting('pomodoro.zoom');
+  const zoom = useZoom('pomodoro.zoom');
   const { phase, done, rounds, running, left, toggle, skip, restart } = usePomodoro(preview);
 
   return (

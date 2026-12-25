@@ -12,7 +12,7 @@ import { lazy, Suspense, useState, type KeyboardEvent } from 'react';
 import { GlassAction } from '@/components/ui/glass-action';
 import { GrowingTextarea } from '@/components/ui/growing-textarea';
 import { useT } from '@/lib/i18n';
-import { useSetting, useSettingActions } from '@/lib/settings';
+import { useSetting, useSettingActions, useWidgetSize, useZoom } from '@/lib/settings';
 
 import { NoteList } from '@/features/notes/components/note-list';
 import { useNotes } from '@/features/notes/use-notes';
@@ -26,7 +26,8 @@ type View = 'edit' | 'preview' | 'list';
 function NotesCard() {
   const t = useT();
   const name = useSetting('notes.name');
-  const zoom = useSetting('notes.zoom');
+  const zoom = useZoom('notes.zoom');
+  const size = useWidgetSize();
   const inPopup = useInPopup();
   const { id, text, notes, change, copy, download, add, open, remove, togglePin } = useNotes();
 
@@ -66,7 +67,7 @@ function NotesCard() {
   return (
     <WidgetCard
       type="notes"
-      zoom={inPopup ? 100 : zoom}
+      zoom={inPopup ? size : zoom}
       className="notesContainer"
       actions={
         <>

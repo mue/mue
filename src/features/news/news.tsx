@@ -5,7 +5,7 @@ import { navigate } from 'wouter/use-hash-location';
 import { GlassAction } from '@/components/ui/glass-action';
 import { useAlignedNow } from '@/hooks/use-zoned-now';
 import { useLanguage, useT } from '@/lib/i18n';
-import { useSetting, useWidgetScope } from '@/lib/settings';
+import { useSetting, useWidgetScope, useZoom } from '@/lib/settings';
 import { timeAgo } from '@/utils/units';
 
 import { pickHeadlines, useFeeds, type Headline } from '@/features/news/api/feeds';
@@ -65,7 +65,7 @@ type Props = { preview?: boolean };
 export function News({ preview = false }: Props) {
   const t = useT();
   const id = useWidgetScope();
-  const zoom = useSetting('news.zoom');
+  const zoom = useZoom('news.zoom');
   const chosen = useSetting('news.feeds');
   const count = useSetting('news.count');
   const images = useSetting('news.images');

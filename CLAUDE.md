@@ -157,6 +157,10 @@ A sideloaded photo pack can have `api_provider: 'custom'`. There is no dialog fo
 
 A photo pack in the marketplace can ask any site that allows it, without code here or in the Mue API. `photo_map` in its JSON says where things are in the answer: `list` is the path to the photos (or the tag, in a feed), `take` limits them, and `url`, `photographer`, `description` and `photo_page` are texts with `{paths}` in them. `{date}` in `api_endpoint` is today, and the pack's settings are added to the address. `api/mapped-photos.ts` reads it. Add a new source this way rather than as another provider in `photo-pack-api.ts`.
 
+### Unsplash
+
+People choose topics and collections by name on the settings page of the Unsplash pack (`components/unsplash-sources.tsx`), which replaces the pack's own `collections` field. Its `topics` are kept beside it in the pack's settings. Everything goes through the Mue API, which holds the key: one limit is shared by everyone, so ask for several photos at once (`AT_ONCE` in `photo-pack-api.ts`) and never while someone types. Addresses on images.unsplash.com have a different token each time: compare them with `sameEachTime`.
+
 ### Pictures through DuckDuckGo
 
 Imgur answers some countries with a picture saying it isn't available, which looks like any other picture. So `getProxiedImageUrl` (`marketplace/api/image-proxy.ts`) always loads pictures on Imgur through DuckDuckGo, and those on other sites only when `app.imageProxy` is on. Use it wherever a pack's picture is shown, but not for `private` photos. Store, compare, copy and share the original address. The proxy doesn't let a page read its answer, so downloading such a photo opens it in a tab instead.
@@ -261,6 +265,10 @@ Every widget with text can have its own font, colour, background and CSS (`font`
 - `app.surface` is the background of every widget; `surface.custom` gives one widget its own, starting from the page's. `WidgetSurface` offers it as Default, Glass, Solid or None. Both become the `--glass-*` variables, so draw boxes with the `glass` utilities and nothing else is needed. `boxed` in `defineWidget` says whether a widget has no box of its own and should be given one
 - Mark the parts people may want to style with `data-part` and list them in `features/widgets/parts.ts`. A test compares the two, and the Custom CSS page shows the list
 - `css` on a widget is `private`. `app.styles` is the CSS a setup brings: it is kept apart from `app.customCss`, cleaned with `cleanStyles` from the kit each time it is applied, and goes when the setup is left
+
+### Size
+
+`app.widgetSize` makes every widget bigger, on top of its own size. Read a widget's size with `useZoom('time.zoom')`, not `useSetting`. Buttons with only an icon keep their size, because they are pinned side by side.
 
 ### Accent and page colours
 

@@ -10,6 +10,17 @@ import { statsStore, type StatsData } from '@/features/stats/api/store';
 import { AchievementLink } from '@/features/stats/components/achievement-link';
 
 const ANNOUNCED_FOR = 6000;
+const LET_OTHERS_GO_FIRST = 1000;
+
+function whenNothingElseIsSaid(announce: () => void) {
+  setTimeout(() => {
+    if (toast.getToasts().length > 0) {
+      whenNothingElseIsSaid(announce);
+    } else {
+      announce();
+    }
+  }, LET_OTHERS_GO_FIRST);
+}
 
 function announceAchievements(stats: StatsData) {
   if (getAppState().showWelcome) {
@@ -20,11 +31,13 @@ function announceAchievements(stats: StatsData) {
     const { name } = achievementText(id);
     const text = `🏆 ${t('toasts.achievement_unlocked', { name })}`;
 
-    toast.info(createElement(AchievementLink, { id, text }), {
-      id: `achievement-${id}`,
-      duration: ANNOUNCED_FOR,
-      icon: null,
-      closeButton: false,
+    whenNothingElseIsSaid(() => {
+      toast.info(createElement(AchievementLink, { id, text }), {
+        id: `achievement-${id}`,
+        duration: ANNOUNCED_FOR,
+        icon: null,
+        closeButton: false,
+      });
     });
   }
 }

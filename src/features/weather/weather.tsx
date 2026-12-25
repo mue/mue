@@ -4,7 +4,7 @@ import { ArrowDownIcon, ArrowUpIcon } from 'lucide-react';
 
 import { useNumberLocale } from '@/hooks/use-number-locale';
 import { useLanguage, useT } from '@/lib/i18n';
-import { useSetting } from '@/lib/settings';
+import { useSetting, useZoom } from '@/lib/settings';
 import { formatNumber } from '@/utils/format-number';
 
 import {
@@ -54,7 +54,7 @@ function WeatherWidget({ preview = false }: { preview?: boolean }) {
   const layout = layoutOf(type, forecast);
   const expanded = type === 'expanded';
 
-  const zoom = useSetting('weather.zoom');
+  const zoom = useZoom('weather.zoom');
   const style = { zoom: zoom / 100 };
 
   const { data = null } = useQuery({

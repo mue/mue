@@ -67,6 +67,43 @@ describe('refreshAPIPackCache', () => {
     ).toEqual(['f0', 'f1']);
   });
 
+  it.each([
+    ['one request where several photos come back', true, 1, 20],
+    ['more requests where only one does', false, 5, 5],
+  ])('fills the cache with %s', async (_, several, requests, photos) => {
+    updateLibrary({
+      installed: [
+        {
+          id: 'u',
+          name: 'U',
+          type: 'photos',
+          api_enabled: true,
+          api_provider: 'unsplash',
+          api_endpoint: 'https://x.test/unsplash',
+          settings_schema: [{ key: 'collections', label: 'Collections', type: 'text' }],
+        },
+      ],
+      packSettings: { u: { collections: 'abc', topics: 'nature' } },
+    });
+
+    let made = 0;
+
+    const fetch = vi.fn((_url: string) => {
+      const photo = () => ({ file: `https://images.unsplash.com/${made++}`, photographer: 'P' });
+
+      return Promise.resolve(
+        new Response(JSON.stringify(several ? Array.from({ length: 20 }, photo) : photo())),
+      );
+    });
+
+    vi.stubGlobal('fetch', fetch);
+    await refreshAPIPackCache('u');
+
+    expect(fetch).toHaveBeenCalledTimes(requests);
+    expect(fetch.mock.calls[0]?.[0]).toMatch(/collections=abc&topics=nature&count=20$/);
+    expect(backgroundState.getState().packCache.u?.photos).toHaveLength(photos);
+  });
+
   it('skips packs that are not API packs', async () => {
     updateLibrary({ installed: [{ id: 's', name: 'S', type: 'photos' }] });
     expect(await refreshAPIPackCache('s')).toBe(false);

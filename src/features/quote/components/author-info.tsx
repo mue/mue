@@ -91,7 +91,7 @@ export function AuthorInfo({ quote, zoom = 100, open = false, onOpenChange, chil
               <span className="min-h-0 min-w-0 overflow-hidden">
                 <span
                   data-part="title"
-                  className="subtitle block truncate pt-0.5 text-[13px] leading-tight text-glass-muted"
+                  className="subtitle block truncate normal-case pt-0.5 text-[13px] leading-tight text-glass-muted"
                 >
                   {known && quote.authorOccupation}
                 </span>

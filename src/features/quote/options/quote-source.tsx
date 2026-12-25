@@ -9,7 +9,6 @@ import { field } from '@/components/classes';
 import { Textarea } from '@/components/settings/controls/textarea';
 import { Group } from '@/components/settings/group';
 import { Header } from '@/components/settings/header';
-import { Row } from '@/components/settings/row';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { useOffline } from '@/hooks/use-offline';
@@ -21,7 +20,7 @@ import { Items } from '@/features/marketplace/components/items';
 import { SuggestedPacks } from '@/features/marketplace/components/suggested-packs';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { editShownQuote } from '@/features/quote/api/quote-loader';
-import { QuoteSourceDropdown, useQuotePacks } from '@/features/quote/options/quote-controls';
+import { useQuotePacks } from '@/features/quote/options/quote-controls';
 import type { CustomQuote } from '@/features/quote/settings';
 import { postEvent } from '@/features/stats/api/stats';
 
@@ -163,12 +162,6 @@ export function QuoteSource() {
           quoteType === 'custom' ? 'quote.settings.custom.title' : 'quote.settings.installed_packs',
         )}
       />
-
-      <Group>
-        <Row title={t('background.settings.source.title')}>
-          <QuoteSourceDropdown />
-        </Row>
-      </Group>
 
       {quoteType === 'custom' && <CustomQuotes />}
       {quoteType === 'quote_pack' && <QuotePacks />}

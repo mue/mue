@@ -632,6 +632,7 @@
     "shelf": {
       "add_failed": "Couldn’t add {name}. Check your connection, then try again.",
       "check_connection": "Check your connection, then try again.",
+      "choose_in": "Choose photos in {name}",
       "live_photos": "New photos come straight from their source, so there’s nothing to show until you add it.",
       "no_matches": "Nothing called “{query}”",
       "pack_failed": "Couldn’t load what’s inside",
@@ -646,6 +647,14 @@
       "preset_settings": "Setup",
       "quote_packs": "Quote pack",
       "widgets": "Widget"
+    },
+    "unsplash": {
+      "collections": "Collections",
+      "failed": "Couldn’t search Unsplash. Try again in a moment.",
+      "no_matches": "No collections found for “{query}”",
+      "nothing_chosen": "Until you choose something, you’ll see landscapes, plants, animals and architecture.",
+      "search": "Search collections, or paste a link",
+      "topics": "Topics"
     }
   },
   "maximise": {
@@ -889,9 +898,11 @@
   },
   "quote": {
     "settings": {
-      "add": "Add quote",
+      "add": "Add another quote",
       "author": "Author",
       "custom": {
+        "count_one": "{count} quote",
+        "count_other": "{count} quotes",
         "title": "My own quotes"
       },
       "frequency": {
@@ -967,6 +978,11 @@
   "search": {
     "settings": {
       "button": "Search button",
+      "engine": {
+        "description": "Mue uses the one chosen in your browser's settings. Chrome's rules don't let new tab pages use a different one.",
+        "title": "Search engine",
+        "why": "Why?"
+      },
       "focus": "Focus on tab open",
       "open_new": "Open in new tab",
       "placeholder": "Text in the box",
@@ -1107,7 +1123,8 @@
         },
         "title": "Accessibility",
         "toast_duration": "Notification time",
-        "widget_zoom": "Size"
+        "widget_zoom": "Size",
+        "widgets_size": "Size of all widgets"
       },
       "cards": "Widget background",
       "fonts": "Fonts",
@@ -1626,7 +1643,7 @@
         "title": "Right-click anywhere"
       },
       "photo": {
-        "description": "See where it was taken and who took it.",
+        "description": "See where it was taken, or press the star to keep it. To change photos less often, open Background in settings.",
         "title": "About the photo"
       },
       "progress": "{step} of {total}",
@@ -1634,6 +1651,7 @@
         "description": "Change anything here, and add more widgets, photos and themes.",
         "title": "Settings and more"
       },
+      "shortcuts": "Press {key} to see the keyboard shortcuts.",
       "upgrade": {
         "description": "Your settings came with you, but a few things work differently now.",
         "title": "Welcome to Mue 8"

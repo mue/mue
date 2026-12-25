@@ -22,6 +22,7 @@ export const appSettings = {
   textShadow: 'new' as 'new' | 'old' | 'none',
   widgetStyle: 'new' as 'new' | 'legacy',
   toastDuration: 2500,
+  widgetSize: 100,
   customCss: '',
   styles: '',
   widgetFont: { family: '', weight: '400', style: 'normal' } as Font,

@@ -1,6 +1,6 @@
 import { DialogFrame, DialogTitle } from '@mue/ui/dialog';
 import { cn } from 'cn';
-import { createContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useEffect, useState, type ComponentProps, type ReactNode } from 'react';
 
 import { countDialog } from '@/lib/ui';
 
@@ -13,6 +13,7 @@ type Props = {
   className?: string;
   overlayClassName?: string;
   dismissible?: boolean;
+  onCloseAutoFocus?: ComponentProps<typeof DialogFrame>['onCloseAutoFocus'];
   children: ReactNode;
 };
 

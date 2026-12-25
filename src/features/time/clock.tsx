@@ -1,6 +1,6 @@
 import { useNumberLocale } from '@/hooks/use-number-locale';
 import { useZonedNow } from '@/hooks/use-zoned-now';
-import { useSetting } from '@/lib/settings';
+import { useSetting, useZoom } from '@/lib/settings';
 
 import { AnalogClock } from '@/features/time/components/analog-clock';
 import { SteadyDigits } from '@/features/time/components/steady-digits';
@@ -10,7 +10,7 @@ import { WorldClock } from '@/features/time/world-clock';
 function ClockFace({ preview }: { preview: boolean }) {
   const enabled = useSetting('time.enabled');
   const type = useSetting('time.type');
-  const zoom = useSetting('time.zoom');
+  const zoom = useZoom('time.zoom');
   const locale = useNumberLocale();
 
   const settings = {
@@ -87,7 +87,7 @@ function ClockFace({ preview }: { preview: boolean }) {
 
 export function Clock({ preview = false }: { preview?: boolean }) {
   const name = useSetting('time.name');
-  const zoom = useSetting('time.zoom');
+  const zoom = useZoom('time.zoom');
   const named = useSetting('time.type') !== 'world' && name !== '';
 
   if (!named) {

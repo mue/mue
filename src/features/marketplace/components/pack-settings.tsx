@@ -22,6 +22,7 @@ import { fetchJSON } from '@/lib/query';
 import { forgetAPIPack, refreshAPIPackCache } from '@/features/background/api/photo-pack-api';
 import { setPackEnabled } from '@/features/marketplace/api/pack-enabled';
 import { PackTile } from '@/features/marketplace/components/pack-icon';
+import { UnsplashSources } from '@/features/marketplace/components/unsplash-sources';
 import {
   findPack,
   getLibrary,
@@ -72,7 +73,11 @@ function Settings({ pack }: { pack: MarketplaceItem }) {
 
   const id = packId(pack);
   const name = packName(pack);
-  const fields = pack.settings_schema ?? [];
+  const unsplash = pack.api_provider === 'unsplash';
+
+  const fields = (pack.settings_schema ?? []).filter(({ key }) => {
+    return !unsplash || key !== 'collections';
+  });
 
   const [values, setValues] = useState<Values>(() => getLibrary().packSettings[id] ?? {});
   const [refreshing, setRefreshing] = useState(false);
@@ -99,14 +104,18 @@ function Settings({ pack }: { pack: MarketplaceItem }) {
 
   const refreshLater = useDebouncedCallback(refresh, 500);
 
-  const change = (field: SettingsField, value: unknown) => {
-    const next = { ...values, [field.key]: field.secure ? btoa(String(value)) : String(value) };
+  const save = (key: string, value: string) => {
+    const next = { ...values, [key]: value };
 
     setValues(next);
     updateLibrary({ packSettings: { ...getLibrary().packSettings, [id]: next } });
     forgetAPIPack(id);
 
     refreshLater.cancel();
+  };
+
+  const change = (field: SettingsField, value: unknown) => {
+    save(field.key, field.secure ? btoa(String(value)) : String(value));
 
     if (INSTANT.includes(field.type)) {
       void refresh();
@@ -206,6 +215,21 @@ function Settings({ pack }: { pack: MarketplaceItem }) {
               fields: missing.map(({ label }) => label).join(', '),
             })}
           </div>
+        )}
+
+        {unsplash && (
+          <UnsplashSources
+            topics={values.topics}
+            collections={values.collections}
+            onChange={(key, value) => {
+              save(key, value);
+              refreshLater();
+
+              if (value && !enabled) {
+                void setPackEnabled(pack, true);
+              }
+            }}
+          />
         )}
 
         {fields.map((field) => (

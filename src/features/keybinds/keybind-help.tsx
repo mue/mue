@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { navigate } from 'wouter/use-hash-location';
 import { useStore } from 'zustand';
 
@@ -52,16 +53,30 @@ export function KeybindHelp() {
   const t = useT();
   const open = useStore(uiStore, (state) => state.keybindHelp);
 
+  const [leaving, setLeaving] = useState(false);
+
   const title = t('settings.keybinds.title');
+
+  const keepFocus = (event: Event) => {
+    event.preventDefault();
+    setLeaving(false);
+  };
+
   const close = () => setKeybindHelp(false);
 
   const change = () => {
+    setLeaving(true);
     close();
     navigate('/settings/general/keybinds');
   };
 
   return (
-    <Modal open={open} onClose={close} title={title}>
+    <Modal
+      open={open}
+      onClose={close}
+      title={title}
+      {...(leaving && { onCloseAutoFocus: keepFocus })}
+    >
       <div className={smallModal}>
         <span className={titleStyle}>{title}</span>
         <KeybindList />

@@ -1,4 +1,6 @@
+import { IconButton } from '@mue/ui/button';
 import { cn } from 'cn';
+import { ArrowLeftIcon } from 'lucide-react';
 import { Dialog } from 'radix-ui';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
@@ -6,8 +8,10 @@ import { subtitleStyle, titleStyle } from '@/components/classes';
 import { Button } from '@/components/ui/button';
 import { setAppState, type TourKind } from '@/lib/app-state';
 import { useT } from '@/lib/i18n';
+import { useSetting } from '@/lib/settings';
 import { countDialog } from '@/lib/ui';
 
+import { comboText } from '@/features/keybinds/keys';
 import { panelTop, placePanel, SCREEN_MARGIN, type Rect } from '@/features/widgets/api/geometry';
 import { useShownWidgets } from '@/features/widgets/api/items';
 import { isButton } from '@/features/widgets/definitions';
@@ -93,6 +97,8 @@ function boxPosition(target: Rect | null, height: number) {
 export function Tour({ kind }: { kind: TourKind }) {
   const t = useT();
   const targets = useTargets();
+  const keybinds = useSetting('keybinds.enabled');
+  const help = useSetting('keybinds.help');
   const rects = useWidgetRects(Object.values(targets).flat());
 
   const box = useRef<HTMLDivElement>(null);
@@ -113,6 +119,7 @@ export function Tour({ kind }: { kind: TourKind }) {
 
   const step = steps[index] ?? 'page';
   const last = index >= steps.length - 1;
+  const shortcut = keybinds ? comboText(help) : '';
 
   const target = surrounding(visible(step));
 
@@ -148,7 +155,7 @@ export function Tour({ kind }: { kind: TourKind }) {
           onInteractOutside={(event) => event.preventDefault()}
           onOpenAutoFocus={(event) => {
             event.preventDefault();
-            box.current?.focus();
+            box.current?.querySelector<HTMLElement>('[data-next] button')?.focus();
           }}
           style={boxPosition(target, height)}
           className={cn(
@@ -163,21 +170,36 @@ export function Tour({ kind }: { kind: TourKind }) {
 
             <Dialog.Description className={cn(subtitleStyle, 'm-0 mt-1 text-pretty')}>
               {t(`welcome.tour.${step}.description`)}
+              {last && shortcut && ` ${t('welcome.tour.shortcuts', { key: shortcut })}`}
             </Dialog.Description>
           </div>
 
           <div className="flex items-center gap-2">
+            {index > 0 && (
+              <IconButton
+                variant="ghost"
+                size="sm"
+                label={t('common.navigation.back')}
+                onClick={() => setIndex(index - 1)}
+                className="-ms-2 rtl:-scale-x-100"
+              >
+                <ArrowLeftIcon />
+              </IconButton>
+            )}
+
             <span className="flex-1 text-[13px] text-muted-foreground tabular-nums">
               {t('welcome.tour.progress', { step: index + 1, total: steps.length })}
             </span>
 
             {!last && <Button onClick={close} label={t('welcome.buttons.skip')} />}
 
-            <Button
-              type="primary"
-              onClick={() => (last ? close() : setIndex(index + 1))}
-              label={t(last ? 'welcome.buttons.done' : 'welcome.buttons.next')}
-            />
+            <span data-next className="flex">
+              <Button
+                type="primary"
+                onClick={() => (last ? close() : setIndex(index + 1))}
+                label={t(last ? 'welcome.buttons.done' : 'welcome.buttons.next')}
+              />
+            </span>
           </div>
         </Dialog.Content>
       </Dialog.Portal>
