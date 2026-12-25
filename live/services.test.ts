@@ -71,10 +71,10 @@ it('lists widgets and when each item last changed', async () => {
 });
 
 it('knows the weather, the forecast and where places are', async () => {
-  const weather = await fetchWeather(LONDON);
+  const weather = await fetchWeather(LONDON, 'en-GB');
 
   expect(weather).toMatchObject({ status: 'ok', data: { temp: expect.any(Number) } });
-  expect((await fetchForecast(LONDON)).length).toBeGreaterThan(0);
+  expect((await fetchForecast(LONDON, 'en-GB')).length).toBeGreaterThan(0);
 
   const [place] = await fetchJSON<object[]>(`${API_URL}/geocode?q=London`);
 
