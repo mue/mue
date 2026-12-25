@@ -14,6 +14,7 @@ import {
   locationName,
   resolveLocation,
   temperatureSymbol,
+  weatherLanguage,
   type WeatherResult,
 } from '@/features/weather/api/weather';
 import { Expanded } from '@/features/weather/components/expanded';
@@ -58,8 +59,8 @@ function WeatherWidget({ preview = false }: { preview?: boolean }) {
 
   const { data = null } = useQuery({
     enabled: !preview,
-    queryKey: ['weather', location],
-    queryFn: ({ signal }) => fetchWeather(location, signal),
+    queryKey: ['weather', location, weatherLanguage(language)],
+    queryFn: ({ signal }) => fetchWeather(location, language, signal),
     staleTime: 5 * 60 * 1000,
     refetchInterval: 15 * 60 * 1000,
   });

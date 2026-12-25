@@ -62,17 +62,31 @@ export const locationName = (location: WeatherLocation) => {
   return (location.displayName || location.name).split(',')[0];
 };
 
-function placeQuery(location: WeatherLocation) {
-  if (location.lat && location.lon) {
-    return `lat=${location.lat}&lon=${location.lon}`;
-  }
+const API_LANGUAGES: Record<string, string> = { 'zh-CN': 'zh_cn' };
+const TRANSLATED = ['bn', 'de', 'en', 'es', 'fr', 'id', 'nl', 'no', 'pt', 'ru', 'tr'];
 
-  return `city=${encodeURIComponent(location.displayName || location.name)}`;
+export function weatherLanguage(language: string) {
+  const base = language.split('-')[0]!;
+
+  return API_LANGUAGES[language] ?? (TRANSLATED.includes(base) ? base : 'en');
 }
 
-export async function fetchForecast(location: WeatherLocation, signal?: AbortSignal) {
+function queryOf(location: WeatherLocation, language: string) {
+  const place =
+    location.lat && location.lon
+      ? `lat=${location.lat}&lon=${location.lon}`
+      : `city=${encodeURIComponent(location.displayName || location.name)}`;
+
+  return `${place}&language=${weatherLanguage(language)}`;
+}
+
+export async function fetchForecast(
+  location: WeatherLocation,
+  language: string,
+  signal?: AbortSignal,
+) {
   const { days } = await fetchJSON<{ days: ForecastDay[] }>(
-    `${API_URL}/forecast?${placeQuery(location)}`,
+    `${API_URL}/forecast?${queryOf(location, language)}`,
     { signal },
   );
 
@@ -81,10 +95,11 @@ export async function fetchForecast(location: WeatherLocation, signal?: AbortSig
 
 export async function fetchWeather(
   location: WeatherLocation,
+  language: string,
   signal?: AbortSignal,
 ): Promise<WeatherResult> {
   try {
-    const body = await fetchJSON<ApiResponse>(`${API_URL}/weather?${placeQuery(location)}`, {
+    const body = await fetchJSON<ApiResponse>(`${API_URL}/weather?${queryOf(location, language)}`, {
       signal,
     });
 
