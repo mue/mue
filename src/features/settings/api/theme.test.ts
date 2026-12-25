@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
 import { channelsOf, contrast, readableOn } from '@/features/settings/api/contrast';
-import { accentColours, paletteColours, shadeOf, themeStyles } from '@/features/settings/api/theme';
+import {
+  accentColours,
+  paletteColours,
+  shadeOf,
+  themeNameOf,
+  themeStyles,
+} from '@/features/settings/api/theme';
 import { appSettings } from '@/features/settings/app-settings';
 
 const STEPS = [0, 51, 102, 153, 204, 255];
@@ -139,6 +145,17 @@ describe('a theme of your own', () => {
     expect(shadeOf({ theme: 'custom', palette: { ...palette, background: '#fbf7ee' } })).toBe(
       'light',
     );
+  });
+
+  it('names a theme from Discover until its colours change', () => {
+    const palette = { background: '#282c34', text: '#abb2bf', accent: '#61afef' };
+    const galleryTheme = { name: 'One Dark', ...palette };
+    const edited = { ...palette, accent: '#ff0000' };
+
+    expect(themeNameOf({ theme: 'custom', palette, galleryTheme })).toBe('One Dark');
+    expect(themeNameOf({ theme: 'custom', palette: edited, galleryTheme })).toBe('');
+    expect(themeNameOf({ theme: 'dark', palette, galleryTheme })).toBe('');
+    expect(themeNameOf(appSettings)).toBe('');
   });
 
   it('never puts anything but colours on the page', () => {

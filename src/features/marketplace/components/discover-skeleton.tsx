@@ -4,6 +4,7 @@ import { useT } from '@/lib/i18n';
 import { times } from '@/utils/times';
 
 import { PackSkeletons } from '@/features/marketplace/components/pack-skeletons';
+import { useThemeName } from '@/features/settings/api/use-theme-name';
 
 const cards = 'grid grid-cols-2 gap-3 @min-[640px]:gap-4 @min-[768px]:grid-cols-4';
 
@@ -23,9 +24,18 @@ function Toolbar({ controls }: { controls: boolean }) {
 }
 
 function Themes() {
+  const themeName = useThemeName();
+
   return (
     <>
       <Toolbar controls={false} />
+
+      {themeName && (
+        <div className="flex flex-col gap-3">
+          <Skeleton className="h-5 w-20" />
+          <Skeleton className="h-[94px] rounded-[12px] @min-[640px]:max-w-sm" />
+        </div>
+      )}
 
       <div className="flex flex-col gap-3">
         <Skeleton className="h-5 w-16" />

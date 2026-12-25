@@ -13,6 +13,7 @@ import { useSetting } from '@/lib/settings';
 
 import { readableOn } from '@/features/settings/api/contrast';
 import { ORANGE } from '@/features/settings/api/theme';
+import { useThemeName } from '@/features/settings/api/use-theme-name';
 import {
   ShadowPreview,
   StylePreview,
@@ -23,6 +24,7 @@ export function AppearanceOptions() {
   const t = useT();
   const custom = useSetting('app.theme') === 'custom';
   const { background } = useSetting('app.palette');
+  const themeName = useThemeName();
 
   const theme = t('settings.appearance.theme.title');
   const accent = t('settings.appearance.accent');
@@ -80,6 +82,7 @@ export function AppearanceOptions() {
 
         <Row
           title={t('settings.appearance.theme.gallery.title')}
+          description={themeName}
           onClick={() => navigate('/discover/themes')}
         />
       </Group>

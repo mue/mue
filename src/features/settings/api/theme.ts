@@ -42,6 +42,17 @@ export function accentColours(accent: string, theme: keyof typeof BEHIND) {
 }
 
 export type Palette = { background: string; text: string; accent: string };
+export type GalleryTheme = Palette & { name: string };
+
+type Named = { theme: Theme; palette: Palette; galleryTheme: GalleryTheme };
+
+export function themeNameOf({ theme, palette, galleryTheme }: Named) {
+  const unchanged = (['background', 'text', 'accent'] as const).every((part) => {
+    return palette[part].toLowerCase() === galleryTheme[part].toLowerCase();
+  });
+
+  return theme === 'custom' && unchanged ? galleryTheme.name : '';
+}
 
 function widgetColours(card: Channels, words: Channels, accent: Channels) {
   const dark = readable(card) === '#ffffff';

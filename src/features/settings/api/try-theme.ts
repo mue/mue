@@ -1,15 +1,21 @@
 import { crossFade } from '@mue/ui/motion';
 
 import { t } from '@/lib/i18n';
-import { getSetting, updateSetting } from '@/lib/settings';
+import { getSetting, setSetting, updateSetting } from '@/lib/settings';
 import { undoToast } from '@/lib/undo-toast';
 import { isRecord } from '@/utils/is-record';
 
 import { isHex } from '@/features/settings/api/contrast';
-import type { Palette, Theme } from '@/features/settings/api/theme';
+import type { GalleryTheme, Palette, Theme } from '@/features/settings/api/theme';
 import type { Surface } from '@/features/settings/surface';
 
-type Colours = { theme: Theme; palette: Palette; surface: Surface; widgetColour: string };
+type Colours = {
+  theme: Theme;
+  palette: Palette;
+  galleryTheme: GalleryTheme;
+  surface: Surface;
+  widgetColour: string;
+};
 
 let lastTry: { tried: string; before: Colours } | null = null;
 
@@ -37,17 +43,22 @@ export function tryTheme(value: unknown) {
     return;
   }
 
-  const { theme, palette, surface, widgetColour, themeWidgets } = getSetting('app');
-  const current = { theme, palette, surface, widgetColour };
+  const app = getSetting('app');
+  const { theme, palette, galleryTheme, surface, widgetColour, themeWidgets } = app;
+  const current = { theme, palette, galleryTheme, surface, widgetColour };
+  const chosen: Palette = { background, accent, text: isColour(text) ? text : '' };
 
   const next: Colours = {
     theme: 'custom',
-    palette: { background, accent, text: isColour(text) ? text : '' },
+    palette: chosen,
+    galleryTheme: { name, ...chosen },
     surface: themeWidgets ? { ...surface, colour: '', borderColour: '' } : surface,
     widgetColour: themeWidgets ? '' : widgetColour,
   };
 
   if (idOf(current) === idOf(next)) {
+    setSetting('app.galleryTheme', next.galleryTheme);
+
     return;
   }
 

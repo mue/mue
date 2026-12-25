@@ -126,6 +126,7 @@ test('a theme from Discover colours settings and cards', async ({ page }) => {
   await expect.poll(() => colourOf(page, '--glass-tint')).toBe('rgb(43 51 76)');
 
   await page.evaluate(() => (location.hash = '#/settings/appearance'));
+  await expect(page.getByText('Night', { exact: true })).toBeVisible();
   await page.getByRole('switch', { name: 'Apply to widgets' }).click();
   await expect
     .poll(() => {

@@ -1,5 +1,5 @@
 import type { TabIconStyle } from '@/features/settings/api/tab-icon';
-import type { Palette, Theme } from '@/features/settings/api/theme';
+import type { GalleryTheme, Palette, Theme } from '@/features/settings/api/theme';
 import { pageSurface } from '@/features/settings/surface';
 
 export type Font = { family: string; weight: string; style: string };
@@ -9,6 +9,7 @@ export const unsetFont: Font = { family: '', weight: '', style: '' };
 export const appSettings = {
   theme: 'auto' as Theme,
   palette: { background: '#1d2433', text: '', accent: '#8ab4ff' } as Palette,
+  galleryTheme: { name: '', background: '', text: '', accent: '' } as GalleryTheme,
   themeWidgets: true,
   accent: '',
   widgetColour: '',
