@@ -11,6 +11,7 @@ dist/
 *.zip
 
 # Tests
+coverage/
 playwright-report/
 test-results/
 

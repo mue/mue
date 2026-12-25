@@ -48,12 +48,14 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "@vitest/coverage-v8": "^5.1.2",
     "@wxt-dev/auto-icons": "^2.0.0",
     "@wxt-dev/module-react": "^1.2.2",
     "fake-indexeddb": "^6.2.9",
@@ -85,6 +87,7 @@
     "typecheck": "tsc --noEmit && tsc -p e2e --noEmit",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
   }
 }

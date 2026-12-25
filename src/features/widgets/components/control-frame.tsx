@@ -1,6 +1,7 @@
 import { cn } from 'cn';
 import type { CSSProperties, ReactNode } from 'react';
 
+import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
 import { placementStyle } from '@/features/widgets/api/geometry';
@@ -16,16 +17,18 @@ type Props = {
 };
 
 export function ControlFrame({ id, className, open, look, children }: Props) {
+  const t = useT();
   const position = useSetting(`widgets.controls.${id}`);
 
   return (
-    <div
+    <aside
+      aria-label={t(`widgets.editor.${id}`)}
       data-control={id}
       data-open={open}
       className={cn('absolute w-max', dragOffset, className)}
       style={{ ...look, ...placementStyle(position) } as CSSProperties}
     >
       {children}
-    </div>
+    </aside>
   );
 }

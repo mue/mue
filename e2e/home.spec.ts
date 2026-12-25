@@ -34,11 +34,6 @@ test('shows every enabled widget', async ({ page }) => {
   await expect(page.locator('.message')).toContainText('Test Message');
 });
 
-test('types into the search bar', async ({ page }) => {
-  await page.locator('#searchtext').fill('Playwright search');
-  await expect(page.locator('#searchtext')).toHaveValue('Playwright search');
-});
-
 test('keeps separate notes across reloads', async ({ page }) => {
   const notes = page.locator('#widgets').getByRole('textbox', { name: 'Notes' });
 
@@ -382,4 +377,16 @@ test('does nothing when an empty search is submitted', async ({ page }) => {
   await page.waitForTimeout(300);
   await expect(page).toHaveURL(/^http:\/\/localhost/);
   await expect(page).toHaveTitle('Mue Demo');
+});
+
+test('searches for what was typed, whatever is in it', async ({ page }) => {
+  await page.route('https://www.google.com/**', (route) => {
+    return route.fulfill({ contentType: 'text/html', body: '<p>Results</p>' });
+  });
+
+  await page.getByRole('textbox', { name: 'Search' }).fill('cats & dogs #1');
+  await page.keyboard.press('Enter');
+  await page.waitForURL('https://www.google.com/**');
+
+  expect(new URL(page.url()).searchParams.get('q')).toBe('cats & dogs #1');
 });

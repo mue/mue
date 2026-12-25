@@ -125,6 +125,7 @@ export function WidgetBox({
       )}
 
       <span
+        aria-hidden="true"
         className={cn(
           'pointer-events-none absolute -left-1.5 rounded-[6px] bg-black/60 px-2 py-0.5 text-[12px] font-medium whitespace-nowrap text-white backdrop-blur-md transition-opacity duration-150',
           rect.y > 32 ? 'bottom-[calc(100%+10px)]' : 'top-[calc(100%+10px)]',

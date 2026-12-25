@@ -117,8 +117,8 @@ export function CityOptions({ page = false }: { page?: boolean }) {
 
       <Group title={!page && title} action={!inHeader && addCity}>
         {cities.length > 0 ? (
-          <ul className={cn(panelRows, 'ring-0')}>
-            <Sortable items={cities} getId={({ id }) => id} onChange={save}>
+          <Sortable items={cities} getId={({ id }) => id} onChange={save}>
+            <ul className={cn(panelRows, 'ring-0')}>
               {cities.map((city) => (
                 <CityRow
                   key={city.id}
@@ -129,8 +129,8 @@ export function CityOptions({ page = false }: { page?: boolean }) {
                   onRemove={() => save(cities.filter(({ id }) => id !== city.id))}
                 />
               ))}
-            </Sortable>
-          </ul>
+            </ul>
+          </Sortable>
         ) : (
           <EmptyState icon={<GlobeIcon />} title={t('time.settings.world.empty')} />
         )}

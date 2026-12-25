@@ -1,5 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const chromiumOnly = ['accessibility.spec.ts', 'extension.spec.ts', 'packages.spec.ts'];
 const port = Number(process.env.E2E_PORT ?? 4173);
 
 export default defineConfig({
@@ -19,12 +20,12 @@ export default defineConfig({
     },
     {
       name: 'firefox',
-      testIgnore: 'extension.spec.ts',
+      testIgnore: chromiumOnly,
       use: { ...devices['Desktop Firefox'], viewport: { width: 1280, height: 720 } },
     },
     {
       name: 'webkit',
-      testIgnore: 'extension.spec.ts',
+      testIgnore: chromiumOnly,
       use: { ...devices['Desktop Safari'], viewport: { width: 1280, height: 720 } },
     },
   ],

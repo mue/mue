@@ -388,6 +388,36 @@ test('shows a custom image when it is chosen, and removes several at once', asyn
   await expect(page.getByText(/^1 image ·/)).toBeVisible();
 });
 
+test('adds an image from its address, once it is one', async ({ page }) => {
+  await page.route('https://img.test/**', (route) => {
+    return route.fulfill({
+      contentType: 'image/png',
+      body: dot('sea.png').buffer,
+      headers: { 'Access-Control-Allow-Origin': '*' },
+    });
+  });
+
+  await openWith(page, { ...customImages, offlineMode: 'false' }, '#/settings/background/source');
+  await page.getByRole('button', { name: 'Add URL' }).first().click();
+
+  const dialog = page.getByRole('dialog', { name: 'Add URL' });
+  const address = dialog.getByRole('textbox');
+
+  await address.fill('javascript:alert(1)');
+  await address.press('Enter');
+  await expect(dialog.getByRole('alert')).toBeVisible();
+
+  await address.fill('https://img.test/sea.png');
+  await expect(dialog.getByRole('alert')).toHaveCount(0);
+  await address.press('Enter');
+  await expect(dialog).toHaveCount(0);
+
+  await expect(page.getByRole('button', { name: 'sea.png', exact: true })).toHaveAttribute(
+    'aria-current',
+    'true',
+  );
+});
+
 test('names a page of packs after what is on it, also when there are none', async ({ page }) => {
   await openWith(page, ready, '#/settings/background/source');
 

@@ -8,6 +8,7 @@ export default defineConfig({
     pool: 'vmThreads',
     testTimeout: 15_000,
     include: ['src/**/*.test.ts'],
+    coverage: { include: ['src/**/*.{ts,tsx}'], reporter: ['text-summary', 'html'] },
     server: { deps: { inline: ['@mue/ui', '@mue/widget-kit'] } },
   },
 });

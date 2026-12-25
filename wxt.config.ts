@@ -43,6 +43,7 @@ export default defineConfig({
     excludeSources: [
       '_*',
       'assets/**',
+      'coverage/**',
       'dist/**',
       'e2e/**',
       'playwright-report/**',

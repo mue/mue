@@ -30,9 +30,16 @@ E2E tests use Playwright against a preview of the web build (port 4173, started 
 bun run test:e2e          # Run headlessly
 bun run test:e2e:ui       # Open the Playwright UI
 bun run test              # Unit tests (Vitest)
+bun run test:coverage     # Same, with a report in coverage/
 ```
 
-Tests live in `e2e/` and run in Chromium, Firefox and WebKit (`bunx playwright install firefox webkit` once; `--project=chromium` for one browser). `e2e/extension.spec.ts` is Chromium only and loads `build/chrome-mv3`, so run `bun run build` first or it is skipped.
+Tests live in `e2e/` and run in Chromium, Firefox and WebKit (`bunx playwright install firefox webkit` once; `--project=chromium` for one browser). `extension.spec.ts`, `packages.spec.ts` and `accessibility.spec.ts` are Chromium only. The first two read `build/`, so run `bun run build` first or they are skipped.
+
+- Logic is tested with Vitest next to the code, and what people do on the page with Playwright. Don't test the same thing in both, and don't test the inside of a component. Coverage only counts Vitest, so components look untested there
+- `accessibility.spec.ts` checks every settings page, the page, the editor, menus and dialogs with axe, in both themes. Add a new settings page to `PAGES` and a new widget to `WIDGETS`; a test fails when a widget is missing. Contrast isn't checked over a photo
+- `packages.spec.ts` pins the permissions of each browser and the size of the start script. A new permission turns Mue off in Chrome until people agree, so change that list only on purpose
+- `src/i18n/locales.test.ts` fails when a translation has a placeholder English doesn't
+- Don't put tests in `src/entrypoints/`: WXT builds every file there
 
 ## Architecture
 

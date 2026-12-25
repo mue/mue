@@ -173,7 +173,7 @@ export function Widgets() {
     <>
       <PageMenu />
 
-      <div
+      <main
         id="widgets"
         style={pageLook}
         inert={editing}
@@ -201,7 +201,7 @@ export function Widgets() {
               </div>
             ),
         )}
-      </div>
+      </main>
 
       <Suspense fallback={null}>
         {editing ? <Editor selected={selected} /> : !maximised && !covered && <MoveHandle />}

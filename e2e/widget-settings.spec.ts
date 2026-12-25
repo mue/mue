@@ -1,0 +1,184 @@
+import { expect, test, type Page } from '@playwright/test';
+
+import { openWith, ready, reloadWithWidgets, stored } from './helpers';
+
+const showWidget = async (page: Page, type: string, settings = {}) => {
+  await expect.poll(() => stored(page, 'state:app')).toBeTruthy();
+
+  await page.evaluate(
+    ([key, changes]) => {
+      const current = JSON.parse(localStorage.getItem(key) ?? '{}');
+
+      localStorage.setItem(key, JSON.stringify({ ...current, ...changes, enabled: true }));
+    },
+    [`settings:${type}`, settings] as const,
+  );
+
+  await page.reload();
+};
+
+const goTo = (page: Page, path: string) => {
+  return page.evaluate((hash) => (location.hash = hash), `#${path}`);
+};
+
+const pickRadio = (page: Page, name: string) => {
+  return page.locator('#modal').getByRole('radio', { name, exact: true }).check();
+};
+
+test('writes the date in every style', async ({ page }) => {
+  await page.clock.setFixedTime(new Date(2026, 11, 5, 12));
+  await openWith(page, { ...ready, date: 'true' });
+  await showWidget(page, 'date');
+
+  const date = page.locator('#widgets .date');
+
+  await expect(date).toContainText('December 2026');
+  await goTo(page, '/settings/widgets/date');
+
+  await pickRadio(page, 'Short');
+  await page.getByRole('combobox', { name: 'Short separator' }).click();
+  await page.getByRole('option', { name: 'Slashes' }).click();
+  await expect(date).toContainText(/0?5\/12\/2026/);
+
+  await page.getByRole('switch', { name: 'Week number' }).click();
+  await expect(date).toContainText('Week 49');
+
+  await pickRadio(page, 'Custom');
+  await page.getByRole('textbox', { name: 'Pattern' }).fill('{weekday}, week {week}');
+  await expect(date).toContainText('Saturday, week 49');
+});
+
+test('runs the pomodoro timer through reloads and into the break', async ({ page }) => {
+  await page.clock.install({ time: new Date(2026, 11, 5, 12) });
+  await openWith(page, ready);
+  await showWidget(page, 'pomodoro');
+
+  const card = page.locator('#widgets .pomodoro');
+  const timer = card.getByRole('timer');
+
+  await expect(timer).toHaveText('25:00');
+  await card.getByRole('button', { name: 'Start', exact: true }).click();
+  await page.clock.runFor('01:00');
+  await expect(timer).toHaveText(/^2[34]:\d\d$/);
+
+  await page.reload();
+  await expect(card.getByRole('button', { name: 'Pause' })).toBeVisible();
+  await page.clock.runFor('25:00');
+  await expect(card).toContainText('Short break');
+  await expect(card.getByRole('img', { name: '1 of 4 focus sessions done' })).toBeVisible();
+  await expect(timer).toHaveText('5:00');
+});
+
+test('counts up after the day or hides the countdown', async ({ page }) => {
+  await page.clock.setFixedTime(new Date(2026, 11, 5, 12));
+  await openWith(page, ready);
+  await showWidget(page, 'countdown', { date: '2026-12-01' });
+
+  const card = page.locator('#widgets .countdown');
+
+  await expect(card.getByRole('definition').first()).toHaveText('4');
+  await goTo(page, '/settings/widgets/countdown');
+  await page.getByRole('textbox', { name: 'Name', exact: true }).fill('Launch');
+  await expect(card).toContainText('Launch');
+
+  await pickRadio(page, 'Hide');
+  await expect(card).toHaveCount(0);
+});
+
+test('describes a group and places its widgets side by side', async ({ page }) => {
+  await openWith(page, { ...ready, date: 'true' });
+
+  await reloadWithWidgets(page, (items) => [
+    ...items.map((item) => {
+      return item.id === 'time' || item.id === 'greeting' ? { ...item, column: 'group-1' } : item;
+    }),
+    {
+      id: 'group-1',
+      type: 'group',
+      position: { anchor: 'center', x: 0, y: 0 },
+      width: null,
+      height: null,
+      settings: {},
+    },
+  ]);
+
+  const top = async (id: string) => {
+    return (await page.locator(`#widgets [data-widget="${id}"]`).boundingBox())!.y;
+  };
+
+  await expect(page.locator('#widgets .widget-group .clock')).toBeVisible();
+
+  const apart = Math.abs((await top('time')) - (await top('greeting')));
+
+  await goTo(page, '/settings/widgets/group-1');
+  await page.getByRole('textbox', { name: 'Description', exact: true }).fill('Morning');
+  await expect(page.locator('#widgets .widget-group-description')).toHaveText('Morning');
+
+  await pickRadio(page, 'Across');
+
+  await expect
+    .poll(async () => Math.abs((await top('time')) - (await top('greeting'))))
+    .toBeLessThan(apart);
+});
+
+test('shows photo information as a card, as text or not at all', async ({ page }) => {
+  const pack = {
+    id: 'towns',
+    name: 'Towns',
+    type: 'photos',
+    photos: [
+      { photographer: 'Ada', location: 'Whitby', url: { default: 'https://img.test/a.svg' } },
+    ],
+  };
+
+  await page.route('https://img.test/**', (route) => {
+    return route.fulfill({
+      contentType: 'image/svg+xml',
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"/>',
+      headers: { 'Access-Control-Allow-Origin': '*' },
+    });
+  });
+
+  await openWith(page, {
+    ...ready,
+    offlineMode: 'false',
+    backgroundType: 'photo_pack',
+    installed: JSON.stringify([pack]),
+  });
+
+  const photo = page.locator('[data-control="photo"]');
+
+  await expect(photo).toContainText('Whitby');
+  await expect(photo.locator('[data-part="card"]')).toBeVisible();
+  await goTo(page, '/settings/background/photo');
+
+  await pickRadio(page, 'Text');
+  await expect(photo).toContainText('Ada');
+  await expect(photo.locator('[data-part="card"]')).toHaveCount(0);
+
+  await page.getByRole('switch', { name: 'Show photo information' }).click();
+  await expect(photo).toHaveCount(0);
+});
+
+test('shares a quote with its author in every link', async ({ page }) => {
+  await openWith(page, {
+    ...ready,
+    quote: 'true',
+    quoteType: 'custom',
+    customQuote: JSON.stringify([{ quote: 'Be kind & curious', author: 'Ada' }]),
+  });
+
+  await page.locator('#widgets .quote').click({ button: 'right' });
+  await page.getByRole('menuitem', { name: 'Share', exact: true }).click();
+
+  const dialog = page.getByRole('dialog');
+
+  await expect(dialog).toContainText('Be kind & curious');
+
+  for (const name of ['X', 'Facebook', 'Email', 'WeChat', 'Tencent QQ']) {
+    const href = (await dialog.getByRole('link', { name, exact: true }).getAttribute('href'))!;
+
+    expect(decodeURIComponent(new URL(href).search)).toContain('Be kind & curious');
+    expect(href).toContain('Ada');
+  }
+});
