@@ -390,3 +390,19 @@ test('searches for what was typed, whatever is in it', async ({ page }) => {
 
   expect(new URL(page.url()).searchParams.get('q')).toBe('cats & dogs #1');
 });
+
+test('searches while the rest of Mue is still loading', async ({ page }) => {
+  await page.route('https://www.google.com/**', (route) => {
+    return route.fulfill({ contentType: 'text/html', body: '<p>Results</p>' });
+  });
+
+  await page.route(/\/assets\/(?!index-|tour-)[^/]+\.js$/, async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    await route.continue().catch(() => {});
+  });
+
+  await page.reload();
+  await page.getByRole('textbox', { name: 'Search' }).fill('cats');
+  await page.keyboard.press('Enter');
+  await page.waitForURL('https://www.google.com/**');
+});
