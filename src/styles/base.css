@@ -150,12 +150,6 @@ a:not([class*='focus-visible:ring']):focus-visible {
   animation-duration: 250ms;
 }
 
-.blending *,
-.blending *::before,
-.blending *::after {
-  transition: none !important;
-}
-
 .no-animations {
   #widgets,
   .drifting,

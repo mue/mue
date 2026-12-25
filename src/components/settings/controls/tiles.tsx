@@ -1,10 +1,9 @@
-import { glideStyles, useGlide } from '@mue/ui/motion';
+import { crossFade, glideStyles, useGlide } from '@mue/ui/motion';
 import { cn } from 'cn';
 import { useState, type ReactNode } from 'react';
 
 import { useChoice } from '@/components/settings/controls/choice';
 import type { ControlProps } from '@/components/settings/controls/control';
-import { crossFade } from '@/utils/cross-fade';
 
 type Option = { value: string; label: string; preview: ReactNode };
 type Props = Omit<ControlProps<string>, 'disabled'> & {

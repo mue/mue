@@ -21,7 +21,7 @@
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
     "@fontsource/lexend-deca": "5.3.1",
-    "@mue/ui": "github:mue/ui#v0.7.0",
+    "@mue/ui": "github:mue/ui#v0.8.0",
     "@mue/widget-kit": "github:mue/widget-kit#v0.12.0",
     "@sentry/react": "^11.28.0",
     "@tanstack/react-query": "^5.108.9",

@@ -1,7 +1,8 @@
+import { crossFade } from '@mue/ui/motion';
+
 import { t } from '@/lib/i18n';
 import { getSetting, updateSetting } from '@/lib/settings';
 import { undoToast } from '@/lib/undo-toast';
-import { crossFade } from '@/utils/cross-fade';
 import { isRecord } from '@/utils/is-record';
 
 import { isHex } from '@/features/settings/api/contrast';

@@ -1,12 +1,10 @@
-import { glideStyles, popStyles, Trail, useGlide } from '@mue/ui/motion';
+import { glideStyles, popStyles, Trail, useCarryingGlide } from '@mue/ui/motion';
 import { TabCount } from '@mue/ui/tabs';
 import { cn } from 'cn';
-import { useCallback } from 'react';
 import { navigate } from 'wouter/use-hash-location';
 
 import { useT } from '@/lib/i18n';
 
-import { carryLabels } from '@/features/main-modal/carry-labels';
 import { SIDEBAR_GROUPS } from '@/features/main-modal/tab-config';
 import { useWaitingUpdates } from '@/features/marketplace/hooks/use-waiting-updates';
 import { useLibrary } from '@/features/marketplace/library';
@@ -14,23 +12,10 @@ import { postEvent } from '@/features/stats/api/stats';
 
 export function Sidebar({ current }: { current: string }) {
   const t = useT();
-  const glide = useGlide();
+  const glide = useCarryingGlide({ item: 'button', icon: 'var(--brand-ink)' });
   const installed = useLibrary((library) => library.installed.length);
 
   const waiting = useWaitingUpdates();
-
-  const slide = useCallback(
-    (mark: HTMLElement | null) => {
-      const settle = glide(mark);
-      const stop = mark && carryLabels(mark);
-
-      return () => {
-        settle?.();
-        stop?.();
-      };
-    },
-    [glide],
-  );
 
   const open = (name: string, path: string) => {
     if (name !== current) {
@@ -72,7 +57,7 @@ export function Sidebar({ current }: { current: string }) {
               >
                 {active && (
                   <span
-                    ref={slide}
+                    ref={glide}
                     data-glide
                     aria-hidden
                     className={cn(
