@@ -77,13 +77,19 @@ test('keeps long notes when syncing, and says what is too big to sync', async ()
   await page.goto(url);
   await expect(page.getByLabel('Your name')).toBeVisible();
 
-  await page.evaluate(async () => {
-    await chrome.storage.local.set({
-      'state:app': { showWelcome: false },
-      'settings:app': { sync: true },
-      'settings:notes': { enabled: true },
+  await expect(async () => {
+    await page.evaluate(async () => {
+      await chrome.storage.local.set({
+        'state:app': { showWelcome: false },
+        'settings:app': { sync: true },
+        'settings:notes': { enabled: true },
+      });
     });
-  });
+
+    await page.reload();
+    await expect(page.locator('#widgets .notesContainer')).toBeVisible();
+    await expect(page.getByLabel('Your name')).toHaveCount(0);
+  }).toPass();
 
   const syncedNotes = () => {
     return page.evaluate(async () => {
@@ -103,8 +109,6 @@ test('keeps long notes when syncing, and says what is too big to sync', async ()
   };
 
   const field = page.locator('#widgets .notesContainer textarea');
-
-  await page.reload();
 
   for (const text of ['Note one', long, 'Note three']) {
     if (text !== 'Note one') {
