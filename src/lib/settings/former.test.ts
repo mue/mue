@@ -80,6 +80,30 @@ describe('settings under their former names', () => {
   });
 });
 
+describe('photos by time of day', () => {
+  it('keeps the choice and its folders under the new name', () => {
+    const dayFolders = { morning: 'Sunrise', afternoon: '', evening: '', night: 'Stars' };
+    const stored = { 'settings:background': { type: 'custom', dayPhotos: true, dayFolders } };
+
+    expect(updateFormer(stored)).toEqual({
+      'settings:background': { type: 'custom', match: 'time', dayFolders },
+    });
+
+    expect(currentSettings('background', { dayPhotos: false })).toEqual({ match: 'none' });
+    expect(currentSettings('background', schema.background)).toBe(schema.background);
+  });
+
+  it('never lets an older device undo a newer choice', () => {
+    const former = { 'sync:background.dayPhotos': true };
+
+    expect(withCurrentPaths(former, 'sync:')).toEqual({ 'sync:background.match': 'time' });
+
+    expect(withCurrentPaths({ ...former, 'sync:background.match': 'theme' }, 'sync:')).toEqual({
+      'sync:background.match': 'theme',
+    });
+  });
+});
+
 describe('where former settings come from', () => {
   const copy = { id: 'time-abc', type: 'time', settings: { type: 'analogue', analogue } };
   const main = { id: 'date', type: 'date', settings: null };

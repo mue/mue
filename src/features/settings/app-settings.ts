@@ -13,6 +13,7 @@ export const appSettings = {
   language: 'en-GB',
   localeFormatting: true,
   tabName: '',
+  tabIcon: '',
   timezone: 'auto',
   offlineMode: false,
   animations: true,

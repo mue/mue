@@ -3,7 +3,7 @@ import type { ComponentProps } from 'react';
 
 import { useT } from '@/lib/i18n';
 
-import { Photo } from '@/features/background/components/photo';
+import { PhotoOnScreen } from '@/features/background/components/photo';
 
 type Props = Pick<ComponentProps<'figure'>, 'className' | 'style' | 'children'>;
 
@@ -19,7 +19,7 @@ export function PhotoStage({ className, style, children }: Props) {
       )}
       style={style}
     >
-      <Photo />
+      <PhotoOnScreen />
       {children}
     </figure>
   );

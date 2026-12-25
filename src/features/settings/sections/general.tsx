@@ -2,6 +2,7 @@ import { DownloadIcon, RotateCcwIcon, Share2Icon, UploadIcon } from 'lucide-reac
 import { useState } from 'react';
 import { useStore } from 'zustand';
 
+import { ExportModal } from '@/components/modals/export-modal';
 import { ResetModal } from '@/components/modals/reset-modal';
 import { CssEditor } from '@/components/settings/controls/css-editor';
 import { Dropdown } from '@/components/settings/controls/dropdown';
@@ -17,10 +18,11 @@ import { setSetting, useSetting } from '@/lib/settings';
 import { isExtension } from '@/lib/storage/backend';
 import { requestNewBackground, requestNewQuote, setSetupDialog, uiStore } from '@/lib/ui';
 
-import { exportSettings } from '@/features/settings/api/export';
+import { exportSettings, uploadedImages, type Uploaded } from '@/features/settings/api/export';
 import { importSettings } from '@/features/settings/api/import';
 import { allLanguages } from '@/features/settings/api/languages';
 import { SyncRows } from '@/features/settings/sections/sync-rows';
+import { TabIconRow } from '@/features/settings/sections/tab-icon-row';
 import type { SectionProps } from '@/features/settings/settings';
 import timezones from '@/features/time/timezones.json';
 import { PARTS } from '@/features/widgets/parts';
@@ -30,6 +32,17 @@ function DataGroup() {
   const preview = useStore(uiStore, (state) => state.welcome === 'preview');
 
   const [resetting, setResetting] = useState(false);
+  const [uploaded, setUploaded] = useState<Uploaded | null>(null);
+
+  const save = async () => {
+    const images = await uploadedImages();
+
+    if (images.count) {
+      setUploaded(images);
+    } else {
+      await exportSettings();
+    }
+  };
 
   return (
     <>
@@ -51,7 +64,7 @@ function DataGroup() {
           />
 
           <Button
-            onClick={() => exportSettings()}
+            onClick={() => void save()}
             icon={<DownloadIcon />}
             label={t('common.actions.export')}
           />
@@ -76,6 +89,14 @@ function DataGroup() {
       </Group>
 
       <FileUpload id="file-input" accept="application/json" onLoad={importSettings} />
+
+      <Modal
+        open={uploaded !== null}
+        onClose={() => setUploaded(null)}
+        title={t('settings.advanced.data.backup.export_title')}
+      >
+        {uploaded && <ExportModal uploaded={uploaded} onClose={() => setUploaded(null)} />}
+      </Modal>
 
       <Modal
         open={resetting}
@@ -162,6 +183,8 @@ export function GeneralOptions({
         <Row title={tabName} reset="app.tabName">
           <Text name="app.tabName" label={tabName} placeholder={t('app.tab_name')} />
         </Row>
+
+        <TabIconRow />
 
         <Row title={timezone} reset="app.timezone">
           <Dropdown

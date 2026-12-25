@@ -21,13 +21,13 @@ import {
   addBackground,
   type CustomBackground as Background,
   deleteBackgrounds,
-  getAllBackgroundsWithMetadata,
+  getAllBackgrounds,
   updateBackgroundMetadata,
 } from '@/features/background/api/custom-background-db';
 import { sortBackgrounds } from '@/features/background/api/custom-order';
-import { generateBlurHash, getImageDimensions } from '@/features/background/media/image-metadata';
+import { describeImage } from '@/features/background/media/image-metadata';
 import { prepareUpload, sizeOf } from '@/features/background/media/prepare-upload';
-import videoCheck from '@/features/background/media/video-check';
+import { isVideo } from '@/features/background/media/video-check';
 import { CustomBackgroundCard } from '@/features/background/options/custom-background-card';
 import {
   CustomToolbar,
@@ -40,7 +40,7 @@ import { backgroundState, shownBackground } from '@/features/background/state';
 import { PackSkeletons } from '@/features/marketplace/components/pack-skeletons';
 
 const accept = {
-  'image/*': ['.jpg', '.jpeg', '.png', '.webp', '.gif'],
+  'image/*': ['.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif'],
   'video/*': ['.mp4', '.webm', '.ogg'],
 };
 
@@ -71,28 +71,29 @@ export function CustomSettings() {
   useEffect(() => {
     const load = async () => {
       try {
-        const list = await getAllBackgroundsWithMetadata();
+        const list = await getAllBackgrounds();
 
         setBackgrounds(list);
         setLoading(false);
 
-        const missing = list.filter((bg) => !bg.dimensions && bg.url && !videoCheck(bg.url));
+        const missing = list.filter((bg) => {
+          return (!bg.dimensions || (bg.file && !bg.thumbnail)) && !isVideo(bg);
+        });
 
         for (const bg of missing) {
           try {
-            const [dimensions, blurHash] = await Promise.all([
-              getImageDimensions(bg.url),
-              generateBlurHash(bg.url),
-            ]);
+            const source = bg.file ?? bg.url;
 
-            await updateBackgroundMetadata(bg.id as number, { dimensions, blurHash });
+            if (source) {
+              await updateBackgroundMetadata(bg.id as number, await describeImage(source));
+            }
           } catch (error) {
             console.warn('Could not extract metadata for existing image:', error);
           }
         }
 
         if (missing.length) {
-          setBackgrounds(await getAllBackgroundsWithMetadata());
+          setBackgrounds(await getAllBackgrounds());
         }
       } catch (error) {
         console.error('Error loading backgrounds:', error);
@@ -109,19 +110,14 @@ export function CustomSettings() {
     setProgress({ current: 0, total: files.length });
     const failed: string[] = [];
     let added: number | null = null;
+    let list = backgrounds;
 
     for (const [index, file] of files.entries()) {
       try {
-        const { dataUrl, metadata } = await prepareUpload(file, folder, backgrounds, quota);
+        added = await addBackground(await prepareUpload(file, folder, list, quota));
+        list = await getAllBackgrounds();
 
-        added = await addBackground({
-          url: dataUrl,
-          uploadDate: Date.now(),
-          thumbnail: null,
-          ...metadata,
-        });
-
-        setBackgrounds(await getAllBackgroundsWithMetadata());
+        setBackgrounds(list);
         setProgress({ current: index + 1, total: files.length });
       } catch (error) {
         if ((error as Error).message === 'no_storage') {
@@ -155,11 +151,7 @@ export function CustomSettings() {
   const addURL = async (url: string) => {
     setAdding(false);
 
-    const [dimensions, blurHash] = await Promise.all([
-      getImageDimensions(url).catch(() => null),
-      generateBlurHash(url).catch(() => null),
-    ]);
-
+    const description = await describeImage(url).catch(() => null);
     const name = decodeURIComponent(new URL(url).pathname.split('/').pop() || '') || url;
 
     await change(async () => {
@@ -167,11 +159,9 @@ export function CustomSettings() {
         url,
         name,
         uploadDate: Date.now(),
-        dimensions,
-        blurHash,
         fileSize: null,
         folder: '',
-        thumbnail: null,
+        ...description,
       });
 
       showBackground(id);
@@ -194,7 +184,13 @@ export function CustomSettings() {
     const shown = shownBackground.getState().data?.id;
     const removed = backgrounds.filter(({ id }) => ids.includes(id as number));
 
+    const { favourite } = backgroundState.getState();
+
     await deleteBackgrounds(ids);
+
+    if (favourite?.image !== undefined && ids.includes(favourite.image)) {
+      backgroundState.setState({ favourite: null });
+    }
 
     if (shown !== undefined && ids.includes(shown)) {
       requestNewBackground();
@@ -208,7 +204,7 @@ export function CustomSettings() {
   const change = async (action: () => Promise<unknown>) => {
     try {
       await action();
-      setBackgrounds(await getAllBackgroundsWithMetadata());
+      setBackgrounds(await getAllBackgrounds());
     } catch (error) {
       console.error('Error changing backgrounds:', error);
       toast(t('toasts.error'));
@@ -265,7 +261,7 @@ export function CustomSettings() {
   });
 
   const sorted = sortBackgrounds(backgrounds, sort);
-  const hasVideo = backgrounds.some((bg) => videoCheck(bg.url));
+  const hasVideo = backgrounds.some(isVideo);
   const empty = !loading && !progress && backgrounds.length === 0;
 
   const addButtons = (

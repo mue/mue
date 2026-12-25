@@ -12,6 +12,10 @@ export type BackgroundType =
 
 export type MovingSpeed = 'slow' | 'medium' | 'fast';
 
+export type BackgroundFit = 'fill' | 'fit';
+
+export type PhotoMatch = 'none' | 'time' | 'theme';
+
 export const backgroundSettings = {
   enabled: true,
   type: 'photo_pack' as BackgroundType,
@@ -34,8 +38,12 @@ export const backgroundSettings = {
   textureAmount: 20,
   moving: false,
   movingSpeed: 'slow' as MovingSpeed,
-  dayPhotos: false,
+  fit: 'fill' as BackgroundFit,
+  match: 'none' as PhotoMatch,
   dayFolders: { morning: '', afternoon: '', evening: '', night: '' },
+  dayPacks: { morning: '', afternoon: '', evening: '', night: '' },
+  themeFolders: { light: '', dark: '' },
+  themePacks: { light: '', dark: '' },
 };
 
 export const photoInfoSettings = {

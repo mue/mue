@@ -1,10 +1,9 @@
 import { API_URL } from '@/config/constants';
 import { isDue } from '@/lib/frequency-manager';
 import { getSetting } from '@/lib/settings';
-import { dayPartOf } from '@/utils/day-part';
 
 import {
-  getAllBackgroundsWithMetadata,
+  getAllBackgrounds,
   getBackground,
   type CustomBackground,
 } from '@/features/background/api/custom-background-db';
@@ -16,9 +15,10 @@ import {
   refreshStaleAPIPacks,
   type PoolPhoto,
 } from '@/features/background/api/photo-pack-api';
+import { isMeantForNow, slotNow } from '@/features/background/api/photo-slots';
 import { supportsAVIF } from '@/features/background/media/avif-support';
 import { randomColourStyleBuilder } from '@/features/background/media/random-colour';
-import videoCheck from '@/features/background/media/video-check';
+import videoCheck, { isVideo } from '@/features/background/media/video-check';
 import { backgroundState, type BackgroundData } from '@/features/background/state';
 import { getProxiedImageUrl, withoutProxy } from '@/features/marketplace/api/image-proxy';
 import { isPackActive } from '@/features/marketplace/library';
@@ -147,8 +147,10 @@ async function photoPackImage() {
     });
   };
 
+  const choice = slotNow()?.choice;
   const waiting = waitingPack ? available(waitingPack.id) : [];
-  const pool = waiting.length ? waiting : available();
+  const chosen = choice && !waiting.length ? available(choice) : waiting;
+  const pool = chosen.length ? chosen : available();
 
   refreshStaleAPIPacks();
 
@@ -163,29 +165,33 @@ async function photoPackImage() {
 }
 
 function forNow(backgrounds: CustomBackground[]) {
-  if (!getSetting('background.dayPhotos')) {
-    return backgrounds;
-  }
-
-  const folder = getSetting('background.dayFolders')[dayPartOf(new Date())];
+  const folder = slotNow()?.choice;
   const matching = backgrounds.filter((background) => folder && background.folder === folder);
 
   return matching.length ? matching : backgrounds;
 }
 
 export function isBackgroundDue() {
-  const { startTime } = backgroundState.getState();
+  const { startTime, current } = backgroundState.getState();
 
-  const isOtherPart =
-    getSetting('background.type') === 'custom' &&
-    getSetting('background.dayPhotos') &&
-    dayPartOf(new Date(startTime)) !== dayPartOf(new Date());
-
-  return isOtherPart || isDue(getSetting('background.frequency'), startTime);
+  return (
+    !isMeantForNow(current?.chosenFor, startTime) ||
+    isDue(getSetting('background.frequency'), startTime)
+  );
 }
 
+const addressOf = ({ file, url }: CustomBackground) => (file ? URL.createObjectURL(file) : url);
+
+const toCustomImage = (background: CustomBackground): BackgroundData => ({
+  id: background.id,
+  url: addressOf(background),
+  type: 'custom',
+  video: isVideo(background),
+  photoInfo: { hidden: true, blur_hash: background.blurHash || null },
+});
+
 async function customImage(): Promise<BackgroundData | null> {
-  const all = await getAllBackgroundsWithMetadata();
+  const all = await getAllBackgrounds();
 
   if (!all.length) {
     return null;
@@ -205,16 +211,10 @@ async function customImage(): Promise<BackgroundData | null> {
 
   remember(String(selected.id));
 
-  return {
-    id: selected.id,
-    url: selected.url,
-    type: 'custom',
-    video: videoCheck(selected.url),
-    photoInfo: { hidden: true, blur_hash: selected.blurHash || null },
-  };
+  return toCustomImage(selected);
 }
 
-function favouriteImage(): BackgroundData | null {
+async function favouriteImage(): Promise<BackgroundData | null> {
   const favourite = backgroundState.getState().favourite;
 
   if (!favourite) {
@@ -223,6 +223,12 @@ function favouriteImage(): BackgroundData | null {
 
   if (favourite.type === 'random_colour' || favourite.type === 'random_gradient') {
     return { type: 'colour', style: `background:${favourite.url}` };
+  }
+
+  if (favourite.image !== undefined) {
+    const image = await getBackground(favourite.image);
+
+    return image ? toCustomImage(image) : null;
   }
 
   const url = favourite.private ? favourite.url : withoutProxy(favourite.url);
@@ -239,7 +245,7 @@ function favouriteImage(): BackgroundData | null {
 }
 
 async function nextBackground(): Promise<BackgroundData | null> {
-  const favourite = favouriteImage();
+  const favourite = await favouriteImage();
 
   if (favourite) {
     return favourite;
@@ -257,9 +263,7 @@ async function nextBackground(): Promise<BackgroundData | null> {
     case 'custom': {
       const image = await customImage();
 
-      return offline && image && !image.url?.startsWith('data:')
-        ? getOfflineImage('custom')
-        : image;
+      return offline && isRemote(image?.url) ? getOfflineImage('custom') : image;
     }
     default:
       return offline ? getOfflineImage('photo_pack') : photoPackImage();
@@ -274,7 +278,9 @@ type Show = (data: BackgroundData | null) => Promise<boolean>;
 
 export async function loadBackground(show: Show = () => Promise.resolve(true)) {
   const source = getSetting('background.type');
-  const data = await nextBackground();
+  const chosenFor = slotNow()?.slot;
+  const next = await nextBackground();
+  const data = next && chosenFor ? { ...next, chosenFor } : next;
 
   if (await show(data)) {
     backgroundState.setState({
@@ -314,5 +320,5 @@ export async function restoreBackground(): Promise<BackgroundData | null> {
 
   const stored = await getBackground(current.id);
 
-  return stored ? { ...current, url: stored.url } : null;
+  return stored ? { ...current, url: addressOf(stored) } : null;
 }

@@ -17,7 +17,7 @@ import { uninstall } from '@/features/marketplace/api/uninstall';
 const custom = vi.hoisted(() => ({ list: [] as CustomBackground[] }));
 
 vi.mock('@/features/background/api/custom-background-db', () => ({
-  getAllBackgroundsWithMetadata: () => Promise.resolve(custom.list),
+  getAllBackgrounds: () => Promise.resolve(custom.list),
   getBackground: (id: number) => Promise.resolve(custom.list.find((item) => item.id === id)),
 }));
 

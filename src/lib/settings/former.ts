@@ -67,6 +67,7 @@ const CURRENT: Record<string, (settings: Values) => Values> = {
 
     return { ...defined({ keepOpen: pinned, grouped, syncBookmarks }), ...rest };
   },
+  background: ({ dayPhotos, ...rest }) => ({ match: dayPhotos ? 'time' : 'none', ...rest }),
 };
 
 const FORMER_KEYS: Record<string, string[]> = {
@@ -74,6 +75,7 @@ const FORMER_KEYS: Record<string, string[]> = {
     Object.entries(FORMER_SETTINGS).map(([type, settings]) => [type, Object.keys(settings)]),
   ),
   quicklinks: [...Object.keys(FORMER_SETTINGS.quicklinks), 'bookmarkSync'],
+  background: ['dayPhotos'],
 };
 
 const isFormer = (type: string, settings: Values) => {

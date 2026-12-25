@@ -69,8 +69,10 @@ const written = {
   'settings:quicklinks': {
     links: [
       { name: 'Example', url: 'https://example.com', key: '1' },
-      { name: 'Another', url: 'https://example.org', key: '2' },
+      { name: 'Another', url: 'https://example.org', key: '2', groupId: 'a' },
     ],
+    groups: [{ id: 'a', name: 'Work' }],
+    grouped: true,
   },
   'settings:todo': {
     items: [

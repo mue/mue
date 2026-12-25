@@ -141,7 +141,7 @@ describe('settings only older 7.x versions have', () => {
 
     expect(background.frequency).toBe('hour');
     expect(quote.frequency).toBe('refresh');
-    expect(legacySettings({ backgroundchange: '604800000' }).background.frequency).toBe('day');
+    expect(legacySettings({ backgroundchange: '604800000' }).background.frequency).toBe('week');
 
     expect(
       legacySettings({ backgroundchange: '60000', backgroundFrequency: 'day' }).background

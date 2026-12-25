@@ -9,9 +9,14 @@ import { withoutNavbar } from '@/lib/settings/navbar';
 import { withQuoteInfo } from '@/lib/settings/quote-info';
 import { requestNewBackground, requestNewQuote, setPlacing } from '@/lib/ui';
 import { undoToast } from '@/lib/undo-toast';
+import { isDataUrl } from '@/utils/data-url';
 import { isRecord } from '@/utils/is-record';
 
-import { importBackgrounds } from '@/features/background/api/custom-background-db';
+import {
+  addNewBackgrounds,
+  deleteBackgrounds,
+  type CustomBackground,
+} from '@/features/background/api/custom-background-db';
 import { backgroundState, type Favourite } from '@/features/background/state';
 import { installDefaultPacks } from '@/features/marketplace/api/install-default-packs';
 import { withCurrentName } from '@/features/marketplace/api/renamed-packs';
@@ -27,6 +32,7 @@ type Backup = {
   settings?: object;
   library?: { installed?: MarketplaceItem[] };
   stats?: unknown;
+  backgrounds?: unknown;
 };
 
 const BACKUP_PARTS = ['settings', 'library', 'stats'];
@@ -84,6 +90,50 @@ function fromLegacyExport(flat: Record<string, string>): Backup {
   };
 }
 
+const text = (value: unknown) => (typeof value === 'string' ? value : undefined);
+const isMedia = (url: string) => isDataUrl(url) && /^data:(image|video)\//i.test(url);
+
+function imagesIn({ backgrounds }: Backup): CustomBackground[] {
+  return (Array.isArray(backgrounds) ? backgrounds : []).filter(isRecord).flatMap((entry) => {
+    const url = text(entry.url);
+
+    if (!url || !(isMedia(url) || /^https?:\/\//i.test(url))) {
+      return [];
+    }
+
+    const { width, height } = isRecord(entry.dimensions) ? entry.dimensions : {};
+    const measured = typeof width === 'number' && typeof height === 'number';
+
+    return [
+      {
+        url,
+        name: text(entry.name),
+        folder: text(entry.folder) ?? '',
+        blurHash: text(entry.blurHash) ?? null,
+        uploadDate: typeof entry.uploadDate === 'number' ? entry.uploadDate : undefined,
+        dimensions: measured ? { width, height } : null,
+      },
+    ];
+  });
+}
+
+async function addImages(images: (CustomBackground | string)[]) {
+  const { added, complete } = await addNewBackgrounds(images);
+
+  if (!complete) {
+    toast(t('toasts.no_storage'));
+  }
+
+  return added;
+}
+
+async function addBackupImages(images: CustomBackground[]) {
+  const added = await addImages(images);
+
+  requestNewBackground();
+  return added;
+}
+
 async function addLegacyExtras(flat: Record<string, string>) {
   const values = fromLegacy(flat);
 
@@ -91,15 +141,13 @@ async function addLegacyExtras(flat: Record<string, string>) {
   quoteState.setState({ favourite: values['state:quote:favourite'] as QuoteData | null });
   setAppState({ defaultPacksPending: true });
 
-  try {
-    await importBackgrounds(customBackgrounds(flat));
-  } catch (error) {
-    console.error('Failed to import custom backgrounds:', error);
-  }
+  const added = await addImages(customBackgrounds(flat));
 
   await installDefaultPacks();
   requestNewBackground();
   requestNewQuote();
+
+  return added;
 }
 
 export function importSettings(json: string, initial = false) {
@@ -142,16 +190,29 @@ export function importSettings(json: string, initial = false) {
     statsStore.replace(backup.stats);
   }
 
-  const extras = legacy ? addLegacyExtras(legacy) : null;
+  const images = imagesIn(backup);
+
+  const extras = legacy
+    ? addLegacyExtras(legacy)
+    : images.length > 0
+      ? addBackupImages(images)
+      : null;
+
+  if (!legacy) {
+    requestNewQuote();
+  }
 
   if (!extras) {
     requestNewBackground();
-    requestNewQuote();
   }
 
   undoToast(t('toasts.imported'), () => {
     restore();
-    void extras?.then(restore);
+
+    void extras?.then(async (added) => {
+      await deleteBackgrounds(added);
+      restore();
+    });
   });
 
   if (!initial) {

@@ -3,7 +3,7 @@ import { ContextMenu } from 'radix-ui';
 import { toast } from 'sonner';
 
 import { useT } from '@/lib/i18n';
-import { useWidgetScope } from '@/lib/settings';
+import { useSetting, useWidgetScope } from '@/lib/settings';
 
 import { search } from '@/features/search/api';
 import { postEvent } from '@/features/stats/api/stats';
@@ -13,6 +13,7 @@ import { menuSeparator } from '@/features/widgets/components/menu-classes';
 export function SearchMenu() {
   const t = useT();
   const scope = useWidgetScope();
+  const newTab = useSetting('search.newTab');
 
   const withClipboard = async (onText: (text: string) => void) => {
     try {
@@ -39,7 +40,7 @@ export function SearchMenu() {
 
   const pasteAndSearch = (text: string) => {
     postEvent('feature', 'Search');
-    search(text);
+    search(text, newTab);
   };
 
   return (

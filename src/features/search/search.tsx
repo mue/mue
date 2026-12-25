@@ -30,6 +30,7 @@ export function Search({ preview = false }: { preview?: boolean }) {
   const placeholder = useSetting('search.placeholder');
   const button = useSetting('search.button');
   const sums = useSetting('search.sums');
+  const newTab = useSetting('search.newTab');
   const locale = useNumberLocale();
 
   const [answer, setAnswer] = useState<number | null>(null);
@@ -52,7 +53,7 @@ export function Search({ preview = false }: { preview?: boolean }) {
 
     if (text) {
       postEvent('feature', 'Search');
-      search(text);
+      search(text, newTab);
     }
   };
 
@@ -88,7 +89,7 @@ export function Search({ preview = false }: { preview?: boolean }) {
 
       setTimeout(() => {
         postEvent('feature', 'Voice search');
-        search(text);
+        search(text, newTab);
       }, 1000);
     };
 

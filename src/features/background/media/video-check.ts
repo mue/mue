@@ -13,3 +13,7 @@ export default function videoCheck(urlOrMimeType?: string | null) {
     VIDEO_EXTENSIONS.some((extension) => address.endsWith(extension))
   );
 }
+
+export const isVideo = ({ file, url }: { file?: Blob; url?: string }) => {
+  return videoCheck(file?.type ?? url);
+};

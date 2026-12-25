@@ -30,7 +30,6 @@
     "cn": "^0.5.2",
     "i18next": "^27.2.16",
     "idb": "^8.0.4",
-    "image-conversion": "^2.1.1",
     "lucide-react": "^1.96.0",
     "maplibre-gl": "^6.23.0",
     "radix-ui": "^1.9.1",

@@ -163,7 +163,15 @@ Imgur answers some countries with a picture saying it isn't available, which loo
 
 ### Textures, time of day and videos
 
-`TextureLayer` draws `background.texture` above the effects, so blur leaves it alone. `background.moving` makes gradients drift, at `background.movingSpeed`, unless animations are off or motion is reduced. With `background.dayPhotos`, own photos come from the folder chosen for that part of the day (`utils/day-part.ts`), and a new part counts as due. Photo packs can hold videos, which skip the image proxy.
+`TextureLayer` draws `background.texture` above the effects, so blur leaves it alone. `background.moving` makes gradients drift, at `background.movingSpeed`, unless animations are off or motion is reduced. Photo packs can hold videos, which skip the image proxy.
+
+`background.match` picks photos for the part of the day (`utils/day-part.ts`) or for light and dark (`shadeOf(app)`): from a folder for own photos (`dayFolders`, `themeFolders`), from an installed pack for photo packs (`dayPacks`, `themePacks`). `api/photo-slots.ts` holds all of it. A slot that is empty or has nothing to show means every photo. The background remembers what it was chosen for (`chosenFor` in `state:background:current`), and counts as due when that no longer matches; an open tab follows a theme change straight away. A favourite, a waiting pack and a photo chosen by hand still win.
+
+`background.fit` shows whole photos over `backdropOf` (`media/placeholder.ts`): the blur hash, else the colour, else black. Never blur the photo itself for it.
+
+### Own photos
+
+`api/custom-background-db.ts` keeps them in IndexedDB as files (`Blob`), so reading the whole list to choose one doesn't load any picture. Photos an earlier version stored as text (`url` with a data URL) become files the first time they are read, one at a time. Show one with an object URL, which `background.tsx` revokes. `media/shrink-image.ts` makes photos over 2 MB fit a 4K screen, and leaves animations and smaller files untouched. A backup holds them only when asked (`settings/api/export.ts`), up to a size that can be read again, and importing skips the ones already there.
 
 ### Hidden photos
 
@@ -176,6 +184,10 @@ Use TanStack Query (`useQuery`, the client and `fetchJSON` are in `src/lib/query
 ### Speed
 
 Every new tab loads and runs the start file (`newtab-*.js`), so keep out of it what the first paint doesn't need. Installing packs (`marketplace/api/install.ts`), setups and recipes load on demand: nothing the page itself imports may import them. A clock (`useAlignedNow`) stops in a hidden tab, unless it has to ring (`whileHidden`).
+
+### Tab icon
+
+`app.tabIcon` is an emoji or short text, or an image as a data URL small enough to sync (`settings/api/shrink-icon.ts`). `settings/api/tab-icon.ts` checks it each time it is applied and ignores anything else.
 
 ### UI requests (`src/lib/ui.ts`)
 
@@ -226,6 +238,7 @@ feature/
 - Browsers hide whether an embed was refused, so `api/embed-check.ts` asks muetab.com/embed-check when an address is saved and keeps the answer in `embed.refusedUrl`. Local addresses are never sent
 - `editor/move-handle.tsx` is the pill that appears when the pointer is near a widget's top edge outside the editor. It and the editor share the dragging in `editor/use-move.ts`, whose `onDrop` tells the pill where the widget landed. On button widgets it appears a little later and clear of the button (`pillLift`), and the quick links popup leaves a gap for it (`use-pill-room.ts`). There it also names the button, so the pointer never gets a tooltip as well; the tooltip is for the keyboard and while maximised
 - Quick links can be shown on the page or behind a button (`quicklinks.show`). `features/quicklinks/components/links-popup.tsx` opens the same links, with the same appearance settings, in a popup. It replaced the navbar's Apps: `lib/settings/navbar.ts` turns Apps that were on into a copy where they were, and keeps the links of Apps that were off in `quicklinks.appLinks`, which quick links settings offer to add
+- Groups of links are made and changed through `features/quicklinks/api/groups.ts`; the first one turns `quicklinks.grouped` on. Read them with `byGroup`, which leaves out empty groups and shows links whose group is gone on their own
 - `quicklinks.source` shows a bookmarks folder or the most visited sites instead of saved links (`api/browser-links.ts`), with an optional permission asked for when it is chosen. Read links through `useLinks()`, not the setting. Nothing from the browser is stored or shared, and most visited sites have letters for icons, because looking up an icon tells another site. The folder is kept by name, since ids differ between devices
 - Bookmark sync (`features/quicklinks/api/bookmark-sync.ts`) follows the bookmarks bar in every open tab. `state:bookmarks` keeps which bookmark became which link on this device, because bookmark ids differ between devices. `match-bookmarks.ts` never changes a link someone edited or brings back one they removed; only syncing by hand does that
 - Notes and todos can be behind a button too (`show`, `keepOpen`, `hover`). `components/button-popup.tsx` is the button and popup all three share; what is inside can offer `<PopupPin />`. People upgrading from 7.x get their notes and todos this way, in the corner where they were, so nothing private appears on the page. New ones start on the page

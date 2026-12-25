@@ -1,18 +1,21 @@
 import 'fake-indexeddb/auto';
 import { toast } from 'sonner';
-import { beforeEach, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getAppState } from '@/lib/app-state';
 import { getSetting, setSetting, settingsStore } from '@/lib/settings';
 import { resetStorage } from '@/lib/storage/persisted';
 
 import {
+  addBackground,
   clearAllBackgrounds,
+  getAllBackgrounds,
   getBackgroundCount,
 } from '@/features/background/api/custom-background-db';
 import { backgroundState } from '@/features/background/state';
 import { getLibrary } from '@/features/marketplace/library';
 import { quoteState } from '@/features/quote/state';
+import { createBackup, uploadedImages } from '@/features/settings/api/export';
 import { importSettings } from '@/features/settings/api/import';
 
 vi.mock('sonner', () => ({ toast: vi.fn() }));
@@ -109,4 +112,69 @@ it('starts with the standard colours when a file has none', () => {
   expect(getSetting('app.theme')).toBe('dark');
   expect(getSetting('app.accent')).toBe('');
   expect(Object.keys(getSetting('app.palette'))).toEqual(['background', 'text', 'accent']);
+});
+
+describe('uploaded images', () => {
+  const file = (text: string) => new Blob([text], { type: 'image/png' });
+
+  const undo = () => {
+    const [, options] = vi.mocked(toast).mock.lastCall!;
+
+    (options as unknown as { action: { onClick: () => void } }).action.onClick();
+  };
+
+  const names = async () => (await getAllBackgrounds()).map(({ name }) => name).toSorted();
+
+  beforeEach(async () => {
+    await addBackground({ file: file('sea'), name: 'Sea', folder: 'Trips', uploadDate: 7 });
+    await addBackground({ file: file('sky'), name: 'Sky' });
+    await addBackground({ url: 'https://a.test/b.png', name: 'Linked' });
+  });
+
+  it('are counted, and left out unless asked for', async () => {
+    expect(await uploadedImages()).toEqual({ count: 2, size: 6, tooBig: false });
+
+    const { backgrounds, version } = JSON.parse(await (await createBackup(false)).text());
+
+    expect(version).toBe(8);
+    expect(backgrounds).toMatchObject([{ url: 'https://a.test/b.png', name: 'Linked' }]);
+  });
+
+  it('come back with their details, without doubling the ones still there', async () => {
+    const backup = await (await createBackup(true)).text();
+    const [sea] = await getAllBackgrounds();
+
+    await clearAllBackgrounds();
+    await addBackground({ file: file('sky'), name: 'Renamed' });
+    importSettings(backup);
+    await vi.waitFor(async () => expect(await names()).toEqual(['Linked', 'Renamed', 'Sea']));
+
+    const restored = (await getAllBackgrounds()).find(({ name }) => name === 'Sea')!;
+
+    expect(restored).toMatchObject({ folder: 'Trips', uploadDate: 7, fileSize: 3 });
+    expect(await restored.file!.text()).toBe(await sea!.file!.text());
+
+    undo();
+    await vi.waitFor(async () => expect(await names()).toEqual(['Renamed']));
+  });
+
+  it('are only taken from a file when they are images or videos', async () => {
+    await clearAllBackgrounds();
+
+    importSettings(
+      JSON.stringify({
+        version: 8,
+        settings: {},
+        backgrounds: [
+          null,
+          { url: 'data:text/html;base64,AAAA' },
+          { url: 'javascript:alert(1)' },
+          { url: 'data:image/png;base64,AAAA', name: 5, dimensions: 'big' },
+        ],
+      }),
+    );
+
+    await vi.waitFor(async () => expect(await getBackgroundCount()).toBe(1));
+    expect((await getAllBackgrounds())[0]).toMatchObject({ folder: '', dimensions: null });
+  });
 });

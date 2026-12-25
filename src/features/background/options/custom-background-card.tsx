@@ -3,7 +3,7 @@ import { Menu } from '@mue/ui/menu';
 import { packActionStyles, packTitleStyles } from '@mue/ui/pack-card';
 import { cn } from 'cn';
 import { EllipsisIcon, FilmIcon, ImageIcon, ImageOffIcon, Trash2Icon } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { card } from '@/components/classes';
 import { useT } from '@/lib/i18n';
@@ -11,7 +11,7 @@ import { useT } from '@/lib/i18n';
 import type { CustomBackground as Background } from '@/features/background/api/custom-background-db';
 import { generateBlurHashDataUrl } from '@/features/background/media/blur-hash';
 import { formatBytes } from '@/features/background/media/image-metadata';
-import videoCheck from '@/features/background/media/video-check';
+import { isVideo } from '@/features/background/media/video-check';
 
 type Props = {
   bg: Background;
@@ -22,6 +22,24 @@ type Props = {
   onToggle: () => void;
   onRemove: () => void;
 };
+
+function usePicture(source: Blob | string | null | undefined) {
+  const [address, setAddress] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!source || typeof source === 'string') {
+      setAddress(source || null);
+      return;
+    }
+
+    const created = URL.createObjectURL(source);
+
+    setAddress(created);
+    return () => URL.revokeObjectURL(created);
+  }, [source]);
+
+  return address;
+}
 
 export function CustomBackgroundCard({
   bg,
@@ -37,8 +55,9 @@ export function CustomBackgroundCard({
   const [failed, setFailed] = useState(false);
 
   const name = bg.name || t('background.settings.source.unnamed');
-  const video = videoCheck(bg.url);
-  const picture = video ? bg.thumbnail : bg.url;
+  const video = isVideo(bg);
+  const source = bg.thumbnail ?? (video ? null : (bg.file ?? bg.url));
+  const picture = usePicture(source);
   const blur = bg.blurHash && !video ? generateBlurHashDataUrl(bg.blurHash) : null;
 
   const caption = [
@@ -74,7 +93,7 @@ export function CustomBackgroundCard({
           ) : video ? (
             <FilmIcon aria-hidden />
           ) : (
-            <ImageOffIcon aria-hidden />
+            (failed || !source) && <ImageOffIcon aria-hidden />
           )}
 
           {video && picture && (

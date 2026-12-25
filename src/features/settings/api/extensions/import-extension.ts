@@ -4,8 +4,8 @@ import { requestNewBackground, requestNewQuote, setPlacing } from '@/lib/ui';
 import { undoToast } from '@/lib/undo-toast';
 
 import {
-  addBackground,
-  getAllBackgroundsWithMetadata,
+  addNewBackgrounds,
+  deleteBackgrounds,
 } from '@/features/background/api/custom-background-db';
 import { applyImported } from '@/features/settings/api/extensions/apply';
 import { fromBonjourr, isBonjourr } from '@/features/settings/api/extensions/bonjourr';
@@ -25,15 +25,10 @@ const refresh = () => {
 };
 
 async function addPhotos(photos: string[]) {
-  try {
-    const existing = new Set((await getAllBackgroundsWithMetadata()).map(({ url }) => url));
-
-    await Promise.all(photos.filter((url) => !existing.has(url)).map(addBackground));
-  } catch (error) {
-    console.error('Failed to import photos:', error);
-  }
+  const { added } = await addNewBackgrounds(photos);
 
   requestNewBackground();
+  return added;
 }
 
 export function importFromExtension(file: Values) {
@@ -52,9 +47,7 @@ export function importFromExtension(file: Values) {
   setPlacing('settingsButton');
   refresh();
 
-  if (imported.photos.length) {
-    void addPhotos(imported.photos);
-  }
+  const photos = imported.photos.length ? addPhotos(imported.photos) : null;
 
   const message = count
     ? t('toasts.imported_from_some', { name, count })
@@ -63,6 +56,11 @@ export function importFromExtension(file: Values) {
   undoToast(message, () => {
     settingsStore.setState(before, true);
     refresh();
+
+    void photos?.then(async (added) => {
+      await deleteBackgrounds(added);
+      requestNewBackground();
+    });
   });
 
   return true;

@@ -51,6 +51,8 @@ export function SearchOptions() {
             />
           </Row>
 
+          <SwitchRow name="search.newTab" title={t('search.settings.open_new')} />
+
           <SwitchRow name="search.button" title={t('search.settings.button')} />
 
           <SwitchRow name="search.sums" title={t('search.settings.sums.title')} />

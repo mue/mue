@@ -46,7 +46,7 @@ export function ResetModal({ modalClose }: { modalClose: () => void }) {
           icon={saved ? <CheckIcon /> : <DownloadIcon />}
           label={t(`app.critical_error.${saved ? 'saved' : 'save'}`)}
           onClick={() => {
-            exportSettings();
+            void exportSettings();
             setSaved(true);
           }}
         />
