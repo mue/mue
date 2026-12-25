@@ -18,7 +18,7 @@ jobs:
     timeout-minutes: 15
     container:
       image: mcr.microsoft.com/playwright:v1.66.1-resolute
-      options: --ipc=host
+      options: --init --ipc=host
     strategy:
       fail-fast: false
       matrix:
