@@ -31,6 +31,17 @@ describe('settings under their former names', () => {
     expect(updateFormer({ 'settings:date': schema.date, 'settings:app': schema.app })).toEqual({});
   });
 
+  it('keeps the tab icon someone chose before there were ready-made ones', () => {
+    expect(currentSettings('app', { tabIcon: '🦊' })).toEqual({
+      tabIcon: '🦊',
+      tabIconStyle: 'custom',
+    });
+
+    for (const settings of [{ tabIcon: '' }, { tabIcon: '🦊', tabIconStyle: 'winter' }]) {
+      expect(currentSettings('app', settings)).toBe(settings);
+    }
+  });
+
   it('keeps the date format that was in use', () => {
     const formats = { shortFormat: 'YMD', longFormat: 'MDY' };
 

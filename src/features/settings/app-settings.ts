@@ -1,3 +1,4 @@
+import type { TabIconStyle } from '@/features/settings/api/tab-icon';
 import type { Palette, Theme } from '@/features/settings/api/theme';
 import { pageSurface } from '@/features/settings/surface';
 
@@ -13,6 +14,7 @@ export const appSettings = {
   language: 'en-GB',
   localeFormatting: true,
   tabName: '',
+  tabIconStyle: 'mue' as TabIconStyle,
   tabIcon: '',
   timezone: 'auto',
   offlineMode: false,

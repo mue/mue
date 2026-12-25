@@ -68,6 +68,7 @@ const CURRENT: Record<string, (settings: Values) => Values> = {
     return { ...defined({ keepOpen: pinned, grouped, syncBookmarks }), ...rest };
   },
   background: ({ dayPhotos, ...rest }) => ({ match: dayPhotos ? 'time' : 'none', ...rest }),
+  app: (settings) => ({ tabIconStyle: 'custom', ...settings }),
 };
 
 const FORMER_KEYS: Record<string, string[]> = {
@@ -81,7 +82,8 @@ const FORMER_KEYS: Record<string, string[]> = {
 const isFormer = (type: string, settings: Values) => {
   return (
     FORMER_KEYS[type]?.some((key) => key in settings) ||
-    (type === 'weather' && settings.type === 'custom')
+    (type === 'weather' && settings.type === 'custom') ||
+    (type === 'app' && Boolean(settings.tabIcon) && !('tabIconStyle' in settings))
   );
 };
 

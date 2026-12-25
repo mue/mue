@@ -187,6 +187,8 @@ Every new tab loads and runs the start file (`newtab-*.js`), so keep out of it w
 
 ### Tab icon
 
+`app.tabIconStyle` is one of the ready-made icons (`TAB_ICONS` in `settings/api/tab-icon.ts`) or `custom`, which uses `app.tabIcon`. Choosing a ready-made one keeps `app.tabIcon`. The PNGs in `src/assets/tab-icons/` are drawn at 128px from the SVGs in `assets/tab-icons/`; a new one also needs a name in `tab_icon.options`.
+
 `app.tabIcon` is an emoji or short text, or an image as a data URL small enough to sync (`settings/api/shrink-icon.ts`). `settings/api/tab-icon.ts` checks it each time it is applied and ignores anything else.
 
 ### UI requests (`src/lib/ui.ts`)

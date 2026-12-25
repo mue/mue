@@ -1,3 +1,25 @@
+import christmas from '@/assets/tab-icons/christmas.png?no-inline';
+import classic from '@/assets/tab-icons/classic.png?no-inline';
+import dark from '@/assets/tab-icons/dark.png?no-inline';
+import halloween from '@/assets/tab-icons/halloween.png?no-inline';
+import light from '@/assets/tab-icons/light.png?no-inline';
+import original from '@/assets/tab-icons/original.png?no-inline';
+import rainbow from '@/assets/tab-icons/rainbow.png?no-inline';
+import winter from '@/assets/tab-icons/winter.png?no-inline';
+
+export const TAB_ICONS = {
+  classic,
+  original,
+  light,
+  dark,
+  rainbow,
+  halloween,
+  christmas,
+  winter,
+};
+
+export type TabIconStyle = 'mue' | keyof typeof TAB_ICONS | 'custom';
+
 const IMAGE =
   /^data:image\/(png|jpeg|webp|gif|svg\+xml|x-icon|vnd\.microsoft\.icon);base64,[\w+/]+=*$/;
 const LONGEST_TEXT = 16;
@@ -50,15 +72,19 @@ export function tabIconAddress(value: string) {
 let standard: string | undefined;
 let applied = '';
 
-export function applyTabIcon(value: string) {
+export function applyTabIcon(style: TabIconStyle, custom: string) {
   const link = document.querySelector<HTMLLinkElement>('link[rel~="icon"]');
+  const chosen = `${style}:${custom}`;
 
-  if (!link || value === applied) {
+  if (!link || chosen === applied) {
     return;
   }
 
+  const address =
+    style === 'custom' ? tabIconAddress(custom) : new Map(Object.entries(TAB_ICONS)).get(style);
+
   standard ??= link.href;
-  applied = value;
+  applied = chosen;
   link.removeAttribute('type');
-  link.href = tabIconAddress(value) || standard;
+  link.href = address || standard;
 }

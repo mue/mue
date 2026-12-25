@@ -91,12 +91,19 @@ test('changes the icon of the tab without a refresh', async ({ page }) => {
   await openWith(page, ready, '#/settings/general');
 
   const icon = page.locator('link[rel~="icon"]');
-  const row = page.locator('[data-row]').filter({ hasText: 'Tab icon' });
+  const icons = page.getByRole('radiogroup', { name: 'Tab icon' });
+  const row = page.locator('[data-row]').filter({ hasText: 'Picture or emoji' });
   const before = (await icon.getAttribute('href'))!;
 
+  await icons.getByRole('radio', { name: 'Christmas' }).check();
+  await expect(icon).toHaveAttribute('href', /christmas/);
+  await icons.getByRole('radio', { name: 'Mue' }).check();
+  await expect(icon).toHaveAttribute('href', new RegExp(`${before.split('/').at(-1)}$`));
+
+  await icons.getByRole('radio', { name: 'Custom' }).check();
   await row.getByRole('textbox', { name: 'Emoji' }).fill('🦊');
   await expect(icon).toHaveAttribute('href', /^data:image\/png/);
-  await row.getByRole('button', { name: 'Reset Tab icon' }).click();
+  await row.getByRole('button', { name: 'Reset Picture or emoji' }).click();
   await expect(icon).toHaveAttribute('href', new RegExp(`${before.split('/').at(-1)}$`));
 
   await row.locator('input[type="file"]').setInputFiles('src/assets/icon.png');
@@ -110,6 +117,11 @@ test('changes the icon of the tab without a refresh', async ({ page }) => {
 
   expect(tabIcon.length).toBeLessThan(8000);
   await page.reload();
+  await expect(icon).toHaveAttribute('href', tabIcon);
+
+  await icons.getByRole('radio', { name: 'Winter' }).check();
+  await expect(icon).toHaveAttribute('href', /winter/);
+  await icons.getByRole('radio', { name: 'Custom' }).check();
   await expect(icon).toHaveAttribute('href', tabIcon);
 });
 

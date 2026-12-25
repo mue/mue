@@ -1069,7 +1069,20 @@
         }
       },
       "tab_icon": {
+        "custom": "Picture or emoji",
         "emoji": "Emoji",
+        "options": {
+          "christmas": "Christmas",
+          "classic": "Classic",
+          "custom": "Custom",
+          "dark": "Dark",
+          "halloween": "Halloween",
+          "light": "Light",
+          "mue": "Mue",
+          "original": "Original",
+          "rainbow": "Rainbow",
+          "winter": "Winter"
+        },
         "title": "Tab icon"
       },
       "tab_name": {

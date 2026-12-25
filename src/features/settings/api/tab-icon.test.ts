@@ -1,6 +1,6 @@
 import { beforeEach, expect, it, vi } from 'vitest';
 
-import { applyTabIcon, tabIconAddress } from '@/features/settings/api/tab-icon';
+import { applyTabIcon, TAB_ICONS, tabIconAddress } from '@/features/settings/api/tab-icon';
 
 const PNG = 'data:image/png;base64,iVBORw0KGgo=';
 const DRAWN = 'data:image/png;base64,drawn';
@@ -36,10 +36,17 @@ it('changes the icon of the page and goes back to the one of Mue', () => {
   document.head.innerHTML = '<link rel="icon" type="image/png" href="https://mue.test/icon.png">';
   const icon = document.querySelector('link')!;
 
-  applyTabIcon('');
+  applyTabIcon('custom', '');
   expect(icon.href).toBe('https://mue.test/icon.png');
-  applyTabIcon(PNG);
+  applyTabIcon('custom', PNG);
   expect(icon.href).toBe(PNG);
-  applyTabIcon('https://example.com/icon.png');
+  applyTabIcon('custom', 'https://example.com/icon.png');
+  expect(icon.href).toBe('https://mue.test/icon.png');
+
+  applyTabIcon('christmas', PNG);
+  expect(icon.getAttribute('href')).toBe(TAB_ICONS.christmas);
+  applyTabIcon('mue', PNG);
+  expect(icon.href).toBe('https://mue.test/icon.png');
+  applyTabIcon('constructor' as never, PNG);
   expect(icon.href).toBe('https://mue.test/icon.png');
 });

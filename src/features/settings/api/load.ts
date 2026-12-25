@@ -160,7 +160,7 @@ export function applySettings(state: Settings = settingsStore.getState()) {
 
   applyTheme(app);
   document.title = app.tabName || (isExtension ? t('app.tab_name') : DEMO_TITLE);
-  applyTabIcon(app.tabIcon);
+  applyTabIcon(app.tabIconStyle, app.tabIcon);
   document.body.classList.toggle('no-animations', !app.animations);
 
   const center = document.getElementById('center');
