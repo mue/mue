@@ -6,6 +6,7 @@ import { hash } from '@/utils/hash';
 
 import { sameEachTime } from '@/features/background/api/photo-address';
 import type { Photo } from '@/features/background/api/photo-pack-api';
+import { tidyDescription } from '@/features/background/api/tidy-description';
 import { locationName, type Info } from '@/features/background/components/photo-info';
 import { backgroundState, shownBackground, type HiddenPhoto } from '@/features/background/state';
 import { getLibrary } from '@/features/marketplace/library';
@@ -85,7 +86,7 @@ export function hidePhoto(info: Info) {
 
   const details: HiddenPhoto = {
     url: info.private ? undefined : [info.original, info.url].find(isKey),
-    title: locationName(info.location) || info.description,
+    title: locationName(info.location) || tidyDescription(info.description),
     credit: info.credit,
   };
 
@@ -137,7 +138,7 @@ const fromPacks = (key: string): HiddenPhoto | undefined => {
   return (
     photo && {
       url: photo.private ? undefined : addressOf(photo),
-      title: locationName(photo.location) || photo.description,
+      title: locationName(photo.location) || tidyDescription(photo.description),
       credit: photo.photographer,
     }
   );

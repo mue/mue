@@ -19,10 +19,11 @@ import { useT } from '@/lib/i18n';
 import { useSetting, useZoom } from '@/lib/settings';
 import { setPhotoOpen, uiStore } from '@/lib/ui';
 
+import { tidyDescription } from '@/features/background/api/tidy-description';
 import { mapContainer, mapSection } from '@/features/background/components/map-classes';
 import { Actions } from '@/features/background/components/photo-actions';
 import { Credit } from '@/features/background/components/photo-credit';
-import { linkTo, type Info } from '@/features/background/components/photo-info';
+import { linkTo, locationName, type Info } from '@/features/background/components/photo-info';
 import { PhotoMenu } from '@/features/background/components/photo-menu';
 import { Metadata } from '@/features/background/components/photo-metadata';
 import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
@@ -32,20 +33,21 @@ import { usePageLook } from '@/features/widgets/components/use-widget-look';
 
 const LocationMap = lazy(() => import('@/features/background/components/location-map'));
 
-function primaryText(info: Info) {
-  if (info.description) {
-    return info.description;
-  }
+const shortPlace = (place: string) => {
+  return place
+    .split(',')
+    .slice(-2)
+    .map((part) => part.trim())
+    .join(', ');
+};
 
-  if (typeof info.location === 'string') {
-    return info.location
-      .split(',')
-      .slice(-2)
-      .map((part) => part.trim())
-      .join(', ');
-  }
+function textOf(info: Info) {
+  const location = locationName(info.location);
+  const place = location === 'N/A' ? '' : location;
+  const description = tidyDescription(info.description);
+  const title = shortPlace(place) || description || null;
 
-  return info.location?.name || null;
+  return { title, full: place || description, description };
 }
 
 const timing = 'delay-120 duration-450 ease-out-expo motion-reduce:transition-none';
@@ -157,7 +159,8 @@ type SummaryProps = {
 
 export function PhotoSummary({ info, coordinates, opensDown = false }: SummaryProps) {
   const titled = useSetting('photoInfo.title');
-  const text = titled && primaryText(info);
+  const { title, full } = textOf(info);
+  const text = titled && title;
 
   return (
     <div
@@ -172,7 +175,7 @@ export function PhotoSummary({ info, coordinates, opensDown = false }: SummaryPr
 
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         {text && (
-          <Tooltip label={info.description}>
+          <Tooltip label={full}>
             <span
               data-part="title"
               className="title truncate text-[17px] leading-snug font-medium text-glass-foreground"
@@ -231,7 +234,8 @@ function PhotoInformation({ info }: { info: Info }) {
 
   const coordinates = coordinatesOf(info);
 
-  const text = primaryText(info);
+  const { title, description } = textOf(info);
+  const describes = description !== title || description.length > 40;
 
   const close = () => setSharing(false);
 
@@ -284,13 +288,13 @@ function PhotoInformation({ info }: { info: Info }) {
                   {coordinates && <PhotoMap {...coordinates} ready={mapReady} />}
 
                   <div className="flex flex-col gap-3 p-4">
-                    {info.description && info.description.length > 40 && (
+                    {description && describes && (
                       <p className="m-0 text-[13px] leading-normal text-glass-foreground">
-                        {info.description}
+                        {description}
                       </p>
                     )}
 
-                    <Metadata info={info} title={text} />
+                    <Metadata info={info} title={title} />
 
                     <Actions info={info} onShare={() => setSharing(true)} />
                   </div>

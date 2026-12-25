@@ -177,6 +177,10 @@ Imgur answers some countries with a picture saying it isn't available, which loo
 
 `api/custom-background-db.ts` keeps them in IndexedDB as files (`Blob`), so reading the whole list to choose one doesn't load any picture. Photos an earlier version stored as text (`url` with a data URL) become files the first time they are read, one at a time. Show one with an object URL, which `background.tsx` revokes. `media/shrink-image.ts` makes photos over 2 MB fit a 4K screen, and leaves animations and smaller files untouched. A backup holds them only when asked (`settings/api/export.ts`), up to a size that can be read again, and importing skips the ones already there.
 
+### Photo titles
+
+A photo is titled with its place, or its description when it has none. Show a description only through `tidyDescription` (`api/tidy-description.ts`), which takes out links, hashtags and requests to follow or donate. Fixed rules do this, so no text leaves the device.
+
 ### Hidden photos
 
 "Don't show again" adds a photo's pun or address to `background.exclude`, which syncs, and what is needed to show it in the list (`#/settings/background/hidden`) to `state:background:hidden`, which doesn't. `api/hidden-photos.ts` holds all of it. Hiding a favourite stops it being the favourite. Quotes work the same way: `quote.exclude`, `features/quote/api/hidden-quotes.ts` and a list under the quote settings. The rows that open the lists only show when something is hidden.
