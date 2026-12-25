@@ -236,9 +236,6 @@
   },
   "quicklinks": {
     "settings": {
-      "appearance": {
-        "title": "外观"
-      },
       "empty": "No quicklinks",
       "grid": {
         "auto": "自动选择"

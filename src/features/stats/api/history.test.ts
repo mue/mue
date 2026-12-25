@@ -23,6 +23,20 @@ describe('event log', () => {
     expect(await getEvents()).toEqual([]);
   });
 
+  it('drops events that are more than two years old', async () => {
+    const { getEvents, logEvent } = await import('@/features/stats/api/history');
+    const at = (date: string) => new Date(date).getTime();
+
+    await logEvent({ type: 'tab-load', name: 'new-tab', timestamp: at('2024-01-01') });
+    await logEvent({ type: 'tab-load', name: 'new-tab', timestamp: at('2025-06-01') });
+    await logEvent({ type: 'tab-load', name: 'new-tab', timestamp: at('2026-06-01') });
+
+    expect((await getEvents()).map(({ timestamp }) => timestamp)).toEqual([
+      at('2025-06-01'),
+      at('2026-06-01'),
+    ]);
+  });
+
   it('keeps events from the first version and drops its sessions', async () => {
     const old = await openDB('MueStats', 1, {
       upgrade(db) {

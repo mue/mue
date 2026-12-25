@@ -21,7 +21,7 @@ export const appSettings = {
   animations: true,
   textShadow: 'new' as 'new' | 'old' | 'none',
   widgetStyle: 'new' as 'new' | 'legacy',
-  toastDuration: 2500,
+  toastDuration: 5000,
   widgetSize: 100,
   customCss: '',
   styles: '',

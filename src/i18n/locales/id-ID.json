@@ -200,9 +200,6 @@
   },
   "quicklinks": {
     "settings": {
-      "appearance": {
-        "title": "Antarmuka"
-      },
       "empty": "No quicklinks",
       "grid": {
         "auto": "Otomatis"

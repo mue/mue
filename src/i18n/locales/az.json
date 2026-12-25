@@ -274,9 +274,6 @@
   "quicklinks": {
     "settings": {
       "add_link": "Keçid əlavə et",
-      "appearance": {
-        "title": "Görünüş"
-      },
       "empty": "Tez keçid yoxdur",
       "grid": {
         "auto": "Avto"

@@ -268,9 +268,6 @@
   "quicklinks": {
     "settings": {
       "add_link": "Додати посилання",
-      "appearance": {
-        "title": "Оформлення"
-      },
       "empty": "Немає швидких посилань",
       "grid": {
         "auto": "Автоматично"

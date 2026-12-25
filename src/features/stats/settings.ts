@@ -1,3 +1,3 @@
 export const statsSettings = {
-  enabled: false,
+  recording: true,
 };

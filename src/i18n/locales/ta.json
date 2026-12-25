@@ -276,9 +276,6 @@
   "quicklinks": {
     "settings": {
       "add_link": "இணைப்பைச் சேர்க்கவும்",
-      "appearance": {
-        "title": "தோற்றம்"
-      },
       "empty": "விரைவான இணைப்புகள் இல்லை",
       "grid": {
         "auto": "தானி"

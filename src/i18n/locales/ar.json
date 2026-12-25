@@ -277,9 +277,6 @@
   "quicklinks": {
     "settings": {
       "add_link": "إضافة رابط",
-      "appearance": {
-        "title": "المظهر"
-      },
       "empty": "لا توجد روابط سريعة",
       "grid": {
         "auto": "تلقائي"

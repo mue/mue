@@ -7,12 +7,16 @@ import { WidgetPreview } from '@/components/settings/preview';
 import { Row, SwitchRow } from '@/components/settings/row';
 import { WidgetAppearance } from '@/components/settings/widget-appearance';
 import { useLanguage, useT } from '@/lib/i18n';
-import { useSetting } from '@/lib/settings';
+import { useSetting, useSettingActions } from '@/lib/settings';
 
 import { DateWidget } from '@/features/time/date';
+import { dateText } from '@/features/time/format';
+import type { WeekStart } from '@/features/time/settings';
 import { WidgetHeader } from '@/features/widgets/options/widget-header';
 
-const formats = ['DMY', 'MDY', 'YMD'].map((format) => ({ value: format, text: format }));
+const FORMATS = ['DMY', 'MDY', 'YMD'];
+const NO_WEEK = 'none';
+const TODAY = new Date();
 
 function TypeRow() {
   const t = useT();
@@ -38,28 +42,44 @@ const PARTS =
 
 const SUNDAY = new Date(2023, 0, 1);
 
-function WeekStartRow() {
+function WeekRow() {
   const t = useT();
   const language = useLanguage();
-  const title = t('date.settings.week_start.title');
+  const { setSetting } = useSettingActions();
+  const shown = useSetting('date.weekNumber');
+  const start = useSetting('date.weekStart');
 
-  const dayName = (offset: number) => {
-    const day = new Date(SUNDAY);
+  const title = t('date.settings.week_number');
 
-    day.setDate(day.getDate() + offset);
+  const startingOn = (offset: number) => {
+    const date = new Date(SUNDAY);
 
-    return day.toLocaleDateString(language, { weekday: 'long' });
+    date.setDate(date.getDate() + offset);
+
+    const day = date.toLocaleDateString(language, { weekday: 'long' });
+
+    return t('date.settings.week_options.starting', { day });
+  };
+
+  const choose = (next: string) => {
+    setSetting('date.weekNumber', next !== NO_WEEK);
+
+    if (next !== NO_WEEK) {
+      setSetting('date.weekStart', next as WeekStart);
+    }
   };
 
   return (
     <Row title={title}>
       <Dropdown
         label={title}
-        name="date.weekStart"
+        value={shown ? start : NO_WEEK}
+        onChange={choose}
         items={[
-          { value: 'monday', text: dayName(1) },
-          { value: 'sunday', text: dayName(0) },
-          { value: 'saturday', text: dayName(6) },
+          { value: NO_WEEK, text: t('date.settings.week_options.none') },
+          { value: 'monday', text: startingOn(1) },
+          { value: 'sunday', text: startingOn(0) },
+          { value: 'saturday', text: startingOn(6) },
         ]}
       />
     </Row>
@@ -68,11 +88,28 @@ function WeekStartRow() {
 
 function FormatRow() {
   const t = useT();
+  const language = useLanguage();
+
+  const settings = {
+    dateType: useSetting('date.type'),
+    datezero: useSetting('date.zeroPadded'),
+    shortFormat: useSetting('date.shortSeparator'),
+    datenth: useSetting('date.ordinal'),
+    dayofweek: useSetting('date.dayOfWeek'),
+  };
+
   const title = t('date.settings.format');
 
   return (
     <Row title={title}>
-      <Dropdown label={title} name="date.format" items={formats} />
+      <Dropdown
+        label={title}
+        name="date.format"
+        items={FORMATS.map((value) => ({
+          value,
+          text: dateText(TODAY, { ...settings, dateFormat: value }, language) ?? value,
+        }))}
+      />
     </Row>
   );
 }
@@ -113,7 +150,6 @@ export function DateOptions() {
   const type = useSetting('date.type');
   const long = type === 'long';
   const custom = type === 'custom';
-  const week = useSetting('date.weekNumber');
 
   const separator = t('date.settings.short_separator.title');
 
@@ -143,21 +179,23 @@ export function DateOptions() {
           )}
 
           {type === 'short' && (
-            <Row title={separator}>
-              <Dropdown
-                label={separator}
-                name="date.shortSeparator"
-                items={(['dash', 'dots', 'gaps', 'slashes'] as const).map((value) => ({
-                  value,
-                  text: t(`date.settings.short_separator.options.${value}`),
-                }))}
-              />
-            </Row>
+            <>
+              <Row title={separator}>
+                <Dropdown
+                  label={separator}
+                  name="date.shortSeparator"
+                  items={(['dash', 'dots', 'gaps', 'slashes'] as const).map((value) => ({
+                    value,
+                    text: t(`date.settings.short_separator.options.${value}`),
+                  }))}
+                />
+              </Row>
+
+              <SwitchRow name="date.zeroPadded" title={t('time.settings.digital.zero')} />
+            </>
           )}
 
-          <SwitchRow name="date.weekNumber" title={t('date.settings.week_number')} />
-          {week && <WeekStartRow />}
-          {!custom && <SwitchRow name="date.zeroPadded" title={t('time.settings.digital.zero')} />}
+          <WeekRow />
         </Group>
 
         <WidgetAppearance widget="date" />

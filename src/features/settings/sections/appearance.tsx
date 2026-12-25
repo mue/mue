@@ -129,9 +129,9 @@ export function AppearanceOptions() {
           <Slider
             title={toast}
             name="app.toastDuration"
-            step={100}
-            min={500}
-            max={5000}
+            step={500}
+            min={1000}
+            max={10000}
             unit="ms"
           />
         </Row>

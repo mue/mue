@@ -272,9 +272,6 @@
   "quicklinks": {
     "settings": {
       "add_link": "Adicionar Ligação",
-      "appearance": {
-        "title": "Aparência"
-      },
       "empty": "Sem links rápidos",
       "links": "Ligações",
       "open_new": "Abrir em nova guia",

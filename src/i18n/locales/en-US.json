@@ -141,9 +141,6 @@
       "layout_mode": {
         "title": "Layout Mode"
       },
-      "organisation": {
-        "title": "Organization"
-      },
       "style": {
         "options": {
           "text_only": "Text Only"

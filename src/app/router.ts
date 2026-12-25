@@ -37,7 +37,12 @@ const MOVED_SECTIONS: Record<string, string> = {
   ...Object.fromEntries(PRIMARY_TYPES.map((widget) => [widget, `widgets/${widget}`])),
 };
 
-const REMOVED_PAGES: Record<string, string> = { 'general/experimental': 'general' };
+const REMOVED_PAGES: Record<string, string> = {
+  'general/experimental': 'general',
+  'widgets/quicklinks/appearance': 'widgets/quicklinks',
+  'widgets/quicklinks/display': 'widgets/quicklinks',
+  'widgets/quicklinks/organisation': 'widgets/quicklinks',
+};
 
 const PACK_SETTINGS = 'settings';
 

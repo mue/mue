@@ -253,9 +253,6 @@
   "quicklinks": {
     "settings": {
       "add_link": "Añadir un enlace",
-      "appearance": {
-        "title": "Apariencia"
-      },
       "empty": "Sin enlaces rápidos",
       "links": "Enlaces",
       "open_new": "Abrir en una nueva pestaña",

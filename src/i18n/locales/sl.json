@@ -276,9 +276,6 @@
   "quicklinks": {
     "settings": {
       "add_link": "Dodaj povezavo",
-      "appearance": {
-        "title": "Videz"
-      },
       "empty": "Ni hitrih povezav",
       "grid": {
         "auto": "Samodejno"

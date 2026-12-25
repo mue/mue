@@ -276,9 +276,6 @@
   "quicklinks": {
     "settings": {
       "add_link": "Pridėti nuorodą",
-      "appearance": {
-        "title": "Išvaizda"
-      },
       "empty": "Nėra greitųjų nuorodų",
       "grid": {
         "auto": "Automatiškai"

@@ -246,9 +246,6 @@
   "quicklinks": {
     "settings": {
       "add_link": "Добавить ссылку",
-      "appearance": {
-        "title": "Оформление"
-      },
       "empty": "Нет быстрых ссылок",
       "open_new": "Открывать в новой вкладке",
       "style": {

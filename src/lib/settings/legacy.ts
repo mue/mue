@@ -54,7 +54,6 @@ const SETTING_KEYS: Record<string, string> = {
   backgroundFilter: 'background.filter',
   photoInformation: 'background.photoInformation',
   backgroundFilterAmount: 'background.filterAmount',
-  stats: 'stats.enabled',
   localeFormatting: 'app.localeFormatting',
   offlineMode: 'app.offlineMode',
   animations: 'app.animations',

@@ -220,9 +220,6 @@
   },
   "quicklinks": {
     "settings": {
-      "appearance": {
-        "title": "Apariencia"
-      },
       "empty": "No quicklinks",
       "grid": {
         "auto": "Automática"

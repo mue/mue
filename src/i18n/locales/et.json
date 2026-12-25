@@ -275,9 +275,6 @@
   "quicklinks": {
     "settings": {
       "add_link": "Lisa link",
-      "appearance": {
-        "title": "Välimus"
-      },
       "empty": "Kiirlinke pole",
       "grid": {
         "auto": "Automaatne"

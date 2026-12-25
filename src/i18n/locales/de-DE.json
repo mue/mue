@@ -250,9 +250,6 @@
   "quicklinks": {
     "settings": {
       "add_link": "Link einfügen",
-      "appearance": {
-        "title": "Erscheinungsbild"
-      },
       "empty": "Keine Schnellzugriffe",
       "open_new": "In neuen Tab öffnen",
       "style": {
