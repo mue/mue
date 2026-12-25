@@ -24,7 +24,7 @@ test('sets up a name and layout on first run and shows the dashboard after', asy
 
   const tour = page.locator('[data-tour]');
 
-  await expect(tour).toContainText('Everything is a widget');
+  await expect(tour).toContainText('Everything here is a widget');
 
   const { x, y, width } = (await page.locator('#widgets .clock').boundingBox())!;
 
@@ -37,7 +37,7 @@ test('sets up a name and layout on first run and shows the dashboard after', asy
   await expect(tour).toContainText('Right-click anywhere');
 
   await tour.getByRole('button', { name: 'Back' }).click();
-  await expect(tour).toContainText('Everything is a widget');
+  await expect(tour).toContainText('Everything here is a widget');
 
   await tour.getByRole('button', { name: 'Next' }).click();
   await expect(tour).toContainText('Right-click anywhere');
@@ -82,16 +82,16 @@ test('keeps what was typed when setup continues after a preview', async ({ page 
   await page.getByRole('button', { name: 'Preview' }).click();
   await expect(page.getByLabel(NAME)).toHaveCount(0);
 
-  await page.getByRole('button', { name: 'Continue setup' }).click();
+  await page.getByRole('button', { name: 'Finish setting up' }).click();
   await expect(page.getByLabel(NAME)).toHaveValue('Grace');
-  await expect(page.getByRole('button', { name: 'Continue setup' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Finish setting up' })).toHaveCount(0);
 });
 
 test('starts again in the browser language after a preview is closed', async ({ page }) => {
   await page.goto('/');
   await page.getByLabel(NAME).fill('Grace');
   await page.getByRole('button', { name: 'Preview' }).click();
-  await expect(page.getByRole('button', { name: 'Continue setup' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Finish setting up' })).toBeVisible();
 
   await page.reload();
   await expect(page.getByLabel(NAME)).toHaveValue('');

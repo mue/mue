@@ -1067,7 +1067,7 @@
         "title": "Reset Mue?"
       },
       "setup_styles": {
-        "title": "Styles from a setup"
+        "title": "Custom design from a setup"
       },
       "sync": {
         "description": "Synced settings replace the ones here. Lists such as notes and links are merged.",
@@ -1301,7 +1301,7 @@
       "left_out": "Something was left out, because Mue can’t add it from here.",
       "pack_switch": "Add the packs it uses",
       "styles": {
-        "title": "Use its styles"
+        "title": "Include its custom design"
       },
       "title_unnamed": "Use this setup?",
       "used": "Now using “{name}”",
@@ -1623,7 +1623,7 @@
       "title": "Choose your look"
     },
     "preview": {
-      "continue": "Continue setup",
+      "continue": "Finish setting up",
       "description": "Try anything you like. It's all undone when you close this tab, unless you finish setting up.",
       "title": "Preview"
     },
@@ -1654,8 +1654,8 @@
         "title": "Welcome to Mue 8"
       },
       "widget": {
-        "description": "Drag one by the handle that appears above it. Double-click it to change how it looks.",
-        "title": "Everything is a widget"
+        "description": "The clock, the quote and the search box are all widgets. Double-click one to change it, or drag it by the small tab above it.",
+        "title": "Everything here is a widget"
       }
     }
   },
