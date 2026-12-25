@@ -20,8 +20,15 @@ export type CustomBackground = {
   thumbnail?: Blob | string | null;
 };
 
+type Bytes = { buffer: ArrayBuffer; type: string };
+
+type StoredBackground = Omit<CustomBackground, 'file' | 'thumbnail'> & {
+  file?: Blob | Bytes;
+  thumbnail?: Blob | Bytes | string | null;
+};
+
 interface BackgroundDB extends DBSchema {
-  [STORE_NAME]: { key: number; value: CustomBackground; indexes: { url: string } };
+  [STORE_NAME]: { key: number; value: StoredBackground; indexes: { url: string } };
 }
 
 let connection: Promise<IDBPDatabase<BackgroundDB>> | undefined;
@@ -49,6 +56,67 @@ async function writableStore() {
   return (await open()).transaction(STORE_NAME, 'readwrite').store;
 }
 
+const fromBytes = <T>(value: T | Bytes) => {
+  return typeof value === 'object' && value !== null && 'buffer' in value
+    ? new Blob([value.buffer], { type: value.type })
+    : value;
+};
+
+const toBytes = async <T>(value: T | Blob) => {
+  return value instanceof Blob ? { buffer: await value.arrayBuffer(), type: value.type } : value;
+};
+
+const read = ({ file, thumbnail, ...details }: StoredBackground): CustomBackground => ({
+  ...details,
+  ...(file && { file: fromBytes(file) }),
+  ...(thumbnail !== undefined && { thumbnail: fromBytes(thumbnail) }),
+});
+
+const asBytes = async ({ file, thumbnail, ...details }: CustomBackground) => ({
+  ...details,
+  ...(file && { file: await toBytes(file) }),
+  ...(thumbnail !== undefined && { thumbnail: await toBytes(thumbnail) }),
+});
+
+const holdsFiles = ({ file, thumbnail }: CustomBackground) => {
+  return file !== undefined || thumbnail instanceof Blob;
+};
+
+async function change(id: number, edit: (item: CustomBackground) => CustomBackground) {
+  const store = await writableStore();
+  const item = await store.get(id);
+
+  if (!item) {
+    return false;
+  }
+
+  const current = read(item);
+  const next = edit(current);
+
+  if (next === current) {
+    return true;
+  }
+
+  try {
+    await Promise.all([store.put(next), store.transaction.done]);
+  } catch (error) {
+    if (!holdsFiles(next)) {
+      throw error;
+    }
+
+    const bytes = await asBytes(next);
+    const retry = await writableStore();
+
+    if (await retry.getKey(id)) {
+      await retry.put(bytes);
+    }
+
+    await retry.transaction.done;
+  }
+
+  return true;
+}
+
 function asFile(background: CustomBackground): CustomBackground {
   const { url, ...rest } = background;
 
@@ -70,15 +138,7 @@ let moving: Promise<void> | undefined;
 
 async function moveToFiles(ids: number[]) {
   for (const id of ids) {
-    const store = await writableStore();
-    const item = await store.get(id);
-    const moved = item && asFile(item);
-
-    if (moved && moved !== item) {
-      await store.put(moved);
-    }
-
-    await store.transaction.done;
+    await change(id, asFile);
   }
 }
 
@@ -86,7 +146,7 @@ export const backgroundsMoved = () => moving ?? Promise.resolve();
 
 export async function getAllBackgrounds(): Promise<CustomBackground[]> {
   try {
-    const items = await (await open()).getAll(STORE_NAME);
+    const items = (await (await open()).getAll(STORE_NAME)).map(read);
     const old = items.filter(({ url }) => isDataUrl(url)).map(({ id }) => id!);
 
     if (old.length) {
@@ -115,7 +175,18 @@ function withDetails(background: CustomBackground | string): CustomBackground {
 }
 
 export async function addBackground(background: CustomBackground | string) {
-  return (await open()).add(STORE_NAME, withDetails(background));
+  const db = await open();
+  const item = withDetails(background);
+
+  try {
+    return await db.add(STORE_NAME, item);
+  } catch (error) {
+    if (!holdsFiles(item)) {
+      throw error;
+    }
+
+    return db.add(STORE_NAME, await asBytes(item));
+  }
 }
 
 async function isSameFile(a: Blob, b: Blob) {
@@ -188,23 +259,18 @@ export async function getBackgroundCount() {
 }
 
 export async function updateBackgroundMetadata(id: number, metadata: Partial<CustomBackground>) {
-  const store = await writableStore();
-  const item = await store.get(id);
+  const found = await change(id, (item) => ({ ...item, ...metadata, updatedAt: Date.now() }));
 
-  if (!item) {
+  if (!found) {
     throw new Error('Background not found');
   }
-
-  Object.assign(item, metadata);
-  item.updatedAt = Date.now();
-  await store.put(item);
 }
 
 export async function getBackground(id: number) {
   try {
     const background = await (await open()).get(STORE_NAME, id);
 
-    return background && asFile(background);
+    return background && asFile(read(background));
   } catch (error) {
     console.error('Error getting a background from IndexedDB:', error);
     return undefined;

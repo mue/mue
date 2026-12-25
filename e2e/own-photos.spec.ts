@@ -74,16 +74,21 @@ const images = (page: Page) => {
       request.onsuccess = () => resolve(request.result);
     });
 
-    const all = await new Promise<{ name: string; file: Blob; dimensions: object }[]>((resolve) => {
-      const request = db.transaction('backgrounds').objectStore('backgrounds').getAll();
+    type Stored = Blob | { buffer: ArrayBuffer; type: string };
 
-      request.onsuccess = () => resolve(request.result);
-    });
+    const all = await new Promise<{ name: string; file: Stored; dimensions: object }[]>(
+      (resolve) => {
+        const request = db.transaction('backgrounds').objectStore('backgrounds').getAll();
+
+        request.onsuccess = () => resolve(request.result);
+      },
+    );
 
     db.close();
 
     return Promise.all(
-      all.map(async ({ name, file, dimensions }) => {
+      all.map(async ({ name, file: kept, dimensions }) => {
+        const file = kept instanceof Blob ? kept : new Blob([kept.buffer], { type: kept.type });
         const bitmap = await createImageBitmap(file);
         const canvas = new OffscreenCanvas(1, 1);
         const context = canvas.getContext('2d')!;

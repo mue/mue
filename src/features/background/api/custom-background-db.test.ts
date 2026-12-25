@@ -1,6 +1,6 @@
 import 'fake-indexeddb/auto';
 import { openDB } from 'idb';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
   addBackground,
@@ -94,5 +94,46 @@ describe('photos stored as text by earlier versions', () => {
     expect(await (await getBackground(good!.id!))!.file!.text()).toBe('hello');
     await backgroundsMoved();
     expect(await getBackground(bad!.id!)).toMatchObject({ url: 'data:image/png;base64,%%%' });
+  });
+});
+
+describe('a browser that refuses to store files', () => {
+  const refuse = (method: 'add' | 'put') => {
+    const original = IDBObjectStore.prototype[method];
+
+    vi.spyOn(IDBObjectStore.prototype, method).mockImplementation(function (
+      this: IDBObjectStore,
+      ...args
+    ) {
+      const [{ file, thumbnail }] = args;
+
+      if (file instanceof Blob || thumbnail instanceof Blob) {
+        throw new DOMException('Error preparing Blob/File data', 'UnknownError');
+      }
+
+      return original.apply(this, args);
+    });
+  };
+
+  beforeEach(() => {
+    refuse('add');
+    refuse('put');
+  });
+
+  afterEach(() => vi.restoreAllMocks());
+
+  it('keeps photos and their thumbnails anyway', async () => {
+    const id = await addBackground({ url: dataUrl('hello'), name: 'Sea' });
+    const thumbnail = new Blob(['small'], { type: 'image/webp' });
+
+    await updateBackgroundMetadata(id, { thumbnail, folder: 'Trips' });
+
+    const [sea] = await getAllBackgrounds();
+
+    expect(sea).toMatchObject({ name: 'Sea', folder: 'Trips' });
+    expect(sea!.file!.type).toBe('image/png');
+    expect(await sea!.file!.text()).toBe('hello');
+    expect(await (sea!.thumbnail as Blob).text()).toBe('small');
+    expect(await (await getBackground(id))!.file!.text()).toBe('hello');
   });
 });
