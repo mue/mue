@@ -160,6 +160,53 @@ test('shows photo information as a card, as text or not at all', async ({ page }
   await expect(photo).toHaveCount(0);
 });
 
+test('leaves out the map of a photo when the browser cannot draw one', async ({ page }) => {
+  const pack = {
+    id: 'mue',
+    name: 'Mue',
+    type: 'photos',
+    api_enabled: true,
+    api_provider: 'mue',
+    api_endpoint: 'https://api.muetab.com/v2/images/random',
+    photos: [],
+  };
+
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext as (...values: unknown[]) => unknown;
+
+    Object.assign(HTMLCanvasElement.prototype, {
+      getContext(this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+        return type.startsWith('webgl') ? null : original.call(this, type, ...rest);
+      },
+    });
+  });
+
+  const failed = page.waitForEvent('console', (message) => {
+    return message.text().startsWith('Could not show the map');
+  });
+
+  await openWith(page, {
+    ...ready,
+    offlineMode: 'false',
+    backgroundType: 'photo_pack',
+    installed: JSON.stringify([pack]),
+  });
+
+  await page.route('https://images.unsplash.com/**', (route) => {
+    return route.fulfill({
+      contentType: 'image/svg+xml',
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"/>',
+      headers: { 'Access-Control-Allow-Origin': '*' },
+    });
+  });
+
+  await page.reload();
+  await expect(page.locator('[data-control="photo"]')).toContainText('Loch Lomond');
+  await failed;
+  await expect(page.locator('#widgets .clock')).toBeVisible();
+  await expect(page.locator('.criticalError')).toHaveCount(0);
+});
+
 test('shares a quote with its author in every link', async ({ page }) => {
   await openWith(page, {
     ...ready,

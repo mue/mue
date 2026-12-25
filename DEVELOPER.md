@@ -31,6 +31,7 @@ src/
 ├── assets/        # Images and icons
 └── styles/        # Global styles
 e2e/               # Browser tests
+live/              # Daily check of Mue's own services
 scripts/           # Build and translation scripts
 wxt.config.ts      # Extension builds and manifests
 vite.config.ts     # Web build
@@ -68,6 +69,21 @@ bun run test:e2e --project=chromium
 ```
 
 Run `bun run translations` after adding, renaming or removing text in `src/i18n/locales/en-GB.json`. Don't edit the other languages, which come from [Weblate](https://hosted.weblate.org/projects/mue/).
+
+### With a screen reader
+
+Automated tests can't tell whether Mue makes sense when it is read aloud. Before a big release, spend ten minutes with VoiceOver and Safari, or NVDA and Firefox, without a mouse:
+
+1. **New tab**: jump to the main landmark. The greeting, time, quote and buttons are read once each, with names that make sense.
+2. **Search**: type something and press Enter.
+3. **Settings**: open them from the button. The title is read, Tab stays inside, and Escape returns to the button.
+4. **A setting**: change a switch, a dropdown and a slider. Each says its name and its new value.
+5. **Moving**: reorder two todos with Space and the arrow keys. Each step says the position.
+6. **Layout editor**: select a widget, change its position and undo it.
+7. **Messages**: remove a pack. The message and its Undo are read, and Undo can be reached.
+8. **Another language**: repeat step 3 in a language you know. Nothing is read in English.
+
+Report what goes wrong with the screen reader, browser and step.
 
 ## Debugging
 

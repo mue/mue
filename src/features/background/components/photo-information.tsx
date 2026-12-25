@@ -9,6 +9,7 @@ import {
   type CSSProperties,
   type PointerEvent,
 } from 'react';
+import { ErrorBoundary } from 'react-error-boundary';
 import { useStore } from 'zustand';
 
 import { ShareModal } from '@/components/modals/share-modal';
@@ -74,9 +75,14 @@ function PhotoMap({ latitude, longitude, compact = false, ready = true }: MapPro
   );
 
   const map = ready ? (
-    <Suspense fallback={placeholder}>
-      <LocationMap latitude={latitude} longitude={longitude} compact={compact} />
-    </Suspense>
+    <ErrorBoundary
+      fallback={null}
+      onError={(error) => console.warn('Could not show the map:', error)}
+    >
+      <Suspense fallback={placeholder}>
+        <LocationMap latitude={latitude} longitude={longitude} compact={compact} />
+      </Suspense>
+    </ErrorBoundary>
   ) : (
     placeholder
   );

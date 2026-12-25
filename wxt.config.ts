@@ -46,6 +46,7 @@ export default defineConfig({
       'coverage/**',
       'dist/**',
       'e2e/**',
+      'live/**',
       'playwright-report/**',
       'safari/**',
       'test-results/**',

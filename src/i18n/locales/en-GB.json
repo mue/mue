@@ -331,6 +331,14 @@
     "navigation": {
       "back": "Back"
     },
+    "sorting": {
+      "cancelled": "Moving cancelled",
+      "dropped": "Dropped at position {position} of {total}",
+      "instructions": "Press Space to pick up. Move with the arrow keys, press Space again to drop, or Escape to cancel.",
+      "item": "can be moved",
+      "moved": "Position {position} of {total}",
+      "picked_up": "Picked up from position {position} of {total}"
+    },
     "view_mode": {
       "options": {
         "grid": "Grid view",

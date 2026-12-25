@@ -122,6 +122,24 @@ test('drags todos up and down only', async ({ page }) => {
   await expect.poll(labels).toEqual(['Bread', 'Eggs', 'Milk']);
 });
 
+test('moves a todo with the keyboard, and says where it is going', async ({ page }) => {
+  const { todo, labels } = await addTodos(page, ['Milk', 'Bread']);
+  const said = page.getByRole('status').filter({ hasText: /position/i });
+
+  await todo.locator('[data-row]').first().getByRole('button', { name: 'Reorder' }).focus();
+  await page.keyboard.press('Space');
+  await expect(said).toHaveText('Picked up from position 1 of 2');
+
+  await expect(async () => {
+    await page.keyboard.press('ArrowDown');
+    await expect(said).toHaveText('Position 2 of 2', { timeout: 500 });
+  }).toPass();
+
+  await page.keyboard.press('Space');
+  await expect(said).toHaveText('Dropped at position 2 of 2');
+  await expect.poll(labels).toEqual(['Bread', 'Milk']);
+});
+
 test('renames a list from its title and its menu', async ({ page }) => {
   const { todo } = await addTodos(page, []);
   const field = todo.getByRole('textbox', { name: 'Rename' });

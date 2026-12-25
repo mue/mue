@@ -31,15 +31,20 @@ bun run test:e2e          # Run headlessly
 bun run test:e2e:ui       # Open the Playwright UI
 bun run test              # Unit tests (Vitest)
 bun run test:coverage     # Same, with a report in coverage/
+bun run test:live         # Ask Mue's real services whether they still answer as expected
 ```
 
-Tests live in `e2e/` and run in Chromium, Firefox and WebKit (`bunx playwright install firefox webkit` once; `--project=chromium` for one browser). `extension.spec.ts`, `packages.spec.ts` and `accessibility.spec.ts` are Chromium only. The first two read `build/`, so run `bun run build` first or they are skipped.
+Tests live in `e2e/` and run in Chromium, Firefox and WebKit (`bunx playwright install firefox webkit` once; `--project=chromium` for one browser). `extension.spec.ts`, `packages.spec.ts`, `accessibility.spec.ts` and `screenshots.spec.ts` are Chromium only. `firefox-extension.spec.ts` is its own project (`--project=firefox-extension`). Those that need the built extension read `build/`, so run `bun run build` first or they are skipped.
 
 - Logic is tested with Vitest next to the code, and what people do on the page with Playwright. Don't test the same thing in both, and don't test the inside of a component. Coverage only counts Vitest, so components look untested there
 - `accessibility.spec.ts` checks every settings page, the page, the editor, menus and dialogs with axe, in both themes. Add a new settings page to `PAGES` and a new widget to `WIDGETS`; a test fails when a widget is missing. Contrast isn't checked over a photo
 - `packages.spec.ts` pins the permissions of each browser and the size of the start script. A new permission turns Mue off in Chrome until people agree, so change that list only on purpose
+- `firefox-extension.spec.ts` drives a real Firefox through Selenium, which fetches it the first time. Firefox doesn't let tests open an extension page by address, so they use the tab Mue opens after installing
+- `screenshots.spec.ts` compares a few pages with the pictures in `e2e/screenshots/`, on Linux only. After changing the look on purpose, run `bunx playwright test screenshots --project=chromium --update-snapshots` and look at the new pictures before committing
+- `live/` runs once a day (`.github/workflows/live.yml`), never with the other tests, because it needs the real services. Browser tests must not: give them answers with `page.route`
 - `src/i18n/locales.test.ts` fails when a translation has a placeholder English doesn't
 - Don't put tests in `src/entrypoints/`: WXT builds every file there
+- Before a big release, do the screen reader check in `DEVELOPER.md`
 
 ## Architecture
 

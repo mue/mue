@@ -26,9 +26,11 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
       - run: bunx playwright install --with-deps ${{ matrix.browser }}
-      - if: matrix.browser == 'chromium'
+      - if: matrix.browser != 'webkit'
         run: bun run build
       - run: bunx playwright test --project=${{ matrix.browser }}
+      - if: matrix.browser == 'firefox'
+        run: bunx playwright test --project=firefox-extension
       - if: failure()
         uses: actions/upload-artifact@v7
         with:
