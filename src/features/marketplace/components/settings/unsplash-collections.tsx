@@ -2,36 +2,19 @@ import { IconButton } from '@mue/ui/button';
 import { useQueries, useQuery } from '@tanstack/react-query';
 import { cn } from 'cn';
 import { CheckIcon, PlusIcon, XIcon } from 'lucide-react';
-import { useState } from 'react';
-import { useDebounce } from 'use-debounce';
 
-import { ChipSelect } from '@/components/settings/controls/chip-select';
-import { SearchInput } from '@/components/settings/controls/search-input';
-import { Row } from '@/components/settings/row';
 import { useOffline } from '@/hooks/use-offline';
 import { useT } from '@/lib/i18n';
+import { times } from '@/utils/values/times';
 
 import { getProxiedImageUrl } from '@/features/marketplace/api/images/image-proxy';
 import {
   fetchCollection,
-  fetchTopics,
   findCollections,
-  listOf,
   type Collection,
 } from '@/features/marketplace/api/unsplash';
 
 const DAY = 24 * 60 * 60 * 1000;
-const TYPING_PAUSE = 500;
-const SHORTEST_SEARCH = 2;
-
-type Toggle = (id: string) => void;
-type Key = 'topics' | 'collections';
-
-type Props = {
-  topics?: string;
-  collections?: string;
-  onChange: (key: Key, value: string) => void;
-};
 
 function Cover({ cover, colour, className }: Partial<Collection> & { className?: string }) {
   return (
@@ -52,7 +35,13 @@ function Cover({ cover, colour, className }: Partial<Collection> & { className?:
   );
 }
 
-function Chosen({ ids, onRemove }: { ids: string[]; onRemove: (id: string) => void }) {
+export function ChosenCollections({
+  ids,
+  onRemove,
+}: {
+  ids: string[];
+  onRemove: (id: string) => void;
+}) {
   const t = useT();
   const offline = useOffline();
 
@@ -92,7 +81,15 @@ function Chosen({ ids, onRemove }: { ids: string[]; onRemove: (id: string) => vo
   );
 }
 
-function Results({ text, ids, onToggle }: { text: string; ids: string[]; onToggle: Toggle }) {
+export function FoundCollections({
+  text,
+  ids,
+  onToggle,
+}: {
+  text: string;
+  ids: string[];
+  onToggle: (id: string) => void;
+}) {
   const t = useT();
 
   const { data, isPending, isError } = useQuery({
@@ -105,7 +102,7 @@ function Results({ text, ids, onToggle }: { text: string; ids: string[]; onToggl
   if (isPending) {
     return (
       <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-3">
-        {Array.from({ length: 4 }, (_, index) => (
+        {times(4).map((index) => (
           <span key={index} className="h-[132px] animate-pulse rounded-[10px] bg-muted" />
         ))}
       </div>
@@ -163,62 +160,5 @@ function Results({ text, ids, onToggle }: { text: string; ids: string[]; onToggl
         );
       })}
     </ul>
-  );
-}
-
-export function UnsplashSources({ topics, collections, onChange }: Props) {
-  const t = useT();
-  const offline = useOffline();
-
-  const [query, setQuery] = useState('');
-  const [text] = useDebounce(query.trim(), TYPING_PAUSE);
-
-  const ids = listOf(collections);
-  const chosenTopics = listOf(topics);
-
-  const { data: known = [] } = useQuery({
-    queryKey: ['unsplash', 'topics'],
-    queryFn: ({ signal }) => fetchTopics(signal),
-    staleTime: DAY,
-    enabled: !offline,
-  });
-
-  const toggle = (id: string) => {
-    const next = ids.includes(id) ? ids.filter((other) => other !== id) : [...ids, id];
-
-    onChange('collections', next.join(','));
-  };
-
-  return (
-    <>
-      <Row
-        stacked
-        title={t('marketplace.unsplash.topics')}
-        description={
-          !ids.length && !chosenTopics.length && t('marketplace.unsplash.nothing_chosen')
-        }
-      >
-        <ChipSelect
-          label={t('marketplace.unsplash.topics')}
-          value={chosenTopics}
-          options={known.map(({ slug, title }) => ({ name: slug, label: title }))}
-          onChange={(next) => onChange('topics', next.join(','))}
-        />
-      </Row>
-
-      <Row stacked title={t('marketplace.unsplash.collections')}>
-        {ids.length > 0 && <Chosen ids={ids} onRemove={toggle} />}
-
-        <SearchInput
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder={t('marketplace.unsplash.search')}
-        />
-
-        {!offline && text.length >= SHORTEST_SEARCH && (
-          <Results text={text} ids={ids} onToggle={toggle} />
-        )}
-      </Row>
-    </>
   );
 }

@@ -1,25 +1,22 @@
 import { IconButton } from '@mue/ui/button';
 import { Menu } from '@mue/ui/menu';
-import { packActionStyles, PackCard, packTitleStyles } from '@mue/ui/pack-card';
+import { packActionStyles, PackCard } from '@mue/ui/pack-card';
 import { cn } from 'cn';
-import { EllipsisIcon, FileUpIcon, PlusIcon, SettingsIcon, Trash2Icon } from 'lucide-react';
+import { EllipsisIcon, PlusIcon, SettingsIcon, Trash2Icon } from 'lucide-react';
 
-import { Switch } from '@/components/settings/controls/switch';
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
 
-import { WidgetControl } from '@/features/custom/components/widget-control';
-import { setPackEnabled } from '@/features/marketplace/api/install/pack-enabled';
+import { ItemControl } from '@/features/marketplace/components/items/item-control';
+import { ItemTitle } from '@/features/marketplace/components/items/item-title';
 import { packArt, PackTile } from '@/features/marketplace/components/packs/pack-icon';
 import {
-  isFromOutside,
   hasPackSettings,
   isPackEnabled,
   packName,
   useLibrary,
 } from '@/features/marketplace/library';
 import { typeKeys, type MarketplaceItem } from '@/features/marketplace/types';
-import { SetupControl } from '@/features/setups/components/setup-control';
 
 export type CardProps = {
   item: MarketplaceItem;
@@ -72,42 +69,8 @@ export function ItemCard({
   const author = item.author && t('marketplace.by', { author: item.author });
   const caption = describeContents(t, item) ?? (type && t(`marketplace.types.${type}`));
 
-  const toggle = (next: boolean) => {
-    void setPackEnabled(item, next);
-    onTogglePack?.(next);
-  };
-
-  const control =
-    type === 'preset_settings' ? (
-      <SetupControl pack={item} />
-    ) : type === 'widgets' ? (
-      <WidgetControl pack={item} />
-    ) : (
-      <Switch label={name} value={enabled} onChange={toggle} />
-    );
-
-  const title = item.sideload ? (
-    <span className="flex min-w-0 items-center gap-1.5 text-[15px] leading-snug font-semibold">
-      <span className="truncate">{name}</span>
-
-      {isFromOutside(item) && (
-        <Hint label={t('marketplace.library.sideload.added')}>
-          <span className="relative z-1 grid shrink-0 text-[14px] text-muted-foreground">
-            <FileUpIcon aria-hidden />
-            <span className="sr-only">{t('marketplace.library.sideload.added')}</span>
-          </span>
-        </Hint>
-      )}
-    </span>
-  ) : (
-    <button
-      type="button"
-      onClick={() => onOpen(item)}
-      className={cn(packTitleStyles, list && 'block max-w-full truncate')}
-    >
-      {name}
-    </button>
-  );
+  const title = <ItemTitle item={item} inList={list} onOpen={onOpen} />;
+  const control = <ItemControl item={item} onToggle={onTogglePack} />;
 
   const actions = onUninstall && (
     <>

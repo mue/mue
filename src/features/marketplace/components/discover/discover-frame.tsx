@@ -14,7 +14,7 @@ import { Page } from '@/features/main-modal/components/page';
 import { frameAddress } from '@/features/marketplace/api/frame-address';
 import { DiscoverSkeleton } from '@/features/marketplace/components/discover/discover-skeleton';
 import { Lightbox } from '@/features/marketplace/components/items/lightbox';
-import { PackSettings } from '@/features/marketplace/components/packs/pack-settings';
+import { PackSettings } from '@/features/marketplace/components/settings/pack-settings';
 import { useFrameHistory } from '@/features/marketplace/hooks/use-frame-history';
 import { useFrameLoading } from '@/features/marketplace/hooks/use-frame-loading';
 import { useFrameMessages } from '@/features/marketplace/hooks/use-frame-messages';
