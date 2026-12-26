@@ -10,7 +10,13 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 @custom-variant photo-open {
-  &:is(:where(.group\/photo):is([data-open='true'], :has(:focus-visible)) *) {
+  &:is(
+    :where(.group\/photo):is(
+        [data-open='true'],
+        :has(:focus-visible, [data-state='delayed-open'], [data-state='instant-open'])
+      )
+      *
+  ) {
     @slot;
   }
 
