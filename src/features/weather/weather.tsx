@@ -7,6 +7,7 @@ import { useLanguage, useT } from '@/lib/i18n';
 import { useSetting, useZoom } from '@/lib/settings';
 import { formatNumber } from '@/utils/format/format-number';
 
+import { keepLast, lastAnswer } from '@/features/weather/api/last-answers';
 import {
   convertTemperature,
   fetchWeather,
@@ -39,6 +40,8 @@ const SAMPLE: WeatherResult = {
   },
 };
 
+const isOk = ({ status }: WeatherResult) => status === 'ok';
+
 function WeatherWidget({ preview = false }: { preview?: boolean }) {
   const t = useT();
   const language = useLanguage();
@@ -57,10 +60,15 @@ function WeatherWidget({ preview = false }: { preview?: boolean }) {
   const zoom = useZoom('weather.zoom');
   const style = { zoom: zoom / 100 };
 
+  const queryKey = ['weather', location, weatherLanguage(language)];
+
   const { data = null } = useQuery({
     enabled: !preview,
-    queryKey: ['weather', location, weatherLanguage(language)],
-    queryFn: ({ signal }) => fetchWeather(location, language, signal),
+    queryKey,
+    queryFn: ({ signal }) => {
+      return keepLast(queryKey, fetchWeather(location, language, signal), isOk);
+    },
+    ...lastAnswer<WeatherResult>(queryKey),
     staleTime: 5 * 60 * 1000,
     refetchInterval: 15 * 60 * 1000,
   });
