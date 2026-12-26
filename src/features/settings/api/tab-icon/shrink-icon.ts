@@ -1,26 +1,20 @@
+import { canvasOf } from '@/utils/files/canvas';
+import { loadImage, withAddress } from '@/utils/files/load-image';
+
 const SIZES = [64, 48, 32];
 const LONGEST = 7000;
 
-export async function shrinkIcon(file: Blob) {
-  const address = URL.createObjectURL(file);
-
-  try {
-    const image = new Image();
-
-    image.src = address;
-    await image.decode();
+export function shrinkIcon(file: Blob) {
+  return withAddress(file, async (address) => {
+    const image = await loadImage(address);
 
     const width = image.naturalWidth || 1;
     const height = image.naturalHeight || 1;
 
     const icons = SIZES.map((size) => {
-      const canvas = document.createElement('canvas');
-      const context = canvas.getContext('2d')!;
+      const { canvas, context } = canvasOf({ width: size, height: size });
       const scale = size / Math.max(width, height);
 
-      canvas.width = size;
-      canvas.height = size;
-      context.imageSmoothingQuality = 'high';
       context.drawImage(
         image,
         (size - width * scale) / 2,
@@ -33,7 +27,5 @@ export async function shrinkIcon(file: Blob) {
     });
 
     return icons.find((icon) => icon.length <= LONGEST) ?? icons.at(-1)!;
-  } finally {
-    URL.revokeObjectURL(address);
-  }
+  });
 }

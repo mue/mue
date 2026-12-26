@@ -1,11 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { queryClient } from '@/lib/query';
 import { resetStorage } from '@/lib/storage/persisted';
 
-import {
-  buildPhotoPool,
-  refreshAPIPackCache,
-} from '@/features/background/api/packs/photo-pack-api';
+import { refreshAPIPackCache } from '@/features/background/api/packs/pack-cache';
+import { buildPhotoPool } from '@/features/background/api/packs/photo-pool';
 import { backgroundState } from '@/features/background/state';
 import { updateLibrary } from '@/features/marketplace/library';
 
@@ -111,4 +110,75 @@ describe('refreshAPIPackCache', () => {
     updateLibrary({ installed: [{ id: 's', name: 'S', type: 'photos' }] });
     expect(await refreshAPIPackCache('s')).toBe(false);
   });
+});
+
+describe('a pack from before packs said how to ask them', () => {
+  const photo = { url: { default: 'https://x.test/old.jpg' } };
+
+  const old = {
+    id: 'p',
+    name: 'P',
+    type: 'photos',
+    api_enabled: true,
+    direct_api: true,
+    api_endpoint: 'https://x.test/search',
+    settings_schema: [{ key: 'api_key', label: 'Key', type: 'text', secure: true }],
+  };
+
+  const latest = {
+    ...old,
+    updated_at: '2026-12-26T00:00:00.000Z',
+    requires_api_key: true,
+    photo_map: {
+      list: 'photos',
+      params: { key: '{api_key}' },
+      url: '{file}',
+      photographer: '{by}',
+    },
+  };
+
+  beforeEach(() => {
+    queryClient.clear();
+
+    updateLibrary({ installed: [old], packSettings: { p: { api_key: btoa('secret') } } });
+    backgroundState.setState({ packCache: { p: { photos: [photo], fetchedAt: 0 } } });
+  });
+
+  it('gets its new version first, and keeps its key', async () => {
+    const fetching = vi.fn((input: string | URL) => {
+      return Promise.resolve(
+        Response.json(
+          String(input).endsWith('/marketplace/item/p')
+            ? { data: latest }
+            : { photos: [{ file: 'https://x.test/new.jpg', by: 'Ada' }] },
+        ),
+      );
+    });
+
+    vi.stubGlobal('fetch', fetching);
+
+    expect(await refreshAPIPackCache('p')).toBe(true);
+    expect(String(fetching.mock.calls.at(-1)?.[0])).toBe('https://x.test/search?key=secret');
+    expect(buildPhotoPool()).toMatchObject([{ url: { default: 'https://x.test/new.jpg' } }]);
+  });
+
+  it('keeps its photos when the marketplace cannot be reached', async () => {
+    vi.stubGlobal('fetch', () => Promise.reject(new TypeError('Failed to fetch')));
+
+    expect(await refreshAPIPackCache('p')).toBe(false);
+    expect(buildPhotoPool()).toMatchObject([photo]);
+  });
+});
+
+it('does not ask a pack that needs a key without one', async () => {
+  const fetching = vi.fn();
+
+  vi.stubGlobal('fetch', fetching);
+
+  updateLibrary({
+    installed: [{ id: 'k', name: 'K', type: 'photos', api_enabled: true, requires_api_key: true }],
+  });
+
+  expect(await refreshAPIPackCache('k')).toBe(false);
+  expect(fetching).not.toHaveBeenCalled();
 });

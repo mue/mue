@@ -1,4 +1,4 @@
-import type { Photo } from '@/features/background/api/packs/photo-pack-api';
+import { addressOf, type Photo } from '@/features/background/api/packs/photo';
 
 const PHOTO_KEYS = [
   'file',
@@ -22,7 +22,6 @@ const PHOTO_KEYS = [
 
 const CREDIT_KEYS = ['photographer', 'author', 'artist', 'artist_name', 'user', 'copyright'];
 const MAX_PHOTOS = 50;
-const LOAD_TIMEOUT = 15_000;
 
 type Json = Record<string, unknown>;
 
@@ -96,8 +95,6 @@ export function holdsSecret(url: string, endpoint: string) {
   });
 }
 
-const urlOf = ({ url }: Photo) => (typeof url === 'string' ? url : (url.default ?? ''));
-
 export async function fetchCustomPhotos(endpoint: string): Promise<Photo[]> {
   let response: Response;
 
@@ -122,22 +119,6 @@ export async function fetchCustomPhotos(endpoint: string): Promise<Photo[]> {
   return photosIn(await response.json(), base)
     .slice(0, MAX_PHOTOS)
     .map((photo) => {
-      return holdsSecret(urlOf(photo), endpoint) ? { ...photo, private: true } : photo;
+      return holdsSecret(addressOf(photo), endpoint) ? { ...photo, private: true } : photo;
     });
 }
-
-const loads = (url: string) => {
-  return new Promise<boolean>((resolve) => {
-    const image = new Image();
-    const timer = setTimeout(() => resolve(false), LOAD_TIMEOUT);
-
-    const finish = (loaded: boolean) => {
-      clearTimeout(timer);
-      resolve(loaded);
-    };
-
-    image.onload = () => finish(true);
-    image.onerror = () => finish(false);
-    image.src = url;
-  });
-};

@@ -5,9 +5,8 @@ import { undoToast } from '@/lib/undo-toast';
 import { hash } from '@/utils/values/hash';
 
 import { tidyDescription } from '@/features/background/api/credit/tidy-description';
-import { sameEachTime } from '@/features/background/api/packs/photo-address';
-import type { Photo } from '@/features/background/api/packs/photo-pack-api';
-import { locationName, type Info } from '@/features/background/components/photo-info/photo-info';
+import { addressOf, withoutToken, type Photo } from '@/features/background/api/packs/photo';
+import { locationName, type PhotoInfo } from '@/features/background/api/shown/photo-info';
 import { backgroundState, shownBackground, type HiddenPhoto } from '@/features/background/state';
 import { getLibrary } from '@/features/marketplace/library';
 import { postEvent } from '@/features/stats/api/stats';
@@ -40,10 +39,10 @@ export const photoKey = ({ pun, original, url, private: secret }: Keyed) => {
 
 export const isHidden = (photo: Keyed, hidden = getSetting('background.exclude')) => {
   const { pun, original, url, category, private: secret } = photo;
-  const known = new Set(hidden.map(sameEachTime));
+  const known = new Set(hidden.map(withoutToken));
 
   return [pun, original, url, category, addressKey(original, secret), addressKey(url, secret)].some(
-    (key) => isKey(key) && known.has(sameEachTime(key)),
+    (key) => isKey(key) && known.has(withoutToken(key)),
   );
 };
 
@@ -72,7 +71,7 @@ export function showPhotosAgain(keys: string[]) {
   };
 }
 
-export function hidePhoto(info: Info) {
+export function hidePhoto(info: PhotoInfo) {
   const key = photoKey(info);
 
   if (!key) {
@@ -111,7 +110,7 @@ export function hidePhoto(info: Info) {
   };
 }
 
-export function hideWithUndo(info: Info) {
+export function hideWithUndo(info: PhotoInfo) {
   const undo = hidePhoto(info);
 
   if (undo) {
@@ -119,8 +118,6 @@ export function hideWithUndo(info: Info) {
     postEvent('feature', 'Background hidden');
   }
 }
-
-const addressOf = ({ url }: Photo) => (typeof url === 'string' ? url : url?.default);
 
 const fromPacks = (key: string): HiddenPhoto | undefined => {
   const stored = getLibrary().installed.flatMap(({ type, photos }) =>

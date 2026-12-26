@@ -1,13 +1,13 @@
 import { IconButton } from '@mue/ui/button';
 import { cn } from 'cn';
 import { Trash2Icon, XIcon } from 'lucide-react';
+import { toast } from 'sonner';
 
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Button } from '@/components/ui/button';
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
-
-import { formatBytes } from '@/features/background/media/files/image-metadata';
+import { formatBytes } from '@/utils/format/format-bytes';
 
 const NEARLY_FULL = 0.8;
 
@@ -96,13 +96,26 @@ export function SelectionToolbar({
   );
 }
 
-type Props = { count: number; used: number; quota: number; onProtect: () => void };
+type Props = { count: number; used: number; quota: number };
 
-export function CustomToolbar({ count, used, quota, onProtect }: Props) {
+export function Toolbar({ count, used, quota }: Props) {
   const t = useT();
 
   const nearlyFull = used / quota > NEARLY_FULL;
   const size = nearlyFull ? `${formatBytes(used)} / ${formatBytes(quota)}` : formatBytes(used);
+
+  const protect = async () => {
+    try {
+      toast(
+        t(
+          `background.settings.source.persistent_storage.${(await navigator.storage.persist()) ? 'granted' : 'denied'}`,
+        ),
+      );
+    } catch (error) {
+      console.error('Storage request error:', error);
+      toast(t('background.settings.source.persistent_storage.error'));
+    }
+  };
 
   return (
     <div className={bar}>
@@ -116,7 +129,7 @@ export function CustomToolbar({ count, used, quota, onProtect }: Props) {
         {nearlyFull && typeof navigator.storage?.persist === 'function' && (
           <Hint label={t('background.settings.source.persistent_storage.tooltip')}>
             <span className="flex">
-              <Button onClick={onProtect} label={t('background.settings.source.protect_images')} />
+              <Button onClick={protect} label={t('background.settings.source.protect_images')} />
             </span>
           </Hint>
         )}

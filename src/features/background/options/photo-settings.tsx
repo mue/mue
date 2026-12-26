@@ -9,27 +9,26 @@ import { WidgetAppearance } from '@/components/settings/widget-appearance';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
-import type { Info } from '@/features/background/components/photo-info/photo-info';
+import type { PhotoInfo } from '@/features/background/api/shown/photo-info';
 import {
   photoCard,
-  PhotoSummary,
-  PhotoText,
   photoZoom,
   usePhotoLayout,
   usePhotoLook,
-} from '@/features/background/components/photo-info/photo-information';
+} from '@/features/background/components/photo-info/photo-look';
+import { PhotoSummary, PhotoText } from '@/features/background/components/photo-info/photo-summary';
 import { PhotoStage } from '@/features/background/components/preview/photo-stage';
 import { shownBackground } from '@/features/background/state';
 
 function Preview() {
   const t = useT();
-  const shown = useStore(shownBackground, (state) => state.data?.photoInfo) as Info | undefined;
+  const shown = useStore(shownBackground, (state) => state.data?.photoInfo);
   const enabled = useSetting('background.photoInformation');
   const zoom = useSetting('photoInfo.zoom');
   const layout = usePhotoLayout();
   const look = usePhotoLook();
 
-  const info: Info = shown?.credit ? shown : { credit: t('app.name') };
+  const info: PhotoInfo = shown?.credit ? shown : { credit: t('app.name') };
 
   return (
     <PhotoStage>

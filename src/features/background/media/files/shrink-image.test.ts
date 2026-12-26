@@ -1,40 +1,51 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 
-import { isAnimated, sharpSize, shrinkImage } from '@/features/background/media/files/shrink-image';
+import { shrinkImage } from '@/features/background/media/files/shrink-image';
 
-const fileOf = (text: string) => new Blob([Buffer.from(text, 'latin1')]);
+const pictureOf = (type: string, megabytes = 3) => {
+  return new Blob([new Uint8Array(megabytes * 1024 * 1024)], { type });
+};
 
-const webp = (flags: string) => fileOf(`RIFF\0\0\0\0WEBPVP8X\x0a\0\0\0${flags}\0\0\0`);
-const avif = (brands: string) => fileOf(`\0\0\0\x18ftyp${brands}\0\0\0\0rest avis`);
+const bitmap = vi.fn(() => Promise.reject(new Error('drawn')));
 
-describe('animated pictures', () => {
-  it('are recognised by what is in the file', async () => {
-    expect(await isAnimated(fileOf('GIF89a'))).toBe(true);
-    expect(await isAnimated(webp('\x12'))).toBe(true);
-    expect(await isAnimated(avif('avis\0\0\0\0mif1'))).toBe(true);
-    expect(await isAnimated(avif('avif\0\0\0\0avis'))).toBe(true);
-    expect(await isAnimated(fileOf('\x89PNG\r\n..acTL..IDAT'))).toBe(true);
-  });
+const decodeAs = (animated: boolean) => {
+  vi.stubGlobal(
+    'ImageDecoder',
+    class {
+      static isTypeSupported = () => Promise.resolve(true);
 
-  it('are not mistaken for still ones', async () => {
-    expect(await isAnimated(webp('\x10'))).toBe(false);
-    expect(await isAnimated(fileOf('RIFF\0\0\0\0WEBPVP8 '))).toBe(false);
-    expect(await isAnimated(avif('avif\0\0\0\0mif1'))).toBe(false);
-    expect(await isAnimated(fileOf('\x89PNG\r\n..IDAT..acTL'))).toBe(false);
-    expect(await isAnimated(fileOf('\xff\xd8\xff\xe0 JFIF'))).toBe(false);
-  });
+      tracks = { ready: Promise.resolve(), selectedTrack: { animated } };
+      close = () => {};
+    },
+  );
+};
+
+vi.stubGlobal('createImageBitmap', bitmap);
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.stubGlobal('createImageBitmap', bitmap);
+  bitmap.mockClear();
 });
 
-it('fits photos in a 4K screen without enlarging or stretching them', () => {
-  expect(sharpSize(7680, 4320)).toEqual({ width: 3840, height: 2160 });
-  expect(sharpSize(4000, 8000)).toEqual({ width: 1920, height: 3840 });
-  expect(sharpSize(1920, 1080)).toEqual({ width: 1920, height: 1080 });
-});
+it('leaves small photos and animations untouched', async () => {
+  const small = pictureOf('image/jpeg', 1);
+  const animation = pictureOf('image/webp');
 
-it('leaves small photos and large animations untouched', async () => {
-  const small = new Blob([new Uint8Array(1024 * 1024)], { type: 'image/jpeg' });
-  const large = new Blob(['GIF89a', new Uint8Array(3 * 1024 * 1024)], { type: 'image/gif' });
-
+  decodeAs(true);
   expect(await shrinkImage(small)).toBe(small);
-  expect(await shrinkImage(large)).toBe(large);
+  expect(await shrinkImage(animation)).toBe(animation);
+  expect(bitmap).not.toHaveBeenCalled();
+});
+
+it('draws large photos again', async () => {
+  decodeAs(false);
+  await expect(shrinkImage(pictureOf('image/png'))).rejects.toThrow('drawn');
+});
+
+it('leaves what could be animated alone when the browser cannot tell', async () => {
+  const picture = pictureOf('image/png');
+
+  expect(await shrinkImage(picture)).toBe(picture);
+  await expect(shrinkImage(pictureOf('image/jpeg'))).rejects.toThrow('drawn');
 });

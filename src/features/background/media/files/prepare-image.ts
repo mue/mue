@@ -1,16 +1,5 @@
 import { isProxied } from '@/features/marketplace/api/images/image-proxy';
 
-export type PhotoInfo = {
-  hidden?: boolean;
-  offline?: boolean;
-  credit?: string;
-  colour?: string;
-  blur_hash?: string | null;
-  pun?: string;
-  private?: boolean;
-  [key: string]: unknown;
-};
-
 async function blobUrl(url: string, signal: AbortSignal) {
   try {
     const response = await fetch(url, { mode: 'cors', credentials: 'omit', signal });

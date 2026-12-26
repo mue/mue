@@ -1,42 +1,32 @@
 import { cn } from 'cn';
 import { ImagePlusIcon, Link2Icon, UploadIcon } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { toast } from 'sonner';
 import { useStore } from 'zustand';
 
 import { cardGrid, lateFade } from '@/components/classes';
-import { Group } from '@/components/settings/group';
 import { Header } from '@/components/settings/header';
-import { SwitchRow } from '@/components/settings/row';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Modal } from '@/components/ui/modal';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
-import { requestNewBackground } from '@/lib/ui';
-import { undoToast } from '@/lib/undo-toast';
 
-import {
-  addBackground,
-  type CustomBackground as Background,
-  deleteBackgrounds,
-  getAllBackgrounds,
-  updateBackgroundMetadata,
-} from '@/features/background/api/own-photos/custom-background-db';
 import { sortBackgrounds } from '@/features/background/api/own-photos/custom-order';
-import { describeImage } from '@/features/background/media/files/image-metadata';
-import { prepareUpload, sizeOf } from '@/features/background/media/files/prepare-upload';
+import { choosePhoto, useOwnPhotos } from '@/features/background/hooks/use-own-photos';
+import { sizeOf } from '@/features/background/media/files/prepare-upload';
 import { isVideo } from '@/features/background/media/files/video-check';
-import { CustomURLModal } from '@/features/background/options/own-photos/add-url-modal';
+import { AddUrlModal } from '@/features/background/options/own-photos/add-url-modal';
 import { FolderTaggingModal } from '@/features/background/options/own-photos/folder-tagging-modal';
-import { CustomBackgroundCard } from '@/features/background/options/own-photos/photo-card';
+import { PhotoCard } from '@/features/background/options/own-photos/photo-card';
 import {
-  CustomToolbar,
   SelectionToolbar,
+  Toolbar,
   UploadProgress,
 } from '@/features/background/options/own-photos/toolbar';
-import { backgroundState, shownBackground } from '@/features/background/state';
+import { VideoSettings } from '@/features/background/options/own-photos/video-settings';
+import { shownBackground } from '@/features/background/state';
 import { PackSkeletons } from '@/features/marketplace/components/packs/pack-skeletons';
 
 const accept = {
@@ -44,101 +34,20 @@ const accept = {
   'video/*': ['.mp4', '.webm', '.ogg'],
 };
 
-const fallbackLimit = 50000000;
-
 const SKELETONS = 8;
 
-export function CustomSettings() {
+export function OwnPhotos() {
   const t = useT();
   const sort = useSetting('background.customSort');
   const shownId = useStore(shownBackground, (state) => state.data?.id);
+  const { photos, loading, progress, quota, upload, addUrl, remove } = useOwnPhotos();
 
-  const [backgrounds, setBackgrounds] = useState<Background[]>([]);
   const [pending, setPending] = useState<File[]>([]);
   const [adding, setAdding] = useState(false);
-  const [loading, setLoading] = useState(true);
-  const [progress, setProgress] = useState<{ current: number; total: number } | null>(null);
   const [selected, setSelected] = useState<Set<number>>(new Set());
-  const [quota, setQuota] = useState(fallbackLimit);
 
-  useEffect(() => {
-    navigator.storage
-      ?.estimate?.()
-      .then((estimate) => setQuota(estimate.quota || fallbackLimit))
-      .catch(() => setQuota(fallbackLimit));
-  }, []);
-
-  useEffect(() => {
-    const load = async () => {
-      try {
-        const list = await getAllBackgrounds();
-
-        setBackgrounds(list);
-        setLoading(false);
-
-        const missing = list.filter((bg) => {
-          return (!bg.dimensions || (bg.file && !bg.thumbnail)) && !isVideo(bg);
-        });
-
-        for (const bg of missing) {
-          try {
-            const source = bg.file ?? bg.url;
-
-            if (source) {
-              await updateBackgroundMetadata(bg.id as number, await describeImage(source));
-            }
-          } catch (error) {
-            console.warn('Could not extract metadata for existing image:', error);
-          }
-        }
-
-        if (missing.length) {
-          setBackgrounds(await getAllBackgrounds());
-        }
-      } catch (error) {
-        console.error('Error loading backgrounds:', error);
-        toast(t('toasts.error'));
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    load();
-  }, [t]);
-
-  const upload = async (files: File[], folder = '') => {
-    setProgress({ current: 0, total: files.length });
-    const failed: string[] = [];
-    let added: number | null = null;
-    let list = backgrounds;
-
-    for (const [index, file] of files.entries()) {
-      try {
-        added = await addBackground(await prepareUpload(file, folder, list, quota));
-        list = await getAllBackgrounds();
-
-        setBackgrounds(list);
-        setProgress({ current: index + 1, total: files.length });
-      } catch (error) {
-        if ((error as Error).message === 'no_storage') {
-          toast(t('toasts.no_storage'));
-          break;
-        }
-
-        failed.push(file.name);
-      }
-    }
-
-    if (failed.length > 0) {
-      toast(t('toasts.images_failed', { names: failed.join(', ') }));
-    }
-
-    setProgress(null);
-
-    if (added !== null) {
-      showBackground(added);
-    }
-  };
+  const sorted = sortBackgrounds(photos, sort);
+  const empty = !loading && !progress && photos.length === 0;
 
   const receive = async (files: File[]) => {
     if (files.length > 1) {
@@ -148,74 +57,10 @@ export function CustomSettings() {
     }
   };
 
-  const addURL = async (url: string) => {
-    setAdding(false);
-
-    const description = await describeImage(url).catch(() => null);
-    const name = decodeURIComponent(new URL(url).pathname.split('/').pop() || '') || url;
-
-    await change(async () => {
-      const id = await addBackground({
-        url,
-        name,
-        uploadDate: Date.now(),
-        fileSize: null,
-        folder: '',
-        ...description,
-      });
-
-      showBackground(id);
-    });
-  };
-
-  const showBackground = (id: number) => {
-    backgroundState.setState({ next: id });
-    requestNewBackground();
-  };
-
-  const choose = (id: number) => {
-    if (id !== shownId) {
-      backgroundState.setState({ favourite: null });
-      showBackground(id);
-    }
-  };
-
-  const remove = async (ids: number[]) => {
-    const shown = shownBackground.getState().data?.id;
-    const removed = backgrounds.filter(({ id }) => ids.includes(id as number));
-
-    const { favourite } = backgroundState.getState();
-
-    await deleteBackgrounds(ids);
-
-    if (favourite?.image !== undefined && ids.includes(favourite.image)) {
-      backgroundState.setState({ favourite: null });
-    }
-
-    if (shown !== undefined && ids.includes(shown)) {
-      requestNewBackground();
-    }
-
-    undoToast(t('toasts.images_removed', { count: ids.length }), () => {
-      void change(() => Promise.all(removed.map(addBackground)));
-    });
-  };
-
-  const change = async (action: () => Promise<unknown>) => {
-    try {
-      await action();
-      setBackgrounds(await getAllBackgrounds());
-    } catch (error) {
-      console.error('Error changing backgrounds:', error);
-      toast(t('toasts.error'));
-    }
-  };
-
-  const removeSelected = () => {
-    return change(async () => {
-      await remove([...selected]);
+  const removeSelected = async () => {
+    if (await remove([...selected])) {
       setSelected(new Set());
-    });
+    }
   };
 
   const toggle = (id: number) => {
@@ -230,20 +75,7 @@ export function CustomSettings() {
     setSelected(next);
   };
 
-  const selectAll = () => setSelected(new Set(backgrounds.map((bg) => bg.id as number)));
-
-  const protect = async () => {
-    try {
-      toast(
-        t(
-          `background.settings.source.persistent_storage.${(await navigator.storage.persist()) ? 'granted' : 'denied'}`,
-        ),
-      );
-    } catch (error) {
-      console.error('Storage request error:', error);
-      toast(t('background.settings.source.persistent_storage.error'));
-    }
-  };
+  const selectAll = () => setSelected(new Set(photos.map((bg) => bg.id as number)));
 
   const {
     getRootProps,
@@ -259,10 +91,6 @@ export function CustomSettings() {
     onDropRejected: (rejected) =>
       toast(t('toasts.images_failed', { names: rejected.map(({ file }) => file.name).join(', ') })),
   });
-
-  const sorted = sortBackgrounds(backgrounds, sort);
-  const hasVideo = backgrounds.some(isVideo);
-  const empty = !loading && !progress && backgrounds.length === 0;
 
   const addButtons = (
     <>
@@ -291,7 +119,7 @@ export function CustomSettings() {
     if (selected.size > 0) {
       return (
         <SelectionToolbar
-          count={backgrounds.length}
+          count={photos.length}
           selected={selected.size}
           onRemove={removeSelected}
           onSelectAll={selectAll}
@@ -301,14 +129,7 @@ export function CustomSettings() {
     }
 
     return (
-      sorted.length > 0 && (
-        <CustomToolbar
-          count={backgrounds.length}
-          used={sizeOf(backgrounds)}
-          quota={quota}
-          onProtect={protect}
-        />
-      )
+      sorted.length > 0 && <Toolbar count={photos.length} used={sizeOf(photos)} quota={quota} />
     );
   };
 
@@ -341,15 +162,15 @@ export function CustomSettings() {
           const id = bg.id as number;
 
           return (
-            <CustomBackgroundCard
+            <PhotoCard
               key={id}
               bg={bg}
               shown={id === shownId}
               selected={selected.has(id)}
               selecting={selected.size > 0}
-              onShow={() => choose(id)}
+              onShow={() => choosePhoto(id)}
               onToggle={() => toggle(id)}
-              onRemove={() => void change(() => remove([id]))}
+              onRemove={() => void remove([id])}
             />
           );
         })}
@@ -384,19 +205,7 @@ export function CustomSettings() {
         )}
       </div>
 
-      {hasVideo && (
-        <Group>
-          <SwitchRow
-            name="background.videoLoop"
-            title={t('background.settings.source.loop_video')}
-          />
-
-          <SwitchRow
-            name="background.videoMute"
-            title={t('background.settings.source.mute_video')}
-          />
-        </Group>
-      )}
+      {photos.some(isVideo) && <VideoSettings />}
 
       <Modal
         open={pending.length > 0}
@@ -420,7 +229,13 @@ export function CustomSettings() {
         onClose={() => setAdding(false)}
         title={t('background.settings.source.add_url')}
       >
-        <CustomURLModal onAdd={addURL} onCancel={() => setAdding(false)} />
+        <AddUrlModal
+          onAdd={(url) => {
+            setAdding(false);
+            void addUrl(url);
+          }}
+          onCancel={() => setAdding(false)}
+        />
       </Modal>
     </>
   );

@@ -7,7 +7,7 @@ export type SettingsField = {
   default?: unknown;
   placeholder?: string;
   help_text?: string;
-  options?: { value: string; label: string }[];
+  options?: { value: string; label: string; sends?: string }[];
   dynamic?: boolean;
   options_source?: string;
   min?: number;
@@ -18,10 +18,15 @@ export type SettingsField = {
 export type PhotoMap = {
   list: string;
   take?: number;
+  params?: Record<string, string>;
+  headers?: Record<string, string>;
+  pages?: number;
   url: string;
   photographer: string;
+  photographer_page?: string;
   description?: string;
   photo_page?: string;
+  colour?: string;
 };
 
 export type MarketplaceItem = {

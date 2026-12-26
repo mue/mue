@@ -9,7 +9,7 @@ import { ModalHeader } from '@/components/ui/modal-header';
 import { useT } from '@/lib/i18n';
 import { times } from '@/utils/values/times';
 
-import { renewAPIPack } from '@/features/background/api/packs/photo-pack-api';
+import { renewAPIPack } from '@/features/background/api/packs/pack-cache';
 import videoCheck from '@/features/background/media/files/video-check';
 import { getProxiedImageUrl } from '@/features/marketplace/api/images/image-proxy';
 import { smallImage } from '@/features/marketplace/api/images/small-image';

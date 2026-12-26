@@ -3,8 +3,8 @@ import { createStore } from 'zustand/vanilla';
 import type { getSetting } from '@/lib/settings';
 import { createPersistedStore } from '@/lib/storage/persisted';
 
-import type { Photo } from '@/features/background/api/packs/photo-pack-api';
-import type { PhotoInfo } from '@/features/background/media/look/transition';
+import type { Photo } from '@/features/background/api/packs/photo';
+import type { PhotoInfo } from '@/features/background/api/shown/photo-info';
 
 export type BackgroundData = {
   id?: number;

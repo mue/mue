@@ -9,10 +9,10 @@ import { useEffect, useState } from 'react';
 import { card } from '@/components/classes';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useT } from '@/lib/i18n';
+import { formatBytes } from '@/utils/format/format-bytes';
 
 import type { CustomBackground as Background } from '@/features/background/api/own-photos/custom-background-db';
 import { generateBlurHashDataUrl } from '@/features/background/media/files/blur-hash';
-import { formatBytes } from '@/features/background/media/files/image-metadata';
 import { isVideo } from '@/features/background/media/files/video-check';
 
 type Props = {
@@ -43,15 +43,7 @@ function usePicture(source: Blob | string | null | undefined) {
   return address;
 }
 
-export function CustomBackgroundCard({
-  bg,
-  shown,
-  selected,
-  selecting,
-  onShow,
-  onToggle,
-  onRemove,
-}: Props) {
+export function PhotoCard({ bg, shown, selected, selecting, onShow, onToggle, onRemove }: Props) {
   const t = useT();
 
   const [failed, setFailed] = useState(false);

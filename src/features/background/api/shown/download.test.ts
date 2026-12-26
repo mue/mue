@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 import { resetStorage } from '@/lib/storage/persisted';
 
-import { download } from '@/features/background/components/photo-info/photo-actions';
+import { download } from '@/features/background/api/shown/download';
 
 const address = 'https://i.imgur.com/a.png';
 

@@ -1,9 +1,5 @@
 import type { CustomBackground as Background } from '@/features/background/api/own-photos/custom-background-db';
-import {
-  describeImage,
-  describeVideo,
-  getFileName,
-} from '@/features/background/media/files/image-metadata';
+import { describeImage, describeVideo } from '@/features/background/media/files/image-metadata';
 import { shrinkImage } from '@/features/background/media/files/shrink-image';
 import videoCheck from '@/features/background/media/files/video-check';
 
@@ -18,7 +14,7 @@ export async function prepareUpload(
   quota: number,
 ): Promise<Background> {
   const stored = sizeOf(backgrounds);
-  const name = getFileName(upload, backgrounds.length);
+  const name = upload.name || `Image ${backgrounds.length + 1}`;
 
   if (stored / quota > 0.9) {
     await navigator.storage?.persist?.().catch(() => false);

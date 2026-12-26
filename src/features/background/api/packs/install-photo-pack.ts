@@ -1,7 +1,7 @@
 import { getSetting, setSetting } from '@/lib/settings';
 import { requestNewBackground } from '@/lib/ui';
 
-import { forgetAPIPack, refreshAPIPackCache } from '@/features/background/api/packs/photo-pack-api';
+import { forgetAPIPack, refreshAPIPackCache } from '@/features/background/api/packs/pack-cache';
 import { backgroundState } from '@/features/background/state';
 import type { PackHandler } from '@/features/marketplace/api/install/types';
 import { getLibrary, packId, updateLibrary } from '@/features/marketplace/library';

@@ -11,7 +11,7 @@ import {
   photoKey,
   showPhotosAgain,
 } from '@/features/background/api/shown/hidden-photos';
-import { linkTo, type Info } from '@/features/background/components/photo-info/photo-info';
+import { linkTo, type PhotoInfo } from '@/features/background/api/shown/photo-info';
 import { backgroundState, shownBackground } from '@/features/background/state';
 import { install } from '@/features/marketplace/api/install/install';
 
@@ -26,7 +26,7 @@ const show = async () => {
   const data = await loadBackground();
 
   shownBackground.setState({ data });
-  return data!.photoInfo as Info;
+  return data!.photoInfo as PhotoInfo;
 };
 
 const other = (name: unknown) => (name === 'Agra' ? 'Whitby' : 'Agra');
@@ -109,7 +109,7 @@ describe('a photo whose address holds a key', () => {
     setSetting('app.imageProxy', true);
 
     const data = await loadBackground();
-    const info = data!.photoInfo as Info;
+    const info = data!.photoInfo as PhotoInfo;
 
     expect(data!.url).toBe(address);
     expect(linkTo(info)).toBeUndefined();

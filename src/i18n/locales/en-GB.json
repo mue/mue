@@ -212,7 +212,9 @@
         "title": "Source",
         "unnamed": "Unnamed",
         "upload": "Upload",
-        "uploading": "Uploading {current} of {total}..."
+        "uploading": "Uploading {current} of {total}...",
+        "video_speed": "Video speed",
+        "video_volume": "Video volume"
       },
       "texture": {
         "amount": "Strength",

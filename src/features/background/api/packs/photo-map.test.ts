@@ -3,16 +3,16 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { resetStorage } from '@/lib/storage/persisted';
 
 import {
-  buildPhotoPool,
   refreshAPIPackCache,
   refreshStaleAPIPacks,
-} from '@/features/background/api/packs/photo-pack-api';
+} from '@/features/background/api/packs/pack-cache';
+import { buildPhotoPool } from '@/features/background/api/packs/photo-pool';
 import { backgroundState } from '@/features/background/state';
 import { updateLibrary } from '@/features/marketplace/library';
 import type { PhotoMap } from '@/features/marketplace/types';
 
 const respond = (body: string, type: string) => {
-  const fetching = vi.fn((_url: URL) => {
+  const fetching = vi.fn((_url: URL, _options?: RequestInit) => {
     return Promise.resolve(new Response(body, { headers: { 'content-type': type } }));
   });
 
@@ -32,6 +32,12 @@ const add = (photo_map: PhotoMap, api_endpoint: string, settings = {}) => {
         photo_map,
         settings_schema: [
           { key: 'width', label: 'Width', type: 'dropdown' },
+          {
+            key: 'license',
+            label: 'Licence',
+            type: 'dropdown',
+            options: [{ value: 'cc_by', label: 'CC BY', sends: '4' }],
+          },
           { key: 'api_key', label: 'Key', type: 'text', secure: true },
         ],
       },
@@ -44,6 +50,7 @@ beforeEach(resetStorage);
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
   vi.useRealTimers();
 });
 
@@ -120,6 +127,66 @@ describe('a pack that says where its photos are', () => {
     expect(buildPhotoPool()).toMatchObject([
       { url: { default: 'https://x.test/new.jpg' }, photographer: 'NASA & ESA' },
     ]);
+  });
+
+  it('sends settings under the names and in the place the pack says', async () => {
+    add(
+      {
+        list: 'photos',
+        params: { q: '{width} wide', licence: '{license}', empty: '{missing}', type: 'photo' },
+        headers: { Authorization: '{api_key}' },
+        url: '{file}',
+        photographer: '{user}',
+        photographer_page: 'https://x.test/{user}/',
+        colour: '{colour}',
+      },
+      'https://x.test/api',
+      { width: '1920', license: 'cc_by', api_key: btoa('secret') },
+    );
+
+    const fetching = respond(
+      JSON.stringify({
+        photos: [
+          { file: 'https://x.test/1.jpg', user: 'ada', colour: '#aabbcc' },
+          { file: 'https://x.test/2.jpg', user: 'ada', colour: 'url(https://y.test)' },
+        ],
+      }),
+      'application/json',
+    );
+
+    await refreshAPIPackCache('day');
+
+    const [address, options] = fetching.mock.calls[0]!;
+
+    expect(String(address)).toBe('https://x.test/api?q=1920+wide&licence=4&type=photo');
+    expect(options?.headers).toEqual({ Authorization: 'secret' });
+
+    expect(buildPhotoPool()).toMatchObject([
+      { photographer_page: 'https://x.test/ada/', colour: '#aabbcc' },
+      { photographer_page: 'https://x.test/ada/' },
+    ]);
+
+    expect(buildPhotoPool()[1]?.colour).toBeUndefined();
+  });
+
+  it('chooses a page, and takes the first one when that is empty', async () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0.99);
+
+    add(
+      { list: 'data', params: { page: '{page}' }, pages: 5, url: '{file}', photographer: 'Me' },
+      'https://x.test/',
+    );
+
+    const fetching = vi.fn((url: URL) => {
+      const data = url.searchParams.get('page') === '1' ? [{ file: 'https://x.test/1.jpg' }] : [];
+
+      return Promise.resolve(Response.json({ data }));
+    });
+
+    vi.stubGlobal('fetch', fetching);
+
+    expect(await refreshAPIPackCache('day')).toBe(true);
+    expect(fetching.mock.calls.map(([url]) => url.searchParams.get('page'))).toEqual(['5', '1']);
   });
 
   it('asks again only once its photo is old', async () => {
