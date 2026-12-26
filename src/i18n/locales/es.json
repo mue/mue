@@ -473,7 +473,7 @@
     "no_storage": "No hay espacio suficiente",
     "notes_copied": "Notas copiadas",
     "quote_copied": "Cita copiada",
-    "uninstalled": "Desinstalado correctamente"
+    "uninstalled": "{name} eliminado"
   },
   "todo": {
     "settings": {
