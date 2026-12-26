@@ -11,8 +11,8 @@ import {
 import { legacySettings } from '@/lib/settings/upgrades/legacy/legacy';
 import { resetStorage } from '@/lib/storage/persisted';
 
-import { cleanSetup, completeSettings } from '@/features/setups/api/read/clean';
 import { setupDefinitions } from '@/features/setups/api/format/definitions';
+import { cleanSetup, completeSettings } from '@/features/setups/api/read/clean';
 
 beforeEach(() => resetStorage());
 

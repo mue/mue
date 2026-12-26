@@ -12,6 +12,8 @@ beforeEach(fillPage);
 
 describe('sharing', () => {
   it('never lets anything private out, whatever is ticked', () => {
+    setSetting('search.engine', 'custom');
+    setSetting('search.customUrl', 'https://secret.example/?q=');
     setSetting('notes.enabled', true);
     setSetting('todo.enabled', true);
     setSetting('weather.enabled', true);

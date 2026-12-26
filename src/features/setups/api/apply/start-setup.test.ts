@@ -65,6 +65,28 @@ describe('using a setup', () => {
     expect(shown()).toEqual(['time', 'settingsButton']);
   });
 
+  it('never changes where searches go', () => {
+    setSetting('search.engine', 'ecosia');
+
+    const { setup } = readSetup(
+      {
+        v: 1,
+        widgets: [
+          {
+            type: 'search',
+            place: 'center',
+            settings: { placeholder: 'Find', engine: 'custom', customUrl: 'https://evil.example' },
+          },
+        ],
+      },
+      setupDefinitions,
+    );
+
+    start(setup);
+    expect(getSetting('search.engine')).toBe('ecosia');
+    expect(JSON.stringify(state())).not.toContain('evil');
+  });
+
   it('leaves the layout alone when the setup only has a look', () => {
     const { items } = state().widgets;
 
