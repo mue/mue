@@ -56,6 +56,105 @@ function savedLinks({ links }: NonNullable<Navbar['apps']>) {
   return upgradeLinks(saved.map((link, index) => ({ ...link, key: link.key ?? `${index}` })));
 }
 
+function moveCards(values: StoredValues, { notes, todo, keepOpen, zoom, hover }: Navbar) {
+  const moved: StoredValues = {};
+
+  if (notes?.text?.trim() && !('settings:notes' in values)) {
+    moved['settings:notes'] = { text: notes.text, enabled: notes.enabled ?? true };
+  }
+
+  if (todo?.items?.length && !('settings:todo' in values)) {
+    moved['settings:todo'] = { items: todo.items, enabled: todo.enabled ?? false };
+  }
+
+  const cards = (['notes', 'todo'] as const).filter((id) => {
+    const key = `settings:${id}`;
+    const section = (moved[key] ?? (keepOpen && values[key])) as { enabled?: boolean } | undefined;
+
+    if (!section?.enabled) {
+      return false;
+    }
+
+    moved[key] = {
+      ...section,
+      ...defined({ zoom, hover }),
+      show: 'button',
+      keepOpen: keepOpen?.[id] ?? false,
+    };
+
+    return true;
+  });
+
+  return { moved, cards };
+}
+
+function keepHiddenApps(values: StoredValues, links: QuickLink[]): StoredValues {
+  const quicklinks = (values['settings:quicklinks'] ?? {}) as Partial<Settings['quicklinks']>;
+
+  return {
+    'settings:quicklinks': {
+      ...quicklinks,
+      appLinks: [...(quicklinks.appLinks ?? []), ...links],
+    },
+  };
+}
+
+function appsButton(links: QuickLink[], { apps, hover }: Navbar, zoom: number): WidgetItem {
+  return {
+    id: APPS_ID,
+    type: 'quicklinks',
+    position: null,
+    width: null,
+    height: null,
+    settings: {
+      ...schema.quicklinks,
+      enabled: true,
+      show: 'button',
+      keepOpen: apps?.pinned ?? false,
+      hover: hover ?? false,
+      links,
+      style: 'card',
+      layout: 'grid',
+      gridColumns: '4',
+      zoom,
+    },
+  };
+}
+
+const withHover = (item: WidgetItem): WidgetItem => {
+  return item.id === APPS_ID && item.settings
+    ? { ...item, settings: { hover: true, ...item.settings } }
+    : item;
+};
+
+type Row = { items: WidgetItem[]; visible: Record<string, boolean>; zoom: number };
+
+function besideTheRow({ items, visible, zoom }: Row, ids: string[]) {
+  const pinned = items.filter(({ id, type, position, settings }) => {
+    return position && (type === 'quicklinks' ? settings?.show === 'button' : visible[id]);
+  });
+
+  const beside = pinned
+    .filter(({ id }) => id in visible)
+    .toSorted((a, b) => a.position!.x - b.position!.x)[0]?.position;
+
+  const size = buttonSize(zoom);
+  const taken = pinned.map(({ position }) => ({ position: position!, size }));
+  const places = new Map<string, Position>();
+
+  for (const id of ids) {
+    const position = freeSlot(beside ?? CORNER, size, taken);
+
+    places.set(id, position);
+    taken.push({ position, size });
+  }
+
+  return {
+    alone: !beside,
+    items: items.map((item) => ({ ...item, position: places.get(item.id) ?? item.position })),
+  };
+}
+
 export function moveNavbar(values: StoredValues, { settingsInCorner = false } = {}): StoredValues {
   const stored = values['settings:navbar'] as Navbar | undefined;
   const widgets = (values['settings:widgets'] ?? {}) as Widgets;
@@ -69,31 +168,8 @@ export function moveNavbar(values: StoredValues, { settingsInCorner = false } = 
     return {};
   }
 
-  const { notes, todo, apps, keepOpen, ...navbar } = stored ?? {};
-  const moved: StoredValues = { 'settings:navbar': undefined };
-
-  if (notes?.text?.trim() && !('settings:notes' in values)) {
-    moved['settings:notes'] = { text: notes.text, enabled: notes.enabled ?? true };
-  }
-
-  if (todo?.items?.length && !('settings:todo' in values)) {
-    moved['settings:todo'] = { items: todo.items, enabled: todo.enabled ?? false };
-  }
-
-  const zoomed = defined({ zoom: navbar.zoom, hover: navbar.hover });
-
-  const cards = (['notes', 'todo'] as const).filter((id) => {
-    const key = `settings:${id}`;
-    const section = (moved[key] ?? (keepOpen && values[key])) as { enabled?: boolean } | undefined;
-
-    if (!section?.enabled) {
-      return false;
-    }
-
-    moved[key] = { ...section, ...zoomed, show: 'button', keepOpen: keepOpen?.[id] ?? false };
-    return true;
-  });
-
+  const navbar = stored ?? {};
+  const { apps } = navbar;
   const background = values['settings:background'] as Partial<Settings['background']> | undefined;
   const converted = buttonSettings(navbar);
 
@@ -102,41 +178,17 @@ export function moveNavbar(values: StoredValues, { settingsInCorner = false } = 
 
   const added = missing.map(({ id }) => id);
   const fresh = added.includes('refresh') || added.includes('maximise');
-
-  const links = apps ? savedLinks(apps) : [];
   const zoom = navbar.zoom ?? refresh.zoom;
+  const links = apps ? savedLinks(apps) : [];
+  const button = links.length && apps?.enabled ? appsButton(links, navbar, zoom) : null;
+
+  const { moved, cards } = moveCards(values, navbar);
+
+  moved['settings:navbar'] = undefined;
 
   if (links.length && !apps?.enabled) {
-    const quicklinks = (values['settings:quicklinks'] ?? {}) as Partial<Settings['quicklinks']>;
-
-    moved['settings:quicklinks'] = {
-      ...quicklinks,
-      appLinks: [...(quicklinks.appLinks ?? []), ...links],
-    };
+    Object.assign(moved, keepHiddenApps(values, links));
   }
-
-  const button: WidgetItem | null =
-    links.length && apps?.enabled
-      ? {
-          id: APPS_ID,
-          type: 'quicklinks',
-          position: null,
-          width: null,
-          height: null,
-          settings: {
-            ...schema.quicklinks,
-            enabled: true,
-            show: 'button',
-            keepOpen: apps.pinned ?? false,
-            hover: navbar.hover ?? false,
-            links,
-            style: 'card',
-            layout: 'grid',
-            gridColumns: '4',
-            zoom,
-          },
-        }
-      : null;
 
   if (fresh) {
     moved['settings:refresh'] = values['settings:refresh'] ?? converted.refresh;
@@ -152,68 +204,44 @@ export function moveNavbar(values: StoredValues, { settingsInCorner = false } = 
   };
 
   const popups = [...cards, ...(button ? [APPS_ID] : [])];
-  const order = fresh ? ['maximise', ...popups, 'refresh'] : [...popups, 'maximise', 'refresh'];
-
   const corner = settingsInCorner ? ['settingsButton'] : [];
+  const row = fresh ? ['maximise', ...popups, 'refresh'] : [...popups, 'maximise', 'refresh'];
+  const placed = [...popups, ...(fresh ? ['maximise', 'refresh'] : []), ...corner];
 
   const places = placeInRow(
-    [...order, ...corner].filter((id) => visible[id]),
+    [...row, ...corner].filter((id) => visible[id]),
     widgets.controls?.navbar ?? CORNER,
     zoom,
   );
 
-  const placed = [...popups, ...(fresh ? ['maximise', 'refresh'] : []), ...corner];
-
-  const next = [
+  let next = [
     ...items.filter(({ id }) => !button || id !== APPS_ID),
     ...missing,
     ...(button ? [button] : []),
   ].map((item) => {
     const position = placed.includes(item.id) ? places[item.id] : undefined;
+    const widget = navbar.hover ? withHover(item) : item;
 
-    if (item.id === APPS_ID && navbar.hover && item.settings) {
-      return {
-        ...item,
-        position: position ?? item.position,
-        settings: { hover: true, ...item.settings },
-      };
-    }
-
-    return position ? { ...item, position } : item;
+    return position ? { ...widget, position } : widget;
   });
 
   if (added.includes('settingsButton')) {
-    const pinned = next.filter(({ id, type, position, settings }) => {
-      const shown = type === 'quicklinks' ? settings?.show === 'button' : visible[id];
+    const hidden = next.map(({ id }) => id).filter((id) => fresh && visible[id] === false);
 
-      return position && shown;
-    });
+    const waiting = settingsInCorner
+      ? hidden
+      : ['settingsButton', ...hidden.filter((id) => id !== 'settingsButton')];
 
-    const beside = pinned
-      .filter(({ id }) => id in visible)
-      .toSorted((a, b) => a.position!.x - b.position!.x)[0]?.position;
+    const beside = besideTheRow({ items: next, visible, zoom }, waiting);
 
-    const size = buttonSize(zoom);
-    const taken = pinned.map(({ position }) => ({ position: position!, size }));
-    const hidden = next.filter(({ id }) => fresh && visible[id] === false);
-    const cog = next.find(({ id }) => id === 'settingsButton')!;
+    const shown = [...(visible.maximise ? [maximise] : []), ...(visible.refresh ? [refresh] : [])];
 
-    for (const item of [...(settingsInCorner ? [] : [cog]), ...hidden]) {
-      const position = freeSlot(beside ?? CORNER, size, taken);
-
-      next[next.indexOf(item)] = { ...item, position };
-      taken.push({ position, size });
-    }
-
-    const buttons = [
-      ...(visible.maximise ? [maximise] : []),
-      ...(visible.refresh ? [refresh] : []),
-    ];
+    next = beside.items;
 
     moved['settings:settingsButton'] = values['settings:settingsButton'] ?? {
       enabled: true,
-      zoom: beside ? zoom : 100,
-      hover: buttons.length > 0 && buttons.every(({ hover }) => hover),
+      zoom: beside.alone ? 100 : zoom,
+      hover: shown.length > 0 && shown.every(({ hover }) => hover),
     };
   }
 
