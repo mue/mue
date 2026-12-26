@@ -1,7 +1,7 @@
 import { cn } from 'cn';
 import { useState, type ComponentProps } from 'react';
 
-export function SmoothImage({ className, onLoad, ...props }: ComponentProps<'img'>) {
+export function SmoothImage({ className, onLoad, alt = '', ...props }: ComponentProps<'img'>) {
   const [loaded, setLoaded] = useState(false);
 
   const showWhenReady = (image: HTMLImageElement | null) => {
@@ -13,6 +13,7 @@ export function SmoothImage({ className, onLoad, ...props }: ComponentProps<'img
   return (
     <img
       {...props}
+      alt={alt}
       ref={showWhenReady}
       data-glide
       onLoad={(event) => {

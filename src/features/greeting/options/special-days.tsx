@@ -1,7 +1,7 @@
 import { IconButton } from '@mue/ui/button';
 import { cn } from 'cn';
 import { PlusIcon, Trash2Icon } from 'lucide-react';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 
 import { field } from '@/components/classes';
@@ -40,6 +40,8 @@ function Birthday() {
   const enabled = useSetting('greeting.birthday.enabled');
   const saved = useSetting('greeting.birthday.date');
 
+  const [today] = useState(() => inputDate(new Date().toString()));
+
   const date = t('greeting.settings.birthday.date');
 
   const save = (value: string) => {
@@ -58,7 +60,7 @@ function Birthday() {
               type="date"
               aria-label={date}
               defaultValue={inputDate(saved)}
-              max={inputDate(new Date().toString())}
+              max={today}
               onBlur={(event) => save(event.target.value)}
               className={cn(field, 'w-[160px]')}
             />

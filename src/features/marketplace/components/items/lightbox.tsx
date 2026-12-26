@@ -31,7 +31,7 @@ function Photo({ url }: { url: string }) {
         onLoad={() => setLoaded(true)}
         onError={() => setLoaded(true)}
         className={cn(
-          'max-h-full max-w-full rounded-[12px] object-contain transition-opacity duration-300 ease-out',
+          'relative max-h-full max-w-full rounded-[12px] object-contain transition-opacity duration-300 ease-out',
           !loaded && 'opacity-0',
         )}
         draggable={false}
@@ -63,10 +63,15 @@ export function Lightbox({ img, onClose }: Props) {
       className="rounded-none shadow-none ring-0"
       overlayClassName="bg-black/85"
     >
-      <div
-        onClick={(event) => event.target === event.currentTarget && onClose()}
-        className="box-border flex h-screen w-screen items-center justify-center p-16"
-      >
+      <div className="relative box-border flex h-screen w-screen items-center justify-center p-16">
+        <button
+          type="button"
+          aria-hidden
+          tabIndex={-1}
+          onClick={onClose}
+          className="absolute inset-0 cursor-default border-0 bg-transparent"
+        />
+
         {shown && <Photo key={shown} url={shown} />}
       </div>
 

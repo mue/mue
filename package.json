@@ -78,7 +78,7 @@
     "test:e2e:ui": "playwright test --ui",
     "translations": "bun scripts/translations.ts",
     "build": "bun run build:web && bun run build:ext",
-    "lint": "oxlint",
+    "lint": "oxlint --deny-warnings",
     "lint:fix": "oxlint --fix",
     "postinstall": "wxt prepare",
     "dev:firefox": "wxt -b firefox",
