@@ -1,0 +1,1735 @@
+{
+  "app": {
+    "author": "",
+    "critical_error": {
+      "copied": "",
+      "copy": "",
+      "leave_setup": "",
+      "message": "",
+      "reload": "",
+      "report": "",
+      "report_failed": "",
+      "save": "",
+      "saved": "",
+      "sent": "",
+      "support_discord": "",
+      "title": ""
+    },
+    "extension_description": "",
+    "loading": "",
+    "name": "",
+    "tab_error": {
+      "message": "",
+      "refresh": "",
+      "report": "",
+      "sent": "",
+      "title": ""
+    },
+    "tab_name": "",
+    "tabs": {
+      "discover": "",
+      "library": "",
+      "settings": ""
+    }
+  },
+  "background": {
+    "settings": {
+      "colour": {
+        "add": "",
+        "angle": "",
+        "colour": "",
+        "colours": "",
+        "number": "",
+        "position": "",
+        "remove": "",
+        "reverse": "",
+        "type": {
+          "options": {
+            "linear": "",
+            "radial": "",
+            "solid": ""
+          },
+          "title": ""
+        }
+      },
+      "custom_order": {
+        "options": {
+          "random": "",
+          "sorted": ""
+        },
+        "title": ""
+      },
+      "display": {
+        "title": ""
+      },
+      "effects": {
+        "blur": "",
+        "brightness": "",
+        "filters": {
+          "amount": "",
+          "options": {
+            "contrast": "",
+            "grayscale": "",
+            "invert": "",
+            "none": "",
+            "saturate": "",
+            "sepia": ""
+          },
+          "title": ""
+        },
+        "title": ""
+      },
+      "fit": {
+        "options": {
+          "fill": "",
+          "fit": ""
+        },
+        "title": ""
+      },
+      "frequency": {
+        "title": ""
+      },
+      "hidden": {
+        "categories": {
+          "description": "",
+          "title": ""
+        },
+        "category": "",
+        "count": "",
+        "empty": {
+          "description": "",
+          "title": ""
+        },
+        "no_details": "",
+        "show_again": "",
+        "show_all": "",
+        "shown": "",
+        "title": "",
+        "unnamed": ""
+      },
+      "installed_packs": "",
+      "map_crosshair": "",
+      "match": {
+        "all_images": "",
+        "all_packs": "",
+        "options": {
+          "none": "",
+          "theme": "",
+          "time": ""
+        },
+        "slots": {
+          "afternoon": "",
+          "dark": "",
+          "evening": "",
+          "light": "",
+          "morning": "",
+          "night": ""
+        },
+        "title": ""
+      },
+      "moving": {
+        "speed": {
+          "options": {
+            "fast": "",
+            "medium": "",
+            "slow": ""
+          },
+          "title": ""
+        },
+        "title": ""
+      },
+      "no_packs": {
+        "description": "",
+        "title": ""
+      },
+      "photo": {
+        "heading": "",
+        "layout": {
+          "options": {
+            "card": "",
+            "compact": "",
+            "text": ""
+          },
+          "title": ""
+        },
+        "show": "",
+        "title": ""
+      },
+      "photo_pack": {
+        "incomplete": "",
+        "refresh": "",
+        "refresh_photos": ""
+      },
+      "show_another": "",
+      "show_map": "",
+      "source": {
+        "add_url": "",
+        "custom": {
+          "empty": "",
+          "manage": "",
+          "title": ""
+        },
+        "deselect_all": "",
+        "drop_to_upload": "",
+        "image_count": "",
+        "image_url": "",
+        "loop_video": "",
+        "mute_video": "",
+        "no_packs_on": "",
+        "pack_count": "",
+        "persistent_storage": {
+          "denied": "",
+          "error": "",
+          "granted": "",
+          "tooltip": ""
+        },
+        "photo_count": "",
+        "protect_images": "",
+        "select_all": "",
+        "select_image": "",
+        "selected": "",
+        "sort": {
+          "options": {
+            "date_newest": "",
+            "date_oldest": "",
+            "name_asc": "",
+            "name_desc": "",
+            "size_large": "",
+            "size_small": ""
+          }
+        },
+        "tag": {
+          "description": "",
+          "folder_name": "",
+          "folder_placeholder": "",
+          "title": ""
+        },
+        "title": "",
+        "unnamed": "",
+        "upload": "",
+        "uploading": ""
+      },
+      "texture": {
+        "amount": "",
+        "options": {
+          "dots": "",
+          "grain": "",
+          "grid": "",
+          "lines": "",
+          "none": "",
+          "vignette": ""
+        },
+        "size": "",
+        "title": ""
+      },
+      "title": "",
+      "transition": "",
+      "type": {
+        "options": {
+          "custom_colour": "",
+          "custom_image": "",
+          "photo_pack": "",
+          "random_colour": "",
+          "random_gradient": ""
+        },
+        "title": ""
+      }
+    },
+    "widget": {
+      "camera": "",
+      "category": "",
+      "credit": "",
+      "download": "",
+      "downloads": "",
+      "exclude": {
+        "title": ""
+      },
+      "likes": "",
+      "location": "",
+      "menu": {
+        "map": "",
+        "next": "",
+        "pause": "",
+        "play": ""
+      },
+      "no_images": {
+        "button": "",
+        "description": "",
+        "title": ""
+      },
+      "source": "",
+      "views": ""
+    }
+  },
+  "common": {
+    "actions": {
+      "add": "",
+      "cancel": "",
+      "close": "",
+      "continue": "",
+      "default": "",
+      "delete": "",
+      "edit": "",
+      "export": "",
+      "hide": "",
+      "import": "",
+      "remove": "",
+      "reset": ""
+    },
+    "alt_text": {
+      "location": "",
+      "logo": "",
+      "screenshot": ""
+    },
+    "appearance": {
+      "color": {
+        "title": ""
+      },
+      "font": {
+        "family": "",
+        "style": {
+          "italic": "",
+          "normal": "",
+          "oblique": "",
+          "title": ""
+        },
+        "title": "",
+        "weight": {
+          "bold": "",
+          "extra_bold": "",
+          "extra_light": "",
+          "light": "",
+          "medium": "",
+          "normal": "",
+          "semi_bold": "",
+          "thin": "",
+          "title": ""
+        }
+      },
+      "surface": {
+        "background": {
+          "options": {
+            "glass": "",
+            "none": "",
+            "solid": ""
+          },
+          "title": ""
+        },
+        "blur": "",
+        "border": "",
+        "borderColour": "",
+        "colour": "",
+        "less": "",
+        "more": "",
+        "opacity": "",
+        "padding": "",
+        "radius": "",
+        "shadow": {
+          "options": {
+            "none": "",
+            "soft": "",
+            "strong": ""
+          },
+          "title": ""
+        }
+      },
+      "title": ""
+    },
+    "frequency": {
+      "options": {
+        "day": "",
+        "hour": "",
+        "minute": "",
+        "refresh": "",
+        "thirty": "",
+        "week": ""
+      }
+    },
+    "navigation": {
+      "back": ""
+    },
+    "sorting": {
+      "cancelled": "",
+      "dropped": "",
+      "instructions": "",
+      "item": "",
+      "moved": "",
+      "picked_up": ""
+    },
+    "view_mode": {
+      "options": {
+        "grid": "",
+        "list": ""
+      },
+      "title": ""
+    }
+  },
+  "countdown": {
+    "settings": {
+      "after": {
+        "options": {
+          "count": "",
+          "hide": ""
+        },
+        "title": ""
+      },
+      "date": {
+        "title": ""
+      },
+      "name_example": "",
+      "style": {
+        "options": {
+          "card": "",
+          "plain": ""
+        },
+        "title": ""
+      },
+      "time": {
+        "title": ""
+      },
+      "title": "",
+      "yearly": {
+        "title": ""
+      }
+    },
+    "widget": {
+      "ago": "",
+      "new_year": "",
+      "since": "",
+      "today": "",
+      "until": ""
+    }
+  },
+  "custom": {
+    "dialog": {
+      "data": "",
+      "new_sites": "",
+      "pictures": "",
+      "show_preview": "",
+      "sites_note": "",
+      "title": "",
+      "update": "",
+      "update_title": ""
+    },
+    "problems": {
+      "description": "",
+      "title": "",
+      "title_unnamed": "",
+      "warnings": ""
+    },
+    "settings": {
+      "about": "",
+      "no_sites": "",
+      "sites": "",
+      "title": ""
+    },
+    "toasts": {
+      "added": "",
+      "updated": ""
+    },
+    "uses": "",
+    "widget": {
+      "broken": "",
+      "failed": "",
+      "get": "",
+      "missing": "",
+      "not_added": "",
+      "not_found": "",
+      "nothing": "",
+      "open_settings": ""
+    }
+  },
+  "date": {
+    "settings": {
+      "day_of_week": "",
+      "format": "",
+      "ordinal": "",
+      "pattern": {
+        "description": "",
+        "title": ""
+      },
+      "short_separator": {
+        "options": {
+          "dash": "",
+          "dots": "",
+          "gaps": "",
+          "slashes": ""
+        },
+        "title": ""
+      },
+      "title": "",
+      "type": {
+        "options": {
+          "custom": "",
+          "long": "",
+          "short": ""
+        },
+        "title": ""
+      },
+      "week_number": "",
+      "week_options": {
+        "none": "",
+        "starting": ""
+      }
+    },
+    "widget": {
+      "week": ""
+    }
+  },
+  "embed": {
+    "settings": {
+      "about": "",
+      "check": "",
+      "checking": "",
+      "name": "",
+      "render_above": "",
+      "title": "",
+      "unknown": "",
+      "url": "",
+      "works": ""
+    },
+    "widget": {
+      "no_address": "",
+      "open": "",
+      "refused": "",
+      "refused_reason": "",
+      "show_anyway": ""
+    }
+  },
+  "greeting": {
+    "settings": {
+      "birthday": {
+        "age": "",
+        "date": "",
+        "title": ""
+      },
+      "default_message": "",
+      "events": {
+        "add": "",
+        "day": "",
+        "month": "",
+        "name": "",
+        "page": "",
+        "title": ""
+      },
+      "messages": {
+        "afternoon": "",
+        "evening": "",
+        "morning": "",
+        "night": "",
+        "title": ""
+      },
+      "name": "",
+      "title": ""
+    },
+    "widget": {
+      "afternoon": "",
+      "birthday": "",
+      "christmas": "",
+      "evening": "",
+      "halloween": "",
+      "morning": "",
+      "newyear": ""
+    }
+  },
+  "group": {
+    "settings": {
+      "about": "",
+      "background": {
+        "colour": "",
+        "glass": "",
+        "none": ""
+      },
+      "description": "",
+      "description_side": "",
+      "direction": {
+        "column": "",
+        "row": "",
+        "title": ""
+      },
+      "title": ""
+    },
+    "widget": {
+      "empty": ""
+    }
+  },
+  "marketplace": {
+    "by": "",
+    "categories": {
+      "all": "",
+      "collections": "",
+      "photo_packs": "",
+      "preset_settings": "",
+      "quote_packs": "",
+      "themes": "",
+      "widgets": ""
+    },
+    "create": "",
+    "library": {
+      "add": "",
+      "added": "",
+      "check_updates": "",
+      "empty": {
+        "title": ""
+      },
+      "get_some": "",
+      "more": "",
+      "no_results": {
+        "title": ""
+      },
+      "no_updates": "",
+      "recently_updated": "",
+      "remove_all_button": "",
+      "search": "",
+      "sideload": {
+        "added": "",
+        "errors": {
+          "backup": "",
+          "invalid_photos": "",
+          "invalid_quotes": "",
+          "no_author": "",
+          "no_name": "",
+          "no_type": "",
+          "no_version": "",
+          "not_json": "",
+          "not_json_line": ""
+        },
+        "failed": "",
+        "title": ""
+      },
+      "sort": {
+        "options": {
+          "name_asc": "",
+          "newest": ""
+        },
+        "title": ""
+      },
+      "updated": "",
+      "updates_failed": "",
+      "waiting": {
+        "review": "",
+        "title": ""
+      }
+    },
+    "offline": {
+      "description": "",
+      "title": ""
+    },
+    "pack_settings": {
+      "missing": {
+        "description": "",
+        "find": "",
+        "title": ""
+      },
+      "title": "",
+      "use": ""
+    },
+    "shelf": {
+      "add_failed": "",
+      "check_connection": "",
+      "choose_in": "",
+      "live_photos": "",
+      "no_matches": "",
+      "pack_failed": "",
+      "photo_packs": "",
+      "quote_packs": "",
+      "search_packs": "",
+      "title": "",
+      "widgets": ""
+    },
+    "title": "",
+    "types": {
+      "photo_packs": "",
+      "preset_settings": "",
+      "quote_packs": "",
+      "widgets": ""
+    },
+    "unsplash": {
+      "collections": "",
+      "failed": "",
+      "no_matches": "",
+      "nothing_chosen": "",
+      "search": "",
+      "topics": ""
+    }
+  },
+  "maximise": {
+    "settings": {
+      "about": "",
+      "title": ""
+    }
+  },
+  "message": {
+    "settings": {
+      "about": "",
+      "add": "",
+      "empty": {
+        "description": ""
+      },
+      "messages": "",
+      "sample": "",
+      "title": ""
+    }
+  },
+  "news": {
+    "settings": {
+      "add": {
+        "checking": "",
+        "description": "",
+        "not_found": "",
+        "title": "",
+        "unreachable": ""
+      },
+      "count": "",
+      "images": {
+        "description": "",
+        "title": ""
+      },
+      "sample": {
+        "first": "",
+        "second": "",
+        "source": ""
+      },
+      "sources": {
+        "title": ""
+      },
+      "title": ""
+    },
+    "widget": {
+      "choose": "",
+      "failed": "",
+      "no_sources": "",
+      "try_again": ""
+    }
+  },
+  "notes": {
+    "settings": {
+      "sample": "",
+      "title": ""
+    },
+    "widget": {
+      "back": "",
+      "clear": "",
+      "copy": "",
+      "deleted": "",
+      "edit": "",
+      "export_filename": "",
+      "list": "",
+      "new": "",
+      "pin": "",
+      "placeholder": "",
+      "preview": "",
+      "unpin": "",
+      "untitled": ""
+    }
+  },
+  "pomodoro": {
+    "settings": {
+      "auto_start": {
+        "title": ""
+      },
+      "long_break": "",
+      "rounds": {
+        "title": ""
+      },
+      "short_break": "",
+      "sound": {
+        "title": ""
+      },
+      "title": "",
+      "work": ""
+    },
+    "widget": {
+      "finished": {
+        "break": "",
+        "work": ""
+      },
+      "pause": "",
+      "phases": {
+        "long_break": "",
+        "short_break": "",
+        "work": ""
+      },
+      "restart": "",
+      "rounds": "",
+      "skip": "",
+      "start": ""
+    }
+  },
+  "quicklinks": {
+    "icon_type": {
+      "options": {
+        "auto": "",
+        "custom_url": "",
+        "emoji": "",
+        "letter": "",
+        "upload": ""
+      },
+      "title": ""
+    },
+    "settings": {
+      "add_link": "",
+      "app_links": {
+        "description": "",
+        "title": ""
+      },
+      "bookmark_sync": {
+        "automatic": {
+          "title": ""
+        },
+        "button": "",
+        "error": "",
+        "manual": {
+          "description": "",
+          "title": ""
+        },
+        "permission_denied": "",
+        "success": "",
+        "syncing": "",
+        "title": ""
+      },
+      "empty": "",
+      "grid": {
+        "auto": "",
+        "columns": "",
+        "rows": ""
+      },
+      "group_style": {
+        "options": {
+          "folders": "",
+          "headings": "",
+          "none": ""
+        }
+      },
+      "grouping": {
+        "title": ""
+      },
+      "groups": {
+        "deleted": "",
+        "link_count": "",
+        "name": "",
+        "new": "",
+        "rename": ""
+      },
+      "layout": {
+        "title": ""
+      },
+      "layout_mode": {
+        "options": {
+          "card": "",
+          "compact": "",
+          "flex": "",
+          "grid": ""
+        },
+        "title": ""
+      },
+      "links": "",
+      "open_new": "",
+      "show": {
+        "options": {
+          "button": "",
+          "page": ""
+        },
+        "title": ""
+      },
+      "source": {
+        "about": {
+          "bookmarks": "",
+          "top_sites": ""
+        },
+        "bar": "",
+        "folder": "",
+        "options": {
+          "bookmarks": "",
+          "links": "",
+          "top_sites": ""
+        },
+        "title": ""
+      },
+      "style": {
+        "options": {
+          "hexagon": "",
+          "icon": "",
+          "metro": "",
+          "text_only": "",
+          "tile": ""
+        },
+        "title": ""
+      },
+      "title": "",
+      "tooltip": ""
+    },
+    "widget": {
+      "allow": "",
+      "choose_image": "",
+      "edit": "",
+      "group": "",
+      "icon_error": "",
+      "icon_url_placeholder": "",
+      "name": "",
+      "name_placeholder": "",
+      "new": "",
+      "no_group": "",
+      "pin": "",
+      "save": "",
+      "url": "",
+      "url_error": "",
+      "url_placeholder": ""
+    }
+  },
+  "quote": {
+    "settings": {
+      "add": "",
+      "author": "",
+      "custom": {
+        "count": "",
+        "title": ""
+      },
+      "frequency": {
+        "title": ""
+      },
+      "hidden": {
+        "count": "",
+        "empty": "",
+        "title": ""
+      },
+      "installed_packs": "",
+      "no_packs": {
+        "description": "",
+        "title": ""
+      },
+      "quote_count": "",
+      "sample": {
+        "author": "",
+        "text": ""
+      },
+      "title": ""
+    },
+    "widget": {
+      "author_info_label": "",
+      "copy": "",
+      "favourite": "",
+      "info": {
+        "original_author": "",
+        "source": {
+          "options": {
+            "custom": "",
+            "offline": "",
+            "pack": ""
+          },
+          "title": ""
+        },
+        "title": "",
+        "view_article": "",
+        "warning": "",
+        "wikipedia": ""
+      },
+      "share": "",
+      "unfavourite": ""
+    }
+  },
+  "quote_info": {
+    "settings": {
+      "beneath": "",
+      "image": "",
+      "link": "",
+      "quote": "",
+      "title": ""
+    }
+  },
+  "refresh": {
+    "settings": {
+      "about": "",
+      "options": {
+        "page": ""
+      },
+      "title": ""
+    },
+    "widget": {
+      "new_background": "",
+      "new_both": "",
+      "new_quote": "",
+      "reload": ""
+    }
+  },
+  "search": {
+    "settings": {
+      "button": "",
+      "engine": "",
+      "engine_why": "",
+      "focus": "",
+      "open_new": "",
+      "placeholder": "",
+      "sums": {
+        "title": ""
+      },
+      "title": "",
+      "voice_search": ""
+    },
+    "widget": {
+      "label": "",
+      "listening": "",
+      "paste": "",
+      "paste_and_search": "",
+      "stop": "",
+      "voice": ""
+    }
+  },
+  "settings": {
+    "about": {
+      "contact": {
+        "title": ""
+      },
+      "copyright": "",
+      "license": "",
+      "report": "",
+      "resources_used": {
+        "bg_images": ""
+      },
+      "social": {
+        "discord": "",
+        "email": "",
+        "twitter": ""
+      },
+      "support": {
+        "donate": ""
+      },
+      "title": "",
+      "version": {
+        "checking_update": "",
+        "error": {
+          "title": "",
+          "try_again": ""
+        },
+        "no_update": "",
+        "offline_mode": "",
+        "update_available": ""
+      }
+    },
+    "advanced": {
+      "custom_css": {
+        "parts": "",
+        "title": ""
+      },
+      "customisation": "",
+      "data": {
+        "backup": {
+          "description": "",
+          "export_title": "",
+          "include": "",
+          "include_count": "",
+          "title": "",
+          "too_big": ""
+        },
+        "reset": {
+          "title": ""
+        },
+        "title": ""
+      },
+      "marketplace_img_proxy": {
+        "title": ""
+      },
+      "offline_mode": {
+        "title": ""
+      },
+      "privacy": "",
+      "reset": {
+        "message": "",
+        "message_synced": "",
+        "title": ""
+      },
+      "setup_styles": {
+        "title": ""
+      },
+      "sync": {
+        "description": "",
+        "title": "",
+        "too_big": {
+          "description": "",
+          "title": ""
+        },
+        "waiting": {
+          "description": "",
+          "title": ""
+        }
+      },
+      "tab_icon": {
+        "custom": "",
+        "emoji": "",
+        "options": {
+          "christmas": "",
+          "classic": "",
+          "custom": "",
+          "dark": "",
+          "halloween": "",
+          "light": "",
+          "mue": "",
+          "original": "",
+          "rainbow": "",
+          "winter": ""
+        },
+        "title": ""
+      },
+      "tab_name": {
+        "title": ""
+      },
+      "timezone": {
+        "automatic": "",
+        "title": ""
+      }
+    },
+    "appearance": {
+      "accent": "",
+      "accessibility": {
+        "animations": "",
+        "text_shadow": {
+          "options": {
+            "new": "",
+            "none": "",
+            "old": ""
+          },
+          "title": ""
+        },
+        "title": "",
+        "toast_duration": "",
+        "widget_zoom": "",
+        "widgets_size": ""
+      },
+      "cards": "",
+      "fonts": "",
+      "settings_font": {
+        "title": ""
+      },
+      "style": {
+        "options": {
+          "legacy": "",
+          "new": ""
+        },
+        "title": ""
+      },
+      "theme": {
+        "gallery": {
+          "applied": "",
+          "title": ""
+        },
+        "options": {
+          "auto": "",
+          "custom": "",
+          "dark": "",
+          "light": ""
+        },
+        "palette": {
+          "accent": "",
+          "background": "",
+          "text": ""
+        },
+        "title": "",
+        "widgets": {
+          "description": "",
+          "title": ""
+        }
+      },
+      "title": "",
+      "widget_font": {
+        "title": ""
+      }
+    },
+    "changelog": {
+      "frame_title": "",
+      "title": ""
+    },
+    "controls": {
+      "colour": {
+        "code": "",
+        "eyedropper": "",
+        "hue": "",
+        "shade": "",
+        "shade_value": "",
+        "suggested": ""
+      },
+      "edit_value": "",
+      "next_month": "",
+      "previous_month": "",
+      "reset": "",
+      "select_date": "",
+      "select_options": ""
+    },
+    "groups": {
+      "general": ""
+    },
+    "header": {
+      "preview": ""
+    },
+    "keybinds": {
+      "actions": {
+        "copyQuote": "",
+        "editLayout": "",
+        "favouriteBackground": "",
+        "favouriteQuote": "",
+        "help": "",
+        "maximise": "",
+        "newBackground": "",
+        "newQuote": "",
+        "notes": "",
+        "photoInformation": "",
+        "pomodoro": "",
+        "search": "",
+        "settings": "",
+        "todo": ""
+      },
+      "browser_key": "",
+      "browser_menu": {
+        "keys": "",
+        "title": ""
+      },
+      "change": "",
+      "clash": "",
+      "enabled": {
+        "title": ""
+      },
+      "quick_links": {
+        "title": ""
+      },
+      "recording": "",
+      "remove": "",
+      "title": "",
+      "unset": ""
+    },
+    "language": {
+      "add_translation": "",
+      "all": "",
+      "complete": "",
+      "example": "",
+      "improve": "",
+      "locale_formatting": "",
+      "missing": "",
+      "missing_description": "",
+      "no_results": "",
+      "no_results_description": "",
+      "partial": "",
+      "search_placeholder": "",
+      "starting": "",
+      "suggested": "",
+      "title": ""
+    }
+  },
+  "setups": {
+    "add": {
+      "added": "",
+      "button": "",
+      "title": "",
+      "widgets": ""
+    },
+    "link": {
+      "description": "",
+      "errors": {
+        "broken": "",
+        "empty": "",
+        "newer": "",
+        "not_a_link": "",
+        "too_big": "",
+        "too_long": ""
+      },
+      "label": "",
+      "nothing": "",
+      "placeholder": "",
+      "title": ""
+    },
+    "ready": {
+      "browse": "",
+      "options": {
+        "desk": "",
+        "midnight": "",
+        "numbers": "",
+        "quiet": "",
+        "soft": "",
+        "stage": "",
+        "thought": "",
+        "wall": ""
+      },
+      "title": ""
+    },
+    "share": {
+      "button": "",
+      "copied": "",
+      "copy": "",
+      "copy_failed": "",
+      "css_partly": "",
+      "include": "",
+      "link": "",
+      "look_only": "",
+      "name": "",
+      "own_recipes": "",
+      "preview": "",
+      "setup": "",
+      "widget": ""
+    },
+    "shared_setup": "",
+    "use": {
+      "again": "",
+      "brings": "",
+      "button": "",
+      "contacts": "",
+      "go_back": "",
+      "left_out": "",
+      "pack_switch": "",
+      "stop": "",
+      "styles": {
+        "title": ""
+      },
+      "title_unnamed": "",
+      "used": "",
+      "used_unnamed": "",
+      "went_back": ""
+    }
+  },
+  "share": {
+    "copy_link": "",
+    "email_body": "",
+    "email_subject": "",
+    "item_type": {
+      "options": {
+        "image": "",
+        "quote": ""
+      }
+    },
+    "social": {
+      "email": "",
+      "facebook": "",
+      "qq": "",
+      "twitter": "",
+      "wechat": ""
+    },
+    "twitter_message": ""
+  },
+  "stats": {
+    "achievements": {
+      "1337": {
+        "description": "",
+        "name": ""
+      },
+      "21addons": {
+        "description": "",
+        "name": ""
+      },
+      "727": {
+        "description": "",
+        "name": ""
+      },
+      "808s": {
+        "description": "",
+        "name": ""
+      },
+      "averagelinuxuser": {
+        "description": "",
+        "name": ""
+      },
+      "fullyriced": {
+        "description": "",
+        "name": ""
+      },
+      "mrworldwide": {
+        "description": "",
+        "name": ""
+      },
+      "overload": {
+        "description": "",
+        "name": ""
+      },
+      "seasoning": {
+        "description": "",
+        "name": ""
+      },
+      "tabaholic": {
+        "description": "",
+        "name": ""
+      },
+      "tentabs": {
+        "description": "",
+        "name": ""
+      },
+      "thankyou": {
+        "description": "",
+        "name": ""
+      }
+    },
+    "settings": {
+      "achieved": "",
+      "achieved_on": "",
+      "achievement_progress": "",
+      "achievements": "",
+      "achievements_unlocked": "",
+      "activity": {
+        "chart": "",
+        "empty": "",
+        "period": "",
+        "title": ""
+      },
+      "all_unlocked": "",
+      "clear": {
+        "information": "",
+        "question": ""
+      },
+      "counters": {
+        "addons_installed": "",
+        "backgrounds_downloaded": "",
+        "backgrounds_favourited": "",
+        "quicklinks_added": "",
+        "quotes_favourited": "",
+        "searches": "",
+        "tabs_opened": ""
+      },
+      "locked_name": "",
+      "range": {
+        "options": {
+          "month": "",
+          "today": "",
+          "week": "",
+          "year": ""
+        }
+      },
+      "recording": {
+        "description": "",
+        "title": ""
+      },
+      "title": ""
+    }
+  },
+  "time": {
+    "settings": {
+      "analogue": {
+        "hands": {
+          "options": {
+            "bold": "",
+            "classic": "",
+            "thin": ""
+          },
+          "title": ""
+        },
+        "marks": {
+          "options": {
+            "all": "",
+            "hours": "",
+            "none": ""
+          },
+          "title": ""
+        },
+        "numbers": {
+          "options": {
+            "none": "",
+            "numbers": "",
+            "roman": ""
+          },
+          "title": ""
+        },
+        "round_clock": "",
+        "second_hand": "",
+        "title": ""
+      },
+      "digital": {
+        "format": "",
+        "options": {
+          "twelve_hour": "",
+          "twenty_four_hour": ""
+        },
+        "seconds": "",
+        "title": "",
+        "zero": ""
+      },
+      "percentage_complete": "",
+      "timezone": {
+        "same": ""
+      },
+      "title": "",
+      "type": {
+        "title": ""
+      },
+      "vertical_clock": {
+        "hour_colour": "",
+        "minute_colour": "",
+        "second_colour": "",
+        "title": ""
+      },
+      "world": {
+        "add": "",
+        "cities": "",
+        "city_name": "",
+        "empty": "",
+        "layout": {
+          "options": {
+            "list": "",
+            "row": ""
+          },
+          "title": ""
+        },
+        "title": ""
+      }
+    },
+    "widget": {
+      "ahead": "",
+      "behind": "",
+      "same_time": ""
+    }
+  },
+  "toasts": {
+    "achievement_unlocked": "",
+    "background_favourited": "",
+    "background_pinned": "",
+    "background_unfavourited": "",
+    "clipboard_blocked": "",
+    "error": "",
+    "hidden": "",
+    "images_failed": "",
+    "images_removed": "",
+    "import_failed": "",
+    "imported": "",
+    "imported_from": "",
+    "imported_from_some": "",
+    "installed": "",
+    "installed_next_tab": "",
+    "link_copied": "",
+    "no_storage": "",
+    "notes_cleared": "",
+    "notes_copied": "",
+    "pack_disabled": "",
+    "pack_enabled": "",
+    "photo_hidden": "",
+    "quote_copied": "",
+    "quote_favourited": "",
+    "quote_hidden": "",
+    "quote_pinned": "",
+    "quote_unfavourited": "",
+    "region": "",
+    "show_now": "",
+    "stats_reset": "",
+    "todo_cleared": "",
+    "uninstalled": "",
+    "uninstalled_all": "",
+    "uninstalled_all_with": "",
+    "uninstalled_with": ""
+  },
+  "todo": {
+    "settings": {
+      "hide_completed": "",
+      "sample": {
+        "first": "",
+        "second": "",
+        "third": ""
+      },
+      "title": ""
+    },
+    "widget": {
+      "add": "",
+      "clear_completed": "",
+      "done": "",
+      "empty": "",
+      "item": "",
+      "remaining": "",
+      "remove_item": "",
+      "reorder": "",
+      "reorder_item": ""
+    }
+  },
+  "weather": {
+    "settings": {
+      "details": "",
+      "extra_info": {
+        "atmospheric_pressure": "",
+        "cloudiness": "",
+        "humidity": "",
+        "show_description": "",
+        "visibility": "",
+        "wind_speed": ""
+      },
+      "forecast": {
+        "title": ""
+      },
+      "layout": {
+        "options": {
+          "card": "",
+          "small": "",
+          "text": ""
+        },
+        "title": ""
+      },
+      "location": {
+        "failed": "",
+        "none": "",
+        "placeholder": "",
+        "search": "",
+        "title": "",
+        "use_mine": ""
+      },
+      "temp_format": {
+        "options": {
+          "celsius": "",
+          "fahrenheit": "",
+          "kelvin": ""
+        },
+        "title": ""
+      },
+      "title": ""
+    },
+    "widget": {
+      "feels_like": "",
+      "fetch_error": "",
+      "high": "",
+      "low": "",
+      "not_found": "",
+      "sentence": "",
+      "sentence_short": "",
+      "wind_from": {
+        "east": "",
+        "north": "",
+        "north_east": "",
+        "north_west": "",
+        "south": "",
+        "south_east": "",
+        "south_west": "",
+        "west": ""
+      }
+    }
+  },
+  "welcome": {
+    "buttons": {
+      "back": "",
+      "close": "",
+      "continue": "",
+      "done": "",
+      "finish": "",
+      "next": "",
+      "preview": "",
+      "skip": ""
+    },
+    "intro": {
+      "import": "",
+      "name_label": "",
+      "title": ""
+    },
+    "look": {
+      "title": ""
+    },
+    "preview": {
+      "continue": "",
+      "description": "",
+      "title": ""
+    },
+    "privacy": {
+      "policy_link": ""
+    },
+    "tour": {
+      "buttons": {
+        "description": "",
+        "title": ""
+      },
+      "page": {
+        "description": "",
+        "title": ""
+      },
+      "photo": {
+        "description": "",
+        "title": ""
+      },
+      "progress": "",
+      "settings": {
+        "description": "",
+        "title": ""
+      },
+      "shortcuts": "",
+      "upgrade": {
+        "description": "",
+        "title": ""
+      },
+      "widget": {
+        "description": "",
+        "title": ""
+      }
+    }
+  },
+  "widgets": {
+    "broken": "",
+    "editor": {
+      "added": "",
+      "anchor": "",
+      "anchors": {
+        "bottom": "",
+        "bottom_left": "",
+        "bottom_right": "",
+        "center": "",
+        "left": "",
+        "right": "",
+        "top": "",
+        "top_left": "",
+        "top_right": ""
+      },
+      "automatic": "",
+      "columns": {
+        "center": "",
+        "left": "",
+        "right": ""
+      },
+      "free": "",
+      "height": "",
+      "in_group": "",
+      "more": "",
+      "more_settings": "",
+      "move": "",
+      "move_down": "",
+      "move_up": "",
+      "offset_x": "",
+      "offset_y": "",
+      "open_options": "",
+      "order": "",
+      "photo": "",
+      "position": "",
+      "push": "",
+      "redo": "",
+      "removed": "",
+      "resize": "",
+      "size": "",
+      "title": "",
+      "undo": "",
+      "width": ""
+    },
+    "settings": {
+      "add": "",
+      "add_name": "",
+      "added": "",
+      "duplicate": "",
+      "edit_page": "",
+      "empty": {
+        "description": "",
+        "title": ""
+      },
+      "fewer": "",
+      "filters": {
+        "all": "",
+        "custom": "",
+        "search_links": "",
+        "text": "",
+        "time_weather": ""
+      },
+      "hover": "",
+      "layouts": {
+        "applied": "",
+        "options": {
+          "clock": "",
+          "default": "",
+          "search": "",
+          "side": "",
+          "spread": ""
+        },
+        "reset": "",
+        "title": "",
+        "was_reset": ""
+      },
+      "more": "",
+      "more_chips": "",
+      "on_page": "",
+      "rename": "",
+      "search": "",
+      "show": "",
+      "title": ""
+    }
+  }
+}
