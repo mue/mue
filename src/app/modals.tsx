@@ -44,6 +44,14 @@ export function Modals() {
     });
   }, []);
 
+  useEffect(() => {
+    if (mainModal) {
+      whenIdle(() => {
+        SetupDialogs.preload().catch(() => {});
+      });
+    }
+  }, [mainModal]);
+
   const [welcomeModal, setWelcomeModal] = useState(startsWithWelcome);
   const [closing, setClosing] = useState(false);
 
