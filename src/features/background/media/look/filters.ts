@@ -4,7 +4,7 @@ export type FilterSettings = { blur: number; brightness: number; filter: string;
 
 const NO_EFFECT = { grayscale: 0, sepia: 0, invert: 0, saturate: 100, contrast: 100 };
 
-function colourFilters({ filter, amount }: FilterSettings) {
+function colourFilters({ filter, amount }: Pick<FilterSettings, 'filter' | 'amount'>) {
   return Object.entries(NO_EFFECT)
     .map(([name, neutral]) => `${name}(${name === filter ? amount : neutral}%)`)
     .join(' ');
@@ -13,6 +13,10 @@ function colourFilters({ filter, amount }: FilterSettings) {
 export function videoFilter(settings: FilterSettings) {
   return `blur(${settings.blur}px) brightness(${settings.brightness}%) ${colourFilters(settings)}`;
 }
+
+export const firstFilter = (settings: Omit<FilterSettings, 'blur'>) => {
+  return `brightness(${settings.brightness}%) ${colourFilters(settings)}`;
+};
 
 export function overlayStyle(settings: FilterSettings) {
   const backdrop = `blur(${settings.blur}px) ${colourFilters(settings)}`;

@@ -11,6 +11,7 @@ import { reportError } from '@/lib/report-error';
 import { getSetting } from '@/lib/settings';
 import { flushStorage, storageLoaded } from '@/lib/storage/persisted';
 
+import { leaveFirstPaint } from '@/features/background/api/first-paint/first-paint';
 import { getLibrary } from '@/features/marketplace/library';
 import { exportSettings } from '@/features/settings/api/files/export';
 import { applyTheme } from '@/features/settings/api/look/apply-look';
@@ -37,7 +38,10 @@ export function CriticalError({ error }: { error: unknown }) {
   const details = describe(error);
   const loaded = storageLoaded();
 
-  useLayoutEffect(() => applyTheme(getSetting('app')), []);
+  useLayoutEffect(() => {
+    applyTheme(getSetting('app'));
+    leaveFirstPaint();
+  }, []);
 
   const backUp = () => {
     void exportSettings();

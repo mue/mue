@@ -8,13 +8,11 @@ import { useVideoPlayback } from '@/features/background/hooks/use-video-playback
 import { backdropOf } from '@/features/background/media/look/placeholder';
 import type { MovingSpeed } from '@/features/background/settings';
 
-const FADE = 700;
-
 const DRIFT: Record<MovingSpeed, string> = { slow: '40s', medium: '20s', fast: '8s' };
 
 export type Layer = {
   key: number;
-  fade: boolean;
+  fade: number;
   image?: string;
   paint?: string;
   video?: string;
@@ -46,21 +44,20 @@ export function BackgroundLayer({ layer, top, onSettled }: Props) {
   const className = cn(
     'absolute inset-0 size-full',
     !ready && 'opacity-0',
-    ready && fade && !settled && 'page-fade',
+    ready && fade > 0 && !settled && 'page-fade',
   );
+
+  const timing = { animationDuration: `${fade}ms` };
 
   useEffect(() => {
     if (!ready) {
       return;
     }
 
-    const timer = setTimeout(
-      () => {
-        setSettled(true);
-        onSettled(key);
-      },
-      fade ? FADE : 0,
-    );
+    const timer = setTimeout(() => {
+      setSettled(true);
+      onSettled(key);
+    }, fade);
 
     return () => clearTimeout(timer);
   }, [ready, key, fade, onSettled]);
@@ -72,7 +69,7 @@ export function BackgroundLayer({ layer, top, onSettled }: Props) {
         ref={video}
         src={layer.video}
         className={cn(className, whole ? 'object-contain' : 'object-cover')}
-        style={backdrop}
+        style={{ ...backdrop, ...timing }}
         {...playback}
         preload="auto"
         playsInline
@@ -87,6 +84,7 @@ export function BackgroundLayer({ layer, top, onSettled }: Props) {
       <div
         id={top && !layer.placeholder ? 'backgroundImage' : undefined}
         className={cn(className, 'overflow-hidden')}
+        style={timing}
       >
         <div
           className="drifting absolute -inset-1/2"
@@ -98,7 +96,7 @@ export function BackgroundLayer({ layer, top, onSettled }: Props) {
 
   if (whole && layer.image) {
     return (
-      <div className={className} style={backdrop}>
+      <div className={className} style={{ ...backdrop, ...timing }}>
         <div
           id={top ? 'backgroundImage' : undefined}
           className="absolute inset-0 bg-contain bg-center bg-no-repeat"
@@ -112,11 +110,12 @@ export function BackgroundLayer({ layer, top, onSettled }: Props) {
     <div
       id={top && !layer.placeholder ? 'backgroundImage' : undefined}
       className={cn(className, 'bg-black bg-cover bg-center bg-no-repeat')}
-      style={
-        layer.image
+      style={{
+        ...timing,
+        ...(layer.image
           ? { backgroundImage: `url(${JSON.stringify(layer.image)})` }
-          : { background: layer.paint }
-      }
+          : { background: layer.paint }),
+      }}
     />
   );
 }

@@ -91,7 +91,7 @@ Each feature declares its settings and defaults in `features/<feature>/settings.
 
 ### Storage (`src/lib/storage/`)
 
-Every persisted store is made with `createPersistedStore(name, defaults, { split })` from `persisted.ts`, saved to `browser.storage.local` in the extension and `localStorage` on the web. Stored values are checked against the defaults, and changes from other tabs arrive automatically. Never touch `localStorage` or `browser.storage` directly.
+Every persisted store is made with `createPersistedStore(name, defaults, { split })` from `persisted.ts`, saved to `browser.storage.local` in the extension and `localStorage` on the web. Stored values are checked against the defaults, and changes from other tabs arrive automatically. Never touch `localStorage` or `browser.storage` directly, apart from the first paint (see below).
 
 - `settings:<section>`: the settings
 - `library:*` (`features/marketplace/library.ts`): installed packs, which are enabled, pack settings and the preset backup
@@ -199,6 +199,17 @@ Use TanStack Query (`useQuery`, the client and `fetchJSON` are in `src/lib/query
 ### Speed
 
 Every new tab loads and runs the start file (`newtab-*.js`), so keep out of it what the first paint doesn't need. Installing packs (`marketplace/api/install/`), setups and recipes load on demand: nothing the page itself imports may import them. A clock (`useAlignedNow`) stops in a hidden tab, unless it has to ring (`whileHidden`).
+
+### First paint
+
+A new tab starts with the blur (or colour) of its photo, before Mue itself has loaded, and the photo sharpens over it. Nothing should flash white or black, or change once it is on the page.
+
+- `public/first-paint.js` is a plain script in the head, because extensions can't have inline scripts. It reads `paint:next`, draws it behind the page and starts loading the photo. This is the only thing kept in `localStorage` directly, because the browser's storage answers too late
+- `features/background/api/first-paint/next-tab.ts` writes that hint whenever the background, its settings or the library change. It also downloads the next photo when photos change at least every hour, unless the device saves data
+- `prepareBackground` chooses the next background ahead and keeps it in `state:background:prepared`. The next tab uses it if it is still among the choices, and picks another when it isn't. A new kind of background has to work with `ahead`, which asks for nothing and remembers nothing
+- `leaveFirstPaint` takes the drawing away when the page takes over. `useLayers` starts with the same picture, so nobody sees the change. `prepareImage` uses the photo the script already loaded
+- Widgets fade in over 0.3 seconds (`page-fade`), the first photo over 0.4 and later ones over 0.6
+- Weather and forecasts from the last hour (`state:weather`) and authors Mue has looked up before are shown straight away. A new quote is chosen before the page is drawn, so the last one never shows first
 
 ### Tab icon
 

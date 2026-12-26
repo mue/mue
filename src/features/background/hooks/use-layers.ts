@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { getSetting } from '@/lib/settings';
+import { same } from '@/utils/values/same';
 
+import { firstLook } from '@/features/background/api/first-paint/first-paint';
 import type { Layer } from '@/features/background/components/layers/background-layer';
 import { prepareImage } from '@/features/background/media/files/prepare-image';
 import { paintOf } from '@/features/background/media/look/paint';
@@ -9,18 +11,33 @@ import { placeholderOf } from '@/features/background/media/look/placeholder';
 import { shownBackground, type BackgroundData } from '@/features/background/state';
 
 const PLACEHOLDER_DELAY = 400;
+const FIRST_FADE = 400;
+const FADE = 600;
 
 type Paint = Omit<Layer, 'key' | 'fade'>;
 
+function alreadyPainted(): Layer[] {
+  const look = firstLook();
+
+  return look ? [{ key: 0, fade: 0, placeholder: true, image: look.image, paint: look.paint }] : [];
+}
+
 export function useLayers() {
-  const [layers, setLayers] = useState<Layer[]>([]);
+  const [painted] = useState(alreadyPainted);
+  const [layers, setLayers] = useState(painted);
+
   const layerCount = useRef(0);
+  const started = useRef(false);
   const blobs = useRef<string[]>([]);
 
   const push = useCallback((paint: Paint, replace = false) => {
     layerCount.current += 1;
 
-    const layer = { ...paint, key: layerCount.current, fade: getSetting('background.transition') };
+    const duration = started.current ? FADE : FIRST_FADE;
+    const fade = getSetting('background.transition') ? duration : 0;
+    const layer = { ...paint, key: layerCount.current, fade };
+
+    started.current ||= !paint.placeholder;
 
     setLayers((current) => {
       const top = current.at(-1);
@@ -46,11 +63,20 @@ export function useLayers() {
       }
 
       if (data?.url && !data.video) {
+        const onPage = () => {
+          const first = layerCount.current ? undefined : painted[0];
+
+          return first && { image: first.image, paint: first.paint };
+        };
+
         const showPlaceholder = () => {
           const placeholder = placeholderOf(data.photoInfo);
 
           if (placeholder && !signal.aborted) {
-            push({ ...placeholder, placeholder: true });
+            if (!same(placeholder, onPage())) {
+              push({ ...placeholder, placeholder: true });
+            }
+
             shownBackground.setState({
               data:
                 'image' in placeholder ? { url: placeholder.image } : { style: placeholder.paint },
@@ -58,7 +84,7 @@ export function useLayers() {
           }
         };
 
-        const timer = setTimeout(showPlaceholder, layerCount.current ? PLACEHOLDER_DELAY : 0);
+        const timer = setTimeout(showPlaceholder, started.current ? PLACEHOLDER_DELAY : 0);
         const image = await prepareImage(data.url, signal).finally(() => clearTimeout(timer));
 
         if (signal.aborted) {
@@ -75,7 +101,7 @@ export function useLayers() {
       shownBackground.setState({ data });
       return true;
     },
-    [push],
+    [push, painted],
   );
 
   useEffect(() => {

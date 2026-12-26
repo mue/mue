@@ -8,6 +8,8 @@ import { settingsStore, useSetting } from '@/lib/settings';
 
 import { Modals } from '@/app/modals';
 import { Toaster } from '@/app/toaster';
+import { leaveFirstPaint } from '@/features/background/api/first-paint/first-paint';
+import { keepNextTabReady } from '@/features/background/api/first-paint/next-tab';
 import Background from '@/features/background/background';
 import { startKeybinds } from '@/features/keybinds/listen';
 import { startBookmarkSync } from '@/features/quicklinks/api/browser/bookmark-sync';
@@ -29,6 +31,8 @@ function useAppSetup() {
   useEffect(() => startKeybinds(), []);
 
   useEffect(() => startBookmarkSync(), []);
+
+  useEffect(() => keepNextTabReady(), []);
 
   useEffect(() => {
     if (getAppState().defaultPacksPending) {
@@ -61,6 +65,7 @@ export function App() {
 
   useLayoutEffect(() => {
     document.body.classList.toggle('no-background', !showBackground);
+    leaveFirstPaint();
   }, [showBackground]);
 
   return (

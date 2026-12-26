@@ -199,7 +199,7 @@
 }
 
 @utility page-fade {
-  animation: fadeIn 0.6s ease-out backwards;
+  animation: fadeIn 0.3s ease-out backwards;
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;

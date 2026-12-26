@@ -1,3 +1,4 @@
+import { takeFirstPhoto } from '@/features/background/api/first-paint/first-paint';
 import { isProxied } from '@/features/marketplace/api/images/image-proxy';
 
 async function blobUrl(url: string, signal: AbortSignal) {
@@ -31,6 +32,17 @@ function decodeImage(url: string) {
 }
 
 export async function prepareImage(url: string, signal: AbortSignal) {
+  const first = await takeFirstPhoto(url);
+
+  if (first) {
+    if (signal.aborted) {
+      URL.revokeObjectURL(first);
+    }
+
+    signal.throwIfAborted();
+    return first;
+  }
+
   const local = url.startsWith('blob:') ? url : null;
   const blob = local ?? (isProxied(url) ? null : await blobUrl(url, signal));
 
