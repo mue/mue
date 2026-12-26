@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { setSetting } from '@/lib/settings';
 import { resetStorage } from '@/lib/storage/persisted';
 
-import { followSlot } from '@/features/background/api/match/photo-match';
+import { followMatch } from '@/features/background/api/match/photo-match';
 import {
   isBackgroundDue,
   loadBackground,
@@ -171,7 +171,7 @@ describe('photos by theme', () => {
 
   it('changes an open tab with the theme, unless a favourite is pinned', async () => {
     const change = vi.fn();
-    const stop = followSlot(change);
+    const stop = followMatch(change);
 
     setSetting('background.themeFolders.light', 'Sunrise');
     shownBackground.setState({ data: await loadBackground() });

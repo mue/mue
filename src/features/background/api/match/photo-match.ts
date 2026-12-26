@@ -4,12 +4,12 @@ import { dayPartOf } from '@/features/background/api/match/day-part';
 import { shownBackground, backgroundState } from '@/features/background/state';
 import { shadeOf } from '@/features/settings/api/theme/theme';
 
-const SLOTS = {
+const CHOICES = {
   time: { custom: 'dayFolders', photo_pack: 'dayPacks' },
   theme: { custom: 'themeFolders', photo_pack: 'themePacks' },
 } as const;
 
-export function slotNow(): { slot: string; choice: string } | null {
+export function matchNow(): { moment: string; choice: string } | null {
   const background = getSetting('background');
   const { match, type } = background;
 
@@ -21,14 +21,14 @@ export function slotNow(): { slot: string; choice: string } | null {
     return null;
   }
 
-  const choices: Record<string, string> = background[SLOTS[match][type]];
-  const slot = match === 'time' ? dayPartOf(new Date()) : shadeOf(getSetting('app'));
+  const choices: Record<string, string> = background[CHOICES[match][type]];
+  const moment = match === 'time' ? dayPartOf(new Date()) : shadeOf(getSetting('app'));
 
-  return Object.values(choices).some(Boolean) ? { slot, choice: choices[slot]! } : null;
+  return Object.values(choices).some(Boolean) ? { moment, choice: choices[moment]! } : null;
 }
 
 export function isMeantForNow(chosenFor: string | undefined, shownAt = 0) {
-  const now = slotNow();
+  const now = matchNow();
 
   if (!now) {
     return true;
@@ -36,10 +36,10 @@ export function isMeantForNow(chosenFor: string | undefined, shownAt = 0) {
 
   const byTime = getSetting('background.match') === 'time';
 
-  return now.slot === (chosenFor ?? (byTime ? dayPartOf(new Date(shownAt)) : undefined));
+  return now.moment === (chosenFor ?? (byTime ? dayPartOf(new Date(shownAt)) : undefined));
 }
 
-export function followSlot(change: () => void) {
+export function followMatch(change: () => void) {
   const device = window.matchMedia?.('(prefers-color-scheme: dark)');
 
   const check = () => {

@@ -1,4 +1,4 @@
-import { refreshAPIPackCache } from '@/features/background/api/packs/photo-pack-api';
+import { refreshAPIPackCache } from '@/features/background/api/packs/pack-cache';
 import { getLibrary, packId, updateLibrary } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 

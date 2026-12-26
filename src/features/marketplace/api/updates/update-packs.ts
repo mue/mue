@@ -4,7 +4,7 @@ import { getAppState, setAppState } from '@/lib/app-state';
 import { fetchJSON } from '@/lib/query';
 import { queueSetupDialog } from '@/lib/ui';
 
-import { renewAPIPack } from '@/features/background/api/packs/photo-pack-api';
+import { renewAPIPack } from '@/features/background/api/packs/pack-cache';
 import { fetchLatestItem } from '@/features/marketplace/api/item';
 import { getLibrary, packId, replacePack } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
@@ -47,7 +47,7 @@ async function updateWidget(
   return 'waiting';
 }
 
-async function update(item: MarketplaceItem, quiet: boolean): Promise<Outcome> {
+export async function updatePack(item: MarketplaceItem, quiet = true): Promise<Outcome> {
   const latest = await fetchLatestItem(packId(item));
 
   if (latest.updated_at === item.updated_at) {
@@ -78,7 +78,7 @@ export async function updatePacks({ quiet = false } = {}) {
     return id && !sideload && type !== 'settings' && dates[id] && dates[id] !== updated_at;
   });
 
-  const results = await Promise.allSettled(changed.map((item) => update(item, quiet)));
+  const results = await Promise.allSettled(changed.map((item) => updatePack(item, quiet)));
 
   const withOutcome = (outcome: Outcome) => {
     return changed.filter((_, index) => {

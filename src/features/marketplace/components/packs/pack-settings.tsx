@@ -19,7 +19,7 @@ import { API_URL } from '@/config/constants';
 import { useT } from '@/lib/i18n';
 import { fetchJSON } from '@/lib/query';
 
-import { forgetAPIPack, refreshAPIPackCache } from '@/features/background/api/packs/photo-pack-api';
+import { forgetAPIPack, refreshAPIPackCache } from '@/features/background/api/packs/pack-cache';
 import { setPackEnabled } from '@/features/marketplace/api/install/pack-enabled';
 import { PackTile } from '@/features/marketplace/components/packs/pack-icon';
 import { UnsplashSources } from '@/features/marketplace/components/packs/unsplash-sources';

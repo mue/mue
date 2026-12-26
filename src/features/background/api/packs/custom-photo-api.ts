@@ -1,4 +1,4 @@
-import type { Photo } from '@/features/background/api/packs/photo-pack-api';
+import { addressOf, type Photo } from '@/features/background/api/packs/photo';
 
 const PHOTO_KEYS = [
   'file',
@@ -96,8 +96,6 @@ export function holdsSecret(url: string, endpoint: string) {
   });
 }
 
-const urlOf = ({ url }: Photo) => (typeof url === 'string' ? url : (url.default ?? ''));
-
 export async function fetchCustomPhotos(endpoint: string): Promise<Photo[]> {
   let response: Response;
 
@@ -122,7 +120,7 @@ export async function fetchCustomPhotos(endpoint: string): Promise<Photo[]> {
   return photosIn(await response.json(), base)
     .slice(0, MAX_PHOTOS)
     .map((photo) => {
-      return holdsSecret(urlOf(photo), endpoint) ? { ...photo, private: true } : photo;
+      return holdsSecret(addressOf(photo), endpoint) ? { ...photo, private: true } : photo;
     });
 }
 

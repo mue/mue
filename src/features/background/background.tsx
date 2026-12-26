@@ -5,7 +5,7 @@ import { useFrequencyInterval } from '@/hooks/use-frequency-interval';
 import { getSetting, settingsStore, useSetting } from '@/lib/settings';
 import { uiStore } from '@/lib/ui';
 
-import { followSlot } from '@/features/background/api/match/photo-match';
+import { followMatch } from '@/features/background/api/match/photo-match';
 import {
   isBackgroundDue,
   loadBackground,
@@ -137,7 +137,7 @@ export default function Background() {
     return () => request.current?.abort();
   }, [run]);
 
-  useEffect(() => followSlot(() => void run({ restore: true })), [run]);
+  useEffect(() => followMatch(() => void run({ restore: true })), [run]);
 
   useEffect(() => {
     return uiStore.subscribe(({ backgroundRequest }, previous) => {

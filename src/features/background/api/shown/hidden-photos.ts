@@ -5,8 +5,7 @@ import { undoToast } from '@/lib/undo-toast';
 import { hash } from '@/utils/values/hash';
 
 import { tidyDescription } from '@/features/background/api/credit/tidy-description';
-import { sameEachTime } from '@/features/background/api/packs/photo-address';
-import type { Photo } from '@/features/background/api/packs/photo-pack-api';
+import { addressOf, withoutToken, type Photo } from '@/features/background/api/packs/photo';
 import { locationName, type Info } from '@/features/background/components/photo-info/photo-info';
 import { backgroundState, shownBackground, type HiddenPhoto } from '@/features/background/state';
 import { getLibrary } from '@/features/marketplace/library';
@@ -40,10 +39,10 @@ export const photoKey = ({ pun, original, url, private: secret }: Keyed) => {
 
 export const isHidden = (photo: Keyed, hidden = getSetting('background.exclude')) => {
   const { pun, original, url, category, private: secret } = photo;
-  const known = new Set(hidden.map(sameEachTime));
+  const known = new Set(hidden.map(withoutToken));
 
   return [pun, original, url, category, addressKey(original, secret), addressKey(url, secret)].some(
-    (key) => isKey(key) && known.has(sameEachTime(key)),
+    (key) => isKey(key) && known.has(withoutToken(key)),
   );
 };
 
@@ -119,8 +118,6 @@ export function hideWithUndo(info: Info) {
     postEvent('feature', 'Background hidden');
   }
 }
-
-const addressOf = ({ url }: Photo) => (typeof url === 'string' ? url : url?.default);
 
 const fromPacks = (key: string): HiddenPhoto | undefined => {
   const stored = getLibrary().installed.flatMap(({ type, photos }) =>

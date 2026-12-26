@@ -2,19 +2,16 @@ import { API_URL } from '@/config/constants';
 import { isDue } from '@/lib/frequency-manager';
 import { getSetting } from '@/lib/settings';
 
-import { isMeantForNow, slotNow } from '@/features/background/api/match/photo-match';
+import { isMeantForNow, matchNow } from '@/features/background/api/match/photo-match';
 import {
   getAllBackgrounds,
   getBackground,
   type CustomBackground,
 } from '@/features/background/api/own-photos/custom-background-db';
 import { nextInOrder } from '@/features/background/api/own-photos/custom-order';
-import { sameEachTime } from '@/features/background/api/packs/photo-address';
-import {
-  buildPhotoPool,
-  refreshStaleAPIPacks,
-  type PoolPhoto,
-} from '@/features/background/api/packs/photo-pack-api';
+import { refreshStaleAPIPacks } from '@/features/background/api/packs/pack-cache';
+import { addressOf, withoutToken } from '@/features/background/api/packs/photo';
+import { buildPhotoPool, type PoolPhoto } from '@/features/background/api/packs/photo-pool';
 import { isHidden } from '@/features/background/api/shown/hidden-photos';
 import { getOfflineImage } from '@/features/background/api/shown/offline-image';
 import { supportsAVIF } from '@/features/background/media/files/avif-support';
@@ -96,10 +93,6 @@ async function apiImage(): Promise<BackgroundData | null> {
   }
 }
 
-const photoUrl = (photo: PoolPhoto) => {
-  return typeof photo.url === 'string' ? photo.url : (photo.url.default ?? '');
-};
-
 const isRemote = (url?: string) => /^https?:/.test(url ?? '');
 
 function throughProxy(data: BackgroundData): BackgroundData {
@@ -111,7 +104,7 @@ function throughProxy(data: BackgroundData): BackgroundData {
 }
 
 function toPackImage(photo: PoolPhoto): BackgroundData {
-  const url = photoUrl(photo);
+  const url = addressOf(photo);
   const video = videoCheck(url);
 
   return throughProxy({
@@ -151,11 +144,11 @@ async function photoPackImage() {
 
   const available = (only?: string) => {
     return buildPhotoPool(only).filter((photo) => {
-      return !isHidden({ ...photo, url: photoUrl(photo) });
+      return !isHidden({ ...photo, url: addressOf(photo) });
     });
   };
 
-  const choice = slotNow()?.choice;
+  const choice = matchNow()?.choice;
   const waiting = waitingPack ? available(waitingPack.id) : [];
   const chosen = choice && !waiting.length ? available(choice) : waiting;
   const pool = chosen.length ? chosen : available();
@@ -166,7 +159,7 @@ async function photoPackImage() {
     return (await apiImage()) ?? getOfflineImage('photo_pack');
   }
 
-  const keyOf = (photo: PoolPhoto) => sameEachTime(photoUrl(photo));
+  const keyOf = (photo: PoolPhoto) => withoutToken(addressOf(photo));
   const photo = pickFresh(pool, keyOf);
 
   remember(keyOf(photo));
@@ -174,7 +167,7 @@ async function photoPackImage() {
 }
 
 function forNow(backgrounds: CustomBackground[]) {
-  const folder = slotNow()?.choice;
+  const folder = matchNow()?.choice;
   const matching = backgrounds.filter((background) => folder && background.folder === folder);
 
   return matching.length ? matching : backgrounds;
@@ -189,11 +182,11 @@ export function isBackgroundDue() {
   );
 }
 
-const addressOf = ({ file, url }: CustomBackground) => (file ? URL.createObjectURL(file) : url);
+const ownAddress = ({ file, url }: CustomBackground) => (file ? URL.createObjectURL(file) : url);
 
 const toCustomImage = (background: CustomBackground): BackgroundData => ({
   id: background.id,
-  url: addressOf(background),
+  url: ownAddress(background),
   type: 'custom',
   video: isVideo(background),
   photoInfo: { hidden: true, blur_hash: background.blurHash || null },
@@ -287,7 +280,7 @@ type Show = (data: BackgroundData | null) => Promise<boolean>;
 
 export async function loadBackground(show: Show = () => Promise.resolve(true)) {
   const source = getSetting('background.type');
-  const chosenFor = slotNow()?.slot;
+  const chosenFor = matchNow()?.moment;
   const next = await nextBackground();
   const data = next && chosenFor ? { ...next, chosenFor } : next;
 
@@ -329,5 +322,5 @@ export async function restoreBackground(): Promise<BackgroundData | null> {
 
   const stored = await getBackground(current.id);
 
-  return stored ? { ...current, url: addressOf(stored) } : null;
+  return stored ? { ...current, url: ownAddress(stored) } : null;
 }

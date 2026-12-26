@@ -21,7 +21,7 @@ export function Credit({ info }: { info: Info }) {
       ? `https://mue.photos/@${info.credit.toLowerCase().replace(/\s+/g, '-')}`
       : null);
 
-  if (config.photographer_link && photographer) {
+  if (config.photographer_link !== false && photographer) {
     credit = (
       <a href={addUTMParams(photographer, config)} {...external}>
         {info.credit}
@@ -29,7 +29,7 @@ export function Credit({ info }: { info: Info }) {
     );
   }
 
-  if (config.source_link && config.source_name) {
+  if (config.source_link !== false && config.source_name) {
     credit = (
       <>
         {credit}
@@ -46,19 +46,9 @@ export function Credit({ info }: { info: Info }) {
     );
   }
 
-  if (config.format === 'custom' && config.custom_text) {
-    return info.photoURL ? (
-      <a href={addUTMParams(info.photoURL, config)} {...external}>
-        {config.custom_text}
-      </a>
-    ) : (
-      config.custom_text
-    );
-  }
-
   const label = t('background.widget.credit');
   const photo =
-    config.photo_page_link && info.photoURL ? (
+    config.photo_page_link !== false && info.photoURL ? (
       <a href={addUTMParams(info.photoURL, config)} {...external}>
         {label}
       </a>

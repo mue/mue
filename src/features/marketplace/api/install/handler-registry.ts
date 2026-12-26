@@ -1,4 +1,4 @@
-import { photoPackHandler } from '@/features/background/api/packs/photo-pack-handler';
+import { photoPackHandler } from '@/features/background/api/packs/install-photo-pack';
 import { widgetPackHandler } from '@/features/custom/api/handler';
 import type { PackHandler } from '@/features/marketplace/api/install/types';
 import { quotePackHandler } from '@/features/quote/api/quote-pack-handler';

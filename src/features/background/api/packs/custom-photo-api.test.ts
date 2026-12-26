@@ -3,10 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { resetStorage } from '@/lib/storage/persisted';
 
 import { fetchCustomPhotos, photosIn } from '@/features/background/api/packs/custom-photo-api';
-import {
-  buildPhotoPool,
-  refreshAPIPackCache,
-} from '@/features/background/api/packs/photo-pack-api';
+import { refreshAPIPackCache } from '@/features/background/api/packs/pack-cache';
+import { buildPhotoPool } from '@/features/background/api/packs/photo-pool';
 import { install } from '@/features/marketplace/api/install/install';
 import { getLibrary } from '@/features/marketplace/library';
 

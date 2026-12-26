@@ -3,49 +3,31 @@ import { describe, expect, it } from 'vitest';
 import { addUTMParams, getAttributionConfig } from '@/features/background/api/credit/attribution';
 
 describe('getAttributionConfig', () => {
-  it('uses provider defaults from the source', () => {
-    expect(getAttributionConfig({ source: 'api:unsplash' })).toMatchObject({
-      source_name: 'Unsplash',
-      utm_enabled: true,
-    });
+  it('is what the pack says', () => {
+    const attribution_config = { source_name: 'Foo', photographer_link: false };
 
-    expect(getAttributionConfig({ source: 'static' }).photographer_link).toBe(false);
+    expect(getAttributionConfig({ source: 'api:mue', attribution_config })).toBe(
+      attribution_config,
+    );
   });
 
-  it('fills in a pack config', () => {
-    expect(
-      getAttributionConfig({ source: 'api:foo', attribution_config: { source_link: false } }),
-    ).toMatchObject({
-      enabled: true,
-      source_link: false,
-      source_name: 'Foo',
-      utm_source: 'mue',
-      format: 'default',
-    });
-  });
+  it('credits Mue for photos without a pack, and nobody else', () => {
+    for (const source of ['mue', 'api:mue']) {
+      expect(getAttributionConfig({ source }).source_name).toBe('Mue');
+    }
 
-  it('falls back to what the photo has', () => {
-    expect(getAttributionConfig({ source: 'other', photoURL: 'x' })).toEqual({
-      enabled: true,
-      photographer_link: false,
-      source_link: false,
-      utm_enabled: false,
-      photo_page_link: true,
-      source_name: 'Other',
-    });
+    for (const source of ['static', 'api:other', undefined]) {
+      expect(getAttributionConfig({ source })).toEqual({ source_link: false });
+    }
   });
 });
 
 describe('addUTMParams', () => {
   it('appends UTM parameters only when enabled', () => {
-    const config = getAttributionConfig({ source: 'unsplash' });
-
-    expect(addUTMParams('https://u.test/a?b=1', config)).toBe(
+    expect(addUTMParams('https://u.test/a?b=1', { utm_enabled: true })).toBe(
       'https://u.test/a?b=1&utm_source=mue&utm_medium=referral',
     );
 
-    expect(addUTMParams('https://p.test/', getAttributionConfig({ source: 'pexels' }))).toBe(
-      'https://p.test/',
-    );
+    expect(addUTMParams('https://p.test/', {})).toBe('https://p.test/');
   });
 });
