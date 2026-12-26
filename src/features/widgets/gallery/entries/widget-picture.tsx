@@ -72,6 +72,7 @@ function PictureStage({ crop = false, children }: StageProps) {
       <div
         ref={content}
         data-glide
+        data-widget-picture
         className={cn(
           'absolute left-1/2 flex w-max origin-top flex-col items-center transition-[scale] duration-300 ease-out-expo group-hover/card:scale-104 motion-reduce:transition-none',
           tall ? 'top-3' : 'top-1/2 origin-center',

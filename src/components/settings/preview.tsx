@@ -27,6 +27,7 @@ export function WidgetPreview({
       <div
         inert
         data-widget={scope ?? undefined}
+        data-widget-preview
         className={cn(
           'relative isolate grid h-[180px] place-items-center overflow-hidden rounded-[12px] p-5 text-center text-white ring-1 ring-border transition-opacity [text-shadow:0_0_20px_rgb(0_0_0/0.3)]',
           !enabled && 'opacity-40',

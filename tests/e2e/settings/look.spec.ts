@@ -227,3 +227,29 @@ test('writes each font in itself without asking another site', async ({ page }) 
 
   expect(requests).toEqual([]);
 });
+
+test('gives settings and widgets each their own font, down to the last word', async ({ page }) => {
+  await openWith(page, { ...ready, todoEnabled: 'true' }, '#/settings/appearance');
+
+  const choose = async (name: string, font: string) => {
+    await page.getByRole('button', { name: new RegExp(`^${name}: Typeface`) }).click();
+    await page.getByRole('option', { name: `${font} On this device` }).click();
+  };
+
+  const settings = page.locator('#modal');
+  const title = settings.getByRole('heading', { level: 1 });
+  const row = settings.getByText('Font source', { exact: true });
+  const greeting = page.locator('#widgets .greeting');
+  const search = page.locator('#searchtext');
+
+  await choose('Settings', 'Serif');
+  await expect(title).toHaveCSS('font-family', /^serif/);
+  await expect(row).toHaveCSS('font-family', /^serif/);
+  await expect(greeting).toHaveCSS('font-family', /^"?Lexend Deca Display/);
+  await expect(search).toHaveCSS('font-family', /^"?Lexend Deca/);
+
+  await choose('Widgets', 'Monospace');
+  await expect(greeting).toHaveCSS('font-family', /^monospace/);
+  await expect(search).toHaveCSS('font-family', /^monospace/);
+  await expect(title).toHaveCSS('font-family', /^serif/);
+});

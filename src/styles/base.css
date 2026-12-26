@@ -8,7 +8,7 @@ body {
 }
 
 * {
-  font-family: 'Lexend Deca', sans-serif !important;
+  font-family: var(--text-font, 'Lexend Deca', sans-serif) !important;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   outline: none;
@@ -91,7 +91,7 @@ a:not([class*='focus-visible:']):focus-visible {
 .quote {
   &,
   * {
-    font-family: 'Lexend Deca Display', 'Lexend Deca', sans-serif !important;
+    font-family: var(--text-font, 'Lexend Deca Display', 'Lexend Deca', sans-serif) !important;
   }
 }
 

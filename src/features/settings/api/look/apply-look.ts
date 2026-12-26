@@ -4,16 +4,11 @@ import { t } from '@/lib/i18n';
 import { settingsStore, type Settings } from '@/lib/settings';
 import { isExtension } from '@/lib/storage/backend';
 
-import { fontStack, loadFont } from '@/features/settings/api/look/fonts';
+import { loadFont } from '@/features/settings/api/look/fonts';
+import { settingsFont, widgetFont } from '@/features/settings/api/look/page-fonts';
 import { widgetCss, widgetFamilies, widgetFonts } from '@/features/settings/api/look/widget-styles';
 import { applyTabIcon } from '@/features/settings/api/tab-icon/tab-icon';
 import { shadeOf, themeStyles } from '@/features/settings/api/theme/theme';
-import type { Font } from '@/features/settings/app-settings';
-
-const WIDGETS =
-  '.greeting, .clock, .quote, .quoteauthor, .date, .weather, .photoInformationHolder, #center';
-
-const SETTINGS = '.modal-content, .settings, .preferences, .marketplace, .welcome';
 
 const DEMO_TITLE = document.title;
 
@@ -46,12 +41,6 @@ function setStyle(name: StyleName, css: string) {
   style.textContent = css;
   document.head.insertBefore(style, later ?? null);
 }
-
-const pageFont = ({ family, weight, style }: Font, selectors: string) => {
-  return family
-    ? `${selectors} { font-family: ${fontStack(family)} !important; font-weight: ${weight}; font-style: ${style}; }`
-    : '';
-};
 
 export function applyTheme(app: Settings['app']) {
   const { classList } = document.body;
@@ -89,8 +78,8 @@ export function applyLook(settings: Settings = settingsStore.getState()) {
   setStyle('setupstyles', cleanStyles(app.styles).styles);
   setStyle('customcss', [app.customCss, widgetCss(settings)].join('\n'));
 
-  setStyle('customwidgetfont', pageFont(app.widgetFont, WIDGETS));
-  setStyle('customsettingsfont', pageFont(app.settingsFont, SETTINGS));
+  setStyle('customwidgetfont', widgetFont(app.widgetFont));
+  setStyle('customsettingsfont', settingsFont(app.settingsFont));
   setStyle('customwidgetfonts', widgetFonts(settings));
 
   [app.widgetFont.family, app.settingsFont.family, ...widgetFamilies(settings)].forEach(loadFont);
