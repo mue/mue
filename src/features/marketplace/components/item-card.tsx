@@ -33,7 +33,7 @@ export type CardProps = {
 
 const describeContents = (t: ReturnType<typeof useT>, item: MarketplaceItem) => {
   if (item.api_enabled) {
-    return t('marketplace.live');
+    return null;
   }
 
   switch (typeKeys[item.type]) {

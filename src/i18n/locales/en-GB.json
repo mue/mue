@@ -619,7 +619,6 @@
         "title_other": "{count} updates to look at"
       }
     },
-    "live": "Always new",
     "offline": {
       "description": "Connect to the internet, or turn off offline mode.",
       "title": "Looks like you're offline"
@@ -657,7 +656,7 @@
       "collections": "Collections",
       "failed": "Couldn’t search Unsplash. Try again in a moment.",
       "no_matches": "No collections found for “{query}”",
-      "nothing_chosen": "Until you choose something, you’ll see landscapes, plants, animals and architecture.",
+      "nothing_chosen": "Leave empty for a mix of nature and architecture.",
       "search": "Search collections, or paste a link",
       "topics": "Topics"
     }

@@ -134,6 +134,7 @@ function Settings({ pack }: { pack: MarketplaceItem }) {
           <Dropdown
             label={field.label}
             value={String(value ?? '')}
+            default={field.default === undefined ? undefined : String(field.default)}
             items={(field.options ?? []).map((option) => ({
               value: option.value,
               text: option.label,
