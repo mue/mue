@@ -92,12 +92,11 @@ test('adds quotes from the keyboard, and always has an empty row for the next', 
 test('takes a pasted list apart, or keeps it as one quote', async ({ page }) => {
   await openWith(page, { ...own([]), offlineMode: 'true' }, PAGE);
 
-  await quotes(page).evaluate((element) => {
-    const clipboardData = new DataTransfer();
-
-    clipboardData.setData('text/plain', 'Be kind - Ada\nBe brave');
-    element.dispatchEvent(new ClipboardEvent('paste', { clipboardData, bubbles: true }));
-  });
+  await quotes(page).fill('Be kind - Ada\nBe brave');
+  await page.keyboard.press('ControlOrMeta+A');
+  await page.keyboard.press('ControlOrMeta+X');
+  await expect(quotes(page)).toHaveValue('');
+  await page.keyboard.press('ControlOrMeta+V');
 
   await expect(quotes(page)).toHaveCount(3);
   await expect(authors(page).first()).toHaveValue('Ada');
