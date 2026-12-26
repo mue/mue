@@ -69,18 +69,14 @@ test('keeps settings in extension storage and syncs them when asked', async () =
 test('says why Chrome has no choice of search engine', async () => {
   const page = await context.newPage();
 
-  await page.goto(url);
-  await expect(page.getByLabel('Your name')).toBeVisible();
-
-  await page.evaluate(async () => {
-    await chrome.storage.local.set({
+  await context.serviceWorkers()[0]!.evaluate(() => {
+    return chrome.storage.local.set({
       'state:app': { showWelcome: false },
       'settings:search': { enabled: true },
     });
   });
 
   await page.goto(`${url}#/settings/widgets/search`);
-  await page.reload();
 
   const notice = page.getByRole('note');
 

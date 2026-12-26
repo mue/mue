@@ -22,8 +22,12 @@ test('sets up a name and layout on first run and shows the dashboard after', asy
   await settled(page.locator('#widgets'));
 
   await page.evaluate(() => {
-    document.getElementById('widgets')!.addEventListener('animationstart', () => {
-      document.body.dataset.fadedAgain = 'true';
+    document.getElementById('widgets')!.addEventListener('animationstart', ({ target }) => {
+      const widget = (target as HTMLElement).closest('.clock, .greeting, .quotediv');
+
+      if (widget) {
+        document.body.dataset.fadedAgain = widget.className;
+      }
     });
   });
 
