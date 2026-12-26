@@ -128,7 +128,7 @@ export function AppearanceOptions() {
         <FontRow font="app.widgetFont" title={t('settings.appearance.widget_font.title')} />
         <FontRow font="app.settingsFont" title={t('settings.appearance.settings_font.title')} />
 
-        <Row title={fontSource} description={t('settings.appearance.font_source.description')}>
+        <Row title={fontSource}>
           <Segmented
             name="app.fontSource"
             label={fontSource}

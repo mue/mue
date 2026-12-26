@@ -1159,7 +1159,6 @@
       },
       "cards": "Widget background",
       "font_source": {
-        "description": "Google receives your IP address. Bunny says it keeps no logs.",
         "options": {
           "bunny": "Bunny Fonts",
           "google": "Google Fonts"
