@@ -1,5 +1,4 @@
 import type { Dropped, Setup, SetupWidget } from '@mue/widget-kit/setup';
-import { useQueries } from '@tanstack/react-query';
 import { cn } from 'cn';
 import { useState } from 'react';
 import { toast } from 'sonner';
@@ -10,11 +9,10 @@ import { Button } from '@/components/ui/button';
 import { ModalHeader } from '@/components/ui/modal-header';
 import { Switch } from '@/components/ui/switch';
 import { useT } from '@/lib/i18n';
-import { settingsStore, useSetting } from '@/lib/settings';
+import { settingsStore } from '@/lib/settings';
 
 import { useNeededRecipes } from '@/features/custom/api/use-needed-recipes';
-import { fetchMarketplaceItem } from '@/features/marketplace/api/item';
-import { getLibrary, packId, packName } from '@/features/marketplace/library';
+import { packName } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { startSetup } from '@/features/setups/api/apply/start-setup';
 import { leftOut } from '@/features/setups/api/describe/contents';
@@ -22,10 +20,10 @@ import { sitesIn } from '@/features/setups/api/describe/sites';
 import { setupOf } from '@/features/setups/api/read/preset';
 import { Facts } from '@/features/setups/components/facts';
 import { PagePicture } from '@/features/setups/components/page-picture';
+import { useMissingPacks } from '@/features/setups/hooks/use-missing-packs';
 import { postEvent } from '@/features/stats/api/stats';
 
 const BACK_DURATION = 10_000;
-const PACK_TYPES = ['photos', 'quotes'];
 
 const EXAMPLE_WIDGETS: SetupWidget[] = [
   { type: 'search', place: ['top-left', 16, 16] },
@@ -35,27 +33,24 @@ const EXAMPLE_WIDGETS: SetupWidget[] = [
   { type: 'todo', place: ['bottom-right', 16, 16] },
 ];
 
-function useMissingPacks(packs: string[] = []) {
-  const offline = useSetting('app.offlineMode');
-  const [missing] = useState(() => {
-    const installed = getLibrary().installed.map(packId);
+type ChoiceProps = {
+  title: string;
+  description?: string;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+};
 
-    return packs.filter((id) => !installed.includes(id));
-  });
+function Choice({ title, description, checked, onChange }: ChoiceProps) {
+  return (
+    <label className="flex cursor-pointer items-center gap-4 rounded-[10px] bg-muted px-3.5 py-2.5 text-[14px]">
+      <span className="min-w-0 flex-1">
+        <span className="block font-medium">{title}</span>
+        {description && <span className="text-[13px] text-muted-foreground">{description}</span>}
+      </span>
 
-  return useQueries({
-    queries: missing.map((id) => ({
-      queryKey: ['marketplace', 'setup-pack', id],
-      queryFn: () => fetchMarketplaceItem(id),
-      enabled: !offline,
-    })),
-    combine: (results) => ({
-      loading: results.some(({ isLoading }) => isLoading),
-      found: results.flatMap(({ data }) => {
-        return data && PACK_TYPES.includes(data.type) ? [data] : [];
-      }),
-    }),
-  });
+      <Switch checked={checked} onChange={onChange} />
+    </label>
+  );
 }
 
 type Props = {
@@ -69,9 +64,11 @@ export function UseDialog({ pack, setup: given, dropped, onClose }: Props) {
   const t = useT();
 
   const [whole] = useState(() => given ?? setupOf(pack, settingsStore.getState()));
+  const [withStyles, setWithStyles] = useState(true);
+  const [withPacks, setWithPacks] = useState(true);
 
   const recipes = useNeededRecipes(whole.widgets);
-  const [withStyles, setWithStyles] = useState(true);
+  const packs = useMissingPacks(whole.packs);
 
   const { styles, ...look } = whole.look ?? {};
 
@@ -80,9 +77,7 @@ export function UseDialog({ pack, setup: given, dropped, onClose }: Props) {
     ...(whole.widgets && { widgets: recipes.widgets }),
     ...(styles && !withStyles && { look }),
   };
-  const [withPacks, setWithPacks] = useState(true);
 
-  const packs = useMissingPacks(setup.packs);
   const name = packName(pack);
   const named = !pack.sideload || !pack.setup || Boolean(whole.name);
 
@@ -115,26 +110,20 @@ export function UseDialog({ pack, setup: given, dropped, onClose }: Props) {
       {sites && <Facts facts={[{ label: t('setups.use.contacts'), value: sites }]} />}
 
       {styles && (
-        <label className="flex cursor-pointer items-center gap-4 rounded-[10px] bg-muted px-3.5 py-2.5 text-[14px]">
-          <span className="min-w-0 flex-1">
-            <span className="block font-medium">{t('setups.use.styles.title')}</span>
-          </span>
-
-          <Switch checked={withStyles} onChange={setWithStyles} />
-        </label>
+        <Choice
+          title={t('setups.use.styles.title')}
+          checked={withStyles}
+          onChange={setWithStyles}
+        />
       )}
 
       {packs.found.length > 0 && (
-        <label className="flex cursor-pointer items-center gap-4 rounded-[10px] bg-muted px-3.5 py-2.5 text-[14px]">
-          <span className="min-w-0 flex-1">
-            <span className="block font-medium">{t('setups.use.pack_switch')}</span>
-            <span className="text-[13px] text-muted-foreground">
-              {packs.found.map(packName).join(', ')}
-            </span>
-          </span>
-
-          <Switch checked={withPacks} onChange={setWithPacks} />
-        </label>
+        <Choice
+          title={t('setups.use.pack_switch')}
+          description={packs.found.map(packName).join(', ')}
+          checked={withPacks}
+          onChange={setWithPacks}
+        />
       )}
 
       {(leftOut(dropped) || recipes.leftOut) && (
