@@ -1,23 +1,20 @@
-import { beforeEach, expect, it, vi } from 'vitest';
+import { expect, it } from 'vitest';
 
 import { applyTabIcon, TAB_ICONS, tabIconAddress } from '@/features/settings/api/tab-icon/tab-icon';
 
 const PNG = 'data:image/png;base64,iVBORw0KGgo=';
-const DRAWN = 'data:image/png;base64,drawn';
 
-beforeEach(() => {
-  vi.spyOn(HTMLCanvasElement.prototype, 'toDataURL').mockReturnValue(DRAWN);
-  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
-    measureText: () => ({ width: 10 }),
-    translate: () => {},
-    scale: () => {},
-    fillText: () => {},
-  } as never);
-});
+const drawn = (text: string) => {
+  const [type, picture = ''] = tabIconAddress(text).split(/,(.*)/s);
+  const page = new DOMParser().parseFromString(decodeURIComponent(picture), 'image/svg+xml');
+  const element = page.querySelector('text');
+
+  return { type, text: element?.textContent, size: Number(element?.getAttribute('font-size')) };
+};
 
 it('takes an image or a short text and nothing else', () => {
   expect(tabIconAddress(PNG)).toBe(PNG);
-  expect(tabIconAddress('🦊')).toBe(DRAWN);
+  expect(drawn('🦊')).toMatchObject({ type: 'data:image/svg+xml', text: '🦊' });
 
   for (const value of [
     '',
@@ -30,6 +27,12 @@ it('takes an image or a short text and nothing else', () => {
   ]) {
     expect(tabIconAddress(value)).toBe('');
   }
+});
+
+it('draws text as it was written, small enough to fit', () => {
+  expect(drawn('<b>&"').text).toBe('<b>&"');
+  expect(drawn('👨‍👩‍👧‍👦').size).toBe(drawn('🦊').size);
+  expect(drawn('Work').size).toBeLessThan(drawn('W').size);
 });
 
 it('changes the icon of the page and goes back to the one of Mue', () => {

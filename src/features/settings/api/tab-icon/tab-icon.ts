@@ -23,9 +23,11 @@ export type TabIconStyle = 'mue' | keyof typeof TAB_ICONS | 'custom';
 const IMAGE =
   /^data:image\/(png|jpeg|webp|gif|svg\+xml|x-icon|vnd\.microsoft\.icon);base64,[\w+/]+=*$/;
 const LONGEST_TEXT = 16;
-const SIZE = 64;
-const FONT = '"Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
-const INK = '#8a8a8a';
+const FONT = "sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji'";
+const SIDE = 64;
+const LARGEST = 52;
+
+const STYLE = 'text{fill:#666}@media(prefers-color-scheme:dark){text{fill:#ccc}}';
 
 export const isIconImage = (value: string) => IMAGE.test(value);
 
@@ -35,28 +37,25 @@ export function cleanIconText(value: string) {
   return text.length <= LONGEST_TEXT && !text.startsWith('data:') ? text : '';
 }
 
-function drawText(text: string) {
-  const canvas = document.createElement('canvas');
-  const context = canvas.getContext('2d');
+const ENTITIES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;' };
 
-  if (!context) {
-    return '';
+function widthOf(letter: string) {
+  if (/^[\p{Lu}mw]$/u.test(letter)) {
+    return 0.95;
   }
 
-  canvas.width = SIZE;
-  canvas.height = SIZE;
-  context.font = `600 ${SIZE * 0.86}px ${FONT}`;
+  return /^[\p{Ll}\p{N}\p{P}\s]/u.test(letter) ? 0.62 : 1.2;
+}
 
-  const { width } = context.measureText(text);
+function drawText(text: string) {
+  const letters = [...new Intl.Segmenter().segment(text)];
+  const width = letters.reduce((total, { segment }) => total + widthOf(segment), 0);
+  const size = Math.min(LARGEST, SIDE / width);
+  const escaped = text.toWellFormed().replace(/[&<>]/g, (character) => ENTITIES[character]!);
 
-  context.fillStyle = INK;
-  context.textAlign = 'center';
-  context.textBaseline = 'middle';
-  context.translate(SIZE / 2, SIZE / 2);
-  context.scale(Math.min(1, SIZE / width), Math.min(1, SIZE / width));
-  context.fillText(text, 0, SIZE * 0.06);
+  const picture = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SIDE} ${SIDE}"><style>${STYLE}</style><text x="50%" y="50%" dy=".35em" text-anchor="middle" font-family="${FONT}" font-weight="600" font-size="${size}">${escaped}</text></svg>`;
 
-  return canvas.toDataURL('image/png');
+  return `data:image/svg+xml,${encodeURIComponent(picture)}`;
 }
 
 export function tabIconAddress(value: string) {
