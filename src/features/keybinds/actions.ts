@@ -4,16 +4,10 @@ import { navigate } from 'wouter/use-hash-location';
 import { t } from '@/lib/i18n';
 import { queryClient } from '@/lib/query';
 import { getSetting, settingsStore } from '@/lib/settings';
-import {
-  requestNewBackground,
-  requestNewQuote,
-  setKeybindHelp,
-  setMaximised,
-  setPhotoOpen,
-  uiStore,
-} from '@/lib/ui';
+import { requestNewQuote, setKeybindHelp, setMaximised, setPhotoOpen, uiStore } from '@/lib/ui';
 
 import { toggleFavourite } from '@/features/background/api/shown/favourite';
+import { showNext, showPrevious } from '@/features/background/api/shown/photo-steps';
 import { backgroundState, shownBackground } from '@/features/background/state';
 import type { KeybindAction } from '@/features/keybinds/settings';
 import { toggleTimer } from '@/features/pomodoro/state';
@@ -87,13 +81,11 @@ export const KEYBINDS: Record<KeybindAction, Action> = {
   pomodoro: onWidget('pomodoro', toggleTimer),
   newBackground: {
     available: hasPhoto,
-    run: () => {
-      if (backgroundState.getState().favourite) {
-        toast(t('toasts.background_pinned'));
-      } else {
-        requestNewBackground();
-      }
-    },
+    run: () => void showNext(),
+  },
+  previousBackground: {
+    available: hasPhoto,
+    run: () => void showPrevious(),
   },
   favouriteBackground: {
     available: hasPhoto,

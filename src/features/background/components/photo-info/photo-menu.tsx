@@ -1,4 +1,6 @@
 import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
   DownloadIcon,
   ImageOffIcon,
   ImagesIcon,
@@ -13,12 +15,13 @@ import { toast } from 'sonner';
 import { OPENSTREETMAP_URL } from '@/config/constants';
 import { useT } from '@/lib/i18n';
 import { setSetting } from '@/lib/settings';
-import { requestNewBackground } from '@/lib/ui';
 
 import { download } from '@/features/background/api/shown/download';
 import { hideWithUndo, photoKey } from '@/features/background/api/shown/hidden-photos';
 import { linkTo, type PhotoInfo } from '@/features/background/api/shown/photo-info';
+import { showNext, showPrevious } from '@/features/background/api/shown/photo-steps';
 import { useFavourite } from '@/features/background/hooks/use-favourite';
+import { useHasPrevious } from '@/features/background/hooks/use-has-previous';
 import { ControlMenu, MenuAction } from '@/features/widgets/components/menus/control-menu';
 
 type Props = {
@@ -31,6 +34,7 @@ type Props = {
 export function PhotoMenu({ info, coordinates, onShare, children }: Props) {
   const t = useT();
   const favourite = useFavourite(info);
+  const previous = useHasPrevious();
 
   const link = linkTo(info);
 
@@ -48,12 +52,23 @@ export function PhotoMenu({ info, coordinates, onShare, children }: Props) {
   const actions = (
     <>
       {!favourite.favourited && (
-        <MenuAction
-          icon={ImagesIcon}
-          label={t('background.widget.menu.next')}
-          keybind="newBackground"
-          onSelect={requestNewBackground}
-        />
+        <>
+          {previous && (
+            <MenuAction
+              icon={ChevronLeftIcon}
+              label={t('background.widget.menu.previous')}
+              keybind="previousBackground"
+              onSelect={() => void showPrevious()}
+            />
+          )}
+
+          <MenuAction
+            icon={previous ? ChevronRightIcon : ImagesIcon}
+            label={t('background.widget.menu.next')}
+            keybind="newBackground"
+            onSelect={() => void showNext()}
+          />
+        </>
       )}
 
       {!favourite.hidden && (

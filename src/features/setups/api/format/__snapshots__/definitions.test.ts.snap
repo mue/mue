@@ -309,6 +309,11 @@ exports[`keeps the defaults that links people have already shared leave out 1`] 
       "text": "",
       "zoom": 100,
     },
+    "photoArrows": {
+      "enabled": false,
+      "hover": false,
+      "zoom": 100,
+    },
     "pomodoro": {
       "autoStart": false,
       "colour": "",

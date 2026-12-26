@@ -8,6 +8,7 @@ import { Maximise } from '@/features/maximise/maximise';
 import { Message } from '@/features/message/message';
 import { Notes } from '@/features/notes/notes';
 import { NotesMenu } from '@/features/notes/notes-menu';
+import { PhotoArrows } from '@/features/photo-arrows/photo-arrows';
 import { Pomodoro } from '@/features/pomodoro/pomodoro';
 import { QuickLinks } from '@/features/quicklinks/quicklinks';
 import { QuoteMenu } from '@/features/quote/components/quote-menu';
@@ -166,6 +167,14 @@ export const VIEWS: Record<WidgetType, View> = {
       () => import('@/features/maximise/options/maximise-options'),
       'MaximiseOptions',
       'MaximiseQuick',
+    ),
+  },
+  photoArrows: {
+    component: PhotoArrows,
+    ...pages(
+      () => import('@/features/photo-arrows/options/photo-arrows-options'),
+      'PhotoArrowsOptions',
+      'PhotoArrowsQuick',
     ),
   },
   settingsButton: {

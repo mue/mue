@@ -257,7 +257,8 @@
         "map": "View on map",
         "next": "Next photo",
         "pause": "Pause video",
-        "play": "Play video"
+        "play": "Play video",
+        "previous": "Previous photo"
       },
       "no_images": {
         "button": "Add images",
@@ -742,6 +743,12 @@
       "preview": "Show formatting (Alt+E)",
       "unpin": "Unpin",
       "untitled": "Empty note"
+    }
+  },
+  "photo_arrows": {
+    "settings": {
+      "about": "Go back to a photo you just saw",
+      "title": "Photo arrows"
     }
   },
   "pomodoro": {
@@ -1236,6 +1243,7 @@
         "notes": "Write a note",
         "photoInformation": "Photo information",
         "pomodoro": "Start or pause Pomodoro",
+        "previousBackground": "Previous background",
         "search": "Search",
         "settings": "Open or close settings",
         "todo": "Add a todo"

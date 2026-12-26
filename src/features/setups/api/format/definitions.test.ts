@@ -39,6 +39,7 @@ it('keeps the order and places of the first widgets', () => {
     'maximise top-right 118 16',
     'refresh top-right 67 16',
     'settingsButton top-right 16 16',
+    'photoArrows bottom-right 16 16',
   ]);
 });
 

@@ -5,6 +5,7 @@ import { maximiseWidget } from '@/features/maximise/widget';
 import { messageWidget } from '@/features/message/widget';
 import { newsWidget } from '@/features/news/widget';
 import { notesWidget } from '@/features/notes/widget';
+import { photoArrowsWidget } from '@/features/photo-arrows/widget';
 import { pomodoroWidget } from '@/features/pomodoro/widget';
 import { quicklinksWidget } from '@/features/quicklinks/widget';
 import { quoteInfoWidget, quoteWidget } from '@/features/quote/widget';
@@ -35,6 +36,7 @@ const widgets = {
   weather: weatherWidget,
   refresh: refreshWidget,
   maximise: maximiseWidget,
+  photoArrows: photoArrowsWidget,
   settingsButton: settingsButtonWidget,
   custom: customWidget,
   embed: embedWidget,

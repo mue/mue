@@ -15,6 +15,7 @@ import { addressOf, withoutToken } from '@/features/background/api/packs/photo';
 import { buildPhotoPool, type PoolPhoto } from '@/features/background/api/packs/photo-pool';
 import { isHidden } from '@/features/background/api/shown/hidden-photos';
 import { getOfflineImage } from '@/features/background/api/shown/offline-image';
+import { historyWith, without } from '@/features/background/api/shown/photo-steps';
 import { supportsAVIF } from '@/features/background/media/files/avif-support';
 import videoCheck, { isVideo } from '@/features/background/media/files/video-check';
 import { randomColourStyleBuilder } from '@/features/background/media/look/random-colour';
@@ -145,11 +146,7 @@ function toPackImage(photo: PoolPhoto): BackgroundData {
 const keyOf = (photo: PoolPhoto) => withoutToken(addressOf(photo));
 
 async function photoPackImage(ahead: boolean) {
-  const { waitingPack, returning } = backgroundState.getState();
-
-  if (returning) {
-    return throughProxy(returning);
-  }
+  const { waitingPack } = backgroundState.getState();
 
   const available = (only?: string) => {
     return buildPhotoPool(only).filter((photo) => {
@@ -259,6 +256,23 @@ async function favouriteImage(ahead: boolean): Promise<BackgroundData | null> {
   });
 }
 
+async function returningImage(ahead: boolean): Promise<BackgroundData | null> {
+  const { returning } = backgroundState.getState();
+  const type = getSetting('background.type');
+
+  if (!returning || (returning.source ?? type) !== type) {
+    return null;
+  }
+
+  if (returning.id !== undefined) {
+    const image = await getBackground(returning.id);
+
+    return image ? toCustomImage(image, ahead) : null;
+  }
+
+  return getSetting('app.offlineMode') && isRemote(returning.url) ? null : throughProxy(returning);
+}
+
 function offlineImage(type: string) {
   const ready = readied();
 
@@ -270,6 +284,12 @@ async function nextBackground(ahead = false): Promise<BackgroundData | null> {
 
   if (favourite) {
     return favourite;
+  }
+
+  const returning = await returningImage(ahead);
+
+  if (returning) {
+    return returning;
   }
 
   const type = getSetting('background.type');
@@ -296,9 +316,14 @@ const storable = (data: BackgroundData): BackgroundData => {
 };
 
 export async function prepareBackground() {
-  const { favourite, prepared } = backgroundState.getState();
+  const { favourite, prepared, returning } = backgroundState.getState();
   const source = getSetting('background.type');
   const next = await nextBackground(true);
+
+  if (returning) {
+    return next;
+  }
+
   const kept = next && !favourite ? { ...next, source } : null;
 
   if (!same(kept, prepared)) {
@@ -309,16 +334,26 @@ export async function prepareBackground() {
 }
 
 function markUsed(data: BackgroundData | null) {
-  const { favourite } = backgroundState.getState();
+  const { favourite, returning } = backgroundState.getState();
   const own = data?.type === 'custom' && data.id !== undefined ? String(data.id) : undefined;
   const address = data?.type === 'photo_pack' ? data.photoInfo?.url : undefined;
   const key = own ?? (address && withoutToken(address));
 
-  backgroundState.setState({ prepared: null });
+  if (!returning) {
+    backgroundState.setState({ prepared: null });
+  }
 
   if (key && !favourite) {
     remember(key);
   }
+}
+
+function forgetBroken(broken: BackgroundData | null) {
+  backgroundState.setState(({ returning, history }) => {
+    return broken && returning === broken
+      ? { returning: null, history: without(history, broken) }
+      : {};
+  });
 }
 
 type Show = (data: BackgroundData | null) => Promise<boolean>;
@@ -331,14 +366,30 @@ export async function loadBackground(show: Show = () => Promise.resolve(true)) {
 
   markUsed(next);
 
-  if (await show(data)) {
-    backgroundState.setState({
-      current: data && { ...storable(data), source },
+  const { returning } = backgroundState.getState();
+
+  const shown = await show(data).catch((error: Error) => {
+    if (error.name !== 'AbortError') {
+      forgetBroken(returning);
+    }
+
+    throw error;
+  });
+
+  if (shown) {
+    const current = data && { ...storable(data), source };
+
+    backgroundState.setState((state) => ({
+      current,
+      history:
+        current && !state.favourite && source !== 'colour'
+          ? historyWith(state.history, state.current, current, returning !== null)
+          : state.history,
       startTime: Date.now(),
       next: null,
       returning: null,
       waitingPack: null,
-    });
+    }));
   }
 
   return data;

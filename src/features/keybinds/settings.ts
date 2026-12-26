@@ -6,6 +6,7 @@ export const keybindSettings = {
   notes: 'N',
   pomodoro: 'P',
   newBackground: 'B',
+  previousBackground: 'Shift+B',
   favouriteBackground: 'F',
   photoInformation: 'I',
   maximise: 'M',
@@ -23,7 +24,13 @@ export const KEYBIND_GROUPS = [
   { title: 'widgets.settings.title', actions: ['search', 'todo', 'notes', 'pomodoro'] },
   {
     title: 'background.settings.title',
-    actions: ['newBackground', 'favouriteBackground', 'photoInformation', 'maximise'],
+    actions: [
+      'newBackground',
+      'previousBackground',
+      'favouriteBackground',
+      'photoInformation',
+      'maximise',
+    ],
   },
   { title: 'quote.settings.title', actions: ['newQuote', 'copyQuote', 'favouriteQuote'] },
   { title: 'app.name', actions: ['settings', 'editLayout', 'help'] },

@@ -2,7 +2,7 @@
   {
     "value": "ar",
     "name": "العربية",
-    "percent": 24.8
+    "percent": 24.7
   },
   {
     "value": "arz",
@@ -12,12 +12,12 @@
   {
     "value": "az",
     "name": "Azərbaycan",
-    "percent": 24.3
+    "percent": 24.2
   },
   {
     "value": "azb",
     "name": "تۆرکجه",
-    "percent": 24.1
+    "percent": 24
   },
   {
     "value": "id-ID",
@@ -27,12 +27,12 @@
   {
     "value": "bn",
     "name": "বাংলা",
-    "percent": 13.8
+    "percent": 13.7
   },
   {
     "value": "de-DE",
     "name": "Deutsch",
-    "percent": 21.4
+    "percent": 21.3
   },
   {
     "value": "el",
@@ -52,17 +52,17 @@
   {
     "value": "es",
     "name": "Español",
-    "percent": 21.6
+    "percent": 21.5
   },
   {
     "value": "es-419",
     "name": "Español (Latinoamérica)",
-    "percent": 17.5
+    "percent": 17.4
   },
   {
     "value": "et",
     "name": "Eesti",
-    "percent": 24.2
+    "percent": 24.1
   },
   {
     "value": "fa",
@@ -87,7 +87,7 @@
   {
     "value": "ko",
     "name": "한국어",
-    "percent": 23.3
+    "percent": 23.2
   },
   {
     "value": "lt",
@@ -107,7 +107,7 @@
   {
     "value": "no",
     "name": "Norsk",
-    "percent": 4.8
+    "percent": 4.7
   },
   {
     "value": "peo",
@@ -117,22 +117,22 @@
   {
     "value": "ru",
     "name": "Русский",
-    "percent": 20.7
+    "percent": 20.6
   },
   {
     "value": "pt",
     "name": "Português",
-    "percent": 22.8
+    "percent": 22.7
   },
   {
     "value": "pt-BR",
     "name": "Português (Brasil)",
-    "percent": 23.1
+    "percent": 23
   },
   {
     "value": "sl",
     "name": "Slovenščina",
-    "percent": 24.3
+    "percent": 24.2
   },
   {
     "value": "sv",
@@ -142,12 +142,12 @@
   {
     "value": "ta",
     "name": "தமிழ்",
-    "percent": 24.7
+    "percent": 24.6
   },
   {
     "value": "tr-TR",
     "name": "Türkçe",
-    "percent": 24.3
+    "percent": 24.2
   },
   {
     "value": "uk",

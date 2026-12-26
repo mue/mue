@@ -37,6 +37,7 @@ export const backgroundState = createPersistedStore(
     next: null as number | null,
     prepared: null as BackgroundData | null,
     waitingPack: null as { id: string; previousType: BackgroundType } | null,
+    history: [] as BackgroundData[],
     returning: null as BackgroundData | null,
     hidden: {} as Record<string, HiddenPhoto>,
     packCache: {} as Record<string, PackCache>,

@@ -30,7 +30,11 @@ const PLAIN_TEXT = new Set<WidgetType>([
 export type Target = { id: string; rect: Rect; lift: number; button: boolean };
 
 export const isSmallButton = (item: WidgetItem) => {
-  return isButton(item.type) || isShownAsButton(settingsStore.getState(), item);
+  return (
+    isButton(item.type) ||
+    item.type === 'photoArrows' ||
+    isShownAsButton(settingsStore.getState(), item)
+  );
 };
 
 const isPlainText = ({ id, type }: WidgetItem) => {

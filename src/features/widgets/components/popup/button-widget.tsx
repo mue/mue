@@ -19,14 +19,23 @@ export function useGlassButton(zoom: number) {
   };
 }
 
-type Props = {
+type GlassButtonProps = {
   label: string;
   zoom: number;
-  hover: boolean;
   keybind?: KeybindAction;
 } & ComponentProps<'button'>;
 
-export function ButtonWidget({ label, zoom, hover, keybind, ...props }: Props) {
+type Props = GlassButtonProps & { hover: boolean };
+
+export function ButtonWidget({ hover, ...props }: Props) {
+  return (
+    <Reveal hover={hover}>
+      <GlassButton {...props} />
+    </Reveal>
+  );
+}
+
+export function GlassButton({ label, zoom, keybind, ...props }: GlassButtonProps) {
   const button = useGlassButton(zoom);
   const maximised = useStore(uiStore, (state) => state.maximised);
 
@@ -46,17 +55,15 @@ export function ButtonWidget({ label, zoom, hover, keybind, ...props }: Props) {
   };
 
   return (
-    <Reveal hover={hover}>
-      <Hint label={hint}>
-        <button
-          type="button"
-          aria-label={label}
-          className={cn('navbarButton', button.className)}
-          style={button.style}
-          onPointerMove={leaveToPill}
-          {...props}
-        />
-      </Hint>
-    </Reveal>
+    <Hint label={hint}>
+      <button
+        type="button"
+        aria-label={label}
+        className={cn('navbarButton', button.className)}
+        style={button.style}
+        onPointerMove={leaveToPill}
+        {...props}
+      />
+    </Hint>
   );
 }

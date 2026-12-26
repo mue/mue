@@ -16,6 +16,7 @@ const WIDGETS = [
   'message',
   'news',
   'notes',
+  'photoArrows',
   'pomodoro',
   'quicklinks',
   'quote',
