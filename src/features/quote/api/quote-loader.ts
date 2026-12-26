@@ -3,7 +3,11 @@ import { getLanguage } from '@/lib/i18n';
 import { getSetting } from '@/lib/settings';
 
 import { getLibrary, isPackActive, isPackEnabled, packId } from '@/features/marketplace/library';
-import { fetchAuthorFromWikidata } from '@/features/quote/api/wikidata-author-fetcher';
+import {
+  fetchAuthorFromWikidata,
+  knownFromWikidata,
+  type WikidataAuthor,
+} from '@/features/quote/api/wikidata-author-fetcher';
 import offlineQuotes from '@/features/quote/offline-quotes.json';
 import { JUST_A_NAME, type CustomQuote } from '@/features/quote/settings';
 import { quoteSlot, quoteState, setQuoteSlot } from '@/features/quote/state';
@@ -71,13 +75,23 @@ function offlineQuote(): QuoteData {
   return { quote: `"${quote}"`, author, needsAuthorData: false };
 }
 
+const authorLanguage = () => getLanguage().split('-')[0];
+
 export async function getAuthorData(author: string, person?: string): Promise<AuthorData> {
   if (!author || author === 'Unknown') {
     return noAuthor;
   }
 
-  const result = await fetchAuthorFromWikidata(author, getLanguage().split('-')[0], person);
+  return toAuthorData(await fetchAuthorFromWikidata(author, authorLanguage(), person));
+}
 
+export function knownAuthor(author: string, person?: string) {
+  const known = knownFromWikidata(author, authorLanguage(), person);
+
+  return known === undefined ? undefined : toAuthorData(known);
+}
+
+function toAuthorData(result: WikidataAuthor | null): AuthorData {
   if (!result) {
     return noAuthor;
   }

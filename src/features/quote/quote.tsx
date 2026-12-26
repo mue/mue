@@ -1,4 +1,4 @@
-import { useCallback, useEffect, type KeyboardEvent } from 'react';
+import { useCallback, useLayoutEffect, type KeyboardEvent } from 'react';
 import { useStore } from 'zustand';
 
 import { ShareModal } from '@/components/modals/share-modal';
@@ -86,7 +86,7 @@ function LiveQuote() {
 
   useFrequencyInterval(frequency, due, refresh);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const moved = opened.has(scope);
     const timed = getSetting('quote.frequency', scope) !== 'refresh';
     const missing = !quoteSlot(quoteState.getState(), scope).current;

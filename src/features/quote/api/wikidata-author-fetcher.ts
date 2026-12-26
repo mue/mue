@@ -55,6 +55,10 @@ const label = (labels: Labels | undefined, language: string) => {
 
 const cacheKey = (author: string, language: string) => `${author.toLowerCase()}_${language}`;
 
+export function knownFromWikidata(author: string, language = 'en', person?: string) {
+  return person === JUST_A_NAME ? null : getCached(person ?? author, language);
+}
+
 function getCached(author: string, language: string) {
   const cached = wikidataCache.getState().entries[cacheKey(author, language)];
 

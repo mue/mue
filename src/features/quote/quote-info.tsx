@@ -7,7 +7,12 @@ import { useT } from '@/lib/i18n';
 import { useSetting, useZoom } from '@/lib/settings';
 import { uiStore } from '@/lib/ui';
 
-import { getAuthorData, withAuthor, type QuoteData } from '@/features/quote/api/quote-loader';
+import {
+  getAuthorData,
+  knownAuthor,
+  withAuthor,
+  type QuoteData,
+} from '@/features/quote/api/quote-loader';
 import { AuthorInfo, AuthorInfoLegacy } from '@/features/quote/components/author-info';
 import { InfoPopover } from '@/features/quote/components/info-popover';
 import { useFollowedQuote } from '@/features/quote/hooks/use-followed-quote';
@@ -40,13 +45,15 @@ function LiveInfo({ id }: { id: string }) {
 
   const name = current.realAuthor || current.author || '';
   const { person } = current;
-  const [lookupName] = useDebounce(name, 500);
+  const [settledName] = useDebounce(name, 500);
+  const lookupName = knownAuthor(name, person) ? name : settledName;
   const wanted = Boolean(current.needsAuthorData && (image || open));
 
   const { data: author, isPaused } = useQuery({
     queryKey: ['quote', 'author', lookupName, person],
     queryFn: () => getAuthorData(lookupName, person),
     enabled: Boolean(wanted && lookupName),
+    initialData: () => knownAuthor(lookupName, person),
     staleTime: Infinity,
   });
 
