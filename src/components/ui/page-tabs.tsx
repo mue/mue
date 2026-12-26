@@ -23,10 +23,7 @@ export function PageTabs<T extends string>({ label, value, tabs, onChange, child
   const list = (
     <Primitive.List
       aria-label={label}
-      className={cn(
-        'flex overflow-x-auto border-0 border-b border-solid border-border [scrollbar-width:none]',
-        pageTabs,
-      )}
+      className={cn('flex flex-wrap border-0 border-b border-solid border-border', pageTabs)}
     >
       {tabs.map((tab) => (
         <Primitive.Trigger

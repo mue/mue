@@ -129,3 +129,21 @@ test('asks for no fonts in offline mode, even for the looks', async ({ page }) =
   await page.waitForTimeout(500);
   expect(requests).toEqual([]);
 });
+
+test('fades the pictures of looks in once their widgets are there', async ({ page }) => {
+  await openWith(page, ready);
+
+  await page.evaluate(() => {
+    document.addEventListener('animationstart', ({ animationName, target }) => {
+      const layer = target as HTMLElement;
+
+      if (animationName === 'fadeIn' && layer.querySelector(':scope > .page-copy [data-piece]')) {
+        document.body.dataset.faded = String(Number(document.body.dataset.faded ?? 0) + 1);
+      }
+    });
+
+    location.hash = '#/settings/widgets';
+  });
+
+  await expect(page.locator('body')).toHaveAttribute('data-faded', /[1-9]/);
+});

@@ -1,6 +1,14 @@
 import { withDefaults, type GroupMember, type Setup } from '@mue/widget-kit/setup';
 import { cn } from 'cn';
-import { Suspense, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import {
+  Suspense,
+  useEffect,
+  useEffectEvent,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from 'react';
 
 import { useOffline } from '@/hooks/use-offline';
 import { useT } from '@/lib/i18n';
@@ -133,6 +141,14 @@ function Piece({ widget, packs, authors }: PieceProps) {
   );
 }
 
+function Shown({ onShow }: { onShow: () => void }) {
+  const show = useEffectEvent(onShow);
+
+  useEffect(() => show(), []);
+
+  return null;
+}
+
 type Props = {
   setup: Setup;
   packs?: MarketplaceItem[];
@@ -146,6 +162,7 @@ const NO_PACKS: MarketplaceItem[] = [];
 export function PagePicture({ setup, packs = NO_PACKS, look, label, className }: Props) {
   const stage = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
+  const [shown, setShown] = useState(false);
   const [id] = useState(() => crypto.randomUUID());
 
   const { background, ...app } = look ?? withDefaults(pickLook(schema), setup.look);
@@ -172,64 +189,70 @@ export function PagePicture({ setup, packs = NO_PACKS, look, label, className }:
       ref={stage}
       role="img"
       aria-label={label}
-      className={cn(
-        shadeOf(app),
-        'relative isolate aspect-[16/10] shrink-0 overflow-hidden rounded-[12px] ring-1 ring-white/15',
-        className,
-      )}
-      style={{ ...(coloursOf(app) as CSSProperties), ...(!photo && { background: plain }) }}
+      className={cn('relative aspect-[16/10] shrink-0 rounded-[12px] bg-muted', className)}
     >
-      {photo && <Photo filters={filters} />}
-      <style>{fontRule(app.widgetFont, `[data-page-picture='${id}'] *`)}</style>
-
       <div
-        inert
-        aria-hidden
-        data-page-picture={id}
-        className="page-copy origin-top-left animate-none! **:animate-none!"
-        style={{
-          ...SCREEN,
-          fontSize: TEXT_SIZE,
-          inset: '0 auto auto 0',
-          transform: `scale(${scale})`,
-        }}
+        className={cn(
+          shadeOf(app),
+          'absolute inset-0 isolate overflow-hidden rounded-[inherit] ring-1 ring-white/15',
+          shown ? 'page-fade' : 'opacity-0',
+        )}
+        style={{ ...(coloursOf(app) as CSSProperties), ...(!photo && { background: plain }) }}
       >
-        <div className="widgets-copy size-full" style={pageVars(app.surface, app.widgetColour)}>
-          <Suspense fallback={null}>
-            {columns.map((column) => (
-              <div
-                key={column}
-                className={cn(
-                  'absolute inset-y-0 flex flex-col justify-center gap-5',
-                  COLUMNS[column],
-                )}
-              >
-                {widgets
-                  .filter(({ place = 'center' }) => place === column)
-                  .map((widget, index) => (
-                    <Piece key={index} widget={widget} packs={packs} authors={authors} />
-                  ))}
-              </div>
-            ))}
+        {photo && <Photo filters={filters} />}
+        <style>{fontRule(app.widgetFont, `[data-page-picture='${id}'] *`)}</style>
 
-            {widgets.map(({ place, ...widget }, index) => {
-              if (!Array.isArray(place)) {
-                return null;
-              }
-
-              const [anchor, x, y] = place;
-
-              return (
+        <div
+          inert
+          aria-hidden
+          data-page-picture={id}
+          className="page-copy origin-top-left animate-none! **:animate-none!"
+          style={{
+            ...SCREEN,
+            fontSize: TEXT_SIZE,
+            inset: '0 auto auto 0',
+            transform: `scale(${scale})`,
+          }}
+        >
+          <div className="widgets-copy size-full" style={pageVars(app.surface, app.widgetColour)}>
+            <Suspense fallback={null}>
+              {columns.map((column) => (
                 <div
-                  key={index}
-                  className={cn('absolute w-max', dragOffset)}
-                  style={placementStyle({ anchor, x, y }) as CSSProperties}
+                  key={column}
+                  className={cn(
+                    'absolute inset-y-0 flex flex-col justify-center gap-5',
+                    COLUMNS[column],
+                  )}
                 >
-                  <Piece widget={widget} packs={packs} authors={authors} />
+                  {widgets
+                    .filter(({ place = 'center' }) => place === column)
+                    .map((widget, index) => (
+                      <Piece key={index} widget={widget} packs={packs} authors={authors} />
+                    ))}
                 </div>
-              );
-            })}
-          </Suspense>
+              ))}
+
+              {widgets.map(({ place, ...widget }, index) => {
+                if (!Array.isArray(place)) {
+                  return null;
+                }
+
+                const [anchor, x, y] = place;
+
+                return (
+                  <div
+                    key={index}
+                    className={cn('absolute w-max', dragOffset)}
+                    style={placementStyle({ anchor, x, y }) as CSSProperties}
+                  >
+                    <Piece widget={widget} packs={packs} authors={authors} />
+                  </div>
+                );
+              })}
+
+              <Shown onShow={() => setShown(true)} />
+            </Suspense>
+          </div>
         </div>
       </div>
     </div>

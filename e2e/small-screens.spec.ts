@@ -136,3 +136,21 @@ test('keeps the tabs of a page out of what scrolls', async ({ page }) => {
   await page.getByRole('tab', { name: 'Add a widget' }).click();
   await expect(page.getByRole('tabpanel', { name: 'Add a widget' })).toBeVisible();
 });
+
+test('shows every part of Discover on a phone without scrolling sideways', async ({ page }) => {
+  await page.route('https://muetab.com/marketplace**', (route) => {
+    return route.fulfill({ contentType: 'text/html', body: '<!doctype html>' });
+  });
+
+  await page.setViewportSize({ width: 390, height: 700 });
+  await openWith(page, ready);
+  await page.evaluate(() => (location.hash = '#/discover/all'));
+
+  const tabs = page.getByRole('navigation', { name: 'Discover' }).getByRole('button');
+
+  await expect(tabs).toHaveCount(7);
+
+  for (const tab of await tabs.all()) {
+    await expect(tab).toBeInViewport({ ratio: 1 });
+  }
+});

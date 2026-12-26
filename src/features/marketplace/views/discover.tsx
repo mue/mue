@@ -2,7 +2,7 @@ import { useGlide } from '@mue/ui/motion';
 import { TabLine, tabStateStyles, tabStyles } from '@mue/ui/tabs';
 import { cn } from 'cn';
 import { PlusIcon, WifiOffIcon } from 'lucide-react';
-import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { navigate, useHashLocation } from 'wouter/use-hash-location';
 import { useStore } from 'zustand';
 
@@ -428,13 +428,6 @@ function Discover({ deepLinkData }: Pick<ContentProps, 'deepLinkData'>) {
   const nested = Boolean(deepLinkData?.itemId || deepLinkData?.collection || deepLinkData?.page);
 
   const settings = Boolean(deepLinkData?.packSettings);
-  const tabs = useRef<HTMLElement>(null);
-
-  useLayoutEffect(() => {
-    const open = tabs.current?.querySelector('[aria-current]');
-
-    open?.scrollIntoView({ block: 'nearest', inline: 'center' });
-  }, [category, settings]);
 
   return (
     <>
@@ -452,10 +445,9 @@ function Discover({ deepLinkData }: Pick<ContentProps, 'deepLinkData'>) {
       )}
 
       <nav
-        ref={tabs}
         aria-label={t('app.tabs.discover')}
         className={cn(
-          'flex shrink-0 overflow-x-auto border-0 border-b border-solid border-border [scrollbar-width:none] max-md:[mask-image:linear-gradient(to_right,transparent,black_24px,black_calc(100%-48px),transparent)]',
+          'flex shrink-0 flex-wrap border-0 border-b border-solid border-border',
           settings ? 'hidden' : pageTabs,
         )}
       >
@@ -469,7 +461,7 @@ function Discover({ deepLinkData }: Pick<ContentProps, 'deepLinkData'>) {
               type="button"
               aria-current={active ? 'page' : undefined}
               onClick={() => navigate(path, { replace: window.location.hash === `#${path}` })}
-              className={cn(tabStyles, tabStateStyles(active))}
+              className={cn(tabStyles, 'max-md:h-10', tabStateStyles(active))}
             >
               {t(label)}
               {active && <TabLine glide={glide} />}
