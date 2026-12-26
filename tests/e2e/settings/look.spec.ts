@@ -253,3 +253,25 @@ test('gives settings and widgets each their own font, down to the last word', as
   await expect(search).toHaveCSS('font-family', /^monospace/);
   await expect(title).toHaveCSS('font-family', /^serif/);
 });
+
+test('tells Discover which font settings use', async ({ page }) => {
+  await page.route('https://muetab.com/marketplace?*', (route) => {
+    return route.fulfill({
+      contentType: 'text/html',
+      body: `<output></output><script>
+        addEventListener('message', ({ data }) => {
+          if (data.type === 'marketplace:config') {
+            document.querySelector('output').textContent = JSON.stringify(data.payload.font);
+          }
+        });
+        parent.postMessage({ type: 'marketplace:ready', payload: null }, '*');
+      </script>`,
+    });
+  });
+
+  await openWith(page, { ...ready, offlineMode: 'false', settingsFont: 'monospace' }, '#/discover');
+
+  await expect(page.frameLocator('iframe').first().locator('output')).toHaveText(
+    '{"family":"monospace","source":"google"}',
+  );
+});

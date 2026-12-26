@@ -303,7 +303,7 @@ Mue's own font is in `styles/fonts.css`, written by hand because the CSS of `@fo
 - `app.widgetColour` is the text colour of widgets on the page (`--page-text`). A widget's own colour wins over it, and cards keep the colour that suits their background. Don't write `text-white` in a widget
 - With the background off, `body.no-background` makes the page the theme's background and `--page-text` its text, whatever the device prefers
 - `.dark` also sets `color-scheme`, which native checkboxes, time fields and scrollbars follow. Don't set it on single controls
-- `use-frame-look.ts` is what embedded muetab.com pages are told about the look, in the `marketplace:config` message and never in their address
+- `use-frame-look.ts` is what embedded muetab.com pages are told about the look and the settings font, in the `marketplace:config` message and never in their address
 - Discover's cards have a bookmark, which saves an item for later, at the top left and + at the top right, like Mue's own. `marketplace:library` tells the frame what is installed, and a `marketplace:item:install` without a `type` comes from a card, so Mue fetches the whole item before adding it
 - "Only the look" in the share dialog makes a setup without widgets, which leaves the layout alone
 
