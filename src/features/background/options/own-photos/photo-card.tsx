@@ -43,15 +43,7 @@ function usePicture(source: Blob | string | null | undefined) {
   return address;
 }
 
-export function CustomBackgroundCard({
-  bg,
-  shown,
-  selected,
-  selecting,
-  onShow,
-  onToggle,
-  onRemove,
-}: Props) {
+export function PhotoCard({ bg, shown, selected, selecting, onShow, onToggle, onRemove }: Props) {
   const t = useT();
 
   const [failed, setFailed] = useState(false);

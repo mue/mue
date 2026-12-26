@@ -120,7 +120,7 @@ function toPackImage(photo: PoolPhoto): BackgroundData {
       url,
       source: photo.source,
       pack_id: photo.pack_id,
-      pack_name: photo.pack_name || null,
+      pack_name: photo.pack_name,
       colour: photo.colour ?? undefined,
       camera: photo.camera,
       category: photo.category,

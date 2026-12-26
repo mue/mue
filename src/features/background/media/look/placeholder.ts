@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 
+import type { PhotoInfo } from '@/features/background/api/shown/photo-info';
 import { generateBlurHashDataUrl } from '@/features/background/media/files/blur-hash';
-import type { PhotoInfo } from '@/features/background/media/look/transition';
 
 export function placeholderOf(info?: PhotoInfo): { image: string } | { paint: string } | null {
   const image = info?.blur_hash ? generateBlurHashDataUrl(info.blur_hash) : null;

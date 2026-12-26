@@ -8,7 +8,7 @@ import { requestNewBackground, setVideoPaused, uiStore } from '@/lib/ui';
 
 import type { CustomBackground } from '@/features/background/api/own-photos/custom-background-db';
 import Background from '@/features/background/background';
-import { prepareImage } from '@/features/background/media/look/transition';
+import { prepareImage } from '@/features/background/media/files/prepare-image';
 import { SourceTiles } from '@/features/background/options/sections/source-tiles';
 import { backgroundState, shownBackground } from '@/features/background/state';
 import { install } from '@/features/marketplace/api/install/install';
@@ -25,7 +25,7 @@ vi.mock('@/features/background/media/files/avif-support', () => ({
   supportsAVIF: () => Promise.resolve(false),
 }));
 
-vi.mock('@/features/background/media/look/transition', () => ({ prepareImage: vi.fn() }));
+vi.mock('@/features/background/media/files/prepare-image', () => ({ prepareImage: vi.fn() }));
 vi.mock('@/features/background/components/photo-info/photo-information', () => ({
   default: () => null,
 }));
@@ -175,6 +175,37 @@ describe('Background', () => {
     pause.mockClear();
     await change(() => setVideoPaused(true));
     expect(pause).toHaveBeenCalled();
+  });
+
+  it('plays a video at its own speed and volume, and changes both at once', async () => {
+    custom.list = [{ id: 1, url: 'https://img/1.mp4' }];
+    setSetting('background.videoMute', false);
+    setSetting('background.videoVolume', 40);
+    await change(() => setSetting('background.type', 'custom'));
+
+    const video = document.querySelector('video')!;
+
+    expect(video).toMatchObject({ muted: false, volume: 0.4, playbackRate: 1 });
+
+    await change(() => setSetting('background.videoSpeed', 50));
+    expect(document.querySelector('video')).toBe(video);
+    expect(video.playbackRate).toBe(0.5);
+  });
+
+  it('plays without sound while the browser blocks it, until someone does something', async () => {
+    custom.list = [{ id: 1, url: 'https://img/1.mp4' }];
+    setSetting('background.videoMute', false);
+    play.mockRejectedValueOnce(new DOMException('No sound yet', 'NotAllowedError'));
+    play.mockClear();
+    await change(() => setSetting('background.type', 'custom'));
+
+    const video = document.querySelector('video')!;
+
+    expect(video.muted).toBe(true);
+    expect(play).toHaveBeenCalledTimes(2);
+
+    await change(() => document.body.click());
+    expect(video.muted).toBe(false);
   });
 
   it('drops the favourite when another source is picked', async () => {

@@ -6,7 +6,7 @@ import { hash } from '@/utils/values/hash';
 
 import { tidyDescription } from '@/features/background/api/credit/tidy-description';
 import { addressOf, withoutToken, type Photo } from '@/features/background/api/packs/photo';
-import { locationName, type Info } from '@/features/background/components/photo-info/photo-info';
+import { locationName, type PhotoInfo } from '@/features/background/api/shown/photo-info';
 import { backgroundState, shownBackground, type HiddenPhoto } from '@/features/background/state';
 import { getLibrary } from '@/features/marketplace/library';
 import { postEvent } from '@/features/stats/api/stats';
@@ -71,7 +71,7 @@ export function showPhotosAgain(keys: string[]) {
   };
 }
 
-export function hidePhoto(info: Info) {
+export function hidePhoto(info: PhotoInfo) {
   const key = photoKey(info);
 
   if (!key) {
@@ -110,7 +110,7 @@ export function hidePhoto(info: Info) {
   };
 }
 
-export function hideWithUndo(info: Info) {
+export function hideWithUndo(info: PhotoInfo) {
   const undo = hidePhoto(info);
 
   if (undo) {

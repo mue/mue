@@ -20,7 +20,7 @@ function isImageURL(value: string) {
 
 type Props = { onAdd: (url: string) => void; onCancel: () => void };
 
-export function CustomURLModal({ onAdd, onCancel }: Props) {
+export function AddUrlModal({ onAdd, onCancel }: Props) {
   const t = useT();
 
   const [url, setURL] = useState('');

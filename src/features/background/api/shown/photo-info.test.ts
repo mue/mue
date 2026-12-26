@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { linkTo } from '@/features/background/components/photo-info/photo-info';
+import { linkTo } from '@/features/background/api/shown/photo-info';
 
 describe('the link to a photo', () => {
   it('is its page on mue.photos when it comes from the Mue CDN', () => {

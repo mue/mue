@@ -5,7 +5,7 @@ import { navigate } from 'wouter/use-hash-location';
 
 import { useT } from '@/lib/i18n';
 
-import { locationName, type Info } from '@/features/background/components/photo-info/photo-info';
+import { locationName, type PhotoInfo } from '@/features/background/api/shown/photo-info';
 import { getLibrary } from '@/features/marketplace/library';
 
 function packDisplayName(packId?: string, packName?: string) {
@@ -29,7 +29,7 @@ function packDisplayName(packId?: string, packName?: string) {
     .join(' ');
 }
 
-export function Metadata({ info, title }: { info: Info; title: string | null }) {
+export function Metadata({ info, title }: { info: PhotoInfo; title: string | null }) {
   const t = useT();
 
   const location = locationName(info.location);

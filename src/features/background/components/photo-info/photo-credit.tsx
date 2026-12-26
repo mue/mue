@@ -3,12 +3,12 @@ import type { ReactNode } from 'react';
 import { useT } from '@/lib/i18n';
 
 import { addUTMParams, getAttributionConfig } from '@/features/background/api/credit/attribution';
-import type { Info } from '@/features/background/components/photo-info/photo-info';
+import type { PhotoInfo } from '@/features/background/api/shown/photo-info';
 
 const linkClass =
   'text-inherit underline decoration-current/35 underline-offset-3 hover:decoration-current';
 
-export function Credit({ info }: { info: Info }) {
+export function Credit({ info }: { info: PhotoInfo }) {
   const t = useT();
 
   const config = getAttributionConfig(info);

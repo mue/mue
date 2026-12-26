@@ -17,7 +17,7 @@ import { useT } from '@/lib/i18n';
 import { settingsStore, useSetting } from '@/lib/settings';
 import { setKeybindHelp, setSetupDialog, setVideoPaused } from '@/lib/ui';
 
-import { useVideoPaused } from '@/features/background/media/use-video-paused';
+import { useVideoPaused } from '@/features/background/hooks/use-video-paused';
 import { shownBackground } from '@/features/background/state';
 import { KeyHint } from '@/features/keybinds/key-hint';
 import { shiftForBrowserMenu } from '@/features/widgets/api/browser-menu';

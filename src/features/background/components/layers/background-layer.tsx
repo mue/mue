@@ -3,9 +3,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { useSetting } from '@/lib/settings';
 
+import type { PhotoInfo } from '@/features/background/api/shown/photo-info';
+import { useVideoPlayback } from '@/features/background/hooks/use-video-playback';
 import { backdropOf } from '@/features/background/media/look/placeholder';
-import type { PhotoInfo } from '@/features/background/media/look/transition';
-import { useVideoPaused } from '@/features/background/media/use-video-paused';
 import type { MovingSpeed } from '@/features/background/settings';
 
 const FADE = 700;
@@ -29,10 +29,7 @@ type Props = {
 };
 
 export function BackgroundLayer({ layer, top, onSettled }: Props) {
-  const muted = useSetting('background.videoMute');
-  const loop = useSetting('background.videoLoop');
   const fit = useSetting('background.fit') === 'fit';
-  const paused = useVideoPaused();
 
   const moving = useSetting('background.moving');
   const speed = useSetting('background.movingSpeed');
@@ -40,6 +37,7 @@ export function BackgroundLayer({ layer, top, onSettled }: Props) {
   const [ready, setReady] = useState(!layer.video);
   const [settled, setSettled] = useState(false);
   const video = useRef<HTMLVideoElement>(null);
+  const playback = useVideoPlayback(video);
 
   const { key, fade, info } = layer;
   const whole = fit && !layer.placeholder && !layer.paint;
@@ -67,16 +65,6 @@ export function BackgroundLayer({ layer, top, onSettled }: Props) {
     return () => clearTimeout(timer);
   }, [ready, key, fade, onSettled]);
 
-  useEffect(() => {
-    const element = video.current;
-
-    if (paused) {
-      element?.pause();
-    } else if (loop || !element?.ended) {
-      element?.play().catch(() => {});
-    }
-  }, [loop, paused]);
-
   if (layer.video) {
     return (
       <video
@@ -85,11 +73,9 @@ export function BackgroundLayer({ layer, top, onSettled }: Props) {
         src={layer.video}
         className={cn(className, whole ? 'object-contain' : 'object-cover')}
         style={backdrop}
-        autoPlay={!paused}
+        {...playback}
         preload="auto"
         playsInline
-        muted={muted}
-        loop={loop}
         onLoadedData={() => setReady(true)}
         onError={() => setReady(true)}
       />

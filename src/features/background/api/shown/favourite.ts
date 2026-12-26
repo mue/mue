@@ -2,7 +2,7 @@ import { getSetting, updateSetting } from '@/lib/settings';
 import { readDataUrl } from '@/utils/files/read-data-url';
 
 import { photoKey } from '@/features/background/api/shown/hidden-photos';
-import type { PhotoInfo } from '@/features/background/media/look/transition';
+import type { PhotoInfo } from '@/features/background/api/shown/photo-info';
 import { backgroundState, shownBackground, type Favourite } from '@/features/background/state';
 import { withoutProxy } from '@/features/marketplace/api/images/image-proxy';
 import { postEvent } from '@/features/stats/api/stats';

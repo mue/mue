@@ -22,7 +22,6 @@ const PHOTO_KEYS = [
 
 const CREDIT_KEYS = ['photographer', 'author', 'artist', 'artist_name', 'user', 'copyright'];
 const MAX_PHOTOS = 50;
-const LOAD_TIMEOUT = 15_000;
 
 type Json = Record<string, unknown>;
 
@@ -123,19 +122,3 @@ export async function fetchCustomPhotos(endpoint: string): Promise<Photo[]> {
       return holdsSecret(addressOf(photo), endpoint) ? { ...photo, private: true } : photo;
     });
 }
-
-const loads = (url: string) => {
-  return new Promise<boolean>((resolve) => {
-    const image = new Image();
-    const timer = setTimeout(() => resolve(false), LOAD_TIMEOUT);
-
-    const finish = (loaded: boolean) => {
-      clearTimeout(timer);
-      resolve(loaded);
-    };
-
-    image.onload = () => finish(true);
-    image.onerror = () => finish(false);
-    image.src = url;
-  });
-};

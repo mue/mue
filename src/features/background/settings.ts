@@ -27,6 +27,8 @@ export const backgroundSettings = {
   filterAmount: 0,
   videoLoop: true,
   videoMute: true,
+  videoVolume: 100,
+  videoSpeed: 100,
   photoInformation: true,
   photoMap: true,
   mapCrosshair: false,

@@ -15,14 +15,14 @@ import { useT } from '@/lib/i18n';
 import { setSetting } from '@/lib/settings';
 import { requestNewBackground } from '@/lib/ui';
 
+import { download } from '@/features/background/api/shown/download';
 import { hideWithUndo, photoKey } from '@/features/background/api/shown/hidden-photos';
-import { useFavourite } from '@/features/background/components/photo-info/favourite';
-import { download } from '@/features/background/components/photo-info/photo-actions';
-import { linkTo, type Info } from '@/features/background/components/photo-info/photo-info';
+import { linkTo, type PhotoInfo } from '@/features/background/api/shown/photo-info';
+import { useFavourite } from '@/features/background/hooks/use-favourite';
 import { ControlMenu, MenuAction } from '@/features/widgets/components/menus/control-menu';
 
 type Props = {
-  info: Info;
+  info: PhotoInfo;
   coordinates: { latitude: number; longitude: number } | null;
   onShare: () => void;
   children: ReactNode;

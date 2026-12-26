@@ -4,7 +4,7 @@ import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
 import { toggleFavourite } from '@/features/background/api/shown/favourite';
-import type { PhotoInfo } from '@/features/background/media/look/transition';
+import type { PhotoInfo } from '@/features/background/api/shown/photo-info';
 import { backgroundState } from '@/features/background/state';
 
 export function useFavourite(info: PhotoInfo) {
