@@ -12,7 +12,7 @@ import { SmartIcon } from '@/components/ui/smart-icon';
 import { useT } from '@/lib/i18n';
 import { withProtocol } from '@/utils/links/with-protocol';
 
-import { IconService } from '@/features/quicklinks/api/icons/icon-service';
+import { readIcon } from '@/features/quicklinks/api/icons/link-icon';
 import { suggestName } from '@/features/quicklinks/api/links/suggest-name';
 
 type Editable = {
@@ -109,14 +109,13 @@ export function AddModal<T extends Editable>({
       return;
     }
 
-    try {
-      const data: string = await IconService.uploadCustomIcon(chosen);
+    const data = await readIcon(chosen).catch(() => null);
 
+    if (data) {
       setIconData(data);
-      setUploadError('');
-    } catch (error) {
-      setUploadError((error as Error).message);
     }
+
+    setUploadError(data ? '' : t('quicklinks.widget.upload_error'));
   };
 
   const submit = () => {

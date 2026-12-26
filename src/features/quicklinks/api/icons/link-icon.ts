@@ -14,29 +14,21 @@ const AVATAR_COLOURS = [
   '#34495e',
 ];
 
-export class IconService {
-  static getChosenIcon(item: IconItem) {
-    if (item.iconType === 'custom_upload' && item.iconData) {
-      return item.iconData as string;
-    }
-
-    return item.iconType === 'custom_url' && item.icon ? item.icon.trim() : null;
+export function chosenIcon({ icon, iconType, iconData }: IconItem) {
+  if (iconType === 'custom_upload' && iconData) {
+    return iconData as string;
   }
 
-  static async uploadCustomIcon(file: File) {
-    if (file.size > MAX_UPLOAD) {
-      throw new Error('File must be under 2MB');
-    }
+  return iconType === 'custom_url' && icon ? icon.trim() : null;
+}
 
-    return readDataUrl(file);
-  }
+export const readIcon = async (file: File) => (file.size > MAX_UPLOAD ? null : readDataUrl(file));
 
-  static generateLetterAvatar(name: string) {
-    const letter = name.charAt(0).toUpperCase();
+export function letterAvatar(name: string) {
+  const letter = name.charAt(0).toUpperCase();
 
-    return {
-      letter,
-      backgroundColor: AVATAR_COLOURS[letter.charCodeAt(0) % AVATAR_COLOURS.length] as string,
-    };
-  }
+  return {
+    letter,
+    backgroundColor: AVATAR_COLOURS[letter.charCodeAt(0) % AVATAR_COLOURS.length] as string,
+  };
 }

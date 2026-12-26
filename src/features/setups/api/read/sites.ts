@@ -1,10 +1,11 @@
 import { publicSiteOf, type SetupWidget } from '@mue/widget-kit/setup';
 
+import { googleAppIcon } from '@/features/quicklinks/api/icons/google-apps';
 import type { QuickLink } from '@/features/quicklinks/api/types';
 import { membersOf } from '@/features/setups/api/describe';
 import { completeSettings } from '@/features/setups/api/read/clean';
 
-const ICON_FINDER = 'gstatic.com';
+const ICON_FINDER = 'icons.duckduckgo.com';
 
 export const siteOf = (address: unknown) => {
   return publicSiteOf(String(address ?? ''))?.replace(/^www\./, '');
@@ -12,7 +13,7 @@ export const siteOf = (address: unknown) => {
 
 const iconSites = ({ url, icon, iconType }: QuickLink) => {
   if (iconType === 'auto') {
-    return [siteOf(url), ICON_FINDER];
+    return googleAppIcon(url) ? [] : [siteOf(url), ICON_FINDER];
   }
 
   return iconType === 'custom_url' ? [siteOf(icon)] : [];

@@ -58,7 +58,7 @@ test('adds a marketplace widget where Mue’s own are, without a question when i
   await expect(page.getByText('Cats sleep a lot.')).toBeAttached();
   expect(asked).not.toContain('facts.example.com');
   expect(asked).not.toContain('links.example.com');
-  expect(asked).not.toContain('t1.gstatic.com');
+  expect(asked).not.toContain('icons.duckduckgo.com');
 });
 
 test('names the sites first when a widget has any, and stays in the list', async ({ page }) => {
