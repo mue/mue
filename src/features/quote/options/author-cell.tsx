@@ -141,19 +141,11 @@ export function AuthorCell({ quote, label, onChange, onEnter }: Props) {
 
   const author = quote.author.trim();
 
-  const about = () => {
-    if (looking) {
-      return t('quote.settings.person.looking');
-    }
-
-    if (failed) {
-      return t('quote.settings.person.failed');
-    }
-
-    return (
-      found?.occupation ?? found?.description ?? (found ? '' : t('quote.settings.person.unknown'))
-    );
-  };
+  const about = looking
+    ? t('quote.settings.person.looking')
+    : failed
+      ? t('quote.settings.person.failed')
+      : (found?.occupation ?? found?.description);
 
   const enter = (event: KeyboardEvent) => {
     if (event.key === 'Enter' && !event.nativeEvent.isComposing) {
@@ -175,15 +167,15 @@ export function AuthorCell({ quote, label, onChange, onEnter }: Props) {
           placeholder={t('quote.settings.author')}
           onChange={(event) => onChange({ author: event.target.value, person: undefined })}
           onKeyDown={enter}
-          className={cn(cellStyles, 'h-9', author && !offline && 'h-11 pt-1 pb-5')}
+          className={cn(cellStyles, 'h-11', about && 'pt-1 pb-5')}
         />
 
-        {author && !offline && (
+        {about && (
           <span
             aria-live="polite"
             className="pointer-events-none absolute inset-x-2.5 bottom-1 truncate text-[12px] leading-4 text-muted-foreground"
           >
-            {about()}
+            {about}
           </span>
         )}
       </div>

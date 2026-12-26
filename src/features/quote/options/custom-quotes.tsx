@@ -1,3 +1,4 @@
+import { cn } from 'cn';
 import type { ClipboardEvent } from 'react';
 import { toast } from 'sonner';
 
@@ -16,7 +17,7 @@ const BLANK: CustomQuote = { quote: '', author: '' };
 const SHOWN_FOR = 10_000;
 
 const columns =
-  'grid grid-cols-[minmax(0,1fr)_minmax(0,280px)] gap-1 in-data-compact:grid-cols-1 max-md:grid-cols-1';
+  'grid-cols-[minmax(0,1fr)_minmax(0,280px)_32px] in-data-compact:grid-cols-[minmax(0,1fr)_32px] in-data-compact:[&>:first-child]:col-span-2 max-md:grid-cols-[minmax(0,1fr)_32px] max-md:[&>:first-child]:col-span-2';
 
 const isBlank = ({ quote, author }: CustomQuote) => !quote.trim() && !author.trim();
 
@@ -75,14 +76,13 @@ export function CustomQuotes() {
     <Group>
       <div
         aria-hidden
-        className="flex gap-1 px-1.5 py-2 text-[12px] text-muted-foreground in-data-compact:hidden max-md:hidden"
+        className={cn(
+          'grid gap-1 px-1.5 py-2 text-[12px] text-muted-foreground *:px-2.5 in-data-compact:hidden max-md:hidden',
+          columns,
+        )}
       >
-        <div className={`${columns} flex-1 *:px-2.5`}>
-          <span>{t('quote.settings.title')}</span>
-          <span>{t('quote.settings.author')}</span>
-        </div>
-
-        <span className="w-8" />
+        <span>{t('quote.settings.title')}</span>
+        <span>{t('quote.settings.author')}</span>
       </div>
 
       <ul ref={list} className="m-0 list-none divide-y divide-border p-0">
@@ -90,29 +90,28 @@ export function CustomQuotes() {
           <TextRow
             key={index}
             last={isLast(index)}
+            className={columns}
             onRemove={() =>
               remove(index, t('quote.settings.removed'), (row, back) =>
                 back ? editShownQuote(scope, BLANK, row) : editShownQuote(scope, row, BLANK),
               )
             }
           >
-            <div className={`${columns} flex-1 items-center`}>
-              <TextCell
-                value={quote.quote}
-                aria-label={t('quote.settings.title')}
-                placeholder={t('quote.settings.placeholder')}
-                onChange={(event) => change(index, { quote: event.target.value })}
-                onPaste={(event) => paste(event, index)}
-                onEnter={() => focus(index, 1)}
-              />
+            <TextCell
+              value={quote.quote}
+              aria-label={t('quote.settings.title')}
+              placeholder={t('quote.settings.placeholder')}
+              onChange={(event) => change(index, { quote: event.target.value })}
+              onPaste={(event) => paste(event, index)}
+              onEnter={() => focus(index, 1)}
+            />
 
-              <AuthorCell
-                quote={quote}
-                label={t('quote.settings.author')}
-                onChange={(changes) => change(index, changes)}
-                onEnter={() => focus(index + 1)}
-              />
-            </div>
+            <AuthorCell
+              quote={quote}
+              label={t('quote.settings.author')}
+              onChange={(changes) => change(index, changes)}
+              onEnter={() => focus(index + 1)}
+            />
           </TextRow>
         ))}
       </ul>

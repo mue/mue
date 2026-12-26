@@ -935,8 +935,7 @@
           "title": "Other"
         },
         "of": "Who is {name}?",
-        "title": "Who is this?",
-        "unknown": "No details"
+        "title": "Who is this?"
       },
       "placeholder": "Type a quote, or paste several, one on each line",
       "quote_count_one": "{count} quote",

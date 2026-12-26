@@ -47,12 +47,7 @@ export function TextRow({ last, onRemove, className, children }: RowProps) {
   const t = useT();
 
   return (
-    <li
-      className={cn(
-        'flex items-center gap-1 p-1.5 in-data-compact:items-start max-md:items-start',
-        className,
-      )}
-    >
+    <li className={cn('grid grid-cols-[minmax(0,1fr)_auto] items-center gap-1 p-1.5', className)}>
       {children}
 
       <IconButton
