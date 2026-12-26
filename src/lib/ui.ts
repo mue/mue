@@ -9,7 +9,6 @@ type UiState = {
   backgroundRequest: number;
   quoteRequest: number;
   sharedQuote: string | null;
-  welcome: 'done' | null;
   maximised: boolean;
   maximisedBy: string | null;
   renaming: string | null;
@@ -28,7 +27,6 @@ export const uiStore = createStore<UiState>()(() => ({
   backgroundRequest: 0,
   quoteRequest: 0,
   sharedQuote: null,
-  welcome: null,
   maximised: false,
   maximisedBy: null,
   renaming: null,
@@ -49,8 +47,6 @@ export const requestNewQuote = () => {
 };
 
 export const setSharedQuote = (sharedQuote: string | null) => uiStore.setState({ sharedQuote });
-
-export const setWelcomeStatus = (welcome: UiState['welcome']) => uiStore.setState({ welcome });
 
 export const setSetupDialog = (setupDialog: SetupDialog | null) => {
   return uiStore.setState({ setupDialog, setupsUsed: true });

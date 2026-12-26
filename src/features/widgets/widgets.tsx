@@ -1,5 +1,5 @@
 import { cn } from 'cn';
-import { Suspense, lazy, useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { useStore } from 'zustand';
 
 import { useT } from '@/lib/i18n';
@@ -26,7 +26,6 @@ const MoveHandle = lazy(() => import('@/features/widgets/editor/move-handle'));
 const Editor = lazy(() => import('@/features/widgets/editor/editor'));
 
 const SMALL_SCREEN = 640;
-const INTRODUCED_AFTER = 2200;
 const SETTLE_DELAY = 600;
 
 const SIDES = {
@@ -57,31 +56,7 @@ export function Widgets() {
 
   const { stacked, arranged } = useKeptApart(!editing && !maximised);
 
-  const [fadeIn, setFadeIn] = useState(false);
-
-  useEffect(() => {
-    if (!fadeIn) {
-      return;
-    }
-
-    const timer = setTimeout(() => setFadeIn(false), INTRODUCED_AFTER);
-
-    return () => clearTimeout(timer);
-  }, [fadeIn]);
-
   useEffect(() => widgetUndo.watch(), []);
-
-  useEffect(() => {
-    return uiStore.subscribe(({ welcome }, previous) => {
-      if (welcome === previous.welcome) {
-        return;
-      }
-
-      if (welcome === 'done') {
-        setFadeIn(true);
-      }
-    });
-  }, []);
 
   useEffect(() => {
     if (!placing) {
@@ -196,7 +171,6 @@ export function Widgets() {
         className={cn(
           'pointer-events-none',
           maximised && 'invisible **:transition-none!',
-          fadeIn && 'fade-in-widgets',
           stacked &&
             'absolute inset-x-0 justify-start! gap-3! overflow-x-hidden overflow-y-auto overscroll-contain px-4 pt-0! [scrollbar-width:none] before:order-first before:mt-auto before:-mb-3 before:content-[""] after:order-last after:-mt-3 after:mb-auto after:content-[""]',
         )}

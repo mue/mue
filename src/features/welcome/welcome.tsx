@@ -37,6 +37,7 @@ function Intro({ onImport }: { onImport: (json: string) => void }) {
 
   const name = t('welcome.intro.name_label');
   const language = t('settings.language.title');
+  const theme = t('settings.appearance.theme.title');
 
   return (
     <>
@@ -60,6 +61,19 @@ function Intro({ onImport }: { onImport: (json: string) => void }) {
           />
         </Field>
       </div>
+
+      <Group>
+        <Row title={theme}>
+          <Segmented
+            name="app.theme"
+            label={theme}
+            options={(['auto', 'light', 'dark'] as const).map((value) => ({
+              value,
+              label: t(`settings.appearance.theme.options.${value}`),
+            }))}
+          />
+        </Row>
+      </Group>
 
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[14px]">
         <button
@@ -88,50 +102,33 @@ type LookProps = { layout: LayoutName | null; onLayout: (name: LayoutName) => vo
 function Look({ layout, onLayout }: LookProps) {
   const t = useT();
 
-  const theme = t('settings.appearance.theme.title');
-
   return (
-    <>
-      <div
-        role="group"
-        aria-label={t('widgets.settings.layouts.title')}
-        className="flex flex-wrap justify-center gap-x-4 gap-y-5"
-      >
-        {LAYOUT_NAMES.map((name) => (
-          <button
-            key={name}
-            type="button"
-            aria-pressed={layout === name}
-            onClick={() => onLayout(name)}
-            className="group flex w-[calc((100%-2rem)/3)] cursor-pointer flex-col gap-2 rounded-[8px] border-0 bg-transparent p-0 text-center text-[13px] font-medium text-foreground ring-offset-4 ring-offset-background [font-family:inherit] focus-visible:ring-2 focus-visible:ring-ring"
+    <div
+      role="group"
+      aria-label={t('widgets.settings.layouts.title')}
+      className="flex flex-wrap justify-center gap-x-4 gap-y-5"
+    >
+      {LAYOUT_NAMES.map((name) => (
+        <button
+          key={name}
+          type="button"
+          aria-pressed={layout === name}
+          onClick={() => onLayout(name)}
+          className="group flex w-[calc((100%-2rem)/3)] cursor-pointer flex-col gap-2 rounded-[8px] border-0 bg-transparent p-0 text-center text-[13px] font-medium text-foreground ring-offset-4 ring-offset-background [font-family:inherit] focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <span
+            className={cn(
+              'block w-full rounded-[8px] ring-brand transition-shadow duration-150',
+              layout === name ? 'ring-2' : 'group-hover:ring-2 group-hover:ring-input',
+            )}
           >
-            <span
-              className={cn(
-                'block w-full rounded-[8px] ring-brand transition-shadow duration-150',
-                layout === name ? 'ring-2' : 'group-hover:ring-2 group-hover:ring-input',
-              )}
-            >
-              <LayoutPicture name={name} />
-            </span>
+            <LayoutPicture name={name} />
+          </span>
 
-            {t(`widgets.settings.layouts.options.${name}`)}
-          </button>
-        ))}
-      </div>
-
-      <Group>
-        <Row title={theme}>
-          <Segmented
-            name="app.theme"
-            label={theme}
-            options={(['auto', 'light', 'dark'] as const).map((value) => ({
-              value,
-              label: t(`settings.appearance.theme.options.${value}`),
-            }))}
-          />
-        </Row>
-      </Group>
-    </>
+          {t(`widgets.settings.layouts.options.${name}`)}
+        </button>
+      ))}
+    </div>
   );
 }
 
@@ -171,7 +168,7 @@ function Welcome({ modalClose }: Props) {
         event.preventDefault();
         next();
       }}
-      className="welcome box-border flex h-[560px] max-h-[calc(100dvh-32px)] w-[500px] max-w-[calc(100vw-32px)] flex-col gap-7 overflow-y-auto p-8 max-sm:p-5"
+      className="welcome box-border flex h-[490px] max-h-[calc(100dvh-32px)] w-[500px] max-w-[calc(100vw-32px)] flex-col gap-7 overflow-y-auto p-8 max-sm:p-5"
     >
       <div className="flex items-center gap-3.5" aria-live="polite">
         <img src={logo} alt="" className="size-11 shrink-0" draggable={false} />

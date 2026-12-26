@@ -7,7 +7,7 @@ import { Modal } from '@/components/ui/modal';
 import { appState, getAppState, setAppState } from '@/lib/app-state';
 import { useT } from '@/lib/i18n';
 import { lazyPage } from '@/lib/lazy-page';
-import { requestNewBackground, setSetupDialog, setWelcomeStatus, uiStore } from '@/lib/ui';
+import { requestNewBackground, setSetupDialog, uiStore } from '@/lib/ui';
 import { editingText } from '@/utils/editing-text';
 import { whenIdle } from '@/utils/when-idle';
 
@@ -107,7 +107,6 @@ export function Modals() {
   const closeWelcome = () => {
     setAppState({ showWelcome: false });
     setWelcomeModal(false);
-    setWelcomeStatus('done');
   };
 
   const startTour = () => {

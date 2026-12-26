@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-import { mockNetwork, ready, stored } from './helpers';
+import { mockNetwork, ready, settled, stored } from './helpers';
 
 const NAME = 'Your name';
 
@@ -19,12 +19,20 @@ test('sets up a name and layout on first run and shows the dashboard after', asy
   await expect(page.locator('#widgets .greeting')).toHaveCount(0);
   await page.getByRole('button', { name: 'Default' }).click();
   await expect(page.locator('#widgets .greeting')).toContainText('Grace');
+  await settled(page.locator('#widgets'));
+
+  await page.evaluate(() => {
+    document.getElementById('widgets')!.addEventListener('animationstart', () => {
+      document.body.dataset.fadedAgain = 'true';
+    });
+  });
+
   await page.getByRole('button', { name: 'Start using Mue' }).click();
-  await expect(page.locator('#widgets')).toHaveClass(/fade-in-widgets/);
 
   const tour = page.locator('[data-tour]');
 
   await expect(tour).toContainText('Everything here is a widget');
+  await expect(page.locator('body')).not.toHaveAttribute('data-faded-again');
 
   const { x, y, width } = (await page.locator('#widgets .clock').boundingBox())!;
 
@@ -65,7 +73,7 @@ test('shows a widget straight away when it is added after the welcome', async ({
 
   await expect(page.getByLabel('Your name')).toBeVisible();
   await page.keyboard.press('Escape');
-  await expect(page.locator('#widgets')).not.toHaveClass(/fade-in-widgets/, { timeout: 8000 });
+  await expect(page.getByLabel('Your name')).toHaveCount(0);
 
   await page.locator('[data-page]').click({ button: 'right', position: { x: 300, y: 200 } });
   await page.getByRole('menuitem', { name: /Add (a )?widget/i }).click();
