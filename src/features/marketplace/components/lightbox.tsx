@@ -74,7 +74,7 @@ export function Lightbox({ img, onClose }: Props) {
         variant="ghost"
         label={t('common.actions.close')}
         onClick={onClose}
-        className={cn(packActionStyles, 'absolute end-4 top-4')}
+        className={cn(packActionStyles, 'absolute end-4 top-4 size-9 text-[18px]')}
       >
         <XIcon />
       </IconButton>

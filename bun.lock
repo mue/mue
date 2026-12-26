@@ -9,7 +9,7 @@
         "@dnd-kit/sortable": "^10.0.0",
         "@dnd-kit/utilities": "^3.2.2",
         "@fontsource/lexend-deca": "5.3.1",
-        "@mue/ui": "github:mue/ui#v0.8.0",
+        "@mue/ui": "github:mue/ui#v0.9.1",
         "@mue/widget-kit": "github:mue/widget-kit#v0.12.0",
         "@sentry/react": "^11.28.0",
         "@tanstack/react-query": "^5.108.9",
@@ -190,7 +190,7 @@
 
     "@maplibre/vt-pbf": ["@maplibre/vt-pbf@4.3.5", "", { "dependencies": { "@mapbox/point-geometry": "^1.1.0", "@types/geojson": "^7946.0.16", "pbf": "^5.2.1" } }, "sha512-2loiHy9DHRxNihvx59J1S8xl2xf75DztBQjkrWeBiO7sv7yP0i8CrPH9zN/x594APWnQMxWe7dnmJaG8MeeXvA=="],
 
-    "@mue/ui": ["@mue/ui@github:mue/ui#73570f9", { "dependencies": { "cn": "^0.5.2" }, "peerDependencies": { "lucide-react": "^1.14.0", "radix-ui": "^1.9.1", "react": "^19.0.0", "react-dom": "^19.0.0", "tailwindcss": "^4.3.0", "tw-animate-css": "^1.4.0" } }, "mue-ui-73570f9", "sha512-ow7BxPzqAMuem5FFu32LVs/vabkHpSHyhelp3FBTuaqmNObRU46lSWPqno9FPznG3gvvunDju2KwOwfk0uIgDg=="],
+    "@mue/ui": ["@mue/ui@github:mue/ui#f0f9014", { "dependencies": { "cn": "^0.5.2" }, "peerDependencies": { "lucide-react": "^1.14.0", "radix-ui": "^1.9.1", "react": "^19.0.0", "react-dom": "^19.0.0", "tailwindcss": "^4.3.0", "tw-animate-css": "^1.4.0" } }, "mue-ui-f0f9014", "sha512-6VTCuYqEpl8H5oBOoT/AxKw2UqlLMQmO5oYWNCufGjfajPi0Ed0lDHYFH3NiPy0QEOv+jXsOohEAKOWiXxH7xw=="],
 
     "@mue/widget-kit": ["@mue/widget-kit@github:mue/widget-kit#dfd9b94", { "dependencies": { "fflate": "^0.8.4" }, "peerDependencies": { "lucide-react": "^1.0.0", "react": "^19.0.0" }, "optionalPeers": ["lucide-react", "react"] }, "mue-widget-kit-dfd9b94", "sha512-Y9kTI/zL9v+6leL6vstuXsrkjQ9Y3sZD9du7th89Ga4/8nxLyWVZOm26/aR7hRpmf9GWCJcQjX+HQSAPyE3McA=="],
 

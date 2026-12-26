@@ -24,18 +24,11 @@ function Themes() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap gap-2">
-        <Skeleton className="h-9 w-[222px] rounded-[10px]" />
         <Skeleton className="h-9 flex-1 basis-60 rounded-[10px]" />
+        <Skeleton className="h-9 w-[338px] max-w-full rounded-[10px]" />
       </div>
 
-      <div className="grid grid-cols-2 gap-4 @min-[640px]:grid-cols-3 @min-[768px]:grid-cols-4">
-        {times(12).map((index) => (
-          <div key={index} className="flex flex-col gap-2">
-            <Skeleton className="h-28 rounded-[12px]" />
-            <Skeleton className="h-4 w-2/3" />
-          </div>
-        ))}
-      </div>
+      <PackSkeletons count={12} className={cards} />
     </div>
   );
 }
