@@ -1,0 +1,625 @@
+{
+  "app": {
+    "loading": "로딩중...",
+    "tab_error": {
+      "refresh": "새로고침",
+      "title": "알 수 없는 오류 발생"
+    },
+    "tab_name": "새 탭",
+    "tabs": {
+      "discover": "탐색",
+      "library": "라이브러리",
+      "settings": "설정"
+    }
+  },
+  "background": {
+    "settings": {
+      "colour": {
+        "type": {
+          "title": "스타일"
+        }
+      },
+      "display": {
+        "title": "표시"
+      },
+      "effects": {
+        "filters": {
+          "amount": "필터 강도",
+          "options": {
+            "contrast": "대비",
+            "invert": "반전",
+            "none": "없음",
+            "saturate": "채도",
+            "sepia": "세피아"
+          },
+          "title": "필터"
+        },
+        "title": "효과"
+      },
+      "match": {
+        "slots": {
+          "dark": "다크",
+          "light": "라이트"
+        }
+      },
+      "photo": {
+        "layout": {
+          "options": {
+            "text": "텍스트"
+          }
+        },
+        "show": "사진 정보 표시"
+      },
+      "photo_pack": {
+        "refresh": "새로고침"
+      },
+      "source": {
+        "add_url": "URL 추가",
+        "custom": {
+          "title": "커스텀 이미지"
+        },
+        "drop_to_upload": "드래그 & 드롭 해 업로드",
+        "loop_video": "반복재생",
+        "mute_video": "음소거",
+        "title": "출처",
+        "upload": "업로드"
+      },
+      "texture": {
+        "options": {
+          "dots": "점",
+          "none": "없음"
+        }
+      },
+      "title": "배경",
+      "transition": "페이드인 전환효과",
+      "type": {
+        "options": {
+          "custom_colour": "커스텀 색상/그래디언트",
+          "custom_image": "커스텀 이미지",
+          "photo_pack": "사진 팩",
+          "random_colour": "랜덤 색상",
+          "random_gradient": "랜덤 그래디언트"
+        },
+        "title": "유형"
+      }
+    },
+    "widget": {
+      "camera": "카메라",
+      "category": "카테고리",
+      "credit": "촬영",
+      "download": "다운로드",
+      "downloads": "다운로드 기록",
+      "exclude": {
+        "title": "다시 보지 않기"
+      },
+      "likes": "좋아요",
+      "location": "위치",
+      "source": "출처",
+      "views": "조회수"
+    }
+  },
+  "common": {
+    "actions": {
+      "add": "추가",
+      "cancel": "취소",
+      "close": "닫기",
+      "edit": "편집",
+      "export": "내보내기",
+      "import": "불러오기",
+      "remove": "제거",
+      "reset": "초기화"
+    },
+    "alt_text": {
+      "location": "위치"
+    },
+    "appearance": {
+      "font": {
+        "style": {
+          "title": "스타일"
+        },
+        "title": "폰트",
+        "weight": {
+          "light": "라이트"
+        }
+      },
+      "surface": {
+        "background": {
+          "options": {
+            "none": "없음"
+          },
+          "title": "스타일"
+        },
+        "shadow": {
+          "options": {
+            "none": "없음"
+          }
+        }
+      }
+    },
+    "navigation": {
+      "back": "뒤로"
+    }
+  },
+  "countdown": {
+    "settings": {
+      "date": {
+        "title": "날짜"
+      },
+      "style": {
+        "options": {
+          "plain": "텍스트"
+        },
+        "title": "스타일"
+      },
+      "time": {
+        "title": "시간"
+      }
+    }
+  },
+  "custom": {
+    "dialog": {
+      "update": "업데이트"
+    }
+  },
+  "date": {
+    "settings": {
+      "day_of_week": "요일",
+      "format": "포맷",
+      "short_separator": {
+        "options": {
+          "dash": "대시",
+          "dots": "점",
+          "gaps": "띄어쓰기",
+          "slashes": "슬래시"
+        },
+        "title": "분리 부호"
+      },
+      "title": "날짜",
+      "type": {
+        "options": {
+          "custom": "커스텀",
+          "long": "길게",
+          "short": "짧게"
+        }
+      },
+      "week_number": "올해의 몇번째 주",
+      "week_options": {
+        "none": "없음"
+      }
+    },
+    "widget": {
+      "week": "주"
+    }
+  },
+  "embed": {
+    "settings": {
+      "name": "이름"
+    }
+  },
+  "greeting": {
+    "settings": {
+      "birthday": {
+        "date": "날짜",
+        "title": "생일"
+      },
+      "default_message": "기본 인사말",
+      "events": {
+        "day": "일",
+        "month": "월",
+        "name": "인사"
+      },
+      "name": "인사말 이름",
+      "title": "인사"
+    },
+    "widget": {
+      "afternoon": "좋은 오후",
+      "birthday": "생일 축하합니다",
+      "christmas": "메리 크리스마스",
+      "evening": "좋은 저녁",
+      "halloween": "해피 할로윈",
+      "morning": "좋은 아침",
+      "newyear": "해피 뉴 이어"
+    }
+  },
+  "group": {
+    "settings": {
+      "background": {
+        "none": "없음"
+      },
+      "description": "설명"
+    }
+  },
+  "marketplace": {
+    "by": "제작 {author}",
+    "categories": {
+      "all": "전체",
+      "collections": "컬렉션",
+      "photo_packs": "사진 팩",
+      "quote_packs": "명언 팩"
+    },
+    "library": {
+      "add": "추가",
+      "added": "추가됨",
+      "check_updates": "업데이트 확인",
+      "no_updates": "사용 가능한 업데이트 없음",
+      "sort": {
+        "title": "정렬"
+      }
+    },
+    "offline": {
+      "title": "오프라인 상태입니다"
+    },
+    "unsplash": {
+      "collections": "컬렉션"
+    }
+  },
+  "maximise": {
+    "settings": {
+      "title": "배경만 표시"
+    }
+  },
+  "message": {
+    "settings": {
+      "add": "메세지 추가",
+      "empty": {
+        "description": "메세지를 추가 해볼까요?"
+      },
+      "messages": "메세지",
+      "title": "메세지"
+    }
+  },
+  "notes": {
+    "settings": {
+      "title": "메모"
+    },
+    "widget": {
+      "pin": "고정",
+      "placeholder": "여기에 입력하세요"
+    }
+  },
+  "quicklinks": {
+    "icon_type": {
+      "options": {
+        "auto": "자동"
+      },
+      "title": "아이콘"
+    },
+    "settings": {
+      "add_link": "링크 추가",
+      "empty": "바로가기 없음",
+      "grid": {
+        "auto": "자동"
+      },
+      "group_style": {
+        "options": {
+          "none": "없음"
+        }
+      },
+      "links": "링크",
+      "open_new": "새 탭에서 열기",
+      "style": {
+        "options": {
+          "icon": "아이콘",
+          "text_only": "텍스트 만"
+        },
+        "title": "스타일"
+      },
+      "title": "바로가기",
+      "tooltip": "툴팁"
+    },
+    "widget": {
+      "edit": "링크 수정",
+      "name": "이름",
+      "new": "새로운 링크",
+      "no_group": "없음",
+      "pin": "고정"
+    }
+  },
+  "quote": {
+    "settings": {
+      "author": "제작자",
+      "title": "명언"
+    },
+    "widget": {
+      "copy": "복사",
+      "favourite": "즐겨찾기",
+      "info": {
+        "source": {
+          "options": {
+            "custom": "커스텀 명언"
+          },
+          "title": "출처"
+        }
+      },
+      "share": "공유",
+      "unfavourite": "즐겨찾기 해제"
+    }
+  },
+  "quote_info": {
+    "settings": {
+      "image": "명언 이미지 표시",
+      "link": "명언 링크",
+      "quote": "명언"
+    }
+  },
+  "refresh": {
+    "settings": {
+      "options": {
+        "page": "페이지"
+      },
+      "title": "새로고침"
+    }
+  },
+  "search": {
+    "settings": {
+      "focus": "탭을 열 때 입력창에 포커스",
+      "open_new": "새 탭에서 열기",
+      "title": "검색",
+      "voice_search": "음성검색"
+    },
+    "widget": {
+      "label": "검색",
+      "voice": "음성검색"
+    }
+  },
+  "settings": {
+    "about": {
+      "contact": {
+        "title": "문의하기"
+      },
+      "resources_used": {
+        "bg_images": "오프라인 배경이미지"
+      },
+      "support": {
+        "donate": "기부"
+      },
+      "version": {
+        "update_available": "업데이트 사용 가능"
+      }
+    },
+    "advanced": {
+      "custom_css": {
+        "title": "커스텀 CSS"
+      },
+      "customisation": "커스터마이징",
+      "data": {
+        "title": "데이터"
+      },
+      "offline_mode": {
+        "title": "오프라인 모드"
+      },
+      "tab_icon": {
+        "options": {
+          "custom": "커스텀",
+          "dark": "다크",
+          "light": "라이트",
+          "original": "원본"
+        }
+      },
+      "tab_name": {
+        "title": "새 탭 이름"
+      },
+      "timezone": {
+        "automatic": "자동",
+        "title": "시간대"
+      }
+    },
+    "appearance": {
+      "accessibility": {
+        "animations": "애니메이션",
+        "text_shadow": {
+          "options": {
+            "new": "모던",
+            "none": "없음",
+            "old": "레거시"
+          }
+        },
+        "title": "접근성"
+      },
+      "settings_font": {
+        "title": "설정"
+      },
+      "theme": {
+        "options": {
+          "auto": "자동",
+          "custom": "커스텀",
+          "dark": "다크",
+          "light": "라이트"
+        },
+        "palette": {
+          "background": "배경",
+          "text": "텍스트"
+        },
+        "title": "테마"
+      },
+      "title": "테마"
+    },
+    "header": {
+      "preview": "미리보기"
+    },
+    "keybinds": {
+      "actions": {
+        "search": "검색"
+      }
+    },
+    "language": {
+      "title": "언어"
+    }
+  },
+  "setups": {
+    "share": {
+      "button": "공유",
+      "copy": "링크 복사",
+      "name": "이름"
+    }
+  },
+  "share": {
+    "copy_link": "링크 복사"
+  },
+  "stats": {
+    "achievements": {
+      "727": {
+        "name": "이것이 보인다면"
+      },
+      "21addons": {
+        "name": "뭐? 확장 프로그램을 21개 나 설치했대?"
+      },
+      "808s": {
+        "name": "808s & 탭 중단"
+      },
+      "averagelinuxuser": {
+        "name": "Linux 사용자 평균"
+      },
+      "fullyriced": {
+        "name": "새 탭의 끝판왕"
+      },
+      "mrworldwide": {
+        "name": "세계여행자"
+      },
+      "overload": {
+        "name": "시스템 과부하"
+      },
+      "tabaholic": {
+        "name": "새 탭에 미친 자"
+      },
+      "thankyou": {
+        "name": "감사합니다"
+      }
+    },
+    "settings": {
+      "achievements": "업적",
+      "clear": {
+        "information": "모든 업적과 사용 통계가 삭제됩니다."
+      },
+      "counters": {
+        "addons_installed": "설치 된 확장 프로그램",
+        "backgrounds_downloaded": "다운로드 한 배경",
+        "backgrounds_favourited": "즐겨찾기 한 배경",
+        "quotes_favourited": "즐겨찾기 한 명언",
+        "tabs_opened": "탭 열림"
+      },
+      "range": {
+        "options": {
+          "month": "월",
+          "week": "주"
+        }
+      },
+      "title": "통계"
+    }
+  },
+  "time": {
+    "settings": {
+      "analogue": {
+        "marks": {
+          "options": {
+            "none": "없음"
+          }
+        },
+        "numbers": {
+          "options": {
+            "none": "없음"
+          }
+        },
+        "round_clock": "둥근 배경",
+        "second_hand": "초침",
+        "title": "아날로그"
+      },
+      "digital": {
+        "options": {
+          "twelve_hour": "12 시간제",
+          "twenty_four_hour": "24시간제"
+        },
+        "seconds": "초",
+        "title": "디지털"
+      },
+      "percentage_complete": "지나간 시간 %",
+      "title": "시간",
+      "type": {
+        "title": "유형"
+      },
+      "vertical_clock": {
+        "hour_colour": "시간 문자 색상",
+        "minute_colour": "분 문자 색상",
+        "second_colour": "초 문자 색상",
+        "title": "수직 시계"
+      }
+    }
+  },
+  "toasts": {
+    "achievement_unlocked": "업적 달성: {name}",
+    "error": "알 수 없는 오류 발생",
+    "link_copied": "링크 복사됨",
+    "notes_copied": "메모 복사 됨",
+    "quote_copied": "인용 복사 됨",
+    "stats_reset": "통계 초기화"
+  },
+  "todo": {
+    "settings": {
+      "title": "할 일"
+    },
+    "widget": {
+      "empty": "할 일 없음"
+    }
+  },
+  "weather": {
+    "settings": {
+      "details": "상세정보",
+      "extra_info": {
+        "cloudiness": "구름",
+        "humidity": "습도",
+        "show_description": "설명",
+        "visibility": "가시거리",
+        "wind_speed": "풍속"
+      },
+      "layout": {
+        "options": {
+          "text": "텍스트"
+        }
+      },
+      "location": {
+        "title": "위치"
+      },
+      "temp_format": {
+        "options": {
+          "celsius": "섭씨",
+          "fahrenheit": "화씨",
+          "kelvin": "캘빈"
+        }
+      },
+      "title": "날씨"
+    },
+    "widget": {
+      "feels_like": "비슷함 {amount}",
+      "not_found": "찾을 수 없음"
+    }
+  },
+  "welcome": {
+    "buttons": {
+      "back": "뒤로",
+      "close": "닫기",
+      "next": "다음",
+      "preview": "미리보기"
+    },
+    "preview": {
+      "title": "미리보기"
+    },
+    "privacy": {
+      "policy_link": "개인정보 정책"
+    }
+  },
+  "widgets": {
+    "editor": {
+      "automatic": "자동"
+    },
+    "settings": {
+      "added": "추가됨",
+      "filters": {
+        "all": "전체",
+        "search_links": "링크",
+        "text": "텍스트",
+        "time_weather": "시간"
+      },
+      "hover": "마우스를 올렸을 때 만 표시"
+    }
+  }
+}
