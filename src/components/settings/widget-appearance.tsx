@@ -8,7 +8,7 @@ import { Group } from '@/components/settings/group';
 import { Row } from '@/components/settings/row';
 import { WidgetSurface } from '@/components/settings/surface-rows';
 import { useT } from '@/lib/i18n';
-import { read, schema } from '@/lib/settings';
+import { read, schema, useSetting } from '@/lib/settings';
 
 import { DEVICE_FONTS, FONT_NAMES } from '@/features/settings/api/look/fonts';
 import { PARTS } from '@/features/widgets/parts';
@@ -36,6 +36,7 @@ const styles = ['normal', 'italic', 'oblique'] as const;
 
 export function FontRow({ font, title }: { font: Font; title: string }) {
   const t = useT();
+  const { family: pageFont } = useSetting('app.widgetFont');
   const unset = read(schema, `${font}.weight`) === '';
 
   const inherit = (text: string) => {
@@ -50,7 +51,16 @@ export function FontRow({ font, title }: { font: Font; title: string }) {
     font: previewStack(value),
   }));
 
-  const fonts = [standard!, ...onDevice, ...others];
+  const families = [standard!, ...onDevice, ...others];
+
+  const shared = families.find(({ value }) => value === pageFont) ?? standard!;
+
+  const fonts = unset
+    ? [
+        { value: '', text: shared.text, font: shared.font, note: t('common.actions.default') },
+        ...families,
+      ]
+    : families;
 
   const fields = [
     { part: 'family', label: t('common.appearance.font.family'), items: fonts },

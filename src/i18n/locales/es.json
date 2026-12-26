@@ -234,7 +234,6 @@
   },
   "message": {
     "settings": {
-      "add": "Añadir mensaje",
       "empty": {
         "description": "Continúe y agregue un poco."
       },
@@ -275,7 +274,6 @@
   },
   "quote": {
     "settings": {
-      "add": "Añadir cita",
       "author": "Autor",
       "custom": {
         "title": "Cita personalizada"

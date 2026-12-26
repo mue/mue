@@ -221,7 +221,6 @@
   },
   "message": {
     "settings": {
-      "add": "继续添加消息",
       "title": "消息"
     }
   },
@@ -256,7 +255,6 @@
   },
   "quote": {
     "settings": {
-      "add": "继续添加名言",
       "author": "作者",
       "custom": {
         "title": "自定义名言"

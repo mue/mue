@@ -260,7 +260,6 @@
   },
   "message": {
     "settings": {
-      "add": "메세지 추가",
       "empty": {
         "description": "메세지를 추가 해볼까요?"
       },

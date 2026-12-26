@@ -91,7 +91,10 @@ test('writes a quote of your own from the first page of its settings', async ({ 
 
   await page.getByRole('radio', { name: 'My own quotes' }).check({ force: true });
   await page.getByRole('button', { name: 'My own quotes', exact: true }).click();
-  await page.getByRole('textbox', { name: 'Quote', exact: true }).fill('One stop at a time');
+  await page
+    .getByRole('textbox', { name: 'Quote', exact: true })
+    .first()
+    .fill('One stop at a time');
   await page.getByRole('button', { name: 'Back', exact: true }).click();
 
   await expect(page.getByText('1 quote', { exact: true })).toBeVisible();

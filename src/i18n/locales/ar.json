@@ -257,7 +257,6 @@
   },
   "message": {
     "settings": {
-      "add": "إضافة رسالة",
       "empty": {
         "description": "أضف بعض الرسائل."
       },
@@ -305,7 +304,6 @@
   },
   "quote": {
     "settings": {
-      "add": "إضافة اقتباس",
       "author": "المؤلف",
       "custom": {
         "title": "اقتباس مخصص"

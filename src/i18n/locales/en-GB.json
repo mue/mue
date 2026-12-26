@@ -683,11 +683,11 @@
   "message": {
     "settings": {
       "about": "Your own words",
-      "add": "Add message",
       "empty": {
         "description": "Go ahead and add some."
       },
       "messages": "Messages",
+      "removed": "Message removed",
       "sample": "Be kind to yourself",
       "title": "Message"
     }
@@ -904,7 +904,6 @@
   },
   "quote": {
     "settings": {
-      "add": "Add another quote",
       "author": "Author",
       "custom": {
         "count_one": "{count} quote",
@@ -921,12 +920,27 @@
         "title": "Hidden quotes"
       },
       "installed_packs": "Your quote packs",
+      "keep_as_one": "Keep as one",
       "no_packs": {
         "description": "Add one from below, or write your own quotes.",
         "title": "No quote packs"
       },
+      "pasted_one": "{count} quote added",
+      "pasted_other": "{count} quotes added",
+      "person": {
+        "failed": "Couldn’t look them up",
+        "looking": "Looking them up…",
+        "none": {
+          "description": "No photo, and nothing is looked up",
+          "title": "Just a name"
+        },
+        "of": "Who is {name}?",
+        "title": "Who is this?"
+      },
+      "placeholder": "Type a quote, or paste a list",
       "quote_count_one": "{count} quote",
       "quote_count_other": "{count} quotes",
+      "removed": "Quote removed",
       "sample": {
         "author": "Robert Frost",
         "text": "The best way out is always through."

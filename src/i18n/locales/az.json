@@ -254,7 +254,6 @@
   },
   "message": {
     "settings": {
-      "add": "Mesaj əlavə et",
       "empty": {
         "description": "Əlavə etməyə başlayın."
       },
@@ -300,7 +299,6 @@
   },
   "quote": {
     "settings": {
-      "add": "Sitat əlavə et",
       "author": "Müəllif",
       "custom": {
         "title": "Xüsusi sitat"

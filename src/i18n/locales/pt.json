@@ -252,7 +252,6 @@
   },
   "message": {
     "settings": {
-      "add": "Adicionar mensagem",
       "empty": {
         "description": "Vá em frente e adicione alguns."
       },
@@ -294,7 +293,6 @@
   },
   "quote": {
     "settings": {
-      "add": "Adicionar citação",
       "author": "Autor",
       "custom": {
         "title": "Citação personalizada"

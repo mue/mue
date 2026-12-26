@@ -5,6 +5,7 @@ import { resetStorage } from '@/lib/storage/persisted';
 import {
   clearWikidataCache,
   fetchAuthorFromWikidata,
+  findPeople,
   titleFrom,
 } from '@/features/quote/api/wikidata-author-fetcher';
 
@@ -117,6 +118,71 @@ describe('fetchAuthorFromWikidata', () => {
       entityId: 'Q12',
       occupation: 'Member of the British royal family',
     });
+  });
+
+  const answerWith = (answers: Record<string, unknown>) => {
+    vi.mocked(fetch).mockImplementation((url) => {
+      const params = new URL(String(url)).searchParams;
+      const key = [params.get('action'), params.get('ids')].filter(Boolean).join(':');
+
+      return Promise.resolve(new Response(JSON.stringify(answers[key] ?? {})));
+    });
+  };
+
+  const first = (kind: string) => ({
+    entities: {
+      Q1: {
+        claims: { P31: [{ mainsnak: { datavalue: { value: { id: kind } } } }] },
+        descriptions: { en: { value: 'something' } },
+      },
+    },
+  });
+
+  it.each([
+    ['a city', 'megacity', null],
+    ['a character', 'fictional character', { entityId: 'Q1' }],
+  ])('finds %s only when it could say something', async (_name, kind, expected) => {
+    answerWith({
+      wbsearchentities: { search: [{ id: 'Q1' }] },
+      'wbgetentities:Q1': first('Q9'),
+      'wbgetentities:Q9': { entities: { Q9: { labels: { en: { value: kind } } } } },
+    });
+
+    const found = await fetchAuthorFromWikidata('Mum');
+
+    expect(found && { entityId: found.entityId }).toEqual(expected);
+  });
+
+  it('asks for the person someone chose, and for nobody when it is just a name', async () => {
+    expect((await fetchAuthorFromWikidata('Ada', 'en', 'Q1'))?.entityId).toBe('Q1');
+    expect(String(vi.mocked(fetch).mock.calls[0]![0])).toContain('ids=Q1');
+
+    vi.mocked(fetch).mockClear();
+    expect(await fetchAuthorFromWikidata('Ada', 'en', 'none')).toBeNull();
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it('lists people of the same name in order, with what they do', async () => {
+    answerWith({
+      query: {
+        query: {
+          pages: {
+            2: { title: 'Q2', index: 2, entityterms: { label: ['Ada B'] } },
+            1: {
+              title: 'Q1',
+              index: 1,
+              entityterms: { label: ['Ada'], description: ['poet (1900–1950)'] },
+              thumbnail: { source: 'https://img/ada.jpg' },
+            },
+          },
+        },
+      },
+    });
+
+    expect(await findPeople('Ada')).toEqual([
+      { id: 'Q1', name: 'Ada', about: 'Poet', image: 'https://img/ada.jpg' },
+      { id: 'Q2', name: 'Ada B', about: null, image: null },
+    ]);
   });
 });
 

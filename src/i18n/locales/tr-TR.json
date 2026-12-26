@@ -255,7 +255,6 @@
   },
   "message": {
     "settings": {
-      "add": "Mesaj Ekle",
       "empty": {
         "description": "Devam et ve biraz ekle."
       },
@@ -301,7 +300,6 @@
   },
   "quote": {
     "settings": {
-      "add": "Alıntı Ekle",
       "author": "Yazar",
       "custom": {
         "title": "Özel Alıntı"

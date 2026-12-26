@@ -2,7 +2,7 @@
   {
     "value": "ar",
     "name": "العربية",
-    "percent": 25.2
+    "percent": 24.8
   },
   {
     "value": "arz",
@@ -12,27 +12,27 @@
   {
     "value": "az",
     "name": "Azərbaycan",
-    "percent": 24.7
+    "percent": 24.3
   },
   {
     "value": "azb",
     "name": "تۆرکجه",
-    "percent": 24.5
+    "percent": 24.1
   },
   {
     "value": "id-ID",
     "name": "Bahasa Indonesia",
-    "percent": 17.3
+    "percent": 16.9
   },
   {
     "value": "bn",
     "name": "বাংলা",
-    "percent": 14.1
+    "percent": 13.8
   },
   {
     "value": "de-DE",
     "name": "Deutsch",
-    "percent": 21.7
+    "percent": 21.4
   },
   {
     "value": "el",
@@ -52,17 +52,17 @@
   {
     "value": "es",
     "name": "Español",
-    "percent": 22
+    "percent": 21.6
   },
   {
     "value": "es-419",
     "name": "Español (Latinoamérica)",
-    "percent": 17.8
+    "percent": 17.5
   },
   {
     "value": "et",
     "name": "Eesti",
-    "percent": 24.6
+    "percent": 24.2
   },
   {
     "value": "fa",
@@ -72,7 +72,7 @@
   {
     "value": "fr",
     "name": "Français",
-    "percent": 22.6
+    "percent": 22.2
   },
   {
     "value": "hu",
@@ -87,22 +87,22 @@
   {
     "value": "ko",
     "name": "한국어",
-    "percent": 23.6
+    "percent": 23.3
   },
   {
     "value": "lt",
     "name": "Lietuvių",
-    "percent": 24.9
+    "percent": 24.5
   },
   {
     "value": "lv",
     "name": "Latviešu",
-    "percent": 24.9
+    "percent": 24.5
   },
   {
     "value": "nl",
     "name": "Nederlands",
-    "percent": 11.8
+    "percent": 11.7
   },
   {
     "value": "no",
@@ -117,22 +117,22 @@
   {
     "value": "ru",
     "name": "Русский",
-    "percent": 20.9
+    "percent": 20.7
   },
   {
     "value": "pt",
     "name": "Português",
-    "percent": 23.2
+    "percent": 22.8
   },
   {
     "value": "pt-BR",
     "name": "Português (Brasil)",
-    "percent": 23.5
+    "percent": 23.1
   },
   {
     "value": "sl",
     "name": "Slovenščina",
-    "percent": 24.7
+    "percent": 24.3
   },
   {
     "value": "sv",
@@ -142,17 +142,17 @@
   {
     "value": "ta",
     "name": "தமிழ்",
-    "percent": 25.1
+    "percent": 24.7
   },
   {
     "value": "tr-TR",
     "name": "Türkçe",
-    "percent": 24.7
+    "percent": 24.3
   },
   {
     "value": "uk",
     "name": "Українська",
-    "percent": 24
+    "percent": 23.7
   },
   {
     "value": "vi",
@@ -162,11 +162,11 @@
   {
     "value": "zh-CN",
     "name": "中文 (简体)",
-    "percent": 20.5
+    "percent": 20.1
   },
   {
     "value": "zh-Hant",
     "name": "中文 (繁體)",
-    "percent": 7.6
+    "percent": 7.5
   }
 ]

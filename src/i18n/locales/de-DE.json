@@ -231,7 +231,6 @@
   },
   "message": {
     "settings": {
-      "add": "Mitteilung hinzufügen",
       "empty": {
         "description": "Fügen Sie ruhig etwas hinzu."
       },
@@ -270,7 +269,6 @@
   },
   "quote": {
     "settings": {
-      "add": "Zitat hinzufügen",
       "author": "Autor",
       "custom": {
         "title": "Benutzerdefiniertes Zitat"

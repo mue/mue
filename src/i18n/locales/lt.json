@@ -256,7 +256,6 @@
   },
   "message": {
     "settings": {
-      "add": "Pridėti pranešimą",
       "empty": {
         "description": "Eikite ir pridėkite keletą."
       },
@@ -302,7 +301,6 @@
   },
   "quote": {
     "settings": {
-      "add": "Pridėti citatą",
       "author": "Autorius",
       "custom": {
         "title": "Pasirinktinė citata"

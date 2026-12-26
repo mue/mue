@@ -5,7 +5,7 @@ import { getSetting } from '@/lib/settings';
 import { getLibrary, isPackActive, isPackEnabled, packId } from '@/features/marketplace/library';
 import { fetchAuthorFromWikidata } from '@/features/quote/api/wikidata-author-fetcher';
 import offlineQuotes from '@/features/quote/offline-quotes.json';
-import type { CustomQuote } from '@/features/quote/settings';
+import { JUST_A_NAME, type CustomQuote } from '@/features/quote/settings';
 import { quoteSlot, quoteState, setQuoteSlot } from '@/features/quote/state';
 
 export type AuthorData = {
@@ -24,6 +24,7 @@ export type QuoteData = Partial<AuthorData> & {
   packId?: string | null;
   fallbackauthorimg?: string;
   needsAuthorData?: boolean;
+  person?: string;
   noQuote?: boolean;
 };
 
@@ -70,12 +71,12 @@ function offlineQuote(): QuoteData {
   return { quote: `"${quote}"`, author, needsAuthorData: false };
 }
 
-export async function getAuthorData(author: string): Promise<AuthorData> {
+export async function getAuthorData(author: string, person?: string): Promise<AuthorData> {
   if (!author || author === 'Unknown') {
     return noAuthor;
   }
 
-  const result = await fetchAuthorFromWikidata(author, getLanguage().split('-')[0]);
+  const result = await fetchAuthorFromWikidata(author, getLanguage().split('-')[0], person);
 
   if (!result) {
     return noAuthor;
@@ -104,10 +105,11 @@ export function withAuthor(quote: QuoteData, author: AuthorData | undefined): Qu
 
 export const quoteText = ({ quote, author }: QuoteData) => `${quote} - ${author}`;
 
-const toCustomQuote = ({ quote, author }: CustomQuote): QuoteData => ({
+const toCustomQuote = ({ quote, author, person }: CustomQuote): QuoteData => ({
   quote: `"${quote}"`,
   author: author || 'Unknown',
-  needsAuthorData: true,
+  needsAuthorData: person !== JUST_A_NAME,
+  ...(person && { person }),
 });
 
 export function selectQuote(scope: string | null = null): QuoteData {

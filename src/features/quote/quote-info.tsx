@@ -39,12 +39,13 @@ function LiveInfo({ id }: { id: string }) {
   const [open, setOpen] = useState(false);
 
   const name = current.realAuthor || current.author || '';
+  const { person } = current;
   const [lookupName] = useDebounce(name, 500);
   const wanted = Boolean(current.needsAuthorData && (image || open));
 
   const { data: author, isPaused } = useQuery({
-    queryKey: ['quote', 'author', lookupName],
-    queryFn: () => getAuthorData(lookupName),
+    queryKey: ['quote', 'author', lookupName, person],
+    queryFn: () => getAuthorData(lookupName, person),
     enabled: Boolean(wanted && lookupName),
     staleTime: Infinity,
   });

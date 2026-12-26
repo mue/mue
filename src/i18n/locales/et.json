@@ -255,7 +255,6 @@
   },
   "message": {
     "settings": {
-      "add": "Lisa sõnum",
       "empty": {
         "description": "Lisa mõned."
       },
@@ -301,7 +300,6 @@
   },
   "quote": {
     "settings": {
-      "add": "Lisa tsitaat",
       "author": "Autor",
       "custom": {
         "title": "Kohandatud tsitaat"

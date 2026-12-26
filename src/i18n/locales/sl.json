@@ -256,7 +256,6 @@
   },
   "message": {
     "settings": {
-      "add": "Dodaj sporočilo",
       "empty": {
         "description": "Dodajte jih."
       },
@@ -302,7 +301,6 @@
   },
   "quote": {
     "settings": {
-      "add": "Dodaj citat",
       "author": "Avtor",
       "custom": {
         "title": "Lastni citat"

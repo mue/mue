@@ -206,7 +206,6 @@
   },
   "message": {
     "settings": {
-      "add": "Añadir mensaje",
       "title": "Mensaje"
     }
   },
@@ -237,7 +236,6 @@
   },
   "quote": {
     "settings": {
-      "add": "Añadir cita",
       "custom": {
         "title": "Citación personalizada"
       },

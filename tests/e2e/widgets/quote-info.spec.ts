@@ -10,7 +10,10 @@ const pack = {
 };
 
 const entity = {
-  claims: { P106: [{ mainsnak: { datavalue: { value: { id: 'Q2' } } } }] },
+  claims: {
+    P31: [{ mainsnak: { datavalue: { value: { id: 'Q5' } } } }],
+    P106: [{ mainsnak: { datavalue: { value: { id: 'Q2' } } } }],
+  },
   sitelinks: { enwiki: { url: 'https://en.wikipedia.org/wiki/Ada_Lovelace' } },
   descriptions: { en: { value: 'English mathematician' } },
 };

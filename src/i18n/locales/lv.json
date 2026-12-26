@@ -256,7 +256,6 @@
   },
   "message": {
     "settings": {
-      "add": "Pievienot ziņojumu",
       "empty": {
         "description": "Turpiniet un pievienojiet dažus."
       },
@@ -302,7 +301,6 @@
   },
   "quote": {
     "settings": {
-      "add": "Pievienot citātu",
       "author": "Autors",
       "custom": {
         "title": "Pielāgots citāts"

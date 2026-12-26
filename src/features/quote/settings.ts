@@ -2,7 +2,9 @@ import type { Frequency } from '@/lib/frequency-manager';
 
 import { widgetAppearance } from '@/features/widgets/appearance';
 
-export type CustomQuote = { quote: string; author: string };
+export const JUST_A_NAME = 'none';
+
+export type CustomQuote = { quote: string; author: string; person?: string };
 
 export const quoteSettings = {
   enabled: true,

@@ -1,83 +1,47 @@
-import { IconButton } from '@mue/ui/button';
-import { PlusIcon, Trash2Icon } from 'lucide-react';
-import { useRef } from 'react';
-import { flushSync } from 'react-dom';
-
-import { Textarea } from '@/components/settings/controls/textarea';
 import { Group } from '@/components/settings/group';
 import { PreferencesWrapper, ZoomRow } from '@/components/settings/preferences-wrapper';
+import { TextCell, TextRow } from '@/components/settings/text-rows';
 import { WidgetAppearance } from '@/components/settings/widget-appearance';
-import { Button } from '@/components/ui/button';
+import { useRows } from '@/hooks/use-rows';
 import { useT } from '@/lib/i18n';
-import { useSetting, useSettingActions } from '@/lib/settings';
+import { getSetting, useSetting, useSettingActions, useWidgetScope } from '@/lib/settings';
 
 import { WidgetHeader } from '@/features/widgets/options/widget-header';
 
+const isBlank = (message: string) => !message.trim();
+
 export function Messages() {
   const t = useT();
+  const scope = useWidgetScope();
   const { setSetting } = useSettingActions();
   const saved = useSetting('message.messages');
 
-  const list = useRef<HTMLDivElement>(null);
-
-  const messages = saved.length > 0 ? saved : [''];
-  const title = t('message.settings.title');
-
-  const save = (next: string[]) => setSetting('message.messages', next);
-
-  const focus = (index: number) => {
-    list.current?.querySelectorAll('textarea')[index]?.focus();
-  };
-
-  const edit = (index: number, text: string) => {
-    save(messages.map((message, position) => (position === index ? text : message)));
-  };
-
-  const add = () => {
-    const blank = messages.findIndex((message) => !message.trim());
-
-    if (blank === -1) {
-      flushSync(() => save([...messages, '']));
-    }
-
-    focus(blank === -1 ? messages.length : blank);
-  };
-
-  const remove = (index: number) => {
-    flushSync(() => save(messages.filter((_, position) => position !== index)));
-    focus(Math.min(index, messages.length - 2));
-  };
+  const { list, rows, focus, edit, remove, isLast } = useRows({
+    saved,
+    read: () => getSetting('message.messages', scope),
+    blank: '',
+    isBlank,
+    save: (next) => setSetting('message.messages', next),
+  });
 
   return (
-    <div ref={list} className="flex flex-col gap-2 p-3">
-      {messages.map((message, index) => (
-        <div key={index} className="relative flex">
-          <Textarea
+    <ul ref={list} className="m-0 list-none divide-y divide-border p-0">
+      {rows.map((message, index) => (
+        <TextRow
+          key={index}
+          last={isLast(index)}
+          onRemove={() => remove(index, t('message.settings.removed'))}
+        >
+          <TextCell
             value={message}
-            aria-label={title}
+            aria-label={t('message.settings.title')}
             placeholder={t('message.settings.about')}
             onChange={(event) => edit(index, event.target.value)}
-            className={messages.length > 1 ? 'pe-10' : undefined}
+            onEnter={() => focus(index + 1)}
           />
-
-          {messages.length > 1 && (
-            <IconButton
-              variant="ghost"
-              size="sm"
-              label={t('common.actions.remove')}
-              onClick={() => remove(index)}
-              className="absolute end-0.5 top-0.5"
-            >
-              <Trash2Icon />
-            </IconButton>
-          )}
-        </div>
+        </TextRow>
       ))}
-
-      <div className="flex">
-        <Button onClick={add} icon={<PlusIcon />} label={t('message.settings.add')} />
-      </div>
-    </div>
+    </ul>
   );
 }
 

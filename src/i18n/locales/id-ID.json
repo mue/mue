@@ -185,7 +185,6 @@
   },
   "message": {
     "settings": {
-      "add": "Tambahkan pesan",
       "title": "Pesan"
     }
   },
@@ -217,7 +216,6 @@
   },
   "quote": {
     "settings": {
-      "add": "Tambahkan kutipan",
       "author": "Kreator",
       "custom": {
         "title": "Kutipan kustom"
