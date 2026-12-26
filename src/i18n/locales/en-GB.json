@@ -1138,12 +1138,12 @@
       },
       "cards": "Widget background",
       "font_source": {
-        "description": "They see your IP address and the name of the font. Bunny Fonts says it keeps no logs. Fonts on this device are never downloaded.",
+        "description": "Google receives your IP address. Bunny says it keeps no logs.",
         "options": {
           "bunny": "Bunny Fonts",
           "google": "Google Fonts"
         },
-        "title": "Download fonts from"
+        "title": "Font source"
       },
       "fonts": "Fonts",
       "settings_font": {

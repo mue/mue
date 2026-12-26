@@ -197,3 +197,33 @@ test('the automatic theme follows the device while a tab is open', async ({ page
   await expect(page.locator('body')).toHaveClass(/dark/);
   await expect(page.locator('body')).toHaveCSS('color-scheme', 'dark');
 });
+
+test('writes each font in itself without asking another site', async ({ page }) => {
+  const requests: string[] = [];
+
+  page.on('request', (request) => {
+    if (/googleapis|gstatic|bunny/.test(request.url())) {
+      requests.push(request.url());
+    }
+  });
+
+  await openWith(page, { ...ready, offlineMode: 'false' }, '#/settings/appearance');
+  await page.getByRole('button', { name: /^Widgets: Typeface/ }).click();
+
+  const option = page.getByRole('option', { name: 'Lobster', exact: true });
+
+  await option.scrollIntoViewIfNeeded();
+  await expect(option.locator('span').first()).toHaveCSS('font-family', /^"?Preview Lobster"?,/);
+
+  await expect
+    .poll(() =>
+      page.evaluate(() =>
+        [...document.fonts].some(
+          ({ family, status }) => family.includes('Preview Lobster') && status === 'loaded',
+        ),
+      ),
+    )
+    .toBe(true);
+
+  expect(requests).toEqual([]);
+});

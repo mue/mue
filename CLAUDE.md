@@ -287,6 +287,8 @@ Every widget with text can have its own font, colour, background and CSS (`font`
 
 `features/settings/api/look/fonts.ts` is the only place that asks for a font. `app.fontSource` is Google Fonts or Bunny Fonts, which answer the same addresses. `DEVICE_FONTS` are the browser's generic families and are never downloaded, and offline mode asks for nothing. Write a family with `fontStack`, because the generic ones can't have quotes.
 
+The font dropdown writes each name in its own font with tiny files that come with Mue (`src/assets/font-previews/`), so opening it asks nobody. After changing `font-names.json`, run `bun run font-previews` (it needs `uv`). The files hold only the letters of the name, without the font's own name in them, because many licences reserve it for unmodified versions, but with its copyright and licence.
+
 Mue's own font is in `styles/fonts.css`, written by hand because the CSS of `@fontsource/lexend-deca` also brings WOFF files no browser needs. `Lexend Deca Display` is the same font with only the regular weight, so text on the page keeps the bold the browser makes.
 
 ### Size

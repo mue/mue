@@ -1,6 +1,9 @@
+import { LaptopIcon } from 'lucide-react';
+
 import { ColourPicker } from '@/components/settings/controls/colour-picker';
 import { CssEditor } from '@/components/settings/controls/css-editor';
 import { Dropdown } from '@/components/settings/controls/dropdown';
+import { FontPreviews, previewStack } from '@/components/settings/font-previews';
 import { Group } from '@/components/settings/group';
 import { Row } from '@/components/settings/row';
 import { WidgetSurface } from '@/components/settings/surface-rows';
@@ -13,7 +16,11 @@ import type { StyledSection } from '@/features/widgets/registry/registry';
 
 type Font = `${StyledSection}.font` | 'app.widgetFont' | 'app.settingsFont';
 
-const [standard, ...others] = FONT_NAMES.map((font) => ({ value: font, text: font }));
+const [standard, ...others] = FONT_NAMES.map((font) => ({
+  value: font,
+  text: font,
+  font: previewStack(font),
+}));
 const weights = [
   ['100', 'thin'],
   ['200', 'extra_light'],
@@ -39,6 +46,8 @@ export function FontRow({ font, title }: { font: Font; title: string }) {
     value: value as string,
     text: t(`common.appearance.font.device.options.${value}`),
     note: t('common.appearance.font.device.note'),
+    icon: <LaptopIcon aria-hidden className="block text-[15px]" />,
+    font: previewStack(value),
   }));
 
   const fonts = [standard!, ...onDevice, ...others];
@@ -71,6 +80,8 @@ export function FontRow({ font, title }: { font: Font; title: string }) {
 
   return (
     <Row title={title} reset={font}>
+      <FontPreviews families={FONT_NAMES} />
+
       <div className="grid grid-cols-[180px_140px_130px] gap-2 in-data-compact:grid-cols-[repeat(2,116px)] in-data-compact:[&>:first-child]:col-span-2 max-md:grid-cols-[repeat(2,130px)] max-md:[&>:first-child]:col-span-2">
         {fields.map(({ part, label, items }) => (
           <Dropdown

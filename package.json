@@ -77,6 +77,7 @@
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "translations": "bun scripts/translations.ts",
+    "font-previews": "bun scripts/font-previews.ts",
     "build": "bun run build:web && bun run build:ext",
     "lint": "oxlint --deny-warnings",
     "lint:fix": "oxlint --fix",

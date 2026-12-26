@@ -2,7 +2,7 @@ import { useField } from '@mue/ui/field';
 import { cn } from 'cn';
 import { CheckIcon, ChevronDownIcon } from 'lucide-react';
 import { Select } from 'radix-ui';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 
 import { Combobox, ComboboxOption } from '@/components/settings/controls/combobox';
 import { defaultOf, useControl, type ControlProps } from '@/components/settings/controls/control';
@@ -20,7 +20,18 @@ import { matchesText } from '@/utils/values/matches-text';
 
 import { postEvent } from '@/features/stats/api/stats';
 
-type Item = { value: string; text: string; note?: string; alsoCalled?: string };
+type Item = {
+  value: string;
+  text: string;
+  note?: string;
+  icon?: ReactNode;
+  font?: string;
+  alsoCalled?: string;
+};
+
+const writtenIn = (font: string) => (label: HTMLElement | null) => {
+  label?.style.setProperty('font-family', font, 'important');
+};
 
 type Props = Omit<ControlProps<string>, 'name'> & {
   name?: ControlProps<string>['name'];
@@ -76,9 +87,19 @@ export function Dropdown({
 
     return (
       <>
-        <span className="flex-1 truncate">{item.text}</span>
+        <span
+          ref={item.font ? writtenIn(item.font) : undefined}
+          className={cn('flex-1 truncate', item.font && '-my-1 py-1 text-[16px] leading-normal')}
+        >
+          {item.text}
+        </span>
 
-        {note && <span className={menuNote}>{note}</span>}
+        {note && (
+          <span className={menuNote} title={item.icon ? note : undefined}>
+            {item.icon}
+            <span className={cn(item.icon && 'sr-only')}>{note}</span>
+          </span>
+        )}
 
         <CheckIcon className={cn(menuCheck, item.value !== value && 'invisible')} />
       </>
