@@ -1,62 +1,19 @@
-import { expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import { schema } from '@/lib/settings';
-import { fromLegacy } from '@/lib/settings/upgrades/legacy/legacy';
+import { fromLegacy } from '@/lib/settings/upgrades/legacy/convert';
 import { moveNavbar, withoutNavbar } from '@/lib/settings/upgrades/navbar';
 import type { StoredValues } from '@/lib/storage/backend';
 
 import type { WidgetItem } from '@/features/widgets/settings';
 
-const moving = schema.widgets.items.filter(({ id }) =>
-  ['notes', 'todo', 'refresh', 'maximise', 'settingsButton'].includes(id),
-);
-const older = schema.widgets.items.filter((item) => !moving.includes(item));
+const MOVED = ['notes', 'todo', 'refresh', 'maximise', 'settingsButton'];
+const APPS = 'quicklinks-apps';
+
+const older = schema.widgets.items.filter(({ id }) => !MOVED.includes(id));
+const moving = schema.widgets.items.filter(({ id }) => MOVED.includes(id));
+
 const todo = [{ value: 'Milk', done: false }];
-
-it('moves notes and todos from the navbar into widgets', () => {
-  const moved = moveNavbar({
-    'settings:navbar': {
-      notes: { enabled: true, text: 'Remember' },
-      todo: { enabled: false, items: todo },
-    },
-    'settings:widgets': { push: false, items: older },
-  });
-
-  expect(moved).toMatchObject({
-    'settings:notes': { enabled: true, text: 'Remember' },
-    'settings:todo': { enabled: false, items: todo },
-  });
-
-  expect(moved['settings:widgets']).toMatchObject({ push: false });
-
-  expect(itemsOf(moved).map(({ id }) => id)).toEqual([...older, ...moving].map(({ id }) => id));
-});
-
-it('leaves widgets that have already moved alone', () => {
-  const values = {
-    'settings:navbar': { notes: { enabled: true, text: 'Old' } },
-    'settings:notes': { enabled: true, text: 'New' },
-    'settings:widgets': { items: schema.widgets.items },
-  };
-
-  expect(moveNavbar(values)).not.toHaveProperty('settings:notes');
-});
-
-it('shows notes from 7.x only when there is something in them', () => {
-  expect(fromLegacy({ notes: 'Remember' })['settings:notes']).toEqual({
-    enabled: true,
-    text: 'Remember',
-    show: 'button',
-    keepOpen: false,
-  });
-
-  expect(fromLegacy({ notesEnabled: 'true' })['settings:notes']).toEqual({ enabled: false });
-
-  expect(fromLegacy({ notesEnabled: 'false', notes: 'Hidden' })['settings:notes']).toEqual({
-    enabled: false,
-    text: 'Hidden',
-  });
-});
 
 const links = [
   { key: 'a', name: 'Mail', url: 'https://mail.test' },
@@ -72,350 +29,323 @@ const itemsOf = (values: StoredValues) => {
   return (values['settings:widgets'] as { items: WidgetItem[] } | undefined)?.items ?? [];
 };
 
-const buttonOf = (values: StoredValues) => {
-  return itemsOf(values).find(({ id }) => id === 'quicklinks-apps');
+const find = (values: StoredValues, id: string) => itemsOf(values).find((item) => item.id === id);
+const placeOf = (values: StoredValues, id: string) => find(values, id)?.position;
+
+const xOf = (values: StoredValues, ...ids: string[]) => ids.map((id) => placeOf(values, id)?.x);
+
+const moveFrom = (navbar: object, widgets: object = {}) => {
+  return moveNavbar({
+    'settings:navbar': navbar,
+    'settings:widgets': { items: older, ...widgets },
+  });
 };
 
-const navbar = (apps: object, rest: object = {}) => ({ 'settings:navbar': { ...rest, apps } });
+const later = ({ 'settings:navbar': _, ...values }: StoredValues) => values;
 
-it('turns shown apps into a quick links button beside the navbar', () => {
-  const moved = moveNavbar(navbar({ enabled: true, pinned: true, links }, { hover: true }));
+describe('notes and todos', () => {
+  it('become widgets', () => {
+    const moved = moveFrom(
+      { notes: { enabled: true, text: 'Remember' }, todo: { enabled: false, items: todo } },
+      { push: false },
+    );
 
-  expect(moved).toHaveProperty('settings:navbar', undefined);
-  expect(moved).not.toHaveProperty('settings:quicklinks');
-  expect(buttonOf(moved)).toMatchObject({
-    type: 'quicklinks',
-    position: { anchor: 'top-right', x: 67, y: 16 },
-    settings: { show: 'button', keepOpen: true, enabled: true, style: 'card', gridColumns: '4' },
+    expect(moved).toMatchObject({
+      'settings:notes': { enabled: true, text: 'Remember' },
+      'settings:todo': { enabled: false, items: todo },
+      'settings:widgets': { push: false },
+    });
+
+    expect(itemsOf(moved).map(({ id }) => id)).toEqual([...older, ...moving].map(({ id }) => id));
   });
 
-  expect(buttonOf(moved)?.settings?.links).toMatchObject(upgraded);
-});
+  it.each([
+    ['moved before', { notes: { enabled: true, text: 'Old' } }],
+    ['on the page already', { hover: true }],
+  ])('stay as they are when %s', (_name, navbar) => {
+    const moved = moveNavbar({
+      'settings:navbar': navbar,
+      'settings:notes': { enabled: true, text: 'New' },
+      'settings:widgets': { items: schema.widgets.items },
+    });
 
-it('leaves room for only the navbar buttons that are shown, wherever the navbar is', () => {
-  const positionWith = (rest: object, controls?: object) => {
-    const values = navbar({ enabled: true, links }, rest);
+    expect(moved).not.toHaveProperty('settings:notes');
+  });
 
-    return buttonOf(moveNavbar(controls ? { ...values, 'settings:widgets': { controls } } : values))
-      ?.position;
-  };
+  it.each([
+    [{ notes: 'Hi' }, { enabled: true, text: 'Hi', show: 'button', keepOpen: false }],
+    [{ notesEnabled: 'true' }, { enabled: false }],
+    [
+      { notesEnabled: 'false', notes: 'Hi' },
+      { enabled: false, text: 'Hi' },
+    ],
+  ])('from 7.x show only with something in them: %j', (flat, notes) => {
+    expect(fromLegacy(flat)['settings:notes']).toEqual(notes);
+  });
 
-  expect(positionWith({ refresh: false, maximise: false })).toMatchObject({ x: 16 });
-  expect(positionWith({ refresh: false })).toMatchObject({ x: 16 });
-  expect(positionWith({ maximise: false })).toMatchObject({ x: 67 });
+  it('from 7.x stay behind buttons in the corner', () => {
+    const flat = {
+      notes: 'Remember',
+      notesEnabled: 'true',
+      todo: JSON.stringify(todo),
+      todoEnabled: 'true',
+      todoPinned: 'true',
+      zoomNavbar: '150',
+      navbarHover: 'true',
+    };
 
-  expect(positionWith({}, { navbar: { anchor: 'bottom-left', x: 20, y: 30 } })).toEqual({
-    anchor: 'bottom-left',
-    x: 71,
-    y: 30,
+    const look = { show: 'button', zoom: 150, hover: true };
+    const values = fromLegacy(flat);
+    const xs = xOf(values, 'settingsButton', 'refresh', 'todo', 'notes', 'maximise') as number[];
+
+    expect(values).toMatchObject({
+      'settings:notes': { ...look, keepOpen: false, text: 'Remember' },
+      'settings:todo': { ...look, keepOpen: true },
+    });
+
+    expect(xs).toEqual([...new Set(xs)].toSorted((a, b) => a - b));
+
+    const hidden = fromLegacy({ ...flat, todoEnabled: 'false' });
+
+    expect(hidden['settings:todo']).not.toHaveProperty('show');
+    expect(placeOf(hidden, 'todo')).toEqual({ anchor: 'top-left', x: 16, y: 80 });
   });
 });
 
-it('keeps hidden apps for later without adding anything to the page', () => {
-  const moved = moveNavbar({
-    ...navbar({ enabled: false, links }),
-    'settings:quicklinks': { enabled: true, links: [{ name: 'Mine', url: 'https://mine.test' }] },
-  });
+describe('apps', () => {
+  const apps = { enabled: true, links };
 
-  expect(buttonOf(moved)).toBeUndefined();
+  it('become a quick links button when they were shown', () => {
+    const moved = moveFrom({ hover: true, apps: { ...apps, pinned: true } });
 
-  expect(moved['settings:quicklinks']).toMatchObject({
-    enabled: true,
-    links: [{ name: 'Mine' }],
-    appLinks: upgraded,
-  });
-});
+    expect(moved).toHaveProperty('settings:navbar', undefined);
+    expect(moved).not.toHaveProperty('settings:quicklinks');
 
-it('adds nothing for apps without links, and converts only once', () => {
-  expect(buttonOf(moveNavbar(navbar({ enabled: true, links: [] })))).toBeUndefined();
-
-  const values = navbar({ enabled: true, links });
-  const { 'settings:navbar': _, ...converted } = { ...values, ...moveNavbar(values) };
-
-  expect(moveNavbar(converted)).toEqual({});
-});
-
-it('converts apps from 7.x', () => {
-  const flat = { applinks: JSON.stringify(links), appsPinned: 'true', zoomNavbar: '150' };
-  const shown = fromLegacy({ ...flat, appsEnabled: 'true', order: '["quote","time"]' });
-  const hidden = fromLegacy({ ...flat, appsEnabled: 'false' });
-
-  expect(shown).toHaveProperty('settings:navbar', undefined);
-  expect(buttonOf(shown)?.settings).toMatchObject({ keepOpen: true, zoom: 150, links: upgraded });
-  expect(itemsOf(shown)[0]?.id).toBe('quote');
-
-  expect(buttonOf(hidden)).toBeUndefined();
-  expect(hidden['settings:quicklinks']).toMatchObject({ appLinks: upgraded });
-
-  expect(buttonOf(fromLegacy({ appsEnabled: 'true', applinks: '[]' }))).toBeUndefined();
-});
-
-it('converts apps in a backup once', () => {
-  const backup = withoutNavbar({ navbar: { hover: true, apps: { enabled: true, links } } });
-
-  const { navbar: old, ...rest } = backup as Record<string, unknown>;
-
-  expect(old).toBeUndefined();
-  expect(rest).toMatchObject({ refresh: { hover: true }, maximise: { hover: true } });
-  expect(withoutNavbar(rest)).toEqual(rest);
-});
-
-const placeOf = (values: StoredValues, id: string) => {
-  return itemsOf(values).find((item) => item.id === id)?.position;
-};
-
-it('leaves a navbar that was never changed looking like a new install', () => {
-  const moved = moveNavbar({ 'settings:widgets': { items: older } });
-
-  expect(placeOf(moved, 'refresh')).toEqual({ anchor: 'top-right', x: 16, y: 16 });
-  expect(placeOf(moved, 'maximise')).toEqual({ anchor: 'top-right', x: 67, y: 16 });
-  expect(moved).toMatchObject({ 'settings:refresh': {}, 'settings:maximise': {} });
-});
-
-it('keeps the size, hover rule, refresh choice and hidden buttons', () => {
-  const moved = moveNavbar({
-    'settings:navbar': {
-      zoom: 150,
-      hover: true,
-      maximise: false,
-      refresh: true,
-      refreshOption: 'quote',
-    },
-    'settings:widgets': { items: older },
-  });
-
-  expect(moved).toMatchObject({
-    'settings:refresh': { enabled: true, target: 'quote', zoom: 150, hover: true },
-    'settings:maximise': { enabled: false, zoom: 150, hover: true },
-  });
-
-  expect(placeOf(moved, 'refresh')).toMatchObject({ x: 16 });
-  expect(placeOf(moved, 'maximise')).toMatchObject({ x: 138 });
-  expect(placeOf(moved, 'settingsButton')).toMatchObject({ x: 77 });
-});
-
-it('puts a lone button exactly where the navbar was', () => {
-  const alone = (values: object) => {
-    return placeOf(moveNavbar({ 'settings:widgets': { items: older }, ...values }), 'maximise');
-  };
-
-  expect(alone({ 'settings:navbar': { refresh: false } })).toMatchObject({ x: 16 });
-  expect(alone({ 'settings:navbar': {} })).toMatchObject({ x: 67 });
-});
-
-it.each([
-  ['top-left', 30, 81],
-  ['top', 4, 56],
-  ['top-right', 81, 30],
-  ['left', 30, 81],
-  ['center', 4, 56],
-  ['right', 81, 30],
-  ['bottom-left', 30, 81],
-  ['bottom', 4, 56],
-  ['bottom-right', 81, 30],
-] as const)('keeps the order of a navbar moved to %s', (anchor, maximise, refresh) => {
-  const moved = moveNavbar({
-    'settings:widgets': {
-      items: older,
-      controls: {
-        navbar: { anchor, x: 30, y: 40 },
-        photo: { anchor: 'top-left', x: 1, y: 2 },
+    expect(find(moved, APPS)).toMatchObject({
+      type: 'quicklinks',
+      position: { anchor: 'top-right', x: 67, y: 16 },
+      settings: {
+        enabled: true,
+        show: 'button',
+        keepOpen: true,
+        hover: true,
+        style: 'card',
+        gridColumns: '4',
+        links: upgraded,
       },
-    },
+    });
   });
 
-  expect(placeOf(moved, 'maximise')).toEqual({ anchor, x: maximise, y: 40 });
-  expect(placeOf(moved, 'refresh')).toEqual({ anchor, x: refresh, y: 40 });
+  it('are kept for later when they were hidden', () => {
+    const moved = moveNavbar({
+      'settings:navbar': { apps: { ...apps, enabled: false } },
+      'settings:quicklinks': { enabled: true, links: [{ name: 'Mine' }] },
+    });
 
-  expect(moved['settings:widgets']).toMatchObject({
-    controls: { photo: { anchor: 'top-left', x: 1, y: 2 } },
+    expect(find(moved, APPS)).toBeUndefined();
+
+    expect(moved['settings:quicklinks']).toMatchObject({
+      enabled: true,
+      links: [{ name: 'Mine' }],
+      appLinks: upgraded,
+    });
+  });
+
+  it.each([
+    [{ refresh: false, maximise: false }, 16],
+    [{ refresh: false }, 16],
+    [{ maximise: false }, 67],
+  ])('leave room only for the buttons shown: %j', (navbar, x) => {
+    expect(xOf(moveFrom({ ...navbar, apps }), APPS)).toEqual([x]);
+  });
+
+  it('follow the navbar to where it was moved', () => {
+    const controls = { navbar: { anchor: 'bottom-left', x: 20, y: 30 } };
+
+    expect(placeOf(moveFrom({ apps }, { controls }), APPS)).toEqual({
+      anchor: 'bottom-left',
+      x: 71,
+      y: 30,
+    });
+  });
+
+  it('add nothing without links', () => {
+    expect(find(moveFrom({ apps: { enabled: true, links: [] } }), APPS)).toBeUndefined();
+    expect(find(fromLegacy({ appsEnabled: 'true', applinks: '[]' }), APPS)).toBeUndefined();
+  });
+
+  it('are converted from 7.x', () => {
+    const flat = { applinks: JSON.stringify(links), appsPinned: 'true', zoomNavbar: '150' };
+    const shown = fromLegacy({ ...flat, appsEnabled: 'true', order: '["quote","time"]' });
+    const hidden = fromLegacy({ ...flat, appsEnabled: 'false' });
+
+    expect(shown).toHaveProperty('settings:navbar', undefined);
+    expect(itemsOf(shown)[0]?.id).toBe('quote');
+
+    expect(find(shown, APPS)?.settings).toMatchObject({
+      keepOpen: true,
+      zoom: 150,
+      links: upgraded,
+    });
+
+    expect(find(hidden, APPS)).toBeUndefined();
+    expect(hidden['settings:quicklinks']).toMatchObject({ appLinks: upgraded });
+  });
+
+  it('take on the hover rule when they were converted before it', () => {
+    const { hover: _, ...settings } = find(moveFrom({ apps }), APPS)!.settings!;
+    const earlier = { ...find(moveFrom({ apps }), APPS)!, settings };
+    const moved = moveFrom({ hover: true }, { items: [...older, earlier] });
+
+    expect(find(moved, APPS)?.settings?.hover).toBe(true);
+    expect(find(moveFrom({ apps }), APPS)?.settings?.hover).toBe(false);
   });
 });
 
-it('converts the 7.x navbar', () => {
-  const values = fromLegacy({
-    view: 'false',
-    refresh: 'true',
-    refreshOption: 'background',
-    zoomNavbar: '100',
-    navbarHover: 'true',
+describe('buttons', () => {
+  it.each([
+    ['nothing was changed', { 'settings:widgets': { items: older } }],
+    ['widgets were never changed', { 'settings:time': { zoom: 120 } }],
+  ])('look like a new install when %s', (_name, values) => {
+    const moved = moveNavbar(values);
+
+    expect(placeOf(moved, 'refresh')).toEqual({ anchor: 'top-right', x: 16, y: 16 });
+    expect(xOf(moved, 'refresh', 'maximise', 'settingsButton')).toEqual([16, 67, 118]);
+    expect(moved).toMatchObject({ 'settings:refresh': {}, 'settings:maximise': {} });
   });
 
-  expect(values).toMatchObject({
-    'settings:refresh': { enabled: true, target: 'background', hover: true },
-    'settings:maximise': { enabled: false, hover: true },
+  it('keep their size, hover rule, refresh choice and whether they show', () => {
+    const moved = moveFrom({ zoom: 150, hover: true, maximise: false, refreshOption: 'quote' });
+
+    expect(moved).toMatchObject({
+      'settings:refresh': { target: 'quote', zoom: 150, hover: true },
+      'settings:maximise': { enabled: false, zoom: 150, hover: true },
+    });
+
+    expect(xOf(moved, 'refresh', 'settingsButton', 'maximise')).toEqual([16, 77, 138]);
   });
 
-  expect(fromLegacy({ refreshOption: 'none' })['settings:refresh']).toEqual({ target: 'page' });
+  it('put a lone button exactly where the navbar was', () => {
+    expect(xOf(moveFrom({ refresh: false }), 'maximise')).toEqual([16]);
+  });
+
+  it.each([
+    ['top-left', 30, 81],
+    ['top', 4, 56],
+    ['top-right', 81, 30],
+    ['left', 30, 81],
+    ['center', 4, 56],
+    ['right', 81, 30],
+    ['bottom-left', 30, 81],
+    ['bottom', 4, 56],
+    ['bottom-right', 81, 30],
+  ] as const)('keep their order at %s', (anchor, maximise, refresh) => {
+    const photo = { anchor: 'top-left', x: 1, y: 2 };
+    const moved = moveFrom({}, { controls: { navbar: { anchor, x: 30, y: 40 }, photo } });
+
+    expect(placeOf(moved, 'maximise')).toEqual({ anchor, x: maximise, y: 40 });
+    expect(placeOf(moved, 'refresh')).toEqual({ anchor, x: refresh, y: 40 });
+    expect(moved['settings:widgets']).toMatchObject({ controls: { photo } });
+  });
+
+  it('stay where they were moved to', () => {
+    const items = [
+      { id: 'refresh', type: 'refresh', position: null, column: 'group-1' },
+      { id: 'maximise', type: 'maximise', position: { anchor: 'left', x: 1, y: 2 } },
+    ];
+
+    expect(itemsOf(moveNavbar({ 'settings:widgets': { items } })).slice(0, 2)).toEqual(items);
+  });
+
+  it('are converted from 7.x', () => {
+    const flat = { view: 'false', refresh: 'true', refreshOption: 'background' };
+
+    expect(fromLegacy({ ...flat, navbarHover: 'true' })).toMatchObject({
+      'settings:refresh': { enabled: true, target: 'background', hover: true },
+      'settings:maximise': { enabled: false, hover: true },
+    });
+
+    expect(fromLegacy({ refreshOption: 'none' })['settings:refresh']).toEqual({ target: 'page' });
+  });
 });
 
-it('keeps the settings button in the corner for people coming from 7.x', () => {
-  const values = fromLegacy({
-    appsEnabled: 'true',
-    applinks: JSON.stringify(links),
-    zoomNavbar: '100',
+describe('settings button', () => {
+  it('takes the corner for people coming from 7.x', () => {
+    const values = fromLegacy({ appsEnabled: 'true', applinks: JSON.stringify(links) });
+
+    expect(placeOf(values, 'settingsButton')).toEqual({ anchor: 'top-right', x: 16, y: 16 });
+    expect(xOf(values, 'refresh', APPS, 'maximise')).toEqual([67, 118, 170]);
   });
 
-  expect(placeOf(values, 'settingsButton')).toEqual({ anchor: 'top-right', x: 16, y: 16 });
-  expect(placeOf(values, 'refresh')).toMatchObject({ x: 67 });
-  expect(placeOf(values, 'quicklinks-apps')).toMatchObject({ x: 118 });
-  expect(placeOf(values, 'maximise')).toMatchObject({ x: 170 });
+  it('goes beside buttons that were already widgets', () => {
+    const placed = [
+      { id: 'maximise', type: 'maximise', position: { anchor: 'left', x: 71, y: 40 } },
+      { id: 'refresh', type: 'refresh', position: { anchor: 'left', x: 20, y: 40 } },
+    ];
+
+    const moved = moveNavbar({ 'settings:widgets': { items: [...older, ...placed] } });
+
+    expect(itemsOf(moved)).toEqual(expect.arrayContaining(placed));
+    expect(placeOf(moved, 'settingsButton')).toEqual({ anchor: 'left', x: 122, y: 40 });
+    expect(moved).not.toHaveProperty('settings:refresh');
+  });
+
+  it('matches the hover rule and size of the other buttons', () => {
+    const look = { hover: true, zoom: 150 };
+
+    expect(moveFrom(look)['settings:settingsButton']).toEqual({ enabled: true, ...look });
+  });
+
+  it('has its own look, and its own place, when there are no others', () => {
+    const moved = moveFrom({ hover: true, refresh: false, maximise: false });
+
+    expect(moved['settings:settingsButton']).toEqual({ enabled: true, hover: false, zoom: 100 });
+    expect(placeOf(moved, 'settingsButton')).toEqual({ anchor: 'top-right', x: 16, y: 16 });
+    expect(new Set(xOf(moved, 'settingsButton', 'refresh', 'maximise')).size).toBe(3);
+  });
+
+  it('goes past an apps button that is already there', () => {
+    const converted = moveFrom({ apps: { enabled: true, links } });
+    const items = itemsOf(converted).filter(({ id }) => id !== 'settingsButton');
+
+    expect(xOf(converted, 'settingsButton')).toEqual([169]);
+    expect(xOf(moveNavbar({ 'settings:widgets': { items } }), 'settingsButton')).toEqual([169]);
+  });
 });
 
-it('converts notes, todos, apps and buttons together, in their old order', () => {
-  const moved = moveNavbar({
-    'settings:navbar': {
-      notes: { enabled: true, text: 'Remember' },
-      todo: { enabled: true, items: todo },
-      apps: { enabled: true, links },
-      refreshOption: 'quotebackground',
-    },
-    'settings:widgets': { items: older },
-  });
-
-  expect(moved).toMatchObject({
-    'settings:notes': { text: 'Remember' },
-    'settings:todo': { items: todo },
-    'settings:refresh': { target: 'quotebackground' },
-  });
-
-  expect(placeOf(moved, 'refresh')).toMatchObject({ x: 16 });
-  expect(placeOf(moved, 'quicklinks-apps')).toMatchObject({ x: 67 });
-  expect(placeOf(moved, 'todo')).toMatchObject({ x: 118 });
-  expect(placeOf(moved, 'notes')).toMatchObject({ x: 170 });
-  expect(placeOf(moved, 'maximise')).toMatchObject({ x: 221 });
-  expect(new Set(itemsOf(moved).map(({ id }) => id)).size).toBe(itemsOf(moved).length);
-});
-
-it('keeps notes and todos from 7.x behind buttons in the corner', () => {
-  const flat = {
-    notes: 'Remember',
-    notesEnabled: 'true',
-    todo: JSON.stringify(todo),
-    todoEnabled: 'true',
-    todoPinned: 'true',
-    zoomNavbar: '150',
-    navbarHover: 'true',
+describe('everything together', () => {
+  const navbar = {
+    notes: { enabled: true, text: 'Remember' },
+    todo: { enabled: true, items: todo },
+    apps: { enabled: true, links },
+    refreshOption: 'quotebackground',
   };
 
-  const values = fromLegacy(flat);
-  const look = { show: 'button', zoom: 150, hover: true };
+  it('keeps the old order', () => {
+    const moved = moveFrom(navbar);
+    const ids = itemsOf(moved).map(({ id }) => id);
 
-  expect(values['settings:notes']).toMatchObject({ ...look, keepOpen: false, text: 'Remember' });
-  expect(values['settings:todo']).toMatchObject({ ...look, keepOpen: true });
+    expect(xOf(moved, 'refresh', APPS, 'todo', 'notes', 'maximise')).toEqual([
+      16, 67, 118, 170, 221,
+    ]);
 
-  const xs = ['settingsButton', 'refresh', 'todo', 'notes', 'maximise'].map((id) => {
-    return placeOf(values, id)!.x;
+    expect(new Set(ids).size).toBe(ids.length);
   });
 
-  expect(xs).toEqual(xs.toSorted((a, b) => a - b));
-  expect(new Set(xs).size).toBe(xs.length);
+  it('happens only once', () => {
+    const moved = later(moveFrom(navbar));
 
-  const hidden = fromLegacy({ ...flat, todoEnabled: 'false' });
-
-  expect(hidden['settings:todo']).not.toHaveProperty('show');
-  expect(placeOf(hidden, 'todo')).toEqual({ anchor: 'top-left', x: 16, y: 80 });
-});
-
-it('leaves notes that were already on the page alone', () => {
-  const values = {
-    'settings:navbar': { hover: true },
-    'settings:notes': { enabled: true, text: 'Remember' },
-    'settings:widgets': { items: schema.widgets.items },
-  };
-
-  expect(moveNavbar(values)).not.toHaveProperty('settings:notes');
-});
-
-it('leaves buttons that have been moved alone', () => {
-  const items = [
-    { id: 'refresh', type: 'refresh', position: null, column: 'group-1' },
-    { id: 'maximise', type: 'maximise', position: { anchor: 'left', x: 1, y: 2 } },
-  ];
-
-  const moved = moveNavbar({ 'settings:widgets': { items } });
-
-  expect(itemsOf(moved).slice(0, 2)).toEqual(items);
-});
-
-const cogOf = (values: StoredValues) => placeOf(values, 'settingsButton');
-
-it('adds the settings button beside the converted buttons, once', () => {
-  const values = { 'settings:widgets': { items: older } };
-  const moved = moveNavbar(values);
-
-  expect(cogOf(moved)).toEqual({ anchor: 'top-right', x: 118, y: 16 });
-  expect(moved['settings:settingsButton']).toMatchObject({ enabled: true, hover: false });
-
-  const { 'settings:navbar': _, ...later }: StoredValues = { ...values, ...moved };
-
-  expect(moveNavbar({ ...later, 'settings:settingsButton': { enabled: false } })).toEqual({});
-});
-
-it('adds the settings button without moving buttons that were already widgets', () => {
-  const placed = [
-    { id: 'maximise', type: 'maximise', position: { anchor: 'left', x: 71, y: 40 } },
-    { id: 'refresh', type: 'refresh', position: { anchor: 'left', x: 20, y: 40 } },
-  ];
-
-  const moved = moveNavbar({ 'settings:widgets': { items: [...older, ...placed] } });
-
-  expect(itemsOf(moved)).toEqual(expect.arrayContaining(placed));
-  expect(cogOf(moved)).toEqual({ anchor: 'left', x: 122, y: 40 });
-  expect(moved).not.toHaveProperty('settings:refresh');
-});
-
-it('keeps buttons where they were for people who never changed their widgets', () => {
-  const moved = moveNavbar({ 'settings:time': { zoom: 120 } });
-
-  expect(placeOf(moved, 'refresh')).toMatchObject({ x: 16 });
-  expect(placeOf(moved, 'maximise')).toMatchObject({ x: 67 });
-  expect(cogOf(moved)).toMatchObject({ x: 118 });
-});
-
-it('matches the hover rule and size of the other buttons', () => {
-  const navbarWith = (values: object) => {
-    return moveNavbar({ 'settings:navbar': values, 'settings:widgets': { items: older } });
-  };
-
-  const hover = navbarWith({ hover: true, zoom: 150 });
-
-  expect(hover['settings:settingsButton']).toEqual({ enabled: true, hover: true, zoom: 150 });
-
-  const none = navbarWith({ hover: true, refresh: false, maximise: false });
-  const positions = ['settingsButton', 'refresh', 'maximise'].map((id) => placeOf(none, id)?.x);
-
-  expect(none['settings:settingsButton']).toEqual({ enabled: true, hover: false, zoom: 100 });
-  expect(cogOf(none)).toEqual({ anchor: 'top-right', x: 16, y: 16 });
-  expect(new Set(positions).size).toBe(3);
-});
-
-it('goes past an apps button that is already there', () => {
-  const converted = moveNavbar({
-    'settings:navbar': { apps: { enabled: true, links } },
-    'settings:widgets': { items: older },
+    expect(moveNavbar(moved)).toEqual({});
+    expect(moveNavbar({ ...moved, 'settings:settingsButton': { enabled: false } })).toEqual({});
   });
 
-  const values = {
-    'settings:widgets': {
-      items: itemsOf(converted).filter(({ id }) => id !== 'settingsButton'),
-    },
-  };
+  it('happens only once in a backup', () => {
+    const { navbar: old, ...rest } = withoutNavbar({
+      navbar: { hover: true, apps: navbar.apps },
+    }) as Record<string, unknown>;
 
-  expect(cogOf(converted)).toMatchObject({ x: 169 });
-  expect(cogOf(moveNavbar(values))).toMatchObject({ x: 169 });
-});
-
-it('carries the hover rule to the quick links button, even one converted earlier', () => {
-  const now = moveNavbar(navbar({ enabled: true, links }, { hover: true }));
-  const { hover: _, ...settings } = buttonOf(now)!.settings!;
-
-  const earlier = moveNavbar({
-    'settings:navbar': { hover: true },
-    'settings:widgets': { items: [...older, { ...buttonOf(now)!, settings }] },
+    expect(old).toBeUndefined();
+    expect(rest).toMatchObject({ refresh: { hover: true }, maximise: { hover: true } });
+    expect(withoutNavbar(rest)).toEqual(rest);
   });
-
-  expect(buttonOf(now)?.settings?.hover).toBe(true);
-  expect(buttonOf(earlier)?.settings?.hover).toBe(true);
-  expect(buttonOf(moveNavbar(navbar({ enabled: true, links })))?.settings?.hover).toBe(false);
 });

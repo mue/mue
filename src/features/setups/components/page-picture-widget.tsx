@@ -10,6 +10,7 @@ import { recipeOf } from '@/features/custom/api/recipe';
 import { SampleWidget } from '@/features/custom/components/sample-widget';
 import { packId, packName } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
+import { fontStack } from '@/features/settings/api/look/fonts';
 import { completeSettings, typeOf } from '@/features/setups/api/read/clean';
 import { usePictureFont } from '@/features/setups/hooks/use-picture-font';
 import { boxPadding, widgetVars } from '@/features/widgets/appearance';
@@ -28,7 +29,7 @@ type Font = Settings['app']['widgetFont'];
 
 export const fontRule = (font: Font | undefined, selector: string) => {
   return font?.family
-    ? `${selector} { font-family: '${font.family}', 'Lexend Deca', sans-serif !important; font-weight: ${font.weight || 'inherit'}; }`
+    ? `${selector} { font-family: ${fontStack(font.family)} !important; font-weight: ${font.weight || 'inherit'}; }`
     : '';
 };
 

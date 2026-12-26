@@ -1,3 +1,4 @@
+import type { FontSource } from '@/features/settings/api/look/fonts';
 import type { TabIconStyle } from '@/features/settings/api/tab-icon/tab-icon';
 import type { GalleryTheme, Palette, Theme } from '@/features/settings/api/theme/theme';
 import { pageSurface } from '@/features/settings/surface';
@@ -29,6 +30,7 @@ export const appSettings = {
   styles: '',
   widgetFont: { family: '', weight: '400', style: 'normal' } as Font,
   settingsFont: { family: '', weight: '400', style: 'normal' } as Font,
+  fontSource: 'google' as FontSource,
   surface: pageSurface,
   imageProxy: false,
   sync: false,

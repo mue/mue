@@ -7,13 +7,13 @@ import { WidgetSurface } from '@/components/settings/surface-rows';
 import { useT } from '@/lib/i18n';
 import { read, schema } from '@/lib/settings';
 
-import googleFonts from '@/features/settings/fonts/google-fonts.json';
+import { DEVICE_FONTS, FONT_NAMES } from '@/features/settings/api/look/fonts';
 import { PARTS } from '@/features/widgets/parts';
 import type { StyledSection } from '@/features/widgets/registry/registry';
 
 type Font = `${StyledSection}.font` | 'app.widgetFont' | 'app.settingsFont';
 
-const fonts = googleFonts.map((font) => ({ value: font, text: font }));
+const [standard, ...others] = FONT_NAMES.map((font) => ({ value: font, text: font }));
 const weights = [
   ['100', 'thin'],
   ['200', 'extra_light'],
@@ -34,6 +34,14 @@ export function FontRow({ font, title }: { font: Font; title: string }) {
   const inherit = (text: string) => {
     return unset ? [{ value: '', text, note: t('common.actions.default') }] : [];
   };
+
+  const onDevice = DEVICE_FONTS.map((value) => ({
+    value: value as string,
+    text: t(`common.appearance.font.device.options.${value}`),
+    note: t('common.appearance.font.device.note'),
+  }));
+
+  const fonts = [standard!, ...onDevice, ...others];
 
   const fields = [
     { part: 'family', label: t('common.appearance.font.family'), items: fonts },

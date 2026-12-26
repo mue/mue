@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest';
 
 import { schema, type Settings } from '@/lib/settings';
 
-import { widgetStylesChanged } from '@/features/settings/api/look/load';
 import { applySetup } from '@/features/setups/api/apply/apply';
 import { setupDefinitions } from '@/features/setups/api/format/definitions';
 import { restoreSnapshot, takeSnapshot } from '@/features/setups/api/go-back/snapshot';
@@ -47,11 +46,4 @@ describe('styles in a setup', () => {
       readSetup({ v: 1, look: { surface: { colour: 'url(https://example.com)' } } }).setup.look,
     ).toBeUndefined();
   });
-});
-
-it('notices when the font, colour or CSS of a widget changes', () => {
-  expect(widgetStylesChanged(schema, { ...schema, time: { ...schema.time, zoom: 50 } })).toBe(
-    false,
-  );
-  expect(widgetStylesChanged(schema, { ...schema, todo: { ...schema.todo, css: 'a' } })).toBe(true);
 });

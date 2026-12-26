@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { schema, settingsStore } from '@/lib/settings';
-import { fromLegacy } from '@/lib/settings/upgrades/legacy/legacy';
+import { fromLegacy } from '@/lib/settings/upgrades/legacy/convert';
 import {
   separateQuoteInfo,
   withQuoteInfo,

@@ -8,7 +8,7 @@ import {
   withCurrentPaths,
   withCurrentSettings,
 } from '@/lib/settings/upgrades/former';
-import { legacySettings } from '@/lib/settings/upgrades/legacy/legacy';
+import { legacySettings } from '@/lib/settings/upgrades/legacy/settings';
 import { resetStorage } from '@/lib/storage/persisted';
 
 import { setupDefinitions } from '@/features/setups/api/format/definitions';

@@ -4,8 +4,8 @@ import {
   customBackgrounds,
   fromLegacy,
   isLegacyExport,
-  legacySettings,
-} from '@/lib/settings/upgrades/legacy/legacy';
+} from '@/lib/settings/upgrades/legacy/convert';
+import { legacySettings } from '@/lib/settings/upgrades/legacy/settings';
 
 describe('legacySettings', () => {
   it('maps flat keys to typed paths', () => {

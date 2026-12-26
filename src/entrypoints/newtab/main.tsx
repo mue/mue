@@ -8,11 +8,11 @@ import { initI18n } from '@/lib/i18n';
 import { isReloading, reloadWhenOutdated } from '@/lib/loading/reload-after-update';
 import { queryClient } from '@/lib/query';
 import { initSettings } from '@/lib/settings/init';
-import { startSync } from '@/lib/settings/sync/sync';
+import { startSync } from '@/lib/settings/sync/start-sync';
 
 import { App } from '@/app/app';
 import { CriticalError } from '@/app/critical-error';
-import { applySettings } from '@/features/settings/api/look/load';
+import { applyLook } from '@/features/settings/api/look/apply-look';
 
 import '@/styles/fonts.css';
 import '@/styles/tailwind.css';
@@ -43,7 +43,7 @@ const root = createRoot(document.getElementById('root')!);
     );
   } catch (error) {
     console.error('Failed to start Mue:', error);
-    applySettings();
+    applyLook();
     root.render(<CriticalError error={error} />);
   }
 })();

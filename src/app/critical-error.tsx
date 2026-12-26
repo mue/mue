@@ -13,7 +13,7 @@ import { flushStorage, storageLoaded } from '@/lib/storage/persisted';
 
 import { getLibrary } from '@/features/marketplace/library';
 import { exportSettings } from '@/features/settings/api/files/export';
-import { applyTheme } from '@/features/settings/api/look/load';
+import { applyTheme } from '@/features/settings/api/look/apply-look';
 
 const quiet =
   'cursor-pointer rounded-[4px] border-0 bg-transparent p-0 text-muted-foreground no-underline transition-colors duration-150 [font:inherit] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default';

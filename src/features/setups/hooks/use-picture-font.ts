@@ -2,14 +2,14 @@ import { useEffect } from 'react';
 
 import { useOffline } from '@/hooks/use-offline';
 
-import { loadGoogleFont } from '@/features/settings/api/look/load';
+import { loadFont } from '@/features/settings/api/look/fonts';
 
 export function usePictureFont(family?: string) {
   const offline = useOffline();
 
   useEffect(() => {
     if (family && !offline) {
-      loadGoogleFont(family, `widgetfont-${family}`);
+      loadFont(family);
     }
   }, [family, offline]);
 }
