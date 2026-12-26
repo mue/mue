@@ -5,8 +5,8 @@ import { undoToast } from '@/lib/undo-toast';
 
 import { packId, useLibrary } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
-import { goBack } from '@/features/setups/api/apply/start-setup';
-import { isInUse } from '@/features/setups/api/read/preset';
+import { isInUse } from '@/features/setups/api/go-back/backup';
+import { goBack } from '@/features/setups/api/go-back/go-back';
 
 export function SetupControl({ pack }: { pack: MarketplaceItem }) {
   const t = useT();

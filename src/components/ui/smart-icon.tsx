@@ -2,10 +2,13 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { cn } from 'cn';
 import { useState } from 'react';
 
+import { BrandIcon } from '@/components/ui/brand-icon';
 import { SmoothImage } from '@/components/ui/smooth-image';
 
-import { forgetIcon, iconQuery, originOf } from '@/features/quicklinks/api/icons/find-icon';
-import { IconService } from '@/features/quicklinks/api/icons/icon-service';
+import { originOf } from '@/features/quicklinks/api/icons/find-icon';
+import { googleAppIcon } from '@/features/quicklinks/api/icons/google-apps';
+import { forgetIcon, iconQuery } from '@/features/quicklinks/api/icons/icon-query';
+import { chosenIcon, letterAvatar } from '@/features/quicklinks/api/icons/link-icon';
 import { readableOn } from '@/features/settings/api/theme/contrast';
 
 type IconItem = {
@@ -22,7 +25,7 @@ type PictureProps = { url: string; name: string; size: number; className?: strin
 const base = 'inline-flex shrink-0 items-center justify-center select-none';
 
 function Letter({ name, size, className }: Omit<PictureProps, 'url'>) {
-  const avatar = IconService.generateLetterAvatar(name);
+  const avatar = letterAvatar(name);
 
   return (
     <div
@@ -101,10 +104,24 @@ export function SmartIcon({ item, size = 32, className }: Props) {
     return <Letter name={item.name} size={size} className={className} />;
   }
 
-  const chosen = IconService.getChosenIcon(item);
+  const chosen = chosenIcon(item);
 
   if (chosen) {
     return <Picture url={chosen} name={item.name} size={size} className={className} />;
+  }
+
+  const app = googleAppIcon(item.url ?? '');
+
+  if (app) {
+    return (
+      <BrandIcon
+        icon={app}
+        width={size}
+        height={size}
+        className={cn(base, className)}
+        style={{ color: `#${app.hex}` }}
+      />
+    );
   }
 
   return <FoundIcon url={item.url ?? ''} name={item.name} size={size} className={className} />;

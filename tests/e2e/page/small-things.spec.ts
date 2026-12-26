@@ -87,6 +87,30 @@ test('searches in a new tab when asked to', async ({ page, context }) => {
   await expect(page).toHaveURL(/localhost/);
 });
 
+test('searches with the engine someone chooses, and says when an address is wrong', async ({
+  page,
+}) => {
+  await page.route('https://find.example/**', (route) => {
+    return route.fulfill({ contentType: 'text/html', body: 'Found' });
+  });
+
+  await openWith(page, { ...ready, searchBar: 'true' }, '#/settings/widgets/search');
+  await page.getByRole('combobox', { name: 'Search engine' }).click();
+  await page.getByRole('option', { name: 'Custom' }).click();
+
+  const address = page.getByRole('textbox', { name: 'Search address' });
+
+  await address.fill('find.example');
+  await expect(page.getByRole('alert')).toContainText('Enter a full address');
+  await address.fill('https://find.example/%s/all');
+  await expect(page.getByRole('alert')).toHaveCount(0);
+
+  await page.keyboard.press('Escape');
+  await page.locator('#searchtext').fill('cats & dogs');
+  await page.locator('#searchtext').press('Enter');
+  await expect(page).toHaveURL('https://find.example/cats%20%26%20dogs/all');
+});
+
 test('changes the icon of the tab without a refresh', async ({ page }) => {
   await openWith(page, ready, '#/settings/general');
 

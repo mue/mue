@@ -12,7 +12,7 @@ import { SmartIcon } from '@/components/ui/smart-icon';
 import { useT } from '@/lib/i18n';
 import { withProtocol } from '@/utils/links/with-protocol';
 
-import { IconService } from '@/features/quicklinks/api/icons/icon-service';
+import { readIcon } from '@/features/quicklinks/api/icons/link-icon';
 import { suggestName } from '@/features/quicklinks/api/links/suggest-name';
 
 type Editable = {
@@ -24,64 +24,45 @@ type Editable = {
   groupId?: string | null;
 };
 
-export type ChosenGroup = { id: string; name: string };
+type ChosenGroup = { id: string; name: string };
 
-type Props<T extends Editable> = {
+export type LinkValues = {
+  name: string;
+  url: string;
+  icon: string;
+  iconType: string;
+  iconData: unknown;
+  group: ChosenGroup;
+};
+
+type Props = {
+  link: Editable | null;
+  groups: ChosenGroup[];
   urlError: string;
   iconError: string;
-  addLink: (
-    name: string,
-    url: string,
-    icon: string,
-    iconType: string,
-    iconData: unknown,
-    group: ChosenGroup,
-  ) => void;
-  editLink: (
-    original: T,
-    name: string,
-    url: string,
-    icon: string,
-    iconType: string,
-    iconData: unknown,
-    group: ChosenGroup,
-  ) => void;
-  groups: ChosenGroup[];
-  edit: boolean;
-  editData: T | null;
-  closeModal: () => void;
+  onSave: (values: LinkValues) => void;
+  onClose: () => void;
 };
 
 const NEW_GROUP = 'new';
 
-export function AddModal<T extends Editable>({
-  urlError,
-  iconError,
-  addLink,
-  closeModal,
-  edit,
-  editData,
-  editLink,
-  groups,
-}: Props<T>) {
+export function AddModal({ link, groups, urlError, iconError, onSave, onClose }: Props) {
   const t = useT();
 
-  const current = edit ? editData : null;
-
-  const [name, setName] = useState(current?.name ?? '');
-  const [url, setUrl] = useState(current?.url ?? '');
-  const [icon, setIcon] = useState(current?.icon ?? '');
+  const [name, setName] = useState(link?.name ?? '');
+  const [url, setUrl] = useState(link?.url ?? '');
+  const [icon, setIcon] = useState(link?.icon ?? '');
 
   const [iconType, setIconType] = useState(
-    typeof current?.iconType === 'string' ? current.iconType : 'auto',
+    typeof link?.iconType === 'string' ? link.iconType : 'auto',
   );
 
-  const [iconData, setIconData] = useState<unknown>(current?.iconData ?? null);
+  const [iconData, setIconData] = useState<unknown>(link?.iconData ?? null);
   const [settledUrl, setSettledUrl] = useState(url);
   const [uploadError, setUploadError] = useState('');
 
   const [groupId, setGroupId] = useState(
-    groups.some(({ id }) => id === current?.groupId) ? current!.groupId! : '',
+    groups.some(({ id }) => id === link?.groupId) ? link!.groupId! : '',
   );
 
   const [groupName, setGroupName] = useState('');
@@ -109,25 +90,19 @@ export function AddModal<T extends Editable>({
       return;
     }
 
-    try {
-      const data: string = await IconService.uploadCustomIcon(chosen);
+    const data = await readIcon(chosen).catch(() => null);
 
+    if (data) {
       setIconData(data);
-      setUploadError('');
-    } catch (error) {
-      setUploadError((error as Error).message);
     }
+
+    setUploadError(data ? '' : t('quicklinks.widget.upload_error'));
   };
 
   const submit = () => {
-    const finalName = name.trim() || suggested;
     const group = groupId === NEW_GROUP ? { id: '', name: groupName } : { id: groupId, name: '' };
 
-    if (edit && editData) {
-      editLink(editData, finalName, url, icon, iconType, iconData, group);
-    } else {
-      addLink(finalName, url, icon, iconType, iconData, group);
-    }
+    onSave({ name: name.trim() || suggested, url, icon, iconType, iconData, group });
   };
 
   const keyDown = (event: KeyboardEvent) => {
@@ -146,8 +121,8 @@ export function AddModal<T extends Editable>({
   return (
     <div className={cn(smallModal, 'w-[480px]')} onKeyDown={keyDown}>
       <ModalHeader
-        title={edit ? t('quicklinks.widget.edit') : t('quicklinks.widget.new')}
-        onClose={closeModal}
+        title={link ? t('quicklinks.widget.edit') : t('quicklinks.widget.new')}
+        onClose={onClose}
       />
 
       <div ref={address} onBlur={() => setSettledUrl(url.trim())}>
@@ -253,12 +228,12 @@ export function AddModal<T extends Editable>({
       )}
 
       <div className={modalFooter}>
-        <Button onClick={closeModal} label={t('common.actions.cancel')} />
+        <Button onClick={onClose} label={t('common.actions.cancel')} />
 
         <Button
           type="primary"
           onClick={submit}
-          label={edit ? t('quicklinks.widget.save') : t('common.actions.add')}
+          label={link ? t('quicklinks.widget.save') : t('common.actions.add')}
         />
       </div>
     </div>

@@ -26,7 +26,7 @@ import { SourceTiles } from '@/features/background/options/sections/source-tiles
 import { TextureSettings } from '@/features/background/options/sections/texture-settings';
 import { uninstallWithUndo } from '@/features/marketplace/api/install/uninstall';
 import { PackIcons } from '@/features/marketplace/components/packs/pack-icons';
-import { PackSettings } from '@/features/marketplace/components/packs/pack-settings';
+import { PackSettings } from '@/features/marketplace/components/settings/pack-settings';
 import {
   isPackEnabled,
   packId,

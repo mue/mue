@@ -15,7 +15,7 @@ import { useSetting, useSettingActions, useWidgetScope } from '@/lib/settings';
 import { undoToast } from '@/lib/undo-toast';
 
 import { addGroup, removeGroup, renameGroup } from '@/features/quicklinks/api/links/groups';
-import type { QuickLinkGroup } from '@/features/quicklinks/api/links/groups-utils';
+import type { QuickLinkGroup } from '@/features/quicklinks/api/types';
 
 type DialogProps = {
   title: string;

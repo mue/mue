@@ -7,12 +7,12 @@ import { fetchJSON } from '@/lib/query';
 import type { RecipeSample } from '@/features/custom/api/recipe';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 
-export type ShelfEntry = { item: MarketplaceItem; gallery?: string; sample?: RecipeSample };
+export type NewestWidget = { item: MarketplaceItem; gallery?: string; sample?: RecipeSample };
 
 const HOUR = 60 * 60 * 1000;
-const NOTHING: ShelfEntry[] = [];
+const NOTHING: NewestWidget[] = [];
 
-export function useShelf() {
+export function useNewestWidgets() {
   const offline = useOffline();
   const enabled = !offline;
 
@@ -25,7 +25,7 @@ export function useShelf() {
     queryKey: ['shelf', 'widgets'],
     queryFn: async ({ signal }) => {
       const url = `${MARKETPLACE_DATA_URL}/shelf/widgets.json`;
-      const entries = await fetchJSON<ShelfEntry[]>(url, { signal });
+      const entries = await fetchJSON<NewestWidget[]>(url, { signal });
 
       return entries.filter((entry) => entry?.item?.id && entry.item.name);
     },

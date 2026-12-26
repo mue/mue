@@ -1,4 +1,4 @@
-import { withDefaults, type GroupMember, type Setup } from '@mue/widget-kit/setup';
+import { withDefaults, type Setup } from '@mue/widget-kit/setup';
 import { cn } from 'cn';
 import {
   Suspense,
@@ -10,31 +10,20 @@ import {
   type CSSProperties,
 } from 'react';
 
-import { useOffline } from '@/hooks/use-offline';
-import { useT } from '@/lib/i18n';
-import type { Settings } from '@/lib/settings';
 import { schema } from '@/lib/settings/schema';
 
 import { Photo } from '@/features/background/components/preview/photo';
-import { findRecipePack } from '@/features/custom/api/packs';
-import { recipeOf } from '@/features/custom/api/recipe';
-import { SampleWidget } from '@/features/custom/components/sample-widget';
-import { packId, packName } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
-import { fontStack, loadFont } from '@/features/settings/api/look/fonts';
 import { shadeOf } from '@/features/settings/api/theme/theme';
-import { pickLook } from '@/features/setups/api/apply/look';
-import { membersOf } from '@/features/setups/api/describe';
-import { completeSettings, typeOf } from '@/features/setups/api/read/clean';
+import { pickLook } from '@/features/setups/api/format/look';
+import { membersOf } from '@/features/setups/api/format/members';
+import { fontRule, PictureWidget } from '@/features/setups/components/page-picture-widget';
 import { backdropOf, coloursOf } from '@/features/setups/components/setup-preview';
+import { usePictureFont } from '@/features/setups/hooks/use-picture-font';
 import { placementStyle } from '@/features/widgets/api/geometry/anchors';
-import { boxPadding, pageVars, widgetVars } from '@/features/widgets/appearance';
+import { pageVars } from '@/features/widgets/appearance';
 import { dragOffset } from '@/features/widgets/components/frame/drag-offset';
 import { screenSize } from '@/features/widgets/editor/measure';
-import { Sample } from '@/features/widgets/gallery/entries/widget-picture';
-import { WidgetGroup } from '@/features/widgets/group/widget-group';
-import { WIDGETS } from '@/features/widgets/registry/registry';
-import { VIEWS } from '@/features/widgets/registry/views';
 
 const SCREEN = { width: 1280, height: 800 };
 const SMALLEST_SCREEN = 1024;
@@ -47,116 +36,11 @@ function pictureScreen() {
   return screen.width >= SMALLEST_SCREEN && screen.width > screen.height ? screen : SCREEN;
 }
 
-function usePictureFont(family?: string) {
-  const offline = useOffline();
-
-  useEffect(() => {
-    if (family && !offline) {
-      loadFont(family);
-    }
-  }, [family, offline]);
-}
-
 const COLUMNS = {
   left: 'left-4 items-start text-left',
   center: 'inset-x-0 items-center',
   right: 'right-4 items-end text-right',
 } as const;
-
-type Font = Settings['app']['widgetFont'];
-type PieceProps = {
-  widget: GroupMember & { items?: GroupMember[] };
-  packs: MarketplaceItem[];
-  authors: boolean;
-};
-
-const fontRule = (font: Font | undefined, selector: string) => {
-  return font?.family
-    ? `${selector} { font-family: ${fontStack(font.family)} !important; font-weight: ${font.weight || 'inherit'}; }`
-    : '';
-};
-
-function Contents({ widget, packs, authors }: PieceProps) {
-  const type = typeOf(widget);
-
-  if (type === 'group') {
-    return (
-      <WidgetGroup position={null} empty={false}>
-        {(widget.items ?? []).map((item, index) => (
-          <Piece key={index} widget={item} packs={packs} authors={authors} />
-        ))}
-      </WidgetGroup>
-    );
-  }
-
-  if (type === 'custom') {
-    const id = String(widget.settings?.recipe ?? '');
-    const pack = packs.find((item) => packId(item) === id) ?? findRecipePack(id);
-    const recipe = recipeOf(pack);
-
-    return pack && recipe && <SampleWidget recipe={recipe} title={packName(pack)} />;
-  }
-
-  const Component = VIEWS[type].component;
-
-  return Component && <Component preview />;
-}
-
-function Piece({ widget, packs, authors }: PieceProps) {
-  const t = useT();
-  const [id] = useState(() => crypto.randomUUID());
-
-  const type = typeOf(widget);
-  const { boxed = false, sample } = WIDGETS[type];
-  const sharing: Record<string, string> = WIDGETS[type].sharing;
-
-  const settings = {
-    ...completeSettings(widget),
-    ...Object.fromEntries(
-      Object.entries(sample?.(t) ?? {}).filter(([key]) => {
-        return sharing[key] !== 'look' && !(key in (widget.settings ?? {}));
-      }),
-    ),
-  };
-
-  const quotes = (settings as Partial<Settings['quote']>).custom;
-
-  if (type === 'quote' && quotes && (authors || widget.settings?.authorDetails === false)) {
-    Object.assign(settings, { custom: quotes.map((quote) => ({ ...quote, author: '' })) });
-  }
-
-  const { surface, colour, font } = settings as Partial<Settings['time']>;
-  const inBox = typeof boxed === 'function' ? boxed(settings) : boxed;
-  const box = inBox && surface?.custom && surface.background !== 'none';
-
-  usePictureFont(font?.family);
-
-  return (
-    <div
-      data-piece={id}
-      data-sized={widget.width ? true : undefined}
-      className={cn(
-        'flex flex-col',
-        widget.width ? 'items-stretch' : 'items-center',
-        box && 'glass box-border',
-      )}
-      style={
-        {
-          ...widgetVars({ colour, surface }),
-          ...(box && { padding: boxPadding(surface) }),
-          width: widget.width,
-          height: widget.height,
-        } as CSSProperties
-      }
-    >
-      <style>{fontRule(font, `[data-piece='${id}'] *`)}</style>
-
-      <Sample type={type} settings={settings}>
-        <Contents widget={widget} packs={packs} authors={authors} />
-      </Sample>
-    </div>
-  );
-}
 
 function Shown({ onShow }: { onShow: () => void }) {
   const show = useEffectEvent(onShow);
@@ -254,7 +138,7 @@ export function PagePicture({
                   {widgets
                     .filter(({ place = 'center' }) => place === column)
                     .map((widget, index) => (
-                      <Piece key={index} widget={widget} packs={packs} authors={authors} />
+                      <PictureWidget key={index} widget={widget} packs={packs} authors={authors} />
                     ))}
                 </div>
               ))}
@@ -272,7 +156,7 @@ export function PagePicture({
                     className={cn('absolute w-max', dragOffset)}
                     style={placementStyle({ anchor, x, y }) as CSSProperties}
                   >
-                    <Piece widget={widget} packs={packs} authors={authors} />
+                    <PictureWidget widget={widget} packs={packs} authors={authors} />
                   </div>
                 );
               })}

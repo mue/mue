@@ -14,7 +14,7 @@ import { times } from '@/utils/values/times';
 import { NoMatches } from '@/features/marketplace/components/states/no-matches';
 import { useBuiltInEntries, type GalleryEntry } from '@/features/widgets/gallery/entries/entries';
 import { useLibraryEntries } from '@/features/widgets/gallery/entries/library-entries';
-import { useShelfEntries } from '@/features/widgets/gallery/entries/newest-entries';
+import { useNewestEntries } from '@/features/widgets/gallery/entries/newest-entries';
 import { GalleryCard } from '@/features/widgets/gallery/entries/widget-card';
 import { WIDGET_CATEGORIES } from '@/features/widgets/registry/define-widget';
 
@@ -54,7 +54,7 @@ export function Gallery() {
   const t = useT();
   const builtIn = useBuiltInEntries();
   const library = useLibraryEntries();
-  const shelf = useShelfEntries();
+  const newest = useNewestEntries();
 
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>('all');
   const [query, setQuery] = useState('');
@@ -68,13 +68,13 @@ export function Gallery() {
     });
   };
 
-  const onShelf = new Set(shelf.entries.map(({ id }) => id));
-  const own = matching([...builtIn, ...library].filter(({ id }) => !onShelf.has(id)));
-  const shelved = matching(shelf.entries);
+  const newestIds = new Set(newest.entries.map(({ id }) => id));
+  const own = matching([...builtIn, ...library].filter(({ id }) => !newestIds.has(id)));
+  const found = matching(newest.entries);
 
   const browsing = filter === 'all' && !query.trim();
-  const collapses = browsing && shelved.length > SHOWN;
-  const visible = collapses && !expanded ? shelved.slice(0, SHOWN) : shelved;
+  const collapses = browsing && found.length > SHOWN;
+  const visible = collapses && !expanded ? found.slice(0, SHOWN) : found;
 
   return (
     <section className="flex flex-col gap-3">
@@ -102,7 +102,7 @@ export function Gallery() {
 
       {own.length > 0 && <Cards entries={own} />}
 
-      {(shelved.length > 0 || shelf.loading) && (
+      {(found.length > 0 || newest.loading) && (
         <div className="mt-5 flex flex-col gap-3">
           <Group
             title={t('marketplace.shelf.widgets')}
@@ -115,7 +115,7 @@ export function Gallery() {
             }
           />
 
-          {shelved.length > 0 ? <Cards entries={visible} /> : <Placeholders />}
+          {found.length > 0 ? <Cards entries={visible} /> : <Placeholders />}
 
           {collapses && (
             <div className="flex justify-center">
@@ -124,7 +124,7 @@ export function Gallery() {
                 label={
                   expanded
                     ? t('widgets.settings.fewer')
-                    : t('widgets.settings.more_chips', { count: shelved.length - SHOWN })
+                    : t('widgets.settings.more_chips', { count: found.length - SHOWN })
                 }
               />
             </div>
@@ -132,7 +132,7 @@ export function Gallery() {
         </div>
       )}
 
-      {own.length + shelved.length === 0 && !shelf.loading && <NoMatches query={query} />}
+      {own.length + found.length === 0 && !newest.loading && <NoMatches query={query} />}
     </section>
   );
 }

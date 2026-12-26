@@ -9,5 +9,7 @@ export const searchSettings = {
   button: true,
   sums: false,
   newTab: false,
+  engine: 'browser',
+  customUrl: '',
   ...widgetAppearance,
 };

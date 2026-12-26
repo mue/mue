@@ -45,7 +45,7 @@ export function CriticalError({ error }: { error: unknown }) {
   };
 
   const leave = async () => {
-    const { leaveSetup } = await import('@/features/setups/api/apply/start-setup');
+    const { leaveSetup } = await import('@/features/setups/api/go-back/go-back');
 
     leaveSetup();
     await flushStorage();

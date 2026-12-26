@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
@@ -47,6 +47,20 @@ for (const [browser, { permissions, optional }] of Object.entries(PERMISSIONS)) 
     });
   });
 }
+
+test('only the Chrome build has no other search engines', () => {
+  test.skip(!existsSync('build/firefox-mv3/newtab.html'), 'run bun run build first');
+
+  const hasEngines = (folder: string) => {
+    return readdirSync(join('build', folder, 'chunks'))
+      .filter((file) => file.endsWith('.js'))
+      .some((file) => /search\.brave\.com|kagi\.com\/search/.test(read(folder, 'chunks', file)));
+  };
+
+  expect(hasEngines('chrome-mv3')).toBe(false);
+  expect(hasEngines('firefox-mv3')).toBe(true);
+  expect(hasEngines('safari-mv3')).toBe(true);
+});
 
 test('every new tab starts with a small script', () => {
   test.skip(!existsSync('build/chrome-mv3/newtab.html'), 'run bun run build first');

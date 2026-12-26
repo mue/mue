@@ -1,3 +1,5 @@
+export type QuickLinkGroup = { id: string; name: string; [field: string]: unknown };
+
 type IconType = 'auto' | 'custom_url' | 'custom_upload' | 'emoji' | 'letter';
 
 export type QuickLink = {

@@ -3,8 +3,7 @@ import { browser, type Browser } from 'wxt/browser';
 
 import { getSetting } from '@/lib/settings';
 
-import type { QuickLinkGroup } from '@/features/quicklinks/api/links/groups-utils';
-import type { QuickLink } from '@/features/quicklinks/api/types';
+import type { QuickLink, QuickLinkGroup } from '@/features/quicklinks/api/types';
 
 export type LinkSource = 'links' | 'bookmarks' | 'top_sites';
 type BrowserSource = Exclude<LinkSource, 'links'>;

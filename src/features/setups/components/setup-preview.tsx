@@ -8,7 +8,7 @@ import { schema } from '@/lib/settings/schema';
 
 import { Photo } from '@/features/background/components/preview/photo';
 import { ORANGE, shadeOf, themeColours } from '@/features/settings/api/theme/theme';
-import { pickLook } from '@/features/setups/api/apply/look';
+import { pickLook } from '@/features/setups/api/format/look';
 
 const DARK = { '--card': 'rgb(0 0 0 / 70%)', '--border': '#484848' };
 const LIGHT = { '--card': 'rgb(255 255 255 / 75%)', '--border': '#e7e3e9' };

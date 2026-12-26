@@ -12,6 +12,7 @@ import {
   updateLibrary,
   type Library,
 } from '@/features/marketplace/library';
+import { postEvent } from '@/features/stats/api/stats';
 
 const without = <T>(record: Record<string, T>, ids: string[]) => {
   return Object.fromEntries(Object.entries(record).filter(([id]) => !ids.includes(id)));
@@ -94,4 +95,17 @@ export function uninstallWithUndo(pack: Pack) {
     : t('toasts.uninstalled', { name });
 
   undoToast(message, removePacks([pack]));
+}
+
+export function uninstallAllWithUndo() {
+  const { installed } = getLibrary();
+  const count = installed.length;
+  const uses = countUses(installed);
+
+  const message = uses
+    ? t('toasts.uninstalled_all_with', { count, widgets: t('custom.uses', { count: uses }) })
+    : t('toasts.uninstalled_all', { count });
+
+  undoToast(message, removePacks(installed));
+  postEvent('marketplace', 'Uninstall all');
 }

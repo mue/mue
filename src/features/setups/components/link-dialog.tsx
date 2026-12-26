@@ -12,8 +12,8 @@ import { ModalHeader } from '@/components/ui/modal-header';
 import { useT, type TranslationKey } from '@/lib/i18n';
 import { setSetupDialog } from '@/lib/ui';
 
+import { setupDefinitions } from '@/features/setups/api/format/definitions';
 import { cleanSetup } from '@/features/setups/api/read/clean';
-import { setupDefinitions } from '@/features/setups/api/read/definitions';
 import type { SetupDialog } from '@/features/setups/dialog';
 
 const ERRORS: Record<ShareErrorCode, TranslationKey> = {

@@ -1,6 +1,6 @@
 import { cn } from 'cn';
 
-import { PackSettings } from '@/features/marketplace/components/packs/pack-settings';
+import { PackSettings } from '@/features/marketplace/components/settings/pack-settings';
 import { packFromPath } from '@/features/marketplace/pack-path';
 import { Added } from '@/features/marketplace/views/added';
 

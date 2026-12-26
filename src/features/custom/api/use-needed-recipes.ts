@@ -9,7 +9,7 @@ import { findRecipePack } from '@/features/custom/api/packs';
 import { recipeOf } from '@/features/custom/api/recipe';
 import { fetchMarketplaceItem } from '@/features/marketplace/api/item';
 import { packId } from '@/features/marketplace/library';
-import { membersOf } from '@/features/setups/api/describe';
+import { membersOf } from '@/features/setups/api/format/members';
 
 const recipeIds = (widgets: SetupWidget[]) => {
   const custom = membersOf(widgets).filter(({ type }) => type === 'custom');

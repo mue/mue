@@ -20,6 +20,8 @@ export const searchWidget = defineWidget({
     button: 'look',
     sums: 'look',
     newTab: 'look',
+    engine: 'private',
+    customUrl: 'private',
     ...appearanceSharing,
   },
 });

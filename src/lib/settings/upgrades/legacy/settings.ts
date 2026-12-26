@@ -13,6 +13,8 @@ import type { QuickLink } from '@/features/quicklinks/api/types';
 const WEATHER_TYPES = ['basic', 'standard', 'expanded', 'custom'] as const;
 const TEXT_SHADOWS: Record<string, string> = { true: 'old', false: 'none' };
 
+const DEFAULT_ENGINE = 'duckduckgo';
+
 const LANGUAGES: Record<string, string> = { pt_PT: 'pt' };
 
 function customQuotes(flat: Flat) {
@@ -114,6 +116,14 @@ export function legacySettings(flat: Flat): Settings & { navbar?: Navbar } {
 
   if (!flat.quickLinksStyle && flat.api_migration_completed) {
     assign(settings, 'quicklinks.style', 'card');
+  }
+
+  if (flat.searchEngine && flat.searchEngine !== DEFAULT_ENGINE) {
+    assign(settings, 'search.engine', flat.searchEngine);
+  }
+
+  if (flat.customSearchEngine) {
+    assign(settings, 'search.customUrl', `${flat.customSearchEngine}?q=%s`);
   }
 
   if (flat.refreshOption) {
