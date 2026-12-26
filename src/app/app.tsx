@@ -13,6 +13,7 @@ import { keepNextTabReady } from '@/features/background/api/first-paint/next-tab
 import Background from '@/features/background/background';
 import { startKeybinds } from '@/features/keybinds/listen';
 import { startBookmarkSync } from '@/features/quicklinks/api/browser/bookmark-sync';
+import { keepNextQuotesReady } from '@/features/quote/api/next-quote';
 import { applyLook, followDeviceTheme } from '@/features/settings/api/look/apply-look';
 import { greetConsole } from '@/features/settings/api/look/greet-console';
 import { widgetStylesChanged } from '@/features/settings/api/look/widget-styles';
@@ -33,6 +34,8 @@ function useAppSetup() {
   useEffect(() => startBookmarkSync(), []);
 
   useEffect(() => keepNextTabReady(), []);
+
+  useEffect(() => keepNextQuotesReady(), []);
 
   useEffect(() => {
     if (getAppState().defaultPacksPending) {

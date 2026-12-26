@@ -40,6 +40,10 @@ test('a new tab starts with the blur of its photo, before anything has loaded', 
     });
   });
 
+  await page.route(/fonts\.googleapis\.com/, (route) => {
+    return route.fulfill({ contentType: 'text/css', body: '' });
+  });
+
   await openWith(page, { ...ready, offlineMode: 'false' });
   await expect.poll(() => stored(page, 'state:app')).toBeTruthy();
 
@@ -48,6 +52,11 @@ test('a new tab starts with the blur of its photo, before anything has loaded', 
       localStorage.setItem('library:installed', JSON.stringify(installed));
       localStorage.setItem('state:background:prepared', 'null');
       localStorage.removeItem('paint:next');
+
+      const app = JSON.parse(localStorage.getItem('settings:app')!);
+      const widgetFont = { family: 'Open Sans', weight: '400', style: 'normal' };
+
+      localStorage.setItem('settings:app', JSON.stringify({ ...app, widgetFont }));
     },
     [pack],
   );
@@ -67,6 +76,7 @@ test('a new tab starts with the blur of its photo, before anything has loaded', 
 
   await page.reload({ waitUntil: 'commit' });
   await expect.poll(() => paintedFirst(page)).toContain(image);
+  await expect(page.locator('link[data-font="Open Sans"]')).toHaveCount(1);
 
   start();
   await expect(page.locator('#backgroundImage')).toHaveCSS('background-image', /blob:/);
@@ -74,4 +84,5 @@ test('a new tab starts with the blur of its photo, before anything has loaded', 
   await expect.poll(async () => (await stored(page, 'state:background:current'))?.url).toBe(url);
 
   await expect.poll(() => paintedFirst(page)).toBe('none');
+  await expect(page.locator('link[data-font="Open Sans"]')).toHaveCount(1);
 });

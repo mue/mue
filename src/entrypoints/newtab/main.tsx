@@ -13,6 +13,7 @@ import { startSync } from '@/lib/settings/sync/start-sync';
 import { App } from '@/app/app';
 import { CriticalError } from '@/app/critical-error';
 import { applyLook } from '@/features/settings/api/look/apply-look';
+import { preloadWidgets } from '@/features/widgets/registry/preload';
 
 import '@/styles/fonts.css';
 import '@/styles/tailwind.css';
@@ -26,7 +27,7 @@ const root = createRoot(document.getElementById('root')!);
   try {
     await initSettings();
     await startSync();
-    await initI18n();
+    await Promise.all([initI18n(), preloadWidgets()]);
     reopenDialogs();
 
     root.render(

@@ -6,7 +6,7 @@ import { isExtension } from '@/lib/storage/backend';
 
 import { loadFont } from '@/features/settings/api/look/fonts';
 import { settingsFont, widgetFont } from '@/features/settings/api/look/page-fonts';
-import { widgetCss, widgetFamilies, widgetFonts } from '@/features/settings/api/look/widget-styles';
+import { pageFamilies, widgetCss, widgetFonts } from '@/features/settings/api/look/widget-styles';
 import { applyTabIcon } from '@/features/settings/api/tab-icon/tab-icon';
 import { shadeOf, themeStyles } from '@/features/settings/api/theme/theme';
 
@@ -82,5 +82,5 @@ export function applyLook(settings: Settings = settingsStore.getState()) {
   setStyle('customsettingsfont', settingsFont(app.settingsFont));
   setStyle('customwidgetfonts', widgetFonts(settings));
 
-  [app.widgetFont.family, app.settingsFont.family, ...widgetFamilies(settings)].forEach(loadFont);
+  pageFamilies(settings).forEach(loadFont);
 }

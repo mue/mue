@@ -39,12 +39,19 @@ export function fontAddress(
   return `${SOURCES[source] ?? SOURCES.google}?${query.join('&')}&display=swap`;
 }
 
+export function addressOfFont(family: string) {
+  return !family || isOnDevice(family) || getSetting('app.offlineMode')
+    ? null
+    : fontAddress(getSetting('app.fontSource'), [family]);
+}
+
 export function loadFont(family: string) {
-  if (!family || isOnDevice(family) || getSetting('app.offlineMode')) {
+  const href = addressOfFont(family);
+
+  if (!href) {
     return;
   }
 
-  const href = fontAddress(getSetting('app.fontSource'), [family]);
   const links = [...document.head.querySelectorAll<HTMLLinkElement>('link[data-font]')];
   const existing = links.find(({ dataset }) => dataset.font === family);
 

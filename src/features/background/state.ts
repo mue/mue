@@ -17,7 +17,10 @@ export type BackgroundData = {
   chosenFor?: string;
 };
 
-export const shownBackground = createStore<{ data?: BackgroundData | null }>()(() => ({}));
+export const shownBackground = createStore<{
+  data?: BackgroundData | null;
+  arriving?: PhotoInfo;
+}>()(() => ({}));
 
 export type Favourite = { type: string; url: string; image?: number } & PhotoInfo;
 

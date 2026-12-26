@@ -214,8 +214,11 @@ A new tab starts with the blur (or colour) of its photo, before Mue itself has l
 - `features/background/api/first-paint/next-tab.ts` writes that hint whenever the background, its settings or the library change. It also downloads the next photo when photos change at least every hour, unless the device saves data
 - `prepareBackground` chooses the next background ahead and keeps it in `state:background:prepared`. The next tab uses it if it is still among the choices, and picks another when it isn't. A new kind of background has to work with `ahead`, which asks for nothing and remembers nothing
 - `leaveFirstPaint` takes the drawing away when the page takes over. `useLayers` starts with the same picture, so nobody sees the change. `prepareImage` uses the photo the script already loaded
-- Widgets fade in over 0.3 seconds (`page-fade`), the first photo over 0.4 and later ones over 0.6
-- Weather and forecasts from the last hour (`state:weather`) and authors Mue has looked up before are shown straight away. A new quote is chosen before the page is drawn, so the last one never shows first
+- The hint also has the fonts the page uses, so text doesn't change font once it is there. `loadFont` finds the links the script made
+- `preloadWidgets` (`widgets/registry/preload.ts`) loads the code of the widgets on the page before the first render, for at most 0.3 seconds, so none turns up later and moves the others. A widget that loads on demand uses `lazyPage` in `registry/views.tsx`
+- The photo information comes with the blur (`arriving` in `shownBackground`), and doesn't wait for the photo
+- Widgets fade in over 0.3 seconds (`page-fade`), like the pictures in them, the first photo over 0.4 and later ones over 0.6
+- Weather and forecasts from the last hour (`state:weather`) and authors Mue has looked up before are shown straight away. `features/quote/api/next-quote.ts` chooses the next quote of every quote widget ahead (`prepared` in its slot), looks up its author and loads the picture, unless the author's picture is off or the device saves data. A new quote is chosen before the page is drawn, so the last one never shows first
 
 ### Tab icon
 

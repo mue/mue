@@ -8,6 +8,7 @@ import {
   editShownQuote,
   getAuthorData,
   loadQuote,
+  prepareQuote,
   selectQuote,
   withAuthor,
 } from '@/features/quote/api/quote-loader';
@@ -156,6 +157,49 @@ describe('loadQuote', () => {
 
     expect(quoteState.getState().current).toEqual(quote);
     expect(quoteState.getState().startTime).toBeGreaterThan(0);
+  });
+});
+
+describe('prepareQuote', () => {
+  const quotes = ['One', 'Two', 'Three', 'Four', 'Five'].map((quote) => ({ quote, author: 'Ada' }));
+
+  it('chooses the quote that is shown next, without counting it as shown', () => {
+    pack(quotes);
+
+    for (let tab = 0; tab < 6; tab += 1) {
+      const { recent } = quoteState.getState();
+      const next = prepareQuote('quote');
+
+      expect(prepareQuote('quote')).toEqual(next);
+      expect(quoteState.getState().recent).toEqual(recent);
+      expect(loadQuote()).toEqual(next);
+      expect(quoteState.getState().prepared).toBeNull();
+    }
+  });
+
+  it('chooses again when the quote is gone, and nothing without quotes', () => {
+    pack(quotes.slice(0, 1));
+    prepareQuote('quote');
+    pack(quotes.slice(1, 2));
+    expect(prepareQuote('quote')?.quote).toBe('"Two"');
+
+    pack([]);
+    expect(prepareQuote('quote')).toBeNull();
+  });
+
+  it('gives a second quote widget another quote', () => {
+    pack(quotes.slice(0, 2));
+
+    const copy = addWidget('quote');
+
+    expect(prepareQuote(copy)?.quote).not.toBe(prepareQuote('quote')?.quote);
+    expect(quoteSlot(quoteState.getState(), copy).prepared).toBeTruthy();
+  });
+
+  it('leaves a favourite alone', () => {
+    pack(quotes);
+    quoteState.setState({ favourite: { quote: '"Stay"', author: 'Ada' } });
+    expect(prepareQuote('quote')).toBeNull();
   });
 });
 

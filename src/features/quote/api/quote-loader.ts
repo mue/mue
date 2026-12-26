@@ -1,6 +1,7 @@
 import { isDue } from '@/lib/frequency-manager';
 import { getLanguage } from '@/lib/i18n';
 import { getSetting } from '@/lib/settings';
+import { same } from '@/utils/values/same';
 
 import { getLibrary, isPackActive, isPackEnabled, packId } from '@/features/marketplace/library';
 import {
@@ -36,6 +37,8 @@ type PackQuote = { quote: string; author?: string; noAuthorImg?: boolean };
 
 const RECENT_LIMIT = 20;
 
+const NO_QUOTE: QuoteData = { noQuote: true };
+
 const noAuthor: AuthorData = {
   authorimg: null,
   authorimglicense: null,
@@ -46,10 +49,32 @@ const noAuthor: AuthorData = {
 
 const random = <T>(items: T[]) => items[Math.floor(Math.random() * items.length)]!;
 
-function pickFresh<T extends { quote?: string }>(items: T[]) {
+const inQuotes = (quote = '') => `"${quote}"`;
+
+function preparedElsewhere(scope: string | null) {
+  const { prepared, copies } = quoteState.getState();
+  const own = quoteSlot(quoteState.getState(), scope).prepared;
+
+  return [prepared, ...Object.values(copies).map((slot) => slot.prepared)]
+    .filter((quote) => quote && quote !== own)
+    .map((quote) => quote!.quote);
+}
+
+function pickNext<T extends { quote?: string }>(items: T[], scope: string | null, ahead: boolean) {
   const { recent } = quoteState.getState();
+  const { prepared } = quoteSlot(quoteState.getState(), scope);
+  const elsewhere = preparedElsewhere(scope);
+
   const fresh = items.filter((item) => !recent.includes(item.quote ?? ''));
-  const selected = random(fresh.length ? fresh : items);
+  const unclaimed = fresh.filter((item) => !elsewhere.includes(inQuotes(item.quote)));
+  const choices = [unclaimed, fresh, items].find((list) => list.length)!;
+
+  const ready = prepared && items.find((item) => inQuotes(item.quote) === prepared.quote);
+  const selected = ready || random(choices);
+
+  if (ahead) {
+    return selected;
+  }
 
   quoteState.setState((state) => ({
     recent: [selected.quote ?? '', ...state.recent.filter((item) => item !== selected.quote)].slice(
@@ -126,19 +151,19 @@ const toCustomQuote = ({ quote, author, person }: CustomQuote): QuoteData => ({
   ...(person && { person }),
 });
 
-export function selectQuote(scope: string | null = null): QuoteData {
+export function selectQuote(scope: string | null = null, ahead = false): QuoteData {
   if (getSetting('quote.type', scope) === 'custom') {
     const valid = getSetting('quote.custom', scope).filter((quote) => quote.quote.trim() !== '');
 
     if (!valid.length) {
-      return { noQuote: true };
+      return NO_QUOTE;
     }
 
-    return toCustomQuote(pickFresh(valid));
+    return toCustomQuote(pickNext(valid, scope, ahead));
   }
 
   if (getSetting('app.offlineMode')) {
-    return offlineQuote();
+    return ahead ? NO_QUOTE : offlineQuote();
   }
 
   const packs = getLibrary().installed.filter(
@@ -161,10 +186,10 @@ export function selectQuote(scope: string | null = null): QuoteData {
   );
 
   if (!pool.length) {
-    return offlineQuote();
+    return ahead ? NO_QUOTE : offlineQuote();
   }
 
-  const data = pickFresh(pool);
+  const data = pickNext(pool, scope, ahead);
   const hasAuthor = Boolean(data.author?.trim());
 
   return {
@@ -178,10 +203,22 @@ export function selectQuote(scope: string | null = null): QuoteData {
   };
 }
 
+export function prepareQuote(scope: string) {
+  const { favourite, prepared = null } = quoteSlot(quoteState.getState(), scope);
+  const next = favourite ? null : selectQuote(scope, true);
+  const kept = next?.noQuote ? null : next;
+
+  if (!same(kept, prepared)) {
+    setQuoteSlot(scope, { prepared: kept });
+  }
+
+  return kept;
+}
+
 export function loadQuote(scope: string | null = null) {
   const quote = quoteSlot(quoteState.getState(), scope).favourite ?? selectQuote(scope);
 
-  setQuoteSlot(scope, { current: quote, startTime: Date.now() });
+  setQuoteSlot(scope, { current: quote, startTime: Date.now(), prepared: null });
 
   if (getSetting('quote.type', scope) === 'quote_pack') {
     quoteState.setState({ waitingPack: null });

@@ -14,6 +14,9 @@ export default function Background() {
   const type = useSetting('background.type');
   const data = useStore(shownBackground, (state) => state.data);
 
+  const arriving = useStore(shownBackground, (state) => state.arriving);
+  const info = arriving ?? data?.photoInfo;
+
   const { layers, settle, show } = useLayers();
 
   useBackgroundLoader(show);
@@ -32,7 +35,7 @@ export default function Background() {
       </div>
 
       {type === 'custom' && data === null && <NoImages />}
-      {data?.photoInfo?.credit && <PhotoInformation info={data.photoInfo} />}
+      {info?.credit && <PhotoInformation info={info} />}
 
       <FilterOverlay />
     </>

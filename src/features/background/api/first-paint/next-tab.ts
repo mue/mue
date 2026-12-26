@@ -1,6 +1,7 @@
 import { FREQUENCY_INTERVALS } from '@/lib/frequency-manager';
 import { getSetting, settingsStore } from '@/lib/settings';
-import { whenIdle } from '@/utils/page/when-idle';
+import { keepReady } from '@/utils/page/keep-ready';
+import { savesData } from '@/utils/page/saves-data';
 
 import { saveHint, type Look } from '@/features/background/api/first-paint/first-paint';
 import {
@@ -13,10 +14,10 @@ import { placeholderOf } from '@/features/background/media/look/placeholder';
 import { backgroundState, shownBackground, type BackgroundData } from '@/features/background/state';
 import { isProxied } from '@/features/marketplace/api/images/image-proxy';
 import { libraryStore } from '@/features/marketplace/library';
+import { addressOfFont } from '@/features/settings/api/look/fonts';
+import { pageFamilies } from '@/features/settings/api/look/widget-styles';
 
 const SETTLE = 150;
-
-type Connection = { saveData?: boolean };
 
 const downloaded = new Set<string>();
 
@@ -46,10 +47,9 @@ const dueAt = () => {
 };
 
 function download({ url }: Look) {
-  const { connection } = navigator as { connection?: Connection };
   const seldom = FREQUENCY_INTERVALS[getSetting('background.frequency')] > FREQUENCY_INTERVALS.hour;
 
-  if (!url || downloaded.has(url) || seldom || connection?.saveData) {
+  if (!url || downloaded.has(url) || seldom || savesData()) {
     return;
   }
 
@@ -60,10 +60,18 @@ function download({ url }: Look) {
     .catch(() => downloaded.delete(url));
 }
 
+function fontsToLoad() {
+  return pageFamilies(settingsStore.getState()).flatMap((family) => {
+    const href = addressOfFont(family);
+
+    return href ? [{ family, href }] : [];
+  });
+}
+
 function pageLook() {
   const look = { paint: getComputedStyle(document.body).backgroundColor };
 
-  saveHint({ until: 0, filter: 'none', now: look, then: look });
+  saveHint({ until: 0, filter: 'none', now: look, then: look, fonts: fontsToLoad() });
 }
 
 export async function readyNextTab() {
@@ -80,6 +88,7 @@ export async function readyNextTab() {
     filter: firstFilter({ brightness, filter, amount }),
     now: lookOf(backgroundState.getState().current),
     then: next,
+    fonts: fontsToLoad(),
   });
 
   return next;
@@ -92,43 +101,22 @@ function isShown() {
 }
 
 export function keepNextTabReady() {
-  let settling: ReturnType<typeof setTimeout> | undefined;
-
   const ready = async () => {
-    try {
-      const next = await readyNextTab();
+    const next = await readyNextTab();
 
-      if (next && isShown()) {
-        download(next);
-      }
-    } catch (error) {
-      console.error('Could not get the next tab ready:', error);
+    if (next && isShown()) {
+      download(next);
     }
   };
 
-  const schedule = () => {
-    clearTimeout(settling);
-
-    if (!document.hidden) {
-      settling = setTimeout(() => whenIdle(() => void ready()), SETTLE);
-    }
-  };
-
-  const stops = [
-    backgroundState.subscribe(schedule),
-    shownBackground.subscribe(schedule),
-    libraryStore.subscribe(schedule),
-    settingsStore.subscribe(({ app, background }, previous) => {
-      if (app !== previous.app || background !== previous.background) {
-        schedule();
-      }
-    }),
-  ];
-
-  schedule();
-
-  return () => {
-    clearTimeout(settling);
-    stops.forEach((stop) => stop());
-  };
+  return keepReady(
+    [
+      backgroundState.subscribe,
+      shownBackground.subscribe,
+      libraryStore.subscribe,
+      settingsStore.subscribe,
+    ],
+    ready,
+    SETTLE,
+  );
 }

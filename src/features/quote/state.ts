@@ -7,6 +7,7 @@ export type QuoteSlot = {
   current: QuoteData | null;
   startTime: number;
   favourite: QuoteData | null;
+  prepared?: QuoteData | null;
 };
 
 type QuoteType = ReturnType<typeof getSetting<'quote.type'>>;
@@ -21,6 +22,7 @@ export const quoteState = createPersistedStore(
     recent: [] as string[],
     waitingPack: null as { id: string; previousType: QuoteType } | null,
     favourite: null as QuoteData | null,
+    prepared: null as QuoteData | null,
     copies: {} as Record<string, QuoteSlot>,
   },
   { split: true },

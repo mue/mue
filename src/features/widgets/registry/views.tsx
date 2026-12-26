@@ -1,4 +1,4 @@
-import { lazy, type ComponentType, type ReactNode } from 'react';
+import { type ComponentType, type ReactNode } from 'react';
 
 import { lazyPage, type LazyPage } from '@/lib/loading/lazy-page';
 
@@ -29,15 +29,21 @@ import type { WidgetType } from '@/features/widgets/registry/registry';
 import '@/features/custom/state';
 import '@/features/news/state';
 
-const Custom = lazy(() => import('@/features/custom/custom'));
-const Weather = lazy(() => import('@/features/weather/weather'));
-const News = lazy(() => import('@/features/news/news'));
-const Todo = lazy(() =>
-  import('@/features/todo/todo').then((module) => ({ default: module.Todo })),
+type Preview = { preview?: boolean };
+
+const Custom = lazyPage<Preview>(() =>
+  import('@/features/custom/custom').then((module) => module.default),
 );
+const Weather = lazyPage<Preview>(() =>
+  import('@/features/weather/weather').then((module) => module.default),
+);
+const News = lazyPage<Preview>(() =>
+  import('@/features/news/news').then((module) => module.default),
+);
+const Todo = lazyPage<Preview>(() => import('@/features/todo/todo').then((module) => module.Todo));
 
 type View = {
-  component: ComponentType<{ preview?: boolean }> | null;
+  component: ComponentType<Preview> | LazyPage<Preview> | null;
   menu?: ReactNode;
   options: LazyPage<SectionProps>;
   quick: LazyPage<SectionProps>;

@@ -80,6 +80,7 @@ export function useLayers() {
             shownBackground.setState({
               data:
                 'image' in placeholder ? { url: placeholder.image } : { style: placeholder.paint },
+              arriving: data.photoInfo,
             });
           }
         };
@@ -98,7 +99,7 @@ export function useLayers() {
         push({ paint: paintOf(data?.style) ?? '#000' }, replace);
       }
 
-      shownBackground.setState({ data });
+      shownBackground.setState({ data, arriving: undefined });
       return true;
     },
     [push, painted],

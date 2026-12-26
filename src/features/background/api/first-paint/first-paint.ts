@@ -1,6 +1,14 @@
 export type Look = { image?: string; paint?: string; url?: string };
 
-export type Hint = { until: number; filter: string; now: Look; then: Look };
+export type HintedFont = { family: string; href: string };
+
+export type Hint = {
+  until: number;
+  filter: string;
+  now: Look;
+  then: Look;
+  fonts: HintedFont[];
+};
 
 declare global {
   interface Window {

@@ -21,7 +21,7 @@ export function SmoothImage({ className, onLoad, alt = '', ...props }: Component
         onLoad?.(event);
       }}
       className={cn(
-        'transition-opacity duration-500 ease-out motion-reduce:transition-none',
+        'transition-opacity duration-300 ease-out motion-reduce:transition-none',
         !loaded && 'opacity-0',
         className,
       )}

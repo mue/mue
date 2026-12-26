@@ -52,6 +52,16 @@
   `;
 
   document.head.append(style);
+
+  for (const { family, href } of (hint && hint.fonts) || []) {
+    const link = document.createElement('link');
+
+    link.rel = 'stylesheet';
+    link.dataset.font = family;
+    link.href = href;
+    document.head.append(link);
+  }
+
   window.firstPaint = { look, style };
 
   if (look.url) {

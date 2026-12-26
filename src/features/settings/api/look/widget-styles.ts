@@ -63,6 +63,13 @@ export function widgetFamilies(settings: Settings) {
   return [...fonts, settings.photoInfo.font].map(({ family }) => family).filter(Boolean);
 }
 
+export function pageFamilies(settings: Settings) {
+  const { widgetFont, settingsFont } = settings.app;
+  const families = [widgetFont.family, settingsFont.family, ...widgetFamilies(settings)];
+
+  return [...new Set(families.filter(Boolean))];
+}
+
 export function widgetCss(settings: Settings) {
   const blocks = [
     ...styledWidgets(settings).map(({ id, type }) => ({
