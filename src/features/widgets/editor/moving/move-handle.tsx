@@ -5,24 +5,23 @@ import { createPortal } from 'react-dom';
 import { navigate } from 'wouter/use-hash-location';
 
 import { useT } from '@/lib/i18n';
-import { settingsStore } from '@/lib/settings';
 
 import { KeyHint } from '@/features/keybinds/key-hint';
 import type { KeybindAction } from '@/features/keybinds/settings';
-import { dockRoom } from '@/features/quicklinks/components/dock';
-import { type Rect } from '@/features/widgets/api/geometry/anchors';
-import { pillLift } from '@/features/widgets/api/geometry/buttons';
-import { isShownAsButton } from '@/features/widgets/api/items/read';
 import { useShownWidgets } from '@/features/widgets/api/items/use-items';
-import { isPair } from '@/features/widgets/api/pairs';
-import { measureWidget, screenSize, widgetElement } from '@/features/widgets/editor/measure';
+import { measureWidget, widgetElement } from '@/features/widgets/editor/measure';
 import { MoveGuides } from '@/features/widgets/editor/moving/move-guides';
-import { textTop } from '@/features/widgets/editor/moving/text-top';
+import {
+  HALF_HEIGHT,
+  isSmallButton,
+  targetAt,
+  type Target,
+} from '@/features/widgets/editor/moving/move-target';
 import { useMove } from '@/features/widgets/editor/moving/use-move';
 import { editorPath } from '@/features/widgets/editor/route';
 import { isButton } from '@/features/widgets/registry/registry';
 import { useWidgetNames } from '@/features/widgets/registry/widget-types';
-import type { WidgetItem, WidgetType } from '@/features/widgets/settings';
+import type { WidgetType } from '@/features/widgets/settings';
 
 const SHOW_DELAY = 350;
 const SWITCH_DELAY = 120;
@@ -32,62 +31,10 @@ const FADE = 200;
 const HIDE_DELAY = 250;
 const IFRAME_HIDE_DELAY = 1500;
 
-const ABOVE = 16;
-const INSIDE = 28;
-const HALF_HEIGHT = 11;
-const ABOVE_TEXT = 28;
-const ABOVE_DOCK = 25;
-
-const PLAIN_TEXT = new Set<WidgetType>([
-  'countdown',
-  'custom',
-  'date',
-  'greeting',
-  'message',
-  'quote',
-  'quoteInfo',
-  'time',
-]);
-
 const KEYBINDS: Partial<Record<WidgetType, KeybindAction>> = {
   maximise: 'maximise',
   settingsButton: 'settings',
 };
-
-type Target = { id: string; rect: Rect; lift: number; button: boolean };
-
-const isSmallButton = (item: WidgetItem) => {
-  return isButton(item.type) || isShownAsButton(settingsStore.getState(), item);
-};
-
-const isPlainText = ({ id, type }: WidgetItem) => {
-  return PLAIN_TEXT.has(type) && !widgetElement(id)?.firstElementChild?.matches('.glass');
-};
-
-function liftOf(item: WidgetItem, rect: Rect) {
-  if (isSmallButton(item)) {
-    const popup = document.querySelector<HTMLElement>(
-      `[data-widget-popup='${CSS.escape(item.id)}']`,
-    );
-
-    return pillLift(rect, screenSize(), popup && (popup.dataset.side === 'top' ? 'top' : 'bottom'));
-  }
-
-  const element = widgetElement(item.id);
-  const room = item.type === 'quicklinks' ? dockRoom(element) : null;
-
-  if (room !== null) {
-    return ABOVE_DOCK + room;
-  }
-
-  if (!isPlainText(item)) {
-    return HALF_HEIGHT;
-  }
-
-  const top = (element && textTop(element)) ?? rect.y;
-
-  return ABOVE_TEXT - (top - rect.y);
-}
 
 export default function MoveHandle() {
   const t = useT();
@@ -109,39 +56,6 @@ export default function MoveHandle() {
 
   const item = shown.find(({ id }) => id === target?.id);
   const rect = drag?.rect ?? target?.rect;
-
-  const targetAt = (x: number, y: number): Target | null => {
-    const near = shown.flatMap((widget) => {
-      const { id } = widget;
-
-      if (isPair(shown, widget)) {
-        return [];
-      }
-
-      const box = measureWidget(id);
-      const whole = isPlainText(widget) || isSmallButton(widget);
-      const reach = !box ? 0 : whole ? box.height : Math.min(INSIDE, box.height / 2);
-
-      const inside =
-        box?.width &&
-        x >= box.x &&
-        x <= box.x + box.width &&
-        y >= box.y - ABOVE &&
-        y <= box.y + reach;
-
-      return inside ? [{ widget, rect: box }] : [];
-    });
-
-    const [closest] = near.toSorted((a, b) => Math.abs(y - a.rect.y) - Math.abs(y - b.rect.y));
-
-    if (!closest) {
-      return null;
-    }
-
-    const { widget, rect: box } = closest;
-
-    return { id: widget.id, rect: box, lift: liftOf(widget, box), button: isSmallButton(widget) };
-  };
 
   const schedule = (next: Target | null, delay: number) => {
     const id = next?.id ?? '';
@@ -193,7 +107,7 @@ export default function MoveHandle() {
     }
 
     const onPage = buttons === 0 && element.closest('#widgets, [data-page]');
-    const next = onPage ? targetAt(clientX, clientY) : null;
+    const next = onPage ? targetAt(shown, clientX, clientY) : null;
 
     if (element.tagName === 'IFRAME') {
       schedule(null, IFRAME_HIDE_DELAY);

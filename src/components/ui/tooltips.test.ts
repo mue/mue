@@ -5,11 +5,9 @@ import { expect, it } from 'vitest';
 const WITHOUT_TOOLTIP = new Set([
   'src/components/settings/controls/chip-select.tsx',
   'src/components/settings/controls/colour-picker.tsx',
-  'src/components/ui/switch.tsx',
   'src/features/background/options/colour/gradient-bar.tsx',
-  'src/features/todo/todo-row.tsx',
   'src/features/widgets/components/popup/button-popup.tsx',
-  'src/features/widgets/editor/editor.tsx',
+  'src/features/widgets/editor/backdrop.tsx',
   'src/features/widgets/editor/moving/move-handle.tsx',
   'src/features/widgets/editor/panel/position-rows.tsx',
   'src/features/widgets/editor/widget-box.tsx',

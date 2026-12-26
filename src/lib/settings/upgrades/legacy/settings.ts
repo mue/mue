@@ -13,7 +13,7 @@ import type { QuickLink } from '@/features/quicklinks/api/types';
 const WEATHER_TYPES = ['basic', 'standard', 'expanded', 'custom'] as const;
 const TEXT_SHADOWS: Record<string, string> = { true: 'old', false: 'none' };
 
-const DEFAULT_ENGINE = 'duckduckgo';
+const NOT_CHOSEN_ENGINES = ['duckduckgo', 'ask'];
 
 const LANGUAGES: Record<string, string> = { pt_PT: 'pt' };
 
@@ -118,7 +118,7 @@ export function legacySettings(flat: Flat): Settings & { navbar?: Navbar } {
     assign(settings, 'quicklinks.style', 'card');
   }
 
-  if (flat.searchEngine && flat.searchEngine !== DEFAULT_ENGINE) {
+  if (flat.searchEngine && !NOT_CHOSEN_ENGINES.includes(flat.searchEngine)) {
     assign(settings, 'search.engine', flat.searchEngine);
   }
 

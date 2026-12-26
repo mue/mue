@@ -11,7 +11,6 @@ export const ENGINES = [
   { id: 'kagi', name: 'Kagi', address: 'https://kagi.com/search?q=' },
   { id: 'qwant', name: 'Qwant', address: 'https://www.qwant.com/?q=' },
   { id: 'startpage', name: 'Startpage', address: 'https://www.startpage.com/sp/search?query=' },
-  { id: 'ask', name: 'Ask', address: 'https://www.ask.com/web?q=' },
   { id: 'yahoo', name: 'Yahoo', address: 'https://search.yahoo.com/search?p=' },
   { id: 'yahoojp', name: 'Yahoo! JAPAN', address: 'https://search.yahoo.co.jp/search?p=' },
   { id: 'yandex', name: 'Яндекс', address: 'https://yandex.ru/search/?text=' },
@@ -27,7 +26,11 @@ export function addressWith(address: string, text: string) {
   return address.includes(QUERY) ? address.replaceAll(QUERY, () => query) : `${address}${query}`;
 }
 
-export const isSearchAddress = (address: string) => isValidUrl(addressWith(address.trim(), 'mue'));
+export const isSearchAddress = (address: string) => {
+  const url = address.trim();
+
+  return isValidUrl(url.includes(QUERY) ? addressWith(url, 'mue') : url);
+};
 
 export function chosenAddress(engine: string, customUrl: string, text: string) {
   if (engine === 'custom') {

@@ -2,6 +2,7 @@ import { cn } from 'cn';
 import { GripVerticalIcon, Trash2Icon } from 'lucide-react';
 import type { ComponentProps, KeyboardEvent } from 'react';
 
+import { Checkbox } from '@/components/ui/checkbox';
 import { GlassAction } from '@/components/ui/glass-action';
 import { GrowingTextarea } from '@/components/ui/growing-textarea';
 import { Hint } from '@/components/ui/hint';
@@ -21,50 +22,6 @@ type RowProps = {
   onEdit: (value: string) => void;
   onRemove: () => void;
 };
-
-function Checkbox({
-  checked,
-  label,
-  onClick,
-}: Record<'label', string> & {
-  checked: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      role="checkbox"
-      aria-checked={checked}
-      aria-label={label}
-      className="group/check grid size-8 shrink-0 cursor-pointer place-items-center rounded-(--radius-control) border-0 bg-transparent p-0 focus-visible:ring-2 focus-visible:ring-glass-foreground"
-      onClick={onClick}
-    >
-      <span
-        className={cn(
-          'grid size-[18px] place-items-center rounded-[6px] text-primary-foreground ring-[1.5px] transition-[background-color,box-shadow,scale] duration-200 ease-out-expo ring-inset group-active/check:scale-85 motion-reduce:transition-none',
-          checked
-            ? 'bg-primary ring-primary'
-            : 'ring-glass-muted group-hover/check:ring-glass-foreground',
-        )}
-      >
-        <svg viewBox="0 0 12 12" fill="none" aria-hidden className="size-3">
-          <path
-            d="M2.5 6.5 5 9l4.5-5.5"
-            pathLength={1}
-            stroke="currentColor"
-            strokeWidth={2}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className={cn(
-              'transition-[stroke-dashoffset,opacity] duration-200 ease-out [stroke-dasharray:1] motion-reduce:transition-none',
-              checked ? '[stroke-dashoffset:0]' : 'opacity-0 [stroke-dashoffset:1]',
-            )}
-          />
-        </svg>
-      </span>
-    </button>
-  );
-}
 
 function TodoRow({
   todo,
@@ -95,11 +52,14 @@ function TodoRow({
       )}
       {...props}
     >
-      <Checkbox
-        checked={todo.done}
-        label={todo.value || t('todo.widget.done')}
-        onClick={onToggle}
-      />
+      <label className="grid size-8 shrink-0 cursor-pointer place-items-center">
+        <Checkbox
+          look="glass"
+          aria-label={todo.value || t('todo.widget.done')}
+          checked={todo.done}
+          onChange={onToggle}
+        />
+      </label>
 
       <GrowingTextarea
         aria-label={t('todo.widget.item', { number, total })}
