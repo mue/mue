@@ -164,6 +164,7 @@ export function ItemCard({
                   <IconButton
                     variant="ghost"
                     label={`${t('marketplace.library.more')}: ${name}`}
+                    tooltip={false}
                     className={packActionStyles}
                   >
                     <EllipsisIcon />
