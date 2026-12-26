@@ -16,6 +16,7 @@ import { useEffect, useRef, useState } from 'react';
 import { field, fieldLabel, smallModal } from '@/components/classes';
 import { Text } from '@/components/settings/controls/text';
 import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
 import { ModalHeader } from '@/components/ui/modal-header';
 import { useLanguage, useT } from '@/lib/i18n';
 import { settingsStore, type Settings } from '@/lib/settings';
@@ -37,6 +38,8 @@ import { useWidgetNames } from '@/features/widgets/widget-types';
 const COPIED_DURATION = 2500;
 const CUSTOM_CSS = 'custom-css';
 const LOOK_ONLY = 'look-only';
+
+const choice = '-mx-2 flex gap-3 rounded-[8px] px-2 py-1.5 text-[14px]';
 
 function packsInUse({ background, quote }: Settings) {
   const types = [
@@ -62,6 +65,18 @@ const isOwnRecipe = ({ type, settings }: StateWidget) => {
 
   return type === 'custom' && (!pack?.id || pack.sideload === true);
 };
+
+const isBlank = ({ type, settings }: StateWidget) => {
+  return type === 'message' && WIDGETS.message.startsEmpty?.(settings) === true;
+};
+
+function withoutBlanks(state: SetupState): SetupState {
+  const widgets = state.widgets
+    .filter((widget) => !isBlank(widget))
+    .map((widget) => ({ ...widget, items: widget.items?.filter((item) => !isBlank(item)) }));
+
+  return { ...state, widgets };
+}
 
 function withoutOwnRecipes(state: SetupState) {
   const members = state.widgets.flatMap((widget) => [widget, ...(widget.items ?? [])]);
@@ -95,7 +110,7 @@ export function ShareDialog({ widget, onClose }: { widget?: string; onClose: () 
 
   const [settings] = useState(() => settingsStore.getState());
   const [all] = useState(() => setupState(settings, packsInUse(settings)));
-  const { state, kept } = withoutOwnRecipes(all);
+  const { state, kept } = withoutOwnRecipes(widget ? all : withoutBlanks(all));
   const [ticked, setTicked] = useState<string[]>([]);
   const [name, setName] = useState('');
   const [copied, setCopied] = useState(false);
@@ -113,7 +128,9 @@ export function ShareDialog({ widget, onClose }: { widget?: string; onClose: () 
 
   const include = lookOnly ? { widgets: [], places: false } : ownParts;
 
-  const offers = offersOf(findContent(state, setupDefinitions, include), language);
+  const offers = offersOf(findContent(state, setupDefinitions, ownParts), language);
+
+  const leftOut = (id: string) => lookOnly && id !== CUSTOM_CSS;
 
   const own = widget ? null : cleanStyles(settings.app.customCss);
   const styles = own && ticked.includes(CUSTOM_CSS) ? own.styles : '';
@@ -124,7 +141,9 @@ export function ShareDialog({ widget, onClose }: { widget?: string; onClose: () 
     setupDefinitions,
     {
       ...include,
-      content: offers.filter((offer) => ticked.includes(offer.widget)).flatMap(({ ids }) => ids),
+      content: offers
+        .filter(({ widget: id }) => ticked.includes(id) && !leftOut(id))
+        .flatMap(({ ids }) => ids),
     },
   );
 
@@ -185,13 +204,25 @@ export function ShareDialog({ widget, onClose }: { widget?: string; onClose: () 
           className="shrink-0"
         />
       ) : (
-        <PagePicture setup={setup} look={pickLook(settings)} label={t('setups.share.preview')} />
+        <PagePicture
+          ownScreen
+          setup={setup}
+          look={pickLook(settings)}
+          label={t('setups.share.preview')}
+        />
       )}
 
       {kept.length > 0 && (
         <span className="text-[13px] text-muted-foreground">
           {t('setups.share.own_recipes', { names: kept.map(nameOf).join(', ') })}
         </span>
+      )}
+
+      {!widget && (
+        <label className={cn(choice, 'cursor-pointer items-center hover:bg-secondary')}>
+          <Checkbox checked={lookOnly} onChange={() => toggle(LOOK_ONLY)} />
+          {t('setups.share.look_only')}
+        </label>
       )}
 
       {(offers.length > 0 || own?.styles) && (
@@ -212,13 +243,17 @@ export function ShareDialog({ widget, onClose }: { widget?: string; onClose: () 
           ].map(({ widget: id, title, summary }) => (
             <label
               key={id}
-              className="-mx-2 flex cursor-pointer items-start gap-3 rounded-[8px] px-2 py-1.5 text-[14px] hover:bg-secondary"
+              className={cn(
+                choice,
+                'items-start transition-opacity duration-150 motion-reduce:transition-none',
+                leftOut(id) ? 'opacity-50' : 'cursor-pointer hover:bg-secondary',
+              )}
             >
-              <input
-                type="checkbox"
-                checked={ticked.includes(id)}
+              <Checkbox
+                checked={ticked.includes(id) && !leftOut(id)}
+                disabled={leftOut(id)}
                 onChange={() => toggle(id)}
-                className="mt-0.5 size-4 shrink-0 accent-brand"
+                className="mt-px"
               />
 
               <span className="min-w-0">
@@ -232,18 +267,6 @@ export function ShareDialog({ widget, onClose }: { widget?: string; onClose: () 
             </label>
           ))}
         </fieldset>
-      )}
-
-      {!widget && (
-        <label className="flex cursor-pointer items-center gap-3 text-[14px]">
-          <input
-            type="checkbox"
-            checked={ticked.includes(LOOK_ONLY)}
-            onChange={() => toggle(LOOK_ONLY)}
-            className="size-4 shrink-0 accent-brand"
-          />
-          {t('setups.share.look_only')}
-        </label>
       )}
 
       {!widget && (

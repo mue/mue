@@ -42,6 +42,7 @@ const line =
 
 function QuotePreview() {
   const [quote] = useSetting('quote.custom');
+  const zoom = useZoom('quote.zoom');
   const legacy = useSetting('app.widgetStyle') === 'legacy';
 
   if (!quote) {
@@ -50,8 +51,8 @@ function QuotePreview() {
 
   return (
     <div className="flex flex-col items-center gap-5">
-      <div className={holder} style={{ fontSize: '1.2em' }}>
-        <span className={line}>{quote.quote}</span>
+      <div className={holder} style={{ fontSize: `${1.2 * (zoom / 100)}em` }}>
+        <span className={line}>{`"${quote.quote}"`}</span>
       </div>
 
       {quote.author && (legacy ? <AuthorInfoLegacy quote={quote} /> : <AuthorInfo quote={quote} />)}

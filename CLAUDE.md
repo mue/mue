@@ -195,13 +195,13 @@ Every new tab loads and runs the start file (`newtab-*.js`), so keep out of it w
 
 ### Tab icon
 
-`app.tabIconStyle` is one of the ready-made icons (`TAB_ICONS` in `settings/api/tab-icon.ts`) or `custom`, which uses `app.tabIcon`. Choosing a ready-made one keeps `app.tabIcon`. The PNGs in `src/assets/tab-icons/` are drawn at 128px from the SVGs in `assets/tab-icons/`; a new one also needs a name in `tab_icon.options`.
+`app.tabIconStyle` is one of the ready-made icons (`TAB_ICONS` in `settings/api/tab-icon.ts`) or `custom`, which uses `app.tabIcon`. Choosing a ready-made one keeps `app.tabIcon`. The PNGs in `src/assets/tab-icons/` are drawn at 128px from the files in `assets/tab-icons/`. `original.png` and `classic.png` there are Mue's real former logos, so don't redraw them; a new one also needs a name in `tab_icon.options`.
 
 `app.tabIcon` is an emoji or short text, or an image as a data URL small enough to sync (`settings/api/shrink-icon.ts`). `settings/api/tab-icon.ts` checks it each time it is applied and ignores anything else.
 
 ### UI requests (`src/lib/ui.ts`)
 
-A second Zustand store, not persisted, for one-off requests between components: `requestNewBackground()`, `requestNewQuote()` and the welcome status. Listeners subscribe with `uiStore.subscribe`.
+A second Zustand store, not persisted, for one-off requests between components: `requestNewBackground()` and `requestNewQuote()`. Listeners subscribe with `uiStore.subscribe`.
 
 ### Keybinds (`src/features/keybinds/`)
 
@@ -292,7 +292,7 @@ Every widget with text can have its own font, colour, background and CSS (`font`
 
 ### Ready-made looks (`src/features/setups/ready.ts`)
 
-Whole pages offered under Widgets, opened in the same preview as any setup. Looks, layouts, the welcome and the setup dialogs all draw a page with `PagePicture` (`features/setups/components/page-picture.tsx`): the real widgets with their samples, scaled down. They may only use what ships with Mue and our own marketplace widgets, named by id in `MARKETPLACE_WIDGETS` and left out of the page when they can't be fetched: no other site, and no name, picture or code from another project. A test checks each one, and that nothing in it is dropped when it is read. Each has a font of its own from `config/google-fonts.json`, which `inItsFont` gives to all its widgets. Their names are written in it with `gallery/look-fonts.tsx`, which loads only the letters needed, under a name of its own (`Look …`), so the same font on the page stays whole.
+Whole pages offered under Widgets, opened in the same preview as any setup. Looks, layouts, the welcome and the setup dialogs all draw a page with `PagePicture` (`features/setups/components/page-picture.tsx`): the real widgets with their samples, scaled down. The setup dialogs pass `ownScreen`, which draws it at the size of this window, because pinned widgets would cover each other on a smaller one. They may only use what ships with Mue and our own marketplace widgets, named by id in `MARKETPLACE_WIDGETS` and left out of the page when they can't be fetched: no other site, and no name, picture or code from another project. A test checks each one, and that nothing in it is dropped when it is read. Each has a font of its own from `config/google-fonts.json`, which `inItsFont` gives to all its widgets. Their names are written in it with `gallery/look-fonts.tsx`, which loads only the letters needed, under a name of its own (`Look …`), so the same font on the page stays whole.
 
 ### Styling
 

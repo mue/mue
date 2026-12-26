@@ -32,11 +32,20 @@ import { boxPadding, pageVars, widgetVars } from '@/features/widgets/appearance'
 import { dragOffset } from '@/features/widgets/components/drag-offset';
 import { WidgetGroup } from '@/features/widgets/components/widget-group';
 import { WIDGETS } from '@/features/widgets/definitions';
+import { screenSize } from '@/features/widgets/editor/measure';
 import { Sample } from '@/features/widgets/gallery/widget-picture';
 import { VIEWS } from '@/features/widgets/views';
 
 const SCREEN = { width: 1280, height: 800 };
-const TEXT_SIZE = 26;
+const SMALLEST_SCREEN = 1024;
+
+const textSize = ({ width, height }: typeof SCREEN) => 10 + Math.min(width, height) * 0.02;
+
+function pictureScreen() {
+  const screen = screenSize();
+
+  return screen.width >= SMALLEST_SCREEN && screen.width > screen.height ? screen : SCREEN;
+}
 
 function usePictureFont(family?: string) {
   const offline = useOffline();
@@ -99,11 +108,14 @@ function Piece({ widget, packs, authors }: PieceProps) {
 
   const type = typeOf(widget);
   const { boxed = false, sample } = WIDGETS[type];
+  const sharing: Record<string, string> = WIDGETS[type].sharing;
 
   const settings = {
     ...completeSettings(widget),
     ...Object.fromEntries(
-      Object.entries(sample?.(t) ?? {}).filter(([key]) => !(key in (widget.settings ?? {}))),
+      Object.entries(sample?.(t) ?? {}).filter(([key]) => {
+        return sharing[key] !== 'look' && !(key in (widget.settings ?? {}));
+      }),
     ),
   };
 
@@ -123,12 +135,17 @@ function Piece({ widget, packs, authors }: PieceProps) {
     <div
       data-piece={id}
       data-sized={widget.width ? true : undefined}
-      className={cn('flex flex-col items-center', box && 'glass box-border')}
+      className={cn(
+        'flex flex-col',
+        widget.width ? 'items-stretch' : 'items-center',
+        box && 'glass box-border',
+      )}
       style={
         {
           ...widgetVars({ colour, surface }),
           ...(box && { padding: boxPadding(surface) }),
-          width: widget.width ?? undefined,
+          width: widget.width,
+          height: widget.height,
         } as CSSProperties
       }
     >
@@ -154,16 +171,25 @@ type Props = {
   packs?: MarketplaceItem[];
   look?: ReturnType<typeof pickLook>;
   label: string;
+  ownScreen?: boolean;
   className?: string;
 };
 
 const NO_PACKS: MarketplaceItem[] = [];
 
-export function PagePicture({ setup, packs = NO_PACKS, look, label, className }: Props) {
+export function PagePicture({
+  setup,
+  packs = NO_PACKS,
+  look,
+  label,
+  ownScreen = false,
+  className,
+}: Props) {
   const stage = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
   const [shown, setShown] = useState(false);
   const [id] = useState(() => crypto.randomUUID());
+  const [screen] = useState(() => (ownScreen ? pictureScreen() : SCREEN));
 
   const { background, ...app } = look ?? withDefaults(pickLook(schema), setup.look);
   const { photo, plain, filters } = backdropOf(background);
@@ -176,20 +202,21 @@ export function PagePicture({ setup, packs = NO_PACKS, look, label, className }:
 
   useLayoutEffect(() => {
     const element = stage.current!;
-    const fit = () => setScale(element.clientWidth / SCREEN.width);
+    const fit = () => setScale(element.clientWidth / screen.width);
     const observer = new ResizeObserver(fit);
 
     fit();
     observer.observe(element);
     return () => observer.disconnect();
-  }, []);
+  }, [screen.width]);
 
   return (
     <div
       ref={stage}
       role="img"
       aria-label={label}
-      className={cn('relative aspect-[16/10] shrink-0 rounded-[12px] bg-muted', className)}
+      className={cn('relative shrink-0 rounded-[12px] bg-muted', className)}
+      style={{ aspectRatio: `${screen.width} / ${screen.height}` }}
     >
       <div
         className={cn(
@@ -208,8 +235,8 @@ export function PagePicture({ setup, packs = NO_PACKS, look, label, className }:
           data-page-picture={id}
           className="page-copy origin-top-left animate-none! **:animate-none!"
           style={{
-            ...SCREEN,
-            fontSize: TEXT_SIZE,
+            ...screen,
+            fontSize: textSize(screen),
             inset: '0 auto auto 0',
             transform: `scale(${scale})`,
           }}
@@ -249,7 +276,6 @@ export function PagePicture({ setup, packs = NO_PACKS, look, label, className }:
                   </div>
                 );
               })}
-
               <Shown onShow={() => setShown(true)} />
             </Suspense>
           </div>

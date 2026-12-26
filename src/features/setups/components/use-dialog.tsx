@@ -106,6 +106,7 @@ export function UseDialog({ pack, setup: given, dropped, onClose }: Props) {
       <ModalHeader title={named ? name : t('setups.use.title_unnamed')} onClose={onClose} />
 
       <PagePicture
+        ownScreen
         setup={setup.widgets ? setup : { ...setup, widgets: EXAMPLE_WIDGETS }}
         packs={recipes.packs}
         label={t('setups.share.preview')}

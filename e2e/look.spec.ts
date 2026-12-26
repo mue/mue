@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-import { openWith, ready, stored } from './helpers';
+import { openWith, ready, settled, stored } from './helpers';
 
 const colourOf = (page: Page, name: string) => {
   return page.evaluate((variable) => {
@@ -46,13 +46,27 @@ test('shares only the look, and leaves the layout of whoever opens it', async ({
   page,
   context,
 }) => {
-  await openWith(page, ready, '#/settings/appearance');
+  const links = [{ name: 'Letter', url: 'https://example.com', key: '1', iconType: 'letter' }];
+  const withLinks = { quicklinksenabled: 'true', quicklinks: JSON.stringify(links) };
+
+  await openWith(page, { ...ready, ...withLinks }, '#/settings/appearance');
   await choose(page, 'Accent colour', '#5a4fcf');
   await page.getByRole('button', { name: 'Close', exact: true }).click();
 
   await page.locator('[data-page]').click({ button: 'right', position: { x: 640, y: 40 } });
   await page.getByRole('menuitem', { name: 'Share my setup' }).click();
+
+  const quickLinks = page.getByRole('checkbox', { name: /Quick links/ });
+
+  await quickLinks.check();
+  await settled(page.getByRole('dialog'));
+
+  const size = await page.getByRole('dialog').boundingBox();
+
   await page.getByRole('checkbox', { name: /Only the look/ }).check();
+  await expect(quickLinks).toBeDisabled();
+  await expect(quickLinks).not.toBeChecked();
+  expect(await page.getByRole('dialog').boundingBox()).toEqual(size);
 
   const link = await page.getByRole('textbox', { name: 'Link' }).inputValue();
 

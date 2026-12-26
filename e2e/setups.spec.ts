@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-import { openWith, ready, stored } from './helpers';
+import { openWith, ready, settled, stored } from './helpers';
 
 const CLASSIC = '1gxvtDGzcQzoMxNiAXBJgsYukpELPqCcivlHNhKQUC5SEMlDJAAA';
 const STUDY =
@@ -227,4 +227,31 @@ test('offers a way out of a setup after a crash', async ({ page }) => {
   await page.evaluate(() => sessionStorage.removeItem('crash'));
   await page.reload();
   await expect(page.locator('#widgets .quicklinkscontainer')).toBeVisible();
+});
+
+test('draws the page being shared as it is on this screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1600, height: 900 });
+  await openWith(page, { ...ready, quote: 'false', message: 'true', messages: '[""]' });
+
+  const clock = page.locator('#widgets .clock');
+
+  await settled(page.locator('#widgets'));
+
+  const real = (await clock.boundingBox())!;
+
+  await rightClickPage(page);
+  await page.getByRole('menuitem', { name: 'Share my setup' }).click();
+
+  const picture = page.getByRole('dialog').getByRole('img').first();
+
+  await settled(page.getByRole('dialog'));
+
+  const frame = (await picture.boundingBox())!;
+  const drawn = (await picture.locator('.clock').boundingBox())!;
+  const scale = frame.width / 1600;
+
+  expect(frame.height / frame.width).toBeCloseTo(900 / 1600, 2);
+  expect(Math.abs(drawn.x - frame.x - real.x * scale)).toBeLessThan(3);
+  expect(Math.abs(drawn.y - frame.y - real.y * scale)).toBeLessThan(3);
+  await expect(picture.locator('.message')).toHaveCount(0);
 });

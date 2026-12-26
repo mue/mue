@@ -7,6 +7,7 @@ import { EllipsisIcon, FilmIcon, ImageIcon, ImageOffIcon, Trash2Icon } from 'luc
 import { useEffect, useState } from 'react';
 
 import { card } from '@/components/classes';
+import { Checkbox } from '@/components/ui/checkbox';
 import { useT } from '@/lib/i18n';
 
 import type { CustomBackground as Background } from '@/features/background/api/custom-background-db';
@@ -112,12 +113,10 @@ export function CustomBackgroundCard({
               'opacity-0 group-focus-within/card:opacity-100 group-hover/card:opacity-100 pointer-coarse:opacity-100',
           )}
         >
-          <input
-            type="checkbox"
+          <Checkbox
             aria-label={t('background.settings.source.select_image', { name })}
             checked={selected}
             onChange={onToggle}
-            className="m-0 size-4 cursor-pointer accent-brand outline-hidden"
           />
         </label>
 
