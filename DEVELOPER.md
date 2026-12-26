@@ -30,8 +30,8 @@ src/
 ├── i18n/          # Translations
 ├── assets/        # Images and icons
 └── styles/        # Global styles
-e2e/               # Browser tests
-live/              # Daily check of Mue's own services
+tests/e2e/         # Browser tests
+tests/live/        # Daily check of Mue's own services
 scripts/           # Build and translation scripts
 wxt.config.ts      # Extension builds and manifests
 vite.config.ts     # Web build
