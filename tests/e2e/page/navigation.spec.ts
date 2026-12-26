@@ -116,7 +116,9 @@ test('goes back through the marketplace one page at a time', async ({ page }) =>
   await expect(heading).toContainText('type=all');
 });
 
-test('leaves an open marketplace item with the back arrow, without the categories', async ({ page }) => {
+test('leaves an open marketplace item with the back arrow, without the categories', async ({
+  page,
+}) => {
   await openDiscover(page);
 
   const heading = page.frameLocator('iframe').locator('h1');
