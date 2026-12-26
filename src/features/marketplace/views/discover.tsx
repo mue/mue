@@ -53,7 +53,7 @@ function Discover({ deepLinkData }: { deepLinkData?: DeepLink }) {
         aria-label={t('app.tabs.discover')}
         className={cn(
           'flex shrink-0 flex-wrap border-0 border-b border-solid border-border',
-          settings ? 'hidden' : pageTabs,
+          settings || nested ? 'hidden' : pageTabs,
         )}
       >
         {CATEGORIES.map((name) => {
