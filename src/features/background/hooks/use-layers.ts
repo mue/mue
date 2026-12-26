@@ -86,7 +86,16 @@ export function useLayers() {
         };
 
         const timer = setTimeout(showPlaceholder, started.current ? PLACEHOLDER_DELAY : 0);
-        const image = await prepareImage(data.url, signal).finally(() => clearTimeout(timer));
+
+        const image = await prepareImage(data.url, signal)
+          .catch((error) => {
+            if (!signal.aborted) {
+              shownBackground.setState({ arriving: undefined });
+            }
+
+            throw error;
+          })
+          .finally(() => clearTimeout(timer));
 
         if (signal.aborted) {
           return false;
