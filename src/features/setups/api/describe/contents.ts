@@ -1,9 +1,8 @@
-import type { Dropped, GroupMember, Setup } from '@mue/widget-kit/setup';
+import type { Dropped, GroupMember } from '@mue/widget-kit/setup';
 
 import type { TranslationKey } from '@/lib/i18n';
 
-import { partsOf } from '@/features/setups/api/apply/apply';
-import { keysOf } from '@/features/setups/api/apply/snapshot';
+import { keysOf } from '@/features/setups/api/format/look';
 import { completeSettings, typeOf } from '@/features/setups/api/read/clean';
 import { cityName } from '@/features/time/cities';
 import { WIDGETS } from '@/features/widgets/registry/registry';
@@ -60,10 +59,6 @@ export const titleOf = (widget: GroupMember): TranslationKey => {
   const { title, titleOf: titleFor } = WIDGETS[typeOf(widget)];
 
   return titleFor?.(completeSettings(widget)) ?? title;
-};
-
-export const membersOf = (widgets: Setup['widgets'] = []) => {
-  return partsOf(widgets).map(({ widget }) => widget);
 };
 
 const LEFT_OUT = ['unknown-widget', 'recipe', 'unsafe'];

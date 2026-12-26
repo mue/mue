@@ -6,7 +6,7 @@ import { WidgetDialog } from '@/features/custom/components/widget-dialog';
 import { packName } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { cleanWidgets } from '@/features/setups/api/read/clean';
-import { setupDefinitions } from '@/features/setups/api/read/definitions';
+import { setupDefinitions } from '@/features/setups/api/format/definitions';
 import { AddDialog } from '@/features/setups/components/add-dialog';
 
 type Props = {

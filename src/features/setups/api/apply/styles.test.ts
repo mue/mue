@@ -5,9 +5,9 @@ import { schema, type Settings } from '@/lib/settings';
 
 import { widgetStylesChanged } from '@/features/settings/api/look/load';
 import { applySetup } from '@/features/setups/api/apply/apply';
-import { restoreSnapshot, takeSnapshot } from '@/features/setups/api/apply/snapshot';
-import { setupState } from '@/features/setups/api/apply/state';
-import { setupDefinitions } from '@/features/setups/api/read/definitions';
+import { setupDefinitions } from '@/features/setups/api/format/definitions';
+import { restoreSnapshot, takeSnapshot } from '@/features/setups/api/go-back/snapshot';
+import { setupState } from '@/features/setups/api/share/setup-state';
 
 const STYLES = '[data-widget-type="time"] { color: red; }';
 

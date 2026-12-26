@@ -4,7 +4,7 @@ import { packId, packName, useInstalled } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { addWidgets } from '@/features/setups/api/apply/add-widgets';
 import { cleanWidgets, completeSettings, typeOf } from '@/features/setups/api/read/clean';
-import { setupDefinitions } from '@/features/setups/api/read/definitions';
+import { setupDefinitions } from '@/features/setups/api/format/definitions';
 import { widgetUndo } from '@/features/widgets/editor/undo/undo';
 import type { GalleryEntry } from '@/features/widgets/gallery/entries/entries';
 import { SamplePicture } from '@/features/widgets/gallery/entries/widget-picture';

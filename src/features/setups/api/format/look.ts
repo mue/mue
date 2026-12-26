@@ -1,5 +1,7 @@
 import type { Settings } from '@/lib/settings';
 
+import { WIDGETS, type WidgetType } from '@/features/widgets/registry/registry';
+
 const LOOK_FIELDS = [
   'theme',
   'palette',
@@ -40,3 +42,9 @@ export const pickLook = ({ app, background }: Pick<Settings, 'app' | 'background
   ...pick(app, LOOK_FIELDS),
   background: pick(background, BACKGROUND_FIELDS),
 });
+
+export const keysOf = (type: WidgetType, kinds: string[]) => {
+  return Object.entries(WIDGETS[type].sharing)
+    .filter(([, sharing]) => kinds.includes(sharing))
+    .map(([key]) => key);
+};

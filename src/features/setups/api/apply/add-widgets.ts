@@ -3,9 +3,9 @@ import type { SetupWidget } from '@mue/widget-kit/setup';
 import { getSetting, schema, setSetting, settingsStore } from '@/lib/settings';
 
 import { shownQuotes } from '@/features/quote/api/links';
-import { partsOf } from '@/features/setups/api/apply/apply';
+import { membersOf } from '@/features/setups/api/format/members';
+import { linkInfo } from '@/features/setups/api/format/quote-info';
 import { cleanWidgets, completeSettings, typeOf } from '@/features/setups/api/read/clean';
-import { linkInfo } from '@/features/setups/api/read/quote-info';
 import { createCopy, stagger } from '@/features/widgets/api/items';
 import { findSpace } from '@/features/widgets/editor/moving/push';
 import { WIDGETS } from '@/features/widgets/registry/registry';
@@ -57,11 +57,7 @@ export function addWidgets(given: SetupWidget[]) {
 
   const [shown = 'quote'] = shownQuotes(settingsStore.getState());
 
-  const links = linkInfo(
-    partsOf(widgets).map(({ widget }) => widget),
-    created,
-    shown,
-  );
+  const links = linkInfo(membersOf(widgets), created, shown);
 
   const added = created.map((item) => {
     const quote = links.get(item.id);

@@ -8,7 +8,7 @@ import { useT } from '@/lib/i18n';
 import { schema, settingsStore } from '@/lib/settings';
 import { undoToast } from '@/lib/undo-toast';
 
-import { pickLook } from '@/features/setups/api/apply/look';
+import { pickLook } from '@/features/setups/api/format/look';
 import { PagePicture } from '@/features/setups/components/page-picture';
 import {
   applyLayout,

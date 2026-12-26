@@ -3,7 +3,7 @@ import { expect, it } from 'vitest';
 
 import { schema } from '@/lib/settings/schema';
 
-import { setupDefinitions } from '@/features/setups/api/read/definitions';
+import { setupDefinitions } from '@/features/setups/api/format/definitions';
 import { WIDGET_TYPES } from '@/features/widgets/registry/registry';
 import { VIEWS } from '@/features/widgets/registry/views';
 

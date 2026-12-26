@@ -12,7 +12,7 @@ import { getLibrary, packId, packName } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import type { QuickLink } from '@/features/quicklinks/api/types';
 import { cleanWidgets, completeSettings, typeOf } from '@/features/setups/api/read/clean';
-import { setupDefinitions } from '@/features/setups/api/read/definitions';
+import { setupDefinitions } from '@/features/setups/api/format/definitions';
 import { postEvent } from '@/features/stats/api/stats';
 import { widgetUndo } from '@/features/widgets/editor/undo/undo';
 import type { GalleryEntry } from '@/features/widgets/gallery/entries/entries';

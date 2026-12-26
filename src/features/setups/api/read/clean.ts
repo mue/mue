@@ -8,7 +8,7 @@ import {
 import { schema } from '@/lib/settings/schema';
 import { currentSettings } from '@/lib/settings/upgrades/former';
 
-import { separateInfo } from '@/features/setups/api/read/quote-info';
+import { separateInfo } from '@/features/setups/api/format/quote-info';
 import { WIDGETS, type WidgetType } from '@/features/widgets/registry/registry';
 
 type Values = Record<string, unknown>;

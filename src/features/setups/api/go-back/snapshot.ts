@@ -1,7 +1,7 @@
 import type { Settings } from '@/lib/settings';
 import { schema } from '@/lib/settings/schema';
 
-import { pick, pickLook } from '@/features/setups/api/apply/look';
+import { keysOf, pick, pickLook } from '@/features/setups/api/format/look';
 import { isShown } from '@/features/widgets/api/items';
 import {
   isPrimary,
@@ -29,12 +29,6 @@ export type Snapshot = {
 export type Added = Record<string, Values>;
 
 export const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
-
-export const keysOf = (type: WidgetType, kinds: string[]) => {
-  return Object.entries(WIDGETS[type].sharing)
-    .filter(([, sharing]) => kinds.includes(sharing))
-    .map(([key]) => key);
-};
 
 const lookKeys = (type: WidgetType) => [
   ...keysOf(type, ['look']),

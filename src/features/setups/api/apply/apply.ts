@@ -1,24 +1,23 @@
 import {
   withDefaults,
   type GroupMember,
-  type Place,
   type Setup,
   type SetupWidget,
 } from '@mue/widget-kit/setup';
 
 import { schema, type Settings } from '@/lib/settings';
 
-import { pick, pickLook } from '@/features/setups/api/apply/look';
-import { keysOf, same, type Added } from '@/features/setups/api/apply/snapshot';
+import { keepOnScreen } from '@/features/setups/api/apply/keep-on-screen';
+import { keysOf, pick, pickLook } from '@/features/setups/api/format/look';
+import { partsOf, type Part } from '@/features/setups/api/format/members';
+import { linkInfo } from '@/features/setups/api/format/quote-info';
+import { same, type Added } from '@/features/setups/api/go-back/snapshot';
 import { cleanSetup, completeSettings, typeOf } from '@/features/setups/api/read/clean';
-import { linkInfo } from '@/features/setups/api/read/quote-info';
-import { keepOnScreen } from '@/features/setups/api/read/reachable';
 import { createCopy, isShown } from '@/features/widgets/api/items';
 import { isPrimary, WIDGETS, type WidgetType } from '@/features/widgets/registry/registry';
 import type { WidgetItem } from '@/features/widgets/settings';
 
 type Values = Record<string, unknown>;
-type Part = { widget: GroupMember; place?: Place; group?: GroupMember };
 
 export type Applied = { state: Settings; added: Added };
 
@@ -36,13 +35,6 @@ const contentIn = (widget: GroupMember) => {
   const content = keysOf(typeOf(widget), ['content']);
 
   return Object.keys(widget.settings ?? {}).filter((key) => content.includes(key));
-};
-
-export const partsOf = (widgets: SetupWidget[]): Part[] => {
-  return widgets.flatMap((widget) => [
-    { widget, place: widget.place ?? 'center' },
-    ...(widget.items ?? []).map((item) => ({ widget: item, group: widget })),
-  ]);
 };
 
 function matchItems(state: Settings, parts: Part[]) {

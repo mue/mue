@@ -19,8 +19,8 @@ import { removePacks } from '@/features/marketplace/api/install/uninstall';
 import { getLibrary, packId, updateLibrary } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { startSetup } from '@/features/setups/api/apply/start-setup';
-import { setupState } from '@/features/setups/api/apply/state';
-import { setupDefinitions } from '@/features/setups/api/read/definitions';
+import { setupState } from '@/features/setups/api/share/setup-state';
+import { setupDefinitions } from '@/features/setups/api/format/definitions';
 
 const pack = (item: object, id: string) => ({ ...item, id }) as MarketplaceItem;
 const customs = () => getSetting('widgets.items').filter(({ type }) => type === 'custom');

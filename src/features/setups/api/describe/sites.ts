@@ -2,7 +2,7 @@ import { publicSiteOf, type SetupWidget } from '@mue/widget-kit/setup';
 
 import { googleAppIcon } from '@/features/quicklinks/api/icons/google-apps';
 import type { QuickLink } from '@/features/quicklinks/api/types';
-import { membersOf } from '@/features/setups/api/describe';
+import { membersOf } from '@/features/setups/api/format/members';
 import { completeSettings } from '@/features/setups/api/read/clean';
 
 const ICON_FINDER = 'icons.duckduckgo.com';

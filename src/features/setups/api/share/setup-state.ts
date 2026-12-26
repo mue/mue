@@ -3,8 +3,8 @@ import type { Place, SetupState, StateWidget } from '@mue/widget-kit/setup';
 import type { Settings } from '@/lib/settings';
 
 import { followedQuote } from '@/features/quote/api/links';
-import { pickLook } from '@/features/setups/api/apply/look';
-import { numberQuotes } from '@/features/setups/api/read/quote-info';
+import { pickLook } from '@/features/setups/api/format/look';
+import { numberQuotes } from '@/features/setups/api/format/quote-info';
 import { columnOf, inColumn, isShown, isSide } from '@/features/widgets/api/items';
 import type { WidgetItem } from '@/features/widgets/settings';
 

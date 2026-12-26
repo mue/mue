@@ -7,7 +7,7 @@ import { FORMER_SETTINGS } from '@/lib/settings/upgrades/former';
 import { findRecipePack } from '@/features/custom/api/packs';
 import { recipeOf } from '@/features/custom/api/recipe';
 import { customSettings } from '@/features/custom/settings';
-import { pickLook } from '@/features/setups/api/apply/look';
+import { pickLook } from '@/features/setups/api/format/look';
 import { appearanceChoices, appearanceSharing } from '@/features/widgets/appearance';
 import { WIDGET_TYPES, WIDGETS, type WidgetType } from '@/features/widgets/registry/registry';
 

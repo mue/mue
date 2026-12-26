@@ -7,7 +7,7 @@ import { resetStorage } from '@/lib/storage/persisted';
 import { getLibrary, updateLibrary } from '@/features/marketplace/library';
 import { selectQuote } from '@/features/quote/api/quote-loader';
 import { startSetup } from '@/features/setups/api/apply/start-setup';
-import { setupDefinitions } from '@/features/setups/api/read/definitions';
+import { setupDefinitions } from '@/features/setups/api/format/definitions';
 import { findWidget, isShown } from '@/features/widgets/api/items';
 import type { WidgetType } from '@/features/widgets/registry/registry';
 

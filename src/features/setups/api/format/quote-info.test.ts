@@ -7,11 +7,12 @@ import { resetStorage } from '@/lib/storage/persisted';
 
 import { followedQuote, followersOf } from '@/features/quote/api/links';
 import { addWidgets } from '@/features/setups/api/apply/add-widgets';
-import { leaveSetup, startSetup } from '@/features/setups/api/apply/start-setup';
-import { setupState } from '@/features/setups/api/apply/state';
+import { startSetup } from '@/features/setups/api/apply/start-setup';
+import { setupDefinitions } from '@/features/setups/api/format/definitions';
+import { leaveSetup } from '@/features/setups/api/go-back/go-back';
 import { cleanSetup } from '@/features/setups/api/read/clean';
-import { setupDefinitions } from '@/features/setups/api/read/definitions';
 import { setupFromPreset } from '@/features/setups/api/read/preset';
+import { setupState } from '@/features/setups/api/share/setup-state';
 import { addWidget, findWidget, isShown, removeWidget } from '@/features/widgets/api/items';
 
 const state = () => settingsStore.getState();
