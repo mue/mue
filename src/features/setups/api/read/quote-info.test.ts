@@ -12,7 +12,9 @@ import { setupState } from '@/features/setups/api/apply/state';
 import { cleanSetup } from '@/features/setups/api/read/clean';
 import { setupDefinitions } from '@/features/setups/api/read/definitions';
 import { setupFromPreset } from '@/features/setups/api/read/preset';
-import { addWidget, findWidget, isShown, removeWidget } from '@/features/widgets/api/items';
+import { addWidget } from '@/features/widgets/api/items/add';
+import { findWidget, isShown } from '@/features/widgets/api/items/read';
+import { removeWidget } from '@/features/widgets/api/items/remove';
 
 const state = () => settingsStore.getState();
 const shown = () => state().widgets.items.filter((item) => isShown(state(), item));

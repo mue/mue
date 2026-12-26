@@ -1,4 +1,4 @@
-import { edgesOf } from '@/features/widgets/api/geometry';
+import { edgesOf } from '@/features/widgets/api/geometry/anchors';
 import type { WidgetItem } from '@/features/widgets/settings';
 
 const ROWS = { start: 1, middle: 2, end: 3 };

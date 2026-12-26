@@ -3,7 +3,9 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { getSetting, setSetting, settingsStore } from '@/lib/settings';
 import { fromOutside } from '@/lib/storage/persisted';
 
-import { findWidget, moveToColumn, removeWidget, updateWidget } from '@/features/widgets/api/items';
+import { moveToColumn, updateWidget } from '@/features/widgets/api/items/change';
+import { findWidget } from '@/features/widgets/api/items/read';
+import { removeWidget } from '@/features/widgets/api/items/remove';
 import { createUndo, type Undo } from '@/features/widgets/editor/undo/undo';
 
 let undo: Undo;

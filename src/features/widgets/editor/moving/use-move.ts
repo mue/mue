@@ -4,24 +4,21 @@ import { getSetting } from '@/lib/settings';
 import { zoomOf } from '@/utils/page/zoom-of';
 
 import {
-  columnIndex,
   keepOnScreen,
   positionOf,
   SCREEN_MARGIN,
+  type Rect,
+  type Size,
+} from '@/features/widgets/api/geometry/anchors';
+import {
+  columnIndex,
   snapLines,
   snapRect,
   type Guide,
-  type Rect,
-  type Size,
-} from '@/features/widgets/api/geometry';
-import {
-  COLUMNS,
-  columnOf,
-  inColumn,
-  moveToColumn,
-  placeAll,
-  useShownWidgets,
-} from '@/features/widgets/api/items';
+} from '@/features/widgets/api/geometry/snapping';
+import { moveToColumn, placeAll } from '@/features/widgets/api/items/change';
+import { COLUMNS, columnOf, inColumn } from '@/features/widgets/api/items/read';
+import { useShownWidgets } from '@/features/widgets/api/items/use-items';
 import { isPair } from '@/features/widgets/api/pairs';
 import { measureWidget, screenSize, widgetElement } from '@/features/widgets/editor/measure';
 import { leavePair } from '@/features/widgets/editor/moving/leave-pair';

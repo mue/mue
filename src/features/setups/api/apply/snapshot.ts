@@ -2,7 +2,7 @@ import type { Settings } from '@/lib/settings';
 import { schema } from '@/lib/settings/schema';
 
 import { pick, pickLook } from '@/features/setups/api/apply/look';
-import { isShown } from '@/features/widgets/api/items';
+import { isShown } from '@/features/widgets/api/items/read';
 import {
   isPrimary,
   PRIMARY_TYPES,

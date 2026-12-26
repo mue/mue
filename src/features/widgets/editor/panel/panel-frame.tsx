@@ -16,7 +16,8 @@ import { navigate } from 'wouter/use-hash-location';
 import { HeaderSlot } from '@/components/settings/header';
 import { useT } from '@/lib/i18n';
 
-import { panelTop, SCREEN_MARGIN, type PanelSpot } from '@/features/widgets/api/geometry';
+import { SCREEN_MARGIN } from '@/features/widgets/api/geometry/anchors';
+import { panelTop, type PanelSpot } from '@/features/widgets/api/geometry/panel';
 import { screenSize } from '@/features/widgets/editor/measure';
 import { UndoButtons } from '@/features/widgets/editor/undo/undo-buttons';
 import { isTyping } from '@/features/widgets/editor/undo/use-undo';

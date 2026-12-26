@@ -14,13 +14,10 @@ import { setupState } from '@/features/setups/api/apply/state';
 import { setupDefinitions } from '@/features/setups/api/read/definitions';
 import presets from '@/features/setups/api/read/fixtures/presets.json';
 import { setupFromPreset, setupOf } from '@/features/setups/api/read/preset';
-import {
-  addWidget,
-  duplicateWidget,
-  findWidget,
-  isShown,
-  placeAll,
-} from '@/features/widgets/api/items';
+import { addWidget } from '@/features/widgets/api/items/add';
+import { placeAll } from '@/features/widgets/api/items/change';
+import { duplicateWidget } from '@/features/widgets/api/items/duplicate';
+import { findWidget, isShown } from '@/features/widgets/api/items/read';
 
 const state = () => settingsStore.getState();
 

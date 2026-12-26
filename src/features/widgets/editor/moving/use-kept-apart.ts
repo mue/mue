@@ -3,14 +3,10 @@ import { useLayoutEffect, useMemo, useState } from 'react';
 import { settingsStore, useSetting } from '@/lib/settings';
 import { zoomOf } from '@/utils/page/zoom-of';
 
-import {
-  fitsTogether,
-  keepApart,
-  middleY,
-  type Pinned,
-  type Rect,
-} from '@/features/widgets/api/geometry';
-import { columnOf, isShownAsButton, useShownWidgets } from '@/features/widgets/api/items';
+import { middleY, type Rect } from '@/features/widgets/api/geometry/anchors';
+import { fitsTogether, keepApart, type Pinned } from '@/features/widgets/api/geometry/overlap';
+import { columnOf, isShownAsButton } from '@/features/widgets/api/items/read';
+import { useShownWidgets } from '@/features/widgets/api/items/use-items';
 import { staysPinned } from '@/features/widgets/components/frame/stack';
 import { screenSize, widgetElement } from '@/features/widgets/editor/measure';
 import { isButton } from '@/features/widgets/registry/registry';

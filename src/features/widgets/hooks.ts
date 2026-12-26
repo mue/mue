@@ -3,13 +3,10 @@ import { undoToast } from '@/lib/undo-toast';
 
 import { addRecipe } from '@/features/custom/api/packs';
 import { postEvent } from '@/features/stats/api/stats';
-import {
-  addVariant,
-  addWidget,
-  duplicateWidget,
-  findWidget,
-  removeWidget,
-} from '@/features/widgets/api/items';
+import { addVariant, addWidget } from '@/features/widgets/api/items/add';
+import { duplicateWidget } from '@/features/widgets/api/items/duplicate';
+import { findWidget } from '@/features/widgets/api/items/read';
+import { removeWidget } from '@/features/widgets/api/items/remove';
 import { findSpace } from '@/features/widgets/editor/moving/push';
 import { WIDGETS } from '@/features/widgets/registry/registry';
 import { useWidgetNames, type WidgetChoice } from '@/features/widgets/registry/widget-types';

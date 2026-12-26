@@ -1,7 +1,7 @@
 import { getSetting, setSetting } from '@/lib/settings';
 
-import { positionOf } from '@/features/widgets/api/geometry';
-import { inColumn } from '@/features/widgets/api/items';
+import { positionOf } from '@/features/widgets/api/geometry/anchors';
+import { inColumn } from '@/features/widgets/api/items/read';
 import { pairOf, splitPair } from '@/features/widgets/api/pairs';
 import { measureWidget, screenSize } from '@/features/widgets/editor/measure';
 

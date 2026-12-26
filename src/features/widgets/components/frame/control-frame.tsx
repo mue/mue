@@ -4,7 +4,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
-import { placementStyle } from '@/features/widgets/api/geometry';
+import { placementStyle } from '@/features/widgets/api/geometry/anchors';
 import { dragOffset } from '@/features/widgets/components/frame/drag-offset';
 import type { ControlId } from '@/features/widgets/settings';
 

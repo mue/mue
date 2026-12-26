@@ -4,7 +4,7 @@ import type { StoredValues } from '@/lib/storage/backend';
 import { upgradeLinks } from '@/features/quicklinks/api/links/upgrade-links';
 import type { QuickLink } from '@/features/quicklinks/api/types';
 import { REFRESH_TARGETS } from '@/features/refresh/settings';
-import { buttonSize, freeSlot, placeInRow } from '@/features/widgets/api/geometry';
+import { buttonSize, freeSlot, placeInRow } from '@/features/widgets/api/geometry/buttons';
 import { widgetSettings, type Position, type WidgetItem } from '@/features/widgets/settings';
 
 export type Navbar = {

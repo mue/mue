@@ -8,17 +8,10 @@ import { Button } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
 import { zoomOf } from '@/utils/page/zoom-of';
 
-import { positionOf } from '@/features/widgets/api/geometry';
-import {
-  COLUMNS,
-  columnOf,
-  inColumn,
-  isSide,
-  moveToColumn,
-  updateWidget,
-  useShownAsButton,
-  useShownWidgets,
-} from '@/features/widgets/api/items';
+import { positionOf } from '@/features/widgets/api/geometry/anchors';
+import { moveToColumn, updateWidget } from '@/features/widgets/api/items/change';
+import { COLUMNS, columnOf, inColumn, isSide } from '@/features/widgets/api/items/read';
+import { useShownAsButton, useShownWidgets } from '@/features/widgets/api/items/use-items';
 import { isPair, pairOf } from '@/features/widgets/api/pairs';
 import { measureWidget, screenSize, widgetElement } from '@/features/widgets/editor/measure';
 import { leavePair } from '@/features/widgets/editor/moving/leave-pair';

@@ -8,7 +8,7 @@ import { navigate } from 'wouter/use-hash-location';
 import { linkStyle } from '@/components/classes';
 import { useT } from '@/lib/i18n';
 
-import { useShownWidgets } from '@/features/widgets/api/items';
+import { useShownWidgets } from '@/features/widgets/api/items/use-items';
 import { editorPath } from '@/features/widgets/editor/route';
 import type { GalleryEntry } from '@/features/widgets/gallery/entries/entries';
 

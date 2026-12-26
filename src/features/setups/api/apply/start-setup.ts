@@ -18,7 +18,7 @@ import {
   type SetupBackup,
 } from '@/features/setups/api/apply/snapshot';
 import { readBackup, restoreBackup } from '@/features/setups/api/read/preset';
-import { isShown } from '@/features/widgets/api/items';
+import { isShown } from '@/features/widgets/api/items/read';
 
 const isSetup = ({ type }: MarketplaceItem) => type === 'settings';
 

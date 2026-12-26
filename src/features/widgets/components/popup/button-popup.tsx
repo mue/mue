@@ -21,7 +21,7 @@ import { useT } from '@/lib/i18n';
 import { useSetting, useWidgetScope } from '@/lib/settings';
 import { uiStore } from '@/lib/ui';
 
-import { PILL_ROOM } from '@/features/widgets/api/geometry';
+import { PILL_ROOM } from '@/features/widgets/api/geometry/buttons';
 import { useScopedLook, usePageLook } from '@/features/widgets/components/frame/use-widget-look';
 import { useGlassButton } from '@/features/widgets/components/popup/button-widget';
 import { Reveal } from '@/features/widgets/components/popup/reveal';

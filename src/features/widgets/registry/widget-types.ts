@@ -8,7 +8,7 @@ import { settingsStore, useSetting, type Settings } from '@/lib/settings';
 import { isRecipePack, recipeName } from '@/features/custom/api/packs';
 import { packId, packName, useLibrary } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
-import { useShownWidgets } from '@/features/widgets/api/items';
+import { useShownWidgets } from '@/features/widgets/api/items/use-items';
 import { WIDGET_CATEGORIES, type Definition } from '@/features/widgets/registry/define-widget';
 import { WIDGET_TYPES, WIDGETS, type WidgetType } from '@/features/widgets/registry/registry';
 import type { WidgetItem } from '@/features/widgets/settings';

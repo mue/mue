@@ -10,7 +10,7 @@ import {
 import type { StoredValues } from '@/lib/storage/backend';
 import { resetStorage } from '@/lib/storage/persisted';
 
-import { ANCHOR_NAMES } from '@/features/widgets/api/geometry';
+import { ANCHOR_NAMES } from '@/features/widgets/api/geometry/anchors';
 import type { WidgetItem } from '@/features/widgets/settings';
 
 const older = schema.widgets.items.filter(({ id }) => id !== 'quoteInfo');

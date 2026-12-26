@@ -1,4 +1,5 @@
-import { buttonSize, edgesOf } from '@/features/widgets/api/geometry';
+import { edgesOf } from '@/features/widgets/api/geometry/anchors';
+import { buttonSize } from '@/features/widgets/api/geometry/buttons';
 import type { Position } from '@/features/widgets/settings';
 
 function within(edge: 'start' | 'middle' | 'end', offset: number, room: number) {

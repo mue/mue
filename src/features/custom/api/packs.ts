@@ -3,7 +3,8 @@ import { getSetting, setSetting } from '@/lib/settings';
 import { markAdded } from '@/features/custom/state';
 import { getLibrary, packId, packName, type Library } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
-import { createCopy, stagger } from '@/features/widgets/api/items';
+import { stagger } from '@/features/widgets/api/items/add';
+import { createCopy } from '@/features/widgets/api/items/create';
 import { WIDGETS } from '@/features/widgets/registry/registry';
 import type { WidgetItem } from '@/features/widgets/settings';
 

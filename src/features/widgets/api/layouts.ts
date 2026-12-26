@@ -1,8 +1,8 @@
 import { getSetting, resetSetting, schema, setSetting, settingsStore } from '@/lib/settings';
 
 import { followersOf } from '@/features/quote/api/links';
-import { placeInRow } from '@/features/widgets/api/geometry';
-import { columnOf, isPinnedButton, isSide } from '@/features/widgets/api/items';
+import { placeInRow } from '@/features/widgets/api/geometry/buttons';
+import { columnOf, isPinnedButton, isSide } from '@/features/widgets/api/items/read';
 import { isPair, pairGroup, pairOf, pairUp } from '@/features/widgets/api/pairs';
 import { isButton, isZoomable, PRIMARY_TYPES, WIDGETS } from '@/features/widgets/registry/registry';
 import type { Column, Position, PrimaryType, WidgetItem } from '@/features/widgets/settings';

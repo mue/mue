@@ -12,7 +12,7 @@ import {
   withAuthor,
 } from '@/features/quote/api/quote-loader';
 import { quoteSlot, quoteState } from '@/features/quote/state';
-import { addWidget } from '@/features/widgets/api/items';
+import { addWidget } from '@/features/widgets/api/items/add';
 
 const wikidata = vi.hoisted(() => ({ fetchAuthorFromWikidata: vi.fn() }));
 

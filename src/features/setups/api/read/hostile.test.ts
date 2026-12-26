@@ -8,7 +8,7 @@ import { getLibrary, updateLibrary } from '@/features/marketplace/library';
 import { selectQuote } from '@/features/quote/api/quote-loader';
 import { startSetup } from '@/features/setups/api/apply/start-setup';
 import { setupDefinitions } from '@/features/setups/api/read/definitions';
-import { findWidget, isShown } from '@/features/widgets/api/items';
+import { findWidget, isShown } from '@/features/widgets/api/items/read';
 import type { WidgetType } from '@/features/widgets/registry/registry';
 
 const read = (widgets: unknown[]) => readSetup({ v: 1, widgets }, setupDefinitions).setup;

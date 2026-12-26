@@ -23,7 +23,7 @@ import { followedQuote } from '@/features/quote/api/links';
 import { copyQuote, currentQuote, toggleFavouriteQuote } from '@/features/quote/api/quote-actions';
 import { quoteSlot, quoteState } from '@/features/quote/state';
 import { postEvent } from '@/features/stats/api/stats';
-import { isShown } from '@/features/widgets/api/items';
+import { isShown } from '@/features/widgets/api/items/read';
 import { widgetElement } from '@/features/widgets/editor/measure';
 import { editorPath } from '@/features/widgets/editor/route';
 import type { WidgetType } from '@/features/widgets/settings';

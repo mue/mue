@@ -1,0 +1,173 @@
+import { overlaps } from '@/features/widgets/api/geometry/overlap';
+import { type Anchor, type Position } from '@/features/widgets/settings';
+
+export type Rect = { x: number; y: number; width: number; height: number };
+
+export type Size = { width: number; height: number };
+
+type Edge = 'start' | 'middle' | 'end';
+
+export const SCREEN_MARGIN = 16;
+
+const FACTOR = { start: 0, middle: 0.5, end: 1 } as const;
+
+export const ANCHORS: Record<Anchor, [Edge, Edge]> = {
+  'top-left': ['start', 'start'],
+  top: ['middle', 'start'],
+  'top-right': ['end', 'start'],
+  left: ['start', 'middle'],
+  center: ['middle', 'middle'],
+  right: ['end', 'middle'],
+  'bottom-left': ['start', 'end'],
+  bottom: ['middle', 'end'],
+  'bottom-right': ['end', 'end'],
+};
+
+export const ANCHOR_NAMES = Object.keys(ANCHORS) as Anchor[];
+
+export const edgesOf = (anchor: Anchor) => ANCHORS[anchor];
+
+export const clamp = (value: number, min: number, max: number) =>
+  Math.max(min, Math.min(max, value));
+
+export const middleX = (rect: Rect) => rect.x + rect.width / 2;
+
+export const middleY = (rect: Rect) => rect.y + rect.height / 2;
+
+export function nearestAnchor(rect: Rect, screen: Size): Anchor {
+  const third = (value: number, length: number): Edge => {
+    return value < length / 3 ? 'start' : value > (length * 2) / 3 ? 'end' : 'middle';
+  };
+
+  const x = third(middleX(rect), screen.width);
+  const y = third(middleY(rect), screen.height);
+
+  return ANCHOR_NAMES.find((name) => ANCHORS[name][0] === x && ANCHORS[name][1] === y)!;
+}
+
+function offset(edge: Edge, start: number, length: number, total: number) {
+  if (edge === 'end') {
+    return Math.round(total - start - length);
+  }
+
+  return Math.round(start + length * FACTOR[edge] - total * FACTOR[edge]);
+}
+
+export function positionOf(
+  rect: Rect,
+  screen: Size,
+  anchor: Anchor = nearestAnchor(rect, screen),
+): Position {
+  const [x, y] = ANCHORS[anchor];
+
+  return {
+    anchor,
+    x: offset(x, rect.x, rect.width, screen.width),
+    y: offset(y, rect.y, rect.height, screen.height),
+  };
+}
+
+export function pinTo(anchor: Anchor, size: Size, screen: Size, obstacles: Rect[]): Position {
+  const [horizontal, vertical] = ANCHORS[anchor];
+  const { width, height } = size;
+
+  const x = horizontal === 'middle' ? 0 : SCREEN_MARGIN;
+
+  if (vertical === 'middle') {
+    return { anchor, x, y: 0 };
+  }
+
+  const left = {
+    start: x,
+    middle: (screen.width - width) / 2,
+    end: screen.width - width - x,
+  }[horizontal];
+
+  const topAt = (y: number) => (vertical === 'start' ? y : screen.height - height - y);
+  const fromEdge = (rect: Rect) => {
+    return vertical === 'start' ? rect.y + rect.height : screen.height - rect.y;
+  };
+
+  const y = obstacles
+    .toSorted((a, b) => fromEdge(a) - fromEdge(b))
+    .reduce((current, rect) => {
+      return overlaps({ x: left, y: topAt(current), width, height }, rect)
+        ? Math.round(fromEdge(rect)) + SCREEN_MARGIN
+        : current;
+    }, SCREEN_MARGIN);
+
+  return { anchor, x, y: y + height > screen.height - SCREEN_MARGIN ? SCREEN_MARGIN : y };
+}
+
+export function roomFor(position: Position | null, columns: number, screen: Size): Size {
+  if (!position) {
+    return {
+      width: screen.width / columns - SCREEN_MARGIN * 2,
+      height: screen.height - SCREEN_MARGIN * 2,
+    };
+  }
+
+  const [horizontal, vertical] = ANCHORS[position.anchor];
+
+  const room = (edge: Edge, value: number, total: number) => {
+    return Math.max(total / 2, total - (edge === 'middle' ? Math.abs(value) * 2 : value));
+  };
+
+  return {
+    width: room(horizontal, position.x, screen.width),
+    height: room(vertical, position.y, screen.height),
+  };
+}
+
+export function placementStyle({ anchor, x, y }: Position) {
+  const [horizontal, vertical] = ANCHORS[anchor];
+
+  const inset = (edge: Edge, value: number, start: string, end: string) => {
+    return edge === 'end'
+      ? { [end]: value }
+      : { [start]: edge === 'middle' ? `calc(50% + ${value}px)` : value };
+  };
+
+  return {
+    ...inset(horizontal, x, 'left', 'right'),
+    ...inset(vertical, y, 'top', 'bottom'),
+    '--shift-x': horizontal === 'middle' ? '-50%' : '0px',
+    '--shift-y': vertical === 'middle' ? '-50%' : '0px',
+  };
+}
+
+export function moveBy(position: Position, x: number, y: number): Position {
+  const [horizontal, vertical] = ANCHORS[position.anchor];
+
+  return {
+    ...position,
+    x: position.x + (horizontal === 'end' ? -x : x),
+    y: position.y + (vertical === 'end' ? -y : y),
+  };
+}
+
+export function keepOnScreen(rect: Rect, screen: Size): Rect {
+  return {
+    ...rect,
+    x: clamp(rect.x, 0, Math.max(0, screen.width - rect.width)),
+    y: clamp(rect.y, 0, Math.max(0, screen.height - rect.height)),
+  };
+}
+
+export function pinnedPoint(rect: Rect, anchor: Anchor) {
+  const [x, y] = ANCHORS[anchor];
+
+  return { x: rect.x + rect.width * FACTOR[x], y: rect.y + rect.height * FACTOR[y] };
+}
+
+type Point = { x: number; y: number };
+
+export function scaleRatio(pinned: Point, start: Point, pointer: Point) {
+  const x = start.x - pinned.x;
+  const y = start.y - pinned.y;
+  const length = x * x + y * y;
+
+  return length
+    ? Math.max(0, ((pointer.x - pinned.x) * x + (pointer.y - pinned.y) * y) / length)
+    : 1;
+}

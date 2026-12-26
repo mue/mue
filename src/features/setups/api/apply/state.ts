@@ -5,7 +5,7 @@ import type { Settings } from '@/lib/settings';
 import { followedQuote } from '@/features/quote/api/links';
 import { pickLook } from '@/features/setups/api/apply/look';
 import { numberQuotes } from '@/features/setups/api/read/quote-info';
-import { columnOf, inColumn, isShown, isSide } from '@/features/widgets/api/items';
+import { columnOf, inColumn, isShown, isSide } from '@/features/widgets/api/items/read';
 import type { WidgetItem } from '@/features/widgets/settings';
 
 const placeOf = (item: WidgetItem): Place => {

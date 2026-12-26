@@ -21,7 +21,7 @@ import { useVideoPaused } from '@/features/background/media/use-video-paused';
 import { shownBackground } from '@/features/background/state';
 import { KeyHint } from '@/features/keybinds/key-hint';
 import { shiftForBrowserMenu } from '@/features/widgets/api/browser-menu';
-import { findWidget } from '@/features/widgets/api/items';
+import { findWidget } from '@/features/widgets/api/items/read';
 import { AddMenu } from '@/features/widgets/components/menus/add-menu';
 import {
   menuContent,

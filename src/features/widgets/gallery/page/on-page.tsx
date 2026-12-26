@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { EmptyState } from '@/components/ui/empty-state';
 import { useT } from '@/lib/i18n';
 
-import { useShownWidgets } from '@/features/widgets/api/items';
+import { useShownWidgets } from '@/features/widgets/api/items/use-items';
 import { isPair } from '@/features/widgets/api/pairs';
 import { WidgetIcon } from '@/features/widgets/components/card/widget-icon';
 import { WIDGET_CATEGORIES } from '@/features/widgets/registry/define-widget';

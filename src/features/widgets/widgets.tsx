@@ -8,7 +8,8 @@ import { setPlacing, uiStore } from '@/lib/ui';
 
 import { useDeepLink } from '@/app/router';
 import { useMaximised } from '@/features/maximise/use-maximised';
-import { columnOf, inColumn, useShownWidgets } from '@/features/widgets/api/items';
+import { columnOf, inColumn } from '@/features/widgets/api/items/read';
+import { useShownWidgets } from '@/features/widgets/api/items/use-items';
 import { usePageLook } from '@/features/widgets/components/frame/use-widget-look';
 import { WidgetBoundary } from '@/features/widgets/components/frame/widget-boundary';
 import { WidgetFrame } from '@/features/widgets/components/frame/widget-frame';

@@ -12,8 +12,9 @@ import { useSetting } from '@/lib/settings';
 import { countDialog } from '@/lib/ui';
 
 import { comboText } from '@/features/keybinds/keys';
-import { panelTop, placePanel, SCREEN_MARGIN, type Rect } from '@/features/widgets/api/geometry';
-import { useShownWidgets } from '@/features/widgets/api/items';
+import { SCREEN_MARGIN, type Rect } from '@/features/widgets/api/geometry/anchors';
+import { panelTop, placePanel } from '@/features/widgets/api/geometry/panel';
+import { useShownWidgets } from '@/features/widgets/api/items/use-items';
 import { screenSize, useWidgetRects } from '@/features/widgets/editor/measure';
 import { isButton } from '@/features/widgets/registry/registry';
 

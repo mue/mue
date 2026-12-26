@@ -9,7 +9,7 @@ import { useT } from '@/lib/i18n';
 import { setSetupDialog, uiStore } from '@/lib/ui';
 
 import { shiftForBrowserMenu } from '@/features/widgets/api/browser-menu';
-import { findWidget } from '@/features/widgets/api/items';
+import { findWidget } from '@/features/widgets/api/items/read';
 import {
   menuContent,
   menuEntry,

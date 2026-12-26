@@ -18,29 +18,28 @@ import { zoomOf } from '@/utils/page/zoom-of';
 import {
   edgesOf,
   moveBy,
-  overlaps,
-  placePanel,
   pinnedPoint,
   scaleRatio,
   SCREEN_MARGIN,
-  snapEdges,
-  snapLines,
-  type Guide,
-  type PanelSpot,
-} from '@/features/widgets/api/geometry';
+} from '@/features/widgets/api/geometry/anchors';
+import { overlaps } from '@/features/widgets/api/geometry/overlap';
+import { placePanel, type PanelSpot } from '@/features/widgets/api/geometry/panel';
+import { snapEdges, snapLines, type Guide } from '@/features/widgets/api/geometry/snapping';
+import {
+  moveToColumn,
+  placeAll,
+  setWidgetZoom,
+  updateWidget,
+} from '@/features/widgets/api/items/change';
 import {
   anchorOf,
   COLUMNS,
   columnOf,
   inColumn,
   isSide,
-  moveToColumn,
-  placeAll,
-  setWidgetZoom,
-  updateWidget,
-  useShownWidgets,
   widgetZoom,
-} from '@/features/widgets/api/items';
+} from '@/features/widgets/api/items/read';
+import { useShownWidgets } from '@/features/widgets/api/items/use-items';
 import { isPair } from '@/features/widgets/api/pairs';
 import { PageMenu } from '@/features/widgets/components/menus/page-menu';
 import {

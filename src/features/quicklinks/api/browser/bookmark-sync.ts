@@ -8,7 +8,7 @@ import { BookmarkService } from '@/features/quicklinks/api/browser/bookmark-serv
 import { matchBookmarks } from '@/features/quicklinks/api/browser/match-bookmarks';
 import { readQuicklinks, writeQuicklinks } from '@/features/quicklinks/api/links/quicklinks-utils';
 import { bookmarkState } from '@/features/quicklinks/state';
-import { isShown } from '@/features/widgets/api/items';
+import { isShown } from '@/features/widgets/api/items/read';
 
 const SETTLE = 500;
 

@@ -7,8 +7,10 @@ import { useSetting, WidgetScope } from '@/lib/settings';
 import { uiStore } from '@/lib/ui';
 
 import { keepsBrowserMenu } from '@/features/widgets/api/browser-menu';
-import { besideButtons, clearOfEdges, placementStyle } from '@/features/widgets/api/geometry';
-import { columnOf, isSide, usePinnedButtons, useShownAsButton } from '@/features/widgets/api/items';
+import { placementStyle } from '@/features/widgets/api/geometry/anchors';
+import { besideButtons, clearOfEdges } from '@/features/widgets/api/geometry/buttons';
+import { columnOf, isSide } from '@/features/widgets/api/items/read';
+import { usePinnedButtons, useShownAsButton } from '@/features/widgets/api/items/use-items';
 import { dragOffset } from '@/features/widgets/components/frame/drag-offset';
 import { stackOrder, staysPinned } from '@/features/widgets/components/frame/stack';
 import { useWidgetLook } from '@/features/widgets/components/frame/use-widget-look';

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { roomForPill } from '@/features/widgets/api/geometry';
+import { roomForPill } from '@/features/widgets/api/geometry/buttons';
 import { screenSize } from '@/features/widgets/editor/measure';
 
 const PLENTY = { above: true, below: true };

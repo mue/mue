@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import type { Rect } from '@/features/widgets/api/geometry';
+import { type Rect } from '@/features/widgets/api/geometry/anchors';
 
 export type Rects = Record<string, Rect & { empty: boolean }>;
 

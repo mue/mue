@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
 import { useWidgetScope } from '@/lib/settings';
 
-import { duplicateWidget } from '@/features/widgets/api/items';
+import { duplicateWidget } from '@/features/widgets/api/items/duplicate';
 import { editorPath } from '@/features/widgets/editor/route';
 import { useWidgetActions } from '@/features/widgets/hooks';
 import { useWidgetNames } from '@/features/widgets/registry/widget-types';

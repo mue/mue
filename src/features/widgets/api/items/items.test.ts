@@ -3,17 +3,11 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { getSetting, setSetting, settingsStore } from '@/lib/settings';
 import { resetStorage } from '@/lib/storage/persisted';
 
-import {
-  addWidget,
-  duplicateWidget,
-  findWidget,
-  inColumn,
-  isShown,
-  moveToColumn,
-  placeAll,
-  removeWidget,
-  updateWidget,
-} from '@/features/widgets/api/items';
+import { addWidget } from '@/features/widgets/api/items/add';
+import { moveToColumn, placeAll, updateWidget } from '@/features/widgets/api/items/change';
+import { duplicateWidget } from '@/features/widgets/api/items/duplicate';
+import { findWidget, inColumn, isShown } from '@/features/widgets/api/items/read';
+import { removeWidget } from '@/features/widgets/api/items/remove';
 
 beforeEach(() => resetStorage());
 

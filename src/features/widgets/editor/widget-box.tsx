@@ -3,8 +3,9 @@ import type { KeyboardEvent, PointerEvent } from 'react';
 
 import { useT } from '@/lib/i18n';
 
-import { edgesOf, type Rect } from '@/features/widgets/api/geometry';
-import { anchorOf, useShownAsButton } from '@/features/widgets/api/items';
+import { edgesOf, type Rect } from '@/features/widgets/api/geometry/anchors';
+import { anchorOf } from '@/features/widgets/api/items/read';
+import { useShownAsButton } from '@/features/widgets/api/items/use-items';
 import { WidgetMenu } from '@/features/widgets/components/menus/widget-menu';
 import { WIDGETS } from '@/features/widgets/registry/registry';
 import type { WidgetItem } from '@/features/widgets/settings';

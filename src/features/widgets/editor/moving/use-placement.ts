@@ -1,7 +1,7 @@
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
-import { columnOf, isSide } from '@/features/widgets/api/items';
+import { columnOf, isSide } from '@/features/widgets/api/items/read';
 import { pairOf } from '@/features/widgets/api/pairs';
 import { ANCHOR_KEYS } from '@/features/widgets/editor/panel/anchor-keys';
 import { useWidgetNames } from '@/features/widgets/registry/widget-types';

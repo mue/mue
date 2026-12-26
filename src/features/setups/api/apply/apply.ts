@@ -13,7 +13,8 @@ import { keysOf, same, type Added } from '@/features/setups/api/apply/snapshot';
 import { cleanSetup, completeSettings, typeOf } from '@/features/setups/api/read/clean';
 import { linkInfo } from '@/features/setups/api/read/quote-info';
 import { keepOnScreen } from '@/features/setups/api/read/reachable';
-import { createCopy, isShown } from '@/features/widgets/api/items';
+import { createCopy } from '@/features/widgets/api/items/create';
+import { isShown } from '@/features/widgets/api/items/read';
 import { isPrimary, WIDGETS, type WidgetType } from '@/features/widgets/registry/registry';
 import type { WidgetItem } from '@/features/widgets/settings';
 

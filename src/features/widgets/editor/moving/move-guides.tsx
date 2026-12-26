@@ -1,4 +1,4 @@
-import type { Guide } from '@/features/widgets/api/geometry';
+import { type Guide } from '@/features/widgets/api/geometry/snapping';
 import type { Slot } from '@/features/widgets/editor/moving/use-move';
 
 type Props = { guides: Guide[]; slot?: Slot | null };

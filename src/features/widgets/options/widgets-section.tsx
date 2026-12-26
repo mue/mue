@@ -9,7 +9,7 @@ import { PageTabs } from '@/components/ui/page-tabs';
 import { useT } from '@/lib/i18n';
 
 import type { SectionProps } from '@/features/settings/settings';
-import { useShownWidgets } from '@/features/widgets/api/items';
+import { useShownWidgets } from '@/features/widgets/api/items/use-items';
 import { editorPath } from '@/features/widgets/editor/route';
 import { Gallery } from '@/features/widgets/gallery/gallery';
 import { LayoutIdeas } from '@/features/widgets/gallery/looks/layout-ideas';

@@ -9,7 +9,7 @@ import {
   getBackgroundCount,
 } from '@/features/background/api/own-photos/custom-background-db';
 import { importSettings } from '@/features/settings/api/files/import';
-import { isShown } from '@/features/widgets/api/items';
+import { isShown } from '@/features/widgets/api/items/read';
 
 const toasts = vi.hoisted(() => [] as { message: string; undo: () => void }[]);
 

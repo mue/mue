@@ -6,7 +6,8 @@ import type {
   ImportedWidget,
   Values,
 } from '@/features/settings/api/files/extensions/shared';
-import { createCopy, isSide } from '@/features/widgets/api/items';
+import { createCopy } from '@/features/widgets/api/items/create';
+import { isSide } from '@/features/widgets/api/items/read';
 import { groupSettings } from '@/features/widgets/group/group-widget';
 import { isPrimary } from '@/features/widgets/registry/registry';
 import type { Anchor, Position, WidgetItem } from '@/features/widgets/settings';

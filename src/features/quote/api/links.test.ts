@@ -4,14 +4,11 @@ import { getSetting, setSetting, settingsStore } from '@/lib/settings';
 import { resetStorage } from '@/lib/storage/persisted';
 
 import { followedQuote, followersOf } from '@/features/quote/api/links';
-import {
-  addWidget,
-  duplicateWidget,
-  findWidget,
-  isShown,
-  removeWidget,
-  updateWidget,
-} from '@/features/widgets/api/items';
+import { addWidget } from '@/features/widgets/api/items/add';
+import { updateWidget } from '@/features/widgets/api/items/change';
+import { duplicateWidget } from '@/features/widgets/api/items/duplicate';
+import { findWidget, isShown } from '@/features/widgets/api/items/read';
+import { removeWidget } from '@/features/widgets/api/items/remove';
 import { pairOf } from '@/features/widgets/api/pairs';
 import { widgetUndo } from '@/features/widgets/editor/undo/undo';
 

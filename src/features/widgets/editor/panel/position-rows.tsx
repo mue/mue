@@ -5,8 +5,8 @@ import { cn } from 'cn';
 import { Row, SwitchRow } from '@/components/settings/row';
 import { useT } from '@/lib/i18n';
 
-import { ANCHOR_NAMES, pinTo } from '@/features/widgets/api/geometry';
-import { placeAll } from '@/features/widgets/api/items';
+import { ANCHOR_NAMES, pinTo } from '@/features/widgets/api/geometry/anchors';
+import { placeAll } from '@/features/widgets/api/items/change';
 import { measureWidget, screenSize } from '@/features/widgets/editor/measure';
 import { leavePair } from '@/features/widgets/editor/moving/leave-pair';
 import { measureBodies, settle } from '@/features/widgets/editor/moving/push';

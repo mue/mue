@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 import { getSetting, setSetting } from '@/lib/settings';
 
-import { addWidget } from '@/features/widgets/api/items';
+import { addWidget } from '@/features/widgets/api/items/add';
 import { checkEmbed, isPublicSite } from '@/features/widgets/embed/embed-check';
 
 const BBC = 'https://www.bbc.co.uk/';

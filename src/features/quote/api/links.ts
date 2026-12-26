@@ -1,7 +1,7 @@
 import type { Settings } from '@/lib/settings';
 import { readScoped } from '@/lib/settings';
 
-import { isShown } from '@/features/widgets/api/items';
+import { isShown } from '@/features/widgets/api/items/read';
 import type { WidgetItem } from '@/features/widgets/settings';
 
 const shownOf = (state: Settings, type: WidgetItem['type']) => {

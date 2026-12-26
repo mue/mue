@@ -27,7 +27,7 @@ import { pickLook } from '@/features/setups/api/apply/look';
 import { membersOf } from '@/features/setups/api/describe';
 import { completeSettings, typeOf } from '@/features/setups/api/read/clean';
 import { backdropOf, coloursOf } from '@/features/setups/components/setup-preview';
-import { placementStyle } from '@/features/widgets/api/geometry';
+import { placementStyle } from '@/features/widgets/api/geometry/anchors';
 import { boxPadding, pageVars, widgetVars } from '@/features/widgets/appearance';
 import { dragOffset } from '@/features/widgets/components/frame/drag-offset';
 import { screenSize } from '@/features/widgets/editor/measure';

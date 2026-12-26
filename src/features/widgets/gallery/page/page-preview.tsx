@@ -2,7 +2,7 @@ import { Tooltip } from '@mue/ui/tooltip';
 import { useLayoutEffect, useRef, useState } from 'react';
 
 import { PhotoStage } from '@/features/background/components/preview/photo-stage';
-import { useShownWidgets } from '@/features/widgets/api/items';
+import { useShownWidgets } from '@/features/widgets/api/items/use-items';
 import { screenSize, useWidgetRects } from '@/features/widgets/editor/measure';
 import { copyOfPage } from '@/features/widgets/gallery/page/page-copy';
 import { useWidgetNames } from '@/features/widgets/registry/widget-types';

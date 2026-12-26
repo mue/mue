@@ -1,13 +1,9 @@
 import { getSetting, settingsStore } from '@/lib/settings';
 
-import {
-  nearestClear,
-  positionOf,
-  pushAway,
-  type Pushed,
-  type Rect,
-} from '@/features/widgets/api/geometry';
-import { findWidget, isShown, placeAll } from '@/features/widgets/api/items';
+import { positionOf, type Rect } from '@/features/widgets/api/geometry/anchors';
+import { nearestClear, pushAway, type Pushed } from '@/features/widgets/api/geometry/overlap';
+import { placeAll } from '@/features/widgets/api/items/change';
+import { findWidget, isShown } from '@/features/widgets/api/items/read';
 import { isPair, pairOf, siblingIn } from '@/features/widgets/api/pairs';
 import { measureWidget, screenSize, widgetElement } from '@/features/widgets/editor/measure';
 import { widgetUndo } from '@/features/widgets/editor/undo/undo';

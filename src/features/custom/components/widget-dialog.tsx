@@ -26,7 +26,7 @@ import { removePacks } from '@/features/marketplace/api/install/uninstall';
 import { getLibrary, packId, packName, replacePack } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { Facts } from '@/features/setups/components/facts';
-import { removeWidget } from '@/features/widgets/api/items';
+import { removeWidget } from '@/features/widgets/api/items/remove';
 import { findSpace } from '@/features/widgets/editor/moving/push';
 import { editorPath } from '@/features/widgets/editor/route';
 import { widgetUndo } from '@/features/widgets/editor/undo/undo';
