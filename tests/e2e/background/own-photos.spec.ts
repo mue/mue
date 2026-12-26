@@ -9,7 +9,10 @@ const SOURCE = '#/settings/background/source';
 const own = { ...ready, backgroundType: 'custom' };
 
 const GIF = Buffer.concat([
-  Buffer.from('R0lGODlhAQABAPAAAP8AAP///yH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==', 'base64'),
+  Buffer.from(
+    'R0lGODlhAQABAPAAAP8AAP///yH5BAEAAAAALAAAAAABAAEAAAICRAEAIfkEAQAAAAAsAAAAAAEAAQAAAgJEAQA7',
+    'base64',
+  ),
   Buffer.alloc(3 * 1024 * 1024),
 ]);
 

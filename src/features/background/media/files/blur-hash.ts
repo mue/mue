@@ -1,15 +1,12 @@
 import { decode } from 'blurhash';
 
+import { canvasOf } from '@/utils/files/canvas';
+
 const SIZE = 32;
 
 export function generateBlurHashDataUrl(blurHash: string) {
   try {
-    const canvas = document.createElement('canvas');
-
-    canvas.width = SIZE;
-    canvas.height = SIZE;
-
-    const context = canvas.getContext('2d')!;
+    const { canvas, context } = canvasOf({ width: SIZE, height: SIZE });
     const imageData = context.createImageData(SIZE, SIZE);
 
     imageData.data.set(decode(blurHash, SIZE, SIZE));

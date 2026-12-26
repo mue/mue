@@ -6,8 +6,7 @@ import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Button } from '@/components/ui/button';
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
-
-import { formatBytes } from '@/features/background/media/files/image-metadata';
+import { formatBytes } from '@/utils/format/format-bytes';
 
 const NEARLY_FULL = 0.8;
 
