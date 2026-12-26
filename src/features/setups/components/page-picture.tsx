@@ -21,7 +21,7 @@ import { recipeOf } from '@/features/custom/api/recipe';
 import { SampleWidget } from '@/features/custom/components/sample-widget';
 import { packId, packName } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
-import { loadGoogleFont } from '@/features/settings/api/look/load';
+import { fontStack, loadFont } from '@/features/settings/api/look/fonts';
 import { shadeOf } from '@/features/settings/api/theme/theme';
 import { pickLook } from '@/features/setups/api/apply/look';
 import { membersOf } from '@/features/setups/api/describe';
@@ -52,7 +52,7 @@ function usePictureFont(family?: string) {
 
   useEffect(() => {
     if (family && !offline) {
-      loadGoogleFont(family, `widgetfont-${family}`);
+      loadFont(family);
     }
   }, [family, offline]);
 }
@@ -72,7 +72,7 @@ type PieceProps = {
 
 const fontRule = (font: Font | undefined, selector: string) => {
   return font?.family
-    ? `${selector} { font-family: '${font.family}', 'Lexend Deca', sans-serif !important; font-weight: ${font.weight || 'inherit'}; }`
+    ? `${selector} { font-family: ${fontStack(font.family)} !important; font-weight: ${font.weight || 'inherit'}; }`
     : '';
 };
 

@@ -1,6 +1,7 @@
 import { navigate } from 'wouter/use-hash-location';
 
 import { ColourPicker } from '@/components/settings/controls/colour-picker';
+import { Segmented } from '@/components/settings/controls/segmented';
 import { Slider } from '@/components/settings/controls/slider';
 import { Tiles } from '@/components/settings/controls/tiles';
 import { Group } from '@/components/settings/group';
@@ -11,6 +12,7 @@ import { FontRow } from '@/components/settings/widget-appearance';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
+import { FONT_SOURCES } from '@/features/settings/api/look/fonts';
 import { readableOn } from '@/features/settings/api/theme/contrast';
 import { ORANGE } from '@/features/settings/api/theme/theme';
 import { useThemeName } from '@/features/settings/api/theme/use-theme-name';
@@ -31,6 +33,7 @@ export function AppearanceOptions() {
   const colour = t('common.appearance.color.title');
   const style = t('settings.appearance.style.title');
   const shadow = t('settings.appearance.accessibility.text_shadow.title');
+  const fontSource = t('settings.appearance.font_source.title');
   const size = t('settings.appearance.accessibility.widgets_size');
   const toast = t('settings.appearance.accessibility.toast_duration');
 
@@ -124,6 +127,17 @@ export function AppearanceOptions() {
       <Group title={t('settings.appearance.fonts')}>
         <FontRow font="app.widgetFont" title={t('settings.appearance.widget_font.title')} />
         <FontRow font="app.settingsFont" title={t('settings.appearance.settings_font.title')} />
+
+        <Row title={fontSource} description={t('settings.appearance.font_source.description')}>
+          <Segmented
+            name="app.fontSource"
+            label={fontSource}
+            options={FONT_SOURCES.map((value) => ({
+              value,
+              label: t(`settings.appearance.font_source.options.${value}`),
+            }))}
+          />
+        </Row>
       </Group>
 
       <Group title={t('settings.appearance.accessibility.title')}>

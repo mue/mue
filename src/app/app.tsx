@@ -11,17 +11,16 @@ import { Toaster } from '@/app/toaster';
 import Background from '@/features/background/background';
 import { startKeybinds } from '@/features/keybinds/listen';
 import { startBookmarkSync } from '@/features/quicklinks/api/browser/bookmark-sync';
-import {
-  applySettings,
-  followDeviceTheme,
-  loadSettings,
-  widgetStylesChanged,
-} from '@/features/settings/api/look/load';
+import { applyLook, followDeviceTheme } from '@/features/settings/api/look/apply-look';
+import { greetConsole } from '@/features/settings/api/look/greet-console';
+import { widgetStylesChanged } from '@/features/settings/api/look/widget-styles';
 import { tabLoad } from '@/features/stats/api/stats';
 import { Widgets } from '@/features/widgets/widgets';
 
 function useAppSetup() {
-  useLayoutEffect(() => loadSettings(), []);
+  useLayoutEffect(() => applyLook(), []);
+
+  useEffect(() => greetConsole(), []);
 
   useEffect(() => startFrameNavigation(), []);
 
@@ -44,7 +43,7 @@ function useAppSetup() {
         state.widgets !== previous.widgets ||
         widgetStylesChanged(state, previous)
       ) {
-        applySettings(state);
+        applyLook(state);
       }
     });
 

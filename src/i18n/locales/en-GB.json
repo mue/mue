@@ -291,6 +291,16 @@
         "title": "Text colour"
       },
       "font": {
+        "device": {
+          "note": "On this device",
+          "options": {
+            "cursive": "Handwriting",
+            "monospace": "Monospace",
+            "serif": "Serif",
+            "system-ui": "System",
+            "ui-rounded": "Rounded"
+          }
+        },
         "family": "Typeface",
         "style": {
           "italic": "Italic",
@@ -1113,6 +1123,14 @@
         "widgets_size": "Size of all widgets"
       },
       "cards": "Widget background",
+      "font_source": {
+        "description": "They see your IP address and the name of the font. Bunny Fonts says it keeps no logs. Fonts on this device are never downloaded.",
+        "options": {
+          "bunny": "Bunny Fonts",
+          "google": "Google Fonts"
+        },
+        "title": "Download fonts from"
+      },
       "fonts": "Fonts",
       "settings_font": {
         "title": "Settings"
