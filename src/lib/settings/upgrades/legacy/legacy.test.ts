@@ -72,6 +72,16 @@ describe('legacySettings', () => {
     });
   });
 
+  it('brings a chosen search engine across, but not the one everybody started with', () => {
+    expect(legacySettings({ searchEngine: 'ecosia' }).search).toEqual({ engine: 'ecosia' });
+    expect(legacySettings({ searchEngine: 'duckduckgo' }).search).toBeUndefined();
+
+    expect(
+      legacySettings({ searchEngine: 'custom', customSearchEngine: 'https://find.example/all' })
+        .search,
+    ).toEqual({ engine: 'custom', customUrl: 'https://find.example/all?q=%s' });
+  });
+
   it('upgrades version 1 quick links', () => {
     const settings = legacySettings({ quicklinks: '[{"name":"A","url":"a.com","key":"1"}]' });
 

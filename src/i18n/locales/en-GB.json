@@ -884,6 +884,7 @@
       "no_group": "None",
       "pin": "Pin",
       "save": "Save",
+      "upload_error": "Choose an image under 2 MB",
       "url": "Address",
       "url_error": "Enter an address",
       "url_placeholder": "example.com"
@@ -973,6 +974,17 @@
       "button": "Search button",
       "engine": "Searches use the engine chosen in your browser's settings. Chrome's rules don't let new tab pages use a different one.",
       "engine_why": "Why?",
+      "engines": {
+        "address": {
+          "description": "Put %s where the search goes, or leave it out to add it at the end",
+          "error": "Enter a full address that starts with https:// or http://",
+          "title": "Search address"
+        },
+        "browser": "Your browser's",
+        "custom": "Custom",
+        "default": "Automatic (Google)",
+        "title": "Search engine"
+      },
       "focus": "Focus on tab open",
       "open_new": "Open in new tab",
       "placeholder": "Text in the box",

@@ -1,7 +1,10 @@
 import { browser } from 'wxt/browser';
 
-function searchGoogle(text: string, newTab: boolean) {
-  const address = `https://www.google.com/search?q=${encodeURIComponent(text)}`;
+import { getSetting } from '@/lib/settings';
+
+import { addressWith, chosenAddress, GOOGLE } from '@/features/search/engines';
+
+function open(address: string, newTab: boolean) {
   const tab = newTab ? window.open(address, '_blank') : null;
 
   if (tab) {
@@ -11,13 +14,24 @@ function searchGoogle(text: string, newTab: boolean) {
   }
 }
 
+export const browserCanSearch = () => Boolean(browser?.search?.query);
+
 export function search(text: string, newTab = false) {
-  if (!browser?.search?.query) {
-    return searchGoogle(text, newTab);
+  const chosen =
+    import.meta.env.BROWSER === 'chrome'
+      ? null
+      : chosenAddress(getSetting('search.engine'), getSetting('search.customUrl'), text);
+
+  if (chosen) {
+    return open(chosen, newTab);
+  }
+
+  if (!browserCanSearch()) {
+    return open(addressWith(GOOGLE, text), newTab);
   }
 
   browser.search.query({ text, disposition: newTab ? 'NEW_TAB' : 'CURRENT_TAB' }).catch((error) => {
     console.error('Search API error:', error);
-    searchGoogle(text, newTab);
+    open(addressWith(GOOGLE, text), newTab);
   });
 }

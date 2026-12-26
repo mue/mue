@@ -67,6 +67,19 @@ function withFormer(type: FormerType, choices: WidgetDefinition['choices'] = {})
   };
 }
 
+const without = <T>(values: Record<string, T>, keys: string[]) => {
+  return Object.fromEntries(Object.entries(values).filter(([key]) => !keys.includes(key)));
+};
+
+const search = definitionOf('search');
+const searchEngine = ['engine', 'customUrl'];
+
+const searchDefinition: WidgetDefinition = {
+  ...search,
+  defaults: without(search.defaults, searchEngine),
+  sharing: without(search.sharing, searchEngine),
+};
+
 const dateFormats = ['DMY', 'MDY', 'YMD'];
 
 const { photo } = schema.widgets.controls;
@@ -82,6 +95,7 @@ export const setupDefinitions: Definitions = {
       type: ['basic', 'standard', 'expanded', 'compact', 'sentence', 'custom'],
     }),
     quicklinks: withFormer('quicklinks'),
+    search: searchDefinition,
     quote: quoteDefinition,
     quoteInfo: quoteInfoDefinition,
     custom: customDefinition,
