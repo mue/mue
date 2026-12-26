@@ -3,6 +3,7 @@ import type { CustomQuote } from '@/features/quote/settings';
 const BULLET = /^\s*(?:[-*•]|\d{1,3}[.)])\s+/;
 const AUTHOR_LINE = /^\s*[—–~]\s*(\S.*)$/;
 const COLUMNS = /^([^\t]+)\t+([^\t]*)$/;
+const COMMA = /^"((?:[^"]|"")+)"\s*,\s*"?([^"]*)"?$/;
 const AFTER_DASH = /^(.*(?:\s|["”’»']))[-–—~]\s*([^-–—~]+)$/;
 const QUOTED = /^["“„«](.*)["”“»]$/;
 const MOST_NAME_WORDS = 6;
@@ -24,6 +25,12 @@ const withoutMarks = (text: string) => {
 
 function quoteIn(line: string): CustomQuote {
   const text = line.replace(BULLET, '').trim();
+  const comma = COMMA.exec(text);
+
+  if (comma) {
+    return { quote: comma[1]!.replaceAll('""', '"').trim(), author: comma[2]!.trim() };
+  }
+
   const [, quote, author] = COLUMNS.exec(text) ?? AFTER_DASH.exec(text) ?? [];
   const name = author?.trim() ?? '';
 

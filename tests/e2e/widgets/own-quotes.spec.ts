@@ -141,12 +141,12 @@ test('says who an author is, and lets people choose someone else or nobody', asy
     .toEqual([{ quote: 'Be kind', author: 'Ada Hill', person: 'Q2' }]);
 
   await page.getByRole('button', { name: 'Who is Ada Hill?' }).click();
-  await page.getByRole('menuitemradio', { name: /Just a name/ }).click();
-  await expect(row.first()).toContainText('Just a name');
+  await page.getByRole('menuitemradio', { name: /Other/ }).click();
+  await expect(row.first()).toContainText('No details');
 
   await authors(page).first().fill('Mum');
   await expect.poll(() => asked).toContain('Q9');
-  await expect(row.first()).toContainText('Just a name');
+  await expect(row.first()).toContainText('No details');
   await expect(row.first()).not.toContainText('city');
 });
 

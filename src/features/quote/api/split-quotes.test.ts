@@ -11,6 +11,8 @@ it.each([
   ['3. Be kind', quote('Be kind')],
   ['• Be kind – Ada', quote('Be kind', 'Ada')],
   ['Be kind\tAda', quote('Be kind', 'Ada')],
+  ['"Be kind, always", "Ada"', quote('Be kind, always', 'Ada')],
+  ['Be kind, be brave, be you', quote('Be kind, be brave, be you')],
   ['Well-known words', quote('Well-known words')],
   ['Try again - it works.', quote('Try again - it works.')],
   ['Be kind - and be brave', quote('Be kind - and be brave')],

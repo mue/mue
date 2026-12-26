@@ -151,9 +151,7 @@ export function AuthorCell({ quote, label, onChange, onEnter }: Props) {
     }
 
     return (
-      found?.occupation ??
-      found?.description ??
-      (found ? '' : t('quote.settings.person.none.title'))
+      found?.occupation ?? found?.description ?? (found ? '' : t('quote.settings.person.unknown'))
     );
   };
 

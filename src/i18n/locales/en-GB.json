@@ -931,13 +931,14 @@
         "failed": "Couldn’t look them up",
         "looking": "Looking them up…",
         "none": {
-          "description": "No photo, and nothing is looked up",
-          "title": "Just a name"
+          "description": "Just show the name, without a photo",
+          "title": "Other"
         },
         "of": "Who is {name}?",
-        "title": "Who is this?"
+        "title": "Who is this?",
+        "unknown": "No details"
       },
-      "placeholder": "Type a quote, or paste a list",
+      "placeholder": "Type a quote, or paste several, one on each line",
       "quote_count_one": "{count} quote",
       "quote_count_other": "{count} quotes",
       "removed": "Quote removed",
