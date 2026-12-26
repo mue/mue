@@ -1,6 +1,6 @@
 import { Command } from 'cmdk';
 import { cn } from 'cn';
-import { ChevronDownIcon } from 'lucide-react';
+import { ChevronDownIcon, SearchIcon } from 'lucide-react';
 import { Popover } from 'radix-ui';
 import type { ComponentProps, ReactNode } from 'react';
 
@@ -79,12 +79,16 @@ export function Combobox({
           className={cn(menuContent, 'w-(--radix-popover-trigger-width) min-w-[240px]')}
         >
           <Command label={label} shouldFilter={false} defaultValue={selected}>
-            <Command.Input
-              value={query}
-              onValueChange={onQueryChange}
-              placeholder={search}
-              className="box-border h-10 w-full border-0 border-b border-solid border-border bg-transparent px-3.5 text-[14px] text-foreground outline-none [font-family:inherit] placeholder:text-muted-foreground!"
-            />
+            <div className="flex items-center gap-2 border-0 border-b border-solid border-border px-3.5">
+              <SearchIcon aria-hidden className="shrink-0 text-[15px] text-muted-foreground" />
+
+              <Command.Input
+                value={query}
+                onValueChange={onQueryChange}
+                placeholder={search}
+                className="h-10 min-w-0 flex-1 border-0 bg-transparent p-0 text-[14px] text-foreground outline-none [font-family:inherit] placeholder:text-muted-foreground!"
+              />
+            </div>
 
             <Command.List className={menuList}>{children}</Command.List>
           </Command>
