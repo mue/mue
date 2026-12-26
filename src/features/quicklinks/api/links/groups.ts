@@ -1,7 +1,7 @@
 import { getSetting, setSetting, settingsStore } from '@/lib/settings';
 
-import type { QuickLinkGroup } from '@/features/quicklinks/api/links/groups-utils';
 import { readQuicklinks, writeQuicklinks } from '@/features/quicklinks/api/links/quicklinks-utils';
+import type { QuickLinkGroup } from '@/features/quicklinks/api/types';
 
 type Scope = string | null;
 
