@@ -48,6 +48,48 @@ test('refreshes an out of date tab and carries on', async ({ page }) => {
   await expect(page.getByRole('toolbar', { name: 'Edit layout' })).toBeVisible();
 });
 
+test('opens the dialog that was asked for after refreshing', async ({ page }) => {
+  let gone = true;
+
+  await page.route('**/assets/setup-dialogs-*.js', (route) => {
+    if (!gone) {
+      return route.continue();
+    }
+
+    gone = false;
+    return route.fulfill({ status: 404, body: '' });
+  });
+
+  await openWith(page, ready);
+  await page.locator('[data-page]').click({ button: 'right', position: { x: 300, y: 200 } });
+
+  const refreshed = page.waitForEvent('load');
+
+  await page.getByRole('menuitem', { name: 'Share my setup' }).click();
+  await refreshed;
+
+  const link = page.getByRole('textbox', { name: 'Link' });
+
+  await expect(link).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(link).toBeHidden();
+
+  await page.reload();
+  await expect(page.locator('[data-page]')).toBeVisible();
+  await expect(link).toBeHidden();
+});
+
+test('loads the share dialog once settings are open', async ({ page }) => {
+  const loaded = page.waitForResponse('**/assets/setup-dialogs-*.js');
+
+  await openWith(page, ready, '#/settings/general');
+  await loaded;
+  await expect(page.getByRole('textbox', { name: 'Link' })).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Share', exact: true }).click();
+  await expect(page.getByRole('textbox', { name: 'Link' })).toBeVisible();
+});
+
 test('shows the error instead of refreshing for ever', async ({ page }) => {
   let loads = 0;
 

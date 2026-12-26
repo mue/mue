@@ -5,7 +5,7 @@ import { createRoot } from 'react-dom/client';
 import { ErrorBoundary } from 'react-error-boundary';
 
 import { initI18n } from '@/lib/i18n';
-import { isReloading, reloadWhenOutdated } from '@/lib/loading/reload-after-update';
+import { isReloading, reloadWhenOutdated, reopenDialogs } from '@/lib/loading/reload-after-update';
 import { queryClient } from '@/lib/query';
 import { initSettings } from '@/lib/settings/init';
 import { startSync } from '@/lib/settings/sync/start-sync';
@@ -27,6 +27,7 @@ const root = createRoot(document.getElementById('root')!);
     await initSettings();
     await startSync();
     await initI18n();
+    reopenDialogs();
 
     root.render(
       <ErrorBoundary
