@@ -126,7 +126,7 @@ test('changes the icon of the tab without a refresh', async ({ page }) => {
 
   await icons.getByRole('radio', { name: 'Custom' }).check();
   await row.getByRole('textbox', { name: 'Emoji' }).fill('🦊');
-  await expect(icon).toHaveAttribute('href', /^data:image\/png/);
+  await expect(icon).toHaveAttribute('href', /^data:image\/svg\+xml,.*%F0%9F%A6%8A/);
   await row.getByRole('button', { name: 'Reset Picture or emoji' }).click();
   await expect(icon).toHaveAttribute('href', new RegExp(`${before.split('/').at(-1)}$`));
 

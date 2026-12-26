@@ -66,6 +66,33 @@ test('keeps settings in extension storage and syncs them when asked', async () =
   await expect(page.locator('.greeting')).toContainText('From elsewhere');
 });
 
+test('says why Chrome has no choice of search engine', async () => {
+  const page = await context.newPage();
+
+  await page.goto(url);
+  await expect(page.getByLabel('Your name')).toBeVisible();
+
+  await page.evaluate(async () => {
+    await chrome.storage.local.set({
+      'state:app': { showWelcome: false },
+      'settings:search': { enabled: true },
+    });
+  });
+
+  await page.goto(`${url}#/settings/widgets/search`);
+  await page.reload();
+
+  const notice = page.getByRole('note');
+
+  await expect(notice).toContainText("your browser's settings");
+  await expect(notice.getByRole('link', { name: 'Why?' })).toHaveAttribute(
+    'href',
+    /developer\.chrome\.com/,
+  );
+
+  await expect(page.getByRole('combobox', { name: 'Search engine' })).toHaveCount(0);
+});
+
 test('keeps long notes when syncing, and says what is too big to sync', async () => {
   const long = 'A <long> "note" with 日本語. '.repeat(400);
   const page = await context.newPage();

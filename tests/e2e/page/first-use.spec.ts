@@ -117,18 +117,6 @@ test('says where a widget went after adding it, and opens its options', async ({
   await expect(page).toHaveURL(/#\/edit\/date/);
 });
 
-test('says which engine search uses, with a link to the reason', async ({ page }) => {
-  await openWith(page, { ...ready, searchBar: 'true' }, '#/settings/widgets/search');
-
-  const notice = page.getByRole('note');
-
-  await expect(notice).toContainText("your browser's settings");
-  await expect(notice.getByRole('link', { name: 'Why?' })).toHaveAttribute(
-    'href',
-    /developer\.chrome\.com/,
-  );
-});
-
 test('makes every widget bigger at once', async ({ page }) => {
   await openWith(page, customQuote, '#/settings/appearance');
 
