@@ -13,7 +13,7 @@ import defaultPacks from '@/config/default-packs.json';
 import { fetchJSON } from '@/lib/query';
 
 import { fetchMarketplaceItem } from '@/features/marketplace/api/item';
-import type { ShelfEntry } from '@/features/marketplace/hooks/use-newest-widgets';
+import type { NewestWidget } from '@/features/marketplace/hooks/use-newest-widgets';
 import { fetchFeed } from '@/features/news/api/feeds';
 import { NEWS_SOURCES } from '@/features/news/sources';
 import { fetchForecast, fetchWeather } from '@/features/weather/api/weather';
@@ -62,10 +62,10 @@ it.each(['photo_packs', 'quote_packs'])('suggests %s', async (category) => {
 });
 
 it('lists widgets and when each item last changed', async () => {
-  const shelf = await fetchJSON<ShelfEntry[]>(`${MARKETPLACE_DATA_URL}/shelf/widgets.json`);
+  const newest = await fetchJSON<NewestWidget[]>(`${MARKETPLACE_DATA_URL}/shelf/widgets.json`);
   const versions = await fetchJSON<Record<string, string>>(VERSIONS_URL);
 
-  expect(shelf.filter(({ item }) => item?.id && item.name).length).toBeGreaterThan(0);
+  expect(newest.filter(({ item }) => item?.id && item.name).length).toBeGreaterThan(0);
   expect(Object.values(versions).length).toBeGreaterThan(0);
   expect(Object.values(versions).filter((date) => Number.isNaN(Date.parse(date)))).toEqual([]);
 });

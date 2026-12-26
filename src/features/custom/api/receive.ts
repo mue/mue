@@ -15,9 +15,9 @@ import {
   withFreeId,
 } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
-import { cleanWidgets } from '@/features/setups/api/read/clean';
-import { setupDefinitions } from '@/features/setups/api/format/definitions';
 import { feedsIn, sitesIn } from '@/features/setups/api/describe/sites';
+import { setupDefinitions } from '@/features/setups/api/format/definitions';
+import { cleanWidgets } from '@/features/setups/api/read/clean';
 
 const FIELDS = [
   '$schema',

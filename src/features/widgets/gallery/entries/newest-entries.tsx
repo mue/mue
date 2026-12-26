@@ -7,12 +7,15 @@ import { addRecipe } from '@/features/custom/api/packs';
 import { contactsOf } from '@/features/custom/api/receive';
 import { recipeOf } from '@/features/custom/api/recipe';
 import { install } from '@/features/marketplace/api/install/install';
-import { useShelf, type ShelfEntry } from '@/features/marketplace/hooks/use-newest-widgets';
+import {
+  useNewestWidgets,
+  type NewestWidget,
+} from '@/features/marketplace/hooks/use-newest-widgets';
 import { getLibrary, packId, packName } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import type { QuickLink } from '@/features/quicklinks/api/types';
-import { cleanWidgets, completeSettings, typeOf } from '@/features/setups/api/read/clean';
 import { setupDefinitions } from '@/features/setups/api/format/definitions';
+import { cleanWidgets, completeSettings, typeOf } from '@/features/setups/api/read/clean';
 import { postEvent } from '@/features/stats/api/stats';
 import { widgetUndo } from '@/features/widgets/editor/undo/undo';
 import type { GalleryEntry } from '@/features/widgets/gallery/entries/entries';
@@ -57,7 +60,7 @@ function quietly(settings: Record<string, unknown>) {
     : settings;
 }
 
-function entryFor({ item, gallery, sample }: ShelfEntry): GalleryEntry[] {
+function entryFor({ item, gallery, sample }: NewestWidget): GalleryEntry[] {
   const name = packName(item);
   const recipe = recipeOf(item);
 
@@ -95,8 +98,8 @@ function entryFor({ item, gallery, sample }: ShelfEntry): GalleryEntry[] {
     : [];
 }
 
-export function useShelfEntries() {
-  const { entries, loading } = useShelf();
+export function useNewestEntries() {
+  const { entries, loading } = useNewestWidgets();
   const shown = useDeferredValue(entries);
 
   return { entries: shown.flatMap(entryFor), loading: loading || shown !== entries };
