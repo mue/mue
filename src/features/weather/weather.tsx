@@ -5,7 +5,7 @@ import { ArrowDownIcon, ArrowUpIcon } from 'lucide-react';
 import { useNumberLocale } from '@/hooks/use-number-locale';
 import { useLanguage, useT } from '@/lib/i18n';
 import { useSetting, useZoom } from '@/lib/settings';
-import { formatNumber } from '@/utils/format-number';
+import { formatNumber } from '@/utils/format/format-number';
 
 import {
   convertTemperature,

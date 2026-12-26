@@ -2,7 +2,7 @@ import { backgroundSettings, photoInfoSettings } from '@/features/background/set
 import { keybindSettings } from '@/features/keybinds/settings';
 import { appSettings } from '@/features/settings/app-settings';
 import { statsSettings } from '@/features/stats/settings';
-import { widgetSections } from '@/features/widgets/definitions';
+import { widgetSections } from '@/features/widgets/registry/registry';
 import { widgetSettings } from '@/features/widgets/settings';
 
 export const schema = {

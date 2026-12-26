@@ -13,7 +13,7 @@ import {
   updateWidget,
 } from '@/features/widgets/api/items';
 import { pairOf } from '@/features/widgets/api/pairs';
-import { widgetUndo } from '@/features/widgets/editor/undo';
+import { widgetUndo } from '@/features/widgets/editor/undo/undo';
 
 const state = () => settingsStore.getState();
 const items = () => getSetting('widgets.items');

@@ -10,13 +10,13 @@ import { Modals } from '@/app/modals';
 import { Toaster } from '@/app/toaster';
 import Background from '@/features/background/background';
 import { startKeybinds } from '@/features/keybinds/listen';
-import { startBookmarkSync } from '@/features/quicklinks/api/bookmark-sync';
+import { startBookmarkSync } from '@/features/quicklinks/api/browser/bookmark-sync';
 import {
   applySettings,
   followDeviceTheme,
   loadSettings,
   widgetStylesChanged,
-} from '@/features/settings/api/load';
+} from '@/features/settings/api/look/load';
 import { tabLoad } from '@/features/stats/api/stats';
 import { Widgets } from '@/features/widgets/widgets';
 
@@ -33,7 +33,7 @@ function useAppSetup() {
 
   useEffect(() => {
     if (getAppState().defaultPacksPending) {
-      void import('@/features/marketplace/api/install-default-packs').then((module) => {
+      void import('@/features/marketplace/api/install/install-default-packs').then((module) => {
         return module.installDefaultPacks();
       });
     }

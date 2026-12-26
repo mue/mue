@@ -10,8 +10,8 @@ import { Switch } from '@/components/ui/switch';
 import { useT } from '@/lib/i18n';
 import { useSetting, useSettingActions, useWidgetScope } from '@/lib/settings';
 
-import { BookmarkService } from '@/features/quicklinks/api/bookmark-service';
-import { syncBookmarks } from '@/features/quicklinks/api/bookmark-sync';
+import { BookmarkService } from '@/features/quicklinks/api/browser/bookmark-service';
+import { syncBookmarks } from '@/features/quicklinks/api/browser/bookmark-sync';
 
 function SyncSection() {
   const t = useT();

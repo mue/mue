@@ -6,27 +6,29 @@ import { setSetting } from '@/lib/settings';
 import { resetStorage } from '@/lib/storage/persisted';
 import { requestNewBackground, setVideoPaused, uiStore } from '@/lib/ui';
 
-import type { CustomBackground } from '@/features/background/api/custom-background-db';
+import type { CustomBackground } from '@/features/background/api/own-photos/custom-background-db';
 import Background from '@/features/background/background';
-import { prepareImage } from '@/features/background/media/transition';
+import { prepareImage } from '@/features/background/media/look/transition';
 import { SourceTiles } from '@/features/background/options/sections/source-tiles';
 import { backgroundState, shownBackground } from '@/features/background/state';
-import { install } from '@/features/marketplace/api/install';
-import { uninstall } from '@/features/marketplace/api/uninstall';
+import { install } from '@/features/marketplace/api/install/install';
+import { uninstall } from '@/features/marketplace/api/install/uninstall';
 
 const custom = vi.hoisted(() => ({ list: [] as CustomBackground[] }));
 
-vi.mock('@/features/background/api/custom-background-db', () => ({
+vi.mock('@/features/background/api/own-photos/custom-background-db', () => ({
   getAllBackgrounds: () => Promise.resolve(custom.list),
   getBackground: (id: number) => Promise.resolve(custom.list.find((item) => item.id === id)),
 }));
 
-vi.mock('@/features/background/media/avif-support', () => ({
+vi.mock('@/features/background/media/files/avif-support', () => ({
   supportsAVIF: () => Promise.resolve(false),
 }));
 
-vi.mock('@/features/background/media/transition', () => ({ prepareImage: vi.fn() }));
-vi.mock('@/features/background/components/photo-information', () => ({ default: () => null }));
+vi.mock('@/features/background/media/look/transition', () => ({ prepareImage: vi.fn() }));
+vi.mock('@/features/background/components/photo-info/photo-information', () => ({
+  default: () => null,
+}));
 
 const prepare = vi.mocked(prepareImage);
 

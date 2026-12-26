@@ -6,7 +6,7 @@ type Tree = { [key: string]: string | Tree };
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const localesDir = join(root, 'src/i18n/locales');
-const percentagesFile = join(root, 'src/i18n/translation-percentages.json');
+const languagesFile = join(root, 'src/i18n/languages.json');
 const BASE = 'en-GB';
 const ENGLISH_VARIANTS = ['en-US'];
 
@@ -98,9 +98,13 @@ for (const file of readdirSync(localesDir).filter((name) => name.endsWith('.json
     : Math.round((keys(pruned).length / baseKeys.length) * 1000) / 10;
 }
 
+const languages: { value: string; name: string }[] = JSON.parse(
+  readFileSync(languagesFile, 'utf8'),
+);
+
 write(
-  percentagesFile,
-  Object.fromEntries(Object.entries(percentages).sort(([a], [b]) => a.localeCompare(b))),
+  languagesFile,
+  languages.map((language) => ({ ...language, percent: percentages[language.value] ?? 0 })),
 );
 
 const source = ['src', 'scripts']

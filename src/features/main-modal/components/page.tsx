@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
 
-import { prefersLessMotion } from '@/utils/less-motion';
+import { prefersLessMotion } from '@/utils/page/less-motion';
 
 type Props = { path?: string | null; className?: string; children: ReactNode };
 

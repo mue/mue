@@ -8,9 +8,9 @@ import { Row } from '@/components/settings/row';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
-import { ColourSettings } from '@/features/background/options/colour';
-import { CustomSettings } from '@/features/background/options/custom';
+import { ColourSettings } from '@/features/background/options/colour/colour';
 import { HiddenPhotos } from '@/features/background/options/hidden-photos';
+import { CustomSettings } from '@/features/background/options/own-photos/own-photos';
 import { PhotoSettings } from '@/features/background/options/photo-settings';
 import { BackgroundPreview } from '@/features/background/options/sections/background-preview';
 import {
@@ -24,9 +24,9 @@ import { PhotoMatch } from '@/features/background/options/sections/photo-match';
 import { SourceSection } from '@/features/background/options/sections/source-section';
 import { SourceTiles } from '@/features/background/options/sections/source-tiles';
 import { TextureSettings } from '@/features/background/options/sections/texture-settings';
-import { uninstallWithUndo } from '@/features/marketplace/api/uninstall';
-import { PackIcons } from '@/features/marketplace/components/pack-icons';
-import { PackSettings } from '@/features/marketplace/components/pack-settings';
+import { uninstallWithUndo } from '@/features/marketplace/api/install/uninstall';
+import { PackIcons } from '@/features/marketplace/components/packs/pack-icons';
+import { PackSettings } from '@/features/marketplace/components/packs/pack-settings';
 import {
   isPackEnabled,
   packId,

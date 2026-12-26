@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 
-import { prefersLessMotion } from '@/utils/less-motion';
-import { zoomOf } from '@/utils/zoom-of';
+import { prefersLessMotion } from '@/utils/page/less-motion';
+import { zoomOf } from '@/utils/page/zoom-of';
 
 type Row = { element: HTMLElement; top: number };
 type Snapshot = { rows: Map<string, Row>; height: number };

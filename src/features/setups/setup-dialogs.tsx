@@ -8,7 +8,7 @@ import { closeSetupDialog as close, uiStore } from '@/lib/ui';
 import { FindDialog } from '@/features/custom/components/find-dialog';
 import { ProblemsDialog } from '@/features/custom/components/problems-dialog';
 import { WidgetPackDialog } from '@/features/custom/components/widget-pack-dialog';
-import { PackDialog } from '@/features/marketplace/components/pack-dialog';
+import { PackDialog } from '@/features/marketplace/components/packs/pack-dialog';
 import { AddDialog } from '@/features/setups/components/add-dialog';
 import { LinkDialog, readLink } from '@/features/setups/components/link-dialog';
 import { ShareDialog } from '@/features/setups/components/share-dialog';

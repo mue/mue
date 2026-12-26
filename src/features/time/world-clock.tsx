@@ -1,12 +1,12 @@
 import { useAlignedNow } from '@/hooks/use-zoned-now';
 import { useLanguage, useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
-import { dayName } from '@/utils/units';
+import { dayName } from '@/utils/format/units';
 
 import { cityName, cityTime, differenceText } from '@/features/time/cities';
 import { SteadyDigits } from '@/features/time/components/steady-digits';
 import { clockParts, clockText, type ClockSettings } from '@/features/time/format';
-import { WidgetCard } from '@/features/widgets/components/widget-card';
+import { WidgetCard } from '@/features/widgets/components/card/widget-card';
 
 type Props = { settings: ClockSettings; zoom: number };
 

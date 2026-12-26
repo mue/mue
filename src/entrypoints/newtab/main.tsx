@@ -5,15 +5,16 @@ import { createRoot } from 'react-dom/client';
 import { ErrorBoundary } from 'react-error-boundary';
 
 import { initI18n } from '@/lib/i18n';
-import { isReloading, reloadWhenOutdated } from '@/lib/outdated';
+import { isReloading, reloadWhenOutdated } from '@/lib/loading/reload-after-update';
 import { queryClient } from '@/lib/query';
 import { initSettings } from '@/lib/settings/init';
 import { startSync } from '@/lib/settings/sync/sync';
 
 import { App } from '@/app/app';
 import { CriticalError } from '@/app/critical-error';
-import { applySettings } from '@/features/settings/api/load';
+import { applySettings } from '@/features/settings/api/look/load';
 
+import '@/styles/fonts.css';
 import '@/styles/tailwind.css';
 import '@/styles/base.css';
 

@@ -5,15 +5,15 @@ import { getSetting, setSetting, settingsStore, type Settings } from '@/lib/sett
 import { resetStorage } from '@/lib/storage/persisted';
 
 import { addRecipe } from '@/features/custom/api/packs';
-import { install } from '@/features/marketplace/api/install';
-import { removePacks, uninstall } from '@/features/marketplace/api/uninstall';
+import { install } from '@/features/marketplace/api/install/install';
+import { removePacks, uninstall } from '@/features/marketplace/api/install/uninstall';
 import { getLibrary, updateLibrary } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
-import { setupDefinitions } from '@/features/setups/api/definitions';
-import presets from '@/features/setups/api/fixtures/presets.json';
-import { setupFromPreset, setupOf } from '@/features/setups/api/preset';
-import { leaveSetup, startSetup } from '@/features/setups/api/start-setup';
-import { setupState } from '@/features/setups/api/state';
+import { leaveSetup, startSetup } from '@/features/setups/api/apply/start-setup';
+import { setupState } from '@/features/setups/api/apply/state';
+import { setupDefinitions } from '@/features/setups/api/read/definitions';
+import presets from '@/features/setups/api/read/fixtures/presets.json';
+import { setupFromPreset, setupOf } from '@/features/setups/api/read/preset';
 import {
   addWidget,
   duplicateWidget,

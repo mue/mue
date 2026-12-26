@@ -8,7 +8,7 @@ import { useStore } from 'zustand';
 import { Group } from '@/components/settings/group';
 import { useNumberLocale } from '@/hooks/use-number-locale';
 import { useLanguage, useT } from '@/lib/i18n';
-import { formatNumber } from '@/utils/format-number';
+import { formatNumber } from '@/utils/format/format-number';
 
 import { countPerPeriod, periodEdges, RANGES, type Range } from '@/features/stats/api/activity';
 import { getEvents, type StatsEvent } from '@/features/stats/api/history';

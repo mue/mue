@@ -10,10 +10,10 @@ import { Button } from '@/components/ui/button';
 import { ModalHeader } from '@/components/ui/modal-header';
 import { SmartIcon } from '@/components/ui/smart-icon';
 import { useT } from '@/lib/i18n';
-import { withProtocol } from '@/utils/with-protocol';
+import { withProtocol } from '@/utils/links/with-protocol';
 
-import { IconService } from '@/features/quicklinks/api/icon-service';
-import { suggestName } from '@/features/quicklinks/api/suggest-name';
+import { IconService } from '@/features/quicklinks/api/icons/icon-service';
+import { suggestName } from '@/features/quicklinks/api/links/suggest-name';
 
 type Editable = {
   name: string;

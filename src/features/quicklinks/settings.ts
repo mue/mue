@@ -1,5 +1,5 @@
-import type { LinkSource } from '@/features/quicklinks/api/browser-links';
-import type { QuickLinkGroup } from '@/features/quicklinks/api/groups-utils';
+import type { LinkSource } from '@/features/quicklinks/api/browser/browser-links';
+import type { QuickLinkGroup } from '@/features/quicklinks/api/links/groups-utils';
 import type { QuickLink } from '@/features/quicklinks/api/types';
 import { widgetAppearance } from '@/features/widgets/appearance';
 

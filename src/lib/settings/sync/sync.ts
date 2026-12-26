@@ -1,8 +1,6 @@
 import { browser, type Browser } from 'wxt/browser';
 
 import { read, schema, settingsStore, type Settings } from '@/lib/settings';
-import { currentItems, withCurrentPaths } from '@/lib/settings/former';
-import { withSyncedInfo } from '@/lib/settings/quote-info';
 import { documents, settingKeys, writeSetting, type Document } from '@/lib/settings/sync/documents';
 import {
   headKey,
@@ -24,10 +22,12 @@ import {
   type Seen,
   type Unsent,
 } from '@/lib/settings/sync/state';
+import { currentItems, withCurrentPaths } from '@/lib/settings/upgrades/former';
+import { withSyncedInfo } from '@/lib/settings/upgrades/quote-info';
 import { isExtension } from '@/lib/storage/backend';
 import { catchUp, flushStorage, fromOutside } from '@/lib/storage/persisted';
-import { hash } from '@/utils/hash';
-import { same, stable } from '@/utils/same';
+import { hash } from '@/utils/values/hash';
+import { same, stable } from '@/utils/values/same';
 
 const PREFIX = 'sync:';
 const PUSH_DELAY = 2000;

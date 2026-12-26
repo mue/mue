@@ -8,9 +8,9 @@ import { navigate } from 'wouter/use-hash-location';
 import { pageScroll } from '@/components/classes';
 import { HeaderSlot, TabsSlot } from '@/components/settings/header';
 import { useT } from '@/lib/i18n';
-import { lazyPage } from '@/lib/lazy-page';
-import { isReloading } from '@/lib/outdated';
-import { preloadPages } from '@/lib/preload-pages';
+import { lazyPage } from '@/lib/loading/lazy-page';
+import { preloadPages } from '@/lib/loading/preload-pages';
+import { isReloading } from '@/lib/loading/reload-after-update';
 
 import { parentPath, useDeepLink, type DeepLink } from '@/app/router';
 import { Sidebar } from '@/features/main-modal/components/sidebar';
@@ -70,7 +70,9 @@ export default function MainModal({ modalClose }: { modalClose: () => void }) {
   useEffect(() => preloadPages([Settings, Library, Discover]), []);
 
   useEffect(() => {
-    void import('@/features/marketplace/api/update-packs').then((module) => module.updateDaily());
+    void import('@/features/marketplace/api/updates/update-packs').then((module) =>
+      module.updateDaily(),
+    );
   }, []);
 
   useEffect(() => {

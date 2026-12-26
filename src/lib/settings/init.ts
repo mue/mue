@@ -1,16 +1,16 @@
 import languages from '@/i18n/languages.json';
 import { setAppState } from '@/lib/app-state';
 import { setSetting } from '@/lib/settings';
-import { updateFormer } from '@/lib/settings/former';
-import { forgetOldLegacy, upgradeLegacy } from '@/lib/settings/legacy';
-import { moveNavbar } from '@/lib/settings/navbar';
-import { separateQuoteInfo } from '@/lib/settings/quote-info';
 import { schema } from '@/lib/settings/schema';
+import { updateFormer } from '@/lib/settings/upgrades/former';
+import { forgetOldLegacy, upgradeLegacy } from '@/lib/settings/upgrades/legacy/legacy';
+import { moveNavbar } from '@/lib/settings/upgrades/navbar';
+import { separateQuoteInfo } from '@/lib/settings/upgrades/quote-info';
 import type { StoredValues } from '@/lib/storage/backend';
 import { initStorage, resetStorage } from '@/lib/storage/persisted';
 import { setPlacing } from '@/lib/ui';
 
-import { renamePacks } from '@/features/marketplace/api/renamed-packs';
+import { renamePacks } from '@/features/marketplace/api/updates/renamed-packs';
 
 const languageCodes = languages.map(({ value }) => value);
 

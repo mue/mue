@@ -4,7 +4,7 @@ import { UserIcon } from 'lucide-react';
 import { Hint } from '@/components/ui/hint';
 import { SmoothImage } from '@/components/ui/smooth-image';
 
-import { PackTile } from '@/features/marketplace/components/pack-icon';
+import { PackTile } from '@/features/marketplace/components/packs/pack-icon';
 import { findPack, useLibrary } from '@/features/marketplace/library';
 import type { QuoteData } from '@/features/quote/api/quote-loader';
 

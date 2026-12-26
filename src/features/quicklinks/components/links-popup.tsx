@@ -7,12 +7,12 @@ import { Button } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
 import { useSetting, useSettingActions, useWidgetScope } from '@/lib/settings';
 
-import { nextLink } from '@/features/quicklinks/api/next-link';
-import { useLinks } from '@/features/quicklinks/api/use-links';
+import { nextLink } from '@/features/quicklinks/api/links/next-link';
+import { useLinks } from '@/features/quicklinks/api/links/use-links';
 import { LinkList } from '@/features/quicklinks/components/link-list';
 import { postEvent } from '@/features/stats/api/stats';
-import { ButtonPopup, PopupPin } from '@/features/widgets/components/button-popup';
-import { useWidgetNames } from '@/features/widgets/widget-types';
+import { ButtonPopup, PopupPin } from '@/features/widgets/components/popup/button-popup';
+import { useWidgetNames } from '@/features/widgets/registry/widget-types';
 
 const isRtl = () => document.documentElement.dir === 'rtl';
 

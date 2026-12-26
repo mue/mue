@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 
 import { useIsSample, useSetting } from '@/lib/settings';
-import { convertTimezone } from '@/utils/date';
+import { convertTimezone } from '@/utils/format/date';
 
 export function useAlignedNow(unit: number, { whileHidden = false } = {}) {
   const still = useIsSample();

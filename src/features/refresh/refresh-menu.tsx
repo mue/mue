@@ -7,8 +7,8 @@ import { useSetting } from '@/lib/settings';
 import { requestNewBackground, requestNewQuote } from '@/lib/ui';
 
 import { backgroundState } from '@/features/background/state';
-import { MenuAction } from '@/features/widgets/components/control-menu';
-import { menuSeparator } from '@/features/widgets/components/menu-classes';
+import { MenuAction } from '@/features/widgets/components/menus/control-menu';
+import { menuSeparator } from '@/features/widgets/components/menus/menu-classes';
 
 export function RefreshMenu() {
   const t = useT();

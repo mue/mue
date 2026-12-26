@@ -9,11 +9,11 @@ import { Slider } from '@/components/settings/controls/slider';
 import { Row } from '@/components/settings/row';
 import { useT } from '@/lib/i18n';
 import { useSetting, useSettingActions } from '@/lib/settings';
-import { same } from '@/utils/same';
+import { same } from '@/utils/values/same';
 
 import { pageSurface } from '@/features/settings/surface';
 import { SURFACE_RANGES } from '@/features/widgets/appearance';
-import type { StyledSection } from '@/features/widgets/definitions';
+import type { StyledSection } from '@/features/widgets/registry/registry';
 
 type Base = 'app.surface' | `${StyledSection}.surface`;
 type Amount = keyof typeof SURFACE_RANGES;

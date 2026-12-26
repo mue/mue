@@ -8,15 +8,15 @@ import { SearchInput } from '@/components/settings/controls/search-input';
 import { Group } from '@/components/settings/group';
 import { Button } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
-import { matchesText } from '@/utils/matches-text';
-import { times } from '@/utils/times';
+import { matchesText } from '@/utils/values/matches-text';
+import { times } from '@/utils/values/times';
 
-import { NoMatches } from '@/features/marketplace/components/no-matches';
-import { WIDGET_CATEGORIES } from '@/features/widgets/define';
-import { useBuiltInEntries, type GalleryEntry } from '@/features/widgets/gallery/entries';
-import { useLibraryEntries } from '@/features/widgets/gallery/library-entries';
-import { useShelfEntries } from '@/features/widgets/gallery/shelf-entries';
-import { GalleryCard } from '@/features/widgets/gallery/widget-card';
+import { NoMatches } from '@/features/marketplace/components/states/no-matches';
+import { useBuiltInEntries, type GalleryEntry } from '@/features/widgets/gallery/entries/entries';
+import { useLibraryEntries } from '@/features/widgets/gallery/entries/library-entries';
+import { useShelfEntries } from '@/features/widgets/gallery/entries/newest-entries';
+import { GalleryCard } from '@/features/widgets/gallery/entries/widget-card';
+import { WIDGET_CATEGORIES } from '@/features/widgets/registry/define-widget';
 
 const FILTERS = ['all', ...WIDGET_CATEGORIES] as const;
 const SHOWN = 8;

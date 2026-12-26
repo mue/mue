@@ -85,7 +85,7 @@
     "dev:web": "vite",
     "build:web": "vite build",
     "build:ext": "wxt zip -b chrome && wxt zip -b firefox && wxt build -b safari",
-    "typecheck": "tsc --noEmit && tsc -p e2e --noEmit",
+    "typecheck": "tsc --noEmit && tsc -p tests/e2e --noEmit",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "test": "vitest run",

@@ -1,7 +1,7 @@
 import { getSetting, setSetting } from '@/lib/settings';
 import { requestNewQuote } from '@/lib/ui';
 
-import type { PackHandler } from '@/features/marketplace/api/types';
+import type { PackHandler } from '@/features/marketplace/api/install/types';
 import { packId } from '@/features/marketplace/library';
 import { quoteState } from '@/features/quote/state';
 

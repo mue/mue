@@ -4,8 +4,8 @@ import { ContextMenu } from 'radix-ui';
 import { useT } from '@/lib/i18n';
 
 import { useNotes } from '@/features/notes/use-notes';
-import { menuEntry, menuSeparator } from '@/features/widgets/components/menu-classes';
-import { RenameAction } from '@/features/widgets/components/rename-action';
+import { menuEntry, menuSeparator } from '@/features/widgets/components/menus/menu-classes';
+import { RenameAction } from '@/features/widgets/components/menus/rename-action';
 
 export function NotesMenu() {
   const t = useT();

@@ -10,7 +10,7 @@ import { SwitchRow } from '@/components/settings/row';
 import { Button } from '@/components/ui/button';
 import { Modal } from '@/components/ui/modal';
 import { useT } from '@/lib/i18n';
-import { saveFile } from '@/utils/save-file';
+import { saveFile } from '@/utils/files/save-file';
 
 import { clearEventLog } from '@/features/stats/api/history';
 import { statsStore } from '@/features/stats/api/store';

@@ -1,7 +1,7 @@
 import { createStore, type StoreApi } from 'zustand/vanilla';
 
 import { backend, type StoredChanges, type StoredValues } from '@/lib/storage/backend';
-import { same, stable } from '@/utils/same';
+import { same, stable } from '@/utils/values/same';
 
 type Entry = {
   reset: () => void;

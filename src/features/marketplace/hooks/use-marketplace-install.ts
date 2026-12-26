@@ -1,8 +1,8 @@
 import { setSetupDialog } from '@/lib/ui';
 
-import { install } from '@/features/marketplace/api/install';
-import { installedToast } from '@/features/marketplace/api/installed-toast';
-import { uninstallWithUndo } from '@/features/marketplace/api/uninstall';
+import { install } from '@/features/marketplace/api/install/install';
+import { installedToast } from '@/features/marketplace/api/install/installed-toast';
+import { uninstallWithUndo } from '@/features/marketplace/api/install/uninstall';
 import { findPack } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { postEvent } from '@/features/stats/api/stats';

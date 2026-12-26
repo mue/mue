@@ -6,10 +6,10 @@ import { useStore } from 'zustand';
 import { Modal } from '@/components/ui/modal';
 import { appState, getAppState, setAppState } from '@/lib/app-state';
 import { useT } from '@/lib/i18n';
-import { lazyPage } from '@/lib/lazy-page';
+import { lazyPage } from '@/lib/loading/lazy-page';
 import { requestNewBackground, setSetupDialog, uiStore } from '@/lib/ui';
-import { editingText } from '@/utils/editing-text';
-import { whenIdle } from '@/utils/when-idle';
+import { editingText } from '@/utils/page/editing-text';
+import { whenIdle } from '@/utils/page/when-idle';
 
 import { useDeepLink } from '@/app/router';
 import { KeybindHelp } from '@/features/keybinds/keybind-help';

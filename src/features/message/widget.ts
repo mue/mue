@@ -2,7 +2,7 @@ import { MessageSquareTextIcon } from 'lucide-react';
 
 import { messageSettings } from '@/features/message/settings';
 import { appearanceChoices, appearanceSharing } from '@/features/widgets/appearance';
-import { defineWidget } from '@/features/widgets/define';
+import { defineWidget } from '@/features/widgets/registry/define-widget';
 
 const hasMessage = (messages: unknown) => {
   return (messages as string[] | undefined)?.some((message) => message.trim()) ?? false;

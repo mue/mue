@@ -11,10 +11,10 @@ import { Text } from '@/components/settings/controls/text';
 import { Group } from '@/components/settings/group';
 import { Row } from '@/components/settings/row';
 import { Button } from '@/components/ui/button';
-import { PRIVACY_URL } from '@/config/constants';
+import { LINKS } from '@/config/constants';
 import { useLanguage, useT } from '@/lib/i18n';
 
-import { importSettings } from '@/features/settings/api/import';
+import { importSettings } from '@/features/settings/api/files/import';
 import {
   allLanguages,
   isReadable,
@@ -22,7 +22,7 @@ import {
   translatedName,
 } from '@/features/settings/api/languages';
 import { applyLayout, LAYOUT_NAMES, type LayoutName } from '@/features/widgets/api/layouts';
-import { LayoutPicture } from '@/features/widgets/gallery/layout-ideas';
+import { LayoutPicture } from '@/features/widgets/gallery/looks/layout-ideas';
 
 const STEPS = ['intro', 'look'] as const;
 const LAST = STEPS.length - 1;
@@ -87,7 +87,7 @@ function Intro({ onImport }: { onImport: (json: string) => void }) {
           {t('welcome.intro.import')}
         </button>
 
-        <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer" className={linkStyle}>
+        <a href={LINKS.privacy} target="_blank" rel="noopener noreferrer" className={linkStyle}>
           {t('welcome.privacy.policy_link')}
         </a>
       </div>

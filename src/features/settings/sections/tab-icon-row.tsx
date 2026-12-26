@@ -11,13 +11,13 @@ import { Button } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
 import { setSetting, useSetting } from '@/lib/settings';
 
-import { shrinkIcon } from '@/features/settings/api/shrink-icon';
+import { shrinkIcon } from '@/features/settings/api/tab-icon/shrink-icon';
 import {
   cleanIconText,
   isIconImage,
   TAB_ICONS,
   type TabIconStyle,
-} from '@/features/settings/api/tab-icon';
+} from '@/features/settings/api/tab-icon/tab-icon';
 
 const PICTURES = { mue, ...TAB_ICONS };
 const STYLES = [...Object.keys(PICTURES), 'custom'] as TabIconStyle[];

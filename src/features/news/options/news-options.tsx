@@ -17,7 +17,7 @@ import { Switch } from '@/components/ui/switch';
 import { useOffline } from '@/hooks/use-offline';
 import { useT } from '@/lib/i18n';
 import { getSetting, useSetting, useSettingActions, useWidgetScope } from '@/lib/settings';
-import { withProtocol } from '@/utils/with-protocol';
+import { withProtocol } from '@/utils/links/with-protocol';
 
 import { FeedError, fetchFeed, storeFeed } from '@/features/news/api/feeds';
 import type { NewsFeed } from '@/features/news/settings';

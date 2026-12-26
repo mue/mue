@@ -1,6 +1,6 @@
 import { read, schema } from '@/lib/settings';
-import { hash } from '@/utils/hash';
-import { same, stable } from '@/utils/same';
+import { hash } from '@/utils/values/hash';
+import { same, stable } from '@/utils/values/same';
 
 export type Prefer = 'local' | 'remote';
 

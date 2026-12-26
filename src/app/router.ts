@@ -1,7 +1,7 @@
 import { useHashLocation } from 'wouter/use-hash-location';
 
 import { TAB_TYPES } from '@/features/main-modal/tab-config';
-import { PRIMARY_TYPES } from '@/features/widgets/definitions';
+import { PRIMARY_TYPES } from '@/features/widgets/registry/registry';
 
 export type DeepLink = {
   tab: string;

@@ -5,15 +5,15 @@ import logo from '@/assets/icons/mue_about.png';
 import { ResetModal } from '@/components/modals/reset-modal';
 import { Button } from '@/components/ui/button';
 import { Modal } from '@/components/ui/modal';
-import { DISCORD_SERVER, VERSION } from '@/config/constants';
+import { LINKS, VERSION } from '@/config/constants';
 import { useT } from '@/lib/i18n';
 import { reportError } from '@/lib/report-error';
 import { getSetting } from '@/lib/settings';
 import { flushStorage, storageLoaded } from '@/lib/storage/persisted';
 
 import { getLibrary } from '@/features/marketplace/library';
-import { exportSettings } from '@/features/settings/api/export';
-import { applyTheme } from '@/features/settings/api/load';
+import { exportSettings } from '@/features/settings/api/files/export';
+import { applyTheme } from '@/features/settings/api/look/load';
 
 const quiet =
   'cursor-pointer rounded-[4px] border-0 bg-transparent p-0 text-muted-foreground no-underline transition-colors duration-150 [font:inherit] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default';
@@ -45,7 +45,7 @@ export function CriticalError({ error }: { error: unknown }) {
   };
 
   const leave = async () => {
-    const { leaveSetup } = await import('@/features/setups/api/start-setup');
+    const { leaveSetup } = await import('@/features/setups/api/apply/start-setup');
 
     leaveSetup();
     await flushStorage();
@@ -124,12 +124,7 @@ export function CriticalError({ error }: { error: unknown }) {
             {t(`app.critical_error.${copied ? 'copied' : 'copy'}`)}
           </button>
 
-          <a
-            className={quiet}
-            href={`https://discord.gg/${DISCORD_SERVER}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a className={quiet} href={LINKS.discord} target="_blank" rel="noopener noreferrer">
             {t('app.critical_error.support_discord')}
           </a>
 

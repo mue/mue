@@ -2,7 +2,7 @@ import { RefreshCwIcon } from 'lucide-react';
 
 import { REFRESH_LABELS } from '@/features/refresh/labels';
 import { REFRESH_TARGETS, refreshSettings, type RefreshTarget } from '@/features/refresh/settings';
-import { defineWidget } from '@/features/widgets/define';
+import { defineWidget } from '@/features/widgets/registry/define-widget';
 
 export const refreshWidget = defineWidget({
   icon: RefreshCwIcon,

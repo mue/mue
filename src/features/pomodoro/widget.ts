@@ -2,7 +2,7 @@ import { TimerIcon } from 'lucide-react';
 
 import { pomodoroSettings } from '@/features/pomodoro/settings';
 import { appearanceChoices, appearanceSharing } from '@/features/widgets/appearance';
-import { defineWidget } from '@/features/widgets/define';
+import { defineWidget } from '@/features/widgets/registry/define-widget';
 
 export const pomodoroWidget = defineWidget({
   icon: TimerIcon,

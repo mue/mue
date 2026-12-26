@@ -36,22 +36,22 @@ import { appState, setAppState } from '@/lib/app-state';
 import { useT } from '@/lib/i18n';
 import { setSetupDialog } from '@/lib/ui';
 import { undoToast } from '@/lib/undo-toast';
-import { isRecord } from '@/utils/is-record';
-import { matchesText } from '@/utils/matches-text';
+import { isRecord } from '@/utils/values/is-record';
+import { matchesText } from '@/utils/values/matches-text';
 
 import { countUses } from '@/features/custom/api/packs';
-import { install } from '@/features/marketplace/api/install';
-import { installedToast } from '@/features/marketplace/api/installed-toast';
-import { removePacks, uninstallWithUndo } from '@/features/marketplace/api/uninstall';
-import { updatePacks } from '@/features/marketplace/api/update-packs';
-import { Items } from '@/features/marketplace/components/items';
-import { NoMatches } from '@/features/marketplace/components/no-matches';
-import { SideloadFailedModal } from '@/features/marketplace/components/sideload-failed-modal';
+import { install } from '@/features/marketplace/api/install/install';
+import { installedToast } from '@/features/marketplace/api/install/installed-toast';
+import { removePacks, uninstallWithUndo } from '@/features/marketplace/api/install/uninstall';
+import { updatePacks } from '@/features/marketplace/api/updates/update-packs';
+import { Items } from '@/features/marketplace/components/items/items';
+import { SideloadFailedModal } from '@/features/marketplace/components/packs/sideload-failed-modal';
+import { NoMatches } from '@/features/marketplace/components/states/no-matches';
 import { useWaitingUpdates } from '@/features/marketplace/hooks/use-waiting-updates';
 import { packId, packName, useInstalled } from '@/features/marketplace/library';
 import { packPath } from '@/features/marketplace/pack-path';
 import { typeKeys, type MarketplaceItem } from '@/features/marketplace/types';
-import { isBackup } from '@/features/settings/api/import';
+import { isBackup } from '@/features/settings/api/files/import';
 import { postEvent } from '@/features/stats/api/stats';
 
 type Sideload = MarketplaceItem & {

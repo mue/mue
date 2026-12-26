@@ -3,7 +3,7 @@ import { NewspaperIcon } from 'lucide-react';
 
 import { newsSettings, type NewsFeed } from '@/features/news/settings';
 import { appearanceChoices, appearanceSharing } from '@/features/widgets/appearance';
-import { defineWidget } from '@/features/widgets/define';
+import { defineWidget } from '@/features/widgets/registry/define-widget';
 
 export const newsWidget = defineWidget({
   icon: NewspaperIcon,

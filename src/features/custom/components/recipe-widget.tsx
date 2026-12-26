@@ -11,8 +11,8 @@ import { useWidgetScope } from '@/lib/settings';
 import { useRecipe } from '@/features/custom/api/use-recipe';
 import type { CustomCard } from '@/features/custom/settings';
 import { customState, rememberHeight, takeAdded } from '@/features/custom/state';
-import { WidgetCard } from '@/features/widgets/components/widget-card';
-import { findSpace } from '@/features/widgets/editor/push';
+import { WidgetCard } from '@/features/widgets/components/card/widget-card';
+import { findSpace } from '@/features/widgets/editor/moving/push';
 import { editorPath } from '@/features/widgets/editor/route';
 
 const SMALLEST = 72;

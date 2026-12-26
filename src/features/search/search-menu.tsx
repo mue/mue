@@ -7,8 +7,8 @@ import { useSetting, useWidgetScope } from '@/lib/settings';
 
 import { search } from '@/features/search/api';
 import { postEvent } from '@/features/stats/api/stats';
-import { MenuAction } from '@/features/widgets/components/control-menu';
-import { menuSeparator } from '@/features/widgets/components/menu-classes';
+import { MenuAction } from '@/features/widgets/components/menus/control-menu';
+import { menuSeparator } from '@/features/widgets/components/menus/menu-classes';
 
 export function SearchMenu() {
   const t = useT();

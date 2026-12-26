@@ -3,7 +3,7 @@ import { queryOptions } from '@tanstack/react-query';
 import { API_URL } from '@/config/constants';
 import { fetchJSON, queryClient } from '@/lib/query';
 
-import type { Pack } from '@/features/marketplace/api/types';
+import type { Pack } from '@/features/marketplace/api/install/types';
 
 export const itemQuery = (id: string, cache: RequestCache = 'default') => {
   return queryOptions({

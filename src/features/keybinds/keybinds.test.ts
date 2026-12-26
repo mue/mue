@@ -7,7 +7,7 @@ import { comboOf, isBrowserKey } from '@/features/keybinds/keys';
 import { startKeybinds } from '@/features/keybinds/listen';
 import { KEYBIND_ACTIONS, keybindSettings } from '@/features/keybinds/settings';
 import { pomodoroState } from '@/features/pomodoro/state';
-import { inShownOrder } from '@/features/quicklinks/api/shown-order';
+import { inShownOrder } from '@/features/quicklinks/api/links/shown-order';
 
 const key = (name: string, options: KeyboardEventInit = {}) => {
   return new KeyboardEvent('keydown', { key: name, bubbles: true, cancelable: true, ...options });

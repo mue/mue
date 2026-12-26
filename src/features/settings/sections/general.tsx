@@ -17,8 +17,12 @@ import { setSetting, useSetting } from '@/lib/settings';
 import { isExtension } from '@/lib/storage/backend';
 import { requestNewBackground, requestNewQuote, setSetupDialog } from '@/lib/ui';
 
-import { exportSettings, uploadedImages, type Uploaded } from '@/features/settings/api/export';
-import { importSettings } from '@/features/settings/api/import';
+import {
+  exportSettings,
+  uploadedImages,
+  type Uploaded,
+} from '@/features/settings/api/files/export';
+import { importSettings } from '@/features/settings/api/files/import';
 import { allLanguages } from '@/features/settings/api/languages';
 import { SyncRows } from '@/features/settings/sections/sync-rows';
 import { TabIconRow } from '@/features/settings/sections/tab-icon-row';

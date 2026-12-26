@@ -3,9 +3,9 @@ import { useStore } from 'zustand';
 import type { Settings } from '@/lib/settings';
 import { createPersistedStore } from '@/lib/storage/persisted';
 
-import { currentPackName } from '@/features/marketplace/api/renamed-packs';
+import { currentPackName } from '@/features/marketplace/api/updates/renamed-packs';
 import type { MarketplaceItem } from '@/features/marketplace/types';
-import type { SetupBackup } from '@/features/setups/api/snapshot';
+import type { SetupBackup } from '@/features/setups/api/apply/snapshot';
 
 export type PackSettings = Record<string, string>;
 

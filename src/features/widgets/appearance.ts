@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 
-import { readableOn } from '@/features/settings/api/contrast';
+import { readableOn } from '@/features/settings/api/theme/contrast';
 import { unsetFont } from '@/features/settings/app-settings';
 import { pageSurface, type Surface } from '@/features/settings/surface';
 

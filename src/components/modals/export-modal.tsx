@@ -9,8 +9,8 @@ import { Button } from '@/components/ui/button';
 import { ModalHeader } from '@/components/ui/modal-header';
 import { useT } from '@/lib/i18n';
 
-import { formatBytes } from '@/features/background/media/image-metadata';
-import { exportSettings, type Uploaded } from '@/features/settings/api/export';
+import { formatBytes } from '@/features/background/media/files/image-metadata';
+import { exportSettings, type Uploaded } from '@/features/settings/api/files/export';
 
 type Props = { uploaded: Uploaded; onClose: () => void };
 

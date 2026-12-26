@@ -12,10 +12,10 @@ import type { SectionProps } from '@/features/settings/settings';
 import { useShownWidgets } from '@/features/widgets/api/items';
 import { editorPath } from '@/features/widgets/editor/route';
 import { Gallery } from '@/features/widgets/gallery/gallery';
-import { LayoutIdeas } from '@/features/widgets/gallery/layout-ideas';
-import { OnPage } from '@/features/widgets/gallery/on-page';
-import { PagePreview } from '@/features/widgets/gallery/page-preview';
-import { ReadyLooks } from '@/features/widgets/gallery/ready-looks';
+import { LayoutIdeas } from '@/features/widgets/gallery/looks/layout-ideas';
+import { ReadyLooks } from '@/features/widgets/gallery/looks/ready-looks';
+import { OnPage } from '@/features/widgets/gallery/page/on-page';
+import { PagePreview } from '@/features/widgets/gallery/page/page-preview';
 import { WidgetOptions } from '@/features/widgets/options/widget-options';
 
 type Tab = 'page' | 'add';

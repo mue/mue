@@ -3,7 +3,7 @@ import { AlarmClockIcon, CalendarDaysIcon, GlobeIcon } from 'lucide-react';
 import { isTimeZone, type City } from '@/features/time/cities';
 import { dateSettings, timeSettings } from '@/features/time/settings';
 import { appearanceChoices, appearanceSharing } from '@/features/widgets/appearance';
-import { defineWidget } from '@/features/widgets/define';
+import { defineWidget } from '@/features/widgets/registry/define-widget';
 
 const WORLD_TITLE = 'time.settings.world.title';
 

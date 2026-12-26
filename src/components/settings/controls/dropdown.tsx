@@ -16,7 +16,7 @@ import {
   menuOption,
 } from '@/components/settings/controls/menu-classes';
 import { useT } from '@/lib/i18n';
-import { matchesText } from '@/utils/matches-text';
+import { matchesText } from '@/utils/values/matches-text';
 
 import { postEvent } from '@/features/stats/api/stats';
 

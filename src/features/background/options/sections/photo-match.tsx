@@ -6,9 +6,9 @@ import { Row } from '@/components/settings/row';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import { requestNewBackground } from '@/lib/ui';
-import { DAY_PARTS } from '@/utils/day-part';
 
-import { getAllBackgrounds } from '@/features/background/api/custom-background-db';
+import { DAY_PARTS } from '@/features/background/api/match/day-part';
+import { getAllBackgrounds } from '@/features/background/api/own-photos/custom-background-db';
 import { isPackActive, packId, packName, useInstalled } from '@/features/marketplace/library';
 
 const THEMES = ['light', 'dark'] as const;

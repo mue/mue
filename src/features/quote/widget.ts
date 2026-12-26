@@ -4,7 +4,7 @@ import { FREQUENCY_INTERVALS } from '@/lib/frequency-manager';
 
 import { quoteInfoSettings, quoteSettings, type CustomQuote } from '@/features/quote/settings';
 import { appearanceChoices, appearanceSharing } from '@/features/widgets/appearance';
-import { defineWidget } from '@/features/widgets/define';
+import { defineWidget } from '@/features/widgets/registry/define-widget';
 
 export const quoteWidget = defineWidget({
   icon: QuoteIcon,

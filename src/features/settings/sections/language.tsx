@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { useNumberLocale } from '@/hooks/use-number-locale';
 import { useLanguage, useT } from '@/lib/i18n';
-import { formatNumber, formatPercentage } from '@/utils/format-number';
+import { formatNumber, formatPercentage } from '@/utils/format/format-number';
 
 import {
   allLanguages,

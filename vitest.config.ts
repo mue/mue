@@ -5,7 +5,7 @@ export default defineConfig({
   plugins: [WxtVitest()],
   test: {
     environment: 'jsdom',
-    setupFiles: ['scripts/test-setup.ts'],
+    setupFiles: ['tests/setup.ts'],
     pool: 'vmThreads',
     testTimeout: 15_000,
     include: ['src/**/*.test.ts'],

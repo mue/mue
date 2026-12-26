@@ -4,9 +4,9 @@ import { useState } from 'react';
 
 import { SmoothImage } from '@/components/ui/smooth-image';
 
-import { forgetIcon, iconQuery, originOf } from '@/features/quicklinks/api/find-icon';
-import { IconService } from '@/features/quicklinks/api/icon-service';
-import { readableOn } from '@/features/settings/api/contrast';
+import { forgetIcon, iconQuery, originOf } from '@/features/quicklinks/api/icons/find-icon';
+import { IconService } from '@/features/quicklinks/api/icons/icon-service';
+import { readableOn } from '@/features/settings/api/theme/contrast';
 
 type IconItem = {
   name: string;

@@ -11,7 +11,7 @@ import { hideQuote } from '@/features/quote/api/hidden-quotes';
 import { copyQuote, toggleFavouriteQuote } from '@/features/quote/api/quote-actions';
 import { useFollowedQuote } from '@/features/quote/hooks/use-followed-quote';
 import { quoteSlot, quoteState } from '@/features/quote/state';
-import { menuEntry, menuSeparator } from '@/features/widgets/components/menu-classes';
+import { menuEntry, menuSeparator } from '@/features/widgets/components/menus/menu-classes';
 
 export function QuoteMenu() {
   const t = useT();

@@ -1,4 +1,4 @@
-import { groupSettings } from '@/features/widgets/group-widget';
+import { groupSettings } from '@/features/widgets/group/group-widget';
 import type { Position, WidgetItem } from '@/features/widgets/settings';
 
 export const pairGroup = (quote: string): WidgetItem => ({

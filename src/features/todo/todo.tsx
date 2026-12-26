@@ -6,12 +6,16 @@ import { Sortable } from '@/components/ui/sortable';
 import { useListMotion } from '@/hooks/use-list-motion';
 import { useT } from '@/lib/i18n';
 import { useSetting, useSettingActions, useWidgetSize, useZoom } from '@/lib/settings';
-import { prefersLessMotion } from '@/utils/less-motion';
+import { prefersLessMotion } from '@/utils/page/less-motion';
 
 import { ActiveRow, CompletedRow } from '@/features/todo/todo-row';
 import { useTodo, type Todo as Item } from '@/features/todo/use-todo';
-import { ButtonPopup, PopupPin, useInPopup } from '@/features/widgets/components/button-popup';
-import { WidgetCard } from '@/features/widgets/components/widget-card';
+import { WidgetCard } from '@/features/widgets/components/card/widget-card';
+import {
+  ButtonPopup,
+  PopupPin,
+  useInPopup,
+} from '@/features/widgets/components/popup/button-popup';
 
 function TodoCard() {
   const t = useT();

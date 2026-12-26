@@ -1,9 +1,6 @@
 import languages from '@/i18n/languages.json';
-import percentages from '@/i18n/translation-percentages.json';
 
 const STARTED_FROM = 20;
-
-const completion = percentages as Record<string, number>;
 
 const baseOf = (code: string) => code.split('-')[0] ?? code;
 
@@ -20,9 +17,7 @@ const scriptOf = (code: string) => {
 export type Language = { code: string; native: string; percent: number; started: boolean };
 
 export const allLanguages: Language[] = languages
-  .map(({ value, name }) => {
-    const percent = completion[value] ?? 0;
-
+  .map(({ value, name, percent }) => {
     return { code: value, native: name, percent, started: percent >= STARTED_FROM };
   })
   .sort((a, b) => a.native.localeCompare(b.native));

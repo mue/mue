@@ -6,7 +6,7 @@ import { useSetting, useWidgetScope } from '@/lib/settings';
 import { setMaximised, uiStore } from '@/lib/ui';
 
 import { postEvent } from '@/features/stats/api/stats';
-import { ButtonWidget } from '@/features/widgets/components/button-widget';
+import { ButtonWidget } from '@/features/widgets/components/popup/button-widget';
 
 export function Maximise() {
   const t = useT();

@@ -1,14 +1,14 @@
 import { readSetup } from '@mue/widget-kit/setup';
 import { describe, expect, it } from 'vitest';
 
-import googleFonts from '@/config/google-fonts.json';
 import { schema } from '@/lib/settings';
 
 import type { Font } from '@/features/settings/app-settings';
-import { applySetup } from '@/features/setups/api/apply';
-import { cleanSetup } from '@/features/setups/api/clean';
-import { setupDefinitions } from '@/features/setups/api/definitions';
-import { sitesIn } from '@/features/setups/api/sites';
+import googleFonts from '@/features/settings/fonts/google-fonts.json';
+import { applySetup } from '@/features/setups/api/apply/apply';
+import { cleanSetup } from '@/features/setups/api/read/clean';
+import { setupDefinitions } from '@/features/setups/api/read/definitions';
+import { sitesIn } from '@/features/setups/api/read/sites';
 import { MARKETPLACE_WIDGETS, READY_NAMES, READY_SETUPS } from '@/features/setups/ready';
 
 describe.each(READY_NAMES)('the look %s', (name) => {

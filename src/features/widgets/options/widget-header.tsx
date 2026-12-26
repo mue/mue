@@ -9,7 +9,7 @@ import { useWidgetScope } from '@/lib/settings';
 import { duplicateWidget } from '@/features/widgets/api/items';
 import { editorPath } from '@/features/widgets/editor/route';
 import { useWidgetActions } from '@/features/widgets/hooks';
-import { useWidgetNames } from '@/features/widgets/widget-types';
+import { useWidgetNames } from '@/features/widgets/registry/widget-types';
 
 export function WidgetHeader() {
   const t = useT();

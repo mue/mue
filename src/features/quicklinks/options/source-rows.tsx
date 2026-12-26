@@ -12,7 +12,7 @@ import {
   bookmarkFolders,
   canAskBrowser,
   type LinkSource,
-} from '@/features/quicklinks/api/browser-links';
+} from '@/features/quicklinks/api/browser/browser-links';
 
 const SOURCES = ['links', 'bookmarks', 'top_sites'] as const;
 

@@ -15,9 +15,9 @@ import { useOffline } from '@/hooks/use-offline';
 import { useT } from '@/lib/i18n';
 import { useSetting, useSettingActions, useWidgetScope } from '@/lib/settings';
 
-import { uninstallWithUndo } from '@/features/marketplace/api/uninstall';
-import { Items } from '@/features/marketplace/components/items';
-import { SuggestedPacks } from '@/features/marketplace/components/suggested-packs';
+import { uninstallWithUndo } from '@/features/marketplace/api/install/uninstall';
+import { Items } from '@/features/marketplace/components/items/items';
+import { SuggestedPacks } from '@/features/marketplace/components/packs/suggested-packs';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { editShownQuote } from '@/features/quote/api/quote-loader';
 import { useQuotePacks } from '@/features/quote/options/quote-controls';

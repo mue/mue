@@ -7,7 +7,7 @@ import { Hint } from '@/components/ui/hint';
 import { useNumberLocale } from '@/hooks/use-number-locale';
 import { useT } from '@/lib/i18n';
 import { useSetting, useWidgetScope, useZoom } from '@/lib/settings';
-import { formatNumber } from '@/utils/format-number';
+import { formatNumber } from '@/utils/format/format-number';
 
 import { search } from '@/features/search/api';
 import { sumOf } from '@/features/search/sum';

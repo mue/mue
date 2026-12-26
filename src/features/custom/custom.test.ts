@@ -14,13 +14,13 @@ import { forgetAnswers, readAnswer } from '@/features/custom/api/answers';
 import { loadAnswer } from '@/features/custom/api/load-answer';
 import { addRecipe, countUses } from '@/features/custom/api/packs';
 import { receiveWidget } from '@/features/custom/api/receive';
-import { install } from '@/features/marketplace/api/install';
-import { removePacks } from '@/features/marketplace/api/uninstall';
+import { install } from '@/features/marketplace/api/install/install';
+import { removePacks } from '@/features/marketplace/api/install/uninstall';
 import { getLibrary, packId, updateLibrary } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
-import { setupDefinitions } from '@/features/setups/api/definitions';
-import { startSetup } from '@/features/setups/api/start-setup';
-import { setupState } from '@/features/setups/api/state';
+import { startSetup } from '@/features/setups/api/apply/start-setup';
+import { setupState } from '@/features/setups/api/apply/state';
+import { setupDefinitions } from '@/features/setups/api/read/definitions';
 
 const pack = (item: object, id: string) => ({ ...item, id }) as MarketplaceItem;
 const customs = () => getSetting('widgets.items').filter(({ type }) => type === 'custom');

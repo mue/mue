@@ -12,8 +12,8 @@ import { navigate } from 'wouter/use-hash-location';
 
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
-import { whenIdle } from '@/utils/when-idle';
-import { zoomOf } from '@/utils/zoom-of';
+import { whenIdle } from '@/utils/page/when-idle';
+import { zoomOf } from '@/utils/page/zoom-of';
 
 import {
   edgesOf,
@@ -42,18 +42,20 @@ import {
   widgetZoom,
 } from '@/features/widgets/api/items';
 import { isPair } from '@/features/widgets/api/pairs';
-import { PageMenu } from '@/features/widgets/components/page-menu';
-import { ControlPanel } from '@/features/widgets/editor/control-panel';
-import { leavePair } from '@/features/widgets/editor/leave-pair';
+import { PageMenu } from '@/features/widgets/components/menus/page-menu';
 import {
   measureWidget,
   screenSize,
   useWidgetRects,
   widgetElement,
 } from '@/features/widgets/editor/measure';
-import { MoveGuides } from '@/features/widgets/editor/move-guides';
-import { EditorPanel } from '@/features/widgets/editor/panel';
-import { settle, startPush } from '@/features/widgets/editor/push';
+import { leavePair } from '@/features/widgets/editor/moving/leave-pair';
+import { MoveGuides } from '@/features/widgets/editor/moving/move-guides';
+import { settle, startPush } from '@/features/widgets/editor/moving/push';
+import { DRAG_THRESHOLD, trackPointer } from '@/features/widgets/editor/moving/track-pointer';
+import { rectsOf, useMove, type Movable } from '@/features/widgets/editor/moving/use-move';
+import { ControlPanel } from '@/features/widgets/editor/panel/control-panel';
+import { EditorPanel } from '@/features/widgets/editor/panel/panel';
 import { editorPath } from '@/features/widgets/editor/route';
 import {
   MIN_HEIGHT,
@@ -61,20 +63,18 @@ import {
   PANEL_HEIGHT,
   PANEL_WIDTH,
 } from '@/features/widgets/editor/size-limits';
-import { DRAG_THRESHOLD, trackPointer } from '@/features/widgets/editor/track-pointer';
-import { UndoButtons } from '@/features/widgets/editor/undo-buttons';
-import { rectsOf, useMove, type Movable } from '@/features/widgets/editor/use-move';
-import { isTyping, useUndo } from '@/features/widgets/editor/use-undo';
+import { UndoButtons } from '@/features/widgets/editor/undo/undo-buttons';
+import { isTyping, useUndo } from '@/features/widgets/editor/undo/use-undo';
 import { WidgetBox, type Handle } from '@/features/widgets/editor/widget-box';
 import { useWidgetActions } from '@/features/widgets/hooks';
+import { VIEWS } from '@/features/widgets/registry/views';
+import { useWidgetNames } from '@/features/widgets/registry/widget-types';
 import {
   CONTROL_IDS,
   isControl,
   type Position,
   type WidgetItem,
 } from '@/features/widgets/settings';
-import { VIEWS } from '@/features/widgets/views';
-import { useWidgetNames } from '@/features/widgets/widget-types';
 
 type EditorItem = Movable & { name: string; position: Position | null };
 

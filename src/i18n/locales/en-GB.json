@@ -1502,7 +1502,7 @@
     "images_failed": "Couldn't add {names}",
     "images_removed_one": "{count} image removed",
     "images_removed_other": "{count} images removed",
-    "import_failed": "Mue can't read this file. Choose one exported from Mue, Tabliss, Bonjourr or Renewed Tab.",
+    "import_failed": "Mue can't read this file. Choose one exported from Mue, Tabliss or Bonjourr.",
     "imported": "Settings imported",
     "imported_from": "Imported from {name}",
     "imported_from_some_one": "Imported from {name}, except {count} widget that Mue doesn't have",

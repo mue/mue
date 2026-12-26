@@ -7,7 +7,7 @@ import { requestNewBackground, requestNewQuote } from '@/lib/ui';
 import { REFRESH_LABELS } from '@/features/refresh/labels';
 import { RefreshIcon } from '@/features/refresh/refresh-icon';
 import type { RefreshTarget } from '@/features/refresh/settings';
-import { ButtonWidget } from '@/features/widgets/components/button-widget';
+import { ButtonWidget } from '@/features/widgets/components/popup/button-widget';
 
 function refresh(target: RefreshTarget) {
   if (target === 'page') {

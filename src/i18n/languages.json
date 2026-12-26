@@ -1,138 +1,172 @@
 [
   {
+    "value": "ar",
     "name": "العربية",
-    "value": "ar"
+    "percent": 25.7
   },
   {
+    "value": "arz",
     "name": "مصرى",
-    "value": "arz"
+    "percent": 0.3
   },
   {
+    "value": "az",
     "name": "Azərbaycan",
-    "value": "az"
+    "percent": 25.1
   },
   {
+    "value": "azb",
     "name": "تۆرکجه",
-    "value": "azb"
+    "percent": 24.9
   },
   {
+    "value": "id-ID",
     "name": "Bahasa Indonesia",
-    "value": "id-ID"
+    "percent": 17.6
   },
   {
+    "value": "bn",
     "name": "বাংলা",
-    "value": "bn"
+    "percent": 14.3
   },
   {
+    "value": "de-DE",
     "name": "Deutsch",
-    "value": "de-DE"
+    "percent": 22.1
   },
   {
+    "value": "el",
     "name": "Ελληνικά",
-    "value": "el"
+    "percent": 0.4
   },
   {
+    "value": "en-GB",
     "name": "English (UK)",
-    "value": "en-GB"
+    "percent": 100
   },
   {
+    "value": "en-US",
     "name": "English (US)",
-    "value": "en-US"
+    "percent": 100
   },
   {
+    "value": "es",
     "name": "Español",
-    "value": "es"
+    "percent": 22.4
   },
   {
+    "value": "es-419",
     "name": "Español (Latinoamérica)",
-    "value": "es-419"
+    "percent": 18.1
   },
   {
+    "value": "et",
     "name": "Eesti",
-    "value": "et"
+    "percent": 25
   },
   {
+    "value": "fa",
     "name": "فارسی",
-    "value": "fa"
+    "percent": 1.7
   },
   {
+    "value": "fr",
     "name": "Français",
-    "value": "fr"
+    "percent": 23
   },
   {
+    "value": "hu",
     "name": "Magyar",
-    "value": "hu"
+    "percent": 0.2
   },
   {
+    "value": "ja",
     "name": "日本語",
-    "value": "ja"
+    "percent": 0.9
   },
   {
+    "value": "ko",
     "name": "한국어",
-    "value": "ko"
+    "percent": 24
   },
   {
+    "value": "lt",
     "name": "Lietuvių",
-    "value": "lt"
+    "percent": 25.4
   },
   {
+    "value": "lv",
     "name": "Latviešu",
-    "value": "lv"
+    "percent": 25.4
   },
   {
+    "value": "nl",
     "name": "Nederlands",
-    "value": "nl"
+    "percent": 12.1
   },
   {
+    "value": "no",
     "name": "Norsk",
-    "value": "no"
+    "percent": 4.9
   },
   {
+    "value": "peo",
     "name": "𐎱𐎠𐎼𐎿",
-    "value": "peo"
+    "percent": 2.2
   },
   {
-    "name": "Pусский",
-    "value": "ru"
+    "value": "ru",
+    "name": "Русский",
+    "percent": 21.3
   },
   {
+    "value": "pt",
     "name": "Português",
-    "value": "pt"
+    "percent": 23.6
   },
   {
+    "value": "pt-BR",
     "name": "Português (Brasil)",
-    "value": "pt-BR"
+    "percent": 23.9
   },
   {
+    "value": "sl",
     "name": "Slovenščina",
-    "value": "sl"
+    "percent": 25.1
   },
   {
+    "value": "sv",
     "name": "Svenska",
-    "value": "sv"
+    "percent": 0.6
   },
   {
+    "value": "ta",
     "name": "தமிழ்",
-    "value": "ta"
+    "percent": 25.6
   },
   {
+    "value": "tr-TR",
     "name": "Türkçe",
-    "value": "tr-TR"
+    "percent": 25.1
   },
   {
+    "value": "uk",
     "name": "Українська",
-    "value": "uk"
+    "percent": 24.5
   },
   {
+    "value": "vi",
     "name": "Tiếng Việt",
-    "value": "vi"
+    "percent": 0.5
   },
   {
+    "value": "zh-CN",
     "name": "中文 (简体)",
-    "value": "zh-CN"
+    "percent": 20.9
   },
   {
+    "value": "zh-Hant",
     "name": "中文 (繁體)",
-    "value": "zh-Hant"
+    "percent": 7.7
   }
 ]

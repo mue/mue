@@ -11,9 +11,9 @@ import { FontRow } from '@/components/settings/widget-appearance';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
-import { readableOn } from '@/features/settings/api/contrast';
-import { ORANGE } from '@/features/settings/api/theme';
-import { useThemeName } from '@/features/settings/api/use-theme-name';
+import { readableOn } from '@/features/settings/api/theme/contrast';
+import { ORANGE } from '@/features/settings/api/theme/theme';
+import { useThemeName } from '@/features/settings/api/theme/use-theme-name';
 import {
   ShadowPreview,
   StylePreview,

@@ -4,7 +4,7 @@ import { followersOf } from '@/features/quote/api/links';
 import { placeInRow } from '@/features/widgets/api/geometry';
 import { columnOf, isPinnedButton, isSide } from '@/features/widgets/api/items';
 import { isPair, pairGroup, pairOf, pairUp } from '@/features/widgets/api/pairs';
-import { isButton, isZoomable, PRIMARY_TYPES, WIDGETS } from '@/features/widgets/definitions';
+import { isButton, isZoomable, PRIMARY_TYPES, WIDGETS } from '@/features/widgets/registry/registry';
 import type { Column, Position, PrimaryType, WidgetItem } from '@/features/widgets/settings';
 
 type Layout = Partial<Record<PrimaryType, Column | Position>>;

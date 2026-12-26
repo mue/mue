@@ -2,11 +2,11 @@ import { useNumberLocale } from '@/hooks/use-number-locale';
 import { useZonedNow } from '@/hooks/use-zoned-now';
 import { useLanguage, useT } from '@/lib/i18n';
 import { useSetting, useZoom } from '@/lib/settings';
-import { formatNumber } from '@/utils/format-number';
-import { unitLabel, unitText } from '@/utils/units';
+import { formatNumber } from '@/utils/format/format-number';
+import { unitLabel, unitText } from '@/utils/format/units';
 
 import { remaining } from '@/features/countdown/remaining';
-import { WidgetCard } from '@/features/widgets/components/widget-card';
+import { WidgetCard } from '@/features/widgets/components/card/widget-card';
 
 export function Countdown({ preview = false }: { preview?: boolean }) {
   const t = useT();

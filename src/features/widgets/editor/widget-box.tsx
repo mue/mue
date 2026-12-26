@@ -5,8 +5,8 @@ import { useT } from '@/lib/i18n';
 
 import { edgesOf, type Rect } from '@/features/widgets/api/geometry';
 import { anchorOf, useShownAsButton } from '@/features/widgets/api/items';
-import { WidgetMenu } from '@/features/widgets/components/widget-menu';
-import { WIDGETS } from '@/features/widgets/definitions';
+import { WidgetMenu } from '@/features/widgets/components/menus/widget-menu';
+import { WIDGETS } from '@/features/widgets/registry/registry';
 import type { WidgetItem } from '@/features/widgets/settings';
 
 export type Handle = { x: -1 | 0 | 1; y: -1 | 0 | 1 };

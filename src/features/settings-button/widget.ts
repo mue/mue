@@ -1,7 +1,7 @@
 import { SettingsIcon } from 'lucide-react';
 
 import { settingsButtonSettings } from '@/features/settings-button/settings';
-import { defineWidget } from '@/features/widgets/define';
+import { defineWidget } from '@/features/widgets/registry/define-widget';
 
 export const settingsButtonWidget = defineWidget({
   icon: SettingsIcon,

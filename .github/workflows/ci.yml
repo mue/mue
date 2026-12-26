@@ -20,7 +20,7 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
       - run: bun run lint
-      - run: bunx oxfmt --check src scripts
+      - run: bunx oxfmt --check src scripts tests
       - run: bun run typecheck
       - run: bun run test
       - run: bun run build

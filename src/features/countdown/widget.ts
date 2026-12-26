@@ -3,7 +3,7 @@ import { HourglassIcon } from 'lucide-react';
 import { isRealDate } from '@/features/countdown/remaining';
 import { countdownSettings } from '@/features/countdown/settings';
 import { appearanceChoices, appearanceSharing } from '@/features/widgets/appearance';
-import { defineWidget } from '@/features/widgets/define';
+import { defineWidget } from '@/features/widgets/registry/define-widget';
 
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 

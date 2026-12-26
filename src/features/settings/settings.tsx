@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import { navigate } from 'wouter/use-hash-location';
 
-import type { LazyPage } from '@/lib/lazy-page';
-import { preloadPages } from '@/lib/preload-pages';
+import type { LazyPage } from '@/lib/loading/lazy-page';
+import { preloadPages } from '@/lib/loading/preload-pages';
 
 import {
   About,

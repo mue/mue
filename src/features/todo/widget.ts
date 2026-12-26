@@ -2,7 +2,7 @@ import { ListChecksIcon } from 'lucide-react';
 
 import { todoSettings } from '@/features/todo/settings';
 import { appearanceChoices, appearanceSharing } from '@/features/widgets/appearance';
-import { defineWidget } from '@/features/widgets/define';
+import { defineWidget } from '@/features/widgets/registry/define-widget';
 
 export const todoWidget = defineWidget({
   icon: ListChecksIcon,

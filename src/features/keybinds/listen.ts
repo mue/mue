@@ -1,6 +1,6 @@
 import { getSetting } from '@/lib/settings';
 import { uiStore } from '@/lib/ui';
-import { editingText } from '@/utils/editing-text';
+import { editingText } from '@/utils/page/editing-text';
 
 import { KEYBINDS, quickLinkAt } from '@/features/keybinds/actions';
 import { comboOf } from '@/features/keybinds/keys';

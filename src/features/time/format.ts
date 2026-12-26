@@ -1,5 +1,5 @@
-import { nth } from '@/utils/date';
-import { formatDigits, formatPercentage } from '@/utils/format-number';
+import { nth } from '@/utils/format/date';
+import { formatDigits, formatPercentage } from '@/utils/format/format-number';
 
 import type { WeekStart } from '@/features/time/settings';
 

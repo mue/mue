@@ -1,6 +1,6 @@
 import type { Frequency } from '@/lib/frequency-manager';
 
-import type { Texture } from '@/features/background/media/texture';
+import type { Texture } from '@/features/background/media/look/texture';
 import { widgetAppearance } from '@/features/widgets/appearance';
 
 export type BackgroundType =

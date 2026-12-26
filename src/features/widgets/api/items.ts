@@ -21,7 +21,7 @@ import {
   WIDGETS,
   type PrimaryType,
   type WidgetType,
-} from '@/features/widgets/definitions';
+} from '@/features/widgets/registry/registry';
 import {
   isControl,
   type Column,

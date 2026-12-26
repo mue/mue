@@ -1,5 +1,5 @@
-import type { PackHandler } from '@/features/marketplace/api/types';
-import { goBack } from '@/features/setups/api/start-setup';
+import type { PackHandler } from '@/features/marketplace/api/install/types';
+import { goBack } from '@/features/setups/api/apply/start-setup';
 
 export const setupHandler: PackHandler = {
   install: () => ({}),

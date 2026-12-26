@@ -1,5 +1,5 @@
-import type { TabIconStyle } from '@/features/settings/api/tab-icon';
-import type { GalleryTheme, Palette, Theme } from '@/features/settings/api/theme';
+import type { TabIconStyle } from '@/features/settings/api/tab-icon/tab-icon';
+import type { GalleryTheme, Palette, Theme } from '@/features/settings/api/theme/theme';
 import { pageSurface } from '@/features/settings/surface';
 
 export type Font = { family: string; weight: string; style: string };

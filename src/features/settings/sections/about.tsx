@@ -10,47 +10,36 @@ import { lateFade, subtitleStyle } from '@/components/classes';
 import { Header } from '@/components/settings/header';
 import { BrandIcon } from '@/components/ui/brand-icon';
 import { Button } from '@/components/ui/button';
-import {
-  BUG_REPORT,
-  DISCORD_SERVER,
-  EMAIL,
-  GITHUB_URL,
-  ORG_NAME,
-  PRIVACY_URL,
-  REPO_NAME,
-  TWITTER_HANDLE,
-  VERSION,
-} from '@/config/constants';
+import { LATEST_RELEASE_URL, LINKS, VERSION } from '@/config/constants';
 import { useOffline } from '@/hooks/use-offline';
 import { useT } from '@/lib/i18n';
 import { fetchJSON } from '@/lib/query';
-import { isNewerVersion } from '@/utils/is-newer-version';
 
+import { isNewerVersion } from '@/features/settings/api/is-newer-version';
 import type { SectionProps } from '@/features/settings/settings';
 
-const repo = `${ORG_NAME}/${REPO_NAME}`;
 const year = new Date().getFullYear();
 
 const links = [
-  { href: BUG_REPORT, icon: <FlagIcon />, label: 'settings.about.report' },
+  { href: LINKS.bugReport, icon: <FlagIcon />, label: 'settings.about.report' },
   {
-    href: 'https://muetab.com/contact',
+    href: LINKS.contact,
     icon: <ContactIcon />,
     label: 'settings.about.contact.title',
   },
-  { href: `mailto:${EMAIL}`, icon: <MailIcon />, label: 'settings.about.social.email' },
+  { href: LINKS.email, icon: <MailIcon />, label: 'settings.about.social.email' },
   {
-    href: `https://discord.gg/${DISCORD_SERVER}`,
+    href: LINKS.discord,
     icon: <BrandIcon icon={siDiscord} />,
     label: 'settings.about.social.discord',
   },
   {
-    href: `https://x.com/${TWITTER_HANDLE}`,
+    href: LINKS.x,
     icon: <BrandIcon icon={siX} />,
     label: 'settings.about.social.twitter',
   },
   {
-    href: `https://github.com/sponsors/${ORG_NAME}`,
+    href: LINKS.donate,
     icon: <HandHeartIcon />,
     label: 'settings.about.support.donate',
   },
@@ -84,8 +73,7 @@ function UpdateStatus() {
   } = useQuery({
     queryKey: ['latest-release'],
     queryFn: async ({ signal }) => {
-      const url = `${GITHUB_URL}/repos/${repo}/releases/latest`;
-      const release = await fetchJSON<{ tag_name: string }>(url, { signal });
+      const release = await fetchJSON<{ tag_name: string }>(LATEST_RELEASE_URL, { signal });
 
       return release.tag_name;
     },
@@ -102,7 +90,7 @@ function UpdateStatus() {
 
     if (latest && isNewerVersion(latest, VERSION)) {
       return (
-        <Link href={`https://github.com/${repo}/releases/latest`}>
+        <Link href={LINKS.latestRelease}>
           {t('settings.about.version.update_available')}: {latest}
         </Link>
       );
@@ -175,7 +163,7 @@ export function About({ onSubSectionChange, sectionName }: SectionProps) {
       <div className="flex flex-col gap-2.5 text-[13px] text-muted-foreground">
         <span>
           {t('settings.about.copyright', { startYear: 2018, currentYear: year })}{' '}
-          <Link href={`https://github.com/${repo}/graphs/contributors`}>{t('app.author')}</Link>
+          <Link href={LINKS.contributors}>{t('app.author')}</Link>
         </span>
 
         <span>{t('settings.about.license')}</span>
@@ -186,7 +174,7 @@ export function About({ onSubSectionChange, sectionName }: SectionProps) {
           <Link href="https://unsplash.com">Unsplash</Link>
         </span>
 
-        <Link href={PRIVACY_URL}>{t('welcome.privacy.policy_link')}</Link>
+        <Link href={LINKS.privacy}>{t('welcome.privacy.policy_link')}</Link>
       </div>
     </div>
   );

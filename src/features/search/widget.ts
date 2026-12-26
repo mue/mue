@@ -2,7 +2,7 @@ import { SearchIcon } from 'lucide-react';
 
 import { searchSettings } from '@/features/search/settings';
 import { appearanceChoices, appearanceSharing } from '@/features/widgets/appearance';
-import { defineWidget } from '@/features/widgets/define';
+import { defineWidget } from '@/features/widgets/registry/define-widget';
 
 export const searchWidget = defineWidget({
   icon: SearchIcon,

@@ -4,12 +4,12 @@ import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Group } from '@/components/settings/group';
 import { Row } from '@/components/settings/row';
 import { WidgetSurface } from '@/components/settings/surface-rows';
-import googleFonts from '@/config/google-fonts.json';
 import { useT } from '@/lib/i18n';
 import { read, schema } from '@/lib/settings';
 
-import type { StyledSection } from '@/features/widgets/definitions';
+import googleFonts from '@/features/settings/fonts/google-fonts.json';
 import { PARTS } from '@/features/widgets/parts';
+import type { StyledSection } from '@/features/widgets/registry/registry';
 
 type Font = `${StyledSection}.font` | 'app.widgetFont' | 'app.settingsFont';
 

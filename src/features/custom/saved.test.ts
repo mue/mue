@@ -4,9 +4,9 @@ import { expect, it, vi } from 'vitest';
 
 import { schema, type Settings } from '@/lib/settings';
 
-import { setupDefinitions } from '@/features/setups/api/definitions';
-import { setupState } from '@/features/setups/api/state';
-import { WIDGETS } from '@/features/widgets/definitions';
+import { setupState } from '@/features/setups/api/apply/state';
+import { setupDefinitions } from '@/features/setups/api/read/definitions';
+import { WIDGETS } from '@/features/widgets/registry/registry';
 
 const recipe: Recipe = {
   v: 1,

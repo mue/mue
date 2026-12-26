@@ -6,7 +6,7 @@ import { useT, type TranslationKey } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import { syncState } from '@/lib/settings/sync/state';
 
-import { WIDGETS, type WidgetType } from '@/features/widgets/definitions';
+import { WIDGETS, type WidgetType } from '@/features/widgets/registry/registry';
 
 const TITLES: Record<string, TranslationKey> = {
   'app.customCss': 'settings.advanced.custom_css.title',

@@ -5,22 +5,25 @@ import { useFrequencyInterval } from '@/hooks/use-frequency-interval';
 import { getSetting, settingsStore, useSetting } from '@/lib/settings';
 import { uiStore } from '@/lib/ui';
 
+import { followSlot } from '@/features/background/api/match/photo-match';
 import {
   isBackgroundDue,
   loadBackground,
   restoreBackground,
   shouldReplaceOnOpen,
   type BackgroundData,
-} from '@/features/background/api/background-loader';
-import { isHidden } from '@/features/background/api/hidden-photos';
-import { followSlot } from '@/features/background/api/photo-slots';
-import { BackgroundLayer, type Layer } from '@/features/background/components/background-layer';
-import { FilterOverlay } from '@/features/background/components/filter-overlay';
-import { NoImages } from '@/features/background/components/no-images';
-import PhotoInformation from '@/features/background/components/photo-information';
-import { paintOf } from '@/features/background/media/paint';
-import { placeholderOf } from '@/features/background/media/placeholder';
-import { prepareImage } from '@/features/background/media/transition';
+} from '@/features/background/api/shown/background-loader';
+import { isHidden } from '@/features/background/api/shown/hidden-photos';
+import {
+  BackgroundLayer,
+  type Layer,
+} from '@/features/background/components/layers/background-layer';
+import { FilterOverlay } from '@/features/background/components/layers/filter-overlay';
+import { NoImages } from '@/features/background/components/layers/no-images';
+import PhotoInformation from '@/features/background/components/photo-info/photo-information';
+import { paintOf } from '@/features/background/media/look/paint';
+import { placeholderOf } from '@/features/background/media/look/placeholder';
+import { prepareImage } from '@/features/background/media/look/transition';
 import { backgroundState, shownBackground } from '@/features/background/state';
 
 const PLACEHOLDER_DELAY = 400;

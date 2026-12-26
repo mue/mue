@@ -5,7 +5,7 @@ import { Row } from '@/components/settings/row';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
-import { isPattern, TEXTURES, textureStyle } from '@/features/background/media/texture';
+import { isPattern, TEXTURES, textureStyle } from '@/features/background/media/look/texture';
 
 const PREVIEW_AMOUNT = 60;
 

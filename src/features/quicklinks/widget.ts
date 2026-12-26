@@ -1,11 +1,11 @@
 import { publicSiteOf } from '@mue/widget-kit/setup';
 import { LinkIcon } from 'lucide-react';
 
-import type { QuickLinkGroup } from '@/features/quicklinks/api/groups-utils';
+import type { QuickLinkGroup } from '@/features/quicklinks/api/links/groups-utils';
 import type { QuickLink } from '@/features/quicklinks/api/types';
 import { quicklinksSettings } from '@/features/quicklinks/settings';
 import { appearanceChoices, appearanceSharing } from '@/features/widgets/appearance';
-import { defineWidget } from '@/features/widgets/define';
+import { defineWidget } from '@/features/widgets/registry/define-widget';
 
 const LONGEST_EMOJI = 16;
 const DRAWN_ON_CARDS = ['metro', 'tile', 'hexagon'];

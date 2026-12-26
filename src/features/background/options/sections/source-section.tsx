@@ -6,8 +6,8 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { useOffline } from '@/hooks/use-offline';
 import { useT } from '@/lib/i18n';
 
-import { Items } from '@/features/marketplace/components/items';
-import { SuggestedPacks } from '@/features/marketplace/components/suggested-packs';
+import { Items } from '@/features/marketplace/components/items/items';
+import { SuggestedPacks } from '@/features/marketplace/components/packs/suggested-packs';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 
 type Props = {

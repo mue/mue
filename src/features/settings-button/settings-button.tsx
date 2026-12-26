@@ -4,7 +4,7 @@ import { navigate } from 'wouter/use-hash-location';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
-import { ButtonWidget } from '@/features/widgets/components/button-widget';
+import { ButtonWidget } from '@/features/widgets/components/popup/button-widget';
 
 export function SettingsButton() {
   const t = useT();

@@ -3,9 +3,9 @@ import {
   WIDGETS,
   type PrimaryType,
   type WidgetType,
-} from '@/features/widgets/definitions';
+} from '@/features/widgets/registry/registry';
 
-export type { PrimaryType, WidgetType } from '@/features/widgets/definitions';
+export type { PrimaryType, WidgetType } from '@/features/widgets/registry/registry';
 
 export const CONTROL_IDS = ['photo'] as const;
 

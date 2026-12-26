@@ -8,7 +8,7 @@ import {
   type RefObject,
 } from 'react';
 
-import { prefersLessMotion } from '@/utils/less-motion';
+import { prefersLessMotion } from '@/utils/page/less-motion';
 
 import type { DeepLink } from '@/app/router';
 import { moveBetween, placeOf, type Move } from '@/features/main-modal/page-move';

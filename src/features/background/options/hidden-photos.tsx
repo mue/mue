@@ -18,9 +18,9 @@ import {
   showPhotosAgain,
   thumbnailUrl,
   type HiddenEntry,
-} from '@/features/background/api/hidden-photos';
+} from '@/features/background/api/shown/hidden-photos';
 import { backgroundState } from '@/features/background/state';
-import { getProxiedImageUrl } from '@/features/marketplace/api/image-proxy';
+import { getProxiedImageUrl } from '@/features/marketplace/api/images/image-proxy';
 import { isPackEnabled, packId, packName, useLibrary } from '@/features/marketplace/library';
 import { packPath } from '@/features/marketplace/pack-path';
 

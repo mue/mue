@@ -7,7 +7,7 @@ import { Group } from '@/components/settings/group';
 import { useNumberLocale } from '@/hooks/use-number-locale';
 import { useLanguage, useT } from '@/lib/i18n';
 import { setAchievement, uiStore } from '@/lib/ui';
-import { formatNumber } from '@/utils/format-number';
+import { formatNumber } from '@/utils/format/format-number';
 
 import {
   achievementText,

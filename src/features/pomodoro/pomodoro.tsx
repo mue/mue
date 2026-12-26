@@ -7,7 +7,7 @@ import { useZoom } from '@/lib/settings';
 
 import { clockText } from '@/features/pomodoro/timer';
 import { usePomodoro } from '@/features/pomodoro/use-pomodoro';
-import { WidgetCard } from '@/features/widgets/components/widget-card';
+import { WidgetCard } from '@/features/widgets/components/card/widget-card';
 
 export function Pomodoro({ preview = false }: { preview?: boolean }) {
   const t = useT();

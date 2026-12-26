@@ -18,9 +18,9 @@ import { useT, type TranslationKey } from '@/lib/i18n';
 import { discoverPath, packSettingsPath, parseLocation, type DeepLink } from '@/app/router';
 import { Page } from '@/features/main-modal/components/page';
 import { fetchMarketplaceItem } from '@/features/marketplace/api/item';
-import { DiscoverSkeleton } from '@/features/marketplace/components/discover-skeleton';
-import { Lightbox } from '@/features/marketplace/components/lightbox';
-import { PackSettings } from '@/features/marketplace/components/pack-settings';
+import { Lightbox } from '@/features/marketplace/components/items/lightbox';
+import { PackSettings } from '@/features/marketplace/components/packs/pack-settings';
+import { DiscoverSkeleton } from '@/features/marketplace/components/states/discover-skeleton';
 import { useAddPack } from '@/features/marketplace/hooks/use-add-pack';
 import { useMarketplaceInstall } from '@/features/marketplace/hooks/use-marketplace-install';
 import {
@@ -32,8 +32,8 @@ import {
 } from '@/features/marketplace/library';
 import { packFromPath } from '@/features/marketplace/pack-path';
 import type { MarketplaceItem } from '@/features/marketplace/types';
-import { tryTheme } from '@/features/settings/api/try-theme';
-import { useFrameLook } from '@/features/settings/api/use-frame-look';
+import { tryTheme } from '@/features/settings/api/theme/try-theme';
+import { useFrameLook } from '@/features/settings/api/theme/use-frame-look';
 
 type FrameCrumb = { label: string };
 

@@ -5,7 +5,7 @@ export default defineConfig({
   plugins: [WxtVitest()],
   test: {
     environment: 'node',
-    include: ['live/**/*.test.ts'],
+    include: ['tests/live/**/*.test.ts'],
     testTimeout: 30_000,
     retry: { count: 2, delay: 10_000 },
     server: { deps: { inline: ['@mue/ui', '@mue/widget-kit'] } },

@@ -2,7 +2,7 @@ import { BlocksIcon } from 'lucide-react';
 
 import { customSettings } from '@/features/custom/settings';
 import { appearanceChoices, appearanceSharing } from '@/features/widgets/appearance';
-import { defineWidget } from '@/features/widgets/define';
+import { defineWidget } from '@/features/widgets/registry/define-widget';
 
 export const customWidget = defineWidget({
   icon: BlocksIcon,

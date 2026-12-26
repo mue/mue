@@ -1,5 +1,5 @@
 import type { Translate } from '@/lib/i18n';
-import { nth } from '@/utils/date';
+import { nth } from '@/utils/format/date';
 
 export type CustomEvent = { id?: string; name: string; month: number; date: number };
 

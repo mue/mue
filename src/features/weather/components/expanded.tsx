@@ -1,7 +1,7 @@
 import { useNumberLocale } from '@/hooks/use-number-locale';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
-import { formatNumber } from '@/utils/format-number';
+import { formatNumber } from '@/utils/format/format-number';
 
 import type { WeatherData } from '@/features/weather/api/weather';
 import { WindDirectionIcon } from '@/features/weather/components/wind-direction-icon';

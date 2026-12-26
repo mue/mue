@@ -13,12 +13,12 @@ import {
   uiStore,
 } from '@/lib/ui';
 
-import { toggleFavourite } from '@/features/background/api/favourite';
+import { toggleFavourite } from '@/features/background/api/shown/favourite';
 import { backgroundState, shownBackground } from '@/features/background/state';
 import type { KeybindAction } from '@/features/keybinds/settings';
 import { toggleTimer } from '@/features/pomodoro/state';
-import { browserLinksQuery, sourceOf } from '@/features/quicklinks/api/browser-links';
-import { inShownOrder } from '@/features/quicklinks/api/shown-order';
+import { browserLinksQuery, sourceOf } from '@/features/quicklinks/api/browser/browser-links';
+import { inShownOrder } from '@/features/quicklinks/api/links/shown-order';
 import { followedQuote } from '@/features/quote/api/links';
 import { copyQuote, currentQuote, toggleFavouriteQuote } from '@/features/quote/api/quote-actions';
 import { quoteSlot, quoteState } from '@/features/quote/state';

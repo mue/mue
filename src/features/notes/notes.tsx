@@ -16,8 +16,12 @@ import { useSetting, useSettingActions, useWidgetSize, useZoom } from '@/lib/set
 
 import { NoteList } from '@/features/notes/components/note-list';
 import { useNotes } from '@/features/notes/use-notes';
-import { ButtonPopup, PopupPin, useInPopup } from '@/features/widgets/components/button-popup';
-import { WidgetCard } from '@/features/widgets/components/widget-card';
+import { WidgetCard } from '@/features/widgets/components/card/widget-card';
+import {
+  ButtonPopup,
+  PopupPin,
+  useInPopup,
+} from '@/features/widgets/components/popup/button-popup';
 
 const NotePreview = lazy(() => import('@/features/notes/components/note-preview'));
 

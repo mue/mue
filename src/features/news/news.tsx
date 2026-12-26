@@ -7,11 +7,11 @@ import { SmoothImage } from '@/components/ui/smooth-image';
 import { useAlignedNow } from '@/hooks/use-zoned-now';
 import { useLanguage, useT } from '@/lib/i18n';
 import { useSetting, useWidgetScope, useZoom } from '@/lib/settings';
-import { timeAgo } from '@/utils/units';
+import { timeAgo } from '@/utils/format/units';
 
 import { pickHeadlines, useFeeds, type Headline } from '@/features/news/api/feeds';
 import type { NewsFeed } from '@/features/news/settings';
-import { WidgetCard } from '@/features/widgets/components/widget-card';
+import { WidgetCard } from '@/features/widgets/components/card/widget-card';
 import { editorPath } from '@/features/widgets/editor/route';
 
 const NO_FEEDS: NewsFeed[] = [];

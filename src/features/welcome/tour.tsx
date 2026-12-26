@@ -14,8 +14,8 @@ import { countDialog } from '@/lib/ui';
 import { comboText } from '@/features/keybinds/keys';
 import { panelTop, placePanel, SCREEN_MARGIN, type Rect } from '@/features/widgets/api/geometry';
 import { useShownWidgets } from '@/features/widgets/api/items';
-import { isButton } from '@/features/widgets/definitions';
 import { screenSize, useWidgetRects } from '@/features/widgets/editor/measure';
+import { isButton } from '@/features/widgets/registry/registry';
 
 const STEPS = {
   new: ['widget', 'page', 'photo', 'settings'],

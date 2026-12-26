@@ -5,7 +5,7 @@ import { Row } from '@/components/settings/row';
 import { useT } from '@/lib/i18n';
 import { setSetting, useSetting } from '@/lib/settings';
 
-import { Photo } from '@/features/background/components/photo';
+import { Photo } from '@/features/background/components/preview/photo';
 
 const FILTERS = {
   none: 0,

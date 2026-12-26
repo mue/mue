@@ -4,7 +4,7 @@ import { markAdded } from '@/features/custom/state';
 import { getLibrary, packId, packName, type Library } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { createCopy, stagger } from '@/features/widgets/api/items';
-import { WIDGETS } from '@/features/widgets/definitions';
+import { WIDGETS } from '@/features/widgets/registry/registry';
 import type { WidgetItem } from '@/features/widgets/settings';
 
 export const isRecipePack = ({ type, recipe }: MarketplaceItem) => {

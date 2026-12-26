@@ -7,7 +7,7 @@ import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import { requestNewQuote } from '@/lib/ui';
 
-import { PackIcons } from '@/features/marketplace/components/pack-icons';
+import { PackIcons } from '@/features/marketplace/components/packs/pack-icons';
 import { isPackEnabled, packName, useInstalled, useLibrary } from '@/features/marketplace/library';
 
 export const useQuotePacks = () => useInstalled().filter((item) => item.type === 'quotes');

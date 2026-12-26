@@ -9,7 +9,7 @@ import { WidgetAppearance } from '@/components/settings/widget-appearance';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
-import type { Info } from '@/features/background/components/photo-info';
+import type { Info } from '@/features/background/components/photo-info/photo-info';
 import {
   photoCard,
   PhotoSummary,
@@ -17,8 +17,8 @@ import {
   photoZoom,
   usePhotoLayout,
   usePhotoLook,
-} from '@/features/background/components/photo-information';
-import { PhotoStage } from '@/features/background/components/photo-stage';
+} from '@/features/background/components/photo-info/photo-information';
+import { PhotoStage } from '@/features/background/components/preview/photo-stage';
 import { shownBackground } from '@/features/background/state';
 
 function Preview() {

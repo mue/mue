@@ -19,7 +19,7 @@ import { CSS } from '@dnd-kit/utilities';
 import { useRef, useState, type ReactNode } from 'react';
 
 import { useT } from '@/lib/i18n';
-import { zoomOf } from '@/utils/zoom-of';
+import { zoomOf } from '@/utils/page/zoom-of';
 
 const withinList: Modifier = ({ transform, draggingNodeRect: row, containerNodeRect: list }) => {
   if (!row || !list) {

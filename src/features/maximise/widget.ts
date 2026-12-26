@@ -1,7 +1,7 @@
 import { MaximizeIcon } from 'lucide-react';
 
 import { maximiseSettings } from '@/features/maximise/settings';
-import { defineWidget } from '@/features/widgets/define';
+import { defineWidget } from '@/features/widgets/registry/define-widget';
 
 export const maximiseWidget = defineWidget({
   icon: MaximizeIcon,

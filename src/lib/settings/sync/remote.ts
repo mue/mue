@@ -1,5 +1,5 @@
 import type { Seen } from '@/lib/settings/sync/state';
-import { hash } from '@/utils/hash';
+import { hash } from '@/utils/values/hash';
 
 export const TOTAL_BYTES = 102_400;
 export const ITEM_BYTES = 8192;

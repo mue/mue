@@ -8,7 +8,7 @@ import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import { requestNewBackground } from '@/lib/ui';
 
-import { PhotoStage } from '@/features/background/components/photo-stage';
+import { PhotoStage } from '@/features/background/components/preview/photo-stage';
 import { backgroundState, shownBackground } from '@/features/background/state';
 
 export function BackgroundPreview() {

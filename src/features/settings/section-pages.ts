@@ -1,4 +1,4 @@
-import { lazyPage } from '@/lib/lazy-page';
+import { lazyPage } from '@/lib/loading/lazy-page';
 
 export const BackgroundOptions = lazyPage(() =>
   import('@/features/background/options/background-options').then((m) => m.BackgroundOptions),

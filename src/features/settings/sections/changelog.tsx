@@ -10,7 +10,7 @@ import { CHANGELOG_URL } from '@/config/constants';
 import { useOffline } from '@/hooks/use-offline';
 import { useT } from '@/lib/i18n';
 
-import { useFrameLook } from '@/features/settings/api/use-frame-look';
+import { useFrameLook } from '@/features/settings/api/theme/use-frame-look';
 
 const origin = new URL(CHANGELOG_URL).origin;
 const readyTimeout = 1000;

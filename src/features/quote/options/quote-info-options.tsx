@@ -13,7 +13,7 @@ import { shownQuotes } from '@/features/quote/api/links';
 import { useFollowedQuote } from '@/features/quote/hooks/use-followed-quote';
 import { isInRow } from '@/features/widgets/api/pairs';
 import { WidgetHeader } from '@/features/widgets/options/widget-header';
-import { useWidgetNames } from '@/features/widgets/widget-types';
+import { useWidgetNames } from '@/features/widgets/registry/widget-types';
 
 function QuoteRow() {
   const t = useT();

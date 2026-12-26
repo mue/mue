@@ -12,11 +12,10 @@ import { Row, SwitchRow } from '@/components/settings/row';
 import { Button } from '@/components/ui/button';
 import { useLanguage, useT } from '@/lib/i18n';
 import { useSetting, useSettingActions } from '@/lib/settings';
-import { same } from '@/utils/same';
+import { same } from '@/utils/values/same';
 
-import defaultEvents from '@/features/greeting/events.json';
 import { eventName } from '@/features/greeting/greeting-text';
-import type { GreetingEvent } from '@/features/greeting/settings';
+import { DEFAULT_EVENTS, type GreetingEvent } from '@/features/greeting/settings';
 
 const LEAP_YEAR = 2000;
 
@@ -175,8 +174,8 @@ function Events() {
           <div className="flex gap-2 p-3">
             <Button onClick={add} icon={<PlusIcon />} label={t('greeting.settings.events.add')} />
 
-            {!same(events, defaultEvents) && (
-              <Button onClick={() => save(defaultEvents)} label={t('common.actions.reset')} />
+            {!same(events, DEFAULT_EVENTS) && (
+              <Button onClick={() => save(DEFAULT_EVENTS)} label={t('common.actions.reset')} />
             )}
           </div>
         )}

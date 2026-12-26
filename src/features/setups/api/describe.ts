@@ -2,11 +2,11 @@ import type { Dropped, GroupMember, Setup } from '@mue/widget-kit/setup';
 
 import type { TranslationKey } from '@/lib/i18n';
 
-import { partsOf } from '@/features/setups/api/apply';
-import { completeSettings, typeOf } from '@/features/setups/api/clean';
-import { keysOf } from '@/features/setups/api/snapshot';
+import { partsOf } from '@/features/setups/api/apply/apply';
+import { keysOf } from '@/features/setups/api/apply/snapshot';
+import { completeSettings, typeOf } from '@/features/setups/api/read/clean';
 import { cityName } from '@/features/time/cities';
-import { WIDGETS } from '@/features/widgets/definitions';
+import { WIDGETS } from '@/features/widgets/registry/registry';
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 

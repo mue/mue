@@ -3,9 +3,9 @@ import { ClipboardListIcon, RefreshCwIcon, SettingsIcon } from 'lucide-react';
 
 import { useSetting } from '@/lib/settings';
 
-import { Photo } from '@/features/background/components/photo';
-import { readableOn } from '@/features/settings/api/contrast';
-import { ORANGE, type Theme } from '@/features/settings/api/theme';
+import { Photo } from '@/features/background/components/preview/photo';
+import { readableOn } from '@/features/settings/api/theme/contrast';
+import { ORANGE, type Theme } from '@/features/settings/api/theme/theme';
 
 function Backdrop() {
   return (

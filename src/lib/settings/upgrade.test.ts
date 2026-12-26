@@ -60,7 +60,8 @@ it('moves uploaded photos once, however often it starts over', async () => {
   area.failing = false;
   await start();
 
-  const { getAllBackgrounds } = await import('@/features/background/api/custom-background-db');
+  const { getAllBackgrounds } =
+    await import('@/features/background/api/own-photos/custom-background-db');
 
   const stored = await getAllBackgrounds();
 

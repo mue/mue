@@ -6,7 +6,7 @@ import { useSetting } from '@/lib/settings';
 import { requestNewBackground } from '@/lib/ui';
 
 import { backgroundState } from '@/features/background/state';
-import { PackIcons } from '@/features/marketplace/components/pack-icons';
+import { PackIcons } from '@/features/marketplace/components/packs/pack-icons';
 
 const icon = 'text-[24px] text-muted-foreground';
 

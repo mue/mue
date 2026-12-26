@@ -6,8 +6,8 @@ import { SmartIcon } from '@/components/ui/smart-icon';
 import { useT } from '@/lib/i18n';
 import { useSetting, useZoom } from '@/lib/settings';
 
-import { byGroup } from '@/features/quicklinks/api/shown-order';
-import { useLinks } from '@/features/quicklinks/api/use-links';
+import { byGroup } from '@/features/quicklinks/api/links/shown-order';
+import { useLinks } from '@/features/quicklinks/api/links/use-links';
 import { DOCK_ICON, growNear, settle } from '@/features/quicklinks/components/dock';
 import { Folder } from '@/features/quicklinks/components/folder';
 

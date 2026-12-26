@@ -7,11 +7,11 @@ import { setAppState } from '@/lib/app-state';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import { startAgain } from '@/lib/settings/init';
-import { forgetLegacy } from '@/lib/settings/legacy';
+import { forgetLegacy } from '@/lib/settings/upgrades/legacy/legacy';
 import { flushStorage } from '@/lib/storage/persisted';
 
 import { forgetAnswers } from '@/features/custom/api/answers';
-import { exportSettings } from '@/features/settings/api/export';
+import { exportSettings } from '@/features/settings/api/files/export';
 import { clearEventLog } from '@/features/stats/api/history';
 
 export function ResetModal({ modalClose }: { modalClose: () => void }) {

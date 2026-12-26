@@ -10,9 +10,9 @@ import {
   findWidget,
   removeWidget,
 } from '@/features/widgets/api/items';
-import { WIDGETS } from '@/features/widgets/definitions';
-import { findSpace } from '@/features/widgets/editor/push';
-import { useWidgetNames, type WidgetChoice } from '@/features/widgets/widget-types';
+import { findSpace } from '@/features/widgets/editor/moving/push';
+import { WIDGETS } from '@/features/widgets/registry/registry';
+import { useWidgetNames, type WidgetChoice } from '@/features/widgets/registry/widget-types';
 
 export function useWidgetActions() {
   const t = useT();

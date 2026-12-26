@@ -4,7 +4,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { SmartIcon } from '@/components/ui/smart-icon';
 import { useWidgetScope } from '@/lib/settings';
 
-import { usePageLook, useScopedLook } from '@/features/widgets/components/use-widget-look';
+import { usePageLook, useScopedLook } from '@/features/widgets/components/frame/use-widget-look';
 
 type Props = {
   name: string;

@@ -7,9 +7,9 @@ import { setSetupDialog } from '@/lib/ui';
 import { addRecipe, isRecipePack } from '@/features/custom/api/packs';
 import { packId } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
-import { findSpace } from '@/features/widgets/editor/push';
+import { findSpace } from '@/features/widgets/editor/moving/push';
 import { editorPath } from '@/features/widgets/editor/route';
-import { widgetUndo } from '@/features/widgets/editor/undo';
+import { widgetUndo } from '@/features/widgets/editor/undo/undo';
 
 export function WidgetControl({ pack }: { pack: MarketplaceItem }) {
   const t = useT();

@@ -1,4 +1,4 @@
-import type { StyledSection } from '@/features/widgets/definitions';
+import type { StyledSection } from '@/features/widgets/registry/registry';
 
 export const PARTS: Record<StyledSection, readonly string[]> = {
   greeting: ['text'],

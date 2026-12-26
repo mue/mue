@@ -1,6 +1,6 @@
 import { createPersistedStore } from '@/lib/storage/persisted';
 
-import type { KnownBookmarks } from '@/features/quicklinks/api/match-bookmarks';
+import type { KnownBookmarks } from '@/features/quicklinks/api/browser/match-bookmarks';
 
 export type FoundIcon = { url: string | null; checked: number };
 

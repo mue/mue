@@ -17,12 +17,12 @@ import { SmartIcon } from '@/components/ui/smart-icon';
 import { Sortable } from '@/components/ui/sortable';
 import { useT } from '@/lib/i18n';
 import { useSetting, useSettingActions, useWidgetScope } from '@/lib/settings';
-import { getTitleFromUrl } from '@/utils/get-title-from-url';
-import { isValidUrl } from '@/utils/is-valid-url';
-import { withProtocol } from '@/utils/with-protocol';
+import { isValidUrl } from '@/utils/links/is-valid-url';
+import { withProtocol } from '@/utils/links/with-protocol';
 
-import { canAskBrowser } from '@/features/quicklinks/api/browser-links';
-import { addGroup } from '@/features/quicklinks/api/groups';
+import { canAskBrowser } from '@/features/quicklinks/api/browser/browser-links';
+import { getTitleFromUrl } from '@/features/quicklinks/api/links/get-title-from-url';
+import { addGroup } from '@/features/quicklinks/api/links/groups';
 import { AppLinks } from '@/features/quicklinks/options/app-links';
 import { AddGroupButton, LinkGroups } from '@/features/quicklinks/options/link-groups';
 import { LookRows } from '@/features/quicklinks/options/look-rows';
