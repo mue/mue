@@ -116,7 +116,7 @@ test('goes back through the marketplace one page at a time', async ({ page }) =>
   await expect(heading).toContainText('type=all');
 });
 
-test('leaves an open marketplace item from the categories', async ({ page }) => {
+test('leaves an open marketplace item with the back arrow, without the categories', async ({ page }) => {
   await openDiscover(page);
 
   const heading = page.frameLocator('iframe').locator('h1');
@@ -125,9 +125,12 @@ test('leaves an open marketplace item from the categories', async ({ page }) => 
   await expect(heading).toContainText('/marketplace/packs/abc');
   await expect(page).toHaveURL(/#\/discover\/item\/abc$/);
 
-  await category(page, 'All').click();
+  await expect(category(page, 'All')).toBeHidden();
+
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
   await expect(page).toHaveURL(/#\/discover\/all$/);
   await expect(heading).toContainText('type=all');
+  await expect(category(page, 'All')).toBeVisible();
 });
 
 test('scrolls the marketplace to the end inside its own frame', async ({ page }) => {
