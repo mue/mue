@@ -7,7 +7,7 @@ import { completeSettings } from '@/features/setups/api/read/clean';
 
 const ICON_FINDER = 'icons.duckduckgo.com';
 
-export const siteOf = (address: unknown) => {
+const siteOf = (address: unknown) => {
   return publicSiteOf(String(address ?? ''))?.replace(/^www\./, '');
 };
 

@@ -30,7 +30,7 @@ import type { WidgetType } from '@/features/widgets/settings';
 
 type Action = { available: () => boolean; run: () => void };
 
-export function targetWidget(type: WidgetType) {
+function targetWidget(type: WidgetType) {
   const state = settingsStore.getState();
   const shown = state.widgets.items.filter((item) => item.type === type && isShown(state, item));
   const pointedAt = shown.find(({ id }) => widgetElement(id)?.matches(':hover'));

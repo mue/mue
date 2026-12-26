@@ -85,7 +85,7 @@ const secretsIn = (endpoint: string) => {
   );
 };
 
-export function holdsSecret(url: string, endpoint: string) {
+function holdsSecret(url: string, endpoint: string) {
   if (url === endpoint) {
     return true;
   }

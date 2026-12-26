@@ -9,7 +9,7 @@ import type { Stop } from '@/features/background/media/look/fill';
 const DRAG_OFF = 44;
 
 export const MIN_STOPS = 2;
-export const MAX_STOPS = 8;
+const MAX_STOPS = 8;
 
 export type KeyedStop = Stop & { id: number };
 

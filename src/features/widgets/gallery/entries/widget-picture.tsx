@@ -59,7 +59,7 @@ function useScale(crop: boolean) {
 
 type StageProps = { crop?: boolean; children: ReactNode };
 
-export function PictureStage({ crop = false, children }: StageProps) {
+function PictureStage({ crop = false, children }: StageProps) {
   const { stage, content, scale, tall } = useScale(crop);
 
   return (

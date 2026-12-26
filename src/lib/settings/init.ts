@@ -14,7 +14,7 @@ import { renamePacks } from '@/features/marketplace/api/updates/renamed-packs';
 
 const languageCodes = languages.map(({ value }) => value);
 
-export const browserLanguage = () => {
+const browserLanguage = () => {
   return (
     [...(navigator.languages ?? []), navigator.language]
       .flatMap((language) => [language, language.split('-')[0] ?? ''])

@@ -19,7 +19,7 @@ export const DEVICE_FONTS = ['system-ui', 'ui-rounded', 'serif', 'monospace', 'c
 
 export const FONT_NAMES: string[] = names;
 
-export const isOnDevice = (family: string) => (DEVICE_FONTS as readonly string[]).includes(family);
+const isOnDevice = (family: string) => (DEVICE_FONTS as readonly string[]).includes(family);
 
 export const fontStack = (family: string) => {
   return `${isOnDevice(family) ? family : `'${family}'`}, 'Lexend Deca', sans-serif`;

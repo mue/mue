@@ -23,7 +23,7 @@ const DARK = { background: '#14110f', text: '#ffffff' };
 
 type MiniWindowProps = { colours: WindowColours; className?: string };
 
-export function MiniWindow({ colours, className }: MiniWindowProps) {
+function MiniWindow({ colours, className }: MiniWindowProps) {
   const { background, text, accent } = colours;
   const line = 'h-1 rounded-full bg-current/25';
 

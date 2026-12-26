@@ -63,7 +63,7 @@ function HeadlineRow({ story, now, images }: RowProps) {
 
 type Props = { preview?: boolean };
 
-export function News({ preview = false }: Props) {
+function News({ preview = false }: Props) {
   const t = useT();
   const id = useWidgetScope();
   const zoom = useZoom('news.zoom');

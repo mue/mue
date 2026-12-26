@@ -19,7 +19,7 @@ import {
 } from '@/features/setups/api/go-back/snapshot';
 import { isShown } from '@/features/widgets/api/items/read';
 
-export function enabledWith({ installed, enabled }: Library, wanted: string[]) {
+function enabledWith({ installed, enabled }: Library, wanted: string[]) {
   const chosen = installed.filter((pack) => wanted.includes(packId(pack)));
   const types = new Set(chosen.map(({ type }) => type));
 

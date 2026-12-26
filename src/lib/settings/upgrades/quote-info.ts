@@ -60,7 +60,7 @@ function infoFor(quote: WidgetItem, settings: OldQuote, legacy: boolean): Widget
   };
 }
 
-export function separateItems(items: WidgetItem[], section: OldQuote, legacy: boolean) {
+function separateItems(items: WidgetItem[], section: OldQuote, legacy: boolean) {
   const main = widgetSettings.items.find(({ id }) => id === MAIN)!;
   const before = items.filter(({ type }) => type !== 'quoteInfo');
   const added: { quote: string; info: string }[] = [];

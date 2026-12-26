@@ -6,7 +6,7 @@ import { useOffline } from '@/hooks/use-offline';
 import type { NewsFeed } from '@/features/news/settings';
 import { newsState, type StoredFeed, type Story } from '@/features/news/state';
 
-export const REFRESH_INTERVAL = 30 * 60 * 1000;
+const REFRESH_INTERVAL = 30 * 60 * 1000;
 
 const MAX_STORED = 20;
 

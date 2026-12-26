@@ -150,7 +150,7 @@ export function discoverPath(href: string, category = 'all', collection?: string
 
 export const packSettingsPath = (path: string) => `${path}/${PACK_SETTINGS}`;
 
-export const isTab = (link: DeepLink) => {
+const isTab = (link: DeepLink) => {
   return link?.section === 'widgets' && link.subSection === 'add';
 };
 

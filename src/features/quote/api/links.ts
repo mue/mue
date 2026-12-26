@@ -10,7 +10,7 @@ const shownOf = (state: Settings, type: WidgetItem['type']) => {
 
 export const shownQuotes = (state: Settings) => shownOf(state, 'quote').map(({ id }) => id);
 
-export const linkOf = (state: Settings, info: string) => {
+const linkOf = (state: Settings, info: string) => {
   return readScoped(state, 'quoteInfo.quote', info) as string;
 };
 

@@ -355,7 +355,7 @@ One i18next instance. English (`en-GB.json`) is bundled and is the fallback for 
 - A setting row is `{ title, description }`; dropdown choices go under `options`
 - Keys are typed from `en-GB.json` (`i18next.d.ts`), so an unknown key fails the typecheck. Write keys literally, or build them from typed unions; `TranslationKey` types a key held in data
 - Placeholders are `{name}`; plurals use `_one` / `_other` keys with `t(key, { count })`
-- `changeLanguage(code)` switches language; the saved `language` setting is followed too, so imports and sync apply
+- The language follows the `app.language` setting, so change that, and imports and sync apply too
 
 ### Hooks
 

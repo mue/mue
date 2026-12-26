@@ -90,8 +90,6 @@ export async function initI18n() {
   });
 }
 
-export const changeLanguage = (code: string) => setSetting('app.language', normalizeLanguage(code));
-
 const subscribe = (onChange: () => void) => {
   i18n.on('languageChanged', onChange);
   return () => i18n.off('languageChanged', onChange);
