@@ -224,6 +224,7 @@
           "none": "None",
           "vignette": "Dark edges"
         },
+        "size": "Size",
         "title": "Texture"
       },
       "title": "Background",

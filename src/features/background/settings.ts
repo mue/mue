@@ -36,6 +36,7 @@ export const backgroundSettings = {
   exclude: [] as string[],
   texture: 'none' as Texture,
   textureAmount: 20,
+  textureSize: 100,
   moving: false,
   movingSpeed: 'slow' as MovingSpeed,
   fit: 'fill' as BackgroundFit,

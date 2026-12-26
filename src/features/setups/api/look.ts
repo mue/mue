@@ -26,6 +26,7 @@ const BACKGROUND_FIELDS = [
   'photoInformation',
   'texture',
   'textureAmount',
+  'textureSize',
   'moving',
 ] as const;
 

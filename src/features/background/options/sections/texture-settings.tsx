@@ -5,7 +5,7 @@ import { Row } from '@/components/settings/row';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
-import { TEXTURES, textureStyle } from '@/features/background/media/texture';
+import { isPattern, TEXTURES, textureStyle } from '@/features/background/media/texture';
 
 const PREVIEW_AMOUNT = 60;
 
@@ -15,6 +15,7 @@ export function TextureSettings() {
 
   const title = t('background.settings.texture.title');
   const amount = t('background.settings.texture.amount');
+  const size = t('background.settings.texture.size');
 
   return (
     <Group>
@@ -40,6 +41,19 @@ export function TextureSettings() {
       {texture !== 'none' && (
         <Row title={amount} reset="background.textureAmount">
           <Slider title={amount} name="background.textureAmount" min={5} max={100} unit="%" />
+        </Row>
+      )}
+
+      {isPattern(texture) && (
+        <Row title={size} reset="background.textureSize">
+          <Slider
+            title={size}
+            name="background.textureSize"
+            min={50}
+            max={300}
+            step={10}
+            unit="%"
+          />
         </Row>
       )}
     </Group>
