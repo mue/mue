@@ -302,7 +302,7 @@ Mue's own font is in `styles/fonts.css`, written by hand because the CSS of `@fo
 - With the background off, `body.no-background` makes the page the theme's background and `--page-text` its text, whatever the device prefers
 - `.dark` also sets `color-scheme`, which native checkboxes, time fields and scrollbars follow. Don't set it on single controls
 - `use-frame-look.ts` is what embedded muetab.com pages are told about the look, in the `marketplace:config` message and never in their address
-- Discover's cards have the favourite at the top left and + at the top right, like Mue's own. `marketplace:library` tells the frame what is installed, and a `marketplace:item:install` without a `type` comes from a card, so Mue fetches the whole item before adding it
+- Discover's cards have a bookmark, which saves an item for later, at the top left and + at the top right, like Mue's own. `marketplace:library` tells the frame what is installed, and a `marketplace:item:install` without a `type` comes from a card, so Mue fetches the whole item before adding it
 - "Only the look" in the share dialog makes a setup without widgets, which leaves the layout alone
 
 ### Ready-made looks (`src/features/setups/ready.ts`)
