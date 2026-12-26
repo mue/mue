@@ -18,7 +18,7 @@ async function start(local: Record<string, unknown> = {}, synced: Record<string,
 
   const settings = await import('@/lib/settings');
   const { initSettings } = await import('@/lib/settings/init');
-  const { startSync } = await import('@/lib/settings/sync/sync');
+  const { startSync } = await import('@/lib/settings/sync/start-sync');
 
   await initSettings();
   await startSync();

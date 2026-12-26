@@ -3,7 +3,7 @@ import { setAppState } from '@/lib/app-state';
 import { setSetting } from '@/lib/settings';
 import { schema } from '@/lib/settings/schema';
 import { updateFormer } from '@/lib/settings/upgrades/former';
-import { forgetOldLegacy, upgradeLegacy } from '@/lib/settings/upgrades/legacy/legacy';
+import { forgetOldLegacy, upgradeLegacy } from '@/lib/settings/upgrades/legacy/storage';
 import { moveNavbar } from '@/lib/settings/upgrades/navbar';
 import { separateQuoteInfo } from '@/lib/settings/upgrades/quote-info';
 import type { StoredValues } from '@/lib/storage/backend';

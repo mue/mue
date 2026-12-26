@@ -7,7 +7,7 @@ import { setAppState } from '@/lib/app-state';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import { startAgain } from '@/lib/settings/init';
-import { forgetLegacy } from '@/lib/settings/upgrades/legacy/legacy';
+import { forgetLegacy } from '@/lib/settings/upgrades/legacy/storage';
 import { flushStorage } from '@/lib/storage/persisted';
 
 import { forgetAnswers } from '@/features/custom/api/answers';

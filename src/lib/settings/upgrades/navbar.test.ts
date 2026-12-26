@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 
 import { schema } from '@/lib/settings';
-import { fromLegacy } from '@/lib/settings/upgrades/legacy/legacy';
+import { fromLegacy } from '@/lib/settings/upgrades/legacy/convert';
 import { moveNavbar, withoutNavbar } from '@/lib/settings/upgrades/navbar';
 import type { StoredValues } from '@/lib/storage/backend';
 

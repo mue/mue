@@ -9,7 +9,7 @@ import {
   fromLegacy,
   isLegacyExport,
   stringify,
-} from '@/lib/settings/upgrades/legacy/legacy';
+} from '@/lib/settings/upgrades/legacy/convert';
 import { withoutNavbar } from '@/lib/settings/upgrades/navbar';
 import { withQuoteInfo } from '@/lib/settings/upgrades/quote-info';
 import { requestNewBackground, requestNewQuote, setPlacing } from '@/lib/ui';

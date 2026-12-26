@@ -1,7 +1,8 @@
 import { createSetup, readSetup, withDefaults, type Setup } from '@mue/widget-kit/setup';
 
 import { schema, type Settings } from '@/lib/settings';
-import { legacySettings, stringify } from '@/lib/settings/upgrades/legacy/legacy';
+import { stringify } from '@/lib/settings/upgrades/legacy/convert';
+import { legacySettings } from '@/lib/settings/upgrades/legacy/settings';
 import { buttonSettings, withoutNavbar } from '@/lib/settings/upgrades/navbar';
 import { withoutAuthor, withQuoteInfo, type OldQuote } from '@/lib/settings/upgrades/quote-info';
 
