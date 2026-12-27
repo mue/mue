@@ -1462,8 +1462,8 @@
         }
       },
       "recording": {
-        "description": "They stay on this device",
-        "title": "Keep stats"
+        "description": "Only saved on this device",
+        "title": "Record my stats"
       },
       "title": "Stats"
     }
@@ -1701,16 +1701,16 @@
         "title": "The navbar is now buttons"
       },
       "page": {
-        "description": "Right-click the page to add widgets, or a widget to edit, copy or delete it.",
+        "description": "Empty space lets you add widgets, and a widget lets you edit, copy or delete it.",
         "title": "Right-click anywhere"
       },
       "photo": {
-        "description": "See where it was taken, or press the star to keep it. To change photos less often, open Background in settings.",
+        "description": "This shows where the photo was taken. Press the star to keep it as your background. To change photos less often, open Background in settings.",
         "title": "About the photo"
       },
       "progress": "{step} of {total}",
       "settings": {
-        "description": "Change anything here, and add more widgets, photos and themes.",
+        "description": "Click here to change the page or add more widgets, photos and themes.",
         "title": "Settings and more"
       },
       "shortcuts": "Press {key} to see the keyboard shortcuts.",
@@ -1719,7 +1719,7 @@
         "title": "Welcome to Mue 8"
       },
       "widget": {
-        "description": "The clock, the quote and the search box are all widgets. Double-click one to change it, or drag it by the small tab above it.",
+        "description": "Double-click a widget to change it, or drag it by the small tab above it.",
         "title": "Everything here is a widget"
       }
     }
