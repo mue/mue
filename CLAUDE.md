@@ -377,6 +377,8 @@ One i18next instance. English (`en-GB.json`) is bundled and is the fallback for 
 - Keys are grouped by feature: `<feature>.widget.*` for the new tab, `<feature>.settings.*` for its settings section, `settings.*` for settings-only sections (appearance, advanced, about...), `app.*` for the shell, `common.*` for shared words, `toasts.*`. Achievements live under `stats.achievements.<id>`
 - A setting row is `{ title, description }`; dropdown choices go under `options`
 - Keys are typed from `en-GB.json` (`i18next.d.ts`), so an unknown key fails the typecheck. Write keys literally, or build them from typed unions; `TranslationKey` types a key held in data
+- Discover's texts are translated here too: `marketplace.discover.*` is used only by muetab.com, which has the English in `app/lib/words/english.ts`, so change both. `use-frame-messages.ts` sends the frame everything under `marketplace` in the language in use (`marketplace:words`), so renaming a key there breaks older websites or versions of Mue
+- `marketplace.names.<file name>` holds the names of our own marketplace widgets. Show a pack's name with `packTitle`, and add a line there for a new widget. `packName` is the name in the file, for comparing
 - Placeholders are `{name}`; plurals use `_one` / `_other` keys with `t(key, { count })`
 - The language follows the `app.language` setting, so change that, and imports and sync apply too
 

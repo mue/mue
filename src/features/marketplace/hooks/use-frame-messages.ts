@@ -2,7 +2,7 @@ import { useEffect, useEffectEvent, type RefObject } from 'react';
 import { navigate, useHashLocation } from 'wouter/use-hash-location';
 
 import { MARKETPLACE_URL } from '@/config/constants';
-import { useT, type TranslationKey } from '@/lib/i18n';
+import { getTexts, useLanguage, useT, type TranslationKey } from '@/lib/i18n';
 
 import { packSettingsPath } from '@/app/router';
 import { fetchMarketplaceItem } from '@/features/marketplace/api/item';
@@ -57,6 +57,7 @@ function titleKey(label: string) {
 export function useFrameMessages({ frame, onReady, onNavigate, onPhoto, onTitleChange }: Options) {
   const t = useT();
   const [path] = useHashLocation();
+  const language = useLanguage();
   const look = useFrameLook();
   const addPack = useAddPack();
   const { installItem, uninstallItem } = useMarketplaceInstall();
@@ -64,6 +65,10 @@ export function useFrameMessages({ frame, onReady, onNavigate, onPhoto, onTitleC
   const post = (type: string, payload: unknown) => {
     frame.current?.contentWindow?.postMessage({ type, payload }, MARKETPLACE_URL);
   };
+
+  const sendWords = useEffectEvent(() => {
+    post('marketplace:words', { language, words: getTexts(language, 'marketplace') });
+  });
 
   const sendLook = useEffectEvent(() => post('marketplace:config', look));
 
@@ -106,6 +111,7 @@ export function useFrameMessages({ frame, onReady, onNavigate, onPhoto, onTitleC
     switch (data?.type) {
       case 'marketplace:ready':
         if (source === frame.current?.contentWindow) {
+          sendWords();
           sendLook();
           sendLibrary();
           onReady();
@@ -191,6 +197,7 @@ export function useFrameMessages({ frame, onReady, onNavigate, onPhoto, onTitleC
   });
 
   useEffect(() => sendLook(), [look]);
+  useEffect(() => sendWords(), [language]);
 
   useEffect(() => {
     const message = (event: MessageEvent) => receive(event);

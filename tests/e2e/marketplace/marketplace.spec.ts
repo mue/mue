@@ -227,3 +227,25 @@ test('a card in Discover adds its pack, and hears what is in the Library', async
   await frame.getByRole('button', { name: 'Add' }).click();
   await expect(frame.locator('p')).toContainText('istanbul');
 });
+
+test('Discover is told the language of Mue and its words', async ({ page }) => {
+  await page.route('https://muetab.com/marketplace?*', (route) => {
+    return route.fulfill({
+      contentType: 'text/html',
+      body: `<p></p><script>
+        addEventListener('message', ({ data }) => {
+          if (data.type === 'marketplace:words') {
+            const { language, words } = data.payload;
+
+            document.querySelector('p').textContent = language + ' ' + words.categories.quote_packs;
+          }
+        });
+
+        parent.postMessage({ type: 'marketplace:ready', payload: null }, '*');
+      </script>`,
+    });
+  });
+
+  await openWith(page, { ...ready, language: 'tr_TR', offlineMode: 'false' }, '#/discover/all');
+  await expect(page.frameLocator('iframe').locator('p')).toHaveText('tr-TR Alıntı Paketleri');
+});

@@ -134,3 +134,18 @@ test("is never empty while a widget's settings load", async ({ page }) => {
   await expect(panel.getByRole('combobox', { name: 'Type' })).toBeVisible();
   await expect(panel.getByRole('status', { name: 'Loading' })).toHaveCount(0);
 });
+
+test('keeps choices with long words inside the panel', async ({ page }) => {
+  await openWith(page, ready, '#/edit/time');
+
+  const panel = panelOf(page);
+
+  await panel.getByRole('button', { name: 'Appearance' }).click();
+  await page.addStyleTag({ content: '[role="radiogroup"] label { letter-spacing: 5px }' });
+
+  const last = panel.getByRole('radiogroup', { name: 'Background' }).locator('label').last();
+  const { x, width } = (await last.boundingBox())!;
+  const box = (await panel.boundingBox())!;
+
+  expect(x + width).toBeLessThanOrEqual(box.x + box.width);
+});

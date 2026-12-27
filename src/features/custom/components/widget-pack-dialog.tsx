@@ -3,7 +3,7 @@ import { readItems } from '@mue/widget-kit/setup';
 
 import { recipeOf } from '@/features/custom/api/recipe';
 import { WidgetDialog } from '@/features/custom/components/widget-dialog';
-import { packName } from '@/features/marketplace/library';
+import { packTitle } from '@/features/marketplace/pack-title';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { setupDefinitions } from '@/features/setups/api/format/definitions';
 import { cleanWidgets } from '@/features/setups/api/read/clean';
@@ -40,7 +40,7 @@ export function WidgetPackDialog({ pack, before, notes, onAdded, onClose }: Prop
     <AddDialog
       widgets={items}
       dropped={read.dropped}
-      name={packName(pack)}
+      name={packTitle(pack)}
       description={pack.description}
       from={pack}
       updating={before !== undefined}

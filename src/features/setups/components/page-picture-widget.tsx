@@ -8,7 +8,8 @@ import type { Settings } from '@/lib/settings';
 import { findRecipePack } from '@/features/custom/api/packs';
 import { recipeOf } from '@/features/custom/api/recipe';
 import { SampleWidget } from '@/features/custom/components/sample-widget';
-import { packId, packName } from '@/features/marketplace/library';
+import { packId } from '@/features/marketplace/library';
+import { packTitle } from '@/features/marketplace/pack-title';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { fontStack } from '@/features/settings/api/look/fonts';
 import { completeSettings, typeOf } from '@/features/setups/api/read/clean';
@@ -51,7 +52,7 @@ function Contents({ widget, packs, authors }: Props) {
     const pack = packs.find((item) => packId(item) === id) ?? findRecipePack(id);
     const recipe = recipeOf(pack);
 
-    return pack && recipe && <SampleWidget recipe={recipe} title={packName(pack)} />;
+    return pack && recipe && <SampleWidget recipe={recipe} title={packTitle(pack)} />;
   }
 
   const Component = VIEWS[type].component;

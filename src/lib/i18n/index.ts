@@ -90,6 +90,10 @@ export async function initI18n() {
   });
 }
 
+export function getTexts(language: string, path: string): unknown {
+  return i18n.getResource(language, 'translation', path) ?? {};
+}
+
 const subscribe = (onChange: () => void) => {
   i18n.on('languageChanged', onChange);
   return () => i18n.off('languageChanged', onChange);

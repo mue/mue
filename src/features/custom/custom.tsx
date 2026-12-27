@@ -5,7 +5,8 @@ import { setSetupDialog } from '@/lib/ui';
 import { findRecipePack } from '@/features/custom/api/packs';
 import { recipeOf } from '@/features/custom/api/recipe';
 import { Message, RecipeWidget, Surface } from '@/features/custom/components/recipe-widget';
-import { packName, useLibrary } from '@/features/marketplace/library';
+import { useLibrary } from '@/features/marketplace/library';
+import { packTitle } from '@/features/marketplace/pack-title';
 
 function Custom() {
   const t = useT();
@@ -39,7 +40,7 @@ function Custom() {
     <RecipeWidget
       key={id}
       recipe={recipe}
-      title={packName(pack)}
+      title={packTitle(pack)}
       options={options}
       saved={saved}
       onSave={(next) => setSetting('custom.saved', next)}

@@ -5,14 +5,15 @@ import { FileUpIcon } from 'lucide-react';
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
 
-import { isFromOutside, packName } from '@/features/marketplace/library';
+import { isFromOutside } from '@/features/marketplace/library';
+import { packTitle } from '@/features/marketplace/pack-title';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 
 type Props = { item: MarketplaceItem; inList: boolean; onOpen: (item: MarketplaceItem) => void };
 
 export function ItemTitle({ item, inList, onOpen }: Props) {
   const t = useT();
-  const name = packName(item);
+  const name = packTitle(item);
 
   if (!item.sideload) {
     return (

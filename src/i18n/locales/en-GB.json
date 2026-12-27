@@ -585,6 +585,144 @@
       "widgets": "Widgets"
     },
     "create": "Create an add-on",
+    "discover": {
+      "authors": {
+        "description_one": "Browse {count} author in the marketplace.",
+        "description_other": "Browse {count} authors in the marketplace.",
+        "note": "Items are matched by author name, so something from another person with the same name may turn up here.",
+        "title": "All authors"
+      },
+      "card": {
+        "add": "Add to Library",
+        "add_named": "Add: {name}",
+        "added": "In your Library",
+        "save": "Save for later",
+        "save_named": "Save for later: {name}",
+        "unsave": "Remove from saved"
+      },
+      "collections": {
+        "announcement": "Read announcement",
+        "description_one": "Browse {count} collection of marketplace items.",
+        "description_other": "Browse {count} collections of marketplace items.",
+        "empty": "Nothing here yet",
+        "empty_description": "Check back later, or look at other collections.",
+        "featured": "Featured collections",
+        "see_all": "See all",
+        "title": "All collections",
+        "updated": "Latest update"
+      },
+      "counts": {
+        "items_one": "{count} item",
+        "items_other": "{count} items",
+        "photos_one": "{count} photo",
+        "photos_other": "{count} photos",
+        "quotes_one": "{count} quote",
+        "quotes_other": "{count} quotes",
+        "themes_one": "{count} theme",
+        "themes_other": "{count} themes"
+      },
+      "item": {
+        "add": "Add to Mue",
+        "added": "Added",
+        "after_setup": "You can add this once Mue is set up",
+        "carousel_view": "Carousel view",
+        "contents": "What’s inside",
+        "details": {
+          "average_length": "Average characters",
+          "created": "Created",
+          "downloads": "Downloads",
+          "language": "Language",
+          "locations": "Locations",
+          "photographers": "Photographers",
+          "photos": "Photos",
+          "quote_authors": "Quote authors",
+          "quotes": "Quotes",
+          "title": "Details",
+          "updated": "Updated",
+          "version": "Version",
+          "views": "Views"
+        },
+        "empty": "No content available yet",
+        "empty_description": "This item has nothing to show at the moment. Check back later.",
+        "grid_view": "Grid view",
+        "needs_internet": "You need an internet connection to use this pack",
+        "needs_key": "You need an API key",
+        "no_description": "This item has no description.",
+        "photo_view": "Photo view",
+        "preview_of": "Preview of {name}",
+        "preview_setup": "Preview setup",
+        "preview_widget": "Preview widget",
+        "related": "You might also like",
+        "remove": "Remove",
+        "remove_named": "Added. Remove from Mue",
+        "report": "Report",
+        "settings": "Settings",
+        "setup_note": "Your notes, todos, name and location won’t change.",
+        "show_less": "Show less",
+        "show_more": "Show {count} more",
+        "sites": {
+          "both": "Data and pictures",
+          "data": "Data",
+          "none": "None. It works without the internet.",
+          "note_one": "Once you add the widget, this site can see your IP address and the options you pick.",
+          "note_other": "Once you add the widget, these sites can see your IP address and the options you pick.",
+          "pictures": "Pictures",
+          "title": "Sites it contacts"
+        },
+        "widget_note": "Everything can be changed after you add it."
+      },
+      "pages": {
+        "next": "Next page",
+        "previous": "Previous page",
+        "title": "Pages"
+      },
+      "search": {
+        "clear": "Clear search",
+        "clear_filters": "Clear filters",
+        "label": "Search the marketplace",
+        "no_matches": "Nothing matches “{query}”. Try another name or an author.",
+        "none": "Nothing matches these filters.",
+        "nothing_found": "Nothing found",
+        "nothing_saved": "Press the bookmark on anything to keep it here.",
+        "stop_filtering": "Stop filtering by {name}"
+      },
+      "share": {
+        "copied": "Copied",
+        "copy": "Copy",
+        "description": "Share on social media, or copy the link.",
+        "social": "Share on social media",
+        "title": "Share this item",
+        "tooltip": "Share"
+      },
+      "show": {
+        "options": {
+          "all": "All",
+          "saved": "Saved"
+        },
+        "title": "Show"
+      },
+      "sort": {
+        "options": {
+          "hidden_gems": "Hidden gems",
+          "most_downloaded": "Most downloaded",
+          "most_viewed": "Most viewed",
+          "recommended": "Recommended",
+          "trending": "Trending"
+        }
+      },
+      "themes": {
+        "dark": "Dark",
+        "failed": "Themes couldn’t be loaded.",
+        "in_use": "In use",
+        "light": "Light",
+        "no_matches": "Nothing matches “{query}”.",
+        "nothing_saved": "Press the bookmark on any theme to keep it here.",
+        "search": "Search themes",
+        "type": "Theme",
+        "use": "Use this theme",
+        "use_named": "Use: {name}"
+      }
+    },
     "library": {
       "add": "Add",
       "added": "Added",
@@ -632,6 +770,33 @@
         "title_one": "{count} update to look at",
         "title_other": "{count} updates to look at"
       }
+    },
+    "names": {
+      "air_quality": "Air quality and UV",
+      "cat_fact": "Cat fact",
+      "crypto_price": "Crypto price",
+      "daily_checklist": "Daily checklist",
+      "daily_focus": "Daily focus",
+      "days_until_christmas": "Days until Christmas",
+      "developer_links": "Developer links",
+      "dog_photo": "Dog photo",
+      "exchange_rate": "Exchange rate",
+      "family_clock": "Family clock",
+      "github_contributions": "GitHub contributions",
+      "github_project": "GitHub project",
+      "habit_tracker": "Habit tracker",
+      "latest_earthquakes": "Latest earthquakes",
+      "london_tube_status": "London tube status",
+      "next_bank_holiday": "Next bank holiday",
+      "next_f1_race": "Next F1 race",
+      "npm_downloads": "npm downloads",
+      "on_this_day": "On this day",
+      "space_station": "Space station position",
+      "study_corner": "Study corner",
+      "sunrise_and_sunset": "Sunrise and sunset",
+      "tech_news": "Tech news",
+      "water_counter": "Water counter",
+      "year_progress": "Year progress"
     },
     "offline": {
       "description": "Connect to the internet, or turn off offline mode.",

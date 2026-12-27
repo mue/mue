@@ -8,10 +8,10 @@ import {
   findPack,
   getLibrary,
   packId,
-  packName,
   updateLibrary,
   type Library,
 } from '@/features/marketplace/library';
+import { packTitle } from '@/features/marketplace/pack-title';
 import { postEvent } from '@/features/stats/api/stats';
 
 const without = <T>(record: Record<string, T>, ids: string[]) => {
@@ -87,7 +87,7 @@ export function uninstall(key: string) {
 }
 
 export function uninstallWithUndo(pack: Pack) {
-  const name = packName(pack);
+  const name = packTitle(pack);
   const uses = countUses([pack]);
 
   const message = uses

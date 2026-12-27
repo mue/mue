@@ -1,7 +1,8 @@
 import { getSetting, setSetting } from '@/lib/settings';
 
 import { markAdded } from '@/features/custom/state';
-import { getLibrary, packId, packName, type Library } from '@/features/marketplace/library';
+import { getLibrary, packId, type Library } from '@/features/marketplace/library';
+import { packTitle } from '@/features/marketplace/pack-title';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { stagger } from '@/features/widgets/api/items/add';
 import { createCopy } from '@/features/widgets/api/items/create';
@@ -19,7 +20,7 @@ export const findRecipePack = (id: unknown, { installed }: Library = getLibrary(
 export const recipeName = (id: unknown, library?: Library) => {
   const pack = findRecipePack(id, library);
 
-  return pack ? packName(pack) : '';
+  return pack ? packTitle(pack) : '';
 };
 
 const usesAny = (ids: string[]) => {

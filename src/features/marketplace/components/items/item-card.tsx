@@ -10,12 +10,8 @@ import { useT } from '@/lib/i18n';
 import { ItemControl } from '@/features/marketplace/components/items/item-control';
 import { ItemTitle } from '@/features/marketplace/components/items/item-title';
 import { packArt, PackTile } from '@/features/marketplace/components/packs/pack-icon';
-import {
-  hasPackSettings,
-  isPackEnabled,
-  packName,
-  useLibrary,
-} from '@/features/marketplace/library';
+import { hasPackSettings, isPackEnabled, useLibrary } from '@/features/marketplace/library';
+import { packTitle } from '@/features/marketplace/pack-title';
 import { typeKeys, type MarketplaceItem } from '@/features/marketplace/types';
 
 export type CardProps = {
@@ -59,7 +55,7 @@ export function ItemCard({
   const t = useT();
   const enabled = useLibrary((library) => isPackEnabled(item, library));
 
-  const name = packName(item);
+  const name = packTitle(item);
   const type = typeKeys[item.type];
 
   const list = view === 'list';

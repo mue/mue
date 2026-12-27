@@ -1,6 +1,7 @@
 import { readItems, type SetupWidget } from '@mue/widget-kit/setup';
 
-import { packId, packName, useInstalled } from '@/features/marketplace/library';
+import { packId, useInstalled } from '@/features/marketplace/library';
+import { packTitle } from '@/features/marketplace/pack-title';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { addWidgets } from '@/features/setups/api/apply/add-widgets';
 import { setupDefinitions } from '@/features/setups/api/format/definitions';
@@ -26,7 +27,7 @@ function entryFor(item: MarketplaceItem & { items?: unknown }): GalleryEntry[] {
     return [];
   }
 
-  const name = packName(item);
+  const name = packTitle(item);
 
   return [
     {

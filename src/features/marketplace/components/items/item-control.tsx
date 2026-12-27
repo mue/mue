@@ -2,7 +2,8 @@ import { Switch } from '@/components/settings/controls/switch';
 
 import { WidgetControl } from '@/features/custom/components/widget-control';
 import { setPackEnabled } from '@/features/marketplace/api/install/pack-enabled';
-import { isPackEnabled, packName, useLibrary } from '@/features/marketplace/library';
+import { isPackEnabled, useLibrary } from '@/features/marketplace/library';
+import { packTitle } from '@/features/marketplace/pack-title';
 import { typeKeys, type MarketplaceItem } from '@/features/marketplace/types';
 import { SetupControl } from '@/features/setups/components/setup-control';
 
@@ -19,7 +20,7 @@ export function ItemControl({ item, onToggle }: Props) {
     default:
       return (
         <Switch
-          label={packName(item)}
+          label={packTitle(item)}
           value={enabled}
           onChange={(next) => {
             void setPackEnabled(item, next);

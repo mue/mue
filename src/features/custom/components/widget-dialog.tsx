@@ -23,7 +23,8 @@ import { RecipeWidget } from '@/features/custom/components/recipe-widget';
 import { SampleWidget } from '@/features/custom/components/sample-widget';
 import { install } from '@/features/marketplace/api/install/install';
 import { removePacks } from '@/features/marketplace/api/install/uninstall';
-import { getLibrary, packId, packName, replacePack } from '@/features/marketplace/library';
+import { getLibrary, packId, replacePack } from '@/features/marketplace/library';
+import { packTitle } from '@/features/marketplace/pack-title';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { Facts } from '@/features/setups/components/facts';
 import { removeWidget } from '@/features/widgets/api/items/remove';
@@ -55,7 +56,7 @@ export function WidgetDialog({
   const t = useT();
   const offline = useOffline();
 
-  const name = packName(pack);
+  const name = packTitle(pack);
   const pictures = imageSitesOf(recipe);
   const data = sitesOf({ ...recipe, images: [], view: [] });
   const added = before ? newSites(before, recipe) : [];

@@ -13,7 +13,8 @@ import { useSetting, useSettingActions } from '@/lib/settings';
 import { findRecipePack } from '@/features/custom/api/packs';
 import { recipeOf } from '@/features/custom/api/recipe';
 import { OptionRow } from '@/features/custom/components/option-row';
-import { packId, packName, useLibrary } from '@/features/marketplace/library';
+import { packId, useLibrary } from '@/features/marketplace/library';
+import { packTitle } from '@/features/marketplace/pack-title';
 import { WidgetHeader } from '@/features/widgets/options/widget-header';
 
 function useRecipePack() {
@@ -88,7 +89,7 @@ export function CustomOptions() {
 
       <Group>
         <Row title={name}>
-          <Text label={name} name="custom.name" placeholder={pack && packName(pack)} />
+          <Text label={name} name="custom.name" placeholder={pack && packTitle(pack)} />
         </Row>
 
         <StyleRow />

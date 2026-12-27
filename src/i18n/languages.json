@@ -2,42 +2,42 @@
   {
     "value": "ar",
     "name": "العربية",
-    "percent": 24.7
+    "percent": 22.2
   },
   {
     "value": "arz",
     "name": "مصرى",
-    "percent": 0.3
+    "percent": 0.2
   },
   {
     "value": "az",
     "name": "Azərbaycan",
-    "percent": 24.2
+    "percent": 21.7
   },
   {
     "value": "azb",
     "name": "تۆرکجه",
-    "percent": 24
+    "percent": 21.5
   },
   {
     "value": "id-ID",
     "name": "Bahasa Indonesia",
-    "percent": 16.9
+    "percent": 15.2
   },
   {
     "value": "bn",
     "name": "বাংলা",
-    "percent": 13.7
+    "percent": 12.3
   },
   {
     "value": "de-DE",
     "name": "Deutsch",
-    "percent": 21.3
+    "percent": 19.1
   },
   {
     "value": "el",
     "name": "Ελληνικά",
-    "percent": 0.4
+    "percent": 0.3
   },
   {
     "value": "en-GB",
@@ -52,27 +52,27 @@
   {
     "value": "es",
     "name": "Español",
-    "percent": 21.6
+    "percent": 19.3
   },
   {
     "value": "es-419",
     "name": "Español (Latinoamérica)",
-    "percent": 17.4
+    "percent": 15.6
   },
   {
     "value": "et",
     "name": "Eesti",
-    "percent": 24.1
+    "percent": 21.6
   },
   {
     "value": "fa",
     "name": "فارسی",
-    "percent": 1.7
+    "percent": 1.5
   },
   {
     "value": "fr",
     "name": "Français",
-    "percent": 22.2
+    "percent": 19.9
   },
   {
     "value": "hu",
@@ -82,57 +82,57 @@
   {
     "value": "ja",
     "name": "日本語",
-    "percent": 0.9
+    "percent": 0.8
   },
   {
     "value": "ko",
     "name": "한국어",
-    "percent": 23.2
+    "percent": 20.8
   },
   {
     "value": "lt",
     "name": "Lietuvių",
-    "percent": 24.5
+    "percent": 21.9
   },
   {
     "value": "lv",
     "name": "Latviešu",
-    "percent": 24.5
+    "percent": 21.9
   },
   {
     "value": "nl",
     "name": "Nederlands",
-    "percent": 11.7
+    "percent": 10.5
   },
   {
     "value": "no",
     "name": "Norsk",
-    "percent": 4.8
+    "percent": 4.3
   },
   {
     "value": "peo",
     "name": "𐎱𐎠𐎼𐎿",
-    "percent": 2.1
+    "percent": 1.9
   },
   {
     "value": "ru",
     "name": "Русский",
-    "percent": 20.6
+    "percent": 18.5
   },
   {
     "value": "pt",
     "name": "Português",
-    "percent": 22.7
+    "percent": 20.4
   },
   {
     "value": "pt-BR",
     "name": "Português (Brasil)",
-    "percent": 23.1
+    "percent": 20.7
   },
   {
     "value": "sl",
     "name": "Slovenščina",
-    "percent": 24.2
+    "percent": 21.7
   },
   {
     "value": "sv",
@@ -142,17 +142,17 @@
   {
     "value": "ta",
     "name": "தமிழ்",
-    "percent": 24.6
+    "percent": 22.1
   },
   {
     "value": "tr-TR",
     "name": "Türkçe",
-    "percent": 24.2
+    "percent": 21.7
   },
   {
     "value": "uk",
     "name": "Українська",
-    "percent": 23.7
+    "percent": 21.2
   },
   {
     "value": "vi",
@@ -162,11 +162,11 @@
   {
     "value": "zh-CN",
     "name": "中文 (简体)",
-    "percent": 20.1
+    "percent": 18
   },
   {
     "value": "zh-Hant",
     "name": "中文 (繁體)",
-    "percent": 7.5
+    "percent": 6.7
   }
 ]

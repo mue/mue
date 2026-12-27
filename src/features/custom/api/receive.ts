@@ -7,13 +7,8 @@ import { t } from '@/lib/i18n';
 import { queueSetupDialog } from '@/lib/ui';
 
 import { recipeOf } from '@/features/custom/api/recipe';
-import {
-  getLibrary,
-  packId,
-  packName,
-  replacePack,
-  withFreeId,
-} from '@/features/marketplace/library';
+import { getLibrary, packId, replacePack, withFreeId } from '@/features/marketplace/library';
+import { packTitle } from '@/features/marketplace/pack-title';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { feedsIn, sitesIn } from '@/features/setups/api/describe/sites';
 import { setupDefinitions } from '@/features/setups/api/format/definitions';
@@ -99,7 +94,7 @@ export function receiveWidget(input: MarketplaceItem, sideload = false): Receive
 
   if (before && !addsSites(before, named)) {
     replacePack(named);
-    toast(t('custom.toasts.updated', { name: packName(named) }));
+    toast(t('custom.toasts.updated', { name: packTitle(named) }));
     return 'updated';
   }
 

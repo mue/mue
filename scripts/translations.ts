@@ -116,7 +116,13 @@ const dynamicPrefixes = [...source.matchAll(/`([a-z][a-z0-9_.]*[._])\$\{/g)].map
   (match) => match[1]!,
 );
 
+const USED_BY_WEBSITE = 'marketplace.discover.';
+
 const unused = baseKeys.filter((key) => {
+  if (key.startsWith(USED_BY_WEBSITE)) {
+    return false;
+  }
+
   const lookups = [key, key.replace(/_(one|other)$/, '')];
 
   if (

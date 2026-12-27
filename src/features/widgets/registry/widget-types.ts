@@ -6,7 +6,8 @@ import { useT, type TranslationKey } from '@/lib/i18n';
 import { settingsStore, useSetting, type Settings } from '@/lib/settings';
 
 import { isRecipePack, recipeName } from '@/features/custom/api/packs';
-import { packId, packName, useLibrary } from '@/features/marketplace/library';
+import { packId, useLibrary } from '@/features/marketplace/library';
+import { packTitle } from '@/features/marketplace/pack-title';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { useShownWidgets } from '@/features/widgets/api/items/use-items';
 import { WIDGET_CATEGORIES, type Definition } from '@/features/widgets/registry/define-widget';
@@ -61,7 +62,7 @@ const recipeChoice = (pack: MarketplaceItem): WidgetChoice => ({
   icon: WIDGETS.custom.icon,
   recipeIcon: pack.icon,
   title: WIDGETS.custom.title,
-  name: packName(pack),
+  name: packTitle(pack),
   description: pack.description,
   category: WIDGETS.custom.category,
 });
