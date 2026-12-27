@@ -788,6 +788,7 @@
       "options": {
         "auto": "Otomatik",
         "custom_url": "Bir adresten",
+        "emoji": "Emoji",
         "letter": "Harf",
         "upload": "Kendi görselim"
       },
@@ -893,6 +894,7 @@
       "edit": "Bağlantıyı düzenle",
       "group": "Grup",
       "icon_error": "İkon için tam bir adres girin",
+      "icon_url_placeholder": "https://example.com/icon.png",
       "name": "İsim",
       "name_placeholder": "İsteğe bağlı",
       "new": "Yeni bağlantı",
@@ -901,7 +903,8 @@
       "save": "Kaydet",
       "upload_error": "2 MB'tan küçük bir görsel seçin",
       "url": "Adres",
-      "url_error": "Bir adres girin"
+      "url_error": "Bir adres girin",
+      "url_placeholder": "example.com"
     }
   },
   "quote": {
@@ -1111,6 +1114,7 @@
       },
       "tab_icon": {
         "custom": "Görsel veya emoji",
+        "emoji": "Emoji",
         "options": {
           "christmas": "Noel",
           "classic": "Klasik",
@@ -1297,6 +1301,7 @@
       },
       "label": "Bağlantı",
       "nothing": "Bu bağlantıda eklenecek bir şey yok.",
+      "placeholder": "https://share.muetab.com/#…",
       "title": "Bağlantıdan ekle"
     },
     "ready": {
@@ -1360,7 +1365,7 @@
     "social": {
       "email": "E-posta",
       "facebook": "Facebook",
-      "qq": "Tencent QQQQ"
+      "qq": "Tencent QQ"
     },
     "twitter_message": "Göz atın: @getmue üzerinde {name}"
   },
@@ -1390,7 +1395,8 @@
         "name": "Tepeden Tırnağa Özelleştirilmiş"
       },
       "mrworldwide": {
-        "description": "305 sekme açın"
+        "description": "305 sekme açın",
+        "name": "Mr. Worldwide"
       },
       "overload": {
         "description": "50 eklenti kurun",
