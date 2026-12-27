@@ -6,10 +6,9 @@
 
 <!-- Mark the relevant option with an 'x' -->
 
-- [ ] 🐛 Bug fix (non-breaking change which fixes an issue)
-- [ ] ✨ New feature (non-breaking change which adds functionality)
+- [ ] 🐛 Bug fix
+- [ ] ✨ New feature
 - [ ] 💥 Breaking change (fix or feature that would cause existing functionality to not work as expected)
-- [ ] 📝 Documentation update
 - [ ] 🎨 UI/UX improvement
 - [ ] ⚡ Performance improvement
 - [ ] 🔧 Maintenance/refactoring
@@ -20,7 +19,6 @@
 
 - [ ] Tested on Chrome/Edge
 - [ ] Tested on Firefox
-- [ ] Tested on Safari (if applicable)
 - [ ] Checked console for errors
 - [ ] Tested in different screen sizes
 
@@ -32,12 +30,13 @@
 - [ ] I have performed a self-review of my own code
 - [ ] My changes generate no new warnings or errors
 - [ ] I have tested my changes locally
+- [ ] I have disclosed any use of artifical intelligence
 
-### For Feature/Bug Fix PRs
+### Features and Bug Fixes
 
 - [ ] I have added/updated tests that prove my fix is effective or that my feature works
 - [ ] New and existing unit tests pass locally with my changes
-- [ ] I have updated the documentation accordingly
+- [ ] I have opened an accompanying pull request to update the [documentation](https://github.com/mue/website)
 
 ## Screenshots (if applicable)
 
