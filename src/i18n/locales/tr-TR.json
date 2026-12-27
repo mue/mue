@@ -17,6 +17,7 @@
     },
     "extension_description": "Modern tarayıcılar için hızlı, açık kaynaklı ve ücretsiz yeni sekme sayfası.",
     "loading": "Yükleniyor...",
+    "name": "Mue",
     "tab_error": {
       "message": "Mue'nin bu bölümü gösterilemedi",
       "refresh": "Yenile",
@@ -285,6 +286,7 @@
     },
     "alt_text": {
       "location": "Konum",
+      "logo": "Logo",
       "screenshot": "Ekran görüntüsü"
     },
     "appearance": {
@@ -297,6 +299,7 @@
           "options": {
             "cursive": "El yazısı",
             "monospace": "Eş aralıklı",
+            "serif": "Serif",
             "system-ui": "Sistem",
             "ui-rounded": "Yuvarlak"
           }
@@ -759,6 +762,7 @@
       "sound": {
         "title": "Ses çal"
       },
+      "title": "Pomodoro",
       "work": "Odaklanma süresi"
     },
     "widget": {
@@ -938,6 +942,7 @@
       "quote_count_other": "{count} alıntı",
       "removed": "Alıntı kaldırıldı",
       "sample": {
+        "author": "Robert Frost",
         "text": "En iyi çıkış yolu her zaman içinden geçmektir."
       },
       "title": "Alıntı"
@@ -958,7 +963,8 @@
         },
         "title": "Alıntı bilgileri",
         "view_article": "Makaleyi görüntüle",
-        "warning": "Yazar hakkındaki bilgiler Wikipedia ve Wikidata'dan alınır ve yanlış olabilir."
+        "warning": "Yazar hakkındaki bilgiler Wikipedia ve Wikidata'dan alınır ve yanlış olabilir.",
+        "wikipedia": "Wikipedia"
       },
       "share": "Paylaş",
       "unfavourite": "Favorilerden çıkar"
@@ -1034,7 +1040,9 @@
         "bg_images": "Çevrimdışı arka plan görselleri"
       },
       "social": {
-        "email": "E-posta"
+        "discord": "Discord",
+        "email": "E-posta",
+        "twitter": "X (Twitter)"
       },
       "support": {
         "donate": "Bağış Yap"
@@ -1108,6 +1116,7 @@
           "dark": "Koyu",
           "halloween": "Cadılar Bayramı",
           "light": "Açık",
+          "mue": "Mue",
           "original": "Orijinal",
           "rainbow": "Gökkuşağı",
           "winter": "Kış"
@@ -1141,6 +1150,10 @@
       },
       "cards": "Araç arka planı",
       "font_source": {
+        "options": {
+          "bunny": "Bunny Fonts",
+          "google": "Google Fonts"
+        },
         "title": "Yazı tipi kaynağı"
       },
       "fonts": "Yazı tipleri",
@@ -1343,7 +1356,9 @@
       }
     },
     "social": {
-      "email": "E-posta"
+      "email": "E-posta",
+      "facebook": "Facebook",
+      "qq": "Tencent QQQQ"
     },
     "twitter_message": "Göz atın: @getmue üzerinde {name}"
   },
