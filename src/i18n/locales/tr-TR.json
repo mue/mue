@@ -1365,7 +1365,9 @@
     "social": {
       "email": "E-posta",
       "facebook": "Facebook",
-      "qq": "Tencent QQ"
+      "qq": "Tencent QQ",
+      "twitter": "X",
+      "wechat": "WeChat"
     },
     "twitter_message": "Göz atın: @getmue üzerinde {name}"
   },
@@ -1384,7 +1386,8 @@
         "name": "Görünce Anlarsınız"
       },
       "808s": {
-        "description": "808 sekme açın"
+        "description": "808 sekme açın",
+        "name": "808s & Tab Breaks"
       },
       "averagelinuxuser": {
         "description": "Bir eklenti kurun",
@@ -1446,6 +1449,7 @@
         "searches": "Arama yapıldı",
         "tabs_opened": "Sekme açıldı"
       },
+      "locked_name": "???",
       "range": {
         "options": {
           "month": "Ay",
@@ -1482,7 +1486,9 @@
         },
         "numbers": {
           "options": {
-            "none": "Yok"
+            "none": "Yok",
+            "numbers": "1, 2, 3",
+            "roman": "I, II, III"
           },
           "title": "Rakamlar"
         },
