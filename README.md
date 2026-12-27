@@ -11,8 +11,6 @@
   <a href="https://discord.gg/zv8C9F8">Discord</a>
 </p>
 
-Mue replaces your default tab with a customisable dashboard built in React.
-
 ## Features
 
 - **Widgets**: with the ability to resize, move and hide them, including a clock, weather, quick links, notes, to-do list, pomodoro timer, countdown and more
