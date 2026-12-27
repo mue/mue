@@ -307,6 +307,7 @@
         "family": "Yazı tipi ailesi",
         "style": {
           "italic": "İtalik",
+          "normal": "Normal",
           "oblique": "Eğik",
           "title": "Stil"
         },
@@ -877,6 +878,7 @@
         "options": {
           "hexagon": "Altıgenler",
           "icon": "İkon",
+          "metro": "Metro",
           "text_only": "Yalnızca metin",
           "tile": "Kutucuklar"
         },
@@ -1365,11 +1367,12 @@
   "stats": {
     "achievements": {
       "1337": {
-        "description": "1337 sekme açın"
+        "description": "1337 sekme açın",
+        "name": "MU3T4B"
       },
       "21addons": {
         "description": "21 eklenti kurun",
-        "name": "21 eklenti mi kurmuş? Yok artık!"
+        "name": "21 eklenti mi yüklenmiş? Ne?"
       },
       "727": {
         "description": "727 sekme açın",
@@ -1402,7 +1405,8 @@
         "name": "Sekmekolik"
       },
       "tentabs": {
-        "description": "10 sekme açın"
+        "description": "10 sekme açın",
+        "name": "10/10 IGN"
       },
       "thankyou": {
         "description": "39 sekme açın",
@@ -1622,7 +1626,8 @@
       "temp_format": {
         "options": {
           "celsius": "Santigrat",
-          "fahrenheit": "Fahrenhayt"
+          "fahrenheit": "Fahrenhayt",
+          "kelvin": "Kelvin"
         },
         "title": "Birimler"
       },
