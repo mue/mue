@@ -1,12 +1,27 @@
 {
   "app": {
-    "extension_description": "Modern tarayıcılar için hızlı, açık ve kullanımı ücretsiz yeni sekme sayfası.",
+    "author": "Mue Geliştiricileri",
+    "critical_error": {
+      "copied": "Kopyalandı",
+      "copy": "Ayrıntıları kopyala",
+      "leave_setup": "Bu ön ayardan önceki hâline dön",
+      "message": "Yeniden yüklemek genellikle sorunu çözer ve hiçbir şeyi silmez.",
+      "reload": "Yeniden yükle",
+      "report": "Hata raporu gönder",
+      "report_failed": "Rapor gönderilemedi. Bağlantınızı kontrol edin veya ayrıntıları kopyalayıp bizimle paylaşın.",
+      "save": "Yedeği kaydet",
+      "saved": "Yedek kaydedildi",
+      "sent": "Rapor gönderildi",
+      "support_discord": "Yardım al",
+      "title": "Mue bir sorunla karşılaştı"
+    },
+    "extension_description": "Modern tarayıcılar için hızlı, açık kaynaklı ve ücretsiz yeni sekme sayfası.",
     "loading": "Yükleniyor...",
     "tab_error": {
-      "message": "Mue bileşeni yüklenemedi",
+      "message": "Mue'nin bu bölümü gösterilemedi",
       "refresh": "Yenile",
-      "report": "Hata Raporunu Gönder",
-      "sent": "Gönder!",
+      "report": "Hata raporu gönder",
+      "sent": "Rapor gönderildi",
       "title": "Hata"
     },
     "tab_name": "Yeni Sekme",
@@ -19,61 +34,211 @@
   "background": {
     "settings": {
       "colour": {
+        "add": "Renk eklemek için çubuğa tıklayın. Kaldırmak için rengi çubuğun dışına sürükleyin veya Delete tuşuna basın.",
+        "angle": "Açı",
+        "colour": "Renk",
+        "colours": "Renkler",
+        "number": "Renk {number}/{total}",
+        "position": "Konum",
+        "remove": "Rengi kaldır",
+        "reverse": "Tersine çevir",
         "type": {
+          "options": {
+            "linear": "Doğrusal gradyan",
+            "radial": "Dairesel gradyan",
+            "solid": "Düz renk"
+          },
           "title": "Stil"
         }
+      },
+      "custom_order": {
+        "options": {
+          "random": "Rastgele",
+          "sorted": "Sırayla"
+        },
+        "title": "Sıralama"
       },
       "display": {
         "title": "Görüntüleme"
       },
       "effects": {
-        "blur": "Bulanıklığı ayarla",
-        "brightness": "Parlaklığı ayarla",
+        "blur": "Bulanıklık",
+        "brightness": "Parlaklık",
         "filters": {
           "amount": "Filtre miktarı",
           "options": {
             "contrast": "Kontrast",
             "grayscale": "Gri tonlama",
             "invert": "Ters çevir",
-            "none": "Hiçbiri",
+            "none": "Yok",
             "saturate": "Doygunluk",
             "sepia": "Sepya"
           },
           "title": "Arka plan filtresi"
         },
-        "title": "Görsel Efektler"
+        "title": "Görsel efektler"
+      },
+      "fit": {
+        "options": {
+          "fill": "Doldur",
+          "fit": "Sığdır"
+        },
+        "title": "Fotoğraf boyutu"
+      },
+      "frequency": {
+        "title": "Güncelleme sıklığı"
+      },
+      "hidden": {
+        "categories": {
+          "description": "{name} paketinin hangi kategorilerden seçim yapacağını belirleyin",
+          "title": "Belirli bir fotoğraf türünden sıkıldınız mı?"
+        },
+        "category": "“{category}” kategorisindeki fotoğraflar",
+        "count_one": "{count} gizli",
+        "count_other": "{count} gizli",
+        "empty": {
+          "description": "Bir fotoğrafı gizlemek için fotoğraf bilgilerinden “Bir daha gösterme” seçeneğini kullanın.",
+          "title": "Gizli fotoğraf yok"
+        },
+        "no_details": "Mue ön izleme saklamaya başlamadan önce gizlendi",
+        "show_again": "Yeniden göster",
+        "show_all": "Tümünü yeniden göster",
+        "shown_one": "Mue bu fotoğrafı yeniden gösterebilir",
+        "shown_other": "Mue {count} fotoğrafı yeniden gösterebilir",
+        "title": "Gizli fotoğraflar",
+        "unnamed": "Fotoğraf"
+      },
+      "installed_packs": "Fotoğraf paketleriniz",
+      "map_crosshair": "Artı şeklinde konum işareti",
+      "match": {
+        "all_images": "Tüm görseller",
+        "all_packs": "Tüm paketler",
+        "options": {
+          "none": "Yok",
+          "theme": "Açık ve koyu tema",
+          "time": "Günün saati"
+        },
+        "slots": {
+          "afternoon": "Öğleden sonra, 12.00'den itibaren",
+          "dark": "Koyu",
+          "evening": "Akşam, 18.00'den itibaren",
+          "light": "Açık",
+          "morning": "Sabah, 05.00'ten itibaren",
+          "night": "Gece, 22.00'den itibaren"
+        },
+        "title": "Fotoğraf seçme ölçütü"
+      },
+      "moving": {
+        "speed": {
+          "options": {
+            "fast": "Hızlı",
+            "medium": "Orta",
+            "slow": "Yavaş"
+          },
+          "title": "Hız"
+        },
+        "title": "Gradyanı hareketlendir"
+      },
+      "no_packs": {
+        "description": "Aşağıdan bir tane ekleyin.",
+        "title": "Fotoğraf paketi yok"
+      },
+      "photo": {
+        "heading": "Başlık",
+        "layout": {
+          "options": {
+            "card": "Kart",
+            "compact": "Kompakt",
+            "text": "Metin"
+          },
+          "title": "Yerleşim"
+        },
+        "show": "Fotoğraf bilgilerini göster",
+        "title": "Fotoğraf bilgileri"
       },
       "photo_pack": {
-        "refresh": "Yenile"
+        "incomplete": "Bu paketin fotoğraflarını görmek için şu alanları doldurun: {fields}",
+        "refresh": "Yenile",
+        "refresh_photos": "Fotoğrafları yenile"
       },
-      "show_map": "Varsa fotoğraf bilgilerinde konum bilgisini göster.",
+      "show_another": "Başka bir arka plan göster",
+      "show_map": "Konum haritası",
       "source": {
         "add_url": "URL ekle",
         "custom": {
-          "title": "Özel Arka Plan"
+          "empty": "Görselleri veya videoları buraya bırakın ya da yükleyin.",
+          "manage": "Görsellerinizi ekleyin, sıralayın ve kaldırın",
+          "title": "Özel görseller"
         },
+        "deselect_all": "Tüm seçimi kaldır",
         "drop_to_upload": "Yüklemek için bırakın",
-        "loop_video": "Tekrarlayan video",
+        "image_count_one": "{count} görsel",
+        "image_count_other": "{count} görsel",
+        "image_url": "Görsel URL'si",
+        "loop_video": "Videoyu döngüye al",
         "mute_video": "Videonun sesini kapat",
+        "no_packs_on": "Hiçbiri açık değil",
+        "pack_count_one": "{count} paket",
+        "pack_count_other": "{count} paket",
+        "persistent_storage": {
+          "denied": "Yer azalırsa tarayıcınız görsellerinizi yine de silebilir",
+          "error": "Tarayıcınızdan görsellerinizi saklaması istenemedi",
+          "granted": "Tarayıcınız görsellerinizi saklayacak",
+          "tooltip": "Yer azaldığında bile görsellerinizi saklamasını tarayıcınızdan isteyin"
+        },
+        "photo_count_one": "{count} fotoğraf",
+        "photo_count_other": "{count} fotoğraf",
+        "protect_images": "Görselleri koru",
+        "select_all": "Tümünü seç",
+        "select_image": "Seç: {name}",
+        "selected": "{count} seçildi",
         "sort": {
           "options": {
-            "name_asc": "Alfabetik (A-Z)"
+            "date_newest": "Eklenme tarihi (en yeni)",
+            "date_oldest": "Eklenme tarihi (en eski)",
+            "name_asc": "Alfabetik (A-Z)",
+            "name_desc": "Alfabetik (Z-A)",
+            "size_large": "Dosya boyutu (en büyük)",
+            "size_small": "Dosya boyutu (en küçük)"
           }
         },
+        "tag": {
+          "description": "{count} görseli bir klasöre ekleyin (isteğe bağlı)",
+          "folder_name": "Klasör adı",
+          "folder_placeholder": "Klasör istemiyorsanız boş bırakın",
+          "title": "Görselleri etiketle"
+        },
         "title": "Kaynak",
-        "upload": "Yükle"
+        "unnamed": "Adsız",
+        "upload": "Yükle",
+        "uploading": "Yükleniyor: {current}/{total}...",
+        "video_speed": "Video hızı",
+        "video_volume": "Video ses düzeyi"
+      },
+      "texture": {
+        "amount": "Yoğunluk",
+        "options": {
+          "dots": "Noktalar",
+          "grain": "Kumlanma",
+          "grid": "Izgara",
+          "lines": "Çizgiler",
+          "none": "Yok",
+          "vignette": "Koyu kenarlar"
+        },
+        "size": "Boyut",
+        "title": "Doku"
       },
       "title": "Arka Plan",
-      "transition": "Geçiş sırasında solma efekti uygula.",
+      "transition": "Yumuşak geçiş",
       "type": {
         "options": {
           "custom_colour": "Özel renk/gradyan",
           "custom_image": "Özel görsel",
-          "photo_pack": "Fotoğraf Paketleri",
-          "random_colour": "Özel renk",
-          "random_gradient": "Özel gradyan"
+          "photo_pack": "Fotoğraf paketleri",
+          "random_colour": "Rastgele renk",
+          "random_gradient": "Rastgele gradyan"
         },
-        "title": "Tip"
+        "title": "Tür"
       }
     },
     "widget": {
@@ -81,12 +246,24 @@
       "category": "Kategori",
       "credit": "Fotoğraf sahibi",
       "download": "İndir",
-      "downloads": "İndirilenler",
+      "downloads": "İndirme",
       "exclude": {
-        "title": "Tekrar Gösterme"
+        "title": "Bir daha gösterme"
       },
       "likes": "Beğeni",
       "location": "Konum",
+      "menu": {
+        "map": "Haritada göster",
+        "next": "Sonraki fotoğraf",
+        "pause": "Videoyu duraklat",
+        "play": "Videoyu oynat",
+        "previous": "Önceki fotoğraf"
+      },
+      "no_images": {
+        "button": "Görsel ekle",
+        "description": "Arka plan ayarlarından özel görseller ekleyin",
+        "title": "Özel görsel yok"
+      },
       "source": "Kaynak",
       "views": "Görüntülenme"
     }
@@ -96,17 +273,35 @@
       "add": "Ekle",
       "cancel": "İptal",
       "close": "Kapat",
-      "edit": "Düzenleme",
-      "export": "Dışarı Aktar",
-      "import": "İçeri Aktar",
+      "continue": "Devam et",
+      "default": "Varsayılan",
+      "delete": "Sil",
+      "edit": "Düzenle",
+      "export": "Dışarı aktar",
+      "hide": "Gizle",
+      "import": "İçeri aktar",
       "remove": "Kaldır",
       "reset": "Sıfırla"
     },
     "alt_text": {
-      "location": "Konum"
+      "location": "Konum",
+      "screenshot": "Ekran görüntüsü"
     },
     "appearance": {
+      "color": {
+        "title": "Metin rengi"
+      },
       "font": {
+        "device": {
+          "note": "Bu cihazda",
+          "options": {
+            "cursive": "El yazısı",
+            "monospace": "Eş aralıklı",
+            "system-ui": "Sistem",
+            "ui-rounded": "Yuvarlak"
+          }
+        },
+        "family": "Yazı tipi ailesi",
         "style": {
           "italic": "İtalik",
           "oblique": "Eğik",
@@ -115,38 +310,159 @@
         "title": "Yazı tipi",
         "weight": {
           "bold": "Kalın",
-          "extra_light": "İnce",
-          "light": "Hafif İnce",
+          "extra_bold": "Ekstra Kalın",
+          "extra_light": "Ekstra İnce",
+          "light": "İnce",
           "medium": "Orta",
-          "thin": "Ekstra İnce"
+          "normal": "Normal",
+          "semi_bold": "Yarı Kalın",
+          "thin": "Çok İnce",
+          "title": "Kalınlık"
+        }
+      },
+      "surface": {
+        "background": {
+          "options": {
+            "glass": "Saydam",
+            "none": "Yok",
+            "solid": "Düz renk"
+          },
+          "title": "Stil"
+        },
+        "blur": "Bulanıklık",
+        "border": "Kenarlık",
+        "borderColour": "Kenarlık rengi",
+        "colour": "Renk",
+        "less": "Daha az seçenek",
+        "more": "Daha fazla seçenek",
+        "opacity": "Opaklık",
+        "padding": "İç boşluk",
+        "radius": "Yuvarlatılmış köşeler",
+        "shadow": {
+          "options": {
+            "none": "Yok",
+            "soft": "Yumuşak",
+            "strong": "Güçlü"
+          },
+          "title": "Gölge"
         }
       },
       "title": "Görünüm"
     },
+    "frequency": {
+      "options": {
+        "day": "Günde bir",
+        "hour": "Saatte bir",
+        "minute": "Dakikada bir",
+        "refresh": "Her sekmede",
+        "thirty": "30 dakikada bir",
+        "week": "Haftada bir"
+      }
+    },
     "navigation": {
       "back": "Geri"
+    },
+    "sorting": {
+      "cancelled": "Taşıma iptal edildi",
+      "dropped": "Bırakıldı: {total} öğe içinde {position}. sıra",
+      "instructions": "Öğeyi almak için Boşluk tuşuna basın. Ok tuşlarıyla taşıyın, bırakmak için yeniden Boşluk, iptal etmek için Escape tuşuna basın.",
+      "item": "taşınabilir",
+      "moved": "{total} öğe içinde {position}. sıra",
+      "picked_up": "Alındı: {total} öğe içinde {position}. sıra"
+    },
+    "view_mode": {
+      "options": {
+        "grid": "Izgara görünümü",
+        "list": "Liste görünümü"
+      },
+      "title": "Görünüm"
     }
   },
   "countdown": {
     "settings": {
+      "after": {
+        "options": {
+          "count": "Geçen süreyi say",
+          "hide": "Gizle"
+        },
+        "title": "Süre dolduğunda"
+      },
       "date": {
         "title": "Tarih"
       },
+      "name_example": "Yaz tatili",
       "style": {
         "options": {
+          "card": "Kart",
           "plain": "Metin"
         },
         "title": "Stil"
       },
       "time": {
         "title": "Saat"
+      },
+      "title": "Geri Sayım",
+      "yearly": {
+        "title": "Her yıl tekrarla"
       }
+    },
+    "widget": {
+      "ago": "{unit} önce",
+      "new_year": "Yeni Yıl",
+      "since": "geçen süre: {name}",
+      "today": "Bugün!",
+      "until": "kalan süre: {name}"
+    }
+  },
+  "custom": {
+    "dialog": {
+      "data": "Veri aldığı siteler",
+      "new_sites": "Bu sürümde yeni",
+      "pictures": "Görsel gösterdiği siteler",
+      "show_preview": "Ön izleme göster",
+      "sites_note": "Bu siteler IP adresinizi ve seçtiğiniz seçenekleri görebilir.",
+      "title": "“{name}” eklensin mi?",
+      "update": "Güncelle",
+      "update_title": "“{name}” güncellensin mi?"
+    },
+    "problems": {
+      "description": "Dosyada bunları düzeltip yeniden ekleyin.",
+      "title": "“{name}” henüz eklenemiyor",
+      "title_unnamed": "Bu araç henüz eklenemiyor",
+      "warnings": "Çalışıyor ancak şunlara göz atın"
+    },
+    "settings": {
+      "about": "Bu araç hakkında",
+      "no_sites": "İnternet olmadan çalışır",
+      "sites": "Bilgilerini şuradan alır: {sites}",
+      "title": "Özel araç"
+    },
+    "toasts": {
+      "added": "{name} eklendi",
+      "updated": "{name} güncellendi"
+    },
+    "uses_one": "{count} araç",
+    "uses_other": "{count} araç",
+    "widget": {
+      "broken": "Bu araçta bir hata olduğu için gösterilemiyor.",
+      "failed": "{site} sitesine ulaşılamadı.",
+      "get": "Edin",
+      "missing": "Bu aracı görmek için şu alanları doldurun: {fields}",
+      "not_added": "Bu araç Eklentilerim bölümünde yok.",
+      "not_found": "Market'te bulunamadı. Aracı siz yaptıysanız dosyasını Eklentilerim bölümünden ekleyin.",
+      "nothing": "Şu anda gösterilecek bir şey yok.",
+      "open_settings": "Ayarları aç"
     }
   },
   "date": {
     "settings": {
-      "day_of_week": "Haftanın Günü",
-      "ordinal": "Gün Vurgusu",
+      "day_of_week": "Haftanın günü",
+      "format": "Biçim",
+      "ordinal": "Sıra eki (yalnızca İngilizcede)",
+      "pattern": {
+        "description": "Tarihi şu parçalarla istediğiniz gibi yazın: {parts}",
+        "title": "Kalıp"
+      },
       "short_separator": {
         "options": {
           "dash": "Kısa çizgi",
@@ -154,16 +470,22 @@
           "gaps": "Boşluk",
           "slashes": "Eğik çizgi"
         },
-        "title": "Kısa Tarih Ayracı"
+        "title": "Kısa tarih ayracı"
       },
       "title": "Tarih",
       "type": {
         "options": {
+          "custom": "Özel",
           "long": "Uzun",
           "short": "Kısa"
-        }
+        },
+        "title": "Tarih stili"
       },
-      "week_number": "Hafta Sayısı"
+      "week_number": "Hafta numarası",
+      "week_options": {
+        "none": "Yok",
+        "starting": "Hafta başlangıcı: {day}"
+      }
     },
     "widget": {
       "week": "{number}. Hafta"
@@ -171,41 +493,79 @@
   },
   "embed": {
     "settings": {
-      "name": "İsim"
+      "about": "Başka bir web sitesi",
+      "check": "Siteyi kontrol et",
+      "checking": "Bu sitenin gösterilip gösterilemeyeceği kontrol ediliyor…",
+      "name": "İsim",
+      "render_above": "Diğer araçların üzerinde göster",
+      "title": "Gömülü Site",
+      "unknown": "Bu sitenin gösterilip gösterilemeyeceği anlaşılamadı",
+      "url": "Web sitesi adresi",
+      "works": "Bu site gösterilebilir"
+    },
+    "widget": {
+      "no_address": "Bir web sitesi adresi ekleyin",
+      "open": "Siteyi aç",
+      "refused": "{site} burada gösterilemiyor",
+      "refused_reason": "Bu site gömülmeye izin vermiyor",
+      "show_anyway": "Yine de göster"
     }
   },
   "greeting": {
     "settings": {
       "birthday": {
-        "age": "Doğum günümde yaş bilgisi gözüksün.",
-        "date": "Doğum günü tarihim",
-        "title": "Doğum Günü"
+        "age": "Yaşı göster",
+        "date": "Tarih",
+        "title": "Doğum günü"
       },
-      "default_message": "Karşılama mesajları görünsün.",
+      "default_message": "Varsayılan karşılama mesajı",
       "events": {
-        "add": "Olay Ekle",
-        "name": "Olay Adı",
-        "title": "Olaylar"
+        "add": "Gün ekle",
+        "day": "Gün",
+        "month": "Ay",
+        "name": "Karşılama metni",
+        "page": "Doğum günü ve özel günler",
+        "title": "Özel günler"
+      },
+      "messages": {
+        "afternoon": "Öğleden sonra",
+        "evening": "Akşam",
+        "morning": "Sabah",
+        "night": "Gece, 22.00 ile 05.00 arası",
+        "title": "Kendi karşılama mesajlarınız"
       },
       "name": "Karşılama için isim",
-      "title": "Karşılama Ekranı"
+      "title": "Karşılama"
     },
     "widget": {
       "afternoon": "Tünaydın",
-      "birthday": "Doğum Gününüz Kutlu Olsun",
+      "birthday": "Doğum gününüz kutlu olsun",
       "christmas": "Mutlu Noeller",
-      "evening": "İyi Akşamlar",
-      "halloween": "Cadılar Bayramınız Kutlu Olsun",
+      "evening": "İyi akşamlar",
+      "halloween": "Cadılar Bayramınız kutlu olsun",
       "morning": "Günaydın",
-      "newyear": "Yeni Yılınız Kutlu Olsun"
+      "newyear": "Yeni yılınız kutlu olsun"
     }
   },
   "group": {
     "settings": {
+      "about": "Diğer araçları bir arada tutar",
       "background": {
-        "none": "Hiçbiri"
+        "colour": "Düz renk",
+        "glass": "Saydam",
+        "none": "Yok"
       },
-      "description": "Açıklama"
+      "description": "Açıklama",
+      "description_side": "Açıklama konumu",
+      "direction": {
+        "column": "Dikey",
+        "row": "Yatay",
+        "title": "Yön"
+      },
+      "title": "Grup"
+    },
+    "widget": {
+      "empty": "Araçları buraya bırakın"
     }
   },
   "marketplace": {
@@ -214,76 +574,307 @@
       "all": "Tümü",
       "collections": "Koleksiyonlar",
       "photo_packs": "Fotoğraf Paketleri",
-      "preset_settings": "Ön Ayar Paketleri",
-      "quote_packs": "Alıntı Paketleri"
+      "preset_settings": "Ön Ayarlar",
+      "quote_packs": "Alıntı Paketleri",
+      "themes": "Temalar",
+      "widgets": "Araçlar"
     },
+    "create": "Eklenti oluştur",
     "library": {
-      "added": "Eklentiler",
+      "add": "Ekle",
+      "added": "Eklenenler",
       "check_updates": "Güncellemeleri kontrol et",
       "empty": {
-        "title": "Boş"
+        "title": "Henüz paket yok"
+      },
+      "get_some": "Market'i aç",
+      "more": "Daha fazla",
+      "no_results": {
+        "title": "Paket bulunamadı"
       },
       "no_updates": "Güncelleme mevcut değil",
+      "recently_updated": "Son güncellenenler",
+      "remove_all_button": "Tümünü kaldır",
+      "search": "Paket veya yazar arayın",
       "sideload": {
+        "added": "Dosyadan veya bağlantıdan eklendi",
         "errors": {
-          "invalid_photos": "Geçersiz fotoğraf nesnesi",
-          "invalid_quotes": "Geçersiz alıntı nesnesi",
-          "no_author": "Yazar belirtilmedi",
-          "no_name": "İsim belirtilmedi",
-          "no_type": "Tür sağlanmadı"
+          "backup": "Bu, ayarlarınızın bir yedeği. Ayarlar'daki Genel bölümünden içeri aktarın.",
+          "invalid_photos": "Her fotoğrafın adresi, fotoğrafçısı ve konumu olmalıdır.",
+          "invalid_quotes": "Her alıntının metni ve yazarı olmalıdır.",
+          "no_author": "Yazarı belirtilmemiş.",
+          "no_name": "Adı belirtilmemiş.",
+          "no_type": "Araç, fotoğraf, alıntı veya ön ayar olduğu belirtilmemiş.",
+          "no_version": "Sürüm numarası belirtilmemiş.",
+          "not_json": "Dosya doğru yazılmamış. Eksik bir virgül, tırnak işareti veya parantez olup olmadığına bakın.",
+          "not_json_line": "Dosya doğru yazılmamış. {line}. satırda veya hemen öncesinde eksik bir virgül, tırnak işareti veya parantez olup olmadığına bakın."
         },
-        "failed": "Eklenti dışarıdan yüklenemedi",
-        "title": "Dışarıdan Eklentiler"
+        "failed": "Bu dosya eklenemiyor",
+        "title": "Dosya ekle"
       },
       "sort": {
         "options": {
           "name_asc": "Alfabetik (A-Z)",
-          "newest": "Kurulanlar (En Yeni)"
+          "newest": "Son eklenenler"
         },
         "title": "Sırala"
+      },
+      "updated_one": "{count} öğe güncellendi",
+      "updated_other": "{count} öğe güncellendi",
+      "updates_failed": "Güncellemeler kontrol edilemedi. Bağlantınıza bakıp yeniden deneyin.",
+      "waiting": {
+        "review": "İncele",
+        "title_one": "İncelenecek {count} güncelleme var",
+        "title_other": "İncelenecek {count} güncelleme var"
       }
     },
     "offline": {
-      "description": "Lütfen internete bağlanın",
+      "description": "İnternete bağlanın veya çevrimdışı modu kapatın.",
       "title": "Görünüşe bakılırsa çevrimdışısınız"
+    },
+    "pack_settings": {
+      "missing": {
+        "description": "Kaldırılmış olabilir. Ayarlarını değiştirmek için yeniden ekleyin.",
+        "find": "Market'te bul",
+        "title": "Bu paket Eklentilerim bölümünde yok"
+      },
+      "title": "Paket ayarları",
+      "use": "Bu paketteki fotoğrafları göster"
+    },
+    "shelf": {
+      "add_failed": "{name} eklenemedi. Bağlantınızı kontrol edip yeniden deneyin.",
+      "check_connection": "Bağlantınızı kontrol edip yeniden deneyin.",
+      "choose_in": "Fotoğrafları seçin: {name}",
+      "live_photos": "Yeni fotoğraflar doğrudan kaynağından gelir, bu yüzden paketi ekleyene kadar gösterilecek bir şey yoktur.",
+      "no_matches": "“{query}” adında bir şey yok",
+      "pack_failed": "İçerik yüklenemedi",
+      "photo_packs": "Daha fazla fotoğraf paketi",
+      "quote_packs": "Daha fazla alıntı paketi",
+      "search_packs": "Paket arayın",
+      "title": "Market'ten",
+      "widgets": "Daha fazla araç"
+    },
+    "title": "Market",
+    "types": {
+      "photo_packs": "Fotoğraf paketi",
+      "preset_settings": "Ön ayar",
+      "quote_packs": "Alıntı paketi",
+      "widgets": "Araç"
+    },
+    "unsplash": {
+      "collections": "Koleksiyonlar",
+      "failed": "Unsplash'te arama yapılamadı. Birazdan yeniden deneyin.",
+      "no_matches": "“{query}” için koleksiyon bulunamadı",
+      "nothing_chosen": "Doğa ve mimari karışımı için boş bırakın.",
+      "search": "Koleksiyon arayın veya bir bağlantı yapıştırın",
+      "topics": "Konular"
     }
   },
   "maximise": {
     "settings": {
-      "title": "Arka Planı Görüntüle"
+      "about": "Yalnızca fotoğraf",
+      "title": "Arka planı görüntüle"
     }
   },
   "message": {
     "settings": {
+      "about": "Kendi sözleriniz",
       "empty": {
-        "description": "Devam et ve biraz ekle."
+        "description": "Birkaç mesaj ekleyin."
       },
       "messages": "Mesajlar",
+      "removed": "Mesaj kaldırıldı",
+      "sample": "Kendinize nazik davranın",
       "title": "Mesaj"
+    }
+  },
+  "news": {
+    "settings": {
+      "add": {
+        "checking": "Kontrol ediliyor…",
+        "description": "Bir web sitesinin adresini yapıştırın, Mue haber akışını (RSS veya Atom) bulsun",
+        "not_found": "Bu adreste haber akışı yok",
+        "title": "Başka bir kaynak ekle",
+        "unreachable": "Bu site okunamadı. Site çalışmıyor veya buna izin vermiyor olabilir."
+      },
+      "count": "Başlık sayısı",
+      "images": {
+        "description": "Haber siteleri sekme açtığınız zamanı görebilir",
+        "title": "Görselleri göster"
+      },
+      "sample": {
+        "first": "Fırtınanın hafta sonuna kadar dinmesi bekleniyor",
+        "second": "Nehir kıyısında yeni park açılıyor",
+        "source": "Yerel haberler"
+      },
+      "sources": {
+        "title": "Kaynaklar"
+      },
+      "title": "Haberler"
+    },
+    "widget": {
+      "choose": "Kaynak seçin",
+      "failed": "Haberler yüklenemedi",
+      "no_sources": "Henüz haber kaynağı yok",
+      "try_again": "Yeniden dene"
     }
   },
   "notes": {
     "settings": {
+      "sample": "Dişçiyi ara\nBant al",
       "title": "Notlar"
     },
     "widget": {
+      "back": "Nota dön",
+      "clear": "Notları temizle",
+      "copy": "Notları kopyala",
+      "deleted": "Not silindi",
+      "edit": "Düzenle (Alt+E)",
+      "export_filename": "mue-notlar.txt",
+      "list": "Tüm notlar",
+      "new": "Yeni not (Alt+N)",
       "pin": "Tuttur",
-      "placeholder": "Buraya yaz"
+      "placeholder": "Buraya yazın",
+      "preview": "Biçimlendirmeyi göster (Alt+E)",
+      "unpin": "Tutturmayı kaldır",
+      "untitled": "Boş not"
+    }
+  },
+  "photo_arrows": {
+    "settings": {
+      "about": "Az önce gördüğünüz bir fotoğrafa dönün",
+      "title": "Fotoğraf Okları"
+    }
+  },
+  "pomodoro": {
+    "settings": {
+      "auto_start": {
+        "title": "Otomatik olarak devam et"
+      },
+      "long_break": "Uzun mola",
+      "rounds": {
+        "title": "Uzun moladan önceki odaklanma oturumu sayısı"
+      },
+      "short_break": "Kısa mola",
+      "sound": {
+        "title": "Ses çal"
+      },
+      "work": "Odaklanma süresi"
+    },
+    "widget": {
+      "finished": {
+        "break": "Odaklanma zamanı",
+        "work": "Mola zamanı"
+      },
+      "pause": "Duraklat",
+      "phases": {
+        "long_break": "Uzun mola",
+        "short_break": "Kısa mola",
+        "work": "Odaklanma"
+      },
+      "restart": "Yeniden başlat",
+      "rounds": "Tamamlanan odaklanma oturumu: {done}/{total}",
+      "skip": "Atla",
+      "start": "Başlat"
     }
   },
   "quicklinks": {
+    "icon_type": {
+      "options": {
+        "auto": "Otomatik",
+        "custom_url": "Bir adresten",
+        "letter": "Harf",
+        "upload": "Kendi görselim"
+      },
+      "title": "İkon"
+    },
     "settings": {
-      "add_link": "Link Ekle",
+      "add_link": "Bağlantı ekle",
+      "app_links": {
+        "description_one": "Uygulamalar artık hızlı bağlantıların bir parçası. Kayıtlı {count} bağlantınızı bu araca ekleyin.",
+        "description_other": "Uygulamalar artık hızlı bağlantıların bir parçası. Kayıtlı {count} bağlantınızı bu araca ekleyin.",
+        "title": "Uygulamalar'daki bağlantılar"
+      },
+      "bookmark_sync": {
+        "automatic": {
+          "title": "Otomatik eşitleme"
+        },
+        "button": "Yer imlerini eşitle",
+        "error": "Eşitlenemedi: {message}",
+        "manual": {
+          "description": "Şimdi eşitleyin ve kaldırdığınız bağlantıları geri getirin",
+          "title": "Elle eşitleme"
+        },
+        "permission_denied": "Mue'nin yer imlerini okumak için izninize ihtiyacı var",
+        "success": "Eşitlendi: {imported} içeri aktarıldı, {updated} güncellendi, {removed} kaldırıldı",
+        "syncing": "Eşitleniyor...",
+        "title": "Yer imi eşitleme"
+      },
       "empty": "Hızlı bağlantı yok",
       "grid": {
-        "auto": "Otomatik"
+        "auto": "Otomatik",
+        "columns": "Izgara sütunları",
+        "rows": "Izgara satırları"
+      },
+      "group_style": {
+        "options": {
+          "folders": "Klasörler",
+          "headings": "Başlıklar",
+          "none": "Yok"
+        }
+      },
+      "grouping": {
+        "title": "Gruplar"
+      },
+      "groups": {
+        "deleted": "{name} kaldırıldı. İçindeki bağlantılar duruyor.",
+        "link_count_one": "{count} bağlantı",
+        "link_count_other": "{count} bağlantı",
+        "name": "Grup adı",
+        "new": "Yeni grup",
+        "rename": "Grubu yeniden adlandır"
+      },
+      "layout": {
+        "title": "Yerleşim"
+      },
+      "layout_mode": {
+        "options": {
+          "card": "Kart",
+          "compact": "Kompakt",
+          "flex": "Esnek",
+          "grid": "Izgara"
+        },
+        "title": "Yerleşim modu"
       },
       "links": "Bağlantılar",
-      "open_new": "Yeni Sekmede Aç",
+      "open_new": "Yeni sekmede aç",
+      "show": {
+        "options": {
+          "button": "Bir butonun arkasında",
+          "page": "Sayfada"
+        },
+        "title": "Gösterim"
+      },
+      "source": {
+        "about": {
+          "bookmarks": "Klasördeki değişiklikleri izler. İçindeki klasörler grup olur.",
+          "top_sites": "Bunları tarayıcınız seçer. Cihazınızdan hiç çıkmadıkları için ikon yerine harf gösterilir."
+        },
+        "bar": "Yer imleri çubuğu",
+        "folder": "Klasör",
+        "options": {
+          "bookmarks": "Bir yer imi klasörü",
+          "links": "Kendi bağlantılarım",
+          "top_sites": "En çok ziyaret edilen siteler"
+        },
+        "title": "Gösterilecek içerik"
+      },
       "style": {
         "options": {
+          "hexagon": "Altıgenler",
           "icon": "İkon",
-          "text_only": "Sadece Metin"
+          "text_only": "Yalnızca metin",
+          "tile": "Kutucuklar"
         },
         "title": "Stil"
       },
@@ -291,60 +882,144 @@
       "tooltip": "İpucu"
     },
     "widget": {
-      "edit": "Bağlantıyı Düzenle",
+      "allow": "Mue'nin bu bağlantıları göstermesine izin ver",
+      "choose_image": "Görsel seç",
+      "edit": "Bağlantıyı düzenle",
+      "group": "Grup",
+      "icon_error": "İkon için tam bir adres girin",
       "name": "İsim",
-      "new": "Yeni Bağlantı",
+      "name_placeholder": "İsteğe bağlı",
+      "new": "Yeni bağlantı",
+      "no_group": "Yok",
       "pin": "Tuttur",
-      "url_error": "URL sağlanmalıdır"
+      "save": "Kaydet",
+      "upload_error": "2 MB'tan küçük bir görsel seçin",
+      "url": "Adres",
+      "url_error": "Bir adres girin"
     }
   },
   "quote": {
     "settings": {
       "author": "Yazar",
       "custom": {
-        "title": "Özel Alıntı"
+        "count_one": "{count} alıntı",
+        "count_other": "{count} alıntı",
+        "title": "Kendi alıntılarım"
+      },
+      "frequency": {
+        "title": "Güncelleme sıklığı"
+      },
+      "hidden": {
+        "count_one": "{count} alıntı",
+        "count_other": "{count} alıntı",
+        "empty": "Gizli alıntı yok",
+        "title": "Gizli alıntılar"
+      },
+      "installed_packs": "Alıntı paketleriniz",
+      "keep_as_one": "Tek alıntı olarak tut",
+      "no_packs": {
+        "description": "Aşağıdan bir tane ekleyin veya kendi alıntılarınızı yazın.",
+        "title": "Alıntı paketi yok"
+      },
+      "pasted_one": "{count} alıntı eklendi",
+      "pasted_other": "{count} alıntı eklendi",
+      "person": {
+        "failed": "Kişi aranamadı",
+        "looking": "Kişi aranıyor…",
+        "none": {
+          "description": "Fotoğraf olmadan yalnızca adı göster",
+          "title": "Diğer"
+        },
+        "of": "{name} kim?",
+        "title": "Bu kim?"
+      },
+      "placeholder": "Bir alıntı yazın veya her satıra bir tane gelecek şekilde birkaç alıntı yapıştırın",
+      "quote_count_one": "{count} alıntı",
+      "quote_count_other": "{count} alıntı",
+      "removed": "Alıntı kaldırıldı",
+      "sample": {
+        "text": "En iyi çıkış yolu her zaman içinden geçmektir."
       },
       "title": "Alıntı"
     },
     "widget": {
+      "author_info_label": "Alıntının yazarı hakkında bilgi edinin.",
       "copy": "Kopyala",
-      "favourite": "Favorilere Ekle",
+      "favourite": "Favorilere ekle",
       "info": {
+        "original_author": "Asıl yazar",
         "source": {
           "options": {
-            "custom": "Özel Alıntı"
+            "custom": "Özel alıntı",
+            "offline": "Mue ile birlikte gelir",
+            "pack": "Alıntı paketi"
           },
           "title": "Kaynak"
-        }
+        },
+        "title": "Alıntı bilgileri",
+        "view_article": "Makaleyi görüntüle",
+        "warning": "Yazar hakkındaki bilgiler Wikipedia ve Wikidata'dan alınır ve yanlış olabilir."
       },
       "share": "Paylaş",
-      "unfavourite": "Favorilerden Çıkar"
+      "unfavourite": "Favorilerden çıkar"
     }
   },
   "quote_info": {
     "settings": {
-      "image": "Yazar resmini göster.",
-      "link": "Yazara dair bilgilendirme bağlantısı göster.",
-      "quote": "Alıntı"
+      "beneath": "Alıntının altında tut",
+      "image": "Yazar görselini göster",
+      "link": "Yazar bağlantısını göster",
+      "quote": "Alıntı",
+      "title": "Alıntı Yazarı"
     }
   },
   "refresh": {
     "settings": {
+      "about": "Yeni bir fotoğraf veya alıntı getirir",
       "options": {
         "page": "Sayfa"
       },
       "title": "Yenile"
+    },
+    "widget": {
+      "new_background": "Yeni arka plan",
+      "new_both": "Yeni alıntı ve arka plan",
+      "new_quote": "Yeni alıntı",
+      "reload": "Sayfayı yeniden yükle"
     }
   },
   "search": {
     "settings": {
-      "focus": "Açık Sekmeye Odaklan",
+      "button": "Arama butonu",
+      "engine": "Aramalarda tarayıcınızın ayarlarında seçili arama motoru kullanılır. Chrome'un kuralları, yeni sekme sayfalarının farklı bir arama motoru kullanmasına izin vermez.",
+      "engine_why": "Neden?",
+      "engines": {
+        "address": {
+          "description": "Aranan metnin geleceği yere %s yazın. Yazmazsanız metin adresin sonuna eklenir.",
+          "error": "https:// veya http:// ile başlayan tam bir adres girin",
+          "title": "Arama adresi"
+        },
+        "browser": "Tarayıcınızınki",
+        "custom": "Özel",
+        "default": "Otomatik (Google)",
+        "title": "Arama motoru"
+      },
+      "focus": "Sekme açıldığında aramaya odaklan",
+      "open_new": "Yeni sekmede aç",
+      "placeholder": "Kutudaki metin",
+      "sums": {
+        "title": "İşlemleri hesapla"
+      },
       "title": "Arama",
-      "voice_search": "Sesli Arama"
+      "voice_search": "Sesli arama"
     },
     "widget": {
       "label": "Arama",
-      "voice": "Sesli Arama"
+      "listening": "Dinleniyor…",
+      "paste": "Yapıştır",
+      "paste_and_search": "Yapıştır ve ara",
+      "stop": "Dinlemeyi durdur",
+      "voice": "Sesli arama"
     }
   },
   "settings": {
@@ -352,8 +1027,11 @@
       "contact": {
         "title": "Bize Ulaşın"
       },
+      "copyright": "Telif hakkı {startYear}-{currentYear}",
+      "license": "BSD-3-Clause lisansıyla sunulur",
+      "report": "Sorun bildir",
       "resources_used": {
-        "bg_images": "Çevrimdışı Arka Plan Resim İçerikleri"
+        "bg_images": "Çevrimdışı arka plan görselleri"
       },
       "social": {
         "email": "E-posta"
@@ -363,119 +1041,397 @@
       },
       "title": "Hakkında",
       "version": {
-        "checking_update": "Güncellemeleri Kontrol Et",
+        "checking_update": "Güncellemeler kontrol ediliyor",
         "error": {
-          "title": "Güncelleme bilgisi alınamadı"
+          "title": "Güncelleme bilgisi alınamadı",
+          "try_again": "Yeniden dene"
         },
-        "no_update": "En Güncel Sürümdesiniz",
+        "no_update": "En güncel sürümdesiniz",
         "offline_mode": "Çevrimdışı modda güncelleme kontrol edilemiyor",
-        "update_available": "Güncelleme Mevcut"
+        "update_available": "Güncelleme mevcut"
       }
     },
     "advanced": {
       "custom_css": {
+        "parts": "Seçiciler",
         "title": "Özel CSS"
       },
       "customisation": "Özelleştirme",
       "data": {
+        "backup": {
+          "description": "İçeri aktarma, mevcut ayarlarınızın yerini alır.",
+          "export_title": "Yedeği dışarı aktar",
+          "include": "Görselleri dâhil et",
+          "include_count_one": "{count} görsel, {size}",
+          "include_count_other": "{count} görsel, {size}",
+          "title": "Yedek",
+          "too_big": "{size}, Mue'nin yeniden içeri aktarabilmesi için çok büyük."
+        },
+        "reset": {
+          "title": "Mue'yi sıfırla"
+        },
         "title": "Verileriniz"
       },
-      "offline_mode": {
-        "title": "Çevrimdışı Mod"
+      "marketplace_img_proxy": {
+        "title": "Görselleri DuckDuckGo üzerinden yükle"
       },
+      "offline_mode": {
+        "title": "Çevrimdışı mod"
+      },
+      "privacy": "Gizlilik",
       "reset": {
-        "title": "UYARI"
+        "message": "Bu işlem ayarlarınızı, araçlarınızı, paketlerinizi ve istatistiklerinizi siler. Fotoğraflar silinmez.",
+        "message_synced": "Bu işlem ayarlarınızı, araçlarınızı, paketlerinizi ve istatistiklerinizi siler. Fotoğraflar ve tarayıcı hesabınıza eşitlenen kopya silinmez.",
+        "title": "Mue sıfırlansın mı?"
+      },
+      "setup_styles": {
+        "title": "Ön ayardan gelen özel tasarım"
+      },
+      "sync": {
+        "description": "Eşitlenen ayarlar buradakilerin yerini alır. Notlar ve bağlantılar gibi listeler birleştirilir.",
+        "title": "Ayarları eşitle",
+        "too_big": {
+          "description": "Tarayıcılar yalnızca az miktarda veri eşitler. Bu veri bu cihazda güvende kalır ancak kısalana kadar diğer cihazlarınızda görünmez.",
+          "title": "Eşitlenemeyecek kadar büyük: {items}"
+        },
+        "waiting": {
+          "description": "Bu cihazda güvendeler ve Mue denemeye devam edecek.",
+          "title": "Bazı değişiklikler henüz eşitlenmedi"
+        }
+      },
+      "tab_icon": {
+        "custom": "Görsel veya emoji",
+        "options": {
+          "christmas": "Noel",
+          "classic": "Klasik",
+          "custom": "Özel",
+          "dark": "Koyu",
+          "halloween": "Cadılar Bayramı",
+          "light": "Açık",
+          "original": "Orijinal",
+          "rainbow": "Gökkuşağı",
+          "winter": "Kış"
+        },
+        "title": "Sekme ikonu"
       },
       "tab_name": {
-        "title": "Sekme Adı"
+        "title": "Sekme adı"
       },
       "timezone": {
         "automatic": "Otomatik",
-        "title": "Saat Dilimi"
+        "title": "Saat dilimi"
       }
     },
     "appearance": {
+      "accent": "Vurgu rengi",
       "accessibility": {
         "animations": "Animasyonlar",
         "text_shadow": {
           "options": {
             "new": "Yeni",
-            "none": "Hiçbiri",
+            "none": "Yok",
             "old": "Eski"
           },
-          "title": "Araç metin gölgesi"
+          "title": "Metin gölgesi"
         },
         "title": "Erişebilirlik",
         "toast_duration": "Bildirim süresi",
-        "widget_zoom": "Araç Ölçeği"
+        "widget_zoom": "Boyut",
+        "widgets_size": "Tüm araçların boyutu"
       },
+      "cards": "Araç arka planı",
+      "font_source": {
+        "title": "Yazı tipi kaynağı"
+      },
+      "fonts": "Yazı tipleri",
       "settings_font": {
         "title": "Ayarlar"
       },
       "style": {
         "options": {
-          "legacy": "Eski",
-          "new": "Yeni"
+          "legacy": "Şeffaf",
+          "new": "Dolgulu"
         },
-        "title": "Araç Stili"
+        "title": "Görsel stil"
       },
       "theme": {
+        "gallery": {
+          "applied": "{name} uygulandı",
+          "title": "Temalar"
+        },
         "options": {
           "auto": "Otomatik",
+          "custom": "Özel",
           "dark": "Koyu",
           "light": "Açık"
         },
-        "title": "Tema"
+        "palette": {
+          "accent": "Vurgu",
+          "background": "Arka plan",
+          "text": "Metin"
+        },
+        "title": "Tema",
+        "widgets": {
+          "description": "Bir araç için seçtiğiniz renkler korunur",
+          "title": "Araçlara uygula"
+        }
       },
-      "title": "Görünüm"
+      "title": "Görünüm",
+      "widget_font": {
+        "title": "Araçlar"
+      }
     },
     "changelog": {
+      "frame_title": "Değişiklik günlüğü",
       "title": "Değişiklik Günlüğü"
+    },
+    "controls": {
+      "colour": {
+        "code": "{label}: renk kodu",
+        "eyedropper": "Ekrandan renk seç",
+        "hue": "{label}: renk özü",
+        "shade": "{label}: ton",
+        "shade_value": "Doygunluk %{saturation}, parlaklık %{brightness}",
+        "suggested": "Önerilen renkler"
+      },
+      "edit_value": "{title} değerini düzenle",
+      "next_month": "Sonraki ay",
+      "previous_month": "Önceki ay",
+      "reset": "{setting} ayarını sıfırla",
+      "select_date": "Tarih seç",
+      "select_options": "Seçenekleri belirleyin..."
+    },
+    "groups": {
+      "general": "Genel"
     },
     "header": {
       "preview": "Ön İzleme"
     },
     "keybinds": {
       "actions": {
-        "search": "Arama"
-      }
+        "copyQuote": "Alıntıyı kopyala",
+        "editLayout": "Yerleşimi düzenle",
+        "favouriteBackground": "Arka planı favorilere ekle",
+        "favouriteQuote": "Alıntıyı favorilere ekle",
+        "help": "Klavye kısayollarını göster",
+        "maximise": "Arka planı görüntüle",
+        "newBackground": "Yeni arka plan",
+        "newQuote": "Yeni alıntı",
+        "notes": "Not yaz",
+        "photoInformation": "Fotoğraf bilgileri",
+        "pomodoro": "Pomodoro'yu başlat veya duraklat",
+        "previousBackground": "Önceki arka plan",
+        "search": "Arama",
+        "settings": "Ayarları aç veya kapat",
+        "todo": "Yapılacak ekle"
+      },
+      "browser_key": "{keys} tarayıcınız tarafından kullanılıyor",
+      "browser_menu": {
+        "keys": "Shift + sağ tık",
+        "title": "Tarayıcının kendi menüsünü aç"
+      },
+      "change": "Klavye kısayollarını değiştir",
+      "clash": "Şunun için de kullanılıyor: {name}",
+      "enabled": {
+        "title": "Klavye kısayollarını kullan"
+      },
+      "quick_links": {
+        "title": "Hızlı bağlantıları 1-9 tuşlarıyla aç"
+      },
+      "recording": "Tuşlara basın...",
+      "remove": "Kısayolu kaldır: {name}",
+      "title": "Klavye Kısayolları",
+      "unset": "Ayarlanmadı"
     },
     "language": {
+      "add_translation": "Dil ekle",
+      "all": "Tüm diller",
+      "complete": "Tamamı çevrildi",
+      "example": "Örnek: {number}",
+      "improve": "Çeviriyi iyileştir",
+      "locale_formatting": "Sayıları dilinize göre biçimlendir",
+      "missing": "Mue'nin çevirisine yardım edin",
+      "missing_description": "Weblate üzerinden çevirileri düzeltin veya yenilerini ekleyin.",
+      "no_results": "Dil bulunamadı",
+      "no_results_description": "Yazımı kontrol edin veya bu dil için çeviri ekleyin.",
+      "partial": "{percent} çevrildi. Geri kalanı İngilizce gösterilir.",
+      "search_placeholder": "Dil arayın...",
+      "starting": "Tamamlanmamış",
+      "suggested": "Tarayıcınızdan",
       "title": "Dil"
     }
   },
   "setups": {
+    "add": {
+      "added_one": "Araç eklendi",
+      "added_other": "Araçlar eklendi",
+      "button": "Sayfama ekle",
+      "title_one": "Bu araç eklensin mi?",
+      "title_other": "Bu araçlar eklensin mi?",
+      "widgets": "Eklenecekler"
+    },
+    "link": {
+      "description": "Birinin paylaştığı bağlantıyı yapıştırın. Hiçbir şey değişmeden önce ne yapacağını göreceksiniz.",
+      "errors": {
+        "broken": "Bu bağlantı bozuk veya eksik. Bağlantının tamamını kopyalayıp yeniden deneyin.",
+        "empty": "Bu bağlantıda ön ayar yok. Bağlantının tamamını kopyalayıp yeniden deneyin.",
+        "newer": "Bu bağlantı Mue'nin daha yeni bir sürümüyle oluşturulmuş. Mue'yi güncelleyip yeniden deneyin.",
+        "not_a_link": "Bu bir Mue paylaşım bağlantısı değil. Bağlantının tamamını kopyalayıp yeniden deneyin.",
+        "too_big": "Bu, bir bağlantı için çok büyük. Bir şeyleri dışarıda bırakın.",
+        "too_long": "Bu bağlantı, bir Mue paylaşım bağlantısı olamayacak kadar uzun."
+      },
+      "label": "Bağlantı",
+      "nothing": "Bu bağlantıda eklenecek bir şey yok.",
+      "title": "Bağlantıdan ekle"
+    },
+    "ready": {
+      "browse": "Ön ayarlara göz at",
+      "options": {
+        "desk": "Yoğun masa",
+        "midnight": "Gece yarısı",
+        "numbers": "Büyük rakamlar",
+        "quiet": "Sakin sabah",
+        "soft": "Yumuşak şekiller",
+        "stage": "Ana sahne",
+        "thought": "Tek düşünce",
+        "wall": "Bağlantı duvarı"
+      },
+      "title": "Hazır bir görünümle başlayın"
+    },
     "share": {
       "button": "Paylaş",
+      "copied": "Kopyalandı",
       "copy": "Bağlantıyı kopyala",
-      "name": "İsim"
+      "copy_failed": "Kopyalanamadı. Bağlantıyı seçip kendiniz kopyalayın.",
+      "css_partly": "Yalnızca araçların stilini belirleyen kısımlar",
+      "include": "Şunları da ekle",
+      "link": "Bağlantı",
+      "look_only": "Yalnızca görünüm",
+      "name": "İsim",
+      "own_recipes": "Paylaşılamıyor: {names}",
+      "preview": "Nasıl göründüğü",
+      "setup": "Ön ayarımı paylaş",
+      "widget": "Bu aracı paylaş"
+    },
+    "shared_setup": "Paylaşılan ön ayar",
+    "use": {
+      "again": "Ön ayarı kullan",
+      "brings": "Birlikte gelenler",
+      "button": "Bu ön ayarı kullan",
+      "contacts": "Bağlandığı siteler",
+      "go_back": "Geri dön",
+      "left_out": "Mue buradan ekleyemediği için bir şey dışarıda bırakıldı.",
+      "pack_switch": "Kullandığı paketleri ekle",
+      "stop": "Kullanmayı bırak",
+      "styles": {
+        "title": "Özel tasarımını dâhil et"
+      },
+      "title_unnamed": "Bu ön ayar kullanılsın mı?",
+      "used": "“{name}” artık kullanılıyor",
+      "used_unnamed": "Bu ön ayar artık kullanılıyor",
+      "went_back": "Sayfanız eski hâline döndü"
     }
   },
   "share": {
     "copy_link": "Bağlantıyı kopyala",
+    "email_body": "Mue'de {name}: {url}",
+    "email_subject": "Mue'de şuna bir göz atın!",
+    "item_type": {
+      "options": {
+        "image": "bu görsel",
+        "quote": "bu alıntı"
+      }
+    },
     "social": {
       "email": "E-posta"
-    }
+    },
+    "twitter_message": "Göz atın: @getmue üzerinde {name}"
   },
   "stats": {
+    "achievements": {
+      "1337": {
+        "description": "1337 sekme açın"
+      },
+      "21addons": {
+        "description": "21 eklenti kurun",
+        "name": "21 eklenti mi kurmuş? Yok artık!"
+      },
+      "727": {
+        "description": "727 sekme açın",
+        "name": "Görünce Anlarsınız"
+      },
+      "808s": {
+        "description": "808 sekme açın"
+      },
+      "averagelinuxuser": {
+        "description": "Bir eklenti kurun",
+        "name": "Sıradan Linux Kullanıcısı"
+      },
+      "fullyriced": {
+        "description": "5 eklenti kurun",
+        "name": "Tepeden Tırnağa Özelleştirilmiş"
+      },
+      "mrworldwide": {
+        "description": "305 sekme açın"
+      },
+      "overload": {
+        "description": "50 eklenti kurun",
+        "name": "Aşırı Sistem Yükü"
+      },
+      "seasoning": {
+        "description": "100 sekme açın",
+        "name": "Tadı Tuzu"
+      },
+      "tabaholic": {
+        "description": "500 sekme açın",
+        "name": "Sekmekolik"
+      },
+      "tentabs": {
+        "description": "10 sekme açın"
+      },
+      "thankyou": {
+        "description": "39 sekme açın",
+        "name": "Teşekkürler"
+      }
+    },
     "settings": {
-      "achievements": "Başarılar",
+      "achieved": "Kilidi açıldı",
+      "achieved_on": "Kilidin açıldığı tarih: {date}",
+      "achievement_progress": "{current}/{total}",
+      "achievements": "Başarımlar",
+      "achievements_unlocked": "{unlocked}/{total} kilidi açıldı",
+      "activity": {
+        "chart": "Zaman içinde açılan sekmeler",
+        "empty": "Bu zaman aralığında etkinlik yok",
+        "period_one": "{period}: {count} sekme açıldı",
+        "period_other": "{period}: {count} sekme açıldı",
+        "title": "Etkinlik"
+      },
+      "all_unlocked": "Hepsinin kilidini açtınız.",
       "clear": {
-        "information": "Bu, tüm başarıları ve kullanım istatistiklerini temizleyecektir.",
-        "question": "İstatistiklerinizi temizlemek istiyor musunuz?"
+        "information": "Bu işlem tüm başarımları ve kullanım istatistiklerini temizler.",
+        "question": "İstatistikleriniz sıfırlansın mı?"
       },
       "counters": {
-        "addons_installed": "Eklentiler yüklendi",
+        "addons_installed": "Eklenti yüklendi",
         "backgrounds_downloaded": "Arka plan indirildi",
         "backgrounds_favourited": "Arka plan favorilere eklendi",
-        "quicklinks_added": "Hızlı bağlantılar eklendi",
+        "quicklinks_added": "Hızlı bağlantı eklendi",
         "quotes_favourited": "Alıntı favorilere eklendi",
+        "searches": "Arama yapıldı",
         "tabs_opened": "Sekme açıldı"
       },
       "range": {
         "options": {
-          "month": "Ay"
+          "month": "Ay",
+          "today": "Bugün",
+          "week": "Hafta",
+          "year": "Yıl"
         }
+      },
+      "recording": {
+        "description": "İstatistikler bu cihazda kalır",
+        "title": "İstatistik tut"
       },
       "title": "İstatistikler"
     }
@@ -483,103 +1439,340 @@
   "time": {
     "settings": {
       "analogue": {
+        "hands": {
+          "options": {
+            "bold": "Kalın",
+            "classic": "Klasik",
+            "thin": "İnce"
+          },
+          "title": "İbreler"
+        },
+        "marks": {
+          "options": {
+            "all": "Saatler ve dakikalar",
+            "hours": "Saatler",
+            "none": "Yok"
+          },
+          "title": "İşaretler"
+        },
+        "numbers": {
+          "options": {
+            "none": "Yok"
+          },
+          "title": "Rakamlar"
+        },
         "round_clock": "Yuvarlatılmış arka plan",
         "second_hand": "Saniye ibresi",
         "title": "Analog"
       },
       "digital": {
+        "format": "Saat biçimi",
         "options": {
-          "twelve_hour": "12 Saat",
-          "twenty_four_hour": "24 Saat"
+          "twelve_hour": "12 saat",
+          "twenty_four_hour": "24 saat"
         },
-        "seconds": "Saniye göster",
+        "seconds": "Saniye",
         "title": "Dijital",
-        "zero": "Sıfır ekle"
+        "zero": "Başa sıfır ekle"
       },
       "percentage_complete": "Yüzdelik Gösterim",
+      "timezone": {
+        "same": "Mue ile aynı"
+      },
       "title": "Saat",
       "type": {
         "title": "Tür"
       },
       "vertical_clock": {
-        "hour_colour": "Saat kısmının metin rengini değiştirin",
-        "minute_colour": "Dakika kısmının metin rengini değiştirin",
-        "second_colour": "Saniye kısmının metin rengini değiştirin",
+        "hour_colour": "Saatin metin rengi",
+        "minute_colour": "Dakikanın metin rengi",
+        "second_colour": "Saniyenin metin rengi",
         "title": "Dikey Saat"
+      },
+      "world": {
+        "add": "Şehir ekle",
+        "cities": "Şehirler",
+        "city_name": "{city} için isim",
+        "empty": "Henüz şehir yok",
+        "layout": {
+          "options": {
+            "list": "Liste",
+            "row": "Satır"
+          },
+          "title": "Yerleşim"
+        },
+        "title": "Dünya Saati"
       }
+    },
+    "widget": {
+      "ahead": "{amount} ileride",
+      "behind": "{amount} geride",
+      "same_time": "aynı saat"
     }
   },
   "toasts": {
-    "achievement_unlocked": "Başarım Açıldı: {name}",
-    "error": "Bir şeyler yanlış gitti",
-    "imported": "Başarıyla içe aktarıldı",
-    "installed": "Başarıyla yüklendi",
+    "achievement_unlocked": "Başarımın kilidi açıldı: {name}",
+    "background_favourited": "Arka plan favorilere eklendi. Favorilerden çıkarana kadar değişmez.",
+    "background_pinned": "Yeni bir arka plan görmek için bunu favorilerden çıkarın",
+    "background_unfavourited": "Arka plan favorilerden çıkarıldı",
+    "clipboard_blocked": "Mue panonuzu okuyamıyor. Tarayıcınızın izinlerini kontrol edin.",
+    "error": "Bir sorun oluştu",
+    "hidden": "{name} gizlendi",
+    "images_failed": "Eklenemedi: {names}",
+    "images_removed_one": "{count} görsel kaldırıldı",
+    "images_removed_other": "{count} görsel kaldırıldı",
+    "import_failed": "Mue bu dosyayı okuyamıyor. Mue, Tabliss veya Bonjourr'dan dışarı aktarılmış bir dosya seçin.",
+    "imported": "Ayarlar içeri aktarıldı",
+    "imported_from": "{name} ayarları içeri aktarıldı",
+    "imported_from_some_one": "{name} ayarları içeri aktarıldı. Mue'de bulunmayan {count} araç atlandı.",
+    "imported_from_some_other": "{name} ayarları içeri aktarıldı. Mue'de bulunmayan {count} araç atlandı.",
+    "installed": "Mue'ye eklendi",
+    "installed_next_tab": "Mue'ye eklendi. Bir sonraki sekmenizde göreceksiniz.",
     "link_copied": "Bağlantı kopyalandı",
-    "no_storage": "Yeteri kadar yer yok",
-    "notes_copied": "Not kopyalandı",
+    "no_storage": "Yeterli alan yok. Önce birkaç görsel kaldırın.",
+    "notes_cleared": "Notlar temizlendi",
+    "notes_copied": "Notlar kopyalandı",
+    "pack_disabled": "Paket devre dışı bırakıldı",
+    "pack_enabled": "Paket etkinleştirildi",
+    "photo_hidden": "Fotoğraf gizlendi. Arka plan ayarlarından geri getirebilirsiniz.",
     "quote_copied": "Alıntı kopyalandı",
+    "quote_favourited": "Alıntı favorilere eklendi. Favorilerden çıkarana kadar değişmez.",
+    "quote_hidden": "Alıntı gizlendi",
+    "quote_pinned": "Yeni bir alıntı görmek için bunu favorilerden çıkarın",
+    "quote_unfavourited": "Alıntı favorilerden çıkarıldı",
+    "region": "Bildirimler",
+    "show_now": "Şimdi göster",
     "stats_reset": "İstatistikler sıfırlandı",
-    "uninstalled": "Başarıyla kaldırıldı"
+    "todo_cleared": "Tamamlanan yapılacaklar temizlendi",
+    "uninstalled": "{name} kaldırıldı",
+    "uninstalled_all_one": "{count} paket kaldırıldı",
+    "uninstalled_all_other": "{count} paket kaldırıldı",
+    "uninstalled_all_with_one": "{count} paket ve sayfanızdaki {widgets} kaldırıldı",
+    "uninstalled_all_with_other": "{count} paket ve sayfanızdaki {widgets} kaldırıldı",
+    "uninstalled_with": "{name} ve sayfanızdaki {widgets} kaldırıldı"
   },
   "todo": {
     "settings": {
+      "hide_completed": "Tamamlananları gizle",
+      "sample": {
+        "first": "Tren bileti al",
+        "second": "Hediyeleri paketle",
+        "third": "Çiçekleri sula"
+      },
       "title": "Yapılacaklar"
     },
     "widget": {
-      "empty": "Yapılacaklar listesi şu an boş"
+      "add": "Yapılacak ekle",
+      "clear_completed": "Tamamlananları temizle",
+      "done": "Tamamlandı",
+      "empty": "Yapılacaklar listesi şu an boş",
+      "item": "Yapılacak {number}/{total}",
+      "remaining_one": "{count} kaldı",
+      "remaining_other": "{count} kaldı",
+      "remove_item": "Kaldır: {item}",
+      "reorder": "Yeniden sırala",
+      "reorder_item": "Yeniden sırala: {item}"
     }
   },
   "weather": {
     "settings": {
+      "details": "Ayrıntılar",
       "extra_info": {
-        "atmospheric_pressure": "Atmosferik Basınç",
-        "cloudiness": "Bulutlanma",
+        "atmospheric_pressure": "Atmosferik basınç",
+        "cloudiness": "Bulutluluk",
         "humidity": "Nem",
-        "show_description": "Açıklama Göster",
-        "visibility": "Görüş Mesafesi",
-        "wind_speed": "Rüzgar Hızı"
+        "show_description": "Açıklama",
+        "visibility": "Görüş mesafesi",
+        "wind_speed": "Rüzgâr hızı"
+      },
+      "forecast": {
+        "title": "Tahmin"
+      },
+      "layout": {
+        "options": {
+          "card": "Kart",
+          "small": "Küçük",
+          "text": "Metin"
+        },
+        "title": "Yerleşim"
       },
       "location": {
-        "title": "Konum"
+        "failed": "Konumunuz bulunamadı. Tarayıcınızın buna izin verdiğinden emin olun.",
+        "none": "“{query}” adında bir yer yok",
+        "placeholder": "İstanbul",
+        "search": "Bir ilçe veya şehir yazın",
+        "title": "Konum",
+        "use_mine": "Konumumu kullan"
       },
       "temp_format": {
         "options": {
           "celsius": "Santigrat",
           "fahrenheit": "Fahrenhayt"
         },
-        "title": "Sıcaklık Ölçü Birimi"
+        "title": "Birimler"
       },
       "title": "Hava Durumu"
     },
     "widget": {
       "feels_like": "Hissedilen {amount}",
-      "not_found": "Bulunamadı"
+      "fetch_error": "Hava durumu alınamıyor",
+      "high": "En yüksek",
+      "low": "En düşük",
+      "not_found": "Bulunamadı",
+      "sentence": "{description}, {temperature}. Bugün en yüksek {high}",
+      "sentence_short": "{temperature}. Bugün en yüksek {high}",
+      "wind_from": {
+        "east": "Doğudan",
+        "north": "Kuzeyden",
+        "north_east": "Kuzeydoğudan",
+        "north_west": "Kuzeybatıdan",
+        "south": "Güneyden",
+        "south_east": "Güneydoğudan",
+        "south_west": "Güneybatıdan",
+        "west": "Batıdan"
+      }
     }
   },
   "welcome": {
     "buttons": {
-      "close": "Kapat"
+      "back": "Geri",
+      "close": "Kapat",
+      "continue": "Devam et",
+      "done": "Bitti",
+      "finish": "Mue'yi kullanmaya başla",
+      "next": "Sonraki",
+      "preview": "Ön İzleme",
+      "skip": "Atla"
+    },
+    "intro": {
+      "import": "Ayarlarımı içeri aktar",
+      "name_label": "Adınız",
+      "title": "Mue'ye hoş geldiniz"
+    },
+    "look": {
+      "title": "Görünümünüzü seçin"
     },
     "preview": {
       "continue": "Kuruluma devam et",
-      "description": "Şu anda önizleme modundasınız. Bu sekme kapatıldığında ayarlar sıfırlanacak."
+      "description": "İstediğinizi deneyin. Kurulumu tamamlamazsanız bu sekmeyi kapattığınızda tüm değişiklikler geri alınır.",
+      "title": "Ön İzleme"
     },
     "privacy": {
       "policy_link": "Gizlilik Politikası"
+    },
+    "tour": {
+      "buttons": {
+        "description": "Her birini diğer araçlar gibi taşıyın veya silin. Ayarlar hâlâ burada.",
+        "title": "Gezinme çubuğu artık butonlardan oluşuyor"
+      },
+      "page": {
+        "description": "Araç eklemek için sayfaya, bir aracı düzenlemek, kopyalamak veya silmek için araca sağ tıklayın.",
+        "title": "Herhangi bir yere sağ tıklayın"
+      },
+      "photo": {
+        "description": "Nerede çekildiğini görün veya saklamak için yıldıza basın. Fotoğrafların daha seyrek değişmesi için ayarlarda Arka Plan bölümünü açın.",
+        "title": "Fotoğraf hakkında"
+      },
+      "progress": "{step}/{total}",
+      "settings": {
+        "description": "Her şeyi buradan değiştirebilir, daha fazla araç, fotoğraf ve tema ekleyebilirsiniz.",
+        "title": "Ayarlar ve daha fazlası"
+      },
+      "shortcuts": "Klavye kısayollarını görmek için {key} tuşuna basın.",
+      "upgrade": {
+        "description": "Ayarlarınız sizinle geldi ancak birkaç şey artık farklı çalışıyor.",
+        "title": "Mue 8'e hoş geldiniz"
+      },
+      "widget": {
+        "description": "Saat, alıntı ve arama kutusu birer araçtır. Değiştirmek için araca çift tıklayın veya üzerindeki küçük tutamaçtan sürükleyin.",
+        "title": "Buradaki her şey bir araç"
+      }
     }
   },
   "widgets": {
+    "broken": "Bu araç gösterilemedi. Aracı kaldırın veya ayarlarını değiştirmek için sağ tıklayın.",
     "editor": {
-      "automatic": "Otomatik"
+      "added": "{name} eklendi",
+      "anchor": "Sabitlendiği yer",
+      "anchors": {
+        "bottom": "Alt",
+        "bottom_left": "Sol alt",
+        "bottom_right": "Sağ alt",
+        "center": "Orta",
+        "left": "Sol",
+        "right": "Sağ",
+        "top": "Üst",
+        "top_left": "Sol üst",
+        "top_right": "Sağ üst"
+      },
+      "automatic": "Otomatik",
+      "columns": {
+        "center": "Orta sütun",
+        "left": "Sol sütun",
+        "right": "Sağ sütun"
+      },
+      "free": "Serbest",
+      "height": "Yükseklik",
+      "in_group": "{name} içinde",
+      "more": "Daha fazla",
+      "more_settings": "Daha fazla ayar",
+      "move": "Taşı: {name}",
+      "move_down": "Aşağı taşı",
+      "move_up": "Yukarı taşı",
+      "offset_x": "Yatay uzaklık",
+      "offset_y": "Dikey uzaklık",
+      "open_options": "Seçenekleri aç",
+      "order": "Sıra",
+      "photo": "Fotoğraf bilgileri",
+      "position": "Konum",
+      "push": "Diğer araçları it",
+      "redo": "Yinele",
+      "removed": "{name} kaldırıldı",
+      "resize": "Aracı yeniden boyutlandır",
+      "size": "Boyut",
+      "title": "Yerleşimi düzenle",
+      "undo": "Geri al",
+      "width": "Genişlik"
     },
     "settings": {
+      "add": "Araç ekle",
+      "add_name": "Ekle: {name}",
+      "added": "Eklendi",
+      "duplicate": "Çoğalt",
+      "edit_page": "Sayfada düzenle",
+      "empty": {
+        "description": "Araç ekle bölümünden birkaç tane seçin",
+        "title": "Sayfanızda araç yok"
+      },
+      "fewer": "Daha az göster",
       "filters": {
         "all": "Tümü",
+        "custom": "Diğer",
         "search_links": "Bağlantılar",
         "text": "Metin",
-        "time_weather": "Saat"
+        "time_weather": "Zaman"
       },
-      "hover": "Yalnızca fareyle üzerine gelindiğinde göster."
+      "hover": "Yalnızca fareyle üzerine gelindiğinde göster",
+      "layouts": {
+        "applied": "Yerleşim değiştirildi",
+        "options": {
+          "clock": "Yalnızca saat",
+          "default": "Varsayılan",
+          "search": "Önce arama",
+          "side": "Bir kenarda",
+          "spread": "Dağınık"
+        },
+        "reset": "Yerleşimi sıfırla",
+        "title": "Hazır bir yerleşimle başlayın",
+        "was_reset": "Yerleşim sıfırlandı"
+      },
+      "more": "Daha fazla araç…",
+      "more_chips": "{count} tane daha",
+      "on_page": "Sayfanızda",
+      "rename": "Yeniden adlandır",
+      "search": "Araç arayın",
+      "show": "Araca git",
+      "title": "Araçlar"
     }
   }
 }
