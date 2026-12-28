@@ -40,6 +40,10 @@ export const settled = async (locator: Locator) => {
       });
     };
 
+    await new Promise((resolve) => {
+      requestAnimationFrame(() => requestAnimationFrame(resolve));
+    });
+
     for (let animations = running(); animations.length > 0; animations = running()) {
       await Promise.allSettled(animations.map(({ finished }) => finished));
     }
