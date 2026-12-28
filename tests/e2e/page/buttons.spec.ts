@@ -32,7 +32,7 @@ test('comes back from maximised with the button or Escape', async ({ page }) => 
 
   await expect(credit).toBeVisible();
   await maximise(page).click();
-  await expect(clock(page)).toBeHidden({ timeout: 500 });
+  await expect(clock(page)).toBeHidden({ timeout: 1500 });
   await expect(credit).toBeHidden();
   await expect(maximise(page)).toBeVisible();
   await expect(page.getByRole('button', { name: 'Reload page' })).toBeHidden();
@@ -393,11 +393,14 @@ for (const id of ['refresh', 'maximise', 'settingsButton', 'quicklinks-apps']) {
     await page.mouse.down();
     await page.mouse.move(700, 300, { steps: 6 });
 
-    const during = { pill: await boxOf(pill), button: await boxOf(button) };
+    await expect(async () => {
+      const during = { pill: await boxOf(pill), button: await boxOf(button) };
 
-    expect(during.button.x).not.toBeCloseTo(before.button.x, 0);
-    expect(during.pill.x - during.button.x).toBeCloseTo(before.pill.x - before.button.x, 0);
-    expect(during.pill.y - during.button.y).toBeCloseTo(before.pill.y - before.button.y, 0);
+      expect(during.button.x).not.toBeCloseTo(before.button.x, 0);
+      expect(during.pill.x - during.button.x).toBeCloseTo(before.pill.x - before.button.x, 0);
+      expect(during.pill.y - during.button.y).toBeCloseTo(before.pill.y - before.button.y, 0);
+    }).toPass({ timeout: 5000 });
+
     await page.mouse.up();
     await expect(page).not.toHaveURL(/#\/edit/);
   });

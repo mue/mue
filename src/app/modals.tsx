@@ -36,6 +36,17 @@ export function Modals() {
   const opener = useRef<Element | null>(null);
 
   useEffect(() => {
+    const rememberOpener = () => {
+      if (!document.getElementById('modal')) {
+        opener.current = document.activeElement;
+      }
+    };
+
+    window.addEventListener('hashchange', rememberOpener, true);
+    return () => window.removeEventListener('hashchange', rememberOpener, true);
+  }, []);
+
+  useEffect(() => {
     whenIdle(() => {
       MainModal.preload()
         .then(() => import('@/features/main-modal/main-modal'))
@@ -144,7 +155,6 @@ export function Modals() {
             id="modal"
             aria-describedby={undefined}
             onOpenAutoFocus={(event) => {
-              opener.current = document.activeElement;
               event.preventDefault();
               (event.currentTarget as HTMLElement).focus();
             }}

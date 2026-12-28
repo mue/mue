@@ -119,7 +119,7 @@ for (const [anchor, x, y] of [
   test(`stays on screen with the quote pinned ${anchor}`, async ({ page }) => {
     const place = { position: null, width: null, height: null, settings: null };
 
-    const answer = await openQuote(page, [
+    const items = [
       {
         ...place,
         id: 'group-quote',
@@ -129,7 +129,9 @@ for (const [anchor, x, y] of [
       },
       { ...place, id: 'quote', type: 'quote', column: 'group-quote' },
       { ...place, id: 'quoteInfo', type: 'quoteInfo', column: 'group-quote' },
-    ]);
+    ];
+
+    const answer = await openQuote(page, items, { backgroundType: 'colour' });
 
     answer();
     await author(page).click();

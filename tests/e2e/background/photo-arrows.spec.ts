@@ -29,7 +29,7 @@ test('arrows go back to the last photo and forward again', async ({ page }) => {
   });
 
   await openWith(page, { ...ready, offlineMode: 'false' });
-  await expect.poll(() => stored(page, 'state:app')).toBeTruthy();
+  await expect.poll(() => stored(page, 'state:background:current')).toBeTruthy();
 
   await page.evaluate(
     (installed) => {

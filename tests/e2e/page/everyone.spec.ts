@@ -110,7 +110,7 @@ test('names a dialog after what it is about, and returns to the card', async ({ 
   await add.focus();
   await page.keyboard.press('Enter');
   await expect(dialog.getByRole('heading', { name: 'Add “Fact”?' })).toHaveCount(1);
-  await expect(page.locator('#widgets')).toHaveAttribute('aria-hidden', 'true');
+  await expect(page.locator('#widgets')).toHaveAttribute('inert');
 
   await page.keyboard.press('Escape');
   await expect(dialog).toHaveCount(0);

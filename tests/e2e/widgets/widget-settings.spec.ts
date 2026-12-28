@@ -204,12 +204,9 @@ test('shows photo information as a card, as text or not at all', async ({ page }
 
 test('leaves out the map of a photo when the browser cannot draw one', async ({ page }) => {
   const pack = {
-    id: 'mue',
-    name: 'Mue',
+    id: 'lakes',
+    name: 'Lakes',
     type: 'photos',
-    api_enabled: true,
-    api_provider: 'mue',
-    api_endpoint: 'https://api.muetab.com/v2/images/random',
     photos: [
       {
         photographer: 'Adam Jang',

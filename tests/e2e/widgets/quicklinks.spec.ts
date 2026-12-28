@@ -260,6 +260,8 @@ test('grows icons near the pointer like a dock without moving them', async ({ pa
       .evaluateAll((icons) => icons.map((icon) => icon.getBoundingClientRect().width));
   };
 
+  await expect(links).toHaveCount(5);
+
   const resting = await widths();
   const places = await links.evaluateAll((all) =>
     all.map((link) => link.getBoundingClientRect().x),

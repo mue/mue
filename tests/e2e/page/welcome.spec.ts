@@ -19,6 +19,7 @@ test('sets up a name and layout on first run and shows the dashboard after', asy
   await expect(page.locator('#widgets .greeting')).toHaveCount(0);
   await page.getByRole('button', { name: 'Default' }).click();
   await expect(page.locator('#widgets .greeting')).toContainText('Grace');
+  await expect(page.locator('#widgets .quotediv')).toBeVisible();
   await settled(page.locator('#widgets'));
 
   await page.evaluate(() => {

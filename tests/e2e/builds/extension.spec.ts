@@ -39,6 +39,13 @@ test('keeps settings in extension storage and syncs them when asked', async () =
   await expect(page.getByLabel('Your name')).toBeVisible();
   await page.getByLabel('Your name').fill('Ext');
   await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByRole('button', { name: 'Continue' }).click();
+
+  const sync = page.getByRole('switch', { name: /^Sync settings/ });
+
+  await expect(sync).toBeChecked();
+  await sync.click();
+  await expect(sync).not.toBeChecked();
   await page.getByRole('button', { name: 'Start using Mue' }).click();
   await page.getByRole('button', { name: 'Skip' }).click();
 
@@ -51,7 +58,7 @@ test('keeps settings in extension storage and syncs them when asked', async () =
   await expect(page.locator('.greeting')).toContainText('Ext');
 
   await page.goto(`${url}#/settings/advanced`);
-  await page.getByRole('switch', { name: /^Sync settings/ }).click();
+  await sync.click();
 
   await expect
     .poll(() =>

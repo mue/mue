@@ -17,6 +17,11 @@ vi.mock('@/lib/undo-toast', () => ({
   undoToast: (message: string, undo: () => void) => toasts.push({ message, undo }),
 }));
 
+vi.mock('@/features/stats/api/stats', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  postEvent: () => {},
+}));
+
 const load = (file: object) => importSettings(JSON.stringify(file));
 
 const shown = () => {

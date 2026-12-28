@@ -105,7 +105,7 @@ test('searches with the engine someone chooses, and says when an address is wron
   await address.fill('https://find.example/%s/all');
   await expect(page.getByRole('alert')).toHaveCount(0);
 
-  await page.keyboard.press('Escape');
+  await page.locator('#modal').getByRole('button', { name: 'Close', exact: true }).click();
   await page.locator('#searchtext').fill('cats & dogs');
   await page.locator('#searchtext').press('Enter');
   await expect(page).toHaveURL('https://find.example/cats%20%26%20dogs/all');

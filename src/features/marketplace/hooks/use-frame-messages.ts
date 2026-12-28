@@ -115,13 +115,16 @@ export function useFrameMessages({ frame, onReady, onNavigate, onPhoto, onTitleC
       return;
     }
 
+    if (source === frame.current?.contentWindow) {
+      ready.current = true;
+    }
+
     const payload: Payload = data?.payload ?? {};
     const { id, item } = payload;
 
     switch (data?.type) {
       case 'marketplace:ready':
         if (source === frame.current?.contentWindow) {
-          ready.current = true;
           sendWords();
           sendLook();
           sendLibrary();
