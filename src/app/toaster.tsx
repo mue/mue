@@ -27,6 +27,7 @@ export function Toaster() {
       closeButton
       icons={icons}
       containerAriaLabel={t('toasts.region')}
+      className="min-[601px]:max-[1120px]:has-[.pinned-toast]:bottom-[76px]!"
       toastOptions={{
         duration,
         unstyled: true,

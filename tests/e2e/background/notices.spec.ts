@@ -2,13 +2,18 @@ import { expect, test, type Locator } from '@playwright/test';
 
 import { openWith, ready, stored } from '../helpers';
 
-const edgesOf = async (locator: Locator) => {
-  const box = (await locator.boundingBox())!;
+const overlaps = async (one: Locator, other: Locator) => {
+  const [a, b] = await Promise.all([one.boundingBox(), other.boundingBox()]);
 
-  return { top: box.y, bottom: box.y + box.height };
+  return (
+    a!.x < b!.x + b!.width &&
+    b!.x < a!.x + a!.width &&
+    a!.y < b!.y + b!.height &&
+    b!.y < a!.y + a!.height
+  );
 };
 
-test('the messages about packs stay above the photo information', async ({ page }) => {
+test('one pinned message about missing packs keeps out of the way', async ({ page }) => {
   await openWith(page, { ...ready, offlineMode: 'false' });
   await expect.poll(() => stored(page, 'state:app')).toBeTruthy();
 
@@ -19,21 +24,22 @@ test('the messages about packs stay above the photo information', async ({ page 
 
   await page.reload();
 
-  const photos = page.getByRole('button', { name: 'Browse photo packs' });
-  const quotes = page.getByRole('button', { name: 'Browse quote packs' });
+  const message = page.getByRole('listitem').filter({ hasText: 'No photo or quote packs' });
   const info = page.getByRole('complementary', { name: 'Photo information' });
 
-  const covered = async () => {
-    const { top } = await edgesOf(info);
-    const bottoms = await Promise.all([photos, quotes].map(async (one) => edgesOf(one)));
-
-    return bottoms.some(({ bottom }) => bottom > top);
-  };
-
-  await expect(photos).toBeVisible();
+  await expect(message.getByRole('button', { name: 'Discover more' })).toBeVisible();
   await expect(info).toBeVisible();
-  await expect.poll(covered).toBe(false);
+  await expect.poll(() => overlaps(message, info)).toBe(false);
 
-  await info.hover();
-  await expect.poll(covered).toBe(false);
+  await page.setViewportSize({ width: 800, height: 720 });
+  await expect.poll(() => overlaps(message, info)).toBe(false);
+
+  await page.evaluate(() => (location.hash = '#/settings'));
+  await expect(message).toHaveCount(0);
+
+  await page.evaluate(() => (location.hash = '#/'));
+  await expect(message).toBeVisible();
+
+  await message.getByRole('button', { name: 'Close' }).click();
+  await expect(message).toHaveCount(0);
 });

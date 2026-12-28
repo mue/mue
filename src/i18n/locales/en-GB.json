@@ -262,13 +262,11 @@
       },
       "no_images": {
         "button": "Add images",
-        "description": "Add custom images in the background settings",
         "title": "No custom images"
       },
       "no_packs": {
-        "button": "Browse photo packs",
-        "description": "These are just a few built-in photos. Add a photo pack to see new ones.",
-        "title": "No photo packs"
+        "title": "No photo packs",
+        "title_with_quotes": "No photo or quote packs"
       },
       "source": "Source",
       "views": "Views"
@@ -1146,8 +1144,6 @@
         "wikipedia": "Wikipedia"
       },
       "no_packs": {
-        "button": "Browse quote packs",
-        "description": "These are just a few built-in quotes. Add a quote pack, or write your own.",
         "title": "No quote packs"
       },
       "share": "Share",
@@ -1731,6 +1727,7 @@
     "background_pinned": "Unfavourite this background to see a new one",
     "background_unfavourited": "Background unfavourited",
     "clipboard_blocked": "Mue can't read your clipboard. Check your browser's permissions.",
+    "discover_more": "Discover more",
     "error": "Something went wrong",
     "hidden": "{name} hidden",
     "images_failed": "Couldn't add {names}",

@@ -262,7 +262,6 @@
       },
       "no_images": {
         "button": "Görsel ekle",
-        "description": "Arka plan ayarlarından özel görseller ekleyin",
         "title": "Özel görsel yok"
       },
       "source": "Kaynak",
@@ -1372,6 +1371,10 @@
   },
   "stats": {
     "achievements": {
+      "727": {
+        "description": "727 sekme açın",
+        "name": "Görünce Anlarsınız"
+      },
       "1337": {
         "description": "1337 sekme açın",
         "name": "MU3T4B"
@@ -1379,10 +1382,6 @@
       "21addons": {
         "description": "21 eklenti kurun",
         "name": "21 eklenti mi yüklenmiş? Ne?"
-      },
-      "727": {
-        "description": "727 sekme açın",
-        "name": "Görünce Anlarsınız"
       },
       "808s": {
         "description": "808 sekme açın",
