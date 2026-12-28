@@ -7,6 +7,7 @@ import { appState } from '@/lib/app-state';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
+import { useAbovePhotoInfo } from '@/features/background/hooks/use-above-photo-info';
 import { isPackEnabled, useLibrary } from '@/features/marketplace/library';
 
 type NoticeProps = {
@@ -60,6 +61,7 @@ export function Notices({ customEmpty }: { customEmpty: boolean }) {
   const quoteSource = useSetting('quote.type');
   const quoteShown = useSetting('quote.enabled');
   const missing = usePacksMissing();
+  const bottom = useAbovePhotoInfo();
 
   const noPhotoPacks = photoSource === 'photo_pack' && missing.photos;
   const noQuotePacks = quoteShown && quoteSource === 'quote_pack' && missing.quotes;
@@ -69,7 +71,7 @@ export function Notices({ customEmpty }: { customEmpty: boolean }) {
   }
 
   return (
-    <div className="absolute bottom-4 left-4 z-1 flex flex-col gap-2">
+    <div className="absolute bottom-4 left-4 z-1 flex flex-col gap-2" style={{ bottom }}>
       {customEmpty && (
         <Notice
           icon={<ImagePlusIcon />}
