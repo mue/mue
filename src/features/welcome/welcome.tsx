@@ -1,6 +1,6 @@
 import { Field } from '@mue/ui/field';
 import { cn } from 'cn';
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import logo from '@/assets/icons/mue_about.png';
 import { linkStyle } from '@/components/classes';
@@ -9,10 +9,12 @@ import { FileUpload } from '@/components/settings/controls/file-upload';
 import { Segmented } from '@/components/settings/controls/segmented';
 import { Text } from '@/components/settings/controls/text';
 import { Group } from '@/components/settings/group';
-import { Row } from '@/components/settings/row';
+import { Row, SwitchRow } from '@/components/settings/row';
 import { Button } from '@/components/ui/button';
 import { LINKS } from '@/config/constants';
 import { useLanguage, useT } from '@/lib/i18n';
+import { setSetting } from '@/lib/settings';
+import { canSync, hasRemoteSettings } from '@/lib/settings/sync/remote-settings';
 
 import { importSettings } from '@/features/settings/api/files/import';
 import {
@@ -24,7 +26,7 @@ import {
 import { applyLayout, LAYOUT_NAMES, type LayoutName } from '@/features/widgets/api/layouts';
 import { LayoutPicture } from '@/features/widgets/gallery/looks/layout-ideas';
 
-const STEPS = ['intro', 'look'] as const;
+const STEPS = canSync ? (['intro', 'look', 'sync'] as const) : (['intro', 'look'] as const);
 const LAST = STEPS.length - 1;
 
 const SUGGESTED = suggestedLanguages(navigator.languages);
@@ -132,6 +134,36 @@ function Look({ layout, onLayout }: LookProps) {
   );
 }
 
+function Sync() {
+  const t = useT();
+
+  const [found, setFound] = useState(false);
+
+  useEffect(() => {
+    setSetting('app.sync', true);
+
+    void hasRemoteSettings().then(setFound);
+  }, []);
+
+  return (
+    <>
+      <p className="m-0 text-[14px] leading-[1.5] text-muted-foreground">
+        {t('welcome.sync.description')}
+      </p>
+
+      <Group>
+        <SwitchRow name="app.sync" title={t('settings.advanced.sync.title')} />
+      </Group>
+
+      {found && (
+        <p role="status" className="m-0 text-[13px] leading-[1.5] text-muted-foreground">
+          {t('welcome.sync.found')}
+        </p>
+      )}
+    </>
+  );
+}
+
 type Props = { modalClose: () => void };
 
 function Welcome({ modalClose }: Props) {
@@ -180,6 +212,7 @@ function Welcome({ modalClose }: Props) {
 
       {name === 'intro' && <Intro onImport={importFile} />}
       {name === 'look' && <Look layout={layout} onLayout={chooseLayout} />}
+      {name === 'sync' && <Sync />}
 
       <div className="mt-auto grid shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-2">
         <span className={cn('flex', step === 0 && 'invisible')}>
