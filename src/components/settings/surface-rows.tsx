@@ -1,9 +1,10 @@
+import { Segmented as SegmentedButtons } from '@mue/ui/segmented';
 import { cn } from 'cn';
 import { ChevronDownIcon } from 'lucide-react';
 import { useState } from 'react';
 
 import { ColourPicker } from '@/components/settings/controls/colour-picker';
-import { EvenSegmented, Segmented } from '@/components/settings/controls/segmented';
+import { Segmented } from '@/components/settings/controls/segmented';
 import { Slider } from '@/components/settings/controls/slider';
 import { Row } from '@/components/settings/row';
 import { useT } from '@/lib/i18n';
@@ -144,7 +145,7 @@ export function WidgetBackgroundRow({ widget }: { widget: StyledSection }) {
 
   return (
     <Row title={title}>
-      <EvenSegmented
+      <SegmentedButtons
         label={title}
         value={custom ? own.background : 'default'}
         onChange={choose}
