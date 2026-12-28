@@ -1245,6 +1245,7 @@
     },
     "advanced": {
       "custom_css": {
+        "keys": "Tab indents. To move on, press Escape, then Tab.",
         "parts": "Selectors",
         "title": "Custom CSS"
       },
