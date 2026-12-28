@@ -27,7 +27,7 @@ import { allLanguages } from '@/features/settings/api/languages';
 import { SyncRows } from '@/features/settings/sections/sync-rows';
 import { TabIconRow } from '@/features/settings/sections/tab-icon-row';
 import type { SectionProps } from '@/features/settings/settings';
-import timezones from '@/features/time/timezones.json';
+import { automaticNote, timezoneItems } from '@/features/time/timezone-items';
 import { PARTS } from '@/features/widgets/parts';
 
 function DataGroup() {
@@ -190,8 +190,12 @@ export function GeneralOptions({
             name="app.timezone"
             searchable
             items={[
-              { value: 'auto', text: t('settings.advanced.timezone.automatic') },
-              ...timezones.map((zone: string) => ({ value: zone, text: zone })),
+              {
+                value: 'auto',
+                text: t('settings.advanced.timezone.automatic'),
+                note: automaticNote(),
+              },
+              ...timezoneItems(),
             ]}
           />
         </Row>

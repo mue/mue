@@ -14,7 +14,7 @@ import { useSetting } from '@/lib/settings';
 import type { SectionProps } from '@/features/settings/settings';
 import { Clock } from '@/features/time/clock';
 import { CityOptions } from '@/features/time/options/city-options';
-import timezones from '@/features/time/timezones.json';
+import { automaticNote, timezoneItems } from '@/features/time/timezone-items';
 import { WidgetHeader } from '@/features/widgets/options/widget-header';
 
 const verticalColours = [
@@ -134,8 +134,8 @@ export function TimeOptions({ currentSubSection }: SectionProps) {
                 name="time.timezone"
                 searchable
                 items={[
-                  { value: 'auto', text: t('time.settings.timezone.same') },
-                  ...timezones.map((zone) => ({ value: zone, text: zone })),
+                  { value: 'auto', text: t('time.settings.timezone.same'), note: automaticNote() },
+                  ...timezoneItems(),
                 ]}
               />
             </Row>
