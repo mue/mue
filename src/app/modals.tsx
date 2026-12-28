@@ -182,18 +182,18 @@ export function Modals() {
         </Dialog.Portal>
       </Dialog.Root>
 
-      <Modal
-        open={welcomeModal}
-        onClose={() => closeWelcome()}
-        title={t('app.name')}
-        className="welcomemodal bg-background data-[state=open]:zoom-in-100"
-        overlayClassName="bg-black/60 duration-300"
-        dismissible={false}
-      >
-        <Suspense fallback={<div />}>
+      <Suspense fallback={null}>
+        <Modal
+          open={welcomeModal}
+          onClose={() => closeWelcome()}
+          title={t('app.name')}
+          className="welcomemodal bg-background data-[state=open]:zoom-in-100"
+          overlayClassName="bg-black/60 duration-300"
+          dismissible={false}
+        >
           <Welcome modalClose={startTour} />
-        </Suspense>
-      </Modal>
+        </Modal>
+      </Suspense>
 
       {setupsUsed && (
         <Suspense fallback={null}>
