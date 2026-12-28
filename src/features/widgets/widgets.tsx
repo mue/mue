@@ -167,8 +167,7 @@ export function Widgets() {
       <main
         id="widgets"
         style={{ ...pageLook, ...(stacked && { top: stacked.top, bottom: stacked.bottom }) }}
-        inert={editing}
-        aria-hidden={behindSettings || undefined}
+        inert={editing || behindSettings}
         className={cn(
           'pointer-events-none',
           maximised && 'invisible **:transition-none!',

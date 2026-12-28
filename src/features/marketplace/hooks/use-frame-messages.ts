@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, type RefObject } from 'react';
+import { useEffect, useEffectEvent, useRef, type RefObject } from 'react';
 import { navigate, useHashLocation } from 'wouter/use-hash-location';
 
 import { MARKETPLACE_URL } from '@/config/constants';
@@ -62,8 +62,18 @@ export function useFrameMessages({ frame, onReady, onNavigate, onPhoto, onTitleC
   const addPack = useAddPack();
   const { installItem, uninstallItem } = useMarketplaceInstall();
 
+  const ready = useRef(false);
+
   const post = (type: string, payload: unknown) => {
-    frame.current?.contentWindow?.postMessage({ type, payload }, MARKETPLACE_URL);
+    if (!ready.current) {
+      return;
+    }
+
+    try {
+      frame.current?.contentWindow?.postMessage({ type, payload }, SITE_ORIGIN);
+    } catch {
+      ready.current = false;
+    }
   };
 
   const sendWords = useEffectEvent(() => {
@@ -111,6 +121,7 @@ export function useFrameMessages({ frame, onReady, onNavigate, onPhoto, onTitleC
     switch (data?.type) {
       case 'marketplace:ready':
         if (source === frame.current?.contentWindow) {
+          ready.current = true;
           sendWords();
           sendLook();
           sendLibrary();

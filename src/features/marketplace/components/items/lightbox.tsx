@@ -64,13 +64,7 @@ export function Lightbox({ img, onClose }: Props) {
       overlayClassName="bg-black/85"
     >
       <div className="relative box-border flex h-screen w-screen items-center justify-center p-16">
-        <button
-          type="button"
-          aria-hidden
-          tabIndex={-1}
-          onClick={onClose}
-          className="absolute inset-0 cursor-default border-0 bg-transparent"
-        />
+        <div role="presentation" onClick={onClose} className="absolute inset-0 cursor-default" />
 
         {shown && <Photo key={shown} url={shown} />}
       </div>
