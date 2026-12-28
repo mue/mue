@@ -106,7 +106,7 @@ function PhotoInformation({ info }: { info: PhotoInfo }) {
       look={look}
       className={cn(
         'photoInformationHolder group/photo z-10 flex flex-col-reverse',
-        maximised && 'hidden',
+        maximised && 'page-leave hidden',
       )}
     >
       <Modal open={sharing} onClose={close} title={t('quote.widget.share')}>
@@ -140,7 +140,7 @@ function PhotoInformation({ info }: { info: PhotoInfo }) {
               </div>
             </div>
 
-            <div onPointerUp={toggle}>
+            <div className="page-fade" onPointerUp={toggle}>
               <PhotoText info={info} />
             </div>
           </div>

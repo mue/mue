@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
 import { cn } from 'cn';
-import { RssIcon, Trash2Icon } from 'lucide-react';
+import { PlusIcon, RssIcon, Trash2Icon } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 
 import { field } from '@/components/classes';
@@ -13,7 +13,7 @@ import { PreferencesWrapper, ZoomRow } from '@/components/settings/preferences-w
 import { Row, SwitchRow } from '@/components/settings/row';
 import { WidgetAppearance } from '@/components/settings/widget-appearance';
 import { Button } from '@/components/ui/button';
-import { Switch } from '@/components/ui/switch';
+import { EmptyState } from '@/components/ui/empty-state';
 import { useOffline } from '@/hooks/use-offline';
 import { useT } from '@/lib/i18n';
 import { getSetting, useSetting, useSettingActions, useWidgetScope } from '@/lib/settings';
@@ -21,11 +21,46 @@ import { withProtocol } from '@/utils/links/with-protocol';
 
 import { FeedError, fetchFeed, storeFeed } from '@/features/news/api/feeds';
 import type { NewsFeed } from '@/features/news/settings';
-import { NEWS_SOURCES } from '@/features/news/sources';
+import { NEWS_SOURCES, siteOf } from '@/features/news/sources';
 import type { SectionProps } from '@/features/settings/settings';
 import { WidgetHeader } from '@/features/widgets/options/widget-header';
 
-const suggested = new Set<string>(NEWS_SOURCES.map(({ url }) => url));
+const suggestion =
+  'flex min-h-9 cursor-pointer items-center gap-2 rounded-(--radius-control) border-0 bg-card px-3 text-[13px] font-medium text-foreground transition-colors duration-150 [font-family:inherit] ring-1 ring-border hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring';
+
+type FeedRowProps = { feed: NewsFeed; onRename: (title: string) => void; onRemove: () => void };
+
+function FeedRow({ feed, onRename, onRemove }: FeedRowProps) {
+  const t = useT();
+  const site = siteOf(feed.url);
+
+  return (
+    <div className="flex min-h-13 items-center gap-2 px-3 py-2">
+      <input
+        type="text"
+        value={feed.title}
+        placeholder={site}
+        aria-label={t('news.settings.sources.name', { site })}
+        onChange={(event) => onRename(event.target.value)}
+        className={cn(field, 'min-w-0 flex-1')}
+      />
+
+      <span
+        title={feed.url}
+        className="w-40 shrink-0 truncate text-[13px] text-muted-foreground in-data-compact:hidden max-md:hidden"
+      >
+        {site}
+      </span>
+
+      <Button
+        type="icon"
+        onClick={onRemove}
+        icon={<Trash2Icon />}
+        tooltipTitle={t('common.actions.remove')}
+      />
+    </div>
+  );
+}
 
 function AddFeed({ onAdd }: { onAdd: (feed: NewsFeed) => void }) {
   const t = useT();
@@ -95,10 +130,14 @@ function Sources({ titled = true }: { titled?: boolean }) {
   const feeds = useSetting('news.feeds');
   const { setSetting } = useSettingActions();
 
-  const added = feeds.filter(({ url }) => !suggested.has(url));
+  const suggestions = NEWS_SOURCES.filter(({ url }) => !feeds.some((feed) => feed.url === url));
 
   const save = (next: NewsFeed[]) => setSetting('news.feeds', next);
   const remove = (url: string) => save(feeds.filter((feed) => feed.url !== url));
+
+  const rename = (url: string, title: string) => {
+    save(feeds.map((feed) => (feed.url === url ? { ...feed, title } : feed)));
+  };
 
   const add = (feed: NewsFeed) => {
     const current = getSetting('news.feeds', scope);
@@ -110,33 +149,33 @@ function Sources({ titled = true }: { titled?: boolean }) {
 
   return (
     <Group title={titled && t('news.settings.sources.title')}>
-      {NEWS_SOURCES.map(({ url, title }) => (
-        <Row key={url} title={title}>
-          <Switch
-            checked={feeds.some((feed) => feed.url === url)}
-            aria-label={title}
-            onChange={(on) => (on ? add({ url, title }) : remove(url))}
-          />
-        </Row>
+      {feeds.map((feed) => (
+        <FeedRow
+          key={feed.url}
+          feed={feed}
+          onRename={(title) => rename(feed.url, title)}
+          onRemove={() => remove(feed.url)}
+        />
       ))}
 
-      {added.map(({ url, title }) => (
-        <Row
-          key={url}
-          icon={<RssIcon />}
-          title={title}
-          description={<span className="wrap-anywhere">{url}</span>}
-        >
-          <Button
-            type="icon"
-            onClick={() => remove(url)}
-            icon={<Trash2Icon />}
-            tooltipTitle={t('common.actions.remove')}
-          />
-        </Row>
-      ))}
+      {feeds.length === 0 && <EmptyState icon={<RssIcon />} title={t('news.widget.no_sources')} />}
 
       <AddFeed onAdd={add} />
+
+      {suggestions.length > 0 && (
+        <Row stacked title={t('news.settings.sources.suggested')}>
+          <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+            {suggestions.map(({ url, title }) => (
+              <li key={url}>
+                <button type="button" onClick={() => add({ url, title })} className={suggestion}>
+                  <PlusIcon className="shrink-0 text-[15px] text-muted-foreground" />
+                  {title}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </Row>
+      )}
     </Group>
   );
 }

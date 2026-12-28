@@ -14,7 +14,7 @@ import { useWidgetNames } from '@/features/widgets/registry/widget-types';
 const MOST = 12;
 
 const chip =
-  'flex h-9 max-w-[200px] cursor-pointer items-center gap-2 rounded-(--radius-control) border-0 bg-card px-3 text-[13px] font-medium text-foreground ring-1 ring-border transition-colors duration-150 [font-family:inherit] hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring';
+  'flex h-9 max-w-[min(320px,100%)] cursor-pointer items-center gap-2 rounded-(--radius-control) border-0 bg-card px-3 text-[13px] font-medium text-foreground ring-1 ring-border transition-colors duration-150 [font-family:inherit] hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring';
 
 export function OnPage({ onOpen }: { onOpen: (id: string) => void }) {
   const t = useT();
@@ -41,7 +41,7 @@ export function OnPage({ onOpen }: { onOpen: (id: string) => void }) {
       ) : (
         <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
           {visible.map((item) => (
-            <li key={item.id} className="min-w-0">
+            <li key={item.id} className="max-w-full min-w-0">
               <button type="button" onClick={() => onOpen(item.id)} className={chip}>
                 <WidgetIcon item={item} className="shrink-0 text-[15px] text-muted-foreground" />
                 <span className="truncate">{nameOf(item.id)}</span>

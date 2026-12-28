@@ -1,10 +1,9 @@
-import { cn } from 'cn';
 import { useState } from 'react';
 
-import { field } from '@/components/classes';
 import { DatePicker } from '@/components/settings/controls/date-picker';
 import { Segmented } from '@/components/settings/controls/segmented';
 import { Text } from '@/components/settings/controls/text';
+import { TimePicker } from '@/components/settings/controls/time-picker';
 import { Group } from '@/components/settings/group';
 import { PreferencesWrapper, ZoomRow } from '@/components/settings/preferences-wrapper';
 import { WidgetPreview } from '@/components/settings/preview';
@@ -97,12 +96,10 @@ export function CountdownOptions() {
           <NameAndDate />
 
           <Row title={timeTitle} reset="countdown.time">
-            <input
-              type="time"
+            <TimePicker
+              label={timeTitle}
               value={time}
-              aria-label={timeTitle}
-              onChange={(event) => setSetting('countdown.time', event.target.value)}
-              className={cn(field, 'w-[130px]')}
+              onChange={(next) => setSetting('countdown.time', next)}
             />
           </Row>
 

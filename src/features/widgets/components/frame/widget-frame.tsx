@@ -42,6 +42,8 @@ export function WidgetFrame({ item, editing, stacked, children }: Props) {
 
   const maximisedBy = useStore(uiStore, (state) => state.maximisedBy);
 
+  const staysShown = type === 'maximise' && (maximisedBy ?? id) === id;
+
   const [moved] = useState(() => seen.has(id));
 
   const grouped = !item.position && !isSide(columnOf(item));
@@ -75,6 +77,7 @@ export function WidgetFrame({ item, editing, stacked, children }: Props) {
         <div
           data-widget={id}
           data-widget-type={type}
+          data-stays={staysShown || undefined}
           data-sized={width === null ? undefined : true}
           className={cn(
             'pointer-events-auto flex flex-col',
@@ -88,7 +91,7 @@ export function WidgetFrame({ item, editing, stacked, children }: Props) {
             dragOffset,
             look.boxed && !popupButton && 'glass page-fade box-border',
             layer,
-            type === 'maximise' && (maximisedBy ?? id) === id && 'visible',
+            staysShown && 'visible',
             type === 'quoteInfo' && !position && (legacy ? '-mt-2.5' : 'mx-2.5 mb-2.5'),
             moved &&
               '[&_.animate-in]:[animation-duration:0s]! [&_.page-fade]:[animation-duration:0s]! [&.page-fade]:[animation-duration:0s]!',

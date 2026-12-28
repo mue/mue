@@ -11,6 +11,7 @@ import { timeAgo } from '@/utils/format/units';
 
 import { pickHeadlines, useFeeds, type Headline } from '@/features/news/api/feeds';
 import type { NewsFeed } from '@/features/news/settings';
+import { feedName } from '@/features/news/sources';
 import { WidgetCard } from '@/features/widgets/components/card/widget-card';
 import { editorPath } from '@/features/widgets/editor/route';
 
@@ -85,7 +86,7 @@ function News({ preview = false }: Props) {
         image: null,
       }))
     : pickHeadlines(
-        sources.map(({ title }, index) => ({ source: title, stories: feeds[index] ?? [] })),
+        sources.map((feed, index) => ({ source: feedName(feed), stories: feeds[index] ?? [] })),
         count,
       );
 
@@ -99,7 +100,7 @@ function News({ preview = false }: Props) {
       type="news"
       zoom={zoom}
       className="news"
-      subtitle={sources.length === 1 ? sources[0]!.title : undefined}
+      subtitle={sources.length === 1 ? feedName(sources[0]!) : undefined}
       actions={
         !offline && (
           <GlassAction label={t('refresh.settings.title')} onClick={refresh} disabled={fetching}>

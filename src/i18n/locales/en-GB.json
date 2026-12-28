@@ -120,12 +120,12 @@
           "time": "Time of day"
         },
         "slots": {
-          "afternoon": "Afternoon, from 12:00",
+          "afternoon": "Afternoon (12:00 to 18:00)",
           "dark": "Dark",
-          "evening": "Evening, from 18:00",
+          "evening": "Evening (18:00 to 22:00)",
           "light": "Light",
-          "morning": "Morning, from 5:00",
-          "night": "Night, from 22:00"
+          "morning": "Morning (05:00 to 12:00)",
+          "night": "Night (22:00 to 05:00)"
         },
         "title": "Match photos to"
       },
@@ -541,7 +541,7 @@
         "afternoon": "Afternoon",
         "evening": "Evening",
         "morning": "Morning",
-        "night": "Night, from 22:00 to 5:00",
+        "night": "Night (22:00 to 05:00)",
         "title": "Your own greetings"
       },
       "name": "Name for greeting",
@@ -559,7 +559,6 @@
   },
   "group": {
     "settings": {
-      "about": "Holds other widgets",
       "background": {
         "colour": "Solid",
         "glass": "Glass",
@@ -572,7 +571,7 @@
         "row": "Across",
         "title": "Direction"
       },
-      "title": "Group"
+      "title": "Widget group"
     },
     "widget": {
       "empty": "Drop widgets here"
@@ -883,6 +882,8 @@
         "source": "Local news"
       },
       "sources": {
+        "name": "Name for {site}",
+        "suggested": "Suggested",
         "title": "Sources"
       },
       "title": "News"
@@ -917,7 +918,7 @@
   },
   "photo_arrows": {
     "settings": {
-      "about": "Go back to a photo you just saw",
+      "about": "Browse recent photos",
       "title": "Photo arrows"
     }
   },
@@ -1393,11 +1394,14 @@
         "suggested": "Suggested colours"
       },
       "edit_value": "Edit value for {title}",
+      "hour": "Hour",
+      "minute": "Minute",
       "next_month": "Next month",
       "previous_month": "Previous month",
       "reset": "Reset {setting}",
       "select_date": "Select date",
-      "select_options": "Select options..."
+      "select_options": "Select options...",
+      "select_time": "Select time"
     },
     "groups": {
       "general": "General"

@@ -86,6 +86,47 @@ test('counts up after the day or hides the countdown', async ({ page }) => {
   await expect(card).toHaveCount(0);
 });
 
+test('chooses the time of a countdown from two lists', async ({ page }) => {
+  await openWith(page, ready);
+  await showWidget(page, 'countdown', { date: '2030-12-01' });
+  await goTo(page, '/settings/widgets/countdown');
+
+  const time = page.getByRole('button', { name: /^Time:/ });
+
+  await time.click();
+
+  const minutes = page.getByRole('radiogroup', { name: 'Minute' });
+
+  await page.getByRole('radiogroup', { name: 'Hour' }).getByRole('radio', { name: '14' }).check();
+  await minutes.getByRole('radio', { name: '38' }).check();
+  await page.keyboard.press('ArrowDown');
+  await expect(minutes.getByRole('radio', { name: '39' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(time).toHaveText('14:39');
+
+  await page.keyboard.press('Escape');
+  await expect(minutes).toHaveCount(0);
+  await expect(time).toBeFocused();
+});
+
+test('opens a page from the value and the arrow of its row', async ({ page }) => {
+  await openWith(page, ready);
+  await page.goto('/#/edit/time');
+
+  const panel = page.getByRole('complementary');
+  const row = panel.locator('[data-row]').filter({ hasText: 'Position' });
+  const place = row.locator('[data-control]');
+
+  for (const part of [place, row.locator('.lucide-chevron-right')]) {
+    const { x, y, width, height } = (await part.boundingBox())!;
+
+    await page.mouse.click(x + width / 2, y + height / 2);
+    await expect(row).toHaveCount(0);
+    await panel.getByRole('button', { name: 'Back' }).click();
+    await expect(row).toBeVisible();
+  }
+});
+
 test('describes a group and places its widgets side by side', async ({ page }) => {
   await openWith(page, { ...ready, date: 'true' });
 

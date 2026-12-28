@@ -1,5 +1,3 @@
-import { useState } from 'react';
-
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import { requestNewBackground, requestNewQuote } from '@/lib/ui';
@@ -29,20 +27,15 @@ export function Refresh() {
   const target = useSetting('refresh.target');
   const zoom = useSetting('refresh.zoom');
   const hover = useSetting('refresh.hover');
-  const [turns, setTurns] = useState(0);
-
-  const run = () => {
-    setTurns(turns + 1);
-    refresh(target);
-  };
 
   return (
-    <ButtonWidget label={t(REFRESH_LABELS[target])} zoom={zoom} hover={hover} onClick={run}>
-      <RefreshIcon
-        target={target}
-        className="refreshicon topicons transition-[rotate] duration-500 ease-out-expo motion-reduce:transition-none"
-        style={{ rotate: `${turns * 360}deg` }}
-      />
+    <ButtonWidget
+      label={t(REFRESH_LABELS[target])}
+      zoom={zoom}
+      hover={hover}
+      onClick={() => refresh(target)}
+    >
+      <RefreshIcon target={target} className="refreshicon topicons" />
     </ButtonWidget>
   );
 }

@@ -170,7 +170,7 @@ export function Widgets() {
         inert={editing || behindSettings}
         className={cn(
           'pointer-events-none',
-          maximised && 'invisible **:transition-none!',
+          maximised && 'page-leave invisible **:transition-none!',
           stacked &&
             'absolute inset-x-0 justify-start! gap-3! overflow-x-hidden overflow-y-auto overscroll-contain px-4 pt-0! [scrollbar-width:none] before:order-first before:mt-auto before:-mb-3 before:content-[""] after:order-last after:-mt-3 after:mb-auto after:content-[""]',
         )}

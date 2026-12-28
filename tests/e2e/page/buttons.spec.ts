@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 
-import { openWith, ready, reloadWithWidgets, stored } from '../helpers';
+import { openWith, ready, reloadWithWidgets, settled, stored } from '../helpers';
 
 const maximise = (page: Page) => page.getByRole('button', { name: 'Maximise', exact: true });
 const clock = (page: Page) => page.locator('#widgets .clock');
@@ -44,6 +44,35 @@ test('comes back from maximised with the button or Escape', async ({ page }) => 
   await expect(clock(page)).toBeHidden();
   await page.keyboard.press('Escape');
   await expect(clock(page)).toBeVisible();
+});
+
+test('fades widgets out and back in, but not the maximise button', async ({ page }) => {
+  await openWith(page, ready);
+  await settled(page.locator('#widgets'));
+
+  await page.evaluate(() => {
+    const seen: string[] = [];
+
+    Object.assign(window, { seen });
+
+    document.addEventListener('animationstart', ({ animationName, target }) => {
+      const id = (target as Element).closest('[data-widget]')?.getAttribute('data-widget');
+
+      seen.push(`${id} ${animationName}`);
+    });
+  });
+
+  const seen = () => page.evaluate(() => (window as unknown as { seen: string[] }).seen);
+
+  await maximise(page).click();
+  await expect.poll(seen).toContain('time fadeOut');
+  await expect(clock(page)).toBeHidden();
+
+  await maximise(page).click();
+  await expect.poll(seen).toContain('time fadeIn');
+  await expect(clock(page)).toBeVisible();
+
+  expect((await seen()).filter((entry) => entry.startsWith('maximise '))).toEqual([]);
 });
 
 test('comes back when the maximise button is removed', async ({ page }) => {
@@ -143,7 +172,7 @@ test('lets two refresh buttons do different things', async ({ page }) => {
   const reload = page.getByRole('button', { name: 'Reload page' });
 
   await expect(newQuote.locator('.lucide-quote')).toBeVisible();
-  await expect(newQuote.locator('.lucide-refresh-cw')).toBeVisible();
+  await expect(newQuote.locator('.lucide-refresh-cw')).toHaveCount(0);
   await expect(reload.locator('.lucide-refresh-cw')).toBeVisible();
   await expect(reload.locator('.lucide-quote')).toHaveCount(0);
 

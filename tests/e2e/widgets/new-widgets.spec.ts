@@ -120,7 +120,12 @@ test('shows headlines, remembers them and adds a feed', async ({ page }) => {
 
   await address.fill('local.example.com');
   await address.press('Enter');
-  await expect(page.locator('#modal').getByText('Local News')).toBeVisible();
+
+  const added = page.getByRole('textbox', { name: 'Name for local.example.com' });
+
+  await expect(added).toHaveValue('Local News');
+  await added.fill('My town');
+  await expect(card).toContainText('My town');
   await expect(card).toContainText('Local headline');
 });
 

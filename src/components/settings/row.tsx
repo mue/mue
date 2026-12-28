@@ -13,6 +13,9 @@ import { postEvent } from '@/features/stats/api/stats';
 const row =
   'relative box-border flex min-h-15 items-center gap-x-4 gap-y-2.5 px-4 py-2.5 transition-[background-color,opacity] duration-150 first:rounded-t-[12px] last:rounded-b-[12px] in-data-compact:min-h-12 in-data-compact:gap-x-3 in-data-compact:px-3 in-data-compact:py-2 in-data-compact:has-[.slider-range]:flex-nowrap';
 
+const clickThrough =
+  'pointer-events-none min-w-0 [&_:is(a,button,input,label,[role=button])]:pointer-events-auto';
+
 const rowTitle = 'text-[14px] font-medium text-foreground in-data-compact:text-[13px]';
 const rowDescription =
   'mt-0.5 text-[13px] leading-[1.4] text-pretty text-muted-foreground in-data-compact:text-[12px]';
@@ -117,7 +120,7 @@ export function Row({
       data-row
       className={cn(
         row,
-        stacked ? 'flex-col items-stretch! justify-center' : 'flex-wrap',
+        stacked ? 'flex-col items-stretch! justify-center' : !onClick && 'flex-wrap',
         onClick && 'group/row hover:bg-secondary',
         inactive && 'cursor-not-allowed opacity-50',
       )}
@@ -134,6 +137,7 @@ export function Row({
           className={cn(
             'relative z-1 flex max-w-full gap-2',
             stacked ? 'flex-col items-stretch' : 'flex-wrap items-center',
+            onClick && clickThrough,
           )}
         >
           {children}
@@ -141,7 +145,7 @@ export function Row({
       )}
 
       {onClick && (
-        <ChevronRightIcon className="shrink-0 text-[18px] text-muted-foreground transition-[translate] duration-200 ease-out-expo group-hover/row:translate-x-0.5 motion-reduce:transition-none rtl:rotate-180 rtl:group-hover/row:-translate-x-0.5" />
+        <ChevronRightIcon className="pointer-events-none shrink-0 text-[18px] text-muted-foreground transition-[translate] duration-200 ease-out-expo group-hover/row:translate-x-0.5 motion-reduce:transition-none rtl:rotate-180 rtl:group-hover/row:-translate-x-0.5" />
       )}
     </div>
   );

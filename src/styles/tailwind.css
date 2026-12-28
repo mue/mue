@@ -212,6 +212,20 @@
   }
 }
 
+@utility page-leave {
+  @media (prefers-reduced-motion: no-preference) {
+    body:not(.no-animations) & {
+      transition:
+        visibility 0.3s,
+        display 0.3s allow-discrete;
+    }
+
+    body:not(.no-animations) & .page-fade:not([data-stays], [data-stays] *, :has([data-stays])) {
+      animation: fadeOut 0.3s ease-out forwards !important;
+    }
+  }
+}
+
 @property --slider-fill {
   syntax: '<color>';
   inherits: true;
