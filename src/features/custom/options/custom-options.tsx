@@ -104,13 +104,13 @@ export function CustomOptions() {
             title={t('custom.settings.about')}
             onClick={pack.sideload ? undefined : () => navigate(`/discover/item/${packId(pack)}`)}
             description={[
-              pack.author && t('marketplace.by', { author: pack.author }),
+              pack.author,
               sites.length
                 ? t('custom.settings.sites', { sites: sites.join(', ') })
                 : t('custom.settings.no_sites'),
             ]
               .filter(Boolean)
-              .join('. ')}
+              .join(' · ')}
           />
         </Group>
       )}

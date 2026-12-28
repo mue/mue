@@ -442,8 +442,8 @@
     },
     "settings": {
       "about": "About this widget",
-      "no_sites": "It works without the internet",
-      "sites": "It gets its information from {sites}",
+      "no_sites": "Works offline",
+      "sites": "Gets information from {sites}",
       "title": "Custom widget"
     },
     "toasts": {
