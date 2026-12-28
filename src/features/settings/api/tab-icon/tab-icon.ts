@@ -18,7 +18,10 @@ export const TAB_ICONS = {
   winter,
 };
 
-export type TabIconStyle = 'mue' | keyof typeof TAB_ICONS | 'custom';
+export type TabIconStyle = 'mue' | keyof typeof TAB_ICONS | 'none' | 'custom';
+
+const BLANK =
+  'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1 1%22/%3E';
 
 const IMAGE =
   /^data:image\/(png|jpeg|webp|gif|svg\+xml|x-icon|vnd\.microsoft\.icon);base64,[\w+/]+=*$/;
@@ -80,7 +83,11 @@ export function applyTabIcon(style: TabIconStyle, custom: string) {
   }
 
   const address =
-    style === 'custom' ? tabIconAddress(custom) : new Map(Object.entries(TAB_ICONS)).get(style);
+    style === 'custom'
+      ? tabIconAddress(custom)
+      : style === 'none'
+        ? BLANK
+        : new Map(Object.entries(TAB_ICONS)).get(style);
 
   standard ??= link.href;
   applied = chosen;

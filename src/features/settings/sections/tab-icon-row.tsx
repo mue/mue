@@ -1,5 +1,5 @@
 import { cn } from 'cn';
-import { ImageIcon, ImageUpIcon } from 'lucide-react';
+import { BanIcon, ImageIcon, ImageUpIcon } from 'lucide-react';
 import { useRef, type ChangeEvent } from 'react';
 import { toast } from 'sonner';
 
@@ -20,10 +20,14 @@ import {
 } from '@/features/settings/api/tab-icon/tab-icon';
 
 const PICTURES = { mue, ...TAB_ICONS };
-const STYLES = [...Object.keys(PICTURES), 'custom'] as TabIconStyle[];
+const STYLES = [...Object.keys(PICTURES), 'none', 'custom'] as TabIconStyle[];
 
 function IconPreview({ style }: { style: TabIconStyle }) {
   const icon = useSetting('app.tabIcon');
+
+  if (style === 'none') {
+    return <BanIcon className="text-[24px] text-muted-foreground" />;
+  }
 
   const text = cleanIconText(icon);
   const picture = style === 'custom' ? isIconImage(icon) && icon : PICTURES[style];
