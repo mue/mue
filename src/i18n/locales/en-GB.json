@@ -267,7 +267,7 @@
       },
       "no_packs": {
         "button": "Browse photo packs",
-        "description": "Add a photo pack to see photos here.",
+        "description": "These are just a few built-in photos. Add a photo pack to see new ones.",
         "title": "No photo packs"
       },
       "source": "Source",
@@ -1146,7 +1146,7 @@
       },
       "no_packs": {
         "button": "Browse quote packs",
-        "description": "Add a quote pack, or write your own quotes.",
+        "description": "These are just a few built-in quotes. Add a quote pack, or write your own.",
         "title": "No quote packs"
       },
       "share": "Share",

@@ -1,4 +1,3 @@
-import { API_URL } from '@/config/constants';
 import { isDue } from '@/lib/frequency-manager';
 import { getSetting } from '@/lib/settings';
 import { same } from '@/utils/values/same';
@@ -16,7 +15,6 @@ import { buildPhotoPool, type PoolPhoto } from '@/features/background/api/packs/
 import { isHidden } from '@/features/background/api/shown/hidden-photos';
 import { getOfflineImage } from '@/features/background/api/shown/offline-image';
 import { historyWith, without } from '@/features/background/api/shown/photo-steps';
-import { supportsAVIF } from '@/features/background/media/files/avif-support';
 import videoCheck, { isVideo } from '@/features/background/media/files/video-check';
 import { randomColourStyleBuilder } from '@/features/background/media/look/random-colour';
 import { backgroundState, type BackgroundData } from '@/features/background/state';
@@ -53,52 +51,6 @@ function readied() {
   const { prepared } = backgroundState.getState();
 
   return prepared?.source === getSetting('background.type') ? prepared : null;
-}
-
-const mueSlug = (name: string) => name.toLowerCase().replace(/\s+/g, '-');
-
-async function apiImage(): Promise<BackgroundData | null> {
-  const exclude = getSetting('background.exclude').filter((key) => /^\d+$/.test(key));
-
-  try {
-    const accept = `application/json, ${(await supportsAVIF()) ? 'image/avif' : 'image/webp'}`;
-    const response = await fetch(`${API_URL}/images/random?quality=high&exclude=${exclude}`, {
-      headers: { accept },
-    });
-
-    const data = await response.json();
-
-    return {
-      url: data.file,
-      type: 'api',
-      photoInfo: {
-        hidden: false,
-        category: data.category,
-        credit: data.photographer,
-        location: data.location?.name,
-        camera: data.camera,
-        url: data.file,
-        photographerURL: data.photographer
-          ? `https://mue.photos/@${mueSlug(data.photographer)}`
-          : undefined,
-        photoURL: data.id ? `https://mue.photos/p/${data.id}` : undefined,
-        latitude: data.location?.latitude,
-        longitude: data.location?.longitude,
-        views: data.views ?? 0,
-        downloads: data.downloads ?? 0,
-        likes: data.likes ?? 0,
-        description: data.description,
-        colour: data.colour,
-        blur_hash: data.blur_hash,
-        id: data.id,
-        pun: data.pun == null ? undefined : String(data.pun),
-        source: 'mue',
-      },
-    };
-  } catch (error) {
-    console.error('Failed to fetch an API image:', error);
-    return null;
-  }
 }
 
 const isRemote = (url?: string) => /^https?:/.test(url ?? '');
@@ -164,7 +116,7 @@ async function photoPackImage(ahead: boolean) {
   }
 
   if (!pool.length) {
-    return ahead ? null : ((await apiImage()) ?? getOfflineImage('photo_pack'));
+    return ahead ? null : getOfflineImage('photo_pack');
   }
 
   const ready = withoutToken(readied()?.photoInfo?.url ?? '');

@@ -13,16 +13,13 @@ import { SourceTiles } from '@/features/background/options/sections/source-tiles
 import { backgroundState, shownBackground } from '@/features/background/state';
 import { install } from '@/features/marketplace/api/install/install';
 import { uninstall } from '@/features/marketplace/api/install/uninstall';
+import { updateLibrary } from '@/features/marketplace/library';
 
 const custom = vi.hoisted(() => ({ list: [] as CustomBackground[] }));
 
 vi.mock('@/features/background/api/own-photos/custom-background-db', () => ({
   getAllBackgrounds: () => Promise.resolve(custom.list),
   getBackground: (id: number) => Promise.resolve(custom.list.find((item) => item.id === id)),
-}));
-
-vi.mock('@/features/background/media/files/avif-support', () => ({
-  supportsAVIF: () => Promise.resolve(false),
 }));
 
 vi.mock('@/features/background/media/files/prepare-image', () => ({ prepareImage: vi.fn() }));
@@ -41,6 +38,12 @@ const wait = (ms = 0) => act(() => vi.advanceTimersByTimeAsync(ms));
 const layers = () => [...document.querySelectorAll<HTMLElement>('.fixed.-z-2 > *')];
 const image = () => document.getElementById('backgroundImage')?.style.backgroundImage ?? '';
 
+const noImagesNotice = () => {
+  return [...document.querySelectorAll('#root .glass')].some((notice) => {
+    return notice.textContent?.includes('No custom images');
+  });
+};
+
 const change = async (action: () => void) => {
   act(action);
   await wait();
@@ -50,11 +53,12 @@ beforeEach(async () => {
   vi.useFakeTimers();
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
 
-  vi.stubGlobal('fetch', () =>
-    Promise.resolve(new Response(JSON.stringify({ file: 'https://img/api', photographer: 'J' }))),
-  );
-
   resetStorage();
+
+  updateLibrary({
+    installed: [{ id: 'base', name: 'base', type: 'photos', photos: [{ url: 'https://img/api' }] }],
+  });
+
   uiStore.setState({ videoPaused: null });
   custom.list = [];
   prepare.mockReset();
@@ -131,11 +135,11 @@ describe('Background', () => {
 
   it('asks for images when there are none, and shows the first one added', async () => {
     await change(() => setSetting('background.type', 'custom'));
-    expect(document.querySelector('#root > .glass')).not.toBeNull();
+    expect(noImagesNotice()).toBe(true);
 
     custom.list = [{ id: 1, url: 'https://img/custom' }];
     await change(requestNewBackground);
-    expect(document.querySelector('#root > .glass')).toBeNull();
+    expect(noImagesNotice()).toBe(false);
     expect(image()).toContain('https://img/custom');
   });
 

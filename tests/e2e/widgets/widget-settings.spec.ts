@@ -169,7 +169,15 @@ test('leaves out the map of a photo when the browser cannot draw one', async ({ 
     api_enabled: true,
     api_provider: 'mue',
     api_endpoint: 'https://api.muetab.com/v2/images/random',
-    photos: [],
+    photos: [
+      {
+        photographer: 'Adam Jang',
+        location: 'Loch Lomond',
+        latitude: 56.2466465,
+        longitude: -4.7208886,
+        url: { default: 'https://images.unsplash.com/photo-1472214103451-9374bd1c798e' },
+      },
+    ],
   };
 
   await page.addInitScript(() => {

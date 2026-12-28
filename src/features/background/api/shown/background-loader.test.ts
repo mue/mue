@@ -17,20 +17,6 @@ import { toggleFavourite } from '@/features/background/api/shown/favourite';
 import { backgroundState, shownBackground } from '@/features/background/state';
 import { updateLibrary } from '@/features/marketplace/library';
 
-vi.mock('@/features/background/media/files/avif-support', () => ({
-  supportsAVIF: () => Promise.resolve(false),
-}));
-
-const apiImage = (id: string) => {
-  return {
-    file: `https://img/${id}`,
-    photographer: 'Jane Doe',
-    id,
-    pun: 116,
-    location: { name: 'Somewhere', latitude: 1, longitude: 2 },
-  };
-};
-
 const pack = (urls: string[]) => {
   return {
     id: 'p',
@@ -110,29 +96,16 @@ describe('loadBackground', () => {
     }
   });
 
-  it('only sends Mue ids to the API when excluding photos', async () => {
-    const fetch = vi.fn((_url: string) =>
-      Promise.resolve(new Response(JSON.stringify(apiImage('i0')))),
-    );
-
-    vi.stubGlobal('fetch', fetch);
-    setSetting('background.exclude', ['https://a/1.jpg?x=1&y=2', '116']);
-    await loadBackground();
-
-    expect(fetch.mock.calls[0]?.[0]).toMatch(/&exclude=116$/);
-  });
-
-  it('falls back to a Mue image when no photo pack is installed', async () => {
-    const fetch = vi.fn(() => Promise.resolve(new Response(JSON.stringify(apiImage('i0')))));
+  it('shows an offline image, and asks nobody, when no photo pack is installed', async () => {
+    const fetch = vi.fn();
 
     vi.stubGlobal('fetch', fetch);
 
     const data = await loadBackground();
 
-    expect(data?.url).toBe('https://img/i0');
-    expect(data?.photoInfo?.photographerURL).toBe('https://mue.photos/@jane-doe');
-    expect(data?.photoInfo?.photoURL).toBe('https://mue.photos/p/i0');
-    expect(data?.photoInfo?.pun).toBe('116');
+    expect(data?.photoInfo?.offline).toBe(true);
+    expect(data?.url).toMatch(/^offline-images\//);
+    expect(fetch).not.toHaveBeenCalled();
   });
 });
 

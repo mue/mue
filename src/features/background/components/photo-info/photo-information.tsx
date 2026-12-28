@@ -133,7 +133,6 @@ function PhotoInformation({ info }: { info: PhotoInfo }) {
                     'min-w-[min(320px,var(--photo-room))]',
                     opensDown ? 'mt-2' : 'mb-2',
                   )}
-                  data-part="card"
                   style={photoZoom(zoom)}
                 >
                   {details}
