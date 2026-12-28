@@ -75,10 +75,26 @@ function PhotoInformation({ info }: { info: PhotoInfo }) {
 
   const close = () => setSharing(false);
 
+  const details = (
+    <>
+      {coordinates && <PhotoMap {...coordinates} ready={mapReady} />}
+
+      <div className="flex flex-col gap-3 p-4">
+        {description && describes && (
+          <p className="m-0 text-[13px] leading-normal text-glass-foreground">{description}</p>
+        )}
+
+        <Metadata info={info} title={title} />
+
+        <Actions info={info} onShare={() => setSharing(true)} />
+      </div>
+    </>
+  );
+
   const toggle = (event: PointerEvent<HTMLDivElement>) => {
     const pressed = event.target as Element;
 
-    if (layout === 'card' && event.pointerType === 'touch' && !pressed.closest('a, button')) {
+    if (event.pointerType === 'touch' && !pressed.closest('a, button')) {
       setPhotoOpen(!open);
     }
   };
@@ -103,7 +119,32 @@ function PhotoInformation({ info }: { info: PhotoInfo }) {
 
       <PhotoMenu info={info} coordinates={coordinates} onShare={() => setSharing(true)}>
         {layout === 'text' ? (
-          <PhotoText info={info} />
+          <div
+            className={cn('flex flex-col', opensDown && 'flex-col-reverse')}
+            onPointerEnter={() => setMapReady(true)}
+            onFocus={() => setMapReady(true)}
+          >
+            <div className={cn(panel, 'w-auto min-w-0')}>
+              <div className="min-h-0 overflow-hidden">
+                <div
+                  ref={card}
+                  className={cn(
+                    photoCard,
+                    'min-w-[min(320px,var(--photo-room))]',
+                    opensDown ? 'mt-2' : 'mb-2',
+                  )}
+                  data-part="card"
+                  style={photoZoom(zoom)}
+                >
+                  {details}
+                </div>
+              </div>
+            </div>
+
+            <div onPointerUp={toggle}>
+              <PhotoText info={info} />
+            </div>
+          </div>
         ) : (
           <div
             ref={card}
@@ -120,21 +161,7 @@ function PhotoInformation({ info }: { info: PhotoInfo }) {
           >
             {layout === 'card' && (
               <div className={panel}>
-                <div className="min-h-0 overflow-hidden">
-                  {coordinates && <PhotoMap {...coordinates} ready={mapReady} />}
-
-                  <div className="flex flex-col gap-3 p-4">
-                    {description && describes && (
-                      <p className="m-0 text-[13px] leading-normal text-glass-foreground">
-                        {description}
-                      </p>
-                    )}
-
-                    <Metadata info={info} title={title} />
-
-                    <Actions info={info} onShare={() => setSharing(true)} />
-                  </div>
-                </div>
+                <div className="min-h-0 overflow-hidden">{details}</div>
               </div>
             )}
 

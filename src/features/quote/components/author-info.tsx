@@ -110,10 +110,14 @@ export function AuthorInfoLegacy({ quote, zoom = 100 }: { quote: QuoteData; zoom
   const t = useT();
 
   return (
-    <div style={{ fontSize: `${1.2 * (zoom / 100)}em` }}>
+    <div
+      style={{ fontSize: `${1.2 * (zoom / 100)}em` }}
+      data-part="card"
+      className="author-holder flex max-w-full justify-center [text-shadow:0_0_10px_rgb(0_0_0/30%)] page-fade"
+    >
       <span
         data-part="name"
-        className="quoteauthor font-bold text-[0.9em] tracking-[0.5px] select-none"
+        className="quoteauthor author text-[0.9em] font-bold tracking-[0.5px] select-none"
       >
         {quote.authorlink ? (
           <a

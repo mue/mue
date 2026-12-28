@@ -36,11 +36,11 @@ export function PhotoText({ info }: { info: PhotoInfo }) {
   return (
     <div
       style={{ fontSize: `${1.36 * (zoom / 100)}em` }}
-      className="photoInformation-legacy z-99 flex cursor-[initial] items-center gap-[15px] [font-weight:bolder] text-(--page-text,#fff) select-none [text-shadow:0_0_10px_rgb(0_0_0/30%)] [&_a]:text-inherit [&_a]:no-underline [&_a:hover]:underline [&_svg]:text-[1.36em]"
+      className="photoInformation-legacy z-99 flex cursor-[initial] items-center gap-[15px] [font-weight:bolder] text-(--page-text,#fff) select-none [text-shadow:0_0_10px_rgb(0_0_0/30%)] [&_a]:text-inherit [&_a]:no-underline [&_a:hover]:underline leading-none"
     >
-      <InfoIcon />
+      <InfoIcon className="size-[1.1em] shrink-0" />
 
-      <span className="title">
+      <span className="title leading-none">
         <span id="credit" data-part="credit">
           <Credit info={info} />
         </span>
