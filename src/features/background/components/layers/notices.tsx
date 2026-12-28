@@ -1,4 +1,4 @@
-import { buttonStyles, iconButtonStyles } from '@mue/ui/button';
+import { buttonStyles, IconButton } from '@mue/ui/button';
 import { ImagePlusIcon, ImagesIcon, PackagePlusIcon, QuoteIcon, XIcon } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { toast } from 'sonner';
@@ -31,14 +31,9 @@ function PinnedToast({ id, icon, title, button, to, onClose }: Notice & { onClos
         </button>
       ),
       action: (
-        <button
-          type="button"
-          aria-label={t('common.actions.close')}
-          className={iconButtonStyles({ variant: 'ghost', size: 'sm' })}
-          onClick={onClose}
-        >
+        <IconButton variant="ghost" size="sm" label={t('common.actions.close')} onClick={onClose}>
           <XIcon />
-        </button>
+        </IconButton>
       ),
     });
   });

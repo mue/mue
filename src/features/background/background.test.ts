@@ -1,5 +1,6 @@
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
+import { toast } from 'sonner';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { setSetting } from '@/lib/settings';
@@ -38,11 +39,7 @@ const wait = (ms = 0) => act(() => vi.advanceTimersByTimeAsync(ms));
 const layers = () => [...document.querySelectorAll<HTMLElement>('.fixed.-z-2 > *')];
 const image = () => document.getElementById('backgroundImage')?.style.backgroundImage ?? '';
 
-const noImagesNotice = () => {
-  return [...document.querySelectorAll('#root .glass')].some((notice) => {
-    return notice.textContent?.includes('No custom images');
-  });
-};
+const noImagesNotice = () => toast.getToasts().some(({ id }) => id === 'no-images');
 
 const change = async (action: () => void) => {
   act(action);
