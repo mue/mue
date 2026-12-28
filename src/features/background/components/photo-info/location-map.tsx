@@ -9,6 +9,7 @@ import { fetchJSON } from '@/lib/query';
 import { getSetting, useSetting } from '@/lib/settings';
 
 import { mapContainer, mapSection } from '@/features/background/components/photo-info/map-classes';
+import { mapColours, paintMap } from '@/features/background/components/photo-info/map-look';
 import { shadeOf } from '@/features/settings/api/theme/theme';
 
 import 'maplibre-gl/dist/maplibre-gl.css';
@@ -19,12 +20,7 @@ type Theme = 'light' | 'dark';
 type NominatimResult = { address?: { country_code?: string }; boundingbox?: unknown };
 type Props = { latitude: number; longitude: number; compact?: boolean };
 
-const MAP_STYLES: Record<Theme, string> = {
-  light: 'https://tiles.openfreemap.org/styles/liberty',
-  dark: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
-};
-
-const MARKER_COLOURS: Record<Theme, string> = { light: '#555555', dark: '#2d3e5f' };
+const MAP_STYLE = 'https://tiles.openfreemap.org/styles/positron';
 const STANDARD_ZOOM = 9;
 const COMPACT_ZOOM = 1.2;
 const COUNTRY_ZOOM_PADDING = 5;
@@ -49,7 +45,7 @@ function createMarker(theme: Theme, compact: boolean) {
     borderWidth: compact ? '1.5px' : '2px',
     boxShadow: compact ? '0 0 0 1px rgba(0, 0, 0, 0.2)' : '0 0 0 2px rgba(0, 0, 0, 0.2)',
     opacity: compact && theme === 'light' ? '0.82' : '1',
-    backgroundColor: MARKER_COLOURS[theme],
+    backgroundColor: 'var(--brand)',
     borderColor: 'rgba(255, 255, 255, 0.95)',
   });
 
@@ -150,6 +146,8 @@ function useCountryBounds(compact: boolean, latitude: number, longitude: number)
 function LocationMap({ latitude, longitude, compact = false }: Props) {
   const t = useT();
   const crosshair = useSetting('background.mapCrosshair');
+  const accent = useSetting('app.accent');
+  const palette = useSetting('app.palette');
   const theme = useResolvedTheme();
   const bounds = useCountryBounds(compact, latitude, longitude);
 
@@ -164,7 +162,7 @@ function LocationMap({ latitude, longitude, compact = false }: Props) {
 
     const map = new MapView({
       container: container.current,
-      style: MAP_STYLES[theme],
+      style: MAP_STYLE,
       center: [longitude, latitude],
       zoom: compact ? COMPACT_ZOOM : STANDARD_ZOOM,
       interactive: false,
@@ -174,6 +172,8 @@ function LocationMap({ latitude, longitude, compact = false }: Props) {
     setLoaded(false);
 
     map.once('load', () => {
+      paintMap(map, mapColours(container.current ?? document.body));
+
       if (compact) {
         hideLabels(map);
       }
@@ -192,6 +192,18 @@ function LocationMap({ latitude, longitude, compact = false }: Props) {
       map.remove();
     };
   }, [compact, latitude, longitude, theme]);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      const map = shown.current;
+
+      if (map?.isStyleLoaded() && container.current) {
+        paintMap(map, mapColours(container.current));
+      }
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [theme, accent, palette, loaded]);
 
   useEffect(() => {
     const map = shown.current;
