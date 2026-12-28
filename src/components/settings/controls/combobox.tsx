@@ -23,6 +23,7 @@ type Props = {
   onQueryChange: (query: string) => void;
   selected?: string;
   text?: ReactNode;
+  font?: string;
   className?: string;
   field?: (trigger: ReactNode) => ReactNode;
   children: ReactNode;
@@ -38,6 +39,7 @@ export function Combobox({
   onQueryChange,
   selected,
   text,
+  font,
   className,
   field,
   children,
@@ -54,7 +56,14 @@ export function Combobox({
         field && 'h-7 w-auto min-w-8 flex-1 bg-transparent px-0 hover:ring-transparent',
       )}
     >
-      <span className="flex-1 truncate">{text}</span>
+      <span
+        ref={
+          font ? (label) => label?.style.setProperty('font-family', font, 'important') : undefined
+        }
+        className="flex-1 truncate"
+      >
+        {text}
+      </span>
       <ChevronDownIcon className={menuChevron} />
     </Popover.Trigger>
   );

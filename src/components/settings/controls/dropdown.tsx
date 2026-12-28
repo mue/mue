@@ -68,6 +68,7 @@ export function Dropdown({
   const value = current || options[0]?.value;
   const index = options.findIndex((item) => item.value === value);
   const text = options[index]?.text ?? value;
+  const font = options[index]?.font;
 
   const found = options.filter((item) => matchesText(query, item.text, item.note, item.alsoCalled));
 
@@ -121,6 +122,7 @@ export function Dropdown({
           onQueryChange={setQuery}
           selected={value}
           text={text}
+          font={font}
           className={fullWidth ? 'w-full' : 'w-full max-w-[220px]'}
         >
           {found.map((item) => (
@@ -151,7 +153,9 @@ export function Dropdown({
                 disabled && 'cursor-not-allowed hover:ring-transparent',
               )}
             >
-              <span className="flex-1 truncate">{text}</span>
+              <span ref={font ? writtenIn(font) : undefined} className="flex-1 truncate">
+                {text}
+              </span>
               <ChevronDownIcon className={menuChevron} />
             </div>
           </Select.Trigger>
