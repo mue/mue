@@ -2,13 +2,13 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { completionOf } from './completion';
+
 type Tree = { [key: string]: string | Tree };
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const localesDir = join(root, 'src/i18n/locales');
-const languagesFile = join(root, 'src/i18n/languages.json');
 const BASE = 'en-GB';
-const ENGLISH_VARIANTS = ['en-US'];
 
 const read = (file: string): Tree => JSON.parse(readFileSync(file, 'utf8'));
 const write = (file: string, data: unknown) => {
@@ -43,12 +43,7 @@ const prune = (tree: Tree, base: Tree): Tree => {
       if (Object.keys(nested).length) {
         result[key] = nested;
       }
-    } else if (
-      typeof value === 'string' &&
-      typeof baseValue === 'string' &&
-      value.trim() &&
-      value !== baseValue
-    ) {
+    } else if (typeof value === 'string' && typeof baseValue === 'string' && value.trim()) {
       result[key] = value;
     }
   }
@@ -79,8 +74,6 @@ const base = sorted(read(join(localesDir, `${BASE}.json`)));
 write(join(localesDir, `${BASE}.json`), base);
 const baseKeys = keys(base);
 
-const percentages: Record<string, number> = { [BASE]: 100 };
-
 for (const file of readdirSync(localesDir).filter((name) => name.endsWith('.json'))) {
   const locale = file.slice(0, -'.json'.length);
 
@@ -92,20 +85,9 @@ for (const file of readdirSync(localesDir).filter((name) => name.endsWith('.json
   const pruned = sorted(prune(read(path), base));
 
   write(path, pruned);
-
-  percentages[locale] = ENGLISH_VARIANTS.includes(locale)
-    ? 100
-    : Math.round((keys(pruned).length / baseKeys.length) * 1000) / 10;
 }
 
-const languages: { value: string; name: string }[] = JSON.parse(
-  readFileSync(languagesFile, 'utf8'),
-);
-
-write(
-  languagesFile,
-  languages.map((language) => ({ ...language, percent: percentages[language.value] ?? 0 })),
-);
+const percentages = completionOf(localesDir);
 
 const source = ['src', 'scripts']
   .flatMap((dir) => sourceFiles(join(root, dir)))

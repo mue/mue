@@ -1,177 +1,142 @@
 [
   {
     "value": "ar",
-    "name": "العربية",
-    "percent": 22.1
+    "name": "العربية"
   },
   {
     "value": "arz",
-    "name": "مصرى",
-    "percent": 0.2
+    "name": "مصرى"
   },
   {
     "value": "az",
-    "name": "Azərbaycan",
-    "percent": 21.6
+    "name": "Azərbaycan"
   },
   {
     "value": "azb",
-    "name": "تۆرکجه",
-    "percent": 21.5
+    "name": "تۆرکجه"
   },
   {
     "value": "id-ID",
-    "name": "Bahasa Indonesia",
-    "percent": 15.1
+    "name": "Bahasa Indonesia"
   },
   {
     "value": "bn",
-    "name": "বাংলা",
-    "percent": 12.3
+    "name": "বাংলা"
   },
   {
     "value": "de-DE",
-    "name": "Deutsch",
-    "percent": 19
+    "name": "Deutsch"
   },
   {
     "value": "el",
-    "name": "Ελληνικά",
-    "percent": 0.3
+    "name": "Ελληνικά"
   },
   {
     "value": "en-GB",
-    "name": "English (UK)",
-    "percent": 100
+    "name": "English (UK)"
   },
   {
     "value": "en-US",
-    "name": "English (US)",
-    "percent": 100
+    "name": "English (US)"
   },
   {
     "value": "es",
-    "name": "Español",
-    "percent": 19.3
+    "name": "Español"
   },
   {
     "value": "es-419",
-    "name": "Español (Latinoamérica)",
-    "percent": 15.6
+    "name": "Español (Latinoamérica)"
   },
   {
     "value": "et",
-    "name": "Eesti",
-    "percent": 21.6
+    "name": "Eesti"
   },
   {
     "value": "fa",
-    "name": "فارسی",
-    "percent": 1.5
+    "name": "فارسی"
   },
   {
     "value": "fr",
-    "name": "Français",
-    "percent": 19.8
+    "name": "Français"
   },
   {
     "value": "hu",
-    "name": "Magyar",
-    "percent": 0.2
+    "name": "Magyar"
   },
   {
     "value": "ja",
-    "name": "日本語",
-    "percent": 0.8
+    "name": "日本語"
   },
   {
     "value": "ko",
-    "name": "한국어",
-    "percent": 20.8
+    "name": "한국어"
   },
   {
     "value": "lt",
-    "name": "Lietuvių",
-    "percent": 21.9
+    "name": "Lietuvių"
   },
   {
     "value": "lv",
-    "name": "Latviešu",
-    "percent": 21.9
+    "name": "Latviešu"
   },
   {
     "value": "nl",
-    "name": "Nederlands",
-    "percent": 10.5
+    "name": "Nederlands"
   },
   {
     "value": "no",
-    "name": "Norsk",
-    "percent": 4.2
+    "name": "Norsk"
   },
   {
     "value": "peo",
-    "name": "𐎱𐎠𐎼𐎿",
-    "percent": 1.9
+    "name": "𐎱𐎠𐎼𐎿"
   },
   {
     "value": "pl",
-    "name": "Polski",
-    "percent": 0
+    "name": "Polski"
   },
   {
     "value": "ru",
-    "name": "Русский",
-    "percent": 18.4
+    "name": "Русский"
   },
   {
     "value": "pt",
-    "name": "Português",
-    "percent": 20.3
+    "name": "Português"
   },
   {
     "value": "pt-BR",
-    "name": "Português (Brasil)",
-    "percent": 20.6
+    "name": "Português (Brasil)"
   },
   {
     "value": "sl",
-    "name": "Slovenščina",
-    "percent": 21.6
+    "name": "Slovenščina"
   },
   {
     "value": "sv",
-    "name": "Svenska",
-    "percent": 0.6
+    "name": "Svenska"
   },
   {
     "value": "ta",
-    "name": "தமிழ்",
-    "percent": 22
+    "name": "தமிழ்"
   },
   {
     "value": "tr-TR",
-    "name": "Türkçe",
-    "percent": 87
+    "name": "Türkçe"
   },
   {
     "value": "uk",
-    "name": "Українська",
-    "percent": 21.2
+    "name": "Українська"
   },
   {
     "value": "vi",
-    "name": "Tiếng Việt",
-    "percent": 0.5
+    "name": "Tiếng Việt"
   },
   {
     "value": "zh-CN",
-    "name": "中文 (简体)",
-    "percent": 17.9
+    "name": "中文 (简体)"
   },
   {
     "value": "zh-Hant",
-    "name": "中文 (繁體)",
-    "percent": 6.7
+    "name": "中文 (繁體)"
   }
 ]

@@ -64,7 +64,7 @@ src/
 ├── hooks/         # Shared React hooks
 ├── utils/         # Small helpers without a feature: format, files, links, page (the DOM) and values. One used by a single feature lives in that feature
 ├── config/        # Addresses (`LINKS` for the ones people open) and default packs
-├── i18n/          # Locale files (locales/) and languages.json, with the name of each language and how much is translated
+├── i18n/          # Locale files (locales/) and languages.json, with the name of each language
 ├── assets/        # Images and icons
 └── styles/        # tailwind.css, base.css, fonts.css
 ```
@@ -445,7 +445,7 @@ Never hardcode user-facing text. Use `const t = useT(); t('greeting.widget.morni
 
 ### Translation workflow
 
-Add or change strings in `src/i18n/locales/en-GB.json` (the base file) only; other locales come from Weblate. Locale files hold only real translations, never copied English. Run `bun run translations` after adding, removing or renaming keys: it keeps every file sorted alphabetically and reports keys nothing uses.
+Add or change strings in `src/i18n/locales/en-GB.json` (the base file) only; other locales come from Weblate. Locale files hold only what a translator wrote, never English copied in by hand; a translation that happens to match English stays, because it counts as translated. How much of each language is translated is not stored: `scripts/language-completion.ts` works it out from the locale files when the page is built (`virtual:language-completion`). Run `bun run translations` after adding, removing or renaming keys: it keeps every file sorted alphabetically and reports keys nothing uses.
 
 ### Naming conventions
 

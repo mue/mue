@@ -5,6 +5,7 @@ import react from '@vitejs/plugin-react';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 
 import { aliases, outsideMue } from './scripts/aliases.ts';
+import { languageCompletion } from './scripts/language-completion.ts';
 
 const outDir = path.resolve(import.meta.dirname, 'dist');
 
@@ -36,6 +37,7 @@ export default defineConfig(({ mode }) => {
     plugins: [
       react({ compiler: true, include: /\.tsx$/, exclude: outsideMue }),
       tailwindcss(),
+      languageCompletion(),
       watchSource,
       demoHead,
     ],

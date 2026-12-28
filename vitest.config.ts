@@ -1,8 +1,10 @@
 import { defineConfig } from 'vitest/config';
 import { WxtVitest } from 'wxt/testing/vitest-plugin';
 
+import { languageCompletion } from './scripts/language-completion.ts';
+
 export default defineConfig({
-  plugins: [WxtVitest()],
+  plugins: [WxtVitest(), languageCompletion()],
   test: {
     environment: 'jsdom',
     setupFiles: ['tests/setup.ts'],

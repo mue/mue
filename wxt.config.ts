@@ -5,6 +5,7 @@ import { defineConfig } from 'wxt';
 
 import { aliases, outsideMue } from './scripts/aliases';
 import { extensionLocales } from './scripts/extension-locales';
+import { languageCompletion } from './scripts/language-completion.ts';
 
 const safariResources = 'safari/Mue Extension/Resources';
 const safariProject = 'safari/Mue.xcodeproj/project.pbxproj';
@@ -78,7 +79,7 @@ export default defineConfig({
   },
   alias: aliases,
   vite: () => ({
-    plugins: [tailwindcss()],
+    plugins: [tailwindcss(), languageCompletion()],
     resolve: { dedupe: ['react', 'react-dom'] },
   }),
 });

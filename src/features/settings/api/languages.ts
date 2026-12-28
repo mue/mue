@@ -1,3 +1,5 @@
+import completion from 'virtual:language-completion';
+
 import languages from '@/i18n/languages.json';
 
 const STARTED_FROM = 20;
@@ -17,7 +19,9 @@ const scriptOf = (code: string) => {
 export type Language = { code: string; native: string; percent: number; started: boolean };
 
 export const allLanguages: Language[] = languages
-  .map(({ value, name, percent }) => {
+  .map(({ value, name }) => {
+    const percent = completion[value] ?? 0;
+
     return { code: value, native: name, percent, started: percent >= STARTED_FROM };
   })
   .sort((a, b) => a.native.localeCompare(b.native));
