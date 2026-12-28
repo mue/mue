@@ -2,7 +2,7 @@ import { useField } from '@mue/ui/field';
 import { cn } from 'cn';
 import { CheckIcon, ChevronDownIcon } from 'lucide-react';
 import { Select } from 'radix-ui';
-import { useState, type ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 
 import { Combobox, ComboboxOption } from '@/components/settings/controls/combobox';
 import { defaultOf, useControl, type ControlProps } from '@/components/settings/controls/control';
@@ -27,6 +27,7 @@ type Item = {
   icon?: ReactNode;
   font?: string;
   alsoCalled?: string;
+  preview?: CSSProperties;
 };
 
 const writtenIn = (font: string) => (label: HTMLElement | null) => {
@@ -89,6 +90,7 @@ export function Dropdown({
       <>
         <span
           ref={item.font ? writtenIn(item.font) : undefined}
+          style={item.preview}
           className={cn('flex-1 truncate', item.font && '-my-1 py-1 text-[16px] leading-normal')}
         >
           {item.text}
@@ -164,7 +166,9 @@ export function Dropdown({
                 'max-w-[min(360px,90vw)] min-w-[max(180px,var(--radix-select-trigger-width))]',
               )}
             >
-              <Select.Viewport className={menuList}>
+              <Select.Viewport
+                className={cn(menuList, '[scrollbar-width:auto]! [&::-webkit-scrollbar]:block!')}
+              >
                 {options.map((item, position) => (
                   <Select.Item
                     key={item.value}

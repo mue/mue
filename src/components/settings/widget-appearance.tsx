@@ -72,6 +72,7 @@ export function FontRow({ font, title }: { font: Font; title: string }) {
         ...weights.map(([value, key]) => ({
           value: value as string,
           text: t(`common.appearance.font.weight.${key}`),
+          preview: { fontWeight: Number(value) },
         })),
       ],
     },
@@ -83,6 +84,7 @@ export function FontRow({ font, title }: { font: Font; title: string }) {
         ...styles.map((value) => ({
           value: value as string,
           text: t(`common.appearance.font.style.${value}`),
+          preview: { fontStyle: value },
         })),
       ],
     },
