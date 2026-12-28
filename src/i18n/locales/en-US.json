@@ -1,16 +1,13 @@
 {
-  "app": {
-    "critical_error": {
-      "report": "Report Issue",
-      "sent": "Sent Successfully"
-    },
-    "tab_error": {
-      "report": "Send Error Report"
-    },
-    "tab_name": "New Tab"
-  },
   "background": {
     "settings": {
+      "colour": {
+        "add": "Click the bar to add a color. Drag one off it, or press Delete, to remove it.",
+        "colour": "Color",
+        "colours": "Colors",
+        "number": "Color {number} of {total}",
+        "remove": "Remove color"
+      },
       "effects": {
         "filters": {
           "options": {
@@ -18,33 +15,10 @@
           }
         }
       },
-      "frequency": {
-        "title": "Update Frequency"
-      },
-      "installed_packs": "Installed Photo Packs",
-      "photo_pack": {
-        "refresh_photos": "Refresh Photos"
-      },
-      "source": {
-        "custom": {
-          "title": "Custom Images"
-        },
-        "sort": {
-          "options": {
-            "date_newest": "Date Added (Newest)",
-            "date_oldest": "Date Added (Oldest)",
-            "size_large": "File Size (Largest)",
-            "size_small": "File Size (Smallest)"
-          }
-        },
-        "tag": {
-          "folder_name": "Folder Name",
-          "title": "Tag Images"
-        }
-      },
       "type": {
         "options": {
-          "custom_colour": "Custom color/gradient"
+          "custom_colour": "Custom color/gradient",
+          "random_colour": "Random color"
         }
       }
     }
@@ -52,54 +26,21 @@
   "common": {
     "appearance": {
       "color": {
-        "title": "Text Colour"
+        "title": "Text color"
       },
-      "font": {
-        "style": {
-          "title": "Font Style"
-        },
-        "weight": {
-          "extra_bold": "Extra-Bold",
-          "extra_light": "Extra Light",
-          "semi_bold": "Semi-Bold",
-          "title": "Font Weight"
-        }
+      "surface": {
+        "borderColour": "Border color",
+        "colour": "Color"
       }
-    }
-  },
-  "date": {
-    "settings": {
-      "ordinal": "Date nth"
-    }
-  },
-  "embed": {
-    "settings": {
-      "name": "Widget Name",
-      "title": "Custom Widget"
-    }
-  },
-  "greeting": {
-    "settings": {
-      "events": {
-        "add": "Add Event",
-        "name": "Event Name"
-      }
-    }
-  },
-  "marketplace": {
-    "by": "By {author}",
-    "categories": {
-      "photo_packs": "Photo Packs",
-      "quote_packs": "Quote Packs"
     },
-    "library": {
-      "get_some": "Get Some",
-      "recently_updated": "Recently Updated",
-      "sort": {
-        "options": {
-          "name_asc": "Alphabetical (A-Z)",
-          "newest": "Installed (Newest)"
-        }
+    "sorting": {
+      "cancelled": "Moving canceled"
+    }
+  },
+  "countdown": {
+    "settings": {
+      "after": {
+        "title": "Afterward"
       }
     }
   },
@@ -108,122 +49,45 @@
       "title": "Maximize"
     }
   },
-  "message": {
-    "settings": {
-      "messages": "Message"
-    }
-  },
-  "quicklinks": {
-    "icon_type": {
-      "options": {
-        "letter": "Letter Avatar",
-        "upload": "Upload Image"
-      },
-      "title": "Icon Type"
-    },
-    "settings": {
-      "add_link": "Add Link",
-      "bookmark_sync": {
-        "automatic": {
-          "title": "Bookmark Sync"
-        },
-        "button": "Sync Bookmarks",
-        "manual": {
-          "title": "Manual Sync"
-        },
-        "title": "Bookmark Sync"
-      },
-      "empty": "No quicklinks",
-      "grid": {
-        "columns": "Grid Columns",
-        "rows": "Grid Rows"
-      },
-      "layout_mode": {
-        "title": "Layout Mode"
-      },
-      "style": {
-        "options": {
-          "text_only": "Text Only"
-        }
-      },
-      "title": "Quick Links"
-    },
-    "widget": {
-      "edit": "Edit Link",
-      "new": "New Link"
-    }
-  },
   "quote": {
-    "settings": {
-      "frequency": {
-        "title": "Update Frequency"
-      },
-      "installed_packs": "Installed Quote Packs"
-    },
     "widget": {
-      "info": {
-        "original_author": "Original Author",
-        "source": {
-          "options": {
-            "custom": "Custom Quote",
-            "offline": "Offline Mode",
-            "pack": "Quote Pack"
-          }
-        },
-        "title": "Quote Information",
-        "view_article": "View Article"
-      }
-    }
-  },
-  "refresh": {
-    "settings": {
-      "title": "Refresh button"
-    }
-  },
-  "search": {
-    "widget": {
-      "voice": "Microphone Search"
+      "favourite": "Favorite",
+      "unfavourite": "Unfavorite"
     }
   },
   "settings": {
-    "about": {
-      "contact": {
-        "title": "Contact Us"
-      }
-    },
     "advanced": {
-      "customisation": "Customization",
-      "marketplace_img_proxy": {
-        "title": "Use DuckDuckGo Image Proxy"
-      },
-      "reset": {
-        "title": "WARNING"
-      },
-      "timezone": {
-        "title": "Time Zone"
-      }
+      "customisation": "Customization"
     },
     "appearance": {
-      "settings_font": {
-        "title": "Settings Font"
-      },
-      "style": {
-        "title": "Widget Style"
-      },
-      "widget_font": {
-        "title": "Widget Font"
+      "accent": "Accent color",
+      "theme": {
+        "widgets": {
+          "description": "Colors you choose for a widget are kept"
+        }
       }
     },
-    "changelog": {
-      "title": "Change Log"
-    },
     "controls": {
-      "select_date": "Select Date"
+      "colour": {
+        "code": "{label}: color code",
+        "eyedropper": "Pick a color from the screen",
+        "suggested": "Suggested colors"
+      }
+    },
+    "keybinds": {
+      "actions": {
+        "favouriteBackground": "Favorite background",
+        "favouriteQuote": "Favorite quote",
+        "maximise": "Maximize background"
+      }
     }
   },
-  "share": {
-    "social": {
-      "twitter": "X (Twitter)"
+  "stats": {
+    "settings": {
+      "counters": {
+        "backgrounds_favourited": "Backgrounds favorited",
+        "quotes_favourited": "Quotes favorited"
+      }
     }
   },
   "time": {
@@ -231,50 +95,26 @@
       "analogue": {
         "title": "Analog"
       },
-      "digital": {
-        "options": {
-          "twenty_four_hour": "24 Hour"
-        }
-      },
       "vertical_clock": {
         "hour_colour": "Change hour text color",
         "minute_colour": "Change minute text color",
-        "title": "Vertical Clock"
+        "second_colour": "Change second text color"
       }
     }
   },
   "toasts": {
-    "achievement_unlocked": "Achievement Unlocked: {name}"
-  },
-  "todo": {
-    "settings": {
-      "title": "To-do"
-    },
-    "widget": {
-      "empty": "No To-dos"
-    }
-  },
-  "weather": {
-    "widget": {
-      "not_found": "Not Found"
-    }
-  },
-  "welcome": {
-    "privacy": {
-      "policy_link": "Privacy Policy"
-    }
+    "background_favourited": "Background favorited. It stays until you unfavorite it.",
+    "background_pinned": "Unfavorite this background to see a new one",
+    "background_unfavourited": "Background unfavorited",
+    "quote_favourited": "Quote favorited. It stays until you unfavorite it.",
+    "quote_pinned": "Unfavorite this quote to see a new one",
+    "quote_unfavourited": "Quote unfavorited"
   },
   "widgets": {
     "editor": {
       "anchors": {
-        "bottom_left": "Bottom Left",
-        "bottom_right": "Bottom Right",
-        "top_left": "Top Left",
-        "top_right": "Top Right"
+        "center": "Center"
       }
-    },
-    "settings": {
-      "add": "Add Widget"
     }
   }
 }
