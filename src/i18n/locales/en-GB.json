@@ -4,8 +4,8 @@
     "critical_error": {
       "copied": "Copied",
       "copy": "Copy details",
-      "leave_setup": "Go back to before this setup",
-      "message": "Reloading usually fixes this, and it won't remove anything.",
+      "leave_setup": "Remove custom setup",
+      "message": "Try reloading the page. If this doesn't fix the issue, send a report to the team and we'll sort it.",
       "reload": "Reload",
       "report": "Send report",
       "report_failed": "Couldn't send the report. Check your connection, or copy the details and share them with us.",

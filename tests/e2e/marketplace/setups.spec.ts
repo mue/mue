@@ -221,7 +221,7 @@ test('offers a way out of a setup after a crash', async ({ page }) => {
 
   const reloaded = page.waitForEvent('load');
 
-  await page.getByRole('button', { name: 'Go back to before this setup' }).click();
+  await page.getByRole('button', { name: 'Remove custom setup' }).click();
   await reloaded;
   await expect.poll(async () => (await stored(page, 'library:presetBackup')) === null).toBe(true);
   await page.evaluate(() => sessionStorage.removeItem('crash'));
