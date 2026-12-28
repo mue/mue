@@ -38,11 +38,16 @@ function useAppSetup() {
   useEffect(() => keepNextQuotesReady(), []);
 
   useEffect(() => {
-    if (getAppState().defaultPacksPending) {
-      void import('@/features/marketplace/api/install/install-default-packs').then((module) => {
-        return module.installDefaultPacks();
-      });
-    }
+    const installDefaults = () => {
+      if (getAppState().defaultPacksPending) {
+        void import('@/features/marketplace/api/install/install-default-packs').then((module) => {
+          return module.installDefaultPacks();
+        });
+      }
+    };
+
+    installDefaults();
+    window.addEventListener('online', installDefaults);
 
     const unsubscribe = settingsStore.subscribe((state, previous) => {
       if (
@@ -56,7 +61,10 @@ function useAppSetup() {
 
     tabLoad();
 
-    return unsubscribe;
+    return () => {
+      unsubscribe();
+      window.removeEventListener('online', installDefaults);
+    };
   }, []);
 }
 

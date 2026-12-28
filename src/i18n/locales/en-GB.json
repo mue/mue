@@ -265,6 +265,11 @@
         "description": "Add custom images in the background settings",
         "title": "No custom images"
       },
+      "no_packs": {
+        "button": "Browse photo packs",
+        "description": "Add a photo pack to see photos here.",
+        "title": "No photo packs"
+      },
       "source": "Source",
       "views": "Views"
     }
@@ -1138,6 +1143,11 @@
         "view_article": "View article",
         "warning": "Details about the author come from Wikipedia and Wikidata, and may be wrong.",
         "wikipedia": "Wikipedia"
+      },
+      "no_packs": {
+        "button": "Browse quote packs",
+        "description": "Add a quote pack, or write your own quotes.",
+        "title": "No quote packs"
       },
       "share": "Share",
       "unfavourite": "Unfavourite"

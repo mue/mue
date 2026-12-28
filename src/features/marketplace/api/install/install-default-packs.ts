@@ -20,7 +20,7 @@ export async function installDefaultPacks() {
 
   const chosen = getLibrary();
 
-  let installedAny = false;
+  let failed = false;
 
   for (const [type, packs] of Object.entries(defaultPacks as Record<string, DefaultPack[]>)) {
     for (const pack of packs) {
@@ -40,14 +40,14 @@ export async function installDefaultPacks() {
           now: true,
           switchTo: usesPacks[type],
         });
-        installedAny = true;
       } catch (error) {
+        failed = true;
         console.error(`Failed to install the default ${type} pack ${pack.id}:`, error);
       }
     }
   }
 
-  if (installedAny) {
+  if (!failed) {
     setAppState({ defaultPacksPending: false });
   }
 }

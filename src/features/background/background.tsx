@@ -4,7 +4,7 @@ import { useSetting } from '@/lib/settings';
 
 import { BackgroundLayer } from '@/features/background/components/layers/background-layer';
 import { FilterOverlay } from '@/features/background/components/layers/filter-overlay';
-import { NoImages } from '@/features/background/components/layers/no-images';
+import { Notices } from '@/features/background/components/layers/notices';
 import PhotoInformation from '@/features/background/components/photo-info/photo-information';
 import { useBackgroundLoader } from '@/features/background/hooks/use-background-loader';
 import { useLayers } from '@/features/background/hooks/use-layers';
@@ -34,7 +34,7 @@ export default function Background() {
         ))}
       </div>
 
-      {type === 'custom' && data === null && <NoImages />}
+      <Notices customEmpty={type === 'custom' && data === null} />
       {info?.credit && <PhotoInformation info={info} />}
 
       <FilterOverlay />

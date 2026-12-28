@@ -11,27 +11,36 @@ const MUE_PHOTOS = 'd58909e759ec';
 const UNSPLASH_PHOTOS = 'c0094361594f';
 const DEFAULT_QUOTES = '0c8a5bdebd13';
 
+const unreachable = vi.hoisted(() => ({ id: '' }));
+
 vi.mock('@/features/marketplace/api/item', () => ({
-  fetchMarketplaceItem: async (id: string) => ({
-    id,
-    name: id,
-    ...(id === '0c8a5bdebd13'
-      ? { type: 'quotes', quotes: [] }
-      : {
-          type: 'photos',
-          api_enabled: true,
-          requires_api_key: true,
-          settings_schema: [
-            { key: 'quality', default: 'high' },
-            { key: 'categories', default: 'nature' },
-          ],
-        }),
-  }),
+  fetchMarketplaceItem: async (id: string) => {
+    if (id === unreachable.id) {
+      throw new Error('offline');
+    }
+
+    return {
+      id,
+      name: id,
+      ...(id === '0c8a5bdebd13'
+        ? { type: 'quotes', quotes: [] }
+        : {
+            type: 'photos',
+            api_enabled: true,
+            requires_api_key: true,
+            settings_schema: [
+              { key: 'quality', default: 'high' },
+              { key: 'categories', default: 'nature' },
+            ],
+          }),
+    };
+  },
 }));
 
 beforeEach(() => {
   vi.stubGlobal('fetch', async () => new Response('{}'));
   resetStorage();
+  unreachable.id = '';
   setAppState({ defaultPacksPending: true });
 });
 
@@ -60,4 +69,18 @@ it('follows choices made before the packs were installed', async () => {
   expect(enabled).toEqual({ [MUE_PHOTOS]: false, [UNSPLASH_PHOTOS]: true });
   expect(installed.map(({ id }) => id)).toEqual([MUE_PHOTOS, UNSPLASH_PHOTOS]);
   expect(packSettings[MUE_PHOTOS]).toEqual({ quality: 'high', categories: 'food' });
+});
+
+it('keeps trying until every default pack is installed', async () => {
+  unreachable.id = UNSPLASH_PHOTOS;
+  await installDefaultPacks();
+
+  expect(getLibrary().installed.map(({ id }) => id)).toEqual([MUE_PHOTOS, DEFAULT_QUOTES]);
+  expect(getAppState().defaultPacksPending).toBe(true);
+
+  unreachable.id = '';
+  await installDefaultPacks();
+
+  expect(getLibrary().installed.map(({ id }) => id)).toHaveLength(3);
+  expect(getAppState().defaultPacksPending).toBe(false);
 });
