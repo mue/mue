@@ -39,8 +39,8 @@ export function FontRow({ font, title }: { font: Font; title: string }) {
   const { family: pageFont } = useSetting('app.widgetFont');
   const unset = read(schema, `${font}.weight`) === '';
 
-  const inherit = (text: string) => {
-    return unset ? [{ value: '', text, note: t('common.actions.default') }] : [];
+  const inherit = () => {
+    return unset ? [{ value: '', text: t('common.actions.default') }] : [];
   };
 
   const onDevice = DEVICE_FONTS.map((value) => ({
@@ -68,7 +68,7 @@ export function FontRow({ font, title }: { font: Font; title: string }) {
       part: 'weight',
       label: t('common.appearance.font.weight.title'),
       items: [
-        ...inherit(t('common.appearance.font.weight.title')),
+        ...inherit(),
         ...weights.map(([value, key]) => ({
           value: value as string,
           text: t(`common.appearance.font.weight.${key}`),
@@ -80,7 +80,7 @@ export function FontRow({ font, title }: { font: Font; title: string }) {
       part: 'style',
       label: t('common.appearance.font.style.title'),
       items: [
-        ...inherit(t('common.appearance.font.style.title')),
+        ...inherit(),
         ...styles.map((value) => ({
           value: value as string,
           text: t(`common.appearance.font.style.${value}`),
