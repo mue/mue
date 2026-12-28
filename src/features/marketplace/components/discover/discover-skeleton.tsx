@@ -58,17 +58,18 @@ function List({ featured }: { featured: boolean }) {
 
 function Item() {
   return (
-    <>
-      <div className="flex flex-col gap-6 @min-[768px]:flex-row @min-[768px]:items-center">
-        <div className="flex flex-1 items-center gap-5">
-          <Skeleton className="size-14 shrink-0 rounded-[12px]" />
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-4">
+        <div className="flex items-center gap-5">
+          <Skeleton className="size-16 shrink-0 rounded-[12px]" />
 
-          <div className="flex flex-1 flex-col gap-2">
-            <Skeleton className="h-4 w-32" />
-            <Skeleton className="h-3.5 w-44 max-w-full" />
+          <div className="flex flex-1 flex-col gap-2.5">
+            <Skeleton className="h-6 w-48 max-w-full" />
+            <Skeleton className="h-3.5 w-56 max-w-full" />
           </div>
         </div>
 
+        <Skeleton className="h-3.5 w-2/3" />
         <Skeleton className="h-11 rounded-[10px] @min-[640px]:w-60" />
       </div>
 
@@ -76,14 +77,13 @@ function Item() {
 
       <div className="grid gap-8 @min-[768px]:grid-cols-[minmax(0,1fr)_15rem]">
         <div className="flex flex-col gap-3">
-          <Skeleton className="h-3.5" />
-          <Skeleton className="h-3.5 w-5/6" />
-          <Skeleton className="h-3.5 w-2/3" />
+          <Skeleton className="h-5 w-40" />
+          <Skeleton className="h-28 rounded-[12px]" />
         </div>
 
         <Skeleton className="h-44 rounded-[12px]" />
       </div>
-    </>
+    </div>
   );
 }
 

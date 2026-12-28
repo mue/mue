@@ -36,7 +36,7 @@ export function DiscoverFrame({ category, link, onTitleChange }: Props) {
   const frame = useRef<HTMLIFrameElement>(null);
   const [photo, setPhoto] = useState<string | null>(null);
 
-  const query = `${preview ? '&preview=true' : ''}&theme=${theme}&features=widgets,themes`;
+  const query = `${preview ? '&preview=true' : ''}&theme=${theme}&features=widgets,themes,heading`;
   const [src] = useState(() => frameAddress(category, link, query));
 
   const settingsId = link?.packSettings && link.itemId ? packFromPath(link.itemId) : null;

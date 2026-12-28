@@ -29,6 +29,7 @@ type Payload = {
   theme?: Parameters<typeof tryTheme>[0];
   photo?: { url: string };
   breadcrumbs?: { label: string }[];
+  headed?: boolean;
 };
 
 type Options = {
@@ -43,6 +44,7 @@ const SITE_ORIGIN = new URL(MARKETPLACE_URL).origin;
 
 const OTHER_TITLES: Record<string, TranslationKey> = {
   themes: 'marketplace.categories.themes',
+  setups: 'marketplace.categories.preset_settings',
   collections: 'marketplace.categories.collections',
   all: 'marketplace.categories.all',
 };
@@ -165,7 +167,7 @@ export function useFrameMessages({ frame, onReady, onNavigate, onPhoto, onTitleC
         break;
       case 'marketplace:breadcrumbs':
         if (payload.breadcrumbs) {
-          const label = payload.breadcrumbs.at(-1)?.label ?? '';
+          const label = payload.breadcrumbs.at(payload.headed ? -2 : -1)?.label ?? '';
           const key = titleKey(label);
 
           onTitleChange(key ? t(key) : label);

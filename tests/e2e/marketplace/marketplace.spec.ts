@@ -249,3 +249,30 @@ test('Discover is told the language of Mue and its words', async ({ page }) => {
   await openWith(page, { ...ready, language: 'tr_TR', offlineMode: 'false' }, '#/discover/all');
   await expect(page.frameLocator('iframe').locator('p')).toHaveText('tr-TR Alıntı Paketleri');
 });
+
+for (const [headed, title] of [
+  [true, 'Photo packs'],
+  [false, 'Istanbul'],
+] as const) {
+  const shows = headed ? 'its section' : 'its name';
+
+  test(`the bar above a Discover item shows ${shows}`, async ({ page }) => {
+    const breadcrumbs = [{ label: 'Marketplace' }, { label: 'Photo Packs' }, { label: 'Istanbul' }];
+    const message = {
+      type: 'marketplace:breadcrumbs',
+      payload: { breadcrumbs, headed: headed || undefined },
+    };
+
+    await page.route('https://muetab.com/marketplace/**', (route) => {
+      return route.fulfill({
+        contentType: 'text/html',
+        body: `<script>parent.postMessage(${JSON.stringify(message)}, '*')</script>`,
+      });
+    });
+
+    await openWith(page, { ...ready, offlineMode: 'false' }, '#/discover/item/istanbul');
+
+    await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible();
+    await expect(page.locator('iframe')).toHaveAttribute('src', /features=widgets,themes,heading/);
+  });
+}
