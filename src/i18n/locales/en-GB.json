@@ -1874,7 +1874,7 @@
       "policy_link": "Privacy policy"
     },
     "sync": {
-      "description": "Keep your settings, notes and links the same on every browser you're signed in to. You can change this any time in Advanced.",
+      "description": "Keep your settings, notes and links the same on every browser you're signed in to. You can change this any time in General.",
       "found": "We found settings from another device. They will replace your choices here.",
       "title": "Keep Mue in step"
     },
