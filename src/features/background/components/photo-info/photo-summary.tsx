@@ -7,11 +7,9 @@ import { useSetting, useZoom } from '@/lib/settings';
 import { tidyDescription } from '@/features/background/api/credit/tidy-description';
 import { locationName, type PhotoInfo } from '@/features/background/api/shown/photo-info';
 import { Credit } from '@/features/background/components/photo-info/photo-credit';
-import { timing } from '@/features/background/components/photo-info/photo-look';
-import {
-  PhotoMap,
-  type coordinatesOf,
-} from '@/features/background/components/photo-info/photo-map';
+import { timing, usePhotoLayout } from '@/features/background/components/photo-info/photo-look';
+import type { coordinatesOf } from '@/features/background/components/photo-info/photo-map';
+import { PhotoThumbnail } from '@/features/background/components/photo-info/photo-thumbnail';
 
 const shortPlace = (place: string) => {
   return place
@@ -57,6 +55,8 @@ type SummaryProps = {
 
 export function PhotoSummary({ info, coordinates, opensDown = false }: SummaryProps) {
   const titled = useSetting('photoInfo.title');
+  const collapses = usePhotoLayout() === 'card';
+
   const { title, full } = textOf(info);
   const text = titled && title;
 
@@ -69,7 +69,7 @@ export function PhotoSummary({ info, coordinates, opensDown = false }: SummaryPr
         opensDown ? 'border-b' : 'border-t',
       )}
     >
-      {coordinates && <PhotoMap {...coordinates} compact />}
+      {coordinates && <PhotoThumbnail {...coordinates} collapses={collapses} />}
 
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         {text && (

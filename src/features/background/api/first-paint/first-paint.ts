@@ -12,7 +12,7 @@ export type Hint = {
 
 declare global {
   interface Window {
-    firstPaint?: { look: Look; style?: HTMLStyleElement; photo?: Promise<string> };
+    firstPaint?: { look: Look; style?: HTMLStyleElement; photo?: Promise<HTMLImageElement> };
   }
 }
 
@@ -45,15 +45,17 @@ export async function takeFirstPhoto(url: string) {
   const { photo, look } = window.firstPaint ?? {};
 
   if (!photo) {
-    return null;
+    return false;
   }
 
   delete window.firstPaint!.photo;
 
   if (look?.url !== url) {
-    void photo.then(URL.revokeObjectURL, () => {});
-    return null;
+    return false;
   }
 
-  return photo.catch(() => null);
+  return photo.then(
+    () => true,
+    () => false,
+  );
 }

@@ -12,15 +12,17 @@ import { editingText } from '@/utils/page/editing-text';
 import { whenIdle } from '@/utils/page/when-idle';
 
 import { useDeepLink } from '@/app/router';
-import { KeybindHelp } from '@/features/keybinds/keybind-help';
+import { MainModal } from '@/features/main-modal/lazy-main-modal';
 import { postEvent } from '@/features/stats/api/stats';
 
 const Tour = lazyPage(() => import('@/features/welcome/tour').then((m) => m.Tour));
 const Welcome = lazyPage(() => import('@/features/welcome/welcome').then((m) => m.default));
+const KeybindHelp = lazyPage(() =>
+  import('@/features/keybinds/keybind-help').then((m) => m.KeybindHelp),
+);
 const SetupDialogs = lazyPage(() =>
   import('@/features/setups/setup-dialogs').then((m) => m.SetupDialogs),
 );
-const MainModal = lazyPage(() => import('@/features/main-modal/main-modal').then((m) => m.default));
 
 const closeDuration = 400;
 const SETUP_LINK = /^\/(setup|share)\//;
@@ -47,15 +49,6 @@ export function Modals() {
   }, []);
 
   useEffect(() => {
-    whenIdle(() => {
-      MainModal.preload()
-        .then(() => import('@/features/main-modal/main-modal'))
-        .then(({ preloadFirstPage }) => preloadFirstPage())
-        .catch(() => {});
-    });
-  }, []);
-
-  useEffect(() => {
     if (mainModal) {
       whenIdle(() => {
         SetupDialogs.preload().catch(() => {});
@@ -70,7 +63,14 @@ export function Modals() {
   const setupLink = SETUP_LINK.test(path) && !welcomeModal ? path : null;
   const setupsUsed = useStore(uiStore, (state) => state.setupsUsed);
   const setupOpen = useStore(uiStore, (state) => state.setupDialog !== null);
+  const keybindHelp = useStore(uiStore, (state) => state.keybindHelp);
   const tour = useStore(appState, (state) => state.tour);
+
+  const [helpUsed, setHelpUsed] = useState(false);
+
+  if (keybindHelp && !helpUsed) {
+    setHelpUsed(true);
+  }
 
   useEffect(() => {
     if (setupLink) {
@@ -201,7 +201,11 @@ export function Modals() {
         </Suspense>
       )}
 
-      <KeybindHelp />
+      {helpUsed && (
+        <Suspense fallback={null}>
+          <KeybindHelp />
+        </Suspense>
+      )}
 
       {tour && !busy && (
         <Suspense fallback={null}>

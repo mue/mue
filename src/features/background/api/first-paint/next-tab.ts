@@ -55,9 +55,11 @@ function download({ url }: Look) {
 
   downloaded.add(url);
 
-  fetch(url, { mode: 'cors', credentials: 'omit', priority: 'low' })
-    .then((response) => response.blob())
-    .catch(() => downloaded.delete(url));
+  const image = new Image();
+
+  image.fetchPriority = 'low';
+  image.onerror = () => downloaded.delete(url);
+  image.src = url;
 }
 
 function fontsToLoad() {

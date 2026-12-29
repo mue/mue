@@ -74,15 +74,34 @@ test('a new tab starts with the blur of its photo, before anything has loaded', 
     await route.fallback();
   });
 
+  await page.addInitScript(() => {
+    const source = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src')!;
+    const loaded: string[] = [];
+
+    Object.assign(window, { loaded });
+
+    Object.defineProperty(HTMLImageElement.prototype, 'src', {
+      ...source,
+      set(value: string) {
+        loaded.push(value);
+        source.set!.call(this, value);
+      },
+    });
+  });
+
   await page.reload({ waitUntil: 'commit' });
   await expect.poll(() => paintedFirst(page)).toContain(image);
   await expect(page.locator('link[data-font="Open Sans"]')).toHaveCount(1);
 
   start();
-  await expect(page.locator('#backgroundImage')).toHaveCSS('background-image', /blob:/);
+  await expect(page.locator('#backgroundImage')).toHaveCSS('background-image', `url("${url}")`);
 
   await expect.poll(async () => (await stored(page, 'state:background:current'))?.url).toBe(url);
 
   await expect.poll(() => paintedFirst(page)).toBe('none');
+
+  const loaded = await page.evaluate(() => (window as unknown as { loaded: string[] }).loaded);
+
+  expect(loaded.filter((source) => source === url)).toHaveLength(1);
   await expect(page.locator('link[data-font="Open Sans"]')).toHaveCount(1);
 });

@@ -1,4 +1,5 @@
 import { schema, type Settings } from '@/lib/settings/schema';
+import { BUTTON_IDS, MOVED_IDS } from '@/lib/settings/upgrades/navbar-due';
 import type { StoredValues } from '@/lib/storage/backend';
 
 import { upgradeLinks } from '@/features/quicklinks/api/links/upgrade-links';
@@ -24,8 +25,6 @@ type Widgets = Partial<Omit<Settings['widgets'], 'controls'>> & {
 };
 
 const APPS_ID = 'quicklinks-apps';
-const BUTTON_IDS = ['maximise', 'refresh', 'settingsButton'];
-const MOVED_IDS = ['notes', 'todo', ...BUTTON_IDS];
 const CORNER: Position = { anchor: 'top-right', x: 16, y: 16 };
 
 export const withoutButtons = (items: WidgetItem[]) => {

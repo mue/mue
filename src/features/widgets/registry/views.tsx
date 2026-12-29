@@ -2,15 +2,9 @@ import { type ComponentType, type ReactNode } from 'react';
 
 import { lazyPage, type LazyPage } from '@/lib/loading/lazy-page';
 
-import { Countdown } from '@/features/countdown/countdown';
 import { Greeting } from '@/features/greeting/greeting';
 import { Maximise } from '@/features/maximise/maximise';
-import { Message } from '@/features/message/message';
-import { Notes } from '@/features/notes/notes';
 import { NotesMenu } from '@/features/notes/notes-menu';
-import { PhotoArrows } from '@/features/photo-arrows/photo-arrows';
-import { Pomodoro } from '@/features/pomodoro/pomodoro';
-import { QuickLinks } from '@/features/quicklinks/quicklinks';
 import { QuoteMenu } from '@/features/quote/components/quote-menu';
 import { Quote } from '@/features/quote/quote';
 import { QuoteInfo } from '@/features/quote/quote-info';
@@ -21,10 +15,8 @@ import { SearchMenu } from '@/features/search/search-menu';
 import { SettingsButton } from '@/features/settings-button/settings-button';
 import type { SectionProps } from '@/features/settings/settings';
 import { Clock } from '@/features/time/clock';
-import { DateWidget } from '@/features/time/date';
 import { TodoMenu } from '@/features/todo/todo-menu';
 import { CardMenu } from '@/features/widgets/components/menus/card-menu';
-import { Embed } from '@/features/widgets/embed/embed';
 import type { WidgetType } from '@/features/widgets/registry/registry';
 import '@/features/custom/state';
 import '@/features/news/state';
@@ -39,6 +31,30 @@ const Weather = lazyPage<Preview>(() =>
 );
 const News = lazyPage<Preview>(() =>
   import('@/features/news/news').then((module) => module.default),
+);
+const Countdown = lazyPage<Preview>(() =>
+  import('@/features/countdown/countdown').then((module) => module.Countdown),
+);
+const DateWidget = lazyPage<Preview>(() =>
+  import('@/features/time/date').then((module) => module.DateWidget),
+);
+const Message = lazyPage<Preview>(() =>
+  import('@/features/message/message').then((module) => module.Message),
+);
+const Notes = lazyPage<Preview>(() =>
+  import('@/features/notes/notes').then((module) => module.Notes),
+);
+const Pomodoro = lazyPage<Preview>(() =>
+  import('@/features/pomodoro/pomodoro').then((module) => module.Pomodoro),
+);
+const QuickLinks = lazyPage<Preview>(() =>
+  import('@/features/quicklinks/quicklinks').then((module) => module.QuickLinks),
+);
+const PhotoArrows = lazyPage<Preview>(() =>
+  import('@/features/photo-arrows/photo-arrows').then((module) => module.PhotoArrows),
+);
+const Embed = lazyPage<Preview>(() =>
+  import('@/features/widgets/embed/embed').then((module) => module.Embed),
 );
 const Todo = lazyPage<Preview>(() => import('@/features/todo/todo').then((module) => module.Todo));
 

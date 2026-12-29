@@ -1,5 +1,12 @@
 import { cn } from 'cn';
-import { Suspense, lazy, useEffect } from 'react';
+import {
+  Suspense,
+  lazy,
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from 'react';
 import { useStore } from 'zustand';
 
 import { useT } from '@/lib/i18n';
@@ -56,6 +63,20 @@ export function Widgets() {
   const placing = useStore(uiStore, (state) => state.placing);
 
   const { stacked, arranged } = useKeptApart(!editing && !maximised);
+
+  const [pointed, setPointed] = useState(false);
+  const pointer = useRef<PointerEvent | null>(null);
+
+  const notice = ({ nativeEvent }: ReactPointerEvent) => {
+    if (nativeEvent.pointerType !== 'touch') {
+      pointer.current = nativeEvent;
+      setPointed(true);
+    }
+  };
+
+  const forget = () => {
+    pointer.current = null;
+  };
 
   useEffect(() => widgetUndo.watch(), []);
 
@@ -168,6 +189,8 @@ export function Widgets() {
         id="widgets"
         style={{ ...pageLook, ...(stacked && { top: stacked.top, bottom: stacked.bottom }) }}
         inert={editing || behindSettings}
+        onPointerMove={notice}
+        onPointerLeave={forget}
         className={cn(
           'pointer-events-none',
           maximised && 'page-leave invisible **:transition-none!',
@@ -201,7 +224,7 @@ export function Widgets() {
         {editing ? (
           <Editor selected={selected} />
         ) : (
-          !maximised && !covered && !arranged && <MoveHandle />
+          pointed && !maximised && !covered && !arranged && <MoveHandle from={pointer} />
         )}
       </Suspense>
     </>

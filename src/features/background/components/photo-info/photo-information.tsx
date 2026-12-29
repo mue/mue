@@ -2,9 +2,7 @@ import { cn } from 'cn';
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { useStore } from 'zustand';
 
-import { ShareModal } from '@/components/modals/share-modal';
-import { Modal } from '@/components/ui/modal';
-import { useT } from '@/lib/i18n';
+import { ShareDialog } from '@/components/modals/share-dialog';
 import { useSetting, useZoom } from '@/lib/settings';
 import { setPhotoOpen, uiStore } from '@/lib/ui';
 
@@ -34,7 +32,6 @@ const panel = cn(
 );
 
 function PhotoInformation({ info }: { info: PhotoInfo }) {
-  const t = useT();
   const enabled = useSetting('background.photoInformation');
   const maximised = useStore(uiStore, (state) => state.maximised);
   const open = useStore(uiStore, (state) => state.photoOpen);
@@ -109,13 +106,12 @@ function PhotoInformation({ info }: { info: PhotoInfo }) {
         maximised && 'page-leave hidden',
       )}
     >
-      <Modal open={sharing} onClose={close} title={t('quote.widget.share')}>
-        <ShareModal
-          data={linkTo(info) ?? ''}
-          image={info.private ? info.url : getProxiedImageUrl(info.url)}
-          modalClose={close}
-        />
-      </Modal>
+      <ShareDialog
+        open={sharing}
+        data={linkTo(info) ?? ''}
+        image={info.private ? info.url : getProxiedImageUrl(info.url)}
+        onClose={close}
+      />
 
       <PhotoMenu info={info} coordinates={coordinates} onShare={() => setSharing(true)}>
         {layout === 'text' ? (

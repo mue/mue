@@ -18,14 +18,26 @@ export const firstFilter = (settings: Omit<FilterSettings, 'blur'>) => {
   return `brightness(${settings.brightness}%) ${colourFilters(settings)}`;
 };
 
+const hasColourFilter = ({ filter, amount }: FilterSettings) => {
+  return filter in NO_EFFECT && amount !== NO_EFFECT[filter as keyof typeof NO_EFFECT];
+};
+
+const hasBackdrop = (settings: FilterSettings) => settings.blur > 0 || hasColourFilter(settings);
+
+export const hasOverlay = (settings: FilterSettings) => {
+  return settings.brightness !== 100 || hasBackdrop(settings);
+};
+
 export function overlayStyle(settings: FilterSettings) {
+  const backgroundColor = `rgba(0, 0, 0, ${(100 - settings.brightness) / 100})`;
+
+  if (!hasBackdrop(settings)) {
+    return { backgroundColor };
+  }
+
   const backdrop = `blur(${settings.blur}px) ${colourFilters(settings)}`;
 
-  return {
-    backdropFilter: backdrop,
-    WebkitBackdropFilter: backdrop,
-    backgroundColor: `rgba(0, 0, 0, ${(100 - settings.brightness) / 100})`,
-  };
+  return { backdropFilter: backdrop, WebkitBackdropFilter: backdrop, backgroundColor };
 }
 
 export const useFilters = (): FilterSettings => ({

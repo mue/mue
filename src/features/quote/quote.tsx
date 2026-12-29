@@ -1,11 +1,9 @@
 import { useCallback, useLayoutEffect, type KeyboardEvent } from 'react';
 import { useStore } from 'zustand';
 
-import { ShareModal } from '@/components/modals/share-modal';
-import { Modal } from '@/components/ui/modal';
+import { ShareDialog } from '@/components/modals/share-dialog';
 import { useFrequencyInterval } from '@/hooks/use-frequency-interval';
 import { isDue } from '@/lib/frequency-manager';
-import { useT } from '@/lib/i18n';
 import { getSetting, useSetting, useWidgetScope, useZoom } from '@/lib/settings';
 import { setSharedQuote, uiStore } from '@/lib/ui';
 
@@ -65,7 +63,6 @@ export function Quote({ preview = false }: { preview?: boolean }) {
 }
 
 function LiveQuote() {
-  const t = useT();
   const scope = useWidgetScope();
 
   const quote = useStore(quoteState, (state) => quoteSlot(state, scope).current) ?? {};
@@ -110,9 +107,7 @@ function LiveQuote() {
 
   return (
     <div className={holder} data-hidden={!enabled} style={{ fontSize: `${1.2 * (zoom / 100)}em` }}>
-      <Modal open={sharing} onClose={() => setSharedQuote(null)} title={t('quote.widget.share')}>
-        <ShareModal data={quoteText(quote)} modalClose={() => setSharedQuote(null)} />
-      </Modal>
+      <ShareDialog open={sharing} data={quoteText(quote)} onClose={() => setSharedQuote(null)} />
 
       <span
         role="button"

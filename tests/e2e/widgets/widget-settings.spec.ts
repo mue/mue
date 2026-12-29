@@ -248,7 +248,11 @@ test('leaves out the map of a photo when the browser cannot draw one', async ({ 
   });
 
   await page.reload();
-  await expect(page.locator('[data-control="photo"]')).toContainText('Loch Lomond');
+  const photo = page.locator('[data-control="photo"]');
+
+  await expect(photo).toContainText('Loch Lomond');
+  await expect(photo.getByRole('link', { name: 'Location' })).toBeVisible();
+  await photo.locator('[data-part="card"]').hover();
   await failed;
   await expect(page.locator('#widgets .clock')).toBeVisible();
   await expect(page.locator('.criticalError')).toHaveCount(0);

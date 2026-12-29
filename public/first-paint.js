@@ -10,24 +10,12 @@
   };
 
   const load = async (url) => {
-    const response = await fetch(url, { mode: 'cors', credentials: 'omit' });
-
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
-
     const image = new Image();
 
-    image.src = URL.createObjectURL(await response.blob());
+    image.src = url;
+    await image.decode();
 
-    try {
-      await image.decode();
-    } catch (error) {
-      URL.revokeObjectURL(image.src);
-      throw error;
-    }
-
-    return image.src;
+    return image;
   };
 
   const hint = read();

@@ -1,6 +1,6 @@
 import { cn } from 'cn';
 import { MoveIcon } from 'lucide-react';
-import { useEffect, useEffectEvent, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { navigate } from 'wouter/use-hash-location';
 
@@ -36,7 +36,9 @@ const KEYBINDS: Partial<Record<WidgetType, KeybindAction>> = {
   settingsButton: 'settings',
 };
 
-export default function MoveHandle() {
+type Props = { from: RefObject<PointerEvent | null> };
+
+export default function MoveHandle({ from }: Props) {
   const t = useT();
   const shown = useShownWidgets();
   const nameOf = useWidgetNames();
@@ -145,6 +147,12 @@ export default function MoveHandle() {
     }
   });
 
+  const replay = useEffectEvent(() => {
+    if (from.current) {
+      track(from.current);
+    }
+  });
+
   useEffect(() => {
     const listeners = new AbortController();
     const options = { signal: listeners.signal, passive: true };
@@ -156,6 +164,7 @@ export default function MoveHandle() {
     document.addEventListener('pointerover', onMove, options);
     document.addEventListener('pointerdown', onPress, options);
     document.documentElement.addEventListener('pointerleave', onLeave, options);
+    replay();
 
     return () => {
       listeners.abort();

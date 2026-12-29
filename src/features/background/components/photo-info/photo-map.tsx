@@ -1,19 +1,12 @@
-import { cn } from 'cn';
 import { lazy, Suspense } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 
 import { useSetting } from '@/lib/settings';
 
 import type { PhotoInfo } from '@/features/background/api/shown/photo-info';
-import { mapContainer, mapSection } from '@/features/background/components/photo-info/map-classes';
-import { timing } from '@/features/background/components/photo-info/photo-look';
+import { mapContainer } from '@/features/background/components/photo-info/map-classes';
 
 const LocationMap = lazy(() => import('@/features/background/components/photo-info/location-map'));
-
-const thumbnail = cn(
-  'me-3 w-[46px] shrink-0 overflow-hidden transition-[width,margin,opacity] photo-open:me-0 photo-open:w-0 photo-open:opacity-0',
-  timing,
-);
 
 export function coordinatesOf(info: PhotoInfo) {
   const latitude = Number(info.latitude);
@@ -28,9 +21,9 @@ export function coordinatesOf(info: PhotoInfo) {
   return located ? { latitude, longitude } : null;
 }
 
-type MapProps = { latitude: number; longitude: number; compact?: boolean; ready?: boolean };
+type MapProps = { latitude: number; longitude: number; ready?: boolean };
 
-export function PhotoMap({ latitude, longitude, compact = false, ready = true }: MapProps) {
+export function PhotoMap({ latitude, longitude, ready = true }: MapProps) {
   const shown = useSetting('background.photoMap');
 
   if (!shown) {
@@ -38,23 +31,21 @@ export function PhotoMap({ latitude, longitude, compact = false, ready = true }:
   }
 
   const placeholder = (
-    <div className={mapSection(compact)}>
-      <div className={mapContainer(compact)} />
+    <div className="relative w-full">
+      <div className={mapContainer()} />
     </div>
   );
 
-  const map = ready ? (
+  return ready ? (
     <ErrorBoundary
       fallback={null}
       onError={(error) => console.warn('Could not show the map:', error)}
     >
       <Suspense fallback={placeholder}>
-        <LocationMap latitude={latitude} longitude={longitude} compact={compact} />
+        <LocationMap latitude={latitude} longitude={longitude} />
       </Suspense>
     </ErrorBoundary>
   ) : (
     placeholder
   );
-
-  return compact ? <div className={thumbnail}>{map}</div> : map;
 }

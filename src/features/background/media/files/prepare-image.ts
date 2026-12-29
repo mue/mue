@@ -1,19 +1,4 @@
 import { takeFirstPhoto } from '@/features/background/api/first-paint/first-paint';
-import { isProxied } from '@/features/marketplace/api/images/image-proxy';
-
-async function blobUrl(url: string, signal: AbortSignal) {
-  try {
-    const response = await fetch(url, { mode: 'cors', credentials: 'omit', signal });
-
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
-
-    return URL.createObjectURL(await response.blob());
-  } catch {
-    return null;
-  }
-}
 
 function decodeImage(url: string) {
   return new Promise<void>((resolve, reject) => {
@@ -32,31 +17,20 @@ function decodeImage(url: string) {
 }
 
 export async function prepareImage(url: string, signal: AbortSignal) {
-  const first = await takeFirstPhoto(url);
-
-  if (first) {
-    if (signal.aborted) {
-      URL.revokeObjectURL(first);
+  try {
+    if (!(await takeFirstPhoto(url))) {
+      signal.throwIfAborted();
+      await decodeImage(url);
     }
 
     signal.throwIfAborted();
-    return first;
-  }
-
-  const local = url.startsWith('blob:') ? url : null;
-  const blob = local ?? (isProxied(url) ? null : await blobUrl(url, signal));
-
-  try {
-    signal.throwIfAborted();
-    await decodeImage(blob ?? url);
-    signal.throwIfAborted();
   } catch (error) {
-    if (blob) {
-      URL.revokeObjectURL(blob);
+    if (url.startsWith('blob:')) {
+      URL.revokeObjectURL(url);
     }
 
     throw error;
   }
 
-  return blob ?? url;
+  return url;
 }

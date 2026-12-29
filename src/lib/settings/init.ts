@@ -3,9 +3,8 @@ import { setAppState } from '@/lib/app-state';
 import { setSetting } from '@/lib/settings';
 import { schema } from '@/lib/settings/schema';
 import { updateFormer } from '@/lib/settings/upgrades/former';
-import { forgetOldLegacy, upgradeLegacy } from '@/lib/settings/upgrades/legacy/storage';
-import { moveNavbar } from '@/lib/settings/upgrades/navbar';
-import { separateQuoteInfo } from '@/lib/settings/upgrades/quote-info';
+import { forgetOldLegacy, legacyKeys } from '@/lib/settings/upgrades/legacy/leftovers';
+import { needsNavbarMove } from '@/lib/settings/upgrades/navbar-due';
 import type { StoredValues } from '@/lib/storage/backend';
 import { initStorage, resetStorage } from '@/lib/storage/persisted';
 import { setPlacing } from '@/lib/ui';
@@ -30,16 +29,50 @@ function placed(moved: StoredValues) {
   return moved;
 }
 
+const hasSettings = (values: StoredValues) => {
+  return Object.keys(values).some((key) => key.startsWith('settings:'));
+};
+
+async function fromLegacyStorage(values: StoredValues): Promise<StoredValues> {
+  if (hasSettings(values) || !legacyKeys().length) {
+    return {};
+  }
+
+  const { upgradeLegacy } = await import('@/lib/settings/upgrades/legacy/storage');
+
+  return upgradeLegacy(values);
+}
+
+async function withoutOldNavbar(values: StoredValues): Promise<StoredValues> {
+  if (!needsNavbarMove(values)) {
+    return {};
+  }
+
+  const { moveNavbar } = await import('@/lib/settings/upgrades/navbar');
+
+  return moveNavbar(values);
+}
+
+async function withSeparateAuthors(values: StoredValues): Promise<StoredValues> {
+  if ('settings:quoteInfo' in values) {
+    return {};
+  }
+
+  const { separateQuoteInfo } = await import('@/lib/settings/upgrades/quote-info');
+
+  return separateQuoteInfo(values);
+}
+
 async function upgradeSettings(values: StoredValues): Promise<StoredValues> {
-  const legacy = await upgradeLegacy(values);
+  const legacy = await fromLegacyStorage(values);
 
   if (Object.keys(legacy).length) {
     return placed(legacy);
   }
 
-  if (Object.keys(values).some((key) => key.startsWith('settings:'))) {
-    const moved = moveNavbar(values);
-    const separated = { ...moved, ...separateQuoteInfo({ ...values, ...moved }) };
+  if (hasSettings(values)) {
+    const moved = await withoutOldNavbar(values);
+    const separated = { ...moved, ...(await withSeparateAuthors({ ...values, ...moved })) };
 
     return {
       ...placed(separated),
