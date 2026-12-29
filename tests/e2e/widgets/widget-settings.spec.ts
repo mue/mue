@@ -202,7 +202,7 @@ test('shows photo information as a card, as text or not at all', async ({ page }
   await expect(photo).toHaveCount(0);
 });
 
-test('leaves out the map of a photo when the browser cannot draw one', async ({ page }) => {
+const openLake = async (page: Page) => {
   const pack = {
     id: 'lakes',
     name: 'Lakes',
@@ -218,20 +218,6 @@ test('leaves out the map of a photo when the browser cannot draw one', async ({ 
     ],
   };
 
-  await page.addInitScript(() => {
-    const original = HTMLCanvasElement.prototype.getContext as (...values: unknown[]) => unknown;
-
-    Object.assign(HTMLCanvasElement.prototype, {
-      getContext(this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
-        return type.startsWith('webgl') ? null : original.call(this, type, ...rest);
-      },
-    });
-  });
-
-  const failed = page.waitForEvent('console', (message) => {
-    return message.text().startsWith('Could not show the map');
-  });
-
   await openWith(page, {
     ...ready,
     offlineMode: 'false',
@@ -246,15 +232,40 @@ test('leaves out the map of a photo when the browser cannot draw one', async ({ 
       headers: { 'Access-Control-Allow-Origin': '*' },
     });
   });
+};
+
+test('draws the map of a photo from its tiles', async ({ page }) => {
+  await openLake(page);
+
+  await page.route('https://tiles.openfreemap.org/**', (route) => {
+    const headers = { 'Access-Control-Allow-Origin': '*' };
+
+    return route.request().url().endsWith('.pbf')
+      ? route.fulfill({ body: Buffer.alloc(0), headers })
+      : route.fulfill({
+          json: { tiles: ['https://tiles.openfreemap.org/{z}/{x}/{y}.pbf'] },
+          headers,
+        });
+  });
 
   await page.reload();
   const photo = page.locator('[data-control="photo"]');
 
-  await expect(photo).toContainText('Loch Lomond');
-  await expect(photo.getByRole('link', { name: 'Location' })).toBeVisible();
   await photo.locator('[data-part="card"]').hover();
-  await failed;
-  await expect(page.locator('#widgets .clock')).toBeVisible();
+  await expect(photo.locator('[data-loaded] canvas')).toBeVisible();
+});
+
+test('leaves the map of a photo empty when its tiles cannot be fetched', async ({ page }) => {
+  await openLake(page);
+  await page.reload();
+  const photo = page.locator('[data-control="photo"]');
+
+  const refused = page.waitForResponse('https://tiles.openfreemap.org/planet');
+
+  await photo.locator('[data-part="card"]').hover();
+  await refused;
+  await expect(photo.getByRole('link', { name: 'Location' }).first()).toBeVisible();
+  await expect(photo.locator('[data-loaded]')).toHaveCount(0);
   await expect(page.locator('.criticalError')).toHaveCount(0);
 });
 

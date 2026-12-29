@@ -1,24 +1,20 @@
-import { Map as MapView, Marker, setWorkerUrl } from 'maplibre-gl';
-import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import { useEffect, useRef, useState } from 'react';
 
 import { OPENSTREETMAP_URL } from '@/config/constants';
 import { useT } from '@/lib/i18n';
 import { getSetting, useSetting } from '@/lib/settings';
 
+import { mapColours } from '@/features/background/api/map/colours';
+import { drawMap } from '@/features/background/api/map/draw-map';
+import { buildScene } from '@/features/background/api/map/scene';
+import { tilesFor } from '@/features/background/api/map/view';
 import { mapContainer } from '@/features/background/components/photo-info/map-classes';
-import { mapColours, paintMap } from '@/features/background/components/photo-info/map-look';
+import { useCanvasSize } from '@/features/background/hooks/use-canvas-size';
+import { useMapTiles } from '@/features/background/hooks/use-map-tiles';
 import { shadeOf } from '@/features/settings/api/theme/theme';
-
-import 'maplibre-gl/dist/maplibre-gl.css';
-
-setWorkerUrl(workerUrl);
 
 type Theme = 'light' | 'dark';
 type Props = { latitude: number; longitude: number };
-
-const MAP_STYLE = 'https://tiles.openfreemap.org/styles/positron';
-const STANDARD_ZOOM = 9;
 
 const credits = [
   ['https://openfreemap.org', '© OpenFreeMap'],
@@ -27,23 +23,6 @@ const credits = [
 ] as const;
 
 const resolveTheme = (): Theme => shadeOf(getSetting('app'));
-
-function createMarker() {
-  const marker = document.createElement('div');
-
-  Object.assign(marker.style, {
-    width: '12px',
-    height: '12px',
-    borderRadius: '50%',
-    borderStyle: 'solid',
-    borderWidth: '2px',
-    boxShadow: '0 0 0 2px rgba(0, 0, 0, 0.2)',
-    backgroundColor: 'var(--brand)',
-    borderColor: 'rgba(255, 255, 255, 0.95)',
-  });
-
-  return marker;
-}
 
 function useResolvedTheme() {
   const [theme, setTheme] = useState(resolveTheme);
@@ -77,53 +56,47 @@ function LocationMap({ latitude, longitude }: Props) {
   const theme = useResolvedTheme();
 
   const container = useRef<HTMLDivElement>(null);
-  const shown = useRef<MapView>(null);
-  const [loaded, setLoaded] = useState(false);
+  const canvas = useRef<HTMLCanvasElement>(null);
+
+  const size = useCanvasSize(container);
+  const places = size ? tilesFor({ latitude, longitude, ...size }) : [];
+  const tiles = useMapTiles(places);
+
+  const scene = tiles && buildScene(tiles.map((tile, index) => ({ ...places[index]!, tile })));
 
   useEffect(() => {
-    if (!container.current) {
+    const element = canvas.current;
+    const context = element?.getContext('2d');
+
+    if (!element || !context || !size || !scene) {
       return;
     }
 
-    const map = new MapView({
-      container: container.current,
-      style: MAP_STYLE,
-      center: [longitude, latitude],
-      zoom: STANDARD_ZOOM,
-      interactive: false,
-      attributionControl: false,
-    });
+    const draw = () => {
+      const { width, height, ratio } = size;
 
-    setLoaded(false);
+      element.width = Math.round(width * ratio);
+      element.height = Math.round(height * ratio);
+      context.scale(ratio, ratio);
 
-    map.once('load', () => {
-      paintMap(map, mapColours(container.current ?? document.body));
-      setLoaded(true);
-    });
+      drawMap(context, {
+        scene,
+        colours: mapColours(element),
+        font: getComputedStyle(element).fontFamily,
+        width,
+        height,
+      });
+    };
 
-    new Marker({ element: createMarker(), anchor: 'center' })
-      .setLngLat([longitude, latitude])
-      .addTo(map);
+    const frame = requestAnimationFrame(draw);
 
-    shown.current = map;
+    document.fonts.addEventListener('loadingdone', draw);
 
     return () => {
-      shown.current = null;
-      map.remove();
+      cancelAnimationFrame(frame);
+      document.fonts.removeEventListener('loadingdone', draw);
     };
-  }, [latitude, longitude]);
-
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      const map = shown.current;
-
-      if (map?.isStyleLoaded() && container.current) {
-        paintMap(map, mapColours(container.current));
-      }
-    });
-
-    return () => cancelAnimationFrame(frame);
-  }, [theme, accent, palette, loaded]);
+  }, [scene, size, theme, accent, palette]);
 
   return (
     <div className="relative w-full">
@@ -136,9 +109,15 @@ function LocationMap({ latitude, longitude }: Props) {
       >
         <div
           ref={container}
-          data-loaded={loaded || undefined}
+          data-loaded={scene ? true : undefined}
           className={mapContainer(crosshair)}
-        />
+        >
+          <canvas ref={canvas} aria-hidden className="block size-full" />
+
+          {!crosshair && (
+            <span className="pointer-events-none absolute top-1/2 left-1/2 size-3 -translate-1/2 rounded-full border-2 border-solid border-white/95 bg-(--brand) shadow-[0_0_0_2px_rgb(0_0_0/20%)]" />
+          )}
+        </div>
       </a>
 
       <div className="absolute right-1.5 bottom-1.5 flex gap-1.5 rounded-[6px] bg-glass px-1.5 py-0.5 text-[9px] [&_a]:text-glass-muted [&_a]:no-underline [&_a:hover]:underline">

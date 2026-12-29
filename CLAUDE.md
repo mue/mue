@@ -190,6 +190,10 @@ Imgur answers some countries with a picture saying it isn't available, which loo
 
 The Photo arrows widget (`features/photo-arrows/`), the menu of the photo information and the keys all use these two. The widget isn't a `button`, because it is two buttons wide and those are placed as squares.
 
+### Photo map
+
+The map on a photo's card is drawn on a 2D canvas from [OpenFreeMap](https://openfreemap.org) vector tiles, with no map library. `api/map/` picks the tiles at zoom 9 (`view.ts`), reads them into shapes (`scene.ts`) and draws them in the theme's colours (`colours.ts`, `draw-map.ts`). Tiles stay in the query cache, so a theme change only draws again. The credits under the map are required.
+
 ### Photo titles
 
 A photo is titled with its place, or its description when it has none. Show a description only through `tidyDescription` (`api/credit/tidy-description.ts`), which takes out links, hashtags and requests to follow or donate. Fixed rules do this, so no text leaves the device.
