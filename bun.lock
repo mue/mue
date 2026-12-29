@@ -37,6 +37,7 @@
       },
       "devDependencies": {
         "@axe-core/playwright": "^4.14.1",
+        "@fontsource-variable/inter": "^6.0.1",
         "@playwright/test": "^1.66.1",
         "@tailwindcss/vite": "^4.3.5",
         "@types/node": "^26.6.12",
@@ -106,6 +107,8 @@
     "@floating-ui/react-dom": ["@floating-ui/react-dom@2.1.9", "", { "dependencies": { "@floating-ui/dom": "^1.8.0" }, "peerDependencies": { "react": ">=16.8.0", "react-dom": ">=16.8.0" } }, "sha512-JDjEFGCpImxDCA7JJKviA0M9+RtmJdj0m/NVU5IMgBK+AmZouAQQ7/+2GLH0GXXY0YMw9oXPB8hKdbPYg5QLYg=="],
 
     "@floating-ui/utils": ["@floating-ui/utils@0.2.13", "", {}, "sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg=="],
+
+    "@fontsource-variable/inter": ["@fontsource-variable/inter@6.0.1", "", {}, "sha512-VFakf7imBMTVCdtuReS2pq/Bg7oD+aN6iEl50LgA9Xtw8+IiI94JDRfTNhzbtSrOB5a30GddSB0xLOxqvaa8Hw=="],
 
     "@fontsource/lexend-deca": ["@fontsource/lexend-deca@5.3.1", "", {}, "sha512-AYyRxMBpdrDlVR1x60OczvybZbiOReKnKAP0QMvi3PDKlUvvQx9+is43r0I7NC53W6KRTpB6O4OvrDbpa/9bfA=="],
 

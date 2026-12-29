@@ -20,6 +20,7 @@ bun run lint             # oxlint, where a warning also fails
 bun run lint:fix         # Auto-fix lint issues
 bun run format           # Format with oxfmt (format:check in CI)
 bun run translations     # Prune and sort locale files, update completion percentages, list unused keys
+bun run performance-graph # Draw build/performance-graph.png from scripts/performance-graph/data.json
 ```
 
 Build outputs: `build/chrome-mv3/`, `build/firefox-mv3/`, `build/safari-mv3/` (copied into `safari/Mue Extension/Resources/`, which is not tracked, by a hook in `wxt.config.ts`), the zips `build/chrome-<version>.zip` and `build/firefox-<version>.zip`, and `dist/` for the web build. `wxt.config.ts` generates each browser's manifest, taking the version from `package.json`. `vite.config.ts` is only the web build. Extension icons are generated from `src/assets/icon.png`; files in `public/` are copied as they are into every build.

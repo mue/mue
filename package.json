@@ -49,6 +49,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@fontsource-variable/inter": "^6.0.1",
     "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",
@@ -78,6 +79,7 @@
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "translations": "bun scripts/translations.ts",
+    "performance-graph": "node scripts/performance-graph/graph.ts",
     "font-previews": "bun scripts/font-previews.ts",
     "build": "bun run build:web && bun run build:ext",
     "lint": "oxlint --deny-warnings",

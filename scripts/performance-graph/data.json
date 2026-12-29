@@ -1,0 +1,63 @@
+{
+  "version": "8.0.2",
+  "footnote": "Lower is better. Medians on headless Chromium (Linux, 1920×1080, live network, fresh profiles, default settings). Memory is the private memory of Mue’s extension process, one tab measured after 15 seconds. Work is the time the page’s main thread is busy. Size is the unpacked Chrome extension.",
+  "groups": [
+    {
+      "name": "Speed, compared with 7.6.0",
+      "against": "7.6.0",
+      "sharedScale": true,
+      "metrics": [
+        {
+          "title": "First thing on screen",
+          "unit": "s",
+          "kind": "time",
+          "before": 0.4,
+          "after": 0.17
+        },
+        {
+          "title": "Clock starts to appear",
+          "unit": "s",
+          "kind": "time",
+          "before": 0.37,
+          "after": 0.27
+        },
+        {
+          "title": "Clock and quote fully shown",
+          "unit": "s",
+          "kind": "time",
+          "before": 1.11,
+          "after": 0.54
+        }
+      ]
+    },
+    {
+      "name": "Lighter, compared with 8.0.1",
+      "against": "8.0.1",
+      "metrics": [
+        {
+          "title": "Memory, five tabs open",
+          "unit": "MB",
+          "kind": "amount",
+          "before": 192,
+          "after": 88
+        },
+        {
+          "title": "Memory, one tab open",
+          "unit": "MB",
+          "kind": "amount",
+          "before": 141,
+          "after": 83,
+          "scale": 192
+        },
+        {
+          "title": "Work done per new tab",
+          "unit": "ms",
+          "kind": "amount",
+          "before": 893,
+          "after": 304
+        },
+        { "title": "Extension size", "unit": "MB", "kind": "size", "before": 5.22, "after": 3.68 }
+      ]
+    }
+  ]
+}
