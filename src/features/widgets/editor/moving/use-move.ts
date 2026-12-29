@@ -11,6 +11,7 @@ import {
   type Size,
 } from '@/features/widgets/api/geometry/anchors';
 import {
+  alignToColumn,
   columnIndex,
   snapLines,
   snapRect,
@@ -166,8 +167,11 @@ export function useMove({ onStart, onClick, onDrop }: Options) {
         const slot = move.free ? null : slotFor(moved, point);
 
         if (move.free || slot) {
+          const side = COLUMNS.find((column) => column === slot?.column);
+          const aligned = side ? alignToColumn(moved, side, screen) : { rect: moved, guides: [] };
+
           push.clear();
-          result = { id, rect: moved, guides: [], slot };
+          result = { id, ...aligned, slot };
         } else {
           const snapped = snapRect(moved, lines);
           const rect = push.preview(snapped.rect) ?? snapped.rect;

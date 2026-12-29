@@ -156,6 +156,20 @@ test("is never empty while a widget's settings load", async ({ page }) => {
   await expect(panel.getByRole('status', { name: 'Loading' })).toHaveCount(0);
 });
 
+test('shows the middle of the screen while dragging along the centre', async ({ page }) => {
+  await openWith(page, ready, '#/edit/time');
+
+  const box = (await page.getByRole('button', { name: 'Time', exact: true }).boundingBox())!;
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
+
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 6, y + 30, { steps: 4 });
+  await expect(page.locator('.bg-brand.inset-y-0')).toHaveCSS('left', '640px');
+  await page.mouse.up();
+});
+
 test('keeps choices with long words inside the panel', async ({ page }) => {
   await openWith(page, ready, '#/edit/time');
 

@@ -56,6 +56,16 @@ export function snapRect(rect: Rect, lines: ReturnType<typeof snapLines>) {
   return { rect: { ...rect, x: rect.x + (x?.shift ?? 0), y: rect.y + (y?.shift ?? 0) }, guides };
 }
 
+export function alignToColumn(rect: Rect, side: Column, screen: Size) {
+  const { x, at } = {
+    left: { x: SCREEN_MARGIN, at: SCREEN_MARGIN },
+    center: { x: (screen.width - rect.width) / 2, at: screen.width / 2 },
+    right: { x: screen.width - SCREEN_MARGIN - rect.width, at: screen.width - SCREEN_MARGIN },
+  }[side];
+
+  return { rect: { ...rect, x }, guides: [{ axis: 'x' as const, at }] };
+}
+
 function distanceFromColumn(rect: Rect, side: Column, screen: Size) {
   return Math.abs(
     {
