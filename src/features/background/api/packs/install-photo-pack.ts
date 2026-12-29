@@ -18,11 +18,18 @@ export const photoPackHandler: PackHandler = {
       updateLibrary({
         packSettings: { ...packSettings, [pack.id]: { ...defaults, ...packSettings[pack.id] } },
       });
-
-      if (!pack.requires_api_key) {
-        void refreshAPIPackCache(pack.id);
-      }
     }
+
+    const fetching =
+      pack.api_enabled && pack.id && !pack.requires_api_key ? refreshAPIPackCache(pack.id) : null;
+
+    const showWhenFetched = () => {
+      void fetching?.then((found) => {
+        if (found) {
+          requestNewBackground();
+        }
+      });
+    };
 
     if (!enabled || pack.requires_api_key) {
       return {};
@@ -35,7 +42,7 @@ export const photoPackHandler: PackHandler = {
     setSetting('background.type', 'photo_pack');
 
     return {
-      show: requestNewBackground,
+      show: fetching ? showWhenFetched : requestNewBackground,
       waiting:
         getSetting('background.enabled') && !getSetting('app.offlineMode') && favourite === null,
     };

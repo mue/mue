@@ -50,6 +50,10 @@ test('moves a 7.x API user onto photo and quote packs and keeps their settings',
 }) => {
   await mockNetwork(page);
 
+  await page.route('**/images.unsplash.com/**', (route) => {
+    return route.fulfill({ path: 'src/assets/icon.png' });
+  });
+
   await page.route('**/marketplace/item/*', (route) => {
     const id = route.request().url().split('/').pop() ?? '';
 
@@ -74,6 +78,10 @@ test('moves a 7.x API user onto photo and quote packs and keeps their settings',
   await expect
     .poll(async () => (await stored(page, 'state:app'))?.defaultPacksPending, { timeout: 15_000 })
     .toBe(false);
+
+  await expect
+    .poll(async () => (await stored(page, 'state:background:current'))?.url)
+    .toContain('images.unsplash.com');
 
   expect(await stored(page, 'settings:background')).toMatchObject({ type: 'photo_pack' });
   expect(await stored(page, 'settings:quote')).toMatchObject({ type: 'quote_pack' });

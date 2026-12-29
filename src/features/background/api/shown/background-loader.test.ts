@@ -172,6 +172,18 @@ describe('photos on Imgur', () => {
     expect(shown?.photoInfo?.url).toBe(address);
   });
 
+  it('replace an offline stand-in as soon as there is one to show', async () => {
+    setSetting('background.frequency', 'day');
+    updateLibrary({ installed: [] });
+    await loadBackground();
+    expect(shouldReplaceOnOpen()).toBe(false);
+
+    updateLibrary({ installed: [pack([address])] });
+    expect(shouldReplaceOnOpen()).toBe(true);
+    expect((await loadBackground())?.photoInfo?.url).toBe(address);
+    expect(shouldReplaceOnOpen()).toBe(false);
+  });
+
   it('are not asked for in offline mode', async () => {
     setSetting('background.frequency', 'day');
     updateLibrary({ installed: [pack([address])] });

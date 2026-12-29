@@ -97,19 +97,17 @@ function toPackImage(photo: PoolPhoto): BackgroundData {
 
 const keyOf = (photo: PoolPhoto) => withoutToken(addressOf(photo));
 
+const availablePhotos = (only?: string) => {
+  return buildPhotoPool(only).filter((photo) => !isHidden({ ...photo, url: addressOf(photo) }));
+};
+
 async function photoPackImage(ahead: boolean) {
   const { waitingPack } = backgroundState.getState();
 
-  const available = (only?: string) => {
-    return buildPhotoPool(only).filter((photo) => {
-      return !isHidden({ ...photo, url: addressOf(photo) });
-    });
-  };
-
   const choice = matchNow()?.choice;
-  const waiting = waitingPack ? available(waitingPack.id) : [];
-  const chosen = choice && !waiting.length ? available(choice) : waiting;
-  const pool = chosen.length ? chosen : available();
+  const waiting = waitingPack ? availablePhotos(waitingPack.id) : [];
+  const chosen = choice && !waiting.length ? availablePhotos(choice) : waiting;
+  const pool = chosen.length ? chosen : availablePhotos();
 
   if (!ahead) {
     refreshStaleAPIPacks();
@@ -347,6 +345,17 @@ export async function loadBackground(show: Show = () => Promise.resolve(true)) {
   return data;
 }
 
+function isStandingIn() {
+  const { current, favourite } = backgroundState.getState();
+
+  return (
+    current?.photoInfo?.offline === true &&
+    !favourite &&
+    getSetting('background.type') === 'photo_pack' &&
+    !getSetting('app.offlineMode')
+  );
+}
+
 export function shouldReplaceOnOpen() {
   const { current, waitingPack } = backgroundState.getState();
   const type = getSetting('background.type');
@@ -358,6 +367,7 @@ export function shouldReplaceOnOpen() {
     type === 'colour' ||
     current.source !== type ||
     isBackgroundDue() ||
+    (isStandingIn() && availablePhotos().length > 0) ||
     (waitingPack !== null && type === 'photo_pack') ||
     (typeof pack === 'string' && !isPackActive(pack))
   );
@@ -365,6 +375,10 @@ export function shouldReplaceOnOpen() {
 
 export async function restoreBackground(): Promise<BackgroundData | null> {
   const { current } = backgroundState.getState();
+
+  if (isStandingIn()) {
+    refreshStaleAPIPacks();
+  }
 
   if (!current || current.type !== 'custom' || current.id === undefined) {
     return current && throughProxy(current);

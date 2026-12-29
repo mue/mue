@@ -142,7 +142,7 @@ A custom widget is a recipe: JSON without code, from the marketplace (`type: 'wi
 
 ### Installing packs
 
-Installing or removing a pack never changes what is on the page. `install()` marks a photo or quote pack as `waitingPack` in `state:background` or `state:quote`, and the next tab or refresh shows it once, whatever the update frequency. It returns a function that shows it straight away, for the message's Show now button, or nothing when it would have no effect (a favourite is pinned, offline mode, the widget is off, or the pack needs an API key). Default packs pass `now: true`.
+Installing or removing a pack never changes what is on the page. `install()` marks a photo or quote pack as `waitingPack` in `state:background` or `state:quote`, and the next tab or refresh shows it once, whatever the update frequency. It returns a function that shows it straight away, for the message's Show now button, or nothing when it would have no effect (a favourite is pinned, offline mode, the widget is off, or the pack needs an API key). Default packs pass `now: true`. A pack that asks a site has nothing to show until it has answered, so `show` waits for that. Until then an offline photo stands in (`photoInfo.offline`), which is replaced as soon as there is a real one, however often photos change. Someone coming from 7.x starts like this, because their photos now come from a pack.
 
 Removing packs (`removePacks`) returns a function that puts them back with their order, on or off state and settings; use `uninstallWithUndo` for one pack. Look packs up with `findPack(key)`, which knows ids, names and former names (`api/updates/renamed-packs.ts`).
 
