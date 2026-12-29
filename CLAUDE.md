@@ -292,6 +292,8 @@ feature/
 - The pomodoro timer is kept in `state:pomodoro` as the time it ends, one per widget, so it carries on across tabs and reloads. `timer.ts` holds the pure steps
 - Widgets must not position themselves. `in-data-sized:` applies when the user has set a width
 
+- Firefox ignores `preventDefault()` on `pointerdown` in extension pages (not on the web), so cancel `mousedown` to keep focus where it is. A non-modal Radix menu needs that on its trigger, or it closes as it opens. Only `firefox-extension.spec.ts` can catch this
+
 ### Welcome and tour (`src/features/welcome/`)
 
 `welcome.tsx` is two short steps for new people. `tour.tsx` then highlights parts of the page one at a time, with Skip. `tour` in `state:app` says which one is waiting: `new` after the welcome, `upgrade` after coming from 7.x, `null` once finished or skipped. It waits while settings, the editor or a dialog is open, and leaves out steps whose widget isn't on the page. Add a step in `STEPS`, with its target in `useTargets` and its text in `welcome.tour`.

@@ -7,7 +7,6 @@ import { useShownWidgets } from '@/features/widgets/api/items/use-items';
 import { leavePair } from '@/features/widgets/editor/moving/leave-pair';
 import { settle } from '@/features/widgets/editor/moving/push';
 import type { Movable } from '@/features/widgets/editor/moving/use-move';
-import { useWidgetActions } from '@/features/widgets/hooks';
 import type { Position } from '@/features/widgets/settings';
 
 const DIRECTIONS: Record<string, readonly [number, number]> = {
@@ -21,16 +20,9 @@ export type EditorItem = Movable & { name: string; position: Position | null };
 
 export function useNudge(onOpen: () => void) {
   const shown = useShownWidgets();
-  const { remove } = useWidgetActions();
 
   const nudge = (event: KeyboardEvent<HTMLElement>, { id, item, position }: EditorItem) => {
     const box = event.currentTarget;
-
-    if (item && (event.key === 'Delete' || event.key === 'Backspace')) {
-      event.preventDefault();
-      remove(id);
-      return;
-    }
 
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();

@@ -110,6 +110,32 @@ test('is the page every new tab shows', async () => {
   await expect.poll(() => textOf('#widgets .clock')).toMatch(/\d/);
 });
 
+test('keeps the menu of the editor open', async () => {
+  await driver.wait(until.elementLocated(By.css('[role="dialog"]')), 15_000);
+
+  await expect(async () => {
+    await inPage(async () => {
+      await chrome.storage.local.set({ 'state:app': { showWelcome: false } });
+    });
+
+    await driver.navigate().refresh();
+    await driver.wait(until.elementLocated(By.css('#widgets .clock')), 5_000);
+    await driver.sleep(1_500);
+    expect(await textOf('[role="dialog"]')).toBe('');
+  }).toPass({ timeout: 30_000 });
+
+  await driver.executeScript("location.hash = '#/edit/time'");
+
+  const more = await driver.wait(
+    until.elementLocated(By.css('[data-editor-panel] button[aria-label="More"]')),
+    15_000,
+  );
+
+  await driver.sleep(1_000);
+  await driver.actions().move({ origin: more }).press().pause(200).release().pause(500).perform();
+  expect(await textOf('[role="menu"]')).toContain('Duplicate');
+});
+
 test('upgrades from 7.x and keeps the old settings', async () => {
   await inPage(async () => {
     window.location.href = '/manifest.json';

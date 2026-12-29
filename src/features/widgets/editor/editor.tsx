@@ -22,8 +22,10 @@ import { usePanelPlace } from '@/features/widgets/editor/panel/use-panel-place';
 import { editorPath } from '@/features/widgets/editor/route';
 import { Toolbar } from '@/features/widgets/editor/toolbar';
 import { useUndo } from '@/features/widgets/editor/undo/use-undo';
+import { useDeleteKey } from '@/features/widgets/editor/use-delete-key';
 import { useEscape } from '@/features/widgets/editor/use-escape';
 import { WidgetBox } from '@/features/widgets/editor/widget-box';
+import { useWidgetActions } from '@/features/widgets/hooks';
 import { VIEWS } from '@/features/widgets/registry/views';
 import { useWidgetNames } from '@/features/widgets/registry/widget-types';
 import { CONTROL_IDS, isControl } from '@/features/widgets/settings';
@@ -40,6 +42,7 @@ export default function Editor({ selected }: { selected: string | null }) {
   const shown = useShownWidgets();
   const nameOf = useWidgetNames();
   const controls = useSetting('widgets.controls');
+  const { remove } = useWidgetActions();
   const rects = useWidgetRects([...shown.map((item) => item.id), ...CONTROL_IDS]);
 
   const { guides, resizing, startResize } = useResize();
@@ -69,6 +72,8 @@ export default function Editor({ selected }: { selected: string | null }) {
   const control = isControl(selected) ? selected : null;
   const currentId = current?.id ?? control;
   const moving = drag !== null || resizing;
+
+  useDeleteKey(() => current && remove(current.id));
 
   const place = usePanelPlace({
     id: currentId,

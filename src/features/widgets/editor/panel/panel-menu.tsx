@@ -2,6 +2,7 @@ import { IconButton } from '@mue/ui/button';
 import { cn } from 'cn';
 import { CopyPlusIcon, EllipsisIcon, Share2Icon, Trash2Icon } from 'lucide-react';
 import { DropdownMenu } from 'radix-ui';
+import type { MouseEvent } from 'react';
 
 import { useT } from '@/lib/i18n';
 
@@ -14,6 +15,8 @@ import { MenuTrail } from '@/features/widgets/components/menus/menu-trail';
 
 type Props = { onDuplicate: () => void; onShare?: () => void; onDelete: () => void };
 
+const keepFocusInMenu = (event: MouseEvent) => event.preventDefault();
+
 export function PanelMenu({ onDuplicate, onShare, onDelete }: Props) {
   const t = useT();
   const label = t('widgets.editor.more');
@@ -21,7 +24,7 @@ export function PanelMenu({ onDuplicate, onShare, onDelete }: Props) {
   return (
     <DropdownMenu.Root modal={false}>
       <DropdownMenu.Trigger asChild>
-        <IconButton variant="ghost" size="sm" label={label}>
+        <IconButton variant="ghost" size="sm" label={label} onMouseDown={keepFocusInMenu}>
           <EllipsisIcon />
         </IconButton>
       </DropdownMenu.Trigger>

@@ -74,6 +74,27 @@ test('duplicates and deletes from its menu', async ({ page }) => {
   await expect(clocks).toHaveCount(1);
 });
 
+test('deletes the selected widget with a key, but not while typing', async ({ page }) => {
+  await openWith(page, ready, '#/edit/greeting');
+
+  const panel = panelOf(page);
+  const greeting = page.locator('#widgets .greeting');
+  const clock = page.locator('#widgets .clock');
+
+  await panel.getByRole('textbox').first().press('Backspace');
+  await expect(greeting).toHaveCount(1);
+
+  await page.getByRole('button', { name: 'Time', exact: true }).click();
+  await panel.getByRole('switch', { name: 'Seconds' }).click();
+  await page.keyboard.press('Backspace');
+  await expect(clock).toHaveCount(0);
+
+  await page.keyboard.press('ControlOrMeta+z');
+  await expect(clock).toHaveCount(1);
+  await page.keyboard.press('Delete');
+  await expect(clock).toHaveCount(0);
+});
+
 for (const [width, height] of [
   [1280, 720],
   [640, 740],
