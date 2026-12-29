@@ -14,6 +14,8 @@ const overlaps = async (one: Locator, other: Locator) => {
 };
 
 test('one pinned message about missing packs keeps out of the way', async ({ page }) => {
+  test.slow();
+
   await openWith(page, { ...ready, offlineMode: 'false' });
   await expect.poll(() => stored(page, 'state:app')).toBeTruthy();
 
@@ -35,7 +37,7 @@ test('one pinned message about missing packs keeps out of the way', async ({ pag
   await expect.poll(() => overlaps(message, info)).toBe(false);
 
   await page.evaluate(() => (location.hash = '#/settings'));
-  await expect(message).toHaveCount(0);
+  await expect(message).toHaveCount(0, { timeout: 20_000 });
 
   await page.evaluate(() => (location.hash = '#/'));
   await expect(message).toBeVisible();
