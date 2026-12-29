@@ -36,7 +36,9 @@ export function lookOf(data: BackgroundData | null): Look {
   const placeholder = data?.video ? null : placeholderOf(data?.photoInfo);
   const url = addressToLoad(data);
 
-  return { ...(placeholder ?? paint), ...(url && { url }) };
+  const hash = placeholder && 'image' in placeholder ? data?.photoInfo?.blur_hash : null;
+
+  return { ...(placeholder ?? paint), ...(hash && { hash }), ...(url && { url }) };
 }
 
 const dueAt = () => {

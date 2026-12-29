@@ -12,6 +12,7 @@ import { startSync } from '@/lib/settings/sync/start-sync';
 
 import { App } from '@/app/app';
 import { CriticalError } from '@/app/critical-error';
+import { recallBlurs } from '@/features/background/api/first-paint/first-paint';
 import { applyLook } from '@/features/settings/api/look/apply-look';
 import { preloadWidgets } from '@/features/widgets/registry/preload';
 
@@ -20,6 +21,7 @@ import '@/styles/tailwind.css';
 import '@/styles/base.css';
 
 reloadWhenOutdated();
+recallBlurs();
 
 const root = createRoot(document.getElementById('root')!);
 
