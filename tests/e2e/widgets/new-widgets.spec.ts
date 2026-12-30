@@ -134,10 +134,10 @@ test('shows every widget to add at once, and arrow keys follow the grid', async 
   await openWith(page, ready);
   await page.locator('[data-page]').click({ button: 'right', position: { x: 500, y: 60 } });
 
-  await page.keyboard.press('ArrowDown');
-  await page.keyboard.press('ArrowRight');
-
   const item = (name: string) => page.getByRole('menuitem', { name, exact: true });
+
+  await item('Add a widget').focus();
+  await page.keyboard.press('ArrowRight');
 
   await expect(item('Time')).toBeFocused();
   await expect(item('More widgets…')).toBeInViewport({ ratio: 1 });

@@ -76,6 +76,9 @@ test('shares only the look, and leaves the layout of whoever opens it', async ({
   await openWith(other, mine, `#/setup/${link.split('#')[1]!}`);
 
   const orange = await colourOf(other, '--brand');
+
+  await expect.poll(() => stored(other, 'settings:widgets')).toBeTruthy();
+
   const layout = await stored(other, 'settings:widgets');
 
   await other.getByRole('button', { name: 'Use this setup' }).click();
