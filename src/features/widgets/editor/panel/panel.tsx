@@ -116,6 +116,8 @@ export function EditorPanel({ item, onSelect, ...panel }: Props) {
     }
   };
 
+  const openSettings = () => navigate(`/settings/widgets/${id}`);
+
   const content = () => {
     if (!page) {
       return <MainPage item={item} onOpen={setPage} />;
@@ -152,6 +154,7 @@ export function EditorPanel({ item, onSelect, ...panel }: Props) {
             <PanelMenu
               onDuplicate={copyWidget}
               onShare={button ? undefined : () => setSetupDialog({ kind: 'share', widget: id })}
+              onSettings={button ? undefined : openSettings}
               onDelete={() => remove(id)}
             />
           )

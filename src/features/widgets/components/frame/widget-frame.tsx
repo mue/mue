@@ -1,5 +1,5 @@
 import { cn } from 'cn';
-import { useEffect, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { navigate } from 'wouter/use-hash-location';
 import { useStore } from 'zustand';
 
@@ -16,13 +16,11 @@ import { stackOrder, staysPinned } from '@/features/widgets/components/frame/sta
 import { useWidgetLook } from '@/features/widgets/components/frame/use-widget-look';
 import { WidgetBoundary } from '@/features/widgets/components/frame/widget-boundary';
 import { WidgetMenu } from '@/features/widgets/components/menus/widget-menu';
+import { editOnDoubleClick } from '@/features/widgets/editor/edit-on-double-click';
 import { editorPath } from '@/features/widgets/editor/route';
 import { isButton } from '@/features/widgets/registry/registry';
 import { VIEWS } from '@/features/widgets/registry/views';
 import type { WidgetItem } from '@/features/widgets/settings';
-
-const HAS_OWN_CLICK =
-  'a, button, input, textarea, select, label, [role="button"]:not([aria-haspopup="menu"]), [contenteditable]';
 
 const seen = new Set<string>();
 
@@ -51,21 +49,6 @@ export function WidgetFrame({ item, editing, stacked, children }: Props) {
   const layer = type === 'settingsButton' ? 'z-11' : type === 'embed' ? embedLayer : 'z-1';
 
   const edit = () => navigate(editorPath(id));
-
-  const editOnDoubleClick = (event: MouseEvent<HTMLElement>) => {
-    const { target, currentTarget } = event;
-
-    if (!(target instanceof Element) || !currentTarget.contains(target)) {
-      return;
-    }
-
-    event.stopPropagation();
-
-    if (!target.closest(HAS_OWN_CLICK)) {
-      getSelection()?.removeAllRanges();
-      edit();
-    }
-  };
 
   useEffect(() => {
     seen.add(id);
@@ -103,7 +86,7 @@ export function WidgetFrame({ item, editing, stacked, children }: Props) {
             position && width === null && 'w-max',
             editing ? 'empty:h-12 empty:w-40' : 'empty:hidden',
           )}
-          onDoubleClick={editOnDoubleClick}
+          onDoubleClick={(event) => editOnDoubleClick(event, id)}
           onContextMenuCapture={(event) => {
             if (keepsBrowserMenu(event.target)) {
               event.stopPropagation();

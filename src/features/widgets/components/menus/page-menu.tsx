@@ -1,4 +1,7 @@
 import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  ImagesIcon,
   KeyboardIcon,
   LayoutDashboardIcon,
   PauseIcon,
@@ -8,7 +11,7 @@ import {
   Undo2Icon,
 } from 'lucide-react';
 import { ContextMenu } from 'radix-ui';
-import type { ReactElement } from 'react';
+import { useRef, type MouseEvent, type ReactElement } from 'react';
 import { navigate } from 'wouter/use-hash-location';
 import { useStore } from 'zustand';
 
@@ -17,8 +20,10 @@ import { settingsStore, useSetting } from '@/lib/settings';
 import { toast } from '@/lib/toast';
 import { setKeybindHelp, setSetupDialog, setVideoPaused } from '@/lib/ui';
 
+import { showNext, showPrevious } from '@/features/background/api/shown/photo-steps';
+import { useHasPrevious } from '@/features/background/hooks/use-has-previous';
 import { useVideoPaused } from '@/features/background/hooks/use-video-paused';
-import { shownBackground } from '@/features/background/state';
+import { backgroundState, shownBackground } from '@/features/background/state';
 import { KeyHint } from '@/features/keybinds/key-hint';
 import { shiftForBrowserMenu } from '@/features/widgets/api/browser-menu';
 import { findWidget } from '@/features/widgets/api/items/read';
@@ -30,6 +35,7 @@ import {
 } from '@/features/widgets/components/menus/menu-classes';
 import { MenuTrail } from '@/features/widgets/components/menus/menu-trail';
 import { pointOut } from '@/features/widgets/components/menus/point-out';
+import { editOnDoubleClick } from '@/features/widgets/editor/edit-on-double-click';
 import { findSpace } from '@/features/widgets/editor/moving/push';
 import { editorPath, useEditorRoute } from '@/features/widgets/editor/route';
 import { widgetUndo } from '@/features/widgets/editor/undo/undo';
@@ -38,6 +44,7 @@ import { WIDGETS, type WidgetType } from '@/features/widgets/registry/registry';
 import type { WidgetChoice } from '@/features/widgets/registry/widget-types';
 
 const SHOWN_FOR = 6000;
+const LONGEST_DOUBLE_CLICK = 1000;
 
 const startsEmpty = (id: string, type: WidgetType) => {
   const settings = findWidget(id)?.settings ?? settingsStore.getState()[type];
@@ -52,10 +59,15 @@ export function PageMenu({ onAdd, children }: Props) {
   const { add } = useWidgetActions();
   const keybinds = useSetting('keybinds.enabled');
   const background = useSetting('background.enabled');
+  const source = useSetting('background.type');
+  const favourite = useStore(backgroundState, (state) => state.favourite);
+  const previous = useHasPrevious();
   const video = useStore(shownBackground, ({ data }) => Boolean(data?.video));
   const paused = useVideoPaused();
   const { open: editing } = useEditorRoute();
   const canUndo = useStore(widgetUndo.steps, ({ recent }) => recent > 0);
+
+  const firstClick = useRef(-Infinity);
 
   const addToPage = (choice: WidgetChoice) => {
     const id = widgetUndo.run(() => add(choice));
@@ -81,11 +93,24 @@ export function PageMenu({ onAdd, children }: Props) {
     }
   };
 
+  const changeable = background && source !== 'colour' && favourite === null && !children;
   const pausable = background && video && !children;
   const pauseLabel = t(paused ? 'background.widget.menu.play' : 'background.widget.menu.pause');
 
   const togglePaused = () => setVideoPaused(!paused);
   const openSettings = () => navigate('/settings');
+
+  const rememberFirstClick = ({ detail, timeStamp }: MouseEvent) => {
+    if (detail === 1) {
+      firstClick.current = timeStamp;
+    }
+  };
+
+  const editPage = (event: MouseEvent<HTMLElement>) => {
+    if (event.timeStamp - firstClick.current < LONGEST_DOUBLE_CLICK) {
+      editOnDoubleClick(event);
+    }
+  };
 
   return (
     <ContextMenu.Root modal={false}>
@@ -97,6 +122,8 @@ export function PageMenu({ onAdd, children }: Props) {
         <ContextMenu.Trigger
           data-page
           className="absolute inset-0"
+          onClick={rememberFirstClick}
+          onDoubleClick={editPage}
           onContextMenuCapture={shiftForBrowserMenu}
         />
       )}
@@ -104,6 +131,27 @@ export function PageMenu({ onAdd, children }: Props) {
       <ContextMenu.Portal>
         <ContextMenu.Content className={menuContent}>
           <MenuTrail />
+
+          {changeable && (
+            <>
+              {previous && (
+                <ContextMenu.Item className={menuEntry} onSelect={() => void showPrevious()}>
+                  <ChevronLeftIcon />
+                  {t('background.widget.menu.previous')}
+                  <KeyHint action="previousBackground" />
+                </ContextMenu.Item>
+              )}
+
+              <ContextMenu.Item className={menuEntry} onSelect={() => void showNext()}>
+                {previous ? <ChevronRightIcon /> : <ImagesIcon />}
+                {t('background.widget.menu.next')}
+                <KeyHint action="newBackground" />
+              </ContextMenu.Item>
+
+              <ContextMenu.Separator className={menuSeparator} />
+            </>
+          )}
+
           <AddMenu onAdd={addToPage} />
 
           {!children && (

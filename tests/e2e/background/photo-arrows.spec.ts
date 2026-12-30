@@ -71,4 +71,14 @@ test('arrows go back to the last photo and forward again', async ({ page }) => {
   await expect.poll(shown).toBe(second);
   await page.keyboard.press('Shift+B');
   await expect.poll(shown).toBe(first);
+
+  const chooseFromMenu = async (name: string) => {
+    await page.locator('[data-page]').click({ button: 'right', position: { x: 300, y: 200 } });
+    await page.getByRole('menuitem', { name }).click();
+  };
+
+  await chooseFromMenu('Next photo');
+  await expect.poll(shown).toBe(second);
+  await chooseFromMenu('Previous photo');
+  await expect.poll(shown).toBe(first);
 });

@@ -1,6 +1,6 @@
 import { IconButton } from '@mue/ui/button';
 import { cn } from 'cn';
-import { CopyPlusIcon, EllipsisIcon, Share2Icon, Trash2Icon } from 'lucide-react';
+import { CopyPlusIcon, EllipsisIcon, SettingsIcon, Share2Icon, Trash2Icon } from 'lucide-react';
 import { DropdownMenu } from 'radix-ui';
 import type { MouseEvent } from 'react';
 
@@ -13,11 +13,16 @@ import {
 } from '@/features/widgets/components/menus/menu-classes';
 import { MenuTrail } from '@/features/widgets/components/menus/menu-trail';
 
-type Props = { onDuplicate: () => void; onShare?: () => void; onDelete: () => void };
+type Props = {
+  onDuplicate: () => void;
+  onShare?: () => void;
+  onSettings?: () => void;
+  onDelete: () => void;
+};
 
 const keepFocusInMenu = (event: MouseEvent) => event.preventDefault();
 
-export function PanelMenu({ onDuplicate, onShare, onDelete }: Props) {
+export function PanelMenu({ onDuplicate, onShare, onSettings, onDelete }: Props) {
   const t = useT();
   const label = t('widgets.editor.more');
 
@@ -41,6 +46,13 @@ export function PanelMenu({ onDuplicate, onShare, onDelete }: Props) {
             <DropdownMenu.Item className={menuEntry} onSelect={onShare}>
               <Share2Icon />
               {t('setups.share.widget')}
+            </DropdownMenu.Item>
+          )}
+
+          {onSettings && (
+            <DropdownMenu.Item className={menuEntry} onSelect={onSettings}>
+              <SettingsIcon />
+              {t('widgets.editor.more_settings')}
             </DropdownMenu.Item>
           )}
 
