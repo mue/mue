@@ -4,8 +4,8 @@
     "critical_error": {
       "copied": "Kopyalandı",
       "copy": "Ayrıntıları kopyala",
-      "leave_setup": "Bu ön ayardan önceki hâline dön",
-      "message": "Yeniden yüklemek genellikle sorunu çözer ve hiçbir şeyi silmez.",
+      "leave_setup": "Özel ön ayarı kaldır",
+      "message": "Sayfayı yeniden yüklemeyi deneyin. Sorun çözülmezse ekibe bir rapor gönderin, biz ilgilenelim.",
       "reload": "Yeniden yükle",
       "report": "Hata raporu gönder",
       "report_failed": "Rapor gönderilemedi. Bağlantınızı kontrol edin veya ayrıntıları kopyalayıp bizimle paylaşın.",
@@ -120,12 +120,12 @@
           "time": "Günün saati"
         },
         "slots": {
-          "afternoon": "Öğleden sonra, 12.00'den itibaren",
+          "afternoon": "Öğleden sonra (12.00-18.00)",
           "dark": "Koyu",
-          "evening": "Akşam, 18.00'den itibaren",
+          "evening": "Akşam (18.00-22.00)",
           "light": "Açık",
-          "morning": "Sabah, 05.00'ten itibaren",
-          "night": "Gece, 22.00'den itibaren"
+          "morning": "Sabah (05.00-12.00)",
+          "night": "Gece (22.00-05.00)"
         },
         "title": "Fotoğraf seçme ölçütü"
       },
@@ -263,6 +263,10 @@
       "no_images": {
         "button": "Görsel ekle",
         "title": "Özel görsel yok"
+      },
+      "no_packs": {
+        "title": "Fotoğraf paketi yok",
+        "title_with_quotes": "Fotoğraf veya alıntı paketi yok"
       },
       "source": "Kaynak",
       "views": "Görüntülenme"
@@ -534,7 +538,7 @@
         "afternoon": "Öğleden sonra",
         "evening": "Akşam",
         "morning": "Sabah",
-        "night": "Gece, 22.00 ile 05.00 arası",
+        "night": "Gece (22.00-05.00)",
         "title": "Kendi karşılama mesajlarınız"
       },
       "name": "Karşılama için isim",
@@ -564,7 +568,7 @@
         "row": "Yatay",
         "title": "Yön"
       },
-      "title": "Grup"
+      "title": "Araç Grubu"
     },
     "widget": {
       "empty": "Araçları buraya bırakın"
@@ -582,6 +586,144 @@
       "widgets": "Araçlar"
     },
     "create": "Eklenti oluştur",
+    "discover": {
+      "authors": {
+        "description_one": "Market'teki {count} yazara göz atın.",
+        "description_other": "Market'teki {count} yazara göz atın.",
+        "note": "Öğeler yazar adına göre eşleştirilir. Bu yüzden aynı adı taşıyan başka birinin öğeleri de burada görünebilir.",
+        "title": "Tüm yazarlar"
+      },
+      "card": {
+        "add": "Eklentilerim bölümüne ekle",
+        "add_named": "Ekle: {name}",
+        "added": "Eklentilerim bölümünde",
+        "save": "Sonrası için kaydet",
+        "save_named": "Sonrası için kaydet: {name}",
+        "unsave": "Kaydedilenlerden çıkar"
+      },
+      "collections": {
+        "announcement": "Duyuruyu oku",
+        "description_one": "Market'teki {count} koleksiyona göz atın.",
+        "description_other": "Market'teki {count} koleksiyona göz atın.",
+        "empty": "Henüz bir şey yok",
+        "empty_description": "Daha sonra yeniden bakın veya diğer koleksiyonlara göz atın.",
+        "featured": "Öne çıkan koleksiyonlar",
+        "see_all": "Tümünü gör",
+        "title": "Tüm koleksiyonlar",
+        "updated": "Son güncelleme"
+      },
+      "counts": {
+        "items_one": "{count} öğe",
+        "items_other": "{count} öğe",
+        "photos_one": "{count} fotoğraf",
+        "photos_other": "{count} fotoğraf",
+        "quotes_one": "{count} alıntı",
+        "quotes_other": "{count} alıntı",
+        "themes_one": "{count} tema",
+        "themes_other": "{count} tema"
+      },
+      "item": {
+        "add": "Mue'ye ekle",
+        "added": "Eklendi",
+        "after_setup": "Bunu Mue'nin kurulumunu tamamladıktan sonra ekleyebilirsiniz",
+        "carousel_view": "Kaydırmalı görünüm",
+        "contents": "İçindekiler",
+        "details": {
+          "average_length": "Ortalama karakter sayısı",
+          "created": "Oluşturulma tarihi",
+          "downloads": "İndirme",
+          "language": "Dil",
+          "locations": "Konumlar",
+          "photographers": "Fotoğrafçılar",
+          "photos": "Fotoğraflar",
+          "quote_authors": "Alıntı yazarları",
+          "quotes": "Alıntılar",
+          "title": "Ayrıntılar",
+          "updated": "Güncellenme tarihi",
+          "version": "Sürüm",
+          "views": "Görüntülenme"
+        },
+        "empty": "Henüz içerik yok",
+        "empty_description": "Bu öğede şu anda gösterilecek bir şey yok. Daha sonra yeniden bakın.",
+        "grid_view": "Izgara görünümü",
+        "needs_internet": "Bu paketi kullanmak için internet bağlantısı gerekir",
+        "needs_key": "API anahtarı gerekir",
+        "no_description": "Bu öğenin açıklaması yok.",
+        "photo_view": "Fotoğraf görünümü",
+        "preview_of": "Ön izleme: {name}",
+        "preview_setup": "Ön ayarı ön izle",
+        "preview_widget": "Aracı ön izle",
+        "related": "Bunları da beğenebilirsiniz",
+        "remove": "Kaldır",
+        "remove_named": "Eklendi. Mue'den kaldır",
+        "report": "Bildir",
+        "settings": "Ayarlar",
+        "setup_note": "Notlarınız, yapılacaklarınız, adınız ve konumunuz değişmez.",
+        "show_less": "Daha az göster",
+        "show_more": "{count} tane daha göster",
+        "sites": {
+          "both": "Veriler ve görseller",
+          "data": "Veriler",
+          "none": "Yok. İnternet olmadan çalışır.",
+          "note_one": "Aracı eklediğinizde bu site IP adresinizi ve seçtiğiniz seçenekleri görebilir.",
+          "note_other": "Aracı eklediğinizde bu siteler IP adresinizi ve seçtiğiniz seçenekleri görebilir.",
+          "pictures": "Görseller",
+          "title": "Bağlandığı siteler"
+        },
+        "widget_note": "Ekledikten sonra her şeyi değiştirebilirsiniz."
+      },
+      "pages": {
+        "next": "Sonraki sayfa",
+        "previous": "Önceki sayfa",
+        "title": "Sayfalar"
+      },
+      "search": {
+        "clear": "Aramayı temizle",
+        "clear_filters": "Filtreleri temizle",
+        "label": "Market'te arayın",
+        "no_matches": "“{query}” ile eşleşen bir şey yok. Başka bir ad veya yazar deneyin.",
+        "none": "Bu filtrelerle eşleşen bir şey yok.",
+        "nothing_found": "Sonuç bulunamadı",
+        "nothing_saved": "Bir öğeyi burada saklamak için üzerindeki yer imi simgesine basın.",
+        "stop_filtering": "Filtreyi kaldır: {name}"
+      },
+      "share": {
+        "copied": "Kopyalandı",
+        "copy": "Kopyala",
+        "description": "Sosyal medyada paylaşın veya bağlantıyı kopyalayın.",
+        "social": "Sosyal medyada paylaş",
+        "title": "Bu öğeyi paylaş",
+        "tooltip": "Paylaş"
+      },
+      "show": {
+        "options": {
+          "all": "Tümü",
+          "saved": "Kaydedilenler"
+        },
+        "title": "Göster"
+      },
+      "sort": {
+        "options": {
+          "hidden_gems": "Keşfedilmeyi bekleyenler",
+          "most_downloaded": "En çok indirilenler",
+          "most_viewed": "En çok görüntülenenler",
+          "recommended": "Önerilenler",
+          "trending": "Gündemdekiler"
+        }
+      },
+      "themes": {
+        "dark": "Koyu",
+        "failed": "Temalar yüklenemedi.",
+        "in_use": "Kullanılıyor",
+        "light": "Açık",
+        "no_matches": "“{query}” ile eşleşen bir şey yok.",
+        "nothing_saved": "Bir temayı burada saklamak için üzerindeki yer imi simgesine basın.",
+        "search": "Tema arayın",
+        "type": "Tema",
+        "use": "Bu temayı kullan",
+        "use_named": "Kullan: {name}"
+      }
+    },
     "library": {
       "add": "Ekle",
       "added": "Eklenenler",
@@ -629,6 +771,33 @@
         "title_one": "İncelenecek {count} güncelleme var",
         "title_other": "İncelenecek {count} güncelleme var"
       }
+    },
+    "names": {
+      "air_quality": "Hava Kalitesi ve UV",
+      "cat_fact": "Kediler Hakkında Bilgi",
+      "crypto_price": "Kripto Para Fiyatı",
+      "daily_checklist": "Günlük Kontrol Listesi",
+      "daily_focus": "Günlük Odak",
+      "days_until_christmas": "Noel'e Kalan Süre",
+      "developer_links": "Geliştirici Bağlantıları",
+      "dog_photo": "Köpek Fotoğrafı",
+      "exchange_rate": "Döviz Kuru",
+      "family_clock": "Aile Saatleri",
+      "github_contributions": "GitHub Katkıları",
+      "github_project": "GitHub Projesi",
+      "habit_tracker": "Alışkanlık Takibi",
+      "latest_earthquakes": "Son Depremler",
+      "london_tube_status": "Londra Metrosunun Durumu",
+      "next_bank_holiday": "Sıradaki Resmî Tatil",
+      "next_f1_race": "Sıradaki F1 Yarışı",
+      "npm_downloads": "npm İndirmeleri",
+      "on_this_day": "Tarihte Bugün",
+      "space_station": "Uzay İstasyonunun Konumu",
+      "study_corner": "Çalışma Köşesi",
+      "sunrise_and_sunset": "Gün Doğumu ve Gün Batımı",
+      "tech_news": "Teknoloji Haberleri",
+      "water_counter": "Su Takibi",
+      "year_progress": "Yıl İlerlemesi"
     },
     "offline": {
       "description": "İnternete bağlanın veya çevrimdışı modu kapatın.",
@@ -710,6 +879,8 @@
         "source": "Yerel haberler"
       },
       "sources": {
+        "name": "{site} için isim",
+        "suggested": "Önerilenler",
         "title": "Kaynaklar"
       },
       "title": "Haberler"
@@ -744,7 +915,7 @@
   },
   "photo_arrows": {
     "settings": {
-      "about": "Az önce gördüğünüz bir fotoğrafa dönün",
+      "about": "Son fotoğraflara göz atın",
       "title": "Fotoğraf Okları"
     }
   },
@@ -969,6 +1140,9 @@
         "warning": "Yazar hakkındaki bilgiler Wikipedia ve Wikidata'dan alınır ve yanlış olabilir.",
         "wikipedia": "Wikipedia"
       },
+      "no_packs": {
+        "title": "Alıntı paketi yok"
+      },
       "share": "Paylaş",
       "unfavourite": "Favorilerden çıkar"
     }
@@ -1064,6 +1238,7 @@
     },
     "advanced": {
       "custom_css": {
+        "keys": "Tab tuşu girinti ekler. Sonraki öğeye geçmek için önce Escape, sonra Tab tuşuna basın.",
         "parts": "Seçiciler",
         "title": "Özel CSS"
       },
@@ -1121,6 +1296,7 @@
           "halloween": "Cadılar Bayramı",
           "light": "Açık",
           "mue": "Mue",
+          "none": "Yok",
           "original": "Orijinal",
           "rainbow": "Gökkuşağı",
           "winter": "Kış"
@@ -1212,11 +1388,14 @@
         "suggested": "Önerilen renkler"
       },
       "edit_value": "{title} değerini düzenle",
+      "hour": "Saat",
+      "minute": "Dakika",
       "next_month": "Sonraki ay",
       "previous_month": "Önceki ay",
       "reset": "{setting} ayarını sıfırla",
       "select_date": "Tarih seç",
-      "select_options": "Seçenekleri belirleyin..."
+      "select_options": "Seçenekleri belirleyin...",
+      "select_time": "Saat seç"
     },
     "groups": {
       "general": "Genel"
@@ -1347,7 +1526,7 @@
       "title_unnamed": "Bu ön ayar kullanılsın mı?",
       "used": "“{name}” artık kullanılıyor",
       "used_unnamed": "Bu ön ayar artık kullanılıyor",
-      "went_back": "Sayfanız eski hâline döndü"
+      "went_back": "Ön ayar kaldırıldı"
     }
   },
   "share": {
@@ -1371,10 +1550,6 @@
   },
   "stats": {
     "achievements": {
-      "727": {
-        "description": "727 sekme açın",
-        "name": "Görünce Anlarsınız"
-      },
       "1337": {
         "description": "1337 sekme açın",
         "name": "MU3T4B"
@@ -1382,6 +1557,10 @@
       "21addons": {
         "description": "21 eklenti kurun",
         "name": "21 eklenti mi yüklenmiş? Ne?"
+      },
+      "727": {
+        "description": "727 sekme açın",
+        "name": "Görünce Anlarsınız"
       },
       "808s": {
         "description": "808 sekme açın",
@@ -1457,8 +1636,8 @@
         }
       },
       "recording": {
-        "description": "İstatistikler bu cihazda kalır",
-        "title": "İstatistik tut"
+        "description": "Yalnızca bu cihaza kaydedilir",
+        "title": "İstatistiklerimi kaydet"
       },
       "title": "İstatistikler"
     }
@@ -1545,6 +1724,7 @@
     "background_pinned": "Yeni bir arka plan görmek için bunu favorilerden çıkarın",
     "background_unfavourited": "Arka plan favorilerden çıkarıldı",
     "clipboard_blocked": "Mue panonuzu okuyamıyor. Tarayıcınızın izinlerini kontrol edin.",
+    "discover_more": "Daha fazlasını keşfet",
     "error": "Bir sorun oluştu",
     "hidden": "{name} gizlendi",
     "images_failed": "Eklenemedi: {names}",
@@ -1690,22 +1870,27 @@
     "privacy": {
       "policy_link": "Gizlilik Politikası"
     },
+    "sync": {
+      "description": "Ayarlarınız, notlarınız ve bağlantılarınız oturum açtığınız her tarayıcıda aynı kalır. Bunu istediğiniz zaman ayarların Genel bölümünden değiştirebilirsiniz.",
+      "found": "Başka bir cihazınıza ait ayarlar bulundu. Bunlar buradaki seçimlerinizin yerini alacak.",
+      "title": "Mue'yi cihazlarınız arasında eşitleyin"
+    },
     "tour": {
       "buttons": {
         "description": "Her birini diğer araçlar gibi taşıyın veya silin. Ayarlar hâlâ burada.",
         "title": "Gezinme çubuğu artık butonlardan oluşuyor"
       },
       "page": {
-        "description": "Araç eklemek için sayfaya, bir aracı düzenlemek, kopyalamak veya silmek için araca sağ tıklayın.",
+        "description": "Boş alana sağ tıklayarak araç ekleyebilir, bir araca sağ tıklayarak onu düzenleyebilir, kopyalayabilir veya silebilirsiniz.",
         "title": "Herhangi bir yere sağ tıklayın"
       },
       "photo": {
-        "description": "Nerede çekildiğini görün veya saklamak için yıldıza basın. Fotoğrafların daha seyrek değişmesi için ayarlarda Arka Plan bölümünü açın.",
+        "description": "Fotoğrafın nerede çekildiği burada görünür. Arka planınız olarak saklamak için yıldıza basın. Fotoğrafların daha seyrek değişmesi için ayarlarda Arka Plan bölümünü açın.",
         "title": "Fotoğraf hakkında"
       },
       "progress": "{step}/{total}",
       "settings": {
-        "description": "Her şeyi buradan değiştirebilir, daha fazla araç, fotoğraf ve tema ekleyebilirsiniz.",
+        "description": "Sayfayı değiştirmek veya daha fazla araç, fotoğraf ve tema eklemek için buraya tıklayın.",
         "title": "Ayarlar ve daha fazlası"
       },
       "shortcuts": "Klavye kısayollarını görmek için {key} tuşuna basın.",
@@ -1714,7 +1899,7 @@
         "title": "Mue 8'e hoş geldiniz"
       },
       "widget": {
-        "description": "Saat, alıntı ve arama kutusu birer araçtır. Değiştirmek için araca çift tıklayın veya üzerindeki küçük tutamaçtan sürükleyin.",
+        "description": "Değiştirmek için araca çift tıklayın veya üzerindeki küçük tutamaçtan sürükleyin.",
         "title": "Buradaki her şey bir araç"
       }
     }
