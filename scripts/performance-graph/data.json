@@ -1,6 +1,6 @@
 {
   "version": "8.0.2",
-  "footnote": "Lower is better. Medians on headless Chromium (Linux, 1920×1080, live network, fresh profiles, default settings). Memory is the private memory of Mue’s extension process, one tab measured after 15 seconds. Work is the time the page’s main thread is busy. Size is the unpacked Chrome extension. Memory and work for 7.6.0 were measured in an earlier session, so compare them loosely.",
+  "footnote": "Lower is better. Medians on headless Chromium (Linux, 1920×1080, live network, fresh profiles, default settings). Memory is the private memory of Mue’s extension process, one tab measured after 15 seconds. Work is the time the page’s main thread is busy. Size is the unpacked Chrome extension.",
   "groups": [
     {
       "name": "Speed, compared with 7.6.0",
@@ -11,21 +11,21 @@
           "title": "First thing on screen",
           "unit": "s",
           "kind": "time",
-          "before": 0.4,
+          "before": 0.37,
           "after": 0.19
         },
         {
           "title": "Clock starts to appear",
           "unit": "s",
           "kind": "time",
-          "before": 0.37,
+          "before": 0.34,
           "after": 0.27
         },
         {
           "title": "Clock and quote fully shown",
           "unit": "s",
           "kind": "time",
-          "before": 1.11,
+          "before": 1.07,
           "after": 0.54
         }
       ]
@@ -39,7 +39,7 @@
           "title": "Memory, five tabs open",
           "unit": "MB",
           "kind": "amount",
-          "former": 69,
+          "former": 67,
           "before": 192,
           "after": 76
         },
@@ -47,7 +47,7 @@
           "title": "Memory, one tab open",
           "unit": "MB",
           "kind": "amount",
-          "former": 57,
+          "former": 59,
           "before": 141,
           "after": 82,
           "scale": 192
@@ -56,7 +56,7 @@
           "title": "Work done per new tab",
           "unit": "ms",
           "kind": "amount",
-          "former": 156,
+          "former": 174,
           "before": 893,
           "after": 276
         },
