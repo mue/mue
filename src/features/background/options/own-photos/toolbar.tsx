@@ -1,12 +1,12 @@
 import { IconButton } from '@mue/ui/button';
 import { cn } from 'cn';
 import { Trash2Icon, XIcon } from 'lucide-react';
-import { toast } from 'sonner';
 
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Button } from '@/components/ui/button';
 import { Hint } from '@/components/ui/hint';
 import { useT } from '@/lib/i18n';
+import { toast } from '@/lib/toast';
 import { formatBytes } from '@/utils/format/format-bytes';
 
 const NEARLY_FULL = 0.8;

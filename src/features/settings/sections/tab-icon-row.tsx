@@ -1,7 +1,6 @@
 import { cn } from 'cn';
 import { BanIcon, ImageIcon, ImageUpIcon } from 'lucide-react';
 import { useRef, type ChangeEvent } from 'react';
-import { toast } from 'sonner';
 
 import mue from '@/assets/icon.png';
 import { field } from '@/components/classes';
@@ -10,6 +9,7 @@ import { Row } from '@/components/settings/row';
 import { Button } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
 import { setSetting, useSetting } from '@/lib/settings';
+import { toast } from '@/lib/toast';
 
 import { shrinkIcon } from '@/features/settings/api/tab-icon/shrink-icon';
 import {

@@ -1,6 +1,5 @@
 import { TabPanel } from '@mue/ui/tabs';
 import { CompassIcon, PackageOpenIcon } from 'lucide-react';
-import { toast } from 'sonner';
 import { navigate } from 'wouter/use-hash-location';
 import { useStore } from 'zustand';
 
@@ -12,6 +11,7 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { PageTabs } from '@/components/ui/page-tabs';
 import { appState } from '@/lib/app-state';
 import { useT } from '@/lib/i18n';
+import { toast } from '@/lib/toast';
 
 import { uninstallWithUndo } from '@/features/marketplace/api/install/uninstall';
 import { Items } from '@/features/marketplace/components/items/items';

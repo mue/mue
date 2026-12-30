@@ -117,7 +117,7 @@ export function InfoPopover({ id, quote, loading }: Props) {
         className="glass z-50 box-border max-h-(--radix-popover-content-available-height) w-[320px] max-w-[calc(100vw-16px)] overflow-y-auto p-4 text-[13px] outline-hidden duration-200 ease-out data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:data-[side=bottom]:slide-in-from-top-1 data-[state=open]:data-[side=top]:slide-in-from-bottom-1 motion-reduce:animate-none"
       >
         <div className="flex min-h-14 items-center gap-3">
-          {showImage && <AuthorImage quote={quote} className="size-14" />}
+          {showImage && <AuthorImage quote={quote} size={56} className="size-14" />}
 
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
             <Tooltip label={author}>

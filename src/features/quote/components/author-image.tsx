@@ -6,16 +6,20 @@ import { SmoothImage } from '@/components/ui/smooth-image';
 
 import { PackTile } from '@/features/marketplace/components/packs/pack-icon';
 import { findPack, useLibrary } from '@/features/marketplace/library';
+import { PORTRAIT_SIZE, portraitUrl } from '@/features/quote/api/portrait-url';
 import type { QuoteData } from '@/features/quote/api/quote-loader';
 
 const layer = 'absolute inset-0 size-full';
 
-export function AuthorImage({ quote, className }: { quote: QuoteData; className?: string }) {
+type Props = { quote: QuoteData; size?: number; className?: string };
+
+export function AuthorImage({ quote, size = PORTRAIT_SIZE, className }: Props) {
   const { authorimg, authorimglicense, fallbackauthorimg, needsAuthorData, packId } = quote;
   const pack = useLibrary((library) => (packId ? findPack(packId, library) : undefined));
 
   const packIcon = Boolean(fallbackauthorimg && pack && !needsAuthorData);
-  const portrait = authorimg && authorimg !== fallbackauthorimg ? authorimg : null;
+  const portrait =
+    authorimg && authorimg !== fallbackauthorimg ? portraitUrl(authorimg, size) : null;
 
   const image = (
     <div

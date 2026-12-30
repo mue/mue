@@ -1,7 +1,6 @@
-import { toast } from 'sonner';
-
 import { useT } from '@/lib/i18n';
 import { useSetting, useSettingActions, useWidgetScope } from '@/lib/settings';
+import { toast } from '@/lib/toast';
 import { undoToast } from '@/lib/undo-toast';
 import { saveFile } from '@/utils/files/save-file';
 

@@ -1,8 +1,8 @@
 import { useRef } from 'react';
-import { toast } from 'sonner';
 import { navigate } from 'wouter/use-hash-location';
 
 import { useT } from '@/lib/i18n';
+import { toast } from '@/lib/toast';
 
 import { fetchMarketplaceItem } from '@/features/marketplace/api/item';
 import { useMarketplaceInstall } from '@/features/marketplace/hooks/use-marketplace-install';

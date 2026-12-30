@@ -1,6 +1,5 @@
 import { DownloadIcon, RotateCcwIcon } from 'lucide-react';
 import { useState } from 'react';
-import { toast } from 'sonner';
 import { useStore } from 'zustand';
 
 import { ConfirmModal } from '@/components/modals/confirm-modal';
@@ -10,6 +9,7 @@ import { SwitchRow } from '@/components/settings/row';
 import { Button } from '@/components/ui/button';
 import { Modal } from '@/components/ui/modal';
 import { useT } from '@/lib/i18n';
+import { toast } from '@/lib/toast';
 import { saveFile } from '@/utils/files/save-file';
 
 import { clearEventLog } from '@/features/stats/api/history';

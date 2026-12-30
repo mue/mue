@@ -1,7 +1,6 @@
-import { toast } from 'sonner';
-
 import { t } from '@/lib/i18n';
 import { getSetting } from '@/lib/settings';
+import { toast } from '@/lib/toast';
 import { requestNewBackground } from '@/lib/ui';
 
 import { getBackground } from '@/features/background/api/own-photos/custom-background-db';

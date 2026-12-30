@@ -1,13 +1,15 @@
 import { Direction } from 'radix-ui';
-import { useEffect, useLayoutEffect } from 'react';
+import { Suspense, useEffect, useLayoutEffect } from 'react';
+import { useStore } from 'zustand';
 
 import { getAppState } from '@/lib/app-state';
 import { startFrameNavigation } from '@/lib/frame-navigation';
 import { useDirection } from '@/lib/i18n';
+import { lazyPage } from '@/lib/loading/lazy-page';
 import { settingsStore, useSetting } from '@/lib/settings';
+import { uiStore } from '@/lib/ui';
 
 import { Modals } from '@/app/modals';
-import { Toaster } from '@/app/toaster';
 import { leaveFirstPaint } from '@/features/background/api/first-paint/first-paint';
 import { keepNextTabReady } from '@/features/background/api/first-paint/next-tab';
 import Background from '@/features/background/background';
@@ -68,9 +70,12 @@ function useAppSetup() {
   }, []);
 }
 
+const Toaster = lazyPage(() => import('@/app/toaster').then((m) => m.Toaster));
+
 export function App() {
   const direction = useDirection();
   const showBackground = useSetting('background.enabled');
+  const toaster = useStore(uiStore, (state) => state.toaster);
 
   useAppSetup();
 
@@ -83,7 +88,11 @@ export function App() {
     <Direction.Provider dir={direction}>
       {showBackground && <Background />}
 
-      <Toaster />
+      {toaster && (
+        <Suspense fallback={null}>
+          <Toaster />
+        </Suspense>
+      )}
 
       <div id="center">
         <Widgets />

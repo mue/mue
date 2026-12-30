@@ -1,7 +1,6 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { CheckIcon, LocateFixedIcon, MapPinIcon } from 'lucide-react';
 import { useState } from 'react';
-import { toast } from 'sonner';
 import { useDebounce } from 'use-debounce';
 
 import { Combobox, ComboboxOption } from '@/components/settings/controls/combobox';
@@ -10,6 +9,7 @@ import { API_URL } from '@/config/constants';
 import { useT } from '@/lib/i18n';
 import { fetchJSON } from '@/lib/query';
 import { useSetting, useSettingActions } from '@/lib/settings';
+import { toast } from '@/lib/toast';
 
 type Place = {
   name: string;

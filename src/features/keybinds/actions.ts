@@ -1,9 +1,9 @@
-import { toast } from 'sonner';
 import { navigate } from 'wouter/use-hash-location';
 
 import { t } from '@/lib/i18n';
 import { queryClient } from '@/lib/query';
 import { getSetting, settingsStore } from '@/lib/settings';
+import { toast } from '@/lib/toast';
 import { requestNewQuote, setKeybindHelp, setMaximised, setPhotoOpen, uiStore } from '@/lib/ui';
 
 import { toggleFavourite } from '@/features/background/api/shown/favourite';

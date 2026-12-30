@@ -1,10 +1,12 @@
 import { buttonStyles, iconButtonStyles } from '@mue/ui/button';
 import { cn } from 'cn';
 import { CircleAlertIcon, CircleCheckIcon, InfoIcon, TriangleAlertIcon, XIcon } from 'lucide-react';
-import { Toaster as Sonner } from 'sonner';
+import { useEffect } from 'react';
+import { Toaster as Sonner, toast } from 'sonner';
 
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
+import { toasterReady } from '@/lib/toast';
 
 const icons = {
   success: <CircleCheckIcon className="text-success" />,
@@ -17,6 +19,8 @@ const icons = {
 export function Toaster() {
   const t = useT();
   const duration = useSetting('app.toastDuration');
+
+  useEffect(() => toasterReady(toast), []);
 
   return (
     <Sonner

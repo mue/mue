@@ -1,5 +1,7 @@
 import { Blob as NodeBlob, File as NodeFile } from 'node:buffer';
 
+import { vi } from 'vitest';
+
 class NodeFileReader {
   result: string | null = null;
   error: unknown = null;
@@ -21,3 +23,5 @@ class NodeFileReader {
 }
 
 Object.assign(globalThis, { Blob: NodeBlob, File: NodeFile, FileReader: NodeFileReader });
+
+vi.mock('@/features/background/api/packs/avif', () => ({ supportsAvif: async () => true }));

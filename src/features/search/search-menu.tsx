@@ -1,9 +1,9 @@
 import { ClipboardPasteIcon, SearchIcon } from 'lucide-react';
 import { ContextMenu } from 'radix-ui';
-import { toast } from 'sonner';
 
 import { useT } from '@/lib/i18n';
 import { useSetting, useWidgetScope } from '@/lib/settings';
+import { toast } from '@/lib/toast';
 
 import { search } from '@/features/search/api';
 import { postEvent } from '@/features/stats/api/stats';

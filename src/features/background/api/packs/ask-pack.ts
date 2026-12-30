@@ -1,3 +1,4 @@
+import { supportsAvif } from '@/features/background/api/packs/avif';
 import { fetchCustomPhotos } from '@/features/background/api/packs/custom-photo-api';
 import type { Photo } from '@/features/background/api/packs/photo';
 import { fetchMappedPhotos } from '@/features/background/api/packs/photo-map';
@@ -83,8 +84,11 @@ async function askMue(pack: MarketplaceItem, stored: PackSettings) {
     params.set('count', String(count));
   }
 
+  const format = (await supportsAvif()) ? 'image/avif' : 'image/webp';
+  const accept = `application/json, ${format}`;
+
   const ask = async () => {
-    const response = await fetch(`${pack.api_endpoint}?${params}`);
+    const response = await fetch(`${pack.api_endpoint}?${params}`, { headers: { accept } });
 
     if (!response.ok) {
       throw new Error(`API error: ${response.status}`);

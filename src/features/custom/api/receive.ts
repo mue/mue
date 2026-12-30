@@ -1,9 +1,9 @@
 import { checkWidgetItem } from '@mue/widget-kit/item';
 import { checkRecipe, sitesOf } from '@mue/widget-kit/recipe';
 import { readItems } from '@mue/widget-kit/setup';
-import { toast } from 'sonner';
 
 import { t } from '@/lib/i18n';
+import { toast } from '@/lib/toast';
 import { queueSetupDialog } from '@/lib/ui';
 
 import { recipeOf } from '@/features/custom/api/recipe';

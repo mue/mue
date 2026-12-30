@@ -6,6 +6,7 @@ import { useT } from '@/lib/i18n';
 import { settingsStore, useSetting } from '@/lib/settings';
 
 import { quoteFor } from '@/features/quote/api/links';
+import { PORTRAIT_SIZE } from '@/features/quote/api/portrait-url';
 import type { QuoteData } from '@/features/quote/api/quote-loader';
 import { AuthorImage } from '@/features/quote/components/author-image';
 import { widgetElement } from '@/features/widgets/editor/measure';
@@ -66,7 +67,7 @@ export function AuthorInfo({ quote, zoom = 100, open = false, onOpenChange, chil
         data-part="card"
         className="author-holder author glass box-border flex max-w-full items-center gap-1 p-1.5 [text-shadow:none] page-fade"
       >
-        {showImage && <AuthorImage quote={quote} />}
+        {showImage && <AuthorImage quote={quote} size={(PORTRAIT_SIZE * zoom) / 100} />}
 
         <Popover.Trigger asChild>
           <button

@@ -1,10 +1,10 @@
 import 'fake-indexeddb/auto';
-import { toast } from 'sonner';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getAppState } from '@/lib/app-state';
 import { getSetting, setSetting, settingsStore } from '@/lib/settings';
 import { resetStorage } from '@/lib/storage/persisted';
+import { toast } from '@/lib/toast';
 
 import {
   addBackground,
@@ -18,7 +18,7 @@ import { quoteState } from '@/features/quote/state';
 import { createBackup, uploadedImages } from '@/features/settings/api/files/export';
 import { importSettings } from '@/features/settings/api/files/import';
 
-vi.mock('sonner', () => ({ toast: vi.fn() }));
+vi.mock('@/lib/toast', () => ({ toast: vi.fn() }));
 
 vi.mock('@/features/marketplace/api/item', () => ({
   fetchMarketplaceItem: async (id: string) => ({

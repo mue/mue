@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { toast } from 'sonner';
 
 import { useT } from '@/lib/i18n';
+import { toast } from '@/lib/toast';
 import { requestNewBackground } from '@/lib/ui';
 import { undoToast } from '@/lib/undo-toast';
 

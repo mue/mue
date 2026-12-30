@@ -10,11 +10,11 @@ import {
   StarIcon,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { toast } from 'sonner';
 
 import { OPENSTREETMAP_URL } from '@/config/constants';
 import { useT } from '@/lib/i18n';
 import { setSetting } from '@/lib/settings';
+import { toast } from '@/lib/toast';
 
 import { download } from '@/features/background/api/shown/download';
 import { hideWithUndo, photoKey } from '@/features/background/api/shown/hidden-photos';

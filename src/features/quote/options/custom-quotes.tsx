@@ -1,12 +1,12 @@
 import { cn } from 'cn';
 import type { ClipboardEvent } from 'react';
-import { toast } from 'sonner';
 
 import { Group } from '@/components/settings/group';
 import { TextCell, TextRow } from '@/components/settings/text-rows';
 import { useRows } from '@/hooks/use-rows';
 import { useT } from '@/lib/i18n';
 import { getSetting, useSetting, useSettingActions, useWidgetScope } from '@/lib/settings';
+import { toast } from '@/lib/toast';
 
 import { editShownQuote } from '@/features/quote/api/quote-loader';
 import { splitQuotes } from '@/features/quote/api/split-quotes';

@@ -1,6 +1,5 @@
-import { toast } from 'sonner';
-
 import { t } from '@/lib/i18n';
+import { toast } from '@/lib/toast';
 
 import { quoteText } from '@/features/quote/api/quote-loader';
 import { quoteSlot, quoteState, setQuoteSlot } from '@/features/quote/state';

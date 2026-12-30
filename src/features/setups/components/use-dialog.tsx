@@ -1,7 +1,6 @@
 import type { Dropped, Setup, SetupWidget } from '@mue/widget-kit/setup';
 import { cn } from 'cn';
 import { useState } from 'react';
-import { toast } from 'sonner';
 import { navigate } from 'wouter/use-hash-location';
 
 import { modalFooter, smallModal } from '@/components/classes';
@@ -10,6 +9,7 @@ import { ModalHeader } from '@/components/ui/modal-header';
 import { Switch } from '@/components/ui/switch';
 import { useT } from '@/lib/i18n';
 import { settingsStore } from '@/lib/settings';
+import { toast } from '@/lib/toast';
 
 import { useNeededRecipes } from '@/features/custom/api/use-needed-recipes';
 import { packName } from '@/features/marketplace/library';

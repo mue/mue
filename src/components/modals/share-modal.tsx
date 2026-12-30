@@ -1,13 +1,13 @@
 import { CopyIcon, MailIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { siFacebook, siQq, siWechat, siX } from 'simple-icons';
-import { toast } from 'sonner';
 
 import { smallModal } from '@/components/classes';
 import { BrandIcon } from '@/components/ui/brand-icon';
 import { Button } from '@/components/ui/button';
 import { ModalHeader } from '@/components/ui/modal-header';
 import { useT } from '@/lib/i18n';
+import { toast } from '@/lib/toast';
 
 type Social = 'twitter' | 'facebook' | 'email' | 'wechat' | 'qq';
 type Target = { social: Social; icon: ReactNode; url: string };

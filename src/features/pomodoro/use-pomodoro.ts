@@ -1,10 +1,10 @@
 import { useEffect, useEffectEvent } from 'react';
-import { toast } from 'sonner';
 import { useStore } from 'zustand';
 
 import { useAlignedNow } from '@/hooks/use-zoned-now';
 import { useT } from '@/lib/i18n';
 import { useSetting, useWidgetScope } from '@/lib/settings';
+import { toast } from '@/lib/toast';
 
 import { chime } from '@/features/pomodoro/chime';
 import { pomodoroState, setTimer, timerOf, toggleTimer } from '@/features/pomodoro/state';

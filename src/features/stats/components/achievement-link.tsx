@@ -1,5 +1,4 @@
-import { toast } from 'sonner';
-
+import { toast } from '@/lib/toast';
 import { setAchievement } from '@/lib/ui';
 
 export function AchievementLink({ id, text }: { id: string; text: string }) {

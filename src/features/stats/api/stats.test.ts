@@ -3,7 +3,7 @@ import { fakeBrowser } from 'wxt/testing/fake-browser';
 
 const toast = vi.hoisted(() => ({ info: vi.fn(), getToasts: vi.fn(() => [] as unknown[]) }));
 
-vi.mock('sonner', () => ({ toast }));
+vi.mock('@/lib/toast', () => ({ toast }));
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 

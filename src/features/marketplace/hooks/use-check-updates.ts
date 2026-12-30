@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { toast } from 'sonner';
 
 import { useT } from '@/lib/i18n';
+import { toast } from '@/lib/toast';
 
 import { updatePacks } from '@/features/marketplace/api/updates/update-packs';
 

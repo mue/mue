@@ -1,5 +1,3 @@
-import { toast } from 'sonner';
-
 import { setAppState } from '@/lib/app-state';
 import { t } from '@/lib/i18n';
 import { settingsStore } from '@/lib/settings';
@@ -12,6 +10,7 @@ import {
 } from '@/lib/settings/upgrades/legacy/convert';
 import { withoutNavbar } from '@/lib/settings/upgrades/navbar';
 import { withQuoteInfo } from '@/lib/settings/upgrades/quote-info';
+import { toast } from '@/lib/toast';
 import { requestNewBackground, requestNewQuote, setPlacing } from '@/lib/ui';
 import { undoToast } from '@/lib/undo-toast';
 import { isDataUrl } from '@/utils/files/data-url';

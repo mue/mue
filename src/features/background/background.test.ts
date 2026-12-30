@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { setSetting } from '@/lib/settings';
 import { resetStorage } from '@/lib/storage/persisted';
+import { toasterReady } from '@/lib/toast';
 import { requestNewBackground, setVideoPaused, uiStore } from '@/lib/ui';
 
 import type { CustomBackground } from '@/features/background/api/own-photos/custom-background-db';
@@ -47,6 +48,8 @@ const change = async (action: () => void) => {
 };
 
 beforeEach(async () => {
+  toasterReady(toast);
+
   vi.useFakeTimers();
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
 

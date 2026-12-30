@@ -1,9 +1,9 @@
 import { createElement } from 'react';
-import { toast } from 'sonner';
 
 import { getAppState } from '@/lib/app-state';
 import { t } from '@/lib/i18n';
 import { getSetting } from '@/lib/settings';
+import { toast } from '@/lib/toast';
 
 import { achievementText, newAchievements } from '@/features/stats/api/achievements';
 import { logEvent } from '@/features/stats/api/history';

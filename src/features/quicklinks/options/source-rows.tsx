@@ -1,11 +1,11 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
-import { toast } from 'sonner';
 
 import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Row } from '@/components/settings/row';
 import { useT } from '@/lib/i18n';
 import { useSetting, useSettingActions } from '@/lib/settings';
+import { toast } from '@/lib/toast';
 
 import {
   allowSource,

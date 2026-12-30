@@ -9,12 +9,12 @@ import {
 } from 'lucide-react';
 import { ContextMenu } from 'radix-ui';
 import type { ReactElement } from 'react';
-import { toast } from 'sonner';
 import { navigate } from 'wouter/use-hash-location';
 import { useStore } from 'zustand';
 
 import { useT } from '@/lib/i18n';
 import { settingsStore, useSetting } from '@/lib/settings';
+import { toast } from '@/lib/toast';
 import { setKeybindHelp, setSetupDialog, setVideoPaused } from '@/lib/ui';
 
 import { useVideoPaused } from '@/features/background/hooks/use-video-paused';

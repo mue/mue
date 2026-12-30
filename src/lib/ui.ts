@@ -6,6 +6,7 @@ type UiState = {
   setupDialog: SetupDialog | null;
   waitingDialogs: SetupDialog[];
   setupsUsed: boolean;
+  toaster: boolean;
   backgroundRequest: number;
   quoteRequest: number;
   sharedQuote: string | null;
@@ -24,6 +25,7 @@ export const uiStore = createStore<UiState>()(() => ({
   setupDialog: null,
   waitingDialogs: [],
   setupsUsed: false,
+  toaster: false,
   backgroundRequest: 0,
   quoteRequest: 0,
   sharedQuote: null,

@@ -1,6 +1,5 @@
 import { DownloadIcon } from 'lucide-react';
 import { useState } from 'react';
-import { toast } from 'sonner';
 
 import { modalFooter, smallModal } from '@/components/classes';
 import { Group } from '@/components/settings/group';
@@ -8,6 +7,7 @@ import { SwitchRow } from '@/components/settings/row';
 import { Button } from '@/components/ui/button';
 import { ModalHeader } from '@/components/ui/modal-header';
 import { useT } from '@/lib/i18n';
+import { toast } from '@/lib/toast';
 import { formatBytes } from '@/utils/format/format-bytes';
 
 import { exportSettings, type Uploaded } from '@/features/settings/api/files/export';

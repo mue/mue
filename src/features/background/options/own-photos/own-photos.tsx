@@ -2,7 +2,6 @@ import { cn } from 'cn';
 import { ImagePlusIcon, Link2Icon, UploadIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useDropzone } from 'react-dropzone';
-import { toast } from 'sonner';
 import { useStore } from 'zustand';
 
 import { cardGrid, lateFade } from '@/components/classes';
@@ -12,6 +11,7 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { Modal } from '@/components/ui/modal';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
+import { toast } from '@/lib/toast';
 
 import { sortBackgrounds } from '@/features/background/api/own-photos/custom-order';
 import { choosePhoto, useOwnPhotos } from '@/features/background/hooks/use-own-photos';

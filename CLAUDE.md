@@ -235,6 +235,8 @@ A new tab starts with the blur (or colour) of its photo, before Mue itself has l
 
 A second Zustand store, not persisted, for one-off requests between components: `requestNewBackground()` and `requestNewQuote()`. Listeners subscribe with `uiStore.subscribe`.
 
+Show messages with `toast` from `@/lib/toast`, never from `sonner`, which only loads with the first message.
+
 ### Keybinds (`src/features/keybinds/`)
 
 One listener (`listen.ts`) runs the actions in `actions.ts`. They work through the stores rather than in components, so none depends on a button being on the page; widget actions use the widget under the pointer, or the first one. Keys are ignored while typing, in menus, in dialogs (`Modal` counts open ones in `uiStore.dialogs`) and in the layout editor. A new action needs a default key and group in `settings.ts`, an entry in `actions.ts` and a name in `settings.keybinds.actions`. Show its key with `<KeyHint action>` wherever a menu offers the same thing.

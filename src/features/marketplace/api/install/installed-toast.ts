@@ -1,6 +1,5 @@
-import { toast } from 'sonner';
-
 import { t } from '@/lib/i18n';
+import { toast } from '@/lib/toast';
 
 const ACTION_DURATION = 8000;
 

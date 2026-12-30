@@ -1,13 +1,13 @@
 import { buttonStyles, IconButton } from '@mue/ui/button';
 import { ImagePlusIcon, ImagesIcon, PackagePlusIcon, QuoteIcon, XIcon } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
-import { toast } from 'sonner';
 import { navigate, useHashLocation } from 'wouter/use-hash-location';
 import { useStore } from 'zustand';
 
 import { appState } from '@/lib/app-state';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
+import { toast } from '@/lib/toast';
 import { uiStore } from '@/lib/ui';
 
 import { isPackEnabled, useLibrary } from '@/features/marketplace/library';
