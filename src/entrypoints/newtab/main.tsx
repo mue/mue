@@ -48,7 +48,6 @@ const root = createRoot(document.getElementById('root')!);
     );
   } catch (error) {
     console.error('Failed to start Mue:', error);
-    applyLook();
     root.render(<CriticalError error={error} />);
   }
 })();
