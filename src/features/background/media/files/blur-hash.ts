@@ -2,7 +2,7 @@ import { decode } from 'blurhash';
 
 import { canvasOf } from '@/utils/files/canvas';
 
-const SIZE = 32;
+const SIZE = 20;
 const KEPT = 24;
 
 const made = new Map<string, string>();

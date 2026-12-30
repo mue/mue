@@ -66,14 +66,11 @@ function applyTab({ tabName, tabIconStyle, tabIcon }: Settings['app']) {
 
 export function applyLook(settings: Settings = settingsStore.getState()) {
   const { app } = settings;
-  const center = document.getElementById('center');
 
   applyTheme(app);
   applyTab(app);
 
   document.body.classList.toggle('no-animations', !app.animations);
-  center?.classList.toggle('textBorder', app.textShadow === 'old');
-  center?.classList.toggle('no-textBorder', app.textShadow === 'none');
 
   setStyle('setupstyles', cleanStyles(app.styles).styles);
   setStyle('customcss', [app.customCss, widgetCss(settings)].join('\n'));

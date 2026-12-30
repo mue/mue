@@ -30,6 +30,7 @@ const root = createRoot(document.getElementById('root')!);
     await initSettings();
     await startSync();
     await Promise.all([initI18n(), preloadWidgets()]);
+    applyLook();
     reopenDialogs();
 
     root.render(

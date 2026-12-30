@@ -23,8 +23,6 @@ import { tabLoad } from '@/features/stats/api/stats';
 import { Widgets } from '@/features/widgets/widgets';
 
 function useAppSetup() {
-  useLayoutEffect(() => applyLook(), []);
-
   useEffect(() => greetConsole(), []);
 
   useEffect(() => startFrameNavigation(), []);
@@ -70,11 +68,14 @@ function useAppSetup() {
   }, []);
 }
 
+const TEXT_SHADOW_CLASS = { new: undefined, old: 'textBorder', none: 'no-textBorder' };
+
 const Toaster = lazyPage(() => import('@/app/toaster').then((m) => m.Toaster));
 
 export function App() {
   const direction = useDirection();
   const showBackground = useSetting('background.enabled');
+  const textShadow = useSetting('app.textShadow');
   const toaster = useStore(uiStore, (state) => state.toaster);
 
   useAppSetup();
@@ -94,7 +95,7 @@ export function App() {
         </Suspense>
       )}
 
-      <div id="center">
+      <div id="center" className={TEXT_SHADOW_CLASS[textShadow]}>
         <Widgets />
         <Modals />
       </div>

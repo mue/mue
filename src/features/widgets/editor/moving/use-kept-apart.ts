@@ -68,6 +68,14 @@ function move(id: string, from: Rect, to: Rect) {
   }
 }
 
+function sizesOf(ids: string[]) {
+  return ids.map((id) => {
+    const element = widgetElement(id);
+
+    return element ? `${element.offsetWidth}x${element.offsetHeight}` : null;
+  });
+}
+
 function setScale(scale: number) {
   const page = document.getElementById('widgets');
 
@@ -212,10 +220,18 @@ export function useKeptApart(active: boolean) {
       return fitsTogether(placed, screen);
     };
 
+    let arranged: (string | null)[] = [];
+
+    const changedSize = () => {
+      return sizesOf(ids).some((size, index) => size === null || size !== arranged[index]);
+    };
+
     const arrange = () => {
       if (widgetElement('photo')?.matches(EXPANDED)) {
         return;
       }
+
+      arranged = sizesOf(ids);
 
       const { width, height } = screenSize();
       const phone = width < PHONE;
@@ -244,7 +260,9 @@ export function useKeptApart(active: boolean) {
     };
 
     const sizes = new ResizeObserver(() => {
-      if (!document.querySelector('#widgets')?.contains(document.activeElement)) {
+      const typing = document.querySelector('#widgets')?.contains(document.activeElement);
+
+      if (!typing && changedSize()) {
         schedule();
       }
     });
