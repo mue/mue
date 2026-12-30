@@ -1,6 +1,6 @@
 {
   "version": "8.0.2",
-  "footnote": "Lower is better. Medians on headless Chromium (Linux, 1920×1080, live network, fresh profiles, default settings). Memory is the private memory of Mue’s extension process, one tab measured after 15 seconds. Work is the time the page’s main thread is busy. Size is the unpacked Chrome extension.",
+  "footnote": "Lower is better. Medians on headless Chromium (Linux, 1920×1080, live network, fresh profiles, default settings). Memory is the private memory of Mue’s extension process, one tab measured after 15 seconds. Work is the time the page’s main thread is busy. Size is the unpacked Chrome extension. Memory and work for 7.6.0 were measured in an earlier session, so compare them loosely.",
   "groups": [
     {
       "name": "Speed, compared with 7.6.0",
@@ -12,7 +12,7 @@
           "unit": "s",
           "kind": "time",
           "before": 0.4,
-          "after": 0.17
+          "after": 0.19
         },
         {
           "title": "Clock starts to appear",
@@ -33,30 +33,41 @@
     {
       "name": "Lighter, compared with 8.0.1",
       "against": "8.0.1",
+      "former": "7.6.0",
       "metrics": [
         {
           "title": "Memory, five tabs open",
           "unit": "MB",
           "kind": "amount",
+          "former": 69,
           "before": 192,
-          "after": 88
+          "after": 76
         },
         {
           "title": "Memory, one tab open",
           "unit": "MB",
           "kind": "amount",
+          "former": 57,
           "before": 141,
-          "after": 83,
+          "after": 82,
           "scale": 192
         },
         {
           "title": "Work done per new tab",
           "unit": "ms",
           "kind": "amount",
+          "former": 156,
           "before": 893,
-          "after": 304
+          "after": 276
         },
-        { "title": "Extension size", "unit": "MB", "kind": "size", "before": 5.22, "after": 3.68 }
+        {
+          "title": "Extension size",
+          "unit": "MB",
+          "kind": "size",
+          "former": 3.32,
+          "before": 5.22,
+          "after": 3.68
+        }
       ]
     }
   ]

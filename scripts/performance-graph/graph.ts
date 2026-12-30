@@ -9,12 +9,14 @@ type Metric = {
   kind: 'time' | 'amount' | 'size';
   before: number;
   after: number;
+  former?: number;
   scale?: number;
 };
 
 type Group = {
   name: string;
   against: string;
+  former?: string;
   sharedScale?: boolean;
   metrics: Metric[];
 };
@@ -76,11 +78,18 @@ function bar(label: string, value: number, unit: Metric['unit'], scale: number) 
 function section(metric: Metric, group: Group) {
   const compared = group.sharedScale ? group.metrics : [metric];
   const scale =
-    metric.scale ?? Math.max(...compared.flatMap(({ before, after }) => [before, after]));
+    metric.scale ??
+    Math.max(...compared.flatMap(({ former = 0, before, after }) => [former, before, after]));
+
+  const former =
+    group.former && metric.former !== undefined
+      ? bar(group.former, metric.former, metric.unit, scale)
+      : '';
 
   return `
     <section>
       <header><h3>${metric.title}</h3><strong>${headline(metric)}</strong></header>
+      ${former}
       ${bar(group.against, metric.before, metric.unit, scale)}
       ${bar(data.version, metric.after, metric.unit, scale)}
     </section>`;
