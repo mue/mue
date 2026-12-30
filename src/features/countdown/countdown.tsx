@@ -1,3 +1,4 @@
+import { SteadyDigits } from '@/components/ui/steady-digits';
 import { useNumberLocale } from '@/hooks/use-number-locale';
 import { useZonedNow } from '@/hooks/use-zoned-now';
 import { useLanguage, useT } from '@/lib/i18n';
@@ -102,11 +103,8 @@ export function Countdown({ preview = false }: { preview?: boolean }) {
                   : unitLabel(value, unit, language)}
               </dt>
 
-              <dd
-                data-part="amount"
-                className="m-0 text-[24px] leading-tight font-semibold tabular-nums"
-              >
-                {formatNumber(value, locale)}
+              <dd data-part="amount" className="m-0 text-[24px] leading-tight font-semibold">
+                <SteadyDigits text={formatNumber(value, locale)} />
               </dd>
             </div>
           ))}

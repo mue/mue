@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 
-import { openWith, ready } from '../helpers';
+import { openWith, ready, stored } from '../helpers';
 
 const home = {
   ...ready,
@@ -388,6 +388,64 @@ test('double-clicking a widget edits it, but not its text or buttons', async ({ 
 
   await card.dblclick({ position: { x: 100, y: 20 } });
   await expect(page).toHaveURL(/#\/edit\/notes$/);
+
+  await page.getByRole('button', { name: 'More', exact: true }).click();
+  await page.getByRole('menuitem', { name: 'More settings' }).click();
+  await expect(page).toHaveURL(/#\/settings\/widgets\/notes$/);
+});
+
+test('the clock keeps its width when the minute changes', async ({ page }) => {
+  const clock = page.locator('#widgets .clock');
+  const widthAt = async (time: string) => {
+    await page.clock.setFixedTime(new Date(`2026-06-10T${time}:00`));
+    await page.reload();
+    await expect(clock).toContainText(time);
+    await page.evaluate(() => document.fonts.ready);
+
+    return (await clock.boundingBox())!.width;
+  };
+
+  const narrow = await widthAt('11:11');
+
+  expect(await widthAt('10:48')).toBeCloseTo(narrow, 1);
+  await expect(clock).toMatchAriaSnapshot('- text: 10:48');
+});
+
+test('the clock reads from left to right in Arabic', async ({ page }) => {
+  await expect.poll(() => stored(page, 'settings:app')).toBeTruthy();
+
+  await page.evaluate(() => {
+    const app = JSON.parse(localStorage.getItem('settings:app') ?? '{}');
+
+    localStorage.setItem('settings:app', JSON.stringify({ ...app, language: 'ar' }));
+  });
+
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+
+  const places = await page
+    .locator('#widgets .clock [data-character]')
+    .evaluateAll((characters) => {
+      return characters.map((character) => character.getBoundingClientRect().left);
+    });
+
+  expect(places.length).toBeGreaterThan(3);
+  expect(places).toEqual(places.toSorted((first, second) => first - second));
+});
+
+test('double-clicking the background opens the editor, and closes it only once', async ({
+  page,
+}) => {
+  const background = { x: 300, y: 200 };
+
+  await page.locator('[data-page]').dblclick({ position: background });
+  await expect(page).toHaveURL(/#\/edit$/);
+  await expect(page.locator('#widgets')).toHaveAttribute('inert', '');
+
+  await page.waitForTimeout(1100);
+  await page.mouse.dblclick(background.x, background.y);
+  await page.waitForTimeout(300);
+  await expect(page).not.toHaveURL(/#\/edit/);
 });
 
 test('does nothing when an empty search is submitted', async ({ page }) => {

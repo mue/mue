@@ -1,9 +1,9 @@
+import { SteadyDigits } from '@/components/ui/steady-digits';
 import { useNumberLocale } from '@/hooks/use-number-locale';
 import { useZonedNow } from '@/hooks/use-zoned-now';
 import { useSetting, useZoom } from '@/lib/settings';
 
 import { AnalogClock } from '@/features/time/components/analog-clock';
-import { SteadyDigits } from '@/features/time/components/steady-digits';
 import { clockParts, clockText, dayPercentage } from '@/features/time/format';
 import { WorldClock } from '@/features/time/world-clock';
 
@@ -51,11 +51,11 @@ function ClockFace({ preview }: { preview: boolean }) {
         style={{ fontSize: `${4 * (zoom / 100)}em` }}
       >
         <div className="hour" style={{ color: colours.hour }}>
-          {parts.hour}
+          <SteadyDigits text={parts.hour} />
         </div>
 
         <div className="minute" style={{ color: colours.minute }}>
-          {parts.minute}
+          <SteadyDigits text={parts.minute} />
         </div>
 
         {settings.seconds && (
@@ -68,8 +68,6 @@ function ClockFace({ preview }: { preview: boolean }) {
   }
 
   const percentage = type === 'percentageComplete';
-  const text = percentage ? dayPercentage(now, locale) : clockText(parts);
-  const ticking = settings.seconds && !percentage;
 
   return (
     <span
@@ -77,7 +75,7 @@ function ClockFace({ preview }: { preview: boolean }) {
       className="clock clock-container m-0 cursor-[initial] font-bold select-none page-fade"
       style={{ fontSize: `${4 * (zoom / 100)}em`, ['--shadow-shift' as string]: '0.4rem' }}
     >
-      {ticking ? <SteadyDigits text={text} /> : text}
+      {percentage ? dayPercentage(now, locale) : <SteadyDigits text={clockText(parts)} />}
       <span data-part="period" className="ampm text-[0.5em]">
         {percentage ? '' : parts.ampm}
       </span>

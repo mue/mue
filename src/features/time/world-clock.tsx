@@ -1,10 +1,10 @@
+import { SteadyDigits } from '@/components/ui/steady-digits';
 import { useAlignedNow } from '@/hooks/use-zoned-now';
 import { useLanguage, useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import { dayName } from '@/utils/format/units';
 
 import { cityName, cityTime, differenceText } from '@/features/time/cities';
-import { SteadyDigits } from '@/features/time/components/steady-digits';
 import { clockParts, clockText, type ClockSettings } from '@/features/time/format';
 import { WidgetCard } from '@/features/widgets/components/card/widget-card';
 
@@ -46,7 +46,7 @@ export function WorldClock({ settings, zoom }: Props) {
         {rows.map(({ id, name, text, ampm }) => (
           <li key={id} className="flex flex-col items-center leading-[1.2]">
             <span className="clock text-[1.5em] font-bold">
-              {settings.seconds ? <SteadyDigits text={text} /> : text}
+              <SteadyDigits text={text} />
               <span className="ampm ms-[0.15em] text-[0.5em]">{ampm}</span>
             </span>
 
@@ -75,7 +75,7 @@ export function WorldClock({ settings, zoom }: Props) {
             </span>
 
             <span className="clock shrink-0 text-[24px] leading-tight font-semibold">
-              {settings.seconds ? <SteadyDigits text={text} /> : text}
+              <SteadyDigits text={text} />
               <span className="ampm ms-1 text-[13px] font-medium">{ampm}</span>
             </span>
           </li>

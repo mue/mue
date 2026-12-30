@@ -2,6 +2,7 @@ import { cn } from 'cn';
 import { PauseIcon, PlayIcon, RotateCcwIcon, SkipForwardIcon } from 'lucide-react';
 
 import { GlassAction } from '@/components/ui/glass-action';
+import { SteadyDigits } from '@/components/ui/steady-digits';
 import { useT } from '@/lib/i18n';
 import { useZoom } from '@/lib/settings';
 
@@ -25,9 +26,9 @@ export function Pomodoro({ preview = false }: { preview?: boolean }) {
         <span
           role="timer"
           data-part="time"
-          className="me-auto cursor-default text-[44px] leading-none font-semibold tabular-nums select-none"
+          className="me-auto cursor-default text-[44px] leading-none font-semibold select-none"
         >
-          {clockText(left)}
+          <SteadyDigits text={clockText(left)} />
         </span>
 
         <GlassAction label={t('pomodoro.widget.restart')} onClick={restart}>
