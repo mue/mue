@@ -695,8 +695,8 @@
         "none": "Nothing matches these filters.",
         "nothing_found": "Nothing found",
         "nothing_saved": "Press the bookmark on anything to keep it here.",
-        "show_all": "Show all {count} results",
         "show_all_one": "Show {count} result",
+        "show_all_other": "Show all {count} results",
         "showing_for": "Showing results for “{query}”",
         "stop_filtering": "Stop filtering by {name}"
       },
