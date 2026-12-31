@@ -218,13 +218,51 @@ export function prepareQuote(scope: string) {
 export function loadQuote(scope: string | null = null) {
   const quote = quoteSlot(quoteState.getState(), scope).favourite ?? selectQuote(scope);
 
-  setQuoteSlot(scope, { current: quote, startTime: Date.now(), prepared: null });
+  const source = getSetting('quote.type', scope);
 
-  if (getSetting('quote.type', scope) === 'quote_pack') {
+  setQuoteSlot(scope, { current: quote, source, startTime: Date.now(), prepared: null });
+
+  if (source === 'quote_pack') {
     quoteState.setState({ waitingPack: null });
   }
 
   return quote;
+}
+
+const kept = new Map<string, QuoteData>();
+
+function canShowAgain({ quote, packId, noQuote }: QuoteData, scope: string | null) {
+  if (noQuote || (packId && !isPackActive(packId))) {
+    return false;
+  }
+
+  if (getSetting('quote.type', scope) === 'custom') {
+    return getSetting('quote.custom', scope).some((own) => inQuotes(own.quote) === quote);
+  }
+
+  return true;
+}
+
+export function changeQuoteSource(scope: string | null = null) {
+  const { current, favourite } = quoteSlot(quoteState.getState(), scope);
+  const source = getSetting('quote.type', scope);
+  const previous = source === 'custom' ? 'quote_pack' : 'custom';
+
+  if (favourite) {
+    return;
+  }
+
+  if (current) {
+    kept.set(`${scope}:${previous}`, current);
+  }
+
+  const back = kept.get(`${scope}:${source}`);
+
+  if (back && canShowAgain(back, scope)) {
+    setQuoteSlot(scope, { current: back, source, prepared: null });
+  } else {
+    loadQuote(scope);
+  }
 }
 
 export function editShownQuote(scope: string | null, previous: CustomQuote, next: CustomQuote) {
@@ -253,10 +291,12 @@ export function editShownQuote(scope: string | null, previous: CustomQuote, next
 
 export function shouldReplaceQuoteOnOpen(scope: string | null = null) {
   const state = quoteState.getState();
-  const { current, startTime } = quoteSlot(state, scope);
+  const { current, source, favourite, startTime } = quoteSlot(state, scope);
+  const switched = Boolean(source) && source !== getSetting('quote.type', scope);
 
   return (
     !current ||
+    (switched && !favourite) ||
     isDue(getSetting('quote.frequency', scope), startTime) ||
     (state.waitingPack !== null && getSetting('quote.type', scope) === 'quote_pack') ||
     Boolean(current.packId && !isPackActive(current.packId))

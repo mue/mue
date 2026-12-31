@@ -4,16 +4,17 @@ import { useShallow } from 'zustand/react/shallow';
 import { Tiles } from '@/components/settings/controls/tiles';
 import { Row } from '@/components/settings/row';
 import { useT } from '@/lib/i18n';
-import { useSetting } from '@/lib/settings';
-import { requestNewQuote } from '@/lib/ui';
+import { useSetting, useWidgetScope } from '@/lib/settings';
 
 import { PackIcons } from '@/features/marketplace/components/packs/pack-icons';
 import { isPackEnabled, packName, useInstalled, useLibrary } from '@/features/marketplace/library';
+import { changeQuoteSource } from '@/features/quote/api/quote-loader';
 
 export const useQuotePacks = () => useInstalled().filter((item) => item.type === 'quotes');
 
 export function QuoteSourceRows({ onManage }: { onManage: () => void }) {
   const t = useT();
+  const scope = useWidgetScope();
   const custom = useSetting('quote.type') === 'custom';
   const own = useSetting('quote.custom').filter(({ quote }) => quote.trim()).length;
   const packs = useQuotePacks();
@@ -29,7 +30,7 @@ export function QuoteSourceRows({ onManage }: { onManage: () => void }) {
       <Row stacked title={source}>
         <Tiles
           name="quote.type"
-          onChange={requestNewQuote}
+          onChange={() => changeQuoteSource(scope)}
           label={source}
           options={[
             {

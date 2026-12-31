@@ -373,9 +373,9 @@ export function shouldReplaceOnOpen() {
   );
 }
 
-export async function restoreBackground(): Promise<BackgroundData | null> {
-  const { current } = backgroundState.getState();
-
+export async function restoreBackground(
+  current = backgroundState.getState().current,
+): Promise<BackgroundData | null> {
   if (isStandingIn()) {
     refreshStaleAPIPacks();
   }

@@ -40,7 +40,7 @@ export function historyWith(
   return [...without(known, shown), shown].slice(-MOST_KEPT);
 }
 
-function canReturnTo({ source, url, photoInfo }: BackgroundData) {
+export function canReturnTo({ source, url, photoInfo }: BackgroundData) {
   const pack = photoInfo?.pack_id;
 
   return (

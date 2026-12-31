@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react';
 
 import { useFrequencyInterval } from '@/hooks/use-frequency-interval';
-import { settingsStore, useSetting } from '@/lib/settings';
+import { getSetting, settingsStore, useSetting } from '@/lib/settings';
 import { uiStore } from '@/lib/ui';
 
 import { followMatch } from '@/features/background/api/match/photo-match';
@@ -12,6 +12,7 @@ import {
   shouldReplaceOnOpen,
 } from '@/features/background/api/shown/background-loader';
 import { isHidden } from '@/features/background/api/shown/hidden-photos';
+import { canReturnTo } from '@/features/background/api/shown/photo-steps';
 import { backgroundState, shownBackground, type BackgroundData } from '@/features/background/state';
 
 type Show = (
@@ -23,9 +24,14 @@ type Show = (
 export function useBackgroundLoader(show: Show) {
   const frequency = useSetting('background.frequency');
   const request = useRef<AbortController>(null);
+  const kept = useRef(new Map<string, BackgroundData>());
 
   const run = useCallback(
-    async ({ restore = false, replace = false } = {}) => {
+    async ({
+      restore = false,
+      replace = false,
+      back,
+    }: { restore?: boolean; replace?: boolean; back?: BackgroundData } = {}) => {
       request.current?.abort();
 
       const controller = new AbortController();
@@ -33,13 +39,27 @@ export function useBackgroundLoader(show: Show) {
 
       request.current = controller;
 
+      const source = getSetting('background.type');
+
       try {
-        const cached = restore && !shouldReplaceOnOpen() ? await restoreBackground() : null;
+        let cached: BackgroundData | null = null;
+
+        if (back) {
+          cached = await restoreBackground(back);
+        } else if (restore && !shouldReplaceOnOpen()) {
+          cached = await restoreBackground();
+        }
 
         if (cached) {
           await show(cached, signal);
         } else {
           await loadBackground((data) => show(data, signal, replace));
+        }
+
+        const { current, favourite } = backgroundState.getState();
+
+        if (!signal.aborted && current && !favourite && source !== 'colour') {
+          kept.current.set(source, current);
         }
       } catch (error) {
         if (!signal.aborted) {
@@ -51,6 +71,21 @@ export function useBackgroundLoader(show: Show) {
   );
 
   const load = useCallback(() => void run(), [run]);
+
+  const changeSource = useCallback(
+    (source: string) => {
+      const back = kept.current.get(source);
+
+      if (!back || !canReturnTo(back)) {
+        load();
+        return;
+      }
+
+      backgroundState.setState({ current: back });
+      void run({ back });
+    },
+    [load, run],
+  );
 
   useFrequencyInterval(frequency, isBackgroundDue, load);
 
@@ -94,12 +129,12 @@ export function useBackgroundLoader(show: Show) {
       const excluded = info !== undefined && isHidden(info, background.exclude);
 
       if (background.type !== previous.type) {
-        load();
+        changeSource(background.type);
       } else if (background.type === 'colour' && background.colour !== previous.colour) {
         void run({ replace: true });
       } else if (background.exclude !== previous.exclude && excluded) {
         load();
       }
     });
-  }, [load, run]);
+  }, [load, run, changeSource]);
 }

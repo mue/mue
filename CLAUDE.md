@@ -196,6 +196,10 @@ Imgur answers some countries with a picture saying it isn't available, which loo
 
 `api/own-photos/custom-background-db.ts` keeps them in IndexedDB as files (`Blob`), so reading the whole list to choose one doesn't load any picture. Photos an earlier version stored as text (`url` with a data URL) become files the first time they are read, one at a time. Show one with an object URL, which `background.tsx` revokes. `media/files/shrink-image.ts` makes photos over 2 MB fit a 4K screen, and leaves smaller files and animations untouched. `ImageDecoder` says what is animated, and a file that could be is left alone where the browser doesn't have it. A backup holds them only when asked (`settings/api/files/export.ts`), up to a size that can be read again, and importing skips the ones already there.
 
+### Switching source
+
+Changing where photos or quotes come from shows the new source at once, and coming back shows what that source had before in this tab, not a new one. Nothing is kept between tabs: `use-background-loader.ts` holds the photos and `changeQuoteSource` the quotes.
+
 ### Going back to a photo
 
 `state:background:history` holds the last ten backgrounds, the newest last. `api/shown/photo-steps.ts` goes back and forward through it: `showPrevious` and `showNext` put one in `returning`, which the loader shows instead of choosing. After the newest one, next means a new photo. Where someone is in the list isn't stored, because it is whatever this tab shows. Photos that are hidden, whose pack is off or that belong to another source are skipped, and one that no longer loads is forgotten.

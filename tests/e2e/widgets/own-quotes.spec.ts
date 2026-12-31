@@ -174,3 +174,27 @@ test('names the font a widget has, also when it comes from Appearance', async ({
   await page.getByRole('option', { name: 'Serif On this device' }).click();
   await expect(font).toContainText('Serif');
 });
+
+test('brings back the quote each source had', async ({ page }) => {
+  await openWith(
+    page,
+    own([{ quote: 'Mine alone', author: 'Ada Hill' }]),
+    '#/settings/widgets/quote',
+  );
+  await answerLookups(page);
+
+  const quote = page.locator('.quote').first();
+  const packs = page.getByRole('radio', { name: 'Quote packs' });
+  const mine = page.getByRole('radio', { name: 'My own quotes' });
+
+  await expect(quote).toHaveText('"Mine alone"');
+  await packs.check({ force: true });
+  await expect(quote).not.toHaveText('"Mine alone"');
+
+  const fromPacks = await quote.textContent();
+
+  await mine.check({ force: true });
+  await expect(quote).toHaveText('"Mine alone"');
+  await packs.check({ force: true });
+  await expect(quote).toHaveText(fromPacks!);
+});

@@ -93,6 +93,34 @@ describe('Background', () => {
     expect(image()).toContain('https://img/custom');
   });
 
+  it('brings back the photo each source had', async () => {
+    updateLibrary({
+      installed: [
+        {
+          id: 'base',
+          name: 'base',
+          type: 'photos',
+          photos: [{ url: 'https://img/api' }, { url: 'https://img/other' }],
+        },
+      ],
+    });
+
+    await change(requestNewBackground);
+    await wait(1000);
+
+    const shown = image();
+
+    custom.list = [{ id: 1, url: 'https://img/custom' }];
+    await change(() => setSetting('background.type', 'custom'));
+    await wait(1000);
+    expect(image()).toContain('https://img/custom');
+
+    await change(() => setSetting('background.type', 'photo_pack'));
+    await wait(1000);
+    expect(image()).toBe(shown);
+    expect(backgroundState.getState().current?.source).toBe('photo_pack');
+  });
+
   it('keeps the old photo and its preview until the next one is ready', async () => {
     const before = shownBackground.getState().data;
     let finish = (_url: string) => {};
@@ -245,6 +273,6 @@ describe('Background', () => {
     await change(() => void install('photos', pack));
     await change(() => setSetting('background.type', 'random_colour'));
     await change(() => setSetting('background.type', 'photo_pack'));
-    expect(image()).toContain('https://img/pack');
+    expect(image()).toContain('https://img/api');
   });
 });
