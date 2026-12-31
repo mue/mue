@@ -7,22 +7,16 @@ import { Dropdown } from '@/components/settings/controls/dropdown';
 import { Slider } from '@/components/settings/controls/slider';
 import { Switch } from '@/components/settings/controls/switch';
 import { Row } from '@/components/settings/row';
-import { API_URL } from '@/config/constants';
-import { fetchJSON } from '@/lib/query';
 
+import { categoriesQuery, type Category } from '@/features/marketplace/api/categories';
 import type { SettingsField } from '@/features/marketplace/types';
 
-type Category = { name: string; count?: number };
 type ControlProps = { field: SettingsField; value: unknown; onChange: (value: unknown) => void };
-
-const HOUR = 60 * 60 * 1000;
 
 function Choices({ field, value, onChange }: ControlProps) {
   const { data: categories = [] } = useQuery({
-    queryKey: ['images', 'categories'],
-    queryFn: ({ signal }) => fetchJSON<Category[]>(`${API_URL}/images/categories`, { signal }),
+    ...categoriesQuery,
     enabled: field.dynamic === true && field.options_source === 'api:categories',
-    staleTime: HOUR,
   });
 
   return (

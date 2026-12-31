@@ -291,3 +291,38 @@ test('shares a quote with its author in every link', async ({ page }) => {
     expect(href).toContain('Ada');
   }
 });
+
+test('lists quote packs as rows in the editor panel', async ({ page }) => {
+  const pack = {
+    name: 'Test quotes',
+    type: 'quotes',
+    quotes: [{ quote: 'Carry on.', author: 'Nobody' }],
+  };
+
+  await openWith(page, { ...ready, quote: 'true', installed: JSON.stringify([pack]) });
+  await goTo(page, '/edit/quote');
+  await page.getByRole('button', { name: /Your quote packs/ }).click();
+
+  await expect(page.getByRole('switch', { name: 'Test quotes' })).toBeChecked();
+  await expect(page.getByPlaceholder('Search packs')).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'More: Test quotes' }).click();
+  await expect(page.getByRole('menuitem', { name: 'Remove' })).toBeVisible();
+  await page.keyboard.press('Escape');
+
+  await page.getByRole('button', { name: 'Discover more' }).click();
+  await expect(page).toHaveURL(/#\/discover\/quote_packs/);
+});
+
+test('opens the photo packs from the photo information in the editor', async ({ page }) => {
+  await openWith(page, ready);
+  await goTo(page, '/edit/photo');
+  await page.getByRole('button', { name: /Your photo packs/ }).click();
+
+  await expect(page.getByRole('heading', { name: 'Your photo packs' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Discover more' })).toBeVisible();
+  await expect(page.getByPlaceholder('Search packs')).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Back' }).click();
+  await expect(page.getByRole('button', { name: /Your photo packs/ })).toBeVisible();
+});

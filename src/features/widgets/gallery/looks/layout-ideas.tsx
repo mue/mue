@@ -42,7 +42,11 @@ export function LayoutPicture({ name }: { name: LayoutName }) {
       <InTurn placeholder={<span className="block aspect-[16/10] rounded-[8px] bg-muted" />}>
         <PagePicture
           setup={setupFor(name)}
-          look={pickLook({ app: { ...app, widgetColour: '' }, background: PLAIN })}
+          look={pickLook({
+            app: { ...app, widgetColour: '' },
+            background: PLAIN,
+            photoInfo: schema.photoInfo,
+          })}
           label=""
           className="rounded-[8px]"
         />

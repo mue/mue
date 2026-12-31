@@ -5,6 +5,7 @@ import { FREQUENCY_OPTIONS } from '@/lib/frequency-manager';
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
+import { renewSizedPacks } from '@/features/background/api/packs/quality';
 import { backgroundState } from '@/features/background/state';
 
 export function FrequencyRow() {
@@ -64,6 +65,25 @@ export function CustomOrderRow() {
           { value: 'random', label: t('background.settings.custom_order.options.random') },
           { value: 'sorted', label: t('background.settings.custom_order.options.sorted') },
         ]}
+      />
+    </Row>
+  );
+}
+
+export function QualityRow() {
+  const t = useT();
+  const title = t('background.settings.quality.title');
+
+  return (
+    <Row title={title}>
+      <Dropdown
+        label={title}
+        name="background.quality"
+        onChange={renewSizedPacks}
+        items={(['auto', 'datasaver', 'normal', 'high'] as const).map((value) => ({
+          value,
+          text: t(`background.settings.quality.options.${value}`),
+        }))}
       />
     </Row>
   );

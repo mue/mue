@@ -13,6 +13,7 @@ import { startSync } from '@/lib/settings/sync/start-sync';
 import { App } from '@/app/app';
 import { CriticalError } from '@/app/critical-error';
 import { recallBlurs } from '@/features/background/api/first-paint/first-paint';
+import { adoptPackQuality } from '@/features/background/api/packs/adopt-quality';
 import { applyLook } from '@/features/settings/api/look/apply-look';
 import { preloadWidgets } from '@/features/widgets/registry/preload';
 
@@ -29,6 +30,7 @@ const root = createRoot(document.getElementById('root')!);
   try {
     await initSettings();
     await startSync();
+    adoptPackQuality();
     await Promise.all([initI18n(), preloadWidgets()]);
     applyLook();
     reopenDialogs();

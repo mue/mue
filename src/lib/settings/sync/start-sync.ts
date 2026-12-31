@@ -1,13 +1,14 @@
 import { browser } from 'wxt/browser';
 
 import { settingsStore, type Settings } from '@/lib/settings';
+import { joining } from '@/lib/settings/sync/join';
 import { pull } from '@/lib/settings/sync/pull';
 import { createPush, RETRY_DELAY, type Area } from '@/lib/settings/sync/push';
 import { isDocumentItem } from '@/lib/settings/sync/remote';
 import { forgetAgreed, syncState } from '@/lib/settings/sync/state';
 import { isOn, PREFIX } from '@/lib/settings/sync/synced-keys';
 import { isExtension } from '@/lib/storage/backend';
-import { catchUp, flushStorage } from '@/lib/storage/persisted';
+import { catchUp, flushStorage, isFromOutside } from '@/lib/storage/persisted';
 
 const PUSH_DELAY = 2000;
 const RECEIVE_DELAY = 50;
@@ -27,9 +28,14 @@ function createSync(area: Area) {
       await catchUp([settingsStore, syncState]);
 
       if (isOn()) {
-        pull(items);
-        onPulled?.();
-        await push(items);
+        const join = joining(items);
+
+        if (join !== 'asking') {
+          pull(items, join);
+          onPulled?.();
+          await push(items);
+        }
+
         await flushStorage();
       }
     } catch (error) {
@@ -75,6 +81,10 @@ function createSync(area: Area) {
 
   function onLocalChange(next: Settings, previous: Settings) {
     if (next.app.sync && !previous.app.sync) {
+      if (!isFromOutside()) {
+        syncState.setState({ join: 'new', since: 0 });
+      }
+
       void run();
     } else if (next.app.sync) {
       schedule(PUSH_DELAY);
@@ -108,6 +118,12 @@ export async function startSync() {
   }
 
   settingsStore.subscribe((state, previous) => sync.onLocalChange(state, previous));
+
+  syncState.subscribe(({ join }, previous) => {
+    if (join !== previous.join && (join === 'local' || join === 'remote')) {
+      void sync.run();
+    }
+  });
 
   browser.storage.onChanged.addListener((changes, areaName) => {
     if (areaName === 'sync') {

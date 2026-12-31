@@ -7,6 +7,7 @@ import type { Settings } from '@/lib/settings';
 
 import { findRecipePack } from '@/features/custom/api/packs';
 import { recipeOf } from '@/features/custom/api/recipe';
+import { NamedIcon } from '@/features/custom/components/recipe-icon';
 import { SampleWidget } from '@/features/custom/components/sample-widget';
 import { packId } from '@/features/marketplace/library';
 import { packTitle } from '@/features/marketplace/pack-title';
@@ -24,6 +25,8 @@ type Props = {
   widget: GroupMember & { items?: GroupMember[] };
   packs: MarketplaceItem[];
   authors: boolean;
+  opened?: boolean;
+  size?: number;
 };
 
 type Font = Settings['app']['widgetFont'];
@@ -34,14 +37,21 @@ export const fontRule = (font: Font | undefined, selector: string) => {
     : '';
 };
 
-function Contents({ widget, packs, authors }: Props) {
+function Contents({ widget, packs, authors, opened, size }: Props) {
   const type = typeOf(widget);
 
   if (type === 'group') {
     return (
       <WidgetGroup position={null} empty={false}>
         {(widget.items ?? []).map((item, index) => (
-          <PictureWidget key={index} widget={item} packs={packs} authors={authors} />
+          <PictureWidget
+            key={index}
+            widget={item}
+            packs={packs}
+            authors={authors}
+            opened={opened}
+            size={size}
+          />
         ))}
       </WidgetGroup>
     );
@@ -52,7 +62,19 @@ function Contents({ widget, packs, authors }: Props) {
     const pack = packs.find((item) => packId(item) === id) ?? findRecipePack(id);
     const recipe = recipeOf(pack);
 
-    return pack && recipe && <SampleWidget recipe={recipe} title={packTitle(pack)} />;
+    if (!pack || !recipe) {
+      return null;
+    }
+
+    if (recipe.data) {
+      return (
+        <span className="glass grid size-16 place-items-center text-[30px]">
+          <NamedIcon name={pack.icon} />
+        </span>
+      );
+    }
+
+    return <SampleWidget recipe={recipe} title={packTitle(pack)} />;
   }
 
   const Component = VIEWS[type].component;
@@ -60,7 +82,7 @@ function Contents({ widget, packs, authors }: Props) {
   return Component && <Component preview />;
 }
 
-export function PictureWidget({ widget, packs, authors }: Props) {
+export function PictureWidget({ widget, packs, authors, opened = false, size }: Props) {
   const t = useT();
   const [id] = useState(() => crypto.randomUUID());
 
@@ -81,6 +103,10 @@ export function PictureWidget({ widget, packs, authors }: Props) {
 
   if (type === 'quote' && quotes && (authors || widget.settings?.authorDetails === false)) {
     Object.assign(settings, { custom: quotes.map((quote) => ({ ...quote, author: '' })) });
+  }
+
+  if (opened && 'show' in settings && settings.show === 'button') {
+    Object.assign(settings, { show: 'page' });
   }
 
   const { surface, colour, font } = settings as Partial<Settings['time']>;
@@ -109,8 +135,8 @@ export function PictureWidget({ widget, packs, authors }: Props) {
     >
       <style>{fontRule(font, `[data-piece='${id}'] *`)}</style>
 
-      <Sample type={type} settings={settings}>
-        <Contents widget={widget} packs={packs} authors={authors} />
+      <Sample type={type} settings={settings} size={size}>
+        <Contents widget={widget} packs={packs} authors={authors} opened={opened} size={size} />
       </Sample>
     </div>
   );

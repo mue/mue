@@ -1,18 +1,27 @@
 import { cn } from 'cn';
-import { CompassIcon, PackageOpenIcon, RefreshCwIcon, TriangleAlertIcon } from 'lucide-react';
+import {
+  CompassIcon,
+  ExternalLinkIcon,
+  PackageOpenIcon,
+  RefreshCwIcon,
+  TriangleAlertIcon,
+} from 'lucide-react';
 import { navigate } from 'wouter/use-hash-location';
 
 import { emptyItems } from '@/components/classes';
-import { Switch } from '@/components/settings/controls/switch';
 import { Group } from '@/components/settings/group';
 import { Header } from '@/components/settings/header';
 import { Row } from '@/components/settings/row';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
+import { Switch } from '@/components/ui/switch';
+import { LINKS } from '@/config/constants';
 import { useT } from '@/lib/i18n';
 
+import { SIZED_PROVIDERS } from '@/features/background/api/packs/quality';
 import { setPackEnabled } from '@/features/marketplace/api/install/pack-enabled';
 import { PackTile } from '@/features/marketplace/components/packs/pack-icon';
+import { MueCategories } from '@/features/marketplace/components/settings/mue-categories';
 import { PackField } from '@/features/marketplace/components/settings/pack-field';
 import { UnsplashSources } from '@/features/marketplace/components/settings/unsplash-sources';
 import { usePackValues } from '@/features/marketplace/hooks/use-pack-values';
@@ -24,6 +33,11 @@ import {
   useLibrary,
 } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
+
+const SITES: Record<string, { name: string; address: string }> = {
+  mue: { name: 'mue.photos', address: LINKS.muePhotos },
+  unsplash: { name: 'unsplash.com', address: LINKS.unsplash },
+};
 
 export function PackSettings({ id }: { id: string }) {
   const t = useT();
@@ -55,14 +69,24 @@ export function PackSettings({ id }: { id: string }) {
 
 function Settings({ pack }: { pack: MarketplaceItem }) {
   const t = useT();
+  const site = SITES[pack.api_provider ?? ''];
   const enabled = useLibrary((library) => isPackEnabled(pack, library));
 
   const { values, save, refresh, refreshing } = usePackValues(packId(pack));
 
   const unsplash = pack.api_provider === 'unsplash';
 
+  const sized = SIZED_PROVIDERS.includes(pack.api_provider ?? '');
+
+  const mue = pack.api_provider === 'mue';
+  const categories = mue && pack.settings_schema?.find(({ key }) => key === 'categories');
+
   const fields = (pack.settings_schema ?? []).filter(({ key }) => {
-    return !unsplash || key !== 'collections';
+    return (
+      !(unsplash && key === 'collections') &&
+      !(mue && key === 'categories') &&
+      !(sized && key === 'quality')
+    );
   });
 
   const missing = fields.filter((field) => field.required && !values[field.key]);
@@ -78,9 +102,18 @@ function Settings({ pack }: { pack: MarketplaceItem }) {
           description={pack.author && t('marketplace.by', { author: pack.author })}
           picture={<PackTile item={pack} dimmed={!enabled} />}
         >
+          {site && (
+            <Button
+              type="linkButton"
+              href={site.address}
+              icon={<ExternalLinkIcon />}
+              label={t('marketplace.pack_settings.visit', { site: site.name })}
+            />
+          )}
+
           <Switch
-            label={t('marketplace.pack_settings.use')}
-            value={enabled}
+            aria-label={t('marketplace.pack_settings.use')}
+            checked={enabled}
             onChange={(next) => void setPackEnabled(pack, next)}
           />
         </Row>
@@ -108,6 +141,20 @@ function Settings({ pack }: { pack: MarketplaceItem }) {
               save(key, value);
 
               if (value && !enabled) {
+                void setPackEnabled(pack, true);
+              }
+            }}
+          />
+        )}
+
+        {categories && (
+          <MueCategories
+            title={categories.label}
+            value={values.categories ?? ''}
+            onChange={(value) => {
+              save('categories', value, { instant: true });
+
+              if (!enabled) {
                 void setPackEnabled(pack, true);
               }
             }}

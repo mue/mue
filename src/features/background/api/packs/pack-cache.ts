@@ -9,6 +9,7 @@ const REFILL_INTERVAL = 60 * 1000;
 const FEW_LEFT = 2;
 
 const refreshing = new Set<string>();
+const outdated = new Set<string>();
 
 const installedPack = (id: string) => getLibrary().installed.find((item) => item.id === id);
 const settingsOf = (id: string) => getLibrary().packSettings[id] ?? {};
@@ -43,11 +44,17 @@ async function fetchPhotos(id: string) {
 }
 
 export async function refreshAPIPackCache(id: string) {
-  if (!installedPack(id)?.api_enabled || refreshing.has(id)) {
+  if (refreshing.has(id)) {
+    outdated.add(id);
+    return false;
+  }
+
+  if (!installedPack(id)?.api_enabled) {
     return false;
   }
 
   refreshing.add(id);
+  outdated.delete(id);
 
   try {
     const byAddress = new Map<string, Photo>();
@@ -67,6 +74,11 @@ export async function refreshAPIPackCache(id: string) {
 
       return { packCache: { ...packCache, [id]: { photos: kept, fetchedAt: Date.now() } } };
     });
+
+    if (outdated.has(id)) {
+      refreshing.delete(id);
+      return await refreshAPIPackCache(id);
+    }
 
     return photos.length > 0;
   } finally {

@@ -1,5 +1,5 @@
 import { Field } from '@mue/ui/field';
-import { encodeSetup, shareUrl } from '@mue/widget-kit/link';
+import { encodeSetup, LINK_LIMITS, pictureCode, shareUrl } from '@mue/widget-kit/link';
 import { cleanStyles, createSetup, findContent } from '@mue/widget-kit/setup';
 import { cn } from 'cn';
 import { useState } from 'react';
@@ -23,7 +23,6 @@ import {
 import { setupState } from '@/features/setups/api/share/setup-state';
 import { shareErrorKey } from '@/features/setups/components/link-dialog';
 import { PagePicture } from '@/features/setups/components/page-picture';
-import { SetupPreview } from '@/features/setups/components/setup-preview';
 import { ShareChoice } from '@/features/setups/components/share-choice';
 import { ShareLink } from '@/features/setups/components/share-link';
 import { useWidgetNames } from '@/features/widgets/registry/widget-types';
@@ -70,12 +69,16 @@ export function ShareDialog({ widget, onClose }: { widget?: string; onClose: () 
   );
 
   const nothing = widget !== undefined && !setup.widgets;
+  const personal = ticked.some((id) => id !== LOOK_ONLY);
 
   let link = '';
   let error: string | null = null;
 
   try {
-    link = nothing ? '' : shareUrl(encodeSetup(setup));
+    const code = nothing ? '' : encodeSetup(setup);
+    const open = !personal && code.length <= LINK_LIMITS.picture;
+
+    link = nothing ? '' : shareUrl(code, open ? code : pictureCode(setup));
   } catch (problem) {
     error = t(shareErrorKey(problem));
   }
@@ -96,11 +99,11 @@ export function ShareDialog({ widget, onClose }: { widget?: string; onClose: () 
       />
 
       {widget ? (
-        <SetupPreview
+        <PagePicture
+          closeUp
           setup={setup}
           look={pickLook(settings)}
           label={t('setups.share.preview')}
-          className="shrink-0"
         />
       ) : (
         <PagePicture

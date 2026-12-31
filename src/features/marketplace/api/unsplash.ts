@@ -4,7 +4,20 @@ import { fetchJSON } from '@/lib/query';
 const ADDRESS = `${API_URL}/images/unsplash`;
 const LINK = /unsplash\.com\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?collections\/([\w-]+)/i;
 
-export type Topic = { slug: string; title: string };
+export type Topic = {
+  slug: string;
+  title: string;
+  total_photos?: number;
+  media_types?: string[];
+  ends_at?: string | null;
+  cover_photo?: { urls: { small: string } } | null;
+};
+
+export const photoTopics = (topics: Topic[]) => {
+  return topics.filter(({ media_types = ['photo'], ends_at }) => {
+    return media_types.includes('photo') && !(ends_at && Date.parse(ends_at) < Date.now());
+  });
+};
 
 export type Collection = {
   id: string;

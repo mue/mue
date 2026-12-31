@@ -1,6 +1,6 @@
 import { Field } from '@mue/ui/field';
 import { cn } from 'cn';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import logo from '@/assets/icons/mue_about.png';
 import { linkStyle } from '@/components/classes';
@@ -14,7 +14,7 @@ import { Button } from '@/components/ui/button';
 import { LINKS } from '@/config/constants';
 import { useLanguage, useT } from '@/lib/i18n';
 import { setSetting } from '@/lib/settings';
-import { canSync, hasRemoteSettings } from '@/lib/settings/sync/remote-settings';
+import { canSync } from '@/lib/settings/sync/remote-settings';
 
 import { importSettings } from '@/features/settings/api/files/import';
 import {
@@ -134,16 +134,10 @@ function Look({ layout, onLayout }: LookProps) {
   );
 }
 
-function Sync() {
+function Sync({ onShow }: { onShow: () => void }) {
   const t = useT();
 
-  const [found, setFound] = useState(false);
-
-  useEffect(() => {
-    setSetting('app.sync', true);
-
-    void hasRemoteSettings().then(setFound);
-  }, []);
+  useEffect(() => onShow(), [onShow]);
 
   return (
     <>
@@ -154,12 +148,6 @@ function Sync() {
       <Group>
         <SwitchRow name="app.sync" title={t('settings.advanced.sync.title')} />
       </Group>
-
-      {found && (
-        <p role="status" className="m-0 text-[13px] leading-[1.5] text-muted-foreground">
-          {t('welcome.sync.found')}
-        </p>
-      )}
     </>
   );
 }
@@ -172,12 +160,20 @@ function Welcome({ modalClose }: Props) {
   const form = useRef<HTMLFormElement>(null);
   const [step, setStep] = useState(0);
   const [layout, setLayout] = useState<LayoutName | null>('default');
+  const offered = useRef(false);
 
   const name = STEPS[step] ?? 'intro';
 
   useLayoutEffect(() => {
     form.current?.scrollTo(0, 0);
   }, [step]);
+
+  const offerSync = useCallback(() => {
+    if (!offered.current) {
+      offered.current = true;
+      setSetting('app.sync', true);
+    }
+  }, []);
 
   const next = () => (step === LAST ? modalClose() : setStep(step + 1));
 
@@ -212,7 +208,7 @@ function Welcome({ modalClose }: Props) {
 
       {name === 'intro' && <Intro onImport={importFile} />}
       {name === 'look' && <Look layout={layout} onLayout={chooseLayout} />}
-      {name === 'sync' && <Sync />}
+      {name === 'sync' && <Sync onShow={offerSync} />}
 
       <div className="mt-auto grid shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-2">
         <span className={cn('flex', step === 0 && 'invisible')}>

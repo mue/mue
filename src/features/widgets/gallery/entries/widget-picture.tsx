@@ -90,16 +90,25 @@ function PictureStage({ crop = false, children }: StageProps) {
   );
 }
 
-type SampleProps = { type: WidgetType; settings?: Record<string, unknown>; children: ReactNode };
+type SampleProps = {
+  type: WidgetType;
+  settings?: Record<string, unknown>;
+  size?: number;
+  children: ReactNode;
+};
 
-export function Sample({ type, settings, children }: SampleProps) {
+export function Sample({ type, settings, size, children }: SampleProps) {
   const t = useT();
   const { defaults, sample } = WIDGETS[type];
 
   return (
     <WidgetScope value={`sample-${type}`}>
       <SampleSettings
-        value={{ type, settings: { ...defaults, ...sample?.(t), ...settings, enabled: true } }}
+        value={{
+          type,
+          size,
+          settings: { ...defaults, ...sample?.(t), ...settings, enabled: true },
+        }}
       >
         {children}
       </SampleSettings>

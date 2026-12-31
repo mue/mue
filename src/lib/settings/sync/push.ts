@@ -1,6 +1,6 @@
 import type { Browser } from 'wxt/browser';
 
-import { read, settingsStore } from '@/lib/settings';
+import { read, schema, settingsStore } from '@/lib/settings';
 import { documents, type Document } from '@/lib/settings/sync/documents';
 import {
   headKey,
@@ -13,8 +13,10 @@ import {
   writeDocument,
   type Items,
 } from '@/lib/settings/sync/remote';
-import { syncState, thisDevice, type Unsent } from '@/lib/settings/sync/state';
+import { earlierThan, syncState, thisDevice, type Unsent } from '@/lib/settings/sync/state';
 import { earlierKeys, isOn, plainKeys, PREFIX } from '@/lib/settings/sync/synced-keys';
+import { withCurrentPaths } from '@/lib/settings/upgrades/former';
+import { withSyncedInfo } from '@/lib/settings/upgrades/quote-info';
 import { same } from '@/utils/values/same';
 
 export const RETRY_DELAY = 60_000;
@@ -55,13 +57,15 @@ export function createPush(area: Area, schedule: (delay: number) => void) {
     const state = settingsStore.getState();
     const set: Items = {};
 
+    const synced = withCurrentPaths(withSyncedInfo(items), PREFIX);
+
     let total = totalBytes(items);
 
     for (const key of plainKeys) {
       const item = PREFIX + key;
       const value = read(state, key);
 
-      if (same(value, items[item] ?? null)) {
+      if (same(value, synced[item] ?? read(schema, key))) {
         continue;
       }
 
@@ -121,7 +125,9 @@ export function createPush(area: Area, schedule: (delay: number) => void) {
     const seen = { ...agreed?.seen, [device]: (agreed?.seen[device] ?? 0) + 1 };
     const set = writeDocument(name, value, seen, device);
 
-    return [{ name, value, seen, set, bytes: set ? totalBytes(set) : Infinity }];
+    const earlier = earlierThan(agreed);
+
+    return [{ name, value, seen, earlier, set, bytes: set ? totalBytes(set) : Infinity }];
   }
 
   async function sendDocuments(items: Items, unsent: Record<string, Unsent>) {
@@ -129,7 +135,7 @@ export function createPush(area: Area, schedule: (delay: number) => void) {
       .flatMap((document) => toSend(document, items))
       .toSorted((a, b) => a.bytes - b.bytes);
 
-    for (const { name, value, seen, set } of changed) {
+    for (const { name, value, seen, earlier, set } of changed) {
       const parts = partsOf(items, name);
       const stale = parts.filter((key) => !set || !(key in set));
       const others = Object.entries(items).filter(([key]) => {
@@ -158,7 +164,7 @@ export function createPush(area: Area, schedule: (delay: number) => void) {
 
       const { documents: agreed } = syncState.getState();
 
-      syncState.setState({ documents: { ...agreed, [name]: { value, seen } } });
+      syncState.setState({ documents: { ...agreed, [name]: { value, seen, earlier } } });
       await remove(
         items,
         stale.filter((key) => key in items),

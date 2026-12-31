@@ -836,7 +836,6 @@
       "collections": "Koleksiyonlar",
       "failed": "Unsplash'te arama yapılamadı. Birazdan yeniden deneyin.",
       "no_matches": "“{query}” için koleksiyon bulunamadı",
-      "nothing_chosen": "Doğa ve mimari karışımı için boş bırakın.",
       "search": "Koleksiyon arayın veya bir bağlantı yapıştırın",
       "topics": "Konular"
     }
@@ -1550,6 +1549,10 @@
   },
   "stats": {
     "achievements": {
+      "727": {
+        "description": "727 sekme açın",
+        "name": "Görünce Anlarsınız"
+      },
       "1337": {
         "description": "1337 sekme açın",
         "name": "MU3T4B"
@@ -1557,10 +1560,6 @@
       "21addons": {
         "description": "21 eklenti kurun",
         "name": "21 eklenti mi yüklenmiş? Ne?"
-      },
-      "727": {
-        "description": "727 sekme açın",
-        "name": "Görünce Anlarsınız"
       },
       "808s": {
         "description": "808 sekme açın",
@@ -1872,7 +1871,6 @@
     },
     "sync": {
       "description": "Ayarlarınız, notlarınız ve bağlantılarınız oturum açtığınız her tarayıcıda aynı kalır. Bunu istediğiniz zaman ayarların Genel bölümünden değiştirebilirsiniz.",
-      "found": "Başka bir cihazınıza ait ayarlar bulundu. Bunlar buradaki seçimlerinizin yerini alacak.",
       "title": "Mue'yi cihazlarınız arasında eşitleyin"
     },
     "tour": {

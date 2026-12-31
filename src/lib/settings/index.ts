@@ -34,7 +34,7 @@ const WidgetScopeContext = createContext<string | null>(null);
 export const WidgetScope = WidgetScopeContext.Provider;
 export const useWidgetScope = () => useContext(WidgetScopeContext);
 
-type Sample = { type: string; settings: Record<string, unknown> };
+type Sample = { type: string; settings: Record<string, unknown>; size?: number };
 
 const SampleContext = createContext<Sample | null>(null);
 
@@ -83,7 +83,7 @@ export const useWidgetSize = () => {
   const sample = useContext(SampleContext);
   const size = useSetting('app.widgetSize');
 
-  return sample ? 100 : size;
+  return sample ? (sample.size ?? 100) : size;
 };
 
 export const useZoom = (path: PathOf<number>) => {

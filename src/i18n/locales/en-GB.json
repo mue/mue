@@ -162,6 +162,15 @@
         "refresh": "Refresh",
         "refresh_photos": "Refresh photos"
       },
+      "quality": {
+        "options": {
+          "auto": "Automatic",
+          "datasaver": "Data saver",
+          "high": "High",
+          "normal": "Normal"
+        },
+        "title": "Photo quality"
+      },
       "show_another": "Show another background",
       "show_map": "Location map",
       "source": {
@@ -811,12 +820,14 @@
         "title": "This pack isn't in your library"
       },
       "title": "Pack settings",
-      "use": "Show photos from this pack"
+      "use": "Show photos from this pack",
+      "visit": "Visit {site}"
     },
     "shelf": {
       "add_failed": "Couldn’t add {name}. Check your connection, then try again.",
       "check_connection": "Check your connection, then try again.",
       "choose_in": "Choose photos in {name}",
+      "discover_more": "Discover more",
       "live_photos": "New photos come straight from their source, so there’s nothing to show until you add it.",
       "no_matches": "Nothing called “{query}”",
       "pack_failed": "Couldn’t load what’s inside",
@@ -836,9 +847,10 @@
     "unsplash": {
       "collections": "Collections",
       "failed": "Couldn’t search Unsplash. Try again in a moment.",
+      "mix": "Mue’s mix",
       "no_matches": "No collections found for “{query}”",
-      "nothing_chosen": "Leave empty for a mix of nature and architecture.",
-      "search": "Search collections, or paste a link",
+      "search": "Search topics and collections, or paste a link",
+      "showing": "Showing",
       "topics": "Topics"
     }
   },
@@ -1277,7 +1289,13 @@
         "title": "Custom design from a setup"
       },
       "sync": {
-        "description": "Synced settings replace the ones here. Lists such as notes and links are merged.",
+        "choice": {
+          "local": "Use local",
+          "message": "Your local and synced settings don’t match. Which would you like to use?",
+          "synced": "Use synced",
+          "title": "Use your synced settings?"
+        },
+        "description": "Keep the same settings on every browser signed in to your account.",
         "title": "Sync settings",
         "too_big": {
           "description": "Browsers only sync a small amount of data. This stays safe on this device, but won't appear on your others until it's shorter.",
@@ -1875,7 +1893,6 @@
     },
     "sync": {
       "description": "Keep your settings, notes and links the same on every browser you're signed in to. You can change this any time in General.",
-      "found": "We found settings from another device. They will replace your choices here.",
       "title": "Keep Mue in step"
     },
     "tour": {

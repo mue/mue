@@ -202,14 +202,15 @@ function applyWidgets(state: Settings, widgets: SetupWidget[]): Applied {
 }
 
 function applyLook(state: Settings, { look, controls }: Setup): Settings {
-  const { background: defaults, ...app } = pickLook(schema);
-  const { background, ...rest } = look ?? {};
+  const { background: defaults, photoInfo: unset, ...app } = pickLook(schema);
+  const { background, photoInfo, ...rest } = look ?? {};
   const photo = controls?.photo;
 
   return {
     ...state,
     app: { ...state.app, ...withDefaults(app, rest) },
     background: { ...state.background, ...withDefaults(defaults, background) },
+    photoInfo: { ...state.photoInfo, ...withDefaults(unset, photoInfo) },
     widgets: {
       ...state.widgets,
       controls: photo

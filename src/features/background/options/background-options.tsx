@@ -20,6 +20,7 @@ import {
   CustomOrderRow,
   FrequencyRow,
   MovingRows,
+  QualityRow,
 } from '@/features/background/options/sections/source-rows';
 import { SourceTiles } from '@/features/background/options/sections/source-tiles';
 import { TextureSettings } from '@/features/background/options/sections/texture-settings';
@@ -97,6 +98,8 @@ export function BackgroundOptions({
             onClick={manage}
           />
         )}
+
+        {backgroundType === 'photo_pack' && <QualityRow />}
 
         {backgroundType === 'photo_pack' && hidden > 0 && (
           <Row

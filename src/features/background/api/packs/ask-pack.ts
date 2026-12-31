@@ -2,6 +2,7 @@ import { supportsAvif } from '@/features/background/api/packs/avif';
 import { fetchCustomPhotos } from '@/features/background/api/packs/custom-photo-api';
 import type { Photo } from '@/features/background/api/packs/photo';
 import { fetchMappedPhotos } from '@/features/background/api/packs/photo-map';
+import { photoQuality } from '@/features/background/api/packs/photo-quality';
 import type { PackSettings } from '@/features/marketplace/library';
 import type { MarketplaceItem, SettingsField } from '@/features/marketplace/types';
 
@@ -82,6 +83,7 @@ async function askMue(pack: MarketplaceItem, stored: PackSettings) {
 
   if (count) {
     params.set('count', String(count));
+    params.set('quality', photoQuality());
   }
 
   const format = (await supportsAvif()) ? 'image/avif' : 'image/webp';

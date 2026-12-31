@@ -1,7 +1,7 @@
 import type { Settings } from '@/lib/settings';
 import { schema } from '@/lib/settings/schema';
 
-import { keysOf, pick, pickLook } from '@/features/setups/api/format/look';
+import { ADDED_LATER, keysOf, pick, pickLook } from '@/features/setups/api/format/look';
 import { isShown } from '@/features/widgets/api/items/read';
 import {
   isPrimary,
@@ -29,6 +29,10 @@ export type Snapshot = {
 export type Added = Record<string, Values>;
 
 export const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+
+const without = (values: Values, keys: string[]) => {
+  return Object.fromEntries(Object.entries(values).filter(([key]) => !keys.includes(key)));
+};
 
 const lookKeys = (type: WidgetType) => [
   ...keysOf(type, ['look']),
@@ -133,14 +137,22 @@ export function restoreSnapshot(
     .filter(([type]) => !since.has(type))
     .map(([type, look]) => [type, { ...state[type as PrimaryType], ...look }] as const);
 
-  const unset = pickLook(schema);
-  const { background, ...app } = { ...unset, ...snapshot.look };
+  const { background: unsetBackground, photoInfo: _, ...unsetApp } = pickLook(schema);
+  const { background, photoInfo, ...app } = {
+    ...without(unsetApp, ADDED_LATER.app),
+    ...snapshot.look,
+  };
 
   return {
     ...state,
     ...Object.fromEntries(sections),
     app: { ...state.app, ...app },
-    background: { ...state.background, ...unset.background, ...background },
+    background: {
+      ...state.background,
+      ...without(unsetBackground, ADDED_LATER.background),
+      ...background,
+    },
+    photoInfo: { ...state.photoInfo, ...photoInfo },
     widgets: { ...state.widgets, controls: snapshot.controls, items: [...restored, ...others] },
   };
 }

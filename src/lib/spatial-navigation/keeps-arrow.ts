@@ -1,7 +1,7 @@
 import { isVertical, type Direction } from '@/lib/spatial-navigation/boxes';
 
 const OWN_ARROWS =
-  '[role="menu"], [role="listbox"], [role="grid"], [cmdk-root], [data-widget-box], [data-dragging]';
+  '[role="menu"], [role="listbox"], [role="grid"], [cmdk-root], [data-widget-box], [data-dragging], [data-own-arrows]';
 
 const TEXT_TYPES = ['text', 'search', 'url', 'tel', 'password', 'email', 'number'];
 const DATE_TYPES = ['date', 'time', 'datetime-local', 'month', 'week'];

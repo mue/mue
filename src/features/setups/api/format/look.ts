@@ -11,6 +11,7 @@ const LOOK_FIELDS = [
   'animations',
   'widgetFont',
   'themeWidgets',
+  'widgetSize',
   'widgetColour',
   'surface',
   'styles',
@@ -30,7 +31,18 @@ const BACKGROUND_FIELDS = [
   'textureAmount',
   'textureSize',
   'moving',
+  'movingSpeed',
+  'fit',
+  'photoMap',
+  'mapCrosshair',
 ] as const;
+
+const PHOTO_INFO_FIELDS = ['zoom', 'layout', 'title', 'colour', 'font', 'surface'] as const;
+
+export const ADDED_LATER = {
+  app: ['widgetSize'],
+  background: ['movingSpeed', 'fit', 'photoMap', 'mapCrosshair'],
+};
 
 export const pick = <T extends object, Key extends keyof T>(values: T, keys: readonly Key[]) => {
   return Object.fromEntries(
@@ -38,9 +50,12 @@ export const pick = <T extends object, Key extends keyof T>(values: T, keys: rea
   ) as Pick<T, Key>;
 };
 
-export const pickLook = ({ app, background }: Pick<Settings, 'app' | 'background'>) => ({
+type Looked = Pick<Settings, 'app' | 'background' | 'photoInfo'>;
+
+export const pickLook = ({ app, background, photoInfo }: Looked) => ({
   ...pick(app, LOOK_FIELDS),
   background: pick(background, BACKGROUND_FIELDS),
+  photoInfo: pick(photoInfo, PHOTO_INFO_FIELDS),
 });
 
 export const keysOf = (type: WidgetType, kinds: string[]) => {

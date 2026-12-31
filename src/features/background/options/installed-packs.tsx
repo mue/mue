@@ -8,8 +8,7 @@ import { useOffline } from '@/hooks/use-offline';
 import { useT } from '@/lib/i18n';
 
 import { uninstallWithUndo } from '@/features/marketplace/api/install/uninstall';
-import { Items } from '@/features/marketplace/components/items/items';
-import { SuggestedPacks } from '@/features/marketplace/components/packs/suggested-packs';
+import { InstalledPackList } from '@/features/marketplace/components/packs/installed-pack-list';
 import { packId } from '@/features/marketplace/library';
 import { packPath } from '@/features/marketplace/pack-path';
 import type { MarketplaceItem } from '@/features/marketplace/types';
@@ -37,23 +36,26 @@ export function InstalledPacks({ packs }: { packs: MarketplaceItem[] }) {
     <>
       <Header title={t('background.settings.installed_packs')} />
 
-      {packs.length > 0 ? (
-        <Items items={packs} onOpen={open} onUninstall={remove} onSettings={openSettings} />
-      ) : (
-        <Group>
-          <EmptyState
-            icon={<ImagesIcon />}
-            title={t('background.settings.no_packs.title')}
-            description={t(
-              offline
-                ? 'marketplace.offline.description'
-                : 'background.settings.no_packs.description',
-            )}
-          />
-        </Group>
-      )}
-
-      <SuggestedPacks category="photo_packs" />
+      <InstalledPackList
+        items={packs}
+        category="photo_packs"
+        onOpen={open}
+        onUninstall={remove}
+        onSettings={openSettings}
+        empty={
+          <Group>
+            <EmptyState
+              icon={<ImagesIcon />}
+              title={t('background.settings.no_packs.title')}
+              description={t(
+                offline
+                  ? 'marketplace.offline.description'
+                  : 'background.settings.no_packs.description',
+              )}
+            />
+          </Group>
+        }
+      />
     </>
   );
 }

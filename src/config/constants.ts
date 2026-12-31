@@ -18,7 +18,9 @@ export const LINKS = {
   donate: 'https://github.com/sponsors/mue',
   email: 'mailto:hello@muetab.com',
   latestRelease: 'https://github.com/mue/mue/releases/latest',
+  muePhotos: 'https://mue.photos',
   privacy: 'https://muetab.com/privacy',
+  unsplash: 'https://unsplash.com/?utm_source=mue&utm_medium=referral',
   x: 'https://x.com/getmue',
 } as const;
 

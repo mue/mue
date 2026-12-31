@@ -23,7 +23,7 @@ import { sitesIn } from '@/features/setups/api/describe/sites';
 import { pickLook } from '@/features/setups/api/format/look';
 import { membersOf } from '@/features/setups/api/format/members';
 import { Facts } from '@/features/setups/components/facts';
-import { SetupPreview } from '@/features/setups/components/setup-preview';
+import { PagePicture } from '@/features/setups/components/page-picture';
 import { postEvent } from '@/features/stats/api/stats';
 
 type Props = {
@@ -114,11 +114,12 @@ export function AddDialog({
 
       {description && <span className={subtitleStyle}>{description}</span>}
 
-      <SetupPreview
+      <PagePicture
+        closeUp
         setup={{ v: 1, widgets }}
+        packs={recipes.packs}
         look={look}
         label={t('setups.share.preview')}
-        className="shrink-0"
       />
 
       <Facts facts={facts} />

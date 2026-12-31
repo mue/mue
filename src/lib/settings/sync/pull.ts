@@ -1,7 +1,8 @@
-import { read, schema, settingsStore } from '@/lib/settings';
+import { read, schema, settingsStore, type Settings } from '@/lib/settings';
 import { documents, writeSetting, type Document } from '@/lib/settings/sync/documents';
+import { isWritten, mergeSetting, type Prefer } from '@/lib/settings/sync/merge';
 import { readDocument, type Items } from '@/lib/settings/sync/remote';
-import { syncState, type Agreed, type Seen } from '@/lib/settings/sync/state';
+import { earlierThan, syncState, type Agreed, type Seen } from '@/lib/settings/sync/state';
 import { plainKeys, PREFIX } from '@/lib/settings/sync/synced-keys';
 import { currentItems, withCurrentPaths } from '@/lib/settings/upgrades/former';
 import { withSyncedInfo } from '@/lib/settings/upgrades/quote-info';
@@ -21,7 +22,7 @@ const join = (a: Seen, b: Seen): Seen => {
   );
 };
 
-function earlierValue(document: Document, items: Items) {
+export function earlierValue(document: Document, items: Items) {
   const values = document.settings.map((key) => [key, items[PREFIX + key]] as const);
 
   if (values.every(([, value]) => value === undefined)) {
@@ -42,8 +43,36 @@ function earlierValue(document: Document, items: Items) {
       : undefined;
 }
 
-function receive(document: Document, items: Items, local: unknown) {
-  const { documents: agreed, folded, device } = syncState.getState();
+const COLUMNS = ['left', 'center', 'right'];
+
+function inExistingGroups(items: Settings['widgets']['items']) {
+  const groups = items.filter(({ type }) => type === 'group').map(({ id }) => id);
+  const columns = new Set<string>([...COLUMNS, ...groups]);
+  const lost = ({ column }: (typeof items)[number]) => column !== undefined && !columns.has(column);
+
+  return items.some(lost)
+    ? items.map((item) => (lost(item) ? { ...item, column: undefined } : item))
+    : items;
+}
+
+function mergeChosen(
+  path: string,
+  sides: { base: unknown; local: unknown; remote: unknown },
+  prefer: Prefer,
+  merge: (sides: { base: unknown; local: unknown; remote: unknown }, prefer: Prefer) => unknown,
+) {
+  const { base, local, remote } = sides;
+
+  return path.endsWith('.css') || path === 'app.customCss'
+    ? merge(prefer === 'local' ? { base, local: remote, remote: local } : sides, 'remote')
+    : merge(sides, prefer);
+}
+
+function receive(document: Document, items: Items, local: unknown, chosen?: Prefer) {
+  const state = syncState.getState();
+  const { device } = state;
+  const agreed = chosen ? {} : state.documents;
+  const folded: Record<string, string> = chosen ? {} : state.folded;
   const { name, empty, merge } = document;
 
   const remote = readDocument(items, name);
@@ -56,29 +85,58 @@ function receive(document: Document, items: Items, local: unknown) {
     const seen = join(known?.seen ?? {}, remote.seen);
 
     const unconfirmed = known && covers(known.seen, remote.seen, device);
-    const base = known && covers(remote.seen, known.seen) ? known.value : empty;
+    const versions = known ? [known, ...(known.earlier ?? [])] : [];
+    const shared = versions.find((version) => covers(remote.seen, version.seen));
+    const base = shared ? shared.value : empty;
 
     if (!unconfirmed) {
-      value = merge({ base, local, remote: remote.value }, known ? 'local' : 'remote');
+      const sides = { base, local, remote: remote.value };
+
+      value = chosen
+        ? mergeChosen(name, sides, chosen, merge)
+        : merge(sides, known ? 'local' : 'remote');
     }
 
-    next = { value: remote.value, seen };
+    const earlier = unconfirmed ? known.earlier : earlierThan(known);
+
+    next = { value: remote.value, seen, earlier };
   }
 
   const earlier = earlierValue(document, items);
+
+  if (chosen === 'remote' && remote.state === 'missing' && Array.isArray(empty) && empty.length) {
+    value = merge({ base: [], local, remote: empty }, chosen);
+  }
+
   const sum = earlier === undefined ? undefined : hash(stable(earlier));
 
   if (sum !== undefined && folded[name] !== sum) {
-    value = merge({ base: empty, local: value, remote: earlier }, next ? 'local' : 'remote');
+    value = merge(
+      { base: empty, local: value, remote: earlier },
+      chosen ?? (next ? 'local' : 'remote'),
+    );
   }
 
   return { value, agreed: next, folded: sum ?? folded[name] };
 }
 
-export function pull(given: Items) {
+function chosenValue(key: string, local: unknown, item: unknown, chosen: Prefer) {
+  const unset = read(schema, key);
+  const remote = item ?? unset;
+
+  if (!isWritten(key)) {
+    return chosen === 'local' ? local : remote;
+  }
+
+  return mergeChosen(key, { base: unset, local, remote }, chosen, (sides, prefer) => {
+    return mergeSetting(key, sides, prefer);
+  });
+}
+
+export function pull(given: Items, chosen?: Prefer) {
   const items = withCurrentPaths(withSyncedInfo(given), PREFIX);
   const before = settingsStore.getState();
-  const agreed = withCurrentPaths(syncState.getState().settings);
+  const agreed = chosen ? {} : withCurrentPaths(syncState.getState().settings);
 
   const agreedSettings: Record<string, unknown> = {};
   const agreedDocuments: Record<string, Agreed> = {};
@@ -87,16 +145,24 @@ export function pull(given: Items) {
   let state = before;
 
   for (const key of plainKeys) {
-    const remote = items[PREFIX + key];
+    const item = items[PREFIX + key];
+    const unset = read(schema, key);
     const local = read(state, key);
+    const remote = item ?? unset;
 
-    if (remote === undefined) {
-      agreedSettings[key] = read(schema, key);
-      continue;
+    let value = local;
+
+    if (chosen) {
+      value = chosenValue(key, local, item, chosen);
+    } else if (item !== undefined) {
+      const joining = !(key in agreed);
+      const sides = { base: joining ? unset : agreed[key], local, remote };
+
+      value = mergeSetting(key, sides, joining ? 'remote' : 'local');
     }
 
-    if (!same(local, remote) && (!(key in agreed) || same(local, agreed[key]))) {
-      state = writeSetting(state, key, remote);
+    if (!same(local, value)) {
+      state = writeSetting(state, key, value);
     }
 
     agreedSettings[key] = remote;
@@ -105,7 +171,7 @@ export function pull(given: Items) {
   for (const document of documents) {
     const { name } = document;
     const local = document.read(state);
-    const received = receive(document, items, local);
+    const received = receive(document, items, local, chosen);
 
     if (!same(local, received.value)) {
       state = document.write(state, received.value);
@@ -120,7 +186,7 @@ export function pull(given: Items) {
     }
   }
 
-  const widgets = currentItems(state.widgets.items);
+  const widgets = inExistingGroups(currentItems(state.widgets.items));
 
   if (widgets !== state.widgets.items) {
     state = { ...state, widgets: { ...state.widgets, items: widgets } };
@@ -130,5 +196,10 @@ export function pull(given: Items) {
     fromOutside(() => settingsStore.replace(state));
   }
 
-  syncState.setState({ settings: agreedSettings, documents: agreedDocuments, folded });
+  syncState.setState({
+    settings: agreedSettings,
+    documents: agreedDocuments,
+    folded,
+    ...(chosen && { join: '', since: 0 }),
+  });
 }

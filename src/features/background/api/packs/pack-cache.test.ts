@@ -102,7 +102,9 @@ describe('refreshAPIPackCache', () => {
     await refreshAPIPackCache('u');
 
     expect(fetch).toHaveBeenCalledTimes(requests);
-    expect(fetch.mock.calls[0]?.[0]).toMatch(/collections=abc&topics=nature&count=20$/);
+    expect(fetch.mock.calls[0]?.[0]).toMatch(
+      /collections=abc&topics=nature&count=20&quality=normal$/,
+    );
     expect(backgroundState.getState().packCache.u?.photos).toHaveLength(photos);
   });
 
@@ -181,4 +183,34 @@ it('does not ask a pack that needs a key without one', async () => {
 
   expect(await refreshAPIPackCache('k')).toBe(false);
   expect(fetching).not.toHaveBeenCalled();
+});
+
+it('asks again when the settings changed while it was asking', async () => {
+  updateLibrary({
+    installed: [
+      {
+        id: 'q',
+        name: 'Q',
+        type: 'photos',
+        api_enabled: true,
+        api_provider: 'mue',
+        settings_schema: [{ key: 'categories', type: 'chipselect', label: 'Categories' }],
+      },
+    ],
+    packSettings: { q: { categories: 'first' } },
+  });
+
+  const fetch = vi.fn((_url: string) => {
+    return Promise.resolve(new Response(JSON.stringify([{ file: 'https://x.test/a.jpg' }])));
+  });
+
+  vi.stubGlobal('fetch', fetch);
+
+  const asking = refreshAPIPackCache('q');
+
+  updateLibrary({ packSettings: { q: { categories: 'second' } } });
+  await refreshAPIPackCache('q');
+  await asking;
+
+  expect(fetch.mock.calls.at(-1)?.[0]).toContain('categories=second');
 });

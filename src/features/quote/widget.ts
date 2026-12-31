@@ -6,6 +6,8 @@ import { quoteInfoSettings, quoteSettings, type CustomQuote } from '@/features/q
 import { appearanceChoices, appearanceSharing } from '@/features/widgets/appearance';
 import { defineWidget } from '@/features/widgets/registry/define-widget';
 
+const PERSON = /^(Q\d{1,12}|none)$/;
+
 export const quoteWidget = defineWidget({
   icon: QuoteIcon,
   title: 'quote.settings.title',
@@ -29,11 +31,13 @@ export const quoteWidget = defineWidget({
     frequency: Object.keys(FREQUENCY_INTERVALS),
     ...appearanceChoices,
   },
-  lists: { custom: { quote: '', author: '' } },
+  lists: { custom: { quote: '', author: '', person: '' } },
   complete: (settings) => {
     const custom = (settings.custom as Partial<CustomQuote>[])
       .filter(({ quote }) => quote?.trim())
-      .map(({ quote, author = '' }) => ({ quote, author }));
+      .map(({ quote, author = '', person = '' }) => {
+        return { quote, author, ...(PERSON.test(person) && { person }) };
+      });
 
     return { ...settings, custom, type: custom.length ? settings.type : 'quote_pack' };
   },

@@ -1,4 +1,5 @@
 import { read, schema } from '@/lib/settings';
+import { importsFirst, rulesOf } from '@/lib/settings/sync/css';
 import { hash } from '@/utils/values/hash';
 import { same, stable } from '@/utils/values/same';
 
@@ -18,6 +19,46 @@ const SHAPES: Record<string, Shape> = {
   'time.cities': { id: 'id' },
   'widgets.items': { id: 'id' },
 };
+
+const ALIKE: Record<string, string[]> = {
+  'notes.others': ['text'],
+  'todo.items': ['value', 'done'],
+  'quicklinks.links': ['url', 'name', 'groupId'],
+  'quicklinks.appLinks': ['url', 'name', 'groupId'],
+  'greeting.customEvents': ['name', 'month', 'date'],
+  'time.cities': ['zone', 'name'],
+};
+
+const FIELD_BY_FIELD = [
+  'greeting.messages',
+  'greeting.birthday',
+  'background.dayFolders',
+  'background.dayPacks',
+  'background.themeFolders',
+  'background.themePacks',
+  'custom.options',
+  'custom.saved',
+];
+
+const WRITTEN = [
+  'app.tabName',
+  'app.tabIcon',
+  'app.palette',
+  'greeting.name',
+  'greeting.messages',
+  'greeting.birthday',
+  'search.placeholder',
+  'countdown.date',
+  'countdown.time',
+  'custom.options',
+  'custom.saved',
+];
+
+export const isWritten = (path: string) => {
+  return path.endsWith('.name') || path.endsWith('.css') || WRITTEN.includes(path);
+};
+
+const POSITIONAL_ID = /^item-\d+$/;
 
 const isEntry = (value: unknown): value is Entry => {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -40,13 +81,26 @@ const longer = (local: unknown, remote: unknown) => {
     return undefined;
   }
 
-  return local.includes(remote) ? local : remote.includes(local) ? remote : undefined;
+  return local.startsWith(remote) ? local : remote.startsWith(local) ? remote : undefined;
 };
+
+function mergeRules({ base, local, remote }: Sides<string>) {
+  const [before, mine, theirs] = [base, local, remote].map((css) => rulesOf(String(css ?? '')));
+
+  if (!mine || !theirs) {
+    return null;
+  }
+
+  const sides = { base: before ?? [], local: mine, remote: theirs };
+  const merged = importsFirst(mergeLists('', sides, 'local') as string[]);
+
+  return same(merged, mine) ? local : same(merged, theirs) ? remote : merged.join('\n\n');
+}
 
 export function mergeText(sides: Sides<string>) {
   const { local, remote } = sides;
 
-  return settled(sides)?.value ?? longer(local, remote) ?? [local, remote].toSorted().join('\n\n');
+  return settled(sides)?.value ?? mergeRules(sides) ?? [local, remote].toSorted().join('\n\n');
 }
 
 export function notesIn({ id, text, pinned, others }: Entry): Entry[] {
@@ -81,9 +135,11 @@ function mergeSettings(type: string, { base, local, remote }: Sides<unknown>, pr
 
   const merged = Object.fromEntries(
     names.map((name) => {
-      const sides = { base: before[name], local: local[name], remote: remote[name] };
+      const path = `${type}.${name}`;
+      const unset = isWritten(path) ? read(schema, path) : undefined;
+      const sides = { base: before[name] ?? unset, local: local[name], remote: remote[name] };
 
-      return [name, mergeSetting(`${type}.${name}`, sides, prefer)];
+      return [name, mergeSetting(path, sides, prefer)];
     }),
   );
 
@@ -151,13 +207,20 @@ function mergeEntry({ id, content }: Shape, sides: Sides<unknown>, prefer: Prefe
   return [first, { ...second, [id]: `${String(second[id])}-${hash(stable(second[content]))}` }];
 }
 
-function keyed(list: unknown[], id?: string) {
+function ownId(entry: unknown, id?: string) {
+  const own = id && isEntry(entry) ? entry[id] : undefined;
+
+  return typeof own === 'string' && !POSITIONAL_ID.test(own) ? own : undefined;
+}
+
+function keyed(list: unknown[], id?: string, content?: string) {
   const counts = new Map<string, number>();
 
   return new Map(
     list.map((entry) => {
-      const own = id && isEntry(entry) ? entry[id] : undefined;
-      const key = typeof own === 'string' ? `id:${own}` : stable(entry);
+      const own = ownId(entry, id);
+      const text = content && isEntry(entry) ? entry[content] : undefined;
+      const key = own !== undefined ? `id:${own}` : stable(typeof text === 'string' ? text : entry);
       const count = counts.get(key) ?? 0;
 
       counts.set(key, count + 1);
@@ -191,6 +254,58 @@ function mergedOrder(base: Keyed, local: Keyed, remote: Keyed) {
   return order;
 }
 
+function twins(path: string, base: Keyed, local: Keyed, remote: Keyed) {
+  const fields = ALIKE[path];
+  const dropped = new Set<string>();
+
+  if (!fields) {
+    return dropped;
+  }
+
+  const signature = (entry: unknown) => {
+    return isEntry(entry) && entry[fields[0]!]
+      ? stable(fields.map((field) => entry[field] ?? null))
+      : undefined;
+  };
+
+  const added = (side: Keyed, other: Keyed) => {
+    return [...side].filter(([key]) => !base.has(key) && !other.has(key));
+  };
+
+  const theirs = added(remote, local);
+
+  for (const [key, entry] of added(local, remote)) {
+    const at = theirs.findIndex(([, other]) => {
+      return signature(entry) !== undefined && signature(other) === signature(entry);
+    });
+
+    if (at !== -1) {
+      const [[other]] = theirs.splice(at, 1) as [[string, unknown]];
+
+      dropped.add(key < other ? other : key);
+    }
+  }
+
+  return dropped;
+}
+
+function withOwnIds(entries: unknown[], { id }: Shape) {
+  const taken = new Set<unknown>();
+
+  return entries.map((entry) => {
+    if (!isEntry(entry) || !POSITIONAL_ID.test(String(entry[id]))) {
+      return entry;
+    }
+
+    const own = taken.has(entry[id])
+      ? { ...entry, [id]: `${String(entry[id])}-${hash(stable(entry))}` }
+      : entry;
+
+    taken.add(own[id]);
+    return own;
+  });
+}
+
 export function mergeLists(path: string, sides: Sides<unknown[]>, prefer: Prefer) {
   const agreed = settled(sides);
 
@@ -198,12 +313,13 @@ export function mergeLists(path: string, sides: Sides<unknown[]>, prefer: Prefer
     return agreed.value;
   }
 
-  const shape = SHAPES[path] ?? { id: '' };
+  const shape = SHAPES[path] ?? { id: path.startsWith('custom.') ? 'id' : '' };
 
-  const base = keyed(sides.base, shape.id);
-  const local = keyed(sides.local, shape.id);
-  const remote = keyed(sides.remote, shape.id);
-  const order = mergedOrder(base, local, remote);
+  const base = keyed(sides.base, shape.id, shape.content);
+  const local = keyed(sides.local, shape.id, shape.content);
+  const remote = keyed(sides.remote, shape.id, shape.content);
+  const dropped = twins(path, base, local, remote);
+  const order = mergedOrder(base, local, remote).filter((key) => !dropped.has(key));
 
   const merged = order.flatMap((key) => {
     if (local.has(key) && remote.has(key)) {
@@ -217,18 +333,22 @@ export function mergeLists(path: string, sides: Sides<unknown[]>, prefer: Prefer
     return base.has(key) && same(base.get(key), entry) ? [] : [entry];
   });
 
-  return merged.filter((entry, index) => {
+  return withOwnIds(merged, shape).filter((entry, index, all) => {
     const id = isEntry(entry) ? entry[shape.id] : undefined;
 
     return (
       typeof id !== 'string' ||
       order.includes(`id:${id}#1`) ||
-      merged.findIndex((other) => isEntry(other) && other[shape.id] === id) === index
+      all.findIndex((other) => isEntry(other) && other[shape.id] === id) === index
     );
   });
 }
 
-function mergeSetting(path: string, sides: Sides<unknown>, prefer: Prefer) {
+const isFieldByField = (path: string) => {
+  return FIELD_BY_FIELD.some((start) => path === start || path.startsWith(`${start}.`));
+};
+
+export function mergeSetting(path: string, sides: Sides<unknown>, prefer: Prefer): unknown {
   const { base, local, remote } = sides;
   const agreed = settled(sides);
 
@@ -236,8 +356,18 @@ function mergeSetting(path: string, sides: Sides<unknown>, prefer: Prefer) {
     return agreed.value;
   }
 
-  if (Array.isArray(read(schema, path)) && Array.isArray(local) && Array.isArray(remote)) {
+  if (path.endsWith('.css')) {
+    return mergeText(sides as Sides<string>);
+  }
+
+  const isList = Array.isArray(read(schema, path)) || isFieldByField(path);
+
+  if (isList && Array.isArray(local) && Array.isArray(remote)) {
     return mergeLists(path, { base: Array.isArray(base) ? base : [], local, remote }, prefer);
+  }
+
+  if (isFieldByField(path) && isEntry(local) && isEntry(remote)) {
+    return mergeSettings(path, sides, prefer);
   }
 
   return sides[prefer];

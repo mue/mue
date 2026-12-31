@@ -7,6 +7,8 @@ import { Modal } from '@/components/ui/modal';
 import { appState, getAppState, setAppState } from '@/lib/app-state';
 import { useT } from '@/lib/i18n';
 import { lazyPage } from '@/lib/loading/lazy-page';
+import { useSetting } from '@/lib/settings';
+import { syncState } from '@/lib/settings/sync/state';
 import { requestNewBackground, setSetupDialog, uiStore } from '@/lib/ui';
 import { editingText } from '@/utils/page/editing-text';
 import { whenIdle } from '@/utils/page/when-idle';
@@ -19,6 +21,9 @@ const Tour = lazyPage(() => import('@/features/welcome/tour').then((m) => m.Tour
 const Welcome = lazyPage(() => import('@/features/welcome/welcome').then((m) => m.default));
 const KeybindHelp = lazyPage(() =>
   import('@/features/keybinds/keybind-help').then((m) => m.KeybindHelp),
+);
+const SyncChoice = lazyPage(() =>
+  import('@/features/settings/sections/sync-choice').then((m) => m.SyncChoice),
 );
 const SetupDialogs = lazyPage(() =>
   import('@/features/setups/setup-dialogs').then((m) => m.SetupDialogs),
@@ -65,6 +70,10 @@ export function Modals() {
   const setupOpen = useStore(uiStore, (state) => state.setupDialog !== null);
   const keybindHelp = useStore(uiStore, (state) => state.keybindHelp);
   const tour = useStore(appState, (state) => state.tour);
+  const syncing = useSetting('app.sync');
+  const join = useStore(syncState, (state) => state.join);
+
+  const askingSync = syncing && join === 'asking';
 
   const [helpUsed, setHelpUsed] = useState(false);
 
@@ -81,7 +90,7 @@ export function Modals() {
 
   const routed = deepLinkData !== null;
   const linkedTab = deepLinkData?.tab;
-  const busy = path !== '/' || mainModal || welcomeModal || setupOpen;
+  const busy = path !== '/' || mainModal || welcomeModal || setupOpen || askingSync;
 
   useEffect(() => {
     if (closing || welcomeModal) {
@@ -194,6 +203,12 @@ export function Modals() {
           <Welcome modalClose={startTour} />
         </Modal>
       </Suspense>
+
+      {askingSync && (
+        <Suspense fallback={null}>
+          <SyncChoice open />
+        </Suspense>
+      )}
 
       {setupsUsed && (
         <Suspense fallback={null}>

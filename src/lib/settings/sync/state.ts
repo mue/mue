@@ -1,8 +1,10 @@
 import { createPersistedStore } from '@/lib/storage/persisted';
 
 export type Seen = Record<string, number>;
-export type Agreed = { value: unknown; seen: Seen };
+type Version = { value: unknown; seen: Seen };
+export type Agreed = Version & { earlier?: Version[] };
 export type Unsent = 'size' | 'waiting';
+export type Join = '' | 'new' | 'asking' | 'local' | 'remote';
 
 export const syncState = createPersistedStore(
   'state:sync',
@@ -12,9 +14,23 @@ export const syncState = createPersistedStore(
     settings: {} as Record<string, unknown>,
     folded: {} as Record<string, string>,
     unsent: {} as Record<string, Unsent>,
+    join: '' as Join,
+    since: 0,
   },
   { split: true },
 );
+
+const KEPT = 3;
+
+export function earlierThan(agreed?: Agreed): Version[] {
+  if (!agreed) {
+    return [];
+  }
+
+  const { value, seen, earlier = [] } = agreed;
+
+  return [{ value, seen }, ...earlier].slice(0, KEPT);
+}
 
 export function thisDevice() {
   const { device } = syncState.getState();
@@ -30,5 +46,14 @@ export function thisDevice() {
 }
 
 export const forgetAgreed = () => {
-  return syncState.setState({ documents: {}, settings: {}, folded: {}, unsent: {} });
+  return syncState.setState({
+    documents: {},
+    settings: {},
+    folded: {},
+    unsent: {},
+    join: '',
+    since: 0,
+  });
 };
+
+export const chooseSettings = (join: 'local' | 'remote') => syncState.setState({ join });

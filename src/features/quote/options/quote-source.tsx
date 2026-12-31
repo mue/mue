@@ -9,8 +9,8 @@ import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 
 import { uninstallWithUndo } from '@/features/marketplace/api/install/uninstall';
-import { Items } from '@/features/marketplace/components/items/items';
-import { SuggestedPacks } from '@/features/marketplace/components/packs/suggested-packs';
+import { InstalledPackList } from '@/features/marketplace/components/packs/installed-pack-list';
+import { packId } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { CustomQuotes } from '@/features/quote/options/custom-quotes';
 import { useQuotePacks } from '@/features/quote/options/quote-controls';
@@ -21,37 +21,37 @@ function QuotePacks() {
   const quotePacks = useQuotePacks();
   const offline = useOffline();
 
+  const openPack = (pack: MarketplaceItem) => {
+    navigate(`/discover/item/${packId(pack)}`);
+    postEvent('marketplace', 'ItemPage viewed');
+  };
+
   const removePack = (pack: MarketplaceItem) => {
     uninstallWithUndo(pack);
     postEvent('marketplace-item', `${pack.name} uninstalled`);
     postEvent('marketplace', 'Uninstall');
   };
 
-  return (
-    <>
-      {quotePacks.length > 0 ? (
-        <Items
-          items={quotePacks}
-          onOpen={(pack) => {
-            navigate(`/discover/item/${pack.id || pack.name}`);
-            postEvent('marketplace', 'ItemPage viewed');
-          }}
-          onUninstall={removePack}
-        />
-      ) : (
-        <Group>
-          <EmptyState
-            icon={<QuoteIcon />}
-            title={t('quote.settings.no_packs.title')}
-            description={t(
-              offline ? 'marketplace.offline.description' : 'quote.settings.no_packs.description',
-            )}
-          />
-        </Group>
-      )}
+  const empty = (
+    <Group>
+      <EmptyState
+        icon={<QuoteIcon />}
+        title={t('quote.settings.no_packs.title')}
+        description={t(
+          offline ? 'marketplace.offline.description' : 'quote.settings.no_packs.description',
+        )}
+      />
+    </Group>
+  );
 
-      <SuggestedPacks category="quote_packs" />
-    </>
+  return (
+    <InstalledPackList
+      items={quotePacks}
+      category="quote_packs"
+      empty={empty}
+      onOpen={openPack}
+      onUninstall={removePack}
+    />
   );
 }
 

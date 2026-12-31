@@ -6,11 +6,17 @@ import { backgroundState } from '@/features/background/state';
 import type { PackHandler } from '@/features/marketplace/api/install/types';
 import { getLibrary, packId, updateLibrary } from '@/features/marketplace/library';
 
+const SET_BY_MUE = ['categories', 'quality'];
+
 export const photoPackHandler: PackHandler = {
   install: (pack, { enabled }) => {
     if (pack.api_enabled && pack.id) {
+      const fields = (pack.settings_schema ?? []).filter(({ key }) => {
+        return pack.api_provider !== 'mue' || !SET_BY_MUE.includes(key);
+      });
+
       const defaults = Object.fromEntries(
-        (pack.settings_schema ?? []).map((field) => [field.key, String(field.default ?? '')]),
+        fields.map((field) => [field.key, String(field.default ?? '')]),
       );
 
       const { packSettings } = getLibrary();
