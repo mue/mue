@@ -142,16 +142,21 @@ test('chooses Unsplash topics and collections by name or link', async ({ page })
   await openUnsplash(page);
 
   const content = page.locator('.modalTabContent');
-  const search = content.getByRole('textbox', { name: 'Search collections, or paste a link' });
+  const search = content.getByRole('textbox', {
+    name: 'Search topics and collections, or paste a link',
+  });
+  const results = page.getByRole('dialog', {
+    name: 'Search topics and collections, or paste a link',
+  });
 
-  await content.getByRole('button', { name: 'Topics' }).click();
-  await page.getByRole('option', { name: 'Street Photography' }).click();
+  await search.click();
+  await results.getByRole('button', { name: 'Street Photography' }).click();
   await page.keyboard.press('Escape');
 
   await expect(content.getByRole('button', { name: 'Remove Street Photography' })).toBeVisible();
 
   await search.fill('misty forest');
-  await content.getByRole('button', { name: /Misty forests/, pressed: false }).click();
+  await results.getByRole('button', { name: /Misty forests/, pressed: false }).click();
   await expect(content.getByRole('button', { name: 'Remove Misty forests' })).toBeVisible();
 
   await search.fill('https://unsplash.com/collections/xyz/from-a-link');
@@ -162,6 +167,6 @@ test('chooses Unsplash topics and collections by name or link', async ({ page })
     return params.get('topics') === 'street-photography' && params.get('collections') === 'abc,xyz';
   });
 
-  await content.getByRole('button', { name: /From a link/, pressed: false }).click();
+  await results.getByRole('button', { name: /From a link/, pressed: false }).click();
   await asked;
 });

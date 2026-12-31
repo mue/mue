@@ -73,7 +73,7 @@ test('shares only the look, and leaves the layout of whoever opens it', async ({
   const other = await context.newPage();
   const mine = { ...ready, notesEnabled: 'true', notes: 'mine' };
 
-  await openWith(other, mine, `#/setup/${link.split('#')[1]!}`);
+  await openWith(other, mine, `#/setup/${link.split(/[#?]/)[1]!}`);
 
   const orange = await colourOf(other, '--brand');
 
