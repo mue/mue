@@ -14,6 +14,8 @@ import {
 import { useT } from '@/lib/i18n';
 
 type Props = {
+  id?: string;
+  'aria-describedby'?: string;
   label?: string;
   searchLabel?: string;
   align?: 'start' | 'end';
@@ -30,6 +32,8 @@ type Props = {
 };
 
 export function Combobox({
+  id,
+  'aria-describedby': describedBy,
   label,
   searchLabel,
   align = 'end',
@@ -49,6 +53,8 @@ export function Combobox({
 
   const trigger = (
     <Popover.Trigger
+      id={id}
+      aria-describedby={describedBy}
       aria-label={label && typeof text === 'string' ? `${label}: ${text}` : label}
       className={cn(
         menuField,

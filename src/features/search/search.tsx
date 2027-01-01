@@ -123,6 +123,7 @@ export function Search({ preview = false }: { preview?: boolean }) {
           ref={input}
           type="text"
           data-part="input"
+          name="search"
           data-widget-menu
           id={!preview && scope === 'search' ? 'searchtext' : undefined}
           aria-label={label}

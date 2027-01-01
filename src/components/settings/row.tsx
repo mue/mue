@@ -193,7 +193,7 @@ export function SwitchRow({
         {description && <span className={cn(rowDescription, 'block')}>{description}</span>}
       </span>
 
-      <Switch checked={checked} onChange={toggle} disabled={disabled} />
+      <Switch name={name} checked={checked} onChange={toggle} disabled={disabled} />
     </label>
   );
 }

@@ -115,6 +115,7 @@ export function Dropdown({
     >
       {searchable ? (
         <Combobox
+          {...inField}
           label={label || name}
           open={open}
           onOpenChange={setOpen}
