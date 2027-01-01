@@ -9,6 +9,7 @@ import { toast } from '@/lib/toast';
 import { chime } from '@/features/pomodoro/chime';
 import { pomodoroState, setTimer, timerOf, toggleTimer } from '@/features/pomodoro/state';
 import { finish, isLate, isOver, newTimer, skip, timeLeft } from '@/features/pomodoro/timer';
+import { postEvent } from '@/features/stats/api/stats';
 
 export function usePomodoro(preview: boolean) {
   const t = useT();
@@ -32,6 +33,10 @@ export function usePomodoro(preview: boolean) {
     const time = Date.now();
 
     setTimer(id, finish(timer, plan, time));
+
+    if (timer.phase === 'work') {
+      postEvent('pomodoro', 'Finished', { minutes: plan.work, endedAt: timer.endsAt! });
+    }
 
     if (isLate(timer, time)) {
       return;

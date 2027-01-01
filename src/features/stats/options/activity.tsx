@@ -10,18 +10,18 @@ import { useNumberLocale } from '@/hooks/use-number-locale';
 import { useLanguage, useT } from '@/lib/i18n';
 import { formatNumber } from '@/utils/format/format-number';
 
-import { countPerPeriod, periodEdges, RANGES, type Range } from '@/features/stats/api/activity';
-import { getEvents, type StatsEvent } from '@/features/stats/api/history';
+import { periodEdges, RANGES, type Range } from '@/features/stats/api/activity';
+import { countEvents } from '@/features/stats/api/history';
 import { statsStore } from '@/features/stats/api/store';
 
 const FIGURES = [
-  ['searches', (event) => event.name === 'search' || event.name === 'voice-search'],
-  ['backgrounds_favourited', (event) => event.name === 'background-favourite'],
-  ['backgrounds_downloaded', (event) => event.name === 'background-download'],
-  ['quotes_favourited', (event) => event.name === 'quote-favourite'],
-  ['quicklinks_added', (event) => event.name === 'quicklink-add'],
-  ['addons_installed', (event) => event.type === 'marketplace' && event.name === 'install'],
-] as const satisfies readonly (readonly [string, (event: StatsEvent) => boolean])[];
+  ['searches', 'feature', ['search', 'voice-search']],
+  ['backgrounds_favourited', 'feature', ['background-favourite']],
+  ['backgrounds_downloaded', 'feature', ['background-download']],
+  ['quotes_favourited', 'feature', ['quote-favourite']],
+  ['quicklinks_added', 'feature', ['quicklink-add']],
+  ['addons_installed', 'marketplace', ['install']],
+] as const;
 
 type PeriodFormat = {
   axis: Intl.DateTimeFormatOptions;
@@ -44,9 +44,9 @@ const FORMATS: Record<Range, PeriodFormat> = {
   year: { axis: { month: 'short' }, full: { month: 'long', year: 'numeric' }, labelEvery: 1 },
 };
 
-type ChartProps = { range: Range; edges: number[]; timestamps: number[] };
+type ChartProps = { range: Range; edges: number[]; counts: number[] };
 
-function TabsChart({ range, edges, timestamps }: ChartProps) {
+function TabsChart({ range, edges, counts }: ChartProps) {
   const t = useT();
   const language = useLanguage();
 
@@ -54,7 +54,6 @@ function TabsChart({ range, edges, timestamps }: ChartProps) {
   const axisFormat = new Intl.DateTimeFormat(language, axis);
   const fullFormat = new Intl.DateTimeFormat(language, full);
 
-  const counts = countPerPeriod(timestamps, edges);
   const max = Math.max(...counts);
 
   if (max === 0) {
@@ -113,11 +112,26 @@ function Figure({ label, value }: { label: string; value: number }) {
   );
 }
 
+const sum = (counts: number[]) => counts.reduce((total, count) => total + count, 0);
+
 async function loadActivity(range: Range) {
   const edges = periodEdges(range);
-  const events = await getEvents(edges[0], edges.at(-1)! - 1).catch((): StatsEvent[] => []);
+  const whole = [edges[0]!, edges.at(-1)!];
 
-  return { range, edges, events };
+  const count = (type: string, name: string, within: number[]) => {
+    return countEvents(type, name, within).catch(() => within.slice(1).map(() => 0));
+  };
+
+  const [tabs, ...figures] = await Promise.all([
+    count('tab-load', 'new-tab', edges),
+    ...FIGURES.map(async ([, type, names]) => {
+      const counts = await Promise.all(names.map((name) => count(type, name, whole)));
+
+      return sum(counts.flat());
+    }),
+  ]);
+
+  return { range, edges, tabs, figures };
 }
 
 function useActivity(range: Range) {
@@ -139,9 +153,7 @@ function useActivity(range: Range) {
 export function Activity() {
   const t = useT();
   const [range, setRange] = useState<Range>('week');
-  const { events, ...shown } = useActivity(range);
-
-  const tabs = events.filter(({ type }) => type === 'tab-load');
+  const { tabs, figures, ...shown } = useActivity(range);
 
   return (
     <Group
@@ -159,18 +171,14 @@ export function Activity() {
       }
     >
       <div className="flex flex-col gap-5 px-5 pt-5 pb-4">
-        <Figure label={t('stats.settings.counters.tabs_opened')} value={tabs.length} />
+        <Figure label={t('stats.settings.counters.tabs_opened')} value={sum(tabs)} />
 
-        <TabsChart key={shown.range} {...shown} timestamps={tabs.map((event) => event.timestamp)} />
+        <TabsChart key={shown.range} {...shown} counts={tabs} />
       </div>
 
       <div className="grid grid-cols-3 gap-x-4 gap-y-5 p-5 max-[1000px]:grid-cols-2">
-        {FIGURES.map(([key, matches]) => (
-          <Figure
-            key={key}
-            label={t(`stats.settings.counters.${key}`)}
-            value={events.filter(matches).length}
-          />
+        {FIGURES.map(([key], index) => (
+          <Figure key={key} label={t(`stats.settings.counters.${key}`)} value={figures[index]!} />
         ))}
       </div>
     </Group>

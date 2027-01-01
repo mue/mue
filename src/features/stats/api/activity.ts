@@ -21,11 +21,3 @@ export function periodEdges(range: Range, now = new Date()) {
       return edges(12, (index) => new Date(year, month - 11 + index, 1));
   }
 }
-
-export function countPerPeriod(timestamps: number[], edges: number[]) {
-  return edges.slice(0, -1).map((start, index) => {
-    const end = edges[index + 1]!;
-
-    return timestamps.filter((timestamp) => timestamp >= start && timestamp < end).length;
-  });
-}

@@ -4,6 +4,7 @@ import { getSetting } from '@/lib/settings';
 import { same } from '@/utils/values/same';
 
 import { getLibrary, isPackActive, isPackEnabled, packId } from '@/features/marketplace/library';
+import { quoteDetail } from '@/features/quote/api/quote-detail';
 import {
   fetchAuthorFromWikidata,
   knownFromWikidata,
@@ -12,6 +13,7 @@ import {
 import offlineQuotes from '@/features/quote/offline-quotes.json';
 import { JUST_A_NAME, type CustomQuote } from '@/features/quote/settings';
 import { quoteSlot, quoteState, setQuoteSlot } from '@/features/quote/state';
+import { postEvent } from '@/features/stats/api/stats';
 
 export type AuthorData = {
   authorimg: string | null;
@@ -216,7 +218,8 @@ export function prepareQuote(scope: string) {
 }
 
 export function loadQuote(scope: string | null = null) {
-  const quote = quoteSlot(quoteState.getState(), scope).favourite ?? selectQuote(scope);
+  const { favourite } = quoteSlot(quoteState.getState(), scope);
+  const quote = favourite ?? selectQuote(scope);
 
   const source = getSetting('quote.type', scope);
 
@@ -224,6 +227,10 @@ export function loadQuote(scope: string | null = null) {
 
   if (source === 'quote_pack') {
     quoteState.setState({ waitingPack: null });
+  }
+
+  if (source !== 'custom' && !favourite && !quote.noQuote) {
+    postEvent('quote', 'Shown', quoteDetail(quote));
   }
 
   return quote;

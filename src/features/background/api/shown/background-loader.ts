@@ -14,12 +14,14 @@ import { addressOf, withoutToken } from '@/features/background/api/packs/photo';
 import { buildPhotoPool, type PoolPhoto } from '@/features/background/api/packs/photo-pool';
 import { isHidden } from '@/features/background/api/shown/hidden-photos';
 import { getOfflineImage } from '@/features/background/api/shown/offline-image';
+import { photoDetail } from '@/features/background/api/shown/photo-detail';
 import { historyWith, without } from '@/features/background/api/shown/photo-steps';
 import videoCheck, { isVideo } from '@/features/background/media/files/video-check';
 import { randomColourStyleBuilder } from '@/features/background/media/look/random-colour';
 import { backgroundState, type BackgroundData } from '@/features/background/state';
 import { getProxiedImageUrl, withoutProxy } from '@/features/marketplace/api/images/image-proxy';
 import { isPackActive } from '@/features/marketplace/library';
+import { postEvent } from '@/features/stats/api/stats';
 
 export type { BackgroundData } from '@/features/background/state';
 
@@ -340,6 +342,13 @@ export async function loadBackground(show: Show = () => Promise.resolve(true)) {
       returning: null,
       waitingPack: null,
     }));
+
+    const chosenAnew = returning === null && !backgroundState.getState().favourite;
+    const detail = data?.type === 'photo_pack' ? photoDetail(data.photoInfo) : undefined;
+
+    if (chosenAnew && detail) {
+      postEvent('photo', 'Shown', detail);
+    }
   }
 
   return data;

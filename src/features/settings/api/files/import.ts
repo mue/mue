@@ -29,6 +29,7 @@ import type { MarketplaceItem } from '@/features/marketplace/types';
 import type { QuoteData } from '@/features/quote/api/quote-loader';
 import { quoteState } from '@/features/quote/state';
 import { importFromExtension } from '@/features/settings/api/files/extensions/import-extension';
+import { addEvents, removeEvents } from '@/features/stats/api/history';
 import { postEvent } from '@/features/stats/api/stats';
 import { statsStore } from '@/features/stats/api/store';
 
@@ -36,6 +37,7 @@ type Backup = {
   settings?: object;
   library?: { installed?: MarketplaceItem[] };
   stats?: unknown;
+  events?: unknown;
   backgrounds?: unknown;
 };
 
@@ -194,6 +196,10 @@ export function importSettings(json: string, initial = false) {
     statsStore.replace(backup.stats);
   }
 
+  const events = Array.isArray(backup.events)
+    ? addEvents(backup.events).catch((): number[] => [])
+    : null;
+
   const images = imagesIn(backup);
 
   const extras = legacy
@@ -212,6 +218,7 @@ export function importSettings(json: string, initial = false) {
 
   undoToast(t('toasts.imported'), () => {
     restore();
+    void events?.then(removeEvents);
 
     void extras?.then(async (added) => {
       await deleteBackgrounds(added);

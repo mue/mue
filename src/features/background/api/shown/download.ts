@@ -1,5 +1,6 @@
 import { API_URL } from '@/config/constants';
 
+import { photoDetail } from '@/features/background/api/shown/photo-detail';
 import { locationName, type PhotoInfo } from '@/features/background/api/shown/photo-info';
 import videoCheck from '@/features/background/media/files/video-check';
 import { getProxiedImageUrl, isProxied } from '@/features/marketplace/api/images/image-proxy';
@@ -14,7 +15,7 @@ export async function download(info: PhotoInfo) {
 
   if (isProxied(address)) {
     window.open(address, '_blank', 'noopener,noreferrer');
-    postEvent('feature', 'Background download');
+    postEvent('feature', 'Background download', photoDetail(info));
     return false;
   }
 
@@ -26,7 +27,7 @@ export async function download(info: PhotoInfo) {
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
-  postEvent('feature', 'Background download');
+  postEvent('feature', 'Background download', photoDetail(info));
 
   if (info.source === 'mue' && info.id) {
     fetch(`${API_URL}/images/${info.id}/download`, { method: 'POST' }).catch(() => {});

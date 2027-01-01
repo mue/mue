@@ -1,5 +1,5 @@
 import 'fake-indexeddb/auto';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { setSetting } from '@/lib/settings';
 import { resetStorage } from '@/lib/storage/persisted';
@@ -9,6 +9,8 @@ import { readyNextTab } from '@/features/background/api/first-paint/next-tab';
 import { loadBackground } from '@/features/background/api/shown/background-loader';
 import { backgroundState } from '@/features/background/state';
 import { updateLibrary } from '@/features/marketplace/library';
+
+vi.mock('@/features/stats/api/stats', () => ({ postEvent: vi.fn() }));
 
 const photos = (names: string[]) => {
   return {

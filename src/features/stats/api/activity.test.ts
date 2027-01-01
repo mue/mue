@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { countPerPeriod, periodEdges } from '@/features/stats/api/activity';
+import { periodEdges } from '@/features/stats/api/activity';
 
 const now = new Date(2026, 0, 3, 15, 30);
 
@@ -22,17 +22,5 @@ describe('activity periods', () => {
     }
 
     expect(year.at(-1)).toBe(new Date(2026, 1, 1).getTime());
-  });
-
-  it('counts events in the period they happened in', () => {
-    const timestamps = [
-      new Date(2025, 11, 27, 23, 59),
-      new Date(2025, 11, 28),
-      new Date(2026, 0, 2, 23, 59),
-      new Date(2026, 0, 3),
-      now,
-    ].map((date) => date.getTime());
-
-    expect(countPerPeriod(timestamps, periodEdges('week', now))).toEqual([1, 0, 0, 0, 0, 1, 2]);
   });
 });

@@ -6,7 +6,7 @@ import { getSetting } from '@/lib/settings';
 import { toast } from '@/lib/toast';
 
 import { achievementText, newAchievements } from '@/features/stats/api/achievements';
-import { logEvent } from '@/features/stats/api/history';
+import { logEvent, type EventDetail } from '@/features/stats/api/history';
 import { statsStore, type StatsData } from '@/features/stats/api/store';
 import { AchievementLink } from '@/features/stats/components/achievement-link';
 
@@ -43,7 +43,7 @@ function announceAchievements(stats: StatsData) {
   }
 }
 
-function record(type: string, name: string, stats: StatsData) {
+function record(type: string, name: string, stats: StatsData, detail?: EventDetail) {
   if (!getSetting('stats.recording')) {
     return;
   }
@@ -51,17 +51,19 @@ function record(type: string, name: string, stats: StatsData) {
   statsStore.setState({ data: stats });
   announceAchievements(stats);
 
-  logEvent({ type, name, timestamp: Date.now() }).catch((error) =>
+  logEvent({ type, name, timestamp: Date.now(), ...(detail && { detail }) }).catch((error) =>
     console.error('Failed to log stats event', error),
   );
 }
 
-export function postEvent(type: string, name: string) {
+export function postEvent(type: string, name: string, detail?: EventDetail) {
   const value = name.toLowerCase().replaceAll(' ', '-');
   const stats = statsStore.getState().data;
   const events = typeof stats[type] === 'object' ? stats[type] : {};
 
-  record(type, value, { ...stats, [type]: { ...events, [value]: (events[value] ?? 0) + 1 } });
+  const counted = { ...events, [value]: (events[value] ?? 0) + 1 };
+
+  record(type, value, { ...stats, [type]: counted }, detail);
 }
 
 export function tabLoad() {

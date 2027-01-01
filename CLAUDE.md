@@ -240,6 +240,10 @@ A new tab starts with the blur (or colour) of its photo, before Mue itself has l
 - Widgets fade in over 0.3 seconds (`page-fade`), like the pictures in them, the first photo over 0.4 and later ones over 0.6
 - Weather and forecasts from the last hour (`state:weather`) and authors Mue has looked up before are shown straight away. `features/quote/api/next-quote.ts` chooses the next quote of every quote widget ahead (`prepared` in its slot), looks up its author and loads the picture, unless the author's picture is off or the device saves data. A new quote is chosen before the page is drawn, so the last one never shows first
 
+### Year in review
+
+A review of someone's year is planned for December 2027, made on the device from the event log (`features/stats/api/history.ts`), which is the only thing with dates and keeps 14 months, so a whole year is still there when its review is read. The all-time totals are in `statsStore`. The log can hold hundreds of thousands of events: count them with `countEvents`, and load them only to export or review them. What isn't recorded during the year can't be recovered, so keep these events and their `detail`: `tab-load`, `photo.shown`, `quote.shown`, `pomodoro.finished`, `todo.done`, and the favourites and downloads with their photo or quote. Nothing leaves the device and `stats.recording` turns it off. Never record what someone wrote or searched for, or anything about their own or private photos (`photoDetail`, and custom quotes are left out). Backups hold the log, and importing one adds to it. `pomodoro.finished` can be logged by several tabs, so count each `endedAt` once.
+
 ### Tab icon
 
 `app.tabIconStyle` is one of the ready-made icons (`TAB_ICONS` in `settings/api/tab-icon/tab-icon.ts`) or `custom`, which uses `app.tabIcon`. Choosing a ready-made one keeps `app.tabIcon`. The PNGs in `src/assets/tab-icons/` are drawn at 128px from the files in `assets/tab-icons/`. `original.png` and `classic.png` there are Mue's real former logos, so don't redraw them; a new one also needs a name in `tab_icon.options`.

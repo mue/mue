@@ -23,11 +23,41 @@ describe('event log', () => {
     expect(await getEvents()).toEqual([]);
   });
 
-  it('drops events that are more than two years old', async () => {
+  it('adds events from a backup once, and can take them out again', async () => {
+    const { addEvents, getEvents, logEvent, removeEvents } =
+      await import('@/features/stats/api/history');
+
+    const tab = { type: 'tab-load', name: 'new-tab', timestamp: 1000 };
+    const photo = { type: 'photo', name: 'shown', timestamp: 2000, detail: { credit: 'Ada' } };
+
+    await logEvent(tab);
+
+    const added = await addEvents([tab, photo, { type: 'broken' }, null]);
+
+    expect(await getEvents()).toEqual([tab, photo]);
+
+    await removeEvents(added);
+    expect(await getEvents()).toEqual([tab]);
+  });
+
+  it('counts one kind of event in each period', async () => {
+    const { countEvents, logEvent } = await import('@/features/stats/api/history');
+
+    for (const timestamp of [999, 1000, 1999, 2000, 3000]) {
+      await logEvent({ type: 'tab-load', name: 'new-tab', timestamp });
+    }
+
+    await logEvent({ type: 'feature', name: 'search', timestamp: 1500 });
+
+    expect(await countEvents('tab-load', 'new-tab', [1000, 2000, 3000])).toEqual([2, 1]);
+    expect(await countEvents('feature', 'search', [1000, 3000])).toEqual([1]);
+  });
+
+  it('drops events that are more than fourteen months old', async () => {
     const { getEvents, logEvent } = await import('@/features/stats/api/history');
     const at = (date: string) => new Date(date).getTime();
 
-    await logEvent({ type: 'tab-load', name: 'new-tab', timestamp: at('2024-01-01') });
+    await logEvent({ type: 'tab-load', name: 'new-tab', timestamp: at('2025-03-01') });
     await logEvent({ type: 'tab-load', name: 'new-tab', timestamp: at('2025-06-01') });
     await logEvent({ type: 'tab-load', name: 'new-tab', timestamp: at('2026-06-01') });
 

@@ -4,6 +4,7 @@ import { useT } from '@/lib/i18n';
 import { getSetting, useSetting, useSettingActions, useWidgetScope } from '@/lib/settings';
 import { undoToast } from '@/lib/undo-toast';
 
+import { postEvent } from '@/features/stats/api/stats';
 import { clearDone, withIds, type Todo } from '@/features/todo/api/todos';
 import type { TodoItem } from '@/features/todo/settings';
 
@@ -50,6 +51,8 @@ export function useTodo() {
   };
 
   const toggle = (item: Todo) => {
+    postEvent('todo', item.done ? 'Undone' : 'Done');
+
     if (!item.done) {
       change(item.id, { done: true });
       setSettling((current) => [...current, item.id]);

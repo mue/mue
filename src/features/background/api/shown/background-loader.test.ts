@@ -16,6 +16,9 @@ import {
 import { toggleFavourite } from '@/features/background/api/shown/favourite';
 import { backgroundState, shownBackground } from '@/features/background/state';
 import { updateLibrary } from '@/features/marketplace/library';
+import { postEvent } from '@/features/stats/api/stats';
+
+vi.mock('@/features/stats/api/stats', () => ({ postEvent: vi.fn() }));
 
 const pack = (urls: string[]) => {
   return {
@@ -29,6 +32,7 @@ const pack = (urls: string[]) => {
 beforeEach(() => {
   resetStorage();
   vi.unstubAllGlobals();
+  vi.mocked(postEvent).mockClear();
 });
 
 describe('loadBackground', () => {
@@ -58,6 +62,23 @@ describe('loadBackground', () => {
       pack_name: 'Pack',
       source: 'static',
     });
+  });
+
+  it('records a new photo from a pack, but not a favourite shown again', async () => {
+    updateLibrary({ installed: [pack(['https://a/1.jpg'])] });
+    await loadBackground();
+
+    expect(postEvent).toHaveBeenCalledWith(
+      'photo',
+      'Shown',
+      expect.objectContaining({ url: 'https://a/1.jpg', credit: 'P', location: 'L' }),
+    );
+
+    vi.mocked(postEvent).mockClear();
+    backgroundState.setState({ favourite: { type: 'photo_pack', url: 'https://a/1.jpg' } });
+    await loadBackground();
+
+    expect(postEvent).not.toHaveBeenCalled();
   });
 
   it('avoids photos it showed recently', async () => {
