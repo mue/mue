@@ -28,7 +28,7 @@ const STEPS: Record<string, Step> = {
 
 const tile = cn(
   menuEntry,
-  'min-h-15 min-w-0 flex-col justify-center gap-1.5 px-1 py-2 text-center text-[12px] leading-tight [&_svg]:size-5',
+  'min-h-15 min-w-0 flex-col justify-center gap-1.5 px-0.5 py-2 text-center text-[12px] leading-tight [&_svg]:size-5',
 );
 
 function moveInGrid(event: KeyboardEvent<HTMLElement>) {
