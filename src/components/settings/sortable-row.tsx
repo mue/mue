@@ -19,12 +19,12 @@ type Props = {
 export function SortableRow({ id, icon, title, url, disabled, onEdit, onRemove }: Props) {
   const t = useT();
   const { item, handle } = useSortableItem(id, disabled);
+  const { role: _role, ...grip } = handle;
 
   return (
     <li
       {...item}
-      {...handle}
-      role={undefined}
+      {...grip}
       className={cn(
         'group flex min-h-15 in-data-compact:min-h-12 in-data-compact:gap-2 touch-manipulation items-center gap-3 bg-card px-3 py-2 select-none first:rounded-t-[12px] last:rounded-b-[12px] hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring',
         disabled ? 'cursor-not-allowed opacity-50' : 'cursor-grab active:cursor-grabbing',

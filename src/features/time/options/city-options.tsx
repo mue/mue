@@ -14,7 +14,7 @@ import { Sortable, useSortableItem } from '@/components/ui/sortable';
 import { useT } from '@/lib/i18n';
 import { useSetting, useSettingActions } from '@/lib/settings';
 
-import { cityName, type City } from '@/features/time/cities';
+import { type City, cityName } from '@/features/time/cities';
 import timezones from '@/features/time/timezones.json';
 
 type RowProps = { city: City; onRename: (name: string) => void; onRemove: () => void };
@@ -64,6 +64,10 @@ function CityRow({ city, onRename, onRemove }: RowProps) {
   );
 }
 
+const newCity = (zone: string): City => {
+  return { id: Math.random().toString(36).slice(2, 10), zone, name: '' };
+};
+
 export function CityOptions({ page = false }: { page?: boolean }) {
   const t = useT();
   const inHeader = !useInEditorPanel() && page;
@@ -78,7 +82,7 @@ export function CityOptions({ page = false }: { page?: boolean }) {
   const save = (next: City[]) => setSetting('time.cities', next);
 
   const add = (zone: string) => {
-    save([...cities, { id: Math.random().toString(36).slice(2, 10), zone, name: '' }]);
+    save([...cities, newCity(zone)]);
     setOpen(false);
   };
 

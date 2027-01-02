@@ -1,12 +1,12 @@
 import {
+  type Announcements,
   closestCenter,
   DndContext,
   KeyboardSensor,
+  type Modifier,
   PointerSensor,
   useSensor,
   useSensors,
-  type Announcements,
-  type Modifier,
 } from '@dnd-kit/core';
 import {
   arrayMove,
@@ -15,8 +15,7 @@ import {
   useSortable,
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
-import { CSS } from '@dnd-kit/utilities';
-import { useRef, useState, type ReactNode } from 'react';
+import { type ReactNode, useRef, useState } from 'react';
 
 import { useT } from '@/lib/i18n';
 import { zoomOf } from '@/utils/page/zoom-of';
@@ -104,7 +103,9 @@ export function useSortableItem(id: Id, disabled = false) {
 
   const zoom = zoomOf(element);
 
-  const shift = transform && { ...transform, x: transform.x / zoom, y: transform.y / zoom };
+  const shift =
+    transform &&
+    `translate3d(${Math.round(transform.x / zoom)}px, ${Math.round(transform.y / zoom)}px, 0) scaleX(${transform.scaleX}) scaleY(${transform.scaleY})`;
 
   const ref = (node: HTMLElement | null) => {
     setNodeRef(node);
@@ -115,7 +116,7 @@ export function useSortableItem(id: Id, disabled = false) {
     item: {
       ref,
       style: {
-        transform: CSS.Transform.toString(shift),
+        transform: shift ?? undefined,
         transition,
         opacity: isDragging ? 0.5 : 1,
       },

@@ -16,9 +16,9 @@ bun run dev:web          # Web build dev server (no extension APIs)
 bun run dev:host         # Web dev server exposed on network
 bun run build            # Web build (dist/) plus Chrome, Firefox and Safari extension builds
 bun run typecheck        # tsc --noEmit
-bun run lint             # oxlint, where a warning also fails
+bun run lint             # bun lint, where a warning also fails
 bun run lint:fix         # Auto-fix lint issues
-bun run format           # Format with oxfmt (format:check in CI)
+bun run format           # Format with bun fmt (format:check in CI)
 bun run translations     # Prune and sort locale files, update completion percentages, list unused keys
 bun run performance-graph # Draw build/performance-graph.png from scripts/performance-graph/data.json
 ```
@@ -427,7 +427,7 @@ Keep code self-explanatory. Use descriptive names instead of comments.
 
 Split code into small groups with blank lines. Never leave a dense block.
 
-- Always use `{}` with `if`, `else`, `for` and `while`, even for a single statement (oxlint `curly`)
+- Always use `{}` with `if`, `else`, `for` and `while`, even for a single statement (the `curly` lint rule)
 - A `const` arrow function that doesn't fit on one line uses `{}` and `return`
 - Always leave a blank line after a group of `const`s, before the code that uses them
 - Group `const`s by kind, with a blank line between groups: hooks that read data (`useT`, `useSetting`), then `useState` and `useRef`, then derived values, then functions. Dependencies between them come first. Split a long group by what it is about
