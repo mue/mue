@@ -7,7 +7,7 @@ import {
   type CustomBackground,
 } from '@/features/background/api/own-photos/custom-background-db';
 import { libraryStore } from '@/features/marketplace/library';
-import { getEvents } from '@/features/stats/api/history';
+import { exportEvents } from '@/features/stats/api/history';
 import { postEvent } from '@/features/stats/api/stats';
 import { statsStore } from '@/features/stats/api/store';
 
@@ -37,13 +37,16 @@ export async function createBackup(images: boolean) {
   const stored = (await getAllBackgrounds()).filter(({ file }) => images || !file);
   const parts: (Blob | string)[] = [];
 
+  const history = await exportEvents().catch(() => ({ events: [], details: {} }));
+
   const settings = JSON.stringify(
     {
       version: 8,
       settings: settingsStore.getState(),
       library: libraryStore.getState(),
       stats: statsStore.getState(),
-      events: await getEvents().catch(() => []),
+      events: history.events,
+      eventDetails: history.details,
     },
     undefined,
     4,

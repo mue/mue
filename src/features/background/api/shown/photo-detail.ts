@@ -1,3 +1,4 @@
+import { withoutToken } from '@/features/background/api/packs/photo';
 import { locationName, type PhotoInfo } from '@/features/background/api/shown/photo-info';
 
 export function photoDetail(info?: PhotoInfo) {
@@ -6,7 +7,7 @@ export function photoDetail(info?: PhotoInfo) {
   }
 
   return {
-    url: info.url,
+    url: withoutToken(info.url),
     page: info.photoURL,
     credit: info.credit,
     location: locationName(info.location) || undefined,

@@ -29,7 +29,7 @@ import type { MarketplaceItem } from '@/features/marketplace/types';
 import type { QuoteData } from '@/features/quote/api/quote-loader';
 import { quoteState } from '@/features/quote/state';
 import { importFromExtension } from '@/features/settings/api/files/extensions/import-extension';
-import { addEvents, removeEvents } from '@/features/stats/api/history';
+import { addEvents, removeEvents, type EventDetail } from '@/features/stats/api/history';
 import { postEvent } from '@/features/stats/api/stats';
 import { statsStore } from '@/features/stats/api/store';
 
@@ -38,6 +38,7 @@ type Backup = {
   library?: { installed?: MarketplaceItem[] };
   stats?: unknown;
   events?: unknown;
+  eventDetails?: Record<string, EventDetail>;
   backgrounds?: unknown;
 };
 
@@ -197,7 +198,7 @@ export function importSettings(json: string, initial = false) {
   }
 
   const events = Array.isArray(backup.events)
-    ? addEvents(backup.events).catch((): number[] => [])
+    ? addEvents(backup.events, backup.eventDetails).catch((): number[] => [])
     : null;
 
   const images = imagesIn(backup);

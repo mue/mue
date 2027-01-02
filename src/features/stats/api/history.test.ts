@@ -40,6 +40,40 @@ describe('event log', () => {
     expect(await getEvents()).toEqual([tab]);
   });
 
+  it('keeps what an event is about once, for as long as an event needs it', async () => {
+    const { addEvents, exportEvents, getEvents, logEvent } =
+      await import('@/features/stats/api/history');
+
+    const at = (date: string) => new Date(date).getTime();
+    const about = (timestamp: number, credit: string) => {
+      return { type: 'photo', name: 'shown', timestamp, detail: { credit } };
+    };
+
+    await logEvent(about(at('2024-11-01'), 'Ada'));
+    await logEvent(about(at('2024-12-01'), 'Bea'));
+    await logEvent(about(at('2026-01-01'), 'Ada'));
+    await logEvent(about(at('2026-03-01'), 'Ada'));
+
+    const exported = await exportEvents();
+
+    expect(Object.values(exported.details)).toEqual([{ credit: 'Ada' }]);
+    expect((await getEvents()).map(({ detail }) => detail?.credit)).toEqual(['Ada', 'Ada']);
+
+    vi.resetModules();
+    vi.stubGlobal('indexedDB', new IDBFactory());
+
+    const fresh = await import('@/features/stats/api/history');
+
+    await fresh.addEvents(exported.events, exported.details);
+
+    expect(await fresh.getEvents()).toEqual([
+      about(at('2026-01-01'), 'Ada'),
+      about(at('2026-03-01'), 'Ada'),
+    ]);
+
+    expect(await addEvents(exported.events, exported.details)).toEqual([]);
+  });
+
   it('counts one kind of event in each period', async () => {
     const { countEvents, logEvent } = await import('@/features/stats/api/history');
 
@@ -88,6 +122,6 @@ describe('event log', () => {
 
     const upgraded = await openDB('MueStats');
 
-    expect([...upgraded.objectStoreNames]).toEqual(['events']);
+    expect([...upgraded.objectStoreNames]).toEqual(['details', 'events']);
   });
 });
