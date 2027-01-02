@@ -1,9 +1,9 @@
-import { useState, type PointerEvent } from 'react';
+import { type PointerEvent, useState } from 'react';
 
 import { zoomOf } from '@/utils/page/zoom-of';
 
 import { edgesOf, pinnedPoint, scaleRatio } from '@/features/widgets/api/geometry/anchors';
-import { snapEdges, snapLines, type Guide } from '@/features/widgets/api/geometry/snapping';
+import { type Guide, snapEdges, snapLines } from '@/features/widgets/api/geometry/snapping';
 import { setWidgetZoom, updateWidget } from '@/features/widgets/api/items/change';
 import { anchorOf, widgetZoom } from '@/features/widgets/api/items/read';
 import { useShownWidgets } from '@/features/widgets/api/items/use-items';

@@ -2,7 +2,7 @@ import type { KeyboardEvent } from 'react';
 
 import { moveBy } from '@/features/widgets/api/geometry/anchors';
 import { moveToColumn, placeAll } from '@/features/widgets/api/items/change';
-import { COLUMNS, columnOf, inColumn, isSide } from '@/features/widgets/api/items/read';
+import { columnOf, COLUMNS, inColumn, isSide } from '@/features/widgets/api/items/read';
 import { useShownWidgets } from '@/features/widgets/api/items/use-items';
 import { leavePair } from '@/features/widgets/editor/moving/leave-pair';
 import { settle } from '@/features/widgets/editor/moving/push';

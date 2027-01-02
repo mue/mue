@@ -1,6 +1,6 @@
-import { SETUP_VERSION, type Setup } from '@mue/widget-kit/setup';
+import { type Setup, SETUP_VERSION } from '@mue/widget-kit/setup';
 
-import { unsetFont, type Font } from '@/features/settings/app-settings';
+import { type Font, unsetFont } from '@/features/settings/app-settings';
 
 export const MARKETPLACE_WIDGETS = {
   focus: '3e197ac5dce6',

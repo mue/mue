@@ -1,6 +1,6 @@
 import type { Recipe } from '@mue/widget-kit/recipe';
 import { cn } from 'cn';
-import { Suspense, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { type ReactNode, Suspense, useLayoutEffect, useRef, useState } from 'react';
 
 import { useT } from '@/lib/i18n';
 import { SampleSettings, WidgetScope } from '@/lib/settings';

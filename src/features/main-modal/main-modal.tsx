@@ -12,7 +12,7 @@ import { lazyPage } from '@/lib/loading/lazy-page';
 import { preloadPages } from '@/lib/loading/preload-pages';
 import { isReloading } from '@/lib/loading/reload-after-update';
 
-import { parentPath, useDeepLink, type DeepLink } from '@/app/router';
+import { type DeepLink, parentPath, useDeepLink } from '@/app/router';
 import { Sidebar } from '@/features/main-modal/components/sidebar';
 import { TabError } from '@/features/main-modal/components/tab-error';
 import { usePageMotion } from '@/features/main-modal/page-motion';

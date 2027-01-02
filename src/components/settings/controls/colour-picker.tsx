@@ -4,9 +4,9 @@ import { Popover } from 'radix-ui';
 
 import { ColourPanel } from '@/components/settings/controls/colour/colour-panel';
 import {
+  type ControlProps,
   useControlValue,
   useWriteControl,
-  type ControlProps,
 } from '@/components/settings/controls/control';
 import { menuChevron, menuContent, menuField } from '@/components/settings/controls/menu-classes';
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { placeLabels, placeOf, type Place } from '@/features/background/api/map/labels';
+import { type Place, placeLabels, placeOf } from '@/features/background/api/map/labels';
 
 const area = { width: 320, height: 170 };
 const measure = () => 60;

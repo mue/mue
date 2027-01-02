@@ -1,5 +1,5 @@
 import { read, schema, type Settings } from '@/lib/settings';
-import { mergeLists, mergeText, notesIn, withNotes, type Prefer } from '@/lib/settings/sync/merge';
+import { mergeLists, mergeText, notesIn, type Prefer, withNotes } from '@/lib/settings/sync/merge';
 
 type Sides = { base: unknown; local: unknown; remote: unknown };
 

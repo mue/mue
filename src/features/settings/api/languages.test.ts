@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { translatedName, suggestedLanguages } from '@/features/settings/api/languages';
+import { suggestedLanguages, translatedName } from '@/features/settings/api/languages';
 
 const suggest = (...preferred: string[]) => suggestedLanguages(preferred).map(({ code }) => code);
 

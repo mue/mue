@@ -1,6 +1,6 @@
 import type { VectorTile, VectorTileFeature } from '@mapbox/vector-tile';
 
-import { placeOf, type Place } from '@/features/background/api/map/labels';
+import { type Place, placeOf } from '@/features/background/api/map/labels';
 import { TILE_SIZE, type TilePlace } from '@/features/background/api/map/view';
 
 export type PlacedTile = TilePlace & { tile: VectorTile };

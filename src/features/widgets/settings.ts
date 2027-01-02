@@ -1,7 +1,7 @@
 import {
   PRIMARY_TYPES,
-  WIDGETS,
   type PrimaryType,
+  WIDGETS,
   type WidgetType,
 } from '@/features/widgets/registry/registry';
 

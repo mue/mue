@@ -1,6 +1,6 @@
 import { type ComponentType, type ReactNode } from 'react';
 
-import { lazyPage, type LazyPage } from '@/lib/loading/lazy-page';
+import { type LazyPage, lazyPage } from '@/lib/loading/lazy-page';
 
 import { Greeting } from '@/features/greeting/greeting';
 import { Maximise } from '@/features/maximise/maximise';

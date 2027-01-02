@@ -1,9 +1,9 @@
 import { browser } from 'wxt/browser';
 
-import { settingsStore, type Settings } from '@/lib/settings';
+import { type Settings, settingsStore } from '@/lib/settings';
 import { joining } from '@/lib/settings/sync/join';
 import { pull } from '@/lib/settings/sync/pull';
-import { createPush, RETRY_DELAY, type Area } from '@/lib/settings/sync/push';
+import { type Area, createPush, RETRY_DELAY } from '@/lib/settings/sync/push';
 import { isDocumentItem } from '@/lib/settings/sync/remote';
 import { forgetAgreed, syncState } from '@/lib/settings/sync/state';
 import { isOn, PREFIX } from '@/lib/settings/sync/synced-keys';

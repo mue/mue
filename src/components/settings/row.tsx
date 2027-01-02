@@ -3,10 +3,10 @@ import { cn } from 'cn';
 import { ChevronRightIcon, RotateCcwIcon } from 'lucide-react';
 import type { MouseEvent, ReactNode } from 'react';
 
-import { useControl, type ControlProps } from '@/components/settings/controls/control';
+import { type ControlProps, useControl } from '@/components/settings/controls/control';
 import { Switch } from '@/components/ui/switch';
 import { useT } from '@/lib/i18n';
-import { useSettingActions, useSettingsChanged, type SettingPath } from '@/lib/settings';
+import { type SettingPath, useSettingActions, useSettingsChanged } from '@/lib/settings';
 
 import { postEvent } from '@/features/stats/api/stats';
 

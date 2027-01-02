@@ -1,7 +1,7 @@
 import { useQueries, useQuery } from '@tanstack/react-query';
 import { cn } from 'cn';
 import { Popover } from 'radix-ui';
-import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { type KeyboardEvent, type ReactNode, useRef, useState } from 'react';
 import { useDebounce } from 'use-debounce';
 
 import { menuContent } from '@/components/settings/controls/menu-classes';

@@ -2,7 +2,7 @@ import crypto from '@mue/widget-kit/examples/custom/crypto-price.json' with { ty
 import github from '@mue/widget-kit/examples/custom/github-contributions.json' with { type: 'json' };
 import answer from '@mue/widget-kit/examples/responses/crypto-price.json' with { type: 'json' };
 import contributions from '@mue/widget-kit/examples/responses/github-contributions.json' with { type: 'json' };
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 
 import { openWith, ready, stored } from '../helpers';
 

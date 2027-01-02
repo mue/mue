@@ -1,5 +1,5 @@
 import { customBackgrounds, fromLegacy } from '@/lib/settings/upgrades/legacy/convert';
-import { MARKERS, SETTING_KEYS, type Flat } from '@/lib/settings/upgrades/legacy/keys';
+import { type Flat, MARKERS, SETTING_KEYS } from '@/lib/settings/upgrades/legacy/keys';
 import { legacyKeys, UPGRADED_AT } from '@/lib/settings/upgrades/legacy/leftovers';
 import { isExtension, type StoredValues } from '@/lib/storage/backend';
 

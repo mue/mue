@@ -5,7 +5,7 @@ import { getSetting, useSetting, useSettingActions, useWidgetScope } from '@/lib
 import { undoToast } from '@/lib/undo-toast';
 
 import { postEvent } from '@/features/stats/api/stats';
-import { clearDone, withIds, type Todo } from '@/features/todo/api/todos';
+import { clearDone, type Todo, withIds } from '@/features/todo/api/todos';
 import type { TodoItem } from '@/features/todo/settings';
 
 export type { Todo } from '@/features/todo/api/todos';

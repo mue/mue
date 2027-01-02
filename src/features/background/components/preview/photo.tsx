@@ -5,9 +5,9 @@ import { useSetting } from '@/lib/settings';
 
 import { TextureLayer } from '@/features/background/components/layers/texture-layer';
 import {
+  type FilterSettings,
   useFilters,
   videoFilter,
-  type FilterSettings,
 } from '@/features/background/media/look/filters';
 import { paintOf } from '@/features/background/media/look/paint';
 import { backdropOf } from '@/features/background/media/look/placeholder';

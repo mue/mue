@@ -6,8 +6,8 @@ import { getSetting } from '@/lib/settings';
 import { toast } from '@/lib/toast';
 
 import { achievementText, newAchievements } from '@/features/stats/api/achievements';
-import { logEvent, type EventDetail } from '@/features/stats/api/history';
-import { statsStore, type StatsData } from '@/features/stats/api/store';
+import { type EventDetail, logEvent } from '@/features/stats/api/history';
+import { type StatsData, statsStore } from '@/features/stats/api/store';
 import { AchievementLink } from '@/features/stats/components/achievement-link';
 
 const ANNOUNCED_FOR = 6000;

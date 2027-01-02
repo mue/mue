@@ -1,5 +1,5 @@
 import { favouritePhoto, favouriteQuote } from '@/lib/settings/upgrades/legacy/favourites';
-import { SETTING_KEYS, type Flat } from '@/lib/settings/upgrades/legacy/keys';
+import { type Flat, SETTING_KEYS } from '@/lib/settings/upgrades/legacy/keys';
 import { parse, parseList, parseRecord } from '@/lib/settings/upgrades/legacy/parse';
 import { legacySettings } from '@/lib/settings/upgrades/legacy/settings';
 import { moveNavbar } from '@/lib/settings/upgrades/navbar';

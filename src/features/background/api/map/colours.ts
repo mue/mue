@@ -1,4 +1,4 @@
-import { channelsOf, mix, type Channels } from '@/features/settings/api/theme/contrast';
+import { type Channels, channelsOf, mix } from '@/features/settings/api/theme/contrast';
 
 export type MapColours = {
   land: string;

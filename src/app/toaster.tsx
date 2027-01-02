@@ -2,7 +2,7 @@ import { buttonStyles, iconButtonStyles } from '@mue/ui/button';
 import { cn } from 'cn';
 import { CircleAlertIcon, CircleCheckIcon, InfoIcon, TriangleAlertIcon, XIcon } from 'lucide-react';
 import { useEffect } from 'react';
-import { Toaster as Sonner, toast } from 'sonner';
+import { toast, Toaster as Sonner } from 'sonner';
 
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';

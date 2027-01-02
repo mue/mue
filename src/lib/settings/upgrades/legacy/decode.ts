@@ -1,4 +1,4 @@
-import { FREQUENCY_INTERVALS, type Frequency } from '@/lib/frequency-manager';
+import { type Frequency, FREQUENCY_INTERVALS } from '@/lib/frequency-manager';
 import { parse, parseList } from '@/lib/settings/upgrades/legacy/parse';
 
 export function decode(fallback: unknown, raw: string): unknown {

@@ -8,7 +8,7 @@ import type { Layer } from '@/features/background/components/layers/background-l
 import { prepareImage } from '@/features/background/media/files/prepare-image';
 import { paintOf } from '@/features/background/media/look/paint';
 import { placeholderOf } from '@/features/background/media/look/placeholder';
-import { shownBackground, type BackgroundData } from '@/features/background/state';
+import { type BackgroundData, shownBackground } from '@/features/background/state';
 
 const PLACEHOLDER_DELAY = 400;
 const FIRST_FADE = 400;

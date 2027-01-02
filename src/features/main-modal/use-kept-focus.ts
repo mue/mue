@@ -1,10 +1,10 @@
 import {
+  type FocusEvent,
+  type RefObject,
   useEffect,
   useEffectEvent,
   useLayoutEffect,
   useRef,
-  type FocusEvent,
-  type RefObject,
 } from 'react';
 
 const REACHABLE =

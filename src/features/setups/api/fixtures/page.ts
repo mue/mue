@@ -1,7 +1,7 @@
 import type { Setup } from '@mue/widget-kit/setup';
 import { vi } from 'vitest';
 
-import { setSetting, settingsStore, type Settings } from '@/lib/settings';
+import { setSetting, type Settings, settingsStore } from '@/lib/settings';
 import { resetStorage } from '@/lib/storage/persisted';
 
 import type { MarketplaceItem } from '@/features/marketplace/types';

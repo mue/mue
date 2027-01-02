@@ -10,7 +10,7 @@ import { useNumberLocale } from '@/hooks/use-number-locale';
 import { useLanguage, useT } from '@/lib/i18n';
 import { formatNumber } from '@/utils/format/format-number';
 
-import { periodEdges, RANGES, type Range } from '@/features/stats/api/activity';
+import { periodEdges, type Range, RANGES } from '@/features/stats/api/activity';
 import { countEvents } from '@/features/stats/api/history';
 import { statsStore } from '@/features/stats/api/store';
 

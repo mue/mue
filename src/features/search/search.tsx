@@ -1,6 +1,6 @@
 import { cn } from 'cn';
 import { MicIcon, SearchIcon } from 'lucide-react';
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { type FormEvent, useEffect, useRef, useState } from 'react';
 
 import { glassIconButton } from '@/components/classes';
 import { Hint } from '@/components/ui/hint';

@@ -1,5 +1,5 @@
 import { cn } from 'cn';
-import { useState, type KeyboardEvent } from 'react';
+import { type KeyboardEvent, useState } from 'react';
 
 type Props = {
   value: number;

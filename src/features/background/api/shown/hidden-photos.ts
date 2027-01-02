@@ -5,9 +5,9 @@ import { undoToast } from '@/lib/undo-toast';
 import { hash } from '@/utils/values/hash';
 
 import { tidyDescription } from '@/features/background/api/credit/tidy-description';
-import { addressOf, withoutToken, type Photo } from '@/features/background/api/packs/photo';
+import { addressOf, type Photo, withoutToken } from '@/features/background/api/packs/photo';
 import { locationName, type PhotoInfo } from '@/features/background/api/shown/photo-info';
-import { backgroundState, shownBackground, type HiddenPhoto } from '@/features/background/state';
+import { backgroundState, type HiddenPhoto, shownBackground } from '@/features/background/state';
 import { getLibrary } from '@/features/marketplace/library';
 import { postEvent } from '@/features/stats/api/stats';
 

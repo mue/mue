@@ -11,7 +11,7 @@ import {
   type WikidataAuthor,
 } from '@/features/quote/api/wikidata-author-fetcher';
 import offlineQuotes from '@/features/quote/offline-quotes.json';
-import { JUST_A_NAME, type CustomQuote } from '@/features/quote/settings';
+import { type CustomQuote, JUST_A_NAME } from '@/features/quote/settings';
 import { quoteSlot, quoteState, setQuoteSlot } from '@/features/quote/state';
 import { postEvent } from '@/features/stats/api/stats';
 

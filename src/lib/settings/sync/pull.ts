@@ -1,8 +1,8 @@
-import { read, schema, settingsStore, type Settings } from '@/lib/settings';
-import { documents, writeSetting, type Document } from '@/lib/settings/sync/documents';
+import { read, schema, type Settings, settingsStore } from '@/lib/settings';
+import { type Document, documents, writeSetting } from '@/lib/settings/sync/documents';
 import { isWritten, mergeSetting, type Prefer } from '@/lib/settings/sync/merge';
-import { readDocument, type Items } from '@/lib/settings/sync/remote';
-import { earlierThan, syncState, type Agreed, type Seen } from '@/lib/settings/sync/state';
+import { type Items, readDocument } from '@/lib/settings/sync/remote';
+import { type Agreed, earlierThan, type Seen, syncState } from '@/lib/settings/sync/state';
 import { plainKeys, PREFIX } from '@/lib/settings/sync/synced-keys';
 import { currentItems, withCurrentPaths } from '@/lib/settings/upgrades/former';
 import { withSyncedInfo } from '@/lib/settings/upgrades/quote-info';

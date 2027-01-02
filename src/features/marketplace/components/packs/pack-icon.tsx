@@ -1,4 +1,4 @@
-import { PackTile as SharedTile, type PackImageProps } from '@mue/ui/pack-card';
+import { type PackImageProps, PackTile as SharedTile } from '@mue/ui/pack-card';
 import { cn } from 'cn';
 
 import { NamedIcon } from '@/features/custom/components/recipe-icon';

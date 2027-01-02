@@ -14,7 +14,7 @@ import { useWidgetRects } from '@/features/widgets/editor/measure';
 import { MoveGuides } from '@/features/widgets/editor/moving/move-guides';
 import { settle } from '@/features/widgets/editor/moving/push';
 import { useMove } from '@/features/widgets/editor/moving/use-move';
-import { useNudge, type EditorItem } from '@/features/widgets/editor/moving/use-nudge';
+import { type EditorItem, useNudge } from '@/features/widgets/editor/moving/use-nudge';
 import { useResize } from '@/features/widgets/editor/moving/use-resize';
 import { ControlPanel } from '@/features/widgets/editor/panel/control-panel';
 import { EditorPanel } from '@/features/widgets/editor/panel/panel';

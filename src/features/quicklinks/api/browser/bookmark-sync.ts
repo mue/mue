@@ -1,6 +1,6 @@
 import { browser } from 'wxt/browser';
 
-import { readScoped, settingsStore, type Settings } from '@/lib/settings';
+import { readScoped, type Settings, settingsStore } from '@/lib/settings';
 import { catchUp, flushStorage } from '@/lib/storage/persisted';
 import { same } from '@/utils/values/same';
 

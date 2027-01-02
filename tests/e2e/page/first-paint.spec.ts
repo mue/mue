@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 
 import type { Hint } from '../../../src/features/background/api/first-paint/first-paint';
 import { openWith, ready, stored } from '../helpers';

@@ -1,7 +1,7 @@
 import { t, type TranslationKey } from '@/lib/i18n';
 
 import data from '@/features/stats/achievements.json';
-import { statsStore, type StatsData } from '@/features/stats/api/store';
+import { type StatsData, statsStore } from '@/features/stats/api/store';
 
 type Achievement = { id: string; condition: { type: string; amount: number } };
 export type CheckedAchievement = Achievement & {

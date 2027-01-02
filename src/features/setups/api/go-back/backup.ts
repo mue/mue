@@ -4,14 +4,14 @@ import { schema, type Settings } from '@/lib/settings';
 import { withoutNavbar } from '@/lib/settings/upgrades/navbar';
 import { withQuoteInfo } from '@/lib/settings/upgrades/quote-info';
 
-import { packId, type Library } from '@/features/marketplace/library';
+import { type Library, packId } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import {
+  type Added,
   restoreSnapshot,
   same,
-  takeSnapshot,
-  type Added,
   type SetupBackup,
+  takeSnapshot,
 } from '@/features/setups/api/go-back/snapshot';
 import { merge, presetSections } from '@/features/setups/api/read/preset';
 

@@ -1,7 +1,7 @@
 import { publicSiteOf } from '@mue/widget-kit/setup';
 import { NewspaperIcon } from 'lucide-react';
 
-import { newsSettings, type NewsFeed } from '@/features/news/settings';
+import { type NewsFeed, newsSettings } from '@/features/news/settings';
 import { appearanceChoices, appearanceSharing } from '@/features/widgets/appearance';
 import { defineWidget } from '@/features/widgets/registry/define-widget';
 

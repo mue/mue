@@ -2,7 +2,7 @@ import { normalizeLanguage } from '@/lib/i18n';
 import { read, schema, type Settings } from '@/lib/settings';
 import { FORMER_SETTINGS, withCurrentSettings } from '@/lib/settings/upgrades/former';
 import { assign, decode, frequencyOf } from '@/lib/settings/upgrades/legacy/decode';
-import { RENAMED_FREQUENCIES, SETTING_KEYS, type Flat } from '@/lib/settings/upgrades/legacy/keys';
+import { type Flat, RENAMED_FREQUENCIES, SETTING_KEYS } from '@/lib/settings/upgrades/legacy/keys';
 import { parse, parseList, parseRecord } from '@/lib/settings/upgrades/legacy/parse';
 import { upgradeWidgets } from '@/lib/settings/upgrades/legacy/widgets';
 import type { Navbar } from '@/lib/settings/upgrades/navbar';

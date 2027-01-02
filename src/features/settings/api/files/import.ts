@@ -18,8 +18,8 @@ import { isRecord } from '@/utils/values/is-record';
 
 import {
   addNewBackgrounds,
-  deleteBackgrounds,
   type CustomBackground,
+  deleteBackgrounds,
 } from '@/features/background/api/own-photos/custom-background-db';
 import { backgroundState, type Favourite } from '@/features/background/state';
 import { installDefaultPacks } from '@/features/marketplace/api/install/install-default-packs';
@@ -29,7 +29,7 @@ import type { MarketplaceItem } from '@/features/marketplace/types';
 import type { QuoteData } from '@/features/quote/api/quote-loader';
 import { quoteState } from '@/features/quote/state';
 import { importFromExtension } from '@/features/settings/api/files/extensions/import-extension';
-import { addEvents, removeEvents, type EventDetail } from '@/features/stats/api/history';
+import { addEvents, type EventDetail, removeEvents } from '@/features/stats/api/history';
 import { postEvent } from '@/features/stats/api/stats';
 import { statsStore } from '@/features/stats/api/store';
 

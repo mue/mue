@@ -2,7 +2,7 @@ import { schema, type Settings } from '@/lib/settings/schema';
 import type { StoredValues } from '@/lib/storage/backend';
 
 import { pairGroup, pairUp } from '@/features/widgets/api/pairs';
-import { widgetSettings, type WidgetItem } from '@/features/widgets/settings';
+import { type WidgetItem, widgetSettings } from '@/features/widgets/settings';
 
 type Values = Record<string, unknown>;
 type Added = Record<string, Values>;

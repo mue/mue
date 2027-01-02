@@ -1,11 +1,11 @@
 import { cn } from 'cn';
 import {
-  Suspense,
   lazy,
+  type PointerEvent as ReactPointerEvent,
+  Suspense,
   useEffect,
   useRef,
   useState,
-  type PointerEvent as ReactPointerEvent,
 } from 'react';
 import { useStore } from 'zustand';
 

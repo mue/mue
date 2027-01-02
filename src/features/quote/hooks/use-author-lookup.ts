@@ -5,7 +5,7 @@ import { useOffline } from '@/hooks/use-offline';
 import { useLanguage } from '@/lib/i18n';
 
 import { findPeople, lookUpInTurn } from '@/features/quote/api/wikidata-author-fetcher';
-import { JUST_A_NAME, type CustomQuote } from '@/features/quote/settings';
+import { type CustomQuote, JUST_A_NAME } from '@/features/quote/settings';
 
 const TYPING = 800;
 

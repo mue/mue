@@ -1,6 +1,6 @@
 import type { GroupMember } from '@mue/widget-kit/setup';
 import { cn } from 'cn';
-import { useState, type CSSProperties } from 'react';
+import { type CSSProperties, useState } from 'react';
 
 import { useT } from '@/lib/i18n';
 import type { Settings } from '@/lib/settings';

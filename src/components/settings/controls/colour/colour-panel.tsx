@@ -1,16 +1,16 @@
 import { IconButton } from '@mue/ui/button';
 import { cn } from 'cn';
 import { PipetteIcon } from 'lucide-react';
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { type KeyboardEvent, useEffect, useRef, useState } from 'react';
 import { useStore } from 'zustand';
 
 import { field } from '@/components/classes';
 import {
   clamp,
   hexToHsv,
+  type Hsv,
   hsvToHex,
   parseColour,
-  type Hsv,
 } from '@/components/settings/controls/colour/colour-math';
 import { rememberColour, SUGGESTED } from '@/components/settings/controls/colour/recent-colours';
 import { dragHandlers } from '@/components/settings/controls/colour/use-drag';

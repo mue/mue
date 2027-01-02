@@ -2,15 +2,15 @@ import type { LucideIcon } from 'lucide-react';
 import { useStore } from 'zustand';
 import { useShallow } from 'zustand/react/shallow';
 
-import { useT, type TranslationKey } from '@/lib/i18n';
-import { settingsStore, useSetting, type Settings } from '@/lib/settings';
+import { type TranslationKey, useT } from '@/lib/i18n';
+import { type Settings, settingsStore, useSetting } from '@/lib/settings';
 
 import { isRecipePack, recipeName } from '@/features/custom/api/packs';
 import { packId, useLibrary } from '@/features/marketplace/library';
 import { packTitle } from '@/features/marketplace/pack-title';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { useShownWidgets } from '@/features/widgets/api/items/use-items';
-import { WIDGET_CATEGORIES, type Definition } from '@/features/widgets/registry/define-widget';
+import { type Definition, WIDGET_CATEGORIES } from '@/features/widgets/registry/define-widget';
 import { WIDGET_TYPES, WIDGETS, type WidgetType } from '@/features/widgets/registry/registry';
 import type { WidgetItem } from '@/features/widgets/settings';
 

@@ -1,4 +1,4 @@
-import { Suspense, useState, type ComponentProps } from 'react';
+import { type ComponentProps, Suspense, useState } from 'react';
 
 import { Modal } from '@/components/ui/modal';
 import { useT } from '@/lib/i18n';

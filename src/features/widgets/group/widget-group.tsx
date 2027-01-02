@@ -1,5 +1,5 @@
 import { cn } from 'cn';
-import { useRef, type ReactNode } from 'react';
+import { type ReactNode, useRef } from 'react';
 
 import { useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';

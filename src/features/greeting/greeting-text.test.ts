@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { t } from '@/lib/i18n';
 
-import { greetingText, type GreetingSettings } from '@/features/greeting/greeting-text';
+import { type GreetingSettings, greetingText } from '@/features/greeting/greeting-text';
 
 const defaults: GreetingSettings = {
   defaultGreetingMessage: true,

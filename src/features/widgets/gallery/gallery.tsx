@@ -12,7 +12,7 @@ import { matchesText } from '@/utils/values/matches-text';
 import { times } from '@/utils/values/times';
 
 import { NoMatches } from '@/features/marketplace/components/states/no-matches';
-import { useBuiltInEntries, type GalleryEntry } from '@/features/widgets/gallery/entries/entries';
+import { type GalleryEntry, useBuiltInEntries } from '@/features/widgets/gallery/entries/entries';
 import { useLibraryEntries } from '@/features/widgets/gallery/entries/library-entries';
 import { useNewestEntries } from '@/features/widgets/gallery/entries/newest-entries';
 import { GalleryCard } from '@/features/widgets/gallery/entries/widget-card';

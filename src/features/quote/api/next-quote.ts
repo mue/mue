@@ -1,5 +1,5 @@
 import { queryClient } from '@/lib/query';
-import { readScoped, settingsStore, type Settings } from '@/lib/settings';
+import { readScoped, type Settings, settingsStore } from '@/lib/settings';
 import { keepReady } from '@/utils/page/keep-ready';
 import { savesData } from '@/utils/page/saves-data';
 

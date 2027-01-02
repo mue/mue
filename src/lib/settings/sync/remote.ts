@@ -14,8 +14,7 @@ export type Items = Record<string, unknown>;
 type Head = { seen: Seen; sum: string; from: string; parts: number; text: string };
 
 export type Remote =
-  | { state: 'missing' | 'incomplete' }
-  | { state: 'read'; value: unknown; seen: Seen };
+  { state: 'missing' | 'incomplete' } | { state: 'read'; value: unknown; seen: Seen };
 
 const encoder = new TextEncoder();
 

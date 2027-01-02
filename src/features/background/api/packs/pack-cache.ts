@@ -1,5 +1,5 @@
 import { askPack, enoughPhotos, photosAtOnce } from '@/features/background/api/packs/ask-pack';
-import { addressOf, withoutToken, type Photo } from '@/features/background/api/packs/photo';
+import { addressOf, type Photo, withoutToken } from '@/features/background/api/packs/photo';
 import { backgroundState } from '@/features/background/state';
 import { getLibrary, isPackEnabled } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';

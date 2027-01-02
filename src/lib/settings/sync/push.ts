@@ -1,17 +1,17 @@
 import type { Browser } from 'wxt/browser';
 
 import { read, schema, settingsStore } from '@/lib/settings';
-import { documents, type Document } from '@/lib/settings/sync/documents';
+import { type Document, documents } from '@/lib/settings/sync/documents';
 import {
   headKey,
   ITEM_BYTES,
   itemBytes,
+  type Items,
   partsOf,
   readDocument,
   TOTAL_BYTES,
   totalBytes,
   writeDocument,
-  type Items,
 } from '@/lib/settings/sync/remote';
 import { earlierThan, syncState, thisDevice, type Unsent } from '@/lib/settings/sync/state';
 import { earlierKeys, isOn, plainKeys, PREFIX } from '@/lib/settings/sync/synced-keys';

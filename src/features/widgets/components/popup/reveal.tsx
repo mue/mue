@@ -1,5 +1,5 @@
 import { cn } from 'cn';
-import { useRef, type ComponentProps } from 'react';
+import { type ComponentProps, useRef } from 'react';
 
 import { useNearby } from '@/hooks/use-nearby';
 

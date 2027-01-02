@@ -12,7 +12,7 @@ import { ItemTitle } from '@/features/marketplace/components/items/item-title';
 import { packArt, PackTile } from '@/features/marketplace/components/packs/pack-icon';
 import { hasPackSettings, isPackEnabled, useLibrary } from '@/features/marketplace/library';
 import { packTitle } from '@/features/marketplace/pack-title';
-import { typeKeys, type MarketplaceItem } from '@/features/marketplace/types';
+import { type MarketplaceItem, typeKeys } from '@/features/marketplace/types';
 
 export type CardProps = {
   item: MarketplaceItem;

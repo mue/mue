@@ -1,4 +1,4 @@
-import { imageSitesOf, newSites, sitesOf, type Problem, type Recipe } from '@mue/widget-kit/recipe';
+import { imageSitesOf, newSites, type Problem, type Recipe, sitesOf } from '@mue/widget-kit/recipe';
 import { useQuery } from '@tanstack/react-query';
 import { cn } from 'cn';
 import { EyeIcon, PlusIcon } from 'lucide-react';

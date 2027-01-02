@@ -15,9 +15,9 @@ import { undoToast } from '@/lib/undo-toast';
 
 import {
   describeHidden,
+  type HiddenEntry,
   showPhotosAgain,
   thumbnailUrl,
-  type HiddenEntry,
 } from '@/features/background/api/shown/hidden-photos';
 import { backgroundState } from '@/features/background/state';
 import { getProxiedImageUrl } from '@/features/marketplace/api/images/image-proxy';

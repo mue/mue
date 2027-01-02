@@ -1,6 +1,6 @@
 import type { CSSProperties, PointerEvent } from 'react';
 
-import { useControl, type ControlProps } from '@/components/settings/controls/control';
+import { type ControlProps, useControl } from '@/components/settings/controls/control';
 import { NumberField } from '@/components/settings/controls/number-field';
 import { useT } from '@/lib/i18n';
 

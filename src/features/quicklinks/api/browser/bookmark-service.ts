@@ -1,4 +1,4 @@
-import { browser, type Browser } from 'wxt/browser';
+import { type Browser, browser } from 'wxt/browser';
 
 import type { Bookmark } from '@/features/quicklinks/api/browser/match-bookmarks';
 import type { QuickLink } from '@/features/quicklinks/api/types';

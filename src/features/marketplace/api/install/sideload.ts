@@ -4,7 +4,7 @@ import { isRecord } from '@/utils/values/is-record';
 
 import { install } from '@/features/marketplace/api/install/install';
 import { installedToast } from '@/features/marketplace/api/install/installed-toast';
-import { typeKeys, type MarketplaceItem } from '@/features/marketplace/types';
+import { type MarketplaceItem, typeKeys } from '@/features/marketplace/types';
 import { isBackup } from '@/features/settings/api/files/import';
 import { postEvent } from '@/features/stats/api/stats';
 

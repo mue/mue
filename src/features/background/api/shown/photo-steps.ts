@@ -6,7 +6,7 @@ import { requestNewBackground } from '@/lib/ui';
 import { getBackground } from '@/features/background/api/own-photos/custom-background-db';
 import { withoutToken } from '@/features/background/api/packs/photo';
 import { isHidden } from '@/features/background/api/shown/hidden-photos';
-import { backgroundState, shownBackground, type BackgroundData } from '@/features/background/state';
+import { type BackgroundData, backgroundState, shownBackground } from '@/features/background/state';
 import { isPackActive } from '@/features/marketplace/library';
 
 const MOST_KEPT = 10;

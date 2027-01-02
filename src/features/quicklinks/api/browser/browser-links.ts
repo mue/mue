@@ -1,5 +1,5 @@
 import { queryOptions } from '@tanstack/react-query';
-import { browser, type Browser } from 'wxt/browser';
+import { type Browser, browser } from 'wxt/browser';
 
 import { getSetting } from '@/lib/settings';
 

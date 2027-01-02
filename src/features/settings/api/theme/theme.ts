@@ -1,5 +1,6 @@
 import {
   BLACK,
+  type Channels,
   channelsOf,
   contrast,
   isHex,
@@ -9,7 +10,6 @@ import {
   rgb,
   visibleOn,
   WHITE,
-  type Channels,
 } from '@/features/settings/api/theme/contrast';
 
 export const ORANGE = '#ff5c25';

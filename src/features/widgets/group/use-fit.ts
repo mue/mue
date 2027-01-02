@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState, type RefObject } from 'react';
+import { type RefObject, useLayoutEffect, useState } from 'react';
 
 import { roomFor } from '@/features/widgets/api/geometry/anchors';
 import { screenSize } from '@/features/widgets/editor/measure';

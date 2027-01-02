@@ -1,10 +1,10 @@
-import { createSetup, readSetup, withDefaults, type Setup } from '@mue/widget-kit/setup';
+import { createSetup, readSetup, type Setup, withDefaults } from '@mue/widget-kit/setup';
 
 import type { Settings } from '@/lib/settings';
 import { stringify } from '@/lib/settings/upgrades/legacy/convert';
 import { legacySettings } from '@/lib/settings/upgrades/legacy/settings';
 import { buttonSettings } from '@/lib/settings/upgrades/navbar';
-import { withoutAuthor, type OldQuote } from '@/lib/settings/upgrades/quote-info';
+import { type OldQuote, withoutAuthor } from '@/lib/settings/upgrades/quote-info';
 
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { setupDefinitions } from '@/features/setups/api/format/definitions';

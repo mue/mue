@@ -1,9 +1,9 @@
 import {
-  type Rect,
-  type Size,
-  SCREEN_MARGIN,
   middleX,
   middleY,
+  type Rect,
+  SCREEN_MARGIN,
+  type Size,
 } from '@/features/widgets/api/geometry/anchors';
 import { type Column } from '@/features/widgets/settings';
 

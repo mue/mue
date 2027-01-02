@@ -1,5 +1,5 @@
 import { MARKETPLACE_URL } from '@/config/constants';
-import { edgeBox, type Box, type Direction } from '@/lib/spatial-navigation/boxes';
+import { type Box, type Direction, edgeBox } from '@/lib/spatial-navigation/boxes';
 import { moveFrom, startSpatialNavigation } from '@/lib/spatial-navigation/spatial-navigation';
 
 const SITE_ORIGIN = new URL(MARKETPLACE_URL).origin;

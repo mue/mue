@@ -1,6 +1,6 @@
-import { EyeOffIcon, LayoutDashboardIcon, SettingsIcon, type LucideIcon } from 'lucide-react';
+import { EyeOffIcon, LayoutDashboardIcon, type LucideIcon, SettingsIcon } from 'lucide-react';
 import { ContextMenu } from 'radix-ui';
-import { useRef, type ReactNode } from 'react';
+import { type ReactNode, useRef } from 'react';
 import { navigate } from 'wouter/use-hash-location';
 
 import { useT } from '@/lib/i18n';

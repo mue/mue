@@ -1,8 +1,8 @@
 import { useGlide } from '@mue/ui/motion';
-import { TabCount, TabLine, tabStateStyles, tabStyles, type Tab } from '@mue/ui/tabs';
+import { type Tab, TabCount, TabLine, tabStateStyles, tabStyles } from '@mue/ui/tabs';
 import { cn } from 'cn';
 import { Tabs as Primitive } from 'radix-ui';
-import { use, type ReactNode } from 'react';
+import { type ReactNode, use } from 'react';
 import { createPortal } from 'react-dom';
 
 import { pageTabs } from '@/components/classes';

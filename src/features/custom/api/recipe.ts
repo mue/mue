@@ -1,4 +1,4 @@
-import { checkRecipe, type CheckedRecipe } from '@mue/widget-kit/recipe';
+import { type CheckedRecipe, checkRecipe } from '@mue/widget-kit/recipe';
 
 import type { MarketplaceItem } from '@/features/marketplace/types';
 

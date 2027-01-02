@@ -1,4 +1,4 @@
-import { evaluateRecipe, withoutHeading, type Recipe } from '@mue/widget-kit/recipe';
+import { evaluateRecipe, type Recipe, withoutHeading } from '@mue/widget-kit/recipe';
 import { WidgetView } from '@mue/widget-kit/view';
 import { useState } from 'react';
 

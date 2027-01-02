@@ -3,12 +3,12 @@ import { describe, expect, it } from 'vitest';
 import {
   clockParts,
   clockText,
+  type DateSettings,
   dateText,
   isoWeek,
+  patternText,
   weekNumber,
   weekText,
-  patternText,
-  type DateSettings,
 } from '@/features/time/format';
 
 const at = (iso: string) => new Date(iso);

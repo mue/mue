@@ -2,14 +2,14 @@ import { IconButton } from '@mue/ui/button';
 import { cn } from 'cn';
 import { ArrowLeftIcon, XIcon } from 'lucide-react';
 import {
+  type FocusEvent,
+  type KeyboardEvent,
+  type ReactNode,
   useEffect,
   useEffectEvent,
   useLayoutEffect,
   useRef,
   useState,
-  type FocusEvent,
-  type KeyboardEvent,
-  type ReactNode,
 } from 'react';
 import { navigate } from 'wouter/use-hash-location';
 
@@ -17,7 +17,7 @@ import { HeaderSlot } from '@/components/settings/header';
 import { useT } from '@/lib/i18n';
 
 import { SCREEN_MARGIN } from '@/features/widgets/api/geometry/anchors';
-import { panelTop, type PanelSpot } from '@/features/widgets/api/geometry/panel';
+import { type PanelSpot, panelTop } from '@/features/widgets/api/geometry/panel';
 import { screenSize } from '@/features/widgets/editor/measure';
 import { UndoButtons } from '@/features/widgets/editor/undo/undo-buttons';
 import { isTyping } from '@/features/widgets/editor/undo/use-undo';

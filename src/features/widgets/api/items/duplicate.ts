@@ -6,10 +6,10 @@ import { stagger } from '@/features/widgets/api/items/add';
 import { save } from '@/features/widgets/api/items/change';
 import { createCopy } from '@/features/widgets/api/items/create';
 import {
-  inColumn,
-  items,
-  isShown,
   findWidget,
+  inColumn,
+  isShown,
+  items,
   widgetZoom,
 } from '@/features/widgets/api/items/read';
 import { pairOf } from '@/features/widgets/api/pairs';

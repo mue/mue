@@ -3,7 +3,7 @@ import { MARKETPLACE_URL } from '@/config/constants';
 import type { DeepLink } from '@/app/router';
 import { findPack } from '@/features/marketplace/library';
 import { packFromPath } from '@/features/marketplace/pack-path';
-import { typeKeys, type PackCategory } from '@/features/marketplace/types';
+import { type PackCategory, typeKeys } from '@/features/marketplace/types';
 
 const FOLDERS: Record<PackCategory, string> = {
   photo_packs: 'packs',

@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 import { cn } from 'cn';
 import { PlusIcon, RssIcon, Trash2Icon } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
+import { type FormEvent, useState } from 'react';
 
 import { field } from '@/components/classes';
 import { Slider } from '@/components/settings/controls/slider';

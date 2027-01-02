@@ -7,9 +7,9 @@ import type { Pack } from '@/features/marketplace/api/install/types';
 import {
   findPack,
   getLibrary,
+  type Library,
   packId,
   updateLibrary,
-  type Library,
 } from '@/features/marketplace/library';
 import { packTitle } from '@/features/marketplace/pack-title';
 import { postEvent } from '@/features/stats/api/stats';

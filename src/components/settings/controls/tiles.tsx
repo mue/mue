@@ -1,6 +1,6 @@
 import { crossFade, glideStyles, useGlide } from '@mue/ui/motion';
 import { cn } from 'cn';
-import { useState, type ReactNode } from 'react';
+import { type ReactNode, useState } from 'react';
 
 import { useChoice } from '@/components/settings/controls/choice';
 import type { ControlProps } from '@/components/settings/controls/control';

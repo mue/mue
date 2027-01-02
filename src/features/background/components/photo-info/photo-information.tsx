@@ -1,5 +1,5 @@
 import { cn } from 'cn';
-import { useEffect, useRef, useState, type PointerEvent } from 'react';
+import { type PointerEvent, useEffect, useRef, useState } from 'react';
 import { useStore } from 'zustand';
 
 import { ShareDialog } from '@/components/modals/share-dialog';

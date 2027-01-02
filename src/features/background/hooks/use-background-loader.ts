@@ -13,7 +13,7 @@ import {
 } from '@/features/background/api/shown/background-loader';
 import { isHidden } from '@/features/background/api/shown/hidden-photos';
 import { canReturnTo } from '@/features/background/api/shown/photo-steps';
-import { backgroundState, shownBackground, type BackgroundData } from '@/features/background/state';
+import { type BackgroundData, backgroundState, shownBackground } from '@/features/background/state';
 
 type Show = (
   data: BackgroundData | null,

@@ -1,9 +1,9 @@
 import {
-  type Rect,
-  type Size,
-  SCREEN_MARGIN,
   clamp,
   middleX,
+  type Rect,
+  SCREEN_MARGIN,
+  type Size,
 } from '@/features/widgets/api/geometry/anchors';
 
 export type PanelSpot = {

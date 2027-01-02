@@ -1,4 +1,4 @@
-import { isVertical, type Direction } from '@/lib/spatial-navigation/boxes';
+import { type Direction, isVertical } from '@/lib/spatial-navigation/boxes';
 
 const OWN_ARROWS =
   '[role="menu"], [role="listbox"], [role="grid"], [cmdk-root], [data-widget-box], [data-dragging], [data-own-arrows]';

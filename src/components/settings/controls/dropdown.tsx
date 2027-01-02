@@ -2,10 +2,10 @@ import { useField } from '@mue/ui/field';
 import { cn } from 'cn';
 import { CheckIcon, ChevronDownIcon } from 'lucide-react';
 import { Select } from 'radix-ui';
-import { useState, type CSSProperties, type ReactNode } from 'react';
+import { type CSSProperties, type ReactNode, useState } from 'react';
 
 import { Combobox, ComboboxOption } from '@/components/settings/controls/combobox';
-import { defaultOf, useControl, type ControlProps } from '@/components/settings/controls/control';
+import { type ControlProps, defaultOf, useControl } from '@/components/settings/controls/control';
 import {
   menuCheck,
   menuChevron,

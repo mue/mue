@@ -1,5 +1,5 @@
 import { ListChecksIcon, ListXIcon, PlusIcon } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
+import { type FormEvent, useState } from 'react';
 
 import { GlassAction } from '@/components/ui/glass-action';
 import { Sortable } from '@/components/ui/sortable';
@@ -9,7 +9,7 @@ import { useSetting, useSettingActions, useWidgetSize, useZoom } from '@/lib/set
 import { prefersLessMotion } from '@/utils/page/less-motion';
 
 import { ActiveRow, CompletedRow } from '@/features/todo/todo-row';
-import { useTodo, type Todo as Item } from '@/features/todo/use-todo';
+import { type Todo as Item, useTodo } from '@/features/todo/use-todo';
 import { WidgetCard } from '@/features/widgets/components/card/widget-card';
 import {
   ButtonPopup,

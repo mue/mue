@@ -7,7 +7,7 @@ import {
   PlusIcon,
   StickyNoteIcon,
 } from 'lucide-react';
-import { lazy, Suspense, useState, type KeyboardEvent } from 'react';
+import { type KeyboardEvent, lazy, Suspense, useState } from 'react';
 
 import { GlassAction } from '@/components/ui/glass-action';
 import { GrowingTextarea } from '@/components/ui/growing-textarea';

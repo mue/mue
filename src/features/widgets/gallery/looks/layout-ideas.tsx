@@ -1,4 +1,4 @@
-import { SETUP_VERSION, type Place, type Setup } from '@mue/widget-kit/setup';
+import { type Place, type Setup, SETUP_VERSION } from '@mue/widget-kit/setup';
 import { RotateCcwIcon } from 'lucide-react';
 import { useStore } from 'zustand';
 
@@ -13,9 +13,9 @@ import { PagePicture } from '@/features/setups/components/page-picture';
 import {
   applyLayout,
   LAYOUT_NAMES,
+  type LayoutName,
   LAYOUTS,
   resetLayout,
-  type LayoutName,
 } from '@/features/widgets/api/layouts';
 import { widgetUndo } from '@/features/widgets/editor/undo/undo';
 import { InTurn } from '@/features/widgets/gallery/entries/in-turn';

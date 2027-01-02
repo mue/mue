@@ -2,7 +2,7 @@ import { read, schema, settingsStore } from '@/lib/settings';
 import { documents } from '@/lib/settings/sync/documents';
 import type { Prefer } from '@/lib/settings/sync/merge';
 import { earlierValue } from '@/lib/settings/sync/pull';
-import { isDocumentItem, readDocument, type Items } from '@/lib/settings/sync/remote';
+import { isDocumentItem, type Items, readDocument } from '@/lib/settings/sync/remote';
 import { syncState } from '@/lib/settings/sync/state';
 import { plainKeys, PREFIX } from '@/lib/settings/sync/synced-keys';
 import { withCurrentPaths } from '@/lib/settings/upgrades/former';

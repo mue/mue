@@ -4,7 +4,7 @@ import { readDataUrl } from '@/utils/files/read-data-url';
 import { photoKey } from '@/features/background/api/shown/hidden-photos';
 import { photoDetail } from '@/features/background/api/shown/photo-detail';
 import type { PhotoInfo } from '@/features/background/api/shown/photo-info';
-import { backgroundState, shownBackground, type Favourite } from '@/features/background/state';
+import { backgroundState, type Favourite, shownBackground } from '@/features/background/state';
 import { withoutProxy } from '@/features/marketplace/api/images/image-proxy';
 import { postEvent } from '@/features/stats/api/stats';
 

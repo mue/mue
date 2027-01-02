@@ -1,8 +1,8 @@
-import { useEffect, useEffectEvent, useRef, type RefObject } from 'react';
+import { type RefObject, useEffect, useEffectEvent, useRef } from 'react';
 import { navigate, useHashLocation } from 'wouter/use-hash-location';
 
 import { MARKETPLACE_URL } from '@/config/constants';
-import { getTexts, useLanguage, useT, type TranslationKey } from '@/lib/i18n';
+import { getTexts, type TranslationKey, useLanguage, useT } from '@/lib/i18n';
 
 import { packSettingsPath } from '@/app/router';
 import { fetchMarketplaceItem } from '@/features/marketplace/api/item';
@@ -12,11 +12,11 @@ import {
   findPack,
   getLibrary,
   hasPackSettings,
+  type Library,
   libraryStore,
   packId,
-  type Library,
 } from '@/features/marketplace/library';
-import { typeKeys, type MarketplaceItem } from '@/features/marketplace/types';
+import { type MarketplaceItem, typeKeys } from '@/features/marketplace/types';
 import { tryTheme } from '@/features/settings/api/theme/try-theme';
 import { useFrameLook } from '@/features/settings/api/theme/use-frame-look';
 

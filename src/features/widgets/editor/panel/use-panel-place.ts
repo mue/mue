@@ -1,8 +1,8 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useState } from 'react';
 
-import { SCREEN_MARGIN, type Rect } from '@/features/widgets/api/geometry/anchors';
+import { type Rect, SCREEN_MARGIN } from '@/features/widgets/api/geometry/anchors';
 import { overlaps } from '@/features/widgets/api/geometry/overlap';
-import { placePanel, type PanelSpot } from '@/features/widgets/api/geometry/panel';
+import { type PanelSpot, placePanel } from '@/features/widgets/api/geometry/panel';
 import { measureWidget, screenSize } from '@/features/widgets/editor/measure';
 import { PANEL_HEIGHT, PANEL_WIDTH } from '@/features/widgets/editor/size-limits';
 

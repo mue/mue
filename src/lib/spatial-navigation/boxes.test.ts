@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { nearestBox, type Box } from '@/lib/spatial-navigation/boxes';
+import { type Box, nearestBox } from '@/lib/spatial-navigation/boxes';
 
 const box = (left: number, top: number, width = 100, height = 40): Box => ({
   left,

@@ -4,9 +4,9 @@ import { same } from '@/utils/values/same';
 
 import { isMeantForNow, matchNow } from '@/features/background/api/match/photo-match';
 import {
+  type CustomBackground,
   getAllBackgrounds,
   getBackground,
-  type CustomBackground,
 } from '@/features/background/api/own-photos/custom-background-db';
 import { nextInOrder } from '@/features/background/api/own-photos/custom-order';
 import { refreshStaleAPIPacks } from '@/features/background/api/packs/pack-cache';
@@ -18,7 +18,7 @@ import { photoDetail } from '@/features/background/api/shown/photo-detail';
 import { historyWith, without } from '@/features/background/api/shown/photo-steps';
 import videoCheck, { isVideo } from '@/features/background/media/files/video-check';
 import { randomColourStyleBuilder } from '@/features/background/media/look/random-colour';
-import { backgroundState, type BackgroundData } from '@/features/background/state';
+import { type BackgroundData, backgroundState } from '@/features/background/state';
 import { getProxiedImageUrl, withoutProxy } from '@/features/marketplace/api/images/image-proxy';
 import { isPackActive } from '@/features/marketplace/library';
 import { postEvent } from '@/features/stats/api/stats';

@@ -3,7 +3,7 @@ import { parseList } from '@/lib/settings/upgrades/legacy/parse';
 import { withoutButtons } from '@/lib/settings/upgrades/navbar';
 
 import { embedSettings } from '@/features/widgets/embed/embed-widget';
-import { widgetSettings, type WidgetItem } from '@/features/widgets/settings';
+import { type WidgetItem, widgetSettings } from '@/features/widgets/settings';
 
 type LegacyEmbed = {
   key: string;

@@ -3,7 +3,7 @@ import { schema, setSetting, settingsStore } from '@/lib/settings';
 import { followersOf } from '@/features/quote/api/links';
 import { save, setEnabled } from '@/features/widgets/api/items/change';
 import { createCopy, createId } from '@/features/widgets/api/items/create';
-import { columnOf, items, isShown, findWidget } from '@/features/widgets/api/items/read';
+import { columnOf, findWidget, isShown, items } from '@/features/widgets/api/items/read';
 import { pairGroup, pairUp } from '@/features/widgets/api/pairs';
 import { type WidgetItem } from '@/features/widgets/settings';
 

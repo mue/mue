@@ -2,10 +2,10 @@ import { useMemo } from 'react';
 import { useStore } from 'zustand';
 import { useShallow } from 'zustand/react/shallow';
 
-import { readScoped, settingsStore, type Settings } from '@/lib/settings';
+import { readScoped, type Settings, settingsStore } from '@/lib/settings';
 
 import { buttonSize, type PinnedButton } from '@/features/widgets/api/geometry/buttons';
-import { isShown, isShownAsButton, isPinnedButton } from '@/features/widgets/api/items/read';
+import { isPinnedButton, isShown, isShownAsButton } from '@/features/widgets/api/items/read';
 import { type WidgetItem } from '@/features/widgets/settings';
 
 export function useShownWidgets() {

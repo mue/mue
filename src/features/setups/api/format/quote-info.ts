@@ -1,6 +1,6 @@
 import type { GroupMember, SetupWidget } from '@mue/widget-kit/setup';
 
-import { infoLook, withoutAuthor, type OldQuote } from '@/lib/settings/upgrades/quote-info';
+import { infoLook, type OldQuote, withoutAuthor } from '@/lib/settings/upgrades/quote-info';
 
 type Values = Record<string, unknown>;
 

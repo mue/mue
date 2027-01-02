@@ -2,9 +2,9 @@ import { createContext, useContext, useMemo } from 'react';
 import { useStore } from 'zustand';
 
 import {
-  schema,
   type PathOf,
   type PathValue,
+  schema,
   type Section,
   type SettingPath,
   type Settings,

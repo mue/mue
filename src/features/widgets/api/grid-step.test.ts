@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { stepInGrid, type Step } from '@/features/widgets/api/grid-step';
+import { type Step, stepInGrid } from '@/features/widgets/api/grid-step';
 
 const box = (column: number, row: number, width = 80) => ({
   x: column * 80,

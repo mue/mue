@@ -2,7 +2,7 @@ import { IconButton } from '@mue/ui/button';
 import { DialogTitle } from '@mue/ui/dialog';
 import { cn } from 'cn';
 import { XIcon } from 'lucide-react';
-import { use, useLayoutEffect, type ReactNode } from 'react';
+import { type ReactNode, use, useLayoutEffect } from 'react';
 
 import { modalHeader, titleStyle } from '@/components/classes';
 import { TitledContext } from '@/components/ui/modal';

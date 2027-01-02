@@ -1,6 +1,6 @@
 import { getSetting, setSetting, settingsStore } from '@/lib/settings';
 
-import { inColumn, items, isShown, findWidget } from '@/features/widgets/api/items/read';
+import { findWidget, inColumn, isShown, items } from '@/features/widgets/api/items/read';
 import {
   isZoomable,
   type PrimaryType,

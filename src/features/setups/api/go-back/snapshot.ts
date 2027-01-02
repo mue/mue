@@ -6,8 +6,8 @@ import { isShown } from '@/features/widgets/api/items/read';
 import {
   isPrimary,
   PRIMARY_TYPES,
-  WIDGETS,
   type PrimaryType,
+  WIDGETS,
   type WidgetType,
 } from '@/features/widgets/registry/registry';
 import type { WidgetItem } from '@/features/widgets/settings';

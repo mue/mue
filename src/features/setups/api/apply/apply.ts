@@ -1,17 +1,17 @@
 import {
-  withDefaults,
   type GroupMember,
   type Setup,
   type SetupWidget,
+  withDefaults,
 } from '@mue/widget-kit/setup';
 
 import { schema, type Settings } from '@/lib/settings';
 
 import { keepOnScreen } from '@/features/setups/api/apply/keep-on-screen';
 import { keysOf, pick, pickLook } from '@/features/setups/api/format/look';
-import { partsOf, type Part } from '@/features/setups/api/format/members';
+import { type Part, partsOf } from '@/features/setups/api/format/members';
 import { linkInfo } from '@/features/setups/api/format/quote-info';
-import { same, type Added } from '@/features/setups/api/go-back/snapshot';
+import { type Added, same } from '@/features/setups/api/go-back/snapshot';
 import { cleanSetup, completeSettings, typeOf } from '@/features/setups/api/read/clean';
 import { createCopy } from '@/features/widgets/api/items/create';
 import { isShown } from '@/features/widgets/api/items/read';

@@ -2,7 +2,7 @@ import { CloudOffIcon } from 'lucide-react';
 import { useStore } from 'zustand';
 
 import { Row, SwitchRow } from '@/components/settings/row';
-import { useT, type TranslationKey } from '@/lib/i18n';
+import { type TranslationKey, useT } from '@/lib/i18n';
 import { useSetting } from '@/lib/settings';
 import { syncState } from '@/lib/settings/sync/state';
 

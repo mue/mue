@@ -1,5 +1,5 @@
 import { cn } from 'cn';
-import { createContext, use, type ReactNode } from 'react';
+import { createContext, type ReactNode, use } from 'react';
 import { createPortal } from 'react-dom';
 
 type Props = { title: ReactNode; description?: ReactNode; children?: ReactNode };

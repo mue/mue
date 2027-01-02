@@ -1,7 +1,7 @@
 import { cleanStyles } from '@mue/widget-kit/setup';
 
 import { t } from '@/lib/i18n';
-import { settingsStore, type Settings } from '@/lib/settings';
+import { type Settings, settingsStore } from '@/lib/settings';
 import { isExtension } from '@/lib/storage/backend';
 
 import { loadFont } from '@/features/settings/api/look/fonts';

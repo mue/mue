@@ -1,15 +1,15 @@
 import { Field } from '@mue/ui/field';
 import { Input } from '@mue/ui/input';
 import { readShare, ShareError, type ShareErrorCode } from '@mue/widget-kit/link';
-import { kindOf, type Dropped } from '@mue/widget-kit/setup';
+import { type Dropped, kindOf } from '@mue/widget-kit/setup';
 import { cn } from 'cn';
 import { ArrowRightIcon } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
+import { type FormEvent, useState } from 'react';
 
 import { modalFooter, smallModal, subtitleStyle } from '@/components/classes';
 import { Button } from '@/components/ui/button';
 import { ModalHeader } from '@/components/ui/modal-header';
-import { useT, type TranslationKey } from '@/lib/i18n';
+import { type TranslationKey, useT } from '@/lib/i18n';
 import { setSetupDialog } from '@/lib/ui';
 
 import { setupDefinitions } from '@/features/setups/api/format/definitions';

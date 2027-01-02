@@ -3,6 +3,8 @@ import type { Settings } from '@/lib/settings';
 import { formatFill } from '@/features/background/media/look/fill';
 import {
   dateFrom,
+  type Imported,
+  type ImportedWidget,
   languageOf,
   linksFrom,
   notesFrom,
@@ -10,12 +12,10 @@ import {
   record,
   records,
   text,
+  type Values,
   widget,
   within,
   zoneOf,
-  type Imported,
-  type ImportedWidget,
-  type Values,
 } from '@/features/settings/api/files/extensions/shared';
 import type { Anchor } from '@/features/widgets/settings';
 

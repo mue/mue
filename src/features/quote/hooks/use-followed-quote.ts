@@ -1,11 +1,11 @@
 import { useStore } from 'zustand';
 
 import {
+  type PathValue,
   readScoped,
+  type SettingPath,
   settingsStore,
   useWidgetScope,
-  type PathValue,
-  type SettingPath,
 } from '@/lib/settings';
 
 import { quoteFor } from '@/features/quote/api/links';

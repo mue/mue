@@ -1,6 +1,6 @@
 import { cn } from 'cn';
 import { ChevronDownIcon, ChevronUpIcon } from 'lucide-react';
-import { useEffect, useRef, useState, type PointerEvent } from 'react';
+import { type PointerEvent, useEffect, useRef, useState } from 'react';
 
 import { field } from '@/components/classes';
 import { Row } from '@/components/settings/row';

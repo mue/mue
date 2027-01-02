@@ -4,11 +4,7 @@ import type { Texture } from '@/features/background/media/look/texture';
 import { widgetAppearance } from '@/features/widgets/appearance';
 
 export type BackgroundType =
-  | 'photo_pack'
-  | 'custom'
-  | 'colour'
-  | 'random_colour'
-  | 'random_gradient';
+  'photo_pack' | 'custom' | 'colour' | 'random_colour' | 'random_gradient';
 
 export type MovingSpeed = 'slow' | 'medium' | 'fast';
 

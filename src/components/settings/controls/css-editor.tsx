@@ -1,9 +1,9 @@
 import { cn } from 'cn';
-import { useId, useRef, type KeyboardEvent } from 'react';
+import { type KeyboardEvent, useId, useRef } from 'react';
 
 import { field } from '@/components/classes';
-import { useControl, type ControlProps } from '@/components/settings/controls/control';
-import { typingEdit, type Edit } from '@/components/settings/controls/css-typing';
+import { type ControlProps, useControl } from '@/components/settings/controls/control';
+import { type Edit, typingEdit } from '@/components/settings/controls/css-typing';
 import { useT } from '@/lib/i18n';
 
 const TOKENS =

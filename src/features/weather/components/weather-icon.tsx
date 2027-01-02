@@ -9,9 +9,9 @@ import {
   CloudSunIcon,
   CloudSunRainIcon,
   CloudyIcon,
+  type LucideIcon,
   MoonIcon,
   SunIcon,
-  type LucideIcon,
 } from 'lucide-react';
 
 const icons: Record<string, LucideIcon> = {

@@ -3,7 +3,7 @@ import { cn } from 'cn';
 import type { ChangeEvent } from 'react';
 
 import { field } from '@/components/classes';
-import { useControl, type ControlProps } from '@/components/settings/controls/control';
+import { type ControlProps, useControl } from '@/components/settings/controls/control';
 
 type Props = Omit<ControlProps<string>, 'name' | 'disabled'> & {
   name?: ControlProps<string>['name'];

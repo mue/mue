@@ -1,7 +1,7 @@
 import { cn } from 'cn';
 import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
 import { Popover as PopoverPrimitive } from 'radix-ui';
-import { useState, type ComponentProps } from 'react';
+import { type ComponentProps, useState } from 'react';
 import { DayPicker } from 'react-day-picker';
 
 import { menuChevron, menuContent, menuField } from '@/components/settings/controls/menu-classes';

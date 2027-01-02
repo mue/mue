@@ -1,4 +1,4 @@
-import { browser, type Browser } from 'wxt/browser';
+import { type Browser, browser } from 'wxt/browser';
 
 export type StoredValues = Record<string, unknown>;
 export type StoredChanges = Record<string, unknown>;

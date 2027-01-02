@@ -1,8 +1,8 @@
 import {
-  type Rect,
-  type Size,
-  SCREEN_MARGIN,
   ANCHORS,
+  type Rect,
+  SCREEN_MARGIN,
+  type Size,
 } from '@/features/widgets/api/geometry/anchors';
 import { PUSH_GAP } from '@/features/widgets/api/geometry/overlap';
 import { type Position } from '@/features/widgets/settings';

@@ -17,7 +17,7 @@ import { itemQuery } from '@/features/marketplace/api/item';
 import { LoadFailed } from '@/features/marketplace/components/states/load-failed';
 import { useAddPack } from '@/features/marketplace/hooks/use-add-pack';
 import { packId, packName, replacePack } from '@/features/marketplace/library';
-import { typeKeys, type MarketplaceItem } from '@/features/marketplace/types';
+import { type MarketplaceItem, typeKeys } from '@/features/marketplace/types';
 import { Facts } from '@/features/setups/components/facts';
 
 type Photo = string | { url?: string | { default?: string } };

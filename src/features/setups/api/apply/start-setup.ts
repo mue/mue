@@ -1,10 +1,10 @@
 import type { Setup } from '@mue/widget-kit/setup';
 
-import { settingsStore, type Settings } from '@/lib/settings';
+import { type Settings, settingsStore } from '@/lib/settings';
 import { setPlacing } from '@/lib/ui';
 
 import { install, trackDownload } from '@/features/marketplace/api/install/install';
-import { getLibrary, packId, updateLibrary, type Library } from '@/features/marketplace/library';
+import { getLibrary, type Library, packId, updateLibrary } from '@/features/marketplace/library';
 import type { MarketplaceItem } from '@/features/marketplace/types';
 import { applySetup } from '@/features/setups/api/apply/apply';
 import { readBackup, restoreBackup } from '@/features/setups/api/go-back/backup';
@@ -12,10 +12,10 @@ import { goBackTo, isSetup, refresh } from '@/features/setups/api/go-back/go-bac
 import {
   restoreSnapshot,
   same,
+  type SetupBackup,
   shownIds,
   takeSnapshot,
   withAddedSince,
-  type SetupBackup,
 } from '@/features/setups/api/go-back/snapshot';
 import { isShown } from '@/features/widgets/api/items/read';
 

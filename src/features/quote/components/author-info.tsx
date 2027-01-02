@@ -1,6 +1,6 @@
 import { cn } from 'cn';
 import { Popover } from 'radix-ui';
-import { useRef, useState, type ReactNode } from 'react';
+import { type ReactNode, useRef, useState } from 'react';
 
 import { useT } from '@/lib/i18n';
 import { settingsStore, useSetting } from '@/lib/settings';

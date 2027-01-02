@@ -1,7 +1,7 @@
 import { getSetting, settingsStore } from '@/lib/settings';
 
 import { dayPartOf } from '@/features/background/api/match/day-part';
-import { shownBackground, backgroundState } from '@/features/background/state';
+import { backgroundState, shownBackground } from '@/features/background/state';
 import { shadeOf } from '@/features/settings/api/theme/theme';
 
 const CHOICES = {

@@ -4,7 +4,7 @@ import { join, resolve } from 'node:path';
 
 import crypto from '@mue/widget-kit/examples/custom/crypto-price.json' with { type: 'json' };
 import answer from '@mue/widget-kit/examples/responses/crypto-price.json' with { type: 'json' };
-import { chromium, expect, test, type BrowserContext } from '@playwright/test';
+import { type BrowserContext, chromium, expect, test } from '@playwright/test';
 
 const extension = resolve('build/chrome-mv3');
 

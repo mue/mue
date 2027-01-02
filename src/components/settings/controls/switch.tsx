@@ -1,4 +1,4 @@
-import { useControl, type ControlProps } from '@/components/settings/controls/control';
+import { type ControlProps, useControl } from '@/components/settings/controls/control';
 import { Switch as SwitchButton } from '@/components/ui/switch';
 
 import { postEvent } from '@/features/stats/api/stats';

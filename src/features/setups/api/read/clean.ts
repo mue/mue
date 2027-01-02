@@ -1,8 +1,8 @@
 import {
-  withDefaults,
   type GroupMember,
   type Setup,
   type SetupWidget,
+  withDefaults,
 } from '@mue/widget-kit/setup';
 
 import { schema } from '@/lib/settings/schema';

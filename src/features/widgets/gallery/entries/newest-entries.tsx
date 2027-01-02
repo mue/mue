@@ -8,8 +8,8 @@ import { contactsOf } from '@/features/custom/api/receive';
 import { recipeOf } from '@/features/custom/api/recipe';
 import { install } from '@/features/marketplace/api/install/install';
 import {
-  useNewestWidgets,
   type NewestWidget,
+  useNewestWidgets,
 } from '@/features/marketplace/hooks/use-newest-widgets';
 import { getLibrary, packId, packName } from '@/features/marketplace/library';
 import { packTitle } from '@/features/marketplace/pack-title';

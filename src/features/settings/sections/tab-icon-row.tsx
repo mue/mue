@@ -1,6 +1,6 @@
 import { cn } from 'cn';
 import { BanIcon, ImageIcon, ImageUpIcon } from 'lucide-react';
-import { useRef, type ChangeEvent } from 'react';
+import { type ChangeEvent, useRef } from 'react';
 
 import mue from '@/assets/icon.png';
 import { field } from '@/components/classes';

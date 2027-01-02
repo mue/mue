@@ -1,7 +1,7 @@
-import { useEffect, useEffectEvent, useRef, type RefObject } from 'react';
+import { type RefObject, useEffect, useEffectEvent, useRef } from 'react';
 import { navigate, useHashLocation } from 'wouter/use-hash-location';
 
-import { discoverPath, parseLocation, type DeepLink } from '@/app/router';
+import { type DeepLink, discoverPath, parseLocation } from '@/app/router';
 import { frameAddress } from '@/features/marketplace/api/frame-address';
 
 type Options = {

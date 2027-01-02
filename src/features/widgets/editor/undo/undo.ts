@@ -1,6 +1,6 @@
 import { createStore } from 'zustand/vanilla';
 
-import { settingsStore, type Settings } from '@/lib/settings';
+import { type Settings, settingsStore } from '@/lib/settings';
 import { isFromOutside } from '@/lib/storage/persisted';
 
 import { PRIMARY_TYPES } from '@/features/widgets/registry/registry';

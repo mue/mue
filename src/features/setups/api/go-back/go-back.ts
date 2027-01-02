@@ -1,4 +1,4 @@
-import { settingsStore, type Settings } from '@/lib/settings';
+import { type Settings, settingsStore } from '@/lib/settings';
 import { requestNewBackground, requestNewQuote } from '@/lib/ui';
 
 import { countUses } from '@/features/custom/api/packs';

@@ -1,4 +1,4 @@
-import { settingsStore, type getSetting } from '@/lib/settings';
+import { type getSetting, settingsStore } from '@/lib/settings';
 import { createPersistedStore } from '@/lib/storage/persisted';
 
 import type { QuoteData } from '@/features/quote/api/quote-loader';

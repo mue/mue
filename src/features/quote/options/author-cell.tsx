@@ -4,7 +4,7 @@ import { Skeleton } from '@mue/ui/skeleton';
 import { cn } from 'cn';
 import { CheckIcon, ChevronDownIcon, UserIcon } from 'lucide-react';
 import { DropdownMenu } from 'radix-ui';
-import { useState, type KeyboardEvent, type ReactNode } from 'react';
+import { type KeyboardEvent, type ReactNode, useState } from 'react';
 
 import { cellStyles } from '@/components/settings/text-rows';
 import { Hint } from '@/components/ui/hint';
@@ -14,7 +14,7 @@ import { useT } from '@/lib/i18n';
 import { times } from '@/utils/values/times';
 
 import { useAuthorLookup, usePeople } from '@/features/quote/hooks/use-author-lookup';
-import { JUST_A_NAME, type CustomQuote } from '@/features/quote/settings';
+import { type CustomQuote, JUST_A_NAME } from '@/features/quote/settings';
 
 function Portrait({ image }: { image?: string | null }) {
   return (

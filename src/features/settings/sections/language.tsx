@@ -16,9 +16,9 @@ import { formatNumber, formatPercentage } from '@/utils/format/format-number';
 import {
   allLanguages,
   isReadable,
-  translatedName,
-  suggestedLanguages,
   type Language,
+  suggestedLanguages,
+  translatedName,
 } from '@/features/settings/api/languages';
 
 const WEBLATE = 'https://hosted.weblate.org';

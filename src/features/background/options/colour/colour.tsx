@@ -11,19 +11,19 @@ import { useT } from '@/lib/i18n';
 import { setSetting, useSetting } from '@/lib/settings';
 
 import {
+  type Fill,
+  type FillType,
   formatFill,
   parseFill,
   spread,
-  type Fill,
-  type FillType,
   type Stop,
 } from '@/features/background/media/look/fill';
 import { AngleDial } from '@/features/background/options/colour/angle-dial';
 import {
   GradientBar,
   inOrder,
-  MIN_STOPS,
   type KeyedStop,
+  MIN_STOPS,
 } from '@/features/background/options/colour/gradient-bar';
 
 const TYPES = ['solid', 'linear', 'radial'] as const;

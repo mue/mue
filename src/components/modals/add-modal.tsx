@@ -1,7 +1,7 @@
 import { Field } from '@mue/ui/field';
 import { cn } from 'cn';
 import { ImageIcon } from 'lucide-react';
-import { useEffect, useRef, useState, type ChangeEvent, type KeyboardEvent } from 'react';
+import { type ChangeEvent, type KeyboardEvent, useEffect, useRef, useState } from 'react';
 
 import { modalFooter, smallModal } from '@/components/classes';
 import { Dropdown } from '@/components/settings/controls/dropdown';

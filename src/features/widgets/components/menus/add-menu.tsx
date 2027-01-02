@@ -7,7 +7,7 @@ import { navigate } from 'wouter/use-hash-location';
 import { useT } from '@/lib/i18n';
 
 import { NamedIcon } from '@/features/custom/components/recipe-icon';
-import { stepInGrid, type Step } from '@/features/widgets/api/grid-step';
+import { type Step, stepInGrid } from '@/features/widgets/api/grid-step';
 import {
   menuContent,
   menuEntry,

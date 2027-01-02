@@ -3,8 +3,8 @@ import { readDataUrl } from '@/utils/files/read-data-url';
 import { saveFile } from '@/utils/files/save-file';
 
 import {
-  getAllBackgrounds,
   type CustomBackground,
+  getAllBackgrounds,
 } from '@/features/background/api/own-photos/custom-background-db';
 import { libraryStore } from '@/features/marketplace/library';
 import { exportEvents } from '@/features/stats/api/history';

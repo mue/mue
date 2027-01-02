@@ -3,13 +3,13 @@ import { schema, setSetting, settingsStore } from '@/lib/settings';
 import { quoteWithoutInfo } from '@/features/quote/api/links';
 import { save, setEnabled } from '@/features/widgets/api/items/change';
 import { createCopy } from '@/features/widgets/api/items/create';
-import { pairPinned, bringInfo } from '@/features/widgets/api/items/quote-author';
-import { items, isShown } from '@/features/widgets/api/items/read';
+import { bringInfo, pairPinned } from '@/features/widgets/api/items/quote-author';
+import { isShown, items } from '@/features/widgets/api/items/read';
 import {
   isButton,
   isPrimary,
-  WIDGETS,
   type PrimaryType,
+  WIDGETS,
   type WidgetType,
 } from '@/features/widgets/registry/registry';
 import { type Position, type WidgetItem } from '@/features/widgets/settings';

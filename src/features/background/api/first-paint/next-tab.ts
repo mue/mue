@@ -3,7 +3,7 @@ import { getSetting, settingsStore } from '@/lib/settings';
 import { keepReady } from '@/utils/page/keep-ready';
 import { savesData } from '@/utils/page/saves-data';
 
-import { saveHint, type Look } from '@/features/background/api/first-paint/first-paint';
+import { type Look, saveHint } from '@/features/background/api/first-paint/first-paint';
 import {
   prepareBackground,
   shouldReplaceOnOpen,
@@ -11,7 +11,7 @@ import {
 import { firstFilter } from '@/features/background/media/look/filters';
 import { paintOf } from '@/features/background/media/look/paint';
 import { placeholderOf } from '@/features/background/media/look/placeholder';
-import { backgroundState, shownBackground, type BackgroundData } from '@/features/background/state';
+import { type BackgroundData, backgroundState, shownBackground } from '@/features/background/state';
 import { isProxied } from '@/features/marketplace/api/images/image-proxy';
 import { libraryStore } from '@/features/marketplace/library';
 import { addressOfFont } from '@/features/settings/api/look/fonts';

@@ -4,9 +4,9 @@ import {
   API_URL,
   CHANGELOG_URL,
   EMBED_CHECK_URL,
+  LINKS,
   MARKETPLACE_DATA_URL,
   MARKETPLACE_URL,
-  LINKS,
   VERSIONS_URL,
 } from '@/config/constants';
 import defaultPacks from '@/config/default-packs.json';

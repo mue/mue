@@ -4,10 +4,10 @@ import {
   ImageIcon,
   InfoIcon,
   LayoutDashboardIcon,
+  type LucideIcon,
   PackageIcon,
   PaintRollerIcon,
   SettingsIcon,
-  type LucideIcon,
 } from 'lucide-react';
 
 import type { TranslationKey } from '@/lib/i18n';

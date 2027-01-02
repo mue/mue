@@ -1,4 +1,4 @@
-import { createElement, use, type ComponentType, type FunctionComponent } from 'react';
+import { type ComponentType, createElement, type FunctionComponent, use } from 'react';
 
 export type LazyPage<Props> = FunctionComponent<Props> & { preload: () => Promise<unknown> };
 

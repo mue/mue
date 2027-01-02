@@ -1,5 +1,5 @@
 import { cn } from 'cn';
-import { useState, type ComponentProps } from 'react';
+import { type ComponentProps, useState } from 'react';
 
 export function SmoothImage({ className, onLoad, alt = '', ...props }: ComponentProps<'img'>) {
   const [loaded, setLoaded] = useState(false);

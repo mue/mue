@@ -4,7 +4,7 @@ import { matchesText } from '@/utils/values/matches-text';
 
 import { useInstalled } from '@/features/marketplace/library';
 import { packTitle } from '@/features/marketplace/pack-title';
-import { typeKeys, type MarketplaceItem } from '@/features/marketplace/types';
+import { type MarketplaceItem, typeKeys } from '@/features/marketplace/types';
 
 const CATEGORIES = ['widgets', 'photo_packs', 'quote_packs', 'preset_settings'] as const;
 

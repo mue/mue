@@ -8,7 +8,7 @@ import { useSetting, useZoom } from '@/lib/settings';
 import { uiStore } from '@/lib/ui';
 
 import { authorQuery } from '@/features/quote/api/author-query';
-import { knownAuthor, withAuthor, type QuoteData } from '@/features/quote/api/quote-loader';
+import { knownAuthor, type QuoteData, withAuthor } from '@/features/quote/api/quote-loader';
 import { AuthorInfo, AuthorInfoLegacy } from '@/features/quote/components/author-info';
 import { InfoPopover } from '@/features/quote/components/info-popover';
 import { useFollowedQuote } from '@/features/quote/hooks/use-followed-quote';

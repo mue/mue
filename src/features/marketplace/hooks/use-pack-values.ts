@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useDebouncedCallback } from 'use-debounce';
 
 import { forgetAPIPack, refreshAPIPackCache } from '@/features/background/api/packs/pack-cache';
-import { getLibrary, updateLibrary, type PackSettings } from '@/features/marketplace/library';
+import { getLibrary, type PackSettings, updateLibrary } from '@/features/marketplace/library';
 
 const TYPING_PAUSE = 500;
 

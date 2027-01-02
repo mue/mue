@@ -2,7 +2,7 @@ import { QuoteIcon, UserRoundIcon } from 'lucide-react';
 
 import { FREQUENCY_INTERVALS } from '@/lib/frequency-manager';
 
-import { quoteInfoSettings, quoteSettings, type CustomQuote } from '@/features/quote/settings';
+import { type CustomQuote, quoteInfoSettings, quoteSettings } from '@/features/quote/settings';
 import { appearanceChoices, appearanceSharing } from '@/features/widgets/appearance';
 import { defineWidget } from '@/features/widgets/registry/define-widget';
 

@@ -1,4 +1,4 @@
-import { useState, type PointerEvent } from 'react';
+import { type PointerEvent, useState } from 'react';
 
 import { getSetting } from '@/lib/settings';
 import { zoomOf } from '@/utils/page/zoom-of';
@@ -6,19 +6,19 @@ import { zoomOf } from '@/utils/page/zoom-of';
 import {
   keepOnScreen,
   positionOf,
-  SCREEN_MARGIN,
   type Rect,
+  SCREEN_MARGIN,
   type Size,
 } from '@/features/widgets/api/geometry/anchors';
 import {
   alignToColumn,
   columnIndex,
+  type Guide,
   snapLines,
   snapRect,
-  type Guide,
 } from '@/features/widgets/api/geometry/snapping';
 import { moveToColumn, placeAll } from '@/features/widgets/api/items/change';
-import { COLUMNS, columnOf, inColumn } from '@/features/widgets/api/items/read';
+import { columnOf, COLUMNS, inColumn } from '@/features/widgets/api/items/read';
 import { useShownWidgets } from '@/features/widgets/api/items/use-items';
 import { isPair } from '@/features/widgets/api/pairs';
 import { measureWidget, screenSize, widgetElement } from '@/features/widgets/editor/measure';

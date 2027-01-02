@@ -1,6 +1,6 @@
 import { cn } from 'cn';
 import { MoveIcon } from 'lucide-react';
-import { useEffect, useEffectEvent, useRef, useState, type RefObject } from 'react';
+import { type RefObject, useEffect, useEffectEvent, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { navigate } from 'wouter/use-hash-location';
 
@@ -14,8 +14,8 @@ import { MoveGuides } from '@/features/widgets/editor/moving/move-guides';
 import {
   HALF_HEIGHT,
   isSmallButton,
-  targetAt,
   type Target,
+  targetAt,
 } from '@/features/widgets/editor/moving/move-target';
 import { useMove } from '@/features/widgets/editor/moving/use-move';
 import { editorPath } from '@/features/widgets/editor/route';

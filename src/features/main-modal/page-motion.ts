@@ -1,17 +1,17 @@
 import {
+  type RefObject,
   useDeferredValue,
   useEffect,
   useEffectEvent,
   useLayoutEffect,
   useRef,
   useState,
-  type RefObject,
 } from 'react';
 
 import { prefersLessMotion } from '@/utils/page/less-motion';
 
 import type { DeepLink } from '@/app/router';
-import { moveBetween, placeOf, type Move } from '@/features/main-modal/page-move';
+import { type Move, moveBetween, placeOf } from '@/features/main-modal/page-move';
 
 const LEAVE = 60;
 const TURN = 40;

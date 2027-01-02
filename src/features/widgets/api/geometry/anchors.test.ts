@@ -5,12 +5,12 @@ import {
   edgesOf,
   moveBy,
   nearestAnchor,
-  pinTo,
   pinnedPoint,
+  pinTo,
   positionOf,
+  type Rect,
   roomFor,
   scaleRatio,
-  type Rect,
 } from '@/features/widgets/api/geometry/anchors';
 import { overlaps } from '@/features/widgets/api/geometry/overlap';
 import type { Position } from '@/features/widgets/settings';

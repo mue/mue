@@ -1,8 +1,8 @@
 import { readScoped, type Settings } from '@/lib/settings';
 
 import { fontStack } from '@/features/settings/api/look/fonts';
-import { unsetFont, type Font } from '@/features/settings/app-settings';
-import { isStyled, WIDGET_TYPES, type StyledType } from '@/features/widgets/registry/registry';
+import { type Font, unsetFont } from '@/features/settings/app-settings';
+import { isStyled, type StyledType, WIDGET_TYPES } from '@/features/widgets/registry/registry';
 
 const TEXT: Partial<Record<StyledType, string[]>> = {
   greeting: ['.greeting'],

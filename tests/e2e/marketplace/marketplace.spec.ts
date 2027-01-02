@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 
 import shelf from '../fixtures/shelf.json' with { type: 'json' };
 import { openWith, ready, stored } from '../helpers';

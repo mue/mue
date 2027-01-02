@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { read, schema, useSetting, useSettingActions, type PathOf } from '@/lib/settings';
+import { type PathOf, read, schema, useSetting, useSettingActions } from '@/lib/settings';
 
 export type ControlProps<T> = {
   name: PathOf<T>;

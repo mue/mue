@@ -11,7 +11,7 @@ import {
   Undo2Icon,
 } from 'lucide-react';
 import { ContextMenu } from 'radix-ui';
-import { useRef, type MouseEvent, type ReactElement } from 'react';
+import { type MouseEvent, type ReactElement, useRef } from 'react';
 import { navigate } from 'wouter/use-hash-location';
 import { useStore } from 'zustand';
 

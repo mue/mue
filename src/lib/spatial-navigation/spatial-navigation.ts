@@ -1,9 +1,9 @@
 import {
+  type Box,
   contains,
+  type Direction,
   isVertical,
   nearestBox,
-  type Box,
-  type Direction,
 } from '@/lib/spatial-navigation/boxes';
 import { keepsArrow } from '@/lib/spatial-navigation/keeps-arrow';
 

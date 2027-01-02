@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-import { FREQUENCY_INTERVALS, type Frequency } from '@/lib/frequency-manager';
+import { type Frequency, FREQUENCY_INTERVALS } from '@/lib/frequency-manager';
 
 export function useFrequencyInterval(frequency: Frequency, due: () => boolean, update: () => void) {
   useEffect(() => {

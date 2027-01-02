@@ -1,9 +1,9 @@
 import type { MapColours } from '@/features/background/api/map/colours';
 import {
-  LINE_HEIGHT,
-  placeLabels,
   type Box,
+  LINE_HEIGHT,
   type Place,
+  placeLabels,
 } from '@/features/background/api/map/labels';
 import type { Scene } from '@/features/background/api/map/scene';
 

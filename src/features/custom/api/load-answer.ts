@@ -1,6 +1,6 @@
 import { loadData, LoadError, type RecipeRequest } from '@mue/widget-kit/recipe';
 
-import { keepAnswer, readAnswer, type Answer } from '@/features/custom/api/answers';
+import { type Answer, keepAnswer, readAnswer } from '@/features/custom/api/answers';
 
 const RETRY_AFTER = 5 * 60_000;
 

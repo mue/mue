@@ -1,13 +1,13 @@
-import { withDefaults, type Setup } from '@mue/widget-kit/setup';
+import { type Setup, withDefaults } from '@mue/widget-kit/setup';
 import { cn } from 'cn';
 import {
+  type CSSProperties,
   Suspense,
   useEffect,
   useEffectEvent,
   useLayoutEffect,
   useRef,
   useState,
-  type CSSProperties,
 } from 'react';
 
 import { schema } from '@/lib/settings/schema';

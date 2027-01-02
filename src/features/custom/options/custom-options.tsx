@@ -1,4 +1,4 @@
-import { readOptions, sitesOf, type Recipe } from '@mue/widget-kit/recipe';
+import { readOptions, type Recipe, sitesOf } from '@mue/widget-kit/recipe';
 import { navigate } from 'wouter/use-hash-location';
 
 import { Segmented } from '@/components/settings/controls/segmented';

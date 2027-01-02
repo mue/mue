@@ -1,18 +1,18 @@
 import { cn } from 'cn';
-import { PinIcon, type LucideIcon } from 'lucide-react';
+import { type LucideIcon, PinIcon } from 'lucide-react';
 import { Popover } from 'radix-ui';
 import {
   createContext,
+  type CSSProperties,
+  type KeyboardEvent,
+  type PointerEvent,
+  type ReactNode,
   use,
   useEffect,
   useEffectEvent,
   useLayoutEffect,
   useRef,
   useState,
-  type CSSProperties,
-  type KeyboardEvent,
-  type PointerEvent,
-  type ReactNode,
 } from 'react';
 import { useStore } from 'zustand';
 
@@ -22,7 +22,7 @@ import { useSetting, useWidgetScope } from '@/lib/settings';
 import { uiStore } from '@/lib/ui';
 
 import { PILL_ROOM } from '@/features/widgets/api/geometry/buttons';
-import { useScopedLook, usePageLook } from '@/features/widgets/components/frame/use-widget-look';
+import { usePageLook, useScopedLook } from '@/features/widgets/components/frame/use-widget-look';
 import { useGlassButton } from '@/features/widgets/components/popup/button-widget';
 import { Reveal } from '@/features/widgets/components/popup/reveal';
 import { usePillRoom } from '@/features/widgets/components/popup/use-pill-room';

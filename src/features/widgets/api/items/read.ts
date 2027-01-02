@@ -1,4 +1,4 @@
-import { getSetting, readScoped, settingsStore, type Settings } from '@/lib/settings';
+import { getSetting, readScoped, type Settings, settingsStore } from '@/lib/settings';
 
 import {
   isButton,

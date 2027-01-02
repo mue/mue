@@ -8,7 +8,7 @@ import { Row } from '@/components/settings/row';
 import { WidgetBackgroundRow } from '@/components/settings/surface-rows';
 import { FontAndColour } from '@/components/settings/widget-appearance';
 import { useT } from '@/lib/i18n';
-import { useSetting, WidgetScope, type PathOf } from '@/lib/settings';
+import { type PathOf, useSetting, WidgetScope } from '@/lib/settings';
 import { setSetupDialog } from '@/lib/ui';
 
 import { SettingsLoader } from '@/features/settings/settings-loader';
@@ -19,7 +19,7 @@ import { PanelMenu } from '@/features/widgets/editor/panel/panel-menu';
 import { QuickLoader } from '@/features/widgets/editor/panel/quick-loader';
 import { useWidgetActions } from '@/features/widgets/hooks';
 import { WidgetOptions } from '@/features/widgets/options/widget-options';
-import { isButton, isStyled, WIDGETS, type StyledType } from '@/features/widgets/registry/registry';
+import { isButton, isStyled, type StyledType, WIDGETS } from '@/features/widgets/registry/registry';
 import { VIEWS } from '@/features/widgets/registry/views';
 import { useWidgetNames } from '@/features/widgets/registry/widget-types';
 import type { WidgetItem } from '@/features/widgets/settings';

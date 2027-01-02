@@ -1,5 +1,5 @@
 import { settingsStore } from '@/lib/settings';
-import { documents, settingKeys, type Document } from '@/lib/settings/sync/documents';
+import { type Document, documents, settingKeys } from '@/lib/settings/sync/documents';
 import type { Items } from '@/lib/settings/sync/remote';
 
 export const PREFIX = 'sync:';

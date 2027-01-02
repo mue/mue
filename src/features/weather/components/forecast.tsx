@@ -4,7 +4,7 @@ import { cn } from 'cn';
 import { useLanguage, useT } from '@/lib/i18n';
 
 import { keepLast, lastAnswer } from '@/features/weather/api/last-answers';
-import { fetchForecast, weatherLanguage, type ForecastDay } from '@/features/weather/api/weather';
+import { fetchForecast, type ForecastDay, weatherLanguage } from '@/features/weather/api/weather';
 import { WeatherIcon } from '@/features/weather/components/weather-icon';
 import type { WeatherLocation } from '@/features/weather/settings';
 

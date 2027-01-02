@@ -1,4 +1,4 @@
-import { type Rect, type Size, middleX, middleY } from '@/features/widgets/api/geometry/anchors';
+import { middleX, middleY, type Rect, type Size } from '@/features/widgets/api/geometry/anchors';
 import { type Anchor } from '@/features/widgets/settings';
 
 export const overlaps = (a: Rect, b: Rect) => {

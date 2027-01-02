@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 
 import { useControlValue } from '@/components/settings/controls/control';
 import { useT } from '@/lib/i18n';
-import { useWidgetScope, type PathOf } from '@/lib/settings';
+import { type PathOf, useWidgetScope } from '@/lib/settings';
 
 import { Photo } from '@/features/background/components/preview/photo';
 import { usePageLook, useScopedLook } from '@/features/widgets/components/frame/use-widget-look';

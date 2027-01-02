@@ -1,8 +1,8 @@
-import { withoutHeading, type Recipe, type SavedEntries } from '@mue/widget-kit/recipe';
-import { WidgetView, type WidgetImageProps } from '@mue/widget-kit/view';
+import { type Recipe, type SavedEntries, withoutHeading } from '@mue/widget-kit/recipe';
+import { type WidgetImageProps, WidgetView } from '@mue/widget-kit/view';
 import { cn } from 'cn';
 import { ImageOffIcon } from 'lucide-react';
-import { useEffect, useRef, type ReactNode } from 'react';
+import { type ReactNode, useEffect, useRef } from 'react';
 import { navigate } from 'wouter/use-hash-location';
 
 import { useT } from '@/lib/i18n';

@@ -3,6 +3,8 @@ import { isValidUrl } from '@/utils/links/is-valid-url';
 
 import type { Texture } from '@/features/background/media/look/texture';
 import {
+  type Imported,
+  type ImportedWidget,
   languageOf,
   linksFrom,
   notesFrom,
@@ -10,12 +12,10 @@ import {
   record,
   records,
   text,
+  type Values,
   widget,
   within,
   zoneOf,
-  type Imported,
-  type ImportedWidget,
-  type Values,
 } from '@/features/settings/api/files/extensions/shared';
 import type { Anchor } from '@/features/widgets/settings';
 

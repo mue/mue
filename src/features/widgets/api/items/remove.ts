@@ -2,7 +2,7 @@ import { settingsStore } from '@/lib/settings';
 
 import { followersOf } from '@/features/quote/api/links';
 import { save, setEnabled } from '@/features/widgets/api/items/change';
-import { inColumn, items, findWidget } from '@/features/widgets/api/items/read';
+import { findWidget, inColumn, items } from '@/features/widgets/api/items/read';
 import { pairOf, siblingIn, splitPair } from '@/features/widgets/api/pairs';
 import { isPrimary } from '@/features/widgets/registry/registry';
 import { type WidgetItem } from '@/features/widgets/settings';

@@ -1,5 +1,5 @@
 import { cn } from 'cn';
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { type KeyboardEvent, type PointerEvent, useRef, useState } from 'react';
 
 import { clamp, mix } from '@/components/settings/controls/colour/colour-math';
 import { useT } from '@/lib/i18n';
