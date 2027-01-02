@@ -7,7 +7,7 @@
       "dependencies": {
         "@dnd-kit/core": "^6.3.1",
         "@dnd-kit/sortable": "^10.0.0",
-        "@fontsource/lexend-deca": "5.3.1",
+        "@fontsource/lexend-deca": "6.0.2",
         "@mapbox/vector-tile": "^3.0.0",
         "@mue/ui": "github:mue/ui#v0.9.3",
         "@mue/widget-kit": "github:mue/widget-kit#v0.15.1",
@@ -107,7 +107,7 @@
 
     "@fontsource-variable/inter": ["@fontsource-variable/inter@6.0.1", "", {}, "sha512-VFakf7imBMTVCdtuReS2pq/Bg7oD+aN6iEl50LgA9Xtw8+IiI94JDRfTNhzbtSrOB5a30GddSB0xLOxqvaa8Hw=="],
 
-    "@fontsource/lexend-deca": ["@fontsource/lexend-deca@5.3.1", "", {}, "sha512-AYyRxMBpdrDlVR1x60OczvybZbiOReKnKAP0QMvi3PDKlUvvQx9+is43r0I7NC53W6KRTpB6O4OvrDbpa/9bfA=="],
+    "@fontsource/lexend-deca": ["@fontsource/lexend-deca@6.0.2", "", {}, "sha512-dWZW+/x3pDAEkP/Vikc3byhkV0OdiE4Oi2edNyBSXhjzFWEIav+fg5aWH5627gtAZ9FV4Mo/p5gn3B7DmFe+6g=="],
 
     "@img/colour": ["@img/colour@1.1.0", "", {}, "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ=="],
 
